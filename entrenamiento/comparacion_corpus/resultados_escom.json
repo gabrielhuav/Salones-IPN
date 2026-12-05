@@ -1,0 +1,1678 @@
+{
+  "source": {
+    "repository": "gabrielhuav/navegacion-uam-equipo-00",
+    "commit": "be57da299208cd365de152937f0089ee619a7092",
+    "source_path": "entrenamiento/comparacion_corpus/resultados_publicos.json",
+    "sha256_original_aggregate_report": "1deac092e702d37c001ee1db94a556bb9c1c0c7a427360652071af96e8c6fa40"
+  },
+  "campus": "escom",
+  "evaluation_context": "retrospective_nested_internal_validation",
+  "external_blind_test": false,
+  "data_previously_examined": true,
+  "comparators": {
+    "actual": "Frozen current reference bank and inherited fixed thresholds.",
+    "maestro": "All and only native human references; untuned historical scoring and fixed thresholds.",
+    "combinada": "The procedure selected independently inside each outer fold from the 29 predeclared recipes."
+  },
+  "evaluation": {
+    "actual": {
+      "native_human": {
+        "photos": 74,
+        "raw": {
+          "correct": 30,
+          "accuracy": 0.40540540540540543,
+          "macro_f1": 0.28302457346574994,
+          "per_class": {
+            "edificio_1": {
+              "support": 4,
+              "tp": 3,
+              "fp": 10,
+              "fn": 1,
+              "f1": 0.35294117647058826
+            },
+            "edificio_2": {
+              "support": 9,
+              "tp": 4,
+              "fp": 15,
+              "fn": 5,
+              "f1": 0.2857142857142857
+            },
+            "edificio_3": {
+              "support": 1,
+              "tp": 0,
+              "fp": 6,
+              "fn": 1,
+              "f1": 0.0
+            },
+            "edificio_4": {
+              "support": 5,
+              "tp": 2,
+              "fp": 4,
+              "fn": 3,
+              "f1": 0.36363636363636365
+            },
+            "edificio_5": {
+              "support": 9,
+              "tp": 0,
+              "fp": 0,
+              "fn": 9,
+              "f1": 0.0
+            },
+            "gobierno": {
+              "support": 9,
+              "tp": 5,
+              "fp": 6,
+              "fn": 4,
+              "f1": 0.5
+            },
+            "laboratorios": {
+              "support": 23,
+              "tp": 16,
+              "fp": 3,
+              "fn": 7,
+              "f1": 0.7619047619047619
+            },
+            "otro": {
+              "support": 14,
+              "tp": 0,
+              "fp": 0,
+              "fn": 14,
+              "f1": 0.0
+            }
+          }
+        },
+        "accepted": {
+          "correct": 18,
+          "accuracy": 0.24324324324324326,
+          "macro_f1": 0.23333333333333334,
+          "per_class": {
+            "edificio_1": {
+              "support": 4,
+              "tp": 2,
+              "fp": 0,
+              "fn": 2,
+              "f1": 0.6666666666666666
+            },
+            "edificio_2": {
+              "support": 9,
+              "tp": 0,
+              "fp": 0,
+              "fn": 9,
+              "f1": 0.0
+            },
+            "edificio_3": {
+              "support": 1,
+              "tp": 0,
+              "fp": 1,
+              "fn": 1,
+              "f1": 0.0
+            },
+            "edificio_4": {
+              "support": 5,
+              "tp": 0,
+              "fp": 1,
+              "fn": 5,
+              "f1": 0.0
+            },
+            "edificio_5": {
+              "support": 9,
+              "tp": 0,
+              "fp": 0,
+              "fn": 9,
+              "f1": 0.0
+            },
+            "gobierno": {
+              "support": 9,
+              "tp": 4,
+              "fp": 2,
+              "fn": 5,
+              "f1": 0.5333333333333333
+            },
+            "laboratorios": {
+              "support": 23,
+              "tp": 12,
+              "fp": 1,
+              "fn": 11,
+              "f1": 0.6666666666666666
+            },
+            "otro": {
+              "support": 14,
+              "tp": 0,
+              "fp": 0,
+              "fn": 14,
+              "f1": 0.0
+            }
+          }
+        },
+        "accepted_count": 23,
+        "accepted_correct": 18,
+        "wrong_accepted": 5,
+        "rejected_count": 51,
+        "coverage": 0.3108108108108108,
+        "accepted_precision": 0.782608695652174,
+        "negative_photos": 14,
+        "negative_rejected": 14,
+        "positive_rejected": 37,
+        "mapped_destination_gate": {
+          "navigable_accepted_count": 23,
+          "navigable_correct_label": 18,
+          "navigable_wrong_label": 5,
+          "navigable_precision_by_cohort_label": 0.782608695652174,
+          "navigable_coverage": 0.3108108108108108,
+          "accepted_without_mapped_destination": 0,
+          "rejected_after_destination_gate": 51,
+          "classification": {
+            "correct": 18,
+            "accuracy": 0.24324324324324326,
+            "macro_f1": 0.23333333333333334,
+            "per_class": {
+              "edificio_1": {
+                "support": 4,
+                "tp": 2,
+                "fp": 0,
+                "fn": 2,
+                "f1": 0.6666666666666666
+              },
+              "edificio_2": {
+                "support": 9,
+                "tp": 0,
+                "fp": 0,
+                "fn": 9,
+                "f1": 0.0
+              },
+              "edificio_3": {
+                "support": 1,
+                "tp": 0,
+                "fp": 1,
+                "fn": 1,
+                "f1": 0.0
+              },
+              "edificio_4": {
+                "support": 5,
+                "tp": 0,
+                "fp": 1,
+                "fn": 5,
+                "f1": 0.0
+              },
+              "edificio_5": {
+                "support": 9,
+                "tp": 0,
+                "fp": 0,
+                "fn": 9,
+                "f1": 0.0
+              },
+              "gobierno": {
+                "support": 9,
+                "tp": 4,
+                "fp": 2,
+                "fn": 5,
+                "f1": 0.5333333333333333
+              },
+              "laboratorios": {
+                "support": 23,
+                "tp": 12,
+                "fp": 1,
+                "fn": 11,
+                "f1": 0.6666666666666666
+              },
+              "otro": {
+                "support": 14,
+                "tp": 0,
+                "fp": 0,
+                "fn": 14,
+                "f1": 0.0
+              }
+            }
+          },
+          "route_execution_or_navigation_accuracy_measured": false
+        }
+      },
+      "legacy_unique_human_projection": {
+        "photos": 42,
+        "raw": {
+          "correct": 28,
+          "accuracy": 0.6666666666666666,
+          "macro_f1": 0.49430199430199434,
+          "per_class": {
+            "edificio_1": {
+              "support": 4,
+              "tp": 3,
+              "fp": 6,
+              "fn": 1,
+              "f1": 0.46153846153846156
+            },
+            "edificio_2": {
+              "support": 8,
+              "tp": 3,
+              "fp": 3,
+              "fn": 5,
+              "f1": 0.42857142857142855
+            },
+            "edificio_3": {
+              "support": 1,
+              "tp": 0,
+              "fp": 0,
+              "fn": 1,
+              "f1": 0.0
+            },
+            "edificio_4": {
+              "support": 4,
+              "tp": 2,
+              "fp": 1,
+              "fn": 2,
+              "f1": 0.5714285714285714
+            },
+            "gobierno": {
+              "support": 6,
+              "tp": 4,
+              "fp": 3,
+              "fn": 2,
+              "f1": 0.6153846153846154
+            },
+            "laboratorios": {
+              "support": 19,
+              "tp": 16,
+              "fp": 1,
+              "fn": 3,
+              "f1": 0.8888888888888888
+            }
+          }
+        },
+        "accepted": {
+          "correct": 17,
+          "accuracy": 0.40476190476190477,
+          "macro_f1": 0.327020202020202,
+          "per_class": {
+            "edificio_1": {
+              "support": 4,
+              "tp": 2,
+              "fp": 0,
+              "fn": 2,
+              "f1": 0.6666666666666666
+            },
+            "edificio_2": {
+              "support": 8,
+              "tp": 0,
+              "fp": 0,
+              "fn": 8,
+              "f1": 0.0
+            },
+            "edificio_3": {
+              "support": 1,
+              "tp": 0,
+              "fp": 0,
+              "fn": 1,
+              "f1": 0.0
+            },
+            "edificio_4": {
+              "support": 4,
+              "tp": 0,
+              "fp": 0,
+              "fn": 4,
+              "f1": 0.0
+            },
+            "gobierno": {
+              "support": 6,
+              "tp": 3,
+              "fp": 2,
+              "fn": 3,
+              "f1": 0.5454545454545454
+            },
+            "laboratorios": {
+              "support": 19,
+              "tp": 12,
+              "fp": 1,
+              "fn": 7,
+              "f1": 0.75
+            }
+          }
+        },
+        "accepted_count": 20,
+        "accepted_correct": 17,
+        "wrong_accepted": 3,
+        "rejected_count": 22,
+        "coverage": 0.47619047619047616,
+        "accepted_precision": 0.85,
+        "negative_photos": 0,
+        "negative_rejected": 0,
+        "positive_rejected": 22,
+        "mapped_destination_gate": {
+          "navigable_accepted_count": 20,
+          "navigable_correct_label": 17,
+          "navigable_wrong_label": 3,
+          "navigable_precision_by_cohort_label": 0.85,
+          "navigable_coverage": 0.47619047619047616,
+          "accepted_without_mapped_destination": 0,
+          "rejected_after_destination_gate": 22,
+          "classification": {
+            "correct": 17,
+            "accuracy": 0.40476190476190477,
+            "macro_f1": 0.327020202020202,
+            "per_class": {
+              "edificio_1": {
+                "support": 4,
+                "tp": 2,
+                "fp": 0,
+                "fn": 2,
+                "f1": 0.6666666666666666
+              },
+              "edificio_2": {
+                "support": 8,
+                "tp": 0,
+                "fp": 0,
+                "fn": 8,
+                "f1": 0.0
+              },
+              "edificio_3": {
+                "support": 1,
+                "tp": 0,
+                "fp": 0,
+                "fn": 1,
+                "f1": 0.0
+              },
+              "edificio_4": {
+                "support": 4,
+                "tp": 0,
+                "fp": 0,
+                "fn": 4,
+                "f1": 0.0
+              },
+              "gobierno": {
+                "support": 6,
+                "tp": 3,
+                "fp": 2,
+                "fn": 3,
+                "f1": 0.5454545454545454
+              },
+              "laboratorios": {
+                "support": 19,
+                "tp": 12,
+                "fp": 1,
+                "fn": 7,
+                "f1": 0.75
+              }
+            }
+          },
+          "route_execution_or_navigation_accuracy_measured": false
+        }
+      }
+    },
+    "maestro": {
+      "native_human": {
+        "photos": 74,
+        "raw": {
+          "correct": 40,
+          "accuracy": 0.5405405405405406,
+          "macro_f1": 0.40462980646804175,
+          "per_class": {
+            "edificio_1": {
+              "support": 4,
+              "tp": 3,
+              "fp": 5,
+              "fn": 1,
+              "f1": 0.5
+            },
+            "edificio_2": {
+              "support": 9,
+              "tp": 3,
+              "fp": 8,
+              "fn": 6,
+              "f1": 0.3
+            },
+            "edificio_3": {
+              "support": 1,
+              "tp": 0,
+              "fp": 0,
+              "fn": 1,
+              "f1": 0.0
+            },
+            "edificio_4": {
+              "support": 5,
+              "tp": 0,
+              "fp": 5,
+              "fn": 5,
+              "f1": 0.0
+            },
+            "edificio_5": {
+              "support": 9,
+              "tp": 5,
+              "fp": 8,
+              "fn": 4,
+              "f1": 0.45454545454545453
+            },
+            "gobierno": {
+              "support": 9,
+              "tp": 4,
+              "fp": 4,
+              "fn": 5,
+              "f1": 0.47058823529411764
+            },
+            "laboratorios": {
+              "support": 23,
+              "tp": 16,
+              "fp": 3,
+              "fn": 7,
+              "f1": 0.7619047619047619
+            },
+            "otro": {
+              "support": 14,
+              "tp": 9,
+              "fp": 1,
+              "fn": 5,
+              "f1": 0.75
+            }
+          }
+        },
+        "accepted": {
+          "correct": 14,
+          "accuracy": 0.1891891891891892,
+          "macro_f1": 0.15416666666666667,
+          "per_class": {
+            "edificio_1": {
+              "support": 4,
+              "tp": 1,
+              "fp": 0,
+              "fn": 3,
+              "f1": 0.4
+            },
+            "edificio_2": {
+              "support": 9,
+              "tp": 0,
+              "fp": 0,
+              "fn": 9,
+              "f1": 0.0
+            },
+            "edificio_3": {
+              "support": 1,
+              "tp": 0,
+              "fp": 0,
+              "fn": 1,
+              "f1": 0.0
+            },
+            "edificio_4": {
+              "support": 5,
+              "tp": 0,
+              "fp": 0,
+              "fn": 5,
+              "f1": 0.0
+            },
+            "edificio_5": {
+              "support": 9,
+              "tp": 0,
+              "fp": 0,
+              "fn": 9,
+              "f1": 0.0
+            },
+            "gobierno": {
+              "support": 9,
+              "tp": 1,
+              "fp": 2,
+              "fn": 8,
+              "f1": 0.16666666666666666
+            },
+            "laboratorios": {
+              "support": 23,
+              "tp": 12,
+              "fp": 1,
+              "fn": 11,
+              "f1": 0.6666666666666666
+            },
+            "otro": {
+              "support": 14,
+              "tp": 0,
+              "fp": 0,
+              "fn": 14,
+              "f1": 0.0
+            }
+          }
+        },
+        "accepted_count": 17,
+        "accepted_correct": 14,
+        "wrong_accepted": 3,
+        "rejected_count": 57,
+        "coverage": 0.22972972972972974,
+        "accepted_precision": 0.8235294117647058,
+        "negative_photos": 14,
+        "negative_rejected": 14,
+        "positive_rejected": 43,
+        "mapped_destination_gate": {
+          "navigable_accepted_count": 17,
+          "navigable_correct_label": 14,
+          "navigable_wrong_label": 3,
+          "navigable_precision_by_cohort_label": 0.8235294117647058,
+          "navigable_coverage": 0.22972972972972974,
+          "accepted_without_mapped_destination": 0,
+          "rejected_after_destination_gate": 57,
+          "classification": {
+            "correct": 14,
+            "accuracy": 0.1891891891891892,
+            "macro_f1": 0.15416666666666667,
+            "per_class": {
+              "edificio_1": {
+                "support": 4,
+                "tp": 1,
+                "fp": 0,
+                "fn": 3,
+                "f1": 0.4
+              },
+              "edificio_2": {
+                "support": 9,
+                "tp": 0,
+                "fp": 0,
+                "fn": 9,
+                "f1": 0.0
+              },
+              "edificio_3": {
+                "support": 1,
+                "tp": 0,
+                "fp": 0,
+                "fn": 1,
+                "f1": 0.0
+              },
+              "edificio_4": {
+                "support": 5,
+                "tp": 0,
+                "fp": 0,
+                "fn": 5,
+                "f1": 0.0
+              },
+              "edificio_5": {
+                "support": 9,
+                "tp": 0,
+                "fp": 0,
+                "fn": 9,
+                "f1": 0.0
+              },
+              "gobierno": {
+                "support": 9,
+                "tp": 1,
+                "fp": 2,
+                "fn": 8,
+                "f1": 0.16666666666666666
+              },
+              "laboratorios": {
+                "support": 23,
+                "tp": 12,
+                "fp": 1,
+                "fn": 11,
+                "f1": 0.6666666666666666
+              },
+              "otro": {
+                "support": 14,
+                "tp": 0,
+                "fp": 0,
+                "fn": 14,
+                "f1": 0.0
+              }
+            }
+          },
+          "route_execution_or_navigation_accuracy_measured": false
+        }
+      },
+      "legacy_unique_human_projection": {
+        "photos": 42,
+        "raw": {
+          "correct": 26,
+          "accuracy": 0.6190476190476191,
+          "macro_f1": 0.4215969215969216,
+          "per_class": {
+            "edificio_1": {
+              "support": 4,
+              "tp": 3,
+              "fp": 4,
+              "fn": 1,
+              "f1": 0.5454545454545454
+            },
+            "edificio_2": {
+              "support": 8,
+              "tp": 3,
+              "fp": 3,
+              "fn": 5,
+              "f1": 0.42857142857142855
+            },
+            "edificio_3": {
+              "support": 1,
+              "tp": 0,
+              "fp": 0,
+              "fn": 1,
+              "f1": 0.0
+            },
+            "edificio_4": {
+              "support": 4,
+              "tp": 0,
+              "fp": 1,
+              "fn": 4,
+              "f1": 0.0
+            },
+            "gobierno": {
+              "support": 6,
+              "tp": 4,
+              "fp": 2,
+              "fn": 2,
+              "f1": 0.6666666666666666
+            },
+            "laboratorios": {
+              "support": 19,
+              "tp": 16,
+              "fp": 1,
+              "fn": 3,
+              "f1": 0.8888888888888888
+            }
+          }
+        },
+        "accepted": {
+          "correct": 14,
+          "accuracy": 0.3333333333333333,
+          "macro_f1": 0.22870370370370371,
+          "per_class": {
+            "edificio_1": {
+              "support": 4,
+              "tp": 1,
+              "fp": 0,
+              "fn": 3,
+              "f1": 0.4
+            },
+            "edificio_2": {
+              "support": 8,
+              "tp": 0,
+              "fp": 0,
+              "fn": 8,
+              "f1": 0.0
+            },
+            "edificio_3": {
+              "support": 1,
+              "tp": 0,
+              "fp": 0,
+              "fn": 1,
+              "f1": 0.0
+            },
+            "edificio_4": {
+              "support": 4,
+              "tp": 0,
+              "fp": 0,
+              "fn": 4,
+              "f1": 0.0
+            },
+            "gobierno": {
+              "support": 6,
+              "tp": 1,
+              "fp": 2,
+              "fn": 5,
+              "f1": 0.2222222222222222
+            },
+            "laboratorios": {
+              "support": 19,
+              "tp": 12,
+              "fp": 1,
+              "fn": 7,
+              "f1": 0.75
+            }
+          }
+        },
+        "accepted_count": 17,
+        "accepted_correct": 14,
+        "wrong_accepted": 3,
+        "rejected_count": 25,
+        "coverage": 0.40476190476190477,
+        "accepted_precision": 0.8235294117647058,
+        "negative_photos": 0,
+        "negative_rejected": 0,
+        "positive_rejected": 25,
+        "mapped_destination_gate": {
+          "navigable_accepted_count": 17,
+          "navigable_correct_label": 14,
+          "navigable_wrong_label": 3,
+          "navigable_precision_by_cohort_label": 0.8235294117647058,
+          "navigable_coverage": 0.40476190476190477,
+          "accepted_without_mapped_destination": 0,
+          "rejected_after_destination_gate": 25,
+          "classification": {
+            "correct": 14,
+            "accuracy": 0.3333333333333333,
+            "macro_f1": 0.22870370370370371,
+            "per_class": {
+              "edificio_1": {
+                "support": 4,
+                "tp": 1,
+                "fp": 0,
+                "fn": 3,
+                "f1": 0.4
+              },
+              "edificio_2": {
+                "support": 8,
+                "tp": 0,
+                "fp": 0,
+                "fn": 8,
+                "f1": 0.0
+              },
+              "edificio_3": {
+                "support": 1,
+                "tp": 0,
+                "fp": 0,
+                "fn": 1,
+                "f1": 0.0
+              },
+              "edificio_4": {
+                "support": 4,
+                "tp": 0,
+                "fp": 0,
+                "fn": 4,
+                "f1": 0.0
+              },
+              "gobierno": {
+                "support": 6,
+                "tp": 1,
+                "fp": 2,
+                "fn": 5,
+                "f1": 0.2222222222222222
+              },
+              "laboratorios": {
+                "support": 19,
+                "tp": 12,
+                "fp": 1,
+                "fn": 7,
+                "f1": 0.75
+              }
+            }
+          },
+          "route_execution_or_navigation_accuracy_measured": false
+        }
+      }
+    },
+    "combinada": {
+      "native_human": {
+        "photos": 74,
+        "raw": {
+          "correct": 45,
+          "accuracy": 0.6081081081081081,
+          "macro_f1": 0.46541121921556705,
+          "per_class": {
+            "edificio_1": {
+              "support": 4,
+              "tp": 4,
+              "fp": 5,
+              "fn": 0,
+              "f1": 0.6153846153846154
+            },
+            "edificio_2": {
+              "support": 9,
+              "tp": 6,
+              "fp": 5,
+              "fn": 3,
+              "f1": 0.6
+            },
+            "edificio_3": {
+              "support": 1,
+              "tp": 0,
+              "fp": 1,
+              "fn": 1,
+              "f1": 0.0
+            },
+            "edificio_4": {
+              "support": 5,
+              "tp": 0,
+              "fp": 5,
+              "fn": 5,
+              "f1": 0.0
+            },
+            "edificio_5": {
+              "support": 9,
+              "tp": 1,
+              "fp": 1,
+              "fn": 8,
+              "f1": 0.18181818181818182
+            },
+            "gobierno": {
+              "support": 9,
+              "tp": 5,
+              "fp": 1,
+              "fn": 4,
+              "f1": 0.6666666666666666
+            },
+            "laboratorios": {
+              "support": 23,
+              "tp": 19,
+              "fp": 4,
+              "fn": 4,
+              "f1": 0.8260869565217391
+            },
+            "otro": {
+              "support": 14,
+              "tp": 10,
+              "fp": 0,
+              "fn": 4,
+              "f1": 0.8333333333333334
+            }
+          }
+        },
+        "accepted": {
+          "correct": 19,
+          "accuracy": 0.25675675675675674,
+          "macro_f1": 0.125484496124031,
+          "per_class": {
+            "edificio_1": {
+              "support": 4,
+              "tp": 0,
+              "fp": 0,
+              "fn": 4,
+              "f1": 0.0
+            },
+            "edificio_2": {
+              "support": 9,
+              "tp": 1,
+              "fp": 2,
+              "fn": 8,
+              "f1": 0.16666666666666666
+            },
+            "edificio_3": {
+              "support": 1,
+              "tp": 0,
+              "fp": 0,
+              "fn": 1,
+              "f1": 0.0
+            },
+            "edificio_4": {
+              "support": 5,
+              "tp": 0,
+              "fp": 0,
+              "fn": 5,
+              "f1": 0.0
+            },
+            "edificio_5": {
+              "support": 9,
+              "tp": 0,
+              "fp": 0,
+              "fn": 9,
+              "f1": 0.0
+            },
+            "gobierno": {
+              "support": 9,
+              "tp": 0,
+              "fp": 0,
+              "fn": 9,
+              "f1": 0.0
+            },
+            "laboratorios": {
+              "support": 23,
+              "tp": 18,
+              "fp": 2,
+              "fn": 5,
+              "f1": 0.8372093023255814
+            },
+            "otro": {
+              "support": 14,
+              "tp": 0,
+              "fp": 0,
+              "fn": 14,
+              "f1": 0.0
+            }
+          }
+        },
+        "accepted_count": 23,
+        "accepted_correct": 19,
+        "wrong_accepted": 4,
+        "rejected_count": 51,
+        "coverage": 0.3108108108108108,
+        "accepted_precision": 0.8260869565217391,
+        "negative_photos": 14,
+        "negative_rejected": 14,
+        "positive_rejected": 37,
+        "mapped_destination_gate": {
+          "navigable_accepted_count": 23,
+          "navigable_correct_label": 19,
+          "navigable_wrong_label": 4,
+          "navigable_precision_by_cohort_label": 0.8260869565217391,
+          "navigable_coverage": 0.3108108108108108,
+          "accepted_without_mapped_destination": 0,
+          "rejected_after_destination_gate": 51,
+          "classification": {
+            "correct": 19,
+            "accuracy": 0.25675675675675674,
+            "macro_f1": 0.125484496124031,
+            "per_class": {
+              "edificio_1": {
+                "support": 4,
+                "tp": 0,
+                "fp": 0,
+                "fn": 4,
+                "f1": 0.0
+              },
+              "edificio_2": {
+                "support": 9,
+                "tp": 1,
+                "fp": 2,
+                "fn": 8,
+                "f1": 0.16666666666666666
+              },
+              "edificio_3": {
+                "support": 1,
+                "tp": 0,
+                "fp": 0,
+                "fn": 1,
+                "f1": 0.0
+              },
+              "edificio_4": {
+                "support": 5,
+                "tp": 0,
+                "fp": 0,
+                "fn": 5,
+                "f1": 0.0
+              },
+              "edificio_5": {
+                "support": 9,
+                "tp": 0,
+                "fp": 0,
+                "fn": 9,
+                "f1": 0.0
+              },
+              "gobierno": {
+                "support": 9,
+                "tp": 0,
+                "fp": 0,
+                "fn": 9,
+                "f1": 0.0
+              },
+              "laboratorios": {
+                "support": 23,
+                "tp": 18,
+                "fp": 2,
+                "fn": 5,
+                "f1": 0.8372093023255814
+              },
+              "otro": {
+                "support": 14,
+                "tp": 0,
+                "fp": 0,
+                "fn": 14,
+                "f1": 0.0
+              }
+            }
+          },
+          "route_execution_or_navigation_accuracy_measured": false
+        }
+      },
+      "legacy_unique_human_projection": {
+        "photos": 42,
+        "raw": {
+          "correct": 31,
+          "accuracy": 0.7380952380952381,
+          "macro_f1": 0.5087121212121212,
+          "per_class": {
+            "edificio_1": {
+              "support": 4,
+              "tp": 4,
+              "fp": 3,
+              "fn": 0,
+              "f1": 0.7272727272727273
+            },
+            "edificio_2": {
+              "support": 8,
+              "tp": 5,
+              "fp": 3,
+              "fn": 3,
+              "f1": 0.625
+            },
+            "edificio_3": {
+              "support": 1,
+              "tp": 0,
+              "fp": 0,
+              "fn": 1,
+              "f1": 0.0
+            },
+            "edificio_4": {
+              "support": 4,
+              "tp": 0,
+              "fp": 0,
+              "fn": 4,
+              "f1": 0.0
+            },
+            "gobierno": {
+              "support": 6,
+              "tp": 4,
+              "fp": 0,
+              "fn": 2,
+              "f1": 0.8
+            },
+            "laboratorios": {
+              "support": 19,
+              "tp": 18,
+              "fp": 3,
+              "fn": 1,
+              "f1": 0.9
+            }
+          }
+        },
+        "accepted": {
+          "correct": 18,
+          "accuracy": 0.42857142857142855,
+          "macro_f1": 0.1864864864864865,
+          "per_class": {
+            "edificio_1": {
+              "support": 4,
+              "tp": 0,
+              "fp": 0,
+              "fn": 4,
+              "f1": 0.0
+            },
+            "edificio_2": {
+              "support": 8,
+              "tp": 1,
+              "fp": 1,
+              "fn": 7,
+              "f1": 0.2
+            },
+            "edificio_3": {
+              "support": 1,
+              "tp": 0,
+              "fp": 0,
+              "fn": 1,
+              "f1": 0.0
+            },
+            "edificio_4": {
+              "support": 4,
+              "tp": 0,
+              "fp": 0,
+              "fn": 4,
+              "f1": 0.0
+            },
+            "gobierno": {
+              "support": 6,
+              "tp": 0,
+              "fp": 0,
+              "fn": 6,
+              "f1": 0.0
+            },
+            "laboratorios": {
+              "support": 19,
+              "tp": 17,
+              "fp": 1,
+              "fn": 2,
+              "f1": 0.918918918918919
+            }
+          }
+        },
+        "accepted_count": 20,
+        "accepted_correct": 18,
+        "wrong_accepted": 2,
+        "rejected_count": 22,
+        "coverage": 0.47619047619047616,
+        "accepted_precision": 0.9,
+        "negative_photos": 0,
+        "negative_rejected": 0,
+        "positive_rejected": 22,
+        "mapped_destination_gate": {
+          "navigable_accepted_count": 20,
+          "navigable_correct_label": 18,
+          "navigable_wrong_label": 2,
+          "navigable_precision_by_cohort_label": 0.9,
+          "navigable_coverage": 0.47619047619047616,
+          "accepted_without_mapped_destination": 0,
+          "rejected_after_destination_gate": 22,
+          "classification": {
+            "correct": 18,
+            "accuracy": 0.42857142857142855,
+            "macro_f1": 0.1864864864864865,
+            "per_class": {
+              "edificio_1": {
+                "support": 4,
+                "tp": 0,
+                "fp": 0,
+                "fn": 4,
+                "f1": 0.0
+              },
+              "edificio_2": {
+                "support": 8,
+                "tp": 1,
+                "fp": 1,
+                "fn": 7,
+                "f1": 0.2
+              },
+              "edificio_3": {
+                "support": 1,
+                "tp": 0,
+                "fp": 0,
+                "fn": 1,
+                "f1": 0.0
+              },
+              "edificio_4": {
+                "support": 4,
+                "tp": 0,
+                "fp": 0,
+                "fn": 4,
+                "f1": 0.0
+              },
+              "gobierno": {
+                "support": 6,
+                "tp": 0,
+                "fp": 0,
+                "fn": 6,
+                "f1": 0.0
+              },
+              "laboratorios": {
+                "support": 19,
+                "tp": 17,
+                "fp": 1,
+                "fn": 2,
+                "f1": 0.918918918918919
+              }
+            }
+          },
+          "route_execution_or_navigation_accuracy_measured": false
+        }
+      }
+    }
+  },
+  "policy_aggregates": {
+    "fold_count": 16,
+    "selected_recipe_fold_counts": {
+      "anclado_photo2_all_cap2": 1,
+      "anclado_photo2_all_capnone": 1,
+      "centrado_photo2_all_cap2": 6,
+      "centrado_photo2_ext_cap2": 1,
+      "mean3_photo3_all_cap2": 7
+    },
+    "selected_recipe_query_counts": {
+      "anclado_photo2_all_cap2": 2,
+      "anclado_photo2_all_capnone": 5,
+      "centrado_photo2_all_cap2": 41,
+      "centrado_photo2_ext_cap2": 1,
+      "mean3_photo3_all_cap2": 25
+    },
+    "combined_policy_by_class": {
+      "auditorio": {
+        "enabled_folds": 0,
+        "disabled_or_unsupported_folds": 16,
+        "threshold_min": null,
+        "threshold_median": null,
+        "threshold_max": null,
+        "margin_counts": {}
+      },
+      "aulas_y_laboratorios": {
+        "enabled_folds": 0,
+        "disabled_or_unsupported_folds": 16,
+        "threshold_min": null,
+        "threshold_median": null,
+        "threshold_max": null,
+        "margin_counts": {}
+      },
+      "barra_cafe_frente_gestion_escolar": {
+        "enabled_folds": 0,
+        "disabled_or_unsupported_folds": 16,
+        "threshold_min": null,
+        "threshold_median": null,
+        "threshold_max": null,
+        "margin_counts": {}
+      },
+      "biblioteca": {
+        "enabled_folds": 0,
+        "disabled_or_unsupported_folds": 16,
+        "threshold_min": null,
+        "threshold_median": null,
+        "threshold_max": null,
+        "margin_counts": {}
+      },
+      "cancha_baloncesto": {
+        "enabled_folds": 0,
+        "disabled_or_unsupported_folds": 16,
+        "threshold_min": null,
+        "threshold_median": null,
+        "threshold_max": null,
+        "margin_counts": {}
+      },
+      "edificio_1": {
+        "enabled_folds": 0,
+        "disabled_or_unsupported_folds": 16,
+        "threshold_min": null,
+        "threshold_median": null,
+        "threshold_max": null,
+        "margin_counts": {}
+      },
+      "edificio_2": {
+        "enabled_folds": 2,
+        "disabled_or_unsupported_folds": 14,
+        "threshold_min": 0.38751604557037356,
+        "threshold_median": 0.41036703884601594,
+        "threshold_max": 0.4332180321216583,
+        "margin_counts": {
+          "0.01": 2
+        }
+      },
+      "edificio_3": {
+        "enabled_folds": 0,
+        "disabled_or_unsupported_folds": 16,
+        "threshold_min": null,
+        "threshold_median": null,
+        "threshold_max": null,
+        "margin_counts": {}
+      },
+      "edificio_4": {
+        "enabled_folds": 0,
+        "disabled_or_unsupported_folds": 16,
+        "threshold_min": null,
+        "threshold_median": null,
+        "threshold_max": null,
+        "margin_counts": {}
+      },
+      "edificio_5": {
+        "enabled_folds": 0,
+        "disabled_or_unsupported_folds": 16,
+        "threshold_min": null,
+        "threshold_median": null,
+        "threshold_max": null,
+        "margin_counts": {}
+      },
+      "estacionamiento_alterno_motos": {
+        "enabled_folds": 0,
+        "disabled_or_unsupported_folds": 16,
+        "threshold_min": null,
+        "threshold_median": null,
+        "threshold_max": null,
+        "margin_counts": {}
+      },
+      "explanada_principal": {
+        "enabled_folds": 0,
+        "disabled_or_unsupported_folds": 16,
+        "threshold_min": null,
+        "threshold_median": null,
+        "threshold_max": null,
+        "margin_counts": {}
+      },
+      "gobierno": {
+        "enabled_folds": 7,
+        "disabled_or_unsupported_folds": 9,
+        "threshold_min": 0.3949218988418579,
+        "threshold_median": 0.6863448619842529,
+        "threshold_max": 0.71,
+        "margin_counts": {
+          "0.05": 7
+        }
+      },
+      "laboratorio_de_computo_de_tiempo_libre": {
+        "enabled_folds": 0,
+        "disabled_or_unsupported_folds": 16,
+        "threshold_min": null,
+        "threshold_median": null,
+        "threshold_max": null,
+        "margin_counts": {}
+      },
+      "laboratorio_de_programacion": {
+        "enabled_folds": 0,
+        "disabled_or_unsupported_folds": 16,
+        "threshold_min": null,
+        "threshold_median": null,
+        "threshold_max": null,
+        "margin_counts": {}
+      },
+      "laboratorio_de_sistemas_digitales": {
+        "enabled_folds": 0,
+        "disabled_or_unsupported_folds": 16,
+        "threshold_min": null,
+        "threshold_median": null,
+        "threshold_max": null,
+        "margin_counts": {}
+      },
+      "laboratorios": {
+        "enabled_folds": 16,
+        "disabled_or_unsupported_folds": 0,
+        "threshold_min": 0.25099384784698486,
+        "threshold_median": 0.559326708316803,
+        "threshold_max": 0.6765750408172607,
+        "margin_counts": {
+          "0.0": 11,
+          "0.01": 1,
+          "0.05": 4
+        }
+      },
+      "otro": {
+        "enabled_folds": 0,
+        "disabled_or_unsupported_folds": 16,
+        "threshold_min": null,
+        "threshold_median": null,
+        "threshold_max": null,
+        "margin_counts": {}
+      }
+    },
+    "actual_fixed_policy": {
+      "edificio_1": {
+        "threshold": 0.8,
+        "margin": 0.0
+      },
+      "edificio_2": {
+        "threshold": 0.8,
+        "margin": 0.0
+      },
+      "edificio_3": {
+        "threshold": 0.8,
+        "margin": 0.0
+      },
+      "edificio_4": {
+        "threshold": 0.8,
+        "margin": 0.0
+      },
+      "gobierno": {
+        "threshold": 0.8,
+        "margin": 0.0
+      },
+      "laboratorios": {
+        "threshold": 0.71,
+        "margin": 0.0
+      }
+    },
+    "teacher_fixed_policy": {
+      "edificio_1": {
+        "threshold": 0.8,
+        "margin": 0.0
+      },
+      "edificio_2": {
+        "threshold": 0.8,
+        "margin": 0.0
+      },
+      "edificio_3": {
+        "threshold": 0.8,
+        "margin": 0.0
+      },
+      "edificio_4": {
+        "threshold": 0.8,
+        "margin": 0.0
+      },
+      "edificio_5": {
+        "threshold": 0.8,
+        "margin": 0.0
+      },
+      "gobierno": {
+        "threshold": 0.8,
+        "margin": 0.0
+      },
+      "laboratorios": {
+        "threshold": 0.71,
+        "margin": 0.0
+      }
+    }
+  },
+  "final_fit": {
+    "maestro": {
+      "selected_recipe": {
+        "recipe_id": "maestro_solo",
+        "bank": "maestro",
+        "pooling": "proto3",
+        "transform": "identidad",
+        "addition_scope": "all",
+        "max_adiciones_por_fuente_clase": null,
+        "query_mode": "central"
+      },
+      "reference_photos": 74,
+      "reference_views": 222,
+      "classes": [
+        "edificio_1",
+        "edificio_2",
+        "edificio_3",
+        "edificio_4",
+        "edificio_5",
+        "gobierno",
+        "laboratorios",
+        "otro"
+      ],
+      "fixed_or_inner_fitted_policy": {
+        "edificio_1": {
+          "threshold": 0.8,
+          "margin": 0.0,
+          "policy_enabled": true,
+          "has_mapped_destination": true
+        },
+        "edificio_2": {
+          "threshold": 0.8,
+          "margin": 0.0,
+          "policy_enabled": true,
+          "has_mapped_destination": true
+        },
+        "edificio_3": {
+          "threshold": 0.8,
+          "margin": 0.0,
+          "policy_enabled": true,
+          "has_mapped_destination": true
+        },
+        "edificio_4": {
+          "threshold": 0.8,
+          "margin": 0.0,
+          "policy_enabled": true,
+          "has_mapped_destination": true
+        },
+        "edificio_5": {
+          "threshold": 0.8,
+          "margin": 0.0,
+          "policy_enabled": true,
+          "has_mapped_destination": true
+        },
+        "gobierno": {
+          "threshold": 0.8,
+          "margin": 0.0,
+          "policy_enabled": true,
+          "has_mapped_destination": true
+        },
+        "laboratorios": {
+          "threshold": 0.71,
+          "margin": 0.0,
+          "policy_enabled": true,
+          "has_mapped_destination": true
+        },
+        "otro": {
+          "threshold": null,
+          "margin": 0.0,
+          "policy_enabled": false,
+          "has_mapped_destination": false
+        }
+      },
+      "policy_enabled_classes": [
+        "edificio_1",
+        "edificio_2",
+        "edificio_3",
+        "edificio_4",
+        "edificio_5",
+        "gobierno",
+        "laboratorios"
+      ],
+      "classes_without_destination": [
+        "otro"
+      ],
+      "policy_enabled_without_destination": [],
+      "enabled_with_destination": [
+        "edificio_1",
+        "edificio_2",
+        "edificio_3",
+        "edificio_4",
+        "edificio_5",
+        "gobierno",
+        "laboratorios"
+      ],
+      "configuration": {
+        "pooling": "prototipos",
+        "k": 3,
+        "natural_query_views": 1,
+        "transform": "identidad"
+      },
+      "full_fit_is_not_an_outer_accuracy_estimate": true,
+      "reported_numeric_parity": {
+        "checked_queries": 7,
+        "maximum_absolute_class_score_error": 1.7881393432617188e-07,
+        "tolerance": 1e-05,
+        "passed": true
+      }
+    },
+    "combinada": {
+      "selected_recipe": {
+        "recipe_id": "centrado_photo2_all_cap2",
+        "bank": "anclado",
+        "pooling": "photo2",
+        "transform": "centrado",
+        "addition_scope": "all",
+        "max_adiciones_por_fuente_clase": 2,
+        "query_mode": "central"
+      },
+      "reference_photos": 138,
+      "reference_views": 414,
+      "classes": [
+        "auditorio",
+        "aulas_y_laboratorios",
+        "barra_cafe_frente_gestion_escolar",
+        "biblioteca",
+        "cancha_baloncesto",
+        "edificio_1",
+        "edificio_2",
+        "edificio_3",
+        "edificio_4",
+        "edificio_5",
+        "estacionamiento_alterno_motos",
+        "explanada_principal",
+        "gobierno",
+        "laboratorio_de_computo_de_tiempo_libre",
+        "laboratorio_de_programacion",
+        "laboratorio_de_sistemas_digitales",
+        "laboratorios",
+        "otro"
+      ],
+      "fixed_or_inner_fitted_policy": {
+        "auditorio": {
+          "threshold": null,
+          "margin": 0.0,
+          "policy_enabled": false,
+          "has_mapped_destination": false
+        },
+        "aulas_y_laboratorios": {
+          "threshold": null,
+          "margin": 0.0,
+          "policy_enabled": false,
+          "has_mapped_destination": false
+        },
+        "barra_cafe_frente_gestion_escolar": {
+          "threshold": null,
+          "margin": 0.0,
+          "policy_enabled": false,
+          "has_mapped_destination": false
+        },
+        "biblioteca": {
+          "threshold": null,
+          "margin": 0.0,
+          "policy_enabled": false,
+          "has_mapped_destination": false
+        },
+        "cancha_baloncesto": {
+          "threshold": null,
+          "margin": 0.0,
+          "policy_enabled": false,
+          "has_mapped_destination": false
+        },
+        "edificio_1": {
+          "threshold": null,
+          "margin": 0.0,
+          "policy_enabled": false,
+          "has_mapped_destination": true
+        },
+        "edificio_2": {
+          "threshold": null,
+          "margin": 0.0,
+          "policy_enabled": false,
+          "has_mapped_destination": true
+        },
+        "edificio_3": {
+          "threshold": null,
+          "margin": 0.0,
+          "policy_enabled": false,
+          "has_mapped_destination": true
+        },
+        "edificio_4": {
+          "threshold": null,
+          "margin": 0.0,
+          "policy_enabled": false,
+          "has_mapped_destination": true
+        },
+        "edificio_5": {
+          "threshold": null,
+          "margin": 0.0,
+          "policy_enabled": false,
+          "has_mapped_destination": true
+        },
+        "estacionamiento_alterno_motos": {
+          "threshold": null,
+          "margin": 0.0,
+          "policy_enabled": false,
+          "has_mapped_destination": false
+        },
+        "explanada_principal": {
+          "threshold": null,
+          "margin": 0.0,
+          "policy_enabled": false,
+          "has_mapped_destination": false
+        },
+        "gobierno": {
+          "threshold": null,
+          "margin": 0.0,
+          "policy_enabled": false,
+          "has_mapped_destination": true
+        },
+        "laboratorio_de_computo_de_tiempo_libre": {
+          "threshold": null,
+          "margin": 0.0,
+          "policy_enabled": false,
+          "has_mapped_destination": false
+        },
+        "laboratorio_de_programacion": {
+          "threshold": null,
+          "margin": 0.0,
+          "policy_enabled": false,
+          "has_mapped_destination": false
+        },
+        "laboratorio_de_sistemas_digitales": {
+          "threshold": null,
+          "margin": 0.0,
+          "policy_enabled": false,
+          "has_mapped_destination": false
+        },
+        "laboratorios": {
+          "threshold": 0.35819282531738283,
+          "margin": 0.0,
+          "policy_enabled": true,
+          "has_mapped_destination": true
+        },
+        "otro": {
+          "threshold": null,
+          "margin": 0.0,
+          "policy_enabled": false,
+          "has_mapped_destination": false
+        }
+      },
+      "policy_enabled_classes": [
+        "laboratorios"
+      ],
+      "classes_without_destination": [
+        "auditorio",
+        "aulas_y_laboratorios",
+        "barra_cafe_frente_gestion_escolar",
+        "biblioteca",
+        "cancha_baloncesto",
+        "estacionamiento_alterno_motos",
+        "explanada_principal",
+        "laboratorio_de_computo_de_tiempo_libre",
+        "laboratorio_de_programacion",
+        "laboratorio_de_sistemas_digitales",
+        "otro"
+      ],
+      "policy_enabled_without_destination": [],
+      "enabled_with_destination": [
+        "laboratorios"
+      ],
+      "configuration": {
+        "pooling": "fotos",
+        "k": 2,
+        "natural_query_views": 1,
+        "transform": "centrado"
+      },
+      "full_fit_is_not_an_outer_accuracy_estimate": true,
+      "reported_numeric_parity": {
+        "checked_queries": 7,
+        "maximum_absolute_class_score_error": 1.1920928955078125e-07,
+        "tolerance": 1e-05,
+        "passed": true
+      }
+    }
+  }
+}

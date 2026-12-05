@@ -1,0 +1,33 @@
+# Memoria compartida de Salones UAM y Salones IPN
+
+Esta memoria registra las decisiones de funcionalidad y diseño que las dos apps deben compartir. Salones IPN y Salones UAM conservan por separado sus planteles, identificadores de app, datos y entregas. Cada repositorio enlaza esta memoria para dar continuidad a las revisiones sin depender del historial de una conversación.
+
+## Funcionalidades y comportamiento común
+
+| Funcionalidad | Comportamiento que comparten |
+| --- | --- |
+| Ubicación y selección de sede | El usuario elige plantel y vista. El GPS requiere permiso y la vista puede abrirse en el centro del plantel. Navegar por una sede no cambia por sí solo el plantel guardado. |
+| Mapa, 2D y 3D | Los planos y los modelos de una sede se exportan de la maqueta canónica. El mapa georreferenciado, el plano y la vista 3D conservan el mismo encuadre de referencia. |
+| Tema y noche | Los controles permiten cambiar entre modos diurno y nocturno. Cada institución tiene su identidad. Al trasladar efectos entre web y móvil se documenta cuál visor los implementa. |
+| Rutas | El buscador usa destinos e identificadores del grafo de la sede activa. La red publicada distingue el acceso al edificio del trayecto interior aproximado. Se documentan por plantel el alcance y los recorridos por verificar. |
+| Reconocimiento | La cámara compara galerías por sede y puede rechazar una predicción con poca confianza. Sólo ofrece recorrer un destino cuando existe en la red canónica. Los modelos y galerías mantienen su procedencia y las evaluaciones indican su población y sus límites. |
+| Edición y fuentes | Por plantel se conservan el inventario de fuentes, la georreferencia, los identificadores y las versiones de los GLB y PNG. Revisar primero [el método de construcción](contexto-compartido/campus/METODO_CONSTRUCCION.md). |
+
+## Datos y distribución por app
+
+| App | Alcance de la separación |
+| --- | --- |
+| Salones UAM | Cinco unidades UAM. Rutas de Azcapotzalco y modelo, datos y galerías que utiliza la app UAM. Se mantiene la identidad de producción `ovh.gabrielhuav.salones`. |
+| Salones IPN | ESCOM en la app móvil. ESCOM y siete croquis del IPN en la web. Identificador propio `ovh.gabrielhuav.salonesipn`. |
+
+Cada app compila sus recursos locales. Compartir la memoria y la lógica de navegación no introduce una dependencia en tiempo de ejecución entre los repositorios.
+
+## Cómo actualizar esta memoria
+
+1. Si un cambio modifica el comportamiento común, registrar la decisión aquí e indicar en los PR de ambas apps qué se trasladó, qué dato es particular de una sede y qué pruebas se ejecutaron.
+2. Si el cambio sólo afecta un plantel, registrar fuentes, geometría, rutas y pendientes de campo en la carpeta del plantel.
+3. En cada entrega, comprobar instalación, selección de sede, mapa y rutas disponibles. En cambios de cámara, comprobar permiso, ausencia de coincidencia y apertura de destinos válidos. Al cambiar recursos, verificar sus huellas, sus IDs y el archivo que se empacó.
+
+## Arranque de la separación
+
+La base de código y cartografía corresponde al commit `be57da299208cd365de152937f0089ee619a7092` de [Salones UAM](https://github.com/gabrielhuav/navegacion-uam-equipo-00), que integró el PR #23. La separación conserva esa procedencia y usa [un plan de traslado con dos entregas](docs/SEPARACION_SALONES_UAM_IPN.md).

@@ -1,0 +1,31 @@
+# Salones IPN
+
+App para orientarse en la Escuela Superior de Cómputo del IPN. ESCOM tiene mapa georreferenciado, plano 2D, modelo 3D y rutas peatonales en planta baja. La app conserva la ubicación por GPS, las preferencias de visualización y el reconocimiento experimental de edificios de la base de Salones UAM.
+
+## Qué incluye
+
+| Dónde | Planteles y funciones |
+| --- | --- |
+| Android | **ESCOM**. Plano, modelo 3D, rutas y reconocimiento con cámara con las galerías **Actual**, **Maestro confirmado** y **Combinado experimental**. |
+| Visores web | **ESCOM**, **ESIME Azcapotzalco, Culhuacán, Ticomán y Zacatenco**, **UPIBI**, **UPIICSA** y **UPIITA**. Los siete croquis adicionales ofrecen planta y relieve. |
+
+Abre el [selector de mapas del IPN](mapas-ipn/index.html) desde una copia local. Para ESCOM también puedes abrir el [visor autónomo de ESCOM](campus-escom/Visor_ESCOM_autonomo.html). La documentación de cada plantel indica el alcance de su croquis y las fuentes consultadas. [Mapa, fuentes y red de ESCOM](campus-escom/README.md)
+
+## Probar la app Android
+
+Abre [`app-kmp/`](app-kmp/README.md) en Android Studio y ejecuta el módulo `androidApp`. También puedes compilar desde la terminal de esa carpeta:
+
+```powershell
+.\gradlew.bat :shared:testAndroidHostTest :androidApp:assembleDebug
+```
+
+El APK queda en `app-kmp/androidApp/build/outputs/apk/debug/androidApp-debug.apk`. Salones IPN usa el identificador `ovh.gabrielhuav.salonesipn`, de modo que puede coexistir en el teléfono con Salones UAM. Kotlin Multiplatform es la base de la app Android. El visor de iOS queda como parte del prototipo. [`app-flutter/`](app-flutter/README.md) conserva la implementación de referencia de mapa, ubicación y rutas.
+
+## Mapas, reconocimiento y diseño
+
+- [Contrato y cobertura de rutas de ESCOM](campus-escom/RUTAS.md) y [registro de 100 zonas](campus-escom/CONTRASTE_MAPS_100_ZONAS.md).
+- [Evolución de la maqueta de ESCOM](docs/EVOLUCION_ESCOM.md), [comparativa de Zacatenco y UPIICSA](docs/capturas/comparativa-diciembre/zacatenco-upiicsa-antes-despues.jpg) y [los siete croquis en relieve](docs/capturas/comparativa-diciembre/ipn-siete-croquis-nuevos.jpg).
+- [Reconocimiento de edificios y evaluación experimental](entrenamiento/README.md).
+- [Memoria de funcionalidades y diseño compartida con Salones UAM](MEMORIA_COMPARTIDA.md) y [procedimiento de separación](docs/SEPARACION_SALONES_UAM_IPN.md).
+
+La maqueta de ESCOM conserva los identificadores, la georreferencia y la red del [PR #23 del repositorio original](https://github.com/gabrielhuav/navegacion-uam-equipo-00/pull/23). Los datos derivados de OpenStreetMap conservan su atribución en la documentación de cada plantel. [Licencia del software](LICENSE)

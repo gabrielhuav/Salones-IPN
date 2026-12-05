@@ -1,0 +1,45 @@
+[versions]
+# Misma combinación que PolitecnicoOpenWorld, que ya compila en Windows (Android) y en el Mac (iOS).
+agp = "9.4.1"
+kotlin = "2.3.21"
+composeMultiplatform = "1.11.1"
+# Material 3 multiplataforma lleva su propia numeración: 1.9.0 es la que corresponde a Compose 1.11.1.
+composeMaterial3 = "1.9.0"
+activityCompose = "1.12.4"
+# Filament 1.77 pide compilar contra Android 37; la app sigue apuntando (targetSdk) a 36.
+android-compileSdk = "37"
+android-targetSdk = "36"
+android-minSdk = "24"
+# Ubicación del teléfono en Android (FusedLocationProviderClient), como en Kotlin-Maps-Example.
+playServicesLocation = "21.3.0"
+# Filament (Google) dibuja el modelo 3D del campus (GLB) en Android, sin WebView.
+filament = "1.77.1"
+# Prototipo 4 · experimento: cámara y reconocimiento del edificio (API Interpreter de LiteRT 1.x).
+camerax = "1.6.2"
+litert = "1.4.2"
+
+[libraries]
+filament-android = { module = "com.google.android.filament:filament-android", version.ref = "filament" }
+filament-gltfio = { module = "com.google.android.filament:gltfio-android", version.ref = "filament" }
+filament-utils = { module = "com.google.android.filament:filament-utils-android", version.ref = "filament" }
+play-services-location = { module = "com.google.android.gms:play-services-location", version.ref = "playServicesLocation" }
+camera-camera2 = { module = "androidx.camera:camera-camera2", version.ref = "camerax" }
+camera-lifecycle = { module = "androidx.camera:camera-lifecycle", version.ref = "camerax" }
+camera-view = { module = "androidx.camera:camera-view", version.ref = "camerax" }
+litert = { module = "com.google.ai.edge.litert:litert", version.ref = "litert" }
+androidx-activity-compose ={ module = "androidx.activity:activity-compose", version.ref = "activityCompose" }
+# Compose Multiplatform. En Android el plugin los cambia por los `androidx.compose.*` de siempre.
+compose-runtime = { module = "org.jetbrains.compose.runtime:runtime", version.ref = "composeMultiplatform" }
+compose-foundation = { module = "org.jetbrains.compose.foundation:foundation", version.ref = "composeMultiplatform" }
+compose-ui = { module = "org.jetbrains.compose.ui:ui", version.ref = "composeMultiplatform" }
+compose-material3 = { module = "org.jetbrains.compose.material3:material3", version.ref = "composeMaterial3" }
+
+[plugins]
+android-application = { id = "com.android.application", version.ref = "agp" }
+# Desde AGP 9, un módulo KMP con target Android usa este plugin y NO `com.android.library`.
+android-kmp-library = { id = "com.android.kotlin.multiplatform.library", version.ref = "agp" }
+kotlin-multiplatform = { id = "org.jetbrains.kotlin.multiplatform", version.ref = "kotlin" }
+# Compose necesita DOS plugins: este aporta las librerías (con versión para iOS)...
+compose-multiplatform = { id = "org.jetbrains.compose", version.ref = "composeMultiplatform" }
+# ...y este es el compilador de `@Composable`, que va clavado a la versión de Kotlin.
+kotlin-compose = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }

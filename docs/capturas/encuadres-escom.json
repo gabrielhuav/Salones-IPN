@@ -1,0 +1,77 @@
+[
+  {
+    "id": "laboratorios",
+    "title": "ESCOM · Laboratorios desde la explanada",
+    "target": [
+      -6.4,
+      5.2,
+      -5.5
+    ],
+    "camera": [
+      1.5,
+      5.5,
+      -30.2
+    ],
+    "fov": 55
+  },
+  {
+    "id": "gobierno",
+    "title": "ESCOM · Gobierno frente a la explanada",
+    "target": [
+      9.4,
+      3.2,
+      -39
+    ],
+    "camera": [
+      -1.2,
+      5.4,
+      -14
+    ],
+    "fov": 58
+  },
+  {
+    "id": "explanada",
+    "title": "ESCOM · Explanada y galerías de aulas",
+    "target": [
+      0.2,
+      1.7,
+      -24
+    ],
+    "camera": [
+      22,
+      28,
+      -17
+    ],
+    "fov": 57
+  },
+  {
+    "id": "cafeteria",
+    "title": "ESCOM · Cafetería y terraza",
+    "target": [
+      -124.6,
+      2.1,
+      72.7
+    ],
+    "camera": [
+      -111.7,
+      4.8,
+      95.4
+    ],
+    "fov": 53
+  },
+  {
+    "id": "barra-cafe",
+    "title": "ESCOM · Barra de café junto a las mesas de estudio",
+    "target": [
+      -34.0,
+      1.7,
+      -86.4
+    ],
+    "camera": [
+      -26.9,
+      6.3,
+      -72.4
+    ],
+    "fov": 57
+  }
+]

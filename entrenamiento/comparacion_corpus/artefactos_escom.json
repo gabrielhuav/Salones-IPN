@@ -1,0 +1,29 @@
+{
+  "source": {
+    "repository": "gabrielhuav/navegacion-uam-equipo-00",
+    "commit": "be57da299208cd365de152937f0089ee619a7092"
+  },
+  "assets_directory": "app-kmp/androidApp/src/main/assets/reconocimiento",
+  "files": {
+    "escom_embeddings.tflite": {
+      "bytes": 3292384,
+      "sha256": "d01e31483ac10fc887e5b4e7d47ee0e7a93cc196c56286312329401e219474bd"
+    },
+    "escom_extras.json": {
+      "bytes": 1024,
+      "sha256": "26d4c3086a85a837948dc23f6bc58281a39b1de00646c3357d387f947f5576cd"
+    },
+    "escom_galeria.json": {
+      "bytes": 5560752,
+      "sha256": "570fcb7e2059f6afa4e0aa0564e60498bccb970cc062aaa56dfb608f37cafa70"
+    },
+    "corpus/maestro/escom.json": {
+      "bytes": 4172937,
+      "sha256": "dff8a523c82a109726794ad4151c23188aa7197a246b99a76c0b46556cfc0193"
+    },
+    "corpus/combinado/escom.json": {
+      "bytes": 8610046,
+      "sha256": "f012cd0e7e9495dd668c3ba529c8e0ea2739130584049d44eebce56e80e3f115"
+    }
+  }
+}
