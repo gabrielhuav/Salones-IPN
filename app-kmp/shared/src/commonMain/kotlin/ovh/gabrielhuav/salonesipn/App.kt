@@ -99,7 +99,8 @@ fun App(
         Iluminacion.NOCHE -> true
     }
     MaterialTheme(colorScheme = esquemaDeColor(unidad, oscuro)) {
-        var proveedor by rememberSaveable { mutableStateOf(0) }
+        var proveedorGuardado by rememberSaveable { mutableStateOf(0) }
+        val proveedor = proveedorGuardado.takeIf { it in PROVEEDORES.indices } ?: 0
         var centrar by rememberSaveable { mutableStateOf(0) }
         var vista by rememberSaveable { mutableStateOf(Vista.MAPA) }
         var centradoEnCampus by rememberSaveable { mutableStateOf(false) } // «Campus» centra el campus; «Ubicarme», a ti
@@ -163,7 +164,7 @@ fun App(
                                 PROVEEDORES.forEachIndexed { i, p ->
                                     DropdownMenuItem(
                                         text = { Text((if (i == proveedor) "✓  " else "     ") + p.nombre) },
-                                        onClick = { proveedor = i; abierto = false },
+                                        onClick = { proveedorGuardado = i; abierto = false },
                                     )
                                 }
                             }
@@ -181,7 +182,10 @@ fun App(
             )
 
             Column(
-                Modifier.align(Alignment.BottomEnd).safeDrawingPadding().padding(16.dp),
+                Modifier.align(Alignment.BottomEnd)
+                    .safeDrawingPadding()
+                    .padding(16.dp)
+                    .padding(bottom = if (vista == Vista.MAPA) 20.dp else 0.dp),
                 verticalArrangement = Arrangement.spacedBy(12.dp),
                 horizontalAlignment = Alignment.End,
             ) {

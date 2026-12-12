@@ -1,12 +1,13 @@
 # Salones IPN
 
-App para orientarse en la Escuela Superior de Cómputo del IPN. ESCOM tiene mapa georreferenciado, plano 2D, modelo 3D y rutas peatonales en planta baja. La app conserva la ubicación por GPS, las preferencias de visualización y el reconocimiento experimental de edificios de la base de Salones UAM.
+App para orientarse en la Escuela Superior de Cómputo del IPN. ESCOM tiene mapa georreferenciado, plano 2D, modelo 3D y rutas peatonales en planta baja. La app puede mostrar tu ubicación por GPS y guardar tus preferencias de visualización.
 
 ## Qué incluye
 
 | Dónde | Planteles y funciones |
 | --- | --- |
-| Android | **ESCOM**. Plano, modelo 3D, rutas y reconocimiento con cámara con las galerías **Actual**, **Maestro confirmado** y **Combinado experimental**. |
+| Android para Google Play | **ESCOM**. Plano 2D, modelo 3D, rutas, GPS y mapas de OpenStreetMap, OSM Humanitario, CyclOSM y OpenTopoMap. |
+| Android de desarrollo | Interfaz de ESCOM y reconocimiento experimental con cámara y las galerías **Actual**, **Maestro confirmado** y **Combinado experimental**. |
 | Visores web | **ESCOM**, **ESIME Azcapotzalco, Culhuacán, Ticomán y Zacatenco**, **UPIBI**, **UPIICSA** y **UPIITA**. Los siete croquis adicionales ofrecen planta y relieve. |
 
 Abre el [selector de mapas del IPN](mapas-ipn/index.html) desde una copia local. Para ESCOM también puedes abrir el [visor autónomo de ESCOM](campus-escom/Visor_ESCOM_autonomo.html). La documentación de cada plantel indica el alcance de su croquis y las fuentes consultadas. [Mapa, fuentes y red de ESCOM](campus-escom/README.md)
@@ -20,6 +21,8 @@ Abre [`app-kmp/`](app-kmp/README.md) en Android Studio y ejecuta el módulo `and
 ```
 
 El APK queda en `app-kmp/androidApp/build/outputs/apk/debug/androidApp-debug.apk`. Salones IPN usa el identificador `ovh.gabrielhuav.salonesipn`, de modo que puede coexistir en el teléfono con Salones UAM. Kotlin Multiplatform es la base de la app Android. El visor de iOS queda como parte del prototipo. [`app-flutter/`](app-flutter/README.md) conserva la implementación de referencia de mapa, ubicación y rutas.
+
+La [política de privacidad](https://gabrielhuav.github.io/Salones-IPN/privacidad.html) describe el uso de ubicación y mapas en la distribución de Google Play.
 
 ## Mapas, reconocimiento y diseño
 

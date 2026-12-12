@@ -3,10 +3,13 @@ package ovh.gabrielhuav.salonesipn
 import android.graphics.BitmapFactory
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectTransformGestures
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -37,6 +40,8 @@ import androidx.compose.ui.graphics.drawscope.withTransform
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalUriHandler
+import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
@@ -85,6 +90,7 @@ private data class PlanoCampus(val imagen: ImageBitmap, val geo: Georreferencia)
 @Composable
 actual fun Mapa(centro: Ubicacion, marcador: Ubicacion?, proveedor: Int, centrar: Int, conTeselas: Boolean, noche: Boolean, sede: Unidad, conMarca: Boolean, ruta: Ruta?, modifier: Modifier) {
     val activos = LocalContext.current.assets
+    val enlaces = LocalUriHandler.current
     val colorRuta = MaterialTheme.colorScheme.primary
     // El plano de la unidad; sin carpeta (aún sin croquis) no hay plano y se dibuja el cuadro «En desarrollo…».
     // Sin marca (modo desarrollador): el plano que el editor exportó sin «copyright @gabrielhuav».
@@ -200,14 +206,24 @@ actual fun Mapa(centro: Ubicacion, marcador: Ubicacion?, proveedor: Int, centrar
                 drawCircle(Color(0xFF1A73E8), radius = 9.dp.toPx(), center = punto)
             }
         }
-        Text(
-            when {
-                !conTeselas -> "Plano 2D aproximado del campus"
-                falla -> "${p.nombre} no carga: elige otro mapa."
-                else -> p.credito
-            },
-            modifier = Modifier.align(Alignment.BottomStart).background(MaterialTheme.colorScheme.surface.copy(alpha = 0.8f)).padding(6.dp),
-            color = MaterialTheme.colorScheme.onSurface,
-        )
+        Column(
+            Modifier.align(Alignment.BottomStart)
+                .safeDrawingPadding()
+                .background(MaterialTheme.colorScheme.surface.copy(alpha = 0.8f))
+                .padding(6.dp),
+        ) {
+            if (conTeselas) {
+                if (falla) Text("${p.nombre} no carga: elige otro mapa.")
+                Text(
+                    p.credito,
+                    modifier = Modifier.clickable { enlaces.openUri(p.enlaceCredito) },
+                    color = MaterialTheme.colorScheme.onSurface,
+                    style = MaterialTheme.typography.bodySmall,
+                    textDecoration = TextDecoration.Underline,
+                )
+            } else {
+                Text("Plano 2D aproximado del campus", color = MaterialTheme.colorScheme.onSurface)
+            }
+        }
     }
 }

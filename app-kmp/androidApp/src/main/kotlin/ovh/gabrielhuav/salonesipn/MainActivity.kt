@@ -2,7 +2,6 @@ package ovh.gabrielhuav.salonesipn
 
 import android.Manifest
 import android.annotation.SuppressLint
-import android.content.Intent
 import android.content.pm.PackageManager
 import android.net.http.HttpResponseCache
 import android.os.Bundle
@@ -35,20 +34,7 @@ class MainActivity : ComponentActivity() {
             }
         }
 
-    // Prototipo 4 · experimento: el edificio que reconoció la cámara en ReconocerActivity.
-    private var reconocido by mutableStateOf<Reconocido?>(null)
-
-    private val reconocer =
-        registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { r ->
-            val datos = r.data ?: return@registerForActivityResult
-            if (r.resultCode != RESULT_OK) return@registerForActivityResult
-            reconocido = Reconocido(
-                datos.getStringExtra("clase") ?: return@registerForActivityResult,
-                datos.getStringExtra("destino") ?: return@registerForActivityResult,
-                datos.getFloatExtra("puntaje", 0f),
-                System.currentTimeMillis(),
-            )
-        }
+    private val reconocimiento = ReconocimientoAndroid(this)
 
     override fun onCreate(savedInstanceState: Bundle?) {
         enableEdgeToEdge()
@@ -66,15 +52,10 @@ class MainActivity : ComponentActivity() {
         setContent {
             App(
                 ubicacion, mensaje, onUbicar = { pedirUbicacion() }, redes = redes,
-                onReconocer = { s -> reconocer.launch(Intent(this, ReconocerActivity::class.java).putExtra("sede", s.name)) }, reconocido = reconocido,
+                onReconocer = reconocimiento.abrir, reconocido = reconocimiento.resultado,
             )
         }
-        // Sólo en la app de depuración, para probar en el emulador la mascota sobre la cámara (demo_sede es opcional):
-        // adb shell am start -n ovh.gabrielhuav.salonesipn/.MainActivity --ez demo_reconocer true --es demo_sede ESCOM
-        if ((applicationInfo.flags and android.content.pm.ApplicationInfo.FLAG_DEBUGGABLE) != 0 &&
-            intent.getBooleanExtra("demo_reconocer", false) && savedInstanceState == null) {
-            reconocer.launch(Intent(this, ReconocerActivity::class.java).putExtra("demo", true).putExtra("sede", intent.getStringExtra("demo_sede") ?: Unidad.ESCOM.name))
-        }
+        if (savedInstanceState == null) reconocimiento.iniciarDemo()
         when {
             tienePermiso() -> ubicar()
             // Al girar, Android recrea la actividad; el diálogo sigue abierto y no se pide dos veces.
