@@ -61,7 +61,7 @@ private fun descargar(url: String): ImageBitmap {
     conexion.setRequestProperty("User-Agent", "SalonesIPN/0.1 (ovh.gabrielhuav.salonesipn)")
     try {
         if (conexion.responseCode != 200) error("HTTP ${conexion.responseCode}")
-        return BitmapFactory.decodeStream(conexion.inputStream)?.asImageBitmap()
+        return conexion.inputStream.use { BitmapFactory.decodeStream(it) }?.asImageBitmap()
             ?: error("la imagen no se pudo leer")
     } finally {
         conexion.disconnect()

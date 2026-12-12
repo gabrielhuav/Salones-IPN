@@ -14,6 +14,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.unit.dp
 
 /**
@@ -29,6 +30,7 @@ fun Configuracion(
     onMarca: (Boolean) -> Unit,
     onCerrar: () -> Unit,
 ) {
+    val enlaces = LocalUriHandler.current
     AlertDialog(
         onDismissRequest = onCerrar,
         title = { Text("Ajustes") },
@@ -38,6 +40,10 @@ fun Configuracion(
                 if (desarrollador) {
                     Spacer(Modifier.height(12.dp))
                     Opcion("Marca de agua", "«copyright @gabrielhuav» en el plano, el 3D y la app.", marca, onMarca)
+                }
+                Spacer(Modifier.height(12.dp))
+                TextButton(onClick = { enlaces.openUri("https://gabrielhuav.github.io/Salones-IPN/privacidad.html") }) {
+                    Text("Política de privacidad")
                 }
             }
         },

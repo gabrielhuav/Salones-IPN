@@ -4,6 +4,7 @@ import android.Manifest
 import android.annotation.SuppressLint
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.net.http.HttpResponseCache
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -52,6 +53,9 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
+        if (HttpResponseCache.getInstalled() == null) {
+            runCatching { HttpResponseCache.install(cacheDir.resolve("teselas-http"), 32L * 1024 * 1024) }
+        }
         Preferencias.iniciar(this) // el tema y la unidad que se eligieron la última vez
         // `App()` es la pantalla compartida de `:shared` (commonMain): la misma que ve iOS.
         // Prototipo 3: la red de caminos de cada campus que la tenga (campus*/rutas.json, copiada por Gradle).
