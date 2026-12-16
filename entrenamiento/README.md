@@ -2,11 +2,11 @@
 
 Android usa MobileNetV3Large congelada para representar cada imagen de la cámara con 960 valores. La app compara el vector con una galería y vota entre siete cuadros. Si la evidencia es insuficiente, responde «no sé». El cálculo se ejecuta en el teléfono y las rutas se habilitan sólo para un destino cartográfico compatible.
 
-La app conserva tres opciones de galería. **Actual (0.5.0)** identifica la galería original de la aplicación de origen y sigue siendo la predeterminada. **Maestro confirmado** usa 74 fotos humanas de ESCOM. **Combinado experimental** incorpora referencias seleccionadas y sólo tiene calibración admisible para confirmar **Laboratorios**. [Resultados, condiciones y límites](comparacion_corpus/RESULTADOS.md) · [Ficha de la primera toma](corpus/ficha.md)
+La variante de depuración conserva tres opciones de galería. La de Google Play no incluye la cámara. **Actual** es la galería original de la aplicación de origen, publicada allí como «Actual (0.5.0)», y sigue siendo la predeterminada. **Maestro confirmado** usa 74 fotos humanas de ESCOM. **Combinado experimental** incorpora referencias seleccionadas y sólo tiene calibración admisible para confirmar **Laboratorios**. [Resultados, condiciones y límites](comparacion_corpus/RESULTADOS.md) · [Ficha de la primera toma](corpus/ficha.md)
 
 ## Verificar la migración
 
-El modelo, las tres galerías y los extras de Laboratorios permanecen en `app-kmp/androidApp/src/main/assets/reconocimiento/`. Sus huellas permiten verificar que se conservaron los bytes del origen publicado. Los archivos que usa Android son vectores, configuración y datos cartográficos del edificio. Las fotos, consultas individuales, rutas de archivos, claves, correspondencias y cachés privadas quedan fuera del repositorio. [Huellas y tamaños](comparacion_corpus/artefactos_escom.json)
+El modelo, las tres galerías y los extras de Laboratorios permanecen en `app-kmp/androidApp/src/debug/assets/reconocimiento/`. Sus huellas permiten verificar que se conservaron los bytes del origen publicado. `app-kmp/.gitattributes` protege los saltos de línea de las galerías de esa carpeta; si se mueven, la regla debe moverse con ellas. Los archivos que usa Android son vectores, configuración y datos cartográficos del edificio. Las fotos, consultas individuales, rutas de archivos, claves, correspondencias y cachés privadas quedan fuera del repositorio. [Huellas y tamaños](comparacion_corpus/artefactos_escom.json)
 
 Con Python 3.12, desde la raíz del repositorio:
 

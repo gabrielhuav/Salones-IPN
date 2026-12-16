@@ -148,8 +148,8 @@ class _PantallaMapaState extends State<PantallaMapa> {
         title: Text('¿Ir a ${u.titulo}?'),
         content: Text(
           u.carpeta != null
-              ? 'El mapa, el plano 2D y el modelo 3D cambian a esa unidad.'
-              : 'Su croquis todavía está en desarrollo: el mapa irá a la unidad y marcará dónde está.',
+              ? 'El mapa, el plano 2D y el modelo 3D cambian a ese plantel.'
+              : 'Su croquis todavía está en desarrollo: el mapa irá al plantel y marcará dónde está.',
         ),
         actions: [
           TextButton(onPressed: () => Navigator.pop(context, false), child: const Text('Sólo el color')),
@@ -409,7 +409,7 @@ class _PantallaMapaState extends State<PantallaMapa> {
                             mainAxisSize: MainAxisSize.min,
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              Text('Campus ${sede.nombre}', style: texto.titleLarge),
+                              Text('Campus IPN', style: texto.titleLarge),
                               Text(yo != null ? describir(yo, sede) : _ubicacion.mensaje, style: texto.bodyMedium),
                               if (_rutaTexto.isNotEmpty)
                                 Text(_rutaTexto, style: texto.bodyMedium?.copyWith(color: colores.primary)),
@@ -518,7 +518,7 @@ class _PantallaMapaState extends State<PantallaMapa> {
                     setState(() => _irALaSede = true);
                     _mapa.move(sede.centro, 17);
                   },
-                  label: Text(sede.nombre),
+                  label: const Text('IPN'),
                 ),
                 FloatingActionButton.extended(heroTag: 'ubicarme', onPressed: _ubicar, label: const Text('Ubicarme')),
               ],
