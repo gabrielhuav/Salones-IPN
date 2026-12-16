@@ -12,6 +12,8 @@ App para orientarse en la Escuela Superior de Cómputo del IPN. ESCOM tiene mapa
 
 Abre el [selector de mapas del IPN](mapas-ipn/index.html) desde una copia local. Para ESCOM también puedes abrir el [visor autónomo de ESCOM](campus-escom/Visor_ESCOM_autonomo.html). La documentación de cada plantel indica el alcance de su croquis y las fuentes consultadas. [Mapa, fuentes y red de ESCOM](campus-escom/README.md)
 
+Los ocho mapas web están publicados en [gabrielhuav.github.io/Salones-IPN/mapas](https://gabrielhuav.github.io/Salones-IPN/mapas/) con el aviso «copyright @gabrielhuav» fijo. La copia publicada vive en `docs/mapas/` y se genera con [sitio-web](sitio-web/README.md).
+
 ## Probar la app Android
 
 Abre [`app-kmp/`](app-kmp/README.md) en Android Studio y ejecuta el módulo `androidApp`. También puedes compilar desde la terminal de esa carpeta:

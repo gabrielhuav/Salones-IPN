@@ -13,6 +13,7 @@
         <button id="mas" aria-label="Acercar">+</button><button id="encajar">Vista completa</button>
       </div>
       <svg id="plano" role="img" aria-label="Croquis del plantel"></svg>
+      <p class="marca-copyright">copyright @gabrielhuav</p>
     </div><aside><label for="lugar">Lugares del plantel</label>
       <select id="lugar"></select><div aria-live="polite"><h2 id="nombre"></h2>
       <p id="detalle"></p></div><a id="fuente">Consultar la fuente</a></aside></section>`;
