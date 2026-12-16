@@ -2,11 +2,35 @@ package ovh.gabrielhuav.salonesipn
 
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertNull
+import kotlin.test.assertTrue
 
 class SedesTest {
     @Test
-    fun escomEsElPlantelConMapaMovilInicial() {
-        assertEquals(listOf("escom"), Unidad.entries.map { it.carpeta })
+    fun escomAbreLaAppYLosSieteCroquisTienenMapaMovil() {
+        assertEquals(
+            listOf("escom", "esime-azcapotzalco", "esime-culhuacan", "esime-ticoman", "esime-zacatenco", "upibi", "upiicsa", "upiita"),
+            Unidad.entries.map { it.carpeta },
+        )
+        assertEquals(Unidad.ESCOM, Unidad.entries.first())
         assertEquals("la ESCOM (IPN)", Unidad.ESCOM.titulo)
+        assertEquals("la ESIME Culhuacán (IPN)", Unidad.ESIME_CULHUACAN.titulo)
+    }
+
+    @Test
+    fun cadaPlantelSeReconoceEnSuCentroYQuedaEnLaCiudadDeMexico() {
+        for (u in Unidad.entries) {
+            assertEquals("Estás en ${u.titulo}.", describir(u.centro, u))
+            assertTrue(u.centro.latitud in 19.2..19.6 && u.centro.longitud in -99.3..-98.95, "${u.name} fuera de la ciudad")
+        }
+        // Los planteles vecinos de Ticomán no se confunden: cada centro queda fuera del radio de los demás.
+        for (a in Unidad.entries) for (b in Unidad.entries) if (a != b) {
+            assertTrue(distanciaMetros(a.centro, b.centro) > minOf(a.radio, b.radio), "${a.name} y ${b.name}")
+        }
+    }
+
+    @Test
+    fun soloEscomTieneGaleriaDeReconocimiento() {
+        for (u in Unidad.entries - Unidad.ESCOM) assertNull(reconocedorDe(u), u.name)
     }
 }

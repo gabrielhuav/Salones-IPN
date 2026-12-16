@@ -16,15 +16,14 @@ data class Reconocido(val clase: String, val destino: String, val puntaje: Float
  */
 data class Reconocedor(val prefijo: String, val objetivo: String)
 
-/** El reconocedor de `sede`, o null mientras ese campus no tenga galería. */
+/** El reconocedor de `sede`, o null mientras ese campus no tenga galería. Sólo ESCOM tiene galería. */
 fun reconocedorDe(sede: Unidad): Reconocedor? = when (sede) {
     Unidad.ESCOM -> Reconocedor("escom", "laboratorios")
+    else -> null
 }
 
-/** Mascota que aparece sobre la cámara al reconocer el edificio objetivo. */
-fun mascotaDe(sede: Unidad): String = when (sede) {
-    Unidad.ESCOM -> "burrito.png"
-}
+/** Mascota que aparece sobre la cámara al reconocer el edificio objetivo: el burro blanco del IPN. */
+fun mascotaDe(@Suppress("UNUSED_PARAMETER") sede: Unidad): String = "burrito.png"
 
 /** Las fotos no se empaquetan: cada opción carga únicamente su galería numérica. */
 enum class CorpusReconocimiento(val id: String, val titulo: String) {

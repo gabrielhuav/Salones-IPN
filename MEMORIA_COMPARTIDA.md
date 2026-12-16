@@ -19,7 +19,7 @@ Esta memoria registra las decisiones de funcionalidad y diseño que las dos apps
 | App | Alcance de la separación |
 | --- | --- |
 | Salones UAM | Cinco unidades UAM. Rutas de Azcapotzalco y modelo, datos y galerías que utiliza la app UAM. Se mantiene la identidad de producción `ovh.gabrielhuav.salones`. |
-| Salones IPN | ESCOM en la app móvil. ESCOM y siete croquis del IPN en la web. Identificador propio `ovh.gabrielhuav.salonesipn`. |
+| Salones IPN | Ocho planteles en la app móvil: ESCOM con rutas y cámara de desarrollo; ESIME Azcapotzalco, Culhuacán, Ticomán y Zacatenco, UPIBI, UPIICSA y UPIITA con Mapa, 2D y 3D. ESCOM y siete croquis del IPN en la web. Identificador propio `ovh.gabrielhuav.salonesipn`. |
 
 Cada app compila sus recursos locales. Compartir la memoria y la lógica de navegación no introduce una dependencia en tiempo de ejecución entre los repositorios.
 
@@ -35,7 +35,12 @@ La revisión del 16 de diciembre de 2026 comparó Salones UAM 0.6.0 (11), en la 
 | Privacidad | La app no enlaza su política publicada. | **⚙ Ajustes** enlaza la política de privacidad. | Pendiente de proponer en un PR de Salones UAM. |
 | Cámara | Incluida en la versión de producción. | Sólo en la variante de depuración. La versión de Google Play no pide permiso de cámara. | IPN la mantiene así hasta validar el reconocimiento de ESCOM en campo. |
 | Galerías | La opción predeterminada se llama «Actual (0.5.0)» y las notas citan la prueba de Azcapotzalco. | La opción predeterminada se llama «Actual» y las notas resumen la evaluación de ESCOM. | Cada sede describe su propia evaluación. |
-| Identidad | Cinco unidades con su color, UAMito e ícono predeterminado de Android. | ESCOM `#006699`, burro blanco del IPN e ícono propio. | Particular de cada app. |
+| Identidad | Cinco unidades con su color, UAMito e ícono predeterminado de Android. | ESCOM `#006699`, burro blanco del IPN e ícono propio. Los otros siete planteles usan el guinda `#741D3C` del selector web mientras no se documente el color de cada escuela. | Particular de cada app. |
+| Sedes sin red peatonal | Cuajimalpa, Iztapalapa, Lerma y Xochimilco tienen Mapa, 2D y 3D sin rutas; sus maquetas se modelaron a mano en su editor. | Los siete planteles distintos de ESCOM tienen Mapa, 2D y 3D sin rutas. Sus maquetas salen de huellas de OSM con [generador-planteles](generador-planteles/README.md) y conservan los IDs del croquis web. | Mismo comportamiento en la app: sin red no hay botón **Ruta**. El generador desde OSM puede servir a UAM para un borrador, sin sustituir su método de modelado. |
+
+### Mapas generados desde OpenStreetMap (16 de diciembre de 2026)
+
+Salones IPN genera los mapas móviles de siete planteles a partir de huellas de OSM. El generador conserva el contrato de ESCOM: tres esquinas en `georreferencia.json`, PNG con y sin marca y GLB con y sin el grupo `Marca_copyright_modelo`. Sólo asigna un ID del croquis con evidencia (nombre de OSM coherente, forma inconfundible o etiqueta explícita); las demás huellas se dibujan sin nombre del plantel. La precisión es la del trazado de OSM, sin contraste de campo. Ver la ficha `MAPA_MOVIL.md` de cada plantel. La implementación Flutter de Salones IPN todavía sólo empaqueta ESCOM.
 
 ## Cómo actualizar esta memoria
 

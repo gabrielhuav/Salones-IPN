@@ -1,6 +1,6 @@
 # Salones IPN en Kotlin Multiplatform
 
-Esta implementación comparte la pantalla de búsqueda, las rutas, las preferencias y el tema entre Android e iOS. En Android, ESCOM cuenta con GPS, mapa, plano 2D, vista 3D de Filament, rutas peatonales y reconocimiento experimental de edificios con cámara. En iOS se conserva la pantalla multiplataforma de partida. El mapa y el visor 3D de iOS siguen en desarrollo.
+Esta implementación comparte la pantalla de búsqueda, las rutas, las preferencias y el tema entre Android e iOS. En Android, ESCOM cuenta con GPS, mapa, plano 2D, vista 3D de Filament, rutas peatonales y reconocimiento experimental de edificios con cámara. Los otros siete planteles con croquis web tienen GPS, mapa, plano 2D y vista 3D; se eligen en **Tema ▾**. En iOS se conserva la pantalla multiplataforma de partida. El mapa y el visor 3D de iOS siguen en desarrollo.
 
 ## Compilar en Android
 
@@ -12,7 +12,7 @@ Abre `app-kmp/` en Android Studio y selecciona el módulo `androidApp`. Desde es
 
 El APK queda en `androidApp/build/outputs/apk/debug/androidApp-debug.apk`. La compilación inicial usa el identificador `ovh.gabrielhuav.salonesipn` y la versión `0.1.0` (1). Para instalar una variante de prueba junto a Salones IPN, añade `-PsalonesPrueba=true`. Esa variante se llama **Salones IPN Prueba** y usa `ovh.gabrielhuav.salonesipn.prueba`.
 
-Gradle toma los dos planos, los dos modelos GLB, la georreferencia y la red peatonal de [`campus-escom/`](../campus-escom/README.md). Son los mismos archivos que usa el visor web. Los siete croquis web de otros planteles se abren desde el [selector de mapas del IPN](../mapas-ipn/index.html).
+Gradle toma los dos planos, los dos modelos GLB, la georreferencia y la red peatonal de [`campus-escom/`](../campus-escom/README.md). Son los mismos archivos que usa el visor web. De los otros siete planteles toma los planos, los modelos y la georreferencia que produce el [generador de mapas móviles](../generador-planteles/README.md); no tienen red peatonal. Sus croquis web se abren desde el [selector de mapas del IPN](../mapas-ipn/index.html).
 
 ## Probar el reconocimiento en ESCOM
 
