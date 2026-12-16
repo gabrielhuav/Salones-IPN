@@ -1,0 +1,77 @@
+// Escribe campus-<slug>/MAPA_MOVIL.md a partir de maqueta.json, correspondencia.json y georreferencia.json.
+// Uso: node generador-planteles/documentar.mjs <slug>   (o «todos»)
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import {fileURLToPath} from 'node:url';
+
+const aqui = path.dirname(fileURLToPath(import.meta.url));
+const raiz = path.resolve(aqui, '..');
+const planteles = JSON.parse(await fs.readFile(path.join(aqui, 'planteles.json'), 'utf8'));
+const enlaceOsm = id => `[${id}](https://www.openstreetmap.org/${id})`;
+const celda = texto => String(texto ?? '').replaceAll('|', '\\|');
+
+async function documentar(slug) {
+  const dir = path.join(raiz, `campus-${slug}`);
+  const leer = async nombre => JSON.parse(await fs.readFile(path.join(dir, nombre), 'utf8'));
+  const [maqueta, corr, geo] = await Promise.all([leer('maqueta.json'), leer('correspondencia.json'), leer('georreferencia.json')]);
+  const {plano, origen, nombre, glb} = maqueta.unidad;
+  const identificados = maqueta.edificios.filter(e => e.identificado);
+  const sinIdentificar = maqueta.edificios.filter(e => !e.identificado);
+  const fecha = (maqueta.fuentes.osm.base ?? '').slice(0, 10);
+  const lineas = [
+    `# ${nombre} · mapa móvil`,
+    '',
+    `La app muestra ${nombre} en las vistas Mapa, 2D y 3D. Este plantel no tiene red peatonal ni galería de reconocimiento, así que no ofrece rutas ni cámara. El plano y el modelo se generan con [generador-planteles](../generador-planteles/README.md) y conservan los identificadores del [croquis web](index.html).`,
+    '',
+    '## Fuentes y precisión',
+    '',
+    `- **Geometría.** Huellas, superficies, caminos y árboles de OpenStreetMap, extracto con base del ${fecha}. Datos bajo ODbL 1.0, © colaboradores de OpenStreetMap. [Extracto](osm.json) · [Licencia](https://www.openstreetmap.org/copyright).`,
+    `- **Identificación.** ${corr.fuente}`,
+    `- **Alturas.** Entrepiso estimado de ${maqueta.alturaPiso} m, el mismo que ESCOM. Cada construcción indica de dónde sale su número de niveles.`,
+    `- **Georreferencia.** Proyección local equirectangular con origen en ${origen[0]}, ${origen[1]}. El plano y el GLB coinciden con OSM por construcción, por lo que no hay residuos internos que informar. La exactitud absoluta depende del trazado de OSM y no se contrastó con imagen ni con medidas de campo.`,
+    ...(maqueta.fuentes.predio ? [`- **Predio.** ${maqueta.fuentes.predio}`] : []),
+    '',
+    '## Archivos',
+    '',
+    `| Archivo | Contenido |`,
+    `| --- | --- |`,
+    `| [maqueta.json](maqueta.json) | Predio, construcciones, superficies y caminos en metros locales (x al este, z al sur). |`,
+    `| [correspondencia.json](correspondencia.json) | Qué huella de OSM corresponde a cada ID del croquis. |`,
+    `| [georreferencia.json](georreferencia.json) | Esquinas de \`plano_2d.png\` (${geo.ancho} × ${geo.alto} px, ${plano.pxPorMetro} px/m). |`,
+    `| \`${glb}\` y \`${glb.replace(/\.glb$/, '_sin_marca.glb')}\` | Modelo 3D con y sin marca. |`,
+    `| \`plano_2d.png\` y \`plano_2d_sin_marca.png\` | Plano 2D con y sin marca. |`,
+    '',
+    `Encuadre: x de ${plano.xMin} a ${plano.xMax} m y z de ${plano.zMin} a ${plano.zMax} m respecto del origen.`,
+    '',
+    '## Construcciones identificadas',
+    '',
+  ];
+  if (identificados.length) {
+    lineas.push('| ID del croquis | Nombre | OSM | Niveles | Origen de los niveles |', '| --- | --- | --- | ---: | --- |');
+    for (const e of identificados) {
+      const extra = [e.incluye ? `Incluye ${e.incluye.join(', ')}.` : '', e.nota ?? ''].filter(Boolean).join(' ');
+      lineas.push(`| \`${e.id}\` | ${celda(e.nombre)} | ${e.osm.map(enlaceOsm).join(' ')} | ${e.pisos} | ${celda(e.pisosFuente)}${extra ? ' ' + celda(extra) : ''} |`);
+    }
+  } else {
+    lineas.push('Ninguna. Ver la sección siguiente.');
+  }
+  lineas.push('', '## Construcciones sin identificar', '');
+  if (sinIdentificar.length) {
+    lineas.push(`La maqueta dibuja ${sinIdentificar.length} construcciones de OSM sin asignarles un ID del croquis. Su nombre, si lo tiene, es el de OSM.`, '',
+      '| OSM | Nombre | Niveles |', '| --- | --- | ---: |');
+    for (const e of sinIdentificar) lineas.push(`| ${e.osm.map(enlaceOsm).join(' ')} | ${celda(e.nombre)} | ${e.pisos} (${celda(e.pisosFuente)}) |`);
+  } else {
+    lineas.push('Ninguna: la maqueta sólo dibuja las construcciones identificadas.');
+  }
+  const pendientes = corr.omitidos ?? [];
+  lineas.push('', '## Pendientes de campo', '');
+  for (const o of pendientes) lineas.push(`- \`${o.id}\`: ${o.motivo}`);
+  lineas.push('- Confirmar niveles, accesos y la identificación de las construcciones sin nombre.',
+    '- Una red peatonal requiere trazar y validar caminos como en ESCOM antes de ofrecer rutas.', '');
+  await fs.writeFile(path.join(dir, 'MAPA_MOVIL.md'), lineas.join('\n'), 'utf8');
+  console.log(`${slug}: MAPA_MOVIL.md (${identificados.length} identificadas, ${sinIdentificar.length} sin identificar, ${pendientes.length} pendientes)`);
+}
+
+const pedido = process.argv[2];
+if (!pedido) throw new Error('Indica un plantel o «todos».');
+for (const slug of pedido === 'todos' ? Object.keys(planteles) : [pedido]) await documentar(slug);
