@@ -1,0 +1,17 @@
+{
+  "fuente": "Los edificios de OSM no tienen nombre y la lámina es una vista girada: la fila D–Café–A–Hangar admite dos orientaciones opuestas frente a OSM. Se identifican sólo Posgrado, por su planta en cruz, y el hangar, por la etiqueta building=hangar de OSM. El pin del SIC de la biblioteca (19.510104, −99.130048) cae en el CINVESTAV y no sirve como control.",
+  "edificios": [
+    {"id": "posgrado", "osm": ["way/421575388"], "pisos": 2, "pisosFuente": "Estimado; el croquis sólo menciona la planta baja.", "nota": "Identificado por la planta en cruz que dibujan el croquis y OSM."},
+    {"id": "pesados-hangar", "osm": ["way/421575390"], "pisos": 3, "pisosFuente": "Nave de triple altura estimada; OSM no da niveles.", "nota": "OSM lo etiqueta building=hangar. Su posición relativa frente a A y Posgrado queda por confirmar en campo."}
+  ],
+  "omitidos": [
+    {"id": "edificio-a", "motivo": "Sin correspondencia segura en OSM."},
+    {"id": "edificio-b", "motivo": "Sin correspondencia segura en OSM."},
+    {"id": "edificio-c1", "motivo": "Sin correspondencia segura en OSM."},
+    {"id": "edificio-c2", "motivo": "Sin correspondencia segura en OSM."},
+    {"id": "edificio-c3", "motivo": "Sin correspondencia segura en OSM."},
+    {"id": "edificio-d", "motivo": "Sin correspondencia segura en OSM."},
+    {"id": "cafeteria", "motivo": "Sin correspondencia segura en OSM."},
+    {"id": "nave-contigua-hangar", "motivo": "Sin huella propia en OSM."}
+  ]
+}

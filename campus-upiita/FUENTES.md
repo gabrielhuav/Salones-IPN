@@ -42,3 +42,7 @@ La planta de 820 × 650 unidades sitúa el noreste hacia la parte superior. Para
 El contorno representa la zona educativa registrada en OSM. Las figuras verdes reproducen suelos cartografiados a otra resolución y pueden sobrepasar ligeramente ese contorno. La guía institucional incluye el anexo del CAE al otro lado del borde dibujado. La delimitación de propiedad, las distancias transitables y las condiciones de acceso requieren otras fuentes.
 
 Los edificios se elevan en unidades visuales. Las láminas distinguen tres niveles en las aulas y LC, y planta baja y primer piso en EG y EP. Para los dos anexos se utilizó un volumen bajo convencional. El paso hacia UPIBI se corta donde su eje cruza el borde del estacionamiento. En este tramo y en la salida vehicular se amplía el ancho para reconocerlos en pantalla.
+
+## Mapa móvil
+
+La app Android muestra UPIITA en las vistas Mapa, 2D y 3D con las mismas huellas de OpenStreetMap de la tabla anterior. [Fuentes, identificación y pendientes del mapa móvil](MAPA_MOVIL.md)

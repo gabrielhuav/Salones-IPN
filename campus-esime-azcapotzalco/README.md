@@ -15,3 +15,7 @@ La [revisión de 100 zonas](CONTRASTE_MAPS_100_ZONAS.md) documenta las referenci
 El eje hacia las aulas prefabricadas y posgrado corresponde a la parte inferior de la lámina del IPN. Las coordenadas y las alturas son unidades de dibujo. La orientación geográfica, las dimensiones reales y los linderos quedan pendientes de levantamiento.
 
 El gimnasio y la SEPI se muestran como volúmenes simplificados. Las naves entre los edificios 2 y 3 y las aulas prefabricadas se agrupan por conjunto. Las marcas de lactancia, música y química identifican sectores aproximados. El plano permite elegir un destino por edificio. Para recorridos interiores, disponibilidad de accesos u horarios de servicio hace falta confirmación del plantel.
+
+## Mapa móvil
+
+La app Android muestra este plantel en las vistas Mapa, 2D y 3D con huellas de OpenStreetMap y los identificadores de este croquis. [Fuentes, identificación y pendientes del mapa móvil](MAPA_MOVIL.md)

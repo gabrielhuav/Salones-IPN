@@ -1,0 +1,15 @@
+{
+  "fuente": "Tabla «Procedencia de las geometrías» de FUENTES.md, que ya vinculaba cada elemento del croquis con su objeto OSM.",
+  "edificios": [
+    {"id": "a1", "osm": ["way/167558019"], "pisos": 3, "pisosFuente": "Las láminas de la guía distinguen tres niveles en las aulas (FUENTES.md)."},
+    {"id": "a2", "osm": ["way/167558020"], "pisos": 3, "pisosFuente": "Las láminas de la guía distinguen tres niveles en las aulas (FUENTES.md)."},
+    {"id": "a3", "osm": ["way/167558022"], "pisos": 3, "pisosFuente": "Las láminas de la guía distinguen tres niveles en las aulas (FUENTES.md)."},
+    {"id": "a4", "osm": ["way/167558025"], "pisos": 3, "pisosFuente": "Las láminas de la guía distinguen tres niveles en las aulas (FUENTES.md)."},
+    {"id": "lc", "osm": ["way/167558028"], "pisos": 3, "pisosFuente": "Las láminas de la guía distinguen tres niveles en LC (FUENTES.md)."},
+    {"id": "eg", "osm": ["way/544237727"], "pisos": 2, "pisosFuente": "Planta baja y primer piso en la guía; building:levels=2 en OSM."},
+    {"id": "ep", "osm": ["way/1429061133"], "pisos": 2, "pisosFuente": "Planta baja y primer piso en la guía; building:levels=2 en OSM."},
+    {"id": "cafeteria", "osm": ["way/167558026"], "pisos": 1, "pisosFuente": "Volumen bajo convencional, como en el croquis web."},
+    {"id": "cae", "osm": ["way/167558032"], "pisos": 1, "pisosFuente": "Volumen bajo convencional, como en el croquis web."},
+    {"id": "bicicletas", "osm": ["way/1429061433"], "tipo": "cubierta", "pisos": 1, "pisosFuente": "Estacionamiento de bicicletas; se dibuja como cubierta ligera."}
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "fuente": "OSM nombra los edificios con la misma numeración del croquis (1 a 6, 8 y 10). Las posiciones relativas coinciden: 4 y 10 contiguos, 5 y 6 junto a ellos, el 1 en un extremo y Posgrado en su propio predio.",
+  "edificios": [
+    {"id": "edificio-1", "osm": ["way/353889872"], "pisosFuente": "building:levels=2 en OSM; el croquis cita planta baja y planta alta."},
+    {"id": "edificio-2", "osm": ["way/352202056"], "pisosFuente": "building:levels=2 en OSM; el croquis cita planta baja y planta alta."},
+    {"id": "edificio-3", "osm": ["way/352202057"], "pisosFuente": "building:levels=2 en OSM; el croquis cita planta baja y planta alta."},
+    {"id": "edificio-4", "osm": ["way/352202058"], "pisosFuente": "building:levels=3 en OSM. El croquis menciona el segundo y el tercer piso; queda por confirmar si hay un cuarto nivel."},
+    {"id": "edificio-5", "osm": ["way/353889875"], "pisosFuente": "building:levels=2 en OSM; el croquis cita planta alta."},
+    {"id": "edificio-6", "osm": ["way/353889876"], "pisosFuente": "building:levels=2 en OSM; el croquis cita planta baja y planta alta."},
+    {"id": "edificio-8", "osm": ["way/353889878"], "pisos": 2, "pisosFuente": "Planta baja y planta alta según el croquis; OSM no da niveles."},
+    {"id": "edificio-10", "osm": ["way/352202059"], "pisosFuente": "building:levels=4 en OSM; el croquis cita del primero al cuarto piso."},
+    {"id": "posgrado", "osm": ["relation/17761631"], "pisos": 2, "pisosFuente": "Planta baja y planta alta según el croquis; OSM no da niveles."}
+  ],
+  "omitidos": [
+    {"id": "edificio-7", "motivo": "El Edificio 7 (CELEX y cafetería) no tiene huella con nombre en OSM. La construcción sin nombre way/353889874 queda sin identificar."},
+    {"id": "anexo-a", "motivo": "Sin huella identificable en OSM."},
+    {"id": "gimnasio", "motivo": "Sin huella identificable en OSM."},
+    {"id": "prefabricadas", "motivo": "Sin huella identificable en OSM."}
+  ]
+}

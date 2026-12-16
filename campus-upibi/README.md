@@ -24,3 +24,7 @@ La [revisión de 100 zonas](CONTRASTE_MAPS_100_ZONAS.md) permite buscar un aula,
 El Instituto Politécnico Nacional publica el plano y la relación de usos de los edificios en *Un recorrido por nuestra Unidad*. Las letras A–D proceden de la leyenda impresa de la lámina. Consulta del 4 de diciembre de 2026. [Instalaciones de UPIBI](https://www.upibi.ipn.mx/conocenos/instalaciones.html) · [Plano de ubicación de UPIBI](https://upibi.ipn.mx/assets/files/upibi/assets/uploads/mapaubicacion_600x600_transformed_1.jpeg).
 
 El dibujo usa un marco local de 600 × 270 unidades, con origen arriba a la izquierda. Se trazaron a mano los volúmenes numerados y las referencias exteriores de la lámina principal. Las huellas son aproximadas, en particular la unión de las dos alas del Edificio 3 y la extensión de los espacios B–D. Los planos por planta documentan dos niveles en Gobierno, Laboratorios, Aulas y Planta Piloto. Las alturas del visor son esquemáticas. Las dimensiones reales, la posición de las puertas y la operación actual del acceso vehicular requieren verificación en sitio.
+
+## Mapa móvil
+
+La app Android muestra este plantel en las vistas Mapa, 2D y 3D con huellas de OpenStreetMap y los identificadores de este croquis. [Fuentes, identificación y pendientes del mapa móvil](MAPA_MOVIL.md)

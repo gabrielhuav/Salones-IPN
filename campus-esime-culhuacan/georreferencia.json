@@ -1,0 +1,37 @@
+{
+  "descripcion": "ESIME Culhuacán · proyección local equirectangular desde el origen; geometría de OpenStreetMap, sin levantamiento.",
+  "plano": "plano_2d.png",
+  "ancho": 1520,
+  "alto": 2080,
+  "metrosPorUnidad": 1,
+  "superiorIzquierda": [
+    19.3328973197,
+    -99.1135350693
+  ],
+  "superiorDerecha": [
+    19.3328973197,
+    -99.1099175307
+  ],
+  "inferiorIzquierda": [
+    19.3282260803,
+    -99.1135350693
+  ],
+  "calibracion": {
+    "metodo": "x = (lon − lon0)·k·cos(lat0), z = −(lat − lat0)·k, con k = π·6378137/180. Las huellas se proyectan desde OSM con la misma fórmula, así que el plano y el GLB coinciden con OSM por construcción.",
+    "origen": [
+      19.3305617,
+      -99.1117263
+    ],
+    "encuadre": {
+      "xMin": -190,
+      "xMax": 190,
+      "zMin": -260,
+      "zMax": 260,
+      "pxPorMetro": 4
+    },
+    "baseOsm": "2026-12-16T08:38:16Z",
+    "independiente": false,
+    "incertidumbreAbsolutaMetros": null,
+    "advertencia": "La exactitud depende del trazado de OSM, que no se contrastó con imagen ni con medidas de campo. No hereda la incertidumbre de ESCOM."
+  }
+}

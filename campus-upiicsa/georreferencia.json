@@ -1,0 +1,37 @@
+{
+  "descripcion": "UPIICSA · proyección local equirectangular desde el origen; geometría de OpenStreetMap, sin levantamiento.",
+  "plano": "plano_2d.png",
+  "ancho": 1950,
+  "alto": 1290,
+  "metrosPorUnidad": 1,
+  "superiorIzquierda": [
+    19.3974532779,
+    -99.0953091804
+  ],
+  "superiorDerecha": [
+    19.3974532779,
+    -99.0891188196
+  ],
+  "inferiorIzquierda": [
+    19.3935905221,
+    -99.0953091804
+  ],
+  "calibracion": {
+    "metodo": "x = (lon − lon0)·k·cos(lat0), z = −(lat − lat0)·k, con k = π·6378137/180. Las huellas se proyectan desde OSM con la misma fórmula, así que el plano y el GLB coinciden con OSM por construcción.",
+    "origen": [
+      19.3955219,
+      -99.092214
+    ],
+    "encuadre": {
+      "xMin": -325,
+      "xMax": 325,
+      "zMin": -215,
+      "zMax": 215,
+      "pxPorMetro": 3
+    },
+    "baseOsm": "2026-12-16T08:41:15Z",
+    "independiente": false,
+    "incertidumbreAbsolutaMetros": null,
+    "advertencia": "La exactitud depende del trazado de OSM, que no se contrastó con imagen ni con medidas de campo. No hereda la incertidumbre de ESCOM."
+  }
+}

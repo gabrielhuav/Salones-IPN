@@ -1,0 +1,1593 @@
+{
+ "version": 1,
+ "unidad": {
+  "nombre": "UPIITA",
+  "titulo": "Unidad Profesional Interdisciplinaria en Ingeniería y Tecnologías Avanzadas",
+  "slug": "upiita",
+  "glb": "UPIITA_IPN.glb",
+  "acento": "#741d3c",
+  "origen": [
+   19.5111646,
+   -99.1261004
+  ],
+  "plano": {
+   "xMin": -180,
+   "xMax": 180,
+   "zMin": -140,
+   "zMax": 140,
+   "pxPorMetro": 4
+  }
+ },
+ "alturaPiso": 3.4,
+ "fuentes": {
+  "osm": {
+   "base": "2026-12-16T08:34:14Z",
+   "licencia": "ODbL 1.0 · © colaboradores de OpenStreetMap · https://www.openstreetmap.org/copyright"
+  },
+  "croquis": "https://www.upiita.ipn.mx/adjuntos/instalaciones/planos%202025.pdf",
+  "nota": "Huellas, superficies y caminos derivados de OpenStreetMap (ODbL). Nombres e IDs del croquis del plantel. Alturas de un entrepiso estimado de 3.4 m. Sin levantamiento de campo."
+ },
+ "predio": [
+  [
+   [
+    -134.62,
+    -124.56
+   ],
+   [
+    -166.93,
+    -66.51
+   ],
+   [
+    -134.75,
+    -33.5
+   ],
+   [
+    -122.18,
+    -24.27
+   ],
+   [
+    -116.2,
+    -18.61
+   ],
+   [
+    -19.8,
+    72.39
+   ],
+   [
+    -18.5,
+    73.62
+   ],
+   [
+    14.76,
+    105.03
+   ],
+   [
+    34.77,
+    123.92
+   ],
+   [
+    36.5,
+    124.56
+   ],
+   [
+    139.65,
+    12.09
+   ],
+   [
+    157.1,
+    -15.91
+   ],
+   [
+    166.93,
+    -48.13
+   ],
+   [
+    155.44,
+    -51.36
+   ],
+   [
+    41.09,
+    -78.6
+   ],
+   [
+    22.42,
+    -83.06
+   ],
+   [
+    -117.6,
+    -120.06
+   ]
+  ]
+ ],
+ "edificios": [
+  {
+   "id": "a1",
+   "nombre": "Aulas 1",
+   "corto": "A1",
+   "tipo": "edificio",
+   "identificado": true,
+   "osm": [
+    "way/167558019"
+   ],
+   "pisos": 3,
+   "pisosFuente": "Las láminas de la guía distinguen tres niveles en las aulas (FUENTES.md).",
+   "poligonos": [
+    {
+     "exterior": [
+      [
+       -24.54,
+       -27.94
+      ],
+      [
+       -33.29,
+       -18.61
+      ],
+      [
+       -31.02,
+       -16.68
+      ],
+      [
+       -32.17,
+       -15.52
+      ],
+      [
+       -29.11,
+       -12.62
+      ],
+      [
+       10.61,
+       25.01
+      ],
+      [
+       26.12,
+       8.65
+      ],
+      [
+       17.39,
+       0.49
+      ],
+      [
+       12.11,
+       6.86
+      ],
+      [
+       9.54,
+       4.45
+      ],
+      [
+       0.73,
+       -4.31
+      ],
+      [
+       -4.59,
+       -9.51
+      ]
+     ],
+     "interiores": []
+    }
+   ]
+  },
+  {
+   "id": "a2",
+   "nombre": "Aulas 2",
+   "corto": "A2",
+   "tipo": "edificio",
+   "identificado": true,
+   "osm": [
+    "way/167558020"
+   ],
+   "pisos": 3,
+   "pisosFuente": "Las láminas de la guía distinguen tres niveles en las aulas (FUENTES.md).",
+   "poligonos": [
+    {
+     "exterior": [
+      [
+       19.08,
+       -75.05
+      ],
+      [
+       21.34,
+       -72.91
+      ],
+      [
+       23.59,
+       -75.31
+      ],
+      [
+       66.7,
+       -34.66
+      ],
+      [
+       51.13,
+       -18.13
+      ],
+      [
+       42.29,
+       -26.47
+      ],
+      [
+       47.84,
+       -32.38
+      ],
+      [
+       36.38,
+       -43.17
+      ],
+      [
+       30.11,
+       -48.99
+      ],
+      [
+       11.26,
+       -66.76
+      ]
+     ],
+     "interiores": []
+    }
+   ]
+  },
+  {
+   "id": "a3",
+   "nombre": "Aulas 3",
+   "corto": "A3",
+   "tipo": "edificio",
+   "identificado": true,
+   "osm": [
+    "way/167558022"
+   ],
+   "pisos": 3,
+   "pisosFuente": "Las láminas de la guía distinguen tres niveles en las aulas (FUENTES.md).",
+   "poligonos": [
+    {
+     "exterior": [
+      [
+       -115.38,
+       -42.86
+      ],
+      [
+       -117.61,
+       -40.53
+      ],
+      [
+       -74.02,
+       -0.06
+      ],
+      [
+       -57.1,
+       -17.5
+      ],
+      [
+       -67.37,
+       -26.25
+      ],
+      [
+       -72.71,
+       -20.49
+      ],
+      [
+       -83.79,
+       -30.78
+      ],
+      [
+       -105.87,
+       -51.28
+      ],
+      [
+       -109.53,
+       -54.79
+      ],
+      [
+       -118.31,
+       -45.66
+      ]
+     ],
+     "interiores": []
+    }
+   ]
+  },
+  {
+   "id": "a4",
+   "nombre": "Aulas 4",
+   "corto": "A4",
+   "tipo": "edificio",
+   "identificado": true,
+   "osm": [
+    "way/167558025"
+   ],
+   "pisos": 3,
+   "pisosFuente": "Las láminas de la guía distinguen tres niveles en las aulas (FUENTES.md).",
+   "poligonos": [
+    {
+     "exterior": [
+      [
+       -60.82,
+       -101.49
+      ],
+      [
+       -63.41,
+       -98.73
+      ],
+      [
+       -65.94,
+       -101.11
+      ],
+      [
+       -74.24,
+       -92.29
+      ],
+      [
+       -37.18,
+       -57.43
+      ],
+      [
+       -42.21,
+       -52.08
+      ],
+      [
+       -32.44,
+       -42.95
+      ],
+      [
+       -27.02,
+       -48.72
+      ],
+      [
+       -16.6,
+       -59.41
+      ]
+     ],
+     "interiores": []
+    }
+   ]
+  },
+  {
+   "id": "bicicletas",
+   "nombre": "Estacionamiento de bicicletas",
+   "corto": "Bici",
+   "tipo": "cubierta",
+   "identificado": true,
+   "osm": [
+    "way/1429061433"
+   ],
+   "pisos": 1,
+   "pisosFuente": "Estacionamiento de bicicletas; se dibuja como cubierta ligera.",
+   "poligonos": [
+    {
+     "exterior": [
+      [
+       50.8,
+       72.68
+      ],
+      [
+       64.54,
+       85.99
+      ],
+      [
+       76.57,
+       70.54
+      ],
+      [
+       59.39,
+       65.81
+      ]
+     ],
+     "interiores": []
+    }
+   ]
+  },
+  {
+   "id": "cae",
+   "nombre": "CAE",
+   "corto": "CAE",
+   "tipo": "edificio",
+   "identificado": true,
+   "osm": [
+    "way/167558032"
+   ],
+   "pisos": 1,
+   "pisosFuente": "Volumen bajo convencional, como en el croquis web.",
+   "poligonos": [
+    {
+     "exterior": [
+      [
+       -129.03,
+       -23.81
+      ],
+      [
+       -133.27,
+       -18.98
+      ],
+      [
+       -151.69,
+       -35.68
+      ],
+      [
+       -147.35,
+       -40.22
+      ]
+     ],
+     "interiores": []
+    }
+   ]
+  },
+  {
+   "id": "cafeteria",
+   "nombre": "Cafetería",
+   "corto": "8",
+   "tipo": "edificio",
+   "identificado": true,
+   "osm": [
+    "way/167558026"
+   ],
+   "pisos": 1,
+   "pisosFuente": "Volumen bajo convencional, como en el croquis web.",
+   "poligonos": [
+    {
+     "exterior": [
+      [
+       5.24,
+       79.78
+      ],
+      [
+       -1.22,
+       86.65
+      ],
+      [
+       11.16,
+       98.3
+      ],
+      [
+       17.62,
+       91.43
+      ]
+     ],
+     "interiores": []
+    }
+   ]
+  },
+  {
+   "id": "eg",
+   "nombre": "Edificio de Gobierno",
+   "corto": "EG",
+   "tipo": "edificio",
+   "identificado": true,
+   "osm": [
+    "way/544237727"
+   ],
+   "pisos": 2,
+   "pisosFuente": "Planta baja y primer piso en la guía; building:levels=2 en OSM.",
+   "poligonos": [
+    {
+     "exterior": [
+      [
+       61.58,
+       -20.02
+      ],
+      [
+       104.87,
+       19.9
+      ],
+      [
+       67.73,
+       60.15
+      ],
+      [
+       25.23,
+       18.78
+      ]
+     ],
+     "interiores": []
+    }
+   ]
+  },
+  {
+   "id": "ep",
+   "nombre": "Laboratorios Pesados",
+   "corto": "EP",
+   "tipo": "edificio",
+   "identificado": true,
+   "osm": [
+    "way/1429061133"
+   ],
+   "pisos": 2,
+   "pisosFuente": "Planta baja y primer piso en la guía; building:levels=2 en OSM.",
+   "poligonos": [
+    {
+     "exterior": [
+      [
+       115.27,
+       -5.9
+      ],
+      [
+       134.93,
+       -26.39
+      ],
+      [
+       97.98,
+       -60.98
+      ],
+      [
+       77.16,
+       -40.33
+      ]
+     ],
+     "interiores": []
+    }
+   ]
+  },
+  {
+   "id": "lc",
+   "nombre": "Laboratorios 1",
+   "corto": "LC",
+   "tipo": "edificio",
+   "identificado": true,
+   "osm": [
+    "way/167558028"
+   ],
+   "pisos": 3,
+   "pisosFuente": "Las láminas de la guía distinguen tres niveles en LC (FUENTES.md).",
+   "poligonos": [
+    {
+     "exterior": [
+      [
+       -9.35,
+       -66.86
+      ],
+      [
+       -16.6,
+       -59.41
+      ],
+      [
+       -27.02,
+       -48.72
+      ],
+      [
+       -16.6,
+       -38.87
+      ],
+      [
+       4.41,
+       -19.06
+      ],
+      [
+       9.97,
+       -13.81
+      ],
+      [
+       15.98,
+       -8.12
+      ],
+      [
+       33.69,
+       -26.81
+      ],
+      [
+       26.59,
+       -33.54
+      ],
+      [
+       20.48,
+       -38.76
+      ],
+      [
+       -6.21,
+       -64.42
+      ]
+     ],
+     "interiores": []
+    }
+   ]
+  },
+  {
+   "id": "osm-way-167558023",
+   "nombre": "Construcción sin identificar",
+   "corto": "",
+   "tipo": "edificio",
+   "identificado": false,
+   "osm": [
+    "way/167558023"
+   ],
+   "pisos": 1,
+   "pisosFuente": "Estimado; construcción de menos de 150 m²",
+   "poligonos": [
+    {
+     "exterior": [
+      [
+       -11.38,
+       -76.33
+      ],
+      [
+       -16.96,
+       -81.56
+      ],
+      [
+       -24.22,
+       -73.84
+      ],
+      [
+       -18.66,
+       -68.6
+      ]
+     ],
+     "interiores": []
+    }
+   ]
+  },
+  {
+   "id": "osm-way-167558024",
+   "nombre": "Construcción sin identificar",
+   "corto": "",
+   "tipo": "edificio",
+   "identificado": false,
+   "osm": [
+    "way/167558024"
+   ],
+   "pisos": 1,
+   "pisosFuente": "Estimado; construcción de menos de 150 m²",
+   "poligonos": [
+    {
+     "exterior": [
+      [
+       2.04,
+       80.73
+      ],
+      [
+       -2.63,
+       85.62
+      ],
+      [
+       -5.74,
+       82.45
+      ],
+      [
+       -13.09,
+       75.63
+      ],
+      [
+       -8.43,
+       70.74
+      ],
+      [
+       -0.99,
+       77.65
+      ]
+     ],
+     "interiores": []
+    }
+   ]
+  },
+  {
+   "id": "osm-way-167558027",
+   "nombre": "Construcción sin identificar",
+   "corto": "",
+   "tipo": "edificio",
+   "identificado": false,
+   "osm": [
+    "way/167558027"
+   ],
+   "pisos": 1,
+   "pisosFuente": "Estimado; construcción de menos de 150 m²",
+   "poligonos": [
+    {
+     "exterior": [
+      [
+       71.58,
+       -25.37
+      ],
+      [
+       65.3,
+       -18.84
+      ],
+      [
+       70.86,
+       -13.48
+      ],
+      [
+       77.14,
+       -20.02
+      ]
+     ],
+     "interiores": []
+    }
+   ]
+  },
+  {
+   "id": "osm-way-167700318",
+   "nombre": "Construcción sin identificar",
+   "corto": "",
+   "tipo": "edificio",
+   "identificado": false,
+   "osm": [
+    "way/167700318"
+   ],
+   "pisos": 1,
+   "pisosFuente": "Estimado; construcción de menos de 150 m²",
+   "poligonos": [
+    {
+     "exterior": [
+      [
+       -80.2,
+       -39.34
+      ],
+      [
+       -83.02,
+       -36.25
+      ],
+      [
+       -76.53,
+       -30.33
+      ],
+      [
+       -73.71,
+       -33.43
+      ]
+     ],
+     "interiores": []
+    }
+   ]
+  },
+  {
+   "id": "osm-way-766165690",
+   "nombre": "Open Source UPIITA-IPN (nombre en OSM)",
+   "corto": "",
+   "tipo": "edificio",
+   "identificado": false,
+   "osm": [
+    "way/766165690"
+   ],
+   "pisos": 1,
+   "pisosFuente": "Estimado; construcción de menos de 150 m²",
+   "poligonos": [
+    {
+     "exterior": [
+      [
+       -0.99,
+       77.65
+      ],
+      [
+       -5.74,
+       82.45
+      ],
+      [
+       -2.63,
+       85.62
+      ],
+      [
+       2.04,
+       80.73
+      ]
+     ],
+     "interiores": []
+    }
+   ]
+  },
+  {
+   "id": "osm-way-1429062168",
+   "nombre": "Construcción sin identificar",
+   "corto": "",
+   "tipo": "edificio",
+   "identificado": false,
+   "osm": [
+    "way/1429062168"
+   ],
+   "pisos": 1,
+   "pisosFuente": "Estimado; construcción de menos de 150 m²",
+   "poligonos": [
+    {
+     "exterior": [
+      [
+       30.94,
+       82.98
+      ],
+      [
+       21.94,
+       74.77
+      ],
+      [
+       26.15,
+       70.26
+      ],
+      [
+       35.45,
+       78.38
+      ]
+     ],
+     "interiores": []
+    }
+   ]
+  }
+ ],
+ "superficies": [
+  {
+   "tipo": "jardin",
+   "osm": "way/167703322",
+   "poligonos": [
+    {
+     "exterior": [
+      [
+       26.59,
+       -33.54
+      ],
+      [
+       38.78,
+       -22.97
+      ],
+      [
+       47.84,
+       -32.38
+      ],
+      [
+       36.38,
+       -43.17
+      ]
+     ],
+     "interiores": []
+    }
+   ]
+  },
+  {
+   "tipo": "jardin",
+   "osm": "way/167703324",
+   "poligonos": [
+    {
+     "exterior": [
+      [
+       -18.28,
+       -36.62
+      ],
+      [
+       -25.32,
+       -28.74
+      ],
+      [
+       -4.59,
+       -9.51
+      ],
+      [
+       4.41,
+       -19.06
+      ],
+      [
+       -16.6,
+       -38.87
+      ]
+     ],
+     "interiores": []
+    }
+   ]
+  },
+  {
+   "tipo": "jardin",
+   "osm": "way/167703327",
+   "poligonos": [
+    {
+     "exterior": [
+      [
+       0.73,
+       -4.31
+      ],
+      [
+       9.54,
+       4.45
+      ],
+      [
+       18.54,
+       -5.14
+      ],
+      [
+       9.97,
+       -13.81
+      ]
+     ],
+     "interiores": []
+    }
+   ]
+  },
+  {
+   "tipo": "jardin",
+   "osm": "way/189156261",
+   "poligonos": [
+    {
+     "exterior": [
+      [
+       -57.1,
+       -17.5
+      ],
+      [
+       -74.02,
+       -0.06
+      ],
+      [
+       -76.78,
+       2.66
+      ],
+      [
+       -70.51,
+       10.85
+      ],
+      [
+       -57.56,
+       15.35
+      ],
+      [
+       -53.91,
+       12.82
+      ],
+      [
+       -58.59,
+       7.6
+      ],
+      [
+       -49.18,
+       -3.3
+      ],
+      [
+       -45.69,
+       -7.34
+      ]
+     ],
+     "interiores": []
+    }
+   ]
+  },
+  {
+   "tipo": "jardin",
+   "osm": "way/495296018",
+   "poligonos": [
+    {
+     "exterior": [
+      [
+       -115.41,
+       -119.15
+      ],
+      [
+       -116.95,
+       -112.98
+      ],
+      [
+       -89.45,
+       -87.66
+      ],
+      [
+       -129.44,
+       -42.77
+      ],
+      [
+       -120.31,
+       -37.59
+      ],
+      [
+       -115.38,
+       -42.86
+      ],
+      [
+       -118.31,
+       -45.66
+      ],
+      [
+       -109.53,
+       -54.79
+      ],
+      [
+       -72.71,
+       -20.49
+      ],
+      [
+       -67.37,
+       -26.25
+      ],
+      [
+       -70.66,
+       -29.3
+      ],
+      [
+       -47.34,
+       -54.42
+      ],
+      [
+       -43.42,
+       -50.78
+      ],
+      [
+       -37.18,
+       -57.43
+      ],
+      [
+       -74.24,
+       -92.29
+      ],
+      [
+       -65.94,
+       -101.11
+      ],
+      [
+       -63.41,
+       -98.73
+      ],
+      [
+       -60.82,
+       -101.49
+      ],
+      [
+       -16.6,
+       -59.41
+      ],
+      [
+       -9.35,
+       -66.86
+      ],
+      [
+       20.48,
+       -38.76
+      ],
+      [
+       30.11,
+       -48.99
+      ],
+      [
+       11.26,
+       -66.76
+      ],
+      [
+       19.08,
+       -75.05
+      ],
+      [
+       21.34,
+       -72.91
+      ],
+      [
+       23.59,
+       -75.31
+      ],
+      [
+       66.7,
+       -34.66
+      ],
+      [
+       73.76,
+       -29.84
+      ],
+      [
+       71.58,
+       -25.37
+      ],
+      [
+       77.14,
+       -20.02
+      ],
+      [
+       70.86,
+       -13.48
+      ],
+      [
+       108.25,
+       18.26
+      ],
+      [
+       63.94,
+       65.3
+      ],
+      [
+       24.2,
+       28.91
+      ],
+      [
+       13.89,
+       43.46
+      ],
+      [
+       43.26,
+       72.99
+      ],
+      [
+       14.76,
+       105.03
+      ],
+      [
+       34.77,
+       123.92
+      ],
+      [
+       60.61,
+       97.08
+      ],
+      [
+       140.4,
+       14.17
+      ],
+      [
+       151.75,
+       -1.41
+      ],
+      [
+       163.35,
+       -44.47
+      ],
+      [
+       41.09,
+       -78.6
+      ]
+     ],
+     "interiores": []
+    }
+   ]
+  },
+  {
+   "tipo": "estacionamiento",
+   "osm": "way/766172729",
+   "poligonos": [
+    {
+     "exterior": [
+      [
+       -29.11,
+       -12.62
+      ],
+      [
+       -37.91,
+       -2.49
+      ],
+      [
+       -49.18,
+       -3.3
+      ],
+      [
+       -58.59,
+       7.6
+      ],
+      [
+       -53.91,
+       12.82
+      ],
+      [
+       -57.56,
+       15.35
+      ],
+      [
+       -70.51,
+       10.85
+      ],
+      [
+       -76.78,
+       2.66
+      ],
+      [
+       -116.65,
+       -30.61
+      ],
+      [
+       -120.31,
+       -37.59
+      ],
+      [
+       -129.44,
+       -42.77
+      ],
+      [
+       -110.64,
+       -63.91
+      ],
+      [
+       -89.45,
+       -87.66
+      ],
+      [
+       -116.95,
+       -112.98
+      ],
+      [
+       -115.41,
+       -119.15
+      ],
+      [
+       -134.62,
+       -124.56
+      ],
+      [
+       -166.93,
+       -66.51
+      ],
+      [
+       -134.75,
+       -33.5
+      ],
+      [
+       -122.18,
+       -24.27
+      ],
+      [
+       -116.2,
+       -18.61
+      ],
+      [
+       -19.8,
+       72.39
+      ],
+      [
+       -13.08,
+       61.24
+      ],
+      [
+       15.52,
+       30.71
+      ],
+      [
+       10.61,
+       25.01
+      ]
+     ],
+     "interiores": []
+    }
+   ]
+  },
+  {
+   "tipo": "estacionamiento",
+   "osm": "way/1429060788",
+   "poligonos": [
+    {
+     "exterior": [
+      [
+       -61.6,
+       16.09
+      ],
+      [
+       -35.76,
+       -11.68
+      ],
+      [
+       12.76,
+       33.46
+      ],
+      [
+       -13.08,
+       61.24
+      ]
+     ],
+     "interiores": []
+    }
+   ]
+  }
+ ],
+ "caminos": [
+  {
+   "tipo": "servicio",
+   "osm": "way/167569042",
+   "puntos": [
+    [
+     -148.07,
+     -56.46
+    ],
+    [
+     -120.31,
+     -103.85
+    ],
+    [
+     -119.37,
+     -105.66
+    ],
+    [
+     -119.05,
+     -107.76
+    ],
+    [
+     -119.76,
+     -109.26
+    ],
+    [
+     -120.94,
+     -110.46
+    ],
+    [
+     -126.73,
+     -112.29
+    ],
+    [
+     -131.83,
+     -112.71
+    ],
+    [
+     -135.94,
+     -111.83
+    ],
+    [
+     -139.71,
+     -108.53
+    ],
+    [
+     -153.14,
+     -84.29
+    ],
+    [
+     -153.6,
+     -83.18
+    ],
+    [
+     -153.77,
+     -81.98
+    ],
+    [
+     -153.66,
+     -80.78
+    ],
+    [
+     -151.02,
+     -68.95
+    ],
+    [
+     -148.07,
+     -56.46
+    ],
+    [
+     -115.38,
+     -25.9
+    ],
+    [
+     -80.9,
+     7.73
+    ],
+    [
+     -74.01,
+     14.99
+    ]
+   ]
+  },
+  {
+   "tipo": "servicio",
+   "osm": "way/167569043",
+   "puntos": [
+    [
+     -31.7,
+     47.64
+    ],
+    [
+     -9.8,
+     22.98
+    ]
+   ]
+  },
+  {
+   "tipo": "servicio",
+   "osm": "way/167569044",
+   "puntos": [
+    [
+     -23.55,
+     10.1
+    ],
+    [
+     -44.5,
+     35.17
+    ]
+   ]
+  },
+  {
+   "tipo": "servicio",
+   "osm": "way/167699921",
+   "puntos": [
+    [
+     -80.9,
+     7.73
+    ],
+    [
+     -116.2,
+     -18.61
+    ]
+   ]
+  },
+  {
+   "tipo": "servicio",
+   "osm": "way/167699925",
+   "puntos": [
+    [
+     -9.8,
+     22.98
+    ],
+    [
+     0,
+     32.23
+    ],
+    [
+     1.1,
+     33.76
+    ],
+    [
+     1.56,
+     35.59
+    ],
+    [
+     1.3,
+     37.47
+    ],
+    [
+     0.37,
+     39.11
+    ],
+    [
+     -16.16,
+     56.75
+    ],
+    [
+     -17.75,
+     57.99
+    ],
+    [
+     -19.71,
+     58.5
+    ],
+    [
+     -21.7,
+     58.2
+    ],
+    [
+     -23.41,
+     57.13
+    ],
+    [
+     -31.7,
+     47.64
+    ]
+   ]
+  },
+  {
+   "tipo": "servicio",
+   "osm": "way/167907867",
+   "puntos": [
+    [
+     -115.38,
+     -25.9
+    ],
+    [
+     -122.11,
+     -17.31
+    ]
+   ]
+  },
+  {
+   "tipo": "peatonal",
+   "osm": "way/656135916",
+   "puntos": [
+    [
+     -148.07,
+     -56.46
+    ],
+    [
+     -173.76,
+     -84.57
+    ]
+   ]
+  },
+  {
+   "tipo": "servicio",
+   "osm": "way/766172728",
+   "puntos": [
+    [
+     -120.31,
+     -103.85
+    ],
+    [
+     -106.74,
+     -94.22
+    ],
+    [
+     -105.37,
+     -92.75
+    ],
+    [
+     -104.69,
+     -90.85
+    ],
+    [
+     -104.81,
+     -88.83
+    ],
+    [
+     -105.71,
+     -87.04
+    ],
+    [
+     -112.48,
+     -78.5
+    ]
+   ]
+  },
+  {
+   "tipo": "servicio",
+   "osm": "way/882279873",
+   "puntos": [
+    [
+     -9.8,
+     22.98
+    ],
+    [
+     -23.55,
+     10.1
+    ],
+    [
+     -33.27,
+     1.74
+    ],
+    [
+     -34.94,
+     0.79
+    ],
+    [
+     -36.83,
+     0.53
+    ],
+    [
+     -38.69,
+     1.02
+    ],
+    [
+     -40.22,
+     2.16
+    ],
+    [
+     -59.45,
+     23.22
+    ]
+   ]
+  },
+  {
+   "tipo": "servicio",
+   "osm": "way/882279874",
+   "puntos": [
+    [
+     -59.45,
+     23.22
+    ],
+    [
+     -74.01,
+     14.99
+    ]
+   ]
+  },
+  {
+   "tipo": "servicio",
+   "osm": "way/882290768",
+   "puntos": [
+    [
+     -44.5,
+     35.17
+    ],
+    [
+     -31.7,
+     47.64
+    ]
+   ]
+  },
+  {
+   "tipo": "servicio",
+   "osm": "way/882705058",
+   "puntos": [
+    [
+     -59.78,
+     35.46
+    ],
+    [
+     -53,
+     28.69
+    ]
+   ]
+  },
+  {
+   "tipo": "servicio",
+   "osm": "way/882707569",
+   "puntos": [
+    [
+     -59.45,
+     23.22
+    ],
+    [
+     -53,
+     28.69
+    ],
+    [
+     -44.5,
+     35.17
+    ]
+   ]
+  }
+ ],
+ "arboles": [],
+ "excluidos": []
+}
