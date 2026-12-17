@@ -3,7 +3,7 @@
     "repository": "gabrielhuav/navegacion-uam-equipo-00",
     "commit": "be57da299208cd365de152937f0089ee619a7092"
   },
-  "assets_directory": "app-kmp/androidApp/src/main/assets/reconocimiento",
+  "assets_directory": "app-kmp/androidApp/src/debug/assets/reconocimiento",
   "files": {
     "escom_embeddings.tflite": {
       "bytes": 3292384,

@@ -31,3 +31,11 @@ Cada app compila sus recursos locales. Compartir la memoria y la lógica de nave
 ## Arranque de la separación
 
 La base de código y cartografía corresponde al commit `be57da299208cd365de152937f0089ee619a7092` de [Salones UAM](https://github.com/gabrielhuav/navegacion-uam-equipo-00), que integró el PR #23. La separación conserva esa procedencia y usa [un plan de traslado con dos entregas](docs/SEPARACION_SALONES_UAM_IPN.md).
+
+## ESCOM · capa de vista y mapas en GitHub Pages · 16 de diciembre de 2026
+
+Rama `feature/escom-realismo`, desde `main`. Se trasladó a ESCOM la «capa de vista» de Salones UAM (rama `feature/azc-realismo`, `campus/`): `efectos.js`, `efectos-solar.js`, add-ons de three r160, `lotes-vista.js`, `acabado-vista.js`, `vida-vista.js`, `fachadas-vista.js` y `gente-vista.js`, con texturas CC0 de ambientCG. Todo cuelga de `scene` o se inyecta por sombreador; nada entra a `world`. Autos y personas tienen casilla en «Capas». Ajuste propio de ESCOM: exposición/ambiente de día .8/.72 (AZC .8/.62) y sol calculado en 19.5047, −99.1467.
+
+- **Evidencia.** Una exportación completa («Guardar cambios») con el código nuevo, hecha en el mismo equipo, es idéntica byte a byte a la exportación del código anterior en los seis archivos: los dos GLB, los dos PNG, `campus_editado.json` y `rutas.json`. La app móvil no cambia. `verificar-campus-escom.mjs` pasa.
+- **Publicación.** `sitio-web/` arma `docs/mapas/` (Pages ya publica `main:/docs`; no se cambió su configuración ni `docs/privacidad.html`). ESCOM se publica con el aviso fijo (`copyrightLocked()` en `app.js`, como en UAM) y los siete croquis SVG con un aviso fijo en guinda IPN, decisión de Gabriel del 16 dic 2026. `docs/index.html` es la portada mínima que aprobó.
+- **Pendientes.** Fases 2–4 del método de UAM sin hacer en ESCOM: `referencia-aerea.js` sólo es un esqueleto sin datos (azoteas y copas no se muestrearon de Esri), no hubo revisión por franjas ni lista de diferencias de huellas. El arbolado sale del verde del modelo, no de la imagen. No se probaron el editor de rutas ni la selección por clic con la capa activa. En la vista previa local ESCOM pide por `http:` tres JSON que no se publican (404 sólo en local).

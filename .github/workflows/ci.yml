@@ -20,6 +20,17 @@ jobs:
           package-manager-cache: false
       - run: node verificar-campus-escom.mjs
 
+  sitio:
+    name: Sitio de mapas en GitHub Pages
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+          package-manager-cache: false
+      - run: node sitio-web/verificar.mjs
+
   reconocimiento:
     name: Pruebas públicas de reconocimiento
     runs-on: ubuntu-latest
