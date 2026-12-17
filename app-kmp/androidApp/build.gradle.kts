@@ -96,14 +96,24 @@ abstract class CopiarCampus : DefaultTask() {
 }
 
 val copiarCampus = tasks.register<CopiarCampus>("copiarCampus") {
+    // ESCOM sale de su editor; los otros siete, de generador-planteles/ (maqueta.json → GLB, PNG y georreferencia).
     listOf(
         "campus-escom" to "ESCOM_IPN.glb",
+        "campus-esime-azcapotzalco" to "ESIME_Azcapotzalco_IPN.glb",
+        "campus-esime-culhuacan" to "ESIME_Culhuacan_IPN.glb",
+        "campus-esime-ticoman" to "ESIME_Ticoman_IPN.glb",
+        "campus-esime-zacatenco" to "ESIME_Zacatenco_IPN.glb",
+        "campus-upibi" to "UPIBI_IPN.glb",
+        "campus-upiicsa" to "UPIICSA_IPN.glb",
+        "campus-upiita" to "UPIITA_IPN.glb",
     ).forEach { (carpeta, glb) ->
         // Con y sin marca de agua: la segunda la usa el modo desarrollador.
         val sinMarca = glb.removeSuffix(".glb") + "_sin_marca.glb"
         archivos.from(
             listOf(glb, sinMarca, "plano_2d.png", "plano_2d_sin_marca.png", "georreferencia.json", "rutas.json")
-                .map { rootProject.file("../$carpeta/$it") },
+                .map { rootProject.file("../$carpeta/$it") }
+                // Sólo ESCOM tiene red peatonal; los demás archivos son obligatorios y su falta rompe la compilación.
+                .filter { it.name != "rutas.json" || it.exists() },
         )
     }
 }

@@ -1,0 +1,268 @@
+// Visor y exportador de maquetas. Exporta con el mismo contrato que el editor de ESCOM:
+// <GLB> y <GLB>_sin_marca, plano_2d.png y plano_2d_sin_marca.png (cámara ortográfica fija, RGBA transparente).
+// Servido por servidor.mjs lee planteles.json y cada maqueta.json, y guarda en campus-<slug>/.
+// En Visor_planteles_autonomo.html (construir-visor.mjs) los datos vienen incrustados y la exportación descarga los archivos.
+import * as THREE from 'three';
+import {OrbitControls} from 'orbit';
+import {GLTFExporter} from 'exporter';
+import {construirMundo, rotulos as calcularRotulos} from 'escena';
+
+const EMBEBIDOS = window.PLANTELES_EMBEBIDOS ?? null;
+// Copia publicada (sitio-web/construir.mjs): sin exportación y con la marca siempre visible.
+const PUBLICADO = document.documentElement.dataset.copyright === 'fijo';
+
+const $ = id => document.getElementById(id);
+const lienzo = $('lienzo');
+const renderer = new THREE.WebGLRenderer({antialias: true, preserveDrawingBuffer: true});
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.setClearColor('#edf1ed');
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.15;
+lienzo.prepend(renderer.domElement);
+
+const escena = new THREE.Scene();
+escena.add(new THREE.HemisphereLight('#ffffff', '#8b8f7a', 1.25));
+const sol = new THREE.DirectionalLight('#fff4e0', 2.1);
+sol.position.set(-180, 320, -120);
+sol.castShadow = true;
+sol.shadow.mapSize.set(4096, 4096);
+sol.shadow.bias = -0.0004;
+sol.shadow.normalBias = 0.5;
+escena.add(sol, sol.target);
+
+const perspectiva = new THREE.PerspectiveCamera(42, 1, 1, 4000);
+const ortografica = new THREE.OrthographicCamera(-100, 100, 100, -100, 1, 2500);
+let camara = perspectiva;
+const controles = new OrbitControls(camara, renderer.domElement);
+controles.enableDamping = true;
+controles.maxPolarAngle = THREE.MathUtils.degToRad(80);
+
+let maqueta = null, mundo = null, rotulos = [];
+const planteles = EMBEBIDOS ? EMBEBIDOS.planteles : await fetch('planteles.json').then(r => r.json());
+for (const [slug, p] of Object.entries(planteles)) $('plantel').add(new Option(p.nombre, slug));
+const pedido = new URLSearchParams(location.search).get('plantel');
+if (pedido && planteles[pedido]) $('plantel').value = pedido;
+if (EMBEBIDOS && $('exportar')) $('exportar').textContent = 'Descargar GLB y PNG';
+
+function estado(texto) { $('estado').textContent = texto; }
+
+async function leerMaqueta(slug) {
+  if (EMBEBIDOS) {
+    if (!EMBEBIDOS.maquetas[slug]) throw new Error(`El visor no incluye ${slug}`);
+    return structuredClone(EMBEBIDOS.maquetas[slug]);
+  }
+  const r = await fetch(`../campus-${slug}/maqueta.json`, {cache: 'no-store'});
+  if (!r.ok) throw new Error(`Falta campus-${slug}/maqueta.json`);
+  return r.json();
+}
+
+// Si se cambia de plantel antes de que termine una carga, gana la última elección.
+let ultimaCarga = 0;
+
+async function cargar(slug) {
+  const esta = ++ultimaCarga;
+  estado('Cargando…');
+  const nueva = await leerMaqueta(slug);
+  if (esta !== ultimaCarga) return;
+  maqueta = nueva;
+  if (mundo) escena.remove(mundo);
+  mundo = construirMundo(maqueta);
+  escena.add(mundo);
+  const {xMin, xMax, zMin, zMax} = maqueta.unidad.plano;
+  const lado = Math.max(xMax - xMin, zMax - zMin);
+  Object.assign(sol.shadow.camera, {left: -lado, right: lado, top: lado, bottom: -lado, near: 1, far: 1600});
+  sol.shadow.camera.updateProjectionMatrix();
+  rotulos = calcularRotulos(maqueta);
+  $('rotulos').replaceChildren(...rotulos.map(r => {
+    const d = document.createElement('div');
+    d.className = 'rotulo';
+    r.elemento = d;
+    return d;
+  }));
+  actualizarRotulos();
+  mundo.getObjectByName('Marca_copyright_modelo').visible = PUBLICADO || ($('conMarca')?.checked ?? true);
+  ver3d();
+  history.replaceState(null, '', `?plantel=${slug}`);
+  const ident = maqueta.edificios.filter(e => e.identificado).length;
+  estado(`${maqueta.unidad.nombre}: ${maqueta.edificios.length} construcciones, ${ident} identificadas en el croquis.\nPNG ${(xMax - xMin) * maqueta.unidad.plano.pxPorMetro}×${(zMax - zMin) * maqueta.unidad.plano.pxPorMetro}.`);
+}
+
+function actualizarRotulos() {
+  const osm = $('conOsm').checked, croquis = $('conRotulos').checked;
+  for (const r of rotulos) {
+    const texto = [croquis && r.identificado ? (r.texto || r.nombre) : '', osm ? r.osm : ''].filter(Boolean).join(' · ');
+    r.elemento.textContent = texto;
+    r.elemento.hidden = !texto;
+    r.elemento.classList.toggle('osm', !r.identificado);
+  }
+}
+
+function ajustar() {
+  const w = lienzo.clientWidth, h = lienzo.clientHeight;
+  renderer.setSize(w, h);
+  perspectiva.aspect = w / h;
+  perspectiva.updateProjectionMatrix();
+  if (maqueta) encuadrarOrtografica(w / h);
+}
+
+function encuadrarOrtografica(aspecto) {
+  const {xMin, xMax, zMin, zMax} = maqueta.unidad.plano;
+  let ancho = xMax - xMin, alto = zMax - zMin;
+  if (ancho / alto < aspecto) ancho = alto * aspecto; else alto = ancho / aspecto;
+  const cx = (xMin + xMax) / 2, cz = (zMin + zMax) / 2;
+  Object.assign(ortografica, {left: cx - ancho / 2, right: cx + ancho / 2, top: -(cz - alto / 2), bottom: -(cz + alto / 2)});
+  ortografica.position.set(0, 1000, 0);
+  ortografica.up.set(0, 0, -1);
+  ortografica.lookAt(0, 0, 0);
+  ortografica.updateProjectionMatrix();
+}
+
+function ver3d() {
+  const {xMin, xMax, zMin, zMax} = maqueta.unidad.plano;
+  const lado = Math.max(xMax - xMin, zMax - zMin);
+  camara = perspectiva;
+  controles.object = camara;
+  controles.enabled = true;
+  const cx = (xMin + xMax) / 2, cz = (zMin + zMax) / 2;
+  controles.target.set(cx, 0, cz);
+  camara.position.set(cx - lado * 0.45, lado * 0.95, cz + lado * 1.15);
+  controles.update();
+  $('vista3d').setAttribute('aria-pressed', 'true');
+  $('planta').setAttribute('aria-pressed', 'false');
+}
+
+function verPlanta() {
+  camara = ortografica;
+  controles.enabled = false;
+  encuadrarOrtografica(lienzo.clientWidth / lienzo.clientHeight);
+  $('vista3d').setAttribute('aria-pressed', 'false');
+  $('planta').setAttribute('aria-pressed', 'true');
+}
+
+const v = new THREE.Vector3();
+function dibujar() {
+  requestAnimationFrame(dibujar);
+  if (controles.enabled) controles.update();
+  renderer.render(escena, camara);
+  const w = lienzo.clientWidth, h = lienzo.clientHeight;
+  for (const r of rotulos) {
+    v.copy(r.posicion).project(camara);
+    r.elemento.style.left = `${(v.x + 1) / 2 * w}px`;
+    r.elemento.style.top = `${(1 - v.y) / 2 * h}px`;
+    r.elemento.style.visibility = v.z < 1 ? 'visible' : 'hidden';
+  }
+}
+
+/** PNG del encuadre fijo del plano, como planoBlob() del editor de ESCOM. */
+async function planoPng(conMarca) {
+  const {xMin, xMax, zMin, zMax, pxPorMetro} = maqueta.unidad.plano;
+  const w = (xMax - xMin) * pxPorMetro, h = (zMax - zMin) * pxPorMetro;
+  const r = new THREE.WebGLRenderer({antialias: true, alpha: true, preserveDrawingBuffer: true});
+  r.setPixelRatio(1);
+  r.setSize(w, h, false);
+  r.setClearColor(0, 0);
+  r.shadowMap.enabled = true;
+  r.shadowMap.type = THREE.PCFSoftShadowMap;
+  r.outputColorSpace = renderer.outputColorSpace;
+  r.toneMapping = renderer.toneMapping;
+  r.toneMappingExposure = renderer.toneMappingExposure;
+  const cam = new THREE.OrthographicCamera(xMin, xMax, -zMin, -zMax, 1, 2500);
+  cam.position.set(0, 1000, 0);
+  cam.up.set(0, 0, -1);
+  cam.lookAt(0, 0, 0);
+  r.render(escena, cam);
+  const c = document.createElement('canvas');
+  c.width = w; c.height = h;
+  const ctx = c.getContext('2d');
+  ctx.drawImage(r.domElement, 0, 0);
+  if (conMarca) {
+    // Rótulo de esquina, como en ESCOM.
+    const texto = 'copyright @gabrielhuav';
+    ctx.font = `600 ${Math.round(13 * pxPorMetro / 4 + 3)}px "Segoe UI",Arial,sans-serif`;
+    const ancho = ctx.measureText(texto).width + 12, alto = Math.round(13 * pxPorMetro / 4 + 3) + 10;
+    ctx.fillStyle = 'rgba(255,255,255,.88)';
+    ctx.fillRect(w - ancho - 6, h - alto - 6, ancho, alto);
+    ctx.fillStyle = maqueta.unidad.acento;
+    ctx.textBaseline = 'middle';
+    ctx.fillText(texto, w - ancho, h - alto / 2 - 6);
+  }
+  r.dispose();
+  r.forceContextLoss();
+  return new Promise((listo, falla) => c.toBlob(b => (b ? listo(b) : falla(new Error('No se pudo crear el PNG'))), 'image/png'));
+}
+
+async function glb() {
+  const resultado = await new GLTFExporter().parseAsync(mundo, {binary: true, onlyVisible: true});
+  return new Blob([resultado], {type: 'model/gltf-binary'});
+}
+
+const NOMBRES = {
+  glb: () => maqueta.unidad.glb,
+  'glb-sin-marca': () => maqueta.unidad.glb.replace(/\.glb$/, '_sin_marca.glb'),
+  plano: () => 'plano_2d.png',
+  'plano-sin-marca': () => 'plano_2d_sin_marca.png',
+};
+
+/** Sin servidor (visor autónomo) los archivos se descargan para copiarlos a campus-<slug>/. */
+function descargar(blob, nombre) {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = nombre;
+  document.body.append(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 60_000);
+}
+
+async function guardar(blob, archivo) {
+  const slug = maqueta.unidad.slug;
+  if (EMBEBIDOS) {
+    const nombre = NOMBRES[archivo]();
+    descargar(blob, nombre);
+    return {archivo: nombre, bytes: blob.size};
+  }
+  const r = await fetch(`/guardar?plantel=${encodeURIComponent(slug)}&archivo=${encodeURIComponent(archivo)}`, {method: 'POST', body: blob});
+  if (!r.ok) throw new Error(`${archivo}: ${await r.text()}`);
+  return r.json();
+}
+
+async function exportar() {
+  if (PUBLICADO) return;
+  const boton = $('exportar');
+  boton.disabled = true;
+  const marca = mundo.getObjectByName('Marca_copyright_modelo');
+  const visible = marca.visible;
+  try {
+    estado('Exportando con marca…');
+    marca.visible = true;
+    const r1 = await guardar(await glb(), 'glb');
+    const r2 = await guardar(await planoPng(true), 'plano');
+    estado('Exportando sin marca…');
+    marca.visible = false;
+    const r3 = await guardar(await glb(), 'glb-sin-marca');
+    const r4 = await guardar(await planoPng(false), 'plano-sin-marca');
+    estado(`${EMBEBIDOS ? 'Descargados para' : 'Guardados en'} campus-${maqueta.unidad.slug}/:\n` + [r1, r2, r3, r4].map(r => `${r.archivo} (${r.bytes} bytes)`).join('\n'));
+  } catch (e) {
+    estado(`Error: ${e.message}`);
+  } finally {
+    marca.visible = visible;
+    boton.disabled = false;
+  }
+}
+
+$('plantel').onchange = () => cargar($('plantel').value).catch(e => estado(e.message));
+$('vista3d').onclick = ver3d;
+$('planta').onclick = verPlanta;
+if ($('conMarca')) $('conMarca').onchange = () => { mundo.getObjectByName('Marca_copyright_modelo').visible = PUBLICADO || $('conMarca').checked; };
+$('conRotulos').onchange = actualizarRotulos;
+$('conOsm').onchange = actualizarRotulos;
+if ($('exportar')) $('exportar').onclick = exportar;
+addEventListener('resize', ajustar);
+ajustar();
+await cargar($('plantel').value).catch(e => estado(e.message));
+ajustar();
+dibujar();
+window.generador = {exportar, cargar, verPlanta, ver3d, get maqueta() { return maqueta; }};

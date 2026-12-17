@@ -22,3 +22,7 @@ No se publican GLB ni archivos `*_sin_marca`. El aviso de ESCOM vive en `campus-
 2. Revisa con `node sitio-web/servir.mjs` los ocho planteles y `privacidad.html`.
 3. Confirma `docs/mapas/` y abre un PR hacia `main`. Publicar es que llegue a `main`; GitHub Pages despliega solo.
 4. Tras el despliegue, comprueba la página pública, el aviso fijo, la consola y que `privacidad.html` siga respondiendo igual.
+
+## Navegación entre planteles
+
+Cada mapa publicado tiene «Cambiar de plantel»: en ESCOM está en su panel (`campus-escom/index.html`) y en los croquis, en el encabezado (`mapas-ipn/visor.js`, que también enlaza «Ver en 3D»). `mapas/modelos/` publica `generador-planteles/Visor_planteles_autonomo.html` con `data-copyright="fijo"`, sin exportación ni casilla de marca, y acepta `?plantel=<slug>`. El constructor cambia las rutas locales por las publicadas y el verificador falla si queda alguna.

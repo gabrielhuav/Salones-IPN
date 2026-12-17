@@ -30,7 +30,7 @@ class MainActivity : ComponentActivity() {
             if (permisos.values.any { it }) {
                 ubicar()
             } else {
-                mensaje = "Sin permiso de ubicación: el mapa muestra la ESCOM."
+                mensaje = "Sin permiso de ubicación: el mapa muestra el plantel elegido."
             }
         }
 
@@ -97,6 +97,6 @@ class MainActivity : ComponentActivity() {
     }
 
     private fun sinUbicacion() {
-        mensaje = "No se pudo leer la ubicación: el mapa muestra la ESCOM. En el emulador, fíjala en ⋯ → Location."
+        mensaje = "No se pudo leer la ubicación: el mapa muestra el plantel elegido. En el emulador, fíjala en ⋯ → Location."
     }
 }

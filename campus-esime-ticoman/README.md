@@ -19,3 +19,7 @@ Las huellas se dibujaron a mano sobre un sistema local de 1500 × 1000 unidades 
 | Accesos | La flecha junto a B corresponde a ESIME. La del otro extremo se representa como referencia puntual de destino pendiente de identificación. |
 
 La posición exacta de puertas, la distribución de los interiores, la vigencia de los accesos y los linderos requieren comprobación en sitio. La lámina publicada carece de escala métrica y de fecha visible de levantamiento.
+
+## Mapa móvil
+
+La app Android muestra este plantel en las vistas Mapa, 2D y 3D con huellas de OpenStreetMap y los identificadores de este croquis. [Fuentes, identificación y pendientes del mapa móvil](MAPA_MOVIL.md)

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Generador de maquetas · Salones IPN</title>
+  <!-- Abierto como archivo, Chrome bloquea los módulos y los JSON: se usa el visor autónomo, que lo incrusta todo. -->
+  <script data-solo-servido>if (location.protocol === 'file:') location.replace('Visor_planteles_autonomo.html' + location.search);</script>
+  <script type="importmap">{"imports":{"three":"../campus-escom/vendor/three.module.js","orbit":"../campus-escom/vendor/OrbitControls.js","exporter":"../campus-escom/vendor/GLTFExporter.js","escena":"./escena.js"}}</script>
+  <style>
+    :root{font:15px/1.45 "Segoe UI",Arial,sans-serif;color:#262326;background:#edf1ed}
+    body{margin:0;display:grid;grid-template-columns:19rem 1fr;height:100vh}
+    aside{padding:1rem 1.1rem;background:#faf9f6;border-right:1px solid #d1cec4;overflow:auto}
+    h1{font-size:1.35rem;margin:.2rem 0 .8rem}
+    .eyebrow{color:#741d3c;font-weight:650;font-size:.8rem;letter-spacing:.04em;text-transform:uppercase}
+    label,button,select{display:block;width:100%;margin:.35rem 0;font:inherit}
+    button,select{padding:.45rem .6rem;border:1px solid #c9c3b8;border-radius:6px;background:white;cursor:pointer;text-align:left}
+    button[aria-pressed=true]{background:#741d3c;color:white;border-color:#741d3c}
+    label{display:flex;gap:.5rem;align-items:center}
+    label input{width:auto}
+    #estado{font-size:.9rem;color:#4f4b48;white-space:pre-line}
+    main{position:relative;overflow:hidden}
+    #rotulos{position:absolute;inset:0;pointer-events:none}
+    .rotulo{position:absolute;transform:translate(-50%,-100%);background:#fffdf8e6;border:1px solid #c9c3b8;border-radius:4px;padding:0 .3rem;font-size:.75rem;white-space:nowrap}
+    .rotulo.osm{color:#7a4d00;border-color:#d7b36a}
+  </style>
+</head>
+<body>
+<aside>
+  <div class="eyebrow">Salones IPN</div>
+  <h1>Generador de maquetas</h1>
+  <select id="plantel" aria-label="Plantel"></select>
+  <button id="vista3d" aria-pressed="true">Vista 3D</button>
+  <button id="planta" aria-pressed="false">Planta (encuadre del PNG)</button>
+  <label><input id="conMarca" type="checkbox" checked>Marca en la maqueta</label>
+  <label><input id="conRotulos" type="checkbox" checked>Rótulos del croquis</label>
+  <label><input id="conOsm" type="checkbox">IDs de OSM</label>
+  <button id="exportar">Exportar GLB y PNG</button>
+  <p id="estado"></p>
+  <p style="font-size:.8rem;color:#6b665f">Geometría © colaboradores de OpenStreetMap (ODbL). Nombres según el croquis de cada plantel.</p>
+</aside>
+<main id="lienzo"><div id="rotulos"></div></main>
+<script type="module" src="generador.js"></script>
+</body>
+</html>

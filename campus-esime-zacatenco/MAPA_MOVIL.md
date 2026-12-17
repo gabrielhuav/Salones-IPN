@@ -1,0 +1,53 @@
+# ESIME Zacatenco · mapa móvil
+
+La app muestra ESIME Zacatenco en las vistas Mapa, 2D y 3D. Este plantel no tiene red peatonal ni galería de reconocimiento, así que no ofrece rutas ni cámara. El plano y el modelo se generan con [generador-planteles](../generador-planteles/README.md) y conservan los identificadores del [croquis web](index.html).
+
+## Fuentes y precisión
+
+- **Geometría.** Huellas, superficies, caminos y árboles de OpenStreetMap, extracto con base del 2026-12-16. Datos bajo ODbL 1.0, © colaboradores de OpenStreetMap. [Extracto](osm.json) · [Licencia](https://www.openstreetmap.org/copyright).
+- **Identificación.** Nombres de OSM (Edificio 1 a 5, Edificio Z, Laboratorios Pesados, DAE) contrastados con el croquis de ESIME y la evidencia de README.md.
+- **Alturas.** Entrepiso estimado de 3.4 m, el mismo que ESCOM. Cada construcción indica de dónde sale su número de niveles.
+- **Georreferencia.** Proyección local equirectangular con origen en 19.49865, -99.134165. El plano y el GLB coinciden con OSM por construcción, por lo que no hay residuos internos que informar. La exactitud absoluta depende del trazado de OSM y no se contrastó con imagen ni con medidas de campo.
+- **Predio.** ESIME Zacatenco no tiene contorno propio en OSM: forma parte de la Unidad Profesional Adolfo López Mateos. El polígono encierra los edificios 1 a 5, el Z, los Laboratorios Pesados y sus patios.
+
+## Archivos
+
+| Archivo | Contenido |
+| --- | --- |
+| [maqueta.json](maqueta.json) | Predio, construcciones, superficies y caminos en metros locales (x al este, z al sur). |
+| [correspondencia.json](correspondencia.json) | Qué huella de OSM corresponde a cada ID del croquis. |
+| [georreferencia.json](georreferencia.json) | Esquinas de `plano_2d.png` (1480 × 1760 px, 4 px/m). |
+| `ESIME_Zacatenco_IPN.glb` y `ESIME_Zacatenco_IPN_sin_marca.glb` | Modelo 3D con y sin marca. |
+| `plano_2d.png` y `plano_2d_sin_marca.png` | Plano 2D con y sin marca. |
+
+Encuadre: x de -185 a 185 m y z de -220 a 220 m respecto del origen.
+
+## Construcciones identificadas
+
+| ID del croquis | Nombre | OSM | Niveles | Origen de los niveles |
+| --- | --- | --- | ---: | --- |
+| `cafeteria-2` | Cafetería 2 | [way/293884321](https://www.openstreetmap.org/way/293884321) | 1 | Volumen bajo estimado. Nombre de OSM; el croquis no la rotula. |
+| `cafeteria-3` | Cafetería 3 | [way/293884324](https://www.openstreetmap.org/way/293884324) | 1 | Volumen bajo estimado. Nombre de OSM; el croquis no la rotula. |
+| `cafeteria-4` | Cafetería 4 | [way/293884326](https://www.openstreetmap.org/way/293884326) | 1 | Volumen bajo estimado. Nombre de OSM; el croquis no la rotula. |
+| `dae` | Dirección de Administración Escolar del IPN | [way/293807729](https://www.openstreetmap.org/way/293807729) | 2 | Estimado; OSM no da niveles. Referencia del croquis; no pertenece a ESIME. |
+| `edificio-1` | Edificio 1 | [way/293805619](https://www.openstreetmap.org/way/293805619) | 4 | building:levels=4 en OSM |
+| `edificio-2` | Edificio 2 | [way/293804631](https://www.openstreetmap.org/way/293804631) | 3 | building:levels=3 en OSM |
+| `edificio-3` | Edificio 3 | [way/293804632](https://www.openstreetmap.org/way/293804632) | 3 | building:levels=3 en OSM |
+| `edificio-4` | Edificio 4 | [way/293804633](https://www.openstreetmap.org/way/293804633) | 3 | building:levels=3 en OSM |
+| `edificio-5` | Edificio 5 | [way/293804634](https://www.openstreetmap.org/way/293804634) | 3 | building:levels=3 en OSM |
+| `edificio-z1` | Edificio Z-1 | [way/293805608](https://www.openstreetmap.org/way/293805608) | 3 | Estimado; OSM no da niveles para el Edificio Z. Tramo entre los edificios 1 y 2. |
+| `edificio-z2` | Edificio Z-2 | [way/293805608](https://www.openstreetmap.org/way/293805608) | 3 | Estimado; OSM no da niveles para el Edificio Z. Tramo entre los edificios 2 y 3. |
+| `edificio-z3` | Edificio Z-3 | [way/293805608](https://www.openstreetmap.org/way/293805608) | 3 | Estimado; OSM no da niveles para el Edificio Z. Tramo entre los edificios 3 y 4. |
+| `edificio-z4` | Edificio Z-4 | [way/293805608](https://www.openstreetmap.org/way/293805608) | 3 | Estimado; OSM no da niveles para el Edificio Z. Tramo entre los edificios 4 y 5. Al norte de este corte, OSM continúa el mismo trazo hacia los edificios de ESIQIE. |
+| `pesados` | Laboratorios Pesados 1 a 3 | [way/293804734](https://www.openstreetmap.org/way/293804734) | 2 | Naves de doble altura estimada; OSM no da niveles. Incluye pesados-1, pesados-2, pesados-3. OSM traza las tres naves como una sola huella; el croquis las separa sin medidas, así que la maqueta no divide el volumen. |
+
+## Construcciones sin identificar
+
+Ninguna: la maqueta sólo dibuja las construcciones identificadas.
+
+## Pendientes de campo
+
+- `udi`: La Unidad de Informática no tiene huella en OSM.
+- `aulas-modulares`: Referencia del croquis sin huella en OSM.
+- Confirmar niveles, accesos y la identificación de las construcciones sin nombre.
+- Una red peatonal requiere trazar y validar caminos como en ESCOM antes de ofrecer rutas.

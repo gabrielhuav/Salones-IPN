@@ -29,3 +29,7 @@ El plano conserva el encuadre del croquis de la Sección de Estudios de Posgrado
 La lámina de la SEPI muestra el asta entre Culturales y Gobierno y marca un itinerario desde Canela. Los tramos dibujados simplifican la llegada hasta esa explanada. Se trazaron los perímetros a mano. Las alturas del relieve distinguen volúmenes de manera ilustrativa. La escala métrica, las puertas interiores, la apertura actual de la entrada y las condiciones de accesibilidad requieren comprobación en sitio.
 
 Las fuentes difieren sobre la disciplina del campo ovalado. En la lámina de la SEPI figura como campo de béisbol, mientras que la UTEyCV representa un campo de fútbol. El visor conserva el óvalo común a ambas fuentes. El directorio ampliado de la Unidad de Informática también enumera un Edificio de los Espejos, cuya huella queda pendiente de identificación en la planta utilizada. Fuentes consultadas el 4 de diciembre de 2026. [Directorio ampliado de la UDI](https://www.sites.upiicsa.ipn.mx/udi/INICIO/mapa_interactivo_upiicsa/).
+
+## Mapa móvil
+
+La app Android muestra este plantel en las vistas Mapa, 2D y 3D con huellas de OpenStreetMap y los identificadores de este croquis. [Fuentes, identificación y pendientes del mapa móvil](MAPA_MOVIL.md)

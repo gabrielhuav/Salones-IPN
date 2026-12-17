@@ -57,7 +57,7 @@ jobs:
       - uses: gradle/actions/setup-gradle@v6
       - run: chmod +x gradlew
       - run: ./gradlew :shared:testAndroidHostTest :androidApp:assembleDebug
-      - name: Comprobar identidad y empaquetado de ESCOM
+      - name: Comprobar identidad y empaquetado de los ocho planteles
         run: |
           python3 - <<'PY'
           import json
@@ -67,20 +67,31 @@ jobs:
           salida = Path("androidApp/build/outputs/apk/debug")
           meta = json.loads((salida / "output-metadata.json").read_text())
           assert meta["applicationId"] == "ovh.gabrielhuav.salonesipn"
-          esperado = {
-              "assets/campus/escom/modelo.glb": "ESCOM_IPN.glb",
-              "assets/campus/escom/modelo_sin_marca.glb": "ESCOM_IPN_sin_marca.glb",
-              "assets/campus/escom/plano_2d.png": "plano_2d.png",
-              "assets/campus/escom/plano_2d_sin_marca.png": "plano_2d_sin_marca.png",
-              "assets/campus/escom/georreferencia.json": "georreferencia.json",
-              "assets/campus/escom/rutas.json": "rutas.json",
+          # ESCOM con rutas; los otros siete planteles salen de generador-planteles/ sin red peatonal.
+          planteles = {
+              "escom": "ESCOM_IPN", "esime-azcapotzalco": "ESIME_Azcapotzalco_IPN",
+              "esime-culhuacan": "ESIME_Culhuacan_IPN", "esime-ticoman": "ESIME_Ticoman_IPN",
+              "esime-zacatenco": "ESIME_Zacatenco_IPN", "upibi": "UPIBI_IPN",
+              "upiicsa": "UPIICSA_IPN", "upiita": "UPIITA_IPN",
           }
+          esperado = {}
+          for slug, glb in planteles.items():
+              base = f"assets/campus/{slug}/"
+              origen = Path("..") / f"campus-{slug}"
+              esperado.update({
+                  base + "modelo.glb": origen / f"{glb}.glb",
+                  base + "modelo_sin_marca.glb": origen / f"{glb}_sin_marca.glb",
+                  base + "plano_2d.png": origen / "plano_2d.png",
+                  base + "plano_2d_sin_marca.png": origen / "plano_2d_sin_marca.png",
+                  base + "georreferencia.json": origen / "georreferencia.json",
+              })
+          esperado["assets/campus/escom/rutas.json"] = Path("../campus-escom/rutas.json")
           with ZipFile(salida / "androidApp-debug.apk") as apk:
               empaquetados = {n for n in apk.namelist()
                              if n.startswith("assets/campus/") and not n.endswith("/")}
               assert empaquetados == esperado.keys()
               for asset, origen in esperado.items():
-                  assert apk.read(asset) == (Path("../campus-escom") / origen).read_bytes(), asset
+                  assert apk.read(asset) == origen.read_bytes(), asset
           PY
       - uses: actions/upload-artifact@v7
         with:

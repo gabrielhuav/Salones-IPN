@@ -30,7 +30,25 @@ export const PLANTELES = [
   {slug: 'upiicsa', carpeta: 'campus-upiicsa', tipo: 'svg'},
   {slug: 'upiita', carpeta: 'campus-upiita', tipo: 'svg'},
 ];
-export const ARCHIVOS_ESPERADOS = {'3d': ['index.html'], svg: ['index.html', 'mapa.js']};
+export const ARCHIVOS_ESPERADOS = {'3d': ['index.html'], svg: ['index.html', 'mapa.js'], modelos: ['index.html']};
+
+// Rutas de la copia local que llevan a otro mapa → rutas del sitio publicado (selectores, portada y enlaces 3D).
+const RUTAS_PUBLICADAS = [
+  ['../campus-escom/Visor_ESCOM_autonomo.html', '../escom/'],
+  ['../generador-planteles/Visor_planteles_autonomo.html', '../modelos/'],
+  ...PLANTELES.filter(p => p.tipo === 'svg').map(p => [`../campus-${p.slug}/index.html`, `../${p.slug}/`]),
+];
+/** Cambia todas las rutas locales a otros mapas; exige que aparezca al menos una. */
+function publicarRutas(texto, que, {desdeLaPortada = false} = {}) {
+  let cambios = 0;
+  for (const [local, publicada] of RUTAS_PUBLICADAS) {
+    const veces = texto.split(local).length - 1;
+    cambios += veces;
+    texto = texto.split(local).join(desdeLaPortada ? publicada.slice(3) : publicada);
+  }
+  if (!cambios) throw Error('No hay enlaces a otros mapas en ' + que + '.');
+  return texto;
+}
 
 const CASILLA = /<label class="toggle"><input id="copyrightToggle"[^>]*>[^<]*<\/label>/g;
 const VOLVER = '<a href="../" style="display:inline-block;margin-bottom:14px;font-size:12px">← Planteles del IPN</a>';
@@ -53,16 +71,13 @@ export function publicarVisor(html) {
   html = unaVez(html, '<aside>', '<aside>' + VOLVER, 'el panel lateral');
   if (!html.includes('<div id="watermark">copyright @gabrielhuav</div>')) throw Error('Falta el aviso de copyright.');
   if (!html.includes('function copyrightLocked()')) throw Error('El visor no trae el bloqueo del aviso: reconstruye el visor autónomo.');
-  return html;
+  return publicarRutas(html, 'el selector de ESCOM');
 }
 
 /** Portada: mapas-ipn/index.html con enlaces a las carpetas publicadas. */
 export function publicarPortada(html) {
   html = unaVez(lf(html), 'href="visor.css"', 'href="comun/visor.css"', 'la hoja de estilos de la portada');
-  html = unaVez(html, 'href="../campus-escom/Visor_ESCOM_autonomo.html"', 'href="escom/"', 'el enlace de ESCOM');
-  for (const {slug, tipo} of PLANTELES) {
-    if (tipo === 'svg') html = unaVez(html, `href="../campus-${slug}/index.html"`, `href="${slug}/"`, `el enlace de ${slug}`);
-  }
+  html = publicarRutas(html, 'la portada', {desdeLaPortada: true});
   return unaVez(html, '<header><p>Salones IPN</p>', '<header><p><a href="../">Salones IPN</a></p>', 'el encabezado de la portada');
 }
 
@@ -72,7 +87,17 @@ export function publicarCroquis(html) {
   return unaVez(html, '../mapas-ipn/visor.js', '../comun/visor.js', 'el visor del croquis');
 }
 
-export const publicarVisorComun = js => unaVez(lf(js), '../mapas-ipn/index.html', '../', 'el regreso a la portada');
+export const publicarVisorComun = js => publicarRutas(unaVez(lf(js), '../mapas-ipn/index.html', '../', 'el regreso a la portada'), 'el selector de los croquis');
+
+/** Maquetas 3D de los siete croquis: aviso fijo, sin exportación ni casilla de marca, con regreso a la portada. */
+export function publicarModelos(html) {
+  html = unaVez(lf(html), '<html lang="es">', '<html lang="es" data-copyright="fijo">', 'la etiqueta <html> de los modelos');
+  html = unaVez(html, '<label><input id="conMarca" type="checkbox" checked>Marca en la maqueta</label>', '', 'la casilla de la marca');
+  html = unaVez(html, '<button id="exportar">Exportar GLB y PNG</button>', '', 'el botón de exportar');
+  html = unaVez(html, '<h1>Generador de maquetas</h1>', '<h1>Maquetas 3D de los planteles</h1>', 'el título de los modelos');
+  html = unaVez(html, '<aside>', '<aside><a href="../" style="display:inline-block;margin-bottom:10px;font-size:13px">← Planteles del IPN</a> · <a href="../escom/" style="font-size:13px">ESCOM 3D</a>', 'el panel de los modelos');
+  return html.replace('<p style="font-size:.8rem;color:#6b665f">', () => '<p style="font-size:.8rem;color:#741d3c;font-weight:650">copyright @gabrielhuav</p><p style="font-size:.8rem;color:#6b665f">');
+}
 
 export async function construir(salida = SALIDA_PREDETERMINADA) {
   await fs.rm(salida, {recursive: true, force: true});
@@ -90,6 +115,8 @@ export async function construir(salida = SALIDA_PREDETERMINADA) {
       await escribir(path.join(destino, 'mapa.js'), await leer(raiz, carpeta, 'mapa.js'));
     }
   }
+  await fs.mkdir(path.join(salida, 'modelos'));
+  await escribir(path.join(salida, 'modelos', 'index.html'), publicarModelos(await leer(raiz, 'generador-planteles', 'Visor_planteles_autonomo.html')));
   return salida;
 }
 

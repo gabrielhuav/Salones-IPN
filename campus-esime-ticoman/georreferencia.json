@@ -1,0 +1,37 @@
+{
+  "descripcion": "ESIME Ticomán · proyección local equirectangular desde el origen; geometría de OpenStreetMap, sin levantamiento.",
+  "plano": "plano_2d.png",
+  "ancho": 1360,
+  "alto": 1560,
+  "metrosPorUnidad": 1,
+  "superiorIzquierda": [
+    19.5111949148,
+    -99.1353373548
+  ],
+  "superiorDerecha": [
+    19.5111949148,
+    -99.1320970452
+  ],
+  "inferiorIzquierda": [
+    19.5076914852,
+    -99.1353373548
+  ],
+  "calibracion": {
+    "metodo": "x = (lon − lon0)·k·cos(lat0), z = −(lat − lat0)·k, con k = π·6378137/180. Las huellas se proyectan desde OSM con la misma fórmula, así que el plano y el GLB coinciden con OSM por construcción.",
+    "origen": [
+      19.5094432,
+      -99.1337172
+    ],
+    "encuadre": {
+      "xMin": -170,
+      "xMax": 170,
+      "zMin": -195,
+      "zMax": 195,
+      "pxPorMetro": 4
+    },
+    "baseOsm": "2026-12-16T08:38:16Z",
+    "independiente": false,
+    "incertidumbreAbsolutaMetros": null,
+    "advertencia": "La exactitud depende del trazado de OSM, que no se contrastó con imagen ni con medidas de campo. No hereda la incertidumbre de ESCOM."
+  }
+}

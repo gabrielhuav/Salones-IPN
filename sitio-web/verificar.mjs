@@ -66,12 +66,23 @@ try {
   // Portada · enlaza los ocho planteles y cada enlace existe.
   const portada = await leer(salida, 'index.html');
   const enlaces = [...portada.matchAll(/href="([^"]+)"/g)].map(m => m[1]).filter(h => !/^(https?:|mailto:|\.\.\/|comun\/)/.test(h));
-  assert.deepEqual(enlaces.sort(), PLANTELES.map(p => p.slug + '/').sort(), 'La portada debe enlazar los ocho planteles');
+  assert.deepEqual([...new Set(enlaces)].sort(), [...PLANTELES.map(p => p.slug + '/'), 'modelos/'].sort(), 'La portada debe enlazar los ocho planteles y los modelos 3D');
   for (const enlace of enlaces) await fs.access(path.join(salida, enlace, 'index.html'));
   assert.ok(portada.includes('copyright @gabrielhuav'), 'La portada muestra el aviso');
 
+  // Cambio de plantel desde cualquier mapa: selector en ESCOM y en el visor de los croquis, con rutas publicadas.
+  assert.ok(pagina.includes('id="cambiarPlantel"') && PLANTELES.filter(p => p.tipo === 'svg').every(p => pagina.includes(`value="../${p.slug}/"`)), 'ESCOM: falta el selector de planteles');
+  assert.ok(visorComun.includes('id="cambiarPlantel"') && PLANTELES.every(p => visorComun.includes(`'../${p.slug}/'`)), 'Croquis: falta el selector de planteles');
+  // Modelos 3D de los siete croquis: aviso fijo, sin exportar ni casilla de marca.
+  const modelos = await leer(salida, 'modelos', 'index.html');
+  assert.match(modelos, /<html lang="es" data-copyright="fijo">/, 'Modelos: falta la marca de copia publicada');
+  assert.ok(!modelos.includes('id="exportar"') && !modelos.includes('id="conMarca"'), 'Modelos: no se publica la exportación ni la casilla de marca');
+  assert.ok(modelos.includes("const PUBLICADO = document.documentElement.dataset.copyright === 'fijo';"), 'Modelos: falta el bloqueo de exportación');
+  assert.deepEqual(await fs.readdir(path.join(salida, 'modelos')), ARCHIVOS_ESPERADOS.modelos, 'modelos: archivos inesperados');
+
   // Todo el sitio · sin variantes sin marca, modelos sueltos ni carpetas que Jekyll ignoraría.
   const todos = await listar(salida);
+  for (const nombre of todos.filter(n => /\.(html|js)$/.test(n))) assert.ok(!/\.\.\/(campus-[a-z-]+\/(index|Visor)|mapas-ipn\/|generador-planteles\/)/.test(await leer(salida, nombre)), nombre + ': quedan rutas de la copia local');
   assert.ok(todos.every(n => !n.includes('sin_marca') && !n.endsWith('.glb')), 'No se publican GLB ni variantes sin marca');
   assert.ok(todos.every(n => n.split('/').every(parte => !parte.startsWith('_') && !parte.startsWith('.'))), 'Jekyll ignora carpetas con _ o .');
 

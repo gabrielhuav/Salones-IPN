@@ -23,3 +23,5 @@ select{max-width:100%;width:100%;padding:.45rem;border:1px solid #a49a9b;backgro
 @media(max-width:740px){.mesa{grid-template-columns:1fr}aside{border-left:0;border-top:1px solid #d1cec4}svg{height:50vh;min-height:20rem}}
 /* Aviso fijo de autoría sobre el croquis, en guinda IPN. */
 .marca-copyright{position:absolute;right:.6rem;bottom:.5rem;margin:0;padding:.1rem .45rem;border-radius:.2rem;background:#fffdf8e6;color:#741d3c;font-size:.82rem;font-weight:650;pointer-events:none}
+/* Encabezado: regreso, cambio de plantel y modelo 3D en una fila. */
+.navegacion{display:flex;flex-wrap:wrap;gap:.4rem 1.2rem;align-items:center}.navegacion label{display:flex;gap:.4rem;align-items:center;margin:0;font-weight:500;color:#43403e}.navegacion select{width:auto;padding:.2rem .35rem}

@@ -26,3 +26,7 @@ La [revisión de 100 zonas](CONTRASTE_MAPS_100_ZONAS.md) identifica los destinos
 La planta se dibujó con el norte aproximadamente arriba. Conserva el orden de los edificios y las proporciones generales que permiten distinguir pabellones, edificio longitudinal y naves. Las coordenadas y alturas están expresadas en unidades gráficas. Los edificios 1 a 5 y Z comparten altura en la maqueta por su planta baja y tres pisos. Las alturas de las naves y de la UDI son ilustrativas.
 
 El dibujo cubre el sector de ESIME que identifica su croquis. Quedan pendientes de levantamiento los contornos exactos, accesos, subdivisiones interiores y anexos de cada edificio. Los andadores sirven para orientarse visualmente. La navegación por rutas y GPS queda fuera del alcance del croquis.
+
+## Mapa móvil
+
+La app Android muestra este plantel en las vistas Mapa, 2D y 3D con huellas de OpenStreetMap y los identificadores de este croquis. [Fuentes, identificación y pendientes del mapa móvil](MAPA_MOVIL.md)
