@@ -1,0 +1,17 @@
+{
+  "fuente": "Sólo la Biblioteca coincide por nombre entre OSM y el croquis. OSM llama «Edificio 1», «Edificio 2» y «Edificio 3» a tres barras paralelas e iguales que no encajan con Gobierno, Posgrado e Informática del croquis; se conservan como construcciones sin identificar con su nombre de OSM.",
+  "edificios": [
+    {"id": "edificio-10", "osm": ["way/174786401"], "pisos": 2, "pisosFuente": "Estimado; ni OSM ni el croquis dan niveles."}
+  ],
+  "omitidos": [
+    {"id": "edificio-01", "motivo": "Sin correspondencia segura en OSM."},
+    {"id": "edificio-02", "motivo": "Sin correspondencia segura en OSM."},
+    {"id": "edificio-03", "motivo": "Sin correspondencia segura en OSM."},
+    {"id": "edificio-04", "motivo": "Sin correspondencia segura en OSM."},
+    {"id": "edificio-05", "motivo": "Sin correspondencia segura en OSM."},
+    {"id": "edificio-06", "motivo": "Sin correspondencia segura en OSM."},
+    {"id": "edificio-07", "motivo": "Sin correspondencia segura en OSM."},
+    {"id": "edificio-08", "motivo": "Sin correspondencia segura en OSM."},
+    {"id": "edificio-09", "motivo": "Sin correspondencia segura en OSM."}
+  ]
+}

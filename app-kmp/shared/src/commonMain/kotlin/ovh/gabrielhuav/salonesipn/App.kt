@@ -50,10 +50,12 @@ expect fun Mapa(centro: Ubicacion, marcador: Ubicacion?, proveedor: Int, centrar
 /**
  * Pantalla de los prototipos 2 (el campus) y 3 (rutas), la misma en Android y en iOS, y la misma que la de Flutter:
  * el campus a pantalla completa (Mapa, 2D o 3D), una tarjeta con el mensaje y el menú «Mapa»,
- * y los botones «Campus» y «Ubicarme» (en 3D, «Inclinar» o «Desde arriba»).
+ * y los botones «IPN» y «Ubicarme» (en 3D, «Inclinar» o «Desde arriba»). Sigue el formato de Salones UAM:
+ * la tarjeta se titula «Campus IPN» y el mensaje de ubicación nombra el plantel activo.
  * Con «Tema ▾» se elige modo claro u oscuro, el color del plantel
  * y si el campus se ve de día o de noche (por defecto, según la hora del teléfono).
- * El selector admite más planteles cuando tengan mapas móviles.
+ * Al elegir otro plantel en «Tema ▾», la app pregunta si quieres ir a él: los ocho tienen Mapa, 2D y 3D,
+ * y sólo ESCOM tiene rutas y reconocimiento con cámara.
  */
 @Composable
 fun App(
@@ -103,7 +105,7 @@ fun App(
         val proveedor = proveedorGuardado.takeIf { it in PROVEEDORES.indices } ?: 0
         var centrar by rememberSaveable { mutableStateOf(0) }
         var vista by rememberSaveable { mutableStateOf(Vista.MAPA) }
-        var centradoEnCampus by rememberSaveable { mutableStateOf(false) } // «Campus» centra el campus; «Ubicarme», a ti
+        var centradoEnCampus by rememberSaveable { mutableStateOf(false) } // «IPN» centra el plantel; «Ubicarme», a ti
         var inclinada by rememberSaveable { mutableStateOf(false) }
         // Cada modelo 3D se carga la primera vez que se pide y ya no se libera: sólo se oculta y deja de dibujarse.
         val con3D = remember { mutableStateListOf<Unidad>() }
@@ -121,7 +123,7 @@ fun App(
             Card(Modifier.safeDrawingPadding().padding(12.dp).widthIn(max = 480.dp).fillMaxWidth()) {
                 Row(Modifier.padding(start = 16.dp, end = 4.dp, top = 8.dp, bottom = 8.dp), verticalAlignment = Alignment.CenterVertically) {
                     Column(Modifier.weight(1f)) {
-                        Text(sede.nombre + " · IPN", style = MaterialTheme.typography.titleLarge)
+                        Text("Campus IPN", style = MaterialTheme.typography.titleLarge)
                         Text(ubicacion?.let {
                             when (red?.ubicacionDentroDelPerimetro(it)) {
                                 true -> "Tu ubicación está dentro de ${sede.titulo}."
@@ -206,7 +208,7 @@ fun App(
                     if (reconocedorDe(sede) != null && red != null && onReconocer != null) {
                         ExtendedFloatingActionButton(onClick = { onReconocer(sede) }) { Text("Reconocer edificio") }
                     }
-                    ExtendedFloatingActionButton(onClick = { centradoEnCampus = true; centrar++ }) { Text("Campus") }
+                    ExtendedFloatingActionButton(onClick = { centradoEnCampus = true; centrar++ }) { Text("IPN") }
                     ExtendedFloatingActionButton(onClick = { centradoEnCampus = false; centrar++; onUbicar() }) { Text("Ubicarme") }
                 }
             }
@@ -255,8 +257,8 @@ fun App(
                     onDismissRequest = { preguntar = null },
                     title = { Text("¿Ir a ${u.titulo}?") },
                     text = {
-                        Text(if (u.carpeta != null) "El mapa, el plano 2D y el modelo 3D cambian a esa unidad."
-                             else "Su croquis todavía está en desarrollo: el mapa irá a la unidad y marcará dónde está.")
+                        Text(if (u.carpeta != null) "El mapa, el plano 2D y el modelo 3D cambian a ese plantel."
+                             else "Su croquis todavía está en desarrollo: el mapa irá al plantel y marcará dónde está.")
                     },
                     confirmButton = {
                         TextButton(onClick = {

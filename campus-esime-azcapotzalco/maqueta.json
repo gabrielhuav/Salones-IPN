@@ -1,0 +1,814 @@
+{
+ "version": 1,
+ "unidad": {
+  "nombre": "ESIME Azcapotzalco",
+  "titulo": "Escuela Superior de Ingeniería Mecánica y Eléctrica, Unidad Azcapotzalco",
+  "slug": "esime-azcapotzalco",
+  "glb": "ESIME_Azcapotzalco_IPN.glb",
+  "acento": "#741d3c",
+  "origen": [
+   19.489207,
+   -99.1742378
+  ],
+  "plano": {
+   "xMin": -175,
+   "xMax": 175,
+   "zMin": -185,
+   "zMax": 185,
+   "pxPorMetro": 4
+  }
+ },
+ "alturaPiso": 3.4,
+ "fuentes": {
+  "osm": {
+   "base": "2026-12-16T08:35:14Z",
+   "licencia": "ODbL 1.0 · © colaboradores de OpenStreetMap · https://www.openstreetmap.org/copyright"
+  },
+  "croquis": "https://www.esimeazc.ipn.mx/assets/files/esimeazc/img/instalaciones/mapa33.jpg",
+  "nota": "Huellas, superficies y caminos derivados de OpenStreetMap (ODbL). Nombres e IDs del croquis del plantel. Alturas de un entrepiso estimado de 3.4 m. Sin levantamiento de campo."
+ },
+ "predio": [
+  [
+   [
+    -158.3,
+    107.75
+   ],
+   [
+    -151.79,
+    108.57
+   ],
+   [
+    32.88,
+    131.23
+   ],
+   [
+    66.66,
+    -151.13
+   ],
+   [
+    -27.48,
+    -141.5
+   ],
+   [
+    -51.43,
+    -136.27
+   ],
+   [
+    -128.37,
+    -119.45
+   ]
+  ],
+  [
+   [
+    95.83,
+    -153.54
+   ],
+   [
+    158.31,
+    -172.45
+   ],
+   [
+    67.88,
+    172.45
+   ],
+   [
+    55.78,
+    170.17
+   ]
+  ]
+ ],
+ "edificios": [
+  {
+   "id": "edificio-1",
+   "nombre": "Edificio 1 · Dirección, auditorio y servicio médico",
+   "corto": "1",
+   "tipo": "edificio",
+   "identificado": true,
+   "osm": [
+    "way/353889872"
+   ],
+   "pisos": 2,
+   "pisosFuente": "building:levels=2 en OSM; el croquis cita planta baja y planta alta.",
+   "poligonos": [
+    {
+     "exterior": [
+      [
+       11.65,
+       -72.67
+      ],
+      [
+       25.66,
+       -70.79
+      ],
+      [
+       33.34,
+       -127.82
+      ],
+      [
+       19.33,
+       -129.7
+      ]
+     ],
+     "interiores": []
+    }
+   ]
+  },
+  {
+   "id": "edificio-2",
+   "nombre": "Edificio 2 · Aulas y laboratorios",
+   "corto": "2",
+   "tipo": "edificio",
+   "identificado": true,
+   "osm": [
+    "way/352202056"
+   ],
+   "pisos": 2,
+   "pisosFuente": "building:levels=2 en OSM; el croquis cita planta baja y planta alta.",
+   "poligonos": [
+    {
+     "exterior": [
+      [
+       -49.02,
+       -93.8
+      ],
+      [
+       -60.65,
+       -4.2
+      ],
+      [
+       -14.73,
+       1.77
+      ],
+      [
+       -3.1,
+       -87.83
+      ]
+     ],
+     "interiores": []
+    }
+   ]
+  },
+  {
+   "id": "edificio-3",
+   "nombre": "Edificio 3 · Aulas y talleres",
+   "corto": "3",
+   "tipo": "edificio",
+   "identificado": true,
+   "osm": [
+    "way/352202057"
+   ],
+   "pisos": 2,
+   "pisosFuente": "building:levels=2 en OSM; el croquis cita planta baja y planta alta.",
+   "poligonos": [
+    {
+     "exterior": [
+      [
+       -84.69,
+       -71.75
+      ],
+      [
+       -95.01,
+       18.5
+      ],
+      [
+       -138.87,
+       13.49
+      ],
+      [
+       -128.55,
+       -76.77
+      ]
+     ],
+     "interiores": []
+    }
+   ]
+  },
+  {
+   "id": "edificio-4",
+   "nombre": "Edificio 4 · Biblioteca",
+   "corto": "4",
+   "tipo": "edificio",
+   "identificado": true,
+   "osm": [
+    "way/352202058"
+   ],
+   "pisos": 3,
+   "pisosFuente": "building:levels=3 en OSM. El croquis menciona el segundo y el tercer piso; queda por confirmar si hay un cuarto nivel.",
+   "poligonos": [
+    {
+     "exterior": [
+      [
+       -121.62,
+       40.63
+      ],
+      [
+       -128.32,
+       97.29
+      ],
+      [
+       -108.99,
+       99.59
+      ],
+      [
+       -102.28,
+       42.91
+      ]
+     ],
+     "interiores": []
+    }
+   ]
+  },
+  {
+   "id": "edificio-5",
+   "nombre": "Edificio 5 · Laboratorios y Aula Siglo XXI",
+   "corto": "5",
+   "tipo": "edificio",
+   "identificado": true,
+   "osm": [
+    "way/353889875"
+   ],
+   "pisos": 2,
+   "pisosFuente": "building:levels=2 en OSM; el croquis cita planta alta.",
+   "poligonos": [
+    {
+     "exterior": [
+      [
+       -65,
+       31.36
+      ],
+      [
+       -29.19,
+       36.42
+      ],
+      [
+       -35.32,
+       78.05
+      ],
+      [
+       -38.26,
+       99.21
+      ],
+      [
+       -39.49,
+       109.19
+      ],
+      [
+       -75.3,
+       104.13
+      ]
+     ],
+     "interiores": []
+    }
+   ]
+  },
+  {
+   "id": "edificio-6",
+   "nombre": "Edificio 6 · Gestión Escolar y Titulación",
+   "corto": "6",
+   "tipo": "edificio",
+   "identificado": true,
+   "osm": [
+    "way/353889876"
+   ],
+   "pisos": 2,
+   "pisosFuente": "building:levels=2 en OSM; el croquis cita planta baja y planta alta.",
+   "poligonos": [
+    {
+     "exterior": [
+      [
+       -35.32,
+       78.05
+      ],
+      [
+       17.85,
+       85.42
+      ],
+      [
+       14.91,
+       106.59
+      ],
+      [
+       -38.26,
+       99.21
+      ]
+     ],
+     "interiores": []
+    }
+   ]
+  },
+  {
+   "id": "edificio-8",
+   "nombre": "Edificio 8 · Metrología",
+   "corto": "8",
+   "tipo": "edificio",
+   "identificado": true,
+   "osm": [
+    "way/353889878"
+   ],
+   "pisos": 2,
+   "pisosFuente": "Planta baja y planta alta según el croquis; OSM no da niveles.",
+   "poligonos": [
+    {
+     "exterior": [
+      [
+       2.36,
+       -10.84
+      ],
+      [
+       18.68,
+       -8.78
+      ],
+      [
+       13.94,
+       28.78
+      ],
+      [
+       -2.37,
+       26.72
+      ]
+     ],
+     "interiores": []
+    }
+   ]
+  },
+  {
+   "id": "edificio-10",
+   "nombre": "Edificio 10 · Aulas",
+   "corto": "10",
+   "tipo": "edificio",
+   "identificado": true,
+   "osm": [
+    "way/352202059"
+   ],
+   "pisos": 4,
+   "pisosFuente": "building:levels=4 en OSM; el croquis cita del primero al cuarto piso.",
+   "poligonos": [
+    {
+     "exterior": [
+      [
+       -83.55,
+       104.89
+      ],
+      [
+       -94.37,
+       103.43
+      ],
+      [
+       -85.56,
+       38.12
+      ],
+      [
+       -74.74,
+       39.57
+      ]
+     ],
+     "interiores": []
+    }
+   ]
+  },
+  {
+   "id": "posgrado",
+   "nombre": "Sección de Estudios de Posgrado e Investigación",
+   "corto": "SEPI",
+   "tipo": "edificio",
+   "identificado": true,
+   "osm": [
+    "relation/17761631"
+   ],
+   "pisos": 2,
+   "pisosFuente": "Planta baja y planta alta según el croquis; OSM no da niveles.",
+   "poligonos": [
+    {
+     "exterior": [
+      [
+       138.7,
+       -129.84
+      ],
+      [
+       135.42,
+       -97.68
+      ],
+      [
+       103.61,
+       -100.92
+      ],
+      [
+       106.89,
+       -133.09
+      ]
+     ],
+     "interiores": [
+      [
+       [
+        116.68,
+        -120.43
+       ],
+       [
+        126.49,
+        -119.37
+       ],
+       [
+        125.45,
+        -109.68
+       ],
+       [
+        115.63,
+        -110.75
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "osm-way-352202060",
+   "nombre": "Laboratorios (nombre en OSM)",
+   "corto": "",
+   "tipo": "edificio",
+   "identificado": false,
+   "osm": [
+    "way/352202060"
+   ],
+   "pisos": 1,
+   "pisosFuente": "building:levels=1 en OSM",
+   "poligonos": [
+    {
+     "exterior": [
+      [
+       -78.8,
+       -87.71
+      ],
+      [
+       -80.18,
+       -77.89
+      ],
+      [
+       -114.55,
+       -82.7
+      ],
+      [
+       -113.18,
+       -92.53
+      ]
+     ],
+     "interiores": []
+    }
+   ]
+  },
+  {
+   "id": "osm-way-353889874",
+   "nombre": "Construcción sin identificar",
+   "corto": "",
+   "tipo": "edificio",
+   "identificado": false,
+   "osm": [
+    "way/353889874"
+   ],
+   "pisos": 2,
+   "pisosFuente": "building:levels=2 en OSM",
+   "poligonos": [
+    {
+     "exterior": [
+      [
+       9.76,
+       -65.13
+      ],
+      [
+       24.81,
+       -63.17
+      ],
+      [
+       18.86,
+       -17.31
+      ],
+      [
+       3.8,
+       -19.26
+      ]
+     ],
+     "interiores": []
+    }
+   ]
+  }
+ ],
+ "superficies": [
+  {
+   "tipo": "estacionamiento",
+   "osm": "way/479146992",
+   "poligonos": [
+    {
+     "exterior": [
+      [
+       27.01,
+       52.85
+      ],
+      [
+       44.5,
+       -48.52
+      ],
+      [
+       32.95,
+       -51.67
+      ],
+      [
+       23.16,
+       22.44
+      ],
+      [
+       18.97,
+       51.11
+      ],
+      [
+       27.7,
+       67.19
+      ],
+      [
+       37.85,
+       70.34
+      ]
+     ],
+     "interiores": []
+    }
+   ]
+  },
+  {
+   "tipo": "estacionamiento",
+   "osm": "way/479146994",
+   "poligonos": [
+    {
+     "exterior": [
+      [
+       -62.05,
+       -5.45
+      ],
+      [
+       -49.11,
+       -98.46
+      ],
+      [
+       -56.1,
+       -105.46
+      ],
+      [
+       -57.68,
+       -83.78
+      ],
+      [
+       -76.91,
+       -85.88
+      ],
+      [
+       -77.6,
+       -77.67
+      ],
+      [
+       -80.05,
+       -76.62
+      ],
+      [
+       -81.28,
+       -71.9
+      ],
+      [
+       -83.9,
+       -70.68
+      ],
+      [
+       -93.17,
+       19.88
+      ],
+      [
+       -111.52,
+       18.66
+      ],
+      [
+       -113.44,
+       28.1
+      ],
+      [
+       -114.49,
+       38.76
+      ],
+      [
+       -103.83,
+       38.06
+      ],
+      [
+       -93.33,
+       26.69
+      ],
+      [
+       -77.6,
+       28.26
+      ],
+      [
+       -73.41,
+       -6.69
+      ]
+     ],
+     "interiores": []
+    }
+   ]
+  },
+  {
+   "tipo": "cancha",
+   "osm": "way/1295836670",
+   "poligonos": [
+    {
+     "exterior": [
+      [
+       69,
+       101.41
+      ],
+      [
+       82.18,
+       104.79
+      ],
+      [
+       75.72,
+       129.99
+      ],
+      [
+       62.52,
+       126.6
+      ]
+     ],
+     "interiores": []
+    }
+   ]
+  },
+  {
+   "tipo": "cancha",
+   "osm": "way/1295836671",
+   "poligonos": [
+    {
+     "exterior": [
+      [
+       78.24,
+       64.79
+      ],
+      [
+       91.44,
+       68.16
+      ],
+      [
+       84.97,
+       93.36
+      ],
+      [
+       71.78,
+       89.98
+      ]
+     ],
+     "interiores": []
+    }
+   ]
+  }
+ ],
+ "caminos": [
+  {
+   "tipo": "servicio",
+   "osm": "way/894114545",
+   "puntos": [
+    [
+     86.67,
+     -89.04
+    ],
+    [
+     90.71,
+     -88.48
+    ],
+    [
+     89.86,
+     -78.96
+    ],
+    [
+     127.58,
+     -74.95
+    ],
+    [
+     130.67,
+     -90.15
+    ],
+    [
+     91.2,
+     -94.51
+    ],
+    [
+     90.71,
+     -88.48
+    ]
+   ]
+  },
+  {
+   "tipo": "servicio",
+   "osm": "way/953594046",
+   "puntos": [
+    [
+     -78.55,
+     -8.79
+    ],
+    [
+     -79.89,
+     -17.62
+    ],
+    [
+     -73.08,
+     -68.78
+    ],
+    [
+     -70.06,
+     -73.47
+    ],
+    [
+     -64.48,
+     -75.26
+    ],
+    [
+     -55.57,
+     -74.39
+    ]
+   ]
+  },
+  {
+   "tipo": "servicio",
+   "osm": "way/953594047",
+   "puntos": [
+    [
+     -51.43,
+     -136.27
+    ],
+    [
+     -51.52,
+     -103.53
+    ],
+    [
+     -55.57,
+     -74.39
+    ],
+    [
+     -56.1,
+     -70.57
+    ],
+    [
+     -62.69,
+     -33.15
+    ],
+    [
+     -64.14,
+     -18.4
+    ],
+    [
+     -65.26,
+     -11.37
+    ],
+    [
+     -68.16,
+     -9.58
+    ],
+    [
+     -74.41,
+     -9.02
+    ],
+    [
+     -78.55,
+     -8.79
+    ],
+    [
+     -80.56,
+     -4.89
+    ],
+    [
+     -83.13,
+     17.9
+    ],
+    [
+     -85.59,
+     23.93
+    ],
+    [
+     -89.61,
+     25.05
+    ],
+    [
+     -101.34,
+     28.4
+    ],
+    [
+     -102.79,
+     33.76
+    ],
+    [
+     -105.58,
+     36.56
+    ],
+    [
+     -132.73,
+     34.99
+    ]
+   ]
+  }
+ ],
+ "arboles": [],
+ "excluidos": []
+}

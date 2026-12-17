@@ -1,0 +1,60 @@
+{
+  "esime-azcapotzalco": {
+    "nombre": "ESIME Azcapotzalco",
+    "glb": "ESIME_Azcapotzalco_IPN.glb",
+    "areas": [
+      "way/290432521",
+      "way/353892326"
+    ]
+  },
+  "esime-culhuacan": {
+    "nombre": "ESIME Culhuacán",
+    "glb": "ESIME_Culhuacan_IPN.glb",
+    "areas": [
+      "way/27826613"
+    ]
+  },
+  "esime-ticoman": {
+    "nombre": "ESIME Ticomán",
+    "glb": "ESIME_Ticoman_IPN.glb",
+    "areas": [
+      "way/80790140"
+    ]
+  },
+  "esime-zacatenco": {
+    "nombre": "ESIME Zacatenco",
+    "glb": "ESIME_Zacatenco_IPN.glb",
+    "nota": "ESIME Zacatenco no tiene contorno propio en OSM: forma parte de la Unidad Profesional Adolfo López Mateos. El polígono encierra los edificios 1 a 5, el Z, los Laboratorios Pesados y sus patios.",
+    "poligono": [
+      [19.49715, -99.13578],
+      [19.5004, -99.1354],
+      [19.5005, -99.133],
+      [19.4996, -99.13262],
+      [19.4968, -99.13255]
+    ]
+  },
+  "upibi": {
+    "nombre": "UPIBI",
+    "glb": "UPIBI_IPN.glb",
+    "areas": [
+      "way/418851027"
+    ]
+  },
+  "upiicsa": {
+    "nombre": "UPIICSA",
+    "glb": "UPIICSA_IPN.glb",
+    "areas": [
+      "way/361182838"
+    ]
+  },
+  "upiita": {
+    "nombre": "UPIITA",
+    "glb": "UPIITA_IPN.glb",
+    "areas": [
+      "way/167566557"
+    ],
+    "adicionales": [
+      "way/167558032"
+    ]
+  }
+}

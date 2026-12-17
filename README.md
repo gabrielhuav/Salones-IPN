@@ -1,18 +1,20 @@
 # Salones IPN
 
-App para orientarse en la Escuela Superior de Cómputo del IPN. ESCOM tiene mapa georreferenciado, plano 2D, modelo 3D y rutas peatonales en planta baja. La app puede mostrar tu ubicación por GPS y guardar tus preferencias de visualización.
+App para orientarse en planteles del IPN. ESCOM tiene mapa georreferenciado, plano 2D, modelo 3D y rutas peatonales en planta baja. ESIME Azcapotzalco, Culhuacán, Ticomán y Zacatenco, UPIBI, UPIICSA y UPIITA tienen mapa, plano 2D y modelo 3D. La app puede mostrar tu ubicación por GPS y guardar tus preferencias de visualización.
 
 ## Qué incluye
 
 | Dónde | Planteles y funciones |
 | --- | --- |
-| Android para Google Play | **ESCOM**. Plano 2D, modelo 3D, rutas, GPS y mapas de OpenStreetMap, OSM Humanitario, CyclOSM y OpenTopoMap. |
+| Android para Google Play | **ESCOM** con plano 2D, modelo 3D y rutas. **ESIME Azcapotzalco, Culhuacán, Ticomán y Zacatenco**, **UPIBI**, **UPIICSA** y **UPIITA** con plano 2D y modelo 3D. GPS y mapas de OpenStreetMap, OSM Humanitario, CyclOSM y OpenTopoMap. |
 | Android de desarrollo | Interfaz de ESCOM y reconocimiento experimental con cámara y las galerías **Actual**, **Maestro confirmado** y **Combinado experimental**. |
 | Visores web | **ESCOM**, **ESIME Azcapotzalco, Culhuacán, Ticomán y Zacatenco**, **UPIBI**, **UPIICSA** y **UPIITA**. Los siete croquis adicionales ofrecen planta y relieve. |
 
 Abre el [selector de mapas del IPN](mapas-ipn/index.html) desde una copia local. Para ESCOM también puedes abrir el [visor autónomo de ESCOM](campus-escom/Visor_ESCOM_autonomo.html). La documentación de cada plantel indica el alcance de su croquis y las fuentes consultadas. [Mapa, fuentes y red de ESCOM](campus-escom/README.md)
 
 Los ocho mapas web están publicados en [gabrielhuav.github.io/Salones-IPN/mapas](https://gabrielhuav.github.io/Salones-IPN/mapas/) con el aviso «copyright @gabrielhuav» fijo. La copia publicada vive en `docs/mapas/` y se genera con [sitio-web](sitio-web/README.md).
+
+Los mapas móviles de los otros siete planteles se generan con huellas de OpenStreetMap y los identificadores de cada croquis. Cada plantel registra su identificación y sus pendientes en `MAPA_MOVIL.md`, por ejemplo el de [ESIME Zacatenco](campus-esime-zacatenco/MAPA_MOVIL.md). Para ver sus maquetas 3D en el navegador abre el [visor autónomo de los siete planteles](generador-planteles/Visor_planteles_autonomo.html). [Generador de mapas móviles](generador-planteles/README.md)
 
 ## Probar la app Android
 

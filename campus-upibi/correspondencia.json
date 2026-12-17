@@ -1,0 +1,12 @@
+{
+  "fuente": "Las huellas de OSM no tienen nombre y ninguna reproduce la planta octagonal del Edificio 02, que sería el ancla más clara del croquis. No se asignan IDs del croquis; todas las construcciones quedan sin identificar. CIIEMAD conserva su nombre de OSM.",
+  "edificios": [],
+  "omitidos": [
+    {"id": "edificio-01", "motivo": "Sin correspondencia segura en OSM."},
+    {"id": "edificio-02", "motivo": "OSM no tiene una huella octagonal."},
+    {"id": "edificio-03", "motivo": "Sin correspondencia segura en OSM."},
+    {"id": "edificio-04", "motivo": "Sin correspondencia segura en OSM."},
+    {"id": "edificio-05", "motivo": "Sin correspondencia segura en OSM."},
+    {"id": "edificio-06", "motivo": "Sin correspondencia segura en OSM."}
+  ]
+}

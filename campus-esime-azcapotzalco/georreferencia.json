@@ -1,0 +1,37 @@
+{
+  "descripcion": "ESIME Azcapotzalco · proyección local equirectangular desde el origen; geometría de OpenStreetMap, sin levantamiento.",
+  "plano": "plano_2d.png",
+  "ancho": 1400,
+  "alto": 1480,
+  "metrosPorUnidad": 1,
+  "superiorIzquierda": [
+    19.4908688833,
+    -99.1759053978
+  ],
+  "superiorDerecha": [
+    19.4908688833,
+    -99.1725702022
+  ],
+  "inferiorIzquierda": [
+    19.4875451167,
+    -99.1759053978
+  ],
+  "calibracion": {
+    "metodo": "x = (lon − lon0)·k·cos(lat0), z = −(lat − lat0)·k, con k = π·6378137/180. Las huellas se proyectan desde OSM con la misma fórmula, así que el plano y el GLB coinciden con OSM por construcción.",
+    "origen": [
+      19.489207,
+      -99.1742378
+    ],
+    "encuadre": {
+      "xMin": -175,
+      "xMax": 175,
+      "zMin": -185,
+      "zMax": 185,
+      "pxPorMetro": 4
+    },
+    "baseOsm": "2026-12-16T08:35:14Z",
+    "independiente": false,
+    "incertidumbreAbsolutaMetros": null,
+    "advertencia": "La exactitud depende del trazado de OSM, que no se contrastó con imagen ni con medidas de campo. No hereda la incertidumbre de ESCOM."
+  }
+}

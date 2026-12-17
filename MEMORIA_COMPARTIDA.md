@@ -6,6 +6,7 @@ Esta memoria registra las decisiones de funcionalidad y diseño que las dos apps
 
 | Funcionalidad | Comportamiento que comparten |
 | --- | --- |
+| Pantalla principal | Una sola pantalla con el campus a pantalla completa. La tarjeta se titula «Campus &lt;institución&gt;» y contiene el mensaje de ubicación, Mapa/2D/3D, **Tema ▾**, **⚙ Ajustes** y **Mapa ▾**. En Mapa y 2D, los botones flotantes son **Ruta**, **Reconocer edificio** si la sede tiene galería, la sigla de la institución para centrar la sede y **Ubicarme**. En 3D quedan **Ruta** e **Inclinar** o **Desde arriba**. El mensaje de ubicación nombra la sede activa. |
 | Ubicación y selección de sede | El usuario elige plantel y vista. El GPS requiere permiso y la vista puede abrirse en el centro del plantel. Navegar por una sede no cambia por sí solo el plantel guardado. |
 | Mapa, 2D y 3D | Los planos y los modelos de una sede se exportan de la maqueta canónica. El mapa georreferenciado, el plano y la vista 3D conservan el mismo encuadre de referencia. |
 | Tema y noche | Los controles permiten cambiar entre modos diurno y nocturno. Cada institución tiene su identidad. Al trasladar efectos entre web y móvil se documenta cuál visor los implementa. |
@@ -18,15 +19,34 @@ Esta memoria registra las decisiones de funcionalidad y diseño que las dos apps
 | App | Alcance de la separación |
 | --- | --- |
 | Salones UAM | Cinco unidades UAM. Rutas de Azcapotzalco y modelo, datos y galerías que utiliza la app UAM. Se mantiene la identidad de producción `ovh.gabrielhuav.salones`. |
-| Salones IPN | ESCOM en la app móvil. ESCOM y siete croquis del IPN en la web. Identificador propio `ovh.gabrielhuav.salonesipn`. |
+| Salones IPN | Ocho planteles en la app móvil: ESCOM con rutas y cámara de desarrollo; ESIME Azcapotzalco, Culhuacán, Ticomán y Zacatenco, UPIBI, UPIICSA y UPIITA con Mapa, 2D y 3D. ESCOM y siete croquis del IPN en la web. Identificador propio `ovh.gabrielhuav.salonesipn`. |
 
 Cada app compila sus recursos locales. Compartir la memoria y la lógica de navegación no introduce una dependencia en tiempo de ejecución entre los repositorios.
+
+## Diferencias vigentes entre las apps
+
+La revisión del 16 de diciembre de 2026 comparó Salones UAM 0.6.0 (11), en la rama `chore/separar-salones-ipn` (`7f2970a`), con Salones IPN 0.1.0 (1). Las dos apps Android comparten pantalla, controles, rutas, vista 3D y flujo de reconocimiento. Las diferencias siguientes son intencionales mientras no se registre otra decisión.
+
+| Punto | Salones UAM | Salones IPN | Decisión |
+| --- | --- | --- | --- |
+| Título y centrado | «Campus UAM» y botón «UAM». | «Campus IPN» y botón «IPN» desde esta revisión, en KMP y Flutter. Antes decía «ESCOM · IPN» y «Campus» en KMP, y «Campus ESCOM» y «ESCOM» en Flutter. | Formato común. |
+| Fondos de mapa | Nueve fondos, cinco de Esri, incluido el satélite. | Cuatro fondos de OpenStreetMap: OSM, OSM Humanitario, CyclOSM y OpenTopoMap. | IPN los conserva en su distribución de Google Play. UAM decide en su repositorio. |
+| Crédito y caché de teselas | Crédito como texto, sin caché HTTP. | Crédito enlazado a la licencia del fondo y caché HTTP de 32 MB. En la vista Mapa, los botones suben 20 dp para no tapar el crédito. | Pendiente de proponer en un PR de Salones UAM. |
+| Privacidad | La app no enlaza su política publicada. | **⚙ Ajustes** enlaza la política de privacidad. | Pendiente de proponer en un PR de Salones UAM. |
+| Cámara | Incluida en la versión de producción. | Sólo en la variante de depuración. La versión de Google Play no pide permiso de cámara. | IPN la mantiene así hasta validar el reconocimiento de ESCOM en campo. |
+| Galerías | La opción predeterminada se llama «Actual (0.5.0)» y las notas citan la prueba de Azcapotzalco. | La opción predeterminada se llama «Actual» y las notas resumen la evaluación de ESCOM. | Cada sede describe su propia evaluación. |
+| Identidad | Cinco unidades con su color, UAMito e ícono predeterminado de Android. | ESCOM `#006699`, burro blanco del IPN e ícono propio. Los otros siete planteles usan el guinda `#741D3C` del selector web mientras no se documente el color de cada escuela. | Particular de cada app. |
+| Sedes sin red peatonal | Cuajimalpa, Iztapalapa, Lerma y Xochimilco tienen Mapa, 2D y 3D sin rutas; sus maquetas se modelaron a mano en su editor. | Los siete planteles distintos de ESCOM tienen Mapa, 2D y 3D sin rutas. Sus maquetas salen de huellas de OSM con [generador-planteles](generador-planteles/README.md) y conservan los IDs del croquis web. | Mismo comportamiento en la app: sin red no hay botón **Ruta**. El generador desde OSM puede servir a UAM para un borrador, sin sustituir su método de modelado. |
+
+### Mapas generados desde OpenStreetMap (16 de diciembre de 2026)
+
+Salones IPN genera los mapas móviles de siete planteles a partir de huellas de OSM. El generador conserva el contrato de ESCOM: tres esquinas en `georreferencia.json`, PNG con y sin marca y GLB con y sin el grupo `Marca_copyright_modelo`. Sólo asigna un ID del croquis con evidencia (nombre de OSM coherente, forma inconfundible o etiqueta explícita); las demás huellas se dibujan sin nombre del plantel. La precisión es la del trazado de OSM, sin contraste de campo. Ver la ficha `MAPA_MOVIL.md` de cada plantel. La implementación Flutter de Salones IPN todavía sólo empaqueta ESCOM.
 
 ## Cómo actualizar esta memoria
 
 1. Si un cambio modifica el comportamiento común, registrar la decisión aquí e indicar en los PR de ambas apps qué se trasladó, qué dato es particular de una sede y qué pruebas se ejecutaron.
 2. Si el cambio sólo afecta un plantel, registrar fuentes, geometría, rutas y pendientes de campo en la carpeta del plantel.
-3. En cada entrega, comprobar instalación, selección de sede, mapa y rutas disponibles. En cambios de cámara, comprobar permiso, ausencia de coincidencia y apertura de destinos válidos. Al cambiar recursos, verificar sus huellas, sus IDs y el archivo que se empacó.
+3. En cada entrega, comprobar instalación, selección de sede, mapa y rutas disponibles. En cambios de cámara, comprobar permiso, ausencia de coincidencia y apertura de destinos válidos. Al cambiar recursos, verificar sus huellas, sus IDs y el archivo que se empacó. Si se mueven galerías auditadas, mover también su regla de `.gitattributes` y comprobar que Git guarda los mismos bytes.
 
 ## Arranque de la separación
 
