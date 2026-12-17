@@ -33,3 +33,28 @@ Ninguna diferencia justifica mover una huella sin la decisión de Gabriel.
 ## Pendientes
 
 El arbolado del poniente se ve más ralo que en la imagen porque `vida-vista.js` sólo planta donde el mapa del modelo es verde o tierra; revisar `esVerde` o añadir árboles fijos. No se compararon las vistas a nivel de piso zona por zona.
+
+## Revisión por zonas con antes y después · 17 de diciembre de 2026 (segunda pasada)
+
+Mismas tres franjas (x −150…−50, −50…50, 50…155). Por zona: una vista cenital y dos a nivel de piso (1.7 m), con los mismos encuadres antes y después (JSON de encuadres y capturas fuera del repositorio, en la entrega de la revisión).
+
+**Arbolado del poniente (pendiente de la primera pasada).** Causa medida: de los 437 puntos de copa de `referencia-aerea.js`, 167 caían sobre el suelo sin pavimentar del predio (`Predio_aproximado`, #b1be94), que `esVerde` no cuenta como verde; ahí se descartaban. Por franja se descartaban 95 de 127 (poniente), 50 de 131 (centro) y 96 de 179 (oriente; 60 de ellos sobre el asfalto del estacionamiento, que sigue sin árboles). Corrección (sólo vista): `mapaDeSuelo()` añade `esVerde.plantable`, que también admite el suelo del predio, y `vida.plantar` la usa; las personas siguen evitando sólo el área verde. Árboles en la vista: 104 → 369.
+
+**Evidencia.** «Guardar cambios» con este código, en el mismo equipo, idéntico byte a byte a la exportación de referencia del código anterior (dos GLB, dos PNG, `campus_editado.json` y `rutas.json`). `verificar-campus-escom.mjs`, `verificar-planteles-ipn.mjs` y `sitio-web/verificar.mjs` en verde; visor autónomo sin errores de consola.
+
+**Supuesto.** Un punto de copa sobre suelo sin pavimentar del predio es un árbol con el tronco ahí; la imagen sólo muestra la copa.
+
+**Pendientes.** CAFE sigue sin verificar bajo la copa. Esta pasada no volvió a consultar la imagen aérea (el acceso a Esri no estaba disponible en el entorno): no hay hileras, claros ni setos nuevos.
+
+### Observaciones de Gabriel sobre la vista (17 dic 2026)
+
+| Punto | Qué se encontró | Qué se hizo |
+| --- | --- | --- |
+| Bancas flotando | Las siete bancas de la explanada y las bancas de las mesas del área de estudio norte no tenían patas: el asiento quedaba 7 cm sobre el adoquín, sin apoyo. | Dos apoyos por banca en la explanada y dos por banca en las mesas del norte (90 nodos `Apoyo_de_banca`). No se movió ninguna banca. |
+| Cosas flotando en los techos | No son paneles solares: es la marca «copyright @gabrielhuav» (`Marca_copyright_modelo`), que flota sobre todo el predio por diseño. Las manchas grises de las azoteas son el tono observado, no objetos. | Sin cambio: la marca se conserva fija por regla. |
+| Explanada pequeña | Ya ocupa todo el hueco entre Gobierno, Laboratorios y los edificios 1 y 2: unos 40 × 38 m en el marco del campus. Esas huellas coinciden con la imagen aérea ±3 m. | Sin cambio. Agrandarla exige mover huellas de edificios: queda para Gabriel. Falta contrastar el adoquín con Esri. |
+| Falta la barda | El modelo no tenía cerca perimetral. | `Barda_perimetral` en el modelo: muro de 2,4 m, albardilla y pilastras cada 6 m sobre el contorno del predio (`site`). Vanos en el acceso de Gobierno (9 m, vehicular), en el de cafetería y donde un andador llega al borde (3,6 m). En la vista, ningún tronco queda a menos de 0,9 m del muro. |
+
+**Evidencia.** Exportación contra la referencia propia: `campus_editado.json` y `rutas.json` idénticos. GLB: 4 595 → 4 871 nodos, sólo altas (`Barda_perimetral`, 7 tramos, 9 muros, 9 albardillas, 160 pilastras y 90 apoyos de banca); ningún nodo previo cambió de posición. Plano: 6 854 píxeles distintos, todos a menos de 2 px del contorno del predio; mismo tamaño, 1220 × 1420. Comprobadores en verde; visor autónomo sin errores.
+
+**Supuestos.** El contorno `site` es aproximado; la barda lo sigue tal cual. Altura y acabado no medidos. El vano en el andador poniente (x ≈ −64, z ≈ 46) supone un acceso que no está en la lista de accesos: por confirmar. El acceso principal queda 56 m dentro del predio, así que no abre la barda. El polígono del estacionamiento oriente rebasa el contorno hasta 4,7 m en la esquina sureste; la barda corta ese asfalto, como ya se veía en la imagen aérea.

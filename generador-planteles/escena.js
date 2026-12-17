@@ -57,6 +57,19 @@ function dentro([x, z], anillo) {
   return si;
 }
 
+/** Anillo desplazado `d` metros hacia fuera (bisectriz de las normales de las aristas). */
+function ensanchar(anillo, d) {
+  let a2 = 0;
+  for (let i = 0; i < anillo.length; i++) { const [x1, z1] = anillo[i], [x2, z2] = anillo[(i + 1) % anillo.length]; a2 += x1 * z2 - x2 * z1; }
+  const s = a2 > 0 ? -1 : 1, n = anillo.length;
+  const normal = (p, q) => { const dx = q[0] - p[0], dz = q[1] - p[1], l = Math.hypot(dx, dz) || 1; return [s * dz / l, -s * dx / l]; };
+  return anillo.map((p, i) => {
+    const n1 = normal(anillo[(i - 1 + n) % n], p), n2 = normal(p, anillo[(i + 1) % n]);
+    const bx = n1[0] + n2[0], bz = n1[1] + n2[1], l = Math.hypot(bx, bz) || 1, c = Math.max(0.5, (bx * n1[0] + bz * n1[1]) / l);
+    return [p[0] + bx / l * d / c, p[1] + bz / l * d / c];
+  });
+}
+
 /** Franjas verticales pegadas a las fachadas (ventanas o cantos de losa), separadas `sep` metros hacia fuera. */
 function franjas(poligonos, niveles, sep) {
   const pos = [], nor = [];
@@ -233,6 +246,11 @@ export function construirMundo(maqueta) {
   mundo.name = `Plantel_${maqueta.unidad.slug}`;
   const suelo = losa(maqueta.predio.map(exterior => ({exterior})), 0, COLORES.suelo, 'Suelo_predio');
   mundo.add(suelo);
+  // Una construcción del croquis que OSM deja fuera del contorno no debe quedar sobre el vacío: se apoya en un suelo propio de 2 m alrededor.
+  for (const e of maqueta.edificios) {
+    const fuera = e.poligonos.some(p => p.exterior.some(q => !maqueta.predio.some(a => dentro(q, a))));
+    if (fuera) mundo.add(losa(e.poligonos.map(p => ({exterior: ensanchar(p.exterior, 2)})), 0, COLORES.suelo, `Suelo_anexo_${e.id}`));
+  }
 
   const capas = {jardin: 0.06, estacionamiento: 0.08, plaza: 0.1, cancha: 0.14, pista: 0.12, alberca: 0.16};
   const superficies = new THREE.Group();
