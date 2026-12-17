@@ -10,7 +10,7 @@ Abre `app-kmp/` en Android Studio y selecciona el módulo `androidApp`. Desde es
 .\gradlew.bat :shared:testAndroidHostTest :androidApp:assembleDebug
 ```
 
-El APK queda en `androidApp/build/outputs/apk/debug/androidApp-debug.apk`. La compilación inicial usa el identificador `ovh.gabrielhuav.salonesipn` y la versión `0.1.0` (1). Para instalar una variante de prueba junto a Salones IPN, añade `-PsalonesPrueba=true`. Esa variante se llama **Salones IPN Prueba** y usa `ovh.gabrielhuav.salonesipn.prueba`.
+El APK queda en `androidApp/build/outputs/apk/debug/androidApp-debug.apk`. La compilación inicial usa el identificador `ovh.gabrielhuav.salonesipn` y la versión `0.2.0` (2). Para instalar una variante de prueba junto a Salones IPN, añade `-PsalonesPrueba=true`. Esa variante se llama **Salones IPN Prueba** y usa `ovh.gabrielhuav.salonesipn.prueba`.
 
 Gradle toma los dos planos, los dos modelos GLB, la georreferencia y la red peatonal de [`campus-escom/`](../campus-escom/README.md). Son los mismos archivos que usa el visor web. De los otros siete planteles toma los planos, los modelos y la georreferencia que produce el [generador de mapas móviles](../generador-planteles/README.md); no tienen red peatonal. Sus croquis web se abren desde el [selector de mapas del IPN](../mapas-ipn/index.html).
 
