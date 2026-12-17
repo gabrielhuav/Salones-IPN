@@ -8,6 +8,8 @@ import {GLTFExporter} from 'exporter';
 import {construirMundo, rotulos as calcularRotulos} from 'escena';
 
 const EMBEBIDOS = window.PLANTELES_EMBEBIDOS ?? null;
+// Copia publicada (sitio-web/construir.mjs): sin exportación y con la marca siempre visible.
+const PUBLICADO = document.documentElement.dataset.copyright === 'fijo';
 
 const $ = id => document.getElementById(id);
 const lienzo = $('lienzo');
@@ -43,7 +45,7 @@ const planteles = EMBEBIDOS ? EMBEBIDOS.planteles : await fetch('planteles.json'
 for (const [slug, p] of Object.entries(planteles)) $('plantel').add(new Option(p.nombre, slug));
 const pedido = new URLSearchParams(location.search).get('plantel');
 if (pedido && planteles[pedido]) $('plantel').value = pedido;
-if (EMBEBIDOS) $('exportar').textContent = 'Descargar GLB y PNG';
+if (EMBEBIDOS && $('exportar')) $('exportar').textContent = 'Descargar GLB y PNG';
 
 function estado(texto) { $('estado').textContent = texto; }
 
@@ -81,7 +83,7 @@ async function cargar(slug) {
     return d;
   }));
   actualizarRotulos();
-  mundo.getObjectByName('Marca_copyright_modelo').visible = $('conMarca').checked;
+  mundo.getObjectByName('Marca_copyright_modelo').visible = PUBLICADO || ($('conMarca')?.checked ?? true);
   ver3d();
   history.replaceState(null, '', `?plantel=${slug}`);
   const ident = maqueta.edificios.filter(e => e.identificado).length;
@@ -228,6 +230,7 @@ async function guardar(blob, archivo) {
 }
 
 async function exportar() {
+  if (PUBLICADO) return;
   const boton = $('exportar');
   boton.disabled = true;
   const marca = mundo.getObjectByName('Marca_copyright_modelo');
@@ -253,10 +256,10 @@ async function exportar() {
 $('plantel').onchange = () => cargar($('plantel').value).catch(e => estado(e.message));
 $('vista3d').onclick = ver3d;
 $('planta').onclick = verPlanta;
-$('conMarca').onchange = () => { mundo.getObjectByName('Marca_copyright_modelo').visible = $('conMarca').checked; };
+if ($('conMarca')) $('conMarca').onchange = () => { mundo.getObjectByName('Marca_copyright_modelo').visible = PUBLICADO || $('conMarca').checked; };
 $('conRotulos').onchange = actualizarRotulos;
 $('conOsm').onchange = actualizarRotulos;
-$('exportar').onclick = exportar;
+if ($('exportar')) $('exportar').onclick = exportar;
 addEventListener('resize', ajustar);
 ajustar();
 await cargar($('plantel').value).catch(e => estado(e.message));

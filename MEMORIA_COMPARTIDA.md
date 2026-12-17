@@ -63,3 +63,7 @@ Rama `feature/escom-realismo`, desde `main`. Se trasladó a ESCOM la «capa de v
 ## ESCOM · referencia aérea, franjas y huellas · 17 de diciembre de 2026
 
 Fases 2 a 4 hechas en `feature/escom-referencia-aerea`. `muestreo-aereo.html` adaptado a ESCOM (+x ≈ este, +z ≈ sur) generó `referencia-aerea.js` desde Esri World Imagery z19: tono de azotea de 9 edificios (CAFE queda con el tono por defecto, bajo una copa) y 437 puntos de copa. La revisión por franjas la hice a mano, sin subagentes, y quedó en `referencia-zona-1/2/3.js`: 3 hileras, 2 árboles, 2 claros y 1 seto. La lista de huellas no pide mover nada; detalle y pendientes en `campus-escom/REVISION_AEREA_2026-12-17.md`. **Evidencia:** exportación completa idéntica byte a byte a la referencia del código anterior (dos GLB, dos PNG, JSON y rutas); visor autónomo sin errores de consola.
+
+## Cambio de plantel en la web y la app · 17 de diciembre de 2026
+
+Petición de Gabriel: poder cambiar de unidad desde cualquier unidad, en la web y en la app. Web: selector «Cambiar de plantel» en ESCOM y en los siete croquis, enlace «Ver en 3D» y las maquetas 3D de los siete planteles publicadas en `mapas/modelos/` con la marca fija y sin exportación. App: se integró la rama `mapas-planteles-ipn` (ocho planteles en «Tema ▾», con el aviso «¿Ir a…?» del formato de Salones UAM). Para Salones UAM sería el mismo comportamiento: un selector de unidad en cada visor web publicado.

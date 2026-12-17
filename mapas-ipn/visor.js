@@ -2,9 +2,22 @@
 (() => {
   'use strict';
   const mapa = window.MAPA_IPN;
+  // Los ocho mapas del IPN, para cambiar de plantel desde cualquiera. Rutas de la copia local; sitio-web/construir.mjs
+  // las cambia por las del sitio publicado. El último campo es el slug del modelo 3D (Visor_planteles_autonomo.html).
+  const PLANTELES_IPN = [
+    ['ESCOM', '../campus-escom/Visor_ESCOM_autonomo.html', ''],
+    ['ESIME Azcapotzalco', '../campus-esime-azcapotzalco/index.html', 'esime-azcapotzalco'],
+    ['ESIME Culhuacán', '../campus-esime-culhuacan/index.html', 'esime-culhuacan'],
+    ['ESIME Ticomán', '../campus-esime-ticoman/index.html', 'esime-ticoman'],
+    ['ESIME Zacatenco', '../campus-esime-zacatenco/index.html', 'esime-zacatenco'],
+    ['UPIBI', '../campus-upibi/index.html', 'upibi'],
+    ['UPIICSA', '../campus-upiicsa/index.html', 'upiicsa'],
+    ['UPIITA', '../campus-upiita/index.html', 'upiita'],
+  ];
+  const MODELOS_3D = '../generador-planteles/Visor_planteles_autonomo.html';
   const principal = document.getElementById('visor');
   principal.innerHTML = `
-    <header><p><a href="../mapas-ipn/index.html">Mapas del IPN</a></p><h1></h1><p class="introduccion"></p></header>
+    <header><p class="navegacion"><a href="../mapas-ipn/index.html">Mapas del IPN</a><label>Cambiar de plantel <select id="cambiarPlantel"></select></label><a id="modelo3d">Ver en 3D</a></p><h1></h1><p class="introduccion"></p></header>
     <section class="mesa"><div class="lamina">
       <div class="controles" aria-label="Vista del mapa">
         <button id="planta" aria-pressed="true">Planta</button>
@@ -18,6 +31,10 @@
       <select id="lugar"></select><div aria-live="polite"><h2 id="nombre"></h2>
       <p id="detalle"></p></div><a id="fuente">Consultar la fuente</a></aside></section>`;
   const porId = id => document.getElementById(id);
+  const actual = PLANTELES_IPN.find(([nombre]) => nombre === mapa.nombre);
+  for (const [nombre, ruta] of PLANTELES_IPN) porId('cambiarPlantel').add(new Option(nombre, ruta, false, nombre === mapa.nombre));
+  porId('cambiarPlantel').onchange = evento => { location.href = evento.target.value; };
+  if (actual && actual[2]) porId('modelo3d').href = MODELOS_3D + '?plantel=' + actual[2]; else porId('modelo3d').remove();
   principal.querySelector('h1').textContent = mapa.nombre;
   principal.querySelector('.introduccion').textContent = mapa.descripcion;
   porId('fuente').href = mapa.fuente;
