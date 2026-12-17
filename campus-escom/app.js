@@ -324,11 +324,17 @@ function mapaDeSuelo(){
  const verde=new Uint8Array(ancho*fondo);
  for(let k=0,n=0;n<verde.length;k+=4,n++){const R=tono(px[k]),G=tono(px[k+1]),B=tono(px[k+2]);
   verde[n]=(G>R*1.03&&G>B*1.06)||(R>B*1.2&&G>R*.8&&G>B*1.1&&R+G+B<2.25)?1:0;} // pasto, o tierra y pasto seco
+ // Suelo sin pavimentar del predio (`Predio_aproximado`, #b1be94; en este render plano sale ≈ 170,180,88). Revisión por zonas
+ // del 17 dic 2026: ahí caían 167 de los 437 puntos de copa observados en Esri y se descartaban (arbolado poniente ralo).
+ // Sólo el arbolado lo usa (`esVerde.plantable`); las personas siguen evitando sólo el área verde.
+ const predio=new Uint8Array(ancho*fondo);for(let k=0,n=0;n<predio.length;k+=4,n++)predio[n]=Math.abs(px[k]-170)<=10&&Math.abs(px[k+1]-180)<=10&&Math.abs(px[k+2]-88)<=12?1:0;
  const celda=(x,z)=>{const i=Math.floor((x-PLANO.xMin)*E),j=Math.floor((PLANO.zMax-z)*E);return i<0||j<0||i>=ancho||j>=fondo?-1:j*ancho+i;};
  const esVerde=(x,z)=>{const n=celda(x,z);return n>=0&&verde[n]===1;};
- esVerde.cercano=(x,z,radio=4)=>{let mejor=null,d2=radio*radio;
-  for(let dz=-radio;dz<=radio;dz+=.5)for(let dx=-radio;dx<=radio;dx+=.5){const d=dx*dx+dz*dz;if(d<d2&&esVerde(x+dx,z+dz)){d2=d;mejor=[x+dx,z+dz];}}
+ const cercano=prueba=>(x,z,radio=4)=>{let mejor=null,d2=radio*radio;
+  for(let dz=-radio;dz<=radio;dz+=.5)for(let dx=-radio;dx<=radio;dx+=.5){const d=dx*dx+dz*dz;if(d<d2&&prueba(x+dx,z+dz)){d2=d;mejor=[x+dx,z+dz];}}
   return mejor;};
+ esVerde.cercano=cercano(esVerde);
+ esVerde.plantable=(x,z)=>{const n=celda(x,z);return n>=0&&(verde[n]===1||predio[n]===1);};esVerde.plantable.cercano=cercano(esVerde.plantable);
  return esVerde;
 }
 // Vida del campus en la vista: azoteas con el tono observado (o el de la cubierta del modelo), autos en los cajones y arbolado
@@ -341,7 +347,7 @@ function vestirCampus(){
  const esVerde=mapaDeSuelo();
  // Observaciones a mano: las hileras se reparten en árboles con un vaivén fijo para que no queden en línea recta.
  const fijos=[...ARBOLES];for(const [x0,z0,x1,z1,paso,radio] of HILERAS){const n=Math.max(1,Math.round(Math.hypot(x1-x0,z1-z0)/paso)),largo=Math.hypot(x1-x0,z1-z0)||1,nx=-(z1-z0)/largo,nz=(x1-x0)/largo;for(let i=0;i<=n;i++){const d=((i*7)%3-1)*.9;fijos.push([x0+(x1-x0)*i/n+nx*d,z0+(z1-z0)*i/n+nz*d,radio*(.9+((i*5)%4)*.06)]);}}
- vida.plantar(ARBOLADO,esVerde,[...autos,...delModelo],{fijos,claros:CLAROS,setos:SETOS});
+ vida.plantar(ARBOLADO,esVerde.plantable,[...autos,...delModelo],{fijos,claros:CLAROS,setos:SETOS});
  vida.arboles.visible=$('trees').checked;vida.autos.visible=$('autos').checked;
  const caja=p=>[Math.min(...p.map(q=>q[0])),Math.min(...p.map(q=>q[1])),Math.max(...p.map(q=>q[0])),Math.max(...p.map(q=>q[1]))];
  const ctx={world,data,PLANO,X,Z,esVerde,autos,edificios:data.buildings.map(b=>{const poligonos=b.polygons.map(p=>poligono(b,p));return {id:b.id,datos:b,rects:poligonos.map(caja),poligonos};})};

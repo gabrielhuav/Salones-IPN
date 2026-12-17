@@ -33,3 +33,15 @@ Ninguna diferencia justifica mover una huella sin la decisión de Gabriel.
 ## Pendientes
 
 El arbolado del poniente se ve más ralo que en la imagen porque `vida-vista.js` sólo planta donde el mapa del modelo es verde o tierra; revisar `esVerde` o añadir árboles fijos. No se compararon las vistas a nivel de piso zona por zona.
+
+## Revisión por zonas con antes y después · 17 de diciembre de 2026 (segunda pasada)
+
+Mismas tres franjas (x −150…−50, −50…50, 50…155). Por zona: una vista cenital y dos a nivel de piso (1.7 m), con los mismos encuadres antes y después (JSON de encuadres y capturas fuera del repositorio, en la entrega de la revisión).
+
+**Arbolado del poniente (pendiente de la primera pasada).** Causa medida: de los 437 puntos de copa de `referencia-aerea.js`, 167 caían sobre el suelo sin pavimentar del predio (`Predio_aproximado`, #b1be94), que `esVerde` no cuenta como verde; ahí se descartaban. Por franja se descartaban 95 de 127 (poniente), 50 de 131 (centro) y 96 de 179 (oriente; 60 de ellos sobre el asfalto del estacionamiento, que sigue sin árboles). Corrección (sólo vista): `mapaDeSuelo()` añade `esVerde.plantable`, que también admite el suelo del predio, y `vida.plantar` la usa; las personas siguen evitando sólo el área verde. Árboles en la vista: 104 → 369.
+
+**Evidencia.** «Guardar cambios» con este código, en el mismo equipo, idéntico byte a byte a la exportación de referencia del código anterior (dos GLB, dos PNG, `campus_editado.json` y `rutas.json`). `verificar-campus-escom.mjs`, `verificar-planteles-ipn.mjs` y `sitio-web/verificar.mjs` en verde; visor autónomo sin errores de consola.
+
+**Supuesto.** Un punto de copa sobre suelo sin pavimentar del predio es un árbol con el tronco ahí; la imagen sólo muestra la copa.
+
+**Pendientes.** CAFE sigue sin verificar bajo la copa. Esta pasada no volvió a consultar la imagen aérea (el acceso a Esri no estaba disponible en el entorno): no hay hileras, claros ni setos nuevos.
