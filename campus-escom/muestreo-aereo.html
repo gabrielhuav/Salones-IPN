@@ -1,0 +1,81 @@
+<!doctype html><meta charset="utf-8"><title>Muestreo aéreo · ESCOM</title>
+<style>body{margin:0;background:#222;color:#fff;font:12px sans-serif}canvas{display:block;transform-origin:0 0}</style>
+<canvas id="c"></canvas>
+<script type="module">
+// Herramienta de consulta (adaptada de campus/muestreo-aereo.html de Salones UAM): deriva de Esri World Imagery z19 el color
+// de azotea de cada edificio de ESCOM y las manchas de copa. Uso: node campus-escom/server.mjs y abrir
+// http://127.0.0.1:8782/muestreo-aereo.html. window.resultado trae {azoteas, arboles} y window.modulo el texto de
+// referencia-aerea.js. window.rejilla(true) dibuja huellas, predio y una rejilla de 10 m del modelo para medir a ojo (±3 m).
+// La imagen sólo se consulta en el navegador: no se guarda ni se redistribuye.
+// Orientación de ESCOM: x = px − 895 y z = py − 390 (m); +x ≈ este y +z ≈ sur (georreferencia.json).
+const [d,geo]=await Promise.all(['campus_editado.json','georreferencia.json'].map(f=>fetch(f,{cache:'no-store'}).then(r=>r.json())));
+const E=geo.calibracion.encuadre,UL=geo.superiorIzquierda,UR=geo.superiorDerecha,LL=geo.inferiorIzquierda;
+const z=19,n=2**z,T=256;
+// modelo (x,z) → lat/lon interpolando las esquinas del plano; lat/lon → tesela fraccionaria.
+function aGrados(wx,wz){const u=(wx-E.xMin)*E.pxPorMetro/geo.ancho,v=(wz-E.zMin)*E.pxPorMetro/geo.alto;
+ return [UL[0]+u*(UR[0]-UL[0])+v*(LL[0]-UL[0]),UL[1]+u*(UR[1]-UL[1])+v*(LL[1]-UL[1])];}
+const aTesela=([lat,lon])=>[(lon+180)/360*n,(1-Math.log(Math.tan(lat*Math.PI/180)+1/Math.cos(lat*Math.PI/180))/Math.PI)/2*n];
+const esquinas=[[E.xMin,E.zMin],[E.xMax,E.zMin],[E.xMin,E.zMax],[E.xMax,E.zMax]].map(p=>aTesela(aGrados(...p)));
+const x0=Math.floor(Math.min(...esquinas.map(t=>t[0]))),x1=Math.floor(Math.max(...esquinas.map(t=>t[0])));
+const y0=Math.floor(Math.min(...esquinas.map(t=>t[1]))),y1=Math.floor(Math.max(...esquinas.map(t=>t[1])));
+const W=(x1-x0+1)*T,H=(y1-y0+1)*T;
+const c=document.getElementById('c');c.width=W;c.height=H;const g=c.getContext('2d',{willReadFrequently:true});
+await Promise.all([...Array(x1-x0+1).keys()].flatMap(i=>[...Array(y1-y0+1).keys()].map(j=>new Promise((ok,no)=>{const im=new Image();im.crossOrigin='anonymous';im.onload=()=>{g.drawImage(im,i*T,j*T);ok();};im.onerror=no;im.src=`https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/${z}/${y0+j}/${x0+i}`;}))));
+const aPixel=(wx,wz)=>{const [tx,ty]=aTesela(aGrados(wx,wz));return [(tx-x0)*T,(ty-y0)*T];};
+const img=g.getImageData(0,0,W,H).data;
+const px=(x,y)=>{x=Math.round(x);y=Math.round(y);if(x<0||y<0||x>=W||y>=H)return null;const k=(y*W+x)*4;return [img[k],img[k+1],img[k+2]];};
+const mediana=a=>{a.sort((p,q)=>p-q);return a[a.length>>1];};
+const X=p=>p-895,Z=p=>p-390;
+const dentro=(x,y,poly)=>{let v=false;for(let i=0,j=poly.length-1;i<poly.length;j=i++){const a=poly[i],b=poly[j];if((a[1]>y)!==(b[1]>y)&&x<(b[0]-a[0])*(y-a[1])/(b[1]-a[1])+a[0])v=!v;}return v;};
+const distBorde=(x,y,poly)=>{let m=Infinity;for(let i=0,j=poly.length-1;i<poly.length;j=i++){const [ax,ay]=poly[j],[bx,by]=poly[i],dx=bx-ax,dy=by-ay,l=dx*dx+dy*dy||1,t=Math.max(0,Math.min(1,((x-ax)*dx+(y-ay)*dy)/l));m=Math.min(m,Math.hypot(x-ax-t*dx,y-ay-t*dy));}return m;};
+const huellas=d.buildings.map(b=>({id:b.id,polys:b.polygons.map(poly=>poly.map(p=>[X(p[0])+(b.offsetX||0),Z(p[1])+(b.offsetZ||0)]))}));
+// 1) Azoteas: mediana de color en puntos a más de 2.5 m del borde de la huella (evita pretiles, sombras de fachada y copas vecinas).
+const azoteas={},muestras={};
+for(const h of huellas){const rs=[],gs=[],bs=[];for(const poly of h.polys){const xs=poly.map(p=>p[0]),zs=poly.map(p=>p[1]);
+  for(let wx=Math.min(...xs);wx<=Math.max(...xs);wx+=.8)for(let wz=Math.min(...zs);wz<=Math.max(...zs);wz+=.8){if(!dentro(wx,wz,poly)||distBorde(wx,wz,poly)<2.5)continue;const p=px(...aPixel(wx,wz));if(p){rs.push(p[0]);gs.push(p[1]);bs.push(p[2]);}}}
+ muestras[h.id]=rs.length;if(rs.length)azoteas[h.id]='#'+[mediana(rs),mediana(gs),mediana(bs)].map(v=>v.toString(16).padStart(2,'0')).join('');}
+// 2) Arbolado: celdas de 2 m con verde oscuro, dentro del predio y fuera de las huellas (margen 1.5 m).
+const predio=d.site.map(p=>[X(p[0]),Z(p[1])]);
+const enEdificio=(x,zz)=>huellas.some(h=>h.polys.some(poly=>dentro(x,zz,poly)||distBorde(x,zz,poly)<1.5));
+const P=window.P={exg:.045,lumMax:105,lumMin:28,paso:2};
+function celda(wx,wz){let r=0,gg=0,b=0,k=0,l2=0;for(let dx=-1;dx<=1;dx+=.5)for(let dz=-1;dz<=1;dz+=.5){const p=px(...aPixel(wx+dx,wz+dz));if(!p)continue;r+=p[0];gg+=p[1];b+=p[2];const l=(p[0]+p[1]+p[2])/3;l2+=l*l;k++;}
+ if(!k)return null;r/=k;gg/=k;b/=k;const lum=(r+gg+b)/3,s=r+gg+b||1;return {exg:(2*gg-r-b)/s,lum};}
+let rejillaVisible=false;
+window.calcular=()=>{const copa=new Map(),clave=(i,j)=>i+','+j;
+ for(let wx=E.xMin;wx<=E.xMax;wx+=P.paso)for(let wz=E.zMin;wz<=E.zMax;wz+=P.paso){if(!dentro(wx,wz,predio)||enEdificio(wx,wz))continue;const q=celda(wx,wz);if(q&&q.exg>P.exg&&q.lum<P.lumMax&&q.lum>P.lumMin)copa.set(clave(Math.round(wx/P.paso),Math.round(wz/P.paso)),q);}
+ // Rejilla triangular de 5 m con desplazamiento determinista; exige copa en la mayoría de las celdas vecinas.
+ let semilla=1151055;const azar=()=>(semilla=(semilla*1664525+1013904223)>>>0)/4294967296;const arboles=[];
+ for(let fila=0,wz=E.zMin;wz<=E.zMax;wz+=4.6,fila++)for(let wx=E.xMin+(fila%2?2.65:0);wx<=E.xMax;wx+=5.3){const x=wx+(azar()-.5)*2.6,zz=wz+(azar()-.5)*2.6;let enCopa=0,total=0;
+   for(let i=-2;i<=2;i++)for(let j=-2;j<=2;j++){total++;if(copa.has(clave(Math.round(x/P.paso)+i,Math.round(zz/P.paso)+j)))enCopa++;}
+   const f=enCopa/total;if(f>.5&&copa.has(clave(Math.round(x/P.paso),Math.round(zz/P.paso))))arboles.push([+x.toFixed(1),+zz.toFixed(1),+(2.6+f*2.6+azar()*1.2).toFixed(1)]);}
+ window.resultado={azoteas,muestras,arboles,celdasCopa:copa.size,teselas:{z,x0,x1,y0,y1}};dibujar();
+ return {azoteas:Object.keys(azoteas).length,arboles:arboles.length,celdasCopa:copa.size};};
+function dibujar(){g.putImageData(new ImageData(new Uint8ClampedArray(img),W,H),0,0);const linea=(pts,color,ancho)=>{g.strokeStyle=color;g.lineWidth=ancho;g.beginPath();pts.forEach((p,i)=>{const q=aPixel(...p);i?g.lineTo(...q):g.moveTo(...q);});g.closePath();g.stroke();};
+ linea(predio,'#ff0',2);g.fillStyle='rgba(255,0,255,.5)';for(const a of window.resultado.arboles){const q=aPixel(a[0],a[1]);g.beginPath();g.arc(q[0],q[1],a[2]/.28*.6,0,7);g.fill();}
+ for(const h of huellas){h.polys.forEach(p=>linea(p,'#0ff',2));const q=aPixel(...h.polys[0][0]);g.fillStyle='#fff';g.font='bold 18px sans-serif';g.fillText(h.id,q[0]+4,q[1]+18);}
+ for(const p of d.parkingPolygons||[])linea(p.polygon.map(q=>[X(q[0]),Z(q[1])]),'#f80',2);
+ for(const p of d.gates||[]){const q=aPixel(X(p.point[0]),Z(p.point[1]));g.fillStyle='#f33';g.fillRect(q[0]-5,q[1]-5,10,10);}
+ if(rejillaVisible){g.font='11px sans-serif';for(let x=Math.ceil(E.xMin/10)*10;x<=E.xMax;x+=10){g.strokeStyle=x%50?'rgba(255,255,255,.25)':'rgba(255,255,255,.6)';g.lineWidth=1;g.beginPath();g.moveTo(...aPixel(x,E.zMin));g.lineTo(...aPixel(x,E.zMax));g.stroke();if(!(x%20)){g.fillStyle='#fff';g.fillText('x'+x,...aPixel(x+.5,E.zMin+6));}}
+  for(let zz=Math.ceil(E.zMin/10)*10;zz<=E.zMax;zz+=10){g.strokeStyle=zz%50?'rgba(255,255,255,.25)':'rgba(255,255,255,.6)';g.beginPath();g.moveTo(...aPixel(E.xMin,zz));g.lineTo(...aPixel(E.xMax,zz));g.stroke();if(!(zz%20)){g.fillStyle='#fff';g.fillText('z'+zz,...aPixel(E.xMin+2,zz-.5));}}}}
+window.rejilla=(si=true)=>{rejillaVisible=si;dibujar();};
+// Punto de la pantalla (coordenadas del navegador) → modelo (x, z), invirtiendo la afinidad local de aPixel. Para medir a ojo.
+window.enModelo=(sx,sy)=>{const r=c.getBoundingClientRect(),cx=(sx-r.left)*W/r.width,cy=(sy-r.top)*H/r.height;const o=aPixel(0,0),ex=aPixel(1,0),ez=aPixel(0,1);const a=ex[0]-o[0],b=ez[0]-o[0],cc=ex[1]-o[1],dd=ez[1]-o[1],det=a*dd-b*cc,u=cx-o[0],v=cy-o[1];return [+((u*dd-b*v)/det).toFixed(1),+((a*v-cc*u)/det).toFixed(1)];};
+window.sinPuntos=(si=true)=>{if(si){window._a??=resultado.arboles;resultado.arboles=[];}else if(window._a)resultado.arboles=window._a;dibujar();};
+window.ver=(cx=.5,cy=.5,s=innerWidth/W)=>{c.style.transform=`translate(${innerWidth/2}px,${innerHeight/2}px) scale(${s}) translate(${-cx*W}px,${-cy*H}px)`;};
+// Encuadra un punto del modelo (x, z) con el aumento s; útil para revisar a ojo cada franja.
+window.mirar=(wx,wz,s=1)=>{const [a,b]=aPixel(wx,wz);ver(a/W,b/H,s);};
+window.modulo=()=>{const r=window.resultado,fecha=new Date().toISOString().slice(0,10);const dec=r.arboles.flatMap(a=>a.map(v=>Math.round(v*10)));
+ return `// referencia-aerea.js · Datos derivados de la imagen aérea del predio de ESCOM (sólo vista).
+// Fuente: Esri World Imagery (Esri, Maxar, Earthstar Geographics), teselas z19 x ${r.teselas.x0}–${r.teselas.x1}, y ${r.teselas.y0}–${r.teselas.y1},
+// consultadas el ${fecha} y llevadas al modelo con georreferencia.json. La imagen no se guarda en el repositorio: sólo observaciones.
+// Se regenera con muestreo-aereo.html. Son estimaciones visuales, no un levantamiento:
+//  · AZOTEAS: mediana de color a más de 2.5 m del borde de cada huella (puede incluir sombras, equipos o copas que tapan la cubierta).
+//  · ARBOLADO: puntos sobre manchas de copa (verde oscuro) dentro del predio y fuera de las huellas; no es un inventario de árboles.
+// Las observaciones a mano de cada franja están en referencia-zona-1/2/3.js; app.js las une con estas listas.
+export const FUENTE_AEREA = 'Esri World Imagery (Esri, Maxar, Earthstar Geographics), z19, consulta del ${fecha}';
+export const AZOTEAS = ${JSON.stringify(r.azoteas)};
+// x, z y radio de copa en decímetros del modelo, tres valores por punto.
+export const ARBOLADO = new Int16Array([${dec.join(',')}]);
+`;};
+window.listo=calcular();ver();
+</script>
