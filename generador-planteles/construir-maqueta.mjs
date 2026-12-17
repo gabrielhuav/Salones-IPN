@@ -6,7 +6,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import vm from 'node:vm';
 import {fileURLToPath} from 'node:url';
-import {proyeccion, anillosDe, area, centroide, puntoEnAnillo, recortarZ} from './geometria.mjs';
+import {proyeccion, anillosDe, area, centroide, puntoEnAnillo, recortarZ, recortarPolilinea} from './geometria.mjs';
 
 const aqui = path.dirname(fileURLToPath(import.meta.url));
 const raiz = path.resolve(aqui, '..');
@@ -151,14 +151,8 @@ export async function construir(slug) {
         }
         continue;
       }
-      // Sólo los tramos cuyo punto medio queda dentro del predio.
-      let tramo = [];
-      const cerrar = () => { if (tramo.length > 1) caminos.push({tipo: clase.tipo, osm: elemento.osm, puntos: tramo}); tramo = []; };
-      for (let i = 1; i < puntos.length; i++) {
-        const medio = [(puntos[i - 1][0] + puntos[i][0]) / 2, (puntos[i - 1][1] + puntos[i][1]) / 2];
-        if (dentro(medio)) { if (!tramo.length) tramo.push(puntos[i - 1]); tramo.push(puntos[i]); } else cerrar();
-      }
-      cerrar();
+      // Sólo lo que queda dentro del predio: el tramo se corta justo en el borde para que no sobresalga del suelo.
+      for (const tramo of recortarPolilinea(puntos, predio)) caminos.push({tipo: clase.tipo, osm: elemento.osm, puntos: tramo});
       continue;
     }
     const poligonos = poligonosDe(elemento, aModelo);
