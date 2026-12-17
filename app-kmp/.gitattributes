@@ -11,5 +11,5 @@ gradlew text eol=lf
 *.jar binary
 *.png binary
 
-# Las galerías auditadas conservan sus hashes en todos los sistemas.
-androidApp/src/main/assets/reconocimiento/corpus/**/*.json -text whitespace=cr-at-eol
+# Las galerías auditadas conservan sus hashes en todos los sistemas. Sólo las empaca la variante de depuración.
+androidApp/src/debug/assets/reconocimiento/corpus/**/*.json -text whitespace=cr-at-eol
