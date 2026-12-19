@@ -16,6 +16,8 @@ Gabriel vio la segunda ronda: «ya se ve mejor pero no está al nivel de la UAM�
 | Autos | 1 376 | Dos tercios de los cajones de la segunda ronda | Decorativos, no son un conteo |
 | Personas | 404 | En los andadores peatonales y en las entradas | Decorativas |
 
+El suelo sin pavimentar del predio pasa del beige, que se leía como una explanada de concreto en todo el plantel, al tono que usan ESCOM y la UAM (`#b1be94`, verde terroso). Lo pavimentado va encima. Los jardines de OSM y del croquis quedan un poco más verdes para distinguirse.
+
 Del croquis de cada plantel, con su cita en `correspondencia.json`:
 
 - **ESIME Zacatenco.** Testeros de ladrillo en los edificios 1 a 5 con su número, y «ESIME 1» en el edificio 1 («las letras metálicas ESIME y el número 1 sobre ladrillo»). El croquis lo dice de los edificios 1, 2 y 5; el 3 y el 4 se tratan igual por analogía. El rótulo va en los dos extremos porque el croquis no dice cuál.
@@ -33,5 +35,5 @@ Autos y personas pasan de la vista al GLB, como en las unidades de la UAM; `vida
 ## Pendiente
 
 - **Detalle de cada edificio.** Lo que más distingue a la UAM (columnatas, celosías, marquesinas, juntas, materiales y equipos de azotea observados en fotos e imagen aérea) necesita fotos o la imagen aérea de cada plantel.
-- **Suelo sin clasificar.** OSM no dice si es pasto, plaza o estacionamiento en buena parte de ESIME Azcapotzalco, Culhuacán y Ticomán.
+- **Suelo sin clasificar.** OSM no dice si es pasto, plaza o estacionamiento en buena parte de ESIME Azcapotzalco, Culhuacán y Ticomán; se dibuja como suelo sin pavimentar, igual que en ESCOM.
 - **Confirmar con Gabriel** la barda y los árboles ilustrativos de la segunda ronda.
