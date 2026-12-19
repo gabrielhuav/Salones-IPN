@@ -65,7 +65,7 @@ function tramoAnillo(anillo, s0, s1, perimetro) {
  * Barda sobre el contorno del predio. caminos: [{tipo, puntos}] sin recortar (en metros).
  * Un acceso es un punto donde un camino cruza el contorno o termina a menos de 3 m de él.
  */
-export function barda(predio, caminos, {alto = 2.4, accesoServicio = 7, accesoPeatonal = 3.5} = {}) {
+export function barda(predio, caminos, {alto = 2.4, accesoServicio = 7, accesoPeatonal = 3.5, extras = []} = {}) {
   const tramos = [], accesos = [];
   for (const [k, anillo] of predio.entries()) {
     const cortes = [];
@@ -92,6 +92,8 @@ export function barda(predio, caminos, {alto = 2.4, accesoServicio = 7, accesoPe
         if (distAnillo(extremo, anillo) < 3) cortes.push({p: extremo, ancho, tipo: c.tipo});
       }
     }
+    // Accesos que no salen de un camino de OSM (p. ej. del croquis georreferenciado de UPIITA).
+    for (const x of extras) if (distAnillo(x.p, anillo) < 6) cortes.push(x);
     const perimetro = sobreAnillo(anillo[0], anillo).perimetro;
     // Se agrupan los cortes cercanos (menos de 6 m) en un solo acceso, con el ancho mayor.
     const enS = cortes.map(c => ({...c, s: sobreAnillo(c.p, anillo).s})).sort((a, b) => a.s - b.s);
@@ -238,4 +240,217 @@ export function superficieEntre(a, b, [t0, t1]) {
   const [ua, ub] = c >= 0 ? [u0 + (u1 - u0) * t0, u0 + (u1 - u0) * t1] : [u1 - (u1 - u0) * t1, u1 - (u1 - u0) * t0];
   const W = (u, v) => [r2(u * c - v * s), r2(u * s + v * c)];
   return {exterior: [W(ua, v0), W(ub, v0), W(ub, v1), W(ua, v1)], interiores: []};
+}
+
+// ───────────── Tercera ronda: entradas, banquetas, mobiliario, casetas, azoteas, autos y personas ─────────────
+// Mismo criterio: reglas fijas sobre la geometría de OSM; nada de esto es levantamiento. Cada grupo lleva su nota en maqueta.json.
+
+const dentroDeAlguno = (p, anillos) => anillos.some(a => puntoEnAnillo(p, a));
+function normalHaciaFuera(a, b, anillo) {
+  const l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1;
+  let nx = (b[1] - a[1]) / l, nz = -(b[0] - a[0]) / l;
+  const m = [(a[0] + b[0]) / 2 + nx * 0.3, (a[1] + b[1]) / 2 + nz * 0.3];
+  if (puntoEnAnillo(m, anillo)) { nx = -nx; nz = -nz; }
+  return [nx, nz];
+}
+
+/** Entradas: donde un andador peatonal de OSM termina a menos de 2.5 m de una fachada. Máximo tres por construcción. */
+export function entradas(edificios, caminos) {
+  const salida = [];
+  for (const e of edificios) {
+    if (e.tipo === 'cubierta') continue;
+    const anillos = e.poligonos.map(p => p.exterior);
+    const propias = [];
+    for (const c of caminos.filter(c => c.tipo === 'peatonal')) {
+      for (const q of [c.puntos[0], c.puntos[c.puntos.length - 1]]) {
+        for (const anillo of anillos) {
+          let mejor = null;
+          for (let i = 0; i < anillo.length; i++) {
+            const a = anillo[i], b = anillo[(i + 1) % anillo.length], d = distSeg(q, a, b);
+            if (d < 2.5 && (!mejor || d < mejor.d)) mejor = {d, a, b};
+          }
+          if (!mejor) continue;
+          const {a, b} = mejor, l = Math.hypot(b[0] - a[0], b[1] - a[1]);
+          if (l < 4) continue;
+          const t = Math.max(2 / l, Math.min(1 - 2 / l, ((q[0] - a[0]) * (b[0] - a[0]) + (q[1] - a[1]) * (b[1] - a[1])) / (l * l)));
+          const p = [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
+          if (propias.some(o => Math.hypot(o.x - p[0], o.z - p[1]) < 10)) continue;
+          const [nx, nz] = normalHaciaFuera(a, b, anillo);
+          propias.push({id: e.id, x: r2(p[0]), z: r2(p[1]), nx: r2(nx), nz: r2(nz), giro: Math.round(Math.atan2(b[1] - a[1], b[0] - a[0]) * 1e4) / 1e4});
+        }
+      }
+    }
+    salida.push(...propias.slice(0, 3));
+  }
+  return salida;
+}
+
+/** Puntos a lo largo de una polilínea cada `paso` m, desplazados `lado` m a la izquierda. */
+function aLoLargo(puntos, paso, lado, inicio = paso / 2) {
+  const res = [];
+  let resto = inicio;
+  for (let i = 1; i < puntos.length; i++) {
+    const [ax, az] = puntos[i - 1], [bx, bz] = puntos[i], l = Math.hypot(bx - ax, bz - az);
+    if (l < 0.01) continue;
+    const ux = (bx - ax) / l, uz = (bz - az) / l;
+    let d = resto;
+    for (; d <= l; d += paso) res.push({x: ax + ux * d - uz * lado, z: az + uz * d + ux * lado, giro: Math.atan2(uz, ux)});
+    resto = d - l;
+  }
+  return res;
+}
+
+/**
+ * Mobiliario ilustrativo: luminarias cada 24 m a un lado de los caminos, bancas cada 36 m del otro lado de los andadores
+ * (con bote de basura junto a una de cada dos) y dos bancas a los lados de cada entrada.
+ */
+export function mobiliario({predio, edificios, superficies, caminos, entradas: ents = [], barda = null}) {
+  const huellas = edificios.flatMap(e => e.poligonos.map(p => p.exterior));
+  const duras = superficies.filter(s => ['cancha', 'pista', 'alberca', 'estacionamiento'].includes(s.tipo)).flatMap(s => s.poligonos.map(p => p.exterior));
+  const deportes = superficies.filter(s => ['cancha', 'pista', 'alberca'].includes(s.tipo)).flatMap(s => s.poligonos.map(p => p.exterior));
+  // Las luminarias sí pueden ir dentro de un estacionamiento; bancas y botes no.
+  const libreLuz = p => dentroDeAlguno([p.x, p.z], predio) && !predio.some(a => distAnillo([p.x, p.z], a) < 1.5) &&
+    !huellas.some(h => puntoEnAnillo([p.x, p.z], h) || distAnillo([p.x, p.z], h) < 1.5) && !deportes.some(h => puntoEnAnillo([p.x, p.z], h)) &&
+    !caminos.some(c => distPolilinea([p.x, p.z], c.puntos) < (c.tipo === 'servicio' ? 3.2 : 1.4));
+  const libre = (p, margen) => dentroDeAlguno([p.x, p.z], predio) && !predio.some(a => distAnillo([p.x, p.z], a) < 1.5) &&
+    !huellas.some(h => puntoEnAnillo([p.x, p.z], h) || distAnillo([p.x, p.z], h) < margen) && !duras.some(h => puntoEnAnillo([p.x, p.z], h)) &&
+    !caminos.some(c => distPolilinea([p.x, p.z], c.puntos) < (c.tipo === 'servicio' ? 3.2 : 1.4));
+  const lejos = (lista, p, d) => !lista.some(q => Math.hypot(q.x - p.x, q.z - p.z) < d);
+  const luminarias = [], bancas = [], botes = [];
+  for (const c of caminos) {
+    const lado = c.tipo === 'servicio' ? 3.4 : 1.7;
+    for (const p of aLoLargo(c.puntos, 24, lado)) if (libreLuz(p) && lejos(luminarias, p, 14)) luminarias.push(p);
+    if (c.tipo !== 'peatonal') continue;
+    let k = 0;
+    for (const p of aLoLargo(c.puntos, 36, -1.8, 18)) {
+      if (!libre(p, 2) || !lejos(bancas, p, 12) || !lejos(luminarias, p, 3)) continue;
+      bancas.push(p);
+      if (k++ % 2 === 0) { const b = {x: p.x + Math.cos(p.giro) * 1.6, z: p.z + Math.sin(p.giro) * 1.6, giro: p.giro}; if (libre(b, 1.5)) botes.push(b); }
+    }
+  }
+  for (const e of ents) {
+    const gx = Math.cos(e.giro), gz = Math.sin(e.giro);
+    for (const s of [-1, 1]) {
+      const p = {x: e.x + e.nx * 3.2 + gx * s * 3.2, z: e.z + e.nz * 3.2 + gz * s * 3.2, giro: e.giro};
+      if (libre(p, 1.2) && lejos(bancas, p, 2)) bancas.push(p);
+    }
+  }
+  const red = p => ({x: r2(p.x), z: r2(p.z), giro: Math.round(p.giro * 1e4) / 1e4});
+  return {luminarias: luminarias.map(red), bancas: bancas.map(red), botes: botes.map(red)};
+}
+
+/** Caseta de vigilancia y pluma en cada acceso vehicular de la barda, del lado de dentro. */
+export function casetas(barda, predio, edificios, superficies = []) {
+  if (!barda) return [];
+  const huellas = edificios.flatMap(e => e.poligonos.map(p => p.exterior));
+  const duras = superficies.filter(s => s.tipo !== 'jardin').flatMap(s => s.poligonos.map(p => p.exterior));
+  const salida = [];
+  for (const a of barda.accesos.filter(a => a.tipo === 'servicio')) {
+    const anillo = predio[a.contorno];
+    const {s} = sobreAnillo([a.x, a.z], anillo);
+    const p0 = puntoEn(anillo, s), p1 = puntoEn(anillo, (s + 1) % sobreAnillo(anillo[0], anillo).perimetro);
+    const l = Math.hypot(p1[0] - p0[0], p1[1] - p0[1]) || 1, ux = (p1[0] - p0[0]) / l, uz = (p1[1] - p0[1]) / l;
+    let nx = -uz, nz = ux;
+    if (!puntoEnAnillo([a.x + nx * 3, a.z + nz * 3], anillo)) { nx = -nx; nz = -nz; }
+    const lado = a.ancho / 2 + 2.2;
+    const c = [a.x + nx * 3.5 + ux * lado, a.z + nz * 3.5 + uz * lado];
+    if (huellas.some(h => puntoEnAnillo(c, h) || distAnillo(c, h) < 2) || duras.some(h => puntoEnAnillo(c, h) || distAnillo(c, h) < 1.5)) continue;
+    salida.push({x: r2(c[0]), z: r2(c[1]), giro: Math.round(Math.atan2(uz, ux) * 1e4) / 1e4,
+      pluma: {x: r2(a.x + nx * 2.5 + ux * (a.ancho / 2 - 0.3)), z: r2(a.z + nz * 2.5 + uz * (a.ancho / 2 - 0.3)), largo: r2(a.ancho - 0.8)}});
+  }
+  return salida;
+}
+
+/** Tinacos y cubo de escalera ilustrativos sobre las azoteas: dentro de la huella, a más de 1.5 m del borde. */
+export function azoteas(edificios) {
+  const salida = [];
+  for (const e of edificios) {
+    if (e.tipo === 'cubierta') continue;
+    const anillo = e.poligonos.reduce((m, p) => (area(p.exterior) > area(m) ? p.exterior : m), e.poligonos[0].exterior);
+    const sup = area(anillo);
+    if (sup < 150) continue;
+    const r = rectangulo(anillo), c = Math.cos(r.angulo), s = Math.sin(r.angulo);
+    const W = (u, v) => [r.centro[0] + u * c - v * s, r.centro[1] + u * s + v * c];
+    const ok = q => puntoEnAnillo(q, anillo) && distAnillo(q, anillo) > 1.8;
+    const tinacos = [], n = Math.max(1, Math.min(6, Math.round(sup / 500)));
+    // Fila de tinacos cerca de un extremo del eje largo; si no caben, cerca del centro.
+    for (const base of [r.largo * 0.32, -r.largo * 0.32, 0]) {
+      for (let k = 0; k < n && tinacos.length < n; k++) {
+        const q = W(base + (k - (n - 1) / 2) * 1.9, r.ancho * 0.18);
+        if (ok(q) && !tinacos.some(t => Math.hypot(t[0] - q[0], t[1] - q[1]) < 1.6)) tinacos.push(q);
+      }
+      if (tinacos.length) break;
+    }
+    const escalera = sup >= 400 ? [W(-r.largo * 0.32, -r.ancho * 0.15), W(r.largo * 0.32, -r.ancho * 0.15), W(0, 0)].find(ok) : null;
+    salida.push({id: e.id, tinacos: tinacos.map(q => q.map(r2)), ...(escalera ? {escalera: escalera.map(r2), giro: Math.round(r.angulo * 1e4) / 1e4} : {})});
+  }
+  return salida;
+}
+
+/** Guarniciones: el borde de cada estacionamiento y los dos lados de cada camino de servicio (polilíneas a ±2.6 m). */
+export function guarniciones(superficies, caminos, predio) {
+  const bordes = superficies.filter(s => s.tipo === 'estacionamiento').flatMap(s => s.poligonos.map(p => [...p.exterior, p.exterior[0]].map(q => q.map(r2))));
+  const desplazar = (pts, d) => pts.map((p, i) => {
+    const a = pts[Math.max(0, i - 1)], b = pts[Math.min(pts.length - 1, i + 1)], l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1;
+    return [r2(p[0] - (b[1] - a[1]) / l * d), r2(p[1] + (b[0] - a[0]) / l * d)];
+  });
+  const viales = [];
+  for (const c of caminos.filter(c => c.tipo === 'servicio')) for (const d of [-2.6, 2.6]) {
+    const linea = desplazar(c.puntos, d).filter(q => dentroDeAlguno(q, predio));
+    if (linea.length > 1) viales.push(linea);
+  }
+  return {estacionamientos: bordes, viales, ejes: caminos.filter(c => c.tipo === 'servicio').map(c => c.puntos)};
+}
+
+/** Autos en dos tercios de los cajones y personas en los andadores: decorativos y deterministas, no son un conteo. */
+export function vida({entorno, caminos, edificios}) {
+  const azar = azarDe(20261219);
+  const autos = [];
+  const casetas = entorno.casetas ?? [];
+  for (const c of entorno.cajones ?? []) for (const [x, z, ang] of c.plazas) {
+    if (azar() > 0.66) continue;
+    if (casetas.some(k => Math.hypot(k.x - x, k.z - z) < 4 || Math.hypot(k.pluma.x - x, k.pluma.z - z) < 4)) continue;
+    autos.push([x, z, Math.round((ang + (azar() < 0.5 ? Math.PI : 0) + (azar() - 0.5) * 0.06) * 1e4) / 1e4, Math.floor(azar() * 10)]);
+  }
+  const huellas = edificios.flatMap(e => e.poligonos.map(p => p.exterior));
+  const personas = [];
+  for (const c of caminos.filter(c => c.tipo === 'peatonal')) {
+    for (const p of aLoLargo(c.puntos, 11 + azar() * 8, (azar() - 0.5) * 1.4, azar() * 10)) {
+      if (huellas.some(h => puntoEnAnillo([p.x, p.z], h)) || azar() < 0.35) continue;
+      personas.push([r2(p.x), r2(p.z), Math.round(azar() * 62832) / 1e4, Math.floor(azar() * 100)]);
+      if (personas.length >= 160) break;
+    }
+  }
+  for (const e of entorno.entradas ?? []) personas.push([r2(e.x + e.nx * 2.2), r2(e.z + e.nz * 2.2), Math.round(azar() * 62832) / 1e4, Math.floor(azar() * 100)]);
+  return {autos, personas};
+}
+
+/** Punto medio entre las fachadas más cercanas de dos construcciones (para el asta bandera de UPIICSA). */
+export function puntoEntre(a, b) {
+  let mejor = null;
+  for (const pa of a.poligonos.flatMap(p => p.exterior)) for (const pb of b.poligonos.flatMap(p => p.exterior)) {
+    const d = Math.hypot(pa[0] - pb[0], pa[1] - pb[1]);
+    if (!mejor || d < mejor.d) mejor = {d, p: [(pa[0] + pb[0]) / 2, (pa[1] + pb[1]) / 2]};
+  }
+  return mejor.p.map(r2);
+}
+
+/** Testeros (muros de los extremos del eje largo) de una construcción: aristas casi perpendiculares al eje en sus extremos. */
+export function testeros(e) {
+  const pts = e.poligonos.flatMap(p => p.exterior);
+  const r = rectangulo(casco(pts)), c = Math.cos(r.angulo), s = Math.sin(r.angulo);
+  const U = ([x, z]) => x * c + z * s;
+  const us = pts.map(U), u0 = Math.min(...us), u1 = Math.max(...us);
+  const lista = [];
+  for (const p of e.poligonos) {
+    const a = p.exterior;
+    for (let i = 0; i < a.length; i++) {
+      const p1 = a[i], p2 = a[(i + 1) % a.length], l = Math.hypot(p2[0] - p1[0], p2[1] - p1[1]);
+      if (l < 4) continue;
+      const cosEje = Math.abs(((p2[0] - p1[0]) * c + (p2[1] - p1[1]) * s) / l);
+      const um = (U(p1) + U(p2)) / 2;
+      if (cosEje < 0.25 && (um - u0 < 2.5 || u1 - um < 2.5)) lista.push({a: p1.map(r2), b: p2.map(r2), extremo: um - u0 < 2.5 ? 'inicio' : 'fin'});
+    }
+  }
+  return lista;
 }

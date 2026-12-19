@@ -28,7 +28,6 @@ export async function construirVisor() {
     'texture-utils': modulo(await leer('../campus-escom/vendor/TextureUtils.js')),
     escena: modulo(await leer('escena.js')),
     'acabado-planteles': modulo(await leer('acabado-planteles.js')),
-    'vida-planteles': modulo(await leer('vida-planteles.js')),
   };
   // Capa de vista de ESCOM (cielo, sol y postproceso) y los add-ons de three r160 que usa: los mismos nombres que en index.html.
   const vista = JSON.parse((await leer('index.html')).match(/<script type="importmap">(.*?)<\/script>/s)[1]).imports;

@@ -1,14 +1,87 @@
 {
-  "fuente": "Nombres de los edificios en OSM contrastados con las descripciones del croquis y con las calles que las rodean en OSM (Resina y avenida Té al poniente y al sur, Canela al norte).",
-  "edificios": [
-    {"id": "gobierno", "osm": ["relation/6810015"], "pisos": 2, "pisosFuente": "Gestión Escolar en planta baja y Dirección en el primer piso según el croquis; OSM indica 1 nivel."},
-    {"id": "culturales", "osm": ["relation/6808095"], "pisos": 2, "pisosFuente": "Planta baja y primer piso según el croquis."},
-    {"id": "sociales", "osm": ["way/460830573"], "pisos": 3, "pisosFuente": "building:levels=3 en OSM.", "nota": "OSM lo llama «Ciencias Administrativas»; el croquis ubica aquí las academias de Administración, Economía y Finanzas."},
-    {"id": "basicas", "osm": ["way/460830575"], "pisos": 3, "pisosFuente": "building:levels=3 en OSM."},
-    {"id": "ligeros", "osm": ["way/460830576"], "pisos": 2, "pisosFuente": "Laboratorios 1 a 6 en planta baja y 7 a 12 en el primer piso según el croquis."},
-    {"id": "graduados", "osm": ["relation/6808094"], "pisos": 3, "pisosFuente": "El croquis sitúa la Sala de Consejo en el segundo piso; OSM indica 2 niveles."},
-    {"id": "ingenieria", "osm": ["way/460830574"], "pisos": 3, "pisosFuente": "building:levels=3 en OSM.", "nota": "OSM lo llama «Ciencias de la Ingeniería»."},
-    {"id": "pesados", "osm": ["way/216808581"], "pisos": 1, "pisosFuente": "Nave de un nivel según OSM."},
-    {"id": "gimnasio", "osm": ["way/460830577"], "pisos": 2, "pisosFuente": "Planta baja y primer piso según el croquis.", "nota": "Huella sin nombre en OSM, identificada por su posición al norte de Pesados y junto al Salón de los espejos."}
-  ]
+ "fuente": "Nombres de los edificios en OSM contrastados con las descripciones del croquis y con las calles que las rodean en OSM (Resina y avenida Té al poniente y al sur, Canela al norte).",
+ "edificios": [
+  {
+   "id": "gobierno",
+   "osm": [
+    "relation/6810015"
+   ],
+   "pisos": 2,
+   "pisosFuente": "Gestión Escolar en planta baja y Dirección en el primer piso según el croquis; OSM indica 1 nivel."
+  },
+  {
+   "id": "culturales",
+   "osm": [
+    "relation/6808095"
+   ],
+   "pisos": 2,
+   "pisosFuente": "Planta baja y primer piso según el croquis."
+  },
+  {
+   "id": "sociales",
+   "osm": [
+    "way/460830573"
+   ],
+   "pisos": 3,
+   "pisosFuente": "building:levels=3 en OSM.",
+   "nota": "OSM lo llama «Ciencias Administrativas»; el croquis ubica aquí las academias de Administración, Economía y Finanzas."
+  },
+  {
+   "id": "basicas",
+   "osm": [
+    "way/460830575"
+   ],
+   "pisos": 3,
+   "pisosFuente": "building:levels=3 en OSM."
+  },
+  {
+   "id": "ligeros",
+   "osm": [
+    "way/460830576"
+   ],
+   "pisos": 2,
+   "pisosFuente": "Laboratorios 1 a 6 en planta baja y 7 a 12 en el primer piso según el croquis."
+  },
+  {
+   "id": "graduados",
+   "osm": [
+    "relation/6808094"
+   ],
+   "pisos": 3,
+   "pisosFuente": "El croquis sitúa la Sala de Consejo en el segundo piso; OSM indica 2 niveles."
+  },
+  {
+   "id": "ingenieria",
+   "osm": [
+    "way/460830574"
+   ],
+   "pisos": 3,
+   "pisosFuente": "building:levels=3 en OSM.",
+   "nota": "OSM lo llama «Ciencias de la Ingeniería»."
+  },
+  {
+   "id": "pesados",
+   "osm": [
+    "way/216808581"
+   ],
+   "pisos": 1,
+   "pisosFuente": "Nave de un nivel según OSM."
+  },
+  {
+   "id": "gimnasio",
+   "osm": [
+    "way/460830577"
+   ],
+   "pisos": 2,
+   "pisosFuente": "Planta baja y primer piso según el croquis.",
+   "nota": "Huella sin nombre en OSM, identificada por su posición al norte de Pesados y junto al Salón de los espejos."
+  }
+ ],
+ "asta": {
+  "entre": [
+   "culturales",
+   "gobierno"
+  ],
+  "fuente": "Croquis de UPIICSA: «El asta bandera aparece entre Culturales y Gobierno» (explanada-asta). Se coloca a la mitad del paso más corto entre las dos fachadas."
+ }
 }

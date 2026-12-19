@@ -231,5 +231,25 @@
     ]
    }
   ]
- }
+ },
+ "fachadas": [
+  {
+   "ids": [
+    "edificio-1",
+    "edificio-2",
+    "edificio-3",
+    "edificio-4",
+    "edificio-5"
+   ],
+   "testeros": "ladrillo",
+   "rotulos": {
+    "edificio-1": "ESIME 1",
+    "edificio-2": "2",
+    "edificio-3": "3",
+    "edificio-4": "4",
+    "edificio-5": "5"
+   },
+   "fuente": "Croquis de ESIME: «las letras metálicas ESIME y el número 1 sobre ladrillo» (edificio 1) y «el número en el muro de ladrillo del extremo» (2 y 5). Los edificios 3 y 4 se tratan igual por analogía. Los rótulos se ponen en los dos extremos porque el croquis no dice cuál."
+  }
+ ]
 }

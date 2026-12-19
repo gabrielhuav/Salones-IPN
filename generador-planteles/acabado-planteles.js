@@ -62,7 +62,9 @@ const POR_NOMBRE_ESCOM = [
   [/^cancha_/, 'pintura'],
   [/^pista_/, 'terracota'],
   [/^(Barda|Pilastras|Pretil_|Albardilla_|Zocalo_)/, 'concreto'],
-  [/^(Lineas_cancha|Rayas_cajon)$/, 'pintura'],
+  [/^(Lineas_cancha|Rayas_cajon|Eje_vial)$/, 'pintura'],
+  [/^(Banqueta_|Guarnicion_|Base_asta|Bases_de_tinaco|Cubos_de_escalera|Caseta_cuerpo|Caseta_techo|Marquesinas)/, 'concreto'],
+  [/^(Tinacos|Bancas_|Botes_|Pluma_|Postes_luminaria|Brazos_luminaria|Puertas_de_acceso)/, 'pintura'],
 ];
 const hsl = {h: 0, s: 0, l: 0};
 function clasificar(material, nombres) {

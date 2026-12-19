@@ -7,7 +7,7 @@ import path from 'node:path';
 import vm from 'node:vm';
 import {fileURLToPath} from 'node:url';
 import {proyeccion, anillosDe, area, centroide, puntoEnAnillo, recortarZ, recortarPolilinea} from './geometria.mjs';
-import {barda as calcularBarda, superficieEntre, arbolesIlustrativos, canchas as calcularCanchas, cajones as calcularCajones} from './entorno.mjs';
+import {barda as calcularBarda, superficieEntre, entradas as calcularEntradas, mobiliario, casetas, azoteas, guarniciones, vida, puntoEntre, testeros, arbolesIlustrativos, canchas as calcularCanchas, cajones as calcularCajones} from './entorno.mjs';
 
 const aqui = path.dirname(fileURLToPath(import.meta.url));
 const raiz = path.resolve(aqui, '..');
@@ -56,6 +56,25 @@ async function inventarioCroquis(slug) {
   const ctx = {window: {}};
   vm.runInNewContext(await fs.readFile(path.join(raiz, `campus-${slug}`, 'mapa.js'), 'utf8'), ctx);
   return ctx.window.MAPA_IPN;
+}
+
+const centroCroquis = pol => [pol.reduce((s, p) => s + p[0], 0) / pol.length, pol.reduce((s, p) => s + p[1], 0) / pol.length];
+/** Ajuste afín croquis → modelo con los centroides de las construcciones identificadas (mínimos cuadrados). */
+function ajusteCroquis(croquis, edificios) {
+  const pares = [];
+  for (const e of edificios.filter(x => x.identificado)) {
+    const k = croquis.elementos.find(x => x.id === e.id);
+    if (!k?.poligono) continue;
+    pares.push({c: centroCroquis(k.poligono), m: centroide(e.poligonos[0].exterior)});
+  }
+  if (pares.length < 4) return null;
+  const S = [[0, 0, 0], [0, 0, 0], [0, 0, 0]], bx = [0, 0, 0], bz = [0, 0, 0];
+  for (const {c, m} of pares) { const r = [c[0], c[1], 1]; for (let i = 0; i < 3; i++) { for (let j = 0; j < 3; j++) S[i][j] += r[i] * r[j]; bx[i] += r[i] * m[0]; bz[i] += r[i] * m[1]; } }
+  const resolver = b => { const a = S.map((r, i) => [...r, b[i]]); for (let i = 0; i < 3; i++) { let k = i; for (let j = i + 1; j < 3; j++) if (Math.abs(a[j][i]) > Math.abs(a[k][i])) k = j; [a[i], a[k]] = [a[k], a[i]]; for (let j = 0; j < 3; j++) if (j !== i) { const f = a[j][i] / a[i][i]; for (let q = i; q < 4; q++) a[j][q] -= f * a[i][q]; } } return a.map((r, i) => r[3] / r[i]); };
+  const X = resolver(bx), Z = resolver(bz);
+  const aplicar = ([u, v]) => [X[0] * u + X[1] * v + X[2], Z[0] * u + Z[1] * v + Z[2]];
+  const rms = Math.sqrt(pares.reduce((s, {c, m}) => { const q = aplicar(c); return s + (q[0] - m[0]) ** 2 + (q[1] - m[1]) ** 2; }, 0) / pares.length);
+  return {rms, aplicar};
 }
 
 export async function construir(slug) {
@@ -206,7 +225,14 @@ export async function construir(slug) {
 
   // Entorno derivado con reglas fijas (entorno.mjs): aproximaciones marcadas como tales.
   // Sin barda cuando el plantel no tiene contorno propio en OSM (polígono de trabajo dentro de una unidad abierta, como Zacatenco).
-  const barda = plantel.sinBarda || plantel.poligono ? null : calcularBarda(predio, caminosCompletos);
+  // Accesos del croquis cuando el croquis está georreferenciado contra OSM (ajuste afín con error menor a 4 m; hoy sólo UPIITA, unos 3 m).
+  const extras = [];
+  const ajuste = ajusteCroquis(croquis, edificios);
+  if (ajuste && ajuste.rms < 4) for (const el of croquis.elementos.filter(x => x.tipo === 'acceso' && x.poligono)) {
+    const c = ajuste.aplicar(centroCroquis(el.poligono));
+    extras.push({p: c, ancho: /vehic|port[oó]n|salida/i.test(el.id + ' ' + (el.nombre || '')) ? 7 : 3.5, tipo: /vehic|port[oó]n|salida/i.test(el.id + ' ' + (el.nombre || '')) ? 'servicio' : 'peatonal', delCroquis: el.id});
+  }
+  const barda = plantel.sinBarda || plantel.poligono ? null : calcularBarda(predio, caminosCompletos, {extras});
   const ilustrativos = arbolesIlustrativos({predio, superficies, edificios, caminos, arbolesOsm: arboles, accesos: barda?.accesos ?? []});
   const entorno = {
     nota: 'Derivado de la geometría de OSM con reglas fijas, sin imagen aérea ni visita: la barda, los árboles ilustrativos, las líneas de juego y los cajones son aproximaciones.',
@@ -215,6 +241,25 @@ export async function construir(slug) {
     canchas: calcularCanchas(superficies),
     cajones: calcularCajones(superficies, edificios),
   };
+  // Tercera ronda (entorno.mjs): entradas, banquetas, mobiliario, casetas, azoteas, guarniciones, autos y personas.
+  entorno.entradas = calcularEntradas(edificios, caminos);
+  entorno.mobiliario = mobiliario({predio, edificios, superficies, caminos, entradas: entorno.entradas, barda});
+  entorno.casetas = casetas(barda, predio, edificios, superficies);
+  entorno.azoteas = azoteas(edificios);
+  entorno.guarniciones = guarniciones(superficies, caminos, predio);
+  entorno.vida = vida({entorno, caminos, edificios});
+  entorno.banquetas = {ancho: 1.8, nota: 'Banqueta de concreto de 1.8 m alrededor de cada construcción: supuesto, como en los planteles de la UAM.'};
+  // Datos del croquis que describen el aspecto (correspondencia.json): testeros de ladrillo con número y asta bandera.
+  for (const f of corr.fachadas ?? []) for (const id of f.ids) {
+    const e = edificios.find(x => x.id === id);
+    if (!e) throw new Error(`${slug}: fachadas cita ${id}, que no está en la maqueta`);
+    (entorno.fachadas ??= []).push({id, material: f.testeros, rotulo: f.rotulos?.[id] ?? null, testeros: testeros(e), fuente: f.fuente});
+  }
+  if (corr.asta) {
+    const [a, b] = corr.asta.entre.map(id => edificios.find(x => x.id === id));
+    if (!a || !b) throw new Error(`${slug}: asta cita una construcción que no está en la maqueta`);
+    entorno.asta = {punto: puntoEntre(a, b), alto: 15, fuente: corr.asta.fuente};
+  }
 
   const maqueta = {
     version: 2,
