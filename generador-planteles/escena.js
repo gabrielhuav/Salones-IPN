@@ -3,7 +3,8 @@
 import * as THREE from 'three';
 
 export const COLORES = {
-  suelo: '#dcdcc2', jardin: '#bccf95', cancha: '#8db07a', canchaDura: '#9cc3c6', pista: '#c98d6f', alberca: '#8fc9dd',
+  // Suelo sin pavimentar del predio con el mismo tono que ESCOM (`Predio_aproximado`, #b1be94); lo pavimentado va encima.
+  suelo: '#b1be94', jardin: '#a3c27f', cancha: '#8db07a', canchaDura: '#9cc3c6', pista: '#c98d6f', alberca: '#8fc9dd',
   estacionamiento: '#bdbcac', plaza: '#e6dfcd', peatonal: '#e8e0cc', servicio: '#cfcbbd',
   muro: '#eee6d7', cubierta: '#b9644f', banda: '#d3c8b5', ventana: '#5c6e7d', cubiertaLigera: '#d8d4c8',
   tronco: '#76583b', copa: '#5d8e4c', copaIlustrativa: '#62914f',

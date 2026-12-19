@@ -54,7 +54,7 @@ const ES_ACERO = /barandal|pasamanos|tubo|cercha|diagonal|costilla|cord[oó]n|po
 
 // Planteles: piezas que se reconocen por su nombre (escena.js).
 const POR_NOMBRE_ESCOM = [
-  [/^Suelo_(predio|anexo)/, 'concreto'],
+  [/^Suelo_(predio|anexo)/, 'pasto'],
   [/^jardin_/, 'pasto'],
   [/^estacionamiento_/, 'asfalto'],
   [/^Caminos_servicio$/, 'asfalto'],
