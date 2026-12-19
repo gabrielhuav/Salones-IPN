@@ -1,146 +1,235 @@
 {
-  "fuente": "Nombres de OSM (Edificio 1 a 5, Edificio Z, Laboratorios Pesados, DAE) contrastados con el croquis de ESIME y la evidencia de README.md.",
-  "soloIdentificados": true,
-  "notaRecortes": "recorteLat es [latitud sur, latitud norte] del tramo. Los cortes del Edificio Z pasan por los estrechamientos donde OSM une cada edificio de aulas con Z.",
-  "edificios": [
-    {
-      "id": "edificio-1",
-      "osm": [
-        "way/293805619"
-      ]
-    },
-    {
-      "id": "edificio-2",
-      "osm": [
-        "way/293804631"
-      ]
-    },
-    {
-      "id": "edificio-3",
-      "osm": [
-        "way/293804632"
-      ]
-    },
-    {
-      "id": "edificio-4",
-      "osm": [
-        "way/293804633"
-      ]
-    },
-    {
-      "id": "edificio-5",
-      "osm": [
-        "way/293804634"
-      ]
-    },
-    {
-      "id": "edificio-z1",
-      "osm": [
-        "way/293805608"
-      ],
-      "pisos": 3,
-      "pisosFuente": "Estimado; OSM no da niveles para el Edificio Z.",
-      "nota": "Tramo entre los edificios 1 y 2.",
-      "recorteLat": [19.497762, 19.498148]
-    },
-    {
-      "id": "edificio-z2",
-      "osm": [
-        "way/293805608"
-      ],
-      "pisos": 3,
-      "pisosFuente": "Estimado; OSM no da niveles para el Edificio Z.",
-      "nota": "Tramo entre los edificios 2 y 3.",
-      "recorteLat": [19.498148, 19.498774]
-    },
-    {
-      "id": "edificio-z3",
-      "osm": [
-        "way/293805608"
-      ],
-      "pisos": 3,
-      "pisosFuente": "Estimado; OSM no da niveles para el Edificio Z.",
-      "nota": "Tramo entre los edificios 3 y 4.",
-      "recorteLat": [19.498774, 19.499422]
-    },
-    {
-      "id": "edificio-z4",
-      "osm": [
-        "way/293805608"
-      ],
-      "pisos": 3,
-      "pisosFuente": "Estimado; OSM no da niveles para el Edificio Z.",
-      "nota": "Tramo entre los edificios 4 y 5. Al norte de este corte, OSM continúa el mismo trazo hacia los edificios de ESIQIE.",
-      "recorteLat": [19.499422, 19.500062]
-    },
-    {
-      "id": "pesados",
-      "fueraDelCroquis": true,
-      "nombre": "Laboratorios Pesados 1 a 3",
-      "corto": "P1–P3",
-      "incluye": [
-        "pesados-1",
-        "pesados-2",
-        "pesados-3"
-      ],
-      "osm": [
-        "way/293804734"
-      ],
-      "pisos": 2,
-      "pisosFuente": "Naves de doble altura estimada; OSM no da niveles.",
-      "nota": "OSM traza las tres naves como una sola huella; el croquis las separa sin medidas, así que la maqueta no divide el volumen."
-    },
-    {
-      "id": "dae",
-      "osm": [
-        "way/293807729"
-      ],
-      "pisos": 2,
-      "pisosFuente": "Estimado; OSM no da niveles.",
-      "nota": "Referencia del croquis; no pertenece a ESIME."
-    },
-    {
-      "id": "cafeteria-2",
-      "fueraDelCroquis": true,
-      "nombre": "Cafetería 2",
-      "osm": [
-        "way/293884321"
-      ],
-      "pisos": 1,
-      "pisosFuente": "Volumen bajo estimado.",
-      "nota": "Nombre de OSM; el croquis no la rotula."
-    },
-    {
-      "id": "cafeteria-3",
-      "fueraDelCroquis": true,
-      "nombre": "Cafetería 3",
-      "osm": [
-        "way/293884324"
-      ],
-      "pisos": 1,
-      "pisosFuente": "Volumen bajo estimado.",
-      "nota": "Nombre de OSM; el croquis no la rotula."
-    },
-    {
-      "id": "cafeteria-4",
-      "fueraDelCroquis": true,
-      "nombre": "Cafetería 4",
-      "osm": [
-        "way/293884326"
-      ],
-      "pisos": 1,
-      "pisosFuente": "Volumen bajo estimado.",
-      "nota": "Nombre de OSM; el croquis no la rotula."
-    }
-  ],
-  "omitidos": [
-    {
-      "id": "udi",
-      "motivo": "La Unidad de Informática no tiene huella en OSM."
-    },
-    {
-      "id": "aulas-modulares",
-      "motivo": "Referencia del croquis sin huella en OSM."
-    }
+ "fuente": "Nombres de OSM (Edificio 1 a 5, Edificio Z, Laboratorios Pesados, DAE) contrastados con el croquis de ESIME y la evidencia de README.md.",
+ "soloIdentificados": true,
+ "notaRecortes": "recorteLat es [latitud sur, latitud norte] del tramo. Los cortes del Edificio Z pasan por los estrechamientos donde OSM une cada edificio de aulas con Z.",
+ "edificios": [
+  {
+   "id": "edificio-1",
+   "osm": [
+    "way/293805619"
+   ]
+  },
+  {
+   "id": "edificio-2",
+   "osm": [
+    "way/293804631"
+   ]
+  },
+  {
+   "id": "edificio-3",
+   "osm": [
+    "way/293804632"
+   ]
+  },
+  {
+   "id": "edificio-4",
+   "osm": [
+    "way/293804633"
+   ]
+  },
+  {
+   "id": "edificio-5",
+   "osm": [
+    "way/293804634"
+   ]
+  },
+  {
+   "id": "edificio-z1",
+   "osm": [
+    "way/293805608"
+   ],
+   "pisos": 3,
+   "pisosFuente": "Estimado; OSM no da niveles para el Edificio Z.",
+   "nota": "Tramo entre los edificios 1 y 2.",
+   "recorteLat": [
+    19.497762,
+    19.498148
+   ]
+  },
+  {
+   "id": "edificio-z2",
+   "osm": [
+    "way/293805608"
+   ],
+   "pisos": 3,
+   "pisosFuente": "Estimado; OSM no da niveles para el Edificio Z.",
+   "nota": "Tramo entre los edificios 2 y 3.",
+   "recorteLat": [
+    19.498148,
+    19.498774
+   ]
+  },
+  {
+   "id": "edificio-z3",
+   "osm": [
+    "way/293805608"
+   ],
+   "pisos": 3,
+   "pisosFuente": "Estimado; OSM no da niveles para el Edificio Z.",
+   "nota": "Tramo entre los edificios 3 y 4.",
+   "recorteLat": [
+    19.498774,
+    19.499422
+   ]
+  },
+  {
+   "id": "edificio-z4",
+   "osm": [
+    "way/293805608"
+   ],
+   "pisos": 3,
+   "pisosFuente": "Estimado; OSM no da niveles para el Edificio Z.",
+   "nota": "Tramo entre los edificios 4 y 5. Al norte de este corte, OSM continúa el mismo trazo hacia los edificios de ESIQIE.",
+   "recorteLat": [
+    19.499422,
+    19.500062
+   ]
+  },
+  {
+   "id": "pesados",
+   "fueraDelCroquis": true,
+   "nombre": "Laboratorios Pesados 1 a 3",
+   "corto": "P1–P3",
+   "incluye": [
+    "pesados-1",
+    "pesados-2",
+    "pesados-3"
+   ],
+   "osm": [
+    "way/293804734"
+   ],
+   "pisos": 2,
+   "pisosFuente": "Naves de doble altura estimada; OSM no da niveles.",
+   "nota": "OSM traza las tres naves como una sola huella; el croquis las separa sin medidas, así que la maqueta no divide el volumen."
+  },
+  {
+   "id": "dae",
+   "osm": [
+    "way/293807729"
+   ],
+   "pisos": 2,
+   "pisosFuente": "Estimado; OSM no da niveles.",
+   "nota": "Referencia del croquis; no pertenece a ESIME."
+  },
+  {
+   "id": "cafeteria-2",
+   "fueraDelCroquis": true,
+   "nombre": "Cafetería 2",
+   "osm": [
+    "way/293884321"
+   ],
+   "pisos": 1,
+   "pisosFuente": "Volumen bajo estimado.",
+   "nota": "Nombre de OSM; el croquis no la rotula."
+  },
+  {
+   "id": "cafeteria-3",
+   "fueraDelCroquis": true,
+   "nombre": "Cafetería 3",
+   "osm": [
+    "way/293884324"
+   ],
+   "pisos": 1,
+   "pisosFuente": "Volumen bajo estimado.",
+   "nota": "Nombre de OSM; el croquis no la rotula."
+  },
+  {
+   "id": "cafeteria-4",
+   "fueraDelCroquis": true,
+   "nombre": "Cafetería 4",
+   "osm": [
+    "way/293884326"
+   ],
+   "pisos": 1,
+   "pisosFuente": "Volumen bajo estimado.",
+   "nota": "Nombre de OSM; el croquis no la rotula."
+  }
+ ],
+ "omitidos": [
+  {
+   "id": "udi",
+   "motivo": "La Unidad de Informática no tiene huella en OSM."
+  },
+  {
+   "id": "aulas-modulares",
+   "motivo": "Referencia del croquis sin huella en OSM."
+  }
+ ],
+ "superficiesDelCroquis": {
+  "nota": "Jardines que el croquis de ESIME dibuja entre los pabellones de aulas. OSM no los trae: se colocan por su relación con las huellas de OSM (entre qué edificios y en qué parte del largo), no por coordenadas del croquis, que es esquemático. Aproximación.",
+  "lista": [
+   {
+    "id": "jardin-1",
+    "tipo": "jardin",
+    "entre": [
+     "edificio-1",
+     "edificio-2"
+    ],
+    "tramo": [
+     0.01,
+     0.41
+    ]
+   },
+   {
+    "id": "jardin-2",
+    "tipo": "jardin",
+    "entre": [
+     "edificio-2",
+     "edificio-3"
+    ],
+    "tramo": [
+     0.01,
+     0.41
+    ]
+   },
+   {
+    "id": "jardin-3",
+    "tipo": "jardin",
+    "entre": [
+     "edificio-3",
+     "edificio-4"
+    ],
+    "tramo": [
+     0.01,
+     0.41
+    ]
+   },
+   {
+    "id": "jardin-4",
+    "tipo": "jardin",
+    "entre": [
+     "edificio-4",
+     "edificio-5"
+    ],
+    "tramo": [
+     0.01,
+     0.41
+    ]
+   },
+   {
+    "id": "jardin-oriente-2",
+    "tipo": "jardin",
+    "entre": [
+     "edificio-2",
+     "edificio-3"
+    ],
+    "tramo": [
+     0.74,
+     0.99
+    ]
+   },
+   {
+    "id": "jardin-oriente-3",
+    "tipo": "jardin",
+    "entre": [
+     "edificio-3",
+     "edificio-4"
+    ],
+    "tramo": [
+     0.74,
+     0.99
+    ]
+   }
   ]
+ }
 }

@@ -7,6 +7,7 @@ import path from 'node:path';
 import vm from 'node:vm';
 import {fileURLToPath} from 'node:url';
 import {proyeccion, anillosDe, area, centroide, puntoEnAnillo, recortarZ, recortarPolilinea} from './geometria.mjs';
+import {barda as calcularBarda, superficieEntre, arbolesIlustrativos, canchas as calcularCanchas, cajones as calcularCajones} from './entorno.mjs';
 
 const aqui = path.dirname(fileURLToPath(import.meta.url));
 const raiz = path.resolve(aqui, '..');
@@ -91,6 +92,7 @@ export async function construir(slug) {
   const superficies = [];
   const caminos = [];
   const arboles = [];
+  const caminosCompletos = [];
 
   for (const e of corr.edificios ?? []) {
     const poligonos = [];
@@ -151,6 +153,7 @@ export async function construir(slug) {
         }
         continue;
       }
+      caminosCompletos.push({tipo: clase.tipo, puntos});
       // Sólo lo que queda dentro del predio: el tramo se corta justo en el borde para que no sobresalga del suelo.
       for (const tramo of recortarPolilinea(puntos, predio)) caminos.push({tipo: clase.tipo, osm: elemento.osm, puntos: tramo});
       continue;
@@ -161,7 +164,8 @@ export async function construir(slug) {
     if (!enPredio.length) continue;
     if (clase.grupo === 'superficie') {
       const cesped = clase.tipo === 'cancha' && ['grass', 'artificial_turf'].includes(t.surface);
-      superficies.push({tipo: clase.tipo, osm: elemento.osm, ...(cesped ? {cesped} : {}), poligonos: enPredio});
+      const deporte = clase.tipo === 'cancha' && t.sport ? {deporte: t.sport} : {};
+      superficies.push({tipo: clase.tipo, osm: elemento.osm, ...(cesped ? {cesped} : {}), ...deporte, poligonos: enPredio});
       continue;
     }
     // Construcciones de OSM sin identificar en el croquis: se dibujan, pero sin nombre del plantel.
@@ -182,6 +186,14 @@ export async function construir(slug) {
     });
   }
 
+  // Superficies que sólo trae el croquis, colocadas por su relación con dos huellas de OSM (entorno.mjs, superficieEntre).
+  for (const sc of corr.superficiesDelCroquis?.lista ?? []) {
+    const [a, b] = sc.entre.map(id => edificios.find(e => e.id === id));
+    if (!a || !b) throw new Error(`${slug}: ${sc.id} cita un edificio que no está en la maqueta`);
+    const poligono = superficieEntre(a, b, sc.tramo);
+    if (poligono) superficies.push({tipo: sc.tipo, osm: `croquis/${sc.id}`, delCroquis: true, poligonos: [poligono]});
+  }
+
   // Encuadre del plano: el predio y las construcciones identificadas, con margen, en múltiplos de 5 m.
   const puntosEncuadre = [...predio.flat(), ...edificios.filter(e => e.identificado).flatMap(e => e.poligonos.flatMap(p => p.exterior))];
   const xs = puntosEncuadre.map(p => p[0]), zs = puntosEncuadre.map(p => p[1]);
@@ -192,8 +204,20 @@ export async function construir(slug) {
   const ancho = (plano.xMax - plano.xMin) * plano.pxPorMetro;
   const alto = (plano.zMax - plano.zMin) * plano.pxPorMetro;
 
+  // Entorno derivado con reglas fijas (entorno.mjs): aproximaciones marcadas como tales.
+  // Sin barda cuando el plantel no tiene contorno propio en OSM (polígono de trabajo dentro de una unidad abierta, como Zacatenco).
+  const barda = plantel.sinBarda || plantel.poligono ? null : calcularBarda(predio, caminosCompletos);
+  const ilustrativos = arbolesIlustrativos({predio, superficies, edificios, caminos, arbolesOsm: arboles, accesos: barda?.accesos ?? []});
+  const entorno = {
+    nota: 'Derivado de la geometría de OSM con reglas fijas, sin imagen aérea ni visita: la barda, los árboles ilustrativos, las líneas de juego y los cajones son aproximaciones.',
+    barda,
+    arbolesIlustrativos: ilustrativos,
+    canchas: calcularCanchas(superficies),
+    cajones: calcularCajones(superficies, edificios),
+  };
+
   const maqueta = {
-    version: 1,
+    version: 2,
     unidad: {nombre: plantel.nombre, titulo: croquis.titulo, slug, glb: plantel.glb, acento: ACENTO_IPN, origen, plano},
     alturaPiso: ALTURA_PISO,
     fuentes: {
@@ -207,6 +231,7 @@ export async function construir(slug) {
     superficies,
     caminos,
     arboles,
+    entorno,
     excluidos: [...excluidos].map(([osmId, motivo]) => ({osm: osmId, motivo})),
   };
 
@@ -235,7 +260,8 @@ export async function construir(slug) {
   await fs.writeFile(path.join(carpeta, 'georreferencia.json'), JSON.stringify(georreferencia, null, 2) + '\n', 'utf8');
   const identificados = edificios.filter(e => e.identificado).length;
   console.log(`${slug}: ${edificios.length} construcciones (${identificados} del croquis), ${superficies.length} superficies, ` +
-    `${caminos.length} tramos, ${arboles.length} árboles · PNG ${ancho}×${alto} (${plano.pxPorMetro} px/m)`);
+    `${caminos.length} tramos, ${arboles.length} árboles OSM + ${ilustrativos.length} ilustrativos, ${barda?.accesos.length ?? 0} accesos, ` +
+    `${entorno.cajones.reduce((n, c) => n + c.plazas.length, 0)} cajones · PNG ${ancho}×${alto} (${plano.pxPorMetro} px/m)`);
   return maqueta;
 }
 

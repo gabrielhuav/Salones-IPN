@@ -27,7 +27,15 @@ export async function construirVisor() {
     exporter: modulo(exportador),
     'texture-utils': modulo(await leer('../campus-escom/vendor/TextureUtils.js')),
     escena: modulo(await leer('escena.js')),
+    'acabado-planteles': modulo(await leer('acabado-planteles.js')),
+    'vida-planteles': modulo(await leer('vida-planteles.js')),
   };
+  // Capa de vista de ESCOM (cielo, sol y postproceso) y los add-ons de three r160 que usa: los mismos nombres que en index.html.
+  const vista = JSON.parse((await leer('index.html')).match(/<script type="importmap">(.*?)<\/script>/s)[1]).imports;
+  for (const [nombre, ruta] of Object.entries(vista)) if (!imports[nombre]) imports[nombre] = modulo(await leer(ruta));
+  // Sin servidor el navegador bloquea las texturas locales: se incrustan como data: URI (acabado-planteles.js las busca en TEXTURAS_EMBEBIDAS).
+  const texturas = {};
+  for (const n of ['asfalto', 'concreto', 'pasto']) texturas[n] = 'data:image/jpeg;base64,' + (await fs.readFile(path.resolve(aqui, '../campus-escom/texturas', n + '.jpg'))).toString('base64');
   // «<» se escapa para que ningún texto de las maquetas cierre la etiqueta script.
   const datos = JSON.stringify({planteles, maquetas}).replaceAll('<', '\\u003c');
   const generador = await leer('generador.js');
@@ -35,7 +43,7 @@ export async function construirVisor() {
     .replace(/\s*<!--[^>]*visor autónomo[^>]*-->\s*<script data-solo-servido>[\s\S]*?<\/script>/, () => '')
     .replace(/<script type="importmap">[\s\S]*?<\/script>/, () => `<script type="importmap">${JSON.stringify({imports})}</script>`)
     .replace('<script type="module" src="generador.js"></script>',
-      () => `<script>window.PLANTELES_EMBEBIDOS=${datos};</script>\n<script type="module">${generador}</script>`)
+      () => `<script>window.TEXTURAS_EMBEBIDAS=${JSON.stringify(texturas)};</script>\n<script>window.PLANTELES_EMBEBIDOS=${datos};</script>\n<script type="module">${generador}</script>`)
     .replace('<title>Generador de maquetas · Salones IPN</title>', () => '<title>Maquetas de planteles · Salones IPN</title>');
   for (const [prueba, mensaje] of [
     [html.includes('data-solo-servido'), 'el redireccionamiento sigue en el visor autónomo'],
