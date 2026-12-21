@@ -42,6 +42,10 @@ Dos caminos, se pueden combinar:
 
 Con cualquiera de los dos, las fotos sirven también para el **detalle de fachadas** del modelo 3D (materiales, ventanas, rótulos), igual que en UAM. De las fotos sólo se guardan datos derivados (colores, número de ventanas, notas); nunca la foto.
 
+## Nota sobre Wikimedia desde la nube (21 dic 2026)
+
+Con los sitios ya permitidos, Wikimedia limitó las peticiones desde la dirección compartida de la nube (pidió esperas de hasta 10 minutos por petición). El script respeta esas esperas, pero así no termina en un tiempo útil. Desde una computadora personal el límite es mucho menor: correr ahí el paso 1 y compartir la carpeta resultante.
+
 ## Pasos con fotos
 
 ```sh

@@ -10,12 +10,18 @@ Uso:
 """
 import argparse
 import csv
+import io
 import json
 import pathlib
 import re
 import time
+import urllib.error
 import urllib.parse
 import urllib.request
+
+from PIL import Image, ImageOps
+
+Image.MAX_IMAGE_PIXELS = 120_000_000
 
 API = "https://commons.wikimedia.org/w/api.php"
 AGENTE = "SalonesIPN-corpus/1.0 (investigacion academica)"
@@ -24,9 +30,22 @@ REPO = pathlib.Path(__file__).resolve().parents[2]
 CLASES = pathlib.Path(__file__).resolve().parent / "clases_planteles.json"
 
 
+def abrir(url, intentos=12):
+    """Respeta Retry-After cuando Wikimedia limita la velocidad (HTTP 429)."""
+    for n in range(intentos):
+        try:
+            return urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": AGENTE}), timeout=60)
+        except urllib.error.HTTPError as e:
+            if e.code != 429 or n == intentos - 1:
+                raise
+            espera = int(e.headers.get("Retry-After") or 30)
+            print(f"Wikimedia pide esperar {espera} s")
+            time.sleep(espera + 20)
+
+
 def pedir(params):
-    url = API + "?" + urllib.parse.urlencode({**params, "format": "json", "formatversion": 2})
-    with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": AGENTE}), timeout=30) as r:
+    url = API + "?" + urllib.parse.urlencode({**params, "format": "json", "formatversion": 2, "maxlag": 5})
+    with abrir(url) as r:
         return json.load(r)
 
 
@@ -37,7 +56,7 @@ def limpio(html):
 def buscar(termino, maximo):
     d = pedir({"action": "query", "generator": "search", "gsrsearch": f'"{termino}" filetype:bitmap',
                "gsrnamespace": 6, "gsrlimit": min(50, maximo), "prop": "imageinfo",
-               "iiprop": "url|extmetadata|mime|size|sha1", "iiurlwidth": 1024})
+               "iiprop": "url|extmetadata|mime|size|sha1"})
     for p in d.get("query", {}).get("pages", []):
         ii = (p.get("imageinfo") or [{}])[0]
         meta = ii.get("extmetadata", {})
@@ -46,7 +65,7 @@ def buscar(termino, maximo):
             continue
         if ii.get("mime") not in ("image/jpeg", "image/png"):
             continue
-        yield {"titulo": p["title"], "url_pagina": ii.get("descriptionurl"), "url": ii.get("thumburl") or ii.get("url"),
+        yield {"titulo": p["title"], "url_pagina": ii.get("descriptionurl"), "url": ii.get("url"),  # original en upload.wikimedia.org; se reduce aquí
                "sha1": ii.get("sha1"), "autor": limpio(meta.get("Artist", {}).get("value"))[:120], "licencia": lic}
 
 
@@ -62,6 +81,9 @@ def main():
     planteles = json.loads(CLASES.read_text(encoding="utf-8"))["planteles"]
     (s / "imagenes").mkdir(parents=True, exist_ok=True)
     filas, vistos = [], set()
+    fh = open(s / "manifiesto.csv", "w", newline="", encoding="utf-8")
+    w = csv.writer(fh)
+    w.writerow(["imagen", "plantel", "clase", "grupo", "interior", "excluir", "fuente", "autor", "licencia", "url"])
     for clave, info in planteles.items():
         if a.plantel and clave != a.plantel:
             continue
@@ -71,15 +93,21 @@ def main():
                     continue
                 vistos.add(f["sha1"])
                 nombre = f"{clave}_{len(filas) + 1:04d}.jpg"
-                req = urllib.request.Request(f["url"], headers={"User-Agent": AGENTE})
-                (s / "imagenes" / nombre).write_bytes(urllib.request.urlopen(req, timeout=60).read())
+                try:
+                    with abrir(f["url"]) as r:
+                        im = Image.open(io.BytesIO(r.read()))
+                    im = ImageOps.exif_transpose(im).convert("RGB")
+                    im.thumbnail((1024, 1024))
+                    im.save(s / "imagenes" / nombre, quality=90)  # sin EXIF
+                except Exception as e:  # una foto que falla no detiene la búsqueda
+                    print("omitida:", f["titulo"], type(e).__name__)
+                    continue
                 # grupo = autor: fotos de una misma persona no se evalúan contra sí mismas
                 filas.append([nombre, clave, "", f["autor"] or f["titulo"], "", "", "wikimedia_commons", f["autor"], f["licencia"], f["url_pagina"]])
-                time.sleep(1)
-    with open(s / "manifiesto.csv", "w", newline="", encoding="utf-8") as fh:
-        w = csv.writer(fh)
-        w.writerow(["imagen", "plantel", "clase", "grupo", "interior", "excluir", "fuente", "autor", "licencia", "url"])
-        w.writerows(filas)
+                w.writerow(filas[-1])
+                fh.flush()
+                time.sleep(5)
+    fh.close()
     print(f"{len(filas)} fotos con licencia libre en {s}. Falta etiquetar la columna «clase».")
 
 
