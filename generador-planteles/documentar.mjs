@@ -27,6 +27,7 @@ async function documentar(slug) {
     '',
     `- **Geometría.** Huellas, superficies, caminos y árboles de OpenStreetMap, extracto con base del ${fecha}. Datos bajo ODbL 1.0, © colaboradores de OpenStreetMap. [Extracto](osm.json) · [Licencia](https://www.openstreetmap.org/copyright).`,
     `- **Identificación.** ${corr.fuente}`,
+    ...(maqueta.fuentes.aerea ? [`- **Imagen aérea.** ${maqueta.fuentes.aerea}. De ahí salen ${maqueta.entorno.arbolesObservados.length} árboles, las manchas de pasto y pavimento y el tono de ${maqueta.edificios.filter(e => e.azotea).length} azoteas. Son estimaciones; la imagen no se guarda. [Datos derivados](referencia-aerea.json).`] : []),
     `- **Alturas.** Entrepiso estimado de ${maqueta.alturaPiso} m, el mismo que ESCOM. Cada construcción indica de dónde sale su número de niveles.`,
     `- **Georreferencia.** Proyección local equirectangular con origen en ${origen[0]}, ${origen[1]}. El plano y el GLB coinciden con OSM por construcción, por lo que no hay residuos internos que informar. La exactitud absoluta depende del trazado de OSM y no se contrastó con imagen ni con medidas de campo.`,
     ...(maqueta.fuentes.predio ? [`- **Predio.** ${maqueta.fuentes.predio}`] : []),

@@ -138,7 +138,7 @@ function ver3d() {
   controles.enabled = true;
   const cx = (xMin + xMax) / 2, cz = (zMin + zMax) / 2;
   controles.target.set(cx, 0, cz);
-  camara.position.set(cx - lado * 0.45, lado * 0.95, cz + lado * 1.15);
+  camara.position.set(cx - lado * 0.36, lado * 0.77, cz + lado * 0.93);
   controles.update();
   $('vista3d').setAttribute('aria-pressed', 'true');
   $('planta').setAttribute('aria-pressed', 'false');

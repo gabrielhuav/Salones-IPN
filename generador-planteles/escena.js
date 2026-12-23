@@ -5,9 +5,9 @@ import * as THREE from 'three';
 export const COLORES = {
   // Suelo sin pavimentar del predio con el mismo tono que ESCOM (`Predio_aproximado`, #b1be94); lo pavimentado va encima.
   suelo: '#b1be94', jardin: '#a3c27f', cancha: '#8db07a', canchaDura: '#9cc3c6', pista: '#c98d6f', alberca: '#8fc9dd',
-  estacionamiento: '#bdbcac', plaza: '#e6dfcd', peatonal: '#e8e0cc', servicio: '#cfcbbd',
+  pavimentoObservado: '#c4c1b3', estacionamiento: '#bdbcac', plaza: '#e6dfcd', peatonal: '#e8e0cc', servicio: '#cfcbbd',
   muro: '#eee6d7', cubierta: '#b9644f', banda: '#d3c8b5', ventana: '#5c6e7d', cubiertaLigera: '#d8d4c8',
-  tronco: '#76583b', copa: '#5d8e4c', copaIlustrativa: '#62914f',
+  tronco: '#76583b', copa: '#5d8e4c', copaIlustrativa: '#62914f', follaje: ['#55824a', '#648f4f', '#4b7546', '#739a58'],
   zocalo: '#bfb6a4', pretil: '#e3dccd', albardilla: '#cfc7b6', parteluz: '#d9d2c3',
   barda: '#d8d2c4', pilastra: '#c9c2b2', banqueta: '#d2ccbe', guarnicion: '#dcdad0', ejeVial: '#e0b43a', marquesina: '#e4e1d8',
   puerta: '#2d3a44', poste_luz: '#5f6a70', lampara: '#eef0ea', banca: '#8a6a4a', patas: '#4b5054', bote: '#3f6b4c', caseta: '#ecebe4',
@@ -51,6 +51,15 @@ function prisma(poligonos, base, alto, colorTapa, colorLado, nombre) {
   m.castShadow = true;
   m.receiveShadow = true;
   return m;
+}
+
+/** Tono de cubierta: el observado en la imagen aérea, aclarado porque la imagen es más oscura que los colores base de la maqueta. */
+function tonoAzotea(observado) {
+  if (!observado) return COLORES.cubierta;
+  const c = new THREE.Color(observado), t = {h: 0, s: 0, l: 0};
+  c.getHSL(t, THREE.SRGBColorSpace);
+  c.setHSL(t.h, Math.min(0.55, t.s * 1.12), Math.min(0.8, Math.max(0.36, t.l * 1.06)), THREE.SRGBColorSpace);
+  return '#' + c.getHexString(THREE.SRGBColorSpace);
 }
 
 function areaAnillo(a) { let s = 0; for (let i = 0; i < a.length; i++) { const [x1, z1] = a[i], [x2, z2] = a[(i + 1) % a.length]; s += x1 * z2 - x2 * z1; } return s / 2; }
@@ -257,7 +266,7 @@ function edificio(e, alturaPiso) {
     return grupo;
   }
   const alto = e.pisos * alturaPiso;
-  grupo.add(prisma(e.poligonos, 0, alto, COLORES.cubierta, COLORES.muro, `Volumen_${e.id}`));
+  grupo.add(prisma(e.poligonos, 0, alto, tonoAzotea(e.azotea), COLORES.muro, `Volumen_${e.id}`));
   const ventanas = [], cantos = [];
   for (let i = 0; i < e.pisos; i++) {
     ventanas.push([i * alturaPiso + 1.0, i * alturaPiso + 2.4]);
@@ -334,6 +343,43 @@ function geometriaCopa() {
   const g = geo.toNonIndexed();
   g.computeVertexNormals();
   return g;
+}
+
+/** Arbolado observado en la imagen aérea: puntos [x, z, radio]. Mallas indexadas y con normales compartidas, porque son cientos por plantel. */
+function arboladoObservado(puntos) {
+  const grupo = new THREE.Group();
+  grupo.name = 'Vegetacion_observada';
+  grupo.userData = {nota: 'Copas estimadas en Esri World Imagery; no son un inventario de árboles.'};
+  const base = new THREE.IcosahedronGeometry(1, 1).getAttribute('position'), verts = [], caras = [], indice = new Map();
+  for (let i = 0; i < base.count; i++) {
+    const v = [base.getX(i), base.getY(i), base.getZ(i)], k = v.map(n => n.toFixed(3)).join();
+    if (!indice.has(k)) { indice.set(k, verts.length); verts.push(v); }
+    caras.push(indice.get(k));
+  }
+  const tonos = COLORES.follaje.map(() => ({p: [], n: [], i: []})), T = {p: [], n: [], i: []};
+  for (const [x, z, r] of puntos) {
+    const azar = azarDe(semillaDe([x, z])), C = tonos[Math.floor(azar() * tonos.length)];
+    const tronco = 1.6 + r * 0.55 + azar() * 0.8, alto = r * (0.78 + azar() * 0.3), cy = tronco + alto * 0.7, b0 = C.p.length / 3, giro = azar() * 6.28, c = Math.cos(giro), s = Math.sin(giro);
+    for (const [vx, vy, vz] of verts) {
+      const bulto = 0.84 + azar() * 0.3, px = (vx * c - vz * s) * bulto, pz = (vx * s + vz * c) * bulto, py = vy * bulto * (vy < 0 ? 0.62 : 1);
+      C.p.push(x + px * r, cy + py * alto, z + pz * r);
+      const l = Math.hypot(px, py, pz) || 1; C.n.push(px / l, py / l, pz / l);
+    }
+    for (const k of caras) C.i.push(b0 + k);
+    const t0 = T.p.length / 3, g = 0.12 + r * 0.035;
+    for (let k = 0; k < 5; k++) { const a = k / 5 * Math.PI * 2, cx = Math.cos(a), sz = Math.sin(a); T.p.push(x + cx * g * 1.3, 0, z + sz * g * 1.3, x + cx * g, tronco + alto * 0.3, z + sz * g); T.n.push(cx, 0, sz, cx, 0, sz); }
+    for (let k = 0; k < 5; k++) { const a = t0 + k * 2, b = t0 + (k + 1) % 5 * 2; T.i.push(a, a + 1, b, b, a + 1, b + 1); }
+  }
+  const malla = (d, color, nombre, sombra) => {
+    const g = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.Float32BufferAttribute(d.p, 3));
+    g.setAttribute('normal', new THREE.Float32BufferAttribute(d.n, 3));
+    g.setIndex(d.i);
+    const m = new THREE.Mesh(g, material(color)); m.name = nombre; m.castShadow = sombra; m.receiveShadow = true; return m;
+  };
+  grupo.add(malla(T, COLORES.tronco, 'Troncos_observados', false));
+  tonos.forEach((d, k) => { if (d.p.length) grupo.add(malla(d, COLORES.follaje[k], `Copas_observadas_${k}`, true)); });
+  return grupo;
 }
 
 /** Árboles en dos mallas (troncos y copas), con tamaño y giro propios de cada punto. */
@@ -730,6 +776,11 @@ export function construirMundo(maqueta) {
 
   // Entorno derivado (entorno.mjs): aproximaciones a partir de OSM, cada una en su grupo para poder ocultarla o quitarla.
   const ent = maqueta.entorno ?? {};
+  // Suelo observado en la imagen aérea: queda debajo de todas las superficies y caminos de OSM.
+  for (const [lista, y, color, nombre] of [[ent.sueloObservado?.pavimento, 0.022, COLORES.pavimentoObservado, 'Pavimento_observado'], [ent.sueloObservado?.pasto, 0.042, COLORES.jardin, 'Pasto_observado']]) {
+    if (lista?.length) superficies.add(losa(lista, y, color, nombre));
+  }
+  if (ent.arbolesObservados?.length) mundo.add(arboladoObservado(ent.arbolesObservados));
   if (ent.arbolesIlustrativos?.length) {
     const g = arboles(ent.arbolesIlustrativos, 'Vegetacion_ilustrativa', COLORES.copaIlustrativa);
     g.userData = {nota: 'Árboles ilustrativos repartidos en los jardines de OSM; no son un inventario.'};
