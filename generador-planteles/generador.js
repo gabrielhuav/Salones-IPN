@@ -79,6 +79,15 @@ async function cargar(slug) {
   if (mundo) escena.remove(mundo);
   mundo = construirMundo(maqueta);
   escena.add(mundo);
+  acabado.azoteas(
+    maqueta.edificios.filter(e => e.tipo !== 'cubierta').map(e => ({
+      id: e.id,
+      color: e.azotea || null,
+      porDefecto: '#b9644f',
+      poligonos: e.poligonos.map(p => p.exterior),
+    })),
+    maqueta.unidad.plano,
+  );
   acabado.aplicar(mundo);
   const {xMin, xMax, zMin, zMax} = maqueta.unidad.plano;
   const lado = Math.max(xMax - xMin, zMax - zMin);
@@ -187,7 +196,8 @@ async function planoPng(conMarca) {
   cam.position.set(0, 1000, 0);
   cam.up.set(0, 0, -1);
   cam.lookAt(0, 0, 0);
-  r.render(escena, cam);
+  acabado.sinInyeccion(true);
+  try { r.render(escena, cam); } finally { acabado.sinInyeccion(false); }
   const c = document.createElement('canvas');
   c.width = w; c.height = h;
   const ctx = c.getContext('2d');

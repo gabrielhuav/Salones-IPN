@@ -1,0 +1,141 @@
+{
+  "fuente": "Revisión por 50 zonas (Esri World Imagery z19, consulta del 2026-12-23).",
+  "claros": [
+    [
+      -48,
+      -18,
+      18,
+      60
+    ]
+  ],
+  "setos": [
+    [
+      -116.0,
+      -40.0,
+      -68.0,
+      4.0,
+      1.3,
+      1.1
+    ]
+  ],
+  "superficiesExtra": [
+    {
+      "id": "patio-central-a3",
+      "tipo": "plaza",
+      "zona": "Z14",
+      "color": "#d8d3c5",
+      "nota": "Patio empedrado entre Aulas 3 y Laboratorios Centrales.",
+      "poligono": [
+        [
+          -45.26,
+          -48.86
+        ],
+        [
+          -30.23,
+          -35.68
+        ],
+        [
+          -44.74,
+          -19.14
+        ],
+        [
+          -59.77,
+          -32.32
+        ]
+      ]
+    }
+  ],
+  "anexosObservados": [
+    {
+      "id": "anexo-noroeste",
+      "tipo": "cubierta",
+      "alto": 3.4,
+      "azotea": "#e4e2da",
+      "zona": "Z12",
+      "nota": "Cubierta ligera clara al noroeste de Aulas 3 no trazada en OSM.",
+      "poligono": [
+        [
+          -117.19,
+          -75.07
+        ],
+        [
+          -109.67,
+          -68.48
+        ],
+        [
+          -126.81,
+          -48.93
+        ],
+        [
+          -134.33,
+          -55.52
+        ]
+      ]
+    },
+    {
+      "id": "anexo-norte-est",
+      "tipo": "cubierta",
+      "alto": 3.4,
+      "azotea": "#e2dfd7",
+      "zona": "Z03",
+      "nota": "Cubierta clara en el borde norte del estacionamiento.",
+      "poligono": [
+        [
+          -108.95,
+          -101.5
+        ],
+        [
+          -85.43,
+          -106.26
+        ],
+        [
+          -83.05,
+          -94.5
+        ],
+        [
+          -106.57,
+          -89.74
+        ]
+      ]
+    }
+  ],
+  "equiposAzoteaExtra": [
+    {
+      "tipo": "panel",
+      "edificioId": "eg",
+      "x": 66.0,
+      "z": 28.0,
+      "ancho": 14.0,
+      "fondo": 1.4,
+      "filas": 3,
+      "sep": 2.2,
+      "giro": 0.72,
+      "zona": "Z28/Z38"
+    },
+    {
+      "tipo": "panel",
+      "edificioId": "a2",
+      "x": 18.0,
+      "z": -64.0,
+      "ancho": 10.0,
+      "fondo": 1.3,
+      "filas": 2,
+      "sep": 2.0,
+      "giro": 0.72,
+      "zona": "Z16"
+    },
+    {
+      "tipo": "aire",
+      "edificioId": "lc",
+      "x": 1.0,
+      "z": -38.0,
+      "ancho": 2.6,
+      "fondo": 2.0,
+      "alto": 0.9,
+      "giro": 0.72,
+      "zona": "Z15"
+    }
+  ],
+  "singulares": [],
+  "rotulosExtra": []
+}

@@ -936,7 +936,8 @@
      ],
      "interiores": []
     }
-   ]
+   ],
+   "azotea": "#6c4838"
   },
   {
    "id": "osm-way-461008106",
@@ -983,7 +984,8 @@
      ],
      "interiores": []
     }
-   ]
+   ],
+   "azotea": "#724d3c"
   },
   {
    "id": "osm-way-461008107",
@@ -1030,7 +1032,8 @@
      ],
      "interiores": []
     }
-   ]
+   ],
+   "azotea": "#6e4a3b"
   },
   {
    "id": "osm-way-461008108",
@@ -1073,7 +1076,8 @@
      ],
      "interiores": []
     }
-   ]
+   ],
+   "azotea": "#875139"
   },
   {
    "id": "osm-way-461008109",
@@ -1116,7 +1120,8 @@
      ],
      "interiores": []
     }
-   ]
+   ],
+   "azotea": "#654e3e"
   },
   {
    "id": "osm-way-461008110",
@@ -1167,7 +1172,8 @@
      ],
      "interiores": []
     }
-   ]
+   ],
+   "azotea": "#8e654c"
   },
   {
    "id": "osm-way-461008111",
@@ -1218,7 +1224,8 @@
      ],
      "interiores": []
     }
-   ]
+   ],
+   "azotea": "#6a523f"
   },
   {
    "id": "osm-way-461008112",
@@ -1265,7 +1272,8 @@
      ],
      "interiores": []
     }
-   ]
+   ],
+   "azotea": "#6b4e3b"
   },
   {
    "id": "osm-way-461008113",
@@ -1328,7 +1336,8 @@
      ],
      "interiores": []
     }
-   ]
+   ],
+   "azotea": "#7b5540"
   },
   {
    "id": "osm-way-461008114",
@@ -1379,7 +1388,8 @@
      ],
      "interiores": []
     }
-   ]
+   ],
+   "azotea": "#625d4c"
   },
   {
    "id": "osm-way-461008115",
@@ -1422,7 +1432,8 @@
      ],
      "interiores": []
     }
-   ]
+   ],
+   "azotea": "#56453a"
   },
   {
    "id": "osm-way-461008116",
@@ -1465,7 +1476,8 @@
      ],
      "interiores": []
     }
-   ]
+   ],
+   "azotea": "#674a31"
   },
   {
    "id": "osm-way-461008117",
@@ -1504,7 +1516,8 @@
      ],
      "interiores": []
     }
-   ]
+   ],
+   "azotea": "#695c55"
   },
   {
    "id": "osm-way-461171583",
@@ -1587,7 +1600,8 @@
      ],
      "interiores": []
     }
-   ]
+   ],
+   "azotea": "#919f9b"
   }
  ],
  "superficies": [
@@ -5015,7 +5029,7 @@
   ]
  ],
  "entorno": {
-  "nota": "Derivado de la geometría de OSM con reglas fijas y de observaciones de imagen aérea (arbolado, pasto, pavimento y tono de azotea), sin visita: la barda, las líneas de juego y los cajones son aproximaciones.",
+  "nota": "Derivado de la geometría de OSM con reglas fijas y de observaciones de imagen aérea (arbolado, pasto, pavimento, tono de azotea y revisión por 50 zonas), sin visita: la barda, las líneas de juego y los cajones son aproximaciones.",
   "barda": {
    "alto": 2.4,
    "grueso": 0.25,
@@ -5877,11 +5891,6 @@
     4.4
    ],
    [
-    40.5,
-    -66.5,
-    4.4
-   ],
-   [
     173.5,
     -31.5,
     4.4
@@ -6247,11 +6256,6 @@
     3.6
    ],
    [
-    24.5,
-    -18.5,
-    3.6
-   ],
-   [
     135.5,
     -16.5,
     3.6
@@ -6532,11 +6536,6 @@
     3
    ],
    [
-    33.5,
-    -16.5,
-    3
-   ],
-   [
     36.5,
     -10.5,
     3
@@ -6804,11 +6803,6 @@
    [
     -77.5,
     -75.5,
-    3
-   ],
-   [
-    29.5,
-    -69.5,
     3
    ],
    [
@@ -7562,22 +7556,7 @@
     2.6
    ],
    [
-    47.5,
-    -34.5,
-    2.6
-   ],
-   [
-    10.5,
-    -33.5,
-    2.6
-   ],
-   [
     -54.5,
-    -27.5,
-    2.6
-   ],
-   [
-    45.5,
     -27.5,
     2.6
    ],
@@ -7604,16 +7583,6 @@
    [
     -42.5,
     -22.5,
-    2.6
-   ],
-   [
-    30.5,
-    -21.5,
-    2.6
-   ],
-   [
-    44.5,
-    -21.5,
     2.6
    ],
    [
@@ -14674,6 +14643,66 @@
      "interiores": []
     }
    ]
+  },
+  "detallesZonas": {
+   "fuente": "Revisión por 50 zonas (Esri World Imagery z19, consulta del 2026-12-23).",
+   "claros": [
+    [
+     8,
+     -76,
+     48,
+     -14
+    ]
+   ],
+   "setos": [
+    [
+     118,
+     98,
+     190,
+     134,
+     1.4,
+     1.2
+    ]
+   ],
+   "superficiesExtra": [],
+   "anexosObservados": [],
+   "equiposAzoteaExtra": [
+    {
+     "tipo": "aire",
+     "edificioId": "gobierno",
+     "x": -22,
+     "z": -56,
+     "ancho": 3,
+     "fondo": 2.4,
+     "alto": 1.1,
+     "giro": 0.14,
+     "zona": "Z15"
+    },
+    {
+     "tipo": "aire",
+     "edificioId": "culturales",
+     "x": 86,
+     "z": -42,
+     "ancho": 3.2,
+     "fondo": 2.6,
+     "alto": 1.1,
+     "giro": 0.14,
+     "zona": "Z27"
+    },
+    {
+     "tipo": "aire",
+     "edificioId": "sociales",
+     "x": 18,
+     "z": -136,
+     "ancho": 3.2,
+     "fondo": 2.4,
+     "alto": 1.1,
+     "giro": 0.14,
+     "zona": "Z06"
+    }
+   ],
+   "singulares": [],
+   "rotulosExtra": []
   },
   "canchas": [
    {

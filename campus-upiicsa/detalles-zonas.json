@@ -1,0 +1,60 @@
+{
+  "fuente": "Revisión por 50 zonas (Esri World Imagery z19, consulta del 2026-12-23).",
+  "claros": [
+    [
+      8,
+      -76,
+      48,
+      -14
+    ]
+  ],
+  "setos": [
+    [
+      118.0,
+      98.0,
+      190.0,
+      134.0,
+      1.4,
+      1.2
+    ]
+  ],
+  "superficiesExtra": [],
+  "anexosObservados": [],
+  "equiposAzoteaExtra": [
+    {
+      "tipo": "aire",
+      "edificioId": "gobierno",
+      "x": -22.0,
+      "z": -56.0,
+      "ancho": 3.0,
+      "fondo": 2.4,
+      "alto": 1.1,
+      "giro": 0.14,
+      "zona": "Z15"
+    },
+    {
+      "tipo": "aire",
+      "edificioId": "culturales",
+      "x": 86.0,
+      "z": -42.0,
+      "ancho": 3.2,
+      "fondo": 2.6,
+      "alto": 1.1,
+      "giro": 0.14,
+      "zona": "Z27"
+    },
+    {
+      "tipo": "aire",
+      "edificioId": "sociales",
+      "x": 18.0,
+      "z": -136.0,
+      "ancho": 3.2,
+      "fondo": 2.4,
+      "alto": 1.1,
+      "giro": 0.14,
+      "zona": "Z06"
+    }
+  ],
+  "singulares": [],
+  "rotulosExtra": []
+}

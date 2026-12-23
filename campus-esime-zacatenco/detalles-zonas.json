@@ -1,0 +1,427 @@
+{
+  "fuente": "Revisión por 50 zonas (Esri World Imagery z19, consulta del 2026-12-23) y CONTRASTE_MAPS_100_ZONAS.md.",
+  "claros": [
+    [
+      -36,
+      -156,
+      0,
+      -126
+    ],
+    [
+      -95,
+      134,
+      -45,
+      166
+    ]
+  ],
+  "setos": [
+    [
+      -145.0,
+      92.0,
+      -100.0,
+      98.0,
+      1.3,
+      1.1
+    ],
+    [
+      -132.0,
+      22.0,
+      -86.0,
+      28.0,
+      1.3,
+      1.1
+    ]
+  ],
+  "superficiesExtra": [
+    {
+      "id": "paso-central-1",
+      "tipo": "plaza",
+      "zona": "Z37",
+      "color": "#dbd4c2",
+      "nota": "Paso central entre edificios 1 y 2 (CONTRASTE_MAPS_100_ZONAS zona 052).",
+      "poligono": [
+        [
+          -83.52,
+          79.34
+        ],
+        [
+          -63.81,
+          82.72
+        ],
+        [
+          -64.48,
+          86.66
+        ],
+        [
+          -84.19,
+          83.28
+        ]
+      ]
+    },
+    {
+      "id": "paso-central-2",
+      "tipo": "plaza",
+      "zona": "Z27",
+      "color": "#dbd4c2",
+      "nota": "Paso central entre edificios 2 y 3 (CONTRASTE_MAPS_100_ZONAS zona 054).",
+      "poligono": [
+        [
+          -71.52,
+          9.34
+        ],
+        [
+          -51.81,
+          12.72
+        ],
+        [
+          -52.48,
+          16.66
+        ],
+        [
+          -72.19,
+          13.28
+        ]
+      ]
+    },
+    {
+      "id": "paso-central-3",
+      "tipo": "plaza",
+      "zona": "Z17",
+      "color": "#dbd4c2",
+      "nota": "Paso central entre edificios 3 y 4 (CONTRASTE_MAPS_100_ZONAS zona 057).",
+      "poligono": [
+        [
+          -59.52,
+          -61.66
+        ],
+        [
+          -39.81,
+          -58.28
+        ],
+        [
+          -40.48,
+          -54.34
+        ],
+        [
+          -60.19,
+          -57.72
+        ]
+      ]
+    },
+    {
+      "id": "paso-central-4",
+      "tipo": "plaza",
+      "zona": "Z07",
+      "color": "#dbd4c2",
+      "nota": "Paso central entre edificios 4 y 5 (CONTRASTE_MAPS_100_ZONAS zona 060).",
+      "poligono": [
+        [
+          -47.52,
+          -131.66
+        ],
+        [
+          -27.81,
+          -128.28
+        ],
+        [
+          -28.48,
+          -124.34
+        ],
+        [
+          -48.19,
+          -127.72
+        ]
+      ]
+    },
+    {
+      "id": "explanada-sur-e1",
+      "tipo": "plaza",
+      "zona": "Z42",
+      "color": "#d4cec0",
+      "nota": "Explanada sur frente al edificio 1.",
+      "poligono": [
+        [
+          -86.8,
+          133.71
+        ],
+        [
+          -41.32,
+          140.58
+        ],
+        [
+          -45.2,
+          166.29
+        ],
+        [
+          -90.68,
+          159.42
+        ]
+      ]
+    }
+  ],
+  "anexosObservados": [
+    {
+      "id": "pesados-2",
+      "tipo": "edificio",
+      "pisos": 2,
+      "azotea": "#c06e57",
+      "zona": "Z39/Z44",
+      "costillas": true,
+      "giro": 0.16,
+      "nota": "Nave sur de Laboratorios Pesados II no trazada en OSM (CONTRASTE_MAPS_100_ZONAS zona 085).",
+      "poligono": [
+        [
+          43.24,
+          100.45
+        ],
+        [
+          92.6,
+          108.42
+        ],
+        [
+          81.76,
+          175.55
+        ],
+        [
+          32.4,
+          167.58
+        ]
+      ]
+    },
+    {
+      "id": "anexo-central-pesados",
+      "tipo": "edificio",
+      "pisos": 2,
+      "azotea": "#a65240",
+      "zona": "Z29",
+      "nota": "Edificio terracota entre Z2/Z3 y Laboratorios Pesados.",
+      "poligono": [
+        [
+          36.71,
+          -8.31
+        ],
+        [
+          54.48,
+          -5.44
+        ],
+        [
+          51.29,
+          14.31
+        ],
+        [
+          33.52,
+          11.44
+        ]
+      ]
+    },
+    {
+      "id": "anexo-sur-e1",
+      "tipo": "edificio",
+      "pisos": 1,
+      "azotea": "#aa5c47",
+      "zona": "Z43",
+      "nota": "Edificio bajo terracota al sur de los edificios de aulas.",
+      "poligono": [
+        [
+          -32.25,
+          146.22
+        ],
+        [
+          -8.56,
+          150.04
+        ],
+        [
+          -11.75,
+          169.78
+        ],
+        [
+          -35.44,
+          165.96
+        ]
+      ]
+    },
+    {
+      "id": "carpa-norte-1",
+      "tipo": "cubierta",
+      "alto": 3.4,
+      "azotea": "#eceae4",
+      "zona": "Z08",
+      "nota": "Módulo/carpa blanca 1 en patio norte.",
+      "poligono": [
+        [
+          -33.78,
+          -154.12
+        ],
+        [
+          -24.88,
+          -152.78
+        ],
+        [
+          -26.22,
+          -143.88
+        ],
+        [
+          -35.12,
+          -145.22
+        ]
+      ]
+    },
+    {
+      "id": "carpa-norte-2",
+      "tipo": "cubierta",
+      "alto": 3.4,
+      "azotea": "#eceae4",
+      "zona": "Z08",
+      "nota": "Módulo/carpa blanca 2 en patio norte.",
+      "poligono": [
+        [
+          -21.78,
+          -152.12
+        ],
+        [
+          -12.88,
+          -150.78
+        ],
+        [
+          -14.22,
+          -141.88
+        ],
+        [
+          -23.12,
+          -143.22
+        ]
+      ]
+    },
+    {
+      "id": "carpa-norte-3",
+      "tipo": "cubierta",
+      "alto": 3.4,
+      "azotea": "#eceae4",
+      "zona": "Z08",
+      "nota": "Módulo/carpa blanca 3 en patio norte.",
+      "poligono": [
+        [
+          -9.78,
+          -150.12
+        ],
+        [
+          -0.88,
+          -148.78
+        ],
+        [
+          -2.22,
+          -139.88
+        ],
+        [
+          -11.12,
+          -141.22
+        ]
+      ]
+    },
+    {
+      "id": "carpa-norte-4",
+      "tipo": "cubierta",
+      "alto": 3.4,
+      "azotea": "#eceae4",
+      "zona": "Z08",
+      "nota": "Módulo/carpa blanca 4 en patio norte.",
+      "poligono": [
+        [
+          -35.78,
+          -142.12
+        ],
+        [
+          -26.88,
+          -140.78
+        ],
+        [
+          -28.22,
+          -131.88
+        ],
+        [
+          -37.12,
+          -133.22
+        ]
+      ]
+    },
+    {
+      "id": "carpa-norte-5",
+      "tipo": "cubierta",
+      "alto": 3.4,
+      "azotea": "#eceae4",
+      "zona": "Z08",
+      "nota": "Módulo/carpa blanca 5 en patio norte.",
+      "poligono": [
+        [
+          -23.78,
+          -140.12
+        ],
+        [
+          -14.88,
+          -138.78
+        ],
+        [
+          -16.22,
+          -129.88
+        ],
+        [
+          -25.12,
+          -131.22
+        ]
+      ]
+    },
+    {
+      "id": "carpa-norte-6",
+      "tipo": "cubierta",
+      "alto": 3.4,
+      "azotea": "#eceae4",
+      "zona": "Z08",
+      "nota": "Módulo/carpa blanca 6 en patio norte.",
+      "poligono": [
+        [
+          -11.78,
+          -138.12
+        ],
+        [
+          -2.88,
+          -136.78
+        ],
+        [
+          -4.22,
+          -127.88
+        ],
+        [
+          -13.12,
+          -129.22
+        ]
+      ]
+    }
+  ],
+  "equiposAzoteaExtra": [
+    {
+      "tipo": "panel",
+      "edificioId": "edificio-1",
+      "x": -128.0,
+      "z": 115.0,
+      "ancho": 44.0,
+      "fondo": 1.6,
+      "filas": 3,
+      "sep": 2.4,
+      "giro": -0.17,
+      "zona": "Z36/Z41"
+    }
+  ],
+  "singulares": [],
+  "rotulosExtra": [
+    {
+      "edificioId": "pesados-2",
+      "texto": "PESADOS II",
+      "x": 38.0,
+      "z": 136.0,
+      "ancho": 14.0,
+      "bajada": 1.6,
+      "giroY": -1.41,
+      "zona": "Z44"
+    }
+  ]
+}

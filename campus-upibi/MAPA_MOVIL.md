@@ -6,7 +6,7 @@ La app muestra UPIBI en las vistas Mapa, 2D y 3D. Este plantel no tiene red peat
 
 - **Geometría.** Huellas, superficies, caminos y árboles de OpenStreetMap, extracto con base del 2026-12-16. Datos bajo ODbL 1.0, © colaboradores de OpenStreetMap. [Extracto](osm.json) · [Licencia](https://www.openstreetmap.org/copyright).
 - **Identificación.** Las huellas de OSM no tienen nombre y ninguna reproduce la planta octagonal del Edificio 02, que sería el ancla más clara del croquis. No se asignan IDs del croquis; todas las construcciones quedan sin identificar. CIIEMAD conserva su nombre de OSM.
-- **Imagen aérea.** Esri World Imagery (Esri, Maxar, Earthstar Geographics), z19, consulta del 2026-12-23. De ahí salen 446 árboles, las manchas de pasto y pavimento y el tono de 12 azoteas. Son estimaciones; la imagen no se guarda. [Datos derivados](referencia-aerea.json).
+- **Imagen aérea.** Esri World Imagery (Esri, Maxar, Earthstar Geographics), z19, consulta del 2026-12-23. De ahí salen 434 árboles, las manchas de pasto y pavimento y el tono de 12 azoteas. Son estimaciones; la imagen no se guarda. [Datos derivados](referencia-aerea.json).
 - **Alturas.** Entrepiso estimado de 3.4 m, el mismo que ESCOM. Cada construcción indica de dónde sale su número de niveles.
 - **Georreferencia.** Proyección local equirectangular con origen en 19.5144124, -99.1281792. El plano y el GLB coinciden con OSM por construcción, por lo que no hay residuos internos que informar. La exactitud absoluta depende del trazado de OSM y no se contrastó con imagen ni con medidas de campo.
 

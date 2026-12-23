@@ -16,11 +16,85 @@ import * as THREE from 'three';
 //  marco    tubería en cuadro sobre soportes, con un equipo al centro (extra = 0: sólo la tubería)
 //  cubo     cubo de escalera o cuarto (extra = altura)     registro  caja baja de concreto        ducto   ducto o tubería gruesa
 //  tanque   tanque horizontal                              boveda  tragaluz de cañón             tragaluz  tragaluz plano
-const OBSERVADO = {};   // ESCOM: pendiente de observar las azoteas en la imagen aérea; hoy sólo hay remates.
+// Equipos observados en Esri World Imagery z19 (revisión de 50 zonas, 23 dic 2026). Estimaciones visuales ±2 m.
+// Orientación principal de ESCOM: campusYaw ≈ −0.4502 rad (−25.8°).
+const YAW_ESCOM = -0.4502;
+const OBSERVADO = {
+  LAB: {
+    giro: YAW_ESCOM,
+    piezas: [
+      // Z33: arreglo fotovoltaico de 6 filas inclinadas al sur en la azotea de Laboratorios
+      ['fila', 'panel', -22.5, 22.0, -27.5, 36.5, 6, 15.0, 1.5, 0, YAW_ESCOM],
+      // Z28: equipos y ducto central visibles en el eje de Laboratorios
+      ['ducto', -11.5, 5.5, 2.2, 16.0, 0, YAW_ESCOM],
+      ['aire', -16.5, 13.0, 2.4, 2.0, 0, YAW_ESCOM],
+      ['aire', -12.0, 14.5, 2.0, 1.8, 0, YAW_ESCOM],
+      ['registro', -15.0, -2.5, 2.2, 1.6, 0, YAW_ESCOM],
+    ],
+  },
+  '1': {
+    giro: YAW_ESCOM,
+    piezas: [
+      // Z22: registro claro y unidad de equipo en el extremo sur de Edificio 1
+      ['registro', -41.5, -31.5, 2.4, 1.8, 0, YAW_ESCOM],
+      ['aire', -46.5, -16.5, 3.0, 2.2, 0, YAW_ESCOM],
+      ['domo', -33.0, -52.0, 1.8, 1.8, 0, YAW_ESCOM],
+    ],
+  },
+  '2': {
+    giro: YAW_ESCOM,
+    piezas: [
+      // Z29/Z34: equipos en extremo sur y registro en ala norte de Edificio 2
+      ['aire', 21.5, 15.5, 3.2, 2.2, 0, YAW_ESCOM],
+      ['registro', 38.0, -28.0, 2.5, 1.8, 0, YAW_ESCOM],
+      ['domo', 26.5, -8.5, 1.8, 1.8, 0, YAW_ESCOM],
+    ],
+  },
+  '3': {
+    giro: YAW_ESCOM,
+    piezas: [
+      // Z27/Z32: ventilas/registros en eje de Edificio 3
+      ['domo', -54.0, 16.0, 1.8, 1.8, 0, YAW_ESCOM],
+      ['registro', -61.5, 32.0, 2.2, 1.6, 0, YAW_ESCOM],
+    ],
+  },
+  '4': {
+    giro: YAW_ESCOM,
+    piezas: [
+      // Z33/Z38: registro claro y unidad de equipo en Edificio 4
+      ['registro', 15.5, 32.5, 2.6, 1.8, 0, YAW_ESCOM],
+      ['aire', -3.0, 68.0, 2.6, 2.0, 0, YAW_ESCOM],
+    ],
+  },
+  '5': {
+    giro: YAW_ESCOM,
+    piezas: [
+      // Z37/Z42: registros claros sobre la cubierta terracota de Edificio 5
+      ['registro', -48.0, 96.0, 2.6, 2.0, 0, YAW_ESCOM],
+      ['domo', -38.0, 68.0, 1.8, 1.8, 0, YAW_ESCOM],
+    ],
+  },
+  GOB: {
+    giro: YAW_ESCOM,
+    piezas: [
+      // Z13/Z18/Z19: cubo de escalera/cuarto, equipo y tragaluz en Gobierno
+      ['cubo', 2.0, -58.5, 3.4, 2.6, 2.4, YAW_ESCOM],
+      ['registro', 38.5, -62.5, 2.6, 2.0, 0, YAW_ESCOM],
+      ['aire', 18.0, -78.0, 2.8, 2.0, 0, YAW_ESCOM],
+    ],
+  },
+  AUD: {
+    giro: YAW_ESCOM,
+    piezas: [
+      // Z19: equipo de aire sobre Auditorio
+      ['aire', 31.0, -87.0, 2.8, 2.2, 0, YAW_ESCOM],
+    ],
+  },
+};
 // Cubiertas que no son azotea transitable: la lámina a dos aguas de la cafetería y la losa volada de la barra de café.
 const SIN_REMATE = new Set(['CAF', 'CAFE']);
 
-const GRIS_PRETIL = '#c2c5b7', GRIS_REMATE = '#d3d5ca', GRIS_BASE = '#b4b7ab', CLARO = '#dcdfda', OSCURO = '#565d60', TUBO = '#3f4548', VIDRIO = '#3b4a4f';
+const GRIS_PRETIL = '#c2c5b7', GRIS_REMATE = '#d3d5ca', GRIS_BASE = '#b4b7ab', CLARO = '#dcdfda', OSCURO = '#565d60', TUBO = '#3f4548', VIDRIO = '#3b4a4f', PANEL_SOLAR = '#1d314a';
 const NO_ES_TECHO = /copa|[áa]rbol|follaje|jacaranda|palmera|tronco|rama|seto|arbusto|copyright/i;
 const CELDA = 4, PASO = 1.25, ALTO_PRETIL = .5, GRUESO_PRETIL = .25, PRETIL_ESCOM = {fuera: .2, ancho: .45, alto: .55};
 
@@ -149,6 +223,15 @@ export function crearFachadas({scene, acabado}) {
       },
       boveda(x, y, z, w, d) { zocalo(x, y, z, w + .3, d + .3, .3); pon('domo', x, y + .3, z, w / 2, d * .36, d / 2, VIDRIO, giroActual); },
       tragaluz(x, y, z, w, d) { zocalo(x, y, z, w + .24, d + .24, .3); pon('metal', x, y + .34, z, w, .08, d, VIDRIO, giroActual); },
+      panel(x, y, z, w, d) {
+        // Bastidor bajo + módulo fotovoltaico oscuro (observado en Esri z19 sobre LAB, zona Z33).
+        for (const s of [-0.36, 0.36]) {
+          const [ax, az] = enMundo(x, z, s * w, 0);
+          pon('concreto', ax, y + .18, az, .26, .36, Math.max(.35, d * .85), GRIS_BASE, giroActual);
+        }
+        pon('metal', x, y + .40, z, w, .07, d, CLARO, giroActual);
+        pon('metal', x, y + .45, z, w * .96, .04, d * .90, PANEL_SOLAR, giroActual);
+      },
     };
     const todas = ctx.edificios.flatMap(e => e.rects), altura = medirModelo(ctx.world, todas);
     const cuenta = {pretiles: 0, levantados: 0, albardillas: 0, equipos: 0, omitidos: 0, sinAzoteaPlana: []}, porEdificio = {};

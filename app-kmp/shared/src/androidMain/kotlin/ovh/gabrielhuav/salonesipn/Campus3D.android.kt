@@ -148,7 +148,13 @@ actual fun Campus3D(sede: Unidad, visible: Boolean, inclinada: Boolean, noche: B
             }
         },
         update = { it.visibility = if (visible) View.VISIBLE else View.INVISIBLE },
-        modifier = Modifier.fillMaxSize().onSizeChanged { tamano[0] = it.width; tamano[1] = it.height },
+        modifier = Modifier.fillMaxSize().onSizeChanged {
+            tamano[0] = it.width
+            tamano[1] = it.height
+            // Al girar la pantalla, Filament actualiza viewport y proyección, pero sin volver a renderizar
+            // TextureView estira el último cuadro del tamaño anterior.
+            visor[0]?.avisarCambio()
+        },
     )
     if (visible && enModelo.size >= 2 && trazo.size >= 2) {
         Canvas(Modifier.fillMaxSize()) {

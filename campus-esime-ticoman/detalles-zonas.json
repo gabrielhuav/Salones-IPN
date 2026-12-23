@@ -1,0 +1,189 @@
+{
+  "fuente": "Revisión por 50 zonas (Esri World Imagery z19, consulta del 2026-12-23).",
+  "claros": [
+    [
+      -32,
+      -32,
+      -10,
+      -8
+    ],
+    [
+      -6,
+      -64,
+      14,
+      -46
+    ],
+    [
+      18,
+      -56,
+      38,
+      -34
+    ],
+    [
+      -116,
+      36,
+      -80,
+      68
+    ],
+    [
+      92,
+      -34,
+      118,
+      2
+    ]
+  ],
+  "setos": [],
+  "superficiesExtra": [
+    {
+      "id": "cancha-suroeste",
+      "tipo": "cancha",
+      "deporte": "basketball",
+      "cesped": false,
+      "color": "#5d87a8",
+      "borde": "#c2a88c",
+      "zona": "Z31",
+      "nota": "Cancha exterior al poniente del jet grande suroeste.",
+      "poligono": [
+        [
+          -125.98,
+          21.45
+        ],
+        [
+          -116.61,
+          27.2
+        ],
+        [
+          -126.02,
+          42.55
+        ],
+        [
+          -135.39,
+          36.8
+        ]
+      ]
+    },
+    {
+      "id": "plataforma-aviones-centro",
+      "tipo": "plaza",
+      "zona": "Z23",
+      "color": "#d9d4c6",
+      "nota": "Plataforma exterior junto al hangar y aeronaves de práctica.",
+      "poligono": [
+        [
+          -30.0,
+          -32.0
+        ],
+        [
+          -10.0,
+          -32.0
+        ],
+        [
+          -10.0,
+          -10.0
+        ],
+        [
+          -30.0,
+          -10.0
+        ]
+      ]
+    }
+  ],
+  "anexosObservados": [
+    {
+      "id": "nave-curva-oriente",
+      "tipo": "edificio",
+      "pisos": 1,
+      "azotea": "#e6e4dc",
+      "zona": "Z34",
+      "nota": "Nave blanca semicircular/arqueada visible al sur de la cubierta roja oriente.",
+      "poligono": [
+        [
+          55.01,
+          54.14
+        ],
+        [
+          86.02,
+          46.23
+        ],
+        [
+          88.99,
+          57.86
+        ],
+        [
+          57.98,
+          65.77
+        ]
+      ]
+    }
+  ],
+  "equiposAzoteaExtra": [],
+  "singulares": [
+    {
+      "tipo": "avion",
+      "id": "avion-jet-oriente",
+      "zona": "Z25",
+      "x": 104.5,
+      "z": -16.0,
+      "giro": -1.95,
+      "largo": 35.0,
+      "envergadura": 29.0,
+      "nota": "Aeronave grande exhibida en el sector oriente."
+    },
+    {
+      "tipo": "avion",
+      "id": "avion-jet-suroeste",
+      "zona": "Z31/Z32",
+      "x": -96.0,
+      "z": 51.0,
+      "giro": 0.17,
+      "largo": 39.0,
+      "envergadura": 33.0,
+      "nota": "Aeronave comercial grande al poniente del hangar."
+    },
+    {
+      "tipo": "avion",
+      "id": "avion-norte",
+      "zona": "Z18",
+      "x": 2.5,
+      "z": -56.0,
+      "giro": -1.36,
+      "largo": 11.5,
+      "envergadura": 13.0,
+      "nota": "Avioneta exhibida junto a la cancha norte."
+    },
+    {
+      "tipo": "avion",
+      "id": "avion-noreste",
+      "zona": "Z19",
+      "x": 26.0,
+      "z": -45.0,
+      "giro": 2.2,
+      "largo": 14.0,
+      "envergadura": 13.0,
+      "nota": "Aeronave bimotor/jet en el jardín noreste."
+    },
+    {
+      "tipo": "avion",
+      "id": "avion-centro-o",
+      "zona": "Z23",
+      "x": -23.5,
+      "z": -17.0,
+      "giro": -1.54,
+      "largo": 12.0,
+      "envergadura": 10.5,
+      "nota": "Avioneta exhibida al norte del hangar (par oeste)."
+    },
+    {
+      "tipo": "avion",
+      "id": "avion-centro-e",
+      "zona": "Z23",
+      "x": -16.5,
+      "z": -24.0,
+      "giro": -1.43,
+      "largo": 11.5,
+      "envergadura": 11.0,
+      "nota": "Avioneta exhibida al norte del hangar (par este)."
+    }
+  ],
+  "rotulosExtra": []
+}
