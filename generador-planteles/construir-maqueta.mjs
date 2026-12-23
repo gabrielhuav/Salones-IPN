@@ -83,8 +83,9 @@ export async function construir(slug) {
   const carpeta = path.join(raiz, `campus-${slug}`);
   const osm = JSON.parse(await fs.readFile(path.join(carpeta, 'osm.json'), 'utf8'));
   const corr = JSON.parse(await fs.readFile(path.join(carpeta, 'correspondencia.json'), 'utf8').catch(() => '{}'));
-  // Observaciones de la imagen aérea (muestreo-aereo.js); sin ellas la maqueta usa árboles ilustrativos y el tono genérico de cubierta.
+  // Observaciones de la imagen aérea (muestreo-aereo.js) y revisión por 50 zonas (detalles-zonas.json).
   const aerea = await fs.readFile(path.join(carpeta, 'referencia-aerea.json'), 'utf8').then(JSON.parse, () => null);
+  const detalles = await fs.readFile(path.join(carpeta, 'detalles-zonas.json'), 'utf8').then(JSON.parse, () => null);
   const croquis = await inventarioCroquis(slug);
   const delCroquis = new Map(croquis.elementos.map(e => [e.id, e]));
 
@@ -237,16 +238,33 @@ export async function construir(slug) {
   }
   const barda = plantel.sinBarda || plantel.poligono ? null : calcularBarda(predio, caminosCompletos, {extras});
   const cajonesOsm = calcularCajones(superficies, edificios);
-  const observados = aerea ? arbolesObservados(aerea.copas, {predio, superficies, edificios, caminos, arbolesOsm: arboles, accesos: barda?.accesos ?? [], plazas: cajonesOsm.flatMap(c => c.plazas)}) : [];
+  const anexosZonas = detalles?.anexosObservados ?? [];
+  const superficiesExtra = detalles?.superficiesExtra ?? [];
+  const superficiesParaCanchas = [
+    ...superficies,
+    ...superficiesExtra.filter(s => s.tipo === 'cancha').map(s => ({tipo: 'cancha', osm: `zona/${s.id}`, deporte: s.deporte ?? null, cesped: s.cesped, poligonos: [{exterior: s.poligono, interiores: []}]})),
+  ];
+  const observados = aerea ? arbolesObservados(aerea.copas, {
+    predio,
+    superficies: superficiesParaCanchas,
+    edificios,
+    caminos,
+    arbolesOsm: arboles,
+    accesos: barda?.accesos ?? [],
+    plazas: cajonesOsm.flatMap(c => c.plazas),
+    claros: detalles?.claros ?? [],
+    anexos: anexosZonas,
+  }) : [];
   for (const e of edificios) if (aerea?.azoteas[e.id]) e.azotea = aerea.azoteas[e.id];
   const ilustrativos = aerea ? [] : arbolesIlustrativos({predio, superficies, edificios, caminos, arbolesOsm: arboles, accesos: barda?.accesos ?? []});
   const entorno = {
-    nota: aerea ? 'Derivado de la geometría de OSM con reglas fijas y de observaciones de imagen aérea (arbolado, pasto, pavimento y tono de azotea), sin visita: la barda, las líneas de juego y los cajones son aproximaciones.'
+    nota: aerea ? 'Derivado de la geometría de OSM con reglas fijas y de observaciones de imagen aérea (arbolado, pasto, pavimento, tono de azotea y revisión por 50 zonas), sin visita: la barda, las líneas de juego y los cajones son aproximaciones.'
       : 'Derivado de la geometría de OSM con reglas fijas, sin imagen aérea ni visita: la barda, los árboles ilustrativos, las líneas de juego y los cajones son aproximaciones.',
     barda,
     arbolesIlustrativos: ilustrativos,
     ...(aerea ? {arbolesObservados: observados, sueloObservado: {pasto: aerea.pasto, pavimento: aerea.pavimento}} : {}),
-    canchas: calcularCanchas(superficies),
+    ...(detalles ? {detallesZonas: detalles} : {}),
+    canchas: calcularCanchas(superficiesParaCanchas),
     cajones: cajonesOsm,
   };
   // Tercera ronda (entorno.mjs): entradas, banquetas, mobiliario, casetas, azoteas, guarniciones, autos y personas.

@@ -1659,7 +1659,7 @@
  ],
  "arboles": [],
  "entorno": {
-  "nota": "Derivado de la geometría de OSM con reglas fijas y de observaciones de imagen aérea (arbolado, pasto, pavimento y tono de azotea), sin visita: la barda, las líneas de juego y los cajones son aproximaciones.",
+  "nota": "Derivado de la geometría de OSM con reglas fijas y de observaciones de imagen aérea (arbolado, pasto, pavimento, tono de azotea y revisión por 50 zonas), sin visita: la barda, las líneas de juego y los cajones son aproximaciones.",
   "barda": {
    "alto": 2.4,
    "grueso": 0.25,
@@ -2308,11 +2308,6 @@
     4
    ],
    [
-    108.5,
-    179.5,
-    4
-   ],
-   [
     -36.5,
     196.5,
     4
@@ -2430,11 +2425,6 @@
    [
     -160.5,
     115.5,
-    3.6
-   ],
-   [
-    119.5,
-    128.5,
     3.6
    ],
    [
@@ -2658,11 +2648,6 @@
     3.4
    ],
    [
-    128.5,
-    146.5,
-    3.4
-   ],
-   [
     -38.5,
     150.5,
     3.4
@@ -2670,11 +2655,6 @@
    [
     -104.5,
     168.5,
-    3.4
-   ],
-   [
-    104.5,
-    187.5,
     3.4
    ],
    [
@@ -2740,11 +2720,6 @@
    [
     38.5,
     56.5,
-    3
-   ],
-   [
-    134.5,
-    130.5,
     3
    ],
    [
@@ -2963,7 +2938,7 @@
     3
    ],
    [
-    2.5,
+    -0.5,
     -50.5,
     3
    ],
@@ -3073,11 +3048,6 @@
     3
    ],
    [
-    74.5,
-    67.5,
-    3
-   ],
-   [
     -202.5,
     69.5,
     3
@@ -3108,11 +3078,6 @@
     3
    ],
    [
-    75.5,
-    88.5,
-    3
-   ],
-   [
     71.5,
     92.5,
     3
@@ -3133,18 +3098,8 @@
     3
    ],
    [
-    127.5,
-    132.5,
-    3
-   ],
-   [
     71.09,
     156.91,
-    3
-   ],
-   [
-    112.5,
-    165.5,
     3
    ],
    [
@@ -3153,7 +3108,7 @@
     3
    ],
    [
-    74.5,
+    70.5,
     170.5,
     3
    ],
@@ -3168,7 +3123,7 @@
     3
    ],
    [
-    74.5,
+    70.5,
     188.5,
     3
    ],
@@ -3913,11 +3868,6 @@
     2.6
    ],
    [
-    131.5,
-    122.5,
-    2.6
-   ],
-   [
     -68.5,
     123.5,
     2.6
@@ -3948,22 +3898,12 @@
     2.6
    ],
    [
-    118.5,
-    165.5,
-    2.6
-   ],
-   [
     -35.5,
     167.5,
     2.6
    ],
    [
-    74.5,
-    180.5,
-    2.6
-   ],
-   [
-    102.5,
+    70.5,
     180.5,
     2.6
    ],
@@ -11375,7 +11315,433 @@
     }
    ]
   },
-  "canchas": [],
+  "detallesZonas": {
+   "fuente": "Revisión por 50 zonas (Esri World Imagery z19, consulta del 2026-12-23).",
+   "claros": [
+    [
+     74,
+     62,
+     136,
+     194
+    ]
+   ],
+   "setos": [
+    [
+     68,
+     74,
+     68,
+     188,
+     1.5,
+     1.4
+    ]
+   ],
+   "superficiesExtra": [
+    {
+     "id": "basquet-1",
+     "tipo": "cancha",
+     "deporte": "basketball",
+     "cesped": false,
+     "color": "#4f72a3",
+     "borde": "#b97c6b",
+     "zona": "Z34",
+     "nota": "Cancha de básquetbol norte observada en Esri z19.",
+     "poligono": [
+      [
+       79,
+       73.5
+      ],
+      [
+       96.5,
+       73.5
+      ],
+      [
+       96.5,
+       102
+      ],
+      [
+       79,
+       102
+      ]
+     ]
+    },
+    {
+     "id": "basquet-2",
+     "tipo": "cancha",
+     "deporte": "basketball",
+     "cesped": false,
+     "color": "#4f72a3",
+     "borde": "#b97c6b",
+     "zona": "Z34/Z39",
+     "nota": "Cancha de básquetbol central observada en Esri z19.",
+     "poligono": [
+      [
+       79,
+       115.5
+      ],
+      [
+       96.5,
+       115.5
+      ],
+      [
+       96.5,
+       144.5
+      ],
+      [
+       79,
+       144.5
+      ]
+     ]
+    },
+    {
+     "id": "basquet-3",
+     "tipo": "cancha",
+     "deporte": "basketball",
+     "cesped": false,
+     "color": "#4f72a3",
+     "borde": "#b97c6b",
+     "zona": "Z39",
+     "nota": "Cancha de básquetbol sur observada en Esri z19.",
+     "poligono": [
+      [
+       79,
+       157.5
+      ],
+      [
+       96.5,
+       157.5
+      ],
+      [
+       96.5,
+       186.5
+      ],
+      [
+       79,
+       186.5
+      ]
+     ]
+    },
+    {
+     "id": "tenis-1",
+     "tipo": "cancha",
+     "deporte": "tennis",
+     "cesped": false,
+     "color": "#5882a6",
+     "borde": "#b97c6b",
+     "zona": "Z35",
+     "nota": "Cancha de tenis/frontón poniente observada en Esri z19.",
+     "poligono": [
+      [
+       105,
+       64.5
+      ],
+      [
+       117,
+       64.5
+      ],
+      [
+       117,
+       90
+      ],
+      [
+       105,
+       90
+      ]
+     ]
+    },
+    {
+     "id": "tenis-2",
+     "tipo": "cancha",
+     "deporte": "tennis",
+     "cesped": false,
+     "color": "#5882a6",
+     "borde": "#b97c6b",
+     "zona": "Z35",
+     "nota": "Cancha de tenis/frontón oriente observada en Esri z19.",
+     "poligono": [
+      [
+       122.5,
+       64.5
+      ],
+      [
+       134,
+       64.5
+      ],
+      [
+       134,
+       90
+      ],
+      [
+       122.5,
+       90
+      ]
+     ]
+    },
+    {
+     "id": "voley-1",
+     "tipo": "cancha",
+     "deporte": "volleyball",
+     "cesped": false,
+     "color": "#528c74",
+     "borde": "#b97c6b",
+     "zona": "Z35/Z39",
+     "nota": "Cancha de voleibol norte observada en Esri z19.",
+     "poligono": [
+      [
+       108.5,
+       101
+      ],
+      [
+       121,
+       101
+      ],
+      [
+       121,
+       122.5
+      ],
+      [
+       108.5,
+       122.5
+      ]
+     ]
+    },
+    {
+     "id": "voley-2",
+     "tipo": "cancha",
+     "deporte": "volleyball",
+     "cesped": false,
+     "color": "#528c74",
+     "borde": "#b97c6b",
+     "zona": "Z39",
+     "nota": "Cancha de voleibol sur observada en Esri z19.",
+     "poligono": [
+      [
+       108.5,
+       132.5
+      ],
+      [
+       121,
+       132.5
+      ],
+      [
+       121,
+       154
+      ],
+      [
+       108.5,
+       154
+      ]
+     ]
+    },
+    {
+     "id": "campo-deportivo-ne",
+     "tipo": "cancha",
+     "deporte": "soccer",
+     "cesped": true,
+     "color": "#8db07a",
+     "zona": "Z24/Z25/Z29/Z30",
+     "nota": "Campo deportivo de pasto/tierra al noreste de la pista.",
+     "poligono": [
+      [
+       50.19,
+       -12.17
+      ],
+      [
+       107.73,
+       -58.7
+      ],
+      [
+       161.81,
+       8.17
+      ],
+      [
+       104.27,
+       54.7
+      ]
+     ]
+    }
+   ],
+   "anexosObservados": [
+    {
+     "id": "cubierta-blanca-ne",
+     "tipo": "cubierta",
+     "alto": 3.5,
+     "azotea": "#ecebe5",
+     "zona": "Z24",
+     "nota": "Cubierta ligera blanca junto a los edificios principales.",
+     "poligono": [
+      [
+       75.94,
+       -71.79
+      ],
+      [
+       87.97,
+       -61.24
+      ],
+      [
+       80.06,
+       -52.21
+      ],
+      [
+       68.03,
+       -62.76
+      ]
+     ]
+    },
+    {
+     "id": "cubierta-blanca-no",
+     "tipo": "cubierta",
+     "alto": 3.5,
+     "azotea": "#e6e5df",
+     "zona": "Z22",
+     "nota": "Cubierta blanca rectangular al noroeste de la unidad.",
+     "poligono": [
+      [
+       -92.22,
+       -60.35
+      ],
+      [
+       -77.19,
+       -47.17
+      ],
+      [
+       -83.78,
+       -39.65
+      ],
+      [
+       -98.81,
+       -52.83
+      ]
+     ]
+    },
+    {
+     "id": "anexo-terracota-centro",
+     "tipo": "edificio",
+     "pisos": 1,
+     "azotea": "#b86b54",
+     "zona": "Z23",
+     "nota": "Construcción baja terracota junto al costado sur del núcleo de aulas.",
+     "poligono": [
+      [
+       9.83,
+       -58.47
+      ],
+      [
+       35.4,
+       -36.05
+      ],
+      [
+       26.17,
+       -25.53
+      ],
+      [
+       0.6,
+       -47.95
+      ]
+     ]
+    }
+   ],
+   "equiposAzoteaExtra": [],
+   "singulares": [],
+   "rotulosExtra": []
+  },
+  "canchas": [
+   {
+    "osm": "zona/basquet-1",
+    "deporte": "basketball",
+    "rectangular": true,
+    "centro": [
+     87.75,
+     87.75
+    ],
+    "largo": 28.5,
+    "ancho": 17.5,
+    "angulo": 1.5708
+   },
+   {
+    "osm": "zona/basquet-2",
+    "deporte": "basketball",
+    "rectangular": true,
+    "centro": [
+     87.75,
+     130
+    ],
+    "largo": 29,
+    "ancho": 17.5,
+    "angulo": 4.7124
+   },
+   {
+    "osm": "zona/basquet-3",
+    "deporte": "basketball",
+    "rectangular": true,
+    "centro": [
+     87.75,
+     172
+    ],
+    "largo": 29,
+    "ancho": 17.5,
+    "angulo": 1.5708
+   },
+   {
+    "osm": "zona/tenis-1",
+    "deporte": "tennis",
+    "rectangular": true,
+    "centro": [
+     111,
+     77.25
+    ],
+    "largo": 25.5,
+    "ancho": 12,
+    "angulo": 1.5708
+   },
+   {
+    "osm": "zona/tenis-2",
+    "deporte": "tennis",
+    "rectangular": true,
+    "centro": [
+     128.25,
+     77.25
+    ],
+    "largo": 25.5,
+    "ancho": 11.5,
+    "angulo": 1.5708
+   },
+   {
+    "osm": "zona/voley-1",
+    "deporte": "volleyball",
+    "rectangular": true,
+    "centro": [
+     114.75,
+     111.75
+    ],
+    "largo": 21.5,
+    "ancho": 12.5,
+    "angulo": 1.5708
+   },
+   {
+    "osm": "zona/voley-2",
+    "deporte": "volleyball",
+    "rectangular": true,
+    "centro": [
+     114.75,
+     143.25
+    ],
+    "largo": 21.5,
+    "ancho": 12.5,
+    "angulo": 1.5708
+   },
+   {
+    "osm": "zona/campo-deportivo-ne",
+    "deporte": "soccer",
+    "rectangular": true,
+    "centro": [
+     106,
+     -2
+    ],
+    "largo": 86,
+    "ancho": 74,
+    "angulo": -2.2508
+   }
+  ],
   "cajones": [],
   "entradas": [
    {

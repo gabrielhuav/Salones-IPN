@@ -42,11 +42,14 @@ function losa(poligonos, y, color, nombre) {
 }
 
 /** Prisma desde base hasta base + alto: tapas con cubierta y lados con muro. */
-function prisma(poligonos, base, alto, colorTapa, colorLado, nombre) {
+function prisma(poligonos, base, alto, colorTapa, colorLado, nombre, esAzotea = false) {
   const g = new THREE.ExtrudeGeometry(poligonos.map(forma), {depth: alto, bevelEnabled: false});
   g.rotateX(-Math.PI / 2);
   g.translate(0, base, 0);
-  const m = new THREE.Mesh(g, [material(colorTapa), material(colorLado)]);
+  const matTapa = esAzotea
+    ? new THREE.MeshStandardMaterial({color: colorTapa, roughness: 0.92, metalness: 0, userData: {esAzotea: true}})
+    : material(colorTapa);
+  const m = new THREE.Mesh(g, [matTapa, material(colorLado)]);
   m.name = nombre;
   m.castShadow = true;
   m.receiveShadow = true;
@@ -266,7 +269,7 @@ function edificio(e, alturaPiso) {
     return grupo;
   }
   const alto = e.pisos * alturaPiso;
-  grupo.add(prisma(e.poligonos, 0, alto, tonoAzotea(e.azotea), COLORES.muro, `Volumen_${e.id}`));
+  grupo.add(prisma(e.poligonos, 0, alto, tonoAzotea(e.azotea), COLORES.muro, `Volumen_${e.id}`, true));
   const ventanas = [], cantos = [];
   for (let i = 0; i < e.pisos; i++) {
     ventanas.push([i * alturaPiso + 1.0, i * alturaPiso + 2.4]);
@@ -730,6 +733,179 @@ function entornoTres(maqueta, mundo) {
     b.name = 'Bandera';
     g.add(b);
     mundo.add(g);
+  }
+
+  // Revisión por 50 zonas (detalles-zonas.json): setos, superficies extra, anexos no trazados en OSM, equipos de azotea y singulares.
+  const dz = ent.detallesZonas;
+  if (dz) {
+    const altoDeId = id => {
+      const e = porId.get(id);
+      if (e) return altoDe(e);
+      const ax = (dz.anexosObservados ?? []).find(a => a.id === id);
+      return ax ? (ax.tipo === 'cubierta' ? 3.5 : (ax.pisos ?? 1) * alturaPiso) : alturaPiso;
+    };
+
+    // 1. Setos bajos observados en Esri z19
+    if (dz.setos?.length) {
+      const cajasSeto = [];
+      for (const [x0, z0, x1, z1, ancho = 1.4, alto = 1.2] of dz.setos) {
+        const largo = Math.hypot(x1 - x0, z1 - z0);
+        if (largo < 0.5) continue;
+        const cx = (x0 + x1) / 2, cz = (z0 + z1) / 2, giro = Math.atan2(z1 - z0, x1 - x0);
+        cajasSeto.push({x: cx, z: cz, ancho: largo, fondo: ancho, base: 0, alto, giro, color: COLORES.follaje[0]});
+      }
+      if (cajasSeto.length) {
+        const m = new THREE.Mesh(cajasColor(cajasSeto), material('#ffffff', {vertexColors: true, roughness: 0.94}));
+        m.name = 'Setos_observados'; m.castShadow = true; m.receiveShadow = true;
+        mundo.add(m);
+      }
+    }
+
+    // 2. Superficies extra observadas en Esri z19 (canchas, plazas, estacionamientos)
+    if (dz.superficiesExtra?.length) {
+      const g = new THREE.Group(); g.name = 'Superficies_observadas';
+      g.userData = {nota: 'Superficies observadas en Esri World Imagery z19 (revisión por 50 zonas); no trazadas en OSM.'};
+      for (const s of dz.superficiesExtra) {
+        const pol = [{exterior: s.poligono, interiores: []}];
+        const y = CAPAS[s.tipo] ?? 0.09;
+        const color = s.color ?? (s.tipo === 'cancha' ? (s.cesped ? COLORES.cancha : '#5678a8') : COLORES[s.tipo] ?? COLORES.plaza);
+        g.add(losa(pol, y, color, `Superficie_obs_${s.tipo}_${s.id}`));
+        // Marco terracota exterior en canchas deportivas de concreto/acrílico si se indica
+        if (s.tipo === 'cancha' && s.borde) {
+          g.add(losa([{exterior: ensanchar(s.poligono, 1.5), interiores: [s.poligono]}], y - 0.008, s.borde, `Superficie_obs_borde_${s.id}`));
+        }
+      }
+      mundo.add(g);
+    }
+
+    // 3. Anexos/cubiertas observados en Esri z19 que OSM no traza
+    if (dz.anexosObservados?.length) {
+      const g = new THREE.Group(); g.name = 'Anexos_observados';
+      g.userData = {nota: 'Construcciones o cubiertas observadas en Esri World Imagery z19 (revisión por 50 zonas); no trazadas en OSM.'};
+      for (const a of dz.anexosObservados) {
+        const pol = [{exterior: a.poligono, interiores: []}];
+        const ga = new THREE.Group(); ga.name = `Anexo_obs_${a.id}`;
+        ga.userData = {id: a.id, zona: a.zona, nota: a.nota};
+        if (a.tipo === 'cubierta') {
+          const altoC = a.alto ?? 3.4;
+          ga.add(prisma(pol, altoC, 0.28, tonoAzotea(a.azotea || COLORES.cubiertaLigera), COLORES.banda, `Cubierta_obs_${a.id}`, true));
+          // 4 postes ligeros en las esquinas
+          const postes = a.poligono.slice(0, 8).map(([x, z]) => ({x, z, ancho: 0.24, fondo: 0.24, base: 0, alto: altoC, giro: 0}));
+          ga.add(malla(cajas(postes), COLORES.poste, `Postes_obs_${a.id}`));
+        } else {
+          const pisos = a.pisos ?? 1, altoA = pisos * alturaPiso;
+          ga.add(prisma(pol, 0, altoA, tonoAzotea(a.azotea), COLORES.muro, `Volumen_obs_${a.id}`, true));
+          ga.add(malla(franjas(pol, [[0, 0.6]], 0.06), COLORES.zocalo, `Zocalo_obs_${a.id}`, {sombra: false, extra: {side: THREE.DoubleSide}}));
+          const sup = Math.abs(areaAnillo(a.poligono));
+          if (sup >= 60) {
+            const niv = []; for (let i = 0; i < pisos; i++) niv.push([i * alturaPiso + 1.0, i * alturaPiso + 2.3]);
+            ga.add(malla(panos(pol, niv, 0.05), COLORES.ventana, `Ventanas_obs_${a.id}`, {sombra: false, extra: {roughness: 0.35, side: THREE.DoubleSide}}));
+          }
+          const bordes = [contornoInterior(a.poligono, 0.15)];
+          ga.add(malla(muro(bordes, 0.2, altoA, 0.45), COLORES.pretil, `Pretil_obs_${a.id}`));
+          // Costillas/lucernarios simples en naves industriales (como Laboratorios Pesados II de Zacatenco)
+          if (a.costillas && a.poligono.length >= 4) {
+            const xs = a.poligono.map(p => p[0]), zs = a.poligono.map(p => p[1]);
+            const cx = (Math.min(...xs) + Math.max(...xs)) / 2, cz = (Math.min(...zs) + Math.max(...zs)) / 2;
+            const lx = Math.max(...xs) - Math.min(...xs), lz = Math.max(...zs) - Math.min(...zs);
+            const n = Math.max(2, Math.round(Math.max(lx, lz) / 11)), cst = [];
+            const ang = a.giro ?? 0, co = Math.cos(ang), si = Math.sin(ang);
+            for (let k = 0; k < n; k++) {
+              const t = -0.38 + 0.76 * (k / Math.max(1, n - 1));
+              const px = cx + (-si) * t * Math.max(lx, lz) * 0.88, pz = cz + co * t * Math.max(lx, lz) * 0.88;
+              cst.push({x: px, z: pz, ancho: Math.min(lx, lz) * 0.78, fondo: 2.0, base: altoA + 0.02, alto: 0.55, giro: ang});
+            }
+            ga.add(malla(cajas(cst), COLORES.banda, `Lucernarios_obs_${a.id}`));
+          }
+        }
+        g.add(ga);
+      }
+      mundo.add(g);
+    }
+
+    // 4. Equipos de azotea observados (paneles solares, domos, unidades de aire)
+    if (dz.equiposAzoteaExtra?.length) {
+      const g = new THREE.Group(); g.name = 'Equipos_azotea_observados';
+      const paneles = [], marcos = [], bases = [], aires = [];
+      for (const eq of dz.equiposAzoteaExtra) {
+        const y = altoDeId(eq.edificioId);
+        const giro = eq.giro ?? 0, gx = Math.cos(giro), gz = Math.sin(giro);
+        if (eq.tipo === 'panel') {
+          const filas = eq.filas ?? 1, sep = eq.sep ?? 2.4;
+          for (let i = 0; i < filas; i++) {
+            const off = (i - (filas - 1) / 2) * sep;
+            const px = eq.x - gz * off, pz = eq.z + gx * off;
+            bases.push({x: px, z: pz, ancho: eq.ancho * 0.9, fondo: Math.max(0.4, eq.fondo * 0.6), base: y, alto: 0.25, giro});
+            marcos.push({x: px, z: pz, ancho: eq.ancho, fondo: eq.fondo, base: y + 0.25, alto: 0.08, giro});
+            paneles.push({x: px, z: pz, ancho: eq.ancho * 0.95, fondo: eq.fondo * 0.88, base: y + 0.33, alto: 0.05, giro});
+          }
+        } else {
+          aires.push({x: eq.x, z: eq.z, ancho: eq.ancho ?? 2.2, fondo: eq.fondo ?? 1.8, base: y, alto: eq.alto ?? 0.9, giro});
+        }
+      }
+      if (bases.length) g.add(malla(cajas(bases), COLORES.cubo, 'Soportes_paneles'));
+      if (marcos.length) g.add(malla(cajas(marcos), '#d6d9dc', 'Marcos_paneles'));
+      if (paneles.length) g.add(malla(cajas(paneles), '#1d314a', 'Paneles_solares', {extra: {roughness: 0.25, metalness: 0.45}}));
+      if (aires.length) g.add(malla(cajas(aires), '#d9dcda', 'Equipos_azotea_extra'));
+      mundo.add(g);
+    }
+
+    // 5. Elementos singulares (aeronaves exhibidas en ESIME Ticomán)
+    const aviones = (dz.singulares ?? []).filter(s => s.tipo === 'avion');
+    if (aviones.length) {
+      const g = new THREE.Group(); g.name = 'Aviones_exhibicion';
+      g.userData = {nota: 'Aeronaves visibles en Esri World Imagery z19 (revisión por 50 zonas de ESIME Ticomán); geometría esquemática.'};
+      const blanco = [], guinda = [], oscuro = [];
+      for (const av of aviones) {
+        const {x, z, giro = 0, largo = 14, envergadura = 12} = av;
+        const co = Math.cos(giro), si = Math.sin(giro); // eje de avance (nariz) = (co, si)
+        const P = (u, v) => [x + u * co - v * si, z + u * si + v * co];
+        const radio = Math.max(0.55, largo * 0.048);
+        const yFus = radio * 1.45 + 0.55;
+        // Fuselaje (caja redondeada / esbelta) y cola vertical + estabilizador horizontal
+        blanco.push({x, z, ancho: largo * 0.9, fondo: radio * 1.9, base: yFus - radio * 0.8, alto: radio * 1.65, giro});
+        // Nariz cono
+        const [nx, nz] = P(largo * 0.46, 0);
+        blanco.push({x: nx, z: nz, ancho: largo * 0.12, fondo: radio * 1.2, base: yFus - radio * 0.55, alto: radio * 1.1, giro});
+        // Cabina oscura
+        const [cx, cz] = P(largo * 0.34, 0);
+        oscuro.push({x: cx, z: cz, ancho: largo * 0.1, fondo: radio * 1.35, base: yFus + radio * 0.35, alto: radio * 0.55, giro});
+        // Franja institucional guinda en los costados
+        guinda.push({x, z, ancho: largo * 0.72, fondo: radio * 1.96, base: yFus + radio * 0.05, alto: radio * 0.32, giro});
+        // Alas principales
+        const [wx, wz] = P(largo * 0.04, 0);
+        blanco.push({x: wx, z: wz, ancho: Math.max(1.8, largo * 0.14), fondo: envergadura, base: yFus - radio * 0.15, alto: Math.max(0.28, radio * 0.28), giro});
+        // Estabilizador horizontal en cola
+        const [tx, tz] = P(-largo * 0.41, 0);
+        blanco.push({x: tx, z: tz, ancho: Math.max(1.0, largo * 0.08), fondo: envergadura * 0.34, base: yFus + radio * 0.25, alto: Math.max(0.18, radio * 0.2), giro});
+        // Deriva vertical
+        const [dx, dz] = P(-largo * 0.39, 0);
+        guinda.push({x: dx, z: dz, ancho: Math.max(1.2, largo * 0.12), fondo: Math.max(0.22, radio * 0.22), base: yFus + radio * 0.65, alto: Math.max(1.8, largo * 0.14), giro});
+        // Tren de aterrizaje apoyado en y = 0
+        for (const [u, v] of [[largo * 0.32, 0], [-largo * 0.02, envergadura * 0.12], [-largo * 0.02, -envergadura * 0.12]]) {
+          const [px, pz] = P(u, v);
+          oscuro.push({x: px, z: pz, ancho: Math.max(0.35, radio * 0.45), fondo: Math.max(0.35, radio * 0.45), base: 0, alto: yFus - radio * 0.75, giro});
+        }
+      }
+      g.add(
+        malla(cajas(blanco), '#e6e8ea', 'Aviones_fuselaje'),
+        malla(cajas(guinda), '#741d3c', 'Aviones_franja_ipn'),
+        malla(cajas(oscuro), '#2e3842', 'Aviones_cabina_tren'),
+      );
+      mundo.add(g);
+    }
+
+    // 6. Rótulos adicionales sobre fachadas observadas (ej. «LABORATORIOS PESADOS II» en Zacatenco)
+    for (const rt of dz.rotulosExtra ?? []) {
+      const altoR = altoDeId(rt.edificioId);
+      const ancho = rt.ancho ?? 12;
+      const geo = new THREE.PlaneGeometry(ancho, ancho * 192 / 512);
+      geo.rotateY(rt.giroY ?? 0);
+      geo.translate(rt.x, altoR - (rt.bajada ?? 1.6), rt.z);
+      const rm = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({map: texturaRotulo(rt.texto), transparent: true, roughness: 0.4, metalness: 0.5}));
+      rm.name = `Rotulo_extra_${rt.edificioId}`;
+      mundo.add(rm);
+    }
   }
 }
 

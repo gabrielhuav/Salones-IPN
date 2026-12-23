@@ -131,9 +131,10 @@ function azarDe(semilla) { let s = semilla >>> 0; return () => (s = (s * 1664525
  * Copas observadas en la imagen aérea (referencia-aerea.json) → árboles [x, z, radio]. La copa puede cubrir un camino o un cajón,
  * pero el tronco no: se corre hasta 3 m al punto libre más cercano y, si no hay, el árbol se omite.
  */
-export function arbolesObservados(copas, {predio, superficies, edificios, caminos, arbolesOsm = [], accesos = [], plazas = []}) {
-  const huellas = edificios.flatMap(e => e.poligonos.map(p => ({a: p.exterior, m: e.tipo === 'cubierta' ? 0.6 : 2.4})));
-  const juego = superficies.filter(s => ['cancha', 'pista', 'alberca'].includes(s.tipo)).flatMap(s => s.poligonos.map(p => p.exterior));
+export function arbolesObservados(copas, {predio, superficies, edificios, caminos, arbolesOsm = [], accesos = [], plazas = [], claros = [], anexos = []}) {
+  const huellas = [...edificios, ...anexos].flatMap(e => (e.poligonos ?? [{exterior: e.poligono}]).map(p => ({a: p.exterior, m: e.tipo === 'cubierta' ? 0.6 : 2.4})));
+  const juego = superficies.filter(s => ['cancha', 'pista', 'alberca'].includes(s.tipo)).flatMap(s => (s.poligonos ?? [{exterior: s.poligono}]).map(p => p.exterior));
+  const enClaro = p => claros.some(c => p[0] >= Math.min(c[0], c[2]) && p[0] <= Math.max(c[0], c[2]) && p[1] >= Math.min(c[1], c[3]) && p[1] <= Math.max(c[1], c[3]));
   const caja = a => { const xs = a.map(p => p[0]), zs = a.map(p => p[1]); return [Math.min(...xs) - 6, Math.max(...xs) + 6, Math.min(...zs) - 6, Math.max(...zs) + 6]; };
   const cerca = (p, c) => p[0] > c[0] && p[0] < c[1] && p[1] > c[2] && p[1] < c[3];
   const H = huellas.map(h => ({...h, c: caja(h.a)})), J = juego.map(a => ({a, c: caja(a)})), C = caminos.map(k => ({...k, c: caja(k.puntos)}));
@@ -141,6 +142,7 @@ export function arbolesObservados(copas, {predio, superficies, edificios, camino
   const P = plazas.map(centro).filter(q => Number.isFinite(q[0]) && Number.isFinite(q[1]));
   const lista = [];
   const libre = p => predio.some(a => puntoEnAnillo(p, a)) && !predio.some(a => distAnillo(p, a) < 0.8)
+    && !enClaro(p)
     && !H.some(h => cerca(p, h.c) && (puntoEnAnillo(p, h.a) || distAnillo(p, h.a) < h.m))
     && !J.some(h => cerca(p, h.c) && (puntoEnAnillo(p, h.a) || distAnillo(p, h.a) < 0.6))
     && !C.some(k => cerca(p, k.c) && distPolilinea(p, k.puntos) < (k.tipo === 'servicio' ? 2.9 : 1.6))
@@ -149,6 +151,7 @@ export function arbolesObservados(copas, {predio, superficies, edificios, camino
     && !arbolesOsm.some(q => Math.hypot(q[0] - p[0], q[1] - p[1]) < 3.5)
     && !lista.some(q => Math.hypot(q[0] - p[0], q[1] - p[1]) < 3);
   for (const [x, z, r] of copas) {
+    if (enClaro([x, z])) continue;
     let hallado = null;
     for (const d of [0, 1, 2, 3]) { for (let k = 0; k < (d ? 8 : 1) && !hallado; k++) { const p = [x + d * Math.cos(k * Math.PI / 4), z + d * Math.sin(k * Math.PI / 4)]; if (libre(p)) hallado = p; } if (hallado) break; }
     if (hallado) lista.push([...hallado.map(r2), r]);

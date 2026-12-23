@@ -55,19 +55,22 @@ const ES_ACERO = /barandal|pasamanos|tubo|cercha|diagonal|costilla|cord[oó]n|po
 // Planteles: piezas que se reconocen por su nombre (escena.js).
 const POR_NOMBRE_ESCOM = [
   [/^Suelo_(predio|anexo)/, 'pasto'],
-  [/^jardin_/, 'pasto'],
+  [/^(jardin_|Pasto_observado$)/, 'pasto'],
+  [/^(Copas_observadas_|Setos_observados$)/, 'copa'],
   [/^estacionamiento_/, 'asfalto'],
   [/^Caminos_servicio$/, 'asfalto'],
-  [/^(Caminos_peatonal|plaza_)/, 'concreto'],
-  [/^cancha_/, 'pintura'],
+  [/^(Caminos_peatonal|plaza_|Pavimento_observado$|Superficie_obs_plaza)/, 'concreto'],
+  [/^(cancha_|Superficie_obs_cancha)/, 'pintura'],
   [/^pista_/, 'terracota'],
+  [/^Testero_ladrillo_/, 'terracota'],
   [/^(Barda|Pilastras|Pretil_|Albardilla_|Zocalo_)/, 'concreto'],
   [/^(Lineas_cancha|Rayas_cajon|Eje_vial)$/, 'pintura'],
   [/^(Banqueta_|Guarnicion_|Base_asta|Bases_de_tinaco|Cubos_de_escalera|Caseta_cuerpo|Caseta_techo|Marquesinas)/, 'concreto'],
-  [/^(Tinacos|Bancas_|Botes_|Pluma_|Postes_luminaria|Brazos_luminaria|Puertas_de_acceso)/, 'pintura'],
+  [/^(Tinacos|Bancas_|Botes_|Pluma_|Postes_luminaria|Brazos_luminaria|Puertas_de_acceso|Aviones_|Paneles_solares)/, 'pintura'],
 ];
 const hsl = {h: 0, s: 0, l: 0};
 function clasificar(material, nombres) {
+  if (material.userData?.esAzotea) return 'azotea';
   for (const [re, clase] of POR_NOMBRE_ESCOM) if (nombres.length && nombres.every(x => re.test(x))) return clase;
   material.color.getHSL(hsl, THREE.SRGBColorSpace);
   const h = hsl.h * 360, s = hsl.s, l = hsl.l, n = nombres.join(' ');

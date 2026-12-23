@@ -1337,7 +1337,7 @@
  ],
  "arboles": [],
  "entorno": {
-  "nota": "Derivado de la geometría de OSM con reglas fijas y de observaciones de imagen aérea (arbolado, pasto, pavimento y tono de azotea), sin visita: la barda, las líneas de juego y los cajones son aproximaciones.",
+  "nota": "Derivado de la geometría de OSM con reglas fijas y de observaciones de imagen aérea (arbolado, pasto, pavimento, tono de azotea y revisión por 50 zonas), sin visita: la barda, las líneas de juego y los cajones son aproximaciones.",
   "barda": {
    "alto": 2.4,
    "grueso": 0.25,
@@ -1518,11 +1518,6 @@
     4.6
    ],
    [
-    11.5,
-    -46.5,
-    4.6
-   ],
-   [
     -33.5,
     -36.5,
     4.6
@@ -1600,11 +1595,6 @@
    [
     8.5,
     65.5,
-    4.6
-   ],
-   [
-    -111.5,
-    67.5,
     4.6
    ],
    [
@@ -1690,11 +1680,6 @@
    [
     77.5,
     -30.5,
-    4.4
-   ],
-   [
-    -29.5,
-    -28.5,
     4.4
    ],
    [
@@ -2083,11 +2068,6 @@
     3.4
    ],
    [
-    104.5,
-    -27.5,
-    3.4
-   ],
-   [
     -99.5,
     -24.5,
     3.4
@@ -2115,11 +2095,6 @@
    [
     80.5,
     -7.5,
-    3.4
-   ],
-   [
-    92.5,
-    1.5,
     3.4
    ],
    [
@@ -2323,11 +2298,6 @@
     3
    ],
    [
-    117.5,
-    -31.5,
-    3
-   ],
-   [
     65.5,
     -30.5,
     3
@@ -2384,11 +2354,6 @@
    ],
    [
     22.5,
-    1.5,
-    3
-   ],
-   [
-    116.5,
     1.5,
     3
    ],
@@ -2733,11 +2698,6 @@
     2.6
    ],
    [
-    95.5,
-    -31.5,
-    2.6
-   ],
-   [
     124.5,
     -30.5,
     2.6
@@ -2765,11 +2725,6 @@
    [
     -79.5,
     -17.5,
-    2.6
-   ],
-   [
-    92.5,
-    -15.5,
     2.6
    ],
    [
@@ -2823,18 +2778,8 @@
     2.6
    ],
    [
-    102.5,
-    -2.5,
-    2.6
-   ],
-   [
     -21.5,
     -0.5,
-    2.6
-   ],
-   [
-    98.5,
-    0.5,
     2.6
    ],
    [
@@ -2985,11 +2930,6 @@
    [
     104.5,
     58.5,
-    2.6
-   ],
-   [
-    -107.5,
-    61.5,
     2.6
    ],
    [
@@ -7568,6 +7508,195 @@
     }
    ]
   },
+  "detallesZonas": {
+   "fuente": "Revisión por 50 zonas (Esri World Imagery z19, consulta del 2026-12-23).",
+   "claros": [
+    [
+     -32,
+     -32,
+     -10,
+     -8
+    ],
+    [
+     -6,
+     -64,
+     14,
+     -46
+    ],
+    [
+     18,
+     -56,
+     38,
+     -34
+    ],
+    [
+     -116,
+     36,
+     -80,
+     68
+    ],
+    [
+     92,
+     -34,
+     118,
+     2
+    ]
+   ],
+   "setos": [],
+   "superficiesExtra": [
+    {
+     "id": "cancha-suroeste",
+     "tipo": "cancha",
+     "deporte": "basketball",
+     "cesped": false,
+     "color": "#5d87a8",
+     "borde": "#c2a88c",
+     "zona": "Z31",
+     "nota": "Cancha exterior al poniente del jet grande suroeste.",
+     "poligono": [
+      [
+       -125.98,
+       21.45
+      ],
+      [
+       -116.61,
+       27.2
+      ],
+      [
+       -126.02,
+       42.55
+      ],
+      [
+       -135.39,
+       36.8
+      ]
+     ]
+    },
+    {
+     "id": "plataforma-aviones-centro",
+     "tipo": "plaza",
+     "zona": "Z23",
+     "color": "#d9d4c6",
+     "nota": "Plataforma exterior junto al hangar y aeronaves de práctica.",
+     "poligono": [
+      [
+       -30,
+       -32
+      ],
+      [
+       -10,
+       -32
+      ],
+      [
+       -10,
+       -10
+      ],
+      [
+       -30,
+       -10
+      ]
+     ]
+    }
+   ],
+   "anexosObservados": [
+    {
+     "id": "nave-curva-oriente",
+     "tipo": "edificio",
+     "pisos": 1,
+     "azotea": "#e6e4dc",
+     "zona": "Z34",
+     "nota": "Nave blanca semicircular/arqueada visible al sur de la cubierta roja oriente.",
+     "poligono": [
+      [
+       55.01,
+       54.14
+      ],
+      [
+       86.02,
+       46.23
+      ],
+      [
+       88.99,
+       57.86
+      ],
+      [
+       57.98,
+       65.77
+      ]
+     ]
+    }
+   ],
+   "equiposAzoteaExtra": [],
+   "singulares": [
+    {
+     "tipo": "avion",
+     "id": "avion-jet-oriente",
+     "zona": "Z25",
+     "x": 104.5,
+     "z": -16,
+     "giro": -1.95,
+     "largo": 35,
+     "envergadura": 29,
+     "nota": "Aeronave grande exhibida en el sector oriente."
+    },
+    {
+     "tipo": "avion",
+     "id": "avion-jet-suroeste",
+     "zona": "Z31/Z32",
+     "x": -96,
+     "z": 51,
+     "giro": 0.17,
+     "largo": 39,
+     "envergadura": 33,
+     "nota": "Aeronave comercial grande al poniente del hangar."
+    },
+    {
+     "tipo": "avion",
+     "id": "avion-norte",
+     "zona": "Z18",
+     "x": 2.5,
+     "z": -56,
+     "giro": -1.36,
+     "largo": 11.5,
+     "envergadura": 13,
+     "nota": "Avioneta exhibida junto a la cancha norte."
+    },
+    {
+     "tipo": "avion",
+     "id": "avion-noreste",
+     "zona": "Z19",
+     "x": 26,
+     "z": -45,
+     "giro": 2.2,
+     "largo": 14,
+     "envergadura": 13,
+     "nota": "Aeronave bimotor/jet en el jardín noreste."
+    },
+    {
+     "tipo": "avion",
+     "id": "avion-centro-o",
+     "zona": "Z23",
+     "x": -23.5,
+     "z": -17,
+     "giro": -1.54,
+     "largo": 12,
+     "envergadura": 10.5,
+     "nota": "Avioneta exhibida al norte del hangar (par oeste)."
+    },
+    {
+     "tipo": "avion",
+     "id": "avion-centro-e",
+     "zona": "Z23",
+     "x": -16.5,
+     "z": -24,
+     "giro": -1.43,
+     "largo": 11.5,
+     "envergadura": 11,
+     "nota": "Avioneta exhibida al norte del hangar (par este)."
+    }
+   ],
+   "rotulosExtra": []
+  },
   "canchas": [
    {
     "osm": "way/1088053651",
@@ -7592,6 +7721,18 @@
     "largo": 31.52,
     "ancho": 15.85,
     "angulo": -1.0255
+   },
+   {
+    "osm": "zona/cancha-suroeste",
+    "deporte": "basketball",
+    "rectangular": true,
+    "centro": [
+     -126,
+     32
+    ],
+    "largo": 18.01,
+    "ancho": 10.99,
+    "angulo": 2.1207
    }
   ],
   "cajones": [
