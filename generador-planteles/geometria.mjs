@@ -127,3 +127,39 @@ export function rectanguloMinimo(anillo) {
   }
   return mejor;
 }
+
+/**
+ * Recorta una polilínea (x, z) al interior de los anillos: corta cada segmento donde cruza un borde
+ * y conserva sólo los pedazos cuyo punto medio queda dentro. Devuelve uno o más tramos.
+ */
+export function recortarPolilinea(puntos, anillos, {decimales = 2} = {}) {
+  const r = v => Math.round(v * 10 ** decimales) / 10 ** decimales;
+  const dentro = p => anillos.some(a => puntoEnAnillo(p, a));
+  const tramos = [];
+  let tramo = [];
+  const cerrar = () => { if (tramo.length > 1) tramos.push(tramo); tramo = []; };
+  const agregar = p => { const q = [r(p[0]), r(p[1])]; const u = tramo[tramo.length - 1]; if (!u || u[0] !== q[0] || u[1] !== q[1]) tramo.push(q); };
+  for (let i = 1; i < puntos.length; i++) {
+    const a = puntos[i - 1], b = puntos[i], dx = b[0] - a[0], dz = b[1] - a[1];
+    const cortes = [0, 1];
+    for (const anillo of anillos) {
+      for (let k = 0; k < anillo.length; k++) {
+        const c = anillo[k], d = anillo[(k + 1) % anillo.length], ex = d[0] - c[0], ez = d[1] - c[1];
+        const den = dx * ez - dz * ex;
+        if (Math.abs(den) < 1e-12) continue;
+        const t = ((c[0] - a[0]) * ez - (c[1] - a[1]) * ex) / den, u = ((c[0] - a[0]) * dz - (c[1] - a[1]) * dx) / den;
+        if (t > 1e-9 && t < 1 - 1e-9 && u >= 0 && u <= 1) cortes.push(t);
+      }
+    }
+    cortes.sort((x, y) => x - y);
+    const en = t => [a[0] + dx * t, a[1] + dz * t];
+    for (let k = 1; k < cortes.length; k++) {
+      const t0 = cortes[k - 1], t1 = cortes[k];
+      if (t1 - t0 < 1e-9) continue;
+      if (dentro(en((t0 + t1) / 2))) { if (!tramo.length) agregar(t0 === 0 ? a : en(t0)); agregar(t1 === 1 ? b : en(t1)); }
+      else cerrar();
+    }
+  }
+  cerrar();
+  return tramos;
+}

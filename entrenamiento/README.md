@@ -35,3 +35,5 @@ Los artefactos de la corrida quedan en `modelo/corridas/<corrida>/exportado/`. R
 Para evaluar nuevas variantes, `comparacion_corpus/herramientas/features_galerias.py` extrae referencias del modelo vigente y valida su huella. `scorers_offline.py` puntúa por foto, ajusta transformaciones con referencias de entrenamiento y calibra el rechazo con particiones internas. `comparacion_corpus/anidada/herramientas/objetivo_anidado.py` conserva la selección de receta y umbrales. Los insumos privados y el controlador congelado de la corrida de dos campus pertenecen a la evaluación original. Para reproducirla exactamente, consulta el [procedimiento de origen](https://github.com/gabrielhuav/navegacion-uam-equipo-00/blob/be57da299208cd365de152937f0089ee619a7092/entrenamiento/comparacion_corpus/README.md).
 
 [Plan de captura de terreno](instrucciones-toma-2.md)
+
+[Planteles IPN: método, código y estado](planteles/README.md)

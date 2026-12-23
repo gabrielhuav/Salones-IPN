@@ -1,0 +1,490 @@
+{
+ "version": 1,
+ "nota": "Clases = IDs de edificio de cada maqueta, más «otro». No se inventan edificios.",
+ "planteles": {
+  "esime-azcapotzalco": {
+   "busqueda": [
+    "ESIME Azcapotzalco"
+   ],
+   "clases": [
+    {
+     "id": "edificio-1",
+     "nombre": "Edificio 1 · Dirección, auditorio y servicio médico"
+    },
+    {
+     "id": "edificio-2",
+     "nombre": "Edificio 2 · Aulas y laboratorios"
+    },
+    {
+     "id": "edificio-3",
+     "nombre": "Edificio 3 · Aulas y talleres"
+    },
+    {
+     "id": "edificio-4",
+     "nombre": "Edificio 4 · Biblioteca"
+    },
+    {
+     "id": "edificio-5",
+     "nombre": "Edificio 5 · Laboratorios y Aula Siglo XXI"
+    },
+    {
+     "id": "edificio-6",
+     "nombre": "Edificio 6 · Gestión Escolar y Titulación"
+    },
+    {
+     "id": "edificio-8",
+     "nombre": "Edificio 8 · Metrología"
+    },
+    {
+     "id": "edificio-10",
+     "nombre": "Edificio 10 · Aulas"
+    },
+    {
+     "id": "posgrado",
+     "nombre": "Sección de Estudios de Posgrado e Investigación"
+    },
+    {
+     "id": "osm-way-352202060",
+     "nombre": "Laboratorios (nombre en OSM)"
+    },
+    {
+     "id": "osm-way-353889874",
+     "nombre": "Construcción sin identificar"
+    },
+    {
+     "id": "otro",
+     "nombre": "Exterior sin edificio claro"
+    }
+   ]
+  },
+  "esime-culhuacan": {
+   "busqueda": [
+    "ESIME Culhuacán",
+    "ESIME Culhuacan"
+   ],
+   "clases": [
+    {
+     "id": "edificio-10",
+     "nombre": "10 · Edificio de Biblioteca"
+    },
+    {
+     "id": "osm-way-80893856",
+     "nombre": "XHUPC-FM (nombre en OSM)"
+    },
+    {
+     "id": "osm-way-174786397",
+     "nombre": "Edificio 3 (nombre en OSM)"
+    },
+    {
+     "id": "osm-way-174786398",
+     "nombre": "Edificio 2 (nombre en OSM)"
+    },
+    {
+     "id": "osm-way-174786399",
+     "nombre": "Edificio 1 (nombre en OSM)"
+    },
+    {
+     "id": "osm-way-174786400",
+     "nombre": "Construcción sin identificar"
+    },
+    {
+     "id": "osm-way-174786402",
+     "nombre": "Centro de (nombre en OSM)"
+    },
+    {
+     "id": "osm-way-174786403",
+     "nombre": "Construcción sin identificar"
+    },
+    {
+     "id": "osm-way-174786404",
+     "nombre": "Laboratorios ligeros (nombre en OSM)"
+    },
+    {
+     "id": "osm-way-174786405",
+     "nombre": "Construcción sin identificar"
+    },
+    {
+     "id": "osm-way-174786406",
+     "nombre": "Construcción sin identificar"
+    },
+    {
+     "id": "osm-way-526167596",
+     "nombre": "Construcción sin identificar"
+    },
+    {
+     "id": "osm-way-526601617",
+     "nombre": "Construcción sin identificar"
+    },
+    {
+     "id": "osm-way-527530188",
+     "nombre": "Construcción sin identificar"
+    },
+    {
+     "id": "osm-way-527530189",
+     "nombre": "Construcción sin identificar"
+    },
+    {
+     "id": "osm-way-627699231",
+     "nombre": "Laboratorios pesados (nombre en OSM)"
+    },
+    {
+     "id": "otro",
+     "nombre": "Exterior sin edificio claro"
+    }
+   ]
+  },
+  "esime-ticoman": {
+   "busqueda": [
+    "ESIME Ticomán",
+    "ESIME Ticoman"
+   ],
+   "clases": [
+    {
+     "id": "pesados-hangar",
+     "nombre": "Pesados y Hangar"
+    },
+    {
+     "id": "posgrado",
+     "nombre": "Posgrado"
+    },
+    {
+     "id": "osm-way-421575387",
+     "nombre": "Construcción sin identificar"
+    },
+    {
+     "id": "osm-way-421575389",
+     "nombre": "Construcción sin identificar"
+    },
+    {
+     "id": "osm-way-421575391",
+     "nombre": "Construcción sin identificar"
+    },
+    {
+     "id": "osm-way-421575392",
+     "nombre": "Construcción sin identificar"
+    },
+    {
+     "id": "osm-way-421575393",
+     "nombre": "Construcción sin identificar"
+    },
+    {
+     "id": "osm-way-421575394",
+     "nombre": "Construcción sin identificar"
+    },
+    {
+     "id": "otro",
+     "nombre": "Exterior sin edificio claro"
+    }
+   ]
+  },
+  "esime-zacatenco": {
+   "busqueda": [
+    "ESIME Zacatenco",
+    "Unidad Profesional Adolfo López Mateos"
+   ],
+   "clases": [
+    {
+     "id": "cafeteria-2",
+     "nombre": "Cafetería 2"
+    },
+    {
+     "id": "cafeteria-3",
+     "nombre": "Cafetería 3"
+    },
+    {
+     "id": "cafeteria-4",
+     "nombre": "Cafetería 4"
+    },
+    {
+     "id": "dae",
+     "nombre": "Dirección de Administración Escolar del IPN"
+    },
+    {
+     "id": "edificio-1",
+     "nombre": "Edificio 1"
+    },
+    {
+     "id": "edificio-2",
+     "nombre": "Edificio 2"
+    },
+    {
+     "id": "edificio-3",
+     "nombre": "Edificio 3"
+    },
+    {
+     "id": "edificio-4",
+     "nombre": "Edificio 4"
+    },
+    {
+     "id": "edificio-5",
+     "nombre": "Edificio 5"
+    },
+    {
+     "id": "edificio-z1",
+     "nombre": "Edificio Z-1"
+    },
+    {
+     "id": "edificio-z2",
+     "nombre": "Edificio Z-2"
+    },
+    {
+     "id": "edificio-z3",
+     "nombre": "Edificio Z-3"
+    },
+    {
+     "id": "edificio-z4",
+     "nombre": "Edificio Z-4"
+    },
+    {
+     "id": "pesados",
+     "nombre": "Laboratorios Pesados 1 a 3"
+    },
+    {
+     "id": "otro",
+     "nombre": "Exterior sin edificio claro"
+    }
+   ]
+  },
+  "upibi": {
+   "busqueda": [
+    "UPIBI IPN"
+   ],
+   "clases": [
+    {
+     "id": "osm-way-419133106",
+     "nombre": "CIIEMAD (nombre en OSM)"
+    },
+    {
+     "id": "osm-way-424229298",
+     "nombre": "Construcción sin identificar"
+    },
+    {
+     "id": "osm-way-424229299",
+     "nombre": "Construcción sin identificar"
+    },
+    {
+     "id": "osm-way-424229300",
+     "nombre": "Construcción sin identificar"
+    },
+    {
+     "id": "osm-way-424229301",
+     "nombre": "Construcción sin identificar"
+    },
+    {
+     "id": "osm-way-424229302",
+     "nombre": "Construcción sin identificar"
+    },
+    {
+     "id": "osm-way-424229303",
+     "nombre": "Construcción sin identificar"
+    },
+    {
+     "id": "osm-way-424229304",
+     "nombre": "Construcción sin identificar"
+    },
+    {
+     "id": "osm-way-424229305",
+     "nombre": "Construcción sin identificar"
+    },
+    {
+     "id": "osm-way-424229306",
+     "nombre": "Construcción sin identificar"
+    },
+    {
+     "id": "osm-way-424229314",
+     "nombre": "Construcción sin identificar"
+    },
+    {
+     "id": "osm-way-424229315",
+     "nombre": "Construcción sin identificar"
+    },
+    {
+     "id": "otro",
+     "nombre": "Exterior sin edificio claro"
+    }
+   ]
+  },
+  "upiicsa": {
+   "busqueda": [
+    "UPIICSA"
+   ],
+   "clases": [
+    {
+     "id": "basicas",
+     "nombre": "Edificio de Formación Básica"
+    },
+    {
+     "id": "culturales",
+     "nombre": "Edificio de Actividades Culturales"
+    },
+    {
+     "id": "gimnasio",
+     "nombre": "Gimnasio"
+    },
+    {
+     "id": "gobierno",
+     "nombre": "Edificio de Gobierno"
+    },
+    {
+     "id": "graduados",
+     "nombre": "Edificio de Graduados (SEPI)"
+    },
+    {
+     "id": "ingenieria",
+     "nombre": "Desarrollo Profesional Específico (Ingeniería)"
+    },
+    {
+     "id": "ligeros",
+     "nombre": "Laboratorios Ligeros"
+    },
+    {
+     "id": "pesados",
+     "nombre": "Competencias Integrales e Institucionales (Pesados)"
+    },
+    {
+     "id": "sociales",
+     "nombre": "Estudios Profesionales Genéricos (Sociales)"
+    },
+    {
+     "id": "osm-way-461008105",
+     "nombre": "Construcción sin identificar"
+    },
+    {
+     "id": "osm-way-461008106",
+     "nombre": "Construcción sin identificar"
+    },
+    {
+     "id": "osm-way-461008107",
+     "nombre": "Construcción sin identificar"
+    },
+    {
+     "id": "osm-way-461008108",
+     "nombre": "Construcción sin identificar"
+    },
+    {
+     "id": "osm-way-461008109",
+     "nombre": "Construcción sin identificar"
+    },
+    {
+     "id": "osm-way-461008110",
+     "nombre": "Construcción sin identificar"
+    },
+    {
+     "id": "osm-way-461008111",
+     "nombre": "Construcción sin identificar"
+    },
+    {
+     "id": "osm-way-461008112",
+     "nombre": "Construcción sin identificar"
+    },
+    {
+     "id": "osm-way-461008113",
+     "nombre": "Construcción sin identificar"
+    },
+    {
+     "id": "osm-way-461008114",
+     "nombre": "Construcción sin identificar"
+    },
+    {
+     "id": "osm-way-461008115",
+     "nombre": "Construcción sin identificar"
+    },
+    {
+     "id": "osm-way-461008116",
+     "nombre": "Construcción sin identificar"
+    },
+    {
+     "id": "osm-way-461008117",
+     "nombre": "Construcción sin identificar"
+    },
+    {
+     "id": "osm-way-461171583",
+     "nombre": "Salón de los espejos (nombre en OSM)"
+    },
+    {
+     "id": "osm-way-1309500417",
+     "nombre": "Construcción sin identificar"
+    },
+    {
+     "id": "otro",
+     "nombre": "Exterior sin edificio claro"
+    }
+   ]
+  },
+  "upiita": {
+   "busqueda": [
+    "UPIITA"
+   ],
+   "clases": [
+    {
+     "id": "a1",
+     "nombre": "Aulas 1"
+    },
+    {
+     "id": "a2",
+     "nombre": "Aulas 2"
+    },
+    {
+     "id": "a3",
+     "nombre": "Aulas 3"
+    },
+    {
+     "id": "a4",
+     "nombre": "Aulas 4"
+    },
+    {
+     "id": "bicicletas",
+     "nombre": "Estacionamiento de bicicletas"
+    },
+    {
+     "id": "cae",
+     "nombre": "CAE"
+    },
+    {
+     "id": "cafeteria",
+     "nombre": "Cafetería"
+    },
+    {
+     "id": "eg",
+     "nombre": "Edificio de Gobierno"
+    },
+    {
+     "id": "ep",
+     "nombre": "Laboratorios Pesados"
+    },
+    {
+     "id": "lc",
+     "nombre": "Laboratorios 1"
+    },
+    {
+     "id": "osm-way-167558023",
+     "nombre": "Construcción sin identificar"
+    },
+    {
+     "id": "osm-way-167558024",
+     "nombre": "Construcción sin identificar"
+    },
+    {
+     "id": "osm-way-167558027",
+     "nombre": "Construcción sin identificar"
+    },
+    {
+     "id": "osm-way-167700318",
+     "nombre": "Construcción sin identificar"
+    },
+    {
+     "id": "osm-way-766165690",
+     "nombre": "Open Source UPIITA-IPN (nombre en OSM)"
+    },
+    {
+     "id": "osm-way-1429062168",
+     "nombre": "Construcción sin identificar"
+    },
+    {
+     "id": "otro",
+     "nombre": "Exterior sin edificio claro"
+    }
+   ]
+  }
+ }
+}
