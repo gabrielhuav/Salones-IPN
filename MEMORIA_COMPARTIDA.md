@@ -82,3 +82,7 @@ Continúa el PR #4 (sesión en la nube, sin acceso a Esri ni a OSM). `generador-
 - **Entra al GLB y al plano 2D,** así que la app también lo muestra. Copas en mallas indexadas para contener el peso (GLB de 2.3 a 7.7 MB).
 - **Es una estimación:** la sombra densa puede ocultar árboles, y pasto seco y tierra se confunden. Sin visita de campo.
 - **Visto en la imagen y pendiente:** construcciones que OSM no traza (sur de los Laboratorios Pesados de Zacatenco, norte de Azcapotzalco, centro de Culhuacán), los aviones de ESIME Ticomán y las canchas de UPIBI.
+
+## Rotación de pantalla en el visor 3D (Android) · 23 de diciembre de 2026
+
+En pruebas físicas en Xiaomi `24049RN28L` (Android 16) con `Salones IPN Prueba 0.2.0-prueba` (`4ec46cc`), al girar la pantalla en vista 3D pasados más de 1.5 s sin tocarla, `TextureView` estiraba el último cuadro renderizado al nuevo tamaño porque `onSizeChanged` en `Campus3D.android.kt` no llamaba a `visor[0]?.avisarCambio()` y el bucle `Choreographer` omitía `render()` aunque `ModelViewer` ya había actualizado viewport, cámara y `SwapChain`. Se corrigió llamando a `visor[0]?.avisarCambio()` dentro de `onSizeChanged` y se verificó en el mismo dispositivo (vertical ↔ horizontal sin distorsión). **Alcance en Salones UAM:** pendiente de aplicar el mismo ajuste de una línea en su `Campus3D.android.kt` si comparte el mismo bucle `dibujarHasta` con Filament.
