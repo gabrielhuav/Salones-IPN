@@ -6,6 +6,7 @@ La app muestra ESIME Ticomán en las vistas Mapa, 2D y 3D. Este plantel no tiene
 
 - **Geometría.** Huellas, superficies, caminos y árboles de OpenStreetMap, extracto con base del 2026-12-16. Datos bajo ODbL 1.0, © colaboradores de OpenStreetMap. [Extracto](osm.json) · [Licencia](https://www.openstreetmap.org/copyright).
 - **Identificación.** Los edificios de OSM no tienen nombre y la lámina es una vista girada: la fila D–Café–A–Hangar admite dos orientaciones opuestas frente a OSM. Se identifican sólo Posgrado, por su planta en cruz, y el hangar, por la etiqueta building=hangar de OSM. El pin del SIC de la biblioteca (19.510104, −99.130048) cae en el CINVESTAV y no sirve como control.
+- **Imagen aérea.** Esri World Imagery (Esri, Maxar, Earthstar Geographics), z19, consulta del 2026-12-23. De ahí salen 333 árboles, las manchas de pasto y pavimento y el tono de 8 azoteas. Son estimaciones; la imagen no se guarda. [Datos derivados](referencia-aerea.json).
 - **Alturas.** Entrepiso estimado de 3.4 m, el mismo que ESCOM. Cada construcción indica de dónde sale su número de niveles.
 - **Georreferencia.** Proyección local equirectangular con origen en 19.5094432, -99.1337172. El plano y el GLB coinciden con OSM por construcción, por lo que no hay residuos internos que informar. La exactitud absoluta depende del trazado de OSM y no se contrastó con imagen ni con medidas de campo.
 

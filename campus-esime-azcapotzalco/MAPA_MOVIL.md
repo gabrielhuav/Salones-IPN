@@ -6,6 +6,7 @@ La app muestra ESIME Azcapotzalco en las vistas Mapa, 2D y 3D. Este plantel no t
 
 - **Geometría.** Huellas, superficies, caminos y árboles de OpenStreetMap, extracto con base del 2026-12-16. Datos bajo ODbL 1.0, © colaboradores de OpenStreetMap. [Extracto](osm.json) · [Licencia](https://www.openstreetmap.org/copyright).
 - **Identificación.** OSM nombra los edificios con la misma numeración del croquis (1 a 6, 8 y 10). Las posiciones relativas coinciden: 4 y 10 contiguos, 5 y 6 junto a ellos, el 1 en un extremo y Posgrado en su propio predio.
+- **Imagen aérea.** Esri World Imagery (Esri, Maxar, Earthstar Geographics), z19, consulta del 2026-12-23. De ahí salen 310 árboles, las manchas de pasto y pavimento y el tono de 9 azoteas. Son estimaciones; la imagen no se guarda. [Datos derivados](referencia-aerea.json).
 - **Alturas.** Entrepiso estimado de 3.4 m, el mismo que ESCOM. Cada construcción indica de dónde sale su número de niveles.
 - **Georreferencia.** Proyección local equirectangular con origen en 19.489207, -99.1742378. El plano y el GLB coinciden con OSM por construcción, por lo que no hay residuos internos que informar. La exactitud absoluta depende del trazado de OSM y no se contrastó con imagen ni con medidas de campo.
 
