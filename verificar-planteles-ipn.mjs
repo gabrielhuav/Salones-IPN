@@ -4,7 +4,7 @@ import fs from 'node:fs/promises';
 import vm from 'node:vm';
 import assert from 'node:assert/strict';
 import {inflateSync} from 'node:zlib';
-import {proyeccion} from './generador-planteles/geometria.mjs';
+import {proyeccion, puntoEnAnillo} from './generador-planteles/geometria.mjs';
 
 const raiz = new URL('./', import.meta.url);
 const leer = ruta => fs.readFile(new URL(ruta, raiz));
@@ -96,6 +96,17 @@ for (const [slug, plantel] of Object.entries(planteles)) {
     for (const id of e.incluye ?? []) assert(delCroquis.has(id), `${slug}: ${id} no está en el croquis`);
     assert(Number.isInteger(e.pisos) && e.pisos >= 1, `${slug}: pisos de ${e.id}`);
     assert(e.poligonos.length && e.poligonos.every(p => p.exterior.length >= 3), `${slug}: huella de ${e.id}`);
+  }
+
+  // Referencia aérea: la maqueta sale de la observación vigente y ningún tronco queda dentro de una construcción ni fuera del predio.
+  const aerea = await leerJson(dir + 'referencia-aerea.json');
+  const obs = maqueta.entorno.arbolesObservados;
+  assert(obs?.length && obs.length <= aerea.copas.length, `${slug}: arbolado observado`);
+  assert.deepEqual(maqueta.entorno.sueloObservado, {pasto: aerea.pasto, pavimento: aerea.pavimento}, `${slug}: suelo observado al día (construir-maqueta.mjs)`);
+  for (const e of maqueta.edificios) assert.equal(e.azotea, aerea.azoteas[e.id], `${slug}: tono de azotea de ${e.id}`);
+  for (const p of obs) {
+    assert(maqueta.predio.some(a => puntoEnAnillo(p, a)), `${slug}: árbol fuera del predio en ${p}`);
+    assert(!maqueta.edificios.some(e => e.poligonos.some(q => puntoEnAnillo(p, q.exterior) && !q.interiores.some(h => puntoEnAnillo(p, h)))), `${slug}: árbol dentro de una construcción en ${p}`);
   }
 
   // Georreferencia: mismo contrato que ESCOM y esquinas reproducibles desde el origen y el encuadre.

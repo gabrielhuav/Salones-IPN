@@ -73,3 +73,12 @@ Petición de Gabriel: poder cambiar de unidad desde cualquier unidad, en la web 
 Rama `revision-zonas-2026-12-17`, desde `main` `28d49b6`. Encargo de Gabriel: revisión por zonas con capturas antes y después; IPN primero. ESCOM: el arbolado poniente se veía ralo porque 167 de los 437 puntos de copa observados en Esri caían sobre el suelo sin pavimentar del predio y se descartaban. Ahora el arbolado (sólo vista) también se planta ahí: 104 → 369 árboles. Exportación completa idéntica byte a byte a la referencia del código anterior; comprobadores en verde; visor autónomo sin errores. Detalle en `campus-escom/REVISION_AEREA_2026-12-17.md`. Herramienta de capturas: un gancho servido sólo en local (no se versiona), como el parche `?camara=` de Salones UAM.
 
 ESCOM, segundo lote (observaciones de Gabriel): las bancas tienen apoyos (antes flotaban), se añadió `Barda_perimetral` sobre el contorno del predio con vanos en los accesos, la explanada ya llena el hueco entre edificios (agrandarla implicaría moverlos: decisión de Gabriel) y lo que «flota» sobre los techos es la marca copyright, que se conserva. GLB y plano cambian sólo por esas altas; detalle en `campus-escom/REVISION_AEREA_2026-12-17.md`.
+
+## Referencia aérea de los siete planteles · 23 de diciembre de 2026
+
+Continúa el PR #4 (sesión en la nube, sin acceso a Esri ni a OSM). `generador-planteles/muestreo-aereo.js` deriva de Esri World Imagery z19 el arbolado, el pasto, el pavimento y el tono de azotea. Desfase OSM–imagen corregido por contraste de aristas: de 0.5 m (Azcapotzalco, Culhuacán) a 5.4 m (UPIBI). Las huellas y la georreferencia no se movieron.
+
+- **Arbolado observado:** Azcapotzalco 310, Culhuacán 528, Ticomán 333, Zacatenco 773, UPIBI 446, UPIICSA 491 (más 182 de OSM) y UPIITA 86. Sustituye a los árboles ilustrativos. Los troncos se apartan de construcciones, caminos y cajones.
+- **Entra al GLB y al plano 2D,** así que la app también lo muestra. Copas en mallas indexadas para contener el peso (GLB de 2.3 a 7.7 MB).
+- **Es una estimación:** la sombra densa puede ocultar árboles, y pasto seco y tierra se confunden. Sin visita de campo.
+- **Visto en la imagen y pendiente:** construcciones que OSM no traza (sur de los Laboratorios Pesados de Zacatenco, norte de Azcapotzalco, centro de Culhuacán), los aviones de ESIME Ticomán y las canchas de UPIBI.

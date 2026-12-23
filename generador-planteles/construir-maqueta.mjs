@@ -7,7 +7,7 @@ import path from 'node:path';
 import vm from 'node:vm';
 import {fileURLToPath} from 'node:url';
 import {proyeccion, anillosDe, area, centroide, puntoEnAnillo, recortarZ, recortarPolilinea} from './geometria.mjs';
-import {barda as calcularBarda, superficieEntre, entradas as calcularEntradas, mobiliario, casetas, azoteas, guarniciones, vida, puntoEntre, testeros, arbolesIlustrativos, canchas as calcularCanchas, cajones as calcularCajones} from './entorno.mjs';
+import {barda as calcularBarda, superficieEntre, entradas as calcularEntradas, mobiliario, casetas, azoteas, guarniciones, vida, puntoEntre, testeros, arbolesIlustrativos, arbolesObservados, canchas as calcularCanchas, cajones as calcularCajones} from './entorno.mjs';
 
 const aqui = path.dirname(fileURLToPath(import.meta.url));
 const raiz = path.resolve(aqui, '..');
@@ -83,6 +83,8 @@ export async function construir(slug) {
   const carpeta = path.join(raiz, `campus-${slug}`);
   const osm = JSON.parse(await fs.readFile(path.join(carpeta, 'osm.json'), 'utf8'));
   const corr = JSON.parse(await fs.readFile(path.join(carpeta, 'correspondencia.json'), 'utf8').catch(() => '{}'));
+  // Observaciones de la imagen aérea (muestreo-aereo.js); sin ellas la maqueta usa árboles ilustrativos y el tono genérico de cubierta.
+  const aerea = await fs.readFile(path.join(carpeta, 'referencia-aerea.json'), 'utf8').then(JSON.parse, () => null);
   const croquis = await inventarioCroquis(slug);
   const delCroquis = new Map(croquis.elementos.map(e => [e.id, e]));
 
@@ -182,7 +184,8 @@ export async function construir(slug) {
     const enPredio = poligonos.filter(p => dentro(centroide(p.exterior)));
     if (!enPredio.length) continue;
     if (clase.grupo === 'superficie') {
-      const cesped = clase.tipo === 'cancha' && ['grass', 'artificial_turf'].includes(t.surface);
+      // Sin superficie en OSM, un campo de fútbol o de más de 2 500 m² se dibuja como césped (así se ven en la imagen aérea).
+      const cesped = clase.tipo === 'cancha' && (['grass', 'artificial_turf'].includes(t.surface) || (!t.surface && (t.sport === 'soccer' || enPredio.reduce((n, p) => n + area(p.exterior), 0) > 2500)));
       const deporte = clase.tipo === 'cancha' && t.sport ? {deporte: t.sport} : {};
       superficies.push({tipo: clase.tipo, osm: elemento.osm, ...(cesped ? {cesped} : {}), ...deporte, poligonos: enPredio});
       continue;
@@ -233,13 +236,18 @@ export async function construir(slug) {
     extras.push({p: c, ancho: /vehic|port[oó]n|salida/i.test(el.id + ' ' + (el.nombre || '')) ? 7 : 3.5, tipo: /vehic|port[oó]n|salida/i.test(el.id + ' ' + (el.nombre || '')) ? 'servicio' : 'peatonal', delCroquis: el.id});
   }
   const barda = plantel.sinBarda || plantel.poligono ? null : calcularBarda(predio, caminosCompletos, {extras});
-  const ilustrativos = arbolesIlustrativos({predio, superficies, edificios, caminos, arbolesOsm: arboles, accesos: barda?.accesos ?? []});
+  const cajonesOsm = calcularCajones(superficies, edificios);
+  const observados = aerea ? arbolesObservados(aerea.copas, {predio, superficies, edificios, caminos, arbolesOsm: arboles, accesos: barda?.accesos ?? [], plazas: cajonesOsm.flatMap(c => c.plazas)}) : [];
+  for (const e of edificios) if (aerea?.azoteas[e.id]) e.azotea = aerea.azoteas[e.id];
+  const ilustrativos = aerea ? [] : arbolesIlustrativos({predio, superficies, edificios, caminos, arbolesOsm: arboles, accesos: barda?.accesos ?? []});
   const entorno = {
-    nota: 'Derivado de la geometría de OSM con reglas fijas, sin imagen aérea ni visita: la barda, los árboles ilustrativos, las líneas de juego y los cajones son aproximaciones.',
+    nota: aerea ? 'Derivado de la geometría de OSM con reglas fijas y de observaciones de imagen aérea (arbolado, pasto, pavimento y tono de azotea), sin visita: la barda, las líneas de juego y los cajones son aproximaciones.'
+      : 'Derivado de la geometría de OSM con reglas fijas, sin imagen aérea ni visita: la barda, los árboles ilustrativos, las líneas de juego y los cajones son aproximaciones.',
     barda,
     arbolesIlustrativos: ilustrativos,
+    ...(aerea ? {arbolesObservados: observados, sueloObservado: {pasto: aerea.pasto, pavimento: aerea.pavimento}} : {}),
     canchas: calcularCanchas(superficies),
-    cajones: calcularCajones(superficies, edificios),
+    cajones: cajonesOsm,
   };
   // Tercera ronda (entorno.mjs): entradas, banquetas, mobiliario, casetas, azoteas, guarniciones, autos y personas.
   entorno.entradas = calcularEntradas(edificios, caminos);
@@ -269,6 +277,7 @@ export async function construir(slug) {
       osm: {base: osm.baseOsm, licencia: osm.licencia},
       croquis: croquis.fuente,
       nota: 'Huellas, superficies y caminos derivados de OpenStreetMap (ODbL). Nombres e IDs del croquis del plantel. Alturas de un entrepiso estimado de 3.4 m. Sin levantamiento de campo.',
+      ...(aerea ? {aerea: aerea.fuente} : {}),
       ...(plantel.nota ? {predio: plantel.nota} : {}),
     },
     predio,
@@ -305,7 +314,7 @@ export async function construir(slug) {
   await fs.writeFile(path.join(carpeta, 'georreferencia.json'), JSON.stringify(georreferencia, null, 2) + '\n', 'utf8');
   const identificados = edificios.filter(e => e.identificado).length;
   console.log(`${slug}: ${edificios.length} construcciones (${identificados} del croquis), ${superficies.length} superficies, ` +
-    `${caminos.length} tramos, ${arboles.length} árboles OSM + ${ilustrativos.length} ilustrativos, ${barda?.accesos.length ?? 0} accesos, ` +
+    `${caminos.length} tramos, ${arboles.length} árboles OSM + ${ilustrativos.length} ilustrativos + ${observados.length} observados, ${barda?.accesos.length ?? 0} accesos, ` +
     `${entorno.cajones.reduce((n, c) => n + c.plazas.length, 0)} cajones · PNG ${ancho}×${alto} (${plano.pxPorMetro} px/m)`);
   return maqueta;
 }

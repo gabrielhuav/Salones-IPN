@@ -6,6 +6,7 @@ La app muestra ESIME Culhuacán en las vistas Mapa, 2D y 3D. Este plantel no tie
 
 - **Geometría.** Huellas, superficies, caminos y árboles de OpenStreetMap, extracto con base del 2026-12-16. Datos bajo ODbL 1.0, © colaboradores de OpenStreetMap. [Extracto](osm.json) · [Licencia](https://www.openstreetmap.org/copyright).
 - **Identificación.** Sólo la Biblioteca coincide por nombre entre OSM y el croquis. OSM llama «Edificio 1», «Edificio 2» y «Edificio 3» a tres barras paralelas e iguales que no encajan con Gobierno, Posgrado e Informática del croquis; se conservan como construcciones sin identificar con su nombre de OSM.
+- **Imagen aérea.** Esri World Imagery (Esri, Maxar, Earthstar Geographics), z19, consulta del 2026-12-23. De ahí salen 528 árboles, las manchas de pasto y pavimento y el tono de 15 azoteas. Son estimaciones; la imagen no se guarda. [Datos derivados](referencia-aerea.json).
 - **Alturas.** Entrepiso estimado de 3.4 m, el mismo que ESCOM. Cada construcción indica de dónde sale su número de niveles.
 - **Georreferencia.** Proyección local equirectangular con origen en 19.3305617, -99.1117263. El plano y el GLB coinciden con OSM por construcción, por lo que no hay residuos internos que informar. La exactitud absoluta depende del trazado de OSM y no se contrastó con imagen ni con medidas de campo.
 
