@@ -278,7 +278,7 @@ export function createEscomArchitecture({data,world,X,Z,box,material,meshPoly,li
     continue;
    }
    box(g,'Mesa',0,.8,0,1.6,.12,1.4,'#cbcbc0');box(g,'Pie',0,.4,0,.15,.8,.15,'#687a76');
-   for(const dx of [-1.2,1.2])box(g,'Banca',dx,.48,0,.5,.15,1.7,'#b9bbb0');
+   for(const dx of [-1.2,1.2]){box(g,'Banca',dx,.48,0,.5,.15,1.7,'#b9bbb0');for(const dz of [-.6,.6])box(g,'Apoyo_de_banca',dx,.2,dz,.36,.4,.12,'#9fa294');}
    const roof=new THREE.Mesh(new THREE.ConeGeometry(1.7,.55,8),material('#858c7c'));roof.position.y=2.65;roof.name='Sombrilla_palapa';g.add(roof);box(g,'Mástil',0,1.4,0,.07,2.8,.07,'#737d77');
   }
  }
@@ -370,7 +370,32 @@ export function createEscomArchitecture({data,world,X,Z,box,material,meshPoly,li
   }
   for(const m of data.landmarks)marker(m);
   for(const gate of data.gates){const x=X(gate.point[0]),z=Z(gate.point[1]);if(gate.id==='PRINCIPAL')principalGate(gate,x,z);else box(world,'Acceso_'+gate.id,x,1.2,z,.2,2.4,3,'#265f73');label(gate.name,x,4,z,'pedestrian');}
-  for(const a of data.benches){const g=new THREE.Group();g.name='Banca_explanada';g.position.set(X(a[0]),0,Z(a[1]));g.rotation.y=data.campusYaw;world.add(g);box(g,'Asiento',0,.5,0,2,.2,.55,'#c7c5b7');box(g,'Respaldo',0,.85,-.22,2,.65,.15,'#a7b4af');}
+  // Bancas de la explanada: el asiento (0,40–0,60 m) descansa sobre dos apoyos que bajan al adoquín (0,33 m); antes flotaba sin patas.
+  for(const a of data.benches){const g=new THREE.Group();g.name='Banca_explanada';g.position.set(X(a[0]),0,Z(a[1]));g.rotation.y=data.campusYaw;world.add(g);box(g,'Asiento',0,.5,0,2,.2,.55,'#c7c5b7');box(g,'Respaldo',0,.85,-.22,2,.65,.15,'#a7b4af');for(const dx of [-.75,.75])box(g,'Apoyo_de_banca',dx,.2,-.02,.14,.4,.42,'#b4b2a5');}
+  perimeterWall();
+ }
+ // Barda perimetral sobre el contorno del predio (`site`), revisión por zonas del 17 dic 2026 a pedido de Gabriel. Deja vanos
+ // en los accesos que caen sobre el borde (Gobierno, vehicular, 9 m; cafetería, 3,6 m) y donde un andador llega al borde (3,6 m).
+ // Muro de 2,4 m con albardilla y pilastras cada 6 m; la altura y el acabado son supuestos, no medidos.
+ function perimeterWall(){
+  const site=data.site,n=site.length,openings=[];
+  const near=(q,a,b)=>{const ax=X(a[0]),az=Z(a[1]),dx=X(b[0])-ax,dz=Z(b[1])-az,L=Math.hypot(dx,dz),t=((X(q[0])-ax)*dx+(Z(q[1])-az)*dz)/(L*L),d=Math.abs((X(q[0])-ax)*dz-(Z(q[1])-az)*dx)/L;return {t:t*L,d,L};};
+  const candidates=[...data.gates.map(g=>({point:g.point,width:g.id==='GOBIERNO'?9:3.6})),...data.walkways.flatMap(w=>[w[0],w[w.length-1]]).map(point=>({point,width:3.6}))];
+  const g=new THREE.Group();g.name='Barda_perimetral';world.add(g);
+  for(let i=0;i<n;i++){
+   const a=site[i],b=site[(i+1)%n],L=near(a,a,b).L,cuts=[];
+   for(const c of candidates){const r=near(c.point,a,b);if(r.d<6&&r.t>-1&&r.t<L+1)cuts.push([Math.max(0,r.t-c.width/2),Math.min(L,r.t+c.width/2)]);}
+   cuts.sort((p,q)=>p[0]-q[0]);
+   const runs=[];let from=-.125;for(const [c0,c1]of cuts){if(c0>from)runs.push([from,c0]);from=Math.max(from,c1);}if(L+.125>from)runs.push([from,L+.125]);
+   const {frame}=facadeFrame(g,'Tramo_de_barda_'+i,a,b);
+   for(const [r0,r1]of runs){
+    const w=r1-r0;if(w<.3)continue;
+    box(frame,'Muro_de_barda',(r0+r1)/2,1.2,0,w,2.4,.25,'#cfc8b8');
+    box(frame,'Albardilla_de_barda',(r0+r1)/2,2.45,0,w,.1,.35,'#b9b3a4');
+    for(let t=r0;t<=r1+.01;t+=Math.max(1,w/Math.max(1,Math.round(w/6))))box(frame,'Pilastra_de_barda',Math.min(Math.max(t,r0+.2),r1-.2),1.25,0,.4,2.5,.4,'#c3bcab');
+   }
+  }
+  g.userData.vanos=candidates.length;
  }
  return {renderBuilding,environment};
 }

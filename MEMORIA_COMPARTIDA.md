@@ -67,3 +67,9 @@ Fases 2 a 4 hechas en `feature/escom-referencia-aerea`. `muestreo-aereo.html` ad
 ## Cambio de plantel en la web y la app · 17 de diciembre de 2026
 
 Petición de Gabriel: poder cambiar de unidad desde cualquier unidad, en la web y en la app. Web: selector «Cambiar de plantel» en ESCOM y en los siete croquis, enlace «Ver en 3D» y las maquetas 3D de los siete planteles publicadas en `mapas/modelos/` con la marca fija y sin exportación. App: se integró la rama `mapas-planteles-ipn` (ocho planteles en «Tema ▾», con el aviso «¿Ir a…?» del formato de Salones UAM). Para Salones UAM sería el mismo comportamiento: un selector de unidad en cada visor web publicado.
+
+## Revisión por zonas de todas las unidades · ESCOM · 17 de diciembre de 2026
+
+Rama `revision-zonas-2026-12-17`, desde `main` `28d49b6`. Encargo de Gabriel: revisión por zonas con capturas antes y después; IPN primero. ESCOM: el arbolado poniente se veía ralo porque 167 de los 437 puntos de copa observados en Esri caían sobre el suelo sin pavimentar del predio y se descartaban. Ahora el arbolado (sólo vista) también se planta ahí: 104 → 369 árboles. Exportación completa idéntica byte a byte a la referencia del código anterior; comprobadores en verde; visor autónomo sin errores. Detalle en `campus-escom/REVISION_AEREA_2026-12-17.md`. Herramienta de capturas: un gancho servido sólo en local (no se versiona), como el parche `?camara=` de Salones UAM.
+
+ESCOM, segundo lote (observaciones de Gabriel): las bancas tienen apoyos (antes flotaban), se añadió `Barda_perimetral` sobre el contorno del predio con vanos en los accesos, la explanada ya llena el hueco entre edificios (agrandarla implicaría moverlos: decisión de Gabriel) y lo que «flota» sobre los techos es la marca copyright, que se conserva. GLB y plano cambian sólo por esas altas; detalle en `campus-escom/REVISION_AEREA_2026-12-17.md`.

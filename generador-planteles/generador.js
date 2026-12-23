@@ -6,6 +6,8 @@ import * as THREE from 'three';
 import {OrbitControls} from 'orbit';
 import {GLTFExporter} from 'exporter';
 import {construirMundo, rotulos as calcularRotulos} from 'escena';
+import {createEfectos} from 'efectos';
+import {crearAcabado} from 'acabado-planteles';
 
 const EMBEBIDOS = window.PLANTELES_EMBEBIDOS ?? null;
 // Copia publicada (sitio-web/construir.mjs): sin exportación y con la marca siempre visible.
@@ -24,7 +26,10 @@ renderer.toneMappingExposure = 1.15;
 lienzo.prepend(renderer.domElement);
 
 const escena = new THREE.Scene();
-escena.add(new THREE.HemisphereLight('#ffffff', '#8b8f7a', 1.25));
+// Niebla, cielo y acabados son sólo de la vista (como en ESCOM): no entran al GLB ni al plano 2D. Autos y personas van en el GLB, como en la UAM.
+escena.fog = new THREE.Fog('#edf1ed', 1400, 2600);
+const hemi = new THREE.HemisphereLight('#ffffff', '#8b8f7a', 1.25);
+escena.add(hemi);
 const sol = new THREE.DirectionalLight('#fff4e0', 2.1);
 sol.position.set(-180, 320, -120);
 sol.castShadow = true;
@@ -37,6 +42,9 @@ const perspectiva = new THREE.PerspectiveCamera(42, 1, 1, 4000);
 const ortografica = new THREE.OrthographicCamera(-100, 100, 100, -100, 1, 2500);
 let camara = perspectiva;
 const controles = new OrbitControls(camara, renderer.domElement);
+const acabado = crearAcabado({scene: escena});
+const efectos = createEfectos({renderer, scene: escena, getCamera: () => camara, getSun: () => sol, hemi, fog: escena.fog,
+  opciones: {exposicion: 0.8, ambiente: 0.72, exposicionNoche: 1.9, ambienteNoche: 2.6, entornoIntensidad: 0.2}});
 controles.enableDamping = true;
 controles.maxPolarAngle = THREE.MathUtils.degToRad(80);
 
@@ -71,6 +79,7 @@ async function cargar(slug) {
   if (mundo) escena.remove(mundo);
   mundo = construirMundo(maqueta);
   escena.add(mundo);
+  acabado.aplicar(mundo);
   const {xMin, xMax, zMin, zMax} = maqueta.unidad.plano;
   const lado = Math.max(xMax - xMin, zMax - zMin);
   Object.assign(sol.shadow.camera, {left: -lado, right: lado, top: lado, bottom: -lado, near: 1, far: 1600});
@@ -103,6 +112,7 @@ function actualizarRotulos() {
 function ajustar() {
   const w = lienzo.clientWidth, h = lienzo.clientHeight;
   renderer.setSize(w, h);
+  efectos.resize(w, h, renderer.getPixelRatio());
   perspectiva.aspect = w / h;
   perspectiva.updateProjectionMatrix();
   if (maqueta) encuadrarOrtografica(w / h);
@@ -146,7 +156,7 @@ const v = new THREE.Vector3();
 function dibujar() {
   requestAnimationFrame(dibujar);
   if (controles.enabled) controles.update();
-  renderer.render(escena, camara);
+  efectos.render();
   const w = lienzo.clientWidth, h = lienzo.clientHeight;
   for (const r of rotulos) {
     v.copy(r.posicion).project(camara);
@@ -160,6 +170,10 @@ function dibujar() {
 async function planoPng(conMarca) {
   const {xMin, xMax, zMin, zMax, pxPorMetro} = maqueta.unidad.plano;
   const w = (xMax - xMin) * pxPorMetro, h = (zMax - zMin) * pxPorMetro;
+  // El plano conserva los colores planos y la luz de referencia: sin cielo, niebla ni acabados.
+  const salirPlano = efectos.modoPlano(), niebla = escena.fog;
+  acabado.activar(false); escena.fog = null;
+  try {
   const r = new THREE.WebGLRenderer({antialias: true, alpha: true, preserveDrawingBuffer: true});
   r.setPixelRatio(1);
   r.setSize(w, h, false);
@@ -191,7 +205,8 @@ async function planoPng(conMarca) {
   }
   r.dispose();
   r.forceContextLoss();
-  return new Promise((listo, falla) => c.toBlob(b => (b ? listo(b) : falla(new Error('No se pudo crear el PNG'))), 'image/png'));
+  return await new Promise((listo, falla) => c.toBlob(b => (b ? listo(b) : falla(new Error('No se pudo crear el PNG'))), 'image/png'));
+  } finally { salirPlano(); acabado.activar(true); escena.fog = niebla; }
 }
 
 async function glb() {

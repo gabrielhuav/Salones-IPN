@@ -1,6 +1,6 @@
 // vida-vista.js · Arbolado observado en la imagen aérea y autos en los cajones del modelo.
 // Sólo vista: todo es instanciado y cuelga de `scene`; nada entra al GLB ni al plano 2D.
-//  · Arbolado: puntos de copa de referencia-aerea.js, plantados sólo donde el modelo tiene área verde (ver `esVerde`).
+//  · Arbolado: puntos de copa de referencia-aerea.js, plantados donde el modelo tiene área verde o suelo sin pavimentar del predio (ver `esVerde.plantable` en app.js).
 //    No es un inventario: da la densidad y la distribución que se observan desde arriba.
 //  · Autos: decorativos y deterministas, en los cajones del modelo con una ocupación parcial. No son un conteo de plazas.
 // Copiado de Salones UAM (campus/vida-vista.js, rama feature/azc-realismo) y adaptado a ESCOM: el modelo no tiene topes de
