@@ -3,6 +3,7 @@
 import * as THREE from 'three';
 import {construirDetalleFino} from 'detalle-fino';
 import {detallarEsimeAzcapotzalco} from 'detalle-esime-azcapotzalco';
+import {edificioDetallado, gruposDePiezas} from 'detalle-arquitectonico';
 
 export const COLORES = {
   // Suelo sin pavimentar del predio con el mismo tono que ESCOM (`Predio_aproximado`, #b1be94); lo pavimentado va encima.
@@ -301,6 +302,7 @@ function piezasDeZonas(piezas, mundo) {
 }
 
 function edificio(e, alturaPiso, cuerpoPropio = false) {
+  if (e.fachada) return edificioDetallado(e, alturaPiso);
   const grupo = new THREE.Group();
   grupo.name = `Edificio_${e.id}`;
   grupo.userData = {id: e.id, nombre: e.nombre, pisos: e.pisos};
@@ -1413,14 +1415,14 @@ export function construirMundo(maqueta) {
     const r = cancha(c, (capas[sup?.tipo] ?? 0.14) + 0.012);
     todas.seg.push(...r.seg); todas.pzs.push(...r.pzs); todas.tableros.push(...r.tableros);
   }
-  if (todas.seg.length) { const m = new THREE.Mesh(rayas(todas.seg, 0.1, 0.155, ent.detallesZonas?.rayasClaras), material(COLORES.linea, {side: THREE.DoubleSide})); m.name = 'Lineas_cancha'; deportes.add(m); }
+  if (todas.seg.length) { const m = new THREE.Mesh(rayas(todas.seg, 0.1, 0.155, ent.detallesZonas?.rayasClaras || !!maqueta.arquitectura), material(COLORES.linea, {side: THREE.DoubleSide})); m.name = 'Lineas_cancha'; deportes.add(m); }
   if (todas.pzs.length) { const m = new THREE.Mesh(cajas(todas.pzs), material(COLORES.poste, {roughness: 0.5, metalness: 0.3})); m.name = 'Porterias_y_postes'; m.castShadow = true; deportes.add(m); }
   if (todas.tableros.length) { const m = new THREE.Mesh(cajas(todas.tableros), material(COLORES.tablero)); m.name = 'Tableros_y_redes'; m.castShadow = true; deportes.add(m); }
   mundo.add(deportes);
   if (ent.cajones?.length) {
     const g = new THREE.Group();
     g.name = 'Cajones_estacionamiento';
-    const m = new THREE.Mesh(rayas(ent.cajones.flatMap(c => c.rayas), 0.12, 0.093, ent.detallesZonas?.rayasClaras), material(COLORES.raya, {side: THREE.DoubleSide}));
+    const m = new THREE.Mesh(rayas(ent.cajones.flatMap(c => c.rayas), 0.12, 0.093, ent.detallesZonas?.rayasClaras || !!maqueta.arquitectura), material(COLORES.raya, {side: THREE.DoubleSide}));
     m.name = 'Rayas_cajon';
     m.userData = {plazas: ent.cajones.flatMap(c => c.plazas)};
     g.add(m);
@@ -1457,8 +1459,9 @@ export function construirMundo(maqueta) {
   construirDetalleFino(maqueta, mundo);
 
   detallarEsimeAzcapotzalco(mundo, maqueta, {material}); // sólo actúa en ese plantel
+  if (maqueta.arquitectura) mundo.add(gruposDePiezas(maqueta));
 
-  const alturaMaxima = Math.max(...maqueta.edificios.map(e => (e.tipo === 'cubierta' ? 4 : e.pisos * maqueta.alturaPiso)));
+  const alturaMaxima = Math.max(...maqueta.edificios.map(e => (e.base ?? 0) + (e.tipo === 'cubierta' ? 4 : e.pisos * maqueta.alturaPiso)));
   mundo.add(marca(maqueta, alturaMaxima + 4));
   piezasPropias(maqueta, mundo);
   return mundo;
@@ -1476,6 +1479,6 @@ export function rotulos(maqueta) {
     }
     const centro = Math.abs(a) > 1e-6 ? [cx / (3 * a), cz / (3 * a)] : anillo[0];
     return {id: e.id, texto: e.corto || '', nombre: e.nombre, osm: e.osm.join(' '), identificado: e.identificado,
-      posicion: new THREE.Vector3(centro[0], e.tipo === 'cubierta' ? 4 : e.pisos * maqueta.alturaPiso + 1, centro[1])};
+      posicion: new THREE.Vector3(centro[0], (e.base ?? 0) + (e.tipo === 'cubierta' ? 4 : e.pisos * maqueta.alturaPiso + 1), centro[1])};
   });
 }

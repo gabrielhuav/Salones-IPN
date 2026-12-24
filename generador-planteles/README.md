@@ -98,3 +98,12 @@ Si existe `campus-<slug>/detalle-50-zonas.json`, `construir-maqueta.mjs` lo copi
 - `copasLibres`, `rayasClaras` y `sinEquiposDeAzotea`: copas que no entran en edificios ni canchas, rayas claras y azoteas sin tinacos ilustrativos.
 - `aviso`: texto que el visor 3D muestra al elegir el plantel.
 - `sinApp` en `planteles.json`: el plantel tiene croquis y maqueta web, pero la app todavía no lo incluye.
+
+## Planteles con generador propio
+
+Un plantel sin huellas de OSM puede tener su propio `construir.mjs`. Se registra en `planteles.json` con `"propio": "campus-<slug>/construir.mjs"`, y `construir-maqueta.mjs todos` y `documentar.mjs todos` lo saltan. Su `maqueta.json` usa dos campos más, que dibuja `detalle-arquitectonico.js`:
+
+- `edificios[].fachada` y `edificios[].base`: tipo de fachada (`paneles` o `modulo`) y altura de desplante.
+- `arquitectura.grupos`: piezas sueltas con su nota, su fuente y su `certeza` (documentado, foto o ilustrativo).
+
+El primero es [CICS Milpa Alta](../campus-cics-milpa-alta/README.md), con posiciones aproximadas.

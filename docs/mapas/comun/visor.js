@@ -5,6 +5,7 @@
   // Los mapas del IPN, para cambiar de plantel desde cualquiera. Rutas de la copia local; sitio-web/construir.mjs
   // las cambia por las del sitio publicado. El último campo es el slug del modelo 3D (Visor_planteles_autonomo.html).
   const PLANTELES_IPN = [
+    ['CICS Milpa Alta', '../cics-milpa-alta/', 'cics-milpa-alta'],
     ['ESCOM', '../escom/', ''],
     ['ESCA Tepepan', '../esca-tepepan/', 'esca-tepepan'],
     ['ESIME Azcapotzalco', '../esime-azcapotzalco/', 'esime-azcapotzalco'],

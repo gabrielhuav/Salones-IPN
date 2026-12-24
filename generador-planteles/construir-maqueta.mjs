@@ -81,6 +81,7 @@ function ajusteCroquis(croquis, edificios) {
 export async function construir(slug) {
   const plantel = planteles[slug];
   if (!plantel) throw new Error(`Plantel desconocido: ${slug}`);
+  if (plantel.propio) throw new Error(`${slug} tiene generador propio: node ${plantel.propio}`);
   const carpeta = path.join(raiz, `campus-${slug}`);
   const osm = JSON.parse(await fs.readFile(path.join(carpeta, 'osm.json'), 'utf8'));
   const corr = JSON.parse(await fs.readFile(path.join(carpeta, 'correspondencia.json'), 'utf8').catch(() => '{}'));
@@ -416,5 +417,5 @@ export async function construir(slug) {
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const pedido = process.argv[2];
   if (!pedido) throw new Error('Indica un plantel o «todos».');
-  for (const slug of pedido === 'todos' ? Object.keys(planteles) : [pedido]) await construir(slug);
+  for (const slug of pedido === 'todos' ? Object.keys(planteles).filter(s => !planteles[s].propio) : [pedido]) await construir(slug);
 }

@@ -163,3 +163,10 @@ Rama `detalle/upiih`. Petición de Gabriel: agregar las escuelas del IPN que fal
 ## UPIIP Palenque · mapa nuevo por 50 zonas · 24 de diciembre de 2026
 
 Petición de Gabriel: mapas de las escuelas que faltan, al detalle de la UAM y por 50 zonas. `campus-upiip/` tiene escena y visor propios porque OSM no traza el campus: el trazo se midió sobre Esri World Imagery (sin guardar imágenes) y cada pieza declara si es medida, aproximada o ilustrativa. `sitio-web/` admite el tipo `visor` para planteles con visor autónomo propio. Pendiente: nombres oficiales de los edificios, límite del predio y alta en la app. Ver [FUENTES.md](campus-upiip/FUENTES.md).
+
+## CICS Milpa Alta · plantel nuevo con traza aproximada · 24 de diciembre de 2026
+
+- **Alcance.** Maqueta 3D, plano 2D y croquis en [campus-cics-milpa-alta](campus-cics-milpa-alta/README.md), revisados por 50 zonas. La app Android todavía no lo incluye.
+- **Sin OSM ni Esri.** Esos dominios estaban bloqueados. Los nombres y el equipamiento salen de memorias y páginas oficiales. Posición, medidas y rumbo son aproximados, y así se marca en los datos, el documento y el visor.
+- **Generador.** `planteles.json` admite `propio` y `escena.js` dibuja `fachada`, `base` y `arquitectura` con `detalle-arquitectonico.js`. Los otros planteles no cambian.
+- **Hallazgo por revisar.** Las rayas de canchas y cajones de los otros siete planteles se dibujan de espaldas y se ven oscuras. `escena.js` ya acepta `haciaArriba`; falta activarlo y volver a exportarlos.

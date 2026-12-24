@@ -1,0 +1,76 @@
+{
+  "consulta": "2026-12-24",
+  "nota": "Las páginas y los documentos se leyeron; las fotos sólo se miraron y no se guarda ninguna. No se copió ni se midió nada de Google Maps.",
+  "fuentes": {
+    "sic": {
+      "titulo": "Sistema de Información Cultural, ficha 3581",
+      "url": "https://sic.cultura.gob.mx/ficha.php?table=universidad&table_id=3581",
+      "aporta": "Punto 19.079262, -98.959274 y domicilio: ex Hacienda del Mayorazgo, km 39.5 de la carretera Xochimilco-Oaxtepec."
+    },
+    "manual": {
+      "titulo": "Manual de Organización del CICS Unidad Milpa Alta",
+      "url": "https://www.cicsma.ipn.mx/conocenos/manual-de-organizaci%C3%B3n.pdf",
+      "aporta": "Terreno de 350 hectáreas, unos 3,000 m de altitud, entorno boscoso y los tres primeros edificios (1977-1979)."
+    },
+    "comunicado-2019": {
+      "titulo": "IPN, comunicado 76 de 2019",
+      "url": "https://www.repositoriodigital.ipn.mx/retrieve/54168/C-076%20Inicia%20Rodriguez%20Casas%20entrega%20de%20edificios%20del%20IPN%20danados%20por%20sismos.pdf",
+      "aporta": "El plantel tiene cinco edificios."
+    },
+    "memoria-2017": {
+      "titulo": "Memoria 2017 del CICS UMA",
+      "url": "https://www.ipn.mx/assets/files/secgeneral/docs/memorias/m2017/02-ns/cicsmilpaalta.pdf",
+      "aporta": "Rampas de Gobierno, Metrología, Morfología y Clínicas; cuarto de bombas; taller mecánico; aulas prefabricadas; escaleras de emergencia desde el 23 de noviembre de 2017."
+    },
+    "memoria-2018": {
+      "titulo": "Memoria 2018 del CICS UMA",
+      "url": "https://www.ipn.mx/assets/files/secgeneral/docs/memorias/m2018/02-ns/cicsuma.pdf",
+      "aporta": "Ampliación del estacionamiento, área de recreación, bioterio, explanada principal, cinturón contra incendios y reforestación."
+    },
+    "memoria-2019-2021": {
+      "titulo": "Memoria 2019-2021 del CICS UMA",
+      "url": "https://www.test.desarrolloweb.ipn.mx/assets/files/secgeneral/docs/memorias/m192021/uans/cicsuma.pdf",
+      "aporta": "Puentes que unen a los edificios, fuente, explanada, Auditorio Dr. Luis López Antúnez, asta bandera, pluma de acceso, planta de emergencia y cisternas."
+    },
+    "memoria-2022": {
+      "titulo": "Memoria 2022 del CICS UMA",
+      "url": "https://www.ipn.mx/assets/files/secgeneral/docs/memorias/m2022/02-ns/cicsuma.pdf",
+      "aporta": "Plantación de 60 hectáreas con pinos y brechas cortafuego."
+    },
+    "memoria-2023": {
+      "titulo": "Memoria 2023 del CICS UMA",
+      "url": "https://ipn.mx/assets/files/secgeneral/docs/memorias/m2023/ns/cics-uma.pdf",
+      "aporta": "Cancha de futbol rápido, cinco captadores de lluvia, luminarias solares en Metrología y Gobierno, domos de Gobierno, cinco mesas con sombrilla y autobús."
+    },
+    "memoria-2024": {
+      "titulo": "Memoria 2024 del CICS UMA",
+      "url": "https://www.ipn.mx/assets/files/secgeneral/docs/memorias/m2024/ns/cics-umaxe.pdf",
+      "aporta": "Malla ciclónica en las canchas de futbol y basquetbol; cisterna que abastece a cuatro de los cinco edificios."
+    },
+    "memoria-2025": {
+      "titulo": "Memoria 2025 del CICS UMA",
+      "url": "https://www.ipn.mx/assets/files/secgeneral/docs/memorias/m2025/ns/cicsuma.pdf",
+      "aporta": "Radio base celular con torre instalada (octubre y noviembre de 2025), 16 lámparas solares y aulas prefabricadas."
+    },
+    "sepi": {
+      "titulo": "Sección de Estudios de Posgrado, instalaciones",
+      "url": "https://www.sepicicsma.ipn.mx/conocemos/instalaciones/",
+      "aporta": "Qué hay en los niveles 1 y 2 de Laboratorios y Metrología."
+    },
+    "fotos-oficiales": {
+      "titulo": "Fotos del sitio del CICS UMA: portada, protección civil y comité ambiental",
+      "url": "https://www.cicsma.ipn.mx/",
+      "aporta": "Aspecto de fachadas, columnas, puentes, escaleras, muros de piedra, terrazas, jardines, canchas, circuito y palapa. Sólo se miraron."
+    },
+    "comite-ambiental": {
+      "titulo": "Comité ambiental del CICS UMA",
+      "url": "https://www.cicsma.ipn.mx/conocenos/comite-ambiental.html",
+      "aporta": "Jardín etnobotánico con 30 magueyes y 50 plantas medicinales, circuito biológico, frutales y 12 lámparas solares donadas en marzo de 2026."
+    },
+    "commons": {
+      "titulo": "Wikimedia Commons, cuatro fotos de Jennifer York",
+      "url": "https://commons.wikimedia.org/wiki/Category:Centro_Interdisciplinario_de_Ciencias_de_la_Salud_Unidad_Milpa_Alta",
+      "aporta": "Edificios, entrada y escalinata. Licencia CC BY-SA 4.0. No se incluyen en el repositorio."
+    }
+  }
+}

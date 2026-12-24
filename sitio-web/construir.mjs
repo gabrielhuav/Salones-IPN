@@ -20,11 +20,12 @@ const aqui = path.dirname(fileURLToPath(import.meta.url));
 export const raiz = path.resolve(aqui, '..');
 export const SALIDA_PREDETERMINADA = path.join(raiz, 'docs', 'mapas');
 
-// ESCOM es la maqueta 3D; siete son croquis SVG y los de tipo «visor» traen su propio visor 3D autónomo. ESCOM no pide JSON por fetch fuera de
+// ESCOM es la maqueta 3D; los demás son croquis SVG o, los de tipo «visor», traen su propio visor 3D autónomo. ESCOM no pide JSON por fetch fuera de
 // http: (en Pages usa los datos incrustados), así que su carpeta sólo lleva index.html.
 export const PLANTELES = [
   {slug: 'escom', carpeta: 'campus-escom', tipo: '3d'},
   {slug: 'esca-tepepan', carpeta: 'campus-esca-tepepan', tipo: 'svg', nombre: 'ESCA Tepepan'},
+  {slug: 'cics-milpa-alta', carpeta: 'campus-cics-milpa-alta', tipo: 'svg', nombre: 'CICS Milpa Alta'},
   {slug: 'esime-azcapotzalco', carpeta: 'campus-esime-azcapotzalco', tipo: 'svg'},
   {slug: 'esime-culhuacan', carpeta: 'campus-esime-culhuacan', tipo: 'svg'},
   {slug: 'esime-ticoman', carpeta: 'campus-esime-ticoman', tipo: 'svg'},
@@ -82,6 +83,11 @@ export function publicarVisor(html) {
   const modelos = '<option value="../generador-planteles/Visor_planteles_autonomo.html">';
   const faltan = PLANTELES.filter(p => p.nombre && !html.includes(`value="../${p.carpeta}/index.html"`));
   if (faltan.length) html = unaVez(html, modelos, faltan.map(p => `<option value="../${p.carpeta}/index.html">${p.nombre}</option>`).join('') + modelos, 'los modelos 3D del selector de ESCOM');
+  // Los planteles con `nombre` se agregan aquí al selector de ESCOM, sin tocar su maqueta.
+  for (const p of PLANTELES.filter(k => k.nombre && !html.includes(`../campus-${k.slug}/index.html`))) {
+    const primera = '<option value="" selected>ESCOM</option>';
+    html = unaVez(html, primera, `${primera}<option value="../campus-${p.slug}/index.html">${p.nombre}</option>`, 'la primera opción del selector de ESCOM');
+  }
   return publicarRutas(html, 'el selector de ESCOM');
 }
 
