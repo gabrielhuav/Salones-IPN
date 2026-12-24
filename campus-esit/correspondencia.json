@@ -544,6 +544,12 @@
    "tipo": "cubierta"
   }
  ],
+ "excluir": [
+  {
+   "osm": "way/293806675",
+   "motivo": "Huella completa del edificio: se dibuja dividida por los muros del croquis oficial."
+  }
+ ],
  "omitidos": [
   {
    "id": "cubiertas-poniente",

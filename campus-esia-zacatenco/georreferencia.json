@@ -5,22 +5,22 @@
   "alto": 1560,
   "metrosPorUnidad": 1,
   "superiorIzquierda": [
-    19.5069817148,
-    -99.1390004696
+    19.5069467148,
+    -99.1389954691
   ],
   "superiorDerecha": [
-    19.5069817148,
-    -99.1339495304
+    19.5069467148,
+    -99.1339445309
   ],
   "inferiorIzquierda": [
-    19.5034782852,
-    -99.1390004696
+    19.5034432852,
+    -99.1389954691
   ],
   "calibracion": {
     "metodo": "x = (lon − lon0)·k·cos(lat0), z = −(lat − lat0)·k, con k = π·6378137/180. Las huellas se proyectan desde OSM con la misma fórmula, así que el plano y el GLB coinciden con OSM por construcción.",
     "origen": [
-      19.50523,
-      -99.136475
+      19.505195,
+      -99.13647
     ],
     "encuadre": {
       "xMin": -265,

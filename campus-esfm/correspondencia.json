@@ -1,24 +1,377 @@
 {
- "estado": "preparado: faltan huellas",
- "fuente": "Domicilio oficial de la ESFM y convocatoria oficial de su módulo de cafetería, que lo sitúa en la planta baja del Edificio 9.",
+ "fuente": "Domicilio oficial de la ESFM y convocatoria oficial de su módulo de cafetería, que lo sitúa en la planta baja del Edificio 9; nombres de OpenStreetMap para la biblioteca, los laboratorios y la cafetería. Todas las huellas son de OSM.",
  "urlFuente": "https://www.esfm.ipn.mx/",
- "edificios": [],
+ "edificios": [
+  {
+   "azotea": "#a4675e",
+   "id": "edificio-9",
+   "nombre": "Edificio 9",
+   "corto": "9",
+   "osm": [
+    "way/293804733"
+   ],
+   "pisos": 4,
+   "pisosFuente": "Analogía con los edificios 2 a 5 de ESIME Zacatenco, de la misma planta: planta baja y tres pisos. OSM no da niveles.",
+   "detalle": "Edificio principal de la escuela, según su domicilio oficial.",
+   "nota": "OSM traza la huella sin nombre."
+  },
+  {
+   "azotea": "#b3a79a",
+   "id": "biblioteca",
+   "nombre": "Biblioteca ESFM",
+   "corto": "Biblioteca",
+   "osm": [
+    "way/293805766"
+   ],
+   "pisos": 2,
+   "pisosFuente": "Estimado; sin dato de niveles.",
+   "detalle": "Al oriente del edificio 9.",
+   "nota": "Nombre en OSM."
+  },
+  {
+   "azotea": "#9c5a4c",
+   "id": "laboratorios",
+   "nombre": "Laboratorios ESFM",
+   "corto": "Laboratorios",
+   "osm": [
+    "way/293807084"
+   ],
+   "pisos": 2,
+   "pisosFuente": "Estimado; sin dato de niveles.",
+   "detalle": "En el extremo oriente del predio.",
+   "nota": "Nombre en OSM. Google Maps rotula cerca «Física Avanzada»; no se usó porque no aparece en una fuente oficial."
+  },
+  {
+   "azotea": "#c9c1b2",
+   "id": "cafeteria-9",
+   "nombre": "Cafetería 9",
+   "corto": "Caf. 9",
+   "osm": [
+    "way/293884334"
+   ],
+   "pisos": 1,
+   "pisosFuente": "Volumen bajo estimado.",
+   "detalle": "Construcción baja junto al edificio 9.",
+   "nota": "Nombre en OSM."
+  }
+ ],
  "omitidos": [
   {
-   "id": "edificio-9",
-   "motivo": "Edificio principal según el domicilio oficial. Sin huella en el respaldo. Está al norte del andador 293890261 de OSM.",
+   "id": "niveles-9",
+   "motivo": "Confirmar en campo que el edificio 9 tiene planta baja y tres pisos.",
    "punto": [
     19.50266,
     -99.1342
    ]
   },
   {
-   "id": "fisica-avanzada",
-   "motivo": "Visto sólo como rótulo en Google Maps, al oriente del edificio Z; falta una fuente oficial y su huella.",
+   "id": "uso-laboratorios",
+   "motivo": "El sitio de la ESFM no abrió en esta sesión: falta la lista oficial de laboratorios.",
    "punto": [
-    19.50205,
-    -99.1326
+    19.5021,
+    -99.13253
    ]
   }
- ]
+ ],
+ "superficiesDelCroquis": {
+  "nota": "OSM no traza jardines ni la forma de los estacionamientos: se colocaron entre sus andadores y pasillos. Bordes aproximados.",
+  "lista": [
+   {
+    "id": "jardin-norte",
+    "nombre": "Área verde del norte",
+    "tipo": "jardin",
+    "poligono": [
+     [
+      19.5032878,
+      -99.134704
+     ],
+     [
+      19.503078,
+      -99.1334979
+     ],
+     [
+      19.5027902,
+      -99.1335393
+     ],
+     [
+      19.5030244,
+      -99.1347713
+     ]
+    ],
+    "nota": "Suelo entre los andadores de OSM. La altura de dosel de Meta/WRI muestra árboles ahí; el borde del jardín es aproximado."
+   },
+   {
+    "id": "jardin-edificio-9",
+    "nombre": "Jardín del edificio 9",
+    "tipo": "jardin",
+    "poligono": [
+     [
+      19.5030073,
+      -99.1347765
+     ],
+     [
+      19.5027732,
+      -99.1335445
+     ],
+     [
+      19.5023293,
+      -99.1336273
+     ],
+     [
+      19.5025415,
+      -99.1348645
+     ]
+    ],
+    "nota": "Suelo entre los andadores de OSM. La altura de dosel de Meta/WRI muestra árboles ahí; el borde del jardín es aproximado."
+   },
+   {
+    "id": "jardin-poniente",
+    "nombre": "Área verde poniente",
+    "tipo": "jardin",
+    "poligono": [
+     [
+      19.5033512,
+      -99.1352372
+     ],
+     [
+      19.5030976,
+      -99.1351026
+     ],
+     [
+      19.5032537,
+      -99.134792
+     ],
+     [
+      19.5032976,
+      -99.1347247
+     ],
+     [
+      19.5025463,
+      -99.13488
+     ],
+     [
+      19.5025902,
+      -99.1350664
+     ],
+     [
+      19.5029561,
+      -99.1349835
+     ],
+     [
+      19.5030293,
+      -99.1353562
+     ],
+     [
+      19.5030146,
+      -99.1354235
+     ],
+     [
+      19.503,
+      -99.1354856
+     ]
+    ],
+    "nota": "Suelo entre los andadores de OSM. La altura de dosel de Meta/WRI muestra árboles ahí; el borde del jardín es aproximado."
+   },
+   {
+    "id": "jardin-biblioteca",
+    "nombre": "Área verde de la biblioteca",
+    "tipo": "jardin",
+    "poligono": [
+     [
+      19.5030683,
+      -99.1334824
+     ],
+     [
+      19.5030244,
+      -99.1332494
+     ],
+     [
+      19.5027463,
+      -99.1332028
+     ],
+     [
+      19.5027122,
+      -99.1333374
+     ],
+     [
+      19.5024146,
+      -99.1333995
+     ],
+     [
+      19.5023122,
+      -99.1334099
+     ],
+     [
+      19.5023317,
+      -99.1336118
+     ]
+    ],
+    "nota": "Suelo entre los andadores de OSM. La altura de dosel de Meta/WRI muestra árboles ahí; el borde del jardín es aproximado."
+   },
+   {
+    "id": "jardin-laboratorios",
+    "nombre": "Área verde de los laboratorios",
+    "tipo": "jardin",
+    "poligono": [
+     [
+      19.5026683,
+      -99.1331096
+     ],
+     [
+      19.5025805,
+      -99.1324833
+     ],
+     [
+      19.5023805,
+      -99.1324729
+     ],
+     [
+      19.5022098,
+      -99.1324988
+     ],
+     [
+      19.502239,
+      -99.1326955
+     ],
+     [
+      19.5019902,
+      -99.1327421
+     ],
+     [
+      19.5019512,
+      -99.1325454
+     ],
+     [
+      19.5018244,
+      -99.1325609
+     ],
+     [
+      19.5018927,
+      -99.1332028
+     ],
+     [
+      19.5022829,
+      -99.1331304
+     ]
+    ],
+    "nota": "Suelo entre los andadores de OSM. La altura de dosel de Meta/WRI muestra árboles ahí; el borde del jardín es aproximado."
+   },
+   {
+    "id": "estacionamiento-9-1",
+    "nombre": "Estacionamiento 9, isla 1",
+    "tipo": "estacionamiento",
+    "poligono": [
+     [
+      19.502987,
+      -99.1353398
+     ],
+     [
+      19.5029407,
+      -99.1350184
+     ],
+     [
+      19.5028603,
+      -99.1350329
+     ],
+     [
+      19.5029193,
+      -99.1353505
+     ]
+    ],
+    "nota": "Isla entre pasillos de servicio de OSM; los cajones son ilustrativos.",
+    "isla": true
+   },
+   {
+    "id": "estacionamiento-9-2",
+    "nombre": "Estacionamiento 9, isla 2",
+    "tipo": "estacionamiento",
+    "poligono": [
+     [
+      19.5028714,
+      -99.1353588
+     ],
+     [
+      19.5028127,
+      -99.1350427
+     ],
+     [
+      19.5027267,
+      -99.1350626
+     ],
+     [
+      19.5027941,
+      -99.1353732
+     ]
+    ],
+    "nota": "Isla entre pasillos de servicio de OSM; los cajones son ilustrativos.",
+    "isla": true
+   },
+   {
+    "id": "estacionamiento-9-3",
+    "nombre": "Estacionamiento 9, isla 3",
+    "tipo": "estacionamiento",
+    "poligono": [
+     [
+      19.5027463,
+      -99.1353822
+     ],
+     [
+      19.5026792,
+      -99.1350731
+     ],
+     [
+      19.5026138,
+      -99.1350867
+     ],
+     [
+      19.5026705,
+      -99.1353964
+     ]
+    ],
+    "nota": "Isla entre pasillos de servicio de OSM; los cajones son ilustrativos.",
+    "isla": true
+   },
+   {
+    "id": "estacionamiento-norte",
+    "nombre": "Estacionamiento norte",
+    "tipo": "estacionamiento",
+    "poligono": [
+     [
+      19.5028659,
+      -99.133179
+     ],
+     [
+      19.5027387,
+      -99.1324663
+     ],
+     [
+      19.502623,
+      -99.1324736
+     ],
+     [
+      19.5027145,
+      -99.1331217
+     ]
+    ],
+    "nota": "Isla entre pasillos de servicio de OSM; los cajones son ilustrativos.",
+    "isla": true
+   }
+  ]
+ },
+ "notaAzoteas": "Tonos supuestos por analogía con ESIME Zacatenco; no se muestreó ninguna imagen.",
+ "croquis": {
+  "descripcion": "El edificio 9 ocupa el poniente del predio. Al oriente quedan la biblioteca y los laboratorios. Norte arriba, hacia la avenida Juan de Dios Bátiz.",
+  "fuente": "https://www.openstreetmap.org/way/293804733",
+  "andadores": [
+   {
+    "id": "andador-poniente",
+    "nombre": "Andador poniente",
+    "osm": [
+     "way/293890213"
+    ],
+    "detalle": "Eje peatonal que une los edificios de aulas por el poniente."
+   }
+  ],
+  "referencias": []
+ }
 }

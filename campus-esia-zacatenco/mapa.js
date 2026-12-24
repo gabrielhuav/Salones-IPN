@@ -4,7 +4,7 @@ window.MAPA_IPN = {
  "titulo": "ESIA Zacatenco",
  "slug": "esia-zacatenco",
  "descripcion": "El edificio principal corre casi paralelo a la avenida Juan de Dios Bátiz. Los laboratorios quedan al norte y posgrado en el extremo, hacia Miguel Bernard. Norte arriba.",
- "fuente": "https://www.openstreetmap.org/way/420417792",
+ "fuente": "https://www.esiaz.ipn.mx/conocenos/instalaciones.html",
  "atribucion": "© colaboradores de OpenStreetMap",
  "urlAtribucion": "https://www.openstreetmap.org/copyright",
  "contorno": [
@@ -19,8 +19,8 @@ window.MAPA_IPN = {
   [288.6, 121.3],
   [363.1, 197],
   [436.5, 276.1],
-  [498.4, 356.2],
-  [436.5, 346.2],
+  [499.5, 364],
+  [436.5, 352.9],
   [370.4, 334],
   [285.4, 318.4],
   [216.2, 305],
@@ -319,6 +319,48 @@ window.MAPA_IPN = {
    ]
   },
   {
+   "id": "cancha-norte-1",
+   "nombre": "Cancha de básquetbol 1",
+   "corto": "",
+   "tipo": "cancha",
+   "altura": 0,
+   "detalle": "Cancha del plano oficial de la ESIA (clave 93), colocada con una semejanza ajustada a cinco edificios; error de unos 5 m.",
+   "poligono": [
+    [216.5, 94],
+    [232.2, 99.8],
+    [223.4, 123.6],
+    [207.7, 117.8]
+   ]
+  },
+  {
+   "id": "cancha-norte-2",
+   "nombre": "Cancha de básquetbol 2",
+   "corto": "",
+   "tipo": "cancha",
+   "altura": 0,
+   "detalle": "Cancha del plano oficial de la ESIA (clave 93), colocada con una semejanza ajustada a cinco edificios; error de unos 5 m.",
+   "poligono": [
+    [235.1, 100.9],
+    [250.8, 106.7],
+    [242, 130.5],
+    [226.4, 124.7]
+   ]
+  },
+  {
+   "id": "cancha-oriente",
+   "nombre": "Cancha junto a Gestión Escolar",
+   "corto": "",
+   "tipo": "cancha",
+   "altura": 0,
+   "detalle": "Cancha del plano oficial de la ESIA (clave 93), colocada con una semejanza ajustada a cinco edificios; error de unos 5 m.",
+   "poligono": [
+    [388.4, 289.1],
+    [417.2, 294.3],
+    [409.9, 334.7],
+    [381, 329.5]
+   ]
+  },
+  {
    "id": "andador-posgrado",
    "nombre": "Andador de posgrado",
    "corto": "",
@@ -338,11 +380,11 @@ window.MAPA_IPN = {
   },
   {
    "id": "edificio-principal",
-   "nombre": "Edificio principal de ESIA",
-   "corto": "ESIA",
+   "nombre": "Edificio principal · 10, 11 y 12",
+   "corto": "10 · 11 · 12",
    "tipo": "edificio",
    "altura": 13.6,
-   "detalle": "Cuerpo alargado de aulas, oficinas y academias, casi paralelo a la avenida Juan de Dios Bátiz. Seis salientes marcan el lado norte.",
+   "detalle": "Cuerpo alargado de aulas, oficinas y academias, casi paralelo a la avenida Juan de Dios Bátiz. El plano oficial numera sus tramos: 12 al poniente, 11 al centro y 10 al oriente. Seis torres de servicio salen al norte.",
    "poligono": [
     [52.8, 216.1],
     [54.3, 205.1],
@@ -392,9 +434,9 @@ window.MAPA_IPN = {
    ]
   },
   {
-   "id": "laboratorio-maritima",
-   "nombre": "Laboratorio de Ingeniería Marítima",
-   "corto": "Lab. Marítima",
+   "id": "laboratorio-costas",
+   "nombre": "Laboratorio de Puertos y Costas",
+   "corto": "Lab. Costas",
    "tipo": "edificio",
    "altura": 6.8,
    "detalle": "Nave al norte del edificio principal, la más cercana a la avenida Luis Enrique Erro.",
@@ -422,6 +464,62 @@ window.MAPA_IPN = {
     [217.8, 182.4],
     [217.6, 184.1],
     [166.3, 174.6]
+   ]
+  },
+  {
+   "id": "laboratorios-pesados",
+   "nombre": "Laboratorios Pesados",
+   "corto": "Lab. Pesados",
+   "tipo": "edificio",
+   "altura": 6.8,
+   "detalle": "Nave larga entre los laboratorios del norte y el edificio principal. La sección de posgrado ubica aquí Geotecnia y Estructuras.",
+   "poligono": [
+    [87.2, 184.7],
+    [101.7, 187.1],
+    [99.8, 199.1],
+    [183.5, 212.9],
+    [186.7, 193.4],
+    [88.5, 177.2]
+   ]
+  },
+  {
+   "id": "laboratorios-pesados-parte-2",
+   "nombre": "Laboratorios Pesados (parte 2)",
+   "corto": "",
+   "tipo": "edificio",
+   "altura": 6.8,
+   "detalle": "Nave larga entre los laboratorios del norte y el edificio principal. La sección de posgrado ubica aquí Geotecnia y Estructuras.",
+   "poligono": [
+    [100.8, 187.2],
+    [86.4, 185.3],
+    [86.1, 188.2],
+    [92.1, 189],
+    [91.9, 191.1],
+    [93.8, 191.3],
+    [93.2, 196.3],
+    [99.5, 197.2]
+   ]
+  },
+  {
+   "id": "edificio-gobierno",
+   "nombre": "Edificio de Gobierno",
+   "corto": "Gobierno",
+   "tipo": "edificio",
+   "altura": 6.8,
+   "detalle": "Al norte del tramo 11, junto al estacionamiento norte.",
+   "poligono": [
+    [246.6, 205.9],
+    [237, 204.3],
+    [233.4, 226],
+    [270.7, 232.1],
+    [270.8, 231.3],
+    [279.1, 232.7],
+    [279.9, 227.7],
+    [278.8, 227.5],
+    [280.4, 217.7],
+    [271.9, 216.3],
+    [272.6, 211.9],
+    [246.3, 207.6]
    ]
   },
   {
@@ -462,8 +560,56 @@ window.MAPA_IPN = {
    ]
   },
   {
-   "id": "cafeteria",
-   "nombre": "Cafetería 1",
+   "id": "mantenimiento-almacen",
+   "nombre": "Mantenimiento y Almacén",
+   "corto": "Mto. · Almacén",
+   "tipo": "edificio",
+   "altura": 3.4,
+   "detalle": "Construcción alargada al oriente del edificio principal.",
+   "poligono": [
+    [377.8, 266],
+    [420.6, 274.3],
+    [419.3, 284.9],
+    [376.1, 276.3]
+   ]
+  },
+  {
+   "id": "cae",
+   "nombre": "C.A.E.",
+   "corto": "CAE",
+   "tipo": "edificio",
+   "altura": 3.4,
+   "detalle": "En la punta suroriente del predio, junto a la avenida Miguel Bernard.",
+   "poligono": [
+    [454.5, 347.2],
+    [469.7, 350.1],
+    [471.8, 337.6],
+    [435.7, 330.4],
+    [433.6, 342.5],
+    [450.6, 346.2],
+    [449.8, 350.5],
+    [454, 351.3]
+   ]
+  },
+  {
+   "id": "cafeteria-central",
+   "nombre": "Cafetería frente al edificio 11",
+   "corto": "Cafetería",
+   "tipo": "edificio",
+   "altura": 3.4,
+   "detalle": "Construcción pequeña entre los Laboratorios Pesados y Gobierno.",
+   "poligono": [
+    [213.7, 228.3],
+    [219, 228.3],
+    [219, 229.7],
+    [225.8, 229.7],
+    [225.8, 211.4],
+    [213.7, 211.4]
+   ]
+  },
+  {
+   "id": "cafeteria-oriente",
+   "nombre": "Cafetería frente al edificio 10",
    "corto": "Cafetería",
    "tipo": "edificio",
    "altura": 3.4,
@@ -475,6 +621,48 @@ window.MAPA_IPN = {
     [364.6, 261],
     [371.5, 262.3],
     [373.5, 247.4]
+   ]
+  },
+  {
+   "id": "edificio-12",
+   "nombre": "Edificio 12",
+   "corto": "12",
+   "tipo": "referencia",
+   "altura": 0,
+   "detalle": "Tramo del edificio principal según el plano oficial; el punto es aproximado.",
+   "poligono": [
+    [127.2, 211.5],
+    [132.2, 211.5],
+    [132.2, 216.5],
+    [127.2, 216.5]
+   ]
+  },
+  {
+   "id": "edificio-11",
+   "nombre": "Edificio 11",
+   "corto": "11",
+   "tipo": "referencia",
+   "altura": 0,
+   "detalle": "Tramo del edificio principal según el plano oficial; el punto es aproximado.",
+   "poligono": [
+    [234.3, 232.9],
+    [239.3, 232.9],
+    [239.3, 237.9],
+    [234.3, 237.9]
+   ]
+  },
+  {
+   "id": "edificio-10",
+   "nombre": "Edificio 10",
+   "corto": "10",
+   "tipo": "referencia",
+   "altura": 0,
+   "detalle": "Tramo del edificio principal según el plano oficial; el punto es aproximado.",
+   "poligono": [
+    [331.2, 252.7],
+    [336.2, 252.7],
+    [336.2, 257.7],
+    [331.2, 257.7]
    ]
   }
  ]

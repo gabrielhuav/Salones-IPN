@@ -19,8 +19,9 @@
    ],
    "criterio": "Lindero poniente a 4.5 m del eje de way/1385711939 y frente a 9.6 m del eje de Av. Wilfrido Massieu (way/248396929). Entre ese andador y las construcciones de Tecnópoli caben 75 m; el predio mide 66 m."
   },
-  "incertidumbreMetros": 8,
-  "resumen": "La planta oficial no trae coordenadas: se colocó respecto a los caminos de OSM, con unos 8 m de incertidumbre en la posición y unos 0.2 m en las medidas."
+  "incertidumbreMetros": 2,
+  "comprobacion": "Se comparó con las ocho huellas de Microsoft ML Buildings y Google Open Buildings del predio (Overture Maps 2026-12-16.0). Se probaron corrimientos de hasta 14 m y giros de hasta 3°: ninguno coincide mejor que la posición actual (68 % de coincidencia de áreas; esas huellas juntan varias hileras de aulas en una sola).",
+  "resumen": "La planta oficial no trae coordenadas: se colocó respecto a los caminos de OSM y se comprobó contra huellas de Microsoft y Google, que coinciden sin mover nada. Queda una incertidumbre de unos 2 m en la posición y unos 0.2 m en las medidas."
  },
  "lote": [
   [

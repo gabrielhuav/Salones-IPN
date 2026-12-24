@@ -4,12 +4,13 @@ Los archivos cumplen el contrato de la app para las vistas Mapa, 2D y 3D, pero E
 
 ## Fuentes y precisión
 
-- **Geometría.** OpenStreetMap, por los respaldos de Politécnico Open World (construcciones al 2026-12-05; caminos al 2026-12-04). El respaldo no trae jardines, canchas ni estacionamientos: esas superficies se colocaron a mano entre las huellas y son aproximadas. Datos de OSM bajo ODbL 1.0, © colaboradores de OpenStreetMap. [Extracto](osm.json) · [Licencia](https://www.openstreetmap.org/copyright).
+- **Geometría.** OpenStreetMap, por los respaldos de Politécnico Open World (construcciones al 2026-12-05; caminos al 2026-12-04); completado con Overture Maps 2026-12-16.0 (OpenStreetMap, Google Open Buildings y Microsoft ML Buildings). Las superficies con identificador «croquis/…» se colocaron a mano entre las huellas y son aproximadas. Datos de OSM, Google Open Buildings y Microsoft ML Buildings bajo ODbL 1.0, © colaboradores de OpenStreetMap. [Extracto](osm.json) · [Licencia](https://www.openstreetmap.org/copyright).
 - **Identificación.** Croquis oficial «Mapa de ubicación ENCB Zacatenco» (programa de inducción, agosto de 2026): los números del croquis se asignaron a las huellas de OSM por forma, orden y vecindad.
-- **Arbolado.** Sin imagen aérea: 161 árboles ilustrativos en las áreas verdes. No son un inventario.
+- **Arbolado.** Las 189 copas candidatas y su altura salen de los mapas de altura de dosel de 1 m de Meta y World Resources Institute (CC BY 4.0), con imagen del 10 de abril de 2020. Marcan masas arboladas reales; cada tronco es una estimación. No se muestreó Esri World Imagery: los tonos de azotea son aproximados. La maqueta dibuja 178. [Datos derivados](referencia-aerea.json).
+- **Detalle.** Detalle fino de la ENCB Zacatenco por 50 zonas. Planta, niveles, plazas y bardas de OpenStreetMap; usos del croquis oficial. Las fachadas son ilustrativas: sólo se encontró una foto de la obra. Sin levantamiento de campo. [Piezas y fuente de cada una](detalle-50-zonas.json).
 - **Alturas.** Entrepiso estimado de 3.4 m, el mismo que ESCOM. Cada construcción indica de dónde sale su número de niveles.
-- **Georreferencia.** Proyección local equirectangular con origen en 19.500095, -99.145085. El plano y el GLB coinciden con OSM por construcción, por lo que no hay residuos internos que informar. La exactitud absoluta depende del trazado de OSM y no se contrastó con imagen ni con medidas de campo.
-- **Predio.** La ENCB no tiene contorno propio en el respaldo de OSM. El polígono sigue la cerrada Manuel Stampa, la avenida Wilfrido Massieu y los caminos de OSM que la rodean, como en el croquis oficial.
+- **Georreferencia.** Proyección local equirectangular con origen en 19.500128, -99.1450325. El plano y el GLB coinciden con OSM por construcción, por lo que no hay residuos internos que informar. La exactitud absoluta depende del trazado de OSM y no se contrastó con imagen ni con medidas de campo.
+- **Predio.** Contorno de la ENCB en OpenStreetMap (relation/18000987, 82 650 m²), que también traza bardas y puertas.
 
 ## Archivos
 
@@ -17,11 +18,11 @@ Los archivos cumplen el contrato de la app para las vistas Mapa, 2D y 3D, pero E
 | --- | --- |
 | [maqueta.json](maqueta.json) | Predio, construcciones, superficies y caminos en metros locales (x al este, z al sur). |
 | [correspondencia.json](correspondencia.json) | Qué huella de OSM corresponde a cada ID del croquis. |
-| [georreferencia.json](georreferencia.json) | Esquinas de `plano_2d.png` (1600 × 1760 px, 4 px/m). |
+| [georreferencia.json](georreferencia.json) | Esquinas de `plano_2d.png` (1560 × 1760 px, 4 px/m). |
 | `ENCB_Zacatenco_IPN.glb` y `ENCB_Zacatenco_IPN_sin_marca.glb` | Modelo 3D con y sin marca. |
 | `plano_2d.png` y `plano_2d_sin_marca.png` | Plano 2D con y sin marca. |
 
-Encuadre: x de -200 a 200 m y z de -220 a 220 m respecto del origen.
+Encuadre: x de -195 a 195 m y z de -220 a 220 m respecto del origen.
 
 ## Construcciones identificadas
 
@@ -52,11 +53,20 @@ Encuadre: x de -200 a 200 m y z de -220 a 220 m respecto del origen.
 
 ## Construcciones sin identificar
 
-Ninguna: la maqueta sólo dibuja las construcciones identificadas.
+La maqueta dibuja 6 construcciones de OSM sin asignarles un ID del croquis. Su nombre, si lo tiene, es el de OSM.
+
+| OSM | Nombre | Niveles |
+| --- | --- | ---: |
+| [overture/49b6c9a2](https://www.openstreetmap.org/overture/49b6c9a2) | Construcción detectada, sin identificar | 1 (Estimado; huella detectada por computadora (Google Open Buildings)) |
+| [overture/87e5141e](https://www.openstreetmap.org/overture/87e5141e) | Construcción detectada, sin identificar | 1 (Estimado; huella detectada por computadora (Google Open Buildings)) |
+| [overture/92538017](https://www.openstreetmap.org/overture/92538017) | Construcción detectada, sin identificar | 1 (Estimado; huella detectada por computadora (Microsoft ML Buildings)) |
+| [overture/bc954f92](https://www.openstreetmap.org/overture/bc954f92) | Construcción detectada, sin identificar | 1 (Estimado; huella detectada por computadora (Google Open Buildings)) |
+| [overture/e0add7d1](https://www.openstreetmap.org/overture/e0add7d1) | Construcción detectada, sin identificar | 1 (Estimado; huella detectada por computadora (Google Open Buildings)) |
+| [overture/f08cebe4](https://www.openstreetmap.org/overture/f08cebe4) | Construcción detectada, sin identificar | 1 (Estimado; huella detectada por computadora (Google Open Buildings)) |
 
 ## Pendientes de campo
 
 - `cuarto-de-maquinas-32`: El croquis lo dibuja al sur del 33; OSM no traza su huella.
-- `cancha-35`: La lista oficial la da en construcción y el croquis no la ubica.
+- `cancha-35`: La lista oficial la da en construcción y el croquis no la ubica. OSM traza una cancha llamada «Zacateja» junto a las gradas; no se sabe si es la misma.
 - Confirmar niveles, accesos y la identificación de las construcciones sin nombre.
 - Una red peatonal requiere trazar y validar caminos como en ESCOM antes de ofrecer rutas.

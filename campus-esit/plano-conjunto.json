@@ -23,7 +23,7 @@
    "criterio": "Esquina suroeste de way/293806675 («Laboratorios» en OSM), tomada de campus-esime-zacatenco/osm.json."
   },
   "orientacion": "La parte de arriba del croquis es el poniente. Se dedujo por el andador way/293890224, que llega al pasillo del lado norte, y porque las aulas externas sólo caben al poniente; una revisión visual lo confirmó.",
-  "resumen": "El contorno del edificio es el de OSM (way/293806675). El croquis oficial no trae escala: las divisiones interiores se ajustaron a esa huella y las aulas externas E-01 a E-28 pueden estar corridas unos metros."
+  "resumen": "El contorno del edificio es el de OSM (way/293806675). El croquis oficial no trae escala: las divisiones interiores se ajustaron a esa huella y las aulas externas E-01 a E-28 pueden estar corridas unos metros. Las huellas de Google y Microsoft confirman las hileras de aulas al poniente, entre 2 y 6 m de donde se dibujan, pero juntan varias en una y no sirven para corregirlas una por una."
  },
  "elementos": [
   {

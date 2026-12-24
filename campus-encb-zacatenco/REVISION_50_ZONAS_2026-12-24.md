@@ -1,65 +1,66 @@
 # ENCB Zacatenco · Revisión por 50 zonas · 24 de diciembre de 2026
 
-El predio se divide en **50 zonas de unos 1707 m²**, todas dentro de sus límites: 10 franjas a lo largo del predio y 5 celdas por franja. Límites y centros en [zonas-50.json](zonas-50.json).
+El predio se divide en **50 zonas de unos 1653 m²**, todas dentro de sus límites: 10 franjas a lo largo del predio y 5 celdas por franja. Límites y centros en [zonas-50.json](zonas-50.json).
 
 - **Con qué se revisó.** Croquis oficial «Mapa de ubicación ENCB Zacatenco» (programa de inducción, agosto de 2026): los números del croquis se asignaron a las huellas de OSM por forma, orden y vecindad.
-- **Google Maps** se usó sólo para mirar y comparar; no se calcó ni se midió nada en él. Esri World Imagery y Overpass estaban bloqueados en esta sesión.
-- **Resultado.** 50 zonas tienen construcciones, superficies o caminos; 17 recibieron elementos nuevos. Zonas con pendiente: 1. Avisos de árboles dentro de construcciones: 0.
+- **Google Maps** se usó sólo para mirar y comparar; no se calcó ni se midió nada en él. Esri World Imagery y Overpass estaban bloqueados: se usaron Overture Maps y la altura de dosel de Meta/WRI.
+- **Detalle.** 70 grupos de piezas: 2 observados, 14 por analogía, 54 ilustrativos. La columna Detalle cuenta los que tocan cada zona.
+- **Resultado.** 50 zonas tienen construcciones, superficies o caminos; 5 recibieron elementos nuevos. Zonas con pendiente: 1. Avisos de árboles dentro de construcciones: 0.
 
-| Zona | Centro (lat, lon) | Construcciones | Superficies | Caminos | Árboles | Cajones | Revisión |
-| --- | --- | --- | --- | ---: | ---: | ---: | --- |
-| `Z01` | 19.501753, -99.145252 | `gradas` | Arboleda del noroeste | 30 m | 9 | 0 | Se dibuja lo que trae la fuente; sin cambios. |
-| `Z02` | 19.501646, -99.144897 | `edificio-33`, `gradas` | — | 98 m | 0 | 0 | Se dibuja lo que trae la fuente; sin cambios. |
-| `Z03` | 19.501461, -99.144567 | `edificio-33` | — | 44 m | 0 | 0 | Se dibuja lo que trae la fuente; sin cambios. |
-| `Z04` | 19.501248, -99.144167 | `edificio-33` | Estacionamiento norte | 86 m | 0 | 24 | Se añadió «Estacionamiento norte». Croquis oficial de la ENCB (agosto de 2026), colocado respecto a las huellas y andadores de OSM. Junto a la entrada peatonal del norte. Bordes aproximados y cajones ilustrativos. |
-| `Z05` | 19.500993, -99.143663 | — | Estacionamiento norte | 38 m | 0 | 18 | Se dibuja lo que trae la fuente; sin cambios. |
-| `Z06` | 19.50148, -99.145427 | `gradas` | Arboleda del noroeste | 33 m | 14 | 0 | Se añadió «Arboleda del noroeste». Suelo libre al poniente de las gradas. Arbolado denso según una revisión visual; bordes aproximados y árboles ilustrativos. |
-| `Z07` | 19.501287, -99.144992 | `edificio-33`, `gradas` | — | 91 m | 0 | 0 | Se dibuja lo que trae la fuente; sin cambios. |
-| `Z08` | 19.501094, -99.144556 | `edificio-33` | — | 60 m | 0 | 0 | `edificio-33`: OSM lo nombra «Bioquímica». |
-| `Z09` | 19.500901, -99.144121 | `aula-30`, `aula-31` | Vegetación al oriente de las aulas provisionales | 23 m | 10 | 0 | Se dibuja lo que trae la fuente; sin cambios. |
-| `Z10` | 19.500706, -99.143686 | — | Vegetación al oriente de las aulas provisionales | 57 m | 14 | 0 | Se dibuja lo que trae la fuente; sin cambios. |
-| `Z11` | 19.501201, -99.145543 | — | Arboleda del noroeste | 40 m | 17 | 0 | Se dibuja lo que trae la fuente; sin cambios. |
-| `Z12` | 19.501004, -99.145111 | — | Campo de césped al sur del edificio 33 | 113 m | 0 | 0 | **Pendiente** `cuarto-de-maquinas-32`: El croquis lo dibuja al sur del 33; OSM no traza su huella. |
-| `Z13` | 19.500811, -99.144675 | `aula-24`, `aulas-21-23` | Campo de césped al sur del edificio 33 | 56 m | 0 | 0 | Se añadió `palapa-34-1`: Palapas 34 del croquis oficial; posición aproximada. Se añadió `palapa-34-2`: Palapas 34 del croquis oficial; posición aproximada. Se añadió `palapa-34-3`: Palapas 34 del croquis oficial; posición aproximada. Se añadió `palapa-34-4`: Palapas 34 del croquis oficial; posición aproximada. |
-| `Z14` | 19.500618, -99.144241 | `aula-26`, `aula-27`, `aula-28`, `aula-29`, `aula-30` | Vegetación al oriente de las aulas provisionales | 0 m | 14 | 0 | Se dibuja lo que trae la fuente; sin cambios. |
-| `Z15` | 19.500425, -99.143806 | — | Vegetación al oriente de las aulas provisionales | 33 m | 17 | 0 | Se añadió «Vegetación al oriente de las aulas provisionales». Suelo libre entre las aulas provisionales y la vialidad oriente. Vegetación densa según una revisión visual; bordes aproximados y árboles ilustrativos. |
-| `Z16` | 19.500905, -99.145651 | — | Arboleda del noroeste | 57 m | 4 | 0 | Se dibuja lo que trae la fuente; sin cambios. |
-| `Z17` | 19.500716, -99.145224 | — | Campo de césped al sur del edificio 33 | 58 m | 0 | 0 | Se añadió «Campo de césped al sur del edificio 33». Suelo libre entre andadores de OSM. Césped abierto según una revisión visual; bordes aproximados. |
-| `Z18` | 19.500526, -99.144796 | `aula-25`, `aula-26`, `aulas-21-23`, `cae-19`, `sseis-20` | Campo de césped al sur del edificio 33 | 79 m | 0 | 0 | Se dibuja lo que trae la fuente; sin cambios. |
-| `Z19` | 19.500336, -99.144369 | `aula-25`, `aula-26`, `edificio-15` | Vegetación al oriente de las aulas provisionales | 55 m | 10 | 0 | Se dibuja lo que trae la fuente; sin cambios. |
-| `Z20` | 19.500146, -99.143942 | `edificio-15` | Vegetación al oriente de las aulas provisionales | 101 m | 14 | 0 | Se dibuja lo que trae la fuente; sin cambios. |
-| `Z21` | 19.500627, -99.145793 | — | — | 35 m | 0 | 0 | Se dibuja lo que trae la fuente; sin cambios. |
-| `Z22` | 19.500437, -99.145366 | — | Campo de césped al sur del edificio 33, Césped al norte de Farmacia | 37 m | 0 | 0 | Se dibuja lo que trae la fuente; sin cambios. |
-| `Z23` | 19.500247, -99.144939 | `cae-19`, `plancha-18` | Área verde 17, Campo de césped al sur del edificio 33, Césped al norte de Farmacia | 43 m | 0 | 0 | Se añadió «Área verde 17». Croquis oficial de la ENCB (agosto de 2026), colocado respecto a las huellas y andadores de OSM. Número 17. Césped abierto. `plancha-18`: OSM la traza como construcción y el croquis la llama plancha; se dibuja como cubierta ligera, por confirmar. |
-| `Z24` | 19.500057, -99.144512 | `edificio-15` | — | 32 m | 0 | 0 | `edificio-15`: OSM lo nombra «Microbiología»; el croquis oficial de 2026 lo rotula como aulas y manda. |
-| `Z25` | 19.499868, -99.144085 | `edificio-15` | — | 215 m | 0 | 0 | Se dibuja lo que trae la fuente; sin cambios. |
-| `Z26` | 19.500348, -99.145937 | `servicios-8-13` | Césped al norte de Farmacia, Estacionamiento poniente | 43 m | 0 | 6 | Se añadió «Estacionamiento poniente». Croquis oficial de la ENCB (agosto de 2026), colocado respecto a las huellas y andadores de OSM. Junto a la entrada por la cerrada Manuel Stampa. Bordes aproximados. `servicios-8-13`: El croquis dibuja una L de locales pequeños; OSM traza un solo bloque. |
-| `Z27` | 19.500159, -99.14551 | — | Césped al oriente de Farmacia, Césped al norte de Farmacia | 18 m | 0 | 0 | Se añadió «Césped al norte de Farmacia». Suelo libre entre andadores de OSM. Césped abierto según una revisión visual; bordes aproximados. |
-| `Z28` | 19.499969, -99.145083 | — | Explanada principal, Área verde 16, Área verde 17, Césped al oriente de Farmacia, Césped al norte de Farmacia | 45 m | 0 | 0 | Se añadió «Área verde 16». Croquis oficial de la ENCB (agosto de 2026), colocado respecto a las huellas y andadores de OSM. Número 16. Césped abierto. |
-| `Z29` | 19.499779, -99.144655 | `edificio-14`, `edificio-15` | — | 113 m | 0 | 0 | Se dibuja lo que trae la fuente; sin cambios. |
-| `Z30` | 19.499589, -99.144228 | `edificio-14`, `edificio-15` | — | 203 m | 0 | 0 | Se dibuja lo que trae la fuente; sin cambios. |
-| `Z31` | 19.50007, -99.146081 | `edificio-7`, `servicios-8-13` | Césped al norte de Farmacia, Estacionamiento poniente | 114 m | 0 | 6 | Se dibuja lo que trae la fuente; sin cambios. |
-| `Z32` | 19.49988, -99.145654 | — | Césped al oriente de Farmacia, Césped al norte de Farmacia | 60 m | 0 | 0 | Se añadió «Césped al oriente de Farmacia». Suelo libre entre Farmacia y la explanada. Césped abierto según una revisión visual; bordes aproximados. |
-| `Z33` | 19.499691, -99.145226 | — | Explanada principal, Césped al oriente de Farmacia, Césped al norte de Farmacia | 45 m | 0 | 0 | Se dibuja lo que trae la fuente; sin cambios. |
-| `Z34` | 19.499501, -99.144799 | `edificio-14` | — | 22 m | 0 | 0 | Se dibuja lo que trae la fuente; sin cambios. |
-| `Z35` | 19.499311, -99.144371 | `edificio-14` | — | 145 m | 0 | 0 | Se dibuja lo que trae la fuente; sin cambios. |
-| `Z36` | 19.499794, -99.14623 | `edificio-7` | — | 87 m | 0 | 0 | Se dibuja lo que trae la fuente; sin cambios. |
-| `Z37` | 19.499605, -99.145801 | — | Explanada principal, Césped al oriente de Farmacia | 94 m | 0 | 0 | Se dibuja lo que trae la fuente; sin cambios. |
-| `Z38` | 19.499414, -99.145372 | — | Explanada principal, Jardín junto a la cafetería | 45 m | 0 | 0 | Se añadió «Explanada principal». Croquis oficial de la ENCB (agosto de 2026), colocado respecto a las huellas y andadores de OSM. Número 6. Bordes aproximados. |
-| `Z39` | 19.499224, -99.144943 | `cafeteria-3`, `palapas-4` | Jardín junto a la cafetería | 106 m | 0 | 0 | Se dibuja lo que trae la fuente; sin cambios. |
-| `Z40` | 19.499033, -99.144514 | — | Estacionamiento oriente, isla 1, Estacionamiento oriente, isla 2 | 204 m | 0 | 12 | Se dibuja lo que trae la fuente; sin cambios. |
-| `Z41` | 19.499522, -99.14638 | `edificio-7` | — | 44 m | 0 | 0 | `edificio-7`: OSM lo nombra «Farmacia». |
-| `Z42` | 19.499331, -99.145946 | `edificio-7` | — | 98 m | 0 | 0 | Se dibuja lo que trae la fuente; sin cambios. |
-| `Z43` | 19.499138, -99.145514 | — | Explanada principal, Jardín junto a la cafetería | 91 m | 0 | 0 | Se dibuja lo que trae la fuente; sin cambios. |
-| `Z44` | 19.498946, -99.145081 | `cafeteria-3`, `palapas-4` | Jardín junto a la cafetería | 27 m | 0 | 0 | Se añadió «Jardín junto a la cafetería». Croquis oficial de la ENCB (agosto de 2026), colocado respecto a las huellas y andadores de OSM. Suelo alrededor de las palapas 4 y la cafetería. Césped; bordes aproximados. |
-| `Z45` | 19.498753, -99.144649 | — | Estacionamiento oriente, isla 1, Estacionamiento oriente, isla 2 | 152 m | 0 | 38 | Se añadió «Estacionamiento oriente, isla 1». Isla entre pasillos de servicio de OSM; coincide con el estacionamiento junto a la caseta 2 del croquis oficial. Cajones ilustrativos. Se añadió «Estacionamiento oriente, isla 2». Isla entre pasillos de servicio de OSM; coincide con el estacionamiento junto a la caseta 2 del croquis oficial. Cajones ilustrativos. |
-| `Z46` | 19.49925, -99.146542 | `edificio-7` | Jardín de las palapas 5 | 105 m | 2 | 0 | Se dibuja lo que trae la fuente; sin cambios. |
-| `Z47` | 19.499066, -99.146119 | `edificio-7`, `palapas-5` | Jardín de las palapas 5 | 62 m | 13 | 0 | Se añadió «Jardín de las palapas 5». Croquis oficial de la ENCB (agosto de 2026), colocado respecto a las huellas y andadores de OSM. Suelo alrededor de las palapas 5. Verde aproximado. |
-| `Z48` | 19.498879, -99.145687 | `palapas-5`, `portico-entrada` | Jardín de las palapas 5, Arboleda del frente | 118 m | 1 | 0 | Se añadió `caseta-1`: Caseta de vigilancia 1 del croquis oficial; tamaño y posición aproximados. `portico-entrada`: OSM sólo la traza; el nombre describe su forma y posición. Por confirmar. |
-| `Z49` | 19.498686, -99.145245 | — | Arboleda del frente | 101 m | 14 | 0 | Se añadió «Arboleda del frente». Franja junto a la avenida Wilfrido Massieu. Arbolada según una revisión visual; bordes aproximados y árboles ilustrativos. |
-| `Z50` | 19.498489, -99.144792 | — | Arboleda del frente | 91 m | 8 | 0 | Se añadió `caseta-2`: Caseta de vigilancia 2 del croquis oficial; tamaño y posición aproximados. |
+| Zona | Centro (lat, lon) | Construcciones | Superficies | Caminos | Árboles | Cajones | Detalle | Revisión |
+| --- | --- | --- | --- | ---: | ---: | ---: | --- | --- |
+| `Z01` | 19.501721, -99.145312 | `gradas` | cancha (way/1541838612), área verde (way/1541838623), área verde (way/1541972842) | 18 m | 23 | 0 | 2 por analogía | Se dibuja lo que trae la fuente; sin cambios. |
+| `Z02` | 19.501543, -99.144903 | `edificio-33`, `gradas` | cancha (way/1541838612), área verde (way/1541838623) | 92 m | 0 | 0 | 2 por analogía, 4 ilustrativos | Se dibuja lo que trae la fuente; sin cambios. |
+| `Z03` | 19.50136, -99.144487 | `edificio-33` | área verde (way/1541838623) | 49 m | 0 | 0 | 4 ilustrativos | Se dibuja lo que trae la fuente; sin cambios. |
+| `Z04` | 19.50117, -99.144061 | — | área verde (way/1541838623) | 85 m | 0 | 0 | 1 por analogía | Se dibuja lo que trae la fuente; sin cambios. |
+| `Z05` | 19.500957, -99.143602 | — | área verde (way/1541838623) | 51 m | 0 | 0 | — | Se dibuja lo que trae la fuente; sin cambios. |
+| `Z06` | 19.501438, -99.145436 | `gradas` | cancha (way/1541838612), área verde (way/1541838623), área verde (way/1541972842) | 43 m | 34 | 0 | 2 por analogía | Se dibuja lo que trae la fuente; sin cambios. |
+| `Z07` | 19.501251, -99.145 | `edificio-33`, `gradas` | cancha (way/1541838612), área verde (way/1541838623) | 115 m | 0 | 0 | 2 por analogía, 6 ilustrativos | Se dibuja lo que trae la fuente; sin cambios. |
+| `Z08` | 19.501064, -99.144565 | `edificio-33` | área verde (way/1541838623) | 89 m | 0 | 0 | 1 por analogía, 5 ilustrativos | `edificio-33`: OSM lo nombra «Bioquímica». |
+| `Z09` | 19.500876, -99.14413 | `aula-29`, `aula-30`, `aula-31` | área verde (way/1541838623) | 1 m | 0 | 0 | 3 por analogía | Se dibuja lo que trae la fuente; sin cambios. |
+| `Z10` | 19.500689, -99.143695 | — | área verde (way/1541838623) | 33 m | 0 | 0 | — | Se dibuja lo que trae la fuente; sin cambios. |
+| `Z11` | 19.501165, -99.145555 | `osm-overture-e0add7d1` | área verde (way/1541838623), área verde (way/1541972842) | 33 m | 32 | 0 | 1 por analogía | Se dibuja lo que trae la fuente; sin cambios. |
+| `Z12` | 19.500977, -99.145122 | — | área verde (way/1541838623) | 86 m | 0 | 0 | 1 por analogía | **Pendiente** `cuarto-de-maquinas-32`: El croquis lo dibuja al sur del 33; OSM no traza su huella. |
+| `Z13` | 19.500791, -99.144689 | `aula-24`, `aulas-21-23` | área verde (way/1541838623) | 53 m | 0 | 0 | 3 por analogía | Se añadió `palapa-34-1`: Palapas 34 del croquis oficial; posición aproximada. Se añadió `palapa-34-2`: Palapas 34 del croquis oficial; posición aproximada. Se añadió `palapa-34-3`: Palapas 34 del croquis oficial; posición aproximada. Se añadió `palapa-34-4`: Palapas 34 del croquis oficial; posición aproximada. |
+| `Z14` | 19.500605, -99.144257 | `aula-26`, `aula-27`, `aula-28`, `aula-29` | área verde (way/1541838623) | 0 m | 0 | 0 | 4 por analogía | Se dibuja lo que trae la fuente; sin cambios. |
+| `Z15` | 19.500419, -99.143824 | — | área verde (way/1541838623) | 33 m | 0 | 0 | — | Se dibuja lo que trae la fuente; sin cambios. |
+| `Z16` | 19.500887, -99.145679 | — | área verde (way/1541838623), área verde (way/1541972842) | 54 m | 15 | 0 | 1 por analogía | Se dibuja lo que trae la fuente; sin cambios. |
+| `Z17` | 19.500703, -99.145247 | — | área verde (way/1541838623) | 58 m | 0 | 0 | 1 por analogía | Se dibuja lo que trae la fuente; sin cambios. |
+| `Z18` | 19.500518, -99.144816 | `aulas-21-23`, `cae-19`, `sseis-20` | área verde (way/1541838623) | 73 m | 0 | 0 | 4 por analogía | Se dibuja lo que trae la fuente; sin cambios. |
+| `Z19` | 19.500333, -99.144385 | `aula-25`, `aula-26`, `edificio-15` | área verde (way/1541838623) | 56 m | 0 | 0 | 3 por analogía, 3 ilustrativos | Se dibuja lo que trae la fuente; sin cambios. |
+| `Z20` | 19.500148, -99.143955 | `edificio-15` | área verde (way/1541838623) | 98 m | 0 | 0 | 1 por analogía, 3 ilustrativos | Se dibuja lo que trae la fuente; sin cambios. |
+| `Z21` | 19.50062, -99.145821 | `osm-overture-92538017`, `osm-overture-f08cebe4` | área verde (way/1541838623) | 34 m | 13 | 0 | — | Se dibuja lo que trae la fuente; sin cambios. |
+| `Z22` | 19.500435, -99.145387 | — | área verde (way/1541838623) | 37 m | 0 | 0 | 1 por analogía | Se dibuja lo que trae la fuente; sin cambios. |
+| `Z23` | 19.500249, -99.144953 | `cae-19`, `plancha-18` | área verde (way/1541838623) | 40 m | 0 | 0 | 2 por analogía, 1 ilustrativos | `plancha-18`: OSM la traza como construcción y el croquis la llama plancha; se dibuja como cubierta ligera, por confirmar. |
+| `Z24` | 19.500063, -99.14452 | `edificio-15` | — | 33 m | 0 | 0 | 1 por analogía, 6 ilustrativos | `edificio-15`: OSM lo nombra «Microbiología»; el croquis oficial de 2026 lo rotula como aulas y manda. |
+| `Z25` | 19.499876, -99.144087 | `edificio-15`, `osm-overture-87e5141e` | — | 213 m | 0 | 0 | 1 por analogía, 7 ilustrativos | Se dibuja lo que trae la fuente; sin cambios. |
+| `Z26` | 19.500357, -99.145964 | `servicios-8-13`, `osm-overture-f08cebe4` | estacionamiento (way/1312941997), área verde (way/1541838623) | 38 m | 19 | 14 | 1 por analogía, 4 ilustrativos | `servicios-8-13`: El croquis dibuja una L de locales pequeños; OSM traza un solo bloque. |
+| `Z27` | 19.50017, -99.145527 | — | estacionamiento (way/1312941997), área verde (way/1541838623) | 21 m | 0 | 7 | — | Se dibuja lo que trae la fuente; sin cambios. |
+| `Z28` | 19.499983, -99.145091 | — | área verde (way/1541838623) | 41 m | 0 | 0 | 1 por analogía | Se dibuja lo que trae la fuente; sin cambios. |
+| `Z29` | 19.499796, -99.144655 | `edificio-14`, `edificio-15` | área verde (way/1312942011) | 111 m | 0 | 0 | 1 por analogía, 6 ilustrativos | Se dibuja lo que trae la fuente; sin cambios. |
+| `Z30` | 19.499608, -99.144219 | `edificio-14`, `edificio-15`, `osm-overture-49b6c9a2`, `osm-overture-87e5141e` | área verde (way/1312942011), área verde (way/1312942012) | 180 m | 0 | 0 | 1 por analogía, 7 ilustrativos | Se dibuja lo que trae la fuente; sin cambios. |
+| `Z31` | 19.50009, -99.146093 | `edificio-7`, `servicios-8-13` | estacionamiento (way/1312941997) | 105 m | 3 | 26 | 1 por analogía, 8 ilustrativos | Se dibuja lo que trae la fuente; sin cambios. |
+| `Z32` | 19.499903, -99.145658 | — | plaza (way/1312941990), estacionamiento (way/1312941997), área verde (way/1541838620), área verde (way/1541838623) | 62 m | 9 | 7 | 1 por analogía | Se dibuja lo que trae la fuente; sin cambios. |
+| `Z33` | 19.499715, -99.145221 | — | plaza (way/1312941990), área verde (way/1541838623) | 41 m | 0 | 0 | 1 por analogía | Se dibuja lo que trae la fuente; sin cambios. |
+| `Z34` | 19.499527, -99.144785 | `edificio-14` | — | 27 m | 0 | 0 | 1 por analogía, 6 ilustrativos | Se dibuja lo que trae la fuente; sin cambios. |
+| `Z35` | 19.499339, -99.144348 | `edificio-14` | — | 160 m | 0 | 0 | 1 por analogía, 8 ilustrativos | Se dibuja lo que trae la fuente; sin cambios. |
+| `Z36` | 19.499814, -99.14621 | `edificio-7` | estacionamiento (way/1312941997), área verde (way/1541838620) | 88 m | 6 | 7 | 1 por analogía, 6 ilustrativos | Se dibuja lo que trae la fuente; sin cambios. |
+| `Z37` | 19.499628, -99.145777 | — | plaza (way/1312941990), área verde (way/1541838620) | 86 m | 4 | 0 | 1 por analogía | Se dibuja lo que trae la fuente; sin cambios. |
+| `Z38` | 19.499442, -99.145344 | — | plaza (way/1312941990), Jardín junto a la cafetería | 46 m | 0 | 0 | 1 por analogía | Se dibuja lo que trae la fuente; sin cambios. |
+| `Z39` | 19.499256, -99.144911 | `cafeteria-3`, `edificio-14`, `palapas-4` | Jardín junto a la cafetería | 110 m | 0 | 0 | 1 observados, 1 por analogía, 8 ilustrativos | Se dibuja lo que trae la fuente; sin cambios. |
+| `Z40` | 19.49907, -99.144477 | `edificio-14` | estacionamiento (way/424472071) | 190 m | 0 | 19 | 1 por analogía, 3 ilustrativos | Se dibuja lo que trae la fuente; sin cambios. |
+| `Z41` | 19.499545, -99.146343 | `edificio-7` | — | 49 m | 4 | 0 | 1 por analogía, 9 ilustrativos | `edificio-7`: OSM lo nombra «Farmacia». |
+| `Z42` | 19.499358, -99.145909 | `edificio-7` | plaza (way/1312941990), área verde (way/1541838627) | 91 m | 0 | 0 | 1 por analogía, 6 ilustrativos | Se dibuja lo que trae la fuente; sin cambios. |
+| `Z43` | 19.499172, -99.145476 | `palapas-4` | plaza (way/1312941990), Jardín junto a la cafetería | 39 m | 0 | 0 | 1 por analogía | Se dibuja lo que trae la fuente; sin cambios. |
+| `Z44` | 19.498985, -99.145042 | `cafeteria-3`, `palapas-4` | Jardín junto a la cafetería | 53 m | 0 | 0 | 1 observados, 1 por analogía, 4 ilustrativos | Se añadió «Jardín junto a la cafetería». Croquis oficial de la ENCB (agosto de 2026), colocado respecto a las huellas y andadores de OSM. Suelo alrededor de las palapas 4 y la cafetería. Césped; bordes aproximados. |
+| `Z45` | 19.498799, -99.144608 | — | estacionamiento (way/424472071) | 100 m | 0 | 51 | — | Se dibuja lo que trae la fuente; sin cambios. |
+| `Z46` | 19.49927, -99.146502 | `edificio-7` | Jardín de las palapas 5 | 103 m | 20 | 0 | 1 por analogía, 5 ilustrativos | Se dibuja lo que trae la fuente; sin cambios. |
+| `Z47` | 19.499103, -99.146102 | `edificio-7`, `palapas-5` | área verde (way/1541838627), Jardín de las palapas 5 | 57 m | 6 | 0 | 1 observados, 1 por analogía, 5 ilustrativos | Se añadió «Jardín de las palapas 5». Croquis oficial de la ENCB (agosto de 2026), colocado respecto a las huellas y andadores de OSM. Suelo alrededor de las palapas 5. Verde aproximado. |
+| `Z48` | 19.498925, -99.145601 | `palapas-5`, `portico-entrada` | plaza (way/1312941990), Jardín de las palapas 5 | 109 m | 0 | 0 | 1 observados, 1 por analogía, 1 ilustrativos | Se añadió `caseta-1`: Caseta de vigilancia 1 del croquis oficial; tamaño y posición aproximados. `portico-entrada`: OSM sólo la traza; el nombre describe su forma y posición. Por confirmar. |
+| `Z49` | 19.498704, -99.145162 | — | Jardín junto a la cafetería | 50 m | 0 | 0 | 1 por analogía | Se dibuja lo que trae la fuente; sin cambios. |
+| `Z50` | 19.498526, -99.144738 | `osm-overture-bc954f92` | estacionamiento (way/424472071) | 74 m | 6 | 6 | — | Se añadió `caseta-2`: Caseta de vigilancia 2 del croquis oficial; tamaño y posición aproximados. |
 
 ## Límites
 
-- Los árboles son ilustrativos salvo los de una planta oficial; los cajones y las superficies añadidas son aproximados.
-- Falta repetir la revisión con imagen aérea y con una visita.
+- Cada tronco es una estimación a partir de la altura de dosel; los cajones, los autos y las superficies añadidas son aproximados.
+- Falta una visita para confirmar niveles, fachadas y nombres.

@@ -1,23 +1,33 @@
 # ESIQIE · Instituto Politécnico Nacional
 
-**Preparada, sin mapa todavía.** Faltan las huellas de sus edificios principales.
+Mapa de la Escuela Superior de Ingeniería Química e Industrias Extractivas, entre ESIME Zacatenco y la ESFM.
 
-## Edificios según el [directorio oficial de 2026](https://www.ipn.mx/assets/files/esiqie/docs/conocenos/directorio/derectorio-esiqie/directorio-esiqie-2026-2-18052026-1.pdf)
+## De dónde sale cada cosa
 
-| Edificio | Uso | Huella |
-| --- | --- | --- |
-| 6 | Laboratorios de Ingeniería Eléctrica y Electrónica, Electromagnetismo y Corrosión; Ciencias Básicas | Sí: way/293804730 |
-| 7 | Aulas de profesores de Ingeniería Química Industrial | **Falta** |
-| 8 | Laboratorio de Corrosión, aulas de Seis Sigma y Gas Natural | **Falta** |
-| Z5 y Z6 | Laboratorios de química, polímeros, metalurgia y posgrado | Sí: tramo norte de way/293805608; falta el corte entre secciones |
-| Metalurgia, CEPROMIM y Operaciones Unitarias | Laboratorios pesados. El directorio no dice en qué edificio están | **Falta** |
+| Elemento | Fuente |
+| --- | --- |
+| Huellas y nombres de los edificios 6, 7 y 8, biblioteca, cafeterías y laboratorios | OpenStreetMap. |
+| Usos de cada edificio y secciones Z-5 y Z-6 | [Directorio oficial de 2026](https://www.ipn.mx/assets/files/esiqie/docs/conocenos/directorio/derectorio-esiqie/directorio-esiqie-2026-2-18052026-1.pdf). |
+| Testeros claros con emblema e interior de los laboratorios pesados | Fotos de [Instalaciones](https://www.esiqie.ipn.mx/conocenos/instalaciones.html) de la escuela. |
+| Fachadas largas, núcleos, anexos y pasos techados | Por analogía con los edificios 1 a 5 y Z de ESIME Zacatenco, que tienen la misma planta. |
+| Árboles y su altura | Altura de dosel de 1 m de Meta y World Resources Institute, imagen del 10 de abril de 2020. |
 
-## Qué está listo
+## Qué es aproximado
 
-- Límites en [planteles-pendientes.json](../generador-planteles/planteles-pendientes.json): no se enciman con ESIME, ESIT, ESFM ni ESIA. Son de trabajo, no un lindero.
-- [50 zonas](zonas-50.json) dentro del predio y [lista de revisión](REVISION_50_ZONAS_2026-12-24.md).
-- [Identificación](correspondencia.json) de lo que ya tiene huella.
+- **Niveles:** los edificios 6, 7 y 8 se dibujan de planta baja y tres pisos porque así son sus gemelos de ESIME.
+- **Edificio Z:** OSM lo traza como una sola huella. El corte entre Z-5 y Z-6 es una estimación. Z-5 queda al sur del polígono de trabajo, junto al Z-4 de ESIME: no se repite ningún tramo.
+- Jardines y estacionamientos: se colocaron entre los andadores y pasillos de OSM.
+- Fachadas de la biblioteca y las cafeterías: ilustrativas.
 
-## Qué falta para dibujarla
+## Qué falta
 
-Acceso a `overpass-api.de` y ejecutar `node generador-planteles/descargar-osm.mjs esiqie`. No se dibujaron copias de los edificios vecinos para rellenar los huecos.
+- Saber qué escuela usa el extremo norte del edificio Z.
+- Ubicar CEPROMIM y Operaciones Unitarias dentro de los laboratorios pesados.
+
+## Archivos
+
+- [Mapa web](index.html) · [Mapa móvil y lista de edificios](MAPA_MOVIL.md) · [Revisión por 50 zonas](REVISION_50_ZONAS_2026-12-24.md)
+- [Identificación](correspondencia.json) · [Extracto de OSM](osm.json) · [Límites de las zonas](zonas-50.json)
+- [Detalle por piezas](detalle-50-zonas.json), que escribe [detalle-50-zonas.mjs](detalle-50-zonas.mjs) · [Árboles medidos](referencia-aerea.json)
+
+Los archivos se regeneran con [generador-planteles](../generador-planteles/README.md), no a mano. Datos de OpenStreetMap, Google Open Buildings y Microsoft ML Buildings bajo ODbL 1.0, © colaboradores de OpenStreetMap, leídos en Overture Maps 2026-12-16.0. Altura de dosel de Meta y World Resources Institute bajo CC BY 4.0. Google Maps se usó sólo para mirar: ninguna huella, medida ni nombre sale de ahí. No se guarda ninguna fotografía del IPN.

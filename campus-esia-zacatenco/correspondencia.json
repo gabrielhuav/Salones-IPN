@@ -1,16 +1,17 @@
 {
- "fuente": "Huella con nombre en OSM (edificio principal) y rótulos públicos de Google Maps contrastados a la vista para los demás. De Google Maps no se copió geometría: todas las huellas son de OSM.",
+ "fuente": "Plano oficial de instalaciones de la ESIA Zacatenco, colocado sobre las huellas con una semejanza ajustada a cinco edificios (error medio de unos 5 m). Las huellas son de OpenStreetMap y, donde OSM no traza nada, de Microsoft ML Buildings. De Google Maps no queda ningún nombre ni medida.",
+ "urlFuente": "https://www.esiaz.ipn.mx/conocenos/instalaciones.html",
  "edificios": [
   {
    "id": "edificio-principal",
-   "nombre": "Edificio principal de ESIA",
-   "corto": "ESIA",
+   "nombre": "Edificio principal · 10, 11 y 12",
+   "corto": "10 · 11 · 12",
    "osm": [
     "way/420417792"
    ],
-   "detalle": "Cuerpo alargado de aulas, oficinas y academias, casi paralelo a la avenida Juan de Dios Bátiz. Seis salientes marcan el lado norte.",
-   "nota": "OSM lo nombra «Escuela Superior de Ingeniería y Arquitectura ESIA Zacatenco».",
-   "azotea": "#a48c80"
+   "detalle": "Cuerpo alargado de aulas, oficinas y academias, casi paralelo a la avenida Juan de Dios Bátiz. El plano oficial numera sus tramos: 12 al poniente, 11 al centro y 10 al oriente. Seis torres de servicio salen al norte.",
+   "nota": "Nombre del plano oficial de instalaciones de la ESIA. El plano no marca dónde termina cada tramo; por eso se conserva una sola huella.",
+   "azotea": "#9c5a4c"
   },
   {
    "id": "biblioteca",
@@ -20,18 +21,20 @@
     "way/421576240"
    ],
    "detalle": "Edificio casi cuadrado al poniente del edificio principal, junto a la avenida Luis Enrique Erro.",
-   "nota": "Nombre leído en la ficha pública de Google Maps (consulta visual del 2026-12-24) sobre la huella de OSM; por confirmar en campo.",
+   "nota": "Nombre del plano oficial de instalaciones de la ESIA. ",
    "azotea": "#a48c80"
   },
   {
-   "id": "laboratorio-maritima",
-   "nombre": "Laboratorio de Ingeniería Marítima",
-   "corto": "Lab. Marítima",
+   "id": "laboratorio-costas",
+   "nombre": "Laboratorio de Puertos y Costas",
+   "corto": "Lab. Costas",
    "osm": [
     "way/421576241"
    ],
+   "pisos": 2,
+   "pisosFuente": "Altura de nave estimada: el plano no la da.",
    "detalle": "Nave al norte del edificio principal, la más cercana a la avenida Luis Enrique Erro.",
-   "nota": "Nombre leído en la ficha pública de Google Maps (consulta visual del 2026-12-24) sobre la huella de OSM; por confirmar en campo.",
+   "nota": "Nombre del plano oficial de instalaciones de la ESIA. Antes aparecía como «Ingeniería Marítima», un rótulo de Google Maps; el plano dice «Lab Costas» y la sección de posgrado, «Laboratorio de Puertos y Costas».",
    "azotea": "#9c5a4c"
   },
   {
@@ -41,9 +44,38 @@
    "osm": [
     "way/421576242"
    ],
+   "pisos": 2,
+   "pisosFuente": "Altura de nave estimada: el plano no la da.",
    "detalle": "Nave contigua al estacionamiento norte. La memoria 2023 de la escuela menciona el canal Rehbock de este laboratorio.",
-   "nota": "Nombre leído en la ficha pública de Google Maps (consulta visual del 2026-12-24) sobre la huella de OSM; por confirmar en campo.",
+   "nota": "Nombre del plano oficial de instalaciones de la ESIA. ",
    "azotea": "#c4ab98"
+  },
+  {
+   "id": "laboratorios-pesados",
+   "nombre": "Laboratorios Pesados",
+   "corto": "Lab. Pesados",
+   "osm": [
+    "overture/4d1e282a",
+    "overture/f02b45b8"
+   ],
+   "pisos": 2,
+   "pisosFuente": "Altura de nave estimada: el plano no la da.",
+   "detalle": "Nave larga entre los laboratorios del norte y el edificio principal. La sección de posgrado ubica aquí Geotecnia y Estructuras.",
+   "nota": "Nombre del plano oficial de instalaciones de la ESIA. Huella detectada por computadora en una imagen satelital (Microsoft ML Buildings): el borde puede variar 1 o 2 m.",
+   "azotea": "#9c5a4c"
+  },
+  {
+   "id": "edificio-gobierno",
+   "nombre": "Edificio de Gobierno",
+   "corto": "Gobierno",
+   "osm": [
+    "overture/bb2640c9"
+   ],
+   "pisos": 2,
+   "pisosFuente": "Estimado; el plano y la memoria de la escuela lo nombran sin dar niveles.",
+   "detalle": "Al norte del tramo 11, junto al estacionamiento norte.",
+   "nota": "Nombre del plano oficial de instalaciones de la ESIA. Huella detectada por computadora en una imagen satelital (Microsoft ML Buildings): el borde puede variar 1 o 2 m. El plano lo dibuja unos metros más largo hacia el oriente.",
+   "azotea": "#a48c80"
   },
   {
    "id": "posgrado",
@@ -53,7 +85,7 @@
     "way/421576243"
    ],
    "detalle": "Edificio en V del extremo norte, con un patio en abanico y un andador circular al frente.",
-   "nota": "Nombre leído en la ficha pública de Google Maps (consulta visual del 2026-12-24) sobre la huella de OSM; por confirmar en campo.",
+   "nota": "Nombre del plano oficial de instalaciones de la ESIA. ",
    "azotea": "#9c5a4c"
   },
   {
@@ -64,12 +96,51 @@
     "way/421576239"
    ],
    "detalle": "Edificio al sur del extremo oriente del cuerpo principal.",
-   "nota": "Nombre leído en la ficha pública de Google Maps (consulta visual del 2026-12-24) sobre la huella de OSM; por confirmar en campo. La ficha del gimnasio cae junto a la misma huella.",
+   "nota": "Nombre del plano oficial de instalaciones de la ESIA. El plano marca además una cancha en su esquina.",
    "azotea": "#9c5a4c"
   },
   {
-   "id": "cafeteria",
-   "nombre": "Cafetería 1",
+   "id": "mantenimiento-almacen",
+   "nombre": "Mantenimiento y Almacén",
+   "corto": "Mto. · Almacén",
+   "osm": [
+    "way/421576238"
+   ],
+   "pisos": 1,
+   "pisosFuente": "Volumen bajo estimado.",
+   "detalle": "Construcción alargada al oriente del edificio principal.",
+   "nota": "Nombre del plano oficial de instalaciones de la ESIA. ",
+   "azotea": "#b5aa9c"
+  },
+  {
+   "id": "cae",
+   "nombre": "C.A.E.",
+   "corto": "CAE",
+   "osm": [
+    "way/424472084"
+   ],
+   "pisos": 1,
+   "pisosFuente": "Volumen bajo estimado.",
+   "detalle": "En la punta suroriente del predio, junto a la avenida Miguel Bernard.",
+   "nota": "Nombre del plano oficial de instalaciones de la ESIA. El plano sólo da las siglas.",
+   "azotea": "#b5aa9c"
+  },
+  {
+   "id": "cafeteria-central",
+   "nombre": "Cafetería frente al edificio 11",
+   "corto": "Cafetería",
+   "osm": [
+    "overture/b98a7161"
+   ],
+   "pisos": 1,
+   "pisosFuente": "Volumen bajo estimado.",
+   "detalle": "Construcción pequeña entre los Laboratorios Pesados y Gobierno.",
+   "nota": "Nombre del plano oficial de instalaciones de la ESIA. Es la clave 14 del plano; la memoria 2015 menciona cafeterías frente a los edificios 10 y 11. Huella detectada por computadora en una imagen satelital (Microsoft ML Buildings): el borde puede variar 1 o 2 m.",
+   "azotea": "#c9c1b2"
+  },
+  {
+   "id": "cafeteria-oriente",
+   "nombre": "Cafetería frente al edificio 10",
    "corto": "Cafetería",
    "osm": [
     "way/424472085"
@@ -77,38 +148,44 @@
    "pisos": 1,
    "pisosFuente": "Volumen bajo estimado.",
    "detalle": "Construcción pequeña junto al extremo oriente del edificio principal.",
-   "nota": "OSM la etiqueta como cafetería; el número viene de la ficha de Google Maps.",
-   "azotea": "#9c5a4c"
+   "nota": "Nombre del plano oficial de instalaciones de la ESIA. Es la clave 14 del plano y OSM también la etiqueta como cafetería.",
+   "azotea": "#c9c1b2"
+  }
+ ],
+ "excluir": [
+  {
+   "osm": "way/424472082",
+   "motivo": "Estacionamiento poniente de OSM: se dibuja por islas entre sus pasillos."
+  },
+  {
+   "osm": "way/424472083",
+   "motivo": "Estacionamiento central de OSM: se dibuja por islas entre sus pasillos."
+  },
+  {
+   "osm": "overture/f070427b",
+   "motivo": "Se encima con el extremo poniente de Laboratorios Pesados."
   }
  ],
  "omitidos": [
   {
-   "id": "cuerpo-bajo-norte",
-   "motivo": "Al norte del edificio principal se ve un cuerpo bajo grande (cafetería nueva, laboratorios de estructuras y pavimentos, auditorio Salvador Padilla Alonso). OSM no lo traza en el respaldo y no se calcó de Google Maps: falta su huella.",
+   "id": "tramos-10-11-12",
+   "motivo": "Falta el punto exacto donde termina cada tramo del edificio principal.",
    "punto": [
     19.5047596,
-    -99.1360429
+    -99.1365143
    ]
   },
   {
-   "id": "canchas",
-   "motivo": "Hay dos canchas al norte del estacionamiento norte sin huella en el respaldo de OSM.",
+   "id": "construcciones-sin-nombre",
+   "motivo": "Quedan construcciones pequeñas que sólo trae la detección automática; hay que ver en campo qué son.",
    "punto": [
-    19.5056484,
-    -99.1363571
-   ]
-  },
-  {
-   "id": "cae",
-   "motivo": "El CAE de ESIA queda junto a Miguel Bernard; sin huella en el respaldo de OSM.",
-   "punto": [
-    19.5038708,
-    -99.1343929
+    19.5046485,
+    -99.1354143
    ]
   }
  ],
  "superficiesDelCroquis": {
-  "nota": "Superficies colocadas entre las huellas y los caminos de OSM. OSM no las trae en el respaldo: sus bordes son aproximados.",
+  "nota": "Superficies colocadas entre las huellas y los caminos de OSM; las canchas, según el plano oficial. Bordes aproximados.",
   "lista": [
    {
     "id": "jardin-norte",
@@ -701,12 +778,87 @@
     ],
     "nota": "Isla entre pasillos de servicio de OSM; los cajones son ilustrativos.",
     "isla": true
+   },
+   {
+    "id": "cancha-norte-1",
+    "nombre": "Cancha de básquetbol 1",
+    "tipo": "cancha",
+    "deporte": "basketball",
+    "poligono": [
+     [
+      19.5059855,
+      -99.1367867
+     ],
+     [
+      19.5059335,
+      -99.1366374
+     ],
+     [
+      19.5057196,
+      -99.1367212
+     ],
+     [
+      19.5057716,
+      -99.1368705
+     ]
+    ],
+    "nota": "Cancha del plano oficial de la ESIA (clave 93), colocada con una semejanza ajustada a cinco edificios; error de unos 5 m."
+   },
+   {
+    "id": "cancha-norte-2",
+    "nombre": "Cancha de básquetbol 2",
+    "tipo": "cancha",
+    "deporte": "basketball",
+    "poligono": [
+     [
+      19.5059236,
+      -99.136609
+     ],
+     [
+      19.5058716,
+      -99.1364597
+     ],
+     [
+      19.5056576,
+      -99.1365435
+     ],
+     [
+      19.5057096,
+      -99.1366928
+     ]
+    ],
+    "nota": "Cancha del plano oficial de la ESIA (clave 93), colocada con una semejanza ajustada a cinco edificios; error de unos 5 m."
+   },
+   {
+    "id": "cancha-oriente",
+    "nombre": "Cancha junto a Gestión Escolar",
+    "tipo": "cancha",
+    "deporte": "futsal",
+    "poligono": [
+     [
+      19.5042328,
+      -99.1351489
+     ],
+     [
+      19.5041859,
+      -99.1348743
+     ],
+     [
+      19.5038231,
+      -99.1349439
+     ],
+     [
+      19.50387,
+      -99.1352186
+     ]
+    ],
+    "nota": "Cancha del plano oficial de la ESIA (clave 93), colocada con una semejanza ajustada a cinco edificios; error de unos 5 m."
    }
   ]
  },
  "croquis": {
   "descripcion": "El edificio principal corre casi paralelo a la avenida Juan de Dios Bátiz. Los laboratorios quedan al norte y posgrado en el extremo, hacia Miguel Bernard. Norte arriba.",
-  "fuente": "https://www.openstreetmap.org/way/420417792",
+  "fuente": "https://www.esiaz.ipn.mx/conocenos/instalaciones.html",
   "andadores": [
    {
     "id": "andador-posgrado",
@@ -717,7 +869,38 @@
     "detalle": "Tramo que une los laboratorios con el patio de posgrado."
    }
   ],
-  "referencias": []
+  "referencias": [
+   {
+    "id": "edificio-12",
+    "nombre": "Edificio 12",
+    "corto": "12",
+    "punto": [
+     19.5049077,
+     -99.1376143
+    ],
+    "detalle": "Tramo del edificio principal según el plano oficial; el punto es aproximado."
+   },
+   {
+    "id": "edificio-11",
+    "nombre": "Edificio 11",
+    "corto": "11",
+    "punto": [
+     19.5047152,
+     -99.1365929
+    ],
+    "detalle": "Tramo del edificio principal según el plano oficial; el punto es aproximado."
+   },
+   {
+    "id": "edificio-10",
+    "nombre": "Edificio 10",
+    "corto": "10",
+    "punto": [
+     19.5045374,
+     -99.1356696
+    ],
+    "detalle": "Tramo del edificio principal según el plano oficial; el punto es aproximado."
+   }
+  ]
  },
  "notaAzoteas": "Tonos anotados a ojo en una revisión visual del 2026-12-24; no se muestreó ninguna imagen."
 }

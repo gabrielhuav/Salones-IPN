@@ -1,21 +1,30 @@
 # ESFM · Instituto Politécnico Nacional
 
-**Preparada, sin mapa todavía.** No hay ninguna huella de sus edificios en las fuentes que se pudieron abrir.
+Mapa de la Escuela Superior de Física y Matemáticas, entre la ESIQIE y la avenida Juan de Dios Bátiz.
 
-## Edificios
+## De dónde sale cada cosa
 
-| Edificio | Fuente | Huella |
-| --- | --- | --- |
-| 9, edificio principal | [Convocatoria oficial](https://www.test.desarrolloweb.ipn.mx/assets/files/esfm/docs/contrato/c-modulo-cafe.pdf) del módulo de cafetería, que está en su planta baja | **Falta** |
-| Física Avanzada | Sólo un rótulo visto en Google Maps. **Por confirmar** | **Falta** |
+| Elemento | Fuente |
+| --- | --- |
+| Huellas; nombres de la biblioteca, los laboratorios y la cafetería | OpenStreetMap. |
+| Edificio 9 | Domicilio oficial de la escuela y convocatoria de su módulo de cafetería. OSM traza la huella sin nombre. |
+| Fachadas del edificio 9 | Por analogía con los edificios 1 a 5 de ESIME Zacatenco, que tienen la misma planta. |
+| Árboles y su altura | Altura de dosel de 1 m de Meta y World Resources Institute, imagen del 10 de abril de 2020. |
 
-La [página de instalaciones de la ESFM](https://www.esfm.ipn.mx/conocenos/instalaciones.html) no respondió el 24 de diciembre de 2026. Puede traer la lista completa.
+## Qué es aproximado
 
-## Qué está listo
+- **Niveles:** el edificio 9 se dibuja de planta baja y tres pisos, como sus gemelos; la biblioteca y los laboratorios, de dos.
+- Jardines y estacionamientos: se colocaron entre los andadores y pasillos de OSM.
+- Fachadas de la biblioteca, los laboratorios y la cafetería: ilustrativas.
 
-- Límites en [planteles-pendientes.json](../generador-planteles/planteles-pendientes.json): del andador 293890261 de OSM a la avenida Juan de Dios Bátiz, sin encimarse con otras escuelas. Son de trabajo, no un lindero.
-- [50 zonas](zonas-50.json) dentro del predio y [lista de revisión](REVISION_50_ZONAS_2026-12-24.md).
+## Qué falta
 
-## Qué falta para dibujarla
+- La lista oficial de laboratorios: el sitio de la escuela no abrió en esta sesión.
 
-Acceso a `overpass-api.de` y ejecutar `node generador-planteles/descargar-osm.mjs esfm`.
+## Archivos
+
+- [Mapa web](index.html) · [Mapa móvil y lista de edificios](MAPA_MOVIL.md) · [Revisión por 50 zonas](REVISION_50_ZONAS_2026-12-24.md)
+- [Identificación](correspondencia.json) · [Extracto de OSM](osm.json) · [Límites de las zonas](zonas-50.json)
+- [Detalle por piezas](detalle-50-zonas.json), que escribe [detalle-50-zonas.mjs](detalle-50-zonas.mjs) · [Árboles medidos](referencia-aerea.json)
+
+Los archivos se regeneran con [generador-planteles](../generador-planteles/README.md), no a mano. Datos de OpenStreetMap, Google Open Buildings y Microsoft ML Buildings bajo ODbL 1.0, © colaboradores de OpenStreetMap, leídos en Overture Maps 2026-12-16.0. Altura de dosel de Meta y World Resources Institute bajo CC BY 4.0. Google Maps se usó sólo para mirar: ninguna huella, medida ni nombre sale de ahí. No se guarda ninguna fotografía del IPN.
