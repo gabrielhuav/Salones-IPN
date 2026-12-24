@@ -24,6 +24,7 @@ export const SALIDA_PREDETERMINADA = path.join(raiz, 'docs', 'mapas');
 // http: (en Pages usa los datos incrustados), así que su carpeta sólo lleva index.html.
 export const PLANTELES = [
   {slug: 'escom', carpeta: 'campus-escom', tipo: '3d'},
+  {slug: 'esca-tepepan', carpeta: 'campus-esca-tepepan', tipo: 'svg', nombre: 'ESCA Tepepan'},
   {slug: 'esime-azcapotzalco', carpeta: 'campus-esime-azcapotzalco', tipo: 'svg'},
   {slug: 'esime-culhuacan', carpeta: 'campus-esime-culhuacan', tipo: 'svg'},
   {slug: 'esime-ticoman', carpeta: 'campus-esime-ticoman', tipo: 'svg'},
@@ -77,6 +78,10 @@ export function publicarVisor(html) {
   html = unaVez(html, '<aside>', '<aside>' + VOLVER, 'el panel lateral');
   if (!html.includes('<div id="watermark">copyright @gabrielhuav</div>')) throw Error('Falta el aviso de copyright.');
   if (!html.includes('function copyrightLocked()')) throw Error('El visor no trae el bloqueo del aviso: reconstruye el visor autónomo.');
+  // Planteles que el selector de ESCOM aún no trae: se agregan al publicar, para no regenerar su visor.
+  const modelos = '<option value="../generador-planteles/Visor_planteles_autonomo.html">';
+  const faltan = PLANTELES.filter(p => p.nombre && !html.includes(`value="../${p.carpeta}/index.html"`));
+  if (faltan.length) html = unaVez(html, modelos, faltan.map(p => `<option value="../${p.carpeta}/index.html">${p.nombre}</option>`).join('') + modelos, 'los modelos 3D del selector de ESCOM');
   return publicarRutas(html, 'el selector de ESCOM');
 }
 

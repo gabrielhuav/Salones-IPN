@@ -21,6 +21,7 @@ async function documentar(slug) {
   const lineas = [
     `# ${nombre} · mapa móvil`,
     '',
+    planteles[slug].sinApp ? `La app Android todavía no incluye ${nombre}. Los archivos ya cumplen el contrato para agregarlo a las vistas Mapa, 2D y 3D. No tiene red peatonal ni galería de reconocimiento. El plano y el modelo se generan con [generador-planteles](../generador-planteles/README.md) y conservan los identificadores del [croquis web](index.html).` :
     `La app muestra ${nombre} en las vistas Mapa, 2D y 3D. Este plantel no tiene red peatonal ni galería de reconocimiento, así que no ofrece rutas ni cámara. El plano y el modelo se generan con [generador-planteles](../generador-planteles/README.md) y conservan los identificadores del [croquis web](index.html).`,
     '',
     '## Fuentes y precisión',

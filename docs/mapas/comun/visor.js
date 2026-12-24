@@ -6,6 +6,7 @@
   // las cambia por las del sitio publicado. El último campo es el slug del modelo 3D (Visor_planteles_autonomo.html).
   const PLANTELES_IPN = [
     ['ESCOM', '../escom/', ''],
+    ['ESCA Tepepan', '../esca-tepepan/', 'esca-tepepan'],
     ['ESIME Azcapotzalco', '../esime-azcapotzalco/', 'esime-azcapotzalco'],
     ['ESIME Culhuacán', '../esime-culhuacan/', 'esime-culhuacan'],
     ['ESIME Ticomán', '../esime-ticoman/', 'esime-ticoman'],

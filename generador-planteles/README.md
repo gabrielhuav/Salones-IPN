@@ -87,3 +87,14 @@ El primer plantel que lo usa es [UPIITA](../campus-upiita/DETALLE_50_ZONAS.md).
 ## Detalle por piezas (opcional)
 
 Si existe `campus-<slug>/detalle-50-zonas.json`, `construir-maqueta.mjs` lo copia a `maqueta.detalleFino` y [detalle-fino.js](detalle-fino.js) lo dibuja. Un plantel sin ese archivo sale igual que antes. El archivo trae los materiales, los `claros` donde se retiran troncos, los `autos` y los `grupos` de piezas; cada grupo declara su clase (observado, analogía o ilustrativo), su fuente y sus zonas. Las construcciones de `cuerpoPropio` conservan su nodo `Edificio_<id>` y su huella, pero su volumen y fachada salen del detalle. El formato de las piezas está al inicio de `detalle-fino.js`. Primer uso: ESIME Zacatenco.
+
+## Piezas propias de un plantel
+
+`detalles-zonas.json` puede describir lo que las reglas generales no cubren. ESCA Tepepan lo usa; los demás planteles no cambian si no lo declaran.
+
+- `piezas`: mallas de un color hechas con cajas, cilindros, prismas, planos y triángulos en metros del modelo. Con `edificio` entran en `Edificio_<id>`.
+- `volumenPropio` en `correspondencia.json`: el edificio no recibe el volumen genérico, porque sus piezas lo dibujan.
+- `bloqueos`: contornos donde no van árboles, mobiliario ni autos. `cajones`: cajones trazados para el plantel.
+- `copasLibres`, `rayasClaras` y `sinEquiposDeAzotea`: copas que no entran en edificios ni canchas, rayas claras y azoteas sin tinacos ilustrativos.
+- `aviso`: texto que el visor 3D muestra al elegir el plantel.
+- `sinApp` en `planteles.json`: el plantel tiene croquis y maqueta web, pero la app todavía no lo incluye.

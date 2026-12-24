@@ -156,6 +156,7 @@ export async function construir(slug) {
       ...(e.poligono ? {aproximado: true} : {}),
       ...(e.incluye ? {incluye: e.incluye} : {}),
       ...(e.recorteLat ? {recorteLat: e.recorteLat} : {}),
+      ...(e.volumenPropio ? {volumenPropio: true} : {}),
       poligonos,
     });
   }
@@ -247,7 +248,10 @@ export async function construir(slug) {
   }
   extras.push(...(propio?.accesos ?? []));
   const barda = plantel.sinBarda || plantel.poligono ? null : calcularBarda(predio, caminosCompletos, {extras});
-  const cajonesOsm = calcularCajones(superficies, edificios);
+  // Cajones propios del plantel, y huellas de sus piezas propias: ahí no van árboles, mobiliario ni autos.
+  const cajonesOsm = detalles?.cajones ?? calcularCajones(superficies, edificios);
+  const bloqueos = (detalles?.bloqueos ?? []).map(exterior => ({tipo: 'cubierta', poligonos: [{exterior, interiores: []}]}));
+  const ocupado = [...edificios, ...bloqueos];
   const anexosZonas = detalles?.anexosObservados ?? [];
   const superficiesExtra = detalles?.superficiesExtra ?? [];
   const superficiesParaCanchas = [
@@ -263,7 +267,8 @@ export async function construir(slug) {
     accesos: barda?.accesos ?? [],
     plazas: cajonesOsm.flatMap(c => c.plazas),
     claros: [...(detalles?.claros ?? []), ...(propio?.claros ?? []), ...(fino?.claros ?? [])],
-    anexos: [...anexosZonas, ...(propio?.huellas ?? [])],
+    anexos: [...anexosZonas, ...(propio?.huellas ?? []), ...bloqueos],
+    copasLibres: detalles?.copasLibres,
   }) : [];
   for (const e of edificios) if (aerea?.azoteas[e.id]) e.azotea = aerea.azoteas[e.id];
   const ilustrativos = aerea ? [] : arbolesIlustrativos({predio, superficies, edificios, caminos, arbolesOsm: arboles, accesos: barda?.accesos ?? []});
@@ -273,19 +278,20 @@ export async function construir(slug) {
     barda,
     arbolesIlustrativos: ilustrativos,
     ...(aerea ? {arbolesObservados: observados, sueloObservado: {pasto: aerea.pasto, pavimento: aerea.pavimento}} : {}),
-    ...(detalles ? {detallesZonas: detalles} : {}),
+    ...(detalles ? {detallesZonas: Object.fromEntries(Object.entries(detalles).filter(([k]) => !['bloqueos', 'cajones'].includes(k)))} : {}),
     canchas: calcularCanchas(superficiesParaCanchas),
     cajones: cajonesOsm,
   };
   // Tercera ronda (entorno.mjs): entradas, banquetas, mobiliario, casetas, azoteas, guarniciones, autos y personas.
-  // Las construcciones con arquitectura propia (`propio`) traen sus puertas y azotea en campus-<slug>/arquitectura.mjs.
+  // Las construcciones con arquitectura propia (`propio`) traen sus puertas y azotea en campus-<slug>/arquitectura.mjs;
+  // las de volumen propio (`volumenPropio`, ESCA Tepepan) llegan con las piezas de detalles-zonas.json.
   const genericos = edificios.filter(e => !e.propio);
-  entorno.entradas = calcularEntradas(genericos, caminos);
-  entorno.mobiliario = mobiliario({predio, edificios, superficies, caminos, entradas: entorno.entradas, barda});
-  entorno.casetas = casetas(barda, predio, edificios, superficies);
-  entorno.azoteas = azoteas(genericos);
+  entorno.entradas = calcularEntradas(genericos.filter(e => !e.volumenPropio), caminos);
+  entorno.mobiliario = mobiliario({predio, edificios: ocupado, superficies, caminos, entradas: entorno.entradas, barda});
+  entorno.casetas = casetas(barda, predio, ocupado, superficies);
+  entorno.azoteas = detalles?.sinEquiposDeAzotea ? [] : azoteas(genericos);
   entorno.guarniciones = guarniciones(superficies, caminos, predio);
-  entorno.vida = vida({entorno, caminos, edificios});
+  entorno.vida = vida({entorno, caminos, edificios: ocupado});
   entorno.banquetas = {ancho: 1.8, nota: 'Banqueta de concreto de 1.8 m alrededor de cada construcción: supuesto, como en los planteles de la UAM.'};
   if (propio) {
     // Lo genérico cede donde el plantel trae su propio detalle: fachadas, equipos de azotea, entradas, líneas de juego y mobiliario.

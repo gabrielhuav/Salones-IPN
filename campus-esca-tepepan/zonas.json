@@ -1,0 +1,1294 @@
+{
+ "nota": "Diez columnas y cinco filas de igual superficie dentro del contorno de OSM. Metros del modelo.",
+ "zonas": [
+  {
+   "id": "Z01",
+   "columna": 1,
+   "fila": 1,
+   "area": 1117,
+   "poligono": [
+    [-197.99,-69.92],
+    [-196.36,-71.87],
+    [-157.89,-122.32],
+    [-156.54,-121.98],
+    [-156.54,-69.92]
+   ],
+   "objetos": [
+    "gobierno",
+    "cubierta-poniente-1",
+    "cubierta-poniente-2",
+    "cubierta-poniente-3",
+    "cubierta-poniente-4",
+    "cubierta-poniente-5"
+   ]
+  },
+  {
+   "id": "Z02",
+   "columna": 2,
+   "fila": 1,
+   "area": 1117,
+   "poligono": [
+    [-156.54,-87.55],
+    [-156.54,-121.98],
+    [-118.85,-112.42],
+    [-118.85,-87.55]
+   ],
+   "objetos": [
+    "cubierta-poniente-1",
+    "vialidad-norte"
+   ]
+  },
+  {
+   "id": "Z03",
+   "columna": 3,
+   "fila": 1,
+   "area": 1117,
+   "poligono": [
+    [-118.85,-77.7],
+    [-118.85,-112.42],
+    [-81.61,-102.99],
+    [-81.61,-77.7]
+   ],
+   "objetos": [
+    "caseta-plaza",
+    "toldo-azul",
+    "explanada",
+    "vialidad-norte"
+   ]
+  },
+  {
+   "id": "Z04",
+   "columna": 4,
+   "fila": 1,
+   "area": 1117,
+   "poligono": [
+    [-81.61,-67.93],
+    [-81.61,-102.99],
+    [-44.84,-93.67],
+    [-44.84,-67.93]
+   ],
+   "objetos": [
+    "explanada",
+    "astas",
+    "camellon-52.4",
+    "estacionamiento-norte",
+    "vialidad-norte"
+   ]
+  },
+  {
+   "id": "Z05",
+   "columna": 5,
+   "fila": 1,
+   "area": 1117,
+   "poligono": [
+    [-44.84,-58.14],
+    [-44.84,-93.67],
+    [-8.73,-84.51],
+    [-8.73,-58.14]
+   ],
+   "objetos": [
+    "camellon-33.2",
+    "estacionamiento-norte",
+    "vialidad-norte"
+   ]
+  },
+  {
+   "id": "Z06",
+   "columna": 6,
+   "fila": 1,
+   "area": 1117,
+   "poligono": [
+    [-8.73,-48.48],
+    [-8.73,-84.51],
+    [26.69,-75.54],
+    [26.69,-48.48]
+   ],
+   "objetos": [
+    "andador-periferico",
+    "camellon-8.8",
+    "estacionamiento-norte",
+    "vialidad-norte"
+   ]
+  },
+  {
+   "id": "Z07",
+   "columna": 7,
+   "fila": 1,
+   "area": 1117,
+   "poligono": [
+    [26.69,-39.01],
+    [26.69,-75.54],
+    [61.49,-66.72],
+    [61.49,-39.01]
+   ],
+   "objetos": [
+    "edificio-c",
+    "andador-periferico",
+    "vialidad-norte"
+   ]
+  },
+  {
+   "id": "Z08",
+   "columna": 8,
+   "fila": 1,
+   "area": 1117,
+   "poligono": [
+    [61.49,-29.72],
+    [61.49,-66.72],
+    [95.71,-58.04],
+    [95.71,-29.72]
+   ],
+   "objetos": [
+    "edificio-c",
+    "andador-periferico",
+    "vialidad-norte"
+   ]
+  },
+  {
+   "id": "Z09",
+   "columna": 9,
+   "fila": 1,
+   "area": 1117,
+   "poligono": [
+    [95.71,-36.3],
+    [95.71,-58.04],
+    [105.62,-55.53],
+    [114.07,-67.78],
+    [123.18,-96.65],
+    [128.03,-93.36],
+    [130.2,-92.03],
+    [130.2,-67.87],
+    [122.26,-36.3]
+   ],
+   "objetos": [
+    "andador-periferico",
+    "plazoleta",
+    "vialidad-norte",
+    "acceso-periferico"
+   ]
+  },
+  {
+   "id": "Z10",
+   "columna": 10,
+   "fila": 1,
+   "area": 1117,
+   "poligono": [
+    [130.2,40.31],
+    [130.2,-92.03],
+    [132.58,-90.58],
+    [134.05,-90.21],
+    [135.72,-89.79],
+    [130.2,-67.87],
+    [130.2,14.15],
+    [163.39,26.35],
+    [195.38,34.52],
+    [219.74,40.31]
+   ],
+   "objetos": [
+    "andador-periferico",
+    "cobertizo-futbol",
+    "franja-clara",
+    "campo-futbol",
+    "acceso-periferico"
+   ]
+  },
+  {
+   "id": "Z11",
+   "columna": 1,
+   "fila": 2,
+   "area": 1117,
+   "poligono": [
+    [-195.13,-41.83],
+    [-188.74,-50.57],
+    [-204.25,-62.43],
+    [-197.99,-69.92],
+    [-156.54,-69.92],
+    [-156.54,-41.83]
+   ],
+   "objetos": [
+    "gobierno",
+    "cubierta-poniente-4",
+    "cubierta-poniente-5",
+    "estacionamiento-poniente",
+    "acceso-salubridad"
+   ]
+  },
+  {
+   "id": "Z12",
+   "columna": 2,
+   "fila": 2,
+   "area": 1117,
+   "poligono": [
+    [-156.54,-57.9],
+    [-156.54,-87.55],
+    [-118.85,-87.55],
+    [-118.85,-57.9]
+   ],
+   "objetos": [
+    "gobierno"
+   ]
+  },
+  {
+   "id": "Z13",
+   "columna": 3,
+   "fila": 2,
+   "area": 1117,
+   "poligono": [
+    [-118.85,-47.7],
+    [-118.85,-77.7],
+    [-81.61,-77.7],
+    [-81.61,-47.7]
+   ],
+   "objetos": [
+    "gobierno",
+    "caseta-plaza",
+    "explanada",
+    "astas"
+   ]
+  },
+  {
+   "id": "Z14",
+   "columna": 4,
+   "fila": 2,
+   "area": 1117,
+   "poligono": [
+    [-81.61,-37.54],
+    [-81.61,-67.93],
+    [-44.84,-67.93],
+    [-44.84,-37.54]
+   ],
+   "objetos": [
+    "explanada",
+    "astas",
+    "camellon-52.4",
+    "estacionamiento-norte"
+   ]
+  },
+  {
+   "id": "Z15",
+   "columna": 5,
+   "fila": 2,
+   "area": 1117,
+   "poligono": [
+    [-44.84,-27.19],
+    [-44.84,-58.14],
+    [-8.73,-58.14],
+    [-8.73,-27.19]
+   ],
+   "objetos": [
+    "camellon-33.2",
+    "camellon-8.8",
+    "estacionamiento-norte"
+   ]
+  },
+  {
+   "id": "Z16",
+   "columna": 6,
+   "fila": 2,
+   "area": 1117,
+   "poligono": [
+    [-8.73,-16.93],
+    [-8.73,-48.48],
+    [26.69,-48.48],
+    [26.69,-16.93]
+   ],
+   "objetos": [
+    "edificio-c",
+    "andador-periferico",
+    "estacionamiento-norte"
+   ]
+  },
+  {
+   "id": "Z17",
+   "columna": 7,
+   "fila": 2,
+   "area": 1117,
+   "poligono": [
+    [26.69,-6.9],
+    [26.69,-39.01],
+    [61.49,-39.01],
+    [61.49,-6.9]
+   ],
+   "objetos": [
+    "edificio-c",
+    "edificio-c-volumen-2"
+   ]
+  },
+  {
+   "id": "Z18",
+   "columna": 8,
+   "fila": 2,
+   "area": 1117,
+   "poligono": [
+    [61.49,2.93],
+    [61.49,-29.72],
+    [95.71,-29.72],
+    [95.71,2.93]
+   ],
+   "objetos": [
+    "edificio-c",
+    "edificio-c-volumen-1"
+   ]
+  },
+  {
+   "id": "Z19",
+   "columna": 9,
+   "fila": 2,
+   "area": 1117,
+   "poligono": [
+    [95.71,15.13],
+    [95.71,-36.3],
+    [122.26,-36.3],
+    [121.95,-35.08],
+    [111.06,5.45],
+    [120.28,10.5],
+    [130.2,14.15],
+    [130.2,15.13]
+   ],
+   "objetos": [
+    "edificio-c",
+    "andador-periferico",
+    "aula-prefabricada-oriente-c",
+    "acceso-c-oriente"
+   ]
+  },
+  {
+   "id": "Z20",
+   "columna": 10,
+   "fila": 2,
+   "area": 1117,
+   "poligono": [
+    [130.2,52.3],
+    [130.2,40.31],
+    [219.74,40.31],
+    [225.89,41.77],
+    [220.97,52.3]
+   ],
+   "objetos": [
+    "franja-clara",
+    "cancha-poniente",
+    "cancha-oriente",
+    "campo-futbol"
+   ]
+  },
+  {
+   "id": "Z21",
+   "columna": 1,
+   "fila": 3,
+   "area": 1117,
+   "poligono": [
+    [-212.41,-18.17],
+    [-195.13,-41.83],
+    [-156.54,-41.83],
+    [-156.54,-18.17]
+   ],
+   "objetos": [
+    "estacionamiento-poniente",
+    "acceso-salubridad"
+   ]
+  },
+  {
+   "id": "Z22",
+   "columna": 2,
+   "fila": 3,
+   "area": 1117,
+   "poligono": [
+    [-156.54,-28.25],
+    [-156.54,-57.9],
+    [-118.85,-57.9],
+    [-118.85,-28.25]
+   ],
+   "objetos": [
+    "gobierno",
+    "andador-gobierno-a",
+    "estacionamiento-poniente"
+   ]
+  },
+  {
+   "id": "Z23",
+   "columna": 3,
+   "fila": 3,
+   "area": 1117,
+   "poligono": [
+    [-118.85,-17.69],
+    [-118.85,-47.7],
+    [-81.61,-47.7],
+    [-81.61,-17.69]
+   ],
+   "objetos": [
+    "cafeteria",
+    "explanada",
+    "monumento"
+   ]
+  },
+  {
+   "id": "Z24",
+   "columna": 4,
+   "fila": 3,
+   "area": 1117,
+   "poligono": [
+    [-81.61,-7.15],
+    [-81.61,-37.54],
+    [-44.84,-37.54],
+    [-44.84,-7.15]
+   ],
+   "objetos": [
+    "edificio-b",
+    "cafeteria",
+    "estacionamiento-norte"
+   ]
+  },
+  {
+   "id": "Z25",
+   "columna": 5,
+   "fila": 3,
+   "area": 1117,
+   "poligono": [
+    [-44.84,3.76],
+    [-44.84,-27.19],
+    [-8.73,-27.19],
+    [-8.73,3.76]
+   ],
+   "objetos": [
+    "edificio-b",
+    "edificio-b-volumen-1",
+    "edificio-b-volumen-2",
+    "patio-b"
+   ]
+  },
+  {
+   "id": "Z26",
+   "columna": 6,
+   "fila": 3,
+   "area": 1117,
+   "poligono": [
+    [-8.73,14.61],
+    [-8.73,-16.93],
+    [26.69,-16.93],
+    [26.69,14.61]
+   ],
+   "objetos": [
+    "edificio-b",
+    "edificio-b-volumen-2",
+    "andador-a-b",
+    "patio-b"
+   ]
+  },
+  {
+   "id": "Z27",
+   "columna": 7,
+   "fila": 3,
+   "area": 1117,
+   "poligono": [
+    [26.69,25.21],
+    [26.69,-6.9],
+    [61.49,-6.9],
+    [61.49,25.21]
+   ],
+   "objetos": [
+    "campo-futbol"
+   ]
+  },
+  {
+   "id": "Z28",
+   "columna": 8,
+   "fila": 3,
+   "area": 1117,
+   "poligono": [
+    [61.49,35.59],
+    [61.49,2.93],
+    [95.71,2.93],
+    [95.71,35.59]
+   ],
+   "objetos": [
+    "campo-futbol"
+   ]
+  },
+  {
+   "id": "Z29",
+   "columna": 9,
+   "fila": 3,
+   "area": 1117,
+   "poligono": [
+    [95.71,47.52],
+    [95.71,15.13],
+    [130.2,15.13],
+    [130.2,47.52]
+   ],
+   "objetos": [
+    "cobertizo-futbol",
+    "campo-futbol"
+   ]
+  },
+  {
+   "id": "Z30",
+   "columna": 10,
+   "fila": 3,
+   "area": 1117,
+   "poligono": [
+    [130.2,65.44],
+    [130.2,52.3],
+    [220.97,52.3],
+    [219.02,56.48],
+    [207.15,65.44]
+   ],
+   "objetos": [
+    "franja-clara",
+    "cancha-poniente",
+    "cancha-oriente",
+    "campo-futbol"
+   ]
+  },
+  {
+   "id": "Z31",
+   "columna": 1,
+   "fila": 4,
+   "area": 1117,
+   "poligono": [
+    [-225.11,-0.26],
+    [-224.96,-0.7],
+    [-222.29,-4.65],
+    [-212.41,-18.17],
+    [-156.54,-18.17],
+    [-156.54,-0.26]
+   ],
+   "objetos": [
+    "estacionamiento-poniente"
+   ]
+  },
+  {
+   "id": "Z32",
+   "columna": 2,
+   "fila": 4,
+   "area": 1117,
+   "poligono": [
+    [-156.54,1.4],
+    [-156.54,-28.25],
+    [-118.85,-28.25],
+    [-118.85,1.4]
+   ],
+   "objetos": [
+    "edificio-a",
+    "andador-gobierno-a",
+    "estacionamiento-poniente"
+   ]
+  },
+  {
+   "id": "Z33",
+   "columna": 3,
+   "fila": 4,
+   "area": 1117,
+   "poligono": [
+    [-118.85,12.31],
+    [-118.85,-17.69],
+    [-81.61,-17.69],
+    [-81.61,12.31]
+   ],
+   "objetos": [
+    "edificio-a",
+    "cafeteria"
+   ]
+  },
+  {
+   "id": "Z34",
+   "columna": 4,
+   "fila": 4,
+   "area": 1117,
+   "poligono": [
+    [-81.61,23.24],
+    [-81.61,-7.15],
+    [-44.84,-7.15],
+    [-44.84,23.24]
+   ],
+   "objetos": [
+    "edificio-a",
+    "edificio-b",
+    "andador-a-b",
+    "estacionamiento-arenal"
+   ]
+  },
+  {
+   "id": "Z35",
+   "columna": 5,
+   "fila": 4,
+   "area": 1117,
+   "poligono": [
+    [-44.84,34.71],
+    [-44.84,3.76],
+    [-8.73,3.76],
+    [-8.73,34.71]
+   ],
+   "objetos": [
+    "edificio-b-volumen-1",
+    "edificio-b-volumen-2",
+    "edificio-b-escalera-metalica",
+    "andador-a-b",
+    "aula-prefabricada-1",
+    "aula-prefabricada-5",
+    "aula-prefabricada-6",
+    "patio-b",
+    "estacionamiento-arenal"
+   ]
+  },
+  {
+   "id": "Z36",
+   "columna": 6,
+   "fila": 4,
+   "area": 1117,
+   "poligono": [
+    [-8.73,46.16],
+    [-8.73,14.61],
+    [26.69,14.61],
+    [26.69,46.16]
+   ],
+   "objetos": [
+    "andador-a-b",
+    "aula-prefabricada-6",
+    "aula-prefabricada-7",
+    "aula-prefabricada-8",
+    "patio-b",
+    "estacionamiento-arenal"
+   ]
+  },
+  {
+   "id": "Z37",
+   "columna": 7,
+   "fila": 4,
+   "area": 1117,
+   "poligono": [
+    [26.69,57.32],
+    [26.69,25.21],
+    [61.49,25.21],
+    [61.49,57.32]
+   ],
+   "objetos": [
+    "aula-prefabricada-8",
+    "patio-cercado",
+    "campo-futbol",
+    "estacionamiento-arenal"
+   ]
+  },
+  {
+   "id": "Z38",
+   "columna": 8,
+   "fila": 4,
+   "area": 1117,
+   "poligono": [
+    [61.49,68.24],
+    [61.49,35.59],
+    [95.71,35.59],
+    [95.71,68.24]
+   ],
+   "objetos": [
+    "campo-futbol"
+   ]
+  },
+  {
+   "id": "Z39",
+   "columna": 9,
+   "fila": 4,
+   "area": 1117,
+   "poligono": [
+    [95.71,79.91],
+    [95.71,47.52],
+    [130.2,47.52],
+    [130.2,79.91]
+   ],
+   "objetos": [
+    "campo-futbol"
+   ]
+  },
+  {
+   "id": "Z40",
+   "columna": 10,
+   "fila": 4,
+   "area": 1117,
+   "poligono": [
+    [130.2,82.45],
+    [130.2,65.44],
+    [207.15,65.44],
+    [185.94,81.45],
+    [184.54,82.45]
+   ],
+   "objetos": [
+    "modulo-canchas",
+    "cancha-poniente",
+    "cancha-oriente",
+    "campo-futbol"
+   ]
+  },
+  {
+   "id": "Z41",
+   "columna": 1,
+   "fila": 5,
+   "area": 1117,
+   "poligono": [
+    [-156.54,25.63],
+    [-223.55,6.84],
+    [-225.39,4.86],
+    [-225.89,2.04],
+    [-225.11,-0.26],
+    [-156.54,-0.26]
+   ],
+   "objetos": [
+    "estacionamiento-poniente"
+   ]
+  },
+  {
+   "id": "Z42",
+   "columna": 2,
+   "fila": 5,
+   "area": 1117,
+   "poligono": [
+    [-118.85,36.67],
+    [-139.43,30.43],
+    [-156.54,25.63],
+    [-156.54,1.4],
+    [-118.85,1.4]
+   ],
+   "objetos": [
+    "edificio-a",
+    "edificio-a-volumen-2",
+    "caseta-gris-poniente",
+    "caseta-roja-poniente",
+    "patio-poniente-a",
+    "estacionamiento-poniente"
+   ]
+  },
+  {
+   "id": "Z43",
+   "columna": 3,
+   "fila": 5,
+   "area": 1117,
+   "poligono": [
+    [-81.61,47.97],
+    [-118.85,36.67],
+    [-118.85,12.31],
+    [-81.61,12.31]
+   ],
+   "objetos": [
+    "edificio-a",
+    "edificio-a-volumen-1",
+    "edificio-a-volumen-2"
+   ]
+  },
+  {
+   "id": "Z44",
+   "columna": 4,
+   "fila": 5,
+   "area": 1117,
+   "poligono": [
+    [-44.84,59.58],
+    [-58.55,54.96],
+    [-81.61,47.97],
+    [-81.61,23.24],
+    [-44.84,23.24]
+   ],
+   "objetos": [
+    "edificio-a",
+    "estacionamiento-arenal"
+   ]
+  },
+  {
+   "id": "Z45",
+   "columna": 5,
+   "fila": 5,
+   "area": 1117,
+   "poligono": [
+    [-8.73,71.74],
+    [-44.84,59.58],
+    [-44.84,34.71],
+    [-8.73,34.71]
+   ],
+   "objetos": [
+    "aula-prefabricada-1",
+    "aula-prefabricada-2",
+    "aula-prefabricada-3",
+    "aula-prefabricada-4",
+    "estacionamiento-arenal"
+   ]
+  },
+  {
+   "id": "Z46",
+   "columna": 6,
+   "fila": 5,
+   "area": 1117,
+   "poligono": [
+    [26.69,83.65],
+    [23.46,82.58],
+    [-8.73,71.74],
+    [-8.73,46.16],
+    [26.69,46.16]
+   ],
+   "objetos": [
+    "aula-prefabricada-8",
+    "patio-cercado",
+    "estacionamiento-arenal",
+    "acceso-arenal"
+   ]
+  },
+  {
+   "id": "Z47",
+   "columna": 7,
+   "fila": 5,
+   "area": 1117,
+   "poligono": [
+    [61.49,95.21],
+    [26.69,83.65],
+    [26.69,57.32],
+    [61.49,57.32]
+   ],
+   "objetos": [
+    "gimnasio",
+    "caseta-arenal",
+    "patio-cercado",
+    "campo-futbol",
+    "estacionamiento-arenal"
+   ]
+  },
+  {
+   "id": "Z48",
+   "columna": 8,
+   "fila": 5,
+   "area": 1117,
+   "poligono": [
+    [95.71,106.58],
+    [61.49,95.21],
+    [61.49,68.24],
+    [95.71,68.24]
+   ],
+   "objetos": [
+    "gimnasio",
+    "gimnasio-cuerpo-bajo",
+    "campo-futbol"
+   ]
+  },
+  {
+   "id": "Z49",
+   "columna": 9,
+   "fila": 5,
+   "area": 1117,
+   "poligono": [
+    [130.2,118.04],
+    [95.71,106.58],
+    [95.71,79.91],
+    [130.2,79.91]
+   ],
+   "objetos": [
+    "alberca",
+    "cuerpo-alberca"
+   ]
+  },
+  {
+   "id": "Z50",
+   "columna": 10,
+   "fila": 5,
+   "area": 1117,
+   "poligono": [
+    [143.1,122.32],
+    [130.2,118.04],
+    [130.2,82.45],
+    [184.54,82.45],
+    [146.2,109.92]
+   ],
+   "objetos": [
+    "cobertizo-alberca",
+    "caseta-esquina-sur",
+    "modulo-lindero",
+    "cuerpo-alberca"
+   ]
+  }
+ ],
+ "objetos": [
+  {
+   "id": "edificio-a",
+   "hecho": "Edificio A: cuatro niveles, planta baja remetida con columnas, bandas de ventana y testeros ciegos",
+   "fuente": "OSM (huella) · IPN (niveles, usos y fotografías) · ILUST (entrepiso, módulo de ventana y puertas)",
+   "falta": "medir la altura y las puertas del Edificio A"
+  },
+  {
+   "id": "edificio-a-volumen-1",
+   "hecho": "Volumen de escaleras al sur del Edificio A",
+   "fuente": "OSM (huella) · ILUST (uso)",
+   "falta": "confirmar que el volumen sur del Edificio A es de escaleras"
+  },
+  {
+   "id": "edificio-a-volumen-2",
+   "hecho": "Volumen de escaleras al sur del Edificio A",
+   "fuente": "OSM (huella) · ILUST (uso)",
+   "falta": "confirmar que el volumen sur del Edificio A es de escaleras"
+  },
+  {
+   "id": "edificio-b",
+   "hecho": "Edificio B: cuatro niveles, planta baja remetida con columnas, bandas de ventana y testeros ciegos",
+   "fuente": "OSM (huella) · IPN (niveles, usos y fotografías) · ILUST (entrepiso, módulo de ventana y puertas)",
+   "falta": "medir la altura y las puertas del Edificio B"
+  },
+  {
+   "id": "edificio-b-volumen-1",
+   "hecho": "Volumen de escaleras al sur del Edificio B",
+   "fuente": "ESRI (posición) · ILUST (uso)",
+   "falta": "confirmar que el volumen sur del Edificio B es de escaleras"
+  },
+  {
+   "id": "edificio-b-volumen-2",
+   "hecho": "Volumen de escaleras al sur del Edificio B",
+   "fuente": "ESRI (posición) · ILUST (uso)",
+   "falta": "confirmar que el volumen sur del Edificio B es de escaleras"
+  },
+  {
+   "id": "edificio-b-escalera-metalica",
+   "hecho": "Escalera metálica exterior del Edificio B",
+   "fuente": "ESRI (posición) · ILUST (tramos)",
+   "falta": "confirmar tramos de la escalera metálica"
+  },
+  {
+   "id": "edificio-c",
+   "hecho": "Edificio C: cuatro niveles, planta baja remetida con columnas, bandas de ventana y testeros ciegos",
+   "fuente": "OSM (huella) · IPN (niveles, usos y fotografías) · ILUST (entrepiso, módulo de ventana y puertas)",
+   "falta": "medir la altura y las puertas del Edificio C"
+  },
+  {
+   "id": "edificio-c-volumen-1",
+   "hecho": "Volumen de escaleras al sur del Edificio C",
+   "fuente": "OSM (huella) · ILUST (uso)",
+   "falta": "confirmar que el volumen sur del Edificio C es de escaleras"
+  },
+  {
+   "id": "edificio-c-volumen-2",
+   "hecho": "Volumen de escaleras al sur del Edificio C",
+   "fuente": "OSM (huella) · ILUST (uso)",
+   "falta": "confirmar que el volumen sur del Edificio C es de escaleras"
+  },
+  {
+   "id": "gobierno",
+   "hecho": "Edificio de Gobierno: dos niveles acristalados, planta baja remetida, faldón rojo y lucernario de cinco bandas",
+   "fuente": "OSM (huella) · IPN (niveles y fotografías) · ESRI (lucernario) · ILUST (altura y módulos)",
+   "falta": "medir la altura de Gobierno y su entrada principal"
+  },
+  {
+   "id": "cafeteria",
+   "hecho": "Cafetería: cuerpo acristalado de dos niveles bajo un cascarón rojo plegado",
+   "fuente": "OSM (huella) · IPN (niveles y fotografías) · ESRI (forma en planta) · ILUST (alturas del cascarón)",
+   "falta": "medir la altura y los apoyos del cascarón"
+  },
+  {
+   "id": "gimnasio",
+   "hecho": "Gimnasio: nave con bóveda rebajada y 44 tragaluces en cuatro filas",
+   "fuente": "OSM (huella) · IPN (nombre) · ESRI (tragaluces) · ILUST (alturas, ventanas y puertas)",
+   "falta": "medir la altura del gimnasio"
+  },
+  {
+   "id": "gimnasio-cuerpo-bajo",
+   "hecho": "Cuerpo bajo de techo rojo al oriente del gimnasio",
+   "fuente": "OSM (huella) · ESRI (techo) · ILUST (un nivel)",
+   "falta": "confirmar el uso del cuerpo bajo del gimnasio"
+  },
+  {
+   "id": "andador-gobierno-a",
+   "hecho": "Andador techado de Gobierno al Edificio A",
+   "fuente": "OSM (huella) · IPN (croquis y fotografías) · ILUST (altura y separación de postes)",
+   "falta": null
+  },
+  {
+   "id": "andador-a-b",
+   "hecho": "Andador techado entre los Edificios A y B",
+   "fuente": "OSM (huella) · IPN (croquis y fotografías) · ILUST (altura y separación de postes)",
+   "falta": "corregir el andador A–B: en la imagen queda unos 3 m al sur de OSM"
+  },
+  {
+   "id": "andador-periferico",
+   "hecho": "Andador techado del Edificio C a Periférico",
+   "fuente": "OSM (huella) · IPN (croquis y fotografías) · ILUST (altura y separación de postes)",
+   "falta": "recorrer el andador a Periférico: los árboles tapan el techo"
+  },
+  {
+   "id": "aula-prefabricada-1",
+   "hecho": "Aula prefabricada en el estacionamiento de Av. Arenal",
+   "fuente": "ESRI (posición y techo) · IPN (croquis de Posgrado: «Aulas») · ILUST (altura y ventanas)",
+   "falta": "confirmar cuáles aulas prefabricadas siguen en uso y su número"
+  },
+  {
+   "id": "aula-prefabricada-2",
+   "hecho": "Aula prefabricada en el estacionamiento de Av. Arenal",
+   "fuente": "ESRI (posición y techo) · IPN (croquis de Posgrado: «Aulas») · ILUST (altura y ventanas)",
+   "falta": "confirmar cuáles aulas prefabricadas siguen en uso y su número"
+  },
+  {
+   "id": "aula-prefabricada-3",
+   "hecho": "Aula prefabricada en el estacionamiento de Av. Arenal",
+   "fuente": "ESRI (posición y techo) · IPN (croquis de Posgrado: «Aulas») · ILUST (altura y ventanas)",
+   "falta": "confirmar cuáles aulas prefabricadas siguen en uso y su número"
+  },
+  {
+   "id": "aula-prefabricada-4",
+   "hecho": "Aula prefabricada en el estacionamiento de Av. Arenal",
+   "fuente": "ESRI (posición y techo) · IPN (croquis de Posgrado: «Aulas») · ILUST (altura y ventanas)",
+   "falta": "confirmar cuáles aulas prefabricadas siguen en uso y su número"
+  },
+  {
+   "id": "aula-prefabricada-5",
+   "hecho": "Aula prefabricada en el estacionamiento de Av. Arenal",
+   "fuente": "ESRI (posición y techo) · IPN (croquis de Posgrado: «Aulas») · ILUST (altura y ventanas)",
+   "falta": "confirmar cuáles aulas prefabricadas siguen en uso y su número"
+  },
+  {
+   "id": "aula-prefabricada-6",
+   "hecho": "Aula prefabricada en el estacionamiento de Av. Arenal",
+   "fuente": "ESRI (posición y techo) · IPN (croquis de Posgrado: «Aulas») · ILUST (altura y ventanas)",
+   "falta": "confirmar cuáles aulas prefabricadas siguen en uso y su número"
+  },
+  {
+   "id": "aula-prefabricada-7",
+   "hecho": "Aula prefabricada en el estacionamiento de Av. Arenal",
+   "fuente": "ESRI (posición y techo) · IPN (croquis de Posgrado: «Aulas») · ILUST (altura y ventanas)",
+   "falta": "confirmar cuáles aulas prefabricadas siguen en uso y su número"
+  },
+  {
+   "id": "aula-prefabricada-8",
+   "hecho": "Aula prefabricada en el estacionamiento de Av. Arenal",
+   "fuente": "ESRI (posición y techo) · IPN (croquis de Posgrado: «Aulas») · ILUST (altura y ventanas)",
+   "falta": "confirmar cuáles aulas prefabricadas siguen en uso y su número"
+  },
+  {
+   "id": "aula-prefabricada-oriente-c",
+   "hecho": "Aula prefabricada al oriente del Edificio C",
+   "fuente": "ESRI (posición) · IPN (Memoria 2022: traslado al extremo oriente de C) · ILUST (altura y ventanas)",
+   "falta": "confirmar el uso del aula al oriente del Edificio C"
+  },
+  {
+   "id": "caseta-plaza",
+   "hecho": "Caseta de techo rojo junto a la explanada",
+   "fuente": "ESRI (posición y techo) · ILUST (altura y ventanas)",
+   "falta": "identificar en sitio la construcción ligera"
+  },
+  {
+   "id": "caseta-gris-poniente",
+   "hecho": "Construcción ligera gris al sur del Edificio A",
+   "fuente": "ESRI (posición y techo) · ILUST (altura y ventanas)",
+   "falta": "identificar en sitio la construcción ligera"
+  },
+  {
+   "id": "caseta-roja-poniente",
+   "hecho": "Construcción baja de techo rojo junto al límite sur",
+   "fuente": "ESRI (posición y techo) · ILUST (altura y ventanas)",
+   "falta": "identificar en sitio la construcción ligera"
+  },
+  {
+   "id": "caseta-arenal",
+   "hecho": "Caseta gris junto al acceso de Av. Arenal",
+   "fuente": "ESRI (posición y techo) · ILUST (altura y ventanas)",
+   "falta": "identificar en sitio la construcción ligera"
+  },
+  {
+   "id": "cobertizo-futbol",
+   "hecho": "Cobertizo de techo claro al borde del campo de futbol",
+   "fuente": "ESRI (posición y techo) · ILUST (altura y ventanas)",
+   "falta": "identificar en sitio la construcción ligera"
+  },
+  {
+   "id": "cobertizo-alberca",
+   "hecho": "Construcción de techo claro al oriente de la alberca",
+   "fuente": "ESRI (posición y techo) · ILUST (altura y ventanas)",
+   "falta": "identificar en sitio la construcción ligera"
+  },
+  {
+   "id": "caseta-esquina-sur",
+   "hecho": "Construcción angosta de techo rojo en la esquina sur",
+   "fuente": "ESRI (posición y techo) · ILUST (altura y ventanas)",
+   "falta": "identificar en sitio la construcción ligera"
+  },
+  {
+   "id": "modulo-canchas",
+   "hecho": "Módulo blanco junto a las canchas",
+   "fuente": "ESRI (posición y techo) · ILUST (altura y ventanas)",
+   "falta": "identificar en sitio la construcción ligera"
+  },
+  {
+   "id": "modulo-lindero",
+   "hecho": "Módulo blanco junto al lindero suroriente",
+   "fuente": "ESRI (posición y techo) · ILUST (altura y ventanas)",
+   "falta": "identificar en sitio la construcción ligera"
+  },
+  {
+   "id": "toldo-azul",
+   "hecho": "Toldo azul al norte de la explanada",
+   "fuente": "ESRI (posición y color) · ILUST (altura y postes)",
+   "falta": null
+  },
+  {
+   "id": "cubierta-poniente-1",
+   "hecho": "Cubierta ligera del límite poniente, tramo 1 de 5",
+   "fuente": "ESRI (posición y color) · ILUST (altura y postes)",
+   "falta": "identificar el uso de la cubierta poniente"
+  },
+  {
+   "id": "cubierta-poniente-2",
+   "hecho": "Cubierta ligera del límite poniente, tramo 2 de 5",
+   "fuente": "ESRI (posición y color) · ILUST (altura y postes)",
+   "falta": "identificar el uso de la cubierta poniente"
+  },
+  {
+   "id": "cubierta-poniente-3",
+   "hecho": "Cubierta ligera del límite poniente, tramo 3 de 5",
+   "fuente": "ESRI (posición y color) · ILUST (altura y postes)",
+   "falta": "identificar el uso de la cubierta poniente"
+  },
+  {
+   "id": "cubierta-poniente-4",
+   "hecho": "Cubierta ligera del límite poniente, tramo 4 de 5",
+   "fuente": "ESRI (posición y color) · ILUST (altura y postes)",
+   "falta": "identificar el uso de la cubierta poniente"
+  },
+  {
+   "id": "cubierta-poniente-5",
+   "hecho": "Cubierta ligera del límite poniente, tramo 5 de 5",
+   "fuente": "ESRI (posición y color) · ILUST (altura y postes)",
+   "falta": "identificar el uso de la cubierta poniente"
+  },
+  {
+   "id": "explanada",
+   "hecho": "Plaza Cívica: explanada de concreto con rayas y símbolo de accesibilidad pintados",
+   "fuente": "IPN (nombre en el croquis) · ESRI (forma y pintura)",
+   "falta": "medir la explanada"
+  },
+  {
+   "id": "astas",
+   "hecho": "Astas de la explanada",
+   "fuente": "IPN (el croquis de Posgrado rotula «Astas») · ILUST (posición, número y altura)",
+   "falta": "ubicar y contar las astas"
+  },
+  {
+   "id": "monumento",
+   "hecho": "Jardín con escultura en forma de gota y pedestal junto a la cafetería",
+   "fuente": "ESRI (posición y contorno) · ILUST (altura y volumen)",
+   "falta": "identificar la escultura y medirla"
+  },
+  {
+   "id": "plazoleta",
+   "hecho": "Plazoleta semicircular de piedra junto al andador a Periférico",
+   "fuente": "ESRI (forma y tono)",
+   "falta": "medir la plazoleta"
+  },
+  {
+   "id": "patio-b",
+   "hecho": "Patio de concreto entre el Edificio B y el andador A–B",
+   "fuente": "ESRI (forma y tono)",
+   "falta": null
+  },
+  {
+   "id": "patio-poniente-a",
+   "hecho": "Patio al poniente del Edificio A",
+   "fuente": "ESRI (forma y tono)",
+   "falta": null
+  },
+  {
+   "id": "acceso-c-oriente",
+   "hecho": "Piso de concreto entre el Edificio C y el lindero oriente",
+   "fuente": "ESRI (forma y tono)",
+   "falta": null
+  },
+  {
+   "id": "franja-clara",
+   "hecho": "Franja clara al norte de las canchas, dibujada como piso",
+   "fuente": "ESRI (forma y tono)",
+   "falta": "identificar la franja clara al norte de las canchas (piso, gradas o techo)"
+  },
+  {
+   "id": "patio-cercado",
+   "hecho": "Patio cercado junto a las aulas prefabricadas",
+   "fuente": "ESRI (forma) · ILUST (altura del murete)",
+   "falta": "identificar el patio cercado"
+  },
+  {
+   "id": "alberca",
+   "hecho": "Alberca al aire libre con cinco carriles, andén, bancos de salida y gradas al sur",
+   "fuente": "OSM (recinto) · IPN (nombre y fotografías) · ESRI (lámina de agua) · ILUST (número de carriles y lugar de las gradas)",
+   "falta": "contar los carriles de la alberca y ubicar las gradas"
+  },
+  {
+   "id": "cuerpo-alberca",
+   "hecho": "Cuerpo alargado de techo rojo al oriente de la alberca",
+   "fuente": "ESRI (posición y techo) · ILUST (altura y ventanas)",
+   "falta": "confirmar si el cuerpo de la alberca son vestidores"
+  },
+  {
+   "id": "cancha-poniente",
+   "hecho": "Cancha de basquetbol poniente, roja con franjas azules, con contorno verde",
+   "fuente": "OSM (huella y deporte) · ESRI (colores)",
+   "falta": null
+  },
+  {
+   "id": "cancha-oriente",
+   "hecho": "Cancha de basquetbol oriente, azul, con contorno verde",
+   "fuente": "OSM (huella y deporte) · ESRI (colores)",
+   "falta": null
+  },
+  {
+   "id": "campo-futbol",
+   "hecho": "Campo de futbol de pasto con porterías y líneas",
+   "fuente": "OSM (huella y deporte) · IPN (nombre) · ILUST (líneas reglamentarias)",
+   "falta": "confirmar las medidas y las líneas del campo"
+  },
+  {
+   "id": "camellon-33.2",
+   "hecho": "Camellón con guarnición amarilla y árboles",
+   "fuente": "ESRI (guarnición visible) · ILUST (largo)",
+   "falta": null
+  },
+  {
+   "id": "camellon-8.8",
+   "hecho": "Camellón con guarnición amarilla y árboles",
+   "fuente": "ESRI (guarnición visible) · ILUST (largo)",
+   "falta": null
+  },
+  {
+   "id": "camellon-52.4",
+   "hecho": "Camellón con guarnición amarilla y árboles",
+   "fuente": "ESRI (guarnición visible) · ILUST (largo)",
+   "falta": null
+  },
+  {
+   "id": "estacionamiento-norte",
+   "hecho": "Estacionamiento norte con 79 cajones a los lados de los pasillos",
+   "fuente": "OSM (superficie y pasillos) · IPN (croquis) · ILUST (cajones de 2.5 × 5 m y autos)",
+   "falta": "contar los cajones del estacionamiento norte"
+  },
+  {
+   "id": "estacionamiento-poniente",
+   "hecho": "Estacionamiento poniente con 46 cajones a los lados de los pasillos",
+   "fuente": "OSM (superficie y pasillos) · IPN (croquis) · ILUST (cajones de 2.5 × 5 m y autos)",
+   "falta": "contar los cajones del estacionamiento poniente: el arbolado los tapa"
+  },
+  {
+   "id": "estacionamiento-arenal",
+   "hecho": "Estacionamiento de Av. Arenal, ocupado en parte por aulas prefabricadas; sin cajones porque no se distinguen",
+   "fuente": "OSM (superficie) · IPN (croquis) · ESRI (ocupación)",
+   "falta": "levantar los cajones del estacionamiento de Av. Arenal"
+  },
+  {
+   "id": "vialidad-norte",
+   "hecho": "Vialidad norte con guarnición, eje y luminarias",
+   "fuente": "OSM (eje) · ILUST (ancho de 5 m y luminarias)",
+   "falta": "corregir la barda norte: en la imagen queda unos 4 m al sur del contorno de OSM"
+  },
+  {
+   "id": "acceso-periferico",
+   "hecho": "Acceso peatonal de Periférico Sur",
+   "fuente": "IPN (nombre) · OSM (llegada del andador)",
+   "falta": "medir la puerta de Periférico"
+  },
+  {
+   "id": "acceso-salubridad",
+   "hecho": "Acceso vehicular Salubridad: vano en la barda",
+   "fuente": "IPN (nombre) · OSM (camino) · ILUST (ancho)",
+   "falta": "ubicar la caseta y la plaza del acceso Salubridad"
+  },
+  {
+   "id": "acceso-arenal",
+   "hecho": "Acceso vehicular de Av. Arenal: vano en la barda",
+   "fuente": "IPN (nombre) · OSM (camino) · ILUST (ancho)",
+   "falta": "confirmar si la caseta gris es la de vigilancia de Av. Arenal"
+  }
+ ]
+}
