@@ -161,40 +161,12 @@
   ],
   "anexosObservados": [
     {
-      "id": "pesados-2",
-      "tipo": "edificio",
-      "pisos": 2,
-      "azotea": "#c06e57",
-      "zona": "Z39/Z44",
-      "costillas": true,
-      "giro": 0.16,
-      "nota": "Nave sur de Laboratorios Pesados II no trazada en OSM (CONTRASTE_MAPS_100_ZONAS zona 085).",
-      "poligono": [
-        [
-          43.24,
-          100.45
-        ],
-        [
-          92.6,
-          108.42
-        ],
-        [
-          81.76,
-          175.55
-        ],
-        [
-          32.4,
-          167.58
-        ]
-      ]
-    },
-    {
-      "id": "anexo-central-pesados",
+      "id": "lanta",
       "tipo": "edificio",
       "pisos": 2,
       "azotea": "#a65240",
       "zona": "Z29",
-      "nota": "Edificio terracota entre Z2/Z3 y Laboratorios Pesados.",
+      "nota": "Edificio entre Z y Laboratorios Pesados, observado en Esri; el croquis del IPN lo rotula LANTA.",
       "poligono": [
         [
           36.71,
@@ -211,32 +183,6 @@
         [
           33.52,
           11.44
-        ]
-      ]
-    },
-    {
-      "id": "anexo-sur-e1",
-      "tipo": "edificio",
-      "pisos": 1,
-      "azotea": "#aa5c47",
-      "zona": "Z43",
-      "nota": "Edificio bajo terracota al sur de los edificios de aulas.",
-      "poligono": [
-        [
-          -32.25,
-          146.22
-        ],
-        [
-          -8.56,
-          150.04
-        ],
-        [
-          -11.75,
-          169.78
-        ],
-        [
-          -35.44,
-          165.96
         ]
       ]
     },
@@ -397,31 +343,7 @@
       ]
     }
   ],
-  "equiposAzoteaExtra": [
-    {
-      "tipo": "panel",
-      "edificioId": "edificio-1",
-      "x": -128.0,
-      "z": 115.0,
-      "ancho": 44.0,
-      "fondo": 1.6,
-      "filas": 3,
-      "sep": 2.4,
-      "giro": -0.17,
-      "zona": "Z36/Z41"
-    }
-  ],
+  "equiposAzoteaExtra": [],
   "singulares": [],
-  "rotulosExtra": [
-    {
-      "edificioId": "pesados-2",
-      "texto": "PESADOS II",
-      "x": 38.0,
-      "z": 136.0,
-      "ancho": 14.0,
-      "bajada": 1.6,
-      "giroY": -1.41,
-      "zona": "Z44"
-    }
-  ]
+  "rotulosExtra": []
 }

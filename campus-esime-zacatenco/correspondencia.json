@@ -13,33 +13,41 @@
    "id": "edificio-2",
    "osm": [
     "way/293804631"
-   ]
+   ],
+   "pisos": 4,
+   "pisosFuente": "Directorio del IPN: planta baja y tres pisos (OSM decía 3)."
   },
   {
    "id": "edificio-3",
    "osm": [
     "way/293804632"
-   ]
+   ],
+   "pisos": 4,
+   "pisosFuente": "Directorio del IPN: planta baja y tres pisos (OSM decía 3)."
   },
   {
    "id": "edificio-4",
    "osm": [
     "way/293804633"
-   ]
+   ],
+   "pisos": 4,
+   "pisosFuente": "Directorio del IPN: planta baja y tres pisos (OSM decía 3)."
   },
   {
    "id": "edificio-5",
    "osm": [
     "way/293804634"
-   ]
+   ],
+   "pisos": 4,
+   "pisosFuente": "Directorio del IPN: planta baja y tres pisos (OSM decía 3)."
   },
   {
    "id": "edificio-z1",
    "osm": [
     "way/293805608"
    ],
-   "pisos": 3,
-   "pisosFuente": "Estimado; OSM no da niveles para el Edificio Z.",
+   "pisos": 4,
+   "pisosFuente": "Directorio del IPN: planta baja y tres pisos; tesis IPN 14076, p. 39.",
    "nota": "Tramo entre los edificios 1 y 2.",
    "recorteLat": [
     19.497762,
@@ -51,8 +59,8 @@
    "osm": [
     "way/293805608"
    ],
-   "pisos": 3,
-   "pisosFuente": "Estimado; OSM no da niveles para el Edificio Z.",
+   "pisos": 4,
+   "pisosFuente": "Directorio del IPN: planta baja y tres pisos; tesis IPN 14076, p. 39.",
    "nota": "Tramo entre los edificios 2 y 3.",
    "recorteLat": [
     19.498148,
@@ -64,8 +72,8 @@
    "osm": [
     "way/293805608"
    ],
-   "pisos": 3,
-   "pisosFuente": "Estimado; OSM no da niveles para el Edificio Z.",
+   "pisos": 4,
+   "pisosFuente": "Directorio del IPN: planta baja y tres pisos; tesis IPN 14076, p. 39.",
    "nota": "Tramo entre los edificios 3 y 4.",
    "recorteLat": [
     19.498774,
@@ -77,8 +85,8 @@
    "osm": [
     "way/293805608"
    ],
-   "pisos": 3,
-   "pisosFuente": "Estimado; OSM no da niveles para el Edificio Z.",
+   "pisos": 4,
+   "pisosFuente": "Directorio del IPN: planta baja y tres pisos; tesis IPN 14076, p. 39.",
    "nota": "Tramo entre los edificios 4 y 5. Al norte de este corte, OSM continúa el mismo trazo hacia los edificios de ESIQIE.",
    "recorteLat": [
     19.499422,
@@ -88,10 +96,9 @@
   {
    "id": "pesados",
    "fueraDelCroquis": true,
-   "nombre": "Laboratorios Pesados 1 a 3",
-   "corto": "P1–P3",
+   "nombre": "Laboratorios Pesados 2 y 3",
+   "corto": "P2–P3",
    "incluye": [
-    "pesados-1",
     "pesados-2",
     "pesados-3"
    ],
@@ -100,7 +107,7 @@
    ],
    "pisos": 2,
    "pisosFuente": "Naves de doble altura estimada; OSM no da niveles.",
-   "nota": "OSM traza las tres naves como una sola huella; el croquis las separa sin medidas, así que la maqueta no divide el volumen."
+   "nota": "Huella «Laboratorios Pesados» de OSM. El croquis del IPN asigna a ESIME el tramo sur (Pesados 2 y el sector al norte de él); el resto de la huella queda en blanco en ese croquis."
   },
   {
    "id": "dae",
@@ -143,16 +150,30 @@
    "pisos": 1,
    "pisosFuente": "Volumen bajo estimado.",
    "nota": "Nombre de OSM; el croquis no la rotula."
+  },
+  {
+   "id": "pesados-1",
+   "osm": [
+    "way/168083468"
+   ],
+   "pisos": 2,
+   "pisosFuente": "Nave de doble altura; foto del IPN sin medidas.",
+   "nota": "OSM la nombra «Laboratorios ISISA» (Ingeniería en Sistemas Automotrices); el croquis del IPN la rotula Laboratorios Pesados 1."
+  },
+  {
+   "id": "udi",
+   "osm": [
+    "way/293884317"
+   ],
+   "pisos": 1,
+   "pisosFuente": "Volumen bajo en la fig. 2.8 de la tesis IPN 14076.",
+   "nota": "OSM la nombra «La Isla»; el croquis del IPN rotula UDI en esa posición."
   }
  ],
  "omitidos": [
   {
-   "id": "udi",
-   "motivo": "La Unidad de Informática no tiene huella en OSM."
-  },
-  {
    "id": "aulas-modulares",
-   "motivo": "Referencia del croquis sin huella en OSM."
+   "motivo": "Sin huella en OSM. La tesis 14076 dibuja aulas provisionales junto a Pesados, pero el croquis vigente del IPN ya no las muestra."
   }
  ],
  "superficiesDelCroquis": {
