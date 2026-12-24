@@ -1,0 +1,14 @@
+{
+  "fuente": "Edificios nombrados en FUENTES.md. Ninguna fuente consultada da su posición, así que todavía no se asigna ninguna huella de OSM.",
+  "edificios": [],
+  "omitidos": [
+    {"id": "gobierno", "motivo": "Sin posición documentada. Pista: junto al acceso y la torre de agua."},
+    {"id": "torre-agua", "motivo": "Sin posición documentada. Pista: junto a Gobierno."},
+    {"id": "biblioteca", "motivo": "Sin posición documentada. Pista: planta triangular con patio triangular."},
+    {"id": "aulas-ligeros", "motivo": "Sin posición ni número de edificios documentados."},
+    {"id": "pesados", "motivo": "Sin posición documentada."},
+    {"id": "cafeteria", "motivo": "Sin posición documentada. Pista: planta en cruz con patio interior."},
+    {"id": "polifuncional", "motivo": "Sin posición documentada. Pista: área empastada a un lado."},
+    {"id": "posgrado", "motivo": "Sin posición documentada."}
+  ]
+}
