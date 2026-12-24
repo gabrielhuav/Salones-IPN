@@ -30,6 +30,12 @@ Abre el [visor autónomo](Visor_planteles_autonomo.html) desde una copia local y
 - **Niveles.** Primero la evidencia del croquis o de sus fuentes, después `building:levels` de OSM. Sin datos: dos niveles, o uno si la construcción mide menos de 150 m². Entrepiso de 3.4 m.
 - **Estilo.** Los colores, las franjas de ventanas y la marca repetida siguen el plano de ESCOM y el formato de Salones UAM. La marca usa el guinda del selector web del IPN.
 
+## Detalle propio de un plantel
+
+Un plantel puede tener `campus-<slug>/detalle-maqueta.mjs`. Si existe, `construir-maqueta.mjs` llama a su función `ajustar()` después de calcular el entorno común; ahí se completan caminos, superficies, anexos y mobiliario, y el resultado queda en `maqueta.json`. La geometría correspondiente vive en un módulo de esta carpeta que `escena.js` llama sólo si la maqueta trae su clave. ESIME Azcapotzalco lo usa con `detalle-esime-azcapotzalco.js` y la clave `entorno.detalleEsimeAzcapotzalco`. Los demás planteles no cambian. El módulo se registra también en el `importmap` de `index.html`, porque el visor autónomo lo incrusta.
+
+El visor muestra además un aviso fijo de copyright (`#aviso`) en todos los planteles.
+
 ## Integrar en la app
 
 Gradle copia los archivos de cada `campus-<slug>/` a `assets/campus/<slug>/` (ver `app-kmp/androidApp/build.gradle.kts`). El enum `Unidad` de `Tema.kt` registra nombre, color, carpeta, centro y radio. El centro es el origen de `maqueta.json`; el radio, la distancia a la esquina más lejana del predio.

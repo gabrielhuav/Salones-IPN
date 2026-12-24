@@ -5,7 +5,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import vm from 'node:vm';
-import {fileURLToPath} from 'node:url';
+import {fileURLToPath, pathToFileURL} from 'node:url';
 import {proyeccion, anillosDe, area, centroide, puntoEnAnillo, recortarZ, recortarPolilinea} from './geometria.mjs';
 import {barda as calcularBarda, superficieEntre, entradas as calcularEntradas, mobiliario, casetas, azoteas, guarniciones, vida, puntoEntre, testeros, arbolesIlustrativos, arbolesObservados, canchas as calcularCanchas, cajones as calcularCajones} from './entorno.mjs';
 
@@ -285,6 +285,13 @@ export async function construir(slug) {
     const [a, b] = corr.asta.entre.map(id => edificios.find(x => x.id === id));
     if (!a || !b) throw new Error(`${slug}: asta cita una construcción que no está en la maqueta`);
     entorno.asta = {punto: puntoEntre(a, b), alto: 15, fuente: corr.asta.fuente};
+  }
+
+  // Detalle propio de un plantel (opcional): campus-<slug>/detalle-maqueta.mjs exporta ajustar(), que completa caminos, superficies y entorno.
+  const propio = path.join(carpeta, 'detalle-maqueta.mjs');
+  if (await fs.access(propio).then(() => true, () => false)) {
+    const {ajustar} = await import(pathToFileURL(propio).href);
+    ajustar({predio, edificios, superficies, caminos, caminosCompletos, arboles, entorno, aerea, detalles});
   }
 
   const maqueta = {
