@@ -9,8 +9,6 @@ import {consultarOverpass} from './osm.mjs';
 const aqui = path.dirname(fileURLToPath(import.meta.url));
 const raiz = path.resolve(aqui, '..');
 const planteles = JSON.parse(await fs.readFile(path.join(aqui, 'planteles.json'), 'utf8'));
-// Planteles preparados que todavía no tienen huellas: se descargan sólo si se piden por su nombre.
-const pendientes = JSON.parse(await fs.readFile(path.join(aqui, 'planteles-pendientes.json'), 'utf8'));
 
 const ETIQUETAS = ['name', 'short_name', 'ref', 'building', 'building:levels', 'height', 'roof:levels', 'roof:shape',
   'roof:colour', 'building:colour', 'leisure', 'landuse', 'amenity', 'highway', 'footway', 'area', 'sport', 'surface',
@@ -48,7 +46,7 @@ function compactar(elemento) {
 }
 
 async function descargar(slug) {
-  const plantel = planteles[slug] ?? pendientes[slug];
+  const plantel = planteles[slug];
   if (!plantel) throw new Error(`Plantel desconocido: ${slug}`);
   if (plantel.planoConjunto) throw new Error('sus construcciones salen de la planta de conjunto oficial: usa extraer-osm-respaldo.mjs');
   const consulta = consultaDe(plantel);

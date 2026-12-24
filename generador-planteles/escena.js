@@ -1,6 +1,7 @@
 // Escena Three.js de un plantel a partir de campus-<slug>/maqueta.json.
 // Convención de ESCOM: suelo X/Z en metros, altura Y; +X al este (derecha del plano) y −Z al norte (arriba del plano).
 import * as THREE from 'three';
+import {construirDetalleFino} from 'detalle-fino';
 
 export const COLORES = {
   // Suelo sin pavimentar del predio con el mismo tono que ESCOM (`Predio_aproximado`, #b1be94); lo pavimentado va encima.
@@ -260,10 +261,11 @@ function contornoInterior(anillo, d) {
   return [...a, a[0]];
 }
 
-function edificio(e, alturaPiso) {
+function edificio(e, alturaPiso, cuerpoPropio = false) {
   const grupo = new THREE.Group();
   grupo.name = `Edificio_${e.id}`;
   grupo.userData = {id: e.id, nombre: e.nombre, pisos: e.pisos};
+  if (cuerpoPropio) return grupo; // lo dibuja detalle-fino.js
   if (e.tipo === 'cubierta') {
     grupo.add(prisma(e.poligonos, 3.2, 0.3, COLORES.cubiertaLigera, COLORES.banda, `Cubierta_${e.id}`));
     return grupo;
@@ -349,10 +351,10 @@ function geometriaCopa() {
 }
 
 /** Arbolado observado en la imagen aérea: puntos [x, z, radio]. Mallas indexadas y con normales compartidas, porque son cientos por plantel. */
-function arboladoObservado(puntos) {
+function arboladoObservado(puntos, fuente) {
   const grupo = new THREE.Group();
   grupo.name = 'Vegetacion_observada';
-  grupo.userData = {nota: 'Copas estimadas en Esri World Imagery; no son un inventario de árboles.'};
+  grupo.userData = {nota: fuente ? `Copas estimadas (${fuente}); no son un inventario de árboles.` : 'Copas estimadas en Esri World Imagery; no son un inventario de árboles.'};
   const base = new THREE.IcosahedronGeometry(1, 1).getAttribute('position'), verts = [], caras = [], indice = new Map();
   for (let i = 0; i < base.count; i++) {
     const v = [base.getX(i), base.getY(i), base.getZ(i)], k = v.map(n => n.toFixed(3)).join();
@@ -360,9 +362,10 @@ function arboladoObservado(puntos) {
     caras.push(indice.get(k));
   }
   const tonos = COLORES.follaje.map(() => ({p: [], n: [], i: []})), T = {p: [], n: [], i: []};
-  for (const [x, z, r] of puntos) {
+  for (const [x, z, r, altura] of puntos) {
     const azar = azarDe(semillaDe([x, z])), C = tonos[Math.floor(azar() * tonos.length)];
-    const tronco = 1.6 + r * 0.55 + azar() * 0.8, alto = r * (0.78 + azar() * 0.3), cy = tronco + alto * 0.7, b0 = C.p.length / 3, giro = azar() * 6.28, c = Math.cos(giro), s = Math.sin(giro);
+    // Con altura medida (cuarto valor de la copa) el árbol llega a esa altura; sin ella se estima con el radio, como antes.
+    const a1 = azar(), a2 = azar(), alto = altura ? Math.min(altura * 0.42, r * 1.55) : r * (0.78 + a2 * 0.3), tronco = altura ? Math.max(1.2, altura - alto * 1.7) : 1.6 + r * 0.55 + a1 * 0.8, cy = tronco + alto * 0.7, b0 = C.p.length / 3, giro = azar() * 6.28, c = Math.cos(giro), s = Math.sin(giro);
     for (const [vx, vy, vz] of verts) {
       const bulto = 0.84 + azar() * 0.3, px = (vx * c - vz * s) * bulto, pz = (vx * s + vz * c) * bulto, py = vy * bulto * (vy < 0 ? 0.62 : 1);
       C.p.push(x + px * r, cy + py * alto, z + pz * r);
@@ -949,7 +952,7 @@ export function construirMundo(maqueta) {
 
   const edificios = new THREE.Group();
   edificios.name = 'Edificios';
-  for (const e of maqueta.edificios) edificios.add(edificio(e, maqueta.alturaPiso));
+  for (const e of maqueta.edificios) edificios.add(edificio(e, maqueta.alturaPiso, maqueta.detalleFino?.cuerpoPropio.includes(e.id)));
   mundo.add(edificios);
   mundo.add(arboles(maqueta.arboles, 'Vegetacion', COLORES.copa));
 
@@ -959,7 +962,7 @@ export function construirMundo(maqueta) {
   for (const [lista, y, color, nombre] of [[ent.sueloObservado?.pavimento, 0.022, COLORES.pavimentoObservado, 'Pavimento_observado'], [ent.sueloObservado?.pasto, 0.042, COLORES.jardin, 'Pasto_observado']]) {
     if (lista?.length) superficies.add(losa(lista, y, color, nombre));
   }
-  if (ent.arbolesObservados?.length) mundo.add(arboladoObservado(ent.arbolesObservados));
+  if (ent.arbolesObservados?.length) mundo.add(arboladoObservado(ent.arbolesObservados, ent.fuenteCopas));
   if (ent.arbolesIlustrativos?.length) {
     const g = arboles(ent.arbolesIlustrativos, 'Vegetacion_ilustrativa', COLORES.copaIlustrativa);
     g.userData = {nota: 'Árboles ilustrativos repartidos en los jardines de OSM; no son un inventario.'};
@@ -1009,6 +1012,7 @@ export function construirMundo(maqueta) {
   }
 
   entornoTres(maqueta, mundo);
+  construirDetalleFino(maqueta, mundo);
 
   const alturaMaxima = Math.max(...maqueta.edificios.map(e => (e.tipo === 'cubierta' ? 4 : e.pisos * maqueta.alturaPiso)));
   mundo.add(marca(maqueta, alturaMaxima + 4));

@@ -1,7 +1,6 @@
 // Divide el predio de un plantel en 50 zonas de la misma superficie, todas dentro del predio, y escribe la ficha de cada una.
 // Uso: node generador-planteles/revisar-zonas.mjs <slug> [<slug> …]
-//   Con maqueta.json: campus-<slug>/REVISION_50_ZONAS_<fecha>.md, con lo que hay en cada zona, avisos automáticos y pendientes.
-//   Sin maqueta (planteles-pendientes.json): la misma división a partir del polígono, para revisar cuando haya huellas.
+//   Lee maqueta.json y escribe campus-<slug>/REVISION_50_ZONAS_<fecha>.md, con lo que hay en cada zona, avisos automáticos y pendientes.
 // Las zonas quedan en campus-<slug>/zonas-50.json: 10 franjas a lo largo del predio y 5 celdas por franja.
 import fs from 'node:fs/promises';
 import path from 'node:path';
@@ -12,7 +11,7 @@ const FECHA = '2026-12-24', FRANJAS = 10, CELDAS = 5;
 const aqui = path.dirname(fileURLToPath(import.meta.url));
 const raiz = path.resolve(aqui, '..');
 const leer = async ruta => JSON.parse(await fs.readFile(ruta, 'utf8'));
-const listos = await leer(path.join(aqui, 'planteles.json')), pendientes = await leer(path.join(aqui, 'planteles-pendientes.json')).catch(() => ({}));
+const listos = await leer(path.join(aqui, 'planteles.json'));
 const r1 = v => Math.round(v * 10) / 10;
 
 /** Cortes que dejan la misma cantidad de muestras en cada parte. */
@@ -50,13 +49,10 @@ function tocadas(anillo, zona, dentro) {
 }
 
 async function revisar(slug) {
-  const plantel = listos[slug] ?? pendientes[slug], dir = path.join(raiz, `campus-${slug}`);
+  const plantel = listos[slug], dir = path.join(raiz, `campus-${slug}`);
   if (!plantel) throw new Error(`Plantel desconocido: ${slug}`);
-  const maqueta = listos[slug] ? await leer(path.join(dir, 'maqueta.json')) : null;
-  const lats = plantel.poligono?.map(p => p[0]), lons = plantel.poligono?.map(p => p[1]);
-  const origen = maqueta?.unidad.origen ?? [(Math.min(...lats) + Math.max(...lats)) / 2, (Math.min(...lons) + Math.max(...lons)) / 2].map(v => Number(v.toFixed(7)));
+  const maqueta = await leer(path.join(dir, 'maqueta.json')), origen = maqueta.unidad.origen, predio = maqueta.predio;
   const pr = proyeccion(origen);
-  const predio = maqueta?.predio ?? [plantel.poligono.map(p => pr.aModelo(p))];
   const {zona, lista, cortes: k} = dividir(predio);
   for (const z of lista) z.latLon = pr.aGrados(z.centro).map(v => Number(v.toFixed(6)));
   await fs.writeFile(path.join(dir, 'zonas-50.json'), JSON.stringify({plantel: slug, fecha: FECHA, origen, nota: 'Metros del modelo: x al este, z al sur. u = x·c + z·s con eje = [c, s]; v = (−x·s + z·c)·signoCelda. Todas las zonas miden lo mismo.', cortes: k, zonas: lista}, null, 1).replace(/\[\s+(-?[\d.]+),\s+(-?[\d.]+)\s+\]/g, '[$1, $2]') + '\n');
@@ -65,12 +61,12 @@ async function revisar(slug) {
   const filas = lista.map(() => ({edificios: [], superficies: [], camino: 0, arboles: 0, cajones: 0, notas: []}));
   const dentro = p => predio.some(a => puntoEnAnillo(p, a));
   for (const o of corr.omitidos ?? []) if (o.punto) filas[zona(pr.aModelo(o.punto))].notas.push(`**Pendiente** \`${o.id}\`: ${o.motivo}`);
-  if (maqueta) {
+  {
     const nombres = new Map((corr.superficiesDelCroquis?.lista ?? []).map(s => [`croquis/${s.id}`, s]));
     const huellas = maqueta.edificios.flatMap(e => e.poligonos.map(p => ({id: e.id, tipo: e.tipo, a: p.exterior})));
     for (const h of huellas) for (const [i, m2] of tocadas(h.a, zona, dentro)) if (m2 >= 4 || h.tipo === 'cubierta' || Math.abs(m2) > 0 && huellas.length > 30) if (!filas[i].edificios.includes(h.id)) filas[i].edificios.push(h.id);
     for (const s of maqueta.superficies) for (const p of s.poligonos) {
-      const nombre = nombres.get(s.osm)?.nombre ?? s.osm;
+      const nombre = nombres.get(s.osm)?.nombre ?? `${{jardin: 'área verde', plaza: 'plaza', cancha: 'cancha', estacionamiento: 'estacionamiento'}[s.tipo] ?? s.tipo} (${s.osm})`;
       for (const [i, m2] of tocadas(p.exterior, zona, dentro)) if (m2 >= 15 && !filas[i].superficies.includes(nombre)) filas[i].superficies.push(nombre);
     }
     const largoDentro = new Map();
@@ -91,19 +87,20 @@ async function revisar(slug) {
     for (const s of corr.superficiesDelCroquis?.lista ?? []) if (s.poligono) { const i = zona(centroide(s.poligono.map(p => pr.aModelo(p)))); filas[i].notas.push(`Se añadió «${s.nombre}». ${s.nota}`); }
     for (const e of corr.edificios) { const h = huellas.find(q => q.id === e.id); if (h && e.nota) filas[zona(centroide(h.a))].notas.push(`\`${e.id}\`: ${e.nota}`); }
   }
+  const d = maqueta.detalleFino, clases = [['observado', 'observados'], ['analogia', 'por analogía'], ['ilustrativo', 'ilustrativos']];
+  const detalleDe = id => (d ? clases.map(([c, n]) => [d.grupos.filter(g => g.clase === c && g.zonas.includes(id)).length, n]).filter(([k]) => k).map(([k, n]) => `${k} ${n}`).join(', ') || '—' : '—');
   const conDatos = filas.filter(f => f.edificios.length || f.superficies.length || f.camino > 1).length;
   const L = [`# ${plantel.nombre} · Revisión por 50 zonas · 24 de diciembre de 2026`, '',
     `El predio se divide en **50 zonas de unos ${lista[0].area} m²**, todas dentro de sus límites: 10 franjas a lo largo del predio y 5 celdas por franja. Límites y centros en [zonas-50.json](zonas-50.json).`, '',
-    ...(maqueta ? [`- **Con qué se revisó.** ${corr.fuente}`, '- **Google Maps** se usó sólo para mirar y comparar; no se calcó ni se midió nada en él. Esri World Imagery y Overpass estaban bloqueados en esta sesión.',
+    `- **Con qué se revisó.** ${corr.fuente}`, '- **Google Maps** se usó sólo para mirar y comparar; no se calcó ni se midió nada en él. Esri World Imagery y Overpass estaban bloqueados: se usaron Overture Maps y la altura de dosel de Meta/WRI.',
+      ...(d ? [`- **Detalle.** ${d.grupos.length} grupos de piezas: ${clases.map(([c, n]) => `${d.grupos.filter(g => g.clase === c).length} ${n}`).join(', ')}. La columna Detalle cuenta los que tocan cada zona.`] : []),
       `- **Resultado.** ${conDatos} zonas tienen construcciones, superficies o caminos; ${filas.filter(f => f.notas.some(n => /^Se añadió/.test(n))).length} recibieron elementos nuevos. Zonas con pendiente: ${filas.filter(f => f.notas.some(n => n.startsWith('**Pendiente'))).length}. Avisos de árboles dentro de construcciones: ${filas.flatMap(f => f.notas).filter(n => n.startsWith('**Aviso')).length}.`, '',
-      '| Zona | Centro (lat, lon) | Construcciones | Superficies | Caminos | Árboles | Cajones | Revisión |', '| --- | --- | --- | --- | ---: | ---: | ---: | --- |',
-      ...lista.map((z, i) => { const f = filas[i]; return `| \`${z.id}\` | ${z.latLon.join(', ')} | ${f.edificios.map(e => `\`${e}\``).join(', ') || '—'} | ${f.superficies.join(', ') || '—'} | ${Math.round(f.camino)} m | ${f.arboles} | ${f.cajones} | ${f.notas.join(' ') || (f.edificios.length || f.superficies.length || f.camino > 1 ? 'Se dibuja lo que trae la fuente; sin cambios.' : 'La fuente no trae nada aquí: suelo sin clasificar.')} |`; }),
-      '', '## Límites', '', '- Los árboles son ilustrativos salvo los de una planta oficial; los cajones y las superficies añadidas son aproximados.', '- Falta repetir la revisión con imagen aérea y con una visita.', ''] : [
-      '- **Estado.** Sólo están la división y los datos conocidos. Faltan huellas para dibujar el plantel: ver [README.md](README.md).', '',
-      '| Zona | Centro (lat, lon) | Por revisar |', '| --- | --- | --- |', ...lista.map((z, i) => `| \`${z.id}\` | ${z.latLon.join(', ')} | ${filas[i].notas.join(' ') || 'Sin revisar.'} |`), ''])];
+      '| Zona | Centro (lat, lon) | Construcciones | Superficies | Caminos | Árboles | Cajones | Detalle | Revisión |', '| --- | --- | --- | --- | ---: | ---: | ---: | --- | --- |',
+      ...lista.map((z, i) => { const f = filas[i]; return `| \`${z.id}\` | ${z.latLon.join(', ')} | ${f.edificios.map(e => `\`${e}\``).join(', ') || '—'} | ${f.superficies.join(', ') || '—'} | ${Math.round(f.camino)} m | ${f.arboles} | ${f.cajones} | ${detalleDe(z.id)} | ${f.notas.join(' ') || (f.edificios.length || f.superficies.length || f.camino > 1 ? 'Se dibuja lo que trae la fuente; sin cambios.' : 'La fuente no trae nada aquí: suelo sin clasificar.')} |`; }),
+      '', '## Límites', '', '- Cada tronco es una estimación a partir de la altura de dosel; los cajones, los autos y las superficies añadidas son aproximados.', '- Falta una visita para confirmar niveles, fachadas y nombres.', ''];
   await fs.writeFile(path.join(dir, `REVISION_50_ZONAS_${FECHA}.md`), L.join('\n'), 'utf8');
   const areas = lista.map(z => z.area);
-  console.log(`${slug}: 50 zonas de ${Math.min(...areas)} a ${Math.max(...areas)} m²` + (maqueta ? ` · ${conDatos} con datos · avisos ${filas.flatMap(f => f.notas).filter(n => n.startsWith('**Aviso')).length}` : ''));
+  console.log(`${slug}: 50 zonas de ${Math.min(...areas)} a ${Math.max(...areas)} m²` + ` · ${conDatos} con datos · avisos ${filas.flatMap(f => f.notas).filter(n => n.startsWith('**Aviso')).length}`);
 }
 
 for (const slug of process.argv.slice(2)) await revisar(slug);
