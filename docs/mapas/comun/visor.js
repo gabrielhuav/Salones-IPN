@@ -2,7 +2,7 @@
 (() => {
   'use strict';
   const mapa = window.MAPA_IPN;
-  // Los ocho mapas del IPN, para cambiar de plantel desde cualquiera. Rutas de la copia local; sitio-web/construir.mjs
+  // Los mapas del IPN, para cambiar de plantel desde cualquiera. Rutas de la copia local; sitio-web/construir.mjs
   // las cambia por las del sitio publicado. El último campo es el slug del modelo 3D (Visor_planteles_autonomo.html).
   const PLANTELES_IPN = [
     ['ESCOM', '../escom/', ''],
@@ -13,6 +13,12 @@
     ['UPIBI', '../upibi/', 'upibi'],
     ['UPIICSA', '../upiicsa/', 'upiicsa'],
     ['UPIITA', '../upiita/', 'upiita'],
+    ['ENCB Santo Tomás', '../encb-santo-tomas/', 'encb-santo-tomas'],
+    ['ESCA Santo Tomás', '../esca-santo-tomas/', 'esca-santo-tomas'],
+    ['ESE', '../ese/', 'ese'],
+    ['ESEO', '../eseo/', 'eseo'],
+    ['ESM', '../esm/', 'esm'],
+    ['CICS Santo Tomás', '../cics-santo-tomas/', 'cics-santo-tomas'],
   ];
   const MODELOS_3D = '../modelos/';
   const principal = document.getElementById('visor');
