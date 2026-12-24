@@ -1,0 +1,37 @@
+{
+  "descripcion": "UPIIZ Zacatecas · proyección local equirectangular desde el origen; geometría de OpenStreetMap, sin levantamiento.",
+  "plano": "plano_2d.png",
+  "ancho": 1880,
+  "alto": 820,
+  "metrosPorUnidad": 1,
+  "superiorIzquierda": [
+    22.7849824463,
+    -102.620609078
+  ],
+  "superiorDerecha": [
+    22.7849824463,
+    -102.611450322
+  ],
+  "inferiorIzquierda": [
+    22.7812993537,
+    -102.620609078
+  ],
+  "calibracion": {
+    "metodo": "x = (lon − lon0)·k·cos(lat0), z = −(lat − lat0)·k, con k = π·6378137/180. Las huellas se proyectan desde OSM con la misma fórmula, así que el plano y el GLB coinciden con OSM por construcción.",
+    "origen": [
+      22.7831409,
+      -102.6160297
+    ],
+    "encuadre": {
+      "xMin": -470,
+      "xMax": 470,
+      "zMin": -205,
+      "zMax": 205,
+      "pxPorMetro": 2
+    },
+    "baseOsm": "2026-12-05",
+    "independiente": false,
+    "incertidumbreAbsolutaMetros": null,
+    "advertencia": "La exactitud depende del trazado de OSM, que no se contrastó con imagen ni con medidas de campo. No hereda la incertidumbre de ESCOM."
+  }
+}

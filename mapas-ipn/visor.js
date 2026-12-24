@@ -2,10 +2,13 @@
 (() => {
   'use strict';
   const mapa = window.MAPA_IPN;
-  // Los ocho mapas del IPN, para cambiar de plantel desde cualquiera. Rutas de la copia local; sitio-web/construir.mjs
+  // Los mapas del IPN, para cambiar de plantel desde cualquiera. Rutas de la copia local; sitio-web/construir.mjs
   // las cambia por las del sitio publicado. El último campo es el slug del modelo 3D (Visor_planteles_autonomo.html).
   const PLANTELES_IPN = [
+    ['CICS Milpa Alta', '../campus-cics-milpa-alta/index.html', 'cics-milpa-alta'],
     ['ESCOM', '../campus-escom/Visor_ESCOM_autonomo.html', ''],
+    ['ESCA Tepepan', '../campus-esca-tepepan/index.html', 'esca-tepepan'],
+    ['ESIA Tecamachalco', '../campus-esia-tecamachalco/index.html', 'esia-tecamachalco'],
     ['ESIME Azcapotzalco', '../campus-esime-azcapotzalco/index.html', 'esime-azcapotzalco'],
     ['ESIME Culhuacán', '../campus-esime-culhuacan/index.html', 'esime-culhuacan'],
     ['ESIME Ticomán', '../campus-esime-ticoman/index.html', 'esime-ticoman'],
@@ -13,6 +16,10 @@
     ['UPIBI', '../campus-upibi/index.html', 'upibi'],
     ['UPIICSA', '../campus-upiicsa/index.html', 'upiicsa'],
     ['UPIITA', '../campus-upiita/index.html', 'upiita'],
+    ['UPIIT Tlaxcala (3D)', '../campus-upiit/Visor_UPIIT_autonomo.html', ''],
+    ['UPIIH', '../campus-upiih/Visor_UPIIH_autonomo.html', ''],
+    ['UPIIP Palenque (3D)', '../campus-upiip/Visor_UPIIP_autonomo.html', ''],
+    ['UPIIZ', '../campus-upiiz/index.html', 'upiiz'],
   ];
   const MODELOS_3D = '../generador-planteles/Visor_planteles_autonomo.html';
   const principal = document.getElementById('visor');

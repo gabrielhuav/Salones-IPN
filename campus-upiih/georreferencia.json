@@ -1,0 +1,37 @@
+{
+  "descripcion": "UPIIH · proyección local equirectangular desde el origen; croquis del IPN ajustado a ocho centros de OpenStreetMap, sin levantamiento.",
+  "plano": "plano_2d.png",
+  "ancho": 1600,
+  "alto": 1180,
+  "metrosPorUnidad": 1,
+  "superiorIzquierda": [
+    20.1135330626,
+    -98.8471263096
+  ],
+  "superiorDerecha": [
+    20.1135330626,
+    -98.8432996988
+  ],
+  "inferiorIzquierda": [
+    20.1108830325,
+    -98.8471263096
+  ],
+  "calibracion": {
+    "metodo": "x = (lon − lon0)·k·cos(lat0), z = −(lat − lat0)·k, con k = π·6378137/180. El croquis se lleva a metros con escala y traslación por mínimos cuadrados (georreferenciar.mjs).",
+    "origen": [
+      20.1125,
+      -98.8455
+    ],
+    "encuadre": {
+      "xMin": -170,
+      "xMax": 230,
+      "zMin": -115,
+      "zMax": 180,
+      "pxPorMetro": 4
+    },
+    "rmsMetros": 2.58,
+    "independiente": false,
+    "incertidumbreAbsolutaMetros": null,
+    "advertencia": "El error de 2.6 m es interno al ajuste. La exactitud absoluta depende de OSM, que no se contrastó con imagen aérea ni con medidas de campo."
+  }
+}

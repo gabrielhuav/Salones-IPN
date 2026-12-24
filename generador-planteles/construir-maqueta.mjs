@@ -5,9 +5,9 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import vm from 'node:vm';
-import {fileURLToPath} from 'node:url';
+import {fileURLToPath, pathToFileURL} from 'node:url';
 import {proyeccion, anillosDe, area, centroide, puntoEnAnillo, recortarZ, recortarPolilinea} from './geometria.mjs';
-import {barda as calcularBarda, superficieEntre, entradas as calcularEntradas, mobiliario, casetas, azoteas, guarniciones, vida, puntoEntre, testeros, arbolesIlustrativos, arbolesObservados, canchas as calcularCanchas, cajones as calcularCajones} from './entorno.mjs';
+import {barda as calcularBarda, superficieEntre, entradas as calcularEntradas, mobiliario, casetas, azoteas, guarniciones, vida, puntoEntre, distAnillo, testeros, arbolesIlustrativos, arbolesObservados, canchas as calcularCanchas, cajones as calcularCajones} from './entorno.mjs';
 
 const aqui = path.dirname(fileURLToPath(import.meta.url));
 const raiz = path.resolve(aqui, '..');
@@ -16,6 +16,7 @@ const planteles = JSON.parse(await fs.readFile(path.join(aqui, 'planteles.json')
 export const ALTURA_PISO = 3.4;           // entrepiso estimado, el mismo que ESCOM
 export const ACENTO_IPN = '#741d3c';      // guinda del selector web de mapas del IPN
 const MARGEN = 12;                        // metros alrededor del predio en el plano
+const COPA = 1.14;                        // la copa irregular de escena.js sobresale hasta 14 % de su radio
 const LADO_MAXIMO = 2400;                 // píxeles del lado mayor del PNG
 
 const redondear = v => Math.round(v * 100) / 100;
@@ -80,12 +81,19 @@ function ajusteCroquis(croquis, edificios) {
 export async function construir(slug) {
   const plantel = planteles[slug];
   if (!plantel) throw new Error(`Plantel desconocido: ${slug}`);
+  if (plantel.propio) throw new Error(`${slug} tiene generador propio: node ${plantel.propio}`);
   const carpeta = path.join(raiz, `campus-${slug}`);
   const osm = JSON.parse(await fs.readFile(path.join(carpeta, 'osm.json'), 'utf8'));
   const corr = JSON.parse(await fs.readFile(path.join(carpeta, 'correspondencia.json'), 'utf8').catch(() => '{}'));
   // Observaciones de la imagen aérea (muestreo-aereo.js) y revisión por 50 zonas (detalles-zonas.json).
   const aerea = await fs.readFile(path.join(carpeta, 'referencia-aerea.json'), 'utf8').then(JSON.parse, () => null);
   const detalles = await fs.readFile(path.join(carpeta, 'detalles-zonas.json'), 'utf8').then(JSON.parse, () => null);
+  // Detalle propio del plantel (opcional): lo genera campus-<slug>/detalle/construir-detalle.mjs y lo dibuja escena.js.
+  const propio = await fs.readFile(path.join(carpeta, 'detalle-propio.json'), 'utf8').then(JSON.parse, () => null);
+  // Detalle arquitectónico por piezas (opcional; lo dibuja detalle-fino.js).
+  const fino = await fs.readFile(path.join(carpeta, 'detalle-50-zonas.json'), 'utf8').then(JSON.parse, () => null);
+  // Cuerpos y piezas propias del plantel (arquitectura.js). Sin este archivo la maqueta se arma con el prisma genérico.
+  const arquitectura = await fs.readFile(path.join(carpeta, 'arquitectura.json'), 'utf8').then(JSON.parse, () => null);
   const croquis = await inventarioCroquis(slug);
   const delCroquis = new Map(croquis.elementos.map(e => [e.id, e]));
 
@@ -102,7 +110,7 @@ export async function construir(slug) {
   const asignados = new Map();
   for (const e of corr.edificios ?? []) {
     if (!delCroquis.has(e.id) && !e.fueraDelCroquis) throw new Error(`${slug}: el croquis no tiene el id ${e.id}`);
-    for (const id of e.osm) {
+    for (const id of e.osm ?? []) {
       // Una huella sólo puede repartirse entre varios IDs si cada parte declara su recorte.
       if (asignados.has(id) && !(e.recorteLat && asignados.get(id).recorteLat)) throw new Error(`${slug}: ${id} está asignado dos veces`);
       asignados.set(id, e);
@@ -119,7 +127,9 @@ export async function construir(slug) {
   for (const e of corr.edificios ?? []) {
     const poligonos = [];
     const niveles = [];
-    for (const id of e.osm) {
+    // Construcción que OSM no traza: huella aproximada en metros del modelo, con su fuente en `nota` (p. ej. la lámina del plantel).
+    if (e.poligono) poligonos.push({exterior: e.poligono.map(p => p.map(redondear)), interiores: []});
+    for (const id of e.osm ?? []) {
       const fuente = porOsm.get(id);
       if (!fuente) throw new Error(`${slug}: ${id} no está en osm.json`);
       let partes = poligonosDe(fuente, aModelo) ?? [];
@@ -141,12 +151,15 @@ export async function construir(slug) {
       corto: e.corto ?? delCroquis.get(e.id)?.corto ?? '',
       tipo: e.tipo ?? 'edificio',
       identificado: true,
-      osm: e.osm,
+      osm: e.osm ?? [],
       pisos,
       pisosFuente: e.pisosFuente ?? (pisosOsm ? `building:levels=${pisosOsm} en OSM` : 'Estimado; sin dato de niveles'),
       ...(e.nota ? {nota: e.nota} : {}),
+      ...(e.propio ? {propio: true} : {}),
+      ...(e.poligono ? {aproximado: true} : {}),
       ...(e.incluye ? {incluye: e.incluye} : {}),
       ...(e.recorteLat ? {recorteLat: e.recorteLat} : {}),
+      ...(e.volumenPropio ? {volumenPropio: true} : {}),
       poligonos,
     });
   }
@@ -218,7 +231,7 @@ export async function construir(slug) {
   }
 
   // Encuadre del plano: el predio y las construcciones identificadas, con margen, en múltiplos de 5 m.
-  const puntosEncuadre = [...predio.flat(), ...edificios.filter(e => e.identificado).flatMap(e => e.poligonos.flatMap(p => p.exterior))];
+  const puntosEncuadre = [...predio.flat(), ...edificios.filter(e => e.identificado && !e.aproximado).flatMap(e => e.poligonos.flatMap(p => p.exterior))];
   const xs = puntosEncuadre.map(p => p[0]), zs = puntosEncuadre.map(p => p[1]);
   const abajo = v => Math.floor(v / 5) * 5, arriba = v => Math.ceil(v / 5) * 5;
   const plano = {xMin: abajo(Math.min(...xs) - MARGEN), xMax: arriba(Math.max(...xs) + MARGEN), zMin: abajo(Math.min(...zs) - MARGEN), zMax: arriba(Math.max(...zs) + MARGEN)};
@@ -236,8 +249,12 @@ export async function construir(slug) {
     const c = ajuste.aplicar(centroCroquis(el.poligono));
     extras.push({p: c, ancho: /vehic|port[oó]n|salida/i.test(el.id + ' ' + (el.nombre || '')) ? 7 : 3.5, tipo: /vehic|port[oó]n|salida/i.test(el.id + ' ' + (el.nombre || '')) ? 'servicio' : 'peatonal', delCroquis: el.id});
   }
+  extras.push(...(propio?.accesos ?? []));
   const barda = plantel.sinBarda || plantel.poligono ? null : calcularBarda(predio, caminosCompletos, {extras});
-  const cajonesOsm = calcularCajones(superficies, edificios);
+  // Cajones propios del plantel, y huellas de sus piezas propias: ahí no van árboles, mobiliario ni autos.
+  const cajonesOsm = detalles?.cajones ?? calcularCajones(superficies, edificios);
+  const bloqueos = (detalles?.bloqueos ?? []).map(exterior => ({tipo: 'cubierta', poligonos: [{exterior, interiores: []}]}));
+  const ocupado = [...edificios, ...bloqueos];
   const anexosZonas = detalles?.anexosObservados ?? [];
   const superficiesExtra = detalles?.superficiesExtra ?? [];
   const superficiesParaCanchas = [
@@ -252,29 +269,55 @@ export async function construir(slug) {
     arbolesOsm: arboles,
     accesos: barda?.accesos ?? [],
     plazas: cajonesOsm.flatMap(c => c.plazas),
-    claros: detalles?.claros ?? [],
-    anexos: anexosZonas,
+    claros: [...(detalles?.claros ?? []), ...(propio?.claros ?? []), ...(fino?.claros ?? [])],
+    anexos: [...anexosZonas, ...(propio?.huellas ?? []), ...bloqueos],
+    copasLibres: detalles?.copasLibres,
   }) : [];
   for (const e of edificios) if (aerea?.azoteas[e.id]) e.azotea = aerea.azoteas[e.id];
   const ilustrativos = aerea ? [] : arbolesIlustrativos({predio, superficies, edificios, caminos, arbolesOsm: arboles, accesos: barda?.accesos ?? []});
   const entorno = {
-    nota: aerea ? 'Derivado de la geometría de OSM con reglas fijas y de observaciones de imagen aérea (arbolado, pasto, pavimento, tono de azotea y revisión por 50 zonas), sin visita: la barda, las líneas de juego y los cajones son aproximaciones.'
+    nota: aerea?.notaEntorno ? aerea.notaEntorno : aerea ? 'Derivado de la geometría de OSM con reglas fijas y de observaciones de imagen aérea (arbolado, pasto, pavimento, tono de azotea y revisión por 50 zonas), sin visita: la barda, las líneas de juego y los cajones son aproximaciones.'
       : 'Derivado de la geometría de OSM con reglas fijas, sin imagen aérea ni visita: la barda, los árboles ilustrativos, las líneas de juego y los cajones son aproximaciones.',
     barda,
     arbolesIlustrativos: ilustrativos,
     ...(aerea ? {arbolesObservados: observados, sueloObservado: {pasto: aerea.pasto, pavimento: aerea.pavimento}} : {}),
-    ...(detalles ? {detallesZonas: detalles} : {}),
+    ...(detalles ? {detallesZonas: Object.fromEntries(Object.entries(detalles).filter(([k]) => !['bloqueos', 'cajones'].includes(k)))} : {}),
+    ...(aerea?.fuenteCopas ? {fuenteCopas: aerea.fuenteCopas} : {}),
+    ...(arquitectura ? {arquitectura} : {}),
     canchas: calcularCanchas(superficiesParaCanchas),
     cajones: cajonesOsm,
   };
   // Tercera ronda (entorno.mjs): entradas, banquetas, mobiliario, casetas, azoteas, guarniciones, autos y personas.
-  entorno.entradas = calcularEntradas(edificios, caminos);
-  entorno.mobiliario = mobiliario({predio, edificios, superficies, caminos, entradas: entorno.entradas, barda});
-  entorno.casetas = casetas(barda, predio, edificios, superficies);
-  entorno.azoteas = azoteas(edificios);
+  // Las construcciones con arquitectura propia (`propio`) traen sus puertas y azotea en campus-<slug>/arquitectura.mjs;
+  // las de volumen propio (`volumenPropio`, ESCA Tepepan) llegan con las piezas de detalles-zonas.json.
+  const genericos = edificios.filter(e => !e.propio);
+  entorno.entradas = calcularEntradas(genericos.filter(e => !e.volumenPropio), caminos);
+  entorno.mobiliario = mobiliario({predio, edificios: ocupado, superficies, caminos, entradas: entorno.entradas, barda});
+  entorno.casetas = casetas(barda, predio, ocupado, superficies);
+  entorno.azoteas = detalles?.sinEquiposDeAzotea ? [] : azoteas(genericos);
   entorno.guarniciones = guarniciones(superficies, caminos, predio);
-  entorno.vida = vida({entorno, caminos, edificios});
+  entorno.vida = vida({entorno, caminos, edificios: ocupado});
   entorno.banquetas = {ancho: 1.8, nota: 'Banqueta de concreto de 1.8 m alrededor de cada construcción: supuesto, como en los planteles de la UAM.'};
+  if (propio) {
+    // Lo genérico cede donde el plantel trae su propio detalle: fachadas, equipos de azotea, entradas, líneas de juego y mobiliario.
+    const {fachadas = [], canchas = []} = propio.sustituye ?? {};
+    const tapado = p => (propio.huellas ?? []).some(h => puntoEnAnillo(Array.isArray(p) ? p : [p.x, p.z], h.poligono));
+    for (const e of edificios) if (fachadas.includes(e.id)) e.fachadaPropia = true;
+    entorno.azoteas = entorno.azoteas.filter(a => !fachadas.includes(a.id));
+    entorno.entradas = entorno.entradas.filter(a => !fachadas.includes(a.id));
+    entorno.canchas = entorno.canchas.filter(c => !canchas.includes(c.osm));
+    for (const k of ['luminarias', 'bancas', 'botes']) entorno.mobiliario[k] = entorno.mobiliario[k].filter(p => !tapado(p));
+    entorno.vida.autos = entorno.vida.autos.filter(p => !tapado(p));
+    // La copa completa (no sólo el tronco) queda fuera de canchas, pista, alberca y muros: se reduce el radio y, si no cabe, el árbol se omite.
+    const juego = superficies.filter(s => ['cancha', 'pista', 'alberca'].includes(s.tipo)).flatMap(s => s.poligonos.map(p => p.exterior)).concat((propio.huellas ?? []).filter(h => h.tipo === 'juego').map(h => h.poligono));
+    const muros = edificios.flatMap(e => e.poligonos.map(p => p.exterior)).concat((propio.huellas ?? []).filter(h => h.tipo === 'edificio').map(h => h.poligono));
+    entorno.arbolesObservados = entorno.arbolesObservados.flatMap(([x, z, r]) => {
+      const libre = Math.min(r * COPA, ...[...juego, ...muros].map(a => (puntoEnAnillo([x, z], a) ? 0 : distAnillo([x, z], a) - 0.15)));
+      return libre < 1.9 * COPA ? [] : [[x, z, Math.floor(libre / COPA * 100) / 100]];
+    });
+    const {materiales, zonas, nota} = propio;
+    entorno.detallePropio = {nota, materiales, zonas};
+  }
   // Datos del croquis que describen el aspecto (correspondencia.json): testeros de ladrillo con número y asta bandera.
   for (const f of corr.fachadas ?? []) for (const id of f.ids) {
     const e = edificios.find(x => x.id === id);
@@ -287,6 +330,31 @@ export async function construir(slug) {
     entorno.asta = {punto: puntoEntre(a, b), alto: 15, fuente: corr.asta.fuente};
   }
 
+  // Con cuerpo propio, las entradas, testeros y equipos genéricos sobran; las banquetas y el mobiliario se conservan.
+  if (fino) {
+    const propio = new Set(fino.cuerpoPropio);
+    entorno.entradas = entorno.entradas.filter(e => !propio.has(e.id));
+    entorno.azoteas = entorno.azoteas.filter(e => !propio.has(e.id));
+    if (entorno.fachadas) entorno.fachadas = entorno.fachadas.filter(e => !propio.has(e.id));
+    entorno.vida.autos.push(...(fino.autos ?? []));
+  }
+
+  // Detalle propio de un plantel (opcional): campus-<slug>/detalle-maqueta.mjs exporta ajustar(), que completa caminos, superficies y entorno.
+  const detalleMaqueta = path.join(carpeta, 'detalle-maqueta.mjs');
+  if (await fs.access(detalleMaqueta).then(() => true, () => false)) {
+    const {ajustar} = await import(pathToFileURL(detalleMaqueta).href);
+    ajustar({predio, edificios, superficies, caminos, caminosCompletos, arboles, entorno, aerea, detalles});
+  }
+
+  // Un edificio descrito en arquitectura.json ya trae sus accesos y su azotea: no recibe la puerta, los tinacos ni el cubo ilustrativos.
+  if (arquitectura) {
+    const propios = new Set(Object.keys(arquitectura.edificios ?? {}));
+    for (const id of propios) if (!edificios.some(e => e.id === id)) throw new Error(`${slug}: arquitectura.json describe ${id}, que no está en la maqueta`);
+    entorno.entradas = entorno.entradas.filter(x => !propios.has(x.id));
+    entorno.azoteas = entorno.azoteas.filter(x => !propios.has(x.id));
+  }
+
+
   const maqueta = {
     version: 2,
     unidad: {nombre: plantel.nombre, titulo: croquis.titulo, slug, glb: plantel.glb, acento: ACENTO_IPN, origen, plano},
@@ -295,7 +363,7 @@ export async function construir(slug) {
       osm: {base: osm.baseOsm, licencia: osm.licencia},
       croquis: croquis.fuente,
       nota: 'Huellas, superficies y caminos derivados de OpenStreetMap (ODbL). Nombres e IDs del croquis del plantel. Alturas de un entrepiso estimado de 3.4 m. Sin levantamiento de campo.',
-      ...(aerea ? {aerea: aerea.fuente} : {}),
+      ...(aerea ? {aerea: aerea.fuente, ...(aerea.resumen ? {aereaResumen: aerea.resumen} : {})} : {}),
       ...(plantel.nota ? {predio: plantel.nota} : {}),
     },
     predio,
@@ -305,7 +373,25 @@ export async function construir(slug) {
     arboles,
     entorno,
     excluidos: [...excluidos].map(([osmId, motivo]) => ({osm: osmId, motivo})),
+    ...(fino ? {detalleFino: {nota: fino.nota, cuerpoPropio: fino.cuerpoPropio, materiales: fino.materiales, grupos: fino.grupos}} : {}),
   };
+
+  // Arquitectura propia del plantel, si tiene campus-<slug>/arquitectura.mjs. Recibe la maqueta terminada y puede completarla.
+  const propia = path.join(carpeta, 'arquitectura.mjs');
+  if (await fs.access(propia).then(() => true, () => false)) maqueta.entorno.arquitecturaPropia = (await import(pathToFileURL(propia).href)).arquitectura(maqueta);
+
+  // Detalle propio del plantel, si existe: campus-<slug>/detalle.mjs recibe la maqueta y le añade entorno.piezas (ver piezasDeDetalle en escena.js).
+  const detallePropio = path.join(carpeta, 'detalle.mjs');
+  if (await fs.access(detallePropio).then(() => true, () => false)) await (await import(pathToFileURL(detallePropio).href)).detallar(maqueta);
+
+  // Detalle propio del plantel, si existe (hoy sólo UPIICSA): añade entorno.detallePropio y marca los edificios que ya no usan la fachada genérica.
+  const detalleUpiicsa = path.join(carpeta, 'detalle-propio.mjs');
+  if (await fs.access(detalleUpiicsa).then(() => true, () => false)) (await import(pathToFileURL(detalleUpiicsa))).detallar(maqueta);
+
+  // Detalle propio del plantel (opcional): campus-<slug>/detalle-50-zonas.mjs completa la maqueta sin tocar huellas, IDs ni encuadre.
+  const detalle50 = path.join(carpeta, 'detalle-50-zonas.mjs');
+  // Zacatenco tiene un archivo con el mismo nombre que es un script (escribe detalle-50-zonas.json): sólo se importa el que exporta aplicar().
+  if (/export function aplicar\b/.test(await fs.readFile(detalle50, 'utf8').catch(() => ''))) (await import(pathToFileURL(detalle50))).aplicar(maqueta);
 
   const esquina = (x, z) => pr.aGrados([x, z]).map(v => Number(v.toFixed(10)));
   const georreferencia = {
@@ -328,7 +414,11 @@ export async function construir(slug) {
     },
   };
 
-  await fs.writeFile(path.join(carpeta, 'maqueta.json'), JSON.stringify(maqueta, null, 1) + '\n', 'utf8');
+  // La arquitectura propia son miles de números: va en una línea por grupo para que el diff se pueda leer.
+  const arq = maqueta.entorno.arquitecturaPropia, renglon = '"@arquitecturaPropia"';
+  let texto = JSON.stringify(arq ? {...maqueta, entorno: {...maqueta.entorno, arquitecturaPropia: '@arquitecturaPropia'}} : maqueta, null, 1);
+  if (arq) texto = texto.replace(renglon, () => `{"nota": ${JSON.stringify(arq.nota)},\n"materiales": ${JSON.stringify(arq.materiales)},\n"grupos": [\n${arq.grupos.map(g => JSON.stringify(g)).join(',\n')}\n]}`);
+  await fs.writeFile(path.join(carpeta, 'maqueta.json'), texto + '\n', 'utf8');
   await fs.writeFile(path.join(carpeta, 'georreferencia.json'), JSON.stringify(georreferencia, null, 2) + '\n', 'utf8');
   const identificados = edificios.filter(e => e.identificado).length;
   console.log(`${slug}: ${edificios.length} construcciones (${identificados} del croquis), ${superficies.length} superficies, ` +
@@ -340,5 +430,5 @@ export async function construir(slug) {
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const pedido = process.argv[2];
   if (!pedido) throw new Error('Indica un plantel o «todos».');
-  for (const slug of pedido === 'todos' ? Object.keys(planteles) : [pedido]) await construir(slug);
+  for (const slug of pedido === 'todos' ? Object.keys(planteles).filter(s => !planteles[s].propio) : [pedido]) await construir(slug);
 }

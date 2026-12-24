@@ -6,7 +6,7 @@
   <title>Generador de maquetas · Salones IPN</title>
   <!-- Abierto como archivo, Chrome bloquea los módulos y los JSON: se usa el visor autónomo, que lo incrusta todo. -->
   <script data-solo-servido>if (location.protocol === 'file:') location.replace('Visor_planteles_autonomo.html' + location.search);</script>
-  <script type="importmap">{"imports":{"three":"../campus-escom/vendor/three.module.js","orbit":"../campus-escom/vendor/OrbitControls.js","exporter":"../campus-escom/vendor/GLTFExporter.js","escena":"./escena.js","efectos":"../campus-escom/efectos.js","efectos-solar":"../campus-escom/efectos-solar.js","acabado-planteles":"./acabado-planteles.js","sky":"../campus-escom/vendor/Sky.js","post-composer":"../campus-escom/vendor/EffectComposer.js","post-pass":"../campus-escom/vendor/Pass.js","post-shader":"../campus-escom/vendor/ShaderPass.js","post-mask":"../campus-escom/vendor/MaskPass.js","post-render":"../campus-escom/vendor/RenderPass.js","post-gtao":"../campus-escom/vendor/GTAOPass.js","post-bloom":"../campus-escom/vendor/UnrealBloomPass.js","post-output":"../campus-escom/vendor/OutputPass.js","post-smaa":"../campus-escom/vendor/SMAAPass.js","shader-copy":"../campus-escom/vendor/CopyShader.js","shader-gtao":"../campus-escom/vendor/GTAOShader.js","shader-poisson":"../campus-escom/vendor/PoissonDenoiseShader.js","shader-luminosity":"../campus-escom/vendor/LuminosityHighPassShader.js","shader-output":"../campus-escom/vendor/OutputShader.js","shader-smaa":"../campus-escom/vendor/SMAAShader.js","simplex-noise":"../campus-escom/vendor/SimplexNoise.js"}}</script>
+  <script type="importmap">{"imports":{"three":"../campus-escom/vendor/three.module.js","orbit":"../campus-escom/vendor/OrbitControls.js","exporter":"../campus-escom/vendor/GLTFExporter.js","escena":"./escena.js","detalle-fino":"./detalle-fino.js","efectos":"../campus-escom/efectos.js","efectos-solar":"../campus-escom/efectos-solar.js","acabado-planteles":"./acabado-planteles.js","sky":"../campus-escom/vendor/Sky.js","post-composer":"../campus-escom/vendor/EffectComposer.js","post-pass":"../campus-escom/vendor/Pass.js","post-shader":"../campus-escom/vendor/ShaderPass.js","post-mask":"../campus-escom/vendor/MaskPass.js","post-render":"../campus-escom/vendor/RenderPass.js","post-gtao":"../campus-escom/vendor/GTAOPass.js","post-bloom":"../campus-escom/vendor/UnrealBloomPass.js","post-output":"../campus-escom/vendor/OutputPass.js","post-smaa":"../campus-escom/vendor/SMAAPass.js","shader-copy":"../campus-escom/vendor/CopyShader.js","shader-gtao":"../campus-escom/vendor/GTAOShader.js","shader-poisson":"../campus-escom/vendor/PoissonDenoiseShader.js","shader-luminosity":"../campus-escom/vendor/LuminosityHighPassShader.js","shader-output":"../campus-escom/vendor/OutputShader.js","shader-smaa":"../campus-escom/vendor/SMAAShader.js","simplex-noise":"../campus-escom/vendor/SimplexNoise.js","detalle-esime-azcapotzalco":"./detalle-esime-azcapotzalco.js","detalle-arquitectonico":"./detalle-arquitectonico.js","arquitectura":"./arquitectura.js"}}</script>
   <style>
     :root{font:15px/1.45 "Segoe UI",Arial,sans-serif;color:#262326;background:#edf1ed}
     body{margin:0;display:grid;grid-template-columns:19rem 1fr;height:100vh}
@@ -22,6 +22,7 @@
     main{position:relative;overflow:hidden}
     #rotulos{position:absolute;inset:0;pointer-events:none}
     .rotulo{position:absolute;transform:translate(-50%,-100%);background:#fffdf8e6;border:1px solid #c9c3b8;border-radius:4px;padding:0 .3rem;font-size:.75rem;white-space:nowrap}
+    #aviso{position:absolute;right:10px;bottom:10px;z-index:3;pointer-events:none;padding:2px 9px;border-radius:4px;background:#fffdf8e0;color:#741d3c;font-size:.85rem;font-weight:650}
     .rotulo.osm{color:#7a4d00;border-color:#d7b36a}
   </style>
 </head>
@@ -39,7 +40,7 @@
   <p id="estado"></p>
   <p style="font-size:.8rem;color:#6b665f">Geometría © colaboradores de OpenStreetMap (ODbL). Nombres según el croquis de cada plantel.</p>
 </aside>
-<main id="lienzo"><div id="rotulos"></div></main>
+<main id="lienzo"><div id="rotulos"></div><div id="aviso">copyright @gabrielhuav</div></main>
 <script type="module" src="generador.js"></script>
 </body>
 </html>

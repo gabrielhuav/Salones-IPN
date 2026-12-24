@@ -1,0 +1,42 @@
+# UPIIH · mapa 3D del Campus Hidalgo
+
+Mapa de la Unidad Profesional Interdisciplinaria de Ingeniería Campus Hidalgo (UPIIH), en San Agustín Tlaxiaca. Comparte el conjunto con el CECyT 16 «Hidalgo». El modelo se divide en 50 zonas y cada elemento indica su fuente y su certeza.
+
+Para verlo, abre [Visor_UPIIH_autonomo.html](Visor_UPIIH_autonomo.html). No necesita servidor.
+
+## Qué contiene
+
+- Quince construcciones: los ocho edificios del croquis, el arcotecho, la velaria, tres grupos de casetas, el taller de ISISA y la vigilancia.
+- Plazas, andadores, jardineras de tezontle, estacionamiento, dos canchas, muros, rejas y mallas.
+- Matorral, autos y personas ilustrativos, que se pueden ocultar.
+- Vista 3D y planta, ficha por zona y por edificio, hora del día y color por certeza.
+
+## Qué tan seguro es
+
+| Letra | Significado | Elementos |
+| --- | --- | ---: |
+| A | Documentado en el croquis y las fotos del IPN | 35 |
+| B | Posición documentada, con medidas o detalle estimados | 24 |
+| C | Existe, pero su posición o tamaño están estimados | 16 |
+| D | Ilustrativo, sin fuente propia | Matorral, autos y personas |
+
+Las construcciones C llevan un contorno ámbar punteado en el modelo y el signo ≈ en su nombre. El detalle está en la [revisión de las 50 zonas](REVISION_50_ZONAS.md) y en las [fuentes](FUENTES.md).
+
+## Cómo se modifica
+
+1. Edita [levantamiento.mjs](levantamiento.mjs) (inventario en píxeles del croquis) o [zonas.mjs](zonas.mjs) (trabajo por zona). [control.json](control.json) guarda los puntos de ajuste.
+2. Ejecuta desde la raíz del repositorio:
+
+```sh
+node campus-upiih/construir-maqueta.mjs
+node campus-upiih/construir-visor.mjs
+```
+
+3. Exporta los GLB y los planos. Hay dos formas:
+   - Con navegador: `node campus-upiih/servidor.mjs`, abre `http://127.0.0.1:8797/campus-upiih/` y pulsa **Exportar GLB y PNG**.
+   - Sin navegador: `UPIIH_NODO=<carpeta> xvfb-run -a node campus-upiih/exportar-nodo.mjs`, donde la carpeta contiene los paquetes `gl` y `@napi-rs/canvas`.
+4. Comprueba el resultado con `node verificar-campus-upiih.mjs`, y con `node sitio-web/construir.mjs` y `node sitio-web/verificar.mjs` si cambió el visor.
+
+`exportar-nodo.mjs capturas <carpeta>` dibuja las vistas de [vistas.json](vistas.json).
+
+UPIIH no usa `generador-planteles/` porque ese proceso parte de huellas de OpenStreetMap y de imagen de Esri, que no se pudieron consultar. Si se obtienen, conviene contrastar este modelo con ellas.

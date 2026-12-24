@@ -33,3 +33,7 @@ Las fuentes difieren sobre la disciplina del campo ovalado. En la lámina de la 
 ## Mapa móvil
 
 La app Android muestra este plantel en las vistas Mapa, 2D y 3D con huellas de OpenStreetMap y los identificadores de este croquis. [Fuentes, identificación y pendientes del mapa móvil](MAPA_MOVIL.md)
+
+## Detalle propio en 50 zonas
+
+Desde el 24 de diciembre de 2026 la maqueta 3D tiene fachadas, accesos, escalinatas, azoteas, pasillos, explanada, canchas y arbolado propios, trabajados en 50 zonas que cubren todo el predio. [Registro por zona, fuentes y pendientes](REVISION_50_ZONAS_2026-12-24.md) · [Láminas antes y después](laminas-50-zonas/) · [Código del detalle](detalle-propio.mjs)

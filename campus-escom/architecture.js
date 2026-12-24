@@ -1,8 +1,13 @@
 import * as THREE from 'three';
+import {crearTaller} from 'taller-zonas';
+import {crearDetalleEdificios} from 'detalle-edificios';
+import {crearDetalleExteriores} from 'detalle-exteriores';
 
 // Geometría propia de ESCOM. Niveles documentados; detalles de fachada interpretados de fotografías.
 export function createEscomArchitecture({data,world,X,Z,box,material,meshPoly,line,label,tree,registerEditable,roofColor}){
  const H=data.storeyHeight;
+ // Detalle por zonas (24 dic 2026): taller-zonas.js junta las piezas; detalle-edificios.js y detalle-exteriores.js dicen cuáles y de qué fuente salen.
+ const taller=crearTaller();
  function volume(parent,poly,y,h,color,name){
   const s=new THREE.Shape();poly.forEach((p,i)=>i?s.lineTo(X(p[0]),-Z(p[1])):s.moveTo(X(p[0]),-Z(p[1])));s.closePath();
   const m=new THREE.Mesh(new THREE.ExtrudeGeometry(s,{depth:h,bevelEnabled:false}),material(color));m.rotation.x=-Math.PI/2;m.position.y=y;m.name=name;m.castShadow=true;m.receiveShadow=true;parent.add(m);return m;
@@ -19,27 +24,27 @@ export function createEscomArchitecture({data,world,X,Z,box,material,meshPoly,li
   const depth=Math.hypot(X(p[5][0])-X(p[0][0]),Z(p[5][1])-Z(p[0][1]));
   const closed=width*.57,eave=h+.1,rise=1.05;
   box(frame,'Piso_terraza',width/2,.23,depth/2,width,.12,depth,'#aeaa99');
-  box(frame,'Cocina_y_mostrador',closed/2,h/2,depth/2,closed,h,depth,'#983f46');
-  for(const z of [.04,depth-.04])box(frame,'Ventana_taller_cafeteria',closed/2,h*.6,z,closed*.73,h*.31,.12,'#afb5a4');
+  box(frame,'Cocina_y_mostrador',closed/2,h/2,depth/2,closed,h,depth,'#9c5b45');
+  for(const z of [.04,depth-.04])box(frame,'Ventana_taller_cafeteria',closed/2,h*.6,z,closed*.73,h*.31,.12,'#7f9499');
   for(const z of [depth*.25,depth*.74]){
    box(frame,'Ventanilla_de_servicio',closed,h*.60,z,.09,h*.34,depth*.34,'#aab8aa');
    box(frame,'Repisa_de_servicio',closed+.18,h*.41,z,.44,.11,depth*.35,'#d2ccba');
   }
   for(const z of [.25,depth*.34,depth*.66,depth-.25])box(frame,'Columna_del_comedor',width-.26,eave/2,z,.20,eave,.20,'#c3c5bb');
   for(const [from,to,ya,yb] of [[0,closed,eave,eave+rise],[closed,width,eave+rise,eave]]){
-   const panel=box(frame,'Cubierta_de_lamina', (from+to)/2,(ya+yb)/2,depth/2,Math.hypot(to-from,yb-ya),.16,depth,'#afb4ac');
+   const panel=box(frame,'Cubierta_de_lamina', (from+to)/2,(ya+yb)/2,depth/2,Math.hypot(to-from,yb-ya),.16,depth,'#b5b1a8');
    panel.rotation.z=Math.atan2(yb-ya,to-from);
    for(let k=1;k<=6;k++){
-    const t=k/7;box(frame,'Nervio_de_lamina',from+(to-from)*t,ya+(yb-ya)*t+.10,depth/2,.08,.07,depth,'#bdc2ba');
+    const t=k/7;box(frame,'Nervio_de_lamina',from+(to-from)*t,ya+(yb-ya)*t+.10,depth/2,.08,.07,depth,'#c3bfb5');
    }
   }
   // Los bordes de lámina conservan el contorno exterior del pabellón que ya fija el PNG.
   for(let i=0;i<p.length;i++){
    const a=p[i],b=p[(i+1)%p.length],dx=X(b[0])-X(a[0]),dz=Z(b[1])-Z(a[1]),length=Math.hypot(dx,dz);
    const edge=new THREE.Group();edge.name='Remate_de_alero';edge.position.set((X(a[0])+X(b[0]))/2,eave,(Z(a[1])+Z(b[1]))/2);edge.rotation.y=Math.atan2(dx,dz);g.add(edge);
-   box(edge,'Borde_de_cubierta',.28,.06,0,.70,.13,length,'#a9afa8');
+   box(edge,'Borde_de_cubierta',.28,.06,0,.70,.13,length,'#aeaaa1');
    const bays=Math.max(1,Math.round(length/4.6));
-   for(let k=0;k<=bays;k++)box(edge,'Cabeza_de_correa',.36,.04,-length/2+k*length/bays,.55,.16,.50,'#aeb2a9');
+   for(let k=0;k<=bays;k++)box(edge,'Cabeza_de_correa',.36,.04,-length/2+k*length/bays,.55,.16,.50,'#b3afa6');
   }
  }
  function coffeeKiosk(b,g,h){
@@ -110,14 +115,7 @@ export function createEscomArchitecture({data,world,X,Z,box,material,meshPoly,li
     for(const y of [h*.23,h*.48,h*.72])box(frame,'Junta_en_panel',x,y,-.012,width*.19,.045,.03,'#a2aaa7');
     box(frame,'Despiece_vertical_portada',x,base+h*.62,-.012,.045,h*.76,.03,'#a2aaa7');
    }
-   // La plataforma y los mástiles del frente LAB no sustituyen el asta editable existente.
-   // Se mantienen entre la franja al pie de la fachada y la diagonal de la explanada.
-   box(frame,'Plataforma_baja_de_mastiles_LAB',width*.78,.41,-3.52,6.7,.30,1.24,'#b5b5ae');
-   box(frame,'Coronamiento_plataforma_LAB',width*.78,.58,-3.52,6.7,.04,1.24,'#c3c5bd');
-   for(const dx of [-2.45,-.82,.82,2.45]){
-    const mast=new THREE.Mesh(new THREE.CylinderGeometry(.045,.071,6.4,8),material('#b8c2c0'));
-    mast.name='Mastil_de_la_plataforma_LAB';mast.position.set(width*.78+dx,3.79,-3.52);frame.add(mast);
-   }
+   // La plataforma con mástiles del frente LAB está en detalle-exteriores.js (zona 21).
   }else{
    for(const y of [base+h*.52,base+h*.90])box(frame,'Banda_de_concreto_frente_plaza',width/2,y,depth/2,width,h*.19,depth,'#d2d2c8');
    box(frame,'Galeria_acristalada_alta',width/2,base+h*.72,depth-.12,width,h*.22,.20,'#607371');
@@ -135,106 +133,16 @@ export function createEscomArchitecture({data,world,X,Z,box,material,meshPoly,li
    for(let i=0;i<7;i++)box(frame,'Arranque_escalera_explanada',landing,base+.07+i*.063,.11+i*.18,stairWidth,.14+i*.126,.19,'#bcb9aa');
   }
  }
- // Paños y juntas visibles, sin abrir vanos ni añadir salientes a la planta baja.
- function documentedFacade(b,pi,i,f,len,bays,h){
-  const isOne=b.id==='1'&&i===2;
-  const isTwo=b.id==='2'&&i===2;
-  const isFour=b.id==='4'&&[0,1,2].includes(i);
-  const isGov=b.id==='GOB'&&pi===0&&i===0;
-  const isAud=b.id==='AUD'&&i===1;
-  if(isOne){
-   box(f,'Solera_clara_de_PB_1',.368,.34,0,.007,.14,len-.10,'#d2cebd');
-  }
-  if(isTwo||isFour){
-   for(let k=1;k<b.floors;k++){
-    const y=.25+k*H,addedGallery=len>15;
-    const wall=addedGallery?.48:.37;
-    for(let j=1;j<bays;j++)box(f,'Junta_vertical_de_antepecho_'+b.id,wall,y+(addedGallery?H*.23:.64),-len/2+j*len/bays,.014,addedGallery?H*.45:1.20,.041,'#a6ada9');
-    if(addedGallery){
-     box(f,'Junta_horizontal_de_antepecho_'+b.id,.482,y+H*.24,0,.014,.042,len-.10,'#b2b6ae');
-     if(isFour)box(f,'Linea_clara_del_canto_4',.505,y+H*.96,0,.012,.073,len-.10,'#f2f0e4');
-     if(isTwo)box(f,'Paño_malva_tras_antepecho_2',.137,y+H*.56,0,.016,.41,len-.10,'#756870');
-    }
-   }
-  }
-  if(isGov){
-   const y=h*.73;
-   box(f,'Franja_acristalada_frente_exterior_Gobierno',.27,y,0,.07,1.01,len*.93,'#304649');
-   for(let j=1;j<14;j++)box(f,'Parteluz_frente_exterior_Gobierno',.312,y,(j/14-.5)*len*.93,.015,.99,.037,'#7c8a87');
-  }
-  if(isAud){
-   // La memoria fotográfica muestra un paño largo opaco adosado al Gobierno.
-   box(f,'Pano_ciego_claro_del_Auditorio',.24,h*.59,0,.28,h*.76,len-.1,'#deddd2');
-   for(let j=1;j<6;j++)box(f,'Junta_pano_Auditorio',.382,h*.59,(j/6-.5)*len,.010,h*.73,.034,'#c0c3b9');
-  }
- }
+ const detalle=crearDetalleEdificios({taller,data,X,Z,volume,box,roofColor:b=>roofColor?roofColor(b):b.roof}),exteriores=crearDetalleExteriores({taller,data,world,X,Z});
  function renderBuilding(b,g){
-  const h=b.floors*H,academic=['academic','government'].includes(b.detail);
+  const h=b.floors*H;
   if(b.id==='CAF'){cafeteria(b,g,h);return;}
   if(b.id==='CAFE'){coffeeKiosk(b,g,h);return;}
-  for(const [pi,p]of b.polygons.entries()){
-   const front=b.id==='LAB'?6:b.id==='GOB'&&pi===2?0:-1;
-   let body=p;
-   if(front>=0){
-    const a=p[front],c=p[(front+1)%p.length],length=Math.hypot(c[0]-a[0],c[1]-a[1]);
-    const setback=b.id==='LAB'?2.12:1.55;
-    body=p.map((v,i)=>{
-     if(i!==front&&i!==(front+1)%p.length)return v;
-     const neighbor=p[(i+(i===front?-1:1)+p.length)%p.length];
-     const dx=neighbor[0]-v[0],dz=neighbor[1]-v[1];
-     const normalDistance=Math.abs((c[0]-a[0])*dz-(c[1]-a[1])*dx)/length;
-     return [v[0]+dx*setback/normalDistance,v[1]+dz*setback/normalDistance];
-    });
-   }
-   volume(g,body,.25,h,academic?'#687b7d':'#c9c8bd',b.id+'_cuerpo_'+pi);
-   volume(g,p,h+.25,.18,roofColor?roofColor(b):b.roof,b.id+'_cubierta');
-   if(front>=0)publicFront(b,g,p,h);
-   const area=p.reduce((s,a,i)=>{const b=p[(i+1)%p.length];return s+a[0]*b[1]-b[0]*a[1];},0),winding=Math.sign(area);
-   for(let i=0;i<p.length;i++){
-    if(i===front)continue;
-    const a=p[i],bq=p[(i+1)%p.length],dx=X(bq[0])-X(a[0]),dz=Z(bq[1])-Z(a[1]),len=Math.hypot(dx,dz);if(len<1)continue;
-    const f=new THREE.Group();f.position.set((X(a[0])+X(bq[0]))/2,0,(Z(a[1])+Z(bq[1]))/2);f.rotation.y=Math.atan2(dx,dz)+(winding<0?Math.PI:0);f.name=b.id+'_fachada_'+pi+'_'+i;g.add(f);
-    const bays=Math.max(1,Math.round(len/4.6)),bay=len/bays;
-    const returnFour=b.id==='4'&&[0,1,11].includes(i);
-    const gallery=returnFour||(['1','2','3','4','LAB'].includes(b.id)&&len>15);
-    if(gallery){
-     for(let floor=1;floor<b.floors;floor++){
-      const y=.25+H*floor;
-      box(f,'Antepecho_corrido',.22,y+H*.24,0,.52,H*.48,len,'#d7d9d0');
-      box(f,'Banda_retranqueada',.05,y+H*.68,0,.16,H*.40,len,'#364747');
-      box(f,'Canto_claro_de_losa',.23,y+H*.94,0,.55,H*.12,len,'#e5e5db');
-      for(let j=1;j<bays;j++)box(f,returnFour?'Soporte_retranqueado_del_retorno_4':'Marco_de_la_galeria',.15,y+H*.68,-len/2+j*bay,.12,H*.40,returnFour?.22:.10,returnFour?'#c5c7bf':'#82918b');
-     }
-    }
-    for(let level=0;level<(gallery?1:b.floors);level++){
-     const y=.25+H*level;
-     const oneBase=b.id==='1'&&i===2&&level===0;
-     box(f,oneBase?'Acabado_malva_de_PB_1':'Franja_horizontal_concreto',.17,y+.65,0,.4,1.3,len,oneBase?'#947d85':'#deded4');
-     box(f,'Losa_de_entrepiso',.28,y+H-.16,0,.7,.32,len,'#e9e7da');
-     for(let j=0;j<bays;j++){
-      const z=-len/2+(j+.5)*bay;
-      box(f,'Ventanal_retranqueado',.24,y+2.2,z,.08,1.48,bay-.6,b.detail==='cafeteria'?'#aac0b0':'#354b53');
-      for(const offset of [-.28,.28])box(f,'Parteluz_ventanal',.34,y+2.2,z+bay*offset,.07,1.48,.065,'#a4b0ab');
-     }
-    }
-    const columnHeight=gallery?H:h;
-    for(let j=0;j<=bays;j++)box(f,'Columna_estructural',.36,columnHeight/2+.25,-len/2+j*bay,.55,columnHeight,.5,'#e4e3d7');
-    box(f,'Pretil_continuo',.2,h+.38,0,.45,.36,len,'#d9d6c9');
-    documentedFacade(b,pi,i,f,len,bays,h);
-   }
-  }
-  // Núcleo de escalera en la posición de referencia de cada plano; el cuerpo queda dentro de la huella.
-  if(b.entry&&b.id!=='GOB'&&b.id!=='LAB'){const x=X(b.entry[0]),z=Z(b.entry[1]);
-   const e=new THREE.Group();e.name='Entrada_'+b.id;e.position.set(x,0,z);e.rotation.y=data.campusYaw;g.add(e);
-   box(e,'Puertas_de_acceso',0,1.45,0,3,2.4,.12,'#294c60');
-   for(let floor=1;floor<b.floors;floor++){
-    // Dos tramos pequeños esquemáticos, sin convertirlos en rutas accesibles verificadas.
-    for(let k=0;k<10;k++)box(e,'Escalera_nivel_'+floor,-.9,.25+(floor-1)*H+(k+.5)*H/20,-k*.2,1.6,.18,.24,'#bcbfb5');
-    for(let k=0;k<10;k++)box(e,'Retorno_escalera_nivel_'+floor,.9,.25+(floor-.5)*H+(k+.5)*H/20,-1.8+k*.2,1.6,.18,.24,'#bcbfb5');
-    box(e,'Descanso_escalera',0,.25+(floor-.5)*H,-2.15,3.4,.15,.8,'#d4d3c7');
-   }
-  }
+  if(b.id==='AUD'){detalle.auditorio(b,g);return;}
+  if(b.id==='GOB'){detalle.gobierno(b,g);publicFront(b,g,b.polygons[2],h);return;}
+  if(!detalle.aulas(b,g))for(const [i,p]of b.polygons.entries()){volume(g,p,.25,h,'#c9c8bd',b.id+'_cuerpo_'+i);volume(g,p,h+.25,.18,roofColor?roofColor(b):b.roof,b.id+'_cubierta');}
   if(b.id==='LAB'){
+   publicFront(b,g,b.polygons[0],h);
    const cfg=data.skylight;for(let i=0;i<8;i++){
     const t=(i+.5)/8,a=cfg.a,b=cfg.b,x=X(a[0]+(b[0]-a[0])*t),z=Z(a[1]+(b[1]-a[1])*t);
     const m=box(g,'Lucernario_Laboratorios',x,h+.6,z,12,.55,1.35,'#8aa9a7');m.rotation.y=data.campusYaw;
@@ -262,6 +170,8 @@ export function createEscomArchitecture({data,world,X,Z,box,material,meshPoly,li
   const p=area.polygon,xs=p.map(q=>X(q[0])),zs=p.map(q=>Z(q[1]));meshPoly(world,p,.28,south?'#81936a':'#c5b8a0','Área_de_estudio');
   for(let x=Math.min(...xs)+3;x<Math.max(...xs)-2;x+=5.5)for(let z=Math.min(...zs)+3;z<Math.max(...zs)-2;z+=5.5){
    if(!pointInsideRaw(x+895,z+390,p))continue;
+   // Ninguna mesa sobre un andador (tres del área sur lo tapaban).
+   if(data.walkways.some(w=>w.slice(1).some((q,i)=>{const ax=X(w[i][0]),az=Z(w[i][1]),dx=X(q[0])-ax,dz=Z(q[1])-az,t=Math.max(0,Math.min(1,((x-ax)*dx+(z-az)*dz)/(dx*dx+dz*dz)));return Math.hypot(x-ax-t*dx,z-az-t*dz)<2.4;})))continue;
    const g=new THREE.Group();g.name='Mesa_exterior';g.position.set(x,0,z);world.add(g);
    if(south){
     const concrete=material('#d1d4cb');
@@ -304,15 +214,14 @@ export function createEscomArchitecture({data,world,X,Z,box,material,meshPoly,li
    rule(Array.from({length:29},(_,k)=>{const t=k*Math.PI/28;return [.50+.41*Math.cos(t),v(.05+.21*Math.sin(t))];}),ochre);
   }
  }
- function principalGate(gate,x,z){
+ // Nodo del acceso en el modelo. El portón, la caseta y la pluma se dibujan en detalle-exteriores.js (zonas 05 y 17); la puerta de la
+ // cafetería sigue «por verificar» en los datos: sólo se marca con dos postes y un dintel abiertos.
+ function accesoAbierto(gate,x,z){
   const g=new THREE.Group();g.name='Acceso_'+gate.id;g.position.set(x,0,z);world.add(g);
-  // Dentro de la caja anterior de 0,20 × 2,40 × 3 m, dejando el centro sin cierre opaco.
-  box(g,'Travesano_superior_acceso',0,2.32,0,.20,.16,3,'#52666a');
-  for(const s of [-1,1]){
-   box(g,'Jamba_acceso',0,1.14,s*1.44,.20,2.28,.12,'#5d6d6f');
-   box(g,'Marco_fijo_lateral_acceso',0,1.14,s*1.06,.11,2.28,.082,'#667575');
-   for(const t of [1.16,1.24,1.32])box(g,'Barrote_fijo_lateral_acceso',0,1.14,s*t,.052,2.28,.047,'#667575');
-  }
+  if(gate.id!=='CAFETERIA')return;
+  g.rotation.y=data.campusYaw+Math.PI/2;
+  for(const s of [-1,1])box(g,'Jamba_acceso',0,1.3,s*1.5,.2,2.6,.2,'#52666a');
+  box(g,'Travesano_superior_acceso',0,2.62,0,.2,.16,3.2,'#52666a');
  }
  function pointInsideRaw(x,z,p){let inside=false;for(let i=0,j=p.length-1;i<p.length;j=i++)if((p[i][1]>z)!=(p[j][1]>z)&&x<(p[j][0]-p[i][0])*(z-p[i][1])/(p[j][1]-p[i][1])+p[i][0])inside=!inside;return inside;}
  function plazaPaving(plaza){
@@ -359,7 +268,7 @@ export function createEscomArchitecture({data,world,X,Z,box,material,meshPoly,li
    registerEditable('parking_'+p.id,p.name,'parking',g,{width:Math.max(...xs)-Math.min(...xs),depth:Math.max(...zs)-Math.min(...zs)});
    label(p.name,cx,1,cz,'place');
   }
-  for(const p of data.walkways)line(world,p.map(q=>[X(q[0]),Z(q[1])]),'#cfc2a8',2.4,.3);
+  for(const [i,p]of data.walkways.entries())line(world,p.map(q=>[X(q[0]),Z(q[1])]),i===0||i===12?'#c7a79b':'#cfc2a8',2.4,.3);
   for(const b of data.bridges)for(const level of [1,2]){
    const a=[X(b.a[0]),Z(b.a[1])],p=[X(b.b[0]),Z(b.b[1])],dx=p[0]-a[0],dz=p[1]-a[1],len=Math.hypot(dx,dz),g=new THREE.Group();g.name='Puente_entre_edificios_P'+level;g.position.set((a[0]+p[0])/2,level*H+.2,(a[1]+p[1])/2);g.rotation.y=Math.atan2(dx,dz);world.add(g);
    box(g,'Losa_puente',0,0,0,b.width,.22,len,'#d6d5c8');
@@ -369,10 +278,13 @@ export function createEscomArchitecture({data,world,X,Z,box,material,meshPoly,li
    }
   }
   for(const m of data.landmarks)marker(m);
-  for(const gate of data.gates){const x=X(gate.point[0]),z=Z(gate.point[1]);if(gate.id==='PRINCIPAL')principalGate(gate,x,z);else box(world,'Acceso_'+gate.id,x,1.2,z,.2,2.4,3,'#265f73');label(gate.name,x,4,z,'pedestrian');}
+  for(const gate of data.gates){const x=X(gate.point[0]),z=Z(gate.point[1]);accesoAbierto(gate,x,z);label(gate.name,x,4,z,'pedestrian');}
   // Bancas de la explanada: el asiento (0,40–0,60 m) descansa sobre dos apoyos que bajan al adoquín (0,33 m); antes flotaba sin patas.
   for(const a of data.benches){const g=new THREE.Group();g.name='Banca_explanada';g.position.set(X(a[0]),0,Z(a[1]));g.rotation.y=data.campusYaw;world.add(g);box(g,'Asiento',0,.5,0,2,.2,.55,'#c7c5b7');box(g,'Respaldo',0,.85,-.22,2,.65,.15,'#a7b4af');for(const dx of [-.75,.75])box(g,'Apoyo_de_banca',dx,.2,-.02,.14,.4,.42,'#b4b2a5');}
+  exteriores.construir(H);
   perimeterWall();
+  detalle.exterior(world);detalle.totems();
+  world.userData.zonasOmitidas=exteriores.cerrar();
  }
  // Barda perimetral sobre el contorno del predio (`site`), revisión por zonas del 17 dic 2026 a pedido de Gabriel. Deja vanos
  // en los accesos que caen sobre el borde (Gobierno, vehicular, 9 m; cafetería, 3,6 m) y donde un andador llega al borde (3,6 m).
@@ -390,6 +302,12 @@ export function createEscomArchitecture({data,world,X,Z,box,material,meshPoly,li
    const {frame}=facadeFrame(g,'Tramo_de_barda_'+i,a,b);
    for(const [r0,r1]of runs){
     const w=r1-r0;if(w<.3)continue;
+    // Hacia la avenida (lado norte y los primeros 40 m del oriente) hay reja de barrotes, no muro (Plan 2020, pp. 26–28).
+    if(i===0||(i===1&&r1<16)){exteriores.reja([X(a[0]),Z(a[1])],[X(b[0]),Z(b[1])],Math.max(0,r0),r1);continue;}
+    if(i===1&&r0<40&&r1>46){exteriores.reja([X(a[0]),Z(a[1])],[X(b[0]),Z(b[1])],r0,40);muro(frame,40,r1);continue;}
+    muro(frame,r0,r1);
+   }
+   function muro(frame,r0,r1){const w=r1-r0;
     box(frame,'Muro_de_barda',(r0+r1)/2,1.2,0,w,2.4,.25,'#cfc8b8');
     box(frame,'Albardilla_de_barda',(r0+r1)/2,2.45,0,w,.1,.35,'#b9b3a4');
     for(let t=r0;t<=r1+.01;t+=Math.max(1,w/Math.max(1,Math.round(w/6))))box(frame,'Pilastra_de_barda',Math.min(Math.max(t,r0+.2),r1-.2),1.25,0,.4,2.5,.4,'#c3bcab');
@@ -397,5 +315,5 @@ export function createEscomArchitecture({data,world,X,Z,box,material,meshPoly,li
   }
   g.userData.vanos=candidates.length;
  }
- return {renderBuilding,environment};
+ return {renderBuilding,environment,taller};
 }

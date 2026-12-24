@@ -99,14 +99,21 @@ for (const [slug, plantel] of Object.entries(planteles)) {
   }
 
   // Referencia aérea: la maqueta sale de la observación vigente y ningún tronco queda dentro de una construcción ni fuera del predio.
+  // Un plantel con generador propio (planteles.json → «propio») no tiene imagen aérea: se revisa su traza aproximada.
+  if (plantel.propio) {
+    const {verificarTraza} = await import(new URL(plantel.propio.replace('construir.mjs', 'verificar-traza.mjs'), raiz));
+    verificarTraza(maqueta, assert);
+  } else {
   const aerea = await leerJson(dir + 'referencia-aerea.json');
   const obs = maqueta.entorno.arbolesObservados;
-  assert(obs?.length && obs.length <= aerea.copas.length, `${slug}: arbolado observado`);
+  // Un predio sin copas observadas (UPIIZ, en zona semiárida) no lleva árboles.
+  assert(obs && (obs.length || !aerea.copas.length) && obs.length <= aerea.copas.length, `${slug}: arbolado observado`);
   assert.deepEqual(maqueta.entorno.sueloObservado, {pasto: aerea.pasto, pavimento: aerea.pavimento}, `${slug}: suelo observado al día (construir-maqueta.mjs)`);
   for (const e of maqueta.edificios) assert.equal(e.azotea, aerea.azoteas[e.id], `${slug}: tono de azotea de ${e.id}`);
   for (const p of obs) {
     assert(maqueta.predio.some(a => puntoEnAnillo(p, a)), `${slug}: árbol fuera del predio en ${p}`);
     assert(!maqueta.edificios.some(e => e.poligonos.some(q => puntoEnAnillo(p, q.exterior) && !q.interiores.some(h => puntoEnAnillo(p, h)))), `${slug}: árbol dentro de una construcción en ${p}`);
+  }
   }
 
   // Georreferencia: mismo contrato que ESCOM y esquinas reproducibles desde el origen y el encuadre.
@@ -153,4 +160,4 @@ for (const [slug, plantel] of Object.entries(planteles)) {
     png: `${geo.ancho}×${geo.alto}`, marcas: marcas.length, alturaMaxima: Number(lim.max[1].toFixed(1))});
 }
 console.table(resumen);
-console.log('ok: los siete planteles cumplen el contrato de georreferencia, PNG y GLB, y el visor autónomo está al día.');
+console.log(`ok: ${resumen.length} planteles cumplen el contrato de georreferencia, PNG y GLB, y el visor autónomo está al día.`);

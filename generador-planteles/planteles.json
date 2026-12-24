@@ -1,4 +1,12 @@
 {
+  "esia-tecamachalco": {
+    "nombre": "ESIA Tecamachalco",
+    "glb": "ESIA_Tecamachalco_IPN.glb",
+    "centro": [19.4300885, -99.2317722],
+    "areas": [
+      "way/1063808794"
+    ]
+  },
   "esime-azcapotzalco": {
     "nombre": "ESIME Azcapotzalco",
     "glb": "ESIME_Azcapotzalco_IPN.glb",
@@ -55,6 +63,33 @@
     ],
     "adicionales": [
       "way/167558032"
+    ]
+  },
+  "esca-tepepan": {
+    "nombre": "ESCA Tepepan",
+    "glb": "ESCA_Tepepan_IPN.glb",
+    "sinApp": true,
+    "areas": [
+      "way/452332417"
+    ]
+  },
+  "cics-milpa-alta": {
+    "nombre": "CICS Milpa Alta",
+    "glb": "CICS_Milpa_Alta_IPN.glb",
+    "propio": "campus-cics-milpa-alta/construir.mjs",
+    "nota": "Traza aproximada con generador propio, sin huellas de OSM ni imagen aérea. El contorno en OSM es way/673034514 y falta descargarlo.",
+    "areas": [
+      "way/673034514"
+    ]
+  },
+  "upiiz": {
+    "nombre": "UPIIZ Zacatecas",
+    "aviso": "Aproximado: suelo y techos vistos en Sentinel-2 a 10 m por píxel; fachadas, barda, cajones, naves y cafetería supuestos. Las 12 construcciones sin nombre las detectaron Google y Microsoft por computadora y falta confirmarlas.",
+    "glb": "UPIIZ_IPN.glb",
+    "centro": [22.7831409, -102.6160297],
+    "radioGrados": 0.006,
+    "areas": [
+      "way/847719752"
     ]
   }
 }

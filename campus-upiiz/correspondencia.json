@@ -1,0 +1,115 @@
+{
+ "fuente": "Los ocho edificios con nombre salen de OpenStreetMap y coinciden en número y uso con el Manual de Organización de la UPIIZ: dos de aulas, dos de laboratorios ligeros, dos de laboratorios pesados, Gobierno y cafetería. El croquis oficial del IPN no se ha podido consultar. Las huellas pequeñas de Google y Microsoft quedan sin identificar.",
+ "documento": {
+  "intro": "La web muestra UPIIZ Zacatecas en planta, relieve y 3D. La app Android todavía no lo incluye. El plano y el modelo se generan con [generador-planteles](../generador-planteles/README.md) y conservan los identificadores del [croquis web](index.html).",
+  "geometria": "Predio, ocho edificios con nombre, canchas, estacionamiento y caminos de OpenStreetMap, con base del 2026-12-05. Once huellas menores de Google Open Buildings y una de Microsoft ML Buildings, detectadas por computadora. Todo se leyó de Overture Maps 2026-12-16.0, bajo ODbL 1.0, © colaboradores de OpenStreetMap. [Extracto](osm.json) · [Fuentes](FUENTES.md) · [Licencia](https://www.openstreetmap.org/copyright).",
+  "exactitud": "La exactitud absoluta depende del trazado de OSM. Se comparó con Sentinel-2 a 10 m por píxel y los techos caen en su lugar; no se contrastó con imagen aérea de alta resolución ni con medidas de campo.",
+  "sinIdentificar": "La maqueta dibuja 12 construcciones que no están en OpenStreetMap. Las detectó un algoritmo de Google (11) o de Microsoft (1) sobre imagen satelital, así que alguna puede no existir. No llevan nombre."
+ },
+ "edificios": [
+  {
+   "id": "aulas-1",
+   "nombre": "Aulas 1",
+   "corto": "A1",
+   "osm": [
+    "way/847719736"
+   ],
+   "pisos": 3,
+   "pisosFuente": "building:levels=3 en OSM. La Jornada Zacatecas (10 jun 2026) habla de tres pisos en el edificio de aulas."
+  },
+  {
+   "id": "aulas-2",
+   "nombre": "Aulas 2",
+   "corto": "A2",
+   "osm": [
+    "way/847719737"
+   ],
+   "pisos": 3,
+   "pisosFuente": "building:levels=3 en OSM. La Jornada Zacatecas (10 jun 2026) habla de tres pisos en el edificio de aulas."
+  },
+  {
+   "id": "gobierno",
+   "nombre": "Gobierno: Gestión Escolar y auditorio",
+   "corto": "G",
+   "osm": [
+    "way/847719738"
+   ],
+   "pisos": 2,
+   "pisosFuente": "building:levels=2 en OSM."
+  },
+  {
+   "id": "ligeros-1",
+   "nombre": "Laboratorios Ligeros I",
+   "corto": "LL1",
+   "osm": [
+    "way/847719739"
+   ],
+   "pisos": 2,
+   "pisosFuente": "building:levels=2 en OSM."
+  },
+  {
+   "id": "ligeros-2",
+   "nombre": "Laboratorios Ligeros II",
+   "corto": "LL2",
+   "osm": [
+    "way/847719740"
+   ],
+   "pisos": 2,
+   "pisosFuente": "building:levels=2 en OSM."
+  },
+  {
+   "id": "pesados-1",
+   "nombre": "Laboratorios Pesados I",
+   "corto": "LP1",
+   "osm": [
+    "way/847719742"
+   ],
+   "pisos": 1,
+   "pisosFuente": "Aproximado: sin dato de niveles. Se dibuja como nave de una planta alta."
+  },
+  {
+   "id": "pesados-2",
+   "nombre": "Laboratorios Pesados II",
+   "corto": "LP2",
+   "osm": [
+    "way/847719741"
+   ],
+   "pisos": 1,
+   "pisosFuente": "Aproximado: sin dato de niveles. Se dibuja como nave de una planta alta."
+  },
+  {
+   "id": "cafeteria",
+   "nombre": "Cafeterías Empresariales",
+   "corto": "CAF",
+   "osm": [
+    "way/847719743"
+   ],
+   "pisos": 1,
+   "pisosFuente": "Aproximado: sin dato de niveles."
+  }
+ ],
+ "excluir": [
+  {
+   "osm": "way/911219816",
+   "motivo": "Es la bahía de ascenso frente al acceso peatonal. Corre a menos de 5 m del lindero y termina fuera de él: no se dibuja, porque la barda supuesta y las casetas quedarían en un lugar que OSM no registra."
+  }
+ ],
+ "omitidos": [
+  {
+   "id": "biblioteca",
+   "motivo": "La UPIIZ tiene biblioteca, prevista en Gobierno según su manual. Falta confirmar su lugar."
+  },
+  {
+   "id": "cecyt-18",
+   "motivo": "El CECyT 18 comparte el domicilio y laboratorios. No se documenta un edificio propio."
+  },
+  {
+   "id": "canchas-voleibol-fronton",
+   "motivo": "Un sitio de terceros las menciona. No están en OSM y no se distinguen a 10 m por píxel."
+  },
+  {
+   "id": "posgrado-polifuncional",
+   "motivo": "Edificios anunciados para la segunda fase. No hay prueba de que existan."
+  }
+ ]
+}

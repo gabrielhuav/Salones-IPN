@@ -80,3 +80,14 @@ Fuentes públicas de contraste: [croquis ICPC y distribución de espacios](https
 También se revisaron el mural del LAB, el portón del estacionamiento del Edificio 5, el Auditorio interior y la zona de motos. No se trasladaron al modelo. Varias vistas prueban su existencia pero no la posición exacta, la geometría completa o la condición actual necesaria para representarlas en el plano.
 
 No se modificaron los JSON de referencia, el inventario de 10 edificios, sus huellas, los IDs editables ni la red de 173 nodos, 233 aristas y 19 destinos. Se mantienen el encuadre, la transparencia de fondo y las tres esquinas de georreferencia del PNG de 1220 × 1420. Esto sigue siendo una maqueta visual y una red PB aproximada, sin evidencia nueva de transitabilidad o accesibilidad.
+
+## Detalle por 50 zonas · 24 de diciembre de 2026
+
+[Registro por zona](REVISION_DETALLE_50_ZONAS_2026-12-24.md). Fuentes consultadas además de los siete planos de 2022 y del croquis ICPC 2026:
+
+- Plan integral de regreso 2020, pp. 22–31: andador techado, cafetería, accesos, reja, estacionamiento, escaleras y multicancha.
+- Memoria gráfica del IPN 2023, p. 49: multicancha verde con líneas blancas, ocres y rojas. Comunicado IPN 066/2022: Edificio 5 de tres plantas y áreas de estudio con contactos. Comunicado IPN 194/2019: Auditorio.
+- Fotografías públicas de Flickr con licencia CC BY-NC-SA (maph65, 2014; c0d1g0, 2005; Vicfredboy y kahuazama, 2011): **sólo consulta**, no se copiaron ni se usan como textura.
+- Copas y cancha de concreto derivadas de Esri World Imagery z19 (17 dic 2026), ya registradas en `referencia-aerea.js` y `referencia-zona-1.js`.
+
+No se tomó ningún dato de Google Maps. Las fotos de alumnos del corpus de reconocimiento no se usaron ni se reproducen.
