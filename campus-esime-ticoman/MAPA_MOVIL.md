@@ -5,7 +5,7 @@ La app muestra ESIME Ticomán en las vistas Mapa, 2D y 3D. Este plantel no tiene
 ## Fuentes y precisión
 
 - **Geometría.** Huellas, superficies, caminos y árboles de OpenStreetMap, extracto con base del 2026-12-16. Datos bajo ODbL 1.0, © colaboradores de OpenStreetMap. [Extracto](osm.json) · [Licencia](https://www.openstreetmap.org/copyright).
-- **Identificación.** El plano del directorio que hoy publica el IPN (planouesimetic.jpg, consulta del 2026-12-24) sustituyó a la lámina con la que se dibujó el croquis web. Rotula cada edificio y, girado con el sur arriba, coincide con las huellas de OSM: el ajuste afín de ocho edificios, dos canchas y dos aviones deja entre 0.6 y 8 m de residuo (entre 0.6 y 4 m en los edificios). Con eso se identifican todas las construcciones. Corrección: el id `posgrado` estaba en la planta en cruz, que es la Biblioteca; Posgrado es el Edificio D. Los ids del croquis se conservan. Las construcciones que OSM no traza llevan huella aproximada de la lámina.
+- **Identificación.** El plano del directorio que hoy publica el IPN (planouesimetic.jpg, consulta del 2026-12-24) sustituyó a la lámina anterior, y desde el 2026-12-24 también es la base del croquis web. Rotula cada edificio y, girado con el sur arriba, coincide con las huellas de OSM: el ajuste afín de ocho edificios, dos canchas y dos aviones deja entre 0.6 y 8 m de residuo (entre 0.6 y 4 m en los edificios). Con eso se identifican todas las construcciones. Corrección: el id `posgrado` estaba en la planta en cruz, que es la Biblioteca; Posgrado es el Edificio D. Se conservan los ids que siguen existiendo en el plano. Las construcciones que OSM no traza llevan huella aproximada de la lámina.
 - **Imagen aérea.** Esri World Imagery (Esri, Maxar, Earthstar Geographics), z19, consulta del 2026-12-23. De ahí salen 314 árboles, las manchas de pasto y pavimento y el tono de 8 azoteas. Son estimaciones; la imagen no se guarda. [Datos derivados](referencia-aerea.json).
 - **Alturas.** Entrepiso estimado de 3.4 m, el mismo que ESCOM. Cada construcción indica de dónde sale su número de niveles.
 - **Georreferencia.** Proyección local equirectangular con origen en 19.5094432, -99.1337172. El plano y el GLB coinciden con OSM por construcción, por lo que no hay residuos internos que informar. La exactitud absoluta depende del trazado de OSM y no se contrastó con imagen ni con medidas de campo.
@@ -47,10 +47,5 @@ Ninguna: la maqueta sólo dibuja las construcciones identificadas.
 
 ## Pendientes de campo
 
-- `edificio-c1`: La lámina actual ya no usa C-1; hoy rotula un solo Edificio C (`edificio-c`).
-- `edificio-c2`: Igual que C-1.
-- `edificio-c3`: Igual que C-1.
-- `edificio-d`: El Edificio D de la lámina actual es el de Posgrado (`posgrado`).
-- `nave-contigua-hangar`: La lámina actual no la muestra.
 - Confirmar niveles, accesos y la identificación de las construcciones sin nombre.
 - Una red peatonal requiere trazar y validar caminos como en ESCOM antes de ofrecer rutas.

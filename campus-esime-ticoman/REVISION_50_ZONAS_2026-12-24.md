@@ -114,5 +114,5 @@ Se hicieron con la escena y los acabados del visor, sin navegador: el cielo y lo
 - **Observado:** forma general y materiales de los edificios con foto (A, D, Biblioteca, hangar), y el nombre y lugar de todos los rotulados.
 - **Aproximado:** alturas, medidas de vanos, interiores, equipos de azotea y todo lo que la tabla marca sin verificar. Cada grupo de `maqueta.json` lleva su nota con lo visto y lo supuesto.
 - **Fotos de fechas distintas:** la aérea oblicua es de hacia 1990. Un edificio pudo cambiar de color o de techo.
-- **Croquis web sin tocar:** [index.html](index.html) sigue la lámina anterior del IPN y ya no coincide con el plano actual. Rehacerlo mueve edificios, así que queda a decisión del autor.
+- **Croquis web:** ese mismo día se rehízo con el plano actual del IPN y las huellas de esta maqueta. Ver el [README](README.md).
 - No es un levantamiento y no hubo visita.
