@@ -370,7 +370,8 @@ export async function construir(slug) {
 
   // Detalle propio del plantel (opcional): campus-<slug>/detalle-50-zonas.mjs completa la maqueta sin tocar huellas, IDs ni encuadre.
   const detalle50 = path.join(carpeta, 'detalle-50-zonas.mjs');
-  if (await fs.access(detalle50).then(() => true, () => false)) (await import(pathToFileURL(detalle50))).aplicar(maqueta);
+  // Zacatenco tiene un archivo con el mismo nombre que es un script (escribe detalle-50-zonas.json): sólo se importa el que exporta aplicar().
+  if (/export function aplicar\b/.test(await fs.readFile(detalle50, 'utf8').catch(() => ''))) (await import(pathToFileURL(detalle50))).aplicar(maqueta);
 
   const esquina = (x, z) => pr.aGrados([x, z]).map(v => Number(v.toFixed(10)));
   const georreferencia = {
