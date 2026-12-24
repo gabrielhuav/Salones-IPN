@@ -3,406 +3,73 @@ window.MAPA_IPN = {
   titulo: "Escuela Superior de Medicina",
   descripcion: "Localiza edificios, aulas prefabricadas, auditorio y estacionamientos con la numeración oficial. La entrada principal está en la esquina de Plan de San Luis y Salvador Díaz Mirón.",
   fuente: "https://www.esm.ipn.mx/conocenos/instalaciones.html",
-  ancho: 1078,
-  alto: 1000,
-  contorno: [[48,36],[1044,20],[1051,626],[1058,626],[1058,978],[81,961],[20,881]],
-  // Predios de la escuela, para dividirlos en 50 zonas (generador-planteles/zonas-predio.mjs).
-  predios: [[[48,36],[1044,20],[1051,626],[1058,626],[1058,978],[81,961],[20,881]]],
+  atribucion: "© colaboradores de OpenStreetMap",
+  urlAtribucion: "https://www.openstreetmap.org/copyright",
+  ancho: 1051,
+  alto: 980,
+  metrosPorUnidad: 0.2299,
+  contorno: [[152, 35], [35, 765], [842, 921], [927, 945], [1009, 226], [1016, 163]],
+  predios: [[[152, 35], [35, 765], [842, 921], [927, 945], [1009, 226], [1016, 163]]],
   elementos: [
-    {
-      id: "070", nombre: "Edificio de Laboratorios", tipo: "edificio", corto: "70",
-      poligono: [[161,101],[800,142],[794,265],[670,257],[668,316],[603,311],[607,253],[341,236],[339,294],[281,288],[281,231],[155,224]],
-      altura: 56, etiqueta: [478,191],
-      niveles: 4, fuenteNiveles: "Planta baja y tres pisos. Directorio de instalaciones de la ESM.",
-      detalle: "Servicio Médico en planta baja; laboratorios, academias y aulas 036 a 073 en los tres pisos altos; Educación Quirúrgica arriba. Fachada con cuatro hileras de ventanas y dos cuerpos de acceso salientes."
-    },
-    {
-      id: "004", nombre: "Edificio de Gobierno", tipo: "edificio", corto: "04",
-      poligono: [[239,503],[331,507],[330,579],[376,603],[403,658],[483,659],[474,803],[215,780],[224,576],[234,575]],
-      altura: 56, etiqueta: [331,678],
-      niveles: 4, fuenteNiveles: "Planta baja y tres pisos. Directorio de instalaciones de la ESM.",
-      detalle: "Planta en L. Gestión Escolar y Titulación abajo, Dirección y subdirecciones en el primer piso, auditorio Rosa María Puente Prieto en el segundo y cómputo en el tercero. Muro claro con el escudo de la escuela en la esquina de la entrada."
-    },
-    {
-      id: "071", nombre: "Edificio de Posgrado", tipo: "edificio", corto: "71",
-      poligono: [[496,656],[684,667],[674,820],[487,807]],
-      altura: 56, etiqueta: [585,737],
-      niveles: 4, fuenteNiveles: "Planta baja y tres pisos. Directorio de instalaciones de la ESM.",
-      detalle: "Medicina del Deporte y Biología Molecular en planta baja; Informática, Control Escolar y auditorio Dr. Ricardo Yáñez en el segundo piso. Ventana corrida entre franjas claras."
-    },
-    {
-      id: "060", nombre: "Anexo Aulas (Anexo II)", tipo: "edificio", corto: "60",
-      poligono: [[250,313],[344,318],[337,442],[245,436]],
-      altura: 42, etiqueta: [294,377],
-      niveles: 3, fuenteNiveles: "Planta baja y dos pisos. Directorio de instalaciones de la ESM.",
-      detalle: "Aulas 016 a 032 en tres niveles."
-    },
-    {
-      id: "011", nombre: "Biblioteca", tipo: "edificio", corto: "11",
-      poligono: [[71,261],[175,268],[165,419],[161,476],[58,469]],
-      altura: 28, etiqueta: [116,368],
-      niveles: 2, fuenteNiveles: "Planta baja y primer piso. Directorio de instalaciones de la ESM.",
-      detalle: "Acervo, sala de consulta y Servicios Estudiantiles abajo; aulas de informática arriba. Entrada acristalada."
-    },
-    {
-      id: "011-terraza", nombre: "Vestíbulo exterior de la Biblioteca", tipo: "andador", corto: "",
-      poligono: [[166,419],[178,420],[172,503],[111,498],[113,476],[161,476]],
-      altura: 0, etiqueta: [170,448],
-      detalle: "Piso de acceso al costado y al sur de la Biblioteca."
-    },
-    {
-      id: "008", nombre: "Auditorio Principal Dr. Mariano Vázquez Rodríguez", tipo: "edificio", corto: "08",
-      poligono: [[457,388],[573,322],[638,388],[623,407],[586,516],[557,554],[496,534],[451,483],[425,421],[453,411]],
-      altura: 28, etiqueta: [535,437],
-      niveles: 2, fuenteNiveles: "El directorio cita planta de acceso y primer piso.",
-      detalle: "Planta en abanico con pórtico curvo de columnas y cubierta escalonada. Difusión Cultural está en el primer piso."
-    },
-    {
-      id: "008-escalinata", nombre: "Escalinata del Auditorio", tipo: "andador", corto: "",
-      poligono: [[450,491],[486,521],[392,621],[364,600]],
-      altura: 0, etiqueta: [425,556],
-      detalle: "Une el pórtico del Auditorio con el Edificio de Gobierno."
-    },
-    {
-      id: "046", nombre: "Servicios Generales", tipo: "edificio", corto: "46",
-      poligono: [[843,145],[925,149],[919,273],[837,268]],
-      altura: 28, etiqueta: [881,209],
-      niveles: 2, fuenteNiveles: "Planta baja y primer piso. Directorio de instalaciones de la ESM.",
-      detalle: "Aulas 046 a 048 y 069 y Diplomados abajo; laboratorios de biomedicina arriba. Muros de piedra oscura y ventana corrida."
-    },
-    {
-      id: "048", nombre: "Subestación Eléctrica", tipo: "edificio", corto: "48",
-      poligono: [[753,76],[801,80],[798,119],[751,116]],
-      altura: 14, etiqueta: [776,98],
-      niveles: 1, fuenteNiveles: "Un nivel en el mapa 2026.",
-      detalle: "El mapa 2026 la sitúa entre los edificios 70 y 46."
-    },
-    {
-      id: "061-1", nombre: "Aulas prefabricadas 61, módulo 1", tipo: "edificio", corto: "",
-      poligono: [[934,156],[975,158],[972,213],[932,211]],
-      altura: 14, etiqueta: [953,184],
-      niveles: 1, fuenteNiveles: "Sólo planta baja. Directorio de instalaciones de la ESM.",
-      detalle: "Grupo de aulas 049 a 054. El croquis dibuja siete módulos y no rotula cada uno."
-    },
-    {
-      id: "061-2", nombre: "Aulas prefabricadas 61, módulo 2", tipo: "edificio", corto: "",
-      poligono: [[976,187],[1016,189],[1014,241],[974,239]],
-      altura: 14, etiqueta: [995,214],
-      niveles: 1, fuenteNiveles: "Sólo planta baja. Directorio de instalaciones de la ESM.",
-      detalle: "Grupo de aulas 049 a 054. El croquis dibuja siete módulos y no rotula cada uno."
-    },
-    {
-      id: "061-3", nombre: "Aulas prefabricadas 61, módulo 3", tipo: "edificio", corto: "",
-      poligono: [[931,217],[972,220],[969,272],[929,269]],
-      altura: 14, etiqueta: [950,244],
-      niveles: 1, fuenteNiveles: "Sólo planta baja. Directorio de instalaciones de la ESM.",
-      detalle: "Grupo de aulas 049 a 054. El croquis dibuja siete módulos y no rotula cada uno."
-    },
-    {
-      id: "061-4", nombre: "Aulas prefabricadas 61, módulo 4", tipo: "edificio", corto: "",
-      poligono: [[972,243],[1013,245],[1010,296],[969,294]],
-      altura: 14, etiqueta: [991,270],
-      niveles: 1, fuenteNiveles: "Sólo planta baja. Directorio de instalaciones de la ESM.",
-      detalle: "Grupo de aulas 049 a 054. El croquis dibuja siete módulos y no rotula cada uno."
-    },
-    {
-      id: "061-5", nombre: "Aulas prefabricadas 61, módulo 5", tipo: "edificio", corto: "",
-      poligono: [[928,274],[968,277],[966,329],[926,326]],
-      altura: 14, etiqueta: [947,302],
-      niveles: 1, fuenteNiveles: "Sólo planta baja. Directorio de instalaciones de la ESM.",
-      detalle: "Grupo de aulas 049 a 054. El croquis dibuja siete módulos y no rotula cada uno."
-    },
-    {
-      id: "061-6", nombre: "Aulas prefabricadas 61, módulo 6", tipo: "edificio", corto: "61",
-      poligono: [[880,277],[928,279],[926,326],[878,324]],
-      altura: 14, etiqueta: [903,302],
-      niveles: 1, fuenteNiveles: "Sólo planta baja. Directorio de instalaciones de la ESM.",
-      detalle: "Grupo de aulas 049 a 054. El croquis dibuja siete módulos y no rotula cada uno."
-    },
-    {
-      id: "061-7", nombre: "Aulas prefabricadas 61, módulo 7", tipo: "edificio", corto: "",
-      poligono: [[969,298],[1010,300],[1008,352],[967,349]],
-      altura: 14, etiqueta: [989,325],
-      niveles: 1, fuenteNiveles: "Sólo planta baja. Directorio de instalaciones de la ESM.",
-      detalle: "Grupo de aulas 049 a 054. El croquis dibuja siete módulos y no rotula cada uno."
-    },
-    {
-      id: "062", nombre: "Aulas prefabricadas 62", tipo: "edificio", corto: "62",
-      poligono: [[685,361],[721,363],[715,499],[680,495]],
-      altura: 14, etiqueta: [700,429],
-      niveles: 1, fuenteNiveles: "Un nivel en el mapa 2026.",
-      detalle: "Nave angosta entre el Auditorio y Cirugía. El número sale del mapa 2026."
-    },
-    {
-      id: "022", nombre: "Cirugía", tipo: "edificio", corto: "22",
-      poligono: [[732,365],[804,370],[795,519],[724,513]],
-      altura: 14, etiqueta: [764,442],
-      niveles: 1, fuenteNiveles: "Un nivel en el mapa 2026.",
-      detalle: "Departamento de Cirugía, a un lado del Bioterio. El número sale del mapa 2026."
-    },
-    {
-      id: "009", nombre: "Bioterio", tipo: "edificio", corto: "09",
-      poligono: [[831,370],[914,376],[904,614],[818,607]],
-      altura: 14, etiqueta: [867,492],
-      niveles: 1, fuenteNiveles: "Un nivel alto en el mapa 2026; por confirmar.",
-      detalle: "Nave larga junto a Cirugía. El número sale del mapa 2026."
-    },
-    {
-      id: "009-anexos", nombre: "Cuerpos contiguos al Bioterio", tipo: "edificio", corto: "",
-      poligono: [[923,378],[979,381],[967,617],[910,613]],
-      altura: 14, etiqueta: [945,498],
-      niveles: 1, fuenteNiveles: "Un nivel en el mapa 2026.", identificado: false,
-      detalle: "El croquis los dibuja sin número y el mapa 2026 muestra volúmenes bajos."
-    },
-    {
-      id: "073", nombre: "Laboratorios 73", tipo: "edificio", corto: "73",
-      poligono: [[661,544],[790,554],[787,597],[659,586]],
-      altura: 14, etiqueta: [725,570],
-      niveles: 1, fuenteNiveles: "Un nivel en el mapa 2026.",
-      detalle: "Al sur de Cirugía. El número sale del mapa 2026."
-    },
-    {
-      id: "020", nombre: "Mantenimiento y Servicio", tipo: "edificio", corto: "20",
-      poligono: [[680,499],[713,502],[709,545],[676,542]],
-      altura: 14, etiqueta: [694,522],
-      niveles: 1, fuenteNiveles: "Un nivel en el mapa 2026.",
-      detalle: "Al sur de las aulas 62. El número sale del mapa 2026."
-    },
-    {
-      id: "025", nombre: "Talleres", tipo: "edificio", corto: "25",
-      poligono: [[538,564],[642,577],[640,654],[537,647]],
-      altura: 14, etiqueta: [589,610],
-      niveles: 1, fuenteNiveles: "Un nivel en el mapa 2026.",
-      detalle: "Conjunto de cuartos entre el Auditorio y Posgrado. El número sale del mapa 2026."
-    },
-    {
-      id: "014", nombre: "Cafetería", tipo: "edificio", corto: "14",
-      poligono: [[241,457],[334,462],[331,507],[239,502]],
-      altura: 28, etiqueta: [286,482],
-      niveles: 2, fuenteNiveles: "Altura dibujada en el mapa 2026; por confirmar.",
-      detalle: "Entre el Anexo Aulas y Gobierno. El número sale del mapa 2026."
-    },
-    {
-      id: "cuarto-basura", nombre: "Cuarto de Recolección de Basura", tipo: "edificio", corto: "C",
-      poligono: [[963,651],[1014,655],[1008,728],[959,725]],
-      altura: 14, etiqueta: [986,689],
-      niveles: 1, fuenteNiveles: "Un nivel en el mapa 2026.",
-      detalle: "Al final del andador quebrado, junto a Avenida de los Maestros."
-    },
-    {
-      id: "cuerpo-maestros", nombre: "Construcción junto a Avenida de los Maestros", tipo: "edificio", corto: "",
-      poligono: [[977,452],[1036,456],[1032,526],[974,521]],
-      altura: 14, etiqueta: [1005,489],
-      niveles: 1, fuenteNiveles: "Estimado por su tamaño.", identificado: false,
-      detalle: "Dibujada sin número. Uso por confirmar."
-    },
-    {
-      id: "072-1", nombre: "Aulas prefabricadas nuevas 72, módulo 1", tipo: "edificio", corto: "",
-      poligono: [[588,832],[629,832],[629,866],[588,866]],
-      altura: 14, etiqueta: [608,849],
-      niveles: 1, fuenteNiveles: "Sólo planta baja. Directorio de instalaciones de la ESM.",
-      detalle: "Grupo de aulas A, B y C. El croquis dibuja nueve módulos y no rotula cada uno."
-    },
-    {
-      id: "072-2", nombre: "Aulas prefabricadas nuevas 72, módulo 2", tipo: "edificio", corto: "",
-      poligono: [[635,833],[678,833],[678,869],[635,869]],
-      altura: 14, etiqueta: [656,851],
-      niveles: 1, fuenteNiveles: "Sólo planta baja. Directorio de instalaciones de la ESM.",
-      detalle: "Grupo de aulas A, B y C. El croquis dibuja nueve módulos y no rotula cada uno."
-    },
-    {
-      id: "072-3", nombre: "Aulas prefabricadas nuevas 72, módulo 3", tipo: "edificio", corto: "",
-      poligono: [[635,877],[678,877],[678,912],[635,912]],
-      altura: 14, etiqueta: [656,894],
-      niveles: 1, fuenteNiveles: "Sólo planta baja. Directorio de instalaciones de la ESM.",
-      detalle: "Grupo de aulas A, B y C. El croquis dibuja nueve módulos y no rotula cada uno."
-    },
-    {
-      id: "072-4", nombre: "Aulas prefabricadas nuevas 72, módulo 4", tipo: "edificio", corto: "",
-      poligono: [[684,836],[726,836],[726,872],[684,872]],
-      altura: 14, etiqueta: [705,854],
-      niveles: 1, fuenteNiveles: "Sólo planta baja. Directorio de instalaciones de la ESM.",
-      detalle: "Grupo de aulas A, B y C. El croquis dibuja nueve módulos y no rotula cada uno."
-    },
-    {
-      id: "072-5", nombre: "Aulas prefabricadas nuevas 72, módulo 5", tipo: "edificio", corto: "72",
-      poligono: [[684,880],[726,880],[726,917],[684,917]],
-      altura: 14, etiqueta: [705,898],
-      niveles: 1, fuenteNiveles: "Sólo planta baja. Directorio de instalaciones de la ESM.",
-      detalle: "Grupo de aulas A, B y C. El croquis dibuja nueve módulos y no rotula cada uno."
-    },
-    {
-      id: "072-6", nombre: "Aulas prefabricadas nuevas 72, módulo 6", tipo: "edificio", corto: "",
-      poligono: [[684,923],[726,923],[726,960],[684,960]],
-      altura: 14, etiqueta: [705,942],
-      niveles: 1, fuenteNiveles: "Sólo planta baja. Directorio de instalaciones de la ESM.",
-      detalle: "Grupo de aulas A, B y C. El croquis dibuja nueve módulos y no rotula cada uno."
-    },
-    {
-      id: "072-7", nombre: "Aulas prefabricadas nuevas 72, módulo 7", tipo: "edificio", corto: "",
-      poligono: [[732,838],[775,838],[775,874],[732,874]],
-      altura: 14, etiqueta: [754,856],
-      niveles: 1, fuenteNiveles: "Sólo planta baja. Directorio de instalaciones de la ESM.",
-      detalle: "Grupo de aulas A, B y C. El croquis dibuja nueve módulos y no rotula cada uno."
-    },
-    {
-      id: "072-8", nombre: "Aulas prefabricadas nuevas 72, módulo 8", tipo: "edificio", corto: "",
-      poligono: [[732,882],[775,882],[775,919],[732,919]],
-      altura: 14, etiqueta: [754,900],
-      niveles: 1, fuenteNiveles: "Sólo planta baja. Directorio de instalaciones de la ESM.",
-      detalle: "Grupo de aulas A, B y C. El croquis dibuja nueve módulos y no rotula cada uno."
-    },
-    {
-      id: "072-9", nombre: "Aulas prefabricadas nuevas 72, módulo 9", tipo: "edificio", corto: "",
-      poligono: [[732,927],[775,927],[775,965],[732,965]],
-      altura: 14, etiqueta: [754,946],
-      niveles: 1, fuenteNiveles: "Sólo planta baja. Directorio de instalaciones de la ESM.",
-      detalle: "Grupo de aulas A, B y C. El croquis dibuja nueve módulos y no rotula cada uno."
-    },
-    {
-      id: "caseta-entrada", nombre: "Caseta de la entrada principal", tipo: "edificio", corto: "",
-      poligono: [[64,882],[92,912],[66,936],[40,905]],
-      altura: 14, etiqueta: [66,909],
-      niveles: 1, fuenteNiveles: "Estimado por su tamaño.", identificado: false,
-      detalle: "Volumen pequeño en la esquina de Plan de San Luis y Díaz Mirón. El mapa 2026 pone la caseta A sobre Plan de San Luis."
-    },
-    {
-      id: "cancha", nombre: "Cancha", tipo: "referencia", corto: "Cancha",
-      poligono: [[726,660],[823,667],[813,838],[717,832]],
-      altura: 0, etiqueta: [770,749],
-      detalle: "Cancha con tableros, al oriente de Posgrado."
-    },
-    {
-      id: "estacionamiento-a", nombre: "Estacionamiento A", tipo: "estacionamiento", corto: "A",
-      poligono: [[186,281],[233,285],[213,669],[30,667],[125,631],[134,498],[172,503],[178,420]],
-      altura: 0, etiqueta: [179,515],
-      detalle: "Treinta cajones para autoridades, con acceso por Plan de San Luis."
-    },
-    {
-      id: "estacionamiento-b", nombre: "Estacionamiento B", tipo: "estacionamiento", corto: "B",
-      poligono: [[265,806],[484,823],[586,829],[586,869],[632,872],[632,928],[530,923],[473,920],[236,906],[263,851]],
-      altura: 0, etiqueta: [433,870],
-      detalle: "Cincuenta y cuatro cajones, con acceso por Salvador Díaz Mirón. Se dividió después del sismo de 2017."
-    },
-    {
-      id: "estacionamiento-c", nombre: "Estacionamiento C", tipo: "estacionamiento", corto: "C",
-      poligono: [[780,841],[934,849],[934,875],[1036,879],[1047,890],[1043,943],[780,936]],
-      altura: 0, etiqueta: [900,897],
-      detalle: "Cuarenta y un cajones, con acceso por Salvador Díaz Mirón."
-    },
-    {
-      id: "plaza-entrada", nombre: "Plaza de la entrada principal", tipo: "andador", corto: "Plaza",
-      poligono: [[212,738],[262,785],[81,948],[35,894]],
-      altura: 0, etiqueta: [147,842],
-      detalle: "Andador diagonal desde la esquina hasta el vestíbulo de Gobierno, con jardineras redondas."
-    },
-    {
-      id: "andador-central", nombre: "Andador central", tipo: "andador", corto: "",
-      poligono: [[234,285],[281,288],[339,294],[603,311],[1026,333],[1044,335],[1044,357],[1006,355],[688,335],[344,315],[234,310]],
-      altura: 0, etiqueta: [640,322],
-      detalle: "Pasillo techado de oriente a poniente al sur del Edificio 70."
-    },
-    {
-      id: "jardin-1", nombre: "Jardín norte, poniente", tipo: "jardin", corto: "",
-      poligono: [[48,38],[644,28],[641,131],[161,101],[155,224],[136,242],[74,257],[39,259]],
-      altura: 0, etiqueta: [300,100],
-      detalle: "Área verde del croquis."
-    },
-    {
-      id: "jardin-2", nombre: "Jardín norte, oriente", tipo: "jardin", corto: "",
-      poligono: [[666,28],[1044,20],[1047,331],[1022,329],[1020,160],[934,153],[843,143],[835,268],[803,314],[809,143],[660,132]],
-      altura: 0, etiqueta: [873,109],
-      detalle: "Área verde del croquis."
-    },
-    {
-      id: "jardin-3", nombre: "Patio del 70, poniente", tipo: "jardin", corto: "",
-      poligono: [[359,237],[473,245],[471,300],[356,293]],
-      altura: 0, etiqueta: [415,269],
-      detalle: "Área verde del croquis."
-    },
-    {
-      id: "jardin-4", nombre: "Patio del 70, centro", tipo: "jardin", corto: "",
-      poligono: [[485,246],[606,253],[602,310],[482,301]],
-      altura: 0, etiqueta: [544,277],
-      detalle: "Área verde del croquis."
-    },
-    {
-      id: "jardin-5", nombre: "Patio del 70, oriente", tipo: "jardin", corto: "",
-      poligono: [[671,258],[794,266],[791,321],[668,314]],
-      altura: 0, etiqueta: [731,290],
-      detalle: "Área verde del croquis."
-    },
-    {
-      id: "jardin-6", nombre: "Jardín del Auditorio, poniente", tipo: "jardin", corto: "",
-      poligono: [[351,318],[397,321],[425,421],[451,488],[364,597],[332,578],[337,442]],
-      altura: 0, etiqueta: [380,458],
-      detalle: "Área verde del croquis."
-    },
-    {
-      id: "jardin-7", nombre: "Jardín del Auditorio, oriente", tipo: "jardin", corto: "",
-      poligono: [[638,388],[678,411],[674,493],[647,513],[591,513],[623,407]],
-      altura: 0, etiqueta: [640,458],
-      detalle: "Área verde del croquis."
-    },
-    {
-      id: "jardin-8", nombre: "Jardín oriente", tipo: "jardin", corto: "",
-      poligono: [[1026,362],[1049,362],[1052,644],[1014,648],[970,636],[969,617],[979,530],[1034,530],[1038,456],[1024,450]],
-      altura: 0, etiqueta: [1020,547],
-      detalle: "Área verde del croquis."
-    },
-    {
-      id: "jardin-9", nombre: "Jardín suroriente", tipo: "jardin", corto: "",
-      poligono: [[832,669],[868,641],[944,756],[995,756],[1018,730],[1057,693],[1058,882],[1036,875],[936,872],[936,847],[817,838]],
-      altura: 0, etiqueta: [936,781],
-      detalle: "Área verde del croquis."
-    },
-    {
-      id: "jardin-10", nombre: "Jardín poniente", tipo: "jardin", corto: "",
-      poligono: [[28,700],[93,689],[189,747],[35,887],[20,881]],
-      altura: 0, etiqueta: [82,773],
-      detalle: "Área verde del croquis."
-    },
-    {
-      id: "jardin-11", nombre: "Jardín de la entrada sur", tipo: "jardin", corto: "",
-      poligono: [[240,808],[263,851],[234,908],[473,923],[473,968],[81,961],[78,950]],
-      altura: 0, etiqueta: [261,922],
-      detalle: "Área verde del croquis."
-    },
-    {
-      id: "acceso-principal", nombre: "Entrada principal", tipo: "acceso", corto: "Entrada",
-      poligono: [[25,888],[39,897],[80,949],[68,955]],
-      altura: 0, etiqueta: [55,926],
-      detalle: "Esquina de Plan de San Luis y Salvador Díaz Mirón."
-    },
-    {
-      id: "acceso-san-luis", nombre: "Acceso al Estacionamiento A", tipo: "acceso", corto: "San Luis",
-      poligono: [[23,659],[37,659],[37,700],[22,700]],
-      altura: 0, etiqueta: [30,680],
-      detalle: "Por Plan de San Luis."
-    },
-    {
-      id: "acceso-diaz-miron", nombre: "Acceso al Estacionamiento B", tipo: "acceso", corto: "Mirón",
-      poligono: [[475,960],[528,961],[528,974],[475,973]],
-      altura: 0, etiqueta: [502,967],
-      detalle: "Por Salvador Díaz Mirón, con pluma en el croquis."
-    },
-    {
-      id: "acceso-diaz-miron-2", nombre: "Acceso al Estacionamiento C", tipo: "acceso", corto: "Mirón",
-      poligono: [[838,964],[886,965],[886,980],[838,979]],
-      altura: 0, etiqueta: [862,972],
-      detalle: "Por Salvador Díaz Mirón."
-    },
-    {
-      id: "acceso-carpio", nombre: "Escalera a Manuel Carpio", tipo: "acceso", corto: "Carpio",
-      poligono: [[277,22],[297,22],[297,63],[277,63]],
-      altura: 0, etiqueta: [287,42],
-      detalle: "Escalera del Edificio 70 hacia Manuel Carpio. Falta confirmar si está en uso."
-    },
-    {
-      id: "acceso-maestros", nombre: "Paso a Avenida de los Maestros", tipo: "acceso", corto: "Maestros",
-      poligono: [[1036,337],[1049,337],[1049,356],[1036,356]],
-      altura: 0, etiqueta: [1042,346],
-      detalle: "El andador central llega aquí al lindero. Falta confirmar si está en uso."
-    }
+    {"id": "070", "nombre": "Edificio de Laboratorios", "tipo": "edificio", "corto": "70", "poligono": [[510, 189], [489, 280], [599, 305], [590, 345], [635, 355], [645, 315], [754, 339], [773, 249]], "altura": 44, "etiqueta": [630, 269], "niveles": 4, "fuenteNiveles": "Planta baja y tres pisos. Directorio de instalaciones de la ESM.", "detalle": "Servicio Médico en planta baja; laboratorios, academias y aulas 036 a 073 en los tres pisos altos; Educación Quirúrgica arriba. Fachada con cuatro hileras de ventanas y dos cuerpos de acceso salientes."},
+    {"id": "004", "nombre": "Edificio de Gobierno", "tipo": "edificio", "corto": "04", "poligono": [[336, 457], [269, 442], [256, 501], [248, 499], [214, 645], [424, 694], [447, 596], [382, 581], [378, 563], [372, 548], [359, 532], [339, 519], [322, 515]], "altura": 44, "etiqueta": [322, 586], "niveles": 4, "fuenteNiveles": "Planta baja y tres pisos. Directorio de instalaciones de la ESM.", "detalle": "Planta en L. Gestión Escolar y Titulación abajo, Dirección y subdirecciones en el primer piso, auditorio Rosa María Puente Prieto en el segundo y cómputo en el tercero. Muro claro con el escudo de la escuela en la esquina de la entrada."},
+    {"id": "071", "nombre": "Edificio de Posgrado", "tipo": "edificio", "corto": "71", "poligono": [[611, 627], [463, 592], [437, 700], [585, 735]], "altura": 44, "etiqueta": [524, 664], "niveles": 4, "fuenteNiveles": "Planta baja y tres pisos. Directorio de instalaciones de la ESM.", "detalle": "Medicina del Deporte y Biología Molecular en planta baja; Informática, Control Escolar y auditorio Dr. Ricardo Yáñez en el segundo piso. Ventana corrida entre franjas claras."},
+    {"id": "060", "nombre": "Anexo Aulas (Anexo II)", "tipo": "edificio", "corto": "60", "poligono": [[365, 314], [300, 300], [280, 392], [345, 406]], "altura": 35, "etiqueta": [323, 353], "niveles": 3, "fuenteNiveles": "Planta baja y dos pisos. Directorio de instalaciones de la ESM.", "detalle": "Aulas 016 a 032 en tres niveles."},
+    {"id": "011", "nombre": "Biblioteca", "tipo": "edificio", "corto": "11", "poligono": [[247, 251], [166, 235], [133, 394], [214, 410]], "altura": 26, "etiqueta": [190, 322], "niveles": 2, "fuenteNiveles": "Planta baja y primer piso. Directorio de instalaciones de la ESM.", "detalle": "Acervo, sala de consulta y Servicios Estudiantiles abajo; aulas de informática arriba. Entrada acristalada."},
+    {"id": "011-terraza", "nombre": "Vestíbulo exterior de la Biblioteca", "tipo": "andador", "corto": "", "poligono": [[168, 403], [168, 403], [168, 403], [168, 403], [168, 403], [168, 403], [168, 403], [168, 403], [168, 403], [168, 403], [168, 403], [168, 403], [168, 403], [168, 403], [168, 403], [168, 403], [164, 419], [164, 419], [164, 419], [164, 419], [164, 419], [164, 419], [164, 419], [164, 419], [164, 419], [164, 419], [164, 419], [164, 419], [164, 419], [164, 419], [164, 419], [164, 419], [164, 419], [213, 431], [213, 431], [213, 431], [213, 431], [213, 431], [213, 431], [213, 431], [213, 431], [213, 431], [213, 431], [213, 431], [213, 431], [213, 431], [213, 431], [213, 431], [213, 431], [213, 431], [228, 370], [228, 370], [228, 370], [228, 370], [228, 370], [228, 370], [228, 370], [228, 370], [228, 370], [228, 370], [228, 370], [228, 370], [228, 370], [228, 370], [228, 370], [228, 370], [228, 370], [223, 368], [223, 368], [223, 368], [223, 368], [223, 368], [223, 368], [223, 368], [223, 368], [223, 368], [223, 368], [223, 368], [223, 368], [223, 368], [223, 369], [223, 369], [223, 369], [223, 369], [214, 410], [214, 410], [214, 410], [214, 410], [214, 410], [214, 410], [214, 410], [214, 410], [214, 410], [214, 410], [214, 410], [214, 410], [214, 410], [214, 410], [214, 410], [214, 410], [214, 410], [214, 410], [214, 410], [214, 410], [214, 410], [214, 411], [214, 411], [214, 411], [214, 411], [214, 411], [214, 411], [214, 411], [214, 411], [214, 411], [214, 411], [214, 411], [214, 411], [214, 411], [208, 409], [208, 409], [208, 409], [208, 409], [208, 409], [208, 409], [208, 409], [208, 409], [208, 409], [208, 409], [208, 409], [208, 409], [208, 409], [208, 409], [208, 409], [208, 409]], "altura": 0, "etiqueta": [197, 411], "detalle": "Piso de acceso al costado y al sur de la Biblioteca."},
+    {"id": "008", "nombre": "Auditorio Principal Dr. Mariano Vázquez Rodríguez", "tipo": "edificio", "corto": "08", "poligono": [[490, 502], [523, 525], [614, 394], [594, 379], [583, 357], [434, 398], [445, 436], [465, 474]], "altura": 26, "etiqueta": [522, 431], "niveles": 2, "fuenteNiveles": "El directorio cita planta de acceso y primer piso.", "detalle": "Planta en abanico con pórtico curvo de columnas y cubierta escalonada. Difusión Cultural está en el primer piso."},
+    {"id": "008-escalinata", "nombre": "Escalinata del Auditorio", "tipo": "andador", "corto": "", "poligono": [[359, 531], [359, 531], [359, 531], [359, 531], [359, 531], [359, 531], [359, 531], [359, 531], [359, 531], [359, 531], [359, 531], [359, 531], [359, 531], [359, 531], [359, 531], [359, 531], [359, 531], [359, 531], [359, 531], [359, 531], [360, 531], [360, 531], [360, 531], [360, 531], [360, 531], [360, 531], [360, 531], [360, 531], [360, 532], [360, 532], [379, 550], [379, 550], [379, 550], [379, 550], [379, 550], [379, 550], [379, 550], [379, 550], [379, 550], [379, 550], [380, 550], [380, 550], [380, 550], [380, 550], [380, 550], [468, 489], [468, 489], [468, 489], [468, 489], [468, 489], [468, 489], [468, 489], [468, 489], [468, 489], [468, 489], [468, 489], [468, 489], [468, 489], [468, 489], [468, 488], [468, 488], [468, 488], [468, 488], [443, 461], [443, 461], [443, 461], [443, 461], [443, 461], [443, 461], [443, 461], [443, 461], [443, 461], [443, 461], [443, 461], [442, 461], [442, 461], [442, 461], [442, 461], [442, 461]], "altura": 0, "etiqueta": [414, 506], "detalle": "Une el pórtico del Auditorio con el Edificio de Gobierno."},
+    {"id": "046", "nombre": "Servicios Generales", "tipo": "edificio", "corto": "46", "poligono": [[873, 271], [810, 256], [788, 348], [851, 363]], "altura": 26, "etiqueta": [830, 310], "niveles": 2, "fuenteNiveles": "Planta baja y primer piso. Directorio de instalaciones de la ESM.", "detalle": "Aulas 046 a 048 y 069 y Diplomados abajo; laboratorios de biomedicina arriba. Muros de piedra oscura y ventana corrida."},
+    {"id": "048", "nombre": "Subestación Eléctrica", "tipo": "edificio", "corto": "48", "poligono": [[734, 222], [772, 231], [779, 202], [741, 192]], "altura": 17, "etiqueta": [757, 212], "niveles": 1, "fuenteNiveles": "Un nivel en el mapa 2026.", "detalle": "El mapa 2026 la sitúa entre los edificios 70 y 46."},
+    {"id": "061-1", "nombre": "Aulas prefabricadas 61, módulo 1", "tipo": "edificio", "corto": "", "poligono": [[872, 318], [903, 325], [912, 285], [880, 278]], "altura": 17, "etiqueta": [892, 302], "niveles": 1, "fuenteNiveles": "Sólo planta baja. Directorio de instalaciones de la ESM.", "detalle": "Grupo de aulas 049 a 054. El croquis dibuja siete módulos y no rotula cada uno."},
+    {"id": "061-2", "nombre": "Aulas prefabricadas 61, módulo 2", "tipo": "edificio", "corto": "", "poligono": [[903, 345], [934, 352], [942, 314], [911, 307]], "altura": 17, "etiqueta": [922, 330], "niveles": 1, "fuenteNiveles": "Sólo planta baja. Directorio de instalaciones de la ESM.", "detalle": "Grupo de aulas 049 a 054. El croquis dibuja siete módulos y no rotula cada uno."},
+    {"id": "061-3", "nombre": "Aulas prefabricadas 61, módulo 3", "tipo": "edificio", "corto": "", "poligono": [[862, 361], [894, 369], [902, 331], [870, 324]], "altura": 17, "etiqueta": [882, 346], "niveles": 1, "fuenteNiveles": "Sólo planta baja. Directorio de instalaciones de la ESM.", "detalle": "Grupo de aulas 049 a 054. El croquis dibuja siete módulos y no rotula cada uno."},
+    {"id": "061-4", "nombre": "Aulas prefabricadas 61, módulo 4", "tipo": "edificio", "corto": "", "poligono": [[892, 385], [924, 392], [933, 356], [901, 349]], "altura": 17, "etiqueta": [912, 371], "niveles": 1, "fuenteNiveles": "Sólo planta baja. Directorio de instalaciones de la ESM.", "detalle": "Grupo de aulas 049 a 054. El croquis dibuja siete módulos y no rotula cada uno."},
+    {"id": "061-5", "nombre": "Aulas prefabricadas 61, módulo 5", "tipo": "edificio", "corto": "", "poligono": [[853, 403], [884, 411], [892, 374], [861, 366]], "altura": 17, "etiqueta": [873, 389], "niveles": 1, "fuenteNiveles": "Sólo planta baja. Directorio de instalaciones de la ESM.", "detalle": "Grupo de aulas 049 a 054. El croquis dibuja siete módulos y no rotula cada uno."},
+    {"id": "061-6", "nombre": "Aulas prefabricadas 61, módulo 6", "tipo": "edificio", "corto": "61", "poligono": [[814, 395], [852, 403], [859, 369], [821, 362]], "altura": 17, "etiqueta": [836, 382], "niveles": 1, "fuenteNiveles": "Sólo planta baja. Directorio de instalaciones de la ESM.", "detalle": "Grupo de aulas 049 a 054. El croquis dibuja siete módulos y no rotula cada uno."},
+    {"id": "061-7", "nombre": "Aulas prefabricadas 61, módulo 7", "tipo": "edificio", "corto": "", "poligono": [[884, 426], [916, 434], [924, 397], [892, 390]], "altura": 17, "etiqueta": [904, 412], "niveles": 1, "fuenteNiveles": "Sólo planta baja. Directorio de instalaciones de la ESM.", "detalle": "Grupo de aulas 049 a 054. El croquis dibuja siete módulos y no rotula cada uno."},
+    {"id": "062", "nombre": "Aulas prefabricadas 62", "tipo": "edificio", "corto": "62", "poligono": [[679, 414], [652, 408], [633, 494], [660, 500]], "altura": 17, "etiqueta": [656, 454], "niveles": 1, "fuenteNiveles": "Un nivel en el mapa 2026.", "detalle": "Nave angosta entre el Auditorio y Cirugía. El número sale del mapa 2026."},
+    {"id": "022", "nombre": "Cirugía", "tipo": "edificio", "corto": "22", "poligono": [[724, 526], [750, 421], [695, 407], [668, 512]], "altura": 17, "etiqueta": [709, 467], "niveles": 1, "fuenteNiveles": "Un nivel en el mapa 2026.", "detalle": "Departamento de Cirugía, a un lado del Bioterio. El número sale del mapa 2026."},
+    {"id": "009", "nombre": "Bioterio", "tipo": "edificio", "corto": "09", "poligono": [[895, 454], [767, 425], [728, 598], [858, 627], [867, 586], [889, 591], [897, 557], [873, 551]], "altura": 17, "etiqueta": [814, 528], "niveles": 1, "fuenteNiveles": "Un nivel alto en el mapa 2026; por confirmar.", "detalle": "Nave larga junto a Cirugía. El número sale del mapa 2026."},
+    {"id": "009-anexos", "nombre": "Cuerpos contiguos al Bioterio", "tipo": "edificio", "corto": "", "poligono": [[844, 443], [805, 617], [851, 628], [889, 453]], "altura": 14, "etiqueta": [847, 535], "niveles": 1, "fuenteNiveles": "Un nivel en el mapa 2026.", "identificado": false, "detalle": "El croquis los dibuja sin número y el mapa 2026 muestra volúmenes bajos."},
+    {"id": "073", "nombre": "Laboratorios 73", "tipo": "edificio", "corto": "73", "poligono": [[607, 532], [600, 559], [702, 584], [708, 557]], "altura": 17, "etiqueta": [654, 558], "niveles": 1, "fuenteNiveles": "Un nivel en el mapa 2026.", "detalle": "Al sur de Cirugía. El número sale del mapa 2026."},
+    {"id": "020", "nombre": "Mantenimiento y Servicio", "tipo": "edificio", "corto": "20", "poligono": [[656, 543], [659, 527], [646, 524], [651, 501], [632, 496], [623, 535]], "altura": 17, "etiqueta": [640, 521], "niveles": 1, "fuenteNiveles": "Un nivel en el mapa 2026.", "detalle": "Al sur de las aulas 62. El número sale del mapa 2026."},
+    {"id": "025", "nombre": "Talleres", "tipo": "edificio", "corto": "25", "poligono": [[495, 590], [579, 610], [590, 553], [506, 528]], "altura": 17, "etiqueta": [542, 570], "niveles": 1, "fuenteNiveles": "Un nivel en el mapa 2026.", "detalle": "Conjunto de cuartos entre el Auditorio y Posgrado. El número sale del mapa 2026."},
+    {"id": "014", "nombre": "Cafetería", "tipo": "edificio", "corto": "14", "poligono": [[343, 456], [351, 423], [275, 406], [268, 440]], "altura": 26, "etiqueta": [309, 431], "niveles": 2, "fuenteNiveles": "Altura dibujada en el mapa 2026; por confirmar.", "detalle": "Entre el Anexo Aulas y Gobierno. El número sale del mapa 2026."},
+    {"id": "cuarto-basura", "nombre": "Cuarto de Recolección de Basura", "tipo": "edificio", "corto": "C", "poligono": [[838, 676], [837, 706], [878, 709], [880, 678]], "altura": 17, "etiqueta": [858, 692], "niveles": 1, "fuenteNiveles": "Un nivel en el mapa 2026.", "detalle": "Al final del andador quebrado, junto a Avenida de los Maestros."},
+    {"id": "cuerpo-maestros", "nombre": "Construcción junto a Avenida de los Maestros", "tipo": "edificio", "corto": "", "poligono": [[879, 506], [868, 557], [915, 569], [927, 517]], "altura": 14, "etiqueta": [898, 537], "niveles": 1, "fuenteNiveles": "Estimado por su tamaño.", "identificado": false, "detalle": "Dibujada sin número. Uso por confirmar."},
+    {"id": "072-1", "nombre": "Aulas prefabricadas nuevas 72, módulo 1", "tipo": "edificio", "corto": "", "poligono": [[511, 761], [544, 767], [548, 743], [515, 737]], "altura": 17, "etiqueta": [530, 752], "niveles": 1, "fuenteNiveles": "Sólo planta baja. Directorio de instalaciones de la ESM.", "detalle": "Grupo de aulas A, B y C. El croquis dibuja nueve módulos y no rotula cada uno."},
+    {"id": "072-2", "nombre": "Aulas prefabricadas nuevas 72, módulo 2", "tipo": "edificio", "corto": "", "poligono": [[550, 770], [584, 776], [588, 750], [554, 744]], "altura": 17, "etiqueta": [569, 760], "niveles": 1, "fuenteNiveles": "Sólo planta baja. Directorio de instalaciones de la ESM.", "detalle": "Grupo de aulas A, B y C. El croquis dibuja nueve módulos y no rotula cada uno."},
+    {"id": "072-3", "nombre": "Aulas prefabricadas nuevas 72, módulo 3", "tipo": "edificio", "corto": "", "poligono": [[544, 802], [578, 808], [582, 783], [548, 777]], "altura": 17, "etiqueta": [563, 793], "niveles": 1, "fuenteNiveles": "Sólo planta baja. Directorio de instalaciones de la ESM.", "detalle": "Grupo de aulas A, B y C. El croquis dibuja nueve módulos y no rotula cada uno."},
+    {"id": "072-4", "nombre": "Aulas prefabricadas nuevas 72, módulo 4", "tipo": "edificio", "corto": "", "poligono": [[589, 779], [623, 785], [627, 759], [593, 753]], "altura": 17, "etiqueta": [608, 769], "niveles": 1, "fuenteNiveles": "Sólo planta baja. Directorio de instalaciones de la ESM.", "detalle": "Grupo de aulas A, B y C. El croquis dibuja nueve módulos y no rotula cada uno."},
+    {"id": "072-5", "nombre": "Aulas prefabricadas nuevas 72, módulo 5", "tipo": "edificio", "corto": "72", "poligono": [[584, 813], [617, 819], [621, 792], [588, 787]], "altura": 17, "etiqueta": [603, 803], "niveles": 1, "fuenteNiveles": "Sólo planta baja. Directorio de instalaciones de la ESM.", "detalle": "Grupo de aulas A, B y C. El croquis dibuja nueve módulos y no rotula cada uno."},
+    {"id": "072-6", "nombre": "Aulas prefabricadas nuevas 72, módulo 6", "tipo": "edificio", "corto": "", "poligono": [[579, 845], [612, 851], [616, 824], [583, 819]], "altura": 17, "etiqueta": [598, 835], "niveles": 1, "fuenteNiveles": "Sólo planta baja. Directorio de instalaciones de la ESM.", "detalle": "Grupo de aulas A, B y C. El croquis dibuja nueve módulos y no rotula cada uno."},
+    {"id": "072-7", "nombre": "Aulas prefabricadas nuevas 72, módulo 7", "tipo": "edificio", "corto": "", "poligono": [[628, 787], [662, 793], [667, 768], [633, 762]], "altura": 17, "etiqueta": [648, 777], "niveles": 1, "fuenteNiveles": "Sólo planta baja. Directorio de instalaciones de la ESM.", "detalle": "Grupo de aulas A, B y C. El croquis dibuja nueve módulos y no rotula cada uno."},
+    {"id": "072-8", "nombre": "Aulas prefabricadas nuevas 72, módulo 8", "tipo": "edificio", "corto": "", "poligono": [[623, 821], [657, 827], [661, 801], [627, 795]], "altura": 17, "etiqueta": [642, 811], "niveles": 1, "fuenteNiveles": "Sólo planta baja. Directorio de instalaciones de la ESM.", "detalle": "Grupo de aulas A, B y C. El croquis dibuja nueve módulos y no rotula cada uno."},
+    {"id": "072-9", "nombre": "Aulas prefabricadas nuevas 72, módulo 9", "tipo": "edificio", "corto": "", "poligono": [[618, 856], [652, 862], [656, 834], [622, 828]], "altura": 17, "etiqueta": [637, 845], "niveles": 1, "fuenteNiveles": "Sólo planta baja. Directorio de instalaciones de la ESM.", "detalle": "Grupo de aulas A, B y C. El croquis dibuja nueve módulos y no rotula cada uno."},
+    {"id": "caseta-entrada", "nombre": "Caseta de la entrada principal", "tipo": "edificio", "corto": "", "poligono": [[57, 714], [75, 741], [99, 727], [79, 700]], "altura": 17, "etiqueta": [78, 721], "niveles": 1, "fuenteNiveles": "Estimado por su tamaño.", "identificado": false, "detalle": "Volumen pequeño en la esquina de Plan de San Luis y Díaz Mirón. El mapa 2026 pone la caseta A sobre Plan de San Luis."},
+    {"id": "cancha", "nombre": "Cancha", "tipo": "referencia", "corto": "Cancha", "poligono": [[621, 754], [621, 754], [621, 754], [621, 754], [621, 754], [621, 754], [621, 754], [621, 754], [621, 754], [621, 754], [621, 754], [621, 754], [621, 754], [621, 754], [621, 754], [621, 754], [621, 754], [698, 772], [698, 772], [698, 772], [698, 772], [698, 772], [698, 772], [698, 772], [698, 772], [698, 772], [698, 772], [698, 772], [698, 772], [698, 772], [698, 772], [698, 772], [698, 772], [698, 772], [727, 646], [727, 646], [727, 646], [727, 646], [727, 646], [727, 645], [727, 645], [727, 645], [727, 645], [727, 645], [727, 645], [727, 645], [727, 645], [727, 645], [727, 645], [727, 645], [727, 645], [649, 627], [649, 627], [649, 627], [649, 627], [649, 627], [649, 627], [649, 627], [649, 627], [649, 627], [649, 627], [648, 627], [648, 627], [648, 627], [648, 627], [648, 627], [648, 627], [648, 627]], "altura": 0, "etiqueta": [674, 700], "detalle": "Cancha con tableros, al oriente de Posgrado."},
+    {"id": "estacionamiento-a", "nombre": "Estacionamiento A", "tipo": "estacionamiento", "corto": "A", "poligono": [[159, 521], [159, 521], [78, 534], [78, 534], [78, 534], [78, 534], [78, 534], [78, 534], [78, 534], [78, 534], [78, 534], [78, 534], [78, 534], [78, 534], [78, 534], [78, 534], [78, 534], [78, 534], [78, 534], [78, 534], [78, 534], [78, 534], [78, 534], [78, 534], [78, 534], [78, 534], [78, 535], [78, 535], [78, 535], [78, 535], [78, 535], [227, 561], [227, 561], [227, 561], [227, 561], [227, 561], [227, 561], [227, 561], [227, 561], [227, 561], [227, 561], [227, 561], [227, 561], [227, 561], [227, 561], [227, 561], [227, 561], [227, 561], [289, 276], [289, 276], [289, 276], [289, 276], [289, 276], [289, 276], [289, 276], [289, 276], [289, 276], [289, 276], [289, 276], [289, 276], [289, 276], [289, 276], [289, 276], [289, 276], [289, 276], [252, 267], [252, 267], [252, 267], [252, 267], [251, 267], [251, 267], [251, 267], [251, 267], [251, 267], [251, 267], [251, 267], [251, 267], [251, 267], [251, 267], [251, 267], [251, 267], [251, 267], [213, 431], [213, 431], [213, 431], [183, 422], [183, 422], [183, 422], [183, 422], [183, 422], [183, 422], [183, 422], [183, 422], [183, 422], [183, 422], [183, 422], [183, 422], [183, 422], [183, 422], [183, 422], [183, 422], [183, 422], [183, 422], [159, 521]], "altura": 0, "etiqueta": [218, 441], "detalle": "Treinta cajones para autoridades, con acceso por Plan de San Luis."},
+    {"id": "estacionamiento-b", "nombre": "Estacionamiento B", "tipo": "estacionamiento", "corto": "B", "poligono": [[218, 742], [218, 742], [218, 742], [218, 742], [218, 742], [218, 742], [218, 742], [218, 742], [218, 742], [218, 742], [218, 742], [218, 742], [218, 742], [218, 742], [218, 743], [218, 743], [218, 743], [218, 743], [218, 743], [218, 743], [218, 743], [539, 814], [539, 814], [539, 814], [539, 814], [539, 814], [539, 814], [539, 814], [539, 814], [539, 814], [539, 814], [539, 814], [539, 814], [539, 814], [539, 814], [539, 814], [539, 814], [539, 814], [539, 814], [541, 804], [541, 804], [541, 804], [541, 804], [541, 804], [541, 804], [541, 804], [541, 804], [541, 804], [541, 804], [541, 804], [541, 803], [541, 803], [541, 803], [541, 803], [541, 803], [541, 803], [541, 802], [541, 802], [541, 802], [541, 802], [545, 777], [545, 777], [545, 776], [545, 776], [545, 776], [545, 776], [545, 776], [545, 776], [545, 775], [545, 775], [545, 775], [545, 775], [546, 775], [546, 775], [546, 775], [546, 775], [546, 775], [546, 775], [546, 775], [546, 775], [546, 775], [546, 775], [546, 773], [546, 773], [546, 773], [546, 773], [546, 773], [546, 773], [546, 773], [546, 773], [546, 773], [546, 773], [546, 772], [546, 772], [546, 772], [546, 772], [546, 772], [546, 772], [525, 768], [525, 768], [511, 765], [511, 765], [510, 765], [510, 765], [510, 765], [510, 765], [510, 765], [510, 765], [509, 765], [509, 765], [509, 764], [509, 764], [509, 764], [509, 764], [508, 764], [508, 764], [508, 764], [508, 764], [508, 763], [508, 763], [508, 763], [508, 763], [508, 763], [508, 763], [508, 762], [508, 762], [508, 762], [508, 762], [508, 761], [508, 761], [508, 761], [508, 761], [508, 761], [508, 761], [511, 736], [511, 736], [512, 736], [512, 736], [512, 736], [512, 736], [512, 735], [512, 735], [512, 735], [512, 735], [512, 735], [512, 735], [512, 734], [512, 734], [513, 734], [513, 734], [513, 734], [513, 734], [513, 734], [513, 734], [513, 734], [513, 734], [513, 734], [513, 734], [513, 734], [513, 734], [513, 734], [513, 734], [513, 734], [513, 734], [513, 734], [513, 734], [513, 734], [513, 734], [513, 734], [513, 734], [513, 734], [513, 734], [513, 734], [513, 734], [431, 715], [431, 715], [253, 672], [253, 672], [253, 672], [253, 672], [253, 672], [253, 672], [253, 672], [253, 672], [253, 672], [253, 672], [253, 672], [253, 672], [253, 672], [253, 672], [253, 672], [253, 672], [253, 672], [246, 705], [246, 705], [246, 705]], "altura": 0, "etiqueta": [383, 743], "detalle": "Cincuenta y cuatro cajones, con acceso por Salvador Díaz Mirón. Se dividió después del sismo de 2017."},
+    {"id": "estacionamiento-c", "nombre": "Estacionamiento C", "tipo": "estacionamiento", "corto": "C", "poligono": [[793, 817], [793, 817], [796, 798], [796, 798], [796, 798], [796, 798], [796, 798], [796, 798], [796, 798], [796, 798], [796, 798], [796, 798], [796, 798], [796, 798], [796, 797], [796, 797], [796, 797], [796, 797], [671, 770], [671, 770], [671, 770], [671, 770], [671, 770], [671, 770], [671, 770], [671, 770], [671, 770], [671, 770], [671, 770], [671, 770], [671, 770], [671, 770], [671, 770], [671, 770], [671, 770], [671, 770], [660, 841], [660, 841], [660, 841], [660, 841], [660, 841], [660, 841], [660, 841], [660, 841], [660, 841], [660, 841], [660, 841], [660, 841], [660, 841], [660, 841], [660, 841], [660, 841], [660, 841], [874, 883], [874, 883], [874, 883], [874, 883], [874, 883], [874, 883], [874, 883], [874, 883], [874, 883], [874, 883], [874, 883], [874, 883], [874, 883], [874, 883], [874, 883], [874, 883], [874, 883], [884, 844], [884, 844], [884, 844], [884, 844], [884, 844], [884, 844], [884, 844], [884, 844], [884, 844], [884, 844], [876, 834], [876, 834], [876, 834], [876, 834], [876, 834], [876, 834], [876, 834], [876, 834], [793, 817]], "altura": 0, "etiqueta": [763, 829], "detalle": "Cuarenta y un cajones, con acceso por Salvador Díaz Mirón."},
+    {"id": "plaza-entrada", "nombre": "Plaza de la entrada principal", "tipo": "andador", "corto": "Plaza", "poligono": [[59, 712], [59, 712], [59, 712], [59, 712], [59, 712], [59, 712], [59, 712], [59, 712], [59, 712], [59, 712], [59, 712], [59, 712], [59, 712], [59, 712], [59, 712], [59, 712], [59, 712], [79, 700], [79, 700], [79, 700], [79, 700], [79, 700], [79, 700], [79, 700], [79, 700], [79, 700], [79, 700], [79, 700], [79, 700], [79, 700], [79, 700], [79, 700], [79, 700], [80, 700], [80, 700], [80, 700], [80, 700], [80, 700], [80, 700], [80, 700], [80, 700], [80, 700], [80, 700], [80, 700], [80, 700], [80, 700], [80, 700], [80, 700], [80, 700], [99, 726], [99, 726], [99, 726], [99, 726], [100, 726], [100, 726], [100, 727], [100, 727], [100, 727], [100, 727], [100, 727], [100, 727], [100, 727], [100, 727], [100, 727], [100, 727], [100, 727], [100, 727], [100, 727], [100, 727], [100, 727], [100, 727], [100, 727], [100, 727], [99, 727], [99, 727], [99, 727], [99, 727], [99, 727], [99, 727], [99, 727], [99, 727], [99, 728], [99, 728], [99, 728], [99, 728], [78, 740], [78, 740], [78, 740], [78, 740], [78, 740], [78, 740], [78, 740], [78, 740], [78, 740], [78, 740], [78, 740], [78, 741], [78, 741], [78, 741], [78, 741], [78, 741], [78, 741], [78, 741], [85, 752], [85, 752], [85, 752], [85, 752], [85, 752], [85, 752], [85, 752], [85, 752], [85, 752], [85, 752], [85, 752], [86, 752], [86, 752], [86, 752], [86, 752], [86, 752], [253, 656], [253, 655], [253, 655], [253, 655], [253, 655], [253, 655], [253, 655], [253, 655], [253, 655], [253, 655], [253, 655], [253, 655], [253, 655], [253, 655], [253, 655], [253, 655], [253, 655], [253, 655], [253, 655], [253, 655], [253, 655], [253, 655], [253, 655], [253, 655], [253, 655], [214, 646], [214, 646], [214, 646], [214, 646], [214, 646], [214, 646], [214, 646], [214, 646], [214, 646], [214, 646], [214, 646], [214, 646], [214, 646], [214, 646], [214, 646], [214, 646], [214, 646], [214, 646], [214, 646], [214, 646], [214, 646], [214, 646], [213, 645], [213, 645], [213, 645], [213, 645], [213, 645], [213, 645], [213, 645], [213, 645], [213, 645], [213, 645], [213, 645], [213, 645], [220, 616], [220, 616], [220, 616], [220, 616], [220, 616], [220, 616], [220, 616], [220, 616], [220, 616], [220, 616], [218, 613], [218, 613], [218, 613], [218, 613], [218, 613], [218, 613], [218, 613], [218, 613], [218, 613], [218, 613], [218, 613], [218, 613], [218, 613], [218, 613], [218, 613], [54, 705], [54, 705], [54, 705], [54, 705], [54, 705], [54, 705], [54, 705], [54, 705], [54, 705], [54, 705], [54, 705], [54, 705], [54, 705], [54, 705], [54, 705], [54, 706], [54, 706], [54, 706]], "altura": 0, "etiqueta": [154, 681], "detalle": "Andador diagonal desde la esquina hasta el vestíbulo de Gobierno, con jardineras redondas."},
+    {"id": "andador-central", "nombre": "Andador central", "tipo": "andador", "corto": "", "poligono": [[945, 444], [949, 428], [290, 277], [286, 294]], "altura": 0, "etiqueta": [618, 361], "detalle": "Pasillo techado de oriente a poniente al sur del Edificio 70."},
+    {"id": "jardin-1", "nombre": "Jardín norte, poniente", "tipo": "jardin", "corto": "", "poligono": [[161, 233], [161, 233], [161, 233], [161, 233], [161, 233], [161, 233], [161, 233], [161, 233], [161, 233], [161, 233], [161, 233], [161, 233], [161, 233], [161, 233], [161, 232], [161, 232], [162, 232], [162, 232], [162, 232], [162, 232], [162, 231], [162, 231], [163, 231], [163, 231], [163, 231], [163, 231], [163, 230], [163, 230], [164, 230], [164, 230], [164, 230], [164, 230], [165, 230], [165, 230], [165, 230], [165, 230], [166, 230], [166, 230], [166, 230], [166, 230], [167, 230], [167, 230], [177, 232], [177, 232], [177, 232], [177, 232], [215, 230], [215, 230], [215, 230], [215, 230], [215, 230], [215, 230], [223, 226], [223, 226], [223, 226], [223, 226], [223, 226], [223, 226], [223, 226], [223, 225], [223, 225], [223, 225], [223, 225], [223, 225], [223, 225], [223, 225], [223, 225], [223, 225], [223, 225], [223, 225], [223, 225], [223, 225], [223, 225], [223, 225], [223, 225], [223, 225], [223, 225], [223, 225], [222, 225], [222, 225], [222, 225], [222, 225], [221, 225], [221, 225], [221, 224], [221, 224], [221, 224], [221, 224], [220, 224], [220, 224], [220, 223], [220, 223], [220, 223], [220, 223], [219, 223], [219, 223], [219, 222], [219, 222], [219, 222], [219, 222], [219, 221], [219, 221], [219, 221], [219, 221], [219, 220], [219, 220], [219, 220], [219, 220], [219, 219], [219, 219], [240, 129], [240, 129], [240, 128], [240, 128], [240, 128], [240, 128], [240, 127], [240, 127], [240, 127], [240, 127], [241, 127], [241, 127], [241, 126], [241, 126], [241, 126], [241, 126], [242, 126], [242, 126], [242, 125], [242, 125], [243, 125], [243, 125], [243, 125], [243, 125], [244, 125], [244, 125], [244, 125], [244, 125], [244, 125], [245, 125], [245, 125], [245, 125], [245, 125], [245, 125], [507, 185], [507, 185], [507, 185], [507, 185], [507, 185], [507, 185], [507, 185], [507, 185], [507, 185], [507, 185], [507, 185], [507, 185], [508, 184], [508, 184], [508, 184], [508, 184], [509, 184], [509, 184], [509, 184], [509, 184], [510, 184], [510, 184], [510, 184], [510, 184], [511, 184], [511, 184], [511, 184], [511, 184], [643, 214], [643, 214], [643, 214], [643, 214], [643, 214], [643, 214], [643, 214], [643, 214], [643, 214], [643, 214], [643, 214], [643, 214], [643, 214], [643, 214], [643, 214], [643, 214], [643, 214], [657, 141], [657, 141], [657, 141], [657, 141], [657, 141], [657, 141], [657, 141], [657, 141], [657, 141], [657, 141], [657, 141], [657, 141], [657, 141], [657, 141], [657, 141], [657, 141], [657, 141], [168, 65], [168, 65], [168, 65], [168, 65], [168, 65], [167, 65], [167, 65], [167, 65], [167, 65], [167, 65], [167, 65], [167, 65], [167, 65], [167, 65], [167, 65], [167, 65], [167, 65], [134, 229], [134, 229], [134, 229], [134, 229], [134, 229], [134, 229], [134, 229], [134, 229], [134, 229], [134, 229], [134, 229], [134, 229], [134, 229], [134, 229], [134, 229], [134, 229], [134, 229], [134, 229]], "altura": 0, "etiqueta": [368, 145], "detalle": "Área verde del croquis."},
+    {"id": "jardin-2", "nombre": "Jardín norte, oriente", "tipo": "jardin", "corto": "", "poligono": [[778, 250], [778, 250], [778, 250], [753, 377], [753, 377], [753, 377], [753, 377], [753, 377], [753, 377], [753, 377], [753, 377], [753, 377], [753, 377], [753, 377], [753, 377], [753, 377], [753, 377], [753, 377], [753, 377], [753, 377], [753, 377], [753, 377], [753, 377], [753, 377], [753, 377], [753, 377], [753, 377], [753, 377], [754, 377], [754, 377], [783, 349], [783, 349], [783, 349], [783, 349], [783, 349], [783, 349], [783, 349], [783, 349], [783, 349], [783, 349], [783, 349], [783, 349], [783, 349], [783, 349], [783, 349], [783, 348], [783, 348], [783, 348], [783, 348], [783, 347], [783, 347], [805, 255], [805, 255], [805, 254], [805, 254], [805, 254], [805, 254], [805, 254], [805, 254], [806, 253], [806, 253], [806, 253], [806, 253], [806, 252], [806, 252], [807, 252], [807, 252], [807, 252], [807, 252], [808, 252], [808, 252], [808, 251], [808, 251], [808, 251], [808, 251], [809, 251], [809, 251], [809, 251], [809, 251], [810, 251], [810, 251], [810, 251], [810, 251], [811, 251], [811, 251], [874, 266], [874, 266], [874, 266], [874, 266], [875, 266], [875, 266], [875, 267], [875, 267], [876, 267], [876, 267], [876, 267], [876, 267], [876, 268], [876, 268], [877, 268], [877, 268], [877, 268], [877, 268], [877, 269], [877, 269], [877, 269], [877, 269], [878, 270], [878, 270], [878, 270], [878, 270], [878, 271], [878, 271], [878, 271], [878, 271], [878, 271], [878, 271], [878, 272], [878, 272], [877, 274], [877, 274], [877, 274], [877, 274], [877, 274], [877, 274], [877, 274], [877, 274], [877, 274], [877, 274], [877, 274], [877, 274], [877, 274], [877, 274], [877, 274], [877, 274], [877, 274], [877, 274], [877, 274], [877, 274], [877, 274], [877, 274], [877, 274], [877, 274], [877, 274], [878, 274], [878, 274], [878, 274], [878, 274], [879, 274], [879, 274], [879, 274], [879, 274], [879, 274], [879, 274], [880, 274], [880, 274], [880, 274], [880, 274], [881, 274], [881, 274], [913, 281], [913, 281], [913, 281], [913, 281], [914, 281], [914, 281], [914, 281], [914, 281], [915, 281], [915, 281], [915, 282], [915, 282], [915, 282], [915, 282], [916, 282], [916, 282], [916, 283], [916, 283], [916, 283], [916, 283], [916, 283], [916, 284], [917, 284], [917, 284], [917, 284], [917, 284], [917, 284], [917, 284], [917, 284], [917, 284], [917, 284], [917, 284], [917, 284], [917, 284], [917, 284], [917, 284], [949, 293], [949, 293], [949, 293], [946, 313], [946, 313], [946, 313], [946, 313], [946, 313], [946, 313], [946, 313], [946, 313], [946, 313], [946, 313], [947, 314], [947, 314], [947, 314], [947, 314], [947, 315], [947, 315], [946, 315], [946, 315], [945, 324], [945, 324], [931, 419], [931, 419], [931, 420], [931, 420], [931, 420], [931, 420], [931, 420], [931, 420], [931, 420], [931, 420], [931, 420], [931, 420], [931, 420], [931, 420], [931, 420], [931, 420], [951, 425], [951, 425], [951, 425], [951, 425], [951, 425], [951, 425], [951, 425], [951, 425], [951, 425], [951, 425], [951, 425], [951, 425], [951, 425], [951, 425], [951, 424], [951, 424], [951, 424], [951, 424], [986, 191], [986, 191], [986, 191], [986, 191], [986, 191], [986, 191], [986, 191], [986, 191], [986, 191], [986, 191], [986, 191], [986, 191], [986, 191], [986, 191], [986, 191], [986, 191], [986, 191], [675, 144], [675, 144], [675, 144], [675, 144], [675, 144], [675, 144], [675, 144], [675, 144], [675, 144], [675, 144], [675, 144], [675, 144], [675, 144], [675, 144], [675, 144], [675, 144], [658, 218], [658, 218], [658, 218], [658, 218], [658, 218], [658, 218], [658, 218], [658, 218], [659, 218], [659, 218], [659, 218], [659, 218], [659, 218], [659, 218], [659, 218], [659, 218], [659, 218], [774, 244], [774, 244], [774, 244], [774, 244], [775, 244], [775, 244], [775, 245], [775, 245], [776, 245], [776, 245], [776, 245], [776, 245], [776, 245], [776, 245], [777, 246], [777, 246], [777, 246], [777, 246], [777, 247], [777, 247], [777, 247], [777, 247], [778, 247], [778, 247], [778, 248], [778, 248], [778, 248], [778, 248], [778, 249], [778, 249], [778, 249], [778, 249], [778, 250], [778, 250], [778, 250], [778, 250], [778, 250], [778, 250], [778, 250], [778, 250], [778, 250], [778, 250], [778, 250], [778, 250], [778, 250], [778, 250], [778, 250], [778, 250], [778, 250], [778, 250], [778, 250]], "altura": 0, "etiqueta": [841, 234], "detalle": "Área verde del croquis."},
+    {"id": "jardin-3", "nombre": "Patio del 70, poniente", "tipo": "jardin", "corto": "", "poligono": [[482, 321], [482, 321], [482, 321], [482, 321], [483, 321], [483, 321], [483, 321], [483, 321], [483, 321], [483, 321], [483, 321], [483, 321], [483, 321], [483, 321], [483, 321], [483, 320], [483, 320], [490, 285], [490, 285], [490, 285], [490, 285], [490, 285], [490, 285], [490, 285], [490, 285], [490, 285], [490, 285], [490, 285], [490, 285], [490, 285], [490, 285], [490, 285], [490, 285], [490, 285], [490, 285], [490, 285], [490, 285], [489, 285], [489, 285], [489, 285], [489, 285], [489, 285], [488, 285], [488, 285], [488, 285], [488, 285], [487, 285], [487, 285], [397, 264], [397, 264], [397, 264], [397, 264], [397, 264], [397, 264], [397, 265], [397, 265], [397, 265], [397, 265], [397, 265], [397, 265], [397, 265], [397, 265], [397, 265], [397, 265], [397, 265], [389, 299], [389, 299], [389, 299], [389, 299], [389, 299], [389, 299], [389, 299], [389, 299], [389, 299], [389, 299], [389, 299], [389, 299], [389, 299], [389, 299], [389, 299], [389, 299], [389, 299]], "altura": 0, "etiqueta": [440, 293], "detalle": "Área verde del croquis."},
+    {"id": "jardin-4", "nombre": "Patio del 70, centro", "tipo": "jardin", "corto": "", "poligono": [[585, 346], [585, 346], [585, 346], [585, 346], [585, 346], [585, 346], [585, 346], [585, 346], [585, 346], [585, 346], [585, 345], [585, 345], [585, 345], [585, 345], [585, 345], [585, 345], [585, 345], [585, 345], [585, 345], [585, 345], [585, 345], [585, 345], [585, 345], [585, 345], [585, 345], [585, 344], [585, 344], [585, 344], [585, 344], [593, 308], [593, 308], [593, 308], [593, 308], [593, 308], [593, 308], [593, 308], [593, 308], [593, 308], [593, 308], [593, 308], [593, 308], [593, 308], [593, 308], [593, 308], [593, 308], [593, 308], [500, 287], [500, 287], [500, 287], [500, 287], [500, 287], [500, 287], [500, 287], [500, 287], [500, 287], [500, 287], [500, 287], [500, 287], [500, 287], [500, 287], [499, 287], [499, 287], [499, 287], [492, 323], [492, 323], [492, 323], [492, 323], [492, 323], [492, 323], [492, 323], [492, 323], [492, 323], [492, 323], [492, 323], [492, 323], [492, 323], [492, 323], [492, 323], [492, 323], [492, 323]], "altura": 0, "etiqueta": [542, 316], "detalle": "Área verde del croquis."},
+    {"id": "jardin-5", "nombre": "Patio del 70, oriente", "tipo": "jardin", "corto": "", "poligono": [[742, 381], [742, 381], [742, 381], [742, 381], [742, 381], [742, 381], [742, 381], [742, 381], [742, 381], [742, 381], [742, 381], [742, 381], [742, 381], [742, 381], [742, 381], [742, 381], [742, 381], [751, 344], [751, 344], [751, 344], [751, 344], [751, 344], [751, 344], [751, 344], [751, 344], [751, 344], [751, 344], [751, 344], [751, 344], [751, 344], [751, 344], [751, 344], [751, 344], [750, 344], [651, 321], [651, 321], [651, 321], [651, 321], [651, 321], [651, 321], [651, 321], [651, 321], [651, 321], [651, 321], [651, 321], [651, 321], [651, 321], [651, 321], [651, 321], [651, 321], [651, 321], [642, 359], [642, 359], [642, 359], [642, 359], [642, 359], [642, 359], [642, 359], [642, 359], [642, 359], [643, 359], [643, 359], [643, 359], [643, 359], [643, 359], [643, 359], [643, 359], [643, 359]], "altura": 0, "etiqueta": [696, 351], "detalle": "Área verde del croquis."},
+    {"id": "jardin-6", "nombre": "Jardín del Auditorio, poniente", "tipo": "jardin", "corto": "", "poligono": [[354, 419], [354, 419], [354, 419], [354, 419], [354, 419], [354, 419], [354, 419], [354, 419], [354, 419], [354, 419], [354, 419], [354, 419], [354, 419], [354, 419], [354, 420], [354, 420], [355, 420], [355, 420], [355, 421], [355, 421], [355, 421], [355, 421], [355, 421], [355, 421], [356, 422], [356, 422], [356, 422], [356, 422], [356, 423], [356, 423], [356, 423], [356, 423], [356, 424], [356, 424], [356, 424], [356, 424], [348, 458], [348, 458], [348, 458], [348, 458], [347, 458], [347, 458], [347, 459], [347, 459], [347, 459], [347, 459], [347, 460], [347, 460], [346, 460], [346, 460], [346, 460], [346, 460], [346, 460], [346, 460], [345, 461], [345, 461], [345, 461], [345, 461], [345, 461], [345, 461], [345, 461], [345, 461], [345, 461], [345, 461], [335, 510], [335, 510], [335, 510], [335, 510], [335, 510], [335, 510], [335, 510], [335, 510], [335, 510], [335, 510], [335, 510], [336, 510], [344, 517], [344, 517], [361, 527], [361, 527], [361, 527], [361, 527], [361, 527], [361, 527], [361, 527], [361, 527], [361, 527], [361, 527], [361, 527], [361, 527], [361, 527], [361, 527], [444, 459], [444, 459], [444, 459], [444, 459], [444, 459], [444, 459], [444, 459], [444, 459], [444, 459], [444, 459], [444, 459], [444, 459], [430, 405], [430, 405], [430, 404], [430, 404], [429, 399], [429, 399], [429, 399], [429, 399], [429, 398], [429, 398], [429, 398], [429, 398], [429, 397], [429, 397], [429, 397], [429, 397], [429, 396], [429, 396], [429, 396], [429, 396], [429, 396], [429, 396], [429, 396], [429, 396], [419, 326], [419, 326], [419, 326], [419, 326], [419, 326], [419, 326], [419, 326], [419, 326], [419, 326], [419, 326], [419, 326], [419, 326], [419, 326], [382, 317], [382, 317], [382, 317], [382, 317], [382, 317], [382, 317], [382, 317], [382, 317], [382, 317], [382, 317], [382, 317], [382, 317], [382, 318], [382, 318], [382, 318], [382, 318], [356, 408], [356, 409]], "altura": 0, "etiqueta": [390, 426], "detalle": "Área verde del croquis."},
+    {"id": "jardin-7", "nombre": "Jardín del Auditorio, oriente", "tipo": "jardin", "corto": "", "poligono": [[556, 497], [556, 497], [556, 497], [556, 497], [556, 497], [556, 497], [556, 497], [556, 497], [556, 497], [556, 497], [556, 497], [556, 497], [556, 497], [556, 497], [556, 497], [556, 497], [556, 497], [556, 497], [556, 497], [556, 497], [601, 505], [601, 505], [601, 505], [601, 505], [601, 505], [601, 505], [601, 505], [626, 494], [626, 494], [626, 494], [626, 494], [626, 494], [626, 494], [626, 494], [626, 494], [626, 494], [626, 494], [639, 433], [639, 433], [639, 433], [639, 433], [639, 433], [639, 433], [639, 433], [639, 433], [639, 433], [639, 433], [639, 433], [639, 433], [639, 433], [609, 410], [609, 410], [609, 410], [609, 410], [609, 410], [609, 410], [609, 410], [609, 410], [609, 410], [609, 410], [609, 410], [609, 410], [609, 410], [609, 410], [609, 410], [609, 410], [609, 410], [577, 456], [577, 456]], "altura": 0, "etiqueta": [602, 464], "detalle": "Área verde del croquis."},
+    {"id": "jardin-8", "nombre": "Jardín oriente", "tipo": "jardin", "corto": "", "poligono": [[916, 572], [916, 572], [899, 569], [899, 569], [899, 569], [899, 569], [899, 569], [899, 569], [899, 569], [899, 569], [899, 569], [899, 569], [899, 569], [899, 569], [899, 569], [899, 569], [899, 569], [899, 569], [899, 569], [894, 592], [894, 592], [894, 592], [894, 592], [893, 593], [893, 593], [893, 593], [893, 593], [893, 593], [893, 593], [893, 594], [893, 594], [892, 594], [892, 594], [892, 594], [892, 594], [892, 595], [892, 595], [891, 595], [891, 595], [891, 595], [891, 595], [890, 595], [890, 595], [890, 595], [890, 595], [889, 595], [889, 595], [889, 595], [889, 595], [889, 595], [888, 595], [888, 595], [888, 595], [871, 592], [871, 592], [871, 592], [871, 592], [871, 592], [871, 592], [871, 592], [871, 592], [871, 592], [871, 592], [871, 592], [871, 592], [871, 592], [871, 592], [871, 592], [871, 592], [871, 592], [863, 628], [863, 628], [863, 629], [863, 629], [863, 629], [863, 629], [863, 629], [863, 629], [862, 630], [862, 630], [862, 630], [862, 630], [862, 631], [862, 631], [861, 631], [861, 631], [861, 631], [861, 631], [861, 631], [861, 631], [860, 632], [860, 632], [860, 632], [860, 632], [859, 632], [859, 632], [859, 632], [859, 632], [858, 632], [858, 632], [858, 632], [858, 632], [857, 632], [857, 632], [853, 631], [853, 631], [853, 631], [853, 631], [853, 631], [853, 631], [853, 631], [853, 631], [853, 631], [853, 631], [853, 631], [853, 631], [853, 631], [853, 631], [852, 631], [852, 631], [852, 631], [852, 631], [851, 643], [851, 643], [851, 643], [851, 643], [851, 643], [851, 643], [851, 643], [851, 643], [851, 643], [851, 643], [851, 643], [851, 643], [851, 643], [851, 643], [886, 658], [886, 658], [886, 658], [886, 658], [917, 660], [917, 660], [917, 660], [917, 660], [917, 660], [917, 660], [917, 660], [917, 660], [917, 660], [918, 660], [918, 660], [918, 660], [918, 660], [918, 660], [918, 660], [918, 660], [949, 448], [949, 448], [949, 448], [949, 448], [949, 448], [949, 448], [949, 448], [949, 448], [949, 448], [949, 448], [949, 448], [949, 448], [949, 448], [949, 448], [949, 448], [949, 448], [949, 448], [930, 445], [930, 445], [930, 445], [930, 445], [930, 445], [930, 445], [930, 445], [930, 445], [930, 445], [930, 445], [930, 445], [930, 445], [930, 445], [930, 445], [930, 445], [930, 445], [930, 445], [918, 511], [918, 511], [918, 511], [918, 511], [918, 511], [918, 511], [918, 511], [918, 511], [918, 511], [918, 511], [918, 511], [918, 511], [918, 511], [929, 517], [929, 517], [929, 517], [916, 572]], "altura": 0, "etiqueta": [908, 582], "detalle": "Área verde del croquis."},
+    {"id": "jardin-9", "nombre": "Jardín suroriente", "tipo": "jardin", "corto": "", "poligono": [[798, 796], [798, 796], [798, 796], [795, 815], [795, 815], [795, 815], [795, 815], [795, 815], [795, 815], [795, 815], [795, 815], [795, 815], [795, 815], [795, 815], [795, 815], [795, 815], [795, 815], [795, 815], [795, 815], [795, 815], [877, 831], [877, 831], [877, 831], [894, 840], [894, 840], [894, 840], [894, 840], [894, 840], [894, 840], [894, 840], [894, 840], [894, 840], [894, 840], [894, 839], [894, 839], [894, 839], [894, 839], [894, 839], [894, 839], [894, 839], [894, 839], [894, 839], [894, 839], [916, 698], [916, 698], [916, 698], [916, 698], [916, 698], [916, 698], [916, 698], [916, 698], [916, 698], [916, 698], [916, 698], [916, 698], [916, 698], [916, 698], [916, 698], [916, 698], [916, 698], [915, 698], [915, 698], [915, 698], [915, 698], [915, 698], [915, 698], [915, 698], [879, 720], [879, 720], [857, 736], [857, 736], [857, 736], [816, 729], [816, 729], [816, 729], [767, 632], [767, 632], [767, 632], [767, 632], [767, 632], [767, 632], [767, 632], [767, 632], [767, 632], [767, 632], [767, 632], [767, 632], [767, 632], [767, 632], [767, 632], [767, 632], [767, 632], [734, 648], [734, 648], [734, 648], [734, 648], [734, 648], [734, 648], [734, 648], [734, 648], [734, 648], [734, 648], [702, 773], [702, 773], [702, 773], [702, 773], [702, 773], [702, 773], [702, 773], [702, 773], [702, 773], [702, 773], [702, 773], [702, 773], [702, 773], [702, 773], [702, 773], [702, 773], [702, 773]], "altura": 0, "etiqueta": [806, 747], "detalle": "Área verde del croquis."},
+    {"id": "jardin-10", "nombre": "Jardín poniente", "tipo": "jardin", "corto": "", "poligono": [[47, 696], [47, 696], [47, 696], [47, 696], [47, 696], [47, 696], [47, 696], [47, 696], [47, 696], [47, 696], [47, 696], [47, 696], [47, 696], [55, 700], [55, 700], [55, 700], [55, 700], [55, 700], [55, 700], [55, 700], [55, 700], [55, 700], [55, 700], [55, 700], [55, 700], [198, 617], [198, 617], [198, 617], [198, 617], [198, 617], [198, 617], [198, 617], [198, 617], [198, 617], [198, 617], [198, 617], [198, 617], [198, 617], [198, 617], [198, 617], [198, 617], [198, 616], [198, 616], [198, 616], [198, 616], [198, 616], [126, 560], [126, 560], [126, 560], [126, 560], [126, 560], [126, 560], [126, 560], [126, 560], [72, 559], [72, 559], [72, 559], [72, 559], [72, 559], [72, 559], [72, 559], [72, 559], [72, 559], [72, 559], [72, 559], [72, 559], [72, 559], [72, 559], [72, 559], [61, 609], [61, 609]], "altura": 0, "etiqueta": [108, 620], "detalle": "Área verde del croquis."},
+    {"id": "jardin-11", "nombre": "Jardín de la entrada sur", "tipo": "jardin", "corto": "", "poligono": [[84, 762], [84, 762], [84, 762], [84, 762], [84, 762], [84, 762], [84, 762], [84, 762], [84, 762], [84, 762], [84, 762], [84, 762], [84, 762], [84, 762], [404, 822], [404, 822], [404, 822], [404, 822], [404, 822], [404, 822], [404, 822], [404, 822], [404, 822], [404, 822], [404, 822], [404, 822], [404, 822], [404, 822], [404, 822], [404, 822], [404, 822], [410, 789], [410, 789], [410, 789], [410, 789], [410, 789], [410, 789], [410, 789], [410, 789], [410, 789], [410, 788], [410, 788], [409, 788], [409, 788], [409, 788], [409, 788], [409, 788], [216, 744], [216, 744], [216, 744], [246, 705], [246, 705], [246, 705], [246, 705], [246, 705], [246, 705], [246, 705], [246, 705], [246, 705], [246, 705], [246, 705], [246, 705], [233, 670], [233, 670], [233, 670], [233, 670], [232, 670], [232, 670], [232, 670], [232, 670], [232, 670], [232, 670], [232, 670], [232, 670], [232, 670], [232, 670], [232, 670], [232, 670], [232, 670], [232, 670], [83, 753], [83, 753], [83, 753], [83, 753], [83, 753], [83, 753], [83, 753], [83, 753], [83, 753], [83, 753], [83, 753], [83, 753], [83, 754]], "altura": 0, "etiqueta": [236, 758], "detalle": "Área verde del croquis."},
+    {"id": "acceso-principal", "nombre": "Entrada principal", "tipo": "acceso", "corto": "Entrada", "poligono": [[47, 699], [74, 756], [84, 753], [57, 708]], "altura": 0, "etiqueta": [67, 732], "detalle": "Esquina de Plan de San Luis y Salvador Díaz Mirón."},
+    {"id": "acceso-san-luis", "nombre": "Acceso al Estacionamiento A", "tipo": "acceso", "corto": "San Luis", "poligono": [[72, 527], [67, 558], [79, 560], [84, 529]], "altura": 0, "etiqueta": [76, 544], "detalle": "Por Plan de San Luis."},
+    {"id": "acceso-diaz-miron", "nombre": "Acceso al Estacionamiento B", "tipo": "acceso", "corto": "Mirón", "poligono": [[407, 817], [405, 826], [449, 834], [450, 825]], "altura": 0, "etiqueta": [428, 825], "detalle": "Por Salvador Díaz Mirón, con pluma en el croquis."},
+    {"id": "acceso-diaz-miron-2", "nombre": "Acceso al Estacionamiento C", "tipo": "acceso", "corto": "Mirón", "poligono": [[704, 870], [702, 882], [741, 889], [743, 878]], "altura": 0, "etiqueta": [723, 880], "detalle": "Por Salvador Díaz Mirón."},
+    {"id": "acceso-carpio", "nombre": "Escalera a Manuel Carpio", "tipo": "acceso", "corto": "Carpio", "poligono": [[357, 85], [352, 116], [368, 118], [373, 88]], "altura": 0, "etiqueta": [363, 102], "detalle": "Escalera del Edificio 70 hacia Manuel Carpio. Falta confirmar si está en uso."},
+    {"id": "acceso-maestros", "nombre": "Paso a Avenida de los Maestros", "tipo": "acceso", "corto": "Maestros", "poligono": [[941, 428], [939, 442], [950, 444], [952, 429]], "altura": 0, "etiqueta": [945, 436], "detalle": "El andador central llega aquí al lindero. Falta confirmar si está en uso."}
   ]
 };

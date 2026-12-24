@@ -29,6 +29,20 @@ partes = lambda g: [p for p in (g.geoms if hasattr(g, 'geoms') else [g]) if p.ge
 mayor = lambda g: max(partes(g), key=lambda p: p.area)
 
 
+def testero(gg, cumple, lejos=0.35):
+    """Punto y giro para un rótulo al centro del lado del rectángulo de `gg` con menor `cumple(x, z)`."""
+    r = np.array(gg.minimum_rotated_rectangle.exterior.coords)[:4]; L = [(r[i], r[(i + 1) % 4]) for i in range(4)]; a, b = min(L, key=lambda l: cumple(*(l[0] + l[1]) / 2))
+    m = (a + b) / 2; d = (b - a) / np.hypot(*(b - a)); n = np.array([-d[1], d[0]]); cc = gg.minimum_rotated_rectangle.centroid
+    if np.dot(n, m - [cc.x, cc.y]) < 0: n = -n
+    return dict(p=[r2(m[0] + n[0] * lejos), r2(m[1] + n[1] * lejos)], giroY=r2(math.atan2(n[0], n[1])))
+def eje(g, metido=0.0):
+    """Eje largo del rectángulo mínimo de un polígono, de poniente a oriente o de norte a sur."""
+    r = np.array(g.minimum_rotated_rectangle.exterior.coords)[:4]
+    if np.hypot(*(r[1] - r[0])) < np.hypot(*(r[2] - r[1])): r = np.roll(r, -1, axis=0)
+    a, b = (r[0] + r[3]) / 2, (r[1] + r[2]) / 2; d = (b - a) / np.hypot(*(b - a)); a, b = a + d * metido, b - d * metido
+    return sorted([tuple(a), tuple(b)], key=lambda q: q[0] + q[1])
+
+
 class Escuela:
     def __init__(self, slug):
         self.slug, self.dir = slug, RAIZ / f'campus-{slug}'
@@ -189,20 +203,29 @@ class Escuela:
         return copas
 
     # ---- salida
-    def guardar(self, fuente, notas=None, extra_duras=(), croquis=None, copas=None, abiertas=(), fuentes=None):
+    def guardar(self, fuente, notas=None, extra_duras=(), croquis=None, copas=None, abiertas=(), fuentes=None, arriates=False):
         esc = lambda n, d, s=1: (self.dir / n).write_text(json.dumps(d, ensure_ascii=False, indent=s) + '\n', 'utf8')
         masa = unary_union([g for e in self.edificios for g in partes(self.croquis[e['id']])])
         for i, g in self.H.items():
             if i in self.usados or i in {x['osm'] for x in self.excluir}: continue
             if g.intersection(masa).area > 0.35 * g.area: self.excluir.append({'osm': i, 'motivo': 'Se encima con una construcción ya dibujada; se conserva la de la lista de edificios.'})
-        for e in self.osm['elementos']:
-            if e['etiquetas'].get('leisure') == 'garden' and e['osm'] not in {x['osm'] for x in self.excluir} and self.sup: pass
-        esc('huellas-plano.json', {'nota': 'Huellas y superficies medidas sobre el plano oficial de la escuela y colocadas en grados con el ajuste a OpenStreetMap. «source» dice de dónde sale cada una. No son un levantamiento.', 'plano': self.trazo['fuente'], 'ajuste': self.residuo, 'elementos': self.plano})
-        esc('correspondencia.json', {'fuente': fuente, 'edificios': self.edificios, 'excluir': self.excluir, 'omitidos': self.omitidos, **({'barda': self.barda} if self.barda else {})})
-        esc('arquitectura.json', {'nota': 'Piezas propias de la escuela. certeza: huella (dato vectorial), plano (medido sobre el plano oficial), foto (se ve en foto, posición aproximada), aproximado o decorativo.', 'edificios': {}, 'piezas': self.piezas})
         pega = [g.buffer(1.6) for e in self.edificios for g in partes(self.croquis[e['id']]) if e['id'] not in abiertas]
         duras = unary_union(pega + [g.buffer(0.8) for t, g, _ in self.sup.values() if t in ('cancha', 'plaza')] + [LineString(p['eje']).buffer(p.get('ancho', 1.5) / 2 + 0.8) for p in self.piezas if 'eje' in p and p['tipo'] != 'raya'] + list(extra_duras))
         c = self.copas(duras, **(copas or {}))
+        if arriates:
+            # El plano no pinta jardines: se supone suelo verde bajo las masas arboladas.
+            firme = unary_union([masa.buffer(1.0)] + [g.buffer(0.5) for t, g, _ in self.sup.values()] + [LineString(p['eje']).buffer(p.get('ancho', 1.5) / 2 + 0.3) for p in self.piezas if 'eje' in p and p['tipo'] != 'raya'] + list(extra_duras)
+                                + [LineString([self.xz(q) for q in e['puntos']]).buffer(1.5 if e['etiquetas']['highway'] != 'service' else 3) for e in self.osm['elementos'] if 'highway' in e['etiquetas'] and len(e.get('puntos', [])) > 1])
+            verde = unary_union([Point(x, z).buffer(r * 0.75) for x, z, r, _ in c]).buffer(1.4).buffer(-1.4).difference(firme).intersection(self.predio.buffer(-0.3)).buffer(-0.5).buffer(0.5).simplify(0.4)
+            for k, g in enumerate(sorted((g for g in partes(verde) if g.area > 12), key=lambda g: -g.area)):
+                # un anillo simple por arriate: los huecos grandes se abren con un corte
+                for h in g.interiors:
+                    if Polygon(h).area > 6: c0 = Polygon(h).centroid; g = g.difference(LineString([(c0.x, c0.y), (c0.x, self.predio.bounds[3] + 1)]).buffer(0.05))
+                for j, q in enumerate(partes(g)):
+                    if q.area > 6: self._al_plano(f'plano/arriate-{k + 1}' + (f'-{j + 1}' if j else ''), Polygon(q.exterior), {'leisure': 'garden', 'source': 'Suelo verde supuesto bajo las masas arboladas de Meta/WRI; el plano oficial no pinta jardines.'})
+        esc('huellas-plano.json', {'nota': 'Huellas y superficies medidas sobre el plano oficial de la escuela y colocadas en grados con el ajuste a OpenStreetMap. «source» dice de dónde sale cada una. No son un levantamiento.', 'plano': self.trazo['fuente'], 'ajuste': self.residuo, 'elementos': self.plano})
+        esc('correspondencia.json', {'fuente': fuente, 'edificios': self.edificios, 'excluir': self.excluir, 'omitidos': self.omitidos, **({'barda': self.barda} if self.barda else {})})
+        esc('arquitectura.json', {'nota': 'Piezas propias de la escuela. certeza: huella (dato vectorial), plano (medido sobre el plano oficial), foto (se ve en foto, posición aproximada), aproximado o decorativo.', 'edificios': {}, 'piezas': self.piezas})
         esc('referencia-aerea.json', {
             'fuente': 'Altura de dosel de 1 m de Meta y World Resources Institute (High Resolution Canopy Height Maps, CC BY 4.0) y plano oficial del IPN',
             'resumen': f'Sin Esri World Imagery en este plantel. Las {len(c)} copas candidatas y su altura salen de los mapas de altura de dosel de 1 m de Meta y World Resources Institute (CC BY 4.0). Marcan masas arboladas reales; cada tronco es una estimación. Los tonos de azotea son aproximados.',
