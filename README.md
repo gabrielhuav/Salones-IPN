@@ -8,7 +8,7 @@ App para orientarse en planteles del IPN. ESCOM tiene mapa georreferenciado, pla
 | --- | --- |
 | Android para Google Play | **ESCOM** con plano 2D, modelo 3D y rutas. **ESIME Azcapotzalco, Culhuacán, Ticomán y Zacatenco**, **UPIBI**, **UPIICSA** y **UPIITA** con plano 2D y modelo 3D. GPS y mapas de OpenStreetMap, OSM Humanitario, CyclOSM y OpenTopoMap. |
 | Android de desarrollo | Interfaz de ESCOM y reconocimiento experimental con cámara y las galerías **Actual**, **Maestro confirmado** y **Combinado experimental**. |
-| Visores web | **ESCOM**, **ESIME Azcapotzalco, Culhuacán, Ticomán y Zacatenco**, **UPIBI**, **UPIICSA** y **UPIITA**. Los siete croquis adicionales ofrecen planta y relieve. |
+| Visores web | **ESCOM**, **ESIME Azcapotzalco, Culhuacán, Ticomán y Zacatenco**, **UPIBI**, **UPIICSA**, **UPIITA** y **UPIIZ Zacatecas**. Los ocho croquis adicionales ofrecen planta y relieve. |
 
 Abre el [selector de mapas del IPN](mapas-ipn/index.html) desde una copia local. Para ESCOM también puedes abrir el [visor autónomo de ESCOM](campus-escom/Visor_ESCOM_autonomo.html). La documentación de cada plantel indica el alcance de su croquis y las fuentes consultadas. [Mapa, fuentes y red de ESCOM](campus-escom/README.md)
 

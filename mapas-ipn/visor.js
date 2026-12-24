@@ -13,6 +13,7 @@
     ['UPIBI', '../campus-upibi/index.html', 'upibi'],
     ['UPIICSA', '../campus-upiicsa/index.html', 'upiicsa'],
     ['UPIITA', '../campus-upiita/index.html', 'upiita'],
+    ['UPIIZ Zacatecas', '../campus-upiiz/index.html', 'upiiz'],
   ];
   const MODELOS_3D = '../generador-planteles/Visor_planteles_autonomo.html';
   const principal = document.getElementById('visor');

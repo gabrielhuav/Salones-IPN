@@ -1,13 +1,10 @@
 // Descarga de OpenStreetMap el contorno y los elementos de un plantel y los guarda en campus-<slug>/osm.json.
 // Uso: node generador-planteles/descargar-osm.mjs <slug>   (o «todos»)
-//      node generador-planteles/descargar-osm.mjs <slug> --archivo <exportación.osm> [--fecha AAAA-MM-DD]   (sin red)
 // Los datos se distribuyen bajo ODbL 1.0 · © colaboradores de OpenStreetMap.
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
-import {parseArgs} from 'node:util';
 import {consultarOverpass} from './osm.mjs';
-import {leerArchivoOsm} from './osm-archivo.mjs';
 
 const aqui = path.dirname(fileURLToPath(import.meta.url));
 const raiz = path.resolve(aqui, '..');
@@ -48,11 +45,11 @@ function compactar(elemento) {
   return {...base, miembros: elemento.members.filter(m => m.geometry).map(m => ({rol: m.role || 'outer', puntos: m.geometry.map(punto)}))};
 }
 
-async function descargar(slug, {archivo, fecha} = {}) {
+async function descargar(slug) {
   const plantel = planteles[slug];
   if (!plantel) throw new Error(`Plantel desconocido: ${slug}`);
-  const consulta = archivo ? null : consultaDe(plantel);
-  const datos = archivo ? await leerArchivoOsm(archivo, plantel, FILTROS) : await consultarOverpass(consulta);
+  const consulta = consultaDe(plantel);
+  const datos = await consultarOverpass(consulta);
   const zonas = new Set(plantel.areas || []);
   const elementos = [];
   const vistos = new Set();
@@ -68,9 +65,9 @@ async function descargar(slug, {archivo, fecha} = {}) {
   elementos.sort((a, b) => a.osm.localeCompare(b.osm, 'en', {numeric: true}));
   const salida = {
     plantel: slug,
-    fuente: archivo ? 'OpenStreetMap, archivo exportado desde openstreetmap.org' : 'OpenStreetMap vía Overpass API',
+    fuente: 'OpenStreetMap vía Overpass API',
     licencia: 'ODbL 1.0 · © colaboradores de OpenStreetMap · https://www.openstreetmap.org/copyright',
-    baseOsm: datos.osm3s?.timestamp_osm_base ?? fecha ?? null,
+    baseOsm: datos.osm3s?.timestamp_osm_base ?? null,
     consulta,
     contornos,
     elementos,
@@ -80,13 +77,12 @@ async function descargar(slug, {archivo, fecha} = {}) {
   console.log(`${slug}: ${contornos.length} contorno(s), ${elementos.length} elementos · base OSM ${salida.baseOsm}`);
 }
 
-const {values: opciones, positionals: pedidos} = parseArgs({allowPositionals: true, options: {archivo: {type: 'string'}, fecha: {type: 'string'}}});
-if (opciones.archivo && (pedidos.length !== 1 || pedidos[0] === 'todos')) throw new Error('Con --archivo indica un solo plantel.');
+const pedidos = process.argv.slice(2);
 if (!pedidos.length) throw new Error('Indica uno o más planteles, o «todos».');
 const fallidos = [];
 for (const slug of pedidos[0] === 'todos' ? Object.keys(planteles) : pedidos) {
   try {
-    await descargar(slug, opciones);
+    await descargar(slug);
   } catch (error) {
     // Un servidor saturado no debe impedir descargar los demás planteles; el extracto anterior se conserva.
     fallidos.push(slug);

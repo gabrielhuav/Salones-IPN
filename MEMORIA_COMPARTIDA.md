@@ -103,3 +103,13 @@ Petición de Gabriel: que los ocho planteles coincidan entre la app Android y Gi
 - **Correcciones detectadas en la validación visual:** se reubicaron dentro del polígono `data.site` dos setos poniente y un extremo de hilera (`referencia-zona-1.js`) y un árbol sureste (`referencia-zona-3.js`) que quedaban fuera de la barda perimetral; además se ajustaron las coordenadas de `OBSERVADO` en `fachadas-vista.js` (`LAB` 6 paneles solares al oriente de los lucernarios, `1` y `GOB`) para que ninguna pieza se omita silenciosamente.
 - **Evidencia:** `ESCOM_IPN.glb` **4.02 MB** (`4 015 308` bytes; sin marca `3.90 MB`), BBox global exacto `[-150, 155] × [-185, 170]`, `extensionsUsed: ['KHR_materials_unlit']`. Todos los verificadores y los 41 assets en APK/AAB comprobados byte a byte.
 - **Alcance en Salones UAM:** la unificación aplica a ESCOM en Salones IPN. En Salones UAM, la capa de vista de Azcapotzalco sigue siendo sólo web salvo que en su repositorio decidan adoptar el mismo horneado de `InstancedMesh` y tonos `AZOTEAS`.
+
+## UPIIZ Zacatecas · plantel nuevo por 50 zonas · 24 de diciembre de 2026
+
+Petición de Gabriel: mapas de las escuelas del IPN que faltaban, con el detalle de los de la UAM y revisión por 50 zonas.
+
+- **Datos (`campus-upiiz/`):** geometría de OpenStreetMap y huellas de Google Open Buildings y Microsoft, leídas de Overture Maps 2026-12-16.0. Fuente y licencia de cada huella en [FUENTES.md](campus-upiiz/FUENTES.md).
+- **Revisión:** las 50 zonas se compararon con dos fechas de Sentinel-2 a 10 m por píxel. Falta contrastarlas con imagen aérea de alta resolución y con el croquis oficial.
+- **Generador:** se tomaron sin cambios los archivos de la rama de ESIA Tecamachalco (PR 16) que admiten huellas de Overture y `arquitectura.json`. `documentar.mjs` acepta además `documento` en `correspondencia.json`, para textos propios del plantel; sin esa clave escribe lo mismo que antes.
+- **Verificador:** un plantel puede tener cero árboles cuando su referencia declara la lista de copas vacía.
+- **Alcance en Salones UAM:** ninguno. La app Android de Salones IPN todavía no incluye este plantel.

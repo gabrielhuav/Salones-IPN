@@ -13,6 +13,7 @@
     ['UPIBI', '../upibi/', 'upibi'],
     ['UPIICSA', '../upiicsa/', 'upiicsa'],
     ['UPIITA', '../upiita/', 'upiita'],
+    ['UPIIZ Zacatecas', '../upiiz/', 'upiiz'],
   ];
   const MODELOS_3D = '../modelos/';
   const principal = document.getElementById('visor');

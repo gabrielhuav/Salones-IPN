@@ -29,6 +29,7 @@ export const PLANTELES = [
   {slug: 'upibi', carpeta: 'campus-upibi', tipo: 'svg'},
   {slug: 'upiicsa', carpeta: 'campus-upiicsa', tipo: 'svg'},
   {slug: 'upiita', carpeta: 'campus-upiita', tipo: 'svg'},
+  {slug: 'upiiz', carpeta: 'campus-upiiz', tipo: 'svg'},
 ];
 export const ARCHIVOS_ESPERADOS = {'3d': ['index.html'], svg: ['index.html', 'mapa.js'], modelos: ['index.html']};
 
