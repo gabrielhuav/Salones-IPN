@@ -1,0 +1,152 @@
+{
+ "fuente": "Revisión por 50 zonas del 2026-12-24 sobre OSM y el croquis oficial; sin imagen aérea.",
+ "notaAnexos": "Construcciones del croquis oficial de la ENCB que OSM no traza; posición y tamaño aproximados.",
+ "claros": [],
+ "setos": [],
+ "superficiesExtra": [],
+ "anexosObservados": [
+  {
+   "id": "caseta-1",
+   "tipo": "edificio",
+   "pisos": 1,
+   "poligono": [
+    [
+     -42.67,
+     139.74
+    ],
+    [
+     -39.43,
+     141.32
+    ],
+    [
+     -41.01,
+     144.55
+    ],
+    [
+     -44.25,
+     142.98
+    ]
+   ],
+   "nota": "Caseta de vigilancia 1 del croquis oficial; tamaño y posición aproximados."
+  },
+  {
+   "id": "caseta-2",
+   "tipo": "edificio",
+   "pisos": 1,
+   "poligono": [
+    [
+     29.93,
+     181.47
+    ],
+    [
+     33.17,
+     183.05
+    ],
+    [
+     31.59,
+     186.29
+    ],
+    [
+     28.35,
+     184.71
+    ]
+   ],
+   "nota": "Caseta de vigilancia 2 del croquis oficial; tamaño y posición aproximados."
+  },
+  {
+   "id": "palapa-34-1",
+   "tipo": "cubierta",
+   "poligono": [
+    [
+     34.09,
+     -87.83
+    ],
+    [
+     37.28,
+     -86.66
+    ],
+    [
+     36.13,
+     -83.47
+    ],
+    [
+     32.93,
+     -84.64
+    ]
+   ],
+   "nota": "Palapas 34 del croquis oficial; posición aproximada."
+  },
+  {
+   "id": "palapa-34-2",
+   "tipo": "cubierta",
+   "poligono": [
+    [
+     40.61,
+     -84.35
+    ],
+    [
+     43.81,
+     -83.19
+    ],
+    [
+     42.65,
+     -79.99
+    ],
+    [
+     39.44,
+     -81.15
+    ]
+   ],
+   "nota": "Palapas 34 del croquis oficial; posición aproximada."
+  },
+  {
+   "id": "palapa-34-3",
+   "tipo": "cubierta",
+   "poligono": [
+    [
+     32.35,
+     -81.74
+    ],
+    [
+     35.55,
+     -80.58
+    ],
+    [
+     34.39,
+     -77.39
+    ],
+    [
+     31.19,
+     -78.55
+    ]
+   ],
+   "nota": "Palapas 34 del croquis oficial; posición aproximada."
+  },
+  {
+   "id": "palapa-34-4",
+   "tipo": "cubierta",
+   "poligono": [
+    [
+     39.31,
+     -78.27
+    ],
+    [
+     42.51,
+     -77.1
+    ],
+    [
+     41.34,
+     -73.91
+    ],
+    [
+     38.14,
+     -75.07
+    ]
+   ],
+   "nota": "Palapas 34 del croquis oficial; posición aproximada."
+  }
+ ],
+ "equiposAzoteaExtra": [],
+ "singulares": [],
+ "rotulosExtra": []
+}

@@ -1,0 +1,407 @@
+{
+ "fuente": "Planta de conjunto oficial de la UPIEM (RFI 09-17519-8): números, usos y huellas. OSM no traza ninguna de estas construcciones en el respaldo.",
+ "edificios": [
+  {
+   "azotea": "#ddd8ce",
+   "id": "edificio-04",
+   "nombre": "Edificio 04 · Gobierno",
+   "corto": "04",
+   "osm": [
+    "plano/edificio-04"
+   ],
+   "pisos": 1,
+   "pisosFuente": "La planta de conjunto no da niveles; las aulas son módulos bajos con techo de lámina.",
+   "detalle": "Oficinas de gobierno, frente al estacionamiento poniente."
+  },
+  {
+   "azotea": "#ddd8ce",
+   "id": "edificio-50",
+   "nombre": "Edificio 50 · Gobierno",
+   "corto": "50",
+   "osm": [
+    "plano/edificio-50"
+   ],
+   "pisos": 1,
+   "pisosFuente": "La planta de conjunto no da niveles; las aulas son módulos bajos con techo de lámina.",
+   "detalle": "Oficinas de gobierno. El ala poniente aloja sanitarios."
+  },
+  {
+   "azotea": "#ddd8ce",
+   "id": "edificio-14",
+   "nombre": "Edificio 14 · Cafetería",
+   "corto": "14",
+   "osm": [
+    "plano/edificio-14"
+   ],
+   "pisos": 1,
+   "pisosFuente": "La planta de conjunto no da niveles; las aulas son módulos bajos con techo de lámina.",
+   "detalle": "En la esquina oriente del predio."
+  },
+  {
+   "azotea": "#ddd8ce",
+   "id": "edificio-36",
+   "nombre": "Edificio 36 · Caseta de vigilancia",
+   "corto": "36",
+   "osm": [
+    "plano/edificio-36"
+   ],
+   "pisos": 1,
+   "pisosFuente": "La planta de conjunto no da niveles; las aulas son módulos bajos con techo de lámina.",
+   "detalle": "Junto a la entrada vehicular de Wilfrido Massieu."
+  },
+  {
+   "azotea": "#ddd8ce",
+   "id": "edificio-48",
+   "nombre": "Edificio 48 · Cuarto de bombas",
+   "corto": "48",
+   "osm": [
+    "plano/edificio-48"
+   ],
+   "pisos": 1,
+   "pisosFuente": "La planta de conjunto no da niveles; las aulas son módulos bajos con techo de lámina.",
+   "detalle": "Sobre la cisterna 46."
+  },
+  {
+   "azotea": "#ddd8ce",
+   "id": "edificio-49",
+   "nombre": "Edificio 49 · Cuarto de control eléctrico",
+   "corto": "49",
+   "osm": [
+    "plano/edificio-49"
+   ],
+   "pisos": 1,
+   "pisosFuente": "La planta de conjunto no da niveles; las aulas son módulos bajos con techo de lámina.",
+   "detalle": "Al poniente del edificio 60."
+  },
+  {
+   "azotea": "#ddd8ce",
+   "id": "edificio-60",
+   "nombre": "Edificio 60 · Aulas",
+   "corto": "60",
+   "osm": [
+    "plano/edificio-60"
+   ],
+   "pisos": 1,
+   "pisosFuente": "La planta de conjunto no da niveles; las aulas son módulos bajos con techo de lámina.",
+   "detalle": "Módulo de aulas."
+  },
+  {
+   "azotea": "#ddd8ce",
+   "id": "edificio-61",
+   "nombre": "Edificio 61 · Aulas",
+   "corto": "61",
+   "osm": [
+    "plano/edificio-61"
+   ],
+   "pisos": 1,
+   "pisosFuente": "La planta de conjunto no da niveles; las aulas son módulos bajos con techo de lámina.",
+   "detalle": "Módulo de aulas."
+  },
+  {
+   "azotea": "#ddd8ce",
+   "id": "edificio-62",
+   "nombre": "Edificio 62 · Aulas",
+   "corto": "62",
+   "osm": [
+    "plano/edificio-62"
+   ],
+   "pisos": 1,
+   "pisosFuente": "La planta de conjunto no da niveles; las aulas son módulos bajos con techo de lámina.",
+   "detalle": "Módulo de aulas."
+  },
+  {
+   "azotea": "#ddd8ce",
+   "id": "edificio-63",
+   "nombre": "Edificio 63 · Aulas",
+   "corto": "63",
+   "osm": [
+    "plano/edificio-63"
+   ],
+   "pisos": 1,
+   "pisosFuente": "La planta de conjunto no da niveles; las aulas son módulos bajos con techo de lámina.",
+   "detalle": "Módulo de aulas."
+  },
+  {
+   "azotea": "#ddd8ce",
+   "id": "edificio-64",
+   "nombre": "Edificio 64 · Aulas",
+   "corto": "64",
+   "osm": [
+    "plano/edificio-64"
+   ],
+   "pisos": 1,
+   "pisosFuente": "La planta de conjunto no da niveles; las aulas son módulos bajos con techo de lámina.",
+   "detalle": "Módulo de aulas."
+  },
+  {
+   "azotea": "#ddd8ce",
+   "id": "edificio-65",
+   "nombre": "Edificio 65 · Aulas",
+   "corto": "65",
+   "osm": [
+    "plano/edificio-65"
+   ],
+   "pisos": 1,
+   "pisosFuente": "La planta de conjunto no da niveles; las aulas son módulos bajos con techo de lámina.",
+   "detalle": "Módulo de aulas."
+  },
+  {
+   "azotea": "#ddd8ce",
+   "id": "edificio-66",
+   "nombre": "Edificio 66 · Aulas",
+   "corto": "66",
+   "osm": [
+    "plano/edificio-66"
+   ],
+   "pisos": 1,
+   "pisosFuente": "La planta de conjunto no da niveles; las aulas son módulos bajos con techo de lámina.",
+   "detalle": "Módulo de aulas."
+  },
+  {
+   "azotea": "#ddd8ce",
+   "id": "edificio-67",
+   "nombre": "Edificio 67 · Aulas",
+   "corto": "67",
+   "osm": [
+    "plano/edificio-67"
+   ],
+   "pisos": 1,
+   "pisosFuente": "La planta de conjunto no da niveles; las aulas son módulos bajos con techo de lámina.",
+   "detalle": "Módulo de aulas."
+  },
+  {
+   "azotea": "#ddd8ce",
+   "id": "edificio-68",
+   "nombre": "Edificio 68 · Aulas",
+   "corto": "68",
+   "osm": [
+    "plano/edificio-68"
+   ],
+   "pisos": 1,
+   "pisosFuente": "La planta de conjunto no da niveles; las aulas son módulos bajos con techo de lámina.",
+   "detalle": "Módulo de aulas."
+  },
+  {
+   "azotea": "#ddd8ce",
+   "id": "edificio-70",
+   "nombre": "Edificio 70 · Laboratorio",
+   "corto": "70",
+   "osm": [
+    "plano/edificio-70"
+   ],
+   "pisos": 1,
+   "pisosFuente": "La planta de conjunto no da niveles; las aulas son módulos bajos con techo de lámina.",
+   "detalle": "Módulo de laboratorio en el extremo norte."
+  },
+  {
+   "azotea": "#ddd8ce",
+   "id": "edificio-71",
+   "nombre": "Edificio 71 · Laboratorio",
+   "corto": "71",
+   "osm": [
+    "plano/edificio-71"
+   ],
+   "pisos": 1,
+   "pisosFuente": "La planta de conjunto no da niveles; las aulas son módulos bajos con techo de lámina.",
+   "detalle": "Módulo de laboratorio en el extremo norte."
+  },
+  {
+   "azotea": "#ddd8ce",
+   "id": "sanitarios-oriente",
+   "nombre": "Sanitarios junto al edificio 60",
+   "corto": "WC",
+   "osm": [
+    "plano/sanitarios-oriente"
+   ],
+   "pisos": 1,
+   "pisosFuente": "La planta de conjunto no da niveles; las aulas son módulos bajos con techo de lámina.",
+   "detalle": "Bloque de sanitarios y escalones en el extremo oriente del edificio 60.",
+   "nota": "La planta lo dibuja sin número."
+  }
+ ],
+ "entradas": [],
+ "notaEntradas": "La planta marca vanos, pero los pasillos miden unos 2.3 m: no se dibujan puertas ni marquesinas supuestas.",
+ "omitidos": [
+  {
+   "id": "cisterna-46",
+   "motivo": "Es subterránea: se dibuja sólo su superficie."
+  }
+ ],
+ "superficiesDelCroquis": {
+  "nota": "Suelo pavimentado según la superficie que declara la propia UPIEM.",
+  "lista": [
+   {
+    "id": "patio",
+    "nombre": "Patios y andadores de concreto",
+    "tipo": "plaza",
+    "poligono": [
+     [
+      19.4986604,
+      -99.1429908
+     ],
+     [
+      19.4984674,
+      -99.1425484
+     ],
+     [
+      19.4982763,
+      -99.1426503
+     ],
+     [
+      19.4982112,
+      -99.1425237
+     ],
+     [
+      19.4981414,
+      -99.1425582
+     ],
+     [
+      19.4979766,
+      -99.1426519
+     ],
+     [
+      19.4975438,
+      -99.1428925
+     ],
+     [
+      19.497761,
+      -99.1433644
+     ],
+     [
+      19.4979367,
+      -99.1432761
+     ],
+     [
+      19.4979618,
+      -99.1433338
+     ]
+    ],
+    "nota": "La UPIEM declara 5 922 m² construidos entre edificios, pisos, pasillos y plazas; por eso el suelo del predio se dibuja pavimentado."
+   },
+   {
+    "id": "estacionamiento-poniente",
+    "nombre": "Estacionamiento poniente",
+    "tipo": "estacionamiento",
+    "fila": true,
+    "poligono": [
+     [
+      19.4982735,
+      -99.1431831
+     ],
+     [
+      19.4982541,
+      -99.1431386
+     ],
+     [
+      19.4979661,
+      -99.14328
+     ],
+     [
+      19.4979855,
+      -99.1433246
+     ]
+    ],
+    "nota": "Fila de cajones de la planta de conjunto oficial."
+   },
+   {
+    "id": "estacionamiento-acceso-norte",
+    "nombre": "Estacionamiento del acceso, fila norte",
+    "tipo": "estacionamiento",
+    "fila": true,
+    "poligono": [
+     [
+      19.4978326,
+      -99.143119
+     ],
+     [
+      19.4977006,
+      -99.1428165
+     ],
+     [
+      19.4976573,
+      -99.1428378
+     ],
+     [
+      19.4977893,
+      -99.1431403
+     ]
+    ],
+    "nota": "Fila de cajones de la planta de conjunto oficial."
+   },
+   {
+    "id": "estacionamiento-acceso-sur",
+    "nombre": "Estacionamiento del acceso, fila sur",
+    "tipo": "estacionamiento",
+    "fila": true,
+    "poligono": [
+     [
+      19.4976934,
+      -99.1430823
+     ],
+     [
+      19.4976085,
+      -99.1428877
+     ],
+     [
+      19.4975651,
+      -99.142909
+     ],
+     [
+      19.49765,
+      -99.1431036
+     ]
+    ],
+    "nota": "Fila de cajones de la planta de conjunto oficial."
+   }
+  ]
+ },
+ "croquis": {
+  "descripcion": "Aulas 60 a 68 en hileras, laboratorios 70 y 71 al norte y gobierno al poniente. Entrada por la avenida Wilfrido Massieu. Norte arriba; la planta oficial está girada unos 25°.",
+  "fuente": "https://upiem.ipn.mx/conocenos/instalaciones.html",
+  "andadores": [
+   {
+    "id": "andador-central",
+    "nombre": "Andador central",
+    "osm": [
+     "plano/andador-central"
+    ],
+    "detalle": "Paso entre las hileras de aulas, gobierno y laboratorios."
+   }
+  ],
+  "referencias": [
+   {
+    "id": "cisterna",
+    "nombre": "46 · Cisterna",
+    "corto": "46",
+    "punto": [
+     19.4982228,
+     -99.1426151
+    ],
+    "detalle": "Cisterna subterránea junto a la cafetería."
+   },
+   {
+    "id": "acceso-peatonal",
+    "nombre": "Entrada peatonal",
+    "corto": "Entrada",
+    "tipo": "acceso",
+    "punto": [
+     19.4977332,
+     -99.1432919
+    ],
+    "detalle": "Avenida Wilfrido Massieu."
+   },
+   {
+    "id": "acceso-vehicular",
+    "nombre": "Entrada vehicular",
+    "corto": "Autos",
+    "tipo": "acceso",
+    "punto": [
+     19.4976878,
+     -99.1431881
+    ],
+    "detalle": "Junto a la caseta de vigilancia 36."
+   }
+  ]
+ },
+ "notaAzoteas": "Tonos anotados a ojo en una revisión visual del 2026-12-24; no se muestreó ninguna imagen."
+}

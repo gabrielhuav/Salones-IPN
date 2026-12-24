@@ -1,0 +1,882 @@
+{
+ "fuente": "Croquis oficial «Mapa de ubicación ENCB Zacatenco» (programa de inducción, agosto de 2026): los números del croquis se asignaron a las huellas de OSM por forma, orden y vecindad.",
+ "edificios": [
+  {
+   "id": "edificio-33",
+   "nombre": "33 · Ingeniería Bioquímica y plantas piloto de alimentos",
+   "corto": "33 · IBQ",
+   "osm": [
+    "way/293808588"
+   ],
+   "detalle": "Edificio del extremo norte. Junto a él está la entrada peatonal del norte.",
+   "nota": "OSM lo nombra «Bioquímica».",
+   "azotea": "#a98a80"
+  },
+  {
+   "id": "edificio-15",
+   "nombre": "15 · Edificio de aulas y Unidad de Informática",
+   "corto": "15 · Aulas",
+   "osm": [
+    "way/1312941995"
+   ],
+   "detalle": "Salones y Unidad de Informática (UDI). Es el más al norte de los dos edificios gemelos.",
+   "nota": "OSM lo nombra «Microbiología»; el croquis oficial de 2026 lo rotula como aulas y manda.",
+   "azotea": "#a98a80"
+  },
+  {
+   "id": "edificio-14",
+   "nombre": "14 · Ingeniería en Sistemas Ambientales",
+   "corto": "14 · ISA",
+   "osm": [
+    "way/293808386"
+   ],
+   "detalle": "Departamento de Ingeniería en Sistemas Ambientales, salón de seminarios y laboratorio de cómputo. La biblioteca (14A) ocupa la esquina suroeste.",
+   "azotea": "#a98a80"
+  },
+  {
+   "id": "edificio-7",
+   "nombre": "7 · Farmacia y Fisiología",
+   "corto": "7 · QFI",
+   "osm": [
+    "way/293808385"
+   ],
+   "detalle": "Departamentos de Farmacia y Fisiología, en un edificio de cuatro alas junto a la cerrada Manuel Stampa.",
+   "nota": "OSM lo nombra «Farmacia».",
+   "azotea": "#a98a80"
+  },
+  {
+   "id": "servicios-8-13",
+   "nombre": "8 a 13 · Bodega, jardinería, intendencia, consejeros y mantenimiento",
+   "corto": "8–13",
+   "osm": [
+    "way/424472081"
+   ],
+   "pisos": 1,
+   "pisosFuente": "Volumen bajo estimado.",
+   "detalle": "Áreas de servicio junto a la entrada vehicular de la cerrada Manuel Stampa.",
+   "nota": "El croquis dibuja una L de locales pequeños; OSM traza un solo bloque.",
+   "azotea": "#cfc9bf"
+  },
+  {
+   "id": "cafeteria-3",
+   "nombre": "3 · Cafetería",
+   "corto": "3 · Cafetería",
+   "osm": [
+    "way/424472064"
+   ],
+   "pisos": 1,
+   "pisosFuente": "Volumen bajo estimado.",
+   "detalle": "Entre las palapas 4 y el estacionamiento oriente.",
+   "azotea": "#e2dccf"
+  },
+  {
+   "id": "plancha-18",
+   "nombre": "18 · Plancha de usos múltiples",
+   "corto": "18",
+   "tipo": "cubierta",
+   "osm": [
+    "way/1390572474"
+   ],
+   "pisos": 1,
+   "pisosFuente": "Cubierta ligera supuesta.",
+   "detalle": "Al norte del área verde 17, junto al Centro de Apoyo a Estudiantes.",
+   "nota": "OSM la traza como construcción y el croquis la llama plancha; se dibuja como cubierta ligera, por confirmar."
+  },
+  {
+   "id": "cae-19",
+   "nombre": "19 · Centro de Apoyo a Estudiantes",
+   "corto": "19 · CAE",
+   "osm": [
+    "way/1390572471"
+   ],
+   "pisos": 1,
+   "pisosFuente": "Aula provisional prefabricada: un nivel.",
+   "detalle": "Primer módulo del lado poniente del andador principal.",
+   "azotea": "#e6e2d6"
+  },
+  {
+   "id": "sseis-20",
+   "nombre": "20 · Gestión Escolar, Extensión y Apoyos Educativos, UPIS y CELEX",
+   "corto": "20",
+   "osm": [
+    "way/1390572472"
+   ],
+   "pisos": 1,
+   "pisosFuente": "Aula provisional prefabricada: un nivel.",
+   "detalle": "Departamentos de la Subdirección de Servicios Educativos e Integración Social.",
+   "azotea": "#e6e2d6"
+  },
+  {
+   "id": "aulas-21-23",
+   "nombre": "21 a 23 · Aulas provisionales",
+   "corto": "21–23",
+   "osm": [
+    "way/1390572473"
+   ],
+   "pisos": 1,
+   "pisosFuente": "Aula provisional prefabricada: un nivel.",
+   "detalle": "Tres aulas en línea. OSM las traza como un solo cuerpo.",
+   "azotea": "#e6e2d6"
+  },
+  {
+   "id": "aula-24",
+   "nombre": "Aula provisional 24",
+   "corto": "24",
+   "osm": [
+    "way/1390572470"
+   ],
+   "pisos": 1,
+   "pisosFuente": "Aula provisional prefabricada: un nivel.",
+   "detalle": "Aula provisional a un lado del andador principal, según el croquis oficial de la ENCB.",
+   "azotea": "#e6e2d6"
+  },
+  {
+   "id": "aula-25",
+   "nombre": "25 · Servicio médico",
+   "corto": "25",
+   "osm": [
+    "way/1390572463"
+   ],
+   "pisos": 1,
+   "pisosFuente": "Aula provisional prefabricada: un nivel.",
+   "detalle": "Módulo con la cruz de servicio médico en el croquis oficial.",
+   "azotea": "#e6e2d6"
+  },
+  {
+   "id": "aula-26",
+   "nombre": "Aula provisional 26",
+   "corto": "26",
+   "osm": [
+    "way/1390572464"
+   ],
+   "pisos": 1,
+   "pisosFuente": "Aula provisional prefabricada: un nivel.",
+   "detalle": "Aula provisional a un lado del andador principal, según el croquis oficial de la ENCB.",
+   "azotea": "#e6e2d6"
+  },
+  {
+   "id": "aula-27",
+   "nombre": "Aula provisional 27",
+   "corto": "27",
+   "osm": [
+    "way/1390572465"
+   ],
+   "pisos": 1,
+   "pisosFuente": "Aula provisional prefabricada: un nivel.",
+   "detalle": "Aula provisional a un lado del andador principal, según el croquis oficial de la ENCB.",
+   "azotea": "#e6e2d6"
+  },
+  {
+   "id": "aula-28",
+   "nombre": "Aula provisional 28",
+   "corto": "28",
+   "osm": [
+    "way/1390572466"
+   ],
+   "pisos": 1,
+   "pisosFuente": "Aula provisional prefabricada: un nivel.",
+   "detalle": "Aula provisional a un lado del andador principal, según el croquis oficial de la ENCB.",
+   "azotea": "#e6e2d6"
+  },
+  {
+   "id": "aula-29",
+   "nombre": "Aula provisional 29",
+   "corto": "29",
+   "osm": [
+    "way/1390572467"
+   ],
+   "pisos": 1,
+   "pisosFuente": "Aula provisional prefabricada: un nivel.",
+   "detalle": "Aula provisional a un lado del andador principal, según el croquis oficial de la ENCB.",
+   "azotea": "#e6e2d6"
+  },
+  {
+   "id": "aula-30",
+   "nombre": "Aula provisional 30",
+   "corto": "30",
+   "osm": [
+    "way/1390572468"
+   ],
+   "pisos": 1,
+   "pisosFuente": "Aula provisional prefabricada: un nivel.",
+   "detalle": "Aula provisional a un lado del andador principal, según el croquis oficial de la ENCB.",
+   "azotea": "#e6e2d6"
+  },
+  {
+   "id": "aula-31",
+   "nombre": "Aula provisional 31",
+   "corto": "31",
+   "osm": [
+    "way/1390572469"
+   ],
+   "pisos": 1,
+   "pisosFuente": "Aula provisional prefabricada: un nivel.",
+   "detalle": "Aula provisional a un lado del andador principal, según el croquis oficial de la ENCB.",
+   "azotea": "#e6e2d6"
+  },
+  {
+   "id": "palapas-4",
+   "nombre": "4 · Palapas junto a la cafetería",
+   "corto": "4",
+   "tipo": "cubierta",
+   "osm": [
+    "way/1312942028",
+    "way/1312942029",
+    "way/1312942030",
+    "way/1312942031",
+    "way/1312942032",
+    "way/1312942033"
+   ],
+   "pisos": 1,
+   "pisosFuente": "Cubierta ligera",
+   "detalle": "Área recreativa con sombrillas."
+  },
+  {
+   "id": "palapas-5",
+   "nombre": "5 · Palapas de la entrada",
+   "corto": "5",
+   "tipo": "cubierta",
+   "osm": [
+    "way/1312942034",
+    "way/1312942035",
+    "way/1312942036",
+    "way/1312942037",
+    "way/1312942038",
+    "way/1312942039",
+    "way/1312942040",
+    "way/1312942041",
+    "way/1312942042",
+    "way/1312942043",
+    "way/1312942044",
+    "way/1312942045"
+   ],
+   "pisos": 1,
+   "pisosFuente": "Cubierta ligera",
+   "detalle": "Área recreativa con sombrillas junto a la entrada principal."
+  },
+  {
+   "id": "portico-entrada",
+   "nombre": "Pórtico curvo de la entrada principal",
+   "corto": "Entrada",
+   "tipo": "cubierta",
+   "osm": [
+    "way/424472077"
+   ],
+   "pisos": 1,
+   "pisosFuente": "Cubierta ligera supuesta.",
+   "detalle": "Construcción curva frente a la entrada peatonal de Wilfrido Massieu.",
+   "nota": "OSM sólo la traza; el nombre describe su forma y posición. Por confirmar."
+  },
+  {
+   "id": "gradas",
+   "nombre": "Gradas",
+   "corto": "Gradas",
+   "osm": [
+    "way/1541838613",
+    "way/1541838614"
+   ],
+   "pisos": 1,
+   "pisosFuente": "Volumen bajo estimado.",
+   "detalle": "Dos gradas al poniente del edificio 33; el croquis oficial las dibuja en verde sin número.",
+   "azotea": "#a9a296"
+  }
+ ],
+ "omitidos": [
+  {
+   "id": "cuarto-de-maquinas-32",
+   "motivo": "El croquis lo dibuja al sur del 33; OSM no traza su huella.",
+   "punto": [
+    19.5010284,
+    -99.1449493
+   ]
+  },
+  {
+   "id": "cancha-35",
+   "motivo": "La lista oficial la da en construcción y el croquis no la ubica."
+  }
+ ],
+ "superficiesDelCroquis": {
+  "nota": "Superficies del croquis oficial colocadas respecto a las huellas y andadores de OSM. El croquis es esquemático: los bordes son aproximados.",
+  "lista": [
+   {
+    "id": "explanada",
+    "nombre": "Explanada principal",
+    "tipo": "plaza",
+    "poligono": [
+     [
+      19.4991305,
+      -99.1457571
+     ],
+     [
+      19.4989743,
+      -99.1454091
+     ],
+     [
+      19.4997758,
+      -99.1449364
+     ],
+     [
+      19.4999393,
+      -99.1452428
+     ],
+     [
+      19.4994039,
+      -99.145666
+     ]
+    ],
+    "nota": "Croquis oficial de la ENCB (agosto de 2026), colocado respecto a las huellas y andadores de OSM. Número 6. Bordes aproximados."
+   },
+   {
+    "id": "area-verde-16",
+    "nombre": "Área verde 16",
+    "tipo": "jardin",
+    "poligono": [
+     [
+      19.4997962,
+      -99.1449242
+     ],
+     [
+      19.4999457,
+      -99.1448344
+     ],
+     [
+      19.5001092,
+      -99.1451407
+     ],
+     [
+      19.4999597,
+      -99.1452305
+     ]
+    ],
+    "nota": "Croquis oficial de la ENCB (agosto de 2026), colocado respecto a las huellas y andadores de OSM. Número 16. Césped abierto.",
+    "sinArboles": true
+   },
+   {
+    "id": "area-verde-17",
+    "nombre": "Área verde 17",
+    "tipo": "jardin",
+    "poligono": [
+     [
+      19.4999593,
+      -99.1448262
+     ],
+     [
+      19.5000884,
+      -99.1447487
+     ],
+     [
+      19.5002519,
+      -99.1450551
+     ],
+     [
+      19.5001228,
+      -99.1451326
+     ]
+    ],
+    "nota": "Croquis oficial de la ENCB (agosto de 2026), colocado respecto a las huellas y andadores de OSM. Número 17. Césped abierto.",
+    "sinArboles": true
+   },
+   {
+    "id": "jardin-acceso-poniente",
+    "nombre": "Jardín de las palapas 5",
+    "tipo": "jardin",
+    "poligono": [
+     [
+      19.4993023,
+      -99.14642
+     ],
+     [
+      19.4991305,
+      -99.1460223
+     ],
+     [
+      19.4990758,
+      -99.1458731
+     ],
+     [
+      19.4989352,
+      -99.1458897
+     ],
+     [
+      19.4988103,
+      -99.1457986
+     ],
+     [
+      19.4988181,
+      -99.1458731
+     ],
+     [
+      19.499029,
+      -99.1463786
+     ],
+     [
+      19.499193,
+      -99.1464697
+     ]
+    ],
+    "nota": "Croquis oficial de la ENCB (agosto de 2026), colocado respecto a las huellas y andadores de OSM. Suelo alrededor de las palapas 5. Verde aproximado."
+   },
+   {
+    "id": "jardin-acceso-oriente",
+    "nombre": "Jardín junto a la cafetería",
+    "tipo": "jardin",
+    "poligono": [
+     [
+      19.4989977,
+      -99.1453677
+     ],
+     [
+      19.4991149,
+      -99.1452931
+     ],
+     [
+      19.4993297,
+      -99.1451771
+     ],
+     [
+      19.499193,
+      -99.144912
+     ],
+     [
+      19.4990524,
+      -99.1449451
+     ],
+     [
+      19.4990524,
+      -99.1447629
+     ],
+     [
+      19.4987478,
+      -99.1449369
+     ],
+     [
+      19.4989196,
+      -99.1453429
+     ]
+    ],
+    "nota": "Croquis oficial de la ENCB (agosto de 2026), colocado respecto a las huellas y andadores de OSM. Suelo alrededor de las palapas 4 y la cafetería. Césped; bordes aproximados.",
+    "sinArboles": true
+   },
+   {
+    "id": "arboleda-frente",
+    "nombre": "Arboleda del frente",
+    "tipo": "jardin",
+    "poligono": [
+     [
+      19.4987634,
+      -99.1455707
+     ],
+     [
+      19.4988493,
+      -99.1453636
+     ],
+     [
+      19.498697,
+      -99.1449949
+     ],
+     [
+      19.4986462,
+      -99.1448457
+     ],
+     [
+      19.4985486,
+      -99.1446966
+     ],
+     [
+      19.4983533,
+      -99.1447421
+     ],
+     [
+      19.4985681,
+      -99.14526
+     ]
+    ],
+    "nota": "Franja junto a la avenida Wilfrido Massieu. Arbolada según una revisión visual; bordes aproximados y árboles ilustrativos."
+   },
+   {
+    "id": "campo-poniente",
+    "nombre": "Campo de césped al sur del edificio 33",
+    "tipo": "jardin",
+    "poligono": [
+     [
+      19.5006067,
+      -99.1452807
+     ],
+     [
+      19.5010167,
+      -99.145086
+     ],
+     [
+      19.5010284,
+      -99.1450197
+     ],
+     [
+      19.5004973,
+      -99.1446966
+     ],
+     [
+      19.5004817,
+      -99.1446551
+     ],
+     [
+      19.5004114,
+      -99.1447131
+     ],
+     [
+      19.5003645,
+      -99.1447504
+     ],
+     [
+      19.5004505,
+      -99.1450736
+     ],
+     [
+      19.5002552,
+      -99.1451523
+     ],
+     [
+      19.5003645,
+      -99.1454174
+     ]
+    ],
+    "nota": "Suelo libre entre andadores de OSM. Césped abierto según una revisión visual; bordes aproximados.",
+    "sinArboles": true
+   },
+   {
+    "id": "campo-farmacia",
+    "nombre": "Césped al oriente de Farmacia",
+    "tipo": "jardin",
+    "poligono": [
+     [
+      19.499935,
+      -99.1458897
+     ],
+     [
+      19.4998881,
+      -99.1457571
+     ],
+     [
+      19.4999896,
+      -99.1452807
+     ],
+     [
+      19.4994195,
+      -99.145666
+     ],
+     [
+      19.4994663,
+      -99.1457074
+     ]
+    ],
+    "nota": "Suelo libre entre Farmacia y la explanada. Césped abierto según una revisión visual; bordes aproximados.",
+    "sinArboles": true
+   },
+   {
+    "id": "campo-central",
+    "nombre": "Césped al norte de Farmacia",
+    "tipo": "jardin",
+    "poligono": [
+     [
+      19.5002552,
+      -99.1457571
+     ],
+     [
+      19.5003724,
+      -99.1454423
+     ],
+     [
+      19.5002318,
+      -99.1451689
+     ],
+     [
+      19.5001693,
+      -99.1450943
+     ],
+     [
+      19.5002864,
+      -99.145115
+     ],
+     [
+      19.4999451,
+      -99.1452536
+     ],
+     [
+      19.4998334,
+      -99.1454671
+     ],
+     [
+      19.4999584,
+      -99.1458731
+     ],
+     [
+      19.5002279,
+      -99.1458151
+     ]
+    ],
+    "nota": "Suelo libre entre andadores de OSM. Césped abierto según una revisión visual; bordes aproximados.",
+    "sinArboles": true
+   },
+   {
+    "id": "arboleda-noroeste",
+    "nombre": "Arboleda del noroeste",
+    "tipo": "jardin",
+    "poligono": [
+     [
+      19.5013721,
+      -99.1457074
+     ],
+     [
+      19.5018407,
+      -99.1454589
+     ],
+     [
+      19.5017782,
+      -99.1450363
+     ],
+     [
+      19.5016142,
+      -99.145144
+     ],
+     [
+      19.5013994,
+      -99.14526
+     ],
+     [
+      19.5012823,
+      -99.1453429
+     ],
+     [
+      19.5010284,
+      -99.145492
+     ],
+     [
+      19.5008957,
+      -99.1455417
+     ],
+     [
+      19.5008957,
+      -99.1456826
+     ],
+     [
+      19.5011065,
+      -99.1457737
+     ]
+    ],
+    "nota": "Suelo libre al poniente de las gradas. Arbolado denso según una revisión visual; bordes aproximados y árboles ilustrativos."
+   },
+   {
+    "id": "arboleda-oriente",
+    "nombre": "Vegetación al oriente de las aulas provisionales",
+    "tipo": "jardin",
+    "poligono": [
+     [
+      19.5010284,
+      -99.1441414
+     ],
+     [
+      19.5007473,
+      -99.1435366
+     ],
+     [
+      19.5003802,
+      -99.1437023
+     ],
+     [
+      19.5000287,
+      -99.1438846
+     ],
+     [
+      19.5000834,
+      -99.1440006
+     ],
+     [
+      19.5002942,
+      -99.1444729
+     ],
+     [
+      19.5003645,
+      -99.1444397
+     ],
+     [
+      19.5008722,
+      -99.1441994
+     ]
+    ],
+    "nota": "Suelo libre entre las aulas provisionales y la vialidad oriente. Vegetación densa según una revisión visual; bordes aproximados y árboles ilustrativos."
+   },
+   {
+    "id": "estacionamiento-oriente-1",
+    "nombre": "Estacionamiento oriente, isla 1",
+    "tipo": "estacionamiento",
+    "poligono": [
+     [
+      19.4990408,
+      -99.1445853
+     ],
+     [
+      19.4990048,
+      -99.1444952
+     ],
+     [
+      19.4986371,
+      -99.1446811
+     ],
+     [
+      19.4987037,
+      -99.1447716
+     ]
+    ],
+    "nota": "Isla entre pasillos de servicio de OSM; coincide con el estacionamiento junto a la caseta 2 del croquis oficial. Cajones ilustrativos.",
+    "isla": true
+   },
+   {
+    "id": "estacionamiento-oriente-2",
+    "nombre": "Estacionamiento oriente, isla 2",
+    "tipo": "estacionamiento",
+    "poligono": [
+     [
+      19.4989855,
+      -99.144448
+     ],
+     [
+      19.498958,
+      -99.1443825
+     ],
+     [
+      19.4985709,
+      -99.1445638
+     ],
+     [
+      19.4986096,
+      -99.1446381
+     ]
+    ],
+    "nota": "Isla entre pasillos de servicio de OSM; coincide con el estacionamiento junto a la caseta 2 del croquis oficial. Cajones ilustrativos.",
+    "isla": true
+   },
+   {
+    "id": "estacionamiento-norte",
+    "nombre": "Estacionamiento norte",
+    "tipo": "estacionamiento",
+    "poligono": [
+     [
+      19.5011534,
+      -99.1441663
+     ],
+     [
+      19.5013565,
+      -99.1440669
+     ],
+     [
+      19.5012354,
+      -99.1438721
+     ],
+     [
+      19.5011378,
+      -99.1436857
+     ],
+     [
+      19.5009816,
+      -99.1437934
+     ]
+    ],
+    "nota": "Croquis oficial de la ENCB (agosto de 2026), colocado respecto a las huellas y andadores de OSM. Junto a la entrada peatonal del norte. Bordes aproximados y cajones ilustrativos."
+   },
+   {
+    "id": "estacionamiento-poniente",
+    "nombre": "Estacionamiento poniente",
+    "tipo": "estacionamiento",
+    "poligono": [
+     [
+      19.500099,
+      -99.146014
+     ],
+     [
+      19.5003177,
+      -99.1459063
+     ],
+     [
+      19.5002591,
+      -99.1457737
+     ],
+     [
+      19.4999896,
+      -99.1458897
+     ]
+    ],
+    "nota": "Croquis oficial de la ENCB (agosto de 2026), colocado respecto a las huellas y andadores de OSM. Junto a la entrada por la cerrada Manuel Stampa. Bordes aproximados."
+   }
+  ]
+ },
+ "croquis": {
+  "descripcion": "Los edificios gemelos 14 y 15 quedan al oriente del andador principal, Farmacia al poniente e Ingeniería Bioquímica al norte. Entrada principal por la avenida Wilfrido Massieu. Norte arriba.",
+  "fuente": "https://www.ipn.mx/assets/files/encb/docs/slider/indu-2026.pdf",
+  "andadores": [
+   {
+    "id": "andador-principal",
+    "nombre": "Andador principal",
+    "osm": [
+     "way/424472065"
+    ],
+    "detalle": "Eje peatonal entre la explanada, los edificios 14 y 15 y las aulas provisionales."
+   }
+  ],
+  "referencias": [
+   {
+    "id": "escultura-11",
+    "nombre": "11 · Escultura «Pájaro II»",
+    "corto": "11",
+    "punto": [
+     19.4994859,
+     -99.1453429
+    ],
+    "detalle": "El croquis oficial la ubica en la explanada; posición aproximada."
+   },
+   {
+    "id": "acceso-principal",
+    "nombre": "Entrada peatonal principal",
+    "corto": "Entrada",
+    "tipo": "acceso",
+    "punto": [
+     19.4987712,
+     -99.1457571
+    ],
+    "detalle": "Avenida Wilfrido Massieu 399."
+   },
+   {
+    "id": "acceso-norte",
+    "nombre": "Entrada peatonal norte",
+    "corto": "Entrada N",
+    "tipo": "acceso",
+    "punto": [
+     19.5013721,
+     -99.1441414
+    ],
+    "detalle": "Junto al edificio 33 y el estacionamiento norte."
+   },
+   {
+    "id": "acceso-vehicular-poniente",
+    "nombre": "Entrada vehicular poniente",
+    "corto": "Autos",
+    "tipo": "acceso",
+    "punto": [
+     19.5000404,
+     -99.1463371
+    ],
+    "detalle": "Cerrada Manuel Stampa."
+   },
+   {
+    "id": "acceso-vehicular-sur",
+    "nombre": "Entrada vehicular sur",
+    "corto": "Autos",
+    "tipo": "acceso",
+    "punto": [
+     19.4982948,
+     -99.1446759
+    ],
+    "detalle": "Avenida Wilfrido Massieu, junto a la caseta 2."
+   }
+  ]
+ },
+ "notaAzoteas": "Tonos anotados a ojo en una revisión visual del 2026-12-24; no se muestreó ninguna imagen."
+}

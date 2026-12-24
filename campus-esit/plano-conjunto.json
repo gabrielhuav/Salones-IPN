@@ -1,0 +1,1264 @@
+{
+ "fuente": "el croquis oficial de aulas y laboratorios de la ESIT (periodo 2026-2)",
+ "url": "https://www.esit.ipn.mx/conocenos/instalaciones.html",
+ "consulta": "2026-12-24",
+ "laminas": [
+  "https://www.esit.ipn.mx/assets/files/esit/assets/img/croquis-pb-2027-1-page-0001b.jpg",
+  "https://www.esit.ipn.mx/assets/files/esit/assets/uploads/croquis-piso-1-y-2-2027-1-page-0001.jpg"
+ ],
+ "unidades": "Metros: u de sur a norte y v de poniente a oriente desde la esquina suroeste de la huella way/293806675 de OSM. El croquis no trae escala: su planta se ajustó a esa huella (88 × 55 m), estirándola cerca de 13 % en v dentro del edificio.",
+ "ajuste": {
+  "metrosPorPixel": 1,
+  "giroGrados": -78.541,
+  "giro": "Lado mayor de way/293806675.",
+  "ancla": {
+   "pixel": [
+    0,
+    0
+   ],
+   "latLon": [
+    19.5000791,
+    -99.1333484
+   ],
+   "criterio": "Esquina suroeste de way/293806675 («Laboratorios» en OSM), tomada de campus-esime-zacatenco/osm.json."
+  },
+  "orientacion": "La parte de arriba del croquis es el poniente. Se dedujo por el andador way/293890224, que llega al pasillo del lado norte, y porque las aulas externas sólo caben al poniente; una revisión visual lo confirmó.",
+  "resumen": "El contorno del edificio es el de OSM (way/293806675). El croquis oficial no trae escala: las divisiones interiores se ajustaron a esa huella y las aulas externas E-01 a E-28 pueden estar corridas unos metros."
+ },
+ "elementos": [
+  {
+   "id": "cuerpo-principal",
+   "etiquetas": {
+    "building": "yes",
+    "source": "croquis"
+   },
+   "puntos": [
+    [
+     0.0,
+     43.68
+    ],
+    [
+     88.15,
+     43.68
+    ],
+    [
+     88.15,
+     54.88
+    ],
+    [
+     0.0,
+     54.88
+    ]
+   ]
+  },
+  {
+   "id": "almacenes",
+   "etiquetas": {
+    "building": "yes",
+    "source": "croquis"
+   },
+   "puntos": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     9.07,
+     0.0
+    ],
+    [
+     9.07,
+     13.89
+    ],
+    [
+     0.0,
+     13.89
+    ]
+   ]
+  },
+  {
+   "id": "taller-hilatura",
+   "etiquetas": {
+    "building": "yes",
+    "source": "croquis"
+   },
+   "puntos": [
+    [
+     9.07,
+     0.0
+    ],
+    [
+     66.11,
+     0.0
+    ],
+    [
+     66.11,
+     19.56
+    ],
+    [
+     17.82,
+     19.56
+    ],
+    [
+     17.82,
+     13.89
+    ],
+    [
+     9.07,
+     13.89
+    ]
+   ]
+  },
+  {
+   "id": "taller-calada",
+   "etiquetas": {
+    "building": "yes",
+    "source": "croquis"
+   },
+   "puntos": [
+    [
+     66.11,
+     0.0
+    ],
+    [
+     88.15,
+     0.0
+    ],
+    [
+     88.15,
+     19.56
+    ],
+    [
+     66.11,
+     19.56
+    ]
+   ]
+  },
+  {
+   "id": "taller-tejido-punto",
+   "etiquetas": {
+    "building": "yes",
+    "source": "croquis"
+   },
+   "puntos": [
+    [
+     0.0,
+     13.89
+    ],
+    [
+     17.82,
+     13.89
+    ],
+    [
+     17.82,
+     35.09
+    ],
+    [
+     0.0,
+     35.09
+    ]
+   ]
+  },
+  {
+   "id": "servicios-estudiantiles",
+   "etiquetas": {
+    "building": "yes",
+    "source": "croquis"
+   },
+   "puntos": [
+    [
+     0.0,
+     35.09
+    ],
+    [
+     17.82,
+     35.09
+    ],
+    [
+     17.82,
+     43.68
+    ],
+    [
+     0.0,
+     43.68
+    ]
+   ]
+  },
+  {
+   "id": "vestibulo",
+   "etiquetas": {
+    "building": "yes",
+    "source": "croquis"
+   },
+   "puntos": [
+    [
+     17.82,
+     19.56
+    ],
+    [
+     22.2,
+     19.56
+    ],
+    [
+     22.2,
+     35.09
+    ],
+    [
+     25.77,
+     35.09
+    ],
+    [
+     25.77,
+     43.68
+    ],
+    [
+     17.82,
+     43.68
+    ]
+   ]
+  },
+  {
+   "id": "aulas-102-103",
+   "etiquetas": {
+    "building": "yes",
+    "source": "croquis"
+   },
+   "puntos": [
+    [
+     22.2,
+     19.56
+    ],
+    [
+     37.76,
+     19.56
+    ],
+    [
+     37.76,
+     35.09
+    ],
+    [
+     22.2,
+     35.09
+    ]
+   ]
+  },
+  {
+   "id": "taller-hilatura-lana",
+   "etiquetas": {
+    "building": "yes",
+    "source": "croquis"
+   },
+   "puntos": [
+    [
+     37.76,
+     19.56
+    ],
+    [
+     50.56,
+     19.56
+    ],
+    [
+     50.56,
+     35.09
+    ],
+    [
+     37.76,
+     35.09
+    ]
+   ]
+  },
+  {
+   "id": "taller-confeccion",
+   "etiquetas": {
+    "building": "yes",
+    "source": "croquis"
+   },
+   "puntos": [
+    [
+     50.56,
+     19.56
+    ],
+    [
+     63.68,
+     19.56
+    ],
+    [
+     63.68,
+     35.09
+    ],
+    [
+     50.56,
+     35.09
+    ]
+   ]
+  },
+  {
+   "id": "laboratorio-acabados",
+   "etiquetas": {
+    "building": "yes",
+    "source": "croquis"
+   },
+   "puntos": [
+    [
+     63.68,
+     19.56
+    ],
+    [
+     88.15,
+     19.56
+    ],
+    [
+     88.15,
+     43.68
+    ],
+    [
+     74.22,
+     43.68
+    ],
+    [
+     74.22,
+     35.09
+    ],
+    [
+     63.68,
+     35.09
+    ]
+   ]
+  },
+  {
+   "id": "biblioteca",
+   "etiquetas": {
+    "building": "yes",
+    "source": "croquis"
+   },
+   "puntos": [
+    [
+     25.77,
+     35.09
+    ],
+    [
+     49.26,
+     35.09
+    ],
+    [
+     49.26,
+     43.68
+    ],
+    [
+     25.77,
+     43.68
+    ]
+   ]
+  },
+  {
+   "id": "area-corte",
+   "etiquetas": {
+    "building": "yes",
+    "source": "croquis"
+   },
+   "puntos": [
+    [
+     49.26,
+     35.09
+    ],
+    [
+     74.22,
+     35.09
+    ],
+    [
+     74.22,
+     43.68
+    ],
+    [
+     49.26,
+     43.68
+    ]
+   ]
+  },
+  {
+   "id": "aula-e01",
+   "etiquetas": {
+    "building": "yes",
+    "source": "croquis"
+   },
+   "puntos": [
+    [
+     89.44,
+     -1.74
+    ],
+    [
+     94.87,
+     -1.74
+    ],
+    [
+     94.87,
+     3.69
+    ],
+    [
+     89.44,
+     3.69
+    ]
+   ]
+  },
+  {
+   "id": "aula-e02",
+   "etiquetas": {
+    "building": "yes",
+    "source": "croquis"
+   },
+   "puntos": [
+    [
+     88.84,
+     -7.74
+    ],
+    [
+     94.27,
+     -7.74
+    ],
+    [
+     94.27,
+     -2.31
+    ],
+    [
+     88.84,
+     -2.31
+    ]
+   ]
+  },
+  {
+   "id": "aula-e03",
+   "etiquetas": {
+    "building": "yes",
+    "source": "croquis"
+   },
+   "puntos": [
+    [
+     97.26,
+     -7.74
+    ],
+    [
+     102.86,
+     -7.74
+    ],
+    [
+     102.86,
+     -2.31
+    ],
+    [
+     97.26,
+     -2.31
+    ]
+   ]
+  },
+  {
+   "id": "aula-e04",
+   "etiquetas": {
+    "building": "yes",
+    "source": "croquis"
+   },
+   "puntos": [
+    [
+     97.26,
+     -13.9
+    ],
+    [
+     102.86,
+     -13.9
+    ],
+    [
+     102.86,
+     -8.47
+    ],
+    [
+     97.26,
+     -8.47
+    ]
+   ]
+  },
+  {
+   "id": "aula-e05",
+   "etiquetas": {
+    "building": "yes",
+    "source": "croquis"
+   },
+   "puntos": [
+    [
+     89.0,
+     -14.22
+    ],
+    [
+     94.43,
+     -14.22
+    ],
+    [
+     94.43,
+     -8.95
+    ],
+    [
+     89.0,
+     -8.95
+    ]
+   ]
+  },
+  {
+   "id": "aula-e06",
+   "etiquetas": {
+    "building": "yes",
+    "source": "croquis"
+   },
+   "puntos": [
+    [
+     80.09,
+     -14.22
+    ],
+    [
+     86.98,
+     -14.22
+    ],
+    [
+     86.98,
+     -8.14
+    ],
+    [
+     80.09,
+     -8.14
+    ]
+   ]
+  },
+  {
+   "id": "aula-e07",
+   "etiquetas": {
+    "building": "yes",
+    "source": "croquis"
+   },
+   "puntos": [
+    [
+     72.15,
+     -14.06
+    ],
+    [
+     77.58,
+     -14.06
+    ],
+    [
+     77.58,
+     -8.63
+    ],
+    [
+     72.15,
+     -8.63
+    ]
+   ]
+  },
+  {
+   "id": "aula-e08",
+   "etiquetas": {
+    "building": "yes",
+    "source": "croquis"
+   },
+   "puntos": [
+    [
+     64.69,
+     -6.77
+    ],
+    [
+     71.58,
+     -6.77
+    ],
+    [
+     71.58,
+     -1.01
+    ],
+    [
+     64.69,
+     -1.01
+    ]
+   ]
+  },
+  {
+   "id": "aula-e09",
+   "etiquetas": {
+    "building": "yes",
+    "source": "croquis"
+   },
+   "puntos": [
+    [
+     56.75,
+     -13.74
+    ],
+    [
+     63.64,
+     -13.74
+    ],
+    [
+     63.64,
+     -7.98
+    ],
+    [
+     56.75,
+     -7.98
+    ]
+   ]
+  },
+  {
+   "id": "aula-e10",
+   "etiquetas": {
+    "building": "yes",
+    "source": "croquis"
+   },
+   "puntos": [
+    [
+     50.76,
+     -6.44
+    ],
+    [
+     56.19,
+     -6.44
+    ],
+    [
+     56.19,
+     -1.17
+    ],
+    [
+     50.76,
+     -1.17
+    ]
+   ]
+  },
+  {
+   "id": "aula-e11",
+   "etiquetas": {
+    "building": "yes",
+    "source": "croquis"
+   },
+   "puntos": [
+    [
+     46.54,
+     -13.74
+    ],
+    [
+     53.43,
+     -13.74
+    ],
+    [
+     53.43,
+     -7.98
+    ],
+    [
+     46.54,
+     -7.98
+    ]
+   ]
+  },
+  {
+   "id": "aula-e12",
+   "etiquetas": {
+    "building": "yes",
+    "source": "croquis"
+   },
+   "puntos": [
+    [
+     35.69,
+     -13.74
+    ],
+    [
+     42.42,
+     -13.74
+    ],
+    [
+     42.42,
+     -7.98
+    ],
+    [
+     35.69,
+     -7.98
+    ]
+   ]
+  },
+  {
+   "id": "aula-e13",
+   "etiquetas": {
+    "building": "yes",
+    "source": "croquis"
+   },
+   "puntos": [
+    [
+     35.69,
+     -6.77
+    ],
+    [
+     42.42,
+     -6.77
+    ],
+    [
+     42.42,
+     -1.01
+    ],
+    [
+     35.69,
+     -1.01
+    ]
+   ]
+  },
+  {
+   "id": "aula-e14",
+   "etiquetas": {
+    "building": "yes",
+    "source": "croquis"
+   },
+   "puntos": [
+    [
+     26.29,
+     -13.25
+    ],
+    [
+     31.72,
+     -13.25
+    ],
+    [
+     31.72,
+     -7.98
+    ],
+    [
+     26.29,
+     -7.98
+    ]
+   ]
+  },
+  {
+   "id": "aula-e15",
+   "etiquetas": {
+    "building": "yes",
+    "source": "croquis"
+   },
+   "puntos": [
+    [
+     26.29,
+     -6.77
+    ],
+    [
+     31.72,
+     -6.77
+    ],
+    [
+     31.72,
+     -1.5
+    ],
+    [
+     26.29,
+     -1.5
+    ]
+   ]
+  },
+  {
+   "id": "aula-e16",
+   "etiquetas": {
+    "building": "yes",
+    "source": "croquis"
+   },
+   "puntos": [
+    [
+     18.02,
+     -13.25
+    ],
+    [
+     23.45,
+     -13.25
+    ],
+    [
+     23.45,
+     -7.98
+    ],
+    [
+     18.02,
+     -7.98
+    ]
+   ]
+  },
+  {
+   "id": "aula-e17",
+   "etiquetas": {
+    "building": "yes",
+    "source": "croquis"
+   },
+   "puntos": [
+    [
+     7.65,
+     -13.25
+    ],
+    [
+     13.08,
+     -13.25
+    ],
+    [
+     13.08,
+     -7.98
+    ],
+    [
+     7.65,
+     -7.98
+    ]
+   ]
+  },
+  {
+   "id": "aula-e18",
+   "etiquetas": {
+    "building": "yes",
+    "source": "croquis"
+   },
+   "puntos": [
+    [
+     -0.61,
+     -13.25
+    ],
+    [
+     4.82,
+     -13.25
+    ],
+    [
+     4.82,
+     -7.98
+    ],
+    [
+     -0.61,
+     -7.98
+    ]
+   ]
+  },
+  {
+   "id": "aula-e19",
+   "etiquetas": {
+    "building": "yes",
+    "source": "croquis"
+   },
+   "puntos": [
+    [
+     -0.61,
+     -7.09
+    ],
+    [
+     4.82,
+     -7.09
+    ],
+    [
+     4.82,
+     -1.82
+    ],
+    [
+     -0.61,
+     -1.82
+    ]
+   ]
+  },
+  {
+   "id": "aula-e20",
+   "etiquetas": {
+    "building": "yes",
+    "source": "croquis"
+   },
+   "puntos": [
+    [
+     -8.06,
+     -13.25
+    ],
+    [
+     -2.63,
+     -13.25
+    ],
+    [
+     -2.63,
+     -7.98
+    ],
+    [
+     -8.06,
+     -7.98
+    ]
+   ]
+  },
+  {
+   "id": "aula-e21",
+   "etiquetas": {
+    "building": "yes",
+    "source": "croquis"
+   },
+   "puntos": [
+    [
+     -8.06,
+     -6.61
+    ],
+    [
+     -2.63,
+     -6.61
+    ],
+    [
+     -2.63,
+     -1.18
+    ],
+    [
+     -8.06,
+     -1.18
+    ]
+   ]
+  },
+  {
+   "id": "aula-e22",
+   "etiquetas": {
+    "building": "yes",
+    "source": "croquis"
+   },
+   "puntos": [
+    [
+     -8.06,
+     0.38
+    ],
+    [
+     -2.63,
+     0.38
+    ],
+    [
+     -2.63,
+     5.81
+    ],
+    [
+     -8.06,
+     5.81
+    ]
+   ]
+  },
+  {
+   "id": "aula-e23",
+   "etiquetas": {
+    "building": "yes",
+    "source": "croquis"
+   },
+   "puntos": [
+    [
+     -8.06,
+     8.06
+    ],
+    [
+     -2.63,
+     8.06
+    ],
+    [
+     -2.63,
+     13.49
+    ],
+    [
+     -8.06,
+     13.49
+    ]
+   ]
+  },
+  {
+   "id": "aula-e24",
+   "etiquetas": {
+    "building": "yes",
+    "source": "croquis"
+   },
+   "puntos": [
+    [
+     -8.06,
+     44.3
+    ],
+    [
+     -2.63,
+     44.3
+    ],
+    [
+     -2.63,
+     49.73
+    ],
+    [
+     -8.06,
+     49.73
+    ]
+   ]
+  },
+  {
+   "id": "aula-e25",
+   "etiquetas": {
+    "building": "yes",
+    "source": "croquis"
+   },
+   "puntos": [
+    [
+     -8.06,
+     53.18
+    ],
+    [
+     -2.63,
+     53.18
+    ],
+    [
+     -2.63,
+     58.61
+    ],
+    [
+     -8.06,
+     58.61
+    ]
+   ]
+  },
+  {
+   "id": "aula-e26",
+   "etiquetas": {
+    "building": "yes",
+    "source": "croquis"
+   },
+   "puntos": [
+    [
+     -1.26,
+     60.92
+    ],
+    [
+     4.17,
+     60.92
+    ],
+    [
+     4.17,
+     66.35
+    ],
+    [
+     -1.26,
+     66.35
+    ]
+   ]
+  },
+  {
+   "id": "aula-e27",
+   "etiquetas": {
+    "building": "yes",
+    "source": "croquis"
+   },
+   "puntos": [
+    [
+     5.22,
+     60.92
+    ],
+    [
+     10.49,
+     60.92
+    ],
+    [
+     10.49,
+     66.35
+    ],
+    [
+     5.22,
+     66.35
+    ]
+   ]
+  },
+  {
+   "id": "aula-e28",
+   "etiquetas": {
+    "building": "yes",
+    "source": "croquis"
+   },
+   "puntos": [
+    [
+     11.87,
+     60.92
+    ],
+    [
+     17.3,
+     60.92
+    ],
+    [
+     17.3,
+     66.35
+    ],
+    [
+     11.87,
+     66.35
+    ]
+   ]
+  },
+  {
+   "id": "cafeteria",
+   "etiquetas": {
+    "building": "yes",
+    "source": "croquis"
+   },
+   "puntos": [
+    [
+     88.48,
+     11.33
+    ],
+    [
+     91.88,
+     11.33
+    ],
+    [
+     91.88,
+     14.8
+    ],
+    [
+     88.48,
+     14.8
+    ]
+   ]
+  },
+  {
+   "id": "banos-exteriores",
+   "etiquetas": {
+    "building": "yes",
+    "source": "croquis"
+   },
+   "puntos": [
+    [
+     93.66,
+     8.22
+    ],
+    [
+     100.47,
+     8.22
+    ],
+    [
+     100.47,
+     14.8
+    ],
+    [
+     93.66,
+     14.8
+    ]
+   ]
+  },
+  {
+   "id": "bodega-norte",
+   "etiquetas": {
+    "building": "yes",
+    "source": "croquis"
+   },
+   "puntos": [
+    [
+     88.96,
+     36.01
+    ],
+    [
+     93.18,
+     36.01
+    ],
+    [
+     93.18,
+     40.58
+    ],
+    [
+     88.96,
+     40.58
+    ]
+   ]
+  },
+  {
+   "id": "cubierta-norte",
+   "etiquetas": {
+    "building": "yes",
+    "source": "croquis"
+   },
+   "puntos": [
+    [
+     88.48,
+     21.75
+    ],
+    [
+     93.5,
+     21.75
+    ],
+    [
+     93.5,
+     34.18
+    ],
+    [
+     88.48,
+     34.18
+    ]
+   ]
+  },
+  {
+   "id": "andador-frente",
+   "etiquetas": {
+    "highway": "footway"
+   },
+   "puntos": [
+    [
+     -9,
+     59.08226072531281
+    ],
+    [
+     103,
+     59.08226072531281
+    ]
+   ],
+   "cerrado": false
+  },
+  {
+   "id": "acceso-principal",
+   "etiquetas": {
+    "highway": "footway"
+   },
+   "puntos": [
+    [
+     20.58,
+     54.88
+    ],
+    [
+     20.58,
+     67.3822607253128
+    ]
+   ],
+   "cerrado": false
+  },
+  {
+   "id": "andador-poniente",
+   "etiquetas": {
+    "highway": "footway"
+   },
+   "puntos": [
+    [
+     -1.4,
+     -7.6
+    ],
+    [
+     86,
+     -7.6
+    ]
+   ],
+   "cerrado": false
+  },
+  {
+   "id": "andador-sur",
+   "etiquetas": {
+    "highway": "footway"
+   },
+   "puntos": [
+    [
+     -1.4,
+     -7.6
+    ],
+    [
+     -1.4,
+     59.08226072531281
+    ]
+   ],
+   "cerrado": false
+  },
+  {
+   "id": "andador-norte",
+   "etiquetas": {
+    "highway": "footway"
+   },
+   "puntos": [
+    [
+     102.3,
+     0
+    ],
+    [
+     102.3,
+     59.08226072531281
+    ]
+   ],
+   "cerrado": false
+  }
+ ]
+}

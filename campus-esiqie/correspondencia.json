@@ -1,0 +1,53 @@
+{
+ "estado": "preparado: faltan huellas",
+ "fuente": "Directorio oficial de la ESIQIE (mayo de 2026) y huellas de OSM disponibles.",
+ "urlFuente": "https://www.ipn.mx/assets/files/esiqie/docs/conocenos/directorio/derectorio-esiqie/directorio-esiqie-2026-2-18052026-1.pdf",
+ "edificios": [
+  {
+   "id": "edificio-6",
+   "nombre": "Edificio 6",
+   "corto": "6",
+   "osm": [
+    "way/293804730"
+   ],
+   "detalle": "Planta baja: laboratorios de Ingeniería Eléctrica y Electrónica, Electromagnetismo y Corrosión. Primer piso: aulas de profesores de Ciencias Básicas y Aula Siglo XXI.",
+   "nota": "Huella disponible en el respaldo de OSM."
+  },
+  {
+   "id": "edificio-z5-z6",
+   "nombre": "Edificio Z, secciones 5 y 6",
+   "corto": "Z5–Z6",
+   "osm": [
+    "way/293805608"
+   ],
+   "detalle": "Z5: laboratorios de Química Básica, Polímeros, Química Analítica, Nanotecnología, Ingeniería Ambiental y Electroquímica. Z6: Análisis Metalúrgicos, posgrado, Análisis Instrumental, Siderurgia, Fisicoquímica y Química Orgánica.",
+   "nota": "Es el tramo al norte de Z-4 de la misma huella que usa ESIME Zacatenco (allí llega a 19.500062). Falta el corte entre Z5, Z6 y lo que ocupe la ESFM."
+  }
+ ],
+ "omitidos": [
+  {
+   "id": "edificio-7",
+   "motivo": "Lo nombra el directorio (aulas de profesores de Ingeniería Química Industrial). Sin huella en el respaldo. Está entre los andadores 293890258 y 293890259 de OSM.",
+   "punto": [
+    19.50148,
+    -99.1344
+   ]
+  },
+  {
+   "id": "edificio-8",
+   "motivo": "Lo nombra el directorio (laboratorio de Corrosión, aulas de Seis Sigma y Gas Natural). Sin huella en el respaldo. Está entre los andadores 293890259 y 293890261 de OSM.",
+   "punto": [
+    19.50211,
+    -99.1343
+   ]
+  },
+  {
+   "id": "laboratorios-pesados",
+   "motivo": "Nave de Metalurgia, con CEPROMIM y Operaciones Unitarias por ubicar. Sin huella en el respaldo.",
+   "punto": [
+    19.5014,
+    -99.1327
+   ]
+  }
+ ]
+}

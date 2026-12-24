@@ -1,0 +1,2076 @@
+{
+ "version": 2,
+ "unidad": {
+  "nombre": "UPIEM",
+  "titulo": "UPIEM",
+  "slug": "upiem",
+  "glb": "UPIEM_IPN.glb",
+  "acento": "#741d3c",
+  "origen": [
+   19.498102,
+   -99.1429442
+  ],
+  "plano": {
+   "xMin": -60,
+   "xMax": 60,
+   "zMin": -75,
+   "zMax": 75,
+   "pxPorMetro": 4
+  }
+ },
+ "alturaPiso": 3.4,
+ "fuentes": {
+  "osm": {
+   "base": "2026-12-05T00:52:59Z",
+   "licencia": "ODbL 1.0 · © colaboradores de OpenStreetMap · https://www.openstreetmap.org/copyright"
+  },
+  "croquis": "https://upiem.ipn.mx/conocenos/instalaciones.html",
+  "nota": "Construcciones de la planta de conjunto oficial del plantel; caminos de alrededor de OpenStreetMap (ODbL). Alturas de un entrepiso estimado de 3.4 m. Sin levantamiento de campo.",
+  "predio": "Lindero de la planta de conjunto oficial de la UPIEM (6 526.56 m²), colocado respecto a los caminos de OSM con unos 8 m de incertidumbre."
+ },
+ "predio": [
+  [
+   [
+    -5.06,
+    -62.62
+   ],
+   [
+    42.01,
+    -40.83
+   ],
+   [
+    31.3,
+    -19.53
+   ],
+   [
+    44.55,
+    -12.28
+   ],
+   [
+    40.8,
+    -4.21
+   ],
+   [
+    30.97,
+    14.09
+   ],
+   [
+    5.52,
+    62.61
+   ],
+   [
+    -44.56,
+    38.06
+   ],
+   [
+    -35.26,
+    18.52
+   ],
+   [
+    -41.31,
+    15.72
+   ]
+  ]
+ ],
+ "edificios": [
+  {
+   "id": "edificio-04",
+   "nombre": "Edificio 04 · Gobierno",
+   "corto": "04",
+   "tipo": "edificio",
+   "identificado": true,
+   "osm": [
+    "plano/edificio-04"
+   ],
+   "pisos": 1,
+   "pisosFuente": "La planta de conjunto no da niveles; las aulas son módulos bajos con techo de lámina.",
+   "poligonos": [
+    {
+     "exterior": [
+      [
+       -18.76,
+       -30.6
+      ],
+      [
+       -1.98,
+       -22.83
+      ],
+      [
+       -5.67,
+       -14.87
+      ],
+      [
+       -22.45,
+       -22.64
+      ]
+     ],
+     "interiores": []
+    }
+   ],
+   "azotea": "#ddd8ce"
+  },
+  {
+   "id": "edificio-14",
+   "nombre": "Edificio 14 · Cafetería",
+   "corto": "14",
+   "tipo": "edificio",
+   "identificado": true,
+   "osm": [
+    "plano/edificio-14"
+   ],
+   "pisos": 1,
+   "pisosFuente": "La planta de conjunto no da niveles; las aulas son módulos bajos con techo de lámina.",
+   "poligonos": [
+    {
+     "exterior": [
+      [
+       41.27,
+       -13.69
+      ],
+      [
+       44.4,
+       -12.25
+      ],
+      [
+       40.67,
+       -4.2
+      ],
+      [
+       37.55,
+       -5.66
+      ]
+     ],
+     "interiores": []
+    }
+   ],
+   "azotea": "#ddd8ce"
+  },
+  {
+   "id": "edificio-36",
+   "nombre": "Edificio 36 · Caseta de vigilancia",
+   "corto": "36",
+   "tipo": "edificio",
+   "identificado": true,
+   "osm": [
+    "plano/edificio-36"
+   ],
+   "pisos": 1,
+   "pisosFuente": "La planta de conjunto no da niveles; las aulas son módulos bajos con techo de lámina.",
+   "poligonos": [
+    {
+     "exterior": [
+      [
+       -19.64,
+       43.46
+      ],
+      [
+       -16.8,
+       45.72
+      ],
+      [
+       -18.45,
+       47.83
+      ],
+      [
+       -21.29,
+       45.57
+      ]
+     ],
+     "interiores": []
+    }
+   ],
+   "azotea": "#ddd8ce"
+  },
+  {
+   "id": "edificio-48",
+   "nombre": "Edificio 48 · Cuarto de bombas",
+   "corto": "48",
+   "tipo": "edificio",
+   "identificado": true,
+   "osm": [
+    "plano/edificio-48"
+   ],
+   "pisos": 1,
+   "pisosFuente": "La planta de conjunto no da niveles; las aulas son módulos bajos con techo de lámina.",
+   "poligonos": [
+    {
+     "exterior": [
+      [
+       32.31,
+       -11.69
+      ],
+      [
+       35.34,
+       -10.29
+      ],
+      [
+       34.58,
+       -8.64
+      ],
+      [
+       31.55,
+       -10.04
+      ]
+     ],
+     "interiores": []
+    }
+   ],
+   "azotea": "#ddd8ce"
+  },
+  {
+   "id": "edificio-49",
+   "nombre": "Edificio 49 · Cuarto de control eléctrico",
+   "corto": "49",
+   "tipo": "edificio",
+   "identificado": true,
+   "osm": [
+    "plano/edificio-49"
+   ],
+   "pisos": 1,
+   "pisosFuente": "La planta de conjunto no da niveles; las aulas son módulos bajos con techo de lámina.",
+   "poligonos": [
+    {
+     "exterior": [
+      [
+       -27.41,
+       14.86
+      ],
+      [
+       -22.05,
+       17.34
+      ],
+      [
+       -25.18,
+       24.13
+      ],
+      [
+       -30.55,
+       21.65
+      ]
+     ],
+     "interiores": []
+    }
+   ],
+   "azotea": "#ddd8ce"
+  },
+  {
+   "id": "edificio-50",
+   "nombre": "Edificio 50 · Gobierno",
+   "corto": "50",
+   "tipo": "edificio",
+   "identificado": true,
+   "osm": [
+    "plano/edificio-50"
+   ],
+   "pisos": 1,
+   "pisosFuente": "La planta de conjunto no da niveles; las aulas son módulos bajos con techo de lámina.",
+   "poligonos": [
+    {
+     "exterior": [
+      [
+       -12.89,
+       -43.28
+      ],
+      [
+       -6.66,
+       -40.4
+      ],
+      [
+       -7.92,
+       -37.66
+      ],
+      [
+       2.62,
+       -32.78
+      ],
+      [
+       -1.02,
+       -24.91
+      ],
+      [
+       -17.8,
+       -32.67
+      ]
+     ],
+     "interiores": []
+    }
+   ],
+   "azotea": "#ddd8ce"
+  },
+  {
+   "id": "edificio-60",
+   "nombre": "Edificio 60 · Aulas",
+   "corto": "60",
+   "tipo": "edificio",
+   "identificado": true,
+   "osm": [
+    "plano/edificio-60"
+   ],
+   "pisos": 1,
+   "pisosFuente": "La planta de conjunto no da niveles; las aulas son módulos bajos con techo de lámina.",
+   "poligonos": [
+    {
+     "exterior": [
+      [
+       -21.17,
+       18.18
+      ],
+      [
+       12.05,
+       33.55
+      ],
+      [
+       9.27,
+       39.55
+      ],
+      [
+       -23.95,
+       24.18
+      ]
+     ],
+     "interiores": []
+    }
+   ],
+   "azotea": "#ddd8ce"
+  },
+  {
+   "id": "edificio-61",
+   "nombre": "Edificio 61 · Aulas",
+   "corto": "61",
+   "tipo": "edificio",
+   "identificado": true,
+   "osm": [
+    "plano/edificio-61"
+   ],
+   "pisos": 1,
+   "pisosFuente": "La planta de conjunto no da niveles; las aulas son módulos bajos con techo de lámina.",
+   "poligonos": [
+    {
+     "exterior": [
+      [
+       -20.78,
+       2.81
+      ],
+      [
+       23.59,
+       23.35
+      ],
+      [
+       20.75,
+       29.49
+      ],
+      [
+       -23.62,
+       8.95
+      ]
+     ],
+     "interiores": []
+    }
+   ],
+   "azotea": "#ddd8ce"
+  },
+  {
+   "id": "edificio-62",
+   "nombre": "Edificio 62 · Aulas",
+   "corto": "62",
+   "tipo": "edificio",
+   "identificado": true,
+   "osm": [
+    "plano/edificio-62"
+   ],
+   "pisos": 1,
+   "pisosFuente": "La planta de conjunto no da niveles; las aulas son módulos bajos con techo de lámina.",
+   "poligonos": [
+    {
+     "exterior": [
+      [
+       -16.99,
+       -5.38
+      ],
+      [
+       27.38,
+       15.17
+      ],
+      [
+       24.53,
+       21.31
+      ],
+      [
+       -19.83,
+       0.77
+      ]
+     ],
+     "interiores": []
+    }
+   ],
+   "azotea": "#ddd8ce"
+  },
+  {
+   "id": "edificio-63",
+   "nombre": "Edificio 63 · Aulas",
+   "corto": "63",
+   "tipo": "edificio",
+   "identificado": true,
+   "osm": [
+    "plano/edificio-63"
+   ],
+   "pisos": 1,
+   "pisosFuente": "La planta de conjunto no da niveles; las aulas son módulos bajos con techo de lámina.",
+   "poligonos": [
+    {
+     "exterior": [
+      [
+       -13.21,
+       -13.54
+      ],
+      [
+       31.16,
+       7
+      ],
+      [
+       28.35,
+       13.06
+      ],
+      [
+       -16.01,
+       -7.48
+      ]
+     ],
+     "interiores": []
+    }
+   ],
+   "azotea": "#ddd8ce"
+  },
+  {
+   "id": "edificio-64",
+   "nombre": "Edificio 64 · Aulas",
+   "corto": "64",
+   "tipo": "edificio",
+   "identificado": true,
+   "osm": [
+    "plano/edificio-64"
+   ],
+   "pisos": 1,
+   "pisosFuente": "La planta de conjunto no da niveles; las aulas son módulos bajos con techo de lámina.",
+   "poligonos": [
+    {
+     "exterior": [
+      [
+       1.75,
+       -16.59
+      ],
+      [
+       34.96,
+       -1.21
+      ],
+      [
+       32.08,
+       5.01
+      ],
+      [
+       -1.13,
+       -10.36
+      ]
+     ],
+     "interiores": []
+    }
+   ],
+   "azotea": "#ddd8ce"
+  },
+  {
+   "id": "edificio-65",
+   "nombre": "Edificio 65 · Aulas",
+   "corto": "65",
+   "tipo": "edificio",
+   "identificado": true,
+   "osm": [
+    "plano/edificio-65"
+   ],
+   "pisos": 1,
+   "pisosFuente": "La planta de conjunto no da niveles; las aulas son módulos bajos con techo de lámina.",
+   "poligonos": [
+    {
+     "exterior": [
+      [
+       5.5,
+       -24.69
+      ],
+      [
+       27.67,
+       -14.42
+      ],
+      [
+       24.87,
+       -8.36
+      ],
+      [
+       2.7,
+       -18.63
+      ]
+     ],
+     "interiores": []
+    }
+   ],
+   "azotea": "#ddd8ce"
+  },
+  {
+   "id": "edificio-66",
+   "nombre": "Edificio 66 · Aulas",
+   "corto": "66",
+   "tipo": "edificio",
+   "identificado": true,
+   "osm": [
+    "plano/edificio-66"
+   ],
+   "pisos": 1,
+   "pisosFuente": "La planta de conjunto no da niveles; las aulas son módulos bajos con techo de lámina.",
+   "poligonos": [
+    {
+     "exterior": [
+      [
+       9.3,
+       -32.91
+      ],
+      [
+       31.48,
+       -22.64
+      ],
+      [
+       28.69,
+       -16.62
+      ],
+      [
+       6.52,
+       -26.88
+      ]
+     ],
+     "interiores": []
+    }
+   ],
+   "azotea": "#ddd8ce"
+  },
+  {
+   "id": "edificio-67",
+   "nombre": "Edificio 67 · Aulas",
+   "corto": "67",
+   "tipo": "edificio",
+   "identificado": true,
+   "osm": [
+    "plano/edificio-67"
+   ],
+   "pisos": 1,
+   "pisosFuente": "La planta de conjunto no da niveles; las aulas son módulos bajos con techo de lámina.",
+   "poligonos": [
+    {
+     "exterior": [
+      [
+       20.48,
+       -36.87
+      ],
+      [
+       35.18,
+       -30.06
+      ],
+      [
+       32.71,
+       -24.69
+      ],
+      [
+       18,
+       -31.5
+      ]
+     ],
+     "interiores": []
+    }
+   ],
+   "azotea": "#ddd8ce"
+  },
+  {
+   "id": "edificio-68",
+   "nombre": "Edificio 68 · Aulas",
+   "corto": "68",
+   "tipo": "edificio",
+   "identificado": true,
+   "osm": [
+    "plano/edificio-68"
+   ],
+   "pisos": 1,
+   "pisosFuente": "La planta de conjunto no da niveles; las aulas son módulos bajos con techo de lámina.",
+   "poligonos": [
+    {
+     "exterior": [
+      [
+       24.96,
+       -46.55
+      ],
+      [
+       39.68,
+       -39.74
+      ],
+      [
+       37.11,
+       -34.21
+      ],
+      [
+       22.4,
+       -41.02
+      ]
+     ],
+     "interiores": []
+    }
+   ],
+   "azotea": "#ddd8ce"
+  },
+  {
+   "id": "edificio-70",
+   "nombre": "Edificio 70 · Laboratorio",
+   "corto": "70",
+   "tipo": "edificio",
+   "identificado": true,
+   "osm": [
+    "plano/edificio-70"
+   ],
+   "pisos": 1,
+   "pisosFuente": "La planta de conjunto no da niveles; las aulas son módulos bajos con techo de lámina.",
+   "poligonos": [
+    {
+     "exterior": [
+      [
+       -8.41,
+       -52.97
+      ],
+      [
+       18.93,
+       -40.32
+      ],
+      [
+       15.4,
+       -32.71
+      ],
+      [
+       -11.93,
+       -45.35
+      ]
+     ],
+     "interiores": []
+    }
+   ],
+   "azotea": "#ddd8ce"
+  },
+  {
+   "id": "edificio-71",
+   "nombre": "Edificio 71 · Laboratorio",
+   "corto": "71",
+   "tipo": "edificio",
+   "identificado": true,
+   "osm": [
+    "plano/edificio-71"
+   ],
+   "pisos": 1,
+   "pisosFuente": "La planta de conjunto no da niveles; las aulas son módulos bajos con techo de lámina.",
+   "poligonos": [
+    {
+     "exterior": [
+      [
+       -4.32,
+       -61.79
+      ],
+      [
+       23.01,
+       -49.14
+      ],
+      [
+       19.73,
+       -42.05
+      ],
+      [
+       -7.61,
+       -54.7
+      ]
+     ],
+     "interiores": []
+    }
+   ],
+   "azotea": "#ddd8ce"
+  },
+  {
+   "id": "sanitarios-oriente",
+   "nombre": "Sanitarios junto al edificio 60",
+   "corto": "WC",
+   "tipo": "edificio",
+   "identificado": true,
+   "osm": [
+    "plano/sanitarios-oriente"
+   ],
+   "pisos": 1,
+   "pisosFuente": "La planta de conjunto no da niveles; las aulas son módulos bajos con techo de lámina.",
+   "nota": "La planta lo dibuja sin número.",
+   "poligonos": [
+    {
+     "exterior": [
+      [
+       13.92,
+       29.49
+      ],
+      [
+       19.55,
+       32.08
+      ],
+      [
+       13.9,
+       44.28
+      ],
+      [
+       8.28,
+       41.68
+      ]
+     ],
+     "interiores": []
+    }
+   ],
+   "azotea": "#ddd8ce"
+  }
+ ],
+ "superficies": [
+  {
+   "tipo": "plaza",
+   "osm": "plano/cisterna-46",
+   "poligonos": [
+    {
+     "exterior": [
+      [
+       32.52,
+       -16.59
+      ],
+      [
+       38.41,
+       -13.86
+      ],
+      [
+       35.68,
+       -7.98
+      ],
+      [
+       29.8,
+       -10.71
+      ]
+     ],
+     "interiores": []
+    }
+   ]
+  },
+  {
+   "tipo": "plaza",
+   "osm": "croquis/patio",
+   "delCroquis": true,
+   "poligonos": [
+    {
+     "exterior": [
+      [
+       -4.89,
+       -62.16
+      ],
+      [
+       41.53,
+       -40.68
+      ],
+      [
+       30.84,
+       -19.4
+      ],
+      [
+       44.13,
+       -12.16
+      ],
+      [
+       40.51,
+       -4.39
+      ],
+      [
+       30.67,
+       13.96
+      ],
+      [
+       5.43,
+       62.14
+      ],
+      [
+       -44.09,
+       37.96
+      ],
+      [
+       -34.83,
+       18.4
+      ],
+      [
+       -40.88,
+       15.61
+      ]
+     ],
+     "interiores": []
+    }
+   ]
+  },
+  {
+   "tipo": "estacionamiento",
+   "osm": "croquis/estacionamiento-poniente",
+   "delCroquis": true,
+   "fila": true,
+   "poligonos": [
+    {
+     "exterior": [
+      [
+       -25.07,
+       -19.09
+      ],
+      [
+       -20.4,
+       -16.93
+      ],
+      [
+       -35.24,
+       15.13
+      ],
+      [
+       -39.92,
+       12.97
+      ]
+     ],
+     "interiores": []
+    }
+   ]
+  },
+  {
+   "tipo": "estacionamiento",
+   "osm": "croquis/estacionamiento-acceso-norte",
+   "delCroquis": true,
+   "fila": true,
+   "poligonos": [
+    {
+     "exterior": [
+      [
+       -18.34,
+       29.99
+      ],
+      [
+       13.4,
+       44.68
+      ],
+      [
+       11.17,
+       49.5
+      ],
+      [
+       -20.58,
+       34.81
+      ]
+     ],
+     "interiores": []
+    }
+   ]
+  },
+  {
+   "tipo": "estacionamiento",
+   "osm": "croquis/estacionamiento-acceso-sur",
+   "delCroquis": true,
+   "fila": true,
+   "poligonos": [
+    {
+     "exterior": [
+      [
+       -14.49,
+       45.49
+      ],
+      [
+       5.93,
+       54.94
+      ],
+      [
+       3.69,
+       59.77
+      ],
+      [
+       -16.73,
+       50.32
+      ]
+     ],
+     "interiores": []
+    }
+   ]
+  }
+ ],
+ "caminos": [
+  {
+   "tipo": "peatonal",
+   "osm": "plano/andador-central",
+   "puntos": [
+    [
+     -22.06,
+     27.57
+    ],
+    [
+     -16.77,
+     16.15
+    ],
+    [
+     -26.11,
+     11.83
+    ],
+    [
+     -13.46,
+     -15.5
+    ],
+    [
+     -4.11,
+     -11.18
+    ],
+    [
+     7.09,
+     -35.4
+    ]
+   ]
+  },
+  {
+   "tipo": "peatonal",
+   "osm": "plano/andador-60-61",
+   "puntos": [
+    [
+     -26.11,
+     11.83
+    ],
+    [
+     12.81,
+     29.84
+    ]
+   ]
+  },
+  {
+   "tipo": "peatonal",
+   "osm": "plano/andador-61-62",
+   "puntos": [
+    [
+     -21.26,
+     1.35
+    ],
+    [
+     25.1,
+     22.81
+    ]
+   ]
+  },
+  {
+   "tipo": "peatonal",
+   "osm": "plano/andador-62-63",
+   "puntos": [
+    [
+     -17.46,
+     -6.85
+    ],
+    [
+     28.9,
+     14.61
+    ]
+   ]
+  },
+  {
+   "tipo": "peatonal",
+   "osm": "plano/andador-63-64",
+   "puntos": [
+    [
+     -13.7,
+     -14.98
+    ],
+    [
+     32.32,
+     6.32
+    ]
+   ]
+  },
+  {
+   "tipo": "peatonal",
+   "osm": "plano/andador-64-65",
+   "puntos": [
+    [
+     -0.55,
+     -18.89
+    ],
+    [
+     36.13,
+     -1.91
+    ]
+   ]
+  },
+  {
+   "tipo": "peatonal",
+   "osm": "plano/andador-65-66",
+   "puntos": [
+    [
+     3.23,
+     -27.06
+    ],
+    [
+     29.53,
+     -14.88
+    ]
+   ]
+  },
+  {
+   "tipo": "peatonal",
+   "osm": "plano/andador-66-67",
+   "puntos": [
+    [
+     -10.94,
+     -43.63
+    ],
+    [
+     32.65,
+     -23.44
+    ]
+   ]
+  },
+  {
+   "tipo": "peatonal",
+   "osm": "plano/andador-70-71",
+   "puntos": [
+    [
+     16.21,
+     -31.05
+    ],
+    [
+     24.11,
+     -48.1
+    ]
+   ]
+  },
+  {
+   "tipo": "peatonal",
+   "osm": "plano/andador-oriente",
+   "puntos": [
+    [
+     37.87,
+     -4.76
+    ],
+    [
+     20.89,
+     31.92
+    ]
+   ]
+  },
+  {
+   "tipo": "peatonal",
+   "osm": "plano/andador-acceso",
+   "puntos": [
+    [
+     -35.97,
+     41.3
+    ],
+    [
+     -29.4,
+     27.12
+    ],
+    [
+     -22.06,
+     27.57
+    ]
+   ]
+  },
+  {
+   "tipo": "peatonal",
+   "osm": "plano/puerta-60",
+   "puntos": [
+    [
+     -8.38,
+     33.9
+    ],
+    [
+     -7.51,
+     31.99
+    ]
+   ]
+  },
+  {
+   "tipo": "peatonal",
+   "osm": "plano/andador-frente",
+   "puntos": [
+    [
+     -24.16,
+     25.76
+    ],
+    [
+     8.36,
+     40.82
+    ]
+   ]
+  },
+  {
+   "tipo": "servicio",
+   "osm": "plano/patio-maniobras-poniente",
+   "puntos": [
+    [
+     -42.03,
+     38.49
+    ],
+    [
+     -33.22,
+     19.47
+    ],
+    [
+     -32.87,
+     17.11
+    ],
+    [
+     -17.81,
+     -15.42
+    ]
+   ]
+  },
+  {
+   "tipo": "servicio",
+   "osm": "plano/patio-maniobras-sur",
+   "puntos": [
+    [
+     -26.17,
+     46.68
+    ],
+    [
+     -23.29,
+     40.44
+    ],
+    [
+     -20.53,
+     38.78
+    ],
+    [
+     9.23,
+     52.57
+    ]
+   ]
+  }
+ ],
+ "arboles": [
+  [
+   -29.12,
+   32.49
+  ],
+  [
+   -21.96,
+   32.91
+  ],
+  [
+   -19.83,
+   32.85
+  ],
+  [
+   -29.73,
+   43.46
+  ],
+  [
+   -22.39,
+   47.12
+  ],
+  [
+   -18.72,
+   48.97
+  ],
+  [
+   -12.13,
+   51.95
+  ],
+  [
+   -8.98,
+   53.69
+  ],
+  [
+   5.53,
+   60.56
+  ]
+ ],
+ "entorno": {
+  "nota": "Derivado de la geometría de OSM con reglas fijas, sin imagen aérea ni visita: la barda, los árboles ilustrativos, las líneas de juego y los cajones son aproximaciones.",
+  "barda": null,
+  "arbolesIlustrativos": [],
+  "detallesZonas": {
+   "fuente": "Revisión por 50 zonas del 2026-12-24 sobre la planta de conjunto oficial; sin imagen aérea.",
+   "claros": [],
+   "setos": [],
+   "superficiesExtra": [],
+   "anexosObservados": [],
+   "equiposAzoteaExtra": [],
+   "singulares": [],
+   "rotulosExtra": []
+  },
+  "canchas": [],
+  "cajones": [
+   {
+    "osm": "croquis/estacionamiento-poniente",
+    "rayas": [
+     [
+      -20.91,
+      -16.07,
+      -25.4,
+      -18.14
+     ],
+     [
+      -21.96,
+      -13.8,
+      -26.45,
+      -15.88
+     ],
+     [
+      -23.01,
+      -11.53,
+      -27.5,
+      -13.61
+     ],
+     [
+      -24.06,
+      -9.26,
+      -28.56,
+      -11.34
+     ],
+     [
+      -25.11,
+      -6.99,
+      -29.61,
+      -9.07
+     ],
+     [
+      -26.16,
+      -4.72,
+      -30.66,
+      -6.8
+     ],
+     [
+      -27.21,
+      -2.45,
+      -31.71,
+      -4.53
+     ],
+     [
+      -28.26,
+      -0.18,
+      -32.76,
+      -2.26
+     ],
+     [
+      -29.31,
+      2.08,
+      -33.81,
+      0.01
+     ],
+     [
+      -30.36,
+      4.35,
+      -34.86,
+      2.27
+     ],
+     [
+      -31.41,
+      6.62,
+      -35.91,
+      4.54
+     ],
+     [
+      -32.46,
+      8.89,
+      -36.96,
+      6.81
+     ],
+     [
+      -33.52,
+      11.16,
+      -38.01,
+      9.08
+     ],
+     [
+      -34.57,
+      13.43,
+      -39.06,
+      11.35
+     ]
+    ],
+    "plazas": [
+     [
+      -23.68,
+      -15.97,
+      3.5751
+     ],
+     [
+      -24.73,
+      -13.7,
+      3.5751
+     ],
+     [
+      -25.78,
+      -11.43,
+      3.5751
+     ],
+     [
+      -26.83,
+      -9.16,
+      3.5751
+     ],
+     [
+      -27.88,
+      -6.9,
+      3.5751
+     ],
+     [
+      -28.93,
+      -4.63,
+      3.5751
+     ],
+     [
+      -29.98,
+      -2.36,
+      3.5751
+     ],
+     [
+      -31.04,
+      -0.09,
+      3.5751
+     ],
+     [
+      -32.09,
+      2.18,
+      3.5751
+     ],
+     [
+      -33.14,
+      4.45,
+      3.5751
+     ],
+     [
+      -34.19,
+      6.72,
+      3.5751
+     ],
+     [
+      -35.24,
+      8.99,
+      3.5751
+     ],
+     [
+      -36.29,
+      11.25,
+      3.5751
+     ]
+    ]
+   },
+   {
+    "osm": "croquis/estacionamiento-acceso-norte",
+    "rayas": [
+     [
+      10.33,
+      48.94,
+      12.43,
+      44.4
+     ],
+     [
+      8.06,
+      47.89,
+      10.16,
+      43.35
+     ],
+     [
+      5.79,
+      46.84,
+      7.89,
+      42.3
+     ],
+     [
+      3.52,
+      45.79,
+      5.62,
+      41.25
+     ],
+     [
+      1.25,
+      44.74,
+      3.35,
+      40.2
+     ],
+     [
+      -1.02,
+      43.69,
+      1.08,
+      39.15
+     ],
+     [
+      -3.28,
+      42.64,
+      -1.19,
+      38.1
+     ],
+     [
+      -5.55,
+      41.59,
+      -3.45,
+      37.05
+     ],
+     [
+      -7.82,
+      40.54,
+      -5.72,
+      36
+     ],
+     [
+      -10.09,
+      39.49,
+      -7.99,
+      34.95
+     ],
+     [
+      -12.36,
+      38.44,
+      -10.26,
+      33.9
+     ],
+     [
+      -14.63,
+      37.39,
+      -12.53,
+      32.85
+     ],
+     [
+      -16.9,
+      36.34,
+      -14.8,
+      31.8
+     ],
+     [
+      -19.17,
+      35.29,
+      -17.07,
+      30.75
+     ]
+    ],
+    "plazas": [
+     [
+      10.24,
+      46.14,
+      -1.1375
+     ],
+     [
+      7.97,
+      45.09,
+      -1.1375
+     ],
+     [
+      5.71,
+      44.04,
+      -1.1375
+     ],
+     [
+      3.44,
+      42.99,
+      -1.1375
+     ],
+     [
+      1.17,
+      41.94,
+      -1.1375
+     ],
+     [
+      -1.1,
+      40.89,
+      -1.1375
+     ],
+     [
+      -3.37,
+      39.84,
+      -1.1375
+     ],
+     [
+      -5.64,
+      38.79,
+      -1.1375
+     ],
+     [
+      -7.91,
+      37.75,
+      -1.1375
+     ],
+     [
+      -10.18,
+      36.7,
+      -1.1375
+     ],
+     [
+      -12.45,
+      35.65,
+      -1.1375
+     ],
+     [
+      -14.71,
+      34.6,
+      -1.1375
+     ],
+     [
+      -16.98,
+      33.55,
+      -1.1375
+     ]
+    ]
+   }
+  ],
+  "entradas": [],
+  "mobiliario": {
+   "luminarias": [
+    {
+     "x": -15.93,
+     "z": 18.41,
+     "giro": 0.4334
+    },
+    {
+     "x": 5.85,
+     "z": 28.49,
+     "giro": 0.4334
+    },
+    {
+     "x": -0.77,
+     "z": -37.04,
+     "giro": 0.4338
+    },
+    {
+     "x": -29.38,
+     "z": 31.13,
+     "giro": -1.1369
+    },
+    {
+     "x": -13.99,
+     "z": 32.35,
+     "giro": 0.4337
+    },
+    {
+     "x": 1.55,
+     "z": 52.76,
+     "giro": 0.4339
+    }
+   ],
+   "bancas": [],
+   "botes": []
+  },
+  "casetas": [],
+  "azoteas": [
+   {
+    "id": "edificio-04",
+    "tinacos": [
+     [
+      -7.51,
+      -18.82
+     ]
+    ]
+   },
+   {
+    "id": "edificio-50",
+    "tinacos": [
+     [
+      -11.44,
+      -38.49
+     ]
+    ]
+   },
+   {
+    "id": "edificio-60",
+    "tinacos": [
+     [
+      4.18,
+      34.86
+     ]
+    ]
+   },
+   {
+    "id": "edificio-61",
+    "tinacos": [
+     [
+      13.67,
+      23.83
+     ]
+    ]
+   },
+   {
+    "id": "edificio-62",
+    "tinacos": [
+     [
+      17.46,
+      15.65
+     ]
+    ]
+   },
+   {
+    "id": "edificio-63",
+    "tinacos": [
+     [
+      21.27,
+      7.42
+     ]
+    ]
+   },
+   {
+    "id": "edificio-64",
+    "tinacos": [
+     [
+      6.81,
+      -11.83
+     ]
+    ]
+   },
+   {
+    "id": "edificio-65",
+    "tinacos": [
+     [
+      8.59,
+      -20.9
+     ]
+    ]
+   },
+   {
+    "id": "edificio-66",
+    "tinacos": [
+     [
+      25.59,
+      -20.39
+     ]
+    ]
+   },
+   {
+    "id": "edificio-70",
+    "tinacos": [
+     [
+      11.61,
+      -37.42
+     ]
+    ]
+   },
+   {
+    "id": "edificio-71",
+    "tinacos": [
+     [
+      -0.46,
+      -57.25
+     ]
+    ]
+   }
+  ],
+  "guarniciones": {
+   "estacionamientos": [
+    [
+     [
+      -25.07,
+      -19.09
+     ],
+     [
+      -20.4,
+      -16.93
+     ],
+     [
+      -35.24,
+      15.13
+     ],
+     [
+      -39.92,
+      12.97
+     ],
+     [
+      -25.07,
+      -19.09
+     ]
+    ],
+    [
+     [
+      -18.34,
+      29.99
+     ],
+     [
+      13.4,
+      44.68
+     ],
+     [
+      11.17,
+      49.5
+     ],
+     [
+      -20.58,
+      34.81
+     ],
+     [
+      -18.34,
+      29.99
+     ]
+    ],
+    [
+     [
+      -14.49,
+      45.49
+     ],
+     [
+      5.93,
+      54.94
+     ],
+     [
+      3.69,
+      59.77
+     ],
+     [
+      -16.73,
+      50.32
+     ],
+     [
+      -14.49,
+      45.49
+     ]
+    ]
+   ],
+   "viales": [
+    [
+     [
+      -35.25,
+      16.06
+     ],
+     [
+      -20.17,
+      -16.51
+     ]
+    ],
+    [
+     [
+      -39.67,
+      39.58
+     ],
+     [
+      -30.83,
+      20.49
+     ],
+     [
+      -30.49,
+      18.16
+     ],
+     [
+      -15.45,
+      -14.33
+     ]
+    ],
+    [
+     [
+      -28.53,
+      45.59
+     ],
+     [
+      -25.41,
+      38.93
+     ],
+     [
+      -19.62,
+      36.34
+     ],
+     [
+      10.32,
+      50.21
+     ]
+    ],
+    [
+     [
+      -23.81,
+      47.77
+     ],
+     [
+      -21.17,
+      41.95
+     ],
+     [
+      -21.44,
+      41.22
+     ],
+     [
+      8.14,
+      54.93
+     ]
+    ]
+   ],
+   "ejes": [
+    [
+     [
+      -42.03,
+      38.49
+     ],
+     [
+      -33.22,
+      19.47
+     ],
+     [
+      -32.87,
+      17.11
+     ],
+     [
+      -17.81,
+      -15.42
+     ]
+    ],
+    [
+     [
+      -26.17,
+      46.68
+     ],
+     [
+      -23.29,
+      40.44
+     ],
+     [
+      -20.53,
+      38.78
+     ],
+     [
+      9.23,
+      52.57
+     ]
+    ]
+   ]
+  },
+  "vida": {
+   "autos": [
+    [
+     -23.68,
+     -15.97,
+     6.6913,
+     3
+    ],
+    [
+     -24.73,
+     -13.7,
+     6.6898,
+     4
+    ],
+    [
+     -25.78,
+     -11.43,
+     6.7181,
+     0
+    ],
+    [
+     -26.83,
+     -9.16,
+     6.7384,
+     9
+    ],
+    [
+     -28.93,
+     -4.63,
+     3.5557,
+     2
+    ],
+    [
+     -32.09,
+     2.18,
+     3.5723,
+     4
+    ],
+    [
+     -34.19,
+     6.72,
+     3.5984,
+     1
+    ],
+    [
+     -35.24,
+     8.99,
+     3.5576,
+     1
+    ],
+    [
+     7.97,
+     45.09,
+     -1.1393,
+     0
+    ],
+    [
+     3.44,
+     42.99,
+     -1.1558,
+     7
+    ],
+    [
+     -1.1,
+     40.89,
+     2.0215,
+     2
+    ],
+    [
+     -3.37,
+     39.84,
+     -1.1191,
+     6
+    ],
+    [
+     -5.64,
+     38.79,
+     2.0027,
+     2
+    ],
+    [
+     -12.45,
+     35.65,
+     -1.1112,
+     9
+    ],
+    [
+     -14.71,
+     34.6,
+     2.004,
+     8
+    ],
+    [
+     -16.98,
+     33.55,
+     2.0002,
+     5
+    ]
+   ],
+   "personas": [
+    [
+     -25.48,
+     9.44,
+     4.0193,
+     18
+    ],
+    [
+     -17.61,
+     -7.56,
+     1.0726,
+     2
+    ],
+    [
+     -4.39,
+     -11.79,
+     1.0355,
+     19
+    ],
+    [
+     3.15,
+     -27.9,
+     2.03,
+     72
+    ],
+    [
+     -20.65,
+     14.71,
+     3.87,
+     7
+    ],
+    [
+     -14.11,
+     5.36,
+     0.3345,
+     7
+    ],
+    [
+     0.27,
+     12.02,
+     4.9784,
+     11
+    ],
+    [
+     14.64,
+     18.67,
+     5.736,
+     69
+    ],
+    [
+     -6.42,
+     -2,
+     3.9476,
+     40
+    ],
+    [
+     15.37,
+     8.09,
+     6.1012,
+     88
+    ],
+    [
+     26.27,
+     13.13,
+     1.6976,
+     9
+    ],
+    [
+     3.59,
+     -7.57,
+     2.3432,
+     60
+    ],
+    [
+     17.84,
+     -0.98,
+     1.1148,
+     61
+    ],
+    [
+     32.09,
+     5.62,
+     4.3167,
+     33
+    ],
+    [
+     7.82,
+     -24.82,
+     4.9968,
+     44
+    ],
+    [
+     20.53,
+     -18.94,
+     5.8374,
+     95
+    ],
+    [
+     -9.95,
+     -43.92,
+     1.3411,
+     84
+    ],
+    [
+     2.62,
+     -38.1,
+     1.9359,
+     74
+    ],
+    [
+     15.19,
+     -32.28,
+     2.9793,
+     47
+    ],
+    [
+     27.76,
+     -26.46,
+     5.5504,
+     47
+    ],
+    [
+     -7.54,
+     33.29,
+     4.9822,
+     13
+    ],
+    [
+     -18.34,
+     28.61,
+     4.5092,
+     73
+    ],
+    [
+     -7.33,
+     33.71,
+     5.8635,
+     18
+    ]
+   ]
+  },
+  "banquetas": {
+   "ancho": 1.8,
+   "nota": "Banqueta de concreto de 1.8 m alrededor de cada construcción: supuesto, como en los planteles de la UAM."
+  }
+ },
+ "excluidos": []
+}

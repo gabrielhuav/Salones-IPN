@@ -1,0 +1,702 @@
+{
+ "fuente": "Croquis oficial «Ubicación de aulas de clase y laboratorios» de la ESIT (periodo 2026-2): nombres, muros y número de pisos. El contorno del edificio es la huella way/293806675 de OSM, que allí se llama sólo «Laboratorios».",
+ "edificios": [
+  {
+   "azotea": "#a48c80",
+   "id": "cuerpo-principal",
+   "nombre": "Edificio principal de la ESIT",
+   "corto": "ESIT",
+   "osm": [
+    "plano/cuerpo-principal"
+   ],
+   "pisos": 3,
+   "pisosFuente": "El croquis oficial dibuja planta baja, primer piso y segundo piso.",
+   "detalle": "Planta baja: auditorio, servicio médico, dentista y laboratorios de Química Textil, Ensayos Textiles, Posgrado y Pruebas Húmedas. Primer piso: aulas 201 a 203, Gestión Escolar, Recursos Financieros y Unidad de Informática con los laboratorios 1 a 4. Segundo piso: Dirección, subdirecciones, academias, UPIS, UTEyCV y Salón de Actos.",
+   "nota": "En planta baja el auditorio sobresale un poco del frente; no se dibuja porque la huella de OSM es recta."
+  },
+  {
+   "azotea": "#a8584c",
+   "id": "almacenes",
+   "nombre": "Almacén, archivo y carpintería",
+   "corto": "Almacén",
+   "osm": [
+    "plano/almacenes"
+   ],
+   "pisos": 1,
+   "pisosFuente": "El croquis sólo lo dibuja en planta baja; la altura de la nave no tiene dato.",
+   "detalle": "Extremo sur de las naves, junto al Taller de Hilatura."
+  },
+  {
+   "azotea": "#a8584c",
+   "id": "taller-hilatura",
+   "nombre": "Taller de Hilatura",
+   "corto": "Hilatura",
+   "osm": [
+    "plano/taller-hilatura"
+   ],
+   "pisos": 1,
+   "pisosFuente": "El croquis sólo lo dibuja en planta baja; la altura de la nave no tiene dato.",
+   "detalle": "La nave más grande. Incluye el aula de Hilatura de Algodón, Microscopía, el aula de Dibujo y el aula 104."
+  },
+  {
+   "azotea": "#a8584c",
+   "id": "taller-calada",
+   "nombre": "Taller de Tejido de Calada",
+   "corto": "Calada",
+   "osm": [
+    "plano/taller-calada"
+   ],
+   "pisos": 1,
+   "pisosFuente": "El croquis sólo lo dibuja en planta baja; la altura de la nave no tiene dato.",
+   "detalle": "Extremo norte de las naves."
+  },
+  {
+   "azotea": "#a8584c",
+   "id": "taller-tejido-punto",
+   "nombre": "Taller de Tejido de Punto",
+   "corto": "Punto",
+   "osm": [
+    "plano/taller-tejido-punto"
+   ],
+   "pisos": 1,
+   "pisosFuente": "El croquis sólo lo dibuja en planta baja; la altura de la nave no tiene dato.",
+   "detalle": "Aulas de Tejido de Punto 1 y 2 y jefatura de Tejidos."
+  },
+  {
+   "azotea": "#a8584c",
+   "id": "servicios-estudiantiles",
+   "nombre": "Servicios Estudiantiles",
+   "corto": "Serv. Est.",
+   "osm": [
+    "plano/servicios-estudiantiles"
+   ],
+   "pisos": 1,
+   "pisosFuente": "El croquis sólo lo dibuja en planta baja; la altura de la nave no tiene dato.",
+   "detalle": "Entre el auditorio y el Taller de Tejido de Punto."
+  },
+  {
+   "azotea": "#a8584c",
+   "id": "vestibulo",
+   "nombre": "Vestíbulo y pasillo central",
+   "corto": "Lobby",
+   "osm": [
+    "plano/vestibulo"
+   ],
+   "pisos": 1,
+   "pisosFuente": "El croquis sólo lo dibuja en planta baja; la altura de la nave no tiene dato.",
+   "detalle": "Conecta la entrada principal con los talleres."
+  },
+  {
+   "azotea": "#a8584c",
+   "id": "aulas-102-103",
+   "nombre": "Aulas 102, 103 y EPSON · Recursos Materiales",
+   "corto": "102–103",
+   "osm": [
+    "plano/aulas-102-103"
+   ],
+   "pisos": 1,
+   "pisosFuente": "El croquis sólo lo dibuja en planta baja; la altura de la nave no tiene dato.",
+   "detalle": "Aulas y oficinas junto al vestíbulo, con Evaluación y Seguimiento Académico."
+  },
+  {
+   "azotea": "#a8584c",
+   "id": "taller-hilatura-lana",
+   "nombre": "Taller de Hilatura de Lana",
+   "corto": "Lana",
+   "osm": [
+    "plano/taller-hilatura-lana"
+   ],
+   "pisos": 1,
+   "pisosFuente": "El croquis sólo lo dibuja en planta baja; la altura de la nave no tiene dato.",
+   "detalle": "Al centro del edificio."
+  },
+  {
+   "azotea": "#a8584c",
+   "id": "taller-confeccion",
+   "nombre": "Taller de Máquinas de Manufactura y aula Lectra",
+   "corto": "Confección",
+   "osm": [
+    "plano/taller-confeccion"
+   ],
+   "pisos": 1,
+   "pisosFuente": "El croquis sólo lo dibuja en planta baja; la altura de la nave no tiene dato.",
+   "detalle": "Incluye la jefatura de Confección."
+  },
+  {
+   "azotea": "#a8584c",
+   "id": "laboratorio-acabados",
+   "nombre": "Laboratorio de Acabados",
+   "corto": "Acabados",
+   "osm": [
+    "plano/laboratorio-acabados"
+   ],
+   "pisos": 1,
+   "pisosFuente": "El croquis sólo lo dibuja en planta baja; la altura de la nave no tiene dato.",
+   "detalle": "Incluye la jefatura de Acabados y los almacenes del lado norte."
+  },
+  {
+   "azotea": "#a8584c",
+   "id": "biblioteca",
+   "nombre": "Biblioteca",
+   "corto": "Biblioteca",
+   "osm": [
+    "plano/biblioteca"
+   ],
+   "pisos": 1,
+   "pisosFuente": "El croquis sólo lo dibuja en planta baja; la altura de la nave no tiene dato.",
+   "detalle": "Junto al vestíbulo."
+  },
+  {
+   "azotea": "#a8584c",
+   "id": "area-corte",
+   "nombre": "Área de Corte",
+   "corto": "Corte",
+   "osm": [
+    "plano/area-corte"
+   ],
+   "pisos": 1,
+   "pisosFuente": "El croquis sólo lo dibuja en planta baja; la altura de la nave no tiene dato.",
+   "detalle": "Entre la biblioteca y el Laboratorio de Acabados."
+  },
+  {
+   "azotea": "#a8584c",
+   "id": "aula-e01",
+   "nombre": "Aula externa E-01",
+   "corto": "E-01",
+   "osm": [
+    "plano/aula-e01"
+   ],
+   "pisos": 1,
+   "pisosFuente": "Aula provisional: un nivel supuesto.",
+   "detalle": "Aula provisional alrededor del edificio."
+  },
+  {
+   "azotea": "#a8584c",
+   "id": "aula-e02",
+   "nombre": "Aula externa E-02",
+   "corto": "E-02",
+   "osm": [
+    "plano/aula-e02"
+   ],
+   "pisos": 1,
+   "pisosFuente": "Aula provisional: un nivel supuesto.",
+   "detalle": "Aula provisional alrededor del edificio."
+  },
+  {
+   "azotea": "#a8584c",
+   "id": "aula-e03",
+   "nombre": "Aula externa E-03",
+   "corto": "E-03",
+   "osm": [
+    "plano/aula-e03"
+   ],
+   "pisos": 1,
+   "pisosFuente": "Aula provisional: un nivel supuesto.",
+   "detalle": "Aula provisional alrededor del edificio."
+  },
+  {
+   "azotea": "#a8584c",
+   "id": "aula-e04",
+   "nombre": "Aula externa E-04",
+   "corto": "E-04",
+   "osm": [
+    "plano/aula-e04"
+   ],
+   "pisos": 1,
+   "pisosFuente": "Aula provisional: un nivel supuesto.",
+   "detalle": "Aula provisional alrededor del edificio."
+  },
+  {
+   "azotea": "#a8584c",
+   "id": "aula-e05",
+   "nombre": "Aula externa E-05",
+   "corto": "E-05",
+   "osm": [
+    "plano/aula-e05"
+   ],
+   "pisos": 1,
+   "pisosFuente": "Aula provisional: un nivel supuesto.",
+   "detalle": "Aula provisional alrededor del edificio."
+  },
+  {
+   "azotea": "#a8584c",
+   "id": "aula-e06",
+   "nombre": "Aula externa E-06",
+   "corto": "E-06",
+   "osm": [
+    "plano/aula-e06"
+   ],
+   "pisos": 1,
+   "pisosFuente": "Aula provisional: un nivel supuesto.",
+   "detalle": "Aula provisional alrededor del edificio."
+  },
+  {
+   "azotea": "#a8584c",
+   "id": "aula-e07",
+   "nombre": "Aula externa E-07",
+   "corto": "E-07",
+   "osm": [
+    "plano/aula-e07"
+   ],
+   "pisos": 1,
+   "pisosFuente": "Aula provisional: un nivel supuesto.",
+   "detalle": "Aula provisional alrededor del edificio."
+  },
+  {
+   "azotea": "#a8584c",
+   "id": "aula-e08",
+   "nombre": "Aula externa E-08",
+   "corto": "E-08",
+   "osm": [
+    "plano/aula-e08"
+   ],
+   "pisos": 1,
+   "pisosFuente": "Aula provisional: un nivel supuesto.",
+   "detalle": "Aula provisional alrededor del edificio."
+  },
+  {
+   "azotea": "#a8584c",
+   "id": "aula-e09",
+   "nombre": "Aula externa E-09",
+   "corto": "E-09",
+   "osm": [
+    "plano/aula-e09"
+   ],
+   "pisos": 1,
+   "pisosFuente": "Aula provisional: un nivel supuesto.",
+   "detalle": "Aula provisional alrededor del edificio."
+  },
+  {
+   "azotea": "#a8584c",
+   "id": "aula-e10",
+   "nombre": "Aula externa E-10",
+   "corto": "E-10",
+   "osm": [
+    "plano/aula-e10"
+   ],
+   "pisos": 1,
+   "pisosFuente": "Aula provisional: un nivel supuesto.",
+   "detalle": "Aula provisional alrededor del edificio."
+  },
+  {
+   "azotea": "#a8584c",
+   "id": "aula-e11",
+   "nombre": "Aula externa E-11",
+   "corto": "E-11",
+   "osm": [
+    "plano/aula-e11"
+   ],
+   "pisos": 1,
+   "pisosFuente": "Aula provisional: un nivel supuesto.",
+   "detalle": "Aula provisional alrededor del edificio."
+  },
+  {
+   "azotea": "#a8584c",
+   "id": "aula-e12",
+   "nombre": "Aula externa E-12",
+   "corto": "E-12",
+   "osm": [
+    "plano/aula-e12"
+   ],
+   "pisos": 1,
+   "pisosFuente": "Aula provisional: un nivel supuesto.",
+   "detalle": "Aula provisional alrededor del edificio."
+  },
+  {
+   "azotea": "#a8584c",
+   "id": "aula-e13",
+   "nombre": "Aula externa E-13",
+   "corto": "E-13",
+   "osm": [
+    "plano/aula-e13"
+   ],
+   "pisos": 1,
+   "pisosFuente": "Aula provisional: un nivel supuesto.",
+   "detalle": "Aula provisional alrededor del edificio."
+  },
+  {
+   "azotea": "#a8584c",
+   "id": "aula-e14",
+   "nombre": "Aula externa E-14",
+   "corto": "E-14",
+   "osm": [
+    "plano/aula-e14"
+   ],
+   "pisos": 1,
+   "pisosFuente": "Aula provisional: un nivel supuesto.",
+   "detalle": "Aula provisional alrededor del edificio."
+  },
+  {
+   "azotea": "#a8584c",
+   "id": "aula-e15",
+   "nombre": "Aula externa E-15",
+   "corto": "E-15",
+   "osm": [
+    "plano/aula-e15"
+   ],
+   "pisos": 1,
+   "pisosFuente": "Aula provisional: un nivel supuesto.",
+   "detalle": "Aula provisional alrededor del edificio."
+  },
+  {
+   "azotea": "#a8584c",
+   "id": "aula-e16",
+   "nombre": "Aula externa E-16",
+   "corto": "E-16",
+   "osm": [
+    "plano/aula-e16"
+   ],
+   "pisos": 1,
+   "pisosFuente": "Aula provisional: un nivel supuesto.",
+   "detalle": "Aula provisional alrededor del edificio."
+  },
+  {
+   "azotea": "#a8584c",
+   "id": "aula-e17",
+   "nombre": "Aula externa E-17",
+   "corto": "E-17",
+   "osm": [
+    "plano/aula-e17"
+   ],
+   "pisos": 1,
+   "pisosFuente": "Aula provisional: un nivel supuesto.",
+   "detalle": "Aula provisional alrededor del edificio."
+  },
+  {
+   "azotea": "#a8584c",
+   "id": "aula-e18",
+   "nombre": "Aula externa E-18",
+   "corto": "E-18",
+   "osm": [
+    "plano/aula-e18"
+   ],
+   "pisos": 1,
+   "pisosFuente": "Aula provisional: un nivel supuesto.",
+   "detalle": "Aula provisional alrededor del edificio."
+  },
+  {
+   "azotea": "#a8584c",
+   "id": "aula-e19",
+   "nombre": "Aula externa E-19",
+   "corto": "E-19",
+   "osm": [
+    "plano/aula-e19"
+   ],
+   "pisos": 1,
+   "pisosFuente": "Aula provisional: un nivel supuesto.",
+   "detalle": "Aula provisional alrededor del edificio."
+  },
+  {
+   "azotea": "#a8584c",
+   "id": "aula-e20",
+   "nombre": "Aula externa E-20",
+   "corto": "E-20",
+   "osm": [
+    "plano/aula-e20"
+   ],
+   "pisos": 1,
+   "pisosFuente": "Aula provisional: un nivel supuesto.",
+   "detalle": "Aula provisional alrededor del edificio."
+  },
+  {
+   "azotea": "#a8584c",
+   "id": "aula-e21",
+   "nombre": "Aula externa E-21",
+   "corto": "E-21",
+   "osm": [
+    "plano/aula-e21"
+   ],
+   "pisos": 1,
+   "pisosFuente": "Aula provisional: un nivel supuesto.",
+   "detalle": "Aula provisional alrededor del edificio."
+  },
+  {
+   "azotea": "#a8584c",
+   "id": "aula-e22",
+   "nombre": "Aula externa E-22",
+   "corto": "E-22",
+   "osm": [
+    "plano/aula-e22"
+   ],
+   "pisos": 1,
+   "pisosFuente": "Aula provisional: un nivel supuesto.",
+   "detalle": "Aula provisional alrededor del edificio."
+  },
+  {
+   "azotea": "#a8584c",
+   "id": "aula-e23",
+   "nombre": "Aula externa E-23",
+   "corto": "E-23",
+   "osm": [
+    "plano/aula-e23"
+   ],
+   "pisos": 1,
+   "pisosFuente": "Aula provisional: un nivel supuesto.",
+   "detalle": "Aula provisional alrededor del edificio."
+  },
+  {
+   "azotea": "#a8584c",
+   "id": "aula-e24",
+   "nombre": "Aula externa E-24",
+   "corto": "E-24",
+   "osm": [
+    "plano/aula-e24"
+   ],
+   "pisos": 1,
+   "pisosFuente": "Aula provisional: un nivel supuesto.",
+   "detalle": "Aula provisional alrededor del edificio."
+  },
+  {
+   "azotea": "#a8584c",
+   "id": "aula-e25",
+   "nombre": "Aula externa E-25",
+   "corto": "E-25",
+   "osm": [
+    "plano/aula-e25"
+   ],
+   "pisos": 1,
+   "pisosFuente": "Aula provisional: un nivel supuesto.",
+   "detalle": "Aula provisional alrededor del edificio."
+  },
+  {
+   "azotea": "#a8584c",
+   "id": "aula-e26",
+   "nombre": "Aula externa E-26",
+   "corto": "E-26",
+   "osm": [
+    "plano/aula-e26"
+   ],
+   "pisos": 1,
+   "pisosFuente": "Aula provisional: un nivel supuesto.",
+   "detalle": "Aula provisional alrededor del edificio."
+  },
+  {
+   "azotea": "#a8584c",
+   "id": "aula-e27",
+   "nombre": "Aula externa E-27",
+   "corto": "E-27",
+   "osm": [
+    "plano/aula-e27"
+   ],
+   "pisos": 1,
+   "pisosFuente": "Aula provisional: un nivel supuesto.",
+   "detalle": "Aula provisional alrededor del edificio."
+  },
+  {
+   "azotea": "#a8584c",
+   "id": "aula-e28",
+   "nombre": "Aula externa E-28",
+   "corto": "E-28",
+   "osm": [
+    "plano/aula-e28"
+   ],
+   "pisos": 1,
+   "pisosFuente": "Aula provisional: un nivel supuesto.",
+   "detalle": "Aula provisional alrededor del edificio."
+  },
+  {
+   "azotea": "#a8584c",
+   "id": "cafeteria",
+   "nombre": "Cafetería",
+   "corto": "Cafetería",
+   "osm": [
+    "plano/cafeteria"
+   ],
+   "pisos": 1,
+   "pisosFuente": "Volumen bajo supuesto.",
+   "detalle": "Local pequeño en el lado norte."
+  },
+  {
+   "azotea": "#a8584c",
+   "id": "banos-exteriores",
+   "nombre": "Baños exteriores",
+   "corto": "Baños",
+   "osm": [
+    "plano/banos-exteriores"
+   ],
+   "pisos": 1,
+   "pisosFuente": "Volumen bajo supuesto.",
+   "detalle": "Al norte, detrás de la cafetería."
+  },
+  {
+   "azotea": "#a8584c",
+   "id": "bodega-norte",
+   "nombre": "Cuarto del lado norte",
+   "corto": "Cuarto",
+   "osm": [
+    "plano/bodega-norte"
+   ],
+   "pisos": 1,
+   "pisosFuente": "Volumen bajo supuesto.",
+   "detalle": "Local sin nombre en el croquis."
+  },
+  {
+   "azotea": "#a8584c",
+   "id": "cubierta-norte",
+   "nombre": "Cubierta del lado norte",
+   "corto": "Cubierta",
+   "osm": [
+    "plano/cubierta-norte"
+   ],
+   "pisos": 1,
+   "pisosFuente": "Cubierta ligera supuesta.",
+   "detalle": "El croquis la dibuja con línea punteada.",
+   "tipo": "cubierta"
+  }
+ ],
+ "omitidos": [
+  {
+   "id": "cubiertas-poniente",
+   "motivo": "El croquis marca otras dos cubiertas pequeñas en el lado poniente, sin nombre ni medida.",
+   "punto": [
+    19.5008046,
+    -99.1332118
+   ]
+  },
+  {
+   "id": "escalera-exterior-norte",
+   "motivo": "El croquis dibuja una escalera exterior en el extremo norte del edificio principal; falta su altura y forma.",
+   "punto": [
+    19.5007842,
+    -99.1327215
+   ]
+  },
+  {
+   "id": "limite-con-esime",
+   "motivo": "El polígono de trabajo de ESIME Zacatenco cruza la mitad sur de este edificio. ESIME no lo dibuja, así que no hay edificio repetido, pero conviene recortar allá esa esquina.",
+   "punto": [
+    19.5002016,
+    -99.1330303
+   ]
+  }
+ ],
+ "superficiesDelCroquis": {
+  "nota": "Ni OSM ni el croquis traen el suelo: verde aproximado.",
+  "lista": [
+   {
+    "id": "area-verde-poniente",
+    "nombre": "Área verde poniente",
+    "tipo": "jardin",
+    "poligono": [
+     [
+      19.5000126,
+      -99.133528
+     ],
+     [
+      19.5010383,
+      -99.1333074
+     ],
+     [
+      19.501034,
+      -99.133285
+     ],
+     [
+      19.5000083,
+      -99.1335056
+     ]
+    ],
+    "nota": "La ESIT menciona «jardines de esparcimiento» sin ubicarlos; verde entre las aulas externas y el lindero, con bordes aproximados y árboles ilustrativos."
+   },
+   {
+    "id": "area-verde-sur",
+    "nombre": "Área verde sur",
+    "tipo": "jardin",
+    "poligono": [
+     [
+      19.4999751,
+      -99.1333319
+     ],
+     [
+      19.5000286,
+      -99.1332231
+     ],
+     [
+      19.4999857,
+      -99.132999
+     ],
+     [
+      19.4999144,
+      -99.1330143
+     ]
+    ],
+    "nota": "La ESIT menciona «jardines de esparcimiento» sin ubicarlos; verde entre las aulas externas y el lindero, con bordes aproximados y árboles ilustrativos."
+   },
+   {
+    "id": "area-verde-norte",
+    "nombre": "Área verde norte",
+    "tipo": "jardin",
+    "poligono": [
+     [
+      19.5008816,
+      -99.1329911
+     ],
+     [
+      19.500974,
+      -99.1329712
+     ],
+     [
+      19.5008859,
+      -99.13251
+     ],
+     [
+      19.5007934,
+      -99.1325299
+     ]
+    ],
+    "nota": "La ESIT menciona «jardines de esparcimiento» sin ubicarlos; verde entre las aulas externas y el lindero, con bordes aproximados y árboles ilustrativos."
+   },
+   {
+    "id": "area-verde-frente",
+    "nombre": "Área verde del frente",
+    "tipo": "jardin",
+    "poligono": [
+     [
+      19.5001817,
+      -99.1327343
+     ],
+     [
+      19.5008024,
+      -99.1326009
+     ],
+     [
+      19.500789,
+      -99.1325308
+     ],
+     [
+      19.5001684,
+      -99.1326643
+     ]
+    ],
+    "nota": "La ESIT menciona «jardines de esparcimiento» sin ubicarlos; verde entre las aulas externas y el lindero, con bordes aproximados y árboles ilustrativos."
+   }
+  ]
+ },
+ "notaAzoteas": "Tonos anotados a ojo en una revisión visual del 2026-12-24; no se muestreó ninguna imagen.",
+ "croquis": {
+  "descripcion": "El edificio principal, de tres niveles, mira al oriente. Detrás están las naves de los talleres y alrededor las aulas externas. Norte arriba; el croquis oficial tiene el poniente arriba.",
+  "fuente": "https://www.esit.ipn.mx/conocenos/instalaciones.html",
+  "andadores": [
+   {
+    "id": "andador-frente",
+    "nombre": "Andador del frente",
+    "osm": [
+     "plano/andador-frente"
+    ],
+    "detalle": "Pasa frente a la entrada principal. Trazo aproximado."
+   }
+  ],
+  "referencias": [
+   {
+    "id": "acceso-principal",
+    "nombre": "Entrada principal",
+    "corto": "Entrada",
+    "tipo": "acceso",
+    "punto": [
+     19.5001588,
+     -99.1327782
+    ],
+    "detalle": "Lado oriente, junto al auditorio."
+   }
+  ]
+ }
+}

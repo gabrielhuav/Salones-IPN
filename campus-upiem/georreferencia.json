@@ -1,0 +1,37 @@
+{
+  "descripcion": "UPIEM · proyección local equirectangular desde el origen; geometría de OpenStreetMap, sin levantamiento.",
+  "plano": "plano_2d.png",
+  "ancho": 480,
+  "alto": 600,
+  "metrosPorUnidad": 1,
+  "superiorIzquierda": [
+    19.4987757365,
+    -99.1435159793
+  ],
+  "superiorDerecha": [
+    19.4987757365,
+    -99.1423724207
+  ],
+  "inferiorIzquierda": [
+    19.4974282635,
+    -99.1435159793
+  ],
+  "calibracion": {
+    "metodo": "x = (lon − lon0)·k·cos(lat0), z = −(lat − lat0)·k, con k = π·6378137/180. Las huellas se proyectan desde OSM con la misma fórmula, así que el plano y el GLB coinciden con OSM por construcción.",
+    "origen": [
+      19.498102,
+      -99.1429442
+    ],
+    "encuadre": {
+      "xMin": -60,
+      "xMax": 60,
+      "zMin": -75,
+      "zMax": 75,
+      "pxPorMetro": 4
+    },
+    "baseOsm": "2026-12-05T00:52:59Z",
+    "independiente": false,
+    "incertidumbreAbsolutaMetros": null,
+    "advertencia": "La exactitud depende del trazado de OSM, que no se contrastó con imagen ni con medidas de campo. No hereda la incertidumbre de ESCOM."
+  }
+}

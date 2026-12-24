@@ -1,0 +1,24 @@
+{
+ "estado": "preparado: faltan huellas",
+ "fuente": "Domicilio oficial de la ESFM y convocatoria oficial de su módulo de cafetería, que lo sitúa en la planta baja del Edificio 9.",
+ "urlFuente": "https://www.esfm.ipn.mx/",
+ "edificios": [],
+ "omitidos": [
+  {
+   "id": "edificio-9",
+   "motivo": "Edificio principal según el domicilio oficial. Sin huella en el respaldo. Está al norte del andador 293890261 de OSM.",
+   "punto": [
+    19.50266,
+    -99.1342
+   ]
+  },
+  {
+   "id": "fisica-avanzada",
+   "motivo": "Visto sólo como rótulo en Google Maps, al oriente del edificio Z; falta una fuente oficial y su huella.",
+   "punto": [
+    19.50205,
+    -99.1326
+   ]
+  }
+ ]
+}

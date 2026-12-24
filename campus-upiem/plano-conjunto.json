@@ -1,0 +1,933 @@
+{
+ "fuente": "la planta de conjunto oficial de la UPIEM (RFI 09-17519-8)",
+ "url": "https://upiem.ipn.mx/assets/files/upiem/assets/img/plano-upiem.png",
+ "consulta": "2026-12-24",
+ "unidades": "Píxeles leídos sobre la planta oficial (947 × 716, desplazada 247, 49). La lectura tiene un error de ±1 px, unos 0.2 m.",
+ "ajuste": {
+  "metrosPorPixel": 0.190631,
+  "escala": "La superficie de terreno que declara la planta (6 526.56 m²) entre el área del contorno leído. Comprobación: el cajón sale de 2.48 m de ancho.",
+  "giroGrados": 24.84,
+  "giro": "Paralelo al andador way/1385711939 de OSM, que corre junto al lindero poniente.",
+  "ancla": {
+   "pixel": [
+    720,
+    725.5
+   ],
+   "latLon": [
+    19.4977601,
+    -99.1433688
+   ],
+   "criterio": "Lindero poniente a 4.5 m del eje de way/1385711939 y frente a 9.6 m del eje de Av. Wilfrido Massieu (way/248396929). Entre ese andador y las construcciones de Tecnópoli caben 75 m; el predio mide 66 m."
+  },
+  "incertidumbreMetros": 8,
+  "resumen": "La planta oficial no trae coordenadas: se colocó respecto a los caminos de OSM, con unos 8 m de incertidumbre en la posición y unos 0.2 m en las medidas."
+ },
+ "lote": [
+  [
+   686.2,
+   159.2
+  ],
+  [
+   958.2,
+   159.2
+  ],
+  [
+   954.2,
+   284.2
+  ],
+  [
+   1033.2,
+   289.5
+  ],
+  [
+   1033.2,
+   336.2
+  ],
+  [
+   1026.7,
+   445
+  ],
+  [
+   1012.5,
+   732
+  ],
+  [
+   720,
+   725.5
+  ],
+  [
+   721.2,
+   612
+  ],
+  [
+   686.2,
+   612
+  ]
+ ],
+ "elementos": [
+  {
+   "id": "edificio-71",
+   "etiquetas": {
+    "building": "yes",
+    "source": "plano"
+   },
+   "puntos": [
+    [
+     691.5,
+     161.5
+    ],
+    [
+     849.5,
+     161.5
+    ],
+    [
+     849.5,
+     202.5
+    ],
+    [
+     691.5,
+     202.5
+    ]
+   ]
+  },
+  {
+   "id": "edificio-68",
+   "etiquetas": {
+    "building": "yes",
+    "source": "plano"
+   },
+   "puntos": [
+    [
+     864.5,
+     169.5
+    ],
+    [
+     949.5,
+     169.5
+    ],
+    [
+     949.5,
+     201.5
+    ],
+    [
+     864.5,
+     201.5
+    ]
+   ]
+  },
+  {
+   "id": "edificio-70",
+   "etiquetas": {
+    "building": "yes",
+    "source": "plano"
+   },
+   "puntos": [
+    [
+     691.5,
+     212.5
+    ],
+    [
+     849.5,
+     212.5
+    ],
+    [
+     849.5,
+     256.5
+    ],
+    [
+     691.5,
+     256.5
+    ]
+   ]
+  },
+  {
+   "id": "edificio-67",
+   "etiquetas": {
+    "building": "yes",
+    "source": "plano"
+   },
+   "puntos": [
+    [
+     864.5,
+     225.5
+    ],
+    [
+     949.5,
+     225.5
+    ],
+    [
+     949.5,
+     256.5
+    ],
+    [
+     864.5,
+     256.5
+    ]
+   ]
+  },
+  {
+   "id": "edificio-66",
+   "etiquetas": {
+    "building": "yes",
+    "source": "plano"
+   },
+   "puntos": [
+    [
+     820,
+     269
+    ],
+    [
+     948.2,
+     269
+    ],
+    [
+     948.2,
+     303.8
+    ],
+    [
+     820,
+     303.8
+    ]
+   ]
+  },
+  {
+   "id": "edificio-65",
+   "etiquetas": {
+    "building": "yes",
+    "source": "plano"
+   },
+   "puntos": [
+    [
+     820,
+     316.5
+    ],
+    [
+     948.2,
+     316.5
+    ],
+    [
+     948.2,
+     351.5
+    ],
+    [
+     820,
+     351.5
+    ]
+   ]
+  },
+  {
+   "id": "edificio-64",
+   "etiquetas": {
+    "building": "yes",
+    "source": "plano"
+   },
+   "puntos": [
+    [
+     820,
+     363.3
+    ],
+    [
+     1012,
+     363.3
+    ],
+    [
+     1012,
+     399.3
+    ],
+    [
+     820,
+     399.3
+    ]
+   ]
+  },
+  {
+   "id": "edificio-63",
+   "etiquetas": {
+    "building": "yes",
+    "source": "plano"
+   },
+   "puntos": [
+    [
+     755.5,
+     410.8
+    ],
+    [
+     1012,
+     410.8
+    ],
+    [
+     1012,
+     445.8
+    ],
+    [
+     755.5,
+     445.8
+    ]
+   ]
+  },
+  {
+   "id": "edificio-62",
+   "etiquetas": {
+    "building": "yes",
+    "source": "plano"
+   },
+   "puntos": [
+    [
+     755.5,
+     458
+    ],
+    [
+     1012,
+     458
+    ],
+    [
+     1012,
+     493.5
+    ],
+    [
+     755.5,
+     493.5
+    ]
+   ]
+  },
+  {
+   "id": "edificio-61",
+   "etiquetas": {
+    "building": "yes",
+    "source": "plano"
+   },
+   "puntos": [
+    [
+     755.5,
+     505.3
+    ],
+    [
+     1012,
+     505.3
+    ],
+    [
+     1012,
+     540.8
+    ],
+    [
+     755.5,
+     540.8
+    ]
+   ]
+  },
+  {
+   "id": "edificio-60",
+   "etiquetas": {
+    "building": "yes",
+    "source": "plano"
+   },
+   "puntos": [
+    [
+     787.5,
+     579.3
+    ],
+    [
+     979.5,
+     579.3
+    ],
+    [
+     979.5,
+     614
+    ],
+    [
+     787.5,
+     614
+    ]
+   ]
+  },
+  {
+   "id": "sanitarios-oriente",
+   "etiquetas": {
+    "building": "yes",
+    "source": "plano"
+   },
+   "puntos": [
+    [
+     979.5,
+     555.8
+    ],
+    [
+     1012,
+     555.8
+    ],
+    [
+     1012,
+     626.3
+    ],
+    [
+     979.5,
+     626.3
+    ]
+   ]
+  },
+  {
+   "id": "edificio-49",
+   "etiquetas": {
+    "building": "yes",
+    "source": "plano"
+   },
+   "puntos": [
+    [
+     750.5,
+     577.3
+    ],
+    [
+     781.5,
+     577.3
+    ],
+    [
+     781.5,
+     616.5
+    ],
+    [
+     750.5,
+     616.5
+    ]
+   ]
+  },
+  {
+   "id": "edificio-50",
+   "etiquetas": {
+    "building": "yes",
+    "source": "plano"
+   },
+   "puntos": [
+    [
+     691.5,
+     268.5
+    ],
+    [
+     727.5,
+     268.5
+    ],
+    [
+     727.5,
+     284.3
+    ],
+    [
+     788.5,
+     284.3
+    ],
+    [
+     788.5,
+     329.8
+    ],
+    [
+     691.5,
+     329.8
+    ]
+   ]
+  },
+  {
+   "id": "edificio-04",
+   "etiquetas": {
+    "building": "yes",
+    "source": "plano"
+   },
+   "puntos": [
+    [
+     691.5,
+     341.8
+    ],
+    [
+     788.5,
+     341.8
+    ],
+    [
+     788.5,
+     387.8
+    ],
+    [
+     691.5,
+     387.8
+    ]
+   ]
+  },
+  {
+   "id": "edificio-14",
+   "etiquetas": {
+    "building": "yes",
+    "source": "plano"
+   },
+   "puntos": [
+    [
+     1014.5,
+     290
+    ],
+    [
+     1032.6,
+     290
+    ],
+    [
+     1032.6,
+     336.5
+    ],
+    [
+     1014.5,
+     336.5
+    ]
+   ]
+  },
+  {
+   "id": "edificio-48",
+   "etiquetas": {
+    "building": "yes",
+    "source": "plano"
+   },
+   "puntos": [
+    [
+     976.3,
+     319.3
+    ],
+    [
+     993.8,
+     319.3
+    ],
+    [
+     993.8,
+     328.8
+    ],
+    [
+     976.3,
+     328.8
+    ]
+   ]
+  },
+  {
+   "id": "edificio-36",
+   "etiquetas": {
+    "building": "yes",
+    "source": "plano"
+   },
+   "puntos": [
+    [
+     850.5,
+     696.3
+    ],
+    [
+     869,
+     700.8
+    ],
+    [
+     865.8,
+     714.5
+    ],
+    [
+     847.3,
+     710
+    ]
+   ]
+  },
+  {
+   "id": "andador-central",
+   "etiquetas": {
+    "highway": "footway"
+   },
+   "puntos": [
+    [
+     804,
+     626
+    ],
+    [
+     804,
+     560
+    ],
+    [
+     750,
+     560
+    ],
+    [
+     750,
+     402
+    ],
+    [
+     804,
+     402
+    ],
+    [
+     804,
+     262
+    ]
+   ],
+   "cerrado": false
+  },
+  {
+   "id": "andador-60-61",
+   "etiquetas": {
+    "highway": "footway"
+   },
+   "puntos": [
+    [
+     750,
+     560
+    ],
+    [
+     975,
+     560
+    ]
+   ],
+   "cerrado": false
+  },
+  {
+   "id": "andador-61-62",
+   "etiquetas": {
+    "highway": "footway"
+   },
+   "puntos": [
+    [
+     750,
+     499.4
+    ],
+    [
+     1018,
+     499.4
+    ]
+   ],
+   "cerrado": false
+  },
+  {
+   "id": "andador-62-63",
+   "etiquetas": {
+    "highway": "footway"
+   },
+   "puntos": [
+    [
+     750,
+     452
+    ],
+    [
+     1018,
+     452
+    ]
+   ],
+   "cerrado": false
+  },
+  {
+   "id": "andador-63-64",
+   "etiquetas": {
+    "highway": "footway"
+   },
+   "puntos": [
+    [
+     750,
+     405
+    ],
+    [
+     1016,
+     405
+    ]
+   ],
+   "cerrado": false
+  },
+  {
+   "id": "andador-64-65",
+   "etiquetas": {
+    "highway": "footway"
+   },
+   "puntos": [
+    [
+     804,
+     357.4
+    ],
+    [
+     1016,
+     357.4
+    ]
+   ],
+   "cerrado": false
+  },
+  {
+   "id": "andador-65-66",
+   "etiquetas": {
+    "highway": "footway"
+   },
+   "puntos": [
+    [
+     804,
+     310.2
+    ],
+    [
+     956,
+     310.2
+    ]
+   ],
+   "cerrado": false
+  },
+  {
+   "id": "andador-66-67",
+   "etiquetas": {
+    "highway": "footway"
+   },
+   "puntos": [
+    [
+     700,
+     262.6
+    ],
+    [
+     952,
+     262.6
+    ]
+   ],
+   "cerrado": false
+  },
+  {
+   "id": "andador-70-71",
+   "etiquetas": {
+    "highway": "footway"
+   },
+   "puntos": [
+    [
+     857,
+     262.6
+    ],
+    [
+     857,
+     164
+    ]
+   ],
+   "cerrado": false
+  },
+  {
+   "id": "andador-oriente",
+   "etiquetas": {
+    "highway": "footway"
+   },
+   "puntos": [
+    [
+     1018,
+     340
+    ],
+    [
+     1018,
+     552
+    ]
+   ],
+   "cerrado": false
+  },
+  {
+   "id": "andador-acceso",
+   "etiquetas": {
+    "highway": "footway"
+   },
+   "puntos": [
+    [
+     768,
+     722
+    ],
+    [
+     768,
+     640
+    ],
+    [
+     804,
+     626
+    ]
+   ],
+   "cerrado": false
+  },
+  {
+   "id": "puerta-60",
+   "etiquetas": {
+    "highway": "footway"
+   },
+   "puntos": [
+    [
+     883,
+     626
+    ],
+    [
+     883,
+     615
+    ]
+   ],
+   "cerrado": false
+  },
+  {
+   "id": "andador-frente",
+   "etiquetas": {
+    "highway": "footway"
+   },
+   "puntos": [
+    [
+     790,
+     622
+    ],
+    [
+     978,
+     622
+    ]
+   ],
+   "cerrado": false
+  },
+  {
+   "id": "patio-maniobras-poniente",
+   "etiquetas": {
+    "highway": "service"
+   },
+   "puntos": [
+    [
+     733,
+     722
+    ],
+    [
+     733,
+     612
+    ],
+    [
+     729.5,
+     600
+    ],
+    [
+     729.5,
+     412
+    ]
+   ],
+   "cerrado": false
+  },
+  {
+   "id": "patio-maniobras-sur",
+   "etiquetas": {
+    "highway": "service"
+   },
+   "puntos": [
+    [
+     826.5,
+     726
+    ],
+    [
+     826.5,
+     690
+    ],
+    [
+     836,
+     676
+    ],
+    [
+     1008,
+     676
+    ]
+   ],
+   "cerrado": false
+  },
+  {
+   "id": "cisterna-46",
+   "etiquetas": {
+    "highway": "pedestrian",
+    "area": "yes"
+   },
+   "puntos": [
+    [
+     966.5,
+     295.5
+    ],
+    [
+     1000.5,
+     295.5
+    ],
+    [
+     1000.5,
+     329.5
+    ],
+    [
+     966.5,
+     329.5
+    ]
+   ]
+  },
+  {
+   "id": "arbol-1",
+   "etiquetas": {
+    "natural": "tree"
+   },
+   "punto": [
+    781.2,
+    665.0
+   ]
+  },
+  {
+   "id": "arbol-2",
+   "etiquetas": {
+    "natural": "tree"
+   },
+   "punto": [
+    816.2,
+    651.2
+   ]
+  },
+  {
+   "id": "arbol-3",
+   "etiquetas": {
+    "natural": "tree"
+   },
+   "punto": [
+    826.2,
+    646.2
+   ]
+  },
+  {
+   "id": "arbol-4",
+   "etiquetas": {
+    "natural": "tree"
+   },
+   "punto": [
+    802.5,
+    718.5
+   ]
+  },
+  {
+   "id": "arbol-5",
+   "etiquetas": {
+    "natural": "tree"
+   },
+   "punto": [
+    845.5,
+    719.8
+   ]
+  },
+  {
+   "id": "arbol-6",
+   "etiquetas": {
+    "natural": "tree"
+   },
+   "punto": [
+    867.0,
+    720.5
+   ]
+  },
+  {
+   "id": "arbol-7",
+   "etiquetas": {
+    "natural": "tree"
+   },
+   "punto": [
+    905.0,
+    720.2
+   ]
+  },
+  {
+   "id": "arbol-8",
+   "etiquetas": {
+    "natural": "tree"
+   },
+   "punto": [
+    923.8,
+    721.5
+   ]
+  },
+  {
+   "id": "arbol-9",
+   "etiquetas": {
+    "natural": "tree"
+   },
+   "punto": [
+    1008.0,
+    722.2
+   ]
+  }
+ ]
+}

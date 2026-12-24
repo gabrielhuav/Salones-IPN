@@ -1,0 +1,2455 @@
+{
+ "version": 2,
+ "unidad": {
+  "nombre": "ESIT",
+  "titulo": "ESIT",
+  "slug": "esit",
+  "glb": "ESIT_IPN.glb",
+  "acento": "#741d3c",
+  "origen": [
+   19.5004492,
+   -99.133019
+  ],
+  "plano": {
+   "xMin": -70,
+   "xMax": 70,
+   "zMin": -80,
+   "zMax": 80,
+   "pxPorMetro": 4
+  }
+ },
+ "alturaPiso": 3.4,
+ "fuentes": {
+  "osm": {
+   "base": "2026-12-05T00:52:59Z",
+   "licencia": "ODbL 1.0 · © colaboradores de OpenStreetMap · https://www.openstreetmap.org/copyright"
+  },
+  "croquis": "https://www.esit.ipn.mx/conocenos/instalaciones.html",
+  "nota": "Construcciones de la planta de conjunto oficial del plantel; caminos de alrededor de OpenStreetMap (ODbL). Alturas de un entrepiso estimado de 3.4 m. Sin levantamiento de campo.",
+  "predio": "ESIT no tiene contorno propio en el respaldo de OSM. El polígono encierra el edificio y las aulas externas del croquis oficial; no es un lindero."
+ },
+ "predio": [
+  [
+   [
+    -54,
+    48.99
+   ],
+   [
+    -30.66,
+    -66.17
+   ],
+   [
+    54,
+    -49
+   ],
+   [
+    30.66,
+    66.16
+   ]
+  ]
+ ],
+ "edificios": [
+  {
+   "id": "almacenes",
+   "nombre": "Almacén, archivo y carpintería",
+   "corto": "Almacén",
+   "tipo": "edificio",
+   "identificado": true,
+   "osm": [
+    "plano/almacenes"
+   ],
+   "pisos": 1,
+   "pisosFuente": "El croquis sólo lo dibuja en planta baja; la altura de la nave no tiene dato.",
+   "poligonos": [
+    {
+     "exterior": [
+      [
+       -34.57,
+       41.2
+      ],
+      [
+       -32.76,
+       32.3
+      ],
+      [
+       -19.15,
+       35.07
+      ],
+      [
+       -20.96,
+       43.96
+      ]
+     ],
+     "interiores": []
+    }
+   ],
+   "azotea": "#a8584c"
+  },
+  {
+   "id": "area-corte",
+   "nombre": "Área de Corte",
+   "corto": "Corte",
+   "tipo": "edificio",
+   "identificado": true,
+   "osm": [
+    "plano/area-corte"
+   ],
+   "pisos": 1,
+   "pisosFuente": "El croquis sólo lo dibuja en planta baja; la altura de la nave no tiene dato.",
+   "poligonos": [
+    {
+     "exterior": [
+      [
+       9.61,
+       -0.11
+      ],
+      [
+       14.58,
+       -24.57
+      ],
+      [
+       22.99,
+       -22.87
+      ],
+      [
+       18.03,
+       1.6
+      ]
+     ],
+     "interiores": []
+    }
+   ],
+   "azotea": "#a8584c"
+  },
+  {
+   "id": "aula-e01",
+   "nombre": "Aula externa E-01",
+   "corto": "E-01",
+   "tipo": "edificio",
+   "identificado": true,
+   "osm": [
+    "plano/aula-e01"
+   ],
+   "pisos": 1,
+   "pisosFuente": "Aula provisional: un nivel supuesto.",
+   "poligonos": [
+    {
+     "exterior": [
+      [
+       -18.5,
+       -46.8
+      ],
+      [
+       -17.42,
+       -52.12
+      ],
+      [
+       -12.1,
+       -51.05
+      ],
+      [
+       -13.18,
+       -45.73
+      ]
+     ],
+     "interiores": []
+    }
+   ],
+   "azotea": "#a8584c"
+  },
+  {
+   "id": "aula-e02",
+   "nombre": "Aula externa E-02",
+   "corto": "E-02",
+   "tipo": "edificio",
+   "identificado": true,
+   "osm": [
+    "plano/aula-e02"
+   ],
+   "pisos": 1,
+   "pisosFuente": "Aula provisional: un nivel supuesto.",
+   "poligonos": [
+    {
+     "exterior": [
+      [
+       -24.5,
+       -47.41
+      ],
+      [
+       -23.42,
+       -52.73
+      ],
+      [
+       -18.1,
+       -51.65
+      ],
+      [
+       -19.18,
+       -46.33
+      ]
+     ],
+     "interiores": []
+    }
+   ],
+   "azotea": "#a8584c"
+  },
+  {
+   "id": "aula-e03",
+   "nombre": "Aula externa E-03",
+   "corto": "E-03",
+   "tipo": "edificio",
+   "identificado": true,
+   "osm": [
+    "plano/aula-e03"
+   ],
+   "pisos": 1,
+   "pisosFuente": "Aula provisional: un nivel supuesto.",
+   "poligonos": [
+    {
+     "exterior": [
+      [
+       -22.83,
+       -55.66
+      ],
+      [
+       -21.72,
+       -61.15
+      ],
+      [
+       -16.39,
+       -60.07
+      ],
+      [
+       -17.5,
+       -54.58
+      ]
+     ],
+     "interiores": []
+    }
+   ],
+   "azotea": "#a8584c"
+  },
+  {
+   "id": "aula-e04",
+   "nombre": "Aula externa E-04",
+   "corto": "E-04",
+   "tipo": "edificio",
+   "identificado": true,
+   "osm": [
+    "plano/aula-e04"
+   ],
+   "pisos": 1,
+   "pisosFuente": "Aula provisional: un nivel supuesto.",
+   "poligonos": [
+    {
+     "exterior": [
+      [
+       -28.87,
+       -56.88
+      ],
+      [
+       -27.76,
+       -62.37
+      ],
+      [
+       -22.43,
+       -61.29
+      ],
+      [
+       -23.55,
+       -55.8
+      ]
+     ],
+     "interiores": []
+    }
+   ],
+   "azotea": "#a8584c"
+  },
+  {
+   "id": "aula-e05",
+   "nombre": "Aula externa E-05",
+   "corto": "E-05",
+   "tipo": "edificio",
+   "identificado": true,
+   "osm": [
+    "plano/aula-e05"
+   ],
+   "pisos": 1,
+   "pisosFuente": "Aula provisional: un nivel supuesto.",
+   "poligonos": [
+    {
+     "exterior": [
+      [
+       -30.82,
+       -48.85
+      ],
+      [
+       -29.74,
+       -54.17
+      ],
+      [
+       -24.58,
+       -53.12
+      ],
+      [
+       -25.66,
+       -47.8
+      ]
+     ],
+     "interiores": []
+    }
+   ],
+   "azotea": "#a8584c"
+  },
+  {
+   "id": "aula-e06",
+   "nombre": "Aula externa E-06",
+   "corto": "E-06",
+   "tipo": "edificio",
+   "identificado": true,
+   "osm": [
+    "plano/aula-e06"
+   ],
+   "pisos": 1,
+   "pisosFuente": "Aula provisional: un nivel supuesto.",
+   "poligonos": [
+    {
+     "exterior": [
+      [
+       -32.59,
+       -40.12
+      ],
+      [
+       -31.22,
+       -46.88
+      ],
+      [
+       -25.27,
+       -45.66
+      ],
+      [
+       -26.63,
+       -38.91
+      ]
+     ],
+     "interiores": []
+    }
+   ],
+   "azotea": "#a8584c"
+  },
+  {
+   "id": "aula-e07",
+   "nombre": "Aula externa E-07",
+   "corto": "E-07",
+   "tipo": "edificio",
+   "identificado": true,
+   "osm": [
+    "plano/aula-e07"
+   ],
+   "pisos": 1,
+   "pisosFuente": "Aula provisional: un nivel supuesto.",
+   "poligonos": [
+    {
+     "exterior": [
+      [
+       -34.01,
+       -32.3
+      ],
+      [
+       -32.93,
+       -37.63
+      ],
+      [
+       -27.61,
+       -36.55
+      ],
+      [
+       -28.69,
+       -31.23
+      ]
+     ],
+     "interiores": []
+    }
+   ],
+   "azotea": "#a8584c"
+  },
+  {
+   "id": "aula-e08",
+   "nombre": "Aula externa E-08",
+   "corto": "E-08",
+   "tipo": "edificio",
+   "identificado": true,
+   "osm": [
+    "plano/aula-e08"
+   ],
+   "pisos": 1,
+   "pisosFuente": "Aula provisional: un nivel supuesto.",
+   "poligonos": [
+    {
+     "exterior": [
+      [
+       -28.35,
+       -23.54
+      ],
+      [
+       -26.98,
+       -30.3
+      ],
+      [
+       -21.33,
+       -29.15
+      ],
+      [
+       -22.71,
+       -22.4
+      ]
+     ],
+     "interiores": []
+    }
+   ],
+   "azotea": "#a8584c"
+  },
+  {
+   "id": "aula-e09",
+   "nombre": "Aula externa E-09",
+   "corto": "E-09",
+   "tipo": "edificio",
+   "identificado": true,
+   "osm": [
+    "plano/aula-e09"
+   ],
+   "pisos": 1,
+   "pisosFuente": "Aula provisional: un nivel supuesto.",
+   "poligonos": [
+    {
+     "exterior": [
+      [
+       -36.76,
+       -17.15
+      ],
+      [
+       -35.38,
+       -23.9
+      ],
+      [
+       -29.74,
+       -22.75
+      ],
+      [
+       -31.11,
+       -16.01
+      ]
+     ],
+     "interiores": []
+    }
+   ],
+   "azotea": "#a8584c"
+  },
+  {
+   "id": "aula-e10",
+   "nombre": "Aula externa E-10",
+   "corto": "E-10",
+   "tipo": "edificio",
+   "identificado": true,
+   "osm": [
+    "plano/aula-e10"
+   ],
+   "pisos": 1,
+   "pisosFuente": "Aula provisional: un nivel supuesto.",
+   "poligonos": [
+    {
+     "exterior": [
+      [
+       -30.79,
+       -9.83
+      ],
+      [
+       -29.72,
+       -15.15
+      ],
+      [
+       -24.54,
+       -14.1
+      ],
+      [
+       -25.62,
+       -8.78
+      ]
+     ],
+     "interiores": []
+    }
+   ],
+   "azotea": "#a8584c"
+  },
+  {
+   "id": "aula-e11",
+   "nombre": "Aula externa E-11",
+   "corto": "E-11",
+   "tipo": "edificio",
+   "identificado": true,
+   "osm": [
+    "plano/aula-e11"
+   ],
+   "pisos": 1,
+   "pisosFuente": "Aula provisional: un nivel supuesto.",
+   "poligonos": [
+    {
+     "exterior": [
+      [
+       -38.78,
+       -7.15
+      ],
+      [
+       -37.42,
+       -13.89
+      ],
+      [
+       -31.77,
+       -12.75
+      ],
+      [
+       -33.14,
+       -6
+      ]
+     ],
+     "interiores": []
+    }
+   ],
+   "azotea": "#a8584c"
+  },
+  {
+   "id": "aula-e12",
+   "nombre": "Aula externa E-12",
+   "corto": "E-12",
+   "tipo": "edificio",
+   "identificado": true,
+   "osm": [
+    "plano/aula-e12"
+   ],
+   "pisos": 1,
+   "pisosFuente": "Aula provisional: un nivel supuesto.",
+   "poligonos": [
+    {
+     "exterior": [
+      [
+       -40.95,
+       3.5
+      ],
+      [
+       -39.6,
+       -3.11
+      ],
+      [
+       -33.96,
+       -1.96
+      ],
+      [
+       -35.3,
+       4.63
+      ]
+     ],
+     "interiores": []
+    }
+   ],
+   "azotea": "#a8584c"
+  },
+  {
+   "id": "aula-e13",
+   "nombre": "Aula externa E-13",
+   "corto": "E-13",
+   "tipo": "edificio",
+   "identificado": true,
+   "osm": [
+    "plano/aula-e13"
+   ],
+   "pisos": 1,
+   "pisosFuente": "Aula provisional: un nivel supuesto.",
+   "poligonos": [
+    {
+     "exterior": [
+      [
+       -34.11,
+       4.88
+      ],
+      [
+       -32.77,
+       -1.73
+      ],
+      [
+       -27.13,
+       -0.58
+      ],
+      [
+       -28.47,
+       6.02
+      ]
+     ],
+     "interiores": []
+    }
+   ],
+   "azotea": "#a8584c"
+  },
+  {
+   "id": "aula-e14",
+   "nombre": "Aula externa E-14",
+   "corto": "E-14",
+   "tipo": "edificio",
+   "identificado": true,
+   "osm": [
+    "plano/aula-e14"
+   ],
+   "pisos": 1,
+   "pisosFuente": "Aula provisional: un nivel supuesto.",
+   "poligonos": [
+    {
+     "exterior": [
+      [
+       -42.33,
+       12.8
+      ],
+      [
+       -41.25,
+       7.48
+      ],
+      [
+       -36.09,
+       8.53
+      ],
+      [
+       -37.17,
+       13.85
+      ]
+     ],
+     "interiores": []
+    }
+   ],
+   "azotea": "#a8584c"
+  },
+  {
+   "id": "aula-e15",
+   "nombre": "Aula externa E-15",
+   "corto": "E-15",
+   "tipo": "edificio",
+   "identificado": true,
+   "osm": [
+    "plano/aula-e15"
+   ],
+   "pisos": 1,
+   "pisosFuente": "Aula provisional: un nivel supuesto.",
+   "poligonos": [
+    {
+     "exterior": [
+      [
+       -35.98,
+       14.09
+      ],
+      [
+       -34.9,
+       8.77
+      ],
+      [
+       -29.74,
+       9.82
+      ],
+      [
+       -30.81,
+       15.14
+      ]
+     ],
+     "interiores": []
+    }
+   ],
+   "azotea": "#a8584c"
+  },
+  {
+   "id": "aula-e16",
+   "nombre": "Aula externa E-16",
+   "corto": "E-16",
+   "tipo": "edificio",
+   "identificado": true,
+   "osm": [
+    "plano/aula-e16"
+   ],
+   "pisos": 1,
+   "pisosFuente": "Aula provisional: un nivel supuesto.",
+   "poligonos": [
+    {
+     "exterior": [
+      [
+       -43.97,
+       20.91
+      ],
+      [
+       -42.9,
+       15.58
+      ],
+      [
+       -37.72,
+       16.63
+      ],
+      [
+       -38.8,
+       21.95
+      ]
+     ],
+     "interiores": []
+    }
+   ],
+   "azotea": "#a8584c"
+  },
+  {
+   "id": "aula-e17",
+   "nombre": "Aula externa E-17",
+   "corto": "E-17",
+   "tipo": "edificio",
+   "identificado": true,
+   "osm": [
+    "plano/aula-e17"
+   ],
+   "pisos": 1,
+   "pisosFuente": "Aula provisional: un nivel supuesto.",
+   "poligonos": [
+    {
+     "exterior": [
+      [
+       -46.03,
+       31.07
+      ],
+      [
+       -44.95,
+       25.75
+      ],
+      [
+       -39.79,
+       26.79
+      ],
+      [
+       -40.86,
+       32.12
+      ]
+     ],
+     "interiores": []
+    }
+   ],
+   "azotea": "#a8584c"
+  },
+  {
+   "id": "aula-e18",
+   "nombre": "Aula externa E-18",
+   "corto": "E-18",
+   "tipo": "edificio",
+   "identificado": true,
+   "osm": [
+    "plano/aula-e18"
+   ],
+   "pisos": 1,
+   "pisosFuente": "Aula provisional: un nivel supuesto.",
+   "poligonos": [
+    {
+     "exterior": [
+      [
+       -47.67,
+       39.16
+      ],
+      [
+       -46.59,
+       33.84
+      ],
+      [
+       -41.43,
+       34.89
+      ],
+      [
+       -42.51,
+       40.21
+      ]
+     ],
+     "interiores": []
+    }
+   ],
+   "azotea": "#a8584c"
+  },
+  {
+   "id": "aula-e19",
+   "nombre": "Aula externa E-19",
+   "corto": "E-19",
+   "tipo": "edificio",
+   "identificado": true,
+   "osm": [
+    "plano/aula-e19"
+   ],
+   "pisos": 1,
+   "pisosFuente": "Aula provisional: un nivel supuesto.",
+   "poligonos": [
+    {
+     "exterior": [
+      [
+       -41.64,
+       40.39
+      ],
+      [
+       -40.56,
+       35.07
+      ],
+      [
+       -35.39,
+       36.11
+      ],
+      [
+       -36.48,
+       41.43
+      ]
+     ],
+     "interiores": []
+    }
+   ],
+   "azotea": "#a8584c"
+  },
+  {
+   "id": "aula-e20",
+   "nombre": "Aula externa E-20",
+   "corto": "E-20",
+   "tipo": "edificio",
+   "identificado": true,
+   "osm": [
+    "plano/aula-e20"
+   ],
+   "pisos": 1,
+   "pisosFuente": "Aula provisional: un nivel supuesto.",
+   "poligonos": [
+    {
+     "exterior": [
+      [
+       -49.15,
+       46.46
+      ],
+      [
+       -48.07,
+       41.14
+      ],
+      [
+       -42.91,
+       42.19
+      ],
+      [
+       -43.99,
+       47.51
+      ]
+     ],
+     "interiores": []
+    }
+   ],
+   "azotea": "#a8584c"
+  },
+  {
+   "id": "aula-e21",
+   "nombre": "Aula externa E-21",
+   "corto": "E-21",
+   "tipo": "edificio",
+   "identificado": true,
+   "osm": [
+    "plano/aula-e21"
+   ],
+   "pisos": 1,
+   "pisosFuente": "Aula provisional: un nivel supuesto.",
+   "poligonos": [
+    {
+     "exterior": [
+      [
+       -42.65,
+       47.79
+      ],
+      [
+       -41.56,
+       42.47
+      ],
+      [
+       -36.24,
+       43.54
+      ],
+      [
+       -37.33,
+       48.87
+      ]
+     ],
+     "interiores": []
+    }
+   ],
+   "azotea": "#a8584c"
+  },
+  {
+   "id": "aula-e22",
+   "nombre": "Aula externa E-22",
+   "corto": "E-22",
+   "tipo": "edificio",
+   "identificado": true,
+   "osm": [
+    "plano/aula-e22"
+   ],
+   "pisos": 1,
+   "pisosFuente": "Aula provisional: un nivel supuesto.",
+   "poligonos": [
+    {
+     "exterior": [
+      [
+       -35.79,
+       49.17
+      ],
+      [
+       -34.71,
+       43.85
+      ],
+      [
+       -29.39,
+       44.93
+      ],
+      [
+       -30.47,
+       50.25
+      ]
+     ],
+     "interiores": []
+    }
+   ],
+   "azotea": "#a8584c"
+  },
+  {
+   "id": "aula-e23",
+   "nombre": "Aula externa E-23",
+   "corto": "E-23",
+   "tipo": "edificio",
+   "identificado": true,
+   "osm": [
+    "plano/aula-e23"
+   ],
+   "pisos": 1,
+   "pisosFuente": "Aula provisional: un nivel supuesto.",
+   "poligonos": [
+    {
+     "exterior": [
+      [
+       -28.27,
+       50.69
+      ],
+      [
+       -27.19,
+       45.37
+      ],
+      [
+       -21.87,
+       46.45
+      ],
+      [
+       -22.95,
+       51.77
+      ]
+     ],
+     "interiores": []
+    }
+   ],
+   "azotea": "#a8584c"
+  },
+  {
+   "id": "aula-e24",
+   "nombre": "Aula externa E-24",
+   "corto": "E-24",
+   "tipo": "edificio",
+   "identificado": true,
+   "osm": [
+    "plano/aula-e24"
+   ],
+   "pisos": 1,
+   "pisosFuente": "Aula provisional: un nivel supuesto.",
+   "poligonos": [
+    {
+     "exterior": [
+      [
+       7.25,
+       57.9
+      ],
+      [
+       8.33,
+       52.58
+      ],
+      [
+       13.65,
+       53.66
+      ],
+      [
+       12.57,
+       58.98
+      ]
+     ],
+     "interiores": []
+    }
+   ],
+   "azotea": "#a8584c"
+  },
+  {
+   "id": "aula-e25",
+   "nombre": "Aula externa E-25",
+   "corto": "E-25",
+   "tipo": "edificio",
+   "identificado": true,
+   "osm": [
+    "plano/aula-e25"
+   ],
+   "pisos": 1,
+   "pisosFuente": "Aula provisional: un nivel supuesto.",
+   "poligonos": [
+    {
+     "exterior": [
+      [
+       15.95,
+       59.67
+      ],
+      [
+       17.03,
+       54.35
+      ],
+      [
+       22.35,
+       55.43
+      ],
+      [
+       21.27,
+       60.75
+      ]
+     ],
+     "interiores": []
+    }
+   ],
+   "azotea": "#a8584c"
+  },
+  {
+   "id": "aula-e26",
+   "nombre": "Aula externa E-26",
+   "corto": "E-26",
+   "tipo": "edificio",
+   "identificado": true,
+   "osm": [
+    "plano/aula-e26"
+   ],
+   "pisos": 1,
+   "pisosFuente": "Aula provisional: un nivel supuesto.",
+   "poligonos": [
+    {
+     "exterior": [
+      [
+       24.89,
+       54.54
+      ],
+      [
+       25.97,
+       49.21
+      ],
+      [
+       31.29,
+       50.29
+      ],
+      [
+       30.21,
+       55.62
+      ]
+     ],
+     "interiores": []
+    }
+   ],
+   "azotea": "#a8584c"
+  },
+  {
+   "id": "aula-e27",
+   "nombre": "Aula externa E-27",
+   "corto": "E-27",
+   "tipo": "edificio",
+   "identificado": true,
+   "osm": [
+    "plano/aula-e27"
+   ],
+   "pisos": 1,
+   "pisosFuente": "Aula provisional: un nivel supuesto.",
+   "poligonos": [
+    {
+     "exterior": [
+      [
+       26.18,
+       48.19
+      ],
+      [
+       27.22,
+       43.02
+      ],
+      [
+       32.55,
+       44.1
+      ],
+      [
+       31.5,
+       49.27
+      ]
+     ],
+     "interiores": []
+    }
+   ],
+   "azotea": "#a8584c"
+  },
+  {
+   "id": "aula-e28",
+   "nombre": "Aula externa E-28",
+   "corto": "E-28",
+   "tipo": "edificio",
+   "identificado": true,
+   "osm": [
+    "plano/aula-e28"
+   ],
+   "pisos": 1,
+   "pisosFuente": "Aula provisional: un nivel supuesto.",
+   "poligonos": [
+    {
+     "exterior": [
+      [
+       27.5,
+       41.67
+      ],
+      [
+       28.57,
+       36.35
+      ],
+      [
+       33.89,
+       37.43
+      ],
+      [
+       32.82,
+       42.75
+      ]
+     ],
+     "interiores": []
+    }
+   ],
+   "azotea": "#a8584c"
+  },
+  {
+   "id": "aulas-102-103",
+   "nombre": "Aulas 102, 103 y EPSON · Recursos Materiales",
+   "corto": "102–103",
+   "tipo": "edificio",
+   "identificado": true,
+   "osm": [
+    "plano/aulas-102-103"
+   ],
+   "pisos": 1,
+   "pisosFuente": "El croquis sólo lo dibuja en planta baja; la altura de la nave no tiene dato.",
+   "poligonos": [
+    {
+     "exterior": [
+      [
+       -10.99,
+       23.33
+      ],
+      [
+       -7.89,
+       8.08
+      ],
+      [
+       7.32,
+       11.17
+      ],
+      [
+       4.24,
+       26.42
+      ]
+     ],
+     "interiores": []
+    }
+   ],
+   "azotea": "#a8584c"
+  },
+  {
+   "id": "banos-exteriores",
+   "nombre": "Baños exteriores",
+   "corto": "Baños",
+   "tipo": "edificio",
+   "identificado": true,
+   "osm": [
+    "plano/banos-exteriores"
+   ],
+   "pisos": 1,
+   "pisosFuente": "Volumen bajo supuesto.",
+   "poligonos": [
+    {
+     "exterior": [
+      [
+       -7.9,
+       -48.96
+      ],
+      [
+       -6.55,
+       -55.64
+      ],
+      [
+       -0.1,
+       -54.32
+      ],
+      [
+       -1.45,
+       -47.66
+      ]
+     ],
+     "interiores": []
+    }
+   ],
+   "azotea": "#a8584c"
+  },
+  {
+   "id": "biblioteca",
+   "nombre": "Biblioteca",
+   "corto": "Biblioteca",
+   "tipo": "edificio",
+   "identificado": true,
+   "osm": [
+    "plano/biblioteca"
+   ],
+   "pisos": 1,
+   "pisosFuente": "El croquis sólo lo dibuja en planta baja; la altura de la nave no tiene dato.",
+   "poligonos": [
+    {
+     "exterior": [
+      [
+       4.94,
+       22.91
+      ],
+      [
+       9.61,
+       -0.11
+      ],
+      [
+       18.03,
+       1.6
+      ],
+      [
+       13.37,
+       24.62
+      ]
+     ],
+     "interiores": []
+    }
+   ],
+   "azotea": "#a8584c"
+  },
+  {
+   "id": "bodega-norte",
+   "nombre": "Cuarto del lado norte",
+   "corto": "Cuarto",
+   "tipo": "edificio",
+   "identificado": true,
+   "osm": [
+    "plano/bodega-norte"
+   ],
+   "pisos": 1,
+   "pisosFuente": "Volumen bajo supuesto.",
+   "poligonos": [
+    {
+     "exterior": [
+      [
+       18.41,
+       -38.83
+      ],
+      [
+       19.23,
+       -42.97
+      ],
+      [
+       23.72,
+       -42.06
+      ],
+      [
+       22.88,
+       -37.93
+      ]
+     ],
+     "interiores": []
+    }
+   ],
+   "azotea": "#a8584c"
+  },
+  {
+   "id": "cafeteria",
+   "nombre": "Cafetería",
+   "corto": "Cafetería",
+   "tipo": "edificio",
+   "identificado": true,
+   "osm": [
+    "plano/cafeteria"
+   ],
+   "pisos": 1,
+   "pisosFuente": "Volumen bajo supuesto.",
+   "poligonos": [
+    {
+     "exterior": [
+      [
+       -5.89,
+       -43.27
+      ],
+      [
+       -5.2,
+       -46.6
+      ],
+      [
+       -1.8,
+       -45.91
+      ],
+      [
+       -2.49,
+       -42.58
+      ]
+     ],
+     "interiores": []
+    }
+   ],
+   "azotea": "#a8584c"
+  },
+  {
+   "id": "cubierta-norte",
+   "nombre": "Cubierta del lado norte",
+   "corto": "Cubierta",
+   "tipo": "cubierta",
+   "identificado": true,
+   "osm": [
+    "plano/cubierta-norte"
+   ],
+   "pisos": 1,
+   "pisosFuente": "Cubierta ligera supuesta.",
+   "poligonos": [
+    {
+     "exterior": [
+      [
+       4.33,
+       -41.2
+      ],
+      [
+       5.33,
+       -46.12
+      ],
+      [
+       17.51,
+       -43.65
+      ],
+      [
+       16.51,
+       -38.73
+      ]
+     ],
+     "interiores": []
+    }
+   ],
+   "azotea": "#a8584c"
+  },
+  {
+   "id": "cuerpo-principal",
+   "nombre": "Edificio principal de la ESIT",
+   "corto": "ESIT",
+   "tipo": "edificio",
+   "identificado": true,
+   "osm": [
+    "plano/cuerpo-principal"
+   ],
+   "pisos": 3,
+   "pisosFuente": "El croquis oficial dibuja planta baja, primer piso y segundo piso.",
+   "nota": "En planta baja el auditorio sobresale un poco del frente; no se dibuja porque la huella de OSM es recta.",
+   "poligonos": [
+    {
+     "exterior": [
+      [
+       8.25,
+       49.88
+      ],
+      [
+       25.76,
+       -36.51
+      ],
+      [
+       36.74,
+       -34.29
+      ],
+      [
+       19.22,
+       52.1
+      ]
+     ],
+     "interiores": []
+    }
+   ],
+   "azotea": "#a48c80"
+  },
+  {
+   "id": "laboratorio-acabados",
+   "nombre": "Laboratorio de Acabados",
+   "corto": "Acabados",
+   "tipo": "edificio",
+   "identificado": true,
+   "osm": [
+    "plano/laboratorio-acabados"
+   ],
+   "pisos": 1,
+   "pisosFuente": "El croquis sólo lo dibuja en planta baja; la altura de la nave no tiene dato.",
+   "poligonos": [
+    {
+     "exterior": [
+      [
+       -2.75,
+       -17.32
+      ],
+      [
+       2.12,
+       -41.31
+      ],
+      [
+       25.76,
+       -36.51
+      ],
+      [
+       22.99,
+       -22.87
+      ],
+      [
+       14.58,
+       -24.57
+      ],
+      [
+       12.48,
+       -14.24
+      ]
+     ],
+     "interiores": []
+    }
+   ],
+   "azotea": "#a8584c"
+  },
+  {
+   "id": "servicios-estudiantiles",
+   "nombre": "Servicios Estudiantiles",
+   "corto": "Serv. Est.",
+   "tipo": "edificio",
+   "identificado": true,
+   "osm": [
+    "plano/servicios-estudiantiles"
+   ],
+   "pisos": 1,
+   "pisosFuente": "El croquis sólo lo dibuja en planta baja; la altura de la nave no tiene dato.",
+   "poligonos": [
+    {
+     "exterior": [
+      [
+       -0.18,
+       48.17
+      ],
+      [
+       3.37,
+       30.7
+      ],
+      [
+       11.78,
+       32.42
+      ],
+      [
+       8.25,
+       49.88
+      ]
+     ],
+     "interiores": []
+    }
+   ],
+   "azotea": "#a8584c"
+  },
+  {
+   "id": "taller-calada",
+   "nombre": "Taller de Tejido de Calada",
+   "corto": "Calada",
+   "tipo": "edificio",
+   "identificado": true,
+   "osm": [
+    "plano/taller-calada"
+   ],
+   "pisos": 1,
+   "pisosFuente": "El croquis sólo lo dibuja en planta baja; la altura de la nave no tiene dato.",
+   "poligonos": [
+    {
+     "exterior": [
+      [
+       -21.43,
+       -23.59
+      ],
+      [
+       -17.05,
+       -45.2
+      ],
+      [
+       2.12,
+       -41.31
+      ],
+      [
+       -2.27,
+       -19.7
+      ]
+     ],
+     "interiores": []
+    }
+   ],
+   "azotea": "#a8584c"
+  },
+  {
+   "id": "taller-confeccion",
+   "nombre": "Taller de Máquinas de Manufactura y aula Lectra",
+   "corto": "Confección",
+   "tipo": "edificio",
+   "identificado": true,
+   "osm": [
+    "plano/taller-confeccion"
+   ],
+   "pisos": 1,
+   "pisosFuente": "El croquis sólo lo dibuja en planta baja; la altura de la nave no tiene dato.",
+   "poligonos": [
+    {
+     "exterior": [
+      [
+       -5.35,
+       -4.46
+      ],
+      [
+       -2.75,
+       -17.32
+      ],
+      [
+       12.48,
+       -14.24
+      ],
+      [
+       9.87,
+       -1.38
+      ]
+     ],
+     "interiores": []
+    }
+   ],
+   "azotea": "#a8584c"
+  },
+  {
+   "id": "taller-hilatura",
+   "nombre": "Taller de Hilatura",
+   "corto": "Hilatura",
+   "tipo": "edificio",
+   "identificado": true,
+   "osm": [
+    "plano/taller-hilatura"
+   ],
+   "pisos": 1,
+   "pisosFuente": "El croquis sólo lo dibuja en planta baja; la altura de la nave no tiene dato.",
+   "poligonos": [
+    {
+     "exterior": [
+      [
+       -32.76,
+       32.3
+      ],
+      [
+       -21.43,
+       -23.59
+      ],
+      [
+       -2.27,
+       -19.7
+      ],
+      [
+       -11.86,
+       27.62
+      ],
+      [
+       -17.41,
+       26.49
+      ],
+      [
+       -19.15,
+       35.07
+      ]
+     ],
+     "interiores": []
+    }
+   ],
+   "azotea": "#a8584c"
+  },
+  {
+   "id": "taller-hilatura-lana",
+   "nombre": "Taller de Hilatura de Lana",
+   "corto": "Lana",
+   "tipo": "edificio",
+   "identificado": true,
+   "osm": [
+    "plano/taller-hilatura-lana"
+   ],
+   "pisos": 1,
+   "pisosFuente": "El croquis sólo lo dibuja en planta baja; la altura de la nave no tiene dato.",
+   "poligonos": [
+    {
+     "exterior": [
+      [
+       -7.89,
+       8.08
+      ],
+      [
+       -5.35,
+       -4.46
+      ],
+      [
+       9.87,
+       -1.38
+      ],
+      [
+       7.32,
+       11.17
+      ]
+     ],
+     "interiores": []
+    }
+   ],
+   "azotea": "#a8584c"
+  },
+  {
+   "id": "taller-tejido-punto",
+   "nombre": "Taller de Tejido de Punto",
+   "corto": "Punto",
+   "tipo": "edificio",
+   "identificado": true,
+   "osm": [
+    "plano/taller-tejido-punto"
+   ],
+   "pisos": 1,
+   "pisosFuente": "El croquis sólo lo dibuja en planta baja; la altura de la nave no tiene dato.",
+   "poligonos": [
+    {
+     "exterior": [
+      [
+       -20.96,
+       43.96
+      ],
+      [
+       -17.41,
+       26.49
+      ],
+      [
+       3.37,
+       30.7
+      ],
+      [
+       -0.18,
+       48.17
+      ]
+     ],
+     "interiores": []
+    }
+   ],
+   "azotea": "#a8584c"
+  },
+  {
+   "id": "vestibulo",
+   "nombre": "Vestíbulo y pasillo central",
+   "corto": "Lobby",
+   "tipo": "edificio",
+   "identificado": true,
+   "osm": [
+    "plano/vestibulo"
+   ],
+   "pisos": 1,
+   "pisosFuente": "El croquis sólo lo dibuja en planta baja; la altura de la nave no tiene dato.",
+   "poligonos": [
+    {
+     "exterior": [
+      [
+       -11.86,
+       27.62
+      ],
+      [
+       -10.99,
+       23.33
+      ],
+      [
+       4.24,
+       26.42
+      ],
+      [
+       4.94,
+       22.91
+      ],
+      [
+       13.37,
+       24.62
+      ],
+      [
+       11.78,
+       32.42
+      ]
+     ],
+     "interiores": []
+    }
+   ],
+   "azotea": "#a8584c"
+  }
+ ],
+ "superficies": [
+  {
+   "tipo": "jardin",
+   "osm": "croquis/area-verde-poniente",
+   "delCroquis": true,
+   "poligonos": [
+    {
+     "exterior": [
+      [
+       -53.41,
+       48.6
+      ],
+      [
+       -30.26,
+       -65.58
+      ],
+      [
+       -27.91,
+       -65.1
+      ],
+      [
+       -51.06,
+       49.08
+      ]
+     ],
+     "interiores": []
+    }
+   ]
+  },
+  {
+   "tipo": "jardin",
+   "osm": "croquis/area-verde-sur",
+   "delCroquis": true,
+   "poligonos": [
+    {
+     "exterior": [
+      [
+       -32.83,
+       52.78
+      ],
+      [
+       -21.42,
+       46.82
+      ],
+      [
+       2.1,
+       51.6
+      ],
+      [
+       0.49,
+       59.53
+      ]
+     ],
+     "interiores": []
+    }
+   ]
+  },
+  {
+   "tipo": "jardin",
+   "osm": "croquis/area-verde-norte",
+   "delCroquis": true,
+   "poligonos": [
+    {
+     "exterior": [
+      [
+       2.93,
+       -48.13
+      ],
+      [
+       5.02,
+       -58.42
+      ],
+      [
+       53.41,
+       -48.61
+      ],
+      [
+       51.32,
+       -38.32
+      ]
+     ],
+     "interiores": []
+    }
+   ]
+  },
+  {
+   "tipo": "jardin",
+   "osm": "croquis/area-verde-frente",
+   "delCroquis": true,
+   "poligonos": [
+    {
+     "exterior": [
+      [
+       29.87,
+       29.78
+      ],
+      [
+       43.87,
+       -39.32
+      ],
+      [
+       51.23,
+       -37.83
+      ],
+      [
+       37.22,
+       31.26
+      ]
+     ],
+     "interiores": []
+    }
+   ]
+  }
+ ],
+ "caminos": [
+  {
+   "tipo": "peatonal",
+   "osm": "way/293890224",
+   "puntos": [
+    [
+     4.98,
+     -58.94
+    ],
+    [
+     1.71,
+     -41.38
+    ]
+   ]
+  },
+  {
+   "tipo": "peatonal",
+   "osm": "plano/andador-frente",
+   "puntos": [
+    [
+     21.55,
+     61.76
+    ],
+    [
+     43.8,
+     -48.01
+    ]
+   ]
+  },
+  {
+   "tipo": "peatonal",
+   "osm": "plano/acceso-principal",
+   "puntos": [
+    [
+     23.31,
+     31.94
+    ],
+    [
+     35.56,
+     34.42
+    ]
+   ]
+  },
+  {
+   "tipo": "peatonal",
+   "osm": "plano/andador-poniente",
+   "puntos": [
+    [
+     -42.29,
+     41.07
+    ],
+    [
+     -24.93,
+     -44.59
+    ]
+   ]
+  },
+  {
+   "tipo": "peatonal",
+   "osm": "plano/andador-sur",
+   "puntos": [
+    [
+     -42.29,
+     41.07
+    ],
+    [
+     23.06,
+     54.31
+    ]
+   ]
+  },
+  {
+   "tipo": "peatonal",
+   "osm": "plano/andador-norte",
+   "puntos": [
+    [
+     -14.24,
+     -59.07
+    ],
+    [
+     43.66,
+     -47.32
+    ]
+   ]
+  }
+ ],
+ "arboles": [],
+ "entorno": {
+  "nota": "Derivado de la geometría de OSM con reglas fijas, sin imagen aérea ni visita: la barda, los árboles ilustrativos, las líneas de juego y los cajones son aproximaciones.",
+  "barda": null,
+  "arbolesIlustrativos": [
+   [
+    -17.9,
+    49.39
+   ],
+   [
+    -14.01,
+    52.44
+   ],
+   [
+    39.22,
+    -44.27
+   ],
+   [
+    47.77,
+    -46.52
+   ],
+   [
+    33.15,
+    22.41
+   ],
+   [
+    43.17,
+    -27.22
+   ]
+  ],
+  "detallesZonas": {
+   "fuente": "Revisión por 50 zonas del 2026-12-24 sobre el croquis oficial y OSM; sin imagen aérea.",
+   "claros": [],
+   "setos": [],
+   "superficiesExtra": [],
+   "anexosObservados": [],
+   "equiposAzoteaExtra": [],
+   "singulares": [],
+   "rotulosExtra": []
+  },
+  "canchas": [],
+  "cajones": [],
+  "entradas": [
+   {
+    "id": "cuerpo-principal",
+    "x": 23.31,
+    "z": 31.94,
+    "nx": 0.98,
+    "nz": 0.2,
+    "giro": 1.7709
+   },
+   {
+    "id": "taller-calada",
+    "x": 0.16,
+    "z": -41.71,
+    "nx": 0.2,
+    "nz": -0.98,
+    "giro": 0.2002
+   },
+   {
+    "id": "laboratorio-acabados",
+    "x": 1.72,
+    "z": -39.35,
+    "nx": -0.98,
+    "nz": -0.2,
+    "giro": -1.3705
+   },
+   {
+    "id": "aula-e03",
+    "x": -16.79,
+    "z": -58.11,
+    "nx": 0.98,
+    "nz": 0.2,
+    "giro": 1.7703
+   },
+   {
+    "id": "aula-e06",
+    "x": -25.67,
+    "z": -43.7,
+    "nx": 0.98,
+    "nz": 0.2,
+    "giro": 1.7696
+   },
+   {
+    "id": "aula-e18",
+    "x": -42.11,
+    "z": 38.25,
+    "nx": 0.98,
+    "nz": 0.2,
+    "giro": 1.7711
+   },
+   {
+    "id": "aula-e19",
+    "x": -41.24,
+    "z": 38.43,
+    "nx": -0.98,
+    "nz": -0.2,
+    "giro": -1.3705
+   },
+   {
+    "id": "aula-e20",
+    "x": -44.87,
+    "z": 41.79,
+    "nx": 0.2,
+    "nz": -0.98,
+    "giro": 0.2007
+   },
+   {
+    "id": "aula-e21",
+    "x": -41.96,
+    "z": 44.43,
+    "nx": -0.98,
+    "nz": -0.2,
+    "giro": -1.3687
+   },
+   {
+    "id": "aula-e25",
+    "x": 21.67,
+    "z": 58.79,
+    "nx": 0.98,
+    "nz": 0.2,
+    "giro": 1.7711
+   },
+   {
+    "id": "aula-e26",
+    "x": 25.29,
+    "z": 52.58,
+    "nx": -0.98,
+    "nz": -0.2,
+    "giro": -1.3709
+   }
+  ],
+  "mobiliario": {
+   "luminarias": [
+    {
+     "x": 1.11,
+     "z": -47.45,
+     "giro": 1.7549
+    },
+    {
+     "x": 30.37,
+     "z": 26.82,
+     "giro": -1.3708
+    },
+    {
+     "x": 35.14,
+     "z": 3.29,
+     "giro": -1.3708
+    },
+    {
+     "x": 39.9,
+     "z": -20.23,
+     "giro": -1.3708
+    },
+    {
+     "x": 44.67,
+     "z": -43.75,
+     "giro": -1.3708
+    },
+    {
+     "x": -38.24,
+     "z": 29.65,
+     "giro": -1.3708
+    },
+    {
+     "x": -28.71,
+     "z": -17.4,
+     "giro": -1.3708
+    },
+    {
+     "x": -23.94,
+     "z": -40.92,
+     "giro": -1.3708
+    },
+    {
+     "x": -7.34,
+     "z": 49.88,
+     "giro": 0.1999
+    },
+    {
+     "x": 20.7,
+     "z": -50.24,
+     "giro": 0.2002
+    }
+   ],
+   "bancas": [
+    {
+     "x": 23.36,
+     "z": 43.76,
+     "giro": -1.3708
+    },
+    {
+     "x": 30.51,
+     "z": 8.48,
+     "giro": -1.3708
+    },
+    {
+     "x": 37.66,
+     "z": -26.8,
+     "giro": -1.3708
+    },
+    {
+     "x": 39.04,
+     "z": -50.09,
+     "giro": 0.2002
+    },
+    {
+     "x": -0.78,
+     "z": -43.13,
+     "giro": -1.3705
+    },
+    {
+     "x": -13.02,
+     "z": -60.61,
+     "giro": 1.7703
+    },
+    {
+     "x": -14.29,
+     "z": -54.33,
+     "giro": 1.7703
+    },
+    {
+     "x": -23.17,
+     "z": -39.92,
+     "giro": 1.7696
+    },
+    {
+     "x": 25.44,
+     "z": 56.29,
+     "giro": 1.7711
+    },
+    {
+     "x": 24.17,
+     "z": 62.57,
+     "giro": 1.7711
+    }
+   ],
+   "botes": [
+    {
+     "x": 23.68,
+     "z": 42.19,
+     "giro": -1.3708
+    },
+    {
+     "x": 37.98,
+     "z": -28.37,
+     "giro": -1.3708
+    },
+    {
+     "x": 40.61,
+     "z": -49.78,
+     "giro": 0.2002
+    }
+   ]
+  },
+  "casetas": [],
+  "azoteas": [
+   {
+    "id": "cuerpo-principal",
+    "tinacos": [
+     [
+      29.89,
+      -18.52
+     ],
+     [
+      30.26,
+      -20.38
+     ]
+    ],
+    "escalera": [
+     15.24,
+     35.11
+    ],
+    "giro": -1.3708
+   },
+   {
+    "id": "taller-hilatura",
+    "tinacos": [
+     [
+      -10.63,
+      -9.96
+     ],
+     [
+      -10.25,
+      -11.82
+     ]
+    ],
+    "escalera": [
+     -24.02,
+     23.61
+    ],
+    "giro": -1.3708
+   },
+   {
+    "id": "taller-calada",
+    "tinacos": [
+     [
+      -14.51,
+      -26.23
+     ]
+    ],
+    "escalera": [
+     -5.38,
+     -38.78
+    ],
+    "giro": 1.771
+   },
+   {
+    "id": "taller-tejido-punto",
+    "tinacos": [
+     [
+      -2.78,
+      41.82
+     ]
+    ]
+   },
+   {
+    "id": "servicios-estudiantiles",
+    "tinacos": [
+     [
+      8.46,
+      35.01
+     ]
+    ]
+   },
+   {
+    "id": "aulas-102-103",
+    "tinacos": [
+     [
+      1.9,
+      12.93
+     ]
+    ]
+   },
+   {
+    "id": "taller-hilatura-lana",
+    "tinacos": [
+     [
+      -3.42,
+      0.1
+     ]
+    ]
+   },
+   {
+    "id": "taller-confeccion",
+    "tinacos": [
+     [
+      7.97,
+      -6.05
+     ]
+    ]
+   },
+   {
+    "id": "laboratorio-acabados",
+    "tinacos": [
+     [
+      17.32,
+      -33.73
+     ]
+    ],
+    "escalera": [
+     6.4,
+     -19.96
+    ],
+    "giro": -1.3705
+   },
+   {
+    "id": "biblioteca",
+    "tinacos": [
+     [
+      14.5,
+      5.2
+     ]
+    ]
+   },
+   {
+    "id": "area-corte",
+    "tinacos": [
+     [
+      13.2,
+      -3.97
+     ]
+    ]
+   }
+  ],
+  "guarniciones": {
+   "estacionamientos": [],
+   "viales": [],
+   "ejes": []
+  },
+  "vida": {
+   "autos": [],
+   "personas": [
+    [
+     5.35,
+     -58.09,
+     1.1864,
+     24
+    ],
+    [
+     21.37,
+     60.8,
+     0.5205,
+     8
+    ],
+    [
+     27.12,
+     32.39,
+     5.8324,
+     74
+    ],
+    [
+     32.88,
+     3.99,
+     1.1146,
+     26
+    ],
+    [
+     35.76,
+     -10.21,
+     4.7412,
+     45
+    ],
+    [
+     38.64,
+     -24.41,
+     2.8437,
+     49
+    ],
+    [
+     41.52,
+     -38.61,
+     0.5202,
+     78
+    ],
+    [
+     26.2,
+     31.98,
+     1.3128,
+     13
+    ],
+    [
+     -41.53,
+     39.29,
+     2.9493,
+     6
+    ],
+    [
+     -38.04,
+     22.02,
+     1.3383,
+     65
+    ],
+    [
+     -31.04,
+     -12.5,
+     4.3484,
+     12
+    ],
+    [
+     -39.01,
+     41.32,
+     5.0668,
+     65
+    ],
+    [
+     11.9,
+     51.64,
+     1.7241,
+     78
+    ],
+    [
+     -7.4,
+     -57.85,
+     5.8757,
+     19
+    ],
+    [
+     25.85,
+     -51.11,
+     5.6049,
+     8
+    ],
+    [
+     25.47,
+     32.38,
+     2.7332,
+     54
+    ],
+    [
+     0.6,
+     -43.87,
+     6.0757,
+     19
+    ],
+    [
+     -0.44,
+     -39.79,
+     4.1294,
+     65
+    ],
+    [
+     -14.63,
+     -57.67,
+     4.0193,
+     18
+    ],
+    [
+     -23.51,
+     -43.26,
+     5.8234,
+     17
+    ],
+    [
+     -39.95,
+     38.69,
+     0.1423,
+     76
+    ],
+    [
+     -43.4,
+     37.99,
+     1.0355,
+     19
+    ],
+    [
+     -44.43,
+     39.63,
+     5.4676,
+     32
+    ],
+    [
+     -44.12,
+     43.99,
+     4.5356,
+     94
+    ],
+    [
+     23.83,
+     59.23,
+     4.5887,
+     61
+    ],
+    [
+     23.13,
+     52.14,
+     2.7848,
+     61
+    ]
+   ]
+  },
+  "banquetas": {
+   "ancho": 1.8,
+   "nota": "Banqueta de concreto de 1.8 m alrededor de cada construcción: supuesto, como en los planteles de la UAM."
+  }
+ },
+ "excluidos": []
+}
