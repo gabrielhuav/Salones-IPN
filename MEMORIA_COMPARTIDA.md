@@ -170,3 +170,12 @@ Petición de Gabriel: mapas de las escuelas que faltan, al detalle de la UAM y p
 - **Sin OSM ni Esri.** Esos dominios estaban bloqueados. Los nombres y el equipamiento salen de memorias y páginas oficiales. Posición, medidas y rumbo son aproximados, y así se marca en los datos, el documento y el visor.
 - **Generador.** `planteles.json` admite `propio` y `escena.js` dibuja `fachada`, `base` y `arquitectura` con `detalle-arquitectonico.js`. Los otros planteles no cambian.
 - **Hallazgo por revisar.** Las rayas de canchas y cajones de los otros siete planteles se dibujan de espaldas y se ven oscuras. `escena.js` ya acepta `haciaArriba`; falta activarlo y volver a exportarlos.
+
+## ESIA Tecamachalco: plantel nuevo por 50 zonas · 24 de diciembre de 2026
+
+Petición de Gabriel: hacer las escuelas del IPN que faltan con el detalle de los mapas de la UAM y revisarlas por 50 zonas. Rama `esia-tecamachalco-50-zonas`, desde `main` `fcbbbf8`. Registro en [campus-esia-tecamachalco/REVISION_50_ZONAS_2026-12-24.md](campus-esia-tecamachalco/REVISION_50_ZONAS_2026-12-24.md) y fuentes en [campus-esia-tecamachalco/FUENTES.md](campus-esia-tecamachalco/FUENTES.md).
+
+- **Noveno plantel del IPN:** croquis web, plano 2D, GLB, visor 3D y sede en la app con Mapa, 2D y 3D, sin rutas. 19 construcciones, 16 con nombre, y 45 piezas de explanada, jardines, canchas y estacionamientos.
+- **Generador:** `arquitectura.json` es un archivo opcional por plantel. Describe edificios con forma propia y piezas del conjunto, cada una con su certeza y su fuente; `arquitectura.js` las construye. Los otros siete planteles no lo tienen y su maqueta no cambia.
+- **Datos sin Overpass ni Esri:** `descargar_overture.py` lee OSM desde Overture Maps, y la altura del arbolado sale del mapa de dosel de Meta y WRI.
+- **Alcance en Salones UAM:** el formato de `arquitectura.json` y las dos fuentes abiertas sirven para sus planteles. Los datos son específicos del IPN.

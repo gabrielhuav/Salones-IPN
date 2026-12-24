@@ -8,6 +8,7 @@
     ['CICS Milpa Alta', '../campus-cics-milpa-alta/index.html', 'cics-milpa-alta'],
     ['ESCOM', '../campus-escom/Visor_ESCOM_autonomo.html', ''],
     ['ESCA Tepepan', '../campus-esca-tepepan/index.html', 'esca-tepepan'],
+    ['ESIA Tecamachalco', '../campus-esia-tecamachalco/index.html', 'esia-tecamachalco'],
     ['ESIME Azcapotzalco', '../campus-esime-azcapotzalco/index.html', 'esime-azcapotzalco'],
     ['ESIME Culhuacán', '../campus-esime-culhuacan/index.html', 'esime-culhuacan'],
     ['ESIME Ticomán', '../campus-esime-ticoman/index.html', 'esime-ticoman'],

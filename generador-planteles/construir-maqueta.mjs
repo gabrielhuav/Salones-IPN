@@ -92,6 +92,8 @@ export async function construir(slug) {
   const propio = await fs.readFile(path.join(carpeta, 'detalle-propio.json'), 'utf8').then(JSON.parse, () => null);
   // Detalle arquitectónico por piezas (opcional; lo dibuja detalle-fino.js).
   const fino = await fs.readFile(path.join(carpeta, 'detalle-50-zonas.json'), 'utf8').then(JSON.parse, () => null);
+  // Cuerpos y piezas propias del plantel (arquitectura.js). Sin este archivo la maqueta se arma con el prisma genérico.
+  const arquitectura = await fs.readFile(path.join(carpeta, 'arquitectura.json'), 'utf8').then(JSON.parse, () => null);
   const croquis = await inventarioCroquis(slug);
   const delCroquis = new Map(croquis.elementos.map(e => [e.id, e]));
 
@@ -274,12 +276,14 @@ export async function construir(slug) {
   for (const e of edificios) if (aerea?.azoteas[e.id]) e.azotea = aerea.azoteas[e.id];
   const ilustrativos = aerea ? [] : arbolesIlustrativos({predio, superficies, edificios, caminos, arbolesOsm: arboles, accesos: barda?.accesos ?? []});
   const entorno = {
-    nota: aerea ? 'Derivado de la geometría de OSM con reglas fijas y de observaciones de imagen aérea (arbolado, pasto, pavimento, tono de azotea y revisión por 50 zonas), sin visita: la barda, las líneas de juego y los cajones son aproximaciones.'
+    nota: aerea?.notaEntorno ? aerea.notaEntorno : aerea ? 'Derivado de la geometría de OSM con reglas fijas y de observaciones de imagen aérea (arbolado, pasto, pavimento, tono de azotea y revisión por 50 zonas), sin visita: la barda, las líneas de juego y los cajones son aproximaciones.'
       : 'Derivado de la geometría de OSM con reglas fijas, sin imagen aérea ni visita: la barda, los árboles ilustrativos, las líneas de juego y los cajones son aproximaciones.',
     barda,
     arbolesIlustrativos: ilustrativos,
     ...(aerea ? {arbolesObservados: observados, sueloObservado: {pasto: aerea.pasto, pavimento: aerea.pavimento}} : {}),
     ...(detalles ? {detallesZonas: Object.fromEntries(Object.entries(detalles).filter(([k]) => !['bloqueos', 'cajones'].includes(k)))} : {}),
+    ...(aerea?.fuenteCopas ? {fuenteCopas: aerea.fuenteCopas} : {}),
+    ...(arquitectura ? {arquitectura} : {}),
     canchas: calcularCanchas(superficiesParaCanchas),
     cajones: cajonesOsm,
   };
@@ -342,6 +346,14 @@ export async function construir(slug) {
     ajustar({predio, edificios, superficies, caminos, caminosCompletos, arboles, entorno, aerea, detalles});
   }
 
+  // Un edificio descrito en arquitectura.json ya trae sus accesos y su azotea: no recibe la puerta, los tinacos ni el cubo ilustrativos.
+  if (arquitectura) {
+    const propios = new Set(Object.keys(arquitectura.edificios ?? {}));
+    for (const id of propios) if (!edificios.some(e => e.id === id)) throw new Error(`${slug}: arquitectura.json describe ${id}, que no está en la maqueta`);
+    entorno.entradas = entorno.entradas.filter(x => !propios.has(x.id));
+    entorno.azoteas = entorno.azoteas.filter(x => !propios.has(x.id));
+  }
+
   const maqueta = {
     version: 2,
     unidad: {nombre: plantel.nombre, titulo: croquis.titulo, slug, glb: plantel.glb, acento: ACENTO_IPN, origen, plano},
@@ -350,7 +362,7 @@ export async function construir(slug) {
       osm: {base: osm.baseOsm, licencia: osm.licencia},
       croquis: croquis.fuente,
       nota: 'Huellas, superficies y caminos derivados de OpenStreetMap (ODbL). Nombres e IDs del croquis del plantel. Alturas de un entrepiso estimado de 3.4 m. Sin levantamiento de campo.',
-      ...(aerea ? {aerea: aerea.fuente} : {}),
+      ...(aerea ? {aerea: aerea.fuente, ...(aerea.resumen ? {aereaResumen: aerea.resumen} : {})} : {}),
       ...(plantel.nota ? {predio: plantel.nota} : {}),
     },
     predio,
@@ -365,7 +377,7 @@ export async function construir(slug) {
 
   // Arquitectura propia del plantel, si tiene campus-<slug>/arquitectura.mjs. Recibe la maqueta terminada y puede completarla.
   const propia = path.join(carpeta, 'arquitectura.mjs');
-  if (await fs.access(propia).then(() => true, () => false)) maqueta.entorno.arquitectura = (await import(pathToFileURL(propia).href)).arquitectura(maqueta);
+  if (await fs.access(propia).then(() => true, () => false)) maqueta.entorno.arquitecturaPropia = (await import(pathToFileURL(propia).href)).arquitectura(maqueta);
 
   // Detalle propio del plantel, si existe: campus-<slug>/detalle.mjs recibe la maqueta y le añade entorno.piezas (ver piezasDeDetalle en escena.js).
   const detallePropio = path.join(carpeta, 'detalle.mjs');
@@ -402,8 +414,8 @@ export async function construir(slug) {
   };
 
   // La arquitectura propia son miles de números: va en una línea por grupo para que el diff se pueda leer.
-  const arq = maqueta.entorno.arquitectura, renglon = '"@arquitectura"';
-  let texto = JSON.stringify(arq ? {...maqueta, entorno: {...maqueta.entorno, arquitectura: '@arquitectura'}} : maqueta, null, 1);
+  const arq = maqueta.entorno.arquitecturaPropia, renglon = '"@arquitecturaPropia"';
+  let texto = JSON.stringify(arq ? {...maqueta, entorno: {...maqueta.entorno, arquitecturaPropia: '@arquitecturaPropia'}} : maqueta, null, 1);
   if (arq) texto = texto.replace(renglon, () => `{"nota": ${JSON.stringify(arq.nota)},\n"materiales": ${JSON.stringify(arq.materiales)},\n"grupos": [\n${arq.grupos.map(g => JSON.stringify(g)).join(',\n')}\n]}`);
   await fs.writeFile(path.join(carpeta, 'maqueta.json'), texto + '\n', 'utf8');
   await fs.writeFile(path.join(carpeta, 'georreferencia.json'), JSON.stringify(georreferencia, null, 2) + '\n', 'utf8');

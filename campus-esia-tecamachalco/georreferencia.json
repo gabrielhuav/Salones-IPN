@@ -1,0 +1,37 @@
+{
+  "descripcion": "ESIA Tecamachalco · proyección local equirectangular desde el origen; geometría de OpenStreetMap, sin levantamiento.",
+  "plano": "plano_2d.png",
+  "ancho": 1360,
+  "alto": 1200,
+  "metrosPorUnidad": 1,
+  "superiorIzquierda": [
+    19.4314359729,
+    -99.2333914617
+  ],
+  "superiorDerecha": [
+    19.4314359729,
+    -99.2301527383
+  ],
+  "inferiorIzquierda": [
+    19.4287410271,
+    -99.2333914617
+  ],
+  "calibracion": {
+    "metodo": "x = (lon − lon0)·k·cos(lat0), z = −(lat − lat0)·k, con k = π·6378137/180. Las huellas se proyectan desde OSM con la misma fórmula, así que el plano y el GLB coinciden con OSM por construcción.",
+    "origen": [
+      19.4300885,
+      -99.2317721
+    ],
+    "encuadre": {
+      "xMin": -170,
+      "xMax": 170,
+      "zMin": -150,
+      "zMax": 150,
+      "pxPorMetro": 4
+    },
+    "baseOsm": "2026-12-05",
+    "independiente": false,
+    "incertidumbreAbsolutaMetros": null,
+    "advertencia": "La exactitud depende del trazado de OSM, que no se contrastó con imagen ni con medidas de campo. No hereda la incertidumbre de ESCOM."
+  }
+}

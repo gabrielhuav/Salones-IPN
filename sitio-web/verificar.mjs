@@ -83,7 +83,7 @@ try {
   // Cambio de plantel desde cualquier mapa: selector en ESCOM y en el visor de los croquis, con rutas publicadas.
   assert.ok(pagina.includes('id="cambiarPlantel"') && PLANTELES.filter(p => p.tipo === 'svg').every(p => pagina.includes(`value="../${p.slug}/"`)), 'ESCOM: falta el selector de planteles');
   assert.ok(visorComun.includes('id="cambiarPlantel"') && PLANTELES.every(p => visorComun.includes(`'../${p.slug}/'`)), 'Croquis: falta el selector de planteles');
-  // Modelos 3D de los siete croquis: aviso fijo, sin exportar ni casilla de marca.
+  // Modelos 3D de los croquis: aviso fijo, sin exportar ni casilla de marca.
   const modelos = await leer(salida, 'modelos', 'index.html');
   assert.match(modelos, /<html lang="es" data-copyright="fijo">/, 'Modelos: falta la marca de copia publicada');
   assert.ok(!modelos.includes('id="exportar"') && !modelos.includes('id="conMarca"'), 'Modelos: no se publica la exportación ni la casilla de marca');

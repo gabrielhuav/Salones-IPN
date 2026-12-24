@@ -7,9 +7,9 @@ import kotlin.test.assertTrue
 
 class SedesTest {
     @Test
-    fun escomAbreLaAppYLosSieteCroquisTienenMapaMovil() {
+    fun escomAbreLaAppYLosCroquisTienenMapaMovil() {
         assertEquals(
-            listOf("escom", "esime-azcapotzalco", "esime-culhuacan", "esime-ticoman", "esime-zacatenco", "upibi", "upiicsa", "upiita"),
+            listOf("escom", "esia-tecamachalco", "esime-azcapotzalco", "esime-culhuacan", "esime-ticoman", "esime-zacatenco", "upibi", "upiicsa", "upiita"),
             Unidad.entries.map { it.carpeta },
         )
         assertEquals(Unidad.ESCOM, Unidad.entries.first())
@@ -18,10 +18,10 @@ class SedesTest {
     }
 
     @Test
-    fun cadaPlantelSeReconoceEnSuCentroYQuedaEnLaCiudadDeMexico() {
+    fun cadaPlantelSeReconoceEnSuCentroYQuedaEnElValleDeMexico() {
         for (u in Unidad.entries) {
             assertEquals("Estás en ${u.titulo}.", describir(u.centro, u))
-            assertTrue(u.centro.latitud in 19.2..19.6 && u.centro.longitud in -99.3..-98.95, "${u.name} fuera de la ciudad")
+            assertTrue(u.centro.latitud in 19.2..19.6 && u.centro.longitud in -99.3..-98.95, "${u.name} fuera del Valle de México")
         }
         // Los planteles vecinos de Ticomán no se confunden: cada centro queda fuera del radio de los demás.
         for (a in Unidad.entries) for (b in Unidad.entries) if (a != b) {

@@ -8,6 +8,7 @@
     ['CICS Milpa Alta', '../cics-milpa-alta/', 'cics-milpa-alta'],
     ['ESCOM', '../escom/', ''],
     ['ESCA Tepepan', '../esca-tepepan/', 'esca-tepepan'],
+    ['ESIA Tecamachalco', '../esia-tecamachalco/', 'esia-tecamachalco'],
     ['ESIME Azcapotzalco', '../esime-azcapotzalco/', 'esime-azcapotzalco'],
     ['ESIME Culhuacán', '../esime-culhuacan/', 'esime-culhuacan'],
     ['ESIME Ticomán', '../esime-ticoman/', 'esime-ticoman'],
