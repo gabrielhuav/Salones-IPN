@@ -103,3 +103,13 @@ Petición de Gabriel: que los ocho planteles coincidan entre la app Android y Gi
 - **Correcciones detectadas en la validación visual:** se reubicaron dentro del polígono `data.site` dos setos poniente y un extremo de hilera (`referencia-zona-1.js`) y un árbol sureste (`referencia-zona-3.js`) que quedaban fuera de la barda perimetral; además se ajustaron las coordenadas de `OBSERVADO` en `fachadas-vista.js` (`LAB` 6 paneles solares al oriente de los lucernarios, `1` y `GOB`) para que ninguna pieza se omita silenciosamente.
 - **Evidencia:** `ESCOM_IPN.glb` **4.02 MB** (`4 015 308` bytes; sin marca `3.90 MB`), BBox global exacto `[-150, 155] × [-185, 170]`, `extensionsUsed: ['KHR_materials_unlit']`. Todos los verificadores y los 41 assets en APK/AAB comprobados byte a byte.
 - **Alcance en Salones UAM:** la unificación aplica a ESCOM en Salones IPN. En Salones UAM, la capa de vista de Azcapotzalco sigue siendo sólo web salvo que en su repositorio decidan adoptar el mismo horneado de `InstancedMesh` y tonos `AZOTEAS`.
+
+## UPIIG Guanajuato: plantel nuevo por 50 zonas · 24 de diciembre de 2026
+
+Petición de Gabriel: hacer las escuelas del IPN que faltan con el detalle de los mapas de la UAM, en 50 zonas. Rama `detalle/upiig`, desde `main` `fcbbbf8`. Fuentes y límites en [campus-upiig/FUENTES.md](campus-upiig/FUENTES.md).
+
+- **Plantel nuevo:** croquis web, plano 2D, GLB, visor 3D y sede en la app con Mapa, 2D y 3D, sin rutas. 34 construcciones; tres edificios con nombre (Biblioteca, Cafetería y Polifuncional) y el resto sin identificar, con una pista de su uso.
+- **50 zonas dentro del predio:** `zonas.mjs` reparte el contorno, no su recuadro, en 50 zonas de igual superficie y anota qué hay en cada una y con qué fuente. Sirve para cualquier plantel generado.
+- **Alturas abiertas:** Google Open Buildings 2.5D Temporal da alturas y volúmenes que faltan en las huellas; aquí apareció la biblioteca triangular.
+- **Generador:** usa `arquitectura.js` y `descargar_overture.py` del PR 16 sin cambios. `exportar-nodo.mjs` exporta sin navegador.
+- **Alcance en Salones UAM:** `zonas.mjs` y la capa de alturas sirven para sus planteles generados.
