@@ -19,7 +19,7 @@
     ['UPIIT Tlaxcala (3D)', '../upiit/', ''],
     ['UPIIH', '../upiih/', ''],
     ['UPIIP Palenque (3D)', '../upiip/', ''],
-    ['UPIIZ Zacatecas', '../upiiz/', 'upiiz'],
+    ['UPIIZ', '../upiiz/', 'upiiz'],
   ];
   const MODELOS_3D = '../modelos/';
   const principal = document.getElementById('visor');
