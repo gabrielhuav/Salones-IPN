@@ -15,3 +15,14 @@ Los dos patios, el andador, las dos jardineras y los dos sectores de canchas se 
 ## Mapa móvil
 
 La app Android muestra este plantel en las vistas Mapa, 2D y 3D con huellas de OpenStreetMap y los identificadores de este croquis. [Fuentes, identificación y pendientes del mapa móvil](MAPA_MOVIL.md)
+
+La maqueta tiene detalle propio por 50 zonas: fachadas, cubiertas, andadores techados, canchas, plaza y accesos. El [registro](REVISION_50_ZONAS_DETALLE.md) separa lo observado de lo aproximado y cita cada fuente.
+
+Para cambiar una pieza se edita [detalle/](detalle/) y se ejecuta, en este orden:
+
+```
+node campus-esime-culhuacan/detalle/construir-detalle.mjs
+node generador-planteles/construir-maqueta.mjs esime-culhuacan
+```
+
+Después se exporta como los demás planteles, según el [generador](../generador-planteles/README.md).
