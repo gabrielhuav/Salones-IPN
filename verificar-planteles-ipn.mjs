@@ -153,4 +153,4 @@ for (const [slug, plantel] of Object.entries(planteles)) {
     png: `${geo.ancho}×${geo.alto}`, marcas: marcas.length, alturaMaxima: Number(lim.max[1].toFixed(1))});
 }
 console.table(resumen);
-console.log('ok: los siete planteles cumplen el contrato de georreferencia, PNG y GLB, y el visor autónomo está al día.');
+console.log(`ok: los ${resumen.length} planteles cumplen el contrato de georreferencia, PNG y GLB, y el visor autónomo está al día.`);

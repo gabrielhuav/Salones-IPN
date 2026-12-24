@@ -28,13 +28,14 @@ private val GUINDA_IPN = Color(0xFF741D3C)
 /**
  * Planteles con mapa móvil. Cada entrada enlaza su color, centro y carpeta de assets canónicos.
  * El radio sirve como indicación aproximada si el mapa no tiene un perímetro para comprobar.
- * Los siete planteles tras ESCOM salen de generador-planteles/: su centro es el origen de su maqueta.json
+ * Los planteles tras ESCOM salen de generador-planteles/: su centro es el origen de su maqueta.json
  * y su radio, la distancia a la esquina más lejana de su predio en OSM.
  */
 enum class Unidad(
     val nombre: String, val color: Color, val carpeta: String?, val centro: Ubicacion, val radio: Double,
 ) {
     ESCOM("ESCOM", Color(0xFF006699), "escom", Ubicacion(19.504703, -99.146719), 250.0),
+    ESIA_TECAMACHALCO("ESIA Tecamachalco", GUINDA_IPN, "esia-tecamachalco", Ubicacion(19.430089, -99.231772), 190.0),
     ESIME_AZCAPOTZALCO("ESIME Azcapotzalco", GUINDA_IPN, "esime-azcapotzalco", Ubicacion(19.489207, -99.174238), 240.0),
     ESIME_CULHUACAN("ESIME Culhuacán", GUINDA_IPN, "esime-culhuacan", Ubicacion(19.330562, -99.111726), 300.0),
     ESIME_TICOMAN("ESIME Ticomán", GUINDA_IPN, "esime-ticoman", Ubicacion(19.509443, -99.133717), 190.0),

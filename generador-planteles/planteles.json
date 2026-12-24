@@ -1,4 +1,12 @@
 {
+  "esia-tecamachalco": {
+    "nombre": "ESIA Tecamachalco",
+    "glb": "ESIA_Tecamachalco_IPN.glb",
+    "centro": [19.4300885, -99.2317722],
+    "areas": [
+      "way/1063808794"
+    ]
+  },
   "esime-azcapotzalco": {
     "nombre": "ESIME Azcapotzalco",
     "glb": "ESIME_Azcapotzalco_IPN.glb",

@@ -1,5 +1,5 @@
 // Construye generador-planteles/Visor_planteles_autonomo.html: el mismo visor que index.html, con Three.js,
-// la escena y las siete maquetas incrustadas. Funciona al abrirlo como archivo, sin servidor; en ese modo
+// la escena y las maquetas incrustadas. Funciona al abrirlo como archivo, sin servidor; en ese modo
 // la exportación descarga los archivos. Mismo esquema que campus-escom/build.mjs.
 // Uso: node generador-planteles/construir-visor.mjs   (después de construir-maqueta.mjs)
 import fs from 'node:fs/promises';

@@ -59,7 +59,7 @@ jobs:
       - uses: gradle/actions/setup-gradle@v6
       - run: chmod +x gradlew
       - run: ./gradlew :shared:testAndroidHostTest :androidApp:assembleDebug
-      - name: Comprobar identidad y empaquetado de los ocho planteles
+      - name: Comprobar identidad y empaquetado de los planteles
         run: |
           python3 - <<'PY'
           import json
@@ -69,9 +69,10 @@ jobs:
           salida = Path("androidApp/build/outputs/apk/debug")
           meta = json.loads((salida / "output-metadata.json").read_text())
           assert meta["applicationId"] == "ovh.gabrielhuav.salonesipn"
-          # ESCOM con rutas; los otros siete planteles salen de generador-planteles/ sin red peatonal.
+          # ESCOM con rutas; los demás planteles salen de generador-planteles/ sin red peatonal.
           planteles = {
-              "escom": "ESCOM_IPN", "esime-azcapotzalco": "ESIME_Azcapotzalco_IPN",
+              "escom": "ESCOM_IPN", "esia-tecamachalco": "ESIA_Tecamachalco_IPN",
+              "esime-azcapotzalco": "ESIME_Azcapotzalco_IPN",
               "esime-culhuacan": "ESIME_Culhuacan_IPN", "esime-ticoman": "ESIME_Ticoman_IPN",
               "esime-zacatenco": "ESIME_Zacatenco_IPN", "upibi": "UPIBI_IPN",
               "upiicsa": "UPIICSA_IPN", "upiita": "UPIITA_IPN",

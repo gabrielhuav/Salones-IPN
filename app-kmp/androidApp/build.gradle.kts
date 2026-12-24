@@ -99,6 +99,7 @@ val copiarCampus = tasks.register<CopiarCampus>("copiarCampus") {
     // ESCOM sale de su editor; los otros siete, de generador-planteles/ (maqueta.json → GLB, PNG y georreferencia).
     listOf(
         "campus-escom" to "ESCOM_IPN.glb",
+        "campus-esia-tecamachalco" to "ESIA_Tecamachalco_IPN.glb",
         "campus-esime-azcapotzalco" to "ESIME_Azcapotzalco_IPN.glb",
         "campus-esime-culhuacan" to "ESIME_Culhuacan_IPN.glb",
         "campus-esime-ticoman" to "ESIME_Ticoman_IPN.glb",

@@ -1,6 +1,6 @@
 # Generador de mapas móviles de planteles
 
-Produce los mapas que la app Android muestra en las vistas Mapa, 2D y 3D para los siete planteles con croquis web: ESIME Azcapotzalco, Culhuacán, Ticomán y Zacatenco, UPIBI, UPIICSA y UPIITA. ESCOM no usa este generador: tiene su propio editor en [campus-escom](../campus-escom/README.md).
+Produce los mapas que la app Android muestra en las vistas Mapa, 2D y 3D para los planteles con croquis web: ESIA Tecamachalco, ESIME Azcapotzalco, Culhuacán, Ticomán y Zacatenco, UPIBI, UPIICSA y UPIITA. ESCOM no usa este generador: tiene su propio editor en [campus-escom](../campus-escom/README.md).
 
 El resultado sigue el contrato de ESCOM: `georreferencia.json` con tres esquinas del plano, `plano_2d.png` y `plano_2d_sin_marca.png` con cámara ortográfica fija y fondo transparente, y un GLB con y sin el grupo `Marca_copyright_modelo`. Los volúmenes se nombran `Edificio_<id>` con el ID del croquis web. Ningún plantel generado tiene red peatonal ni galería de reconocimiento.
 
@@ -14,7 +14,7 @@ El resultado sigue el contrato de ESCOM: `georreferencia.json` con tres esquinas
 | 4. Exportar | `node generador-planteles/servidor.mjs` y el botón **Exportar GLB y PNG** | Las dos variantes del GLB y del PNG. |
 | 5. Documentar | `node generador-planteles/documentar.mjs <slug>` | `campus-<slug>/MAPA_MOVIL.md`. |
 | 6. Visor autónomo | `node generador-planteles/construir-visor.mjs` | `Visor_planteles_autonomo.html` con Three.js y las siete maquetas incrustadas. |
-| 7. Verificar | `node verificar-planteles-ipn.mjs` | Contrato de georreferencia, PNG y GLB de los siete planteles, y visor autónomo al día. |
+| 7. Verificar | `node verificar-planteles-ipn.mjs` | Contrato de georreferencia, PNG y GLB de todos los planteles, y visor autónomo al día. |
 
 Los scripts de los pasos 1, 3 y 5 aceptan `todos` en lugar de un slug. El servidor escucha en `http://127.0.0.1:8796/` y sólo escribe los cuatro archivos exportados de un plantel registrado en [planteles.json](planteles.json). La versión servida carga Three.js desde `campus-escom/vendor/`.
 
@@ -29,6 +29,14 @@ Abre el [visor autónomo](Visor_planteles_autonomo.html) desde una copia local y
 - **Identificación conservadora.** Sólo se asigna un ID del croquis con evidencia: un nombre de OSM coherente con la numeración del croquis, una forma inconfundible o una etiqueta explícita. Las demás huellas se dibujan como «Construcción sin identificar», con su nombre de OSM si lo tiene. Una huella sólo se reparte entre varios IDs con `recorteLat` y un corte visible en OSM, como el Edificio Z de Zacatenco.
 - **Niveles.** Primero la evidencia del croquis o de sus fuentes, después `building:levels` de OSM. Sin datos: dos niveles, o uno si la construcción mide menos de 150 m². Entrepiso de 3.4 m.
 - **Estilo.** Los colores, las franjas de ventanas y la marca repetida siguen el plano de ESCOM y el formato de Salones UAM. La marca usa el guinda del selector web del IPN.
+
+## Arquitectura propia de un plantel
+
+`campus-<slug>/arquitectura.json` es opcional. Si existe, [arquitectura.js](arquitectura.js) dibuja con forma propia los edificios que describe y añade las piezas del conjunto (pasos a cubierto, pavimentos, canchas, senderos, cajones y otras). Cada pieza declara su `certeza` y su `fuente`, que también viajan en el GLB como datos del grupo. Los edificios que no describe conservan el prisma genérico, y un plantel sin este archivo se construye igual que antes. ESIA Tecamachalco es el primero que lo usa.
+
+## Si Overpass no responde
+
+`python3 generador-planteles/descargar_overture.py <slug>` escribe el mismo `osm.json` desde Overture Maps, que redistribuye OpenStreetMap con sus identificadores y suma huellas de Google Open Buildings y Microsoft ML Buildings (ODbL 1.0). El plantel necesita `"centro": [lat, lon]` en [planteles.json](planteles.json). Esas huellas adicionales llevan el identificador `overture/…` y se revisan en `correspondencia.json`.
 
 ## Integrar en la app
 
