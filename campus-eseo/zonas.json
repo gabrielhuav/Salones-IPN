@@ -1,1966 +1,2436 @@
 {
  "plantel": "eseo",
- "unidades": "croquis; 0.1151 m por unidad",
- "superficiePorZona": 14448.5,
- "fueraDelPredio": [],
+ "unidades": "metros desde el origen de maqueta.json; x al este y z al sur",
+ "superficiePredio": 9745,
+ "superficiePorZona": 194.9,
+ "metodo": "Bisección sucesiva del predio en partes de igual superficie. Ninguna zona sale del lindero.",
  "zonas": [
   {
    "id": "Z01",
-   "predio": 1,
+   "area": 194.9,
    "poligono": [
     [
-     552,
-     39
+     14.08,
+     -60.25
     ],
     [
-     654.7,
-     35.2
+     -1.78,
+     -40.2
     ],
     [
-     654.7,
-     160.9
+     15.88,
+     -40.2
     ],
     [
-     536.1,
-     160.9
-    ],
-    [
-     536.1,
-     65.1
+     15.88,
+     -60.02
     ]
    ],
-   "edificado": 0.71,
-   "sinDibujar": 0,
-   "elementos": [
-    {
-     "id": "080",
-     "parte": 0.71
-    },
-    {
-     "id": "032-1",
-     "parte": 0.29
-    }
+   "centro": [
+    9.93,
+    -47.49
    ],
-   "pendientes": [
-    "niveles de «080»"
+   "edificado": 0.66,
+   "arboles": 1,
+   "autos": 0,
+   "hay": [
+    "Cuerpo contiguo al Área Sindical",
+    "Biblioteca",
+    "Edificio de Aulas",
+    "1 árbol",
+    "barda"
+   ],
+   "hecho": [
+    "volumen de 1 nivel con ventanas",
+    "volumen de 1 nivel con cancel de vidrio",
+    "volumen de 4 niveles con ventana corrida",
+    "copas con altura medida",
+    "reja"
+   ],
+   "fuentes": [
+    "Plano",
+    "Fotos",
+    "OSM",
+    "Documentos",
+    "Meta/WRI"
+   ],
+   "falta": [
+    "niveles de «Cuerpo contiguo al Área Sindical»",
+    "fachada de «Cuerpo contiguo al Área Sindical»",
+    "uso de «Cuerpo contiguo al Área Sindical»",
+    "fachada de «Edificio de Aulas»"
    ]
   },
   {
    "id": "Z02",
-   "predio": 1,
+   "area": 194.9,
    "poligono": [
     [
-     654.7,
-     35.2
+     39,
+     -57.07
     ],
     [
-     864.7,
-     27.4
+     15.88,
+     -60.02
     ],
     [
-     864.7,
-     100.1
+     15.88,
+     -50.11
     ],
     [
-     654.7,
-     100.1
+     39,
+     -50.11
     ]
    ],
-   "edificado": 0.14,
-   "sinDibujar": 0.01,
-   "elementos": [
-    {
-     "id": "080",
-     "parte": 0.14
-    },
-    {
-     "id": "032-2",
-     "parte": 0.61
-    },
-    {
-     "id": "032-1",
-     "parte": 0.24
-    }
+   "centro": [
+    26.76,
+    -54.37
    ],
-   "pendientes": [
-    "niveles de «080»"
+   "edificado": 0.34,
+   "arboles": 3,
+   "autos": 0,
+   "hay": [
+    "Biblioteca",
+    "Edificio de Aulas",
+    "Jardín norte, franja de Plan de Ayala",
+    "Jardín norte, junto a la cancha",
+    "3 árboles",
+    "barda"
+   ],
+   "hecho": [
+    "volumen de 1 nivel con cancel de vidrio",
+    "volumen de 4 niveles con ventana corrida",
+    "césped",
+    "copas con altura medida",
+    "reja"
+   ],
+   "fuentes": [
+    "Plano",
+    "Fotos",
+    "OSM",
+    "Documentos",
+    "Meta/WRI"
+   ],
+   "falta": [
+    "fachada de «Edificio de Aulas»"
    ]
   },
   {
    "id": "Z03",
-   "predio": 1,
+   "area": 194.9,
    "poligono": [
     [
-     864.7,
-     27.4
+     47.37,
+     -56
     ],
     [
-     1065,
-     20
+     39,
+     -57.07
     ],
     [
-     1066.5,
-     95.6
+     39,
+     -33.25
     ],
     [
-     864.7,
-     95.6
+     47.37,
+     -33.25
     ]
    ],
-   "edificado": 0,
-   "sinDibujar": 0,
-   "elementos": [
-    {
-     "id": "035",
-     "parte": 0.78
-    },
-    {
-     "id": "032-2",
-     "parte": 0.22
-    }
+   "centro": [
+    43.15,
+    -44.89
    ],
-   "pendientes": []
-  },
-  {
-   "id": "Z04",
-   "predio": 1,
-   "poligono": [
-    [
-     536.1,
-     282.6
-    ],
-    [
-     403.2,
-     282.6
-    ],
-    [
-     536.1,
-     65.1
-    ]
+   "edificado": 0.12,
+   "arboles": 3,
+   "autos": 0,
+   "hay": [
+    "Construcción sin identificar",
+    "Jardín norte, junto a la cancha",
+    "3 árboles",
+    "barda"
    ],
-   "edificado": 0.66,
-   "sinDibujar": 0.07,
-   "elementos": [
-    {
-     "id": "cuerpo-poniente-040",
-     "parte": 0.43
-    },
-    {
-     "id": "080",
-     "parte": 0.23
-    },
-    {
-     "id": "032-1",
-     "parte": 0.27
-    }
+   "hecho": [
+    "volumen de 1 nivel",
+    "césped",
+    "copas con altura medida",
+    "reja"
    ],
-   "pendientes": [
-    "uso de «Cuerpo contiguo al Área Sindical»",
-    "niveles de «Cuerpo contiguo al Área Sindical»",
-    "niveles de «080»"
+   "fuentes": [
+    "Overture",
+    "Plano",
+    "Meta/WRI",
+    "OSM"
+   ],
+   "falta": [
+    "uso de la construcción sin identificar"
    ]
   },
   {
-   "id": "Z05",
-   "predio": 1,
+   "id": "Z04",
+   "area": 194.9,
    "poligono": [
     [
-     654.7,
-     160.9
+     65.59,
+     -44.5
     ],
     [
-     654.7,
-     282.6
+     67.01,
+     -53.49
     ],
     [
-     536.1,
-     282.6
+     47.37,
+     -56
     ],
     [
-     536.1,
-     160.9
+     47.37,
+     -44.5
     ]
    ],
-   "edificado": 1,
-   "sinDibujar": 0,
-   "elementos": [
-    {
-     "id": "080",
-     "parte": 0.63
-    },
-    {
-     "id": "040",
-     "parte": 0.16
-    },
-    {
-     "id": "050",
-     "parte": 0.14
-    },
-    {
-     "id": "cuerpo-poniente-040",
-     "parte": 0.06
-    }
+   "centro": [
+    56.47,
+    -49.72
    ],
-   "pendientes": [
+   "edificado": 0,
+   "arboles": 4,
+   "autos": 0,
+   "hay": [
+    "Jardín norte, junto a la cancha",
+    "Cancha de fútbol y baloncesto",
+    "4 árboles",
+    "barda"
+   ],
+   "hecho": [
+    "césped",
+    "cancha con sus líneas",
+    "copas con altura medida",
+    "reja"
+   ],
+   "fuentes": [
+    "Plano",
+    "OSM",
+    "Fotos",
+    "Meta/WRI"
+   ],
+   "falta": []
+  },
+  {
+   "id": "Z05",
+   "area": 194.9,
+   "poligono": [
+    [
+     -1.78,
+     -40.2
+    ],
+    [
+     -14.6,
+     -24.01
+    ],
+    [
+     3.85,
+     -24.01
+    ],
+    [
+     3.85,
+     -40.2
+    ]
+   ],
+   "centro": [
+    -2.74,
+    -30.67
+   ],
+   "edificado": 0.32,
+   "arboles": 2,
+   "autos": 0,
+   "hay": [
+    "Cuerpo contiguo al Área Sindical",
+    "Contenedor de Basura",
+    "Jardín de Plan de Ayala",
+    "Jardín poniente de Aulas",
+    "Contenedor",
+    "2 árboles",
+    "barda"
+   ],
+   "hecho": [
+    "volumen de 1 nivel con ventanas",
+    "piso",
+    "césped",
+    "copas con altura medida",
+    "reja"
+   ],
+   "fuentes": [
+    "Plano",
+    "Fotos",
+    "Meta/WRI",
+    "OSM"
+   ],
+   "falta": [
+    "niveles de «Cuerpo contiguo al Área Sindical»",
+    "fachada de «Cuerpo contiguo al Área Sindical»",
     "uso de «Cuerpo contiguo al Área Sindical»",
-    "niveles de «080»",
-    "niveles de «040»",
-    "niveles de «050»",
-    "niveles de «Cuerpo contiguo al Área Sindical»"
+    "lugar exacto de contenedor"
    ]
   },
   {
    "id": "Z06",
-   "predio": 1,
+   "area": 194.9,
    "poligono": [
     [
-     759.7,
-     237.7
+     3.85,
+     -24.01
     ],
     [
-     654.7,
-     237.7
+     15.88,
+     -24.01
     ],
     [
-     654.7,
-     100.1
+     15.88,
+     -40.2
     ],
     [
-     759.7,
-     100.1
+     3.85,
+     -40.2
     ]
    ],
-   "edificado": 0.8,
-   "sinDibujar": 0,
-   "elementos": [
-    {
-     "id": "080",
-     "parte": 0.41
-    },
-    {
-     "id": "090",
-     "parte": 0.35
-    },
-    {
-     "id": "050",
-     "parte": 0.03
-    },
-    {
-     "id": "032-2",
-     "parte": 0.2
-    }
+   "centro": [
+    9.86,
+    -32.1
    ],
-   "pendientes": [
-    "niveles de «080»",
-    "niveles de «090»",
-    "niveles de «050»"
+   "edificado": 0.82,
+   "arboles": 1,
+   "autos": 0,
+   "hay": [
+    "Cuerpo contiguo al Área Sindical",
+    "Biblioteca",
+    "Área Sindical",
+    "Edificio de Aulas",
+    "Jardín poniente de Aulas",
+    "1 árbol"
+   ],
+   "hecho": [
+    "volumen de 1 nivel con ventanas",
+    "volumen de 1 nivel con cancel de vidrio",
+    "volumen de 4 niveles con ventana corrida",
+    "césped",
+    "copas con altura medida"
+   ],
+   "fuentes": [
+    "Plano",
+    "Fotos",
+    "OSM",
+    "Documentos",
+    "Meta/WRI"
+   ],
+   "falta": [
+    "niveles de «Cuerpo contiguo al Área Sindical»",
+    "fachada de «Cuerpo contiguo al Área Sindical»",
+    "uso de «Cuerpo contiguo al Área Sindical»",
+    "niveles de «Área Sindical»",
+    "fachada de «Área Sindical»",
+    "fachada de «Edificio de Aulas»"
    ]
   },
   {
    "id": "Z07",
-   "predio": 1,
+   "area": 194.9,
    "poligono": [
     [
-     864.7,
-     100.1
+     15.88,
+     -50.11
     ],
     [
-     864.7,
-     237.7
+     15.88,
+     -33.25
     ],
     [
-     759.7,
-     237.7
+     27.44,
+     -33.25
     ],
     [
-     759.7,
-     100.1
+     27.44,
+     -50.11
     ]
    ],
-   "edificado": 0,
-   "sinDibujar": 0,
-   "elementos": [
-    {
-     "id": "032-2",
-     "parte": 1
-    }
+   "centro": [
+    21.66,
+    -41.68
    ],
-   "pendientes": []
+   "edificado": 1,
+   "arboles": 0,
+   "autos": 0,
+   "hay": [
+    "Edificio de Aulas"
+   ],
+   "hecho": [
+    "volumen de 4 niveles con ventana corrida"
+   ],
+   "fuentes": [
+    "OSM",
+    "Plano",
+    "Fotos",
+    "Documentos"
+   ],
+   "falta": [
+    "fachada de «Edificio de Aulas»"
+   ]
   },
   {
    "id": "Z08",
-   "predio": 1,
+   "area": 194.9,
    "poligono": [
     [
-     966.3,
-     237.7
+     38.83,
+     -33.25
     ],
     [
-     864.7,
-     237.7
+     15.88,
+     -33.25
     ],
     [
-     864.7,
-     95.6
+     15.88,
+     -24.76
     ],
     [
-     966.3,
-     95.6
+     38.83,
+     -24.76
     ]
    ],
-   "edificado": 0,
-   "sinDibujar": 0.01,
-   "elementos": [
-    {
-     "id": "035",
-     "parte": 0.53
-    },
-    {
-     "id": "032-2",
-     "parte": 0.46
-    }
+   "centro": [
+    27.36,
+    -29
    ],
-   "pendientes": []
+   "edificado": 0.59,
+   "arboles": 2,
+   "autos": 0,
+   "hay": [
+    "Edificio de Aulas",
+    "Cafetería",
+    "Jardín norte, junto a la cancha",
+    "2 árboles"
+   ],
+   "hecho": [
+    "volumen de 4 niveles con ventana corrida",
+    "volumen de 1 nivel con cancel de vidrio y ventanas",
+    "césped",
+    "copas con altura medida"
+   ],
+   "fuentes": [
+    "OSM",
+    "Plano",
+    "Fotos",
+    "Documentos",
+    "Meta/WRI"
+   ],
+   "falta": [
+    "fachada de «Edificio de Aulas»"
+   ]
   },
   {
    "id": "Z09",
-   "predio": 1,
+   "area": 194.9,
    "poligono": [
     [
-     1066.5,
-     95.6
+     27.44,
+     -33.25
     ],
     [
-     1069.3,
-     237.7
+     39,
+     -33.25
     ],
     [
-     966.3,
-     237.7
+     39,
+     -50.11
     ],
     [
-     966.3,
-     95.6
+     27.44,
+     -50.11
     ]
    ],
-   "edificado": 0,
-   "sinDibujar": 0.04,
-   "elementos": [
-    {
-     "id": "035",
-     "parte": 0.96
-    }
+   "centro": [
+    33.22,
+    -41.68
    ],
-   "pendientes": []
+   "edificado": 0.32,
+   "arboles": 4,
+   "autos": 0,
+   "hay": [
+    "Edificio de Aulas",
+    "Biblioteca",
+    "Jardín norte, junto a la cancha",
+    "4 árboles"
+   ],
+   "hecho": [
+    "volumen de 4 niveles con ventana corrida",
+    "volumen de 1 nivel con cancel de vidrio",
+    "césped",
+    "copas con altura medida"
+   ],
+   "fuentes": [
+    "OSM",
+    "Plano",
+    "Fotos",
+    "Documentos",
+    "Meta/WRI"
+   ],
+   "falta": [
+    "fachada de «Edificio de Aulas»"
+   ]
   },
   {
    "id": "Z10",
-   "predio": 1,
+   "area": 194.9,
    "poligono": [
     [
-     556,
-     429
+     62.53,
+     -25.24
     ],
     [
-     457.2,
-     429
+     63.8,
+     -33.25
     ],
     [
-     457.2,
-     282.6
+     38.83,
+     -33.25
     ],
     [
-     556,
-     282.6
+     38.83,
+     -25.24
     ]
    ],
-   "edificado": 0.14,
-   "sinDibujar": 0.3,
-   "elementos": [
-    {
-     "id": "cuerpo-poniente-040",
-     "parte": 0.14
-    },
-    {
-     "id": "032-5",
-     "parte": 0.41
-    },
-    {
-     "id": "032-4",
-     "parte": 0.14
-    }
+   "centro": [
+    51,
+    -29.28
    ],
-   "pendientes": [
-    "uso de «Cuerpo contiguo al Área Sindical»",
-    "niveles de «Cuerpo contiguo al Área Sindical»"
+   "edificado": 0.24,
+   "arboles": 1,
+   "autos": 0,
+   "hay": [
+    "Cafetería",
+    "Construcción sin identificar",
+    "Jardín norte, junto a la cancha",
+    "Cancha de fútbol y baloncesto",
+    "1 árbol",
+    "barda"
+   ],
+   "hecho": [
+    "volumen de 1 nivel con cancel de vidrio y ventanas",
+    "volumen de 1 nivel",
+    "césped",
+    "cancha con sus líneas",
+    "copas con altura medida",
+    "reja"
+   ],
+   "fuentes": [
+    "OSM",
+    "Fotos",
+    "Overture",
+    "Plano",
+    "Meta/WRI"
+   ],
+   "falta": [
+    "uso de la construcción sin identificar"
    ]
   },
   {
    "id": "Z11",
-   "predio": 1,
+   "area": 194.9,
    "poligono": [
     [
-     654.7,
-     282.6
+     63.8,
+     -33.25
     ],
     [
-     654.7,
-     429
+     65.59,
+     -44.5
     ],
     [
-     556,
-     429
+     47.37,
+     -44.5
     ],
     [
-     556,
-     282.6
+     47.37,
+     -33.25
     ]
    ],
-   "edificado": 0.71,
-   "sinDibujar": 0.1,
-   "elementos": [
-    {
-     "id": "050",
-     "parte": 0.67
-    },
-    {
-     "id": "040",
-     "parte": 0.05
-    },
-    {
-     "id": "032-5",
-     "parte": 0.19
-    }
+   "centro": [
+    56.04,
+    -38.97
    ],
-   "pendientes": [
-    "niveles de «050»",
-    "niveles de «040»"
+   "edificado": 0.11,
+   "arboles": 0,
+   "autos": 0,
+   "hay": [
+    "Construcción sin identificar",
+    "Jardín norte, junto a la cancha",
+    "Cancha de fútbol y baloncesto",
+    "barda"
+   ],
+   "hecho": [
+    "volumen de 1 nivel",
+    "césped",
+    "cancha con sus líneas",
+    "reja"
+   ],
+   "fuentes": [
+    "Overture",
+    "Plano",
+    "OSM",
+    "Fotos"
+   ],
+   "falta": [
+    "uso de la construcción sin identificar"
    ]
   },
   {
    "id": "Z12",
-   "predio": 1,
+   "area": 194.9,
    "poligono": [
     [
-     724.2,
-     445.8
+     -14.6,
+     -24.01
     ],
     [
-     654.7,
-     445.8
+     -27.18,
+     -8.1
     ],
     [
-     654.7,
-     237.7
+     -8.63,
+     -8.1
     ],
     [
-     724.2,
-     237.7
+     -8.63,
+     -24.01
     ]
    ],
-   "edificado": 1,
-   "sinDibujar": 0,
-   "elementos": [
-    {
-     "id": "050",
-     "parte": 1
-    }
+   "centro": [
+    -15.3,
+    -14.69
    ],
-   "pendientes": [
-    "niveles de «050»"
-   ]
+   "edificado": 0.18,
+   "arboles": 3,
+   "autos": 0,
+   "hay": [
+    "Subestación Eléctrica",
+    "Estacionamiento posterior",
+    "Jardín de Plan de Ayala",
+    "Contenedor de Basura",
+    "3 árboles",
+    "barda"
+   ],
+   "hecho": [
+    "volumen de 1 nivel con parteluces",
+    "piso y cajones",
+    "césped",
+    "piso",
+    "copas con altura medida",
+    "reja"
+   ],
+   "fuentes": [
+    "Plano",
+    "Fotos",
+    "Meta/WRI",
+    "OSM"
+   ],
+   "falta": []
   },
   {
    "id": "Z13",
-   "predio": 1,
+   "area": 194.9,
    "poligono": [
     [
-     724.2,
-     341.8
+     -8.63,
+     -8.1
     ],
     [
-     724.2,
-     237.7
+     3.63,
+     -8.1
     ],
     [
-     863.1,
-     237.7
+     3.63,
+     -24.01
     ],
     [
-     863.1,
-     341.8
+     -8.63,
+     -24.01
     ]
    ],
-   "edificado": 0.25,
-   "sinDibujar": 0.26,
-   "elementos": [
-    {
-     "id": "014",
-     "parte": 0.15
-    },
-    {
-     "id": "050",
-     "parte": 0.1
-    },
-    {
-     "id": "032-2",
-     "parte": 0.5
-    }
+   "centro": [
+    -2.5,
+    -16.06
    ],
-   "pendientes": [
-    "niveles de «050»"
-   ]
+   "edificado": 0,
+   "arboles": 5,
+   "autos": 0,
+   "hay": [
+    "Contenedor de Basura",
+    "Jardín de Plan de Ayala",
+    "Jardín poniente de Aulas",
+    "5 árboles"
+   ],
+   "hecho": [
+    "piso",
+    "césped",
+    "copas con altura medida"
+   ],
+   "fuentes": [
+    "Plano",
+    "Meta/WRI"
+   ],
+   "falta": []
   },
   {
    "id": "Z14",
-   "predio": 1,
+   "area": 194.9,
    "poligono": [
     [
-     932.5,
-     445.8
+     3.63,
+     -8.1
     ],
     [
-     863.1,
-     445.8
+     15.88,
+     -8.1
     ],
     [
-     863.1,
-     237.7
+     15.88,
+     -24.01
     ],
     [
-     932.5,
-     237.7
+     3.63,
+     -24.01
     ]
    ],
-   "edificado": 0.17,
-   "sinDibujar": 0.09,
-   "elementos": [
-    {
-     "id": "014",
-     "parte": 0.17
-    },
-    {
-     "id": "037",
-     "parte": 0.43
-    },
-    {
-     "id": "035",
-     "parte": 0.08
-    },
-    {
-     "id": "032-2",
-     "parte": 0.23
-    }
+   "centro": [
+    9.75,
+    -16.06
    ],
-   "pendientes": []
+   "edificado": 0.55,
+   "arboles": 4,
+   "autos": 0,
+   "hay": [
+    "Edificio de Aulas",
+    "Jardín poniente de Aulas",
+    "4 árboles"
+   ],
+   "hecho": [
+    "volumen de 4 niveles con ventana corrida",
+    "césped",
+    "copas con altura medida"
+   ],
+   "fuentes": [
+    "OSM",
+    "Plano",
+    "Fotos",
+    "Documentos",
+    "Meta/WRI"
+   ],
+   "falta": [
+    "fachada de «Edificio de Aulas»"
+   ]
   },
   {
    "id": "Z15",
-   "predio": 1,
+   "area": 194.9,
    "poligono": [
     [
-     1069.3,
-     237.7
+     15.88,
+     -24.76
     ],
     [
-     1071.4,
-     342.5
+     15.88,
+     -7.77
     ],
     [
-     932.5,
-     342.5
+     27.36,
+     -7.77
     ],
     [
-     932.5,
-     237.7
+     27.36,
+     -24.76
     ]
    ],
-   "edificado": 0,
-   "sinDibujar": 0.21,
-   "elementos": [
-    {
-     "id": "035",
-     "parte": 0.53
-    },
-    {
-     "id": "032-3",
-     "parte": 0.25
-    }
+   "centro": [
+    21.62,
+    -16.27
    ],
-   "pendientes": []
+   "edificado": 0.95,
+   "arboles": 0,
+   "autos": 0,
+   "hay": [
+    "Edificio de Aulas"
+   ],
+   "hecho": [
+    "volumen de 4 niveles con ventana corrida"
+   ],
+   "fuentes": [
+    "OSM",
+    "Plano",
+    "Fotos",
+    "Documentos"
+   ],
+   "falta": [
+    "fachada de «Edificio de Aulas»"
+   ]
   },
   {
    "id": "Z16",
-   "predio": 1,
+   "area": 194.9,
    "poligono": [
     [
-     457.2,
-     429
+     27.36,
+     -7.77
     ],
     [
-     313.8,
-     429
+     38.83,
+     -7.77
     ],
     [
-     403.2,
-     282.6
+     38.83,
+     -24.76
     ],
     [
-     457.2,
-     282.6
+     27.36,
+     -24.76
     ]
    ],
-   "edificado": 0.16,
-   "sinDibujar": 0.07,
-   "elementos": [
-    {
-     "id": "puerta-plan-de-ayala",
-     "parte": 0.01
-    },
-    {
-     "id": "046",
-     "parte": 0.16
-    },
-    {
-     "id": "049",
-     "parte": 0.42
-    },
-    {
-     "id": "032-4",
-     "parte": 0.28
-    },
-    {
-     "id": "032-1",
-     "parte": 0.05
-    }
+   "centro": [
+    33.09,
+    -16.27
    ],
-   "pendientes": []
+   "edificado": 0.09,
+   "arboles": 0,
+   "autos": 0,
+   "hay": [
+    "Edificio de Aulas",
+    "Cafetería",
+    "Cancha de voleibol",
+    "Jardín norte, junto a la cancha"
+   ],
+   "hecho": [
+    "volumen de 4 niveles con ventana corrida",
+    "volumen de 1 nivel con cancel de vidrio y ventanas",
+    "cancha con sus líneas",
+    "césped"
+   ],
+   "fuentes": [
+    "OSM",
+    "Plano",
+    "Fotos",
+    "Documentos"
+   ],
+   "falta": [
+    "fachada de «Edificio de Aulas»"
+   ]
   },
   {
    "id": "Z17",
-   "predio": 1,
+   "area": 194.9,
    "poligono": [
     [
-     654.7,
-     429
+     49.99,
+     -25.24
     ],
     [
-     654.7,
-     500.1
+     38.83,
+     -25.24
     ],
     [
-     451.7,
-     500.1
+     38.83,
+     -7.77
     ],
     [
-     451.7,
-     429
+     49.99,
+     -7.77
     ]
    ],
-   "edificado": 0.32,
-   "sinDibujar": 0.07,
-   "elementos": [
-    {
-     "id": "050",
-     "parte": 0.32
-    },
-    {
-     "id": "032-5",
-     "parte": 0.46
-    },
-    {
-     "id": "032-4",
-     "parte": 0.15
-    }
+   "centro": [
+    44.41,
+    -16.51
    ],
-   "pendientes": [
-    "niveles de «050»"
-   ]
+   "edificado": 0.27,
+   "arboles": 1,
+   "autos": 0,
+   "hay": [
+    "Cafetería",
+    "Cancha de voleibol",
+    "Jardín norte, junto a la cancha",
+    "Cancha de fútbol y baloncesto",
+    "1 árbol"
+   ],
+   "hecho": [
+    "volumen de 1 nivel con cancel de vidrio y ventanas",
+    "cancha con sus líneas",
+    "césped",
+    "copas con altura medida"
+   ],
+   "fuentes": [
+    "OSM",
+    "Fotos",
+    "Plano",
+    "Meta/WRI"
+   ],
+   "falta": []
   },
   {
    "id": "Z18",
-   "predio": 1,
+   "area": 194.9,
    "poligono": [
     [
-     863.1,
-     445.8
+     59.77,
+     -7.77
     ],
     [
-     724.2,
-     445.8
+     62.53,
+     -25.24
     ],
     [
-     724.2,
-     341.8
+     49.99,
+     -25.24
     ],
     [
-     863.1,
-     341.8
+     49.99,
+     -7.77
     ]
    ],
-   "edificado": 0.13,
-   "sinDibujar": 0.37,
-   "elementos": [
-    {
-     "id": "050",
-     "parte": 0.11
-    },
-    {
-     "id": "014",
-     "parte": 0.02
-    },
-    {
-     "id": "037",
-     "parte": 0.47
-    },
-    {
-     "id": "032-2",
-     "parte": 0.04
-    }
+   "centro": [
+    55.6,
+    -16.87
    ],
-   "pendientes": [
-    "niveles de «050»"
-   ]
+   "edificado": 0.23,
+   "arboles": 0,
+   "autos": 0,
+   "hay": [
+    "Cuadrilátero",
+    "Cancha de fútbol y baloncesto",
+    "Cancha de voleibol",
+    "Jardín al sur de la cancha",
+    "barda"
+   ],
+   "hecho": [
+    "volumen de 1 nivel con retícula de marcos",
+    "cancha con sus líneas",
+    "césped",
+    "reja"
+   ],
+   "fuentes": [
+    "Plano",
+    "Fotos",
+    "OSM"
+   ],
+   "falta": []
   },
   {
    "id": "Z19",
-   "predio": 1,
+   "area": 194.9,
    "poligono": [
     [
-     1071.4,
-     342.5
+     -27.18,
+     -8.1
     ],
     [
-     1073.5,
-     445.8
+     -27.42,
+     -7.79
     ],
     [
-     932.5,
-     445.8
+     -27.42,
+     3.15
     ],
     [
-     932.5,
-     342.5
+     -10.1,
+     3.15
+    ],
+    [
+     -10.1,
+     -8.1
     ]
    ],
-   "edificado": 0.51,
-   "sinDibujar": 0.26,
-   "elementos": [
-    {
-     "id": "002",
-     "parte": 0.51
-    },
-    {
-     "id": "037",
-     "parte": 0.21
-    },
-    {
-     "id": "032-3",
-     "parte": 0.02
-    }
+   "centro": [
+    -18.76,
+    -2.48
    ],
-   "pendientes": []
+   "edificado": 0,
+   "arboles": 7,
+   "autos": 1,
+   "hay": [
+    "Estacionamiento posterior",
+    "Jardín de Plan de Ayala",
+    "7 árboles"
+   ],
+   "hecho": [
+    "piso y cajones",
+    "césped",
+    "copas con altura medida"
+   ],
+   "fuentes": [
+    "Plano",
+    "Meta/WRI"
+   ],
+   "falta": []
   },
   {
    "id": "Z20",
-   "predio": 1,
+   "area": 194.9,
    "poligono": [
     [
-     316.3,
-     642.4
+     15.88,
+     3.15
     ],
     [
-     183.4,
-     642.4
+     15.88,
+     -8.1
     ],
     [
-     313.8,
-     429
+     -1.44,
+     -8.1
     ],
     [
-     316.3,
-     429
+     -1.44,
+     3.15
     ]
    ],
-   "edificado": 0,
-   "sinDibujar": 0.3,
-   "elementos": [
-    {
-     "id": "039",
-     "parte": 0.66
-    },
-    {
-     "id": "032-4",
-     "parte": 0.05
-    }
+   "centro": [
+    7.22,
+    -2.48
    ],
-   "pendientes": []
+   "edificado": 0.52,
+   "arboles": 2,
+   "autos": 0,
+   "hay": [
+    "Edificio de Aulas",
+    "Jardín poniente de Aulas",
+    "2 árboles"
+   ],
+   "hecho": [
+    "volumen de 4 niveles con ventana corrida",
+    "césped",
+    "copas con altura medida"
+   ],
+   "fuentes": [
+    "OSM",
+    "Plano",
+    "Fotos",
+    "Documentos",
+    "Meta/WRI"
+   ],
+   "falta": [
+    "fachada de «Edificio de Aulas»"
+   ]
   },
   {
    "id": "Z21",
-   "predio": 1,
+   "area": 194.9,
    "poligono": [
     [
-     451.7,
-     642.4
+     36.71,
+     -7.77
     ],
     [
-     316.3,
-     642.4
+     15.88,
+     -7.77
     ],
     [
-     316.3,
-     535.7
+     15.88,
+     1.58
     ],
     [
-     451.7,
-     535.7
+     36.71,
+     1.58
     ]
    ],
-   "edificado": 0,
-   "sinDibujar": 0.02,
-   "elementos": [
-    {
-     "id": "039",
-     "parte": 0.88
-    },
-    {
-     "id": "032-4",
-     "parte": 0.1
-    }
+   "centro": [
+    26.3,
+    -3.1
    ],
-   "pendientes": []
+   "edificado": 0.45,
+   "arboles": 1,
+   "autos": 0,
+   "hay": [
+    "Edificio de Aulas",
+    "Jardín junto al Kiosco",
+    "Cancha de voleibol",
+    "Adoquin kiosco",
+    "1 árbol"
+   ],
+   "hecho": [
+    "volumen de 4 niveles con ventana corrida",
+    "césped",
+    "cancha con sus líneas",
+    "copas con altura medida"
+   ],
+   "fuentes": [
+    "OSM",
+    "Plano",
+    "Fotos",
+    "Documentos",
+    "Meta/WRI"
+   ],
+   "falta": [
+    "fachada de «Edificio de Aulas»",
+    "lugar exacto de adoquin kiosco"
+   ]
   },
   {
    "id": "Z22",
-   "predio": 1,
+   "area": 194.9,
    "poligono": [
     [
-     316.3,
-     535.7
+     58.39,
+     0.94
     ],
     [
-     316.3,
-     429
+     59.77,
+     -7.77
     ],
     [
-     451.7,
-     429
+     36.71,
+     -7.77
     ],
     [
-     451.7,
-     535.7
+     36.71,
+     0.94
     ]
    ],
-   "edificado": 0.03,
-   "sinDibujar": 0.04,
-   "elementos": [
-    {
-     "id": "046",
-     "parte": 0.03
-    },
-    {
-     "id": "039",
-     "parte": 0.1
-    },
-    {
-     "id": "032-4",
-     "parte": 0.84
-    }
+   "centro": [
+    47.9,
+    -3.46
    ],
-   "pendientes": []
+   "edificado": 0.3,
+   "arboles": 0,
+   "autos": 0,
+   "hay": [
+    "Kiosco",
+    "Gimnasio",
+    "Cuadrilátero",
+    "Cancha de voleibol",
+    "Adoquin kiosco",
+    "barda"
+   ],
+   "hecho": [
+    "techumbre sobre apoyos",
+    "volumen de 2 niveles con retícula de marcos",
+    "volumen de 1 nivel con retícula de marcos",
+    "cancha con sus líneas",
+    "reja"
+   ],
+   "fuentes": [
+    "Google",
+    "Plano",
+    "Fotos",
+    "Microsoft",
+    "OSM"
+   ],
+   "falta": [
+    "lugar exacto de adoquin kiosco"
+   ]
   },
   {
    "id": "Z23",
-   "predio": 1,
+   "area": 194.9,
    "poligono": [
     [
-     553.2,
-     642.4
+     -27.42,
+     -7.79
     ],
     [
-     451.7,
-     642.4
+     -44.98,
+     14.4
     ],
     [
-     451.7,
-     500.1
-    ],
-    [
-     553.2,
-     500.1
+     -27.42,
+     14.4
     ]
    ],
-   "edificado": 0,
-   "sinDibujar": 0.1,
-   "elementos": [
-    {
-     "id": "039",
-     "parte": 0.1
-    },
-    {
-     "id": "032-5",
-     "parte": 0.58
-    },
-    {
-     "id": "032-4",
-     "parte": 0.22
-    }
+   "centro": [
+    -33.28,
+    7
    ],
-   "pendientes": []
+   "edificado": 0.02,
+   "arboles": 2,
+   "autos": 0,
+   "hay": [
+    "Edificio de Gobierno",
+    "Jardín de la esquina Carpio y Plan de Ayala",
+    "Estacionamiento posterior",
+    "2 árboles",
+    "barda"
+   ],
+   "hecho": [
+    "volumen de 4 niveles con ventana corrida",
+    "césped",
+    "piso y cajones",
+    "copas con altura medida",
+    "reja"
+   ],
+   "fuentes": [
+    "OSM",
+    "Plano",
+    "Fotos",
+    "Meta/WRI"
+   ],
+   "falta": [
+    "niveles de «Edificio de Gobierno»",
+    "fachada de «Edificio de Gobierno»"
+   ]
   },
   {
    "id": "Z24",
-   "predio": 1,
+   "area": 194.9,
    "poligono": [
     [
-     654.7,
-     500.1
+     -27.42,
+     3.15
     ],
     [
-     654.7,
-     642.4
+     -27.42,
+     14.4
     ],
     [
-     553.2,
-     642.4
+     -10.1,
+     14.4
     ],
     [
-     553.2,
-     500.1
+     -10.1,
+     3.15
     ]
    ],
-   "edificado": 0.65,
-   "sinDibujar": 0.01,
-   "elementos": [
-    {
-     "id": "050",
-     "parte": 0.65
-    },
-    {
-     "id": "032-5",
-     "parte": 0.35
-    }
+   "centro": [
+    -18.76,
+    8.78
    ],
-   "pendientes": [
-    "niveles de «050»"
+   "edificado": 0.2,
+   "arboles": 0,
+   "autos": 3,
+   "hay": [
+    "Edificio de Gobierno",
+    "Estacionamiento posterior"
+   ],
+   "hecho": [
+    "volumen de 4 niveles con ventana corrida",
+    "piso y cajones"
+   ],
+   "fuentes": [
+    "OSM",
+    "Plano",
+    "Fotos"
+   ],
+   "falta": [
+    "niveles de «Edificio de Gobierno»",
+    "fachada de «Edificio de Gobierno»"
    ]
   },
   {
    "id": "Z25",
-   "predio": 1,
+   "area": 194.9,
    "poligono": [
     [
-     724.9,
-     651.8
+     -10.1,
+     14.4
     ],
     [
-     654.7,
-     651.8
+     -1.44,
+     14.4
     ],
     [
-     654.7,
-     445.8
+     -1.44,
+     -8.1
     ],
     [
-     724.9,
-     445.8
+     -10.1,
+     -8.1
     ]
    ],
-   "edificado": 1,
-   "sinDibujar": 0,
-   "elementos": [
-    {
-     "id": "050",
-     "parte": 1
-    }
+   "centro": [
+    -5.77,
+    3.15
    ],
-   "pendientes": [
-    "niveles de «050»"
+   "edificado": 0.01,
+   "arboles": 7,
+   "autos": 0,
+   "hay": [
+    "Edificio de Gobierno",
+    "Jardín de Plan de Ayala",
+    "Estacionamiento posterior",
+    "Jardín poniente de Aulas",
+    "7 árboles"
+   ],
+   "hecho": [
+    "volumen de 4 niveles con ventana corrida",
+    "césped",
+    "piso y cajones",
+    "copas con altura medida"
+   ],
+   "fuentes": [
+    "OSM",
+    "Plano",
+    "Fotos",
+    "Meta/WRI"
+   ],
+   "falta": [
+    "niveles de «Edificio de Gobierno»",
+    "fachada de «Edificio de Gobierno»"
    ]
   },
   {
    "id": "Z26",
-   "predio": 1,
+   "area": 194.9,
    "poligono": [
     [
-     724.9,
-     548.8
+     -1.44,
+     14.4
     ],
     [
-     724.9,
-     445.8
+     15.88,
+     14.4
     ],
     [
-     865.1,
-     445.8
+     15.88,
+     3.15
     ],
     [
-     865.1,
-     548.8
+     -1.44,
+     3.15
     ]
    ],
-   "edificado": 0.11,
-   "sinDibujar": 0.41,
-   "elementos": [
-    {
-     "id": "050",
-     "parte": 0.11
-    },
-    {
-     "id": "037",
-     "parte": 0.08
-    },
-    {
-     "id": "032-6",
-     "parte": 0.4
-    }
+   "centro": [
+    7.22,
+    8.78
    ],
-   "pendientes": [
-    "niveles de «050»"
+   "edificado": 0.71,
+   "arboles": 2,
+   "autos": 0,
+   "hay": [
+    "Edificio de Aulas",
+    "Jardín poniente de Aulas",
+    "2 árboles"
+   ],
+   "hecho": [
+    "volumen de 4 niveles con ventana corrida",
+    "césped",
+    "copas con altura medida"
+   ],
+   "fuentes": [
+    "OSM",
+    "Plano",
+    "Fotos",
+    "Documentos",
+    "Meta/WRI"
+   ],
+   "falta": [
+    "fachada de «Edificio de Aulas»"
    ]
   },
   {
    "id": "Z27",
-   "predio": 1,
+   "area": 194.9,
    "poligono": [
     [
-     865.1,
-     651.8
+     15.88,
+     1.58
     ],
     [
-     724.9,
-     651.8
+     15.88,
+     20.29
     ],
     [
-     724.9,
-     548.8
+     26.3,
+     20.29
     ],
     [
-     865.1,
-     548.8
+     26.3,
+     1.58
     ]
    ],
-   "edificado": 0.12,
-   "sinDibujar": 0.4,
-   "elementos": [
-    {
-     "id": "050",
-     "parte": 0.12
-    },
-    {
-     "id": "032-7",
-     "parte": 0.39
-    },
-    {
-     "id": "032-6",
-     "parte": 0.09
-    }
+   "centro": [
+    21.09,
+    10.94
    ],
-   "pendientes": [
-    "niveles de «050»"
+   "edificado": 0.54,
+   "arboles": 1,
+   "autos": 0,
+   "hay": [
+    "Edificio de Aulas",
+    "Jardín norte del Auditorio, poniente",
+    "1 árbol"
+   ],
+   "hecho": [
+    "volumen de 4 niveles con ventana corrida",
+    "césped",
+    "copas con altura medida"
+   ],
+   "fuentes": [
+    "OSM",
+    "Plano",
+    "Fotos",
+    "Documentos",
+    "Meta/WRI"
+   ],
+   "falta": [
+    "fachada de «Edificio de Aulas»"
    ]
   },
   {
    "id": "Z28",
-   "predio": 1,
+   "area": 194.9,
    "poligono": [
     [
-     935.3,
-     651.8
+     26.3,
+     20.29
     ],
     [
-     865.1,
-     651.8
+     36.71,
+     20.29
     ],
     [
-     865.1,
-     445.8
+     36.71,
+     1.58
     ],
     [
-     935.3,
-     445.8
+     26.3,
+     1.58
     ]
    ],
-   "edificado": 0,
-   "sinDibujar": 0.43,
-   "elementos": [
-    {
-     "id": "000",
-     "parte": 0.23
-    },
-    {
-     "id": "037",
-     "parte": 0.07
-    },
-    {
-     "id": "032-8",
-     "parte": 0.26
-    }
+   "centro": [
+    31.5,
+    10.94
    ],
-   "pendientes": []
+   "edificado": 0,
+   "arboles": 9,
+   "autos": 0,
+   "hay": [
+    "Jardín junto al Kiosco",
+    "Jardín norte del Auditorio, poniente",
+    "Jardín norte del Auditorio, oriente",
+    "Adoquin kiosco",
+    "9 árboles"
+   ],
+   "hecho": [
+    "césped",
+    "copas con altura medida"
+   ],
+   "fuentes": [
+    "Plano",
+    "Fotos",
+    "Meta/WRI"
+   ],
+   "falta": [
+    "lugar exacto de adoquin kiosco"
+   ]
   },
   {
    "id": "Z29",
-   "predio": 1,
+   "area": 194.9,
    "poligono": [
     [
-     1073.5,
-     445.8
+     46.78,
+     0.94
     ],
     [
-     1075.5,
-     549.6
+     36.71,
+     0.94
     ],
     [
-     935.3,
-     549.6
+     36.71,
+     20.29
     ],
     [
-     935.3,
-     445.8
+     46.78,
+     20.29
     ]
    ],
-   "edificado": 0.56,
-   "sinDibujar": 0.4,
-   "elementos": [
-    {
-     "id": "017",
-     "parte": 0.49
-    },
-    {
-     "id": "002",
-     "parte": 0.07
-    },
-    {
-     "id": "037",
-     "parte": 0.03
-    }
+   "centro": [
+    41.75,
+    10.62
    ],
-   "pendientes": [
-    "niveles de «017»"
+   "edificado": 0.18,
+   "arboles": 5,
+   "autos": 0,
+   "hay": [
+    "Kiosco",
+    "Gimnasio",
+    "Jardín norte del Auditorio, oriente",
+    "Adoquin kiosco",
+    "5 árboles"
+   ],
+   "hecho": [
+    "techumbre sobre apoyos",
+    "volumen de 2 niveles con retícula de marcos",
+    "césped",
+    "copas con altura medida"
+   ],
+   "fuentes": [
+    "Google",
+    "Plano",
+    "Fotos",
+    "Microsoft",
+    "Meta/WRI"
+   ],
+   "falta": [
+    "lugar exacto de adoquin kiosco"
    ]
   },
   {
    "id": "Z30",
-   "predio": 1,
+   "area": 194.9,
    "poligono": [
     [
-     1075.5,
-     549.6
+     55.32,
+     20.29
     ],
     [
-     1077.6,
-     651.8
+     58.39,
+     0.94
     ],
     [
-     935.3,
-     651.8
+     46.78,
+     0.94
     ],
     [
-     935.3,
-     549.6
+     46.78,
+     20.29
     ]
    ],
-   "edificado": 0.26,
-   "sinDibujar": 0.49,
-   "elementos": [
-    {
-     "id": "025",
-     "parte": 0.15
-    },
-    {
-     "id": "017",
-     "parte": 0.11
-    },
-    {
-     "id": "032-8",
-     "parte": 0.26
-    }
+   "centro": [
+    51.86,
+    10.13
    ],
-   "pendientes": [
-    "niveles de «025»",
-    "niveles de «017»"
-   ]
+   "edificado": 0.63,
+   "arboles": 2,
+   "autos": 0,
+   "hay": [
+    "Gimnasio",
+    "Mantenimiento",
+    "2 árboles",
+    "barda"
+   ],
+   "hecho": [
+    "volumen de 2 niveles con retícula de marcos",
+    "volumen de 1 nivel con cancel de vidrio",
+    "copas con altura medida",
+    "reja"
+   ],
+   "fuentes": [
+    "Microsoft",
+    "Plano",
+    "Fotos",
+    "Meta/WRI",
+    "OSM"
+   ],
+   "falta": []
   },
   {
    "id": "Z31",
-   "predio": 1,
+   "area": 194.9,
    "poligono": [
     [
-     200.1,
-     642.4
+     -44.98,
+     14.4
     ],
     [
-     350.6,
-     642.4
+     -56.54,
+     29.01
     ],
     [
-     350.6,
-     738.4
+     -37.42,
+     29.01
     ],
     [
-     200.1,
-     738.4
+     -37.42,
+     14.4
     ]
    ],
-   "edificado": 0.13,
-   "sinDibujar": 0.25,
-   "elementos": [
-    {
-     "id": "060",
-     "parte": 0.13
-    },
-    {
-     "id": "039",
-     "parte": 0.63
-    }
+   "centro": [
+    -44.51,
+    22.76
    ],
-   "pendientes": [
-    "niveles de «060»"
-   ]
+   "edificado": 0,
+   "arboles": 5,
+   "autos": 0,
+   "hay": [
+    "Jardín de la esquina Carpio y Plan de Ayala",
+    "Estacionamiento posterior",
+    "5 árboles",
+    "barda"
+   ],
+   "hecho": [
+    "césped",
+    "piso y cajones",
+    "copas con altura medida",
+    "reja"
+   ],
+   "fuentes": [
+    "Plano",
+    "Meta/WRI",
+    "OSM"
+   ],
+   "falta": []
   },
   {
    "id": "Z32",
-   "predio": 1,
+   "area": 194.9,
    "poligono": [
     [
-     452,
-     785
+     -20.11,
+     25.66
     ],
     [
-     350.6,
-     785
+     -20.11,
+     14.4
     ],
     [
-     350.6,
-     642.4
+     -37.42,
+     14.4
     ],
     [
-     452,
-     642.4
+     -37.42,
+     25.66
     ]
    ],
-   "edificado": 0.74,
-   "sinDibujar": 0.14,
-   "elementos": [
-    {
-     "id": "060",
-     "parte": 0.74
-    },
-    {
-     "id": "039",
-     "parte": 0.11
-    }
+   "centro": [
+    -28.77,
+    20.03
    ],
-   "pendientes": [
-    "niveles de «060»"
+   "edificado": 0.55,
+   "arboles": 0,
+   "autos": 0,
+   "hay": [
+    "Edificio de Gobierno"
+   ],
+   "hecho": [
+    "volumen de 4 niveles con ventana corrida"
+   ],
+   "fuentes": [
+    "OSM",
+    "Plano",
+    "Fotos"
+   ],
+   "falta": [
+    "niveles de «Edificio de Gobierno»",
+    "fachada de «Edificio de Gobierno»"
    ]
   },
   {
    "id": "Z33",
-   "predio": 1,
+   "area": 194.9,
    "poligono": [
     [
-     553.4,
-     785
+     -8.11,
+     14.4
     ],
     [
-     452,
-     785
+     -20.11,
+     14.4
     ],
     [
-     452,
-     642.4
+     -20.11,
+     30.65
     ],
     [
-     553.4,
-     642.4
+     -8.11,
+     30.65
     ]
    ],
-   "edificado": 0.76,
-   "sinDibujar": 0.16,
-   "elementos": [
-    {
-     "id": "060",
-     "parte": 0.76
-    },
-    {
-     "id": "039",
-     "parte": 0.03
-    },
-    {
-     "id": "032-5",
-     "parte": 0.05
-    }
+   "centro": [
+    -14.11,
+    22.52
    ],
-   "pendientes": [
-    "niveles de «060»"
+   "edificado": 0.77,
+   "arboles": 0,
+   "autos": 0,
+   "hay": [
+    "Edificio de Gobierno",
+    "Jardín frente a Gobierno"
+   ],
+   "hecho": [
+    "volumen de 4 niveles con ventana corrida",
+    "césped"
+   ],
+   "fuentes": [
+    "OSM",
+    "Plano",
+    "Fotos"
+   ],
+   "falta": [
+    "niveles de «Edificio de Gobierno»",
+    "fachada de «Edificio de Gobierno»"
    ]
   },
   {
    "id": "Z34",
-   "predio": 1,
+   "area": 194.9,
    "poligono": [
     [
-     654.7,
-     642.4
+     3.88,
+     14.4
     ],
     [
-     654.7,
-     785
+     -8.11,
+     14.4
     ],
     [
-     553.4,
-     785
+     -8.11,
+     30.65
     ],
     [
-     553.4,
-     642.4
+     3.88,
+     30.65
     ]
    ],
-   "edificado": 0.92,
-   "sinDibujar": 0.05,
-   "elementos": [
-    {
-     "id": "050",
-     "parte": 0.64
-    },
-    {
-     "id": "060",
-     "parte": 0.28
-    },
-    {
-     "id": "032-5",
-     "parte": 0.03
-    }
+   "centro": [
+    -2.11,
+    22.52
    ],
-   "pendientes": [
-    "niveles de «050»",
-    "niveles de «060»"
+   "edificado": 0.9,
+   "arboles": 0,
+   "autos": 0,
+   "hay": [
+    "Edificio de Gobierno",
+    "Edificio de Aulas"
+   ],
+   "hecho": [
+    "volumen de 4 niveles con ventana corrida"
+   ],
+   "fuentes": [
+    "OSM",
+    "Plano",
+    "Fotos",
+    "Documentos"
+   ],
+   "falta": [
+    "niveles de «Edificio de Gobierno»",
+    "fachada de «Edificio de Gobierno»",
+    "fachada de «Edificio de Aulas»"
    ]
   },
   {
    "id": "Z35",
-   "predio": 1,
+   "area": 194.9,
    "poligono": [
     [
-     654.7,
-     759.5
+     15.88,
+     30.65
     ],
     [
-     654.7,
-     651.8
+     15.88,
+     14.4
     ],
     [
-     788.8,
-     651.8
+     3.88,
+     14.4
     ],
     [
-     788.8,
-     759.5
+     3.88,
+     30.65
     ]
    ],
-   "edificado": 0.9,
-   "sinDibujar": 0.1,
-   "elementos": [
-    {
-     "id": "050",
-     "parte": 0.66
-    },
-    {
-     "id": "070",
-     "parte": 0.23
-    }
+   "centro": [
+    9.88,
+    22.52
    ],
-   "pendientes": [
-    "niveles de «050»",
-    "niveles de «070»"
+   "edificado": 1,
+   "arboles": 0,
+   "autos": 0,
+   "hay": [
+    "Edificio de Aulas"
+   ],
+   "hecho": [
+    "volumen de 4 niveles con ventana corrida"
+   ],
+   "fuentes": [
+    "OSM",
+    "Plano",
+    "Fotos",
+    "Documentos"
+   ],
+   "falta": [
+    "fachada de «Edificio de Aulas»"
    ]
   },
   {
    "id": "Z36",
-   "predio": 1,
+   "area": 194.9,
    "poligono": [
     [
-     933.7,
-     751.5
+     52.9,
+     35.59
     ],
     [
-     788.8,
-     751.5
+     55.32,
+     20.29
     ],
     [
-     788.8,
-     651.8
+     41.37,
+     20.29
     ],
     [
-     933.7,
-     651.8
+     41.37,
+     35.59
     ]
    ],
-   "edificado": 0.73,
-   "sinDibujar": 0.09,
-   "elementos": [
-    {
-     "id": "070",
-     "parte": 0.73
-    },
-    {
-     "id": "032-7",
-     "parte": 0.18
-    }
+   "centro": [
+    47.76,
+    27.7
    ],
-   "pendientes": [
-    "niveles de «070»"
+   "edificado": 0.58,
+   "arboles": 0,
+   "autos": 0,
+   "hay": [
+    "Auditorio",
+    "Mantenimiento",
+    "barda"
+   ],
+   "hecho": [
+    "volumen de 2 niveles de muros ciegos",
+    "volumen de 1 nivel con cancel de vidrio",
+    "reja"
+   ],
+   "fuentes": [
+    "Plano",
+    "Fotos",
+    "OSM"
+   ],
+   "falta": [
+    "niveles de «Auditorio»",
+    "fachada de «Auditorio»"
    ]
   },
   {
    "id": "Z37",
-   "predio": 1,
+   "area": 194.9,
    "poligono": [
     [
-     1077.6,
-     651.8
+     -56.54,
+     29.01
     ],
     [
-     1079.6,
-     751.5
+     -67,
+     42.23
     ],
     [
-     933.7,
-     751.5
+     -48.94,
+     45.04
     ],
     [
-     933.7,
-     651.8
+     -48.94,
+     29.01
     ]
    ],
-   "edificado": 0.81,
-   "sinDibujar": 0.16,
-   "elementos": [
-    {
-     "id": "070",
-     "parte": 0.64
-    },
-    {
-     "id": "025",
-     "parte": 0.16
-    },
-    {
-     "id": "032-8",
-     "parte": 0.04
-    }
+   "centro": [
+    -55.61,
+    37.38
    ],
-   "pendientes": [
-    "niveles de «070»",
-    "niveles de «025»"
-   ]
+   "edificado": 0.04,
+   "arboles": 4,
+   "autos": 0,
+   "hay": [
+    "Caseta de Vigilancia",
+    "Jardín de la esquina Carpio y Plan de Ayala",
+    "4 árboles",
+    "barda"
+   ],
+   "hecho": [
+    "volumen de 1 nivel con ventanas",
+    "césped",
+    "copas con altura medida",
+    "reja"
+   ],
+   "fuentes": [
+    "Plano",
+    "Fotos",
+    "Meta/WRI",
+    "OSM"
+   ],
+   "falta": []
   },
   {
    "id": "Z38",
-   "predio": 1,
+   "area": 194.9,
    "poligono": [
     [
-     66.2,
-     834.4
+     -48.94,
+     45.04
     ],
     [
-     183.4,
-     642.4
+     -37.42,
+     46.83
     ],
     [
-     200.1,
-     642.4
+     -37.42,
+     29.01
     ],
     [
-     200.1,
-     834.4
+     -48.94,
+     29.01
     ]
    ],
-   "edificado": 0,
-   "sinDibujar": 0.05,
-   "elementos": [
-    {
-     "id": "039",
-     "parte": 0.19
-    },
-    {
-     "id": "032-10",
-     "parte": 0.76
-    }
+   "centro": [
+    -43.08,
+    37.48
    ],
-   "pendientes": []
+   "edificado": 0.02,
+   "arboles": 2,
+   "autos": 2,
+   "hay": [
+    "Caseta de Vigilancia",
+    "Jardín de la esquina Carpio y Plan de Ayala",
+    "Estacionamiento delantero",
+    "Estacionamiento posterior",
+    "2 árboles",
+    "barda"
+   ],
+   "hecho": [
+    "volumen de 1 nivel con ventanas",
+    "césped",
+    "piso y cajones",
+    "copas con altura medida",
+    "reja"
+   ],
+   "fuentes": [
+    "Plano",
+    "Fotos",
+    "Meta/WRI",
+    "OSM"
+   ],
+   "falta": []
   },
   {
    "id": "Z39",
-   "predio": 1,
+   "area": 194.9,
    "poligono": [
     [
-     350.6,
-     738.4
+     -20.11,
+     36.91
     ],
     [
-     350.6,
-     834.4
+     -20.11,
+     25.66
     ],
     [
-     200.1,
-     834.4
+     -37.42,
+     25.66
     ],
     [
-     200.1,
-     738.4
+     -37.42,
+     36.91
     ]
    ],
-   "edificado": 0.13,
-   "sinDibujar": 0.78,
-   "elementos": [
-    {
-     "id": "060",
-     "parte": 0.13
-    },
-    {
-     "id": "039",
-     "parte": 0.09
-    }
+   "centro": [
+    -28.77,
+    31.29
    ],
-   "pendientes": [
-    "niveles de «060»"
-   ]
+   "edificado": 0,
+   "arboles": 0,
+   "autos": 0,
+   "hay": [
+    "Estacionamiento delantero",
+    "Jardín frente a Gobierno"
+   ],
+   "hecho": [
+    "piso y cajones",
+    "césped"
+   ],
+   "fuentes": [
+    "Plano"
+   ],
+   "falta": []
   },
   {
    "id": "Z40",
-   "predio": 1,
+   "area": 194.9,
    "poligono": [
     [
-     350.6,
-     880
+     -0.96,
+     40.83
     ],
     [
-     350.6,
-     785
+     -0.96,
+     30.65
     ],
     [
-     502.7,
-     785
+     -20.11,
+     30.65
     ],
     [
-     502.7,
-     880
+     -20.11,
+     40.83
     ]
    ],
-   "edificado": 0.14,
-   "sinDibujar": 0.16,
-   "elementos": [
-    {
-     "id": "060",
-     "parte": 0.14
-    },
-    {
-     "id": "038",
-     "parte": 0.06
-    },
-    {
-     "id": "032-9",
-     "parte": 0.64
-    }
+   "centro": [
+    -10.53,
+    35.74
    ],
-   "pendientes": [
-    "niveles de «060»"
-   ]
+   "edificado": 0,
+   "arboles": 0,
+   "autos": 0,
+   "hay": [
+    "Jardín frente a Gobierno",
+    "Estacionamiento delantero"
+   ],
+   "hecho": [
+    "césped",
+    "piso y cajones"
+   ],
+   "fuentes": [
+    "Plano"
+   ],
+   "falta": []
   },
   {
    "id": "Z41",
-   "predio": 1,
+   "area": 194.9,
    "poligono": [
     [
-     654.7,
-     785
+     15.88,
+     42.22
     ],
     [
-     654.7,
-     880
+     15.88,
+     30.65
     ],
     [
-     502.7,
-     880
+     -0.96,
+     30.65
     ],
     [
-     502.7,
-     785
+     -0.96,
+     42.22
     ]
    ],
-   "edificado": 0.24,
-   "sinDibujar": 0.48,
-   "elementos": [
-    {
-     "id": "050",
-     "parte": 0.18
-    },
-    {
-     "id": "060",
-     "parte": 0.06
-    },
-    {
-     "id": "038",
-     "parte": 0.21
-    },
-    {
-     "id": "032-9",
-     "parte": 0.07
-    }
+   "centro": [
+    7.46,
+    36.44
    ],
-   "pendientes": [
-    "niveles de «050»",
-    "niveles de «060»"
+   "edificado": 0.46,
+   "arboles": 0,
+   "autos": 0,
+   "hay": [
+    "Edificio de Aulas",
+    "Estacionamiento delantero"
+   ],
+   "hecho": [
+    "volumen de 4 niveles con ventana corrida",
+    "piso y cajones"
+   ],
+   "fuentes": [
+    "OSM",
+    "Plano",
+    "Fotos",
+    "Documentos"
+   ],
+   "falta": [
+    "fachada de «Edificio de Aulas»"
    ]
   },
   {
    "id": "Z42",
-   "predio": 1,
+   "area": 194.9,
    "poligono": [
     [
-     654.7,
-     867.3
+     28.62,
+     20.29
     ],
     [
-     654.7,
-     759.5
+     15.88,
+     20.29
     ],
     [
-     788.8,
-     759.5
+     15.88,
+     35.59
     ],
     [
-     788.8,
-     867.3
+     28.62,
+     35.59
     ]
    ],
-   "edificado": 0.55,
-   "sinDibujar": 0.31,
-   "elementos": [
-    {
-     "id": "050",
-     "parte": 0.42
-    },
-    {
-     "id": "070",
-     "parte": 0.13
-    },
-    {
-     "id": "038",
-     "parte": 0.14
-    }
+   "centro": [
+    22.25,
+    27.94
    ],
-   "pendientes": [
-    "niveles de «050»",
-    "niveles de «070»"
+   "edificado": 0.94,
+   "arboles": 0,
+   "autos": 0,
+   "hay": [
+    "Edificio de Aulas",
+    "Auditorio"
+   ],
+   "hecho": [
+    "volumen de 4 niveles con ventana corrida",
+    "volumen de 2 niveles de muros ciegos"
+   ],
+   "fuentes": [
+    "OSM",
+    "Plano",
+    "Fotos",
+    "Documentos"
+   ],
+   "falta": [
+    "fachada de «Edificio de Aulas»",
+    "niveles de «Auditorio»",
+    "fachada de «Auditorio»"
    ]
   },
   {
    "id": "Z43",
-   "predio": 1,
+   "area": 194.9,
    "poligono": [
     [
-     894,
-     851
+     34.47,
+     46.07
     ],
     [
-     820,
-     851
+     34.47,
+     35.59
     ],
     [
-     822,
-     975
+     15.88,
+     35.59
     ],
     [
-     788.8,
-     975
-    ],
-    [
-     788.8,
-     751.5
-    ],
-    [
-     894,
-     751.5
+     15.88,
+     46.07
     ]
    ],
-   "edificado": 0.38,
-   "sinDibujar": 0.2,
-   "elementos": [
-    {
-     "id": "070",
-     "parte": 0.38
-    },
-    {
-     "id": "038",
-     "parte": 0.28
-    },
-    {
-     "id": "032-11",
-     "parte": 0.14
-    }
+   "centro": [
+    25.18,
+    40.83
    ],
-   "pendientes": [
-    "niveles de «070»"
+   "edificado": 0.09,
+   "arboles": 2,
+   "autos": 0,
+   "hay": [
+    "Auditorio",
+    "Techumbre del estacionamiento delantero",
+    "Jardín frente al Auditorio",
+    "Estacionamiento delantero",
+    "2 árboles"
+   ],
+   "hecho": [
+    "volumen de 2 niveles de muros ciegos",
+    "techumbre sobre apoyos",
+    "césped",
+    "piso y cajones",
+    "copas con altura medida"
+   ],
+   "fuentes": [
+    "Plano",
+    "Fotos",
+    "Microsoft",
+    "Meta/WRI"
+   ],
+   "falta": [
+    "niveles de «Auditorio»",
+    "fachada de «Auditorio»"
    ]
   },
   {
    "id": "Z44",
-   "predio": 1,
+   "area": 194.9,
    "poligono": [
     [
-     1079.6,
-     751.5
+     41.37,
+     20.29
     ],
     [
-     1081,
-     824
+     28.62,
+     20.29
     ],
     [
-     899,
-     833
+     28.62,
+     35.59
     ],
     [
-     899,
-     851
-    ],
-    [
-     894,
-     851
-    ],
-    [
-     894,
-     751.5
+     41.37,
+     35.59
     ]
    ],
-   "edificado": 0.6,
-   "sinDibujar": 0.4,
-   "elementos": [
-    {
-     "id": "070",
-     "parte": 0.6
-    }
+   "centro": [
+    34.99,
+    27.94
    ],
-   "pendientes": [
-    "niveles de «070»"
+   "edificado": 0.98,
+   "arboles": 0,
+   "autos": 0,
+   "hay": [
+    "Auditorio"
+   ],
+   "hecho": [
+    "volumen de 2 niveles de muros ciegos"
+   ],
+   "fuentes": [
+    "Plano",
+    "Fotos"
+   ],
+   "falta": [
+    "niveles de «Auditorio»",
+    "fachada de «Auditorio»"
    ]
   },
   {
    "id": "Z45",
-   "predio": 1,
+   "area": 194.9,
    "poligono": [
     [
-     145.1,
-     975
+     51.14,
+     46.7
     ],
     [
-     63,
-     975
+     52.9,
+     35.59
     ],
     [
-     20,
-     910
+     34.47,
+     35.59
     ],
     [
-     66.2,
-     834.4
-    ],
-    [
-     145.1,
-     834.4
+     34.47,
+     46.7
     ]
    ],
-   "edificado": 0,
-   "sinDibujar": 0,
-   "elementos": [
-    {
-     "id": "032-10",
-     "parte": 1
-    }
+   "centro": [
+    43.25,
+    41.05
    ],
-   "pendientes": []
+   "edificado": 0.44,
+   "arboles": 4,
+   "autos": 0,
+   "hay": [
+    "Auditorio",
+    "Techumbre del estacionamiento delantero",
+    "4 árboles",
+    "barda"
+   ],
+   "hecho": [
+    "volumen de 2 niveles de muros ciegos",
+    "techumbre sobre apoyos",
+    "copas con altura medida",
+    "reja"
+   ],
+   "fuentes": [
+    "Plano",
+    "Fotos",
+    "Microsoft",
+    "Meta/WRI",
+    "OSM"
+   ],
+   "falta": [
+    "niveles de «Auditorio»",
+    "fachada de «Auditorio»"
+   ]
   },
   {
    "id": "Z46",
-   "predio": 1,
+   "area": 194.9,
    "poligono": [
     [
-     247.9,
-     975
+     -37.42,
+     46.83
     ],
     [
-     145.1,
-     975
+     -20.11,
+     49.52
     ],
     [
-     145.1,
-     834.4
+     -20.11,
+     36.91
     ],
     [
-     247.9,
-     834.4
+     -37.42,
+     36.91
     ]
    ],
-   "edificado": 0.08,
-   "sinDibujar": 0.07,
-   "elementos": [
-    {
-     "id": "acceso-carpio",
-     "parte": 0.02
-    },
-    {
-     "id": "036",
-     "parte": 0.08
-    },
-    {
-     "id": "038",
-     "parte": 0.36
-    },
-    {
-     "id": "039",
-     "parte": 0.08
-    },
-    {
-     "id": "032-10",
-     "parte": 0.49
-    }
+   "centro": [
+    -28.42,
+    42.57
    ],
-   "pendientes": []
+   "edificado": 0.01,
+   "arboles": 0,
+   "autos": 3,
+   "hay": [
+    "Estacionamiento delantero",
+    "barda"
+   ],
+   "hecho": [
+    "piso y cajones",
+    "reja"
+   ],
+   "fuentes": [
+    "Plano",
+    "OSM"
+   ],
+   "falta": []
   },
   {
    "id": "Z47",
-   "predio": 1,
+   "area": 194.9,
    "poligono": [
     [
-     350.6,
-     975
+     -20.11,
+     49.52
     ],
     [
-     247.9,
-     975
+     -0.96,
+     52.49
     ],
     [
-     247.9,
-     834.4
+     -0.96,
+     40.83
     ],
     [
-     350.6,
-     834.4
+     -20.11,
+     40.83
     ]
    ],
-   "edificado": 0,
-   "sinDibujar": 0.08,
-   "elementos": [
-    {
-     "id": "038",
-     "parte": 0.92
-    }
+   "centro": [
+    -10.07,
+    45.95
    ],
-   "pendientes": []
+   "edificado": 0.15,
+   "arboles": 0,
+   "autos": 2,
+   "hay": [
+    "CAE",
+    "Estacionamiento delantero",
+    "barda"
+   ],
+   "hecho": [
+    "volumen de 1 nivel con ventanas",
+    "piso y cajones",
+    "reja"
+   ],
+   "fuentes": [
+    "Plano",
+    "Fotos",
+    "OSM"
+   ],
+   "falta": []
   },
   {
    "id": "Z48",
-   "predio": 1,
+   "area": 194.9,
    "poligono": [
     [
-     502.7,
-     975
+     -0.96,
+     52.49
     ],
     [
-     350.6,
-     975
+     15.88,
+     55.11
     ],
     [
-     350.6,
-     880
+     15.88,
+     42.22
     ],
     [
-     502.7,
-     880
+     -0.96,
+     42.22
     ]
    ],
-   "edificado": 0.11,
-   "sinDibujar": 0,
-   "elementos": [
-    {
-     "id": "024",
-     "parte": 0.11
-    },
-    {
-     "id": "038",
-     "parte": 1
-    }
+   "centro": [
+    7.78,
+    48.04
    ],
-   "pendientes": []
+   "edificado": 0,
+   "arboles": 0,
+   "autos": 5,
+   "hay": [
+    "Estacionamiento delantero",
+    "barda"
+   ],
+   "hecho": [
+    "piso y cajones",
+    "reja"
+   ],
+   "fuentes": [
+    "Plano",
+    "OSM"
+   ],
+   "falta": []
   },
   {
    "id": "Z49",
-   "predio": 1,
+   "area": 194.9,
    "poligono": [
     [
-     654.7,
-     880
+     15.88,
+     55.11
     ],
     [
-     654.7,
-     975
+     34.47,
+     57.99
     ],
     [
-     502.7,
-     975
+     34.47,
+     46.07
     ],
     [
-     502.7,
-     880
+     15.88,
+     46.07
     ]
    ],
-   "edificado": 0.06,
-   "sinDibujar": 0,
-   "elementos": [
-    {
-     "id": "024",
-     "parte": 0.06
-    },
-    {
-     "id": "038",
-     "parte": 1
-    }
+   "centro": [
+    25.6,
+    51.34
    ],
-   "pendientes": []
+   "edificado": 0.09,
+   "arboles": 0,
+   "autos": 0,
+   "hay": [
+    "Techumbre del estacionamiento delantero",
+    "Estacionamiento delantero",
+    "barda"
+   ],
+   "hecho": [
+    "techumbre sobre apoyos",
+    "piso y cajones",
+    "reja"
+   ],
+   "fuentes": [
+    "Microsoft",
+    "Fotos",
+    "Plano",
+    "OSM"
+   ],
+   "falta": []
   },
   {
    "id": "Z50",
-   "predio": 1,
+   "area": 194.9,
    "poligono": [
     [
-     788.8,
-     975
+     34.47,
+     57.99
     ],
     [
-     654.7,
-     975
+     48.99,
+     60.25
     ],
     [
-     654.7,
-     867.3
+     51.14,
+     46.7
     ],
     [
-     788.8,
-     867.3
+     34.47,
+     46.7
     ]
    ],
-   "edificado": 0,
-   "sinDibujar": 0,
-   "elementos": [
-    {
-     "id": "038",
-     "parte": 1
-    }
+   "centro": [
+    42.53,
+    52.8
    ],
-   "pendientes": []
+   "edificado": 0.51,
+   "arboles": 0,
+   "autos": 0,
+   "hay": [
+    "Techumbre del estacionamiento delantero",
+    "barda"
+   ],
+   "hecho": [
+    "techumbre sobre apoyos",
+    "reja"
+   ],
+   "fuentes": [
+    "Microsoft",
+    "Fotos",
+    "OSM"
+   ],
+   "falta": []
   }
  ]
 }

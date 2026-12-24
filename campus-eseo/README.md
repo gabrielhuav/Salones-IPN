@@ -1,54 +1,32 @@
 # ESEO
 
-Escuela Superior de Enfermería y Obstetricia, en Prolongación de Carpio y Plan de Ayala, Casco de Santo Tomás, Miguel Hidalgo, Ciudad de México. Abrir [index.html](index.html) para consultar cada lugar en planta o en relieve.
+Escuela Superior de Enfermería y Obstetricia del IPN, en Prolongación de Carpio y Plan de Ayala, Casco de Santo Tomás, Ciudad de México. Abre [el croquis](index.html) para buscar un lugar, o el [visor de maquetas](../generador-planteles/Visor_planteles_autonomo.html) para verla en 3D.
 
-**Estado:** croquis e inventario listos. El mapa móvil 3D (GLB, planos PNG y georreferencia) está pendiente de las huellas de OpenStreetMap y de la imagen aérea.
+![Plano 2D](plano_2d.png)
 
-## Fuentes
+| Archivo | Contenido |
+| --- | --- |
+| [REVISION_50_ZONAS.md](REVISION_50_ZONAS.md) | Qué hay en cada zona, qué se hizo, con qué fuente y qué falta. |
+| [FUENTES.md](FUENTES.md) | De dónde sale cada dato, con su licencia. |
+| [MAPA_MOVIL.md](MAPA_MOVIL.md) | Ficha del plano y del modelo que usa la app. |
+| [correspondencia.json](correspondencia.json) | Identificación, niveles y fachada de cada construcción. |
+| [huellas-plano.json](huellas-plano.json) | Lo medido sobre el plano oficial. |
+| [arquitectura.json](arquitectura.json) | Piezas propias, con su certeza. |
 
-- [Infraestructura de la ESEO](https://www.eseo.ipn.mx/conocenos/instalaciones.html): planta de conjunto de marzo de 2019, de la División de Infraestructura Física del IPN, con claves y fotos.
-- [Memoria del programa de licenciatura, CGFIE](https://www.siie.cgfie.ipn.mx/_documents/pdf_programas/eseo.pdf): aulas, laboratorios, aforos, estacionamientos e historia del edificio.
-- [Guía CDMX del IPN, campus Santo Tomás](https://www.dev.desarrolloweb.ipn.mx/assets/files/riv/docs/2025/MapaIPN/unidades-ipn-cdmx-ipn.pdf): posición de la escuela entre calles y vecinos.
+## Qué es aproximado
 
-Consulta del 24 de diciembre de 2026. Las láminas y fotos no se guardan en el repositorio.
+- **Niveles de Gobierno.** Los cuatro niveles se dedujeron de la superficie construida del plano. Los de Aulas sí están documentados.
+- **Fachadas de Aulas, Gobierno y Auditorio.** No hallé foto exterior. Las del gimnasio, cuadrilátero, kiosco, cafetería, mantenimiento, caseta y CAE siguen las fotos oficiales.
+- **Dos construcciones junto a la cancha.** Las detectó Google y el plano no las trae; quedan sin identificar.
+- **Árboles.** Marcan masas reales; cada tronco es una estimación. Autos y personas son decorativos.
 
-## Cómo leer el croquis
+## Volver a generarlo
 
-- Es la única de las seis con dato métrico. La superficie de terreno del plano, 9 573.04 m², da 0.115 m por unidad del croquis.
-- La cancha de voleibol comprueba esa escala: sin la franja azul mide unos 17 × 9 m, y la reglamentaria es de 18 × 9 m.
-- La superficie construida es de 8 570.22 m² y las huellas dibujadas suman unos 3 190 m². Son 2.7 niveles en promedio, sin que el plano diga cuántos tiene cada edificio.
-- El norte queda arriba, como en el plano. Colinda al norte con la ENCB y al oriente con Canal Once.
-- Las alturas distinguen volúmenes; no son medidas.
-
-## Inventario de edificios
-
-14 volúmenes: 13 con nombre o número oficial y 1 sin identificar.
-
-| ID | Nombre | Niveles | Origen de los niveles |
-| --- | --- | ---: | --- |
-| `050` | Edificio de Aulas | — | Sin dato en las fuentes consultadas. |
-| `060` | Edificio de Gobierno | — | Sin dato en las fuentes consultadas. |
-| `070` | Auditorio | — | Sin dato en las fuentes consultadas. |
-| `080` | Biblioteca | — | Sin dato en las fuentes consultadas. |
-| `090` | Sala de Audiovisual | — | Sin dato en las fuentes consultadas. |
-| `040` | Área Sindical | — | Sin dato en las fuentes consultadas. |
-| `cuerpo-poniente-040` | Cuerpo contiguo al Área Sindical (sin identificar) | — | Sin dato en las fuentes consultadas. |
-| `014` | Cafetería | 1 | Un nivel visible en la foto institucional. |
-| `002` | Cuadrilátero | 1 | Un nivel visible en la foto institucional. |
-| `017` | Gimnasio | — | Sin dato en las fuentes consultadas. |
-| `025` | Mantenimiento | — | Sin dato en las fuentes consultadas. |
-| `046` | Subestación Eléctrica | 1 | Instalación de un nivel; estimado. |
-| `036` | Caseta de Vigilancia | 1 | Un nivel visible en la foto institucional. |
-| `024` | CAE | 1 | Un nivel visible en la foto institucional. |
-
-Los usos por piso y los rasgos de fachada que servirán para la maqueta están en el campo `detalle` de [mapa.js](mapa.js).
-
-## Revisión por 50 zonas
-
-[Registro de las 50 zonas](REVISION_50_ZONAS.md): qué hay en cada una, cuánto está edificado y qué falta.
-
-## Por confirmar
-
-- Niveles de los edificios 050, 060, 070 y 080.
-- Uso del cuerpo sin clave junto al Área Sindical.
-- La memoria del programa cita un estacionamiento subterráneo y una azotea verde que el plano no ubica.
+```sh
+python3 generador-planteles/descargar_overture.py eseo
+python3 casco-santo-tomas/eseo.py --copas
+node generador-planteles/construir-maqueta.mjs eseo
+node generador-planteles/servidor.mjs            # exportar GLB y PNG desde el visor
+node casco-santo-tomas/zonas.mjs eseo
+node generador-planteles/documentar.mjs eseo
+```
