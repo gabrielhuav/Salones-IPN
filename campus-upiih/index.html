@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>UPIIH · Mapa 3D · Salones IPN</title>
+  <!-- Abierto como archivo, el navegador bloquea los módulos y los JSON: se usa el visor autónomo. -->
+  <script data-solo-servido>if (location.protocol === 'file:') location.replace('Visor_UPIIH_autonomo.html');</script>
+  <script type="importmap">{"imports":{"three":"../campus-escom/vendor/three.module.js","orbit":"../campus-escom/vendor/OrbitControls.js","exporter":"../campus-escom/vendor/GLTFExporter.js","modelo":"./modelo.js","efectos":"../campus-escom/efectos.js","efectos-solar":"../campus-escom/efectos-solar.js","acabado-planteles":"../generador-planteles/acabado-planteles.js","sky":"../campus-escom/vendor/Sky.js","post-composer":"../campus-escom/vendor/EffectComposer.js","post-pass":"../campus-escom/vendor/Pass.js","post-shader":"../campus-escom/vendor/ShaderPass.js","post-mask":"../campus-escom/vendor/MaskPass.js","post-render":"../campus-escom/vendor/RenderPass.js","post-gtao":"../campus-escom/vendor/GTAOPass.js","post-bloom":"../campus-escom/vendor/UnrealBloomPass.js","post-output":"../campus-escom/vendor/OutputPass.js","post-smaa":"../campus-escom/vendor/SMAAPass.js","shader-copy":"../campus-escom/vendor/CopyShader.js","shader-gtao":"../campus-escom/vendor/GTAOShader.js","shader-poisson":"../campus-escom/vendor/PoissonDenoiseShader.js","shader-luminosity":"../campus-escom/vendor/LuminosityHighPassShader.js","shader-output":"../campus-escom/vendor/OutputShader.js","shader-smaa":"../campus-escom/vendor/SMAAShader.js","simplex-noise":"../campus-escom/vendor/SimplexNoise.js"}}</script>
+  <style>
+    :root{font:15px/1.45 "Segoe UI",Arial,sans-serif;color:#262326;background:#edf1ed}
+    *{box-sizing:border-box}
+    body{margin:0;display:grid;grid-template-columns:20rem 1fr;height:100vh;height:100dvh}
+    aside{padding:1rem 1.1rem;background:#faf9f6;border-right:1px solid #d1cec4;overflow:auto}
+    h1{font-size:1.35rem;margin:.2rem 0 .3rem}
+    h2{font-size:.95rem;margin:1.1rem 0 .3rem}
+    a{color:#741d3c}
+    .eyebrow{color:#741d3c;font-weight:650;font-size:.8rem;letter-spacing:.04em;text-transform:uppercase}
+    .fila{display:flex;gap:.4rem;margin:.4rem 0}
+    button,select{font:inherit;padding:.45rem .6rem;border:1px solid #c9c3b8;border-radius:6px;background:white;cursor:pointer;text-align:left}
+    .fila button{flex:1;text-align:center} select{width:100%}
+    button[aria-pressed=true]{background:#741d3c;color:white;border-color:#741d3c}
+    label.capa{display:flex;gap:.5rem;align-items:center;margin:.3rem 0}
+    label.hora{display:block;margin:.5rem 0} label.hora input{width:100%}
+    #ficha{border:1px solid #d7d1c5;border-radius:8px;background:white;padding:.6rem .7rem;font-size:.9rem;margin-top:.6rem}
+    #ficha h3{margin:0 0 .3rem;font-size:1rem} #ficha p{margin:.3rem 0} #ficha ul{margin:.3rem 0;padding-left:1.1rem}
+    .chip{display:inline-block;border-radius:4px;padding:0 .35rem;font-size:.78rem;font-weight:650;color:white}
+    .leyenda{list-style:none;margin:.3rem 0;padding:0;font-size:.86rem} .leyenda li{margin:.2rem 0}
+    .leyenda i{display:inline-block;width:.8rem;height:.8rem;border-radius:3px;margin-right:.45rem;vertical-align:-1px}
+    .nota{font-size:.82rem;color:#5b554e}
+    main{position:relative;overflow:hidden} canvas{display:block}
+    #rotulos{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+    .rotulo{position:absolute;transform:translate(-50%,-100%);background:#fffdf8e6;border:1px solid #c9c3b8;border-radius:4px;padding:0 .35rem;font-size:.78rem;font-weight:600;white-space:nowrap}
+    .rotulo.zona{background:#741d3cd9;color:white;border:0;font-weight:500;transform:translate(-50%,-50%)} .rotulo.C{border-color:#e39a22;border-style:dashed}
+    #watermark{position:absolute;right:10px;bottom:8px;background:#ffffffd9;color:#741d3c;font-weight:650;font-size:.8rem;padding:.15rem .5rem;border-radius:4px;pointer-events:none}
+    @media (max-width:760px){body{grid-template-columns:1fr;grid-template-rows:58dvh 1fr} main{order:-1} aside{border-right:0;border-top:1px solid #d1cec4}}
+  </style>
+</head>
+<body>
+<aside>
+  <div class="eyebrow">Salones IPN</div>
+  <h1>UPIIH · Campus Hidalgo</h1>
+  <p class="nota">Unidad Profesional Interdisciplinaria de Ingeniería, en San Agustín Tlaxiaca. Comparte el conjunto con el CECyT 16.</p>
+  <div class="fila"><button id="vista3d" aria-pressed="true">Vista 3D</button><button id="planta" aria-pressed="false">Planta 2D</button></div>
+  <select id="zona" aria-label="Ir a una zona"><option value="">Todo el conjunto</option></select>
+  <h2>Capas</h2>
+  <label class="capa"><input id="conRotulos" type="checkbox" checked>Nombres de edificios</label>
+  <label class="capa"><input id="conZonas" type="checkbox">Rejilla de 50 zonas</label>
+  <label class="capa"><input id="conCerteza" type="checkbox">Colorear por certeza</label>
+  <label class="capa"><input id="conVida" type="checkbox" checked>Autos y personas</label>
+  <label class="capa"><input id="conMatorral" type="checkbox" checked>Matorral</label>
+  <label class="capa"><input id="conMarca" type="checkbox" checked>Marca en la maqueta</label>
+  <label class="hora">Hora: <output id="horaTexto">14:30</output><input id="hora" type="range" min="5" max="22" step="0.25" value="14.5"></label>
+  <button id="exportar">Exportar GLB y PNG</button>
+  <div id="ficha" aria-live="polite"></div>
+  <h2>Certeza</h2>
+  <ul class="leyenda" id="leyenda"></ul>
+  <p class="nota">El contorno ámbar punteado y el signo ≈ marcan construcciones con posición o tamaño estimados. El terreno se dibuja plano: faltan sus cotas.</p>
+  <h2>Fuentes</h2>
+  <div class="nota" id="fuentes"></div>
+</aside>
+<main id="lienzo"><div id="rotulos"></div><div id="watermark">copyright @gabrielhuav</div></main>
+<script type="module" src="visor.js"></script>
+</body>
+</html>

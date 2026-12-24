@@ -63,10 +63,12 @@ try {
   assert.deepEqual((await fs.readdir(path.join(salida, 'escom'))).sort(), ARCHIVOS_ESPERADOS['3d'], 'escom: archivos inesperados');
   assert.deepEqual((await fs.readdir(path.join(salida, 'comun'))).sort(), ['visor.css', 'visor.js'], 'comun: archivos inesperados');
 
-  // Visores 3D propios de un plantel · aviso fijo, regreso y un solo archivo.
+  // Visores 3D propios de un plantel · aviso fijo, regreso, sin exportación ni casilla de marca, y un solo archivo.
   for (const {slug, tipo} of PLANTELES.filter(p => p.tipo === 'visor')) {
     const html = await leer(salida, slug, 'index.html');
-    assert.ok(html.startsWith('<!doctype html>\n<html lang="es" data-copyright="fijo">') && html.includes('copyright @gabrielhuav</div>') && html.includes('<a href="../"'), `${slug}: aviso fijo y regreso`);
+    assert.match(html, /<html lang="es" data-copyright="fijo">/, `${slug}: falta la marca de copia publicada`);
+    assert.ok(html.includes('copyright @gabrielhuav</div>') && html.includes('<a href="../"'), `${slug}: falta el aviso o el regreso`);
+    assert.ok(!html.includes('id="exportar"') && !html.includes('id="conMarca"'), `${slug}: no se publica la exportación ni la casilla de marca`);
     assert.doesNotMatch(html, /<script[^>]+src=/, `${slug}: no debe cargar archivos externos`);
     assert.deepEqual((await fs.readdir(path.join(salida, slug))).sort(), ARCHIVOS_ESPERADOS[tipo], `${slug}: archivos inesperados`);
   }

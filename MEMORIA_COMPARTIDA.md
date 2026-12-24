@@ -150,3 +150,12 @@ Petición de Gabriel (23 dic): igualar el detalle de los campus del IPN con el d
 - **Evidencia:** GLB de 4,0 a 14,3 MB y de unos 128 000 a unos 310 000 triángulos con la capa horneada; mallas de `world` de 4 700 a 2 300. Verificadores de ESCOM y del sitio en verde. **Sin probar en un teléfono:** revisar tiempo de carga y memoria antes de publicar en tiendas.
 - **Supuestos y pendientes:** en el registro (puentes 1 y 2, andador norte, estacionamiento oriente, color de azoteas).
 - **Alcance en Salones UAM:** `taller-zonas.js` y la regla de árboles fuera de canchas son reutilizables; no se tocó su repositorio.
+
+## UPIIH · mapa 3D nuevo en 50 zonas · 24 de diciembre de 2026
+
+Rama `detalle/upiih`. Petición de Gabriel: agregar las escuelas del IPN que faltan, con 50 zonas por campus. UPIIH tiene carpeta, visor y comprobador propios (`verificar-campus-upiih.mjs`) y no pasa por `generador-planteles/`, porque Esri y OSM no estaban disponibles.
+
+- **Base:** croquis y fotos del Programa Interno de Protección Civil del CECyT 16, ajustados a los centros de ocho edificios en OSM. Error interno de 2.58 m. Google Maps no se usó.
+- **Certeza a la vista:** cada elemento lleva fuente, evidencia y una letra (A documentado, B parcial, C aproximado, D ilustrativo). Lo C se dibuja con contorno ámbar punteado. Es reutilizable en Salones UAM para sedes sin levantamiento.
+- **Sitio:** `sitio-web/` acepta planteles de tipo `visor`, con su propio visor 3D autónomo.
+- **Pendiente:** contraste con Esri y OSM, lindero del predio, desniveles, Cafetería UPIIH, selector de ESCOM e integración en la app. Ver `campus-upiih/FUENTES.md`.

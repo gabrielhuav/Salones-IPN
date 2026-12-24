@@ -1,0 +1,16 @@
+[
+  {"nombre": "01-aerea-sur", "nota": "Mismo encuadre que la foto aérea del IPN (fig. 3.2).", "camara": [28, 62, 212], "objetivo": [24, 0, 40], "fov": 58},
+  {"nombre": "02-planta", "planta": [-170, -115, 230, 180], "tamano": [1600, 1180]},
+  {"nombre": "03-edificio-1", "nota": "Comparar con la fig. 3.3.", "camara": [150, 2.2, 84], "objetivo": [60, 9, 46], "fov": 58},
+  {"nombre": "04-plaza", "nota": "Comparar con la fig. 3.6.", "camara": [44, 11.5, -58], "objetivo": [50, 2, 20], "fov": 62},
+  {"nombre": "05-edificios-2-a-5", "nota": "Comparar con la fig. 3.5.", "camara": [66, 2.2, 74], "objetivo": [18, 6, 5], "fov": 70},
+  {"nombre": "06-laboratorios-pesados", "nota": "Comparar con la fig. 3.8.", "camara": [-62, 2.2, -14], "objetivo": [-92, 5, 10], "fov": 62},
+  {"nombre": "07-laboratorios-ligeros", "nota": "Comparar con la fig. 3.10.", "camara": [-62, 2.6, -14], "objetivo": [-74, 5, -50], "fov": 62},
+  {"nombre": "08-cafeteria", "nota": "Comparar con la fig. 3.9.", "camara": [-28, 9, -76], "objetivo": [-62, 2, -84], "fov": 58},
+  {"nombre": "09-taller", "nota": "Comparar con la fig. 3.11.", "camara": [158, 2.4, 112], "objetivo": [178, 3, 132], "fov": 62},
+  {"nombre": "10-acceso", "nota": "Comparar con la fig. 3.12.", "camara": [168, 2.4, 96], "objetivo": [204, 2, 86], "fov": 58},
+  {"nombre": "11-pasillo-4-5", "nota": "Comparar con la fig. 3.7.", "camara": [-10, 2.2, -54.5], "objetivo": [40, 3.6, -52], "fov": 66},
+  {"nombre": "12-estacionamiento", "camara": [-60, 16, 160], "objetivo": [60, 0, 100], "fov": 55},
+  {"nombre": "13-certeza", "certeza": true, "camara": [40, 150, 270], "objetivo": [30, 0, 30], "fov": 50},
+  {"nombre": "14-zonas", "zonas": true, "planta": [-170, -115, 230, 180], "tamano": [1600, 1180]}
+]

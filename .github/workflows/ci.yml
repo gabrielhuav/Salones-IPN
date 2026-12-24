@@ -19,6 +19,7 @@ jobs:
           node-version: '22'
           package-manager-cache: false
       - run: node verificar-campus-escom.mjs
+      - run: node verificar-campus-upiih.mjs
 
   sitio:
     name: Sitio de mapas en GitHub Pages

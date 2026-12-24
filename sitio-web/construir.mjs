@@ -19,7 +19,7 @@ const aqui = path.dirname(fileURLToPath(import.meta.url));
 export const raiz = path.resolve(aqui, '..');
 export const SALIDA_PREDETERMINADA = path.join(raiz, 'docs', 'mapas');
 
-// ESCOM es la maqueta 3D; los otros siete son croquis SVG. ESCOM no pide JSON por fetch fuera de
+// ESCOM es la maqueta 3D; siete son croquis SVG y los de tipo «visor» traen su propio visor 3D autónomo. ESCOM no pide JSON por fetch fuera de
 // http: (en Pages usa los datos incrustados), así que su carpeta sólo lleva index.html.
 export const PLANTELES = [
   {slug: 'escom', carpeta: 'campus-escom', tipo: '3d'},
@@ -31,6 +31,7 @@ export const PLANTELES = [
   {slug: 'upiicsa', carpeta: 'campus-upiicsa', tipo: 'svg'},
   {slug: 'upiita', carpeta: 'campus-upiita', tipo: 'svg'},
   {slug: 'upiit', carpeta: 'campus-upiit', tipo: 'visor', archivo: 'Visor_UPIIT_autonomo.html'},
+  {slug: 'upiih', carpeta: 'campus-upiih', tipo: 'visor', archivo: 'Visor_UPIIH_autonomo.html'},
 ];
 export const ARCHIVOS_ESPERADOS = {'3d': ['index.html'], svg: ['index.html', 'mapa.js'], visor: ['index.html'], modelos: ['index.html']};
 
@@ -77,10 +78,11 @@ export function publicarVisor(html) {
   return publicarRutas(html, 'el selector de ESCOM');
 }
 
-/** Visor autónomo propio de un plantel: el aviso ya es fijo; sólo se marca la copia y se añade el regreso. */
+/** Visor 3D autónomo propio de un plantel: copia publicada con aviso fijo, sin exportación ni casilla de marca (si las trae) y con regreso a la portada. */
 export function publicarVisorPropio(html, slug) {
   html = unaVez(lf(html), '<html lang="es">', '<html lang="es" data-copyright="fijo">', `la etiqueta <html> de ${slug}`);
-  html = unaVez(html, '<aside>', '<aside>' + VOLVER, `el panel lateral de ${slug}`);
+  html = html.replace(/<label class="capa"><input id="conMarca"[^>]*>[^<]*<\/label>/g, '').replace('<button id="exportar">Exportar GLB y PNG</button>', '');
+  html = unaVez(html, '<aside>', '<aside>' + VOLVER, `el panel de ${slug}`);
   if (!html.includes('copyright @gabrielhuav</div>')) throw Error(`Falta el aviso de copyright en ${slug}.`);
   return html;
 }

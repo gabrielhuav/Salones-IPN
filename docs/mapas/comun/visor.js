@@ -14,6 +14,7 @@
     ['UPIICSA', '../upiicsa/', 'upiicsa'],
     ['UPIITA', '../upiita/', 'upiita'],
     ['UPIIT Tlaxcala (3D)', '../upiit/', ''],
+    ['UPIIH', '../upiih/', ''],
   ];
   const MODELOS_3D = '../modelos/';
   const principal = document.getElementById('visor');
