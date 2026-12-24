@@ -20,7 +20,7 @@ const S = 145, AULAS = {
 const ARISTAS = {
   1: {0: 'm', 1: 'm', 2: 'g', 3: 'm', 4: 'm', 5: 'm', 6: 'm', 7: 'm', 8: 'm', 9: 'm', 10: 'm', 11: 'v', 12: 'm'},
   2: {0: 'm', 1: 'm', 2: 'g', 3: 'm', 11: 'v', 12: 'm'}, 3: {2: 'g', 3: 'm', 6: 'v'}, 4: {2: 'g', 7: 'v', 8: 'v'}, LAB: {1: 'g', 4: 'g'},
-  5: {0: 'v', 3: 'v', 6: 'v', 9: 'v'},
+  5: {0: 'v', 3: 'v', 5: 'v', 6: 'v', 8: 'v', 9: 'v'},
 };
 const HUECO = {g: 2, v: .32, m: .14, i: .02};
 // Pasos peatonales de planta baja que ya reconoce la red (PEDESTRIAN_PASSAGES en route-space.js): se abren en el cuerpo del edificio.

@@ -26,7 +26,9 @@ export function crearTaller() {
     if (!m) { m = new THREE.MeshStandardMaterial({color, roughness: clase === 'vidrio' ? .25 : clase === 'metal' ? .5 : .88, side: clase === 'hoja' ? THREE.DoubleSide : THREE.FrontSide}); m.name = clase + '_' + color.slice(1); materiales.set(k, m); }
     return m;
   }
-  const esfera = new THREE.IcosahedronGeometry(1, 1);
+  // Esfera facetada con vértices compartidos (42 o 12): seis veces menos datos en el GLB que la geometría suelta de three.
+  const esferaDe = detalle => { const p = new THREE.IcosahedronGeometry(1, detalle).attributes.position, v = [], i = [], m = new Map(); for (let k = 0; k < p.count; k++) { const q = [p.getX(k), p.getY(k), p.getZ(k)], c = q.map(n => n.toFixed(3)).join(); if (!m.has(c)) { m.set(c, v.length); v.push(q); } i.push(m.get(c)); } return {v, i}; };
+  const esferas = [esferaDe(0), esferaDe(1)];
   const estorbos = [];
 
   /** datos: {evidencia: 'documentada' | 'observada' | 'ilustrativa', fuente: texto}. */
@@ -82,8 +84,8 @@ export function crearTaller() {
       },
       /** Bola de follaje, piedra o globo. */
       bola(nombre, x, y, zz, rx, ry, rz, clase, color, semilla = 0) {
-        colocar(x, y, zz, [0, semilla * 1.7, 0]); const c = cubo(clase, color), k = c.pos.length / 3, p = esfera.attributes.position;
-        for (let i = 0; i < p.count; i++) { const f = clase === 'follaje' ? .86 + .28 * Math.abs(Math.sin(p.getX(i) * 7.1 + p.getY(i) * 5.3 + p.getZ(i) * 9.7 + semilla)) : 1; vert(c, p.getX(i) * rx * f, p.getY(i) * ry * f, p.getZ(i) * rz * f, p.getX(i), p.getY(i), p.getZ(i)); c.idx.push(k + i); }
+        colocar(x, y, zz, [0, semilla * 1.7, 0]); const c = cubo(clase, color), k = c.pos.length / 3, {v: puntos, i: caras} = esferas[Math.max(rx, ry, rz) < .3 ? 0 : 1];
+        for (const [px, py, pz] of puntos) { const f = clase === 'follaje' ? .86 + .28 * Math.abs(Math.sin(px * 7.1 + py * 5.3 + pz * 9.7 + semilla)) : 1; vert(c, px * rx * f, py * ry * f, pz * rz * f, px, py, pz); } for (const j of caras) c.idx.push(k + j);
         anotar(nombre); estorbo(rx * 1.6, ry * 1.6, rz * 1.6); return z;
       },
       /** Polígono horizontal en coordenadas del marco: [[x, z]…]. */

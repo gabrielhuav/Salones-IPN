@@ -103,3 +103,13 @@ Petición de Gabriel: que los ocho planteles coincidan entre la app Android y Gi
 - **Correcciones detectadas en la validación visual:** se reubicaron dentro del polígono `data.site` dos setos poniente y un extremo de hilera (`referencia-zona-1.js`) y un árbol sureste (`referencia-zona-3.js`) que quedaban fuera de la barda perimetral; además se ajustaron las coordenadas de `OBSERVADO` en `fachadas-vista.js` (`LAB` 6 paneles solares al oriente de los lucernarios, `1` y `GOB`) para que ninguna pieza se omita silenciosamente.
 - **Evidencia:** `ESCOM_IPN.glb` **4.02 MB** (`4 015 308` bytes; sin marca `3.90 MB`), BBox global exacto `[-150, 155] × [-185, 170]`, `extensionsUsed: ['KHR_materials_unlit']`. Todos los verificadores y los 41 assets en APK/AAB comprobados byte a byte.
 - **Alcance en Salones UAM:** la unificación aplica a ESCOM en Salones IPN. En Salones UAM, la capa de vista de Azcapotzalco sigue siendo sólo web salvo que en su repositorio decidan adoptar el mismo horneado de `InstancedMesh` y tonos `AZOTEAS`.
+
+## Detalle de ESCOM por 50 zonas · 24 de diciembre de 2026
+
+Petición de Gabriel (23 dic): igualar el detalle de los campus del IPN con el de la UAM, 50 zonas por campus. Rama `detalle/escom`. [Registro por zona](campus-escom/REVISION_DETALLE_50_ZONAS_2026-12-24.md).
+
+- **Decisión:** las 50 zonas son lugares del plantel, no celdas; el detalle entra en `world`, así que viaja en el GLB y en el plano 2D (Android incluido), y cada grupo `Zona50_NN_…` lleva evidencia y fuente. Huellas, IDs, rutas, georreferencia y límites del PNG sin cambios.
+- **Corrección:** troncos y copas fuera de las tres canchas y de los edificios (visor, GLB y plano).
+- **Evidencia:** GLB de 4,0 a 14,3 MB y de unos 128 000 a unos 310 000 triángulos con la capa horneada; mallas de `world` de 4 700 a 2 300. Verificadores de ESCOM y del sitio en verde. **Sin probar en un teléfono:** revisar tiempo de carga y memoria antes de publicar en tiendas.
+- **Supuestos y pendientes:** en el registro (puentes 1 y 2, andador norte, estacionamiento oriente, color de azoteas).
+- **Alcance en Salones UAM:** `taller-zonas.js` y la regla de árboles fuera de canchas son reutilizables; no se tocó su repositorio.

@@ -91,7 +91,7 @@ const CAMBIOS = {
   '33': ['Corredores abiertos con salones 1008–1214, puertas, escalera, barandal, topiarios y luminarias.', 'documentada', 'Planos ESCOM 2022; jardín ilustrativo'],
   '34': ['Corredores abiertos con salones 2008–2213, puertas, escalera, barandal, tótem y luminarias.', 'documentada', 'Planos ESCOM 2022; jardín ilustrativo'],
   '35': ['Ventana corrida entre bandas de concreto, persianas, bajadas, equipos y jardinera al pie.', 'documentada', 'Plan de regreso 2020, p. 28; equipo ilustrativo'],
-  '36': ['Testeros ciegos de panel con número de edificio, en lugar de ventanas que no existen; jardín y banca.', 'documentada', 'Fotos públicas de Flickr 2011 y 2014; jardín ilustrativo'],
+  '36': ['Testeros ciegos de panel con número de edificio, en lugar de una retícula de ventanas sin sustento; jardín y banca.', 'documentada', 'Fotos públicas de Flickr 2011 y 2014; jardín ilustrativo'],
   '37': ['Ventana corrida con cancelería y equipos; franja ajardinada, bancas y andador hacia el estacionamiento.', 'documentada', 'Plan de regreso 2020, p. 28; jardín ilustrativo'],
   '38': ['Juntas, traslapes, tinacos, extractores, tubería y pretil con remate en las dos azoteas.', 'ilustrativa', 'Color y registros de Esri z19 (17 y 23 dic 2026)'],
   '39': ['Juntas y bandas de piso, jardineras con asiento, bancas y luminarias en los dos patios.', 'documentada', 'Planos ESCOM 2022 (patios); mobiliario ilustrativo'],
