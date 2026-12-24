@@ -1,0 +1,68 @@
+# UPIIT · Revisión por 50 zonas
+
+Revisión del 24 de diciembre de 2026, sede de Guillermo Valle. El predio de 20 428 m² se dividió en 50 zonas de 409 m², todas dentro del contorno. Van de poniente a oriente en diez franjas; en cada franja, del lindero norte al bulevar.
+
+Cada zona se miró por separado en la maqueta, desde arriba y a nivel de piso: piezas flotantes, edificios encimados y árboles o autos fuera de lugar.
+
+| Certeza | Significado | Zonas |
+| --- | --- | ---: |
+| Con huella | Tiene una construcción o el acceso trazado en una base abierta | 24 |
+| Lugar aproximado | Sólo tiene espacios que una fuente nombra o una huella dudosa | 22 |
+| Sin dato | Suelo libre: sólo se conoce el lindero | 4 |
+
+Una pieza cuenta si ocupa al menos 20 m² de la zona. El signo ≈ marca lo aproximado. Fachadas y alturas son supuestas en todas las zonas. Las siglas de fuente se explican en [FUENTES.md](FUENTES.md).
+
+<!-- tabla -->
+| Zona | Qué hay | Qué se modeló | Fuente | Certeza | Qué falta |
+| --- | --- | --- | --- | --- | --- |
+| Z01 | **Esquina poniente.** Vértice del predio sobre Justo Sierra. Empieza el patio poniente. | Patio poniente ≈ 324 m²; suelo sin confirmar 85 m² | Microsoft | Lugar aproximado | Confirmar si es pavimento y para qué se usa. |
+| Z02 | **Patio poniente, borde de Justo Sierra.** Pavimento claro pegado a la calle. | Patio poniente ≈ 371 m²; suelo sin confirmar 38 m² | Microsoft | Lugar aproximado | Confirmar si es pavimento y para qué se usa. |
+| Z03 | **Patio poniente, tramo sur.** El patio se angosta hacia el bulevar. | Patio poniente ≈ 330 m²; suelo sin confirmar 78 m² | Microsoft | Lugar aproximado | Confirmar si es pavimento y para qué se usa. |
+| Z04 | **Remate del patio poniente.** Punta del patio y suelo libre junto a la calle. | Patio poniente ≈ 117 m²; Ágora ≈ 22 m²; suelo sin confirmar 269 m² | Microsoft, IPN | Lugar aproximado | Qué cubre el suelo. |
+| Z05 | **Esquina de Justo Sierra y el bulevar.** Vértice sur del predio, con la mitad del ágora. | Ágora ≈ 140 m²; suelo sin confirmar 268 m² | IPN | Lugar aproximado | Lugar real del ágora. |
+| Z06 | **Patio poniente, lindero norte.** Pavimento claro junto al lindero con la tienda vecina. | Patio poniente ≈ 352 m²; suelo sin confirmar 57 m² | Microsoft | Lugar aproximado | Confirmar si es pavimento y para qué se usa. |
+| Z07 | **Centro del patio poniente.** Toda la zona es patio. | Patio poniente ≈ 409 m² | Microsoft | Lugar aproximado | Confirmar si es pavimento y para qué se usa. |
+| Z08 | **Patio frente a la curva del edificio.** Pavimento claro al surponiente de Gobierno. | Patio poniente ≈ 401 m² | Microsoft | Lugar aproximado | Confirmar si es pavimento y para qué se usa. |
+| Z09 | **Paso entre el patio y la explanada.** Suelo libre entre las dos superficies. | Patio poniente ≈ 91 m²; Explanada frontal ≈ 66 m²; Ágora ≈ 5 m²; suelo sin confirmar 247 m² | Microsoft, IPN | Lugar aproximado | Qué cubre el suelo. |
+| Z10 | **Explanada, extremo surponiente.** Borde de la explanada y parte del ágora. | Explanada frontal ≈ 227 m²; Ágora ≈ 58 m²; suelo sin confirmar 123 m² | IPN | Lugar aproximado | Borde de la explanada y lugar del ágora. |
+| Z11 | **Patio poniente, extremo oriente.** El patio llega a la punta noroeste de Gobierno. | Patio poniente ≈ 326 m²; suelo sin confirmar 83 m² | Microsoft | Lugar aproximado | Confirmar si es pavimento y para qué se usa. |
+| Z12 | **Punta poniente de Gobierno.** Vértice del edificio hacia el patio. | Patio poniente ≈ 183 m²; Edificio de Gobierno 93 m²; suelo sin confirmar 133 m² | Microsoft, OSM, IPN | Con huella | Foto de la fachada, altura y puertas. |
+| Z13 | **Fachada curva, tramo poniente.** Tres lados cortos de la fachada curva. | Edificio de Gobierno 184 m²; Explanada frontal ≈ 30 m²; Patio poniente ≈ 22 m²; suelo sin confirmar 173 m² | OSM, IPN, Microsoft | Con huella | Foto de la fachada, altura y puertas. |
+| Z14 | **Explanada junto a la fachada curva.** Piso de la explanada al pie del edificio. | Explanada frontal ≈ 375 m²; suelo sin confirmar 33 m² | IPN | Lugar aproximado | Material del piso y borde real. |
+| Z15 | **Explanada, borde del bulevar.** Piso de la explanada hasta el lindero. | Explanada frontal ≈ 391 m² | IPN | Lugar aproximado | Material del piso y borde real. |
+| Z16 | **Franja norte, tramo poniente.** Suelo libre junto al lindero norte. | Patio poniente ≈ 13 m²; suelo sin confirmar 396 m² | Microsoft | Sin dato | Qué cubre el suelo. |
+| Z17 | **Entrante noroeste de Gobierno.** Quiebre de la fachada hacia el norte. | Edificio de Gobierno 261 m²; suelo sin confirmar 148 m² | OSM, IPN | Con huella | Foto de la fachada, altura y puertas. |
+| Z18 | **Cuerpo poniente de Gobierno.** Interior del edificio, dos niveles. | Edificio de Gobierno 409 m² | OSM, IPN | Con huella | Distribución interior y equipos de azotea. |
+| Z19 | **Puerta principal de Gobierno.** Fachada curva con la puerta propuesta y la explanada. | Explanada frontal ≈ 233 m²; Edificio de Gobierno 175 m² | IPN, OSM | Con huella | Lugar y forma de la puerta principal. |
+| Z20 | **Entrada principal y caseta.** Explanada, portón y caseta sobre el bulevar. | Explanada frontal ≈ 351 m²; Entrada principal y caseta ≈ 40 m² | IPN | Lugar aproximado | Lugar real de la entrada y de la caseta. |
+| Z21 | **Franja norte, tramo central.** Suelo libre junto al lindero norte. Ninguna base registra construcciones. | suelo sin confirmar 409 m² | OSM (lindero) | Sin dato | Qué cubre el suelo. |
+| Z22 | **Fachada norte de Gobierno.** Lados largos hacia el lindero norte. | Edificio de Gobierno 306 m²; suelo sin confirmar 103 m² | OSM, IPN | Con huella | Foto de la fachada, altura y puertas. |
+| Z23 | **Domo de Gobierno.** Centro del edificio, con el domo propuesto en la azotea. | Edificio de Gobierno 409 m²; Domo ≈ 176 m² | OSM, IPN | Con huella | Lugar, forma y tamaño del domo. |
+| Z24 | **Punta sur de Gobierno.** Esquina que apunta al bulevar. | Edificio de Gobierno 341 m²; Explanada frontal ≈ 67 m² | OSM, IPN | Con huella | Foto de la fachada, altura y puertas. |
+| Z25 | **Explanada frente a la punta sur.** Piso de la explanada hasta el lindero. | Explanada frontal ≈ 387 m²; Entrada principal y caseta ≈ 3 m² | IPN | Lugar aproximado | Material del piso y borde real. |
+| Z26 | **Edificio norte, mitad poniente.** Cuerpo rectangular separado de Gobierno. | Edificio norte 268 m²; suelo sin confirmar 141 m² | OSM | Con huella | Uso, niveles y fachada. |
+| Z27 | **Paso entre los dos edificios.** Gobierno y el edificio norte quedan a pocos metros. | Edificio de Gobierno 235 m²; Edificio norte 88 m²; suelo sin confirmar 86 m² | OSM, IPN | Con huella | Si hay un pasillo techado entre ambos. |
+| Z28 | **Cuerpo oriente de Gobierno.** Interior del edificio, dos niveles. | Edificio de Gobierno 409 m² | OSM, IPN | Con huella | Distribución interior y equipos de azotea. |
+| Z29 | **Entrante suroriente de Gobierno.** Quiebre de la fachada hacia el bulevar. | Edificio de Gobierno 191 m²; Explanada frontal ≈ 19 m²; suelo sin confirmar 199 m² | OSM, IPN | Con huella | Foto de la fachada, altura y puertas. |
+| Z30 | **Explanada, extremo oriente.** Fin de la explanada y suelo libre. | Explanada frontal ≈ 240 m²; suelo sin confirmar 168 m² | IPN | Lugar aproximado | Borde real de la explanada. |
+| Z31 | **Edificio norte, mitad oriente.** Resto del cuerpo rectangular. | Edificio norte 314 m²; suelo sin confirmar 95 m² | OSM | Con huella | Uso, niveles y fachada. |
+| Z32 | **Punta norte de Gobierno.** Vértice del edificio junto al edificio norte. | Edificio de Gobierno 162 m²; Edificio norte 101 m²; suelo sin confirmar 146 m² | OSM, IPN | Con huella | Foto de la fachada, altura y puertas. |
+| Z33 | **Fachada oriente de Gobierno.** Lado que mira al patio de maniobras. | Edificio de Gobierno 267 m²; Patio de maniobras ≈ 67 m²; suelo sin confirmar 74 m² | OSM, IPN | Con huella | Foto de la fachada, altura y puertas. |
+| Z34 | **Esquina oriente de Gobierno.** Vértice del edificio y suelo libre. | Patio de maniobras ≈ 43 m²; Edificio de Gobierno 39 m²; suelo sin confirmar 327 m² | IPN, OSM | Con huella | Foto de la fachada, altura y puertas. |
+| Z35 | **Franja del bulevar.** Suelo libre entre la explanada y el estacionamiento. | suelo sin confirmar 409 m² | OSM (lindero) | Sin dato | Qué cubre el suelo. |
+| Z36 | **Rincón norte del predio.** Suelo libre detrás del edificio norte. | Edificio norte 31 m²; suelo sin confirmar 378 m² | OSM | Con huella | Qué cubre el suelo. |
+| Z37 | **Espacio al oriente del edificio norte.** Suelo libre entre los edificios y el lindero. | Edificio norte 8 m²; suelo sin confirmar 400 m² | OSM | Sin dato | Qué cubre el suelo. |
+| Z38 | **Patio de maniobras, lado poniente.** Patio junto a Gobierno. | Patio de maniobras ≈ 299 m²; suelo sin confirmar 110 m² | IPN | Lugar aproximado | Lugar y tamaño reales del patio. |
+| Z39 | **Patio de maniobras y estacionamiento.** Punto donde se juntan las dos superficies. | Patio de maniobras ≈ 293 m²; Estacionamiento ≈ 82 m²; suelo sin confirmar 33 m² | IPN | Lugar aproximado | Borde entre patio y estacionamiento. |
+| Z40 | **Estacionamiento, lado poniente.** Cajones propuestos, con dos para personas con discapacidad. | Estacionamiento ≈ 348 m²; suelo sin confirmar 61 m² | IPN | Lugar aproximado | Número y lugar de los cajones. |
+| Z41 | **Construcción menor del lindero norte.** Volumen de 20 m² junto a las casas vecinas. | Construcción menor del lindero norte 20 m²; suelo sin confirmar 388 m² | Google | Con huella | Uso y si sigue en pie. |
+| Z42 | **Patio de maniobras, lindero nororiente.** Patio y suelo libre junto a las casas vecinas. | Patio de maniobras ≈ 162 m²; suelo sin confirmar 247 m² | IPN | Lugar aproximado | Lugar y tamaño reales del patio. |
+| Z43 | **Patio de maniobras, centro.** Patio frente a la construcción oriente. | Patio de maniobras ≈ 339 m²; suelo sin confirmar 69 m² | IPN | Lugar aproximado | Lugar y tamaño reales del patio. |
+| Z44 | **Estacionamiento, lado norte.** Fila de cajones propuesta. | Estacionamiento ≈ 266 m²; Patio de maniobras ≈ 64 m²; Construcción oriente 4 m²; suelo sin confirmar 75 m² | IPN, Google | Lugar aproximado | Número y lugar de los cajones. |
+| Z45 | **Final del acceso vehicular.** La calle interior termina en el estacionamiento. | Estacionamiento ≈ 271 m²; Acceso vehicular 86 m²; suelo sin confirmar 52 m² | IPN, OSM | Con huella | Sentido de circulación y cajones. |
+| Z46 | **Árboles de la calle Tepeticpac.** Borde norte de la construcción oriente, con las únicas copas medidas en el predio. | Construcción oriente 64 m²; Patio de maniobras ≈ 21 m²; 5 copas; suelo sin confirmar 324 m² | Google, IPN, Meta/WRI | Con huella | Si los árboles siguen ahí: la imagen es de 2019. |
+| Z47 | **Construcción oriente, mitad norte.** Techo ligero propuesto sobre una huella real. | Construcción oriente 287 m²; suelo sin confirmar 120 m² | Google | Con huella | Si son las aulas provisionales, y su fachada. |
+| Z48 | **Construcción oriente, mitad sur.** Techo ligero propuesto y suelo libre hacia la calle. | Construcción oriente 192 m²; Estacionamiento ≈ 11 m²; suelo sin confirmar 205 m² | Google, IPN | Con huella | Si son las aulas provisionales, y su fachada. |
+| Z49 | **Borde de Tepeticpac.** Suelo libre, estacionamiento y calle interior. | Estacionamiento ≈ 85 m²; Acceso vehicular 55 m²; Construcción oriente 8 m²; suelo sin confirmar 261 m² | IPN, OSM, Google | Con huella | Límite exacto con la calle Tepeticpac. |
+| Z50 | **Acceso vehicular.** Entrada de autos desde el bulevar. | Acceso vehicular 131 m²; Estacionamiento ≈ 93 m²; suelo sin confirmar 184 m² | OSM, IPN | Con huella | Portón y control de acceso. |
+<!-- /tabla -->
