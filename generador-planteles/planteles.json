@@ -56,5 +56,85 @@
     "adicionales": [
       "way/167558032"
     ]
+  },
+  "encb-zacatenco": {
+    "nombre": "ENCB Zacatenco",
+    "glb": "ENCB_Zacatenco_IPN.glb",
+    "nota": "La ENCB no tiene contorno propio en el respaldo de OSM. El polígono sigue la cerrada Manuel Stampa, la avenida Wilfrido Massieu y los caminos de OSM que la rodean, como en el croquis oficial.",
+    "poligono": [
+      [19.4992, -99.14683],
+      [19.50004, -99.14636],
+      [19.50085, -99.14594],
+      [19.50113, -99.1458],
+      [19.5014, -99.14574],
+      [19.50187, -99.14549],
+      [19.50193, -99.14492],
+      [19.50174, -99.14468],
+      [19.50146, -99.14423],
+      [19.50124, -99.14388],
+      [19.50103, -99.14348],
+      [19.50096, -99.14334],
+      [19.50075, -99.14341],
+      [19.50034, -99.14358],
+      [19.49894, -99.1443],
+      [19.49851, -99.1445],
+      [19.49826, -99.14463]
+    ]
+  },
+  "esia-zacatenco": {
+    "nombre": "ESIA Zacatenco",
+    "glb": "ESIA_Zacatenco_IPN.glb",
+    "nota": "ESIA no tiene contorno propio en el respaldo de OSM. El polígono ocupa la manzana entre las avenidas Luis Enrique Erro, Juan de Dios Bátiz y Miguel Bernard.",
+    "poligono": [
+      [19.50446, -99.13885],
+      [19.50523, -99.13872],
+      [19.50565, -99.13852],
+      [19.50581, -99.13837],
+      [19.50602, -99.13816],
+      [19.50632, -99.13779],
+      [19.50683, -99.13713],
+      [19.50594, -99.13627],
+      [19.50574, -99.1361],
+      [19.50506, -99.13539],
+      [19.50435, -99.13469],
+      [19.50363, -99.1341],
+      [19.50372, -99.13469],
+      [19.50383, -99.13532],
+      [19.50397, -99.13613],
+      [19.50409, -99.13679],
+      [19.50414, -99.13713],
+      [19.50419, -99.13742],
+      [19.50426, -99.13776]
+    ]
+  },
+  "upiem": {
+    "nombre": "UPIEM",
+    "glb": "UPIEM_IPN.glb",
+    "nota": "Lindero de la planta de conjunto oficial de la UPIEM (6 526.56 m²), colocado respecto a los caminos de OSM con unos 8 m de incertidumbre.",
+    "planoConjunto": "plano-conjunto.json",
+    "poligono": [
+      [19.4986645, -99.1429924],
+      [19.4984688, -99.1425439],
+      [19.4982774, -99.1426459],
+      [19.4982123, -99.1425197],
+      [19.4981398, -99.1425554],
+      [19.4979754, -99.1426491],
+      [19.4975396, -99.1428916],
+      [19.4977601, -99.1433688],
+      [19.4979356, -99.1432802],
+      [19.4979608, -99.1433379]
+    ]
+  },
+  "esit": {
+    "nombre": "ESIT",
+    "glb": "ESIT_IPN.glb",
+    "nota": "ESIT no tiene contorno propio en el respaldo de OSM. El polígono encierra el edificio y las aulas externas del croquis oficial; no es un lindero.",
+    "planoConjunto": "plano-conjunto.json",
+    "poligono": [
+      [19.5000091, -99.1335336],
+      [19.5010436, -99.1333112],
+      [19.5008894, -99.1325044],
+      [19.4998549, -99.1327268]
+    ]
   }
 }

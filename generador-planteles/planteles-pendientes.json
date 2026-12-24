@@ -1,0 +1,56 @@
+{
+  "esiqie": {
+    "nombre": "ESIQIE",
+    "glb": "ESIQIE_IPN.glb",
+    "nota": "ESIQIE no tiene contorno propio en OSM. El polígono de trabajo va del límite norte de ESIME Zacatenco al andador 293890261 de OSM, rodea el predio de la ESIT e incluye el tramo norte del edificio Z y la nave de laboratorios pesados.",
+    "poligono": [
+      [19.50052, -99.13588],
+      [19.50108, -99.1358],
+      [19.50175, -99.13566],
+      [19.50264, -99.1355],
+      [19.50253, -99.13488],
+      [19.5023, -99.13363],
+      [19.50192, -99.1337],
+      [19.50182, -99.13297],
+      [19.50178, -99.13265],
+      [19.50178, -99.13242],
+      [19.50172, -99.13232],
+      [19.50093, -99.1325],
+      [19.5009, -99.1325],
+      [19.50105, -99.13332],
+      [19.5005, -99.13344],
+      [19.50048, -99.1354]
+    ],
+    "falta": [
+      "Huellas de los edificios 7 y 8",
+      "Huella de la nave de laboratorios pesados (Metalurgia, CEPROMIM y Operaciones Unitarias)",
+      "Contorno y superficies: jardines y estacionamientos"
+    ]
+  },
+  "esfm": {
+    "nombre": "ESFM",
+    "glb": "ESFM_IPN.glb",
+    "nota": "ESFM no tiene contorno propio en OSM. El polígono de trabajo va del andador 293890261 de OSM a la avenida Juan de Dios Bátiz.",
+    "poligono": [
+      [19.50265, -99.1355],
+      [19.503, -99.1355],
+      [19.50341, -99.13525],
+      [19.50334, -99.13477],
+      [19.50328, -99.13441],
+      [19.50313, -99.1335],
+      [19.50303, -99.133],
+      [19.50288, -99.13225],
+      [19.50184, -99.13242],
+      [19.5018, -99.13265],
+      [19.50184, -99.13297],
+      [19.50194, -99.13369],
+      [19.50231, -99.13362],
+      [19.50254, -99.13488]
+    ],
+    "falta": [
+      "Huella del Edificio 9",
+      "Huella del edificio de Física Avanzada",
+      "Contorno y superficies: jardines y estacionamientos"
+    ]
+  }
+}

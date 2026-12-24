@@ -41,3 +41,17 @@ La precisión de cada plano es la del trazado de OSM, sin contraste con imagen n
 ## Referencia aérea
 
 Con el servidor abierto, `/generador-planteles/muestreo-aereo.html?plantel=<slug>` consulta Esri World Imagery z19 en el navegador, corrige el desfase entre OSM y la imagen y calcula el tono de las azoteas, las copas de los árboles y las manchas de pasto y pavimento. `guardar()` en la consola escribe `campus-<slug>/referencia-aerea.json`; la imagen no se guarda. Después: `construir-maqueta.mjs`, exportar desde el visor, `documentar.mjs`, `construir-visor.mjs`, `sitio-web/construir.mjs` y los verificadores. Con esa referencia la maqueta sustituye los árboles ilustrativos por los observados. `calibrar()` muestra los colores medidos con los que se fijaron los umbrales.
+
+## Planteles sin Overpass ni imagen aérea
+
+ENCB Zacatenco, ESIA Zacatenco, ESIT y UPIEM se hicieron el 24 de diciembre de 2026 en una sesión sin acceso a Overpass ni a Esri. Cambian tres pasos:
+
+| Paso | Comando | Resultado |
+| --- | --- | --- |
+| 1. Extraer | `node generador-planteles/extraer-osm-respaldo.mjs <slug> <paquete> <celda> …` | `osm.json` con los respaldos de OSM de Politécnico Open World y, si el plantel tiene `planoConjunto`, con las construcciones de su plano oficial (`plano-conjunto.json`). |
+| 2. Croquis web | `node generador-planteles/croquis-desde-osm.mjs <slug>` | `mapa.js` e `index.html` a partir de la sección `croquis` de `correspondencia.json`. |
+| 3. Revisar | `node generador-planteles/revisar-zonas.mjs <slug>` | `zonas-50.json` y la revisión: 50 zonas de la misma superficie, todas dentro del predio. |
+
+Sin `referencia-aerea.json`, los árboles son ilustrativos y los tonos de azotea se anotan a ojo en `correspondencia.json`. Estos planteles aún no están en la app ni en la portada del sitio.
+
+[planteles-pendientes.json](planteles-pendientes.json) guarda los que ya tienen límites, lista de edificios y zonas, pero no huellas: ESIQIE y ESFM. Con Overpass disponible, `descargar-osm.mjs <slug>` baja sus huellas; después se completa `correspondencia.json` y su entrada pasa a `planteles.json`.

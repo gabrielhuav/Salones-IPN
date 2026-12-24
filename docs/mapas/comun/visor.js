@@ -14,6 +14,8 @@
     ['UPIICSA', '../upiicsa/', 'upiicsa'],
     ['UPIITA', '../upiita/', 'upiita'],
   ];
+  // Un plantel que todavía no está en la lista publicada se añade a sí mismo, con su modelo 3D si ya lo tiene.
+  if (mapa.slug && !PLANTELES_IPN.some(([nombre]) => nombre === mapa.nombre)) PLANTELES_IPN.push([mapa.nombre, 'index.html', mapa.slug]);
   const MODELOS_3D = '../modelos/';
   const principal = document.getElementById('visor');
   principal.innerHTML = `

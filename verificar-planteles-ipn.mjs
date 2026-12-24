@@ -99,11 +99,18 @@ for (const [slug, plantel] of Object.entries(planteles)) {
   }
 
   // Referencia aérea: la maqueta sale de la observación vigente y ningún tronco queda dentro de una construcción ni fuera del predio.
-  const aerea = await leerJson(dir + 'referencia-aerea.json');
-  const obs = maqueta.entorno.arbolesObservados;
-  assert(obs?.length && obs.length <= aerea.copas.length, `${slug}: arbolado observado`);
-  assert.deepEqual(maqueta.entorno.sueloObservado, {pasto: aerea.pasto, pavimento: aerea.pavimento}, `${slug}: suelo observado al día (construir-maqueta.mjs)`);
-  for (const e of maqueta.edificios) assert.equal(e.azotea, aerea.azoteas[e.id], `${slug}: tono de azotea de ${e.id}`);
+  // Un plantel sin referencia-aerea.json usa los árboles de su fuente y los ilustrativos, y no declara nada como observado.
+  const aerea = await leerJson(dir + 'referencia-aerea.json').catch(error => { if (error.code === 'ENOENT') return null; throw error; });
+  let obs = maqueta.entorno.arbolesObservados;
+  if (aerea) {
+    assert(obs?.length && obs.length <= aerea.copas.length, `${slug}: arbolado observado`);
+    assert.deepEqual(maqueta.entorno.sueloObservado, {pasto: aerea.pasto, pavimento: aerea.pavimento}, `${slug}: suelo observado al día (construir-maqueta.mjs)`);
+    for (const e of maqueta.edificios) assert.equal(e.azotea, aerea.azoteas[e.id], `${slug}: tono de azotea de ${e.id}`);
+  } else {
+    assert(!obs && !maqueta.entorno.sueloObservado, `${slug}: declara datos observados sin referencia aérea`);
+    obs = [...maqueta.arboles, ...(maqueta.entorno.arbolesIlustrativos ?? [])];
+    assert(obs.length, `${slug}: sin arbolado`);
+  }
   for (const p of obs) {
     assert(maqueta.predio.some(a => puntoEnAnillo(p, a)), `${slug}: árbol fuera del predio en ${p}`);
     assert(!maqueta.edificios.some(e => e.poligonos.some(q => puntoEnAnillo(p, q.exterior) && !q.interiores.some(h => puntoEnAnillo(p, h)))), `${slug}: árbol dentro de una construcción en ${p}`);
@@ -153,4 +160,4 @@ for (const [slug, plantel] of Object.entries(planteles)) {
     png: `${geo.ancho}×${geo.alto}`, marcas: marcas.length, alturaMaxima: Number(lim.max[1].toFixed(1))});
 }
 console.table(resumen);
-console.log('ok: los siete planteles cumplen el contrato de georreferencia, PNG y GLB, y el visor autónomo está al día.');
+console.log(`ok: los ${resumen.length} planteles cumplen el contrato de georreferencia, PNG y GLB, y el visor autónomo está al día.`);

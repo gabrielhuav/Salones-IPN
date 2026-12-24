@@ -103,3 +103,12 @@ Petición de Gabriel: que los ocho planteles coincidan entre la app Android y Gi
 - **Correcciones detectadas en la validación visual:** se reubicaron dentro del polígono `data.site` dos setos poniente y un extremo de hilera (`referencia-zona-1.js`) y un árbol sureste (`referencia-zona-3.js`) que quedaban fuera de la barda perimetral; además se ajustaron las coordenadas de `OBSERVADO` en `fachadas-vista.js` (`LAB` 6 paneles solares al oriente de los lucernarios, `1` y `GOB`) para que ninguna pieza se omita silenciosamente.
 - **Evidencia:** `ESCOM_IPN.glb` **4.02 MB** (`4 015 308` bytes; sin marca `3.90 MB`), BBox global exacto `[-150, 155] × [-185, 170]`, `extensionsUsed: ['KHR_materials_unlit']`. Todos los verificadores y los 41 assets en APK/AAB comprobados byte a byte.
 - **Alcance en Salones UAM:** la unificación aplica a ESCOM en Salones IPN. En Salones UAM, la capa de vista de Azcapotzalco sigue siendo sólo web salvo que en su repositorio decidan adoptar el mismo horneado de `InstancedMesh` y tonos `AZOTEAS`.
+
+## Escuelas de Zacatenco · 24 de diciembre de 2026
+
+Petición de Gabriel: sumar las demás escuelas de la Unidad Adolfo López Mateos con 50 zonas cada una. Rama `detalle/zacatenco-escuelas`.
+
+- **Mapas nuevos:** ENCB Zacatenco, ESIA Zacatenco, ESIT y UPIEM, con maqueta, GLB, PNG, croquis web y revisión por 50 zonas. Fuentes: respaldos de OSM de Politécnico Open World y planos oficiales de la ENCB, la ESIT y la UPIEM.
+- **Preparadas:** ESIQIE y ESFM, con límites, lista de edificios y 50 zonas. Faltan huellas; OSM estaba bloqueado en la sesión.
+- **Límite por decidir:** el polígono de trabajo de ESIME Zacatenco cruza la mitad sur del edificio de la ESIT (unos 3 970 m²). ESIME no dibuja ese edificio, así que no está repetido.
+- **Alcance:** no entran todavía a la app ni a la portada del sitio. Al fusionar sí aparecerían en `mapas/modelos/`. Los siete planteles anteriores no cambian. No aplica a Salones UAM.

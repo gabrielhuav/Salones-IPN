@@ -162,7 +162,7 @@ export function arbolesObservados(copas, {predio, superficies, edificios, camino
 /** Árboles ilustrativos en los jardines de OSM: rejilla con desplazamiento, con distancias mínimas a lo construido. */
 export function arbolesIlustrativos({predio, superficies, edificios, caminos, arbolesOsm, accesos = []}, {paso = 8.5, semilla = 20261219} = {}) {
   const azar = azarDe(semilla);
-  const jardines = superficies.filter(s => s.tipo === 'jardin').flatMap(s => s.poligonos);
+  const jardines = superficies.filter(s => s.tipo === 'jardin' && !s.sinArboles).flatMap(s => s.poligonos);
   const duras = superficies.filter(s => s.tipo !== 'jardin').flatMap(s => s.poligonos.map(p => p.exterior));
   const huellas = edificios.flatMap(e => e.poligonos.map(p => p.exterior));
   const lista = [];
@@ -226,14 +226,19 @@ export function cajones(superficies, edificios) {
       const libre = q => puntoEnAnillo(q, p.exterior) && !(p.interiores || []).some(h => puntoEnAnillo(q, h)) && !huellas.some(h => puntoEnAnillo(q, h));
       const rayas = [], plazas = [];
       const filas = [];
-      for (let v = -r.ancho / 2 + 0.5; v + 5 <= r.ancho / 2 - 0.3; v += 16) { filas.push(v); if (v + 11 + 5 <= r.ancho / 2 - 0.3) filas.push(v + 11); }
+      // Dato del croquis: una isla entre pasillos lleva dos filas espalda con espalda; una franja, una sola. Del fondo que quepa.
+      const util = s.isla || s.fila ? Math.min(r.ancho, area(p.exterior) / r.largo) : r.ancho;
+      const fondo = s.isla ? Math.min(5, util / 2 - 0.1) : s.fila ? Math.min(5, util - 0.2) : 5;
+      if (s.isla) filas.push(-fondo, 0);
+      else if (s.fila) filas.push(-fondo / 2);
+      else for (let v = -r.ancho / 2 + 0.5; v + 5 <= r.ancho / 2 - 0.3; v += 16) { filas.push(v); if (v + 11 + 5 <= r.ancho / 2 - 0.3) filas.push(v + 11); }
       for (const v0 of filas) {
         for (let u = -r.largo / 2 + 1; u + 2.5 <= r.largo / 2 - 1; u += 2.5) {
-          const esquinas = [[u, v0], [u + 2.5, v0], [u + 2.5, v0 + 5], [u, v0 + 5]].map(([a, b]) => aMundo(a, b));
+          const esquinas = [[u, v0], [u + 2.5, v0], [u + 2.5, v0 + fondo], [u, v0 + fondo]].map(([a, b]) => aMundo(a, b));
           if (!esquinas.every(libre)) continue;
-          plazas.push([...aMundo(u + 1.25, v0 + 2.5).map(r2), Math.round((r.angulo + Math.PI / 2) * 1e4) / 1e4]);
+          plazas.push([...aMundo(u + 1.25, v0 + fondo / 2).map(r2), Math.round((r.angulo + Math.PI / 2) * 1e4) / 1e4]);
           for (const uu of [u, u + 2.5]) {
-            const raya = [...aMundo(uu, v0), ...aMundo(uu, v0 + 5)].map(r2);
+            const raya = [...aMundo(uu, v0), ...aMundo(uu, v0 + fondo)].map(r2);
             if (!rayas.some(x => Math.abs(x[0] - raya[0]) < 0.05 && Math.abs(x[1] - raya[1]) < 0.05)) rayas.push(raya);
           }
         }

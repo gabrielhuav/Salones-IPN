@@ -211,6 +211,11 @@ export async function construir(slug) {
 
   // Superficies que sólo trae el croquis, colocadas por su relación con dos huellas de OSM (entorno.mjs, superficieEntre).
   for (const sc of corr.superficiesDelCroquis?.lista ?? []) {
+    // Con `poligono` ([lat, lon]) la superficie ya viene colocada respecto a las huellas de OSM; `isla` es una isla entre pasillos.
+    if (sc.poligono) {
+      superficies.push({tipo: sc.tipo, osm: `croquis/${sc.id}`, delCroquis: true, ...(sc.isla ? {isla: true} : {}), ...(sc.fila ? {fila: true} : {}), ...(sc.sinArboles ? {sinArboles: true} : {}), poligonos: [{exterior: sc.poligono.map(aModelo), interiores: []}]});
+      continue;
+    }
     const [a, b] = sc.entre.map(id => edificios.find(e => e.id === id));
     if (!a || !b) throw new Error(`${slug}: ${sc.id} cita un edificio que no está en la maqueta`);
     const poligono = superficieEntre(a, b, sc.tramo);
@@ -256,6 +261,8 @@ export async function construir(slug) {
     anexos: anexosZonas,
   }) : [];
   for (const e of edificios) if (aerea?.azoteas[e.id]) e.azotea = aerea.azoteas[e.id];
+  // Sin imagen aérea, un tono anotado a ojo en correspondencia.json evita que todas las azoteas salgan iguales.
+  if (!aerea) for (const c of corr.edificios ?? []) if (c.azotea) edificios.find(e => e.id === c.id).azotea = c.azotea;
   const ilustrativos = aerea ? [] : arbolesIlustrativos({predio, superficies, edificios, caminos, arbolesOsm: arboles, accesos: barda?.accesos ?? []});
   const entorno = {
     nota: aerea ? 'Derivado de la geometría de OSM con reglas fijas y de observaciones de imagen aérea (arbolado, pasto, pavimento, tono de azotea y revisión por 50 zonas), sin visita: la barda, las líneas de juego y los cajones son aproximaciones.'
@@ -268,7 +275,7 @@ export async function construir(slug) {
     cajones: cajonesOsm,
   };
   // Tercera ronda (entorno.mjs): entradas, banquetas, mobiliario, casetas, azoteas, guarniciones, autos y personas.
-  entorno.entradas = calcularEntradas(edificios, caminos);
+  entorno.entradas = corr.entradas ?? calcularEntradas(edificios, caminos);
   entorno.mobiliario = mobiliario({predio, edificios, superficies, caminos, entradas: entorno.entradas, barda});
   entorno.casetas = casetas(barda, predio, edificios, superficies);
   entorno.azoteas = azoteas(edificios);
@@ -294,7 +301,7 @@ export async function construir(slug) {
     fuentes: {
       osm: {base: osm.baseOsm, licencia: osm.licencia},
       croquis: croquis.fuente,
-      nota: 'Huellas, superficies y caminos derivados de OpenStreetMap (ODbL). Nombres e IDs del croquis del plantel. Alturas de un entrepiso estimado de 3.4 m. Sin levantamiento de campo.',
+      nota: osm.elementos.some(e => e.osm.startsWith('plano/')) ? 'Construcciones de la planta de conjunto oficial del plantel; caminos de alrededor de OpenStreetMap (ODbL). Alturas de un entrepiso estimado de 3.4 m. Sin levantamiento de campo.' : 'Huellas, superficies y caminos derivados de OpenStreetMap (ODbL). Nombres e IDs del croquis del plantel. Alturas de un entrepiso estimado de 3.4 m. Sin levantamiento de campo.',
       ...(aerea ? {aerea: aerea.fuente} : {}),
       ...(plantel.nota ? {predio: plantel.nota} : {}),
     },
