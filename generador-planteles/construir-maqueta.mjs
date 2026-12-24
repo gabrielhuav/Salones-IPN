@@ -7,7 +7,7 @@ import path from 'node:path';
 import vm from 'node:vm';
 import {fileURLToPath} from 'node:url';
 import {proyeccion, anillosDe, area, centroide, puntoEnAnillo, recortarZ, recortarPolilinea} from './geometria.mjs';
-import {barda as calcularBarda, superficieEntre, entradas as calcularEntradas, mobiliario, casetas, azoteas, guarniciones, vida, puntoEntre, testeros, arbolesIlustrativos, arbolesObservados, canchas as calcularCanchas, cajones as calcularCajones} from './entorno.mjs';
+import {barda as calcularBarda, superficieEntre, entradas as calcularEntradas, mobiliario, casetas, azoteas, guarniciones, vida, puntoEntre, distAnillo, testeros, arbolesIlustrativos, arbolesObservados, canchas as calcularCanchas, cajones as calcularCajones} from './entorno.mjs';
 
 const aqui = path.dirname(fileURLToPath(import.meta.url));
 const raiz = path.resolve(aqui, '..');
@@ -16,6 +16,7 @@ const planteles = JSON.parse(await fs.readFile(path.join(aqui, 'planteles.json')
 export const ALTURA_PISO = 3.4;           // entrepiso estimado, el mismo que ESCOM
 export const ACENTO_IPN = '#741d3c';      // guinda del selector web de mapas del IPN
 const MARGEN = 12;                        // metros alrededor del predio en el plano
+const COPA = 1.14;                        // la copa irregular de escena.js sobresale hasta 14 % de su radio
 const LADO_MAXIMO = 2400;                 // píxeles del lado mayor del PNG
 
 const redondear = v => Math.round(v * 100) / 100;
@@ -86,6 +87,8 @@ export async function construir(slug) {
   // Observaciones de la imagen aérea (muestreo-aereo.js) y revisión por 50 zonas (detalles-zonas.json).
   const aerea = await fs.readFile(path.join(carpeta, 'referencia-aerea.json'), 'utf8').then(JSON.parse, () => null);
   const detalles = await fs.readFile(path.join(carpeta, 'detalles-zonas.json'), 'utf8').then(JSON.parse, () => null);
+  // Detalle propio del plantel (opcional): lo genera campus-<slug>/detalle/construir-detalle.mjs y lo dibuja escena.js.
+  const propio = await fs.readFile(path.join(carpeta, 'detalle-propio.json'), 'utf8').then(JSON.parse, () => null);
   const croquis = await inventarioCroquis(slug);
   const delCroquis = new Map(croquis.elementos.map(e => [e.id, e]));
 
@@ -236,6 +239,7 @@ export async function construir(slug) {
     const c = ajuste.aplicar(centroCroquis(el.poligono));
     extras.push({p: c, ancho: /vehic|port[oó]n|salida/i.test(el.id + ' ' + (el.nombre || '')) ? 7 : 3.5, tipo: /vehic|port[oó]n|salida/i.test(el.id + ' ' + (el.nombre || '')) ? 'servicio' : 'peatonal', delCroquis: el.id});
   }
+  extras.push(...(propio?.accesos ?? []));
   const barda = plantel.sinBarda || plantel.poligono ? null : calcularBarda(predio, caminosCompletos, {extras});
   const cajonesOsm = calcularCajones(superficies, edificios);
   const anexosZonas = detalles?.anexosObservados ?? [];
@@ -252,8 +256,8 @@ export async function construir(slug) {
     arbolesOsm: arboles,
     accesos: barda?.accesos ?? [],
     plazas: cajonesOsm.flatMap(c => c.plazas),
-    claros: detalles?.claros ?? [],
-    anexos: anexosZonas,
+    claros: [...(detalles?.claros ?? []), ...(propio?.claros ?? [])],
+    anexos: [...anexosZonas, ...(propio?.huellas ?? [])],
   }) : [];
   for (const e of edificios) if (aerea?.azoteas[e.id]) e.azotea = aerea.azoteas[e.id];
   const ilustrativos = aerea ? [] : arbolesIlustrativos({predio, superficies, edificios, caminos, arbolesOsm: arboles, accesos: barda?.accesos ?? []});
@@ -275,6 +279,26 @@ export async function construir(slug) {
   entorno.guarniciones = guarniciones(superficies, caminos, predio);
   entorno.vida = vida({entorno, caminos, edificios});
   entorno.banquetas = {ancho: 1.8, nota: 'Banqueta de concreto de 1.8 m alrededor de cada construcción: supuesto, como en los planteles de la UAM.'};
+  if (propio) {
+    // Lo genérico cede donde el plantel trae su propio detalle: fachadas, equipos de azotea, entradas, líneas de juego y mobiliario.
+    const {fachadas = [], canchas = []} = propio.sustituye ?? {};
+    const tapado = p => (propio.huellas ?? []).some(h => puntoEnAnillo(Array.isArray(p) ? p : [p.x, p.z], h.poligono));
+    for (const e of edificios) if (fachadas.includes(e.id)) e.fachadaPropia = true;
+    entorno.azoteas = entorno.azoteas.filter(a => !fachadas.includes(a.id));
+    entorno.entradas = entorno.entradas.filter(a => !fachadas.includes(a.id));
+    entorno.canchas = entorno.canchas.filter(c => !canchas.includes(c.osm));
+    for (const k of ['luminarias', 'bancas', 'botes']) entorno.mobiliario[k] = entorno.mobiliario[k].filter(p => !tapado(p));
+    entorno.vida.autos = entorno.vida.autos.filter(p => !tapado(p));
+    // La copa completa (no sólo el tronco) queda fuera de canchas, pista, alberca y muros: se reduce el radio y, si no cabe, el árbol se omite.
+    const juego = superficies.filter(s => ['cancha', 'pista', 'alberca'].includes(s.tipo)).flatMap(s => s.poligonos.map(p => p.exterior)).concat((propio.huellas ?? []).filter(h => h.tipo === 'juego').map(h => h.poligono));
+    const muros = edificios.flatMap(e => e.poligonos.map(p => p.exterior)).concat((propio.huellas ?? []).filter(h => h.tipo === 'edificio').map(h => h.poligono));
+    entorno.arbolesObservados = entorno.arbolesObservados.flatMap(([x, z, r]) => {
+      const libre = Math.min(r * COPA, ...[...juego, ...muros].map(a => (puntoEnAnillo([x, z], a) ? 0 : distAnillo([x, z], a) - 0.15)));
+      return libre < 1.9 * COPA ? [] : [[x, z, Math.floor(libre / COPA * 100) / 100]];
+    });
+    const {materiales, zonas, nota} = propio;
+    entorno.detallePropio = {nota, materiales, zonas};
+  }
   // Datos del croquis que describen el aspecto (correspondencia.json): testeros de ladrillo con número y asta bandera.
   for (const f of corr.fachadas ?? []) for (const id of f.ids) {
     const e = edificios.find(x => x.id === id);
