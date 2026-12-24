@@ -3,206 +3,40 @@ window.MAPA_IPN = {
   titulo: "Centro Interdisciplinario de Ciencias de la Salud, Unidad Santo Tomás",
   descripcion: "Localiza aulas, clínicas, posgrado, biblioteca y canchas con las letras del plano oficial. El acceso principal es por Avenida de los Maestros.",
   fuente: "https://www.cics-sto.ipn.mx/conocenos/instalaciones.html",
-  ancho: 1500,
-  alto: 984,
-  contorno: [[83,20],[481,20],[534,78],[596,107],[668,126],[1354,197],[1480,203],[1474,277],[1415,963],[404,863],[438,455],[60,414]],
-  // Predios de la escuela, para dividirlos en 50 zonas (generador-planteles/zonas-predio.mjs).
-  predios: [[[83,20],[481,20],[534,78],[596,107],[668,126],[1354,197],[1480,203],[1474,277],[1415,963],[404,863],[438,455],[60,414]]],
+  atribucion: "© colaboradores de OpenStreetMap",
+  urlAtribucion: "https://www.openstreetmap.org/copyright",
+  ancho: 654,
+  alto: 979,
+  metrosPorUnidad: 0.2058,
+  contorno: [[39, 888], [94, 899], [481, 940], [555, 322], [601, 314], [615, 63], [361, 39], [339, 300], [109, 275]],
+  predios: [[[39, 888], [94, 899], [481, 940], [555, 322], [601, 314], [615, 63], [361, 39], [339, 300], [109, 275]]],
   elementos: [
-    {
-      id: "edificio-a", nombre: "Edificio A, Salones de Psicología", tipo: "edificio", corto: "A",
-      poligono: [[92,164],[468,212],[455,310],[82,263]],
-      altura: 45, etiqueta: [274,237],
-      niveles: 3, fuenteNiveles: "Tres niveles según el programa interno de protección civil.",
-      detalle: "Quince aulas. Bloque largo junto a Calzada de los Gallos."
-    },
-    {
-      id: "edificio-b", nombre: "Edificio B, Posgrado", tipo: "edificio", corto: "B",
-      poligono: [[81,275],[166,285],[157,374],[193,378],[188,424],[69,413]],
-      altura: 45, etiqueta: [124,355],
-      niveles: 3, fuenteNiveles: "Tres niveles según el programa interno de protección civil.",
-      detalle: "Detrás de la biblioteca. Laboratorios 1 y 2 y coordinaciones en planta baja; salones 4 a 8 en los pisos altos."
-    },
-    {
-      id: "edificio-c", nombre: "Edificio C, Biblioteca y Servicios Educativos", tipo: "edificio", corto: "C",
-      poligono: [[229,297],[449,326],[437,444],[214,418]],
-      altura: 15, etiqueta: [332,371],
-      niveles: 1, fuenteNiveles: "Un nivel según el programa interno de protección civil.",
-      detalle: "Biblioteca, Extensión y Apoyos Educativos y ludoteca con Orientación Juvenil al fondo."
-    },
-    {
-      id: "edificio-d", nombre: "Edificio D, Aulas de Optometría y Odontología", tipo: "edificio", corto: "D",
-      poligono: [[537,163],[643,177],[601,552],[491,540]],
-      altura: 45, etiqueta: [568,359],
-      niveles: 3, fuenteNiveles: "Tres niveles según el programa interno de protección civil.",
-      detalle: "Trece aulas y dos laboratorios de optometría. Retícula guinda con muros blancos y la letra D en el testero."
-    },
-    {
-      id: "edificio-e", nombre: "Edificio E, Gobierno", tipo: "edificio", corto: "E",
-      poligono: [[485,592],[617,607],[597,828],[463,812]],
-      altura: 45, etiqueta: [541,710],
-      niveles: 3, fuenteNiveles: "Tres niveles según el programa interno de protección civil.",
-      detalle: "Gestión Escolar en planta baja; Tutorías, Posgrado, UPIS y Titulación en el primer piso; Informática en el segundo."
-    },
-    {
-      id: "edificio-f", nombre: "Edificio F, CAPPSI y Clínica Anexa de Odontología", tipo: "edificio", corto: "F",
-      poligono: [[745,198],[897,212],[861,566],[644,542],[652,469],[716,476]],
-      altura: 24, etiqueta: [793,392],
-      niveles: null, fuenteNiveles: "Sin dato en las fuentes consultadas; la altura del dibujo es ilustrativa.",
-      detalle: "Clínica de psicología y anexo de odontología. El programa interno no da sus niveles."
-    },
-    {
-      id: "edificio-g", nombre: "Edificio G, Clínicas de Odontología y Optometría", tipo: "edificio", corto: "G",
-      poligono: [[993,208],[1142,226],[1128,357],[1148,361],[1144,393],[1124,389],[1101,596],[948,577]],
-      altura: 30, etiqueta: [1047,402],
-      niveles: 2, fuenteNiveles: "Dos niveles para la Clínica de Optometría; el de Odontología no consta.",
-      detalle: "Centro de atención a pacientes."
-    },
-    {
-      id: "edificio-h", nombre: "Edificio H, Auditorio", tipo: "edificio", corto: "H",
-      poligono: [[969,606],[1091,622],[1066,856],[945,840]],
-      altura: 24, etiqueta: [1018,731],
-      niveles: null, fuenteNiveles: "Sin dato en las fuentes consultadas; la altura del dibujo es ilustrativa.",
-      detalle: "Frente a las canchas, junto al acceso principal."
-    },
-    {
-      id: "edificio-i", nombre: "Edificio I, Optometría", tipo: "edificio", corto: "I",
-      poligono: [[1189,366],[1356,384],[1303,920],[1143,899],[1159,663],[1101,655],[1109,581],[1169,587]],
-      altura: 24, etiqueta: [1242,640],
-      niveles: null, fuenteNiveles: "Sin dato en las fuentes consultadas; la altura del dibujo es ilustrativa.",
-      detalle: "El bloque más grande, a un costado del acceso."
-    },
-    {
-      id: "edificio-j", nombre: "Edificio J, Ciencias Visuales", tipo: "edificio", corto: "J",
-      poligono: [[1150,235],[1471,265],[1463,333],[1142,304]],
-      altura: 24, etiqueta: [1306,284],
-      niveles: null, fuenteNiveles: "Sin dato en las fuentes consultadas; la altura del dibujo es ilustrativa.",
-      detalle: "Al fondo, junto al Estadio Casillero Jacinto Licea."
-    },
-    {
-      id: "edificio-k", nombre: "Edificio K", tipo: "edificio", corto: "K",
-      poligono: [[647,184],[741,194],[734,263],[639,251]],
-      altura: 24, etiqueta: [690,223],
-      niveles: null, fuenteNiveles: "Sin dato en las fuentes consultadas; la altura del dibujo es ilustrativa.", identificado: false,
-      detalle: "El plano de zonificación lo rotula, pero el directorio de inducción llega hasta la J. Uso por confirmar."
-    },
-    {
-      id: "cuerpo-f-g", nombre: "Cuerpo entre F y G", tipo: "edificio", corto: "",
-      poligono: [[902,210],[986,216],[984,249],[900,243]],
-      altura: 24, etiqueta: [943,230],
-      niveles: null, fuenteNiveles: "Sin dato en las fuentes consultadas; la altura del dibujo es ilustrativa.", identificado: false,
-      detalle: "Dibujado sin letra. Uso por confirmar."
-    },
-    {
-      id: "portico-acceso", nombre: "Pórtico de acceso", tipo: "edificio", corto: "Pórtico",
-      poligono: [[1048,879],[1134,888],[1134,914],[1188,920],[1185,943],[1043,929]],
-      altura: 15, etiqueta: [1105,913],
-      niveles: 1, fuenteNiveles: "Un nivel visible en la foto institucional.",
-      detalle: "Entrada principal sobre Avenida de los Maestros, con letras IPN, CICS y UST en celosía."
-    },
-    {
-      id: "caseta-gallos", nombre: "Caseta de Calzada de los Gallos", tipo: "edificio", corto: "",
-      poligono: [[98,103],[151,108],[147,132],[96,127]],
-      altura: 15, etiqueta: [123,117],
-      niveles: 1, fuenteNiveles: "Estimado por su tamaño.", identificado: false,
-      detalle: "Volumen pequeño junto a la entrada lateral; se lee como caseta."
-    },
-    {
-      id: "caseta-maestros", nombre: "Caseta de Avenida de los Maestros", tipo: "edificio", corto: "",
-      poligono: [[1393,902],[1414,904],[1407,956],[1387,954]],
-      altura: 15, etiqueta: [1400,929],
-      niveles: 1, fuenteNiveles: "Estimado por su tamaño.", identificado: false,
-      detalle: "Volumen pequeño junto a la entrada de vehículos; se lee como caseta."
-    },
-    {
-      id: "cancha-1", nombre: "Cancha 1 de la explanada", tipo: "referencia", corto: "Cancha",
-      poligono: [[663,575],[787,586],[766,831],[638,818]],
-      altura: 0, etiqueta: [714,703],
-      detalle: "Explanada principal, con piso verde y líneas de varios deportes."
-    },
-    {
-      id: "cancha-2", nombre: "Cancha 2 de la explanada", tipo: "referencia", corto: "Cancha",
-      poligono: [[787,586],[918,602],[893,845],[766,831]],
-      altura: 0, etiqueta: [841,715],
-      detalle: "Explanada principal, con piso verde y líneas de varios deportes."
-    },
-    {
-      id: "cenlex-02", nombre: "CENLEX 02 (vecino)", tipo: "referencia", corto: "CENLEX",
-      poligono: [[61,418],[435,458],[425,556],[50,516]],
-      altura: 0, etiqueta: [243,487],
-      detalle: "Pertenece al Centro de Lenguas Extranjeras, no al CICS. Se dibuja como referencia, fuera del predio."
-    },
-    {
-      id: "cenlex", nombre: "CENLEX, cuerpo central (vecino)", tipo: "referencia", corto: "CENLEX",
-      poligono: [[325,554],[417,563],[407,689],[313,679]],
-      altura: 0, etiqueta: [366,621],
-      detalle: "Pertenece al Centro de Lenguas Extranjeras, no al CICS. Se dibuja como referencia, fuera del predio."
-    },
-    {
-      id: "cenlex-01", nombre: "CENLEX 01 (vecino)", tipo: "referencia", corto: "CENLEX",
-      poligono: [[31,657],[404,699],[394,796],[20,756]],
-      altura: 0, etiqueta: [212,727],
-      detalle: "Pertenece al Centro de Lenguas Extranjeras, no al CICS. Se dibuja como referencia, fuera del predio."
-    },
-    {
-      id: "estacionamiento-1", nombre: "Estacionamiento, marca 1", tipo: "estacionamiento", corto: "E",
-      poligono: [[223,139],[202,161],[180,139],[202,118]],
-      altura: 0, etiqueta: [202,139],
-      detalle: "El plano marca aquí estacionamiento con una letra E, sin contorno."
-    },
-    {
-      id: "estacionamiento-2", nombre: "Estacionamiento, marca 2", tipo: "estacionamiento", corto: "E",
-      poligono: [[418,172],[397,193],[376,172],[397,151]],
-      altura: 0, etiqueta: [397,172],
-      detalle: "El plano marca aquí estacionamiento con una letra E, sin contorno."
-    },
-    {
-      id: "estacionamiento-3", nombre: "Estacionamiento, marca 3", tipo: "estacionamiento", corto: "E",
-      poligono: [[507,326],[486,347],[465,326],[486,305]],
-      altura: 0, etiqueta: [486,326],
-      detalle: "El plano marca aquí estacionamiento con una letra E, sin contorno."
-    },
-    {
-      id: "estacionamiento-4", nombre: "Estacionamiento, marca 4", tipo: "estacionamiento", corto: "E",
-      poligono: [[461,683],[440,704],[419,683],[440,662]],
-      altura: 0, etiqueta: [440,683],
-      detalle: "El plano marca aquí estacionamiento con una letra E, sin contorno."
-    },
-    {
-      id: "estacionamiento-5", nombre: "Estacionamiento, marca 5", tipo: "estacionamiento", corto: "E",
-      poligono: [[1315,350],[1293,371],[1272,350],[1293,328]],
-      altura: 0, etiqueta: [1293,350],
-      detalle: "El plano marca aquí estacionamiento con una letra E, sin contorno."
-    },
-    {
-      id: "estacionamiento-6", nombre: "Estacionamiento, marca 6", tipo: "estacionamiento", corto: "E",
-      poligono: [[1429,478],[1408,499],[1387,478],[1408,457]],
-      altura: 0, etiqueta: [1408,478],
-      detalle: "El plano marca aquí estacionamiento con una letra E, sin contorno."
-    },
-    {
-      id: "estacionamiento-7", nombre: "Estacionamiento, marca 7", tipo: "estacionamiento", corto: "E",
-      poligono: [[1402,792],[1381,813],[1359,792],[1381,771]],
-      altura: 0, etiqueta: [1381,792],
-      detalle: "El plano marca aquí estacionamiento con una letra E, sin contorno."
-    },
-    {
-      id: "acceso-principal", nombre: "Acceso principal", tipo: "acceso", corto: "Acceso",
-      poligono: [[1112,922],[1188,930],[1187,949],[1109,940]],
-      altura: 0, etiqueta: [1149,935],
-      detalle: "Por Avenida de los Maestros."
-    },
-    {
-      id: "acceso-vehicular", nombre: "Entrada de vehículos", tipo: "acceso", corto: "Autos",
-      poligono: [[1298,938],[1379,946],[1377,964],[1296,955]],
-      altura: 0, etiqueta: [1338,951],
-      detalle: "Flecha del plano sobre Avenida de los Maestros."
-    },
-    {
-      id: "acceso-gallos", nombre: "Entrada por Calzada de los Gallos", tipo: "acceso", corto: "Gallos",
-      poligono: [[70,113],[91,144],[60,183],[62,116]],
-      altura: 0, etiqueta: [71,145],
-      detalle: "Flecha del plano sobre Calzada de los Gallos."
-    }
+    {"id": "edificio-a", "nombre": "Edificio A, Salones de Psicología", "tipo": "edificio", "corto": "A", "poligono": [[487, 300], [512, 67], [450, 60], [425, 293]], "altura": 35, "etiqueta": [468, 180], "niveles": 3, "fuenteNiveles": "Tres niveles según el programa interno de protección civil.", "detalle": "Quince aulas. Bloque largo junto a Calzada de los Gallos."},
+    {"id": "edificio-b", "nombre": "Edificio B, Posgrado", "tipo": "edificio", "corto": "B", "poligono": [[360, 106], [443, 110], [445, 98], [447, 60], [362, 55]], "altura": 35, "etiqueta": [403, 83], "niveles": 3, "fuenteNiveles": "Tres niveles según el programa interno de protección civil.", "detalle": "Detrás de la biblioteca. Laboratorios 1 y 2 y coordinaciones en planta baja; salones 4 a 8 en los pisos altos."},
+    {"id": "edificio-c", "nombre": "Edificio C, Biblioteca y Servicios Educativos", "tipo": "edificio", "corto": "C", "poligono": [[353, 292], [425, 295], [425, 295], [424, 295], [424, 295], [424, 295], [424, 295], [424, 295], [424, 295], [423, 295], [423, 295], [423, 295], [423, 294], [423, 294], [423, 294], [423, 294], [423, 294], [423, 293], [423, 293], [423, 293], [437, 157], [367, 153]], "altura": 17, "etiqueta": [395, 224], "niveles": 1, "fuenteNiveles": "Un nivel según el programa interno de protección civil.", "detalle": "Biblioteca, Extensión y Apoyos Educativos y ludoteca con Orientación Juvenil al fondo."},
+    {"id": "edificio-d", "nombre": "Edificio D, Aulas de Optometría y Odontología", "tipo": "edificio", "corto": "D", "poligono": [[304, 336], [296, 395], [521, 423], [529, 364]], "altura": 35, "etiqueta": [413, 380], "niveles": 3, "fuenteNiveles": "Tres niveles según el programa interno de protección civil.", "detalle": "Trece aulas y dos laboratorios de optometría. Retícula guinda con muros blancos y la letra D en el testero."},
+    {"id": "edificio-e", "nombre": "Edificio E, Gobierno", "tipo": "edificio", "corto": "E", "poligono": [[128, 318], [119, 393], [256, 410], [265, 335]], "altura": 35, "etiqueta": [192, 364], "niveles": 3, "fuenteNiveles": "Tres niveles según el programa interno de protección civil.", "detalle": "Gestión Escolar en planta baja; Tutorías, Posgrado, UPIS y Titulación en el primer piso; Informática en el segundo."},
+    {"id": "edificio-f", "nombre": "Edificio F, CAPPSI y Clínica Anexa de Odontología", "tipo": "edificio", "corto": "F", "poligono": [[514, 480], [289, 451], [277, 547], [502, 575]], "altura": 26, "etiqueta": [395, 513], "niveles": 2, "fuenteNiveles": "Aproximado: sin dato en el programa interno.", "detalle": "Clínica de psicología y anexo de odontología. El programa interno no da sus niveles."},
+    {"id": "edificio-g", "nombre": "Edificio G, Clínicas de Odontología y Optometría", "tipo": "edificio", "corto": "G", "poligono": [[272, 601], [260, 698], [487, 726], [499, 629]], "altura": 26, "etiqueta": [380, 663], "niveles": 2, "fuenteNiveles": "Dos niveles para la Clínica de Optometría; el de Odontología no consta.", "detalle": "Centro de atención a pacientes."},
+    {"id": "edificio-h", "nombre": "Edificio H, Auditorio", "tipo": "edificio", "corto": "H", "poligono": [[128, 677], [235, 692], [245, 622], [137, 607]], "altura": 26, "etiqueta": [186, 650], "niveles": 2, "fuenteNiveles": "Aproximado: un solo recinto, dibujado con la altura de dos pisos.", "detalle": "Frente a las canchas, junto al acceso principal."},
+    {"id": "edificio-i", "nombre": "Edificio I, Optometría", "tipo": "edificio", "corto": "I", "poligono": [[403, 770], [75, 735], [64, 838], [392, 873]], "altura": 26, "etiqueta": [233, 804], "niveles": 2, "fuenteNiveles": "Aproximado: sin dato en el programa interno.", "detalle": "El bloque más grande, a un costado del acceso."},
+    {"id": "edificio-j", "nombre": "Edificio J, Ciencias Visuales", "tipo": "edificio", "corto": "J", "poligono": [[427, 927], [468, 929], [484, 729], [479, 728], [442, 726]], "altura": 17, "etiqueta": [455, 827], "niveles": 1, "fuenteNiveles": "Aproximado: sin dato en el programa interno.", "detalle": "Al fondo, junto al Estadio Casillero Jacinto Licea."},
+    {"id": "edificio-k", "nombre": "Edificio K", "tipo": "edificio", "corto": "K", "poligono": [[465, 470], [507, 472], [511, 424], [470, 419]], "altura": 17, "etiqueta": [488, 446], "niveles": 1, "fuenteNiveles": "Aproximado: sin dato.", "identificado": false, "detalle": "El plano de zonificación lo rotula, pero el directorio de inducción llega hasta la J. Uso por confirmar."},
+    {"id": "cuerpo-f-g", "nombre": "Cuerpo entre F y G", "tipo": "edificio", "corto": "", "poligono": [[475, 625], [482, 625], [495, 625], [498, 576], [478, 573]], "altura": 17, "etiqueta": [486, 600], "niveles": 1, "fuenteNiveles": "Aproximado: sin dato.", "identificado": false, "detalle": "Dibujado sin letra. Uso por confirmar."},
+    {"id": "portico-acceso", "nombre": "Pórtico de acceso", "tipo": "edificio", "corto": "Pórtico", "poligono": [[54, 777], [68, 778], [71, 744], [72, 744], [73, 735], [73, 734], [73, 734], [73, 734], [73, 734], [73, 734], [73, 733], [73, 733], [74, 733], [74, 733], [74, 733], [74, 733], [74, 733], [75, 733], [75, 733], [75, 733], [75, 733], [88, 734], [92, 689], [64, 688]], "altura": 17, "etiqueta": [72, 726], "niveles": 1, "fuenteNiveles": "Un nivel visible en la foto institucional.", "detalle": "Entrada principal sobre Avenida de los Maestros, con letras IPN, CICS y UST en celosía."},
+    {"id": "caseta-gallos", "nombre": "Caseta de Calzada de los Gallos", "tipo": "edificio", "corto": "", "poligono": [[543, 68], [541, 100], [555, 102], [558, 69]], "altura": 17, "etiqueta": [549, 85], "niveles": 1, "fuenteNiveles": "Estimado por su tamaño.", "identificado": false, "detalle": "Volumen pequeño junto a la entrada lateral; se lee como caseta."},
+    {"id": "caseta-maestros", "nombre": "Caseta de Avenida de los Maestros", "tipo": "edificio", "corto": "", "poligono": [[48, 876], [47, 888], [79, 891], [80, 878]], "altura": 17, "etiqueta": [64, 883], "niveles": 1, "fuenteNiveles": "Estimado por su tamaño.", "identificado": false, "detalle": "Volumen pequeño junto a la entrada de vehículos; se lee como caseta."},
+    {"id": "cancha-1", "nombre": "Cancha 1 de la explanada", "tipo": "referencia", "corto": "Cancha", "poligono": [[216, 745], [216, 745], [216, 745], [216, 745], [216, 745], [216, 745], [216, 745], [216, 745], [216, 745], [216, 745], [216, 745], [216, 745], [216, 745], [216, 745], [216, 745], [216, 745], [216, 745], [222, 693], [222, 693], [222, 693], [222, 693], [222, 693], [222, 693], [222, 693], [222, 693], [222, 693], [222, 693], [222, 693], [222, 693], [222, 693], [222, 693], [222, 693], [222, 693], [222, 693], [102, 679], [102, 679], [102, 679], [102, 679], [102, 679], [102, 679], [102, 679], [102, 680], [102, 680], [102, 680], [102, 680], [102, 680], [102, 680], [101, 680], [101, 680], [101, 680], [101, 680], [96, 732], [96, 732], [96, 732], [96, 732], [96, 732], [96, 732], [96, 732], [96, 732], [96, 732], [96, 732], [96, 732], [96, 732], [96, 732], [96, 732], [96, 732], [96, 732], [96, 732]], "altura": 0, "etiqueta": [159, 712], "detalle": "Explanada principal, con piso verde y líneas de varios deportes."},
+    {"id": "cancha-2", "nombre": "Cancha 2 de la explanada", "tipo": "referencia", "corto": "Cancha", "poligono": [[258, 618], [258, 618], [258, 618], [258, 618], [258, 618], [258, 618], [258, 618], [258, 618], [258, 618], [258, 618], [258, 618], [258, 618], [258, 618], [258, 618], [258, 618], [258, 618], [258, 618], [278, 461], [278, 461], [278, 461], [278, 461], [278, 461], [278, 461], [278, 461], [278, 461], [278, 460], [278, 460], [278, 460], [278, 460], [278, 460], [278, 460], [278, 460], [278, 460], [278, 460], [131, 442], [131, 442], [130, 442], [130, 442], [130, 442], [130, 442], [130, 442], [130, 442], [130, 442], [130, 442], [130, 442], [130, 442], [130, 442], [130, 442], [130, 442], [130, 442], [130, 442], [110, 600], [110, 600], [110, 600], [110, 600], [110, 600], [110, 600], [110, 600], [110, 600], [110, 600], [110, 600], [110, 600], [110, 600], [110, 600], [110, 600], [110, 600], [111, 600], [111, 600]], "altura": 0, "etiqueta": [194, 530], "detalle": "Explanada principal, con piso verde y líneas de varios deportes."},
+    {"id": "estacionamiento-1", "nombre": "Estacionamiento, marca 1", "tipo": "estacionamiento", "corto": "E", "poligono": [[528, 104], [519, 176], [543, 179], [552, 107]], "altura": 0, "etiqueta": [536, 142], "detalle": "El plano marca aquí estacionamiento con una letra E, sin contorno."},
+    {"id": "estacionamiento-2", "nombre": "Estacionamiento, marca 2", "tipo": "estacionamiento", "corto": "E", "poligono": [[510, 220], [501, 292], [525, 295], [534, 223]], "altura": 0, "etiqueta": [518, 257], "detalle": "El plano marca aquí estacionamiento con una letra E, sin contorno."},
+    {"id": "estacionamiento-3", "nombre": "Estacionamiento, marca 3", "tipo": "estacionamiento", "corto": "E", "poligono": [[390, 302], [462, 311], [459, 335], [387, 326]], "altura": 0, "etiqueta": [425, 318], "detalle": "El plano marca aquí estacionamiento con una letra E, sin contorno."},
+    {"id": "estacionamiento-4", "nombre": "Estacionamiento, marca 4", "tipo": "estacionamiento", "corto": "E", "poligono": [[173, 287], [245, 296], [242, 320], [170, 311]], "altura": 0, "etiqueta": [207, 303], "detalle": "El plano marca aquí estacionamiento con una letra E, sin contorno."},
+    {"id": "estacionamiento-5", "nombre": "Estacionamiento, marca 5", "tipo": "estacionamiento", "corto": "E", "poligono": [[408, 784], [399, 856], [423, 859], [432, 787]], "altura": 0, "etiqueta": [415, 822], "detalle": "El plano marca aquí estacionamiento con una letra E, sin contorno."},
+    {"id": "estacionamiento-6", "nombre": "Estacionamiento, marca 6", "tipo": "estacionamiento", "corto": "E", "poligono": [[303, 881], [376, 890], [373, 915], [300, 906]], "altura": 0, "etiqueta": [338, 898], "detalle": "El plano marca aquí estacionamiento con una letra E, sin contorno."},
+    {"id": "estacionamiento-7", "nombre": "Estacionamiento, marca 7", "tipo": "estacionamiento", "corto": "E", "poligono": [[113, 869], [186, 878], [183, 902], [110, 893]], "altura": 0, "etiqueta": [148, 886], "detalle": "El plano marca aquí estacionamiento con una letra E, sin contorno."},
+    {"id": "acceso-principal", "nombre": "Acceso principal", "tipo": "acceso", "corto": "Acceso", "poligono": [[66, 731], [55, 730], [50, 779], [62, 778]], "altura": 0, "etiqueta": [58, 754], "detalle": "Por Avenida de los Maestros."},
+    {"id": "acceso-vehicular", "nombre": "Entrada de vehículos", "tipo": "acceso", "corto": "Autos", "poligono": [[58, 847], [47, 847], [42, 897], [53, 898]], "altura": 0, "etiqueta": [50, 872], "detalle": "Flecha del plano sobre Avenida de los Maestros."},
+    {"id": "acceso-gallos", "nombre": "Entrada por Calzada de los Gallos", "tipo": "acceso", "corto": "Gallos", "poligono": [[552, 51], [550, 47], [509, 48], [533, 66]], "altura": 0, "etiqueta": [533, 54], "detalle": "Flecha del plano sobre Calzada de los Gallos."}
   ]
 };

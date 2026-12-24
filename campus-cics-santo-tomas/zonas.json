@@ -1,1801 +1,2423 @@
 {
  "plantel": "cics-santo-tomas",
- "unidades": "croquis, sin escala métrica",
- "superficiePorZona": 18744.8,
- "fueraDelPredio": [
-  "cenlex-02",
-  "cenlex",
-  "cenlex-01"
- ],
+ "unidades": "metros desde el origen de maqueta.json; x al este y z al sur",
+ "superficiePredio": 14621,
+ "superficiePorZona": 292.4,
+ "metodo": "Bisección sucesiva del predio en partes de igual superficie. Ninguna zona sale del lindero.",
  "zonas": [
   {
    "id": "Z01",
-   "predio": 1,
+   "area": 292.4,
    "poligono": [
     [
-     83,
-     20
+     13.25,
+     -92.13
     ],
     [
-     239.4,
-     20
+     7.03,
+     -92.73
     ],
     [
-     239.4,
-     137.3
+     3.8,
+     -55.19
     ],
     [
-     76.2,
-     137.3
+     13.25,
+     -55.19
     ]
    ],
-   "edificado": 0.07,
-   "sinDibujar": 0.91,
-   "elementos": [
-    {
-     "id": "caseta-gallos",
-     "parte": 0.07
-    },
-    {
-     "id": "estacionamiento-1",
-     "parte": 0.02
-    }
+   "centro": [
+    9.27,
+    -72.54
    ],
-   "pendientes": [
-    "uso de «Caseta de Calzada de los Gallos»"
+   "edificado": 0.5,
+   "arboles": 0,
+   "autos": 0,
+   "hay": [
+    "Edificio B, Posgrado",
+    "Edificio C, Biblioteca y Servicios Educativos",
+    "barda"
+   ],
+   "hecho": [
+    "volumen de 3 niveles con ventana corrida",
+    "volumen de 1 nivel con cancel de vidrio y ventana corrida",
+    "reja"
+   ],
+   "fuentes": [
+    "Microsoft",
+    "Fotos",
+    "Documentos",
+    "Plano",
+    "OSM"
+   ],
+   "falta": [
+    "fachada de «Edificio B, Posgrado»",
+    "fachada de «Edificio C, Biblioteca y Servicios Educativos»"
    ]
   },
   {
    "id": "Z02",
-   "predio": 1,
+   "area": 292.4,
    "poligono": [
     [
-     239.4,
-     20
+     35.11,
+     -90.04
     ],
     [
-     405.7,
-     20
+     13.25,
+     -92.13
     ],
     [
-     405.7,
-     132.7
+     13.25,
+     -77.71
     ],
     [
-     239.4,
-     132.7
+     35.11,
+     -77.71
     ]
    ],
-   "edificado": 0,
-   "sinDibujar": 1,
-   "elementos": [],
-   "pendientes": []
-  },
-  {
-   "id": "Z03",
-   "predio": 1,
-   "poligono": [
-    [
-     405.7,
-     20
-    ],
-    [
-     481,
-     20
-    ],
-    [
-     534,
-     78
-    ],
-    [
-     587.7,
-     103.1
-    ],
-    [
-     587.7,
-     152.2
-    ],
-    [
-     405.7,
-     152.2
-    ]
+   "centro": [
+    23.9,
+    -84.41
    ],
-   "edificado": 0,
-   "sinDibujar": 1,
-   "elementos": [],
-   "pendientes": []
-  },
-  {
-   "id": "Z04",
-   "predio": 1,
-   "poligono": [
-    [
-     239.4,
-     137.3
-    ],
-    [
-     239.4,
-     249.9
-    ],
-    [
-     69.6,
-     249.9
-    ],
-    [
-     76.2,
-     137.3
-    ]
+   "edificado": 0.76,
+   "arboles": 0,
+   "autos": 0,
+   "hay": [
+    "Edificio B, Posgrado",
+    "Edificio A, Salones de Psicología",
+    "barda"
    ],
-   "edificado": 0.62,
-   "sinDibujar": 0.33,
-   "elementos": [
-    {
-     "id": "acceso-gallos",
-     "parte": 0.01
-    },
-    {
-     "id": "edificio-a",
-     "parte": 0.62
-    },
-    {
-     "id": "estacionamiento-1",
-     "parte": 0.03
-    }
+   "hecho": [
+    "volumen de 3 niveles con ventana corrida",
+    "volumen de 3 niveles con retícula de marcos y pasillos abiertos con barandal",
+    "reja"
    ],
-   "pendientes": []
-  },
-  {
-   "id": "Z05",
-   "predio": 1,
-   "poligono": [
-    [
-     405.7,
-     132.7
-    ],
-    [
-     405.7,
-     245.5
-    ],
-    [
-     239.4,
-     245.5
-    ],
-    [
-     239.4,
-     132.7
-    ]
+   "fuentes": [
+    "Microsoft",
+    "Fotos",
+    "Documentos",
+    "OSM"
    ],
-   "edificado": 0.46,
-   "sinDibujar": 0.5,
-   "elementos": [
-    {
-     "id": "edificio-a",
-     "parte": 0.46
-    },
-    {
-     "id": "estacionamiento-2",
-     "parte": 0.04
-    }
-   ],
-   "pendientes": []
-  },
-  {
-   "id": "Z06",
-   "predio": 1,
-   "poligono": [
-    [
-     587.7,
-     152.2
-    ],
-    [
-     587.7,
-     255.2
-    ],
-    [
-     405.7,
-     255.2
-    ],
-    [
-     405.7,
-     152.2
-    ]
-   ],
-   "edificado": 0.42,
-   "sinDibujar": 0.57,
-   "elementos": [
-    {
-     "id": "edificio-d",
-     "parte": 0.27
-    },
-    {
-     "id": "edificio-a",
-     "parte": 0.15
-    }
-   ],
-   "pendientes": []
-  },
-  {
-   "id": "Z07",
-   "predio": 1,
-   "poligono": [
-    [
-     587.7,
-     103.1
-    ],
-    [
-     596,
-     107
-    ],
-    [
-     668,
-     126
-    ],
-    [
-     832.1,
-     143
-    ],
-    [
-     832.1,
-     204.9
-    ],
-    [
-     587.7,
-     204.9
-    ]
-   ],
-   "edificado": 0.19,
-   "sinDibujar": 0.81,
-   "elementos": [
-    {
-     "id": "edificio-d",
-     "parte": 0.09
-    },
-    {
-     "id": "edificio-k",
-     "parte": 0.08
-    },
-    {
-     "id": "edificio-f",
-     "parte": 0.02
-    }
-   ],
-   "pendientes": [
-    "uso de «Edificio K»",
-    "niveles de «K»",
-    "niveles de «F»"
+   "falta": [
+    "fachada de «Edificio B, Posgrado»",
+    "fachada de «Edificio A, Salones de Psicología»"
    ]
   },
   {
-   "id": "Z08",
-   "predio": 1,
+   "id": "Z03",
+   "area": 292.4,
    "poligono": [
     [
-     832.1,
-     143
+     13.25,
+     -77.71
     ],
     [
-     927.6,
-     152.9
+     13.25,
+     -64.33
     ],
     [
-     927.6,
-     344.3
+     35.11,
+     -64.33
     ],
     [
-     832.1,
-     344.3
+     35.11,
+     -77.71
     ]
    ],
-   "edificado": 0.47,
-   "sinDibujar": 0.53,
-   "elementos": [
-    {
-     "id": "edificio-f",
-     "parte": 0.42
-    },
-    {
-     "id": "cuerpo-f-g",
-     "parte": 0.05
-    }
+   "centro": [
+    24.18,
+    -71.02
    ],
-   "pendientes": [
-    "uso de «Cuerpo entre F y G»",
-    "niveles de «F»",
-    "niveles de «Cuerpo entre F y G»"
+   "edificado": 0.67,
+   "arboles": 0,
+   "autos": 0,
+   "hay": [
+    "Edificio C, Biblioteca y Servicios Educativos",
+    "Edificio A, Salones de Psicología"
+   ],
+   "hecho": [
+    "volumen de 1 nivel con cancel de vidrio y ventana corrida",
+    "volumen de 3 niveles con retícula de marcos y pasillos abiertos con barandal"
+   ],
+   "fuentes": [
+    "Microsoft",
+    "Plano",
+    "Fotos",
+    "Documentos"
+   ],
+   "falta": [
+    "fachada de «Edificio C, Biblioteca y Servicios Educativos»",
+    "fachada de «Edificio A, Salones de Psicología»"
+   ]
+  },
+  {
+   "id": "Z04",
+   "area": 292.4,
+   "poligono": [
+    [
+     58.65,
+     -76.64
+    ],
+    [
+     59.3,
+     -87.72
+    ],
+    [
+     35.11,
+     -90.04
+    ],
+    [
+     35.11,
+     -76.64
+    ]
+   ],
+   "centro": [
+    46.67,
+    -82.81
+   ],
+   "edificado": 0.15,
+   "arboles": 0,
+   "autos": 0,
+   "hay": [
+    "Edificio A, Salones de Psicología",
+    "Caseta de Calzada de los Gallos",
+    "barda"
+   ],
+   "hecho": [
+    "volumen de 3 niveles con retícula de marcos y pasillos abiertos con barandal",
+    "volumen de 1 nivel con ventanas",
+    "reja"
+   ],
+   "fuentes": [
+    "Microsoft",
+    "Fotos",
+    "Documentos",
+    "Plano",
+    "OSM"
+   ],
+   "falta": [
+    "fachada de «Edificio A, Salones de Psicología»",
+    "niveles de «Caseta de Calzada de los Gallos»",
+    "fachada de «Caseta de Calzada de los Gallos»",
+    "uso de «Caseta de Calzada de los Gallos»"
+   ]
+  },
+  {
+   "id": "Z05",
+   "area": 292.4,
+   "poligono": [
+    [
+     57.9,
+     -64.01
+    ],
+    [
+     58.65,
+     -76.64
+    ],
+    [
+     35.11,
+     -76.64
+    ],
+    [
+     35.11,
+     -64.01
+    ]
+   ],
+   "centro": [
+    46.7,
+    -70.36
+   ],
+   "edificado": 0.05,
+   "arboles": 0,
+   "autos": 0,
+   "hay": [
+    "Edificio A, Salones de Psicología",
+    "barda"
+   ],
+   "hecho": [
+    "volumen de 3 niveles con retícula de marcos y pasillos abiertos con barandal",
+    "reja"
+   ],
+   "fuentes": [
+    "Microsoft",
+    "Fotos",
+    "Documentos",
+    "OSM"
+   ],
+   "falta": [
+    "fachada de «Edificio A, Salones de Psicología»"
+   ]
+  },
+  {
+   "id": "Z06",
+   "area": 292.4,
+   "poligono": [
+    [
+     13.25,
+     -64.33
+    ],
+    [
+     13.25,
+     -50.96
+    ],
+    [
+     35.11,
+     -50.96
+    ],
+    [
+     35.11,
+     -64.33
+    ]
+   ],
+   "centro": [
+    24.18,
+    -57.65
+   ],
+   "edificado": 0.97,
+   "arboles": 0,
+   "autos": 0,
+   "hay": [
+    "Edificio C, Biblioteca y Servicios Educativos",
+    "Edificio A, Salones de Psicología"
+   ],
+   "hecho": [
+    "volumen de 1 nivel con cancel de vidrio y ventana corrida",
+    "volumen de 3 niveles con retícula de marcos y pasillos abiertos con barandal"
+   ],
+   "fuentes": [
+    "Microsoft",
+    "Plano",
+    "Fotos",
+    "Documentos"
+   ],
+   "falta": [
+    "fachada de «Edificio C, Biblioteca y Servicios Educativos»",
+    "fachada de «Edificio A, Salones de Psicología»"
+   ]
+  },
+  {
+   "id": "Z07",
+   "area": 292.4,
+   "poligono": [
+    [
+     57.13,
+     -50.96
+    ],
+    [
+     57.9,
+     -64.01
+    ],
+    [
+     35.11,
+     -64.01
+    ],
+    [
+     35.11,
+     -50.96
+    ]
+   ],
+   "centro": [
+    46.32,
+    -57.52
+   ],
+   "edificado": 0,
+   "arboles": 0,
+   "autos": 0,
+   "hay": [
+    "barda"
+   ],
+   "hecho": [
+    "reja"
+   ],
+   "fuentes": [
+    "OSM"
+   ],
+   "falta": []
+  },
+  {
+   "id": "Z08",
+   "area": 292.4,
+   "poligono": [
+    [
+     -10.32,
+     -40.42
+    ],
+    [
+     -44.92,
+     -44.08
+    ],
+    [
+     -46.07,
+     -33.97
+    ],
+    [
+     -10.32,
+     -33.97
+    ]
+   ],
+   "centro": [
+    -29.22,
+    -38.16
+   ],
+   "edificado": 0.02,
+   "arboles": 3,
+   "autos": 0,
+   "hay": [
+    "Edificio E, Gobierno",
+    "Área verde",
+    "3 árboles",
+    "barda"
+   ],
+   "hecho": [
+    "volumen de 3 niveles con ventana corrida",
+    "césped",
+    "copas con altura medida",
+    "reja"
+   ],
+   "fuentes": [
+    "OSM",
+    "Fotos",
+    "Documentos",
+    "Plano",
+    "Meta/WRI"
+   ],
+   "falta": [
+    "fachada de «Edificio E, Gobierno»"
    ]
   },
   {
    "id": "Z09",
-   "predio": 1,
+   "area": 292.4,
    "poligono": [
     [
-     927.6,
-     152.9
+     3.8,
+     -55.19
     ],
     [
-     1028.2,
-     163.3
+     2.41,
+     -39.07
     ],
     [
-     1028.2,
-     344.3
+     -10.32,
+     -40.42
     ],
     [
-     927.6,
-     344.3
+     -10.32,
+     -33.97
+    ],
+    [
+     13.25,
+     -33.97
+    ],
+    [
+     13.25,
+     -55.19
     ]
    ],
-   "edificado": 0.41,
-   "sinDibujar": 0.59,
-   "elementos": [
-    {
-     "id": "edificio-g",
-     "parte": 0.31
-    },
-    {
-     "id": "cuerpo-f-g",
-     "parte": 0.11
-    }
+   "centro": [
+    4.99,
+    -42.44
    ],
-   "pendientes": [
-    "uso de «Cuerpo entre F y G»",
-    "niveles de «Cuerpo entre F y G»"
+   "edificado": 0.36,
+   "arboles": 0,
+   "autos": 0,
+   "hay": [
+    "Edificio C, Biblioteca y Servicios Educativos",
+    "barda"
+   ],
+   "hecho": [
+    "volumen de 1 nivel con cancel de vidrio y ventana corrida",
+    "reja"
+   ],
+   "fuentes": [
+    "Microsoft",
+    "Plano",
+    "Fotos",
+    "Documentos",
+    "OSM"
+   ],
+   "falta": [
+    "fachada de «Edificio C, Biblioteca y Servicios Educativos»"
    ]
   },
   {
    "id": "Z10",
-   "predio": 1,
+   "area": 292.4,
    "poligono": [
     [
-     1028.2,
-     163.3
+     26.8,
+     -50.96
     ],
     [
-     1135,
-     174.3
+     13.25,
+     -50.96
     ],
     [
-     1135,
-     344.3
+     13.25,
+     -29.38
     ],
     [
-     1028.2,
-     344.3
+     26.8,
+     -29.38
     ]
    ],
-   "edificado": 0.71,
-   "sinDibujar": 0.29,
-   "elementos": [
-    {
-     "id": "edificio-g",
-     "parte": 0.71
-    }
+   "centro": [
+    20.03,
+    -40.17
    ],
-   "pendientes": []
+   "edificado": 0.5,
+   "arboles": 0,
+   "autos": 0,
+   "hay": [
+    "Edificio C, Biblioteca y Servicios Educativos",
+    "Edificio A, Salones de Psicología"
+   ],
+   "hecho": [
+    "volumen de 1 nivel con cancel de vidrio y ventana corrida",
+    "volumen de 3 niveles con retícula de marcos y pasillos abiertos con barandal"
+   ],
+   "fuentes": [
+    "Microsoft",
+    "Plano",
+    "Fotos",
+    "Documentos"
+   ],
+   "falta": [
+    "fachada de «Edificio C, Biblioteca y Servicios Educativos»",
+    "fachada de «Edificio A, Salones de Psicología»"
+   ]
   },
   {
    "id": "Z11",
-   "predio": 1,
+   "area": 292.4,
    "poligono": [
     [
-     1135,
-     174.3
+     40.35,
+     -50.96
     ],
     [
-     1241,
-     185.3
+     26.8,
+     -50.96
     ],
     [
-     1241,
-     356.7
+     26.8,
+     -29.38
     ],
     [
-     1135,
-     356.7
+     40.35,
+     -29.38
     ]
    ],
-   "edificado": 0.37,
-   "sinDibujar": 0.63,
-   "elementos": [
-    {
-     "id": "edificio-j",
-     "parte": 0.35
-    },
-    {
-     "id": "edificio-g",
-     "parte": 0.01
-    }
+   "centro": [
+    33.58,
+    -40.17
    ],
-   "pendientes": [
-    "niveles de «J»"
+   "edificado": 0.26,
+   "arboles": 0,
+   "autos": 0,
+   "hay": [
+    "Edificio A, Salones de Psicología"
+   ],
+   "hecho": [
+    "volumen de 3 niveles con retícula de marcos y pasillos abiertos con barandal"
+   ],
+   "fuentes": [
+    "Microsoft",
+    "Fotos",
+    "Documentos"
+   ],
+   "falta": [
+    "fachada de «Edificio A, Salones de Psicología»"
    ]
   },
   {
    "id": "Z12",
-   "predio": 1,
+   "area": 292.4,
    "poligono": [
     [
-     239.4,
-     249.9
+     46.3,
+     -29.38
     ],
     [
-     239.4,
-     358.2
+     46.92,
+     -34.51
     ],
     [
-     63.3,
-     358.2
+     56.26,
+     -36.18
     ],
     [
-     69.6,
-     249.9
+     57.13,
+     -50.96
+    ],
+    [
+     40.35,
+     -50.96
+    ],
+    [
+     40.35,
+     -29.38
     ]
    ],
-   "edificado": 0.59,
-   "sinDibujar": 0.41,
-   "elementos": [
-    {
-     "id": "edificio-b",
-     "parte": 0.36
-    },
-    {
-     "id": "edificio-a",
-     "parte": 0.19
-    },
-    {
-     "id": "edificio-c",
-     "parte": 0.04
-    }
+   "centro": [
+    47.83,
+    -41.83
    ],
-   "pendientes": []
+   "edificado": 0,
+   "arboles": 0,
+   "autos": 0,
+   "hay": [
+    "barda"
+   ],
+   "hecho": [
+    "reja"
+   ],
+   "fuentes": [
+    "OSM"
+   ],
+   "falta": []
   },
   {
    "id": "Z13",
-   "predio": 1,
+   "area": 292.4,
    "poligono": [
     [
-     60.6,
-     403.3
+     -46.07,
+     -33.97
     ],
     [
-     63.3,
-     358.2
+     -47.74,
+     -19.38
     ],
     [
-     478.2,
-     358.2
+     -26.85,
+     -19.38
     ],
     [
-     478.2,
-     403.3
+     -26.85,
+     -33.97
     ]
    ],
-   "edificado": 0.79,
-   "sinDibujar": 0.21,
-   "elementos": [
-    {
-     "id": "edificio-c",
-     "parte": 0.54
-    },
-    {
-     "id": "edificio-b",
-     "parte": 0.25
-    }
+   "centro": [
+    -36.88,
+    -26.57
    ],
-   "pendientes": []
-  },
-  {
-   "id": "Z14",
-   "predio": 1,
-   "poligono": [
-    [
-     405.7,
-     245.5
-    ],
-    [
-     405.7,
-     358.2
-    ],
-    [
-     239.4,
-     358.2
-    ],
-    [
-     239.4,
-     245.5
-    ]
+   "edificado": 0.75,
+   "arboles": 2,
+   "autos": 0,
+   "hay": [
+    "Edificio E, Gobierno",
+    "Área verde",
+    "2 árboles",
+    "barda"
    ],
-   "edificado": 0.86,
-   "sinDibujar": 0.14,
-   "elementos": [
-    {
-     "id": "edificio-c",
-     "parte": 0.43
-    },
-    {
-     "id": "edificio-a",
-     "parte": 0.42
-    }
+   "hecho": [
+    "volumen de 3 niveles con ventana corrida",
+    "césped",
+    "copas con altura medida",
+    "reja"
    ],
-   "pendientes": []
-  },
-  {
-   "id": "Z15",
-   "predio": 1,
-   "poligono": [
-    [
-     587.7,
-     255.2
-    ],
-    [
-     587.7,
-     358.2
-    ],
-    [
-     405.7,
-     358.2
-    ],
-    [
-     405.7,
-     255.2
-    ]
+   "fuentes": [
+    "OSM",
+    "Fotos",
+    "Documentos",
+    "Plano",
+    "Meta/WRI"
    ],
-   "edificado": 0.6,
-   "sinDibujar": 0.36,
-   "elementos": [
-    {
-     "id": "edificio-d",
-     "parte": 0.37
-    },
-    {
-     "id": "edificio-a",
-     "parte": 0.15
-    },
-    {
-     "id": "edificio-c",
-     "parte": 0.08
-    },
-    {
-     "id": "estacionamiento-3",
-     "parte": 0.05
-    }
-   ],
-   "pendientes": []
-  },
-  {
-   "id": "Z16",
-   "predio": 1,
-   "poligono": [
-    [
-     709.9,
-     358.2
-    ],
-    [
-     587.7,
-     358.2
-    ],
-    [
-     587.7,
-     204.9
-    ],
-    [
-     709.9,
-     204.9
-    ]
-   ],
-   "edificado": 0.54,
-   "sinDibujar": 0.46,
-   "elementos": [
-    {
-     "id": "edificio-d",
-     "parte": 0.35
-    },
-    {
-     "id": "edificio-k",
-     "parte": 0.19
-    }
-   ],
-   "pendientes": [
-    "uso de «Edificio K»",
-    "niveles de «K»"
+   "falta": [
+    "fachada de «Edificio E, Gobierno»"
    ]
   },
   {
-   "id": "Z17",
-   "predio": 1,
+   "id": "Z14",
+   "area": 292.4,
    "poligono": [
     [
-     832.1,
-     204.9
+     -26.85,
+     -19.38
     ],
     [
-     832.1,
-     358.2
+     -6.8,
+     -19.38
     ],
     [
-     709.9,
-     358.2
+     -6.8,
+     -33.97
     ],
     [
-     709.9,
-     204.9
+     -26.85,
+     -33.97
     ]
    ],
-   "edificado": 0.87,
-   "sinDibujar": 0.13,
-   "elementos": [
-    {
-     "id": "edificio-f",
-     "parte": 0.79
-    },
-    {
-     "id": "edificio-k",
-     "parte": 0.08
-    }
+   "centro": [
+    -16.83,
+    -26.67
    ],
-   "pendientes": [
-    "uso de «Edificio K»",
-    "niveles de «F»",
-    "niveles de «K»"
+   "edificado": 0.61,
+   "arboles": 3,
+   "autos": 0,
+   "hay": [
+    "Edificio E, Gobierno",
+    "Área verde",
+    "3 árboles"
+   ],
+   "hecho": [
+    "volumen de 3 niveles con ventana corrida",
+    "césped",
+    "copas con altura medida"
+   ],
+   "fuentes": [
+    "OSM",
+    "Fotos",
+    "Documentos",
+    "Plano",
+    "Meta/WRI"
+   ],
+   "falta": [
+    "fachada de «Edificio E, Gobierno»"
+   ]
+  },
+  {
+   "id": "Z15",
+   "area": 292.4,
+   "poligono": [
+    [
+     -6.8,
+     -19.38
+    ],
+    [
+     13.25,
+     -19.38
+    ],
+    [
+     13.25,
+     -33.97
+    ],
+    [
+     -6.8,
+     -33.97
+    ]
+   ],
+   "centro": [
+    3.23,
+    -26.67
+   ],
+   "edificado": 0.72,
+   "arboles": 0,
+   "autos": 0,
+   "hay": [
+    "Edificio D, Aulas de Optometría y Odontología"
+   ],
+   "hecho": [
+    "volumen de 3 niveles con retícula de marcos"
+   ],
+   "fuentes": [
+    "OSM",
+    "Fotos",
+    "Documentos"
+   ],
+   "falta": []
+  },
+  {
+   "id": "Z16",
+   "area": 292.4,
+   "poligono": [
+    [
+     29.23,
+     -29.38
+    ],
+    [
+     13.25,
+     -29.38
+    ],
+    [
+     13.25,
+     -11.07
+    ],
+    [
+     29.23,
+     -11.07
+    ]
+   ],
+   "centro": [
+    21.24,
+    -20.22
+   ],
+   "edificado": 0.67,
+   "arboles": 0,
+   "autos": 0,
+   "hay": [
+    "Edificio D, Aulas de Optometría y Odontología"
+   ],
+   "hecho": [
+    "volumen de 3 niveles con retícula de marcos"
+   ],
+   "fuentes": [
+    "OSM",
+    "Fotos",
+    "Documentos"
+   ],
+   "falta": []
+  },
+  {
+   "id": "Z17",
+   "area": 292.4,
+   "poligono": [
+    [
+     44.1,
+     -11.07
+    ],
+    [
+     46.3,
+     -29.38
+    ],
+    [
+     29.23,
+     -29.38
+    ],
+    [
+     29.23,
+     -11.07
+    ]
+   ],
+   "centro": [
+    37.22,
+    -20.43
+   ],
+   "edificado": 0.57,
+   "arboles": 0,
+   "autos": 0,
+   "hay": [
+    "Edificio D, Aulas de Optometría y Odontología",
+    "Edificio K",
+    "barda"
+   ],
+   "hecho": [
+    "volumen de 3 niveles con retícula de marcos",
+    "volumen de 1 nivel con ventanas",
+    "reja"
+   ],
+   "fuentes": [
+    "OSM",
+    "Fotos",
+    "Documentos",
+    "Plano"
+   ],
+   "falta": [
+    "niveles de «Edificio K»",
+    "fachada de «Edificio K»",
+    "uso de «Edificio K»"
    ]
   },
   {
    "id": "Z18",
-   "predio": 1,
+   "area": 292.4,
    "poligono": [
     [
-     1241,
-     185.3
+     -47.74,
+     -19.38
     ],
     [
-     1354,
-     197
+     -50.93,
+     8.65
     ],
     [
-     1354.2,
-     197
+     -38.9,
+     8.65
     ],
     [
-     1354.2,
-     356.7
-    ],
-    [
-     1241,
-     356.7
+     -38.9,
+     -19.38
     ]
    ],
-   "edificado": 0.42,
-   "sinDibujar": 0.54,
-   "elementos": [
-    {
-     "id": "edificio-j",
-     "parte": 0.42
-    },
-    {
-     "id": "estacionamiento-5",
-     "parte": 0.04
-    }
+   "centro": [
+    -44.16,
+    -4.65
    ],
-   "pendientes": [
-    "niveles de «J»"
-   ]
+   "edificado": 0,
+   "arboles": 7,
+   "autos": 0,
+   "hay": [
+    "Área verde",
+    "Cancha 2 de la explanada",
+    "7 árboles",
+    "barda"
+   ],
+   "hecho": [
+    "césped",
+    "cancha con sus líneas",
+    "copas con altura medida",
+    "reja"
+   ],
+   "fuentes": [
+    "Plano",
+    "Meta/WRI",
+    "OSM",
+    "Fotos"
+   ],
+   "falta": []
   },
   {
    "id": "Z19",
-   "predio": 1,
+   "area": 292.4,
    "poligono": [
     [
-     1354.2,
-     197
+     -18.04,
+     -5.37
     ],
     [
-     1480,
-     203
+     -18.04,
+     -19.38
     ],
     [
-     1474,
-     277
+     -38.9,
+     -19.38
     ],
     [
-     1467.1,
-     356.7
-    ],
-    [
-     1354.2,
-     356.7
+     -38.9,
+     -5.37
     ]
    ],
-   "edificado": 0.41,
-   "sinDibujar": 0.59,
-   "elementos": [
-    {
-     "id": "edificio-j",
-     "parte": 0.41
-    }
+   "centro": [
+    -28.47,
+    -12.37
    ],
-   "pendientes": [
-    "niveles de «J»"
+   "edificado": 0.09,
+   "arboles": 0,
+   "autos": 0,
+   "hay": [
+    "Edificio E, Gobierno",
+    "Cancha 2 de la explanada"
+   ],
+   "hecho": [
+    "volumen de 3 niveles con ventana corrida",
+    "cancha con sus líneas"
+   ],
+   "fuentes": [
+    "OSM",
+    "Fotos",
+    "Documentos"
+   ],
+   "falta": [
+    "fachada de «Edificio E, Gobierno»"
    ]
   },
   {
    "id": "Z20",
-   "predio": 1,
+   "area": 292.4,
    "poligono": [
     [
-     428.9,
-     563.7
+     -18.04,
+     8.65
     ],
     [
-     438,
-     455
+     -7.61,
+     8.65
     ],
     [
-     60,
-     414
+     -7.61,
+     -19.38
     ],
     [
-     60.6,
-     403.3
-    ],
-    [
-     478.2,
-     403.3
-    ],
-    [
-     478.2,
-     563.7
+     -18.04,
+     -19.38
     ]
    ],
-   "edificado": 0.43,
-   "sinDibujar": 0.57,
-   "elementos": [
-    {
-     "id": "edificio-c",
-     "parte": 0.33
-    },
-    {
-     "id": "edificio-b",
-     "parte": 0.1
-    }
+   "centro": [
+    -12.83,
+    -5.37
    ],
-   "pendientes": []
+   "edificado": 0.11,
+   "arboles": 0,
+   "autos": 0,
+   "hay": [
+    "Edificio E, Gobierno",
+    "Edificio F, CAPPSI y Clínica Anexa de Odontología",
+    "Cancha 2 de la explanada"
+   ],
+   "hecho": [
+    "volumen de 3 niveles con ventana corrida",
+    "volumen de 2 niveles con ventana corrida",
+    "cancha con sus líneas"
+   ],
+   "fuentes": [
+    "OSM",
+    "Fotos",
+    "Documentos"
+   ],
+   "falta": [
+    "fachada de «Edificio E, Gobierno»",
+    "niveles de «Edificio F, CAPPSI y Clínica Anexa de Odontología»",
+    "fachada de «Edificio F, CAPPSI y Clínica Anexa de Odontología»"
+   ]
   },
   {
    "id": "Z21",
-   "predio": 1,
+   "area": 292.4,
    "poligono": [
     [
-     478.2,
-     530.7
+     13.25,
+     -5.37
     ],
     [
-     478.2,
-     358.2
+     13.25,
+     -19.38
     ],
     [
-     586.9,
-     358.2
+     -7.61,
+     -19.38
     ],
     [
-     586.9,
-     530.7
+     -7.61,
+     -5.37
     ]
    ],
-   "edificado": 0.78,
-   "sinDibujar": 0.22,
-   "elementos": [
-    {
-     "id": "edificio-d",
-     "parte": 0.78
-    }
+   "centro": [
+    2.82,
+    -12.37
    ],
-   "pendientes": []
+   "edificado": 0.17,
+   "arboles": 0,
+   "autos": 0,
+   "hay": [
+    "Edificio F, CAPPSI y Clínica Anexa de Odontología",
+    "Edificio D, Aulas de Optometría y Odontología"
+   ],
+   "hecho": [
+    "volumen de 2 niveles con ventana corrida",
+    "volumen de 3 niveles con retícula de marcos"
+   ],
+   "fuentes": [
+    "OSM",
+    "Fotos",
+    "Documentos"
+   ],
+   "falta": [
+    "niveles de «Edificio F, CAPPSI y Clínica Anexa de Odontología»",
+    "fachada de «Edificio F, CAPPSI y Clínica Anexa de Odontología»"
+   ]
   },
   {
    "id": "Z22",
-   "predio": 1,
+   "area": 292.4,
    "poligono": [
     [
-     668.6,
-     587.5
+     28.08,
+     -11.07
     ],
     [
-     586.9,
-     587.5
+     13.25,
+     -11.07
     ],
     [
-     586.9,
-     358.2
+     13.25,
+     8.65
     ],
     [
-     668.6,
-     358.2
+     28.08,
+     8.65
     ]
    ],
-   "edificado": 0.34,
-   "sinDibujar": 0.66,
-   "elementos": [
-    {
-     "id": "edificio-d",
-     "parte": 0.26
-    },
-    {
-     "id": "edificio-f",
-     "parte": 0.08
-    }
+   "centro": [
+    20.67,
+    -1.21
    ],
-   "pendientes": [
-    "niveles de «F»"
+   "edificado": 0.66,
+   "arboles": 0,
+   "autos": 0,
+   "hay": [
+    "Edificio F, CAPPSI y Clínica Anexa de Odontología"
+   ],
+   "hecho": [
+    "volumen de 2 niveles con ventana corrida"
+   ],
+   "fuentes": [
+    "OSM",
+    "Fotos",
+    "Documentos"
+   ],
+   "falta": [
+    "niveles de «Edificio F, CAPPSI y Clínica Anexa de Odontología»",
+    "fachada de «Edificio F, CAPPSI y Clínica Anexa de Odontología»"
    ]
   },
   {
    "id": "Z23",
-   "predio": 1,
+   "area": 292.4,
    "poligono": [
     [
-     832.1,
-     358.2
+     41.72,
+     8.65
     ],
     [
-     832.1,
-     472.9
+     44.1,
+     -11.07
     ],
     [
-     668.6,
-     472.9
+     28.08,
+     -11.07
     ],
     [
-     668.6,
-     358.2
+     28.08,
+     8.65
     ]
    ],
-   "edificado": 0.67,
-   "sinDibujar": 0.33,
-   "elementos": [
-    {
-     "id": "edificio-f",
-     "parte": 0.67
-    }
+   "centro": [
+    35.51,
+    -1.47
    ],
-   "pendientes": [
-    "niveles de «F»"
+   "edificado": 0.59,
+   "arboles": 0,
+   "autos": 0,
+   "hay": [
+    "Edificio F, CAPPSI y Clínica Anexa de Odontología",
+    "Edificio K",
+    "barda"
+   ],
+   "hecho": [
+    "volumen de 2 niveles con ventana corrida",
+    "volumen de 1 nivel con ventanas",
+    "reja"
+   ],
+   "fuentes": [
+    "OSM",
+    "Fotos",
+    "Documentos",
+    "Plano"
+   ],
+   "falta": [
+    "niveles de «Edificio F, CAPPSI y Clínica Anexa de Odontología»",
+    "fachada de «Edificio F, CAPPSI y Clínica Anexa de Odontología»",
+    "niveles de «Edificio K»",
+    "fachada de «Edificio K»",
+    "uso de «Edificio K»"
    ]
   },
   {
    "id": "Z24",
-   "predio": 1,
+   "area": 292.4,
    "poligono": [
     [
-     832.1,
-     472.9
+     -31.44,
+     8.65
     ],
     [
-     832.1,
-     587.5
+     -50.93,
+     8.65
     ],
     [
-     668.6,
-     587.5
+     -52.57,
+     23.05
     ],
     [
-     668.6,
-     472.9
+     -31.44,
+     23.05
     ]
    ],
-   "edificado": 0.71,
-   "sinDibujar": 0.26,
-   "elementos": [
-    {
-     "id": "edificio-f",
-     "parte": 0.71
-    },
-    {
-     "id": "cancha-1",
-     "parte": 0.03
-    }
+   "centro": [
+    -41.6,
+    15.95
    ],
-   "pendientes": [
-    "niveles de «F»"
-   ]
+   "edificado": 0,
+   "arboles": 3,
+   "autos": 0,
+   "hay": [
+    "Área verde",
+    "Cancha 2 de la explanada",
+    "3 árboles",
+    "barda"
+   ],
+   "hecho": [
+    "césped",
+    "cancha con sus líneas",
+    "copas con altura medida",
+    "reja"
+   ],
+   "fuentes": [
+    "Plano",
+    "Meta/WRI",
+    "OSM",
+    "Fotos"
+   ],
+   "falta": []
   },
   {
    "id": "Z25",
-   "predio": 1,
+   "area": 292.4,
    "poligono": [
     [
-     933.1,
-     529.9
+     -38.9,
+     8.65
     ],
     [
-     832.1,
-     529.9
+     -18.04,
+     8.65
     ],
     [
-     832.1,
-     344.3
+     -18.04,
+     -5.37
     ],
     [
-     933.1,
-     344.3
+     -38.9,
+     -5.37
     ]
    ],
-   "edificado": 0.42,
-   "sinDibujar": 0.58,
-   "elementos": [
-    {
-     "id": "edificio-f",
-     "parte": 0.42
-    }
+   "centro": [
+    -28.47,
+    1.64
    ],
-   "pendientes": [
-    "niveles de «F»"
-   ]
+   "edificado": 0,
+   "arboles": 0,
+   "autos": 0,
+   "hay": [
+    "Cancha 2 de la explanada"
+   ],
+   "hecho": [
+    "cancha con sus líneas"
+   ],
+   "fuentes": [
+    "OSM",
+    "Fotos"
+   ],
+   "falta": []
   },
   {
    "id": "Z26",
-   "predio": 1,
+   "area": 292.4,
    "poligono": [
     [
-     1034.1,
-     529.9
+     -9.65,
+     22.07
     ],
     [
-     933.1,
-     529.9
+     -9.65,
+     8.65
     ],
     [
-     933.1,
-     344.3
+     -31.44,
+     8.65
     ],
     [
-     1034.1,
-     344.3
+     -31.44,
+     22.07
     ]
    ],
-   "edificado": 0.68,
-   "sinDibujar": 0.32,
-   "elementos": [
-    {
-     "id": "edificio-g",
-     "parte": 0.68
-    }
+   "centro": [
+    -20.54,
+    15.36
    ],
-   "pendientes": []
+   "edificado": 0.01,
+   "arboles": 2,
+   "autos": 0,
+   "hay": [
+    "Cancha 2 de la explanada",
+    "Área verde",
+    "2 árboles"
+   ],
+   "hecho": [
+    "cancha con sus líneas",
+    "césped",
+    "copas con altura medida"
+   ],
+   "fuentes": [
+    "OSM",
+    "Fotos",
+    "Plano",
+    "Meta/WRI"
+   ],
+   "falta": []
   },
   {
    "id": "Z27",
-   "predio": 1,
+   "area": 292.4,
    "poligono": [
     [
-     1135,
-     344.3
+     14.96,
+     8.65
     ],
     [
-     1135,
-     529.9
+     -9.65,
+     8.65
     ],
     [
-     1034.1,
-     529.9
+     -9.65,
+     20.53
     ],
     [
-     1034.1,
-     344.3
+     14.96,
+     20.53
     ]
    ],
-   "edificado": 0.87,
-   "sinDibujar": 0.13,
-   "elementos": [
-    {
-     "id": "edificio-g",
-     "parte": 0.87
-    }
+   "centro": [
+    2.66,
+    14.59
    ],
-   "pendientes": []
+   "edificado": 0.4,
+   "arboles": 5,
+   "autos": 0,
+   "hay": [
+    "Edificio F, CAPPSI y Clínica Anexa de Odontología",
+    "Área verde",
+    "5 árboles"
+   ],
+   "hecho": [
+    "volumen de 2 niveles con ventana corrida",
+    "césped",
+    "copas con altura medida"
+   ],
+   "fuentes": [
+    "OSM",
+    "Fotos",
+    "Documentos",
+    "Plano",
+    "Meta/WRI"
+   ],
+   "falta": [
+    "niveles de «Edificio F, CAPPSI y Clínica Anexa de Odontología»",
+    "fachada de «Edificio F, CAPPSI y Clínica Anexa de Odontología»"
+   ]
   },
   {
    "id": "Z28",
-   "predio": 1,
+   "area": 292.4,
    "poligono": [
     [
-     1243.3,
-     529.9
+     -7.61,
+     8.65
     ],
     [
-     1135,
-     529.9
+     13.25,
+     8.65
     ],
     [
-     1135,
-     356.7
+     13.25,
+     -5.37
     ],
     [
-     1243.3,
-     356.7
+     -7.61,
+     -5.37
     ]
    ],
-   "edificado": 0.55,
-   "sinDibujar": 0.45,
-   "elementos": [
-    {
-     "id": "edificio-i",
-     "parte": 0.54
-    },
-    {
-     "id": "edificio-g",
-     "parte": 0.02
-    }
+   "centro": [
+    2.82,
+    1.64
    ],
-   "pendientes": [
-    "niveles de «I»"
+   "edificado": 1,
+   "arboles": 0,
+   "autos": 0,
+   "hay": [
+    "Edificio F, CAPPSI y Clínica Anexa de Odontología"
+   ],
+   "hecho": [
+    "volumen de 2 niveles con ventana corrida"
+   ],
+   "fuentes": [
+    "OSM",
+    "Fotos",
+    "Documentos"
+   ],
+   "falta": [
+    "niveles de «Edificio F, CAPPSI y Clínica Anexa de Odontología»",
+    "fachada de «Edificio F, CAPPSI y Clínica Anexa de Odontología»"
    ]
   },
   {
    "id": "Z29",
-   "predio": 1,
+   "area": 292.4,
    "poligono": [
     [
-     1351.5,
-     529.9
+     40.37,
+     19.86
     ],
     [
-     1243.3,
-     529.9
+     41.72,
+     8.65
     ],
     [
-     1243.3,
-     356.7
+     14.96,
+     8.65
     ],
     [
-     1351.5,
-     356.7
+     14.96,
+     19.86
     ]
    ],
-   "edificado": 0.85,
-   "sinDibujar": 0.14,
-   "elementos": [
-    {
-     "id": "edificio-i",
-     "parte": 0.85
-    }
+   "centro": [
+    28.01,
+    14.21
    ],
-   "pendientes": [
-    "niveles de «I»"
+   "edificado": 0.59,
+   "arboles": 0,
+   "autos": 0,
+   "hay": [
+    "Edificio F, CAPPSI y Clínica Anexa de Odontología",
+    "Cuerpo entre F y G",
+    "barda"
+   ],
+   "hecho": [
+    "volumen de 2 niveles con ventana corrida",
+    "volumen de 1 nivel con ventanas",
+    "reja"
+   ],
+   "fuentes": [
+    "OSM",
+    "Fotos",
+    "Documentos",
+    "Plano"
+   ],
+   "falta": [
+    "niveles de «Edificio F, CAPPSI y Clínica Anexa de Odontología»",
+    "fachada de «Edificio F, CAPPSI y Clínica Anexa de Odontología»",
+    "niveles de «Cuerpo entre F y G»",
+    "fachada de «Cuerpo entre F y G»",
+    "uso de «Cuerpo entre F y G»"
    ]
   },
   {
    "id": "Z30",
-   "predio": 1,
+   "area": 292.4,
    "poligono": [
     [
-     1467.1,
-     356.7
+     -52.57,
+     23.05
     ],
     [
-     1452.2,
-     529.9
+     -54.1,
+     36.4
     ],
     [
-     1351.5,
-     529.9
+     -31.44,
+     36.4
     ],
     [
-     1351.5,
-     356.7
+     -31.44,
+     23.05
     ]
    ],
-   "edificado": 0,
-   "sinDibujar": 0.94,
-   "elementos": [
-    {
-     "id": "estacionamiento-6",
-     "parte": 0.05
-    }
+   "centro": [
+    -42.39,
+    29.8
    ],
-   "pendientes": []
+   "edificado": 0.34,
+   "arboles": 6,
+   "autos": 0,
+   "hay": [
+    "Edificio H, Auditorio",
+    "Área verde",
+    "Cancha 2 de la explanada",
+    "6 árboles",
+    "barda"
+   ],
+   "hecho": [
+    "volumen de 2 niveles de muros ciegos",
+    "césped",
+    "cancha con sus líneas",
+    "copas con altura medida",
+    "reja"
+   ],
+   "fuentes": [
+    "OSM",
+    "Fotos",
+    "Plano",
+    "Meta/WRI"
+   ],
+   "falta": [
+    "niveles de «Edificio H, Auditorio»",
+    "fachada de «Edificio H, Auditorio»"
+   ]
   },
   {
    "id": "Z31",
-   "predio": 1,
+   "area": 292.4,
    "poligono": [
     [
-     478.2,
-     703.2
+     -9.65,
+     35.49
     ],
     [
-     478.2,
-     530.7
+     -9.65,
+     22.07
     ],
     [
-     586.9,
-     530.7
+     -31.44,
+     22.07
     ],
     [
-     586.9,
-     703.2
+     -31.44,
+     35.49
     ]
    ],
-   "edificado": 0.67,
-   "sinDibujar": 0.33,
-   "elementos": [
-    {
-     "id": "edificio-e",
-     "parte": 0.6
-    },
-    {
-     "id": "edificio-d",
-     "parte": 0.07
-    }
+   "centro": [
+    -20.54,
+    28.78
    ],
-   "pendientes": []
+   "edificado": 0.54,
+   "arboles": 0,
+   "autos": 0,
+   "hay": [
+    "Edificio H, Auditorio",
+    "Edificio G, Clínicas de Odontología y Optometría",
+    "Cancha 2 de la explanada"
+   ],
+   "hecho": [
+    "volumen de 2 niveles de muros ciegos",
+    "volumen de 2 niveles con ventana corrida",
+    "cancha con sus líneas"
+   ],
+   "fuentes": [
+    "OSM",
+    "Fotos",
+    "Documentos"
+   ],
+   "falta": [
+    "niveles de «Edificio H, Auditorio»",
+    "fachada de «Edificio H, Auditorio»",
+    "fachada de «Edificio G, Clínicas de Odontología y Optometría»"
+   ]
   },
   {
    "id": "Z32",
-   "predio": 1,
+   "area": 292.4,
    "poligono": [
     [
-     709.5,
-     740.4
+     -9.65,
+     20.53
     ],
     [
-     586.9,
-     740.4
+     -9.65,
+     44.3
     ],
     [
-     586.9,
-     587.5
+     2.66,
+     44.3
     ],
     [
-     709.5,
-     587.5
+     2.66,
+     20.53
     ]
    ],
-   "edificado": 0.17,
-   "sinDibujar": 0.37,
-   "elementos": [
-    {
-     "id": "edificio-e",
-     "parte": 0.17
-    },
-    {
-     "id": "cancha-1",
-     "parte": 0.46
-    }
+   "centro": [
+    -3.5,
+    32.42
    ],
-   "pendientes": []
+   "edificado": 0.85,
+   "arboles": 1,
+   "autos": 0,
+   "hay": [
+    "Edificio G, Clínicas de Odontología y Optometría",
+    "Área verde",
+    "1 árbol"
+   ],
+   "hecho": [
+    "volumen de 2 niveles con ventana corrida",
+    "césped",
+    "copas con altura medida"
+   ],
+   "fuentes": [
+    "OSM",
+    "Fotos",
+    "Documentos",
+    "Plano",
+    "Meta/WRI"
+   ],
+   "falta": [
+    "fachada de «Edificio G, Clínicas de Odontología y Optometría»"
+   ]
   },
   {
    "id": "Z33",
-   "predio": 1,
+   "area": 292.4,
    "poligono": [
     [
-     832.1,
-     587.5
+     2.66,
+     44.3
     ],
     [
-     832.1,
-     740.4
+     14.96,
+     44.3
     ],
     [
-     709.5,
-     740.4
+     14.96,
+     20.53
     ],
     [
-     709.5,
-     587.5
+     2.66,
+     20.53
     ]
    ],
-   "edificado": 0,
-   "sinDibujar": 0,
-   "elementos": [
-    {
-     "id": "cancha-1",
-     "parte": 0.57
-    },
-    {
-     "id": "cancha-2",
-     "parte": 0.42
-    }
+   "centro": [
+    8.81,
+    32.42
    ],
-   "pendientes": []
+   "edificado": 0.79,
+   "arboles": 2,
+   "autos": 0,
+   "hay": [
+    "Edificio G, Clínicas de Odontología y Optometría",
+    "Área verde",
+    "2 árboles"
+   ],
+   "hecho": [
+    "volumen de 2 niveles con ventana corrida",
+    "césped",
+    "copas con altura medida"
+   ],
+   "fuentes": [
+    "OSM",
+    "Fotos",
+    "Documentos",
+    "Plano",
+    "Meta/WRI"
+   ],
+   "falta": [
+    "fachada de «Edificio G, Clínicas de Odontología y Optometría»"
+   ]
   },
   {
    "id": "Z34",
-   "predio": 1,
+   "area": 292.4,
    "poligono": [
     [
-     832.1,
-     724.8
+     26.93,
+     19.86
     ],
     [
-     832.1,
-     529.9
+     14.96,
+     19.86
     ],
     [
-     928.3,
-     529.9
+     14.96,
+     44.3
     ],
     [
-     928.3,
-     724.8
+     26.93,
+     44.3
     ]
    ],
-   "edificado": 0.06,
-   "sinDibujar": 0.4,
-   "elementos": [
-    {
-     "id": "edificio-f",
-     "parte": 0.06
-    },
-    {
-     "id": "cancha-2",
-     "parte": 0.55
-    }
+   "centro": [
+    20.95,
+    32.08
    ],
-   "pendientes": [
-    "niveles de «F»"
+   "edificado": 0.71,
+   "arboles": 0,
+   "autos": 0,
+   "hay": [
+    "Edificio G, Clínicas de Odontología y Optometría"
+   ],
+   "hecho": [
+    "volumen de 2 niveles con ventana corrida"
+   ],
+   "fuentes": [
+    "OSM",
+    "Fotos",
+    "Documentos"
+   ],
+   "falta": [
+    "fachada de «Edificio G, Clínicas de Odontología y Optometría»"
    ]
   },
   {
    "id": "Z35",
-   "predio": 1,
+   "area": 292.4,
    "poligono": [
     [
-     928.3,
-     529.9
+     37.43,
+     44.3
     ],
     [
-     1120.7,
-     529.9
+     40.37,
+     19.86
     ],
     [
-     1120.7,
-     627.4
+     26.93,
+     19.86
     ],
     [
-     928.3,
-     627.4
+     26.93,
+     44.3
     ]
    ],
-   "edificado": 0.59,
-   "sinDibujar": 0.41,
-   "elementos": [
-    {
-     "id": "edificio-g",
-     "parte": 0.48
-    },
-    {
-     "id": "edificio-h",
-     "parte": 0.08
-    },
-    {
-     "id": "edificio-i",
-     "parte": 0.03
-    }
+   "centro": [
+    32.94,
+    31.58
    ],
-   "pendientes": [
-    "niveles de «H»",
-    "niveles de «I»"
+   "edificado": 0.52,
+   "arboles": 0,
+   "autos": 0,
+   "hay": [
+    "Edificio G, Clínicas de Odontología y Optometría",
+    "Cuerpo entre F y G",
+    "barda"
+   ],
+   "hecho": [
+    "volumen de 2 niveles con ventana corrida",
+    "volumen de 1 nivel con ventanas",
+    "reja"
+   ],
+   "fuentes": [
+    "OSM",
+    "Fotos",
+    "Documentos",
+    "Plano"
+   ],
+   "falta": [
+    "fachada de «Edificio G, Clínicas de Odontología y Optometría»",
+    "niveles de «Cuerpo entre F y G»",
+    "fachada de «Cuerpo entre F y G»",
+    "uso de «Cuerpo entre F y G»"
    ]
   },
   {
    "id": "Z36",
-   "predio": 1,
+   "area": 292.4,
    "poligono": [
     [
-     1120.7,
-     627.4
+     -54.1,
+     36.4
     ],
     [
-     1120.7,
-     724.8
+     -55.52,
+     48.91
     ],
     [
-     928.3,
-     724.8
+     -31.44,
+     48.91
     ],
     [
-     928.3,
-     627.4
+     -31.44,
+     36.4
     ]
    ],
-   "edificado": 0.67,
-   "sinDibujar": 0.33,
-   "elementos": [
-    {
-     "id": "edificio-h",
-     "parte": 0.64
-    },
-    {
-     "id": "edificio-i",
-     "parte": 0.03
-    }
+   "centro": [
+    -43.13,
+    42.72
    ],
-   "pendientes": [
-    "niveles de «H»",
-    "niveles de «I»"
+   "edificado": 0.25,
+   "arboles": 1,
+   "autos": 0,
+   "hay": [
+    "Pórtico de acceso",
+    "Edificio H, Auditorio",
+    "Área verde",
+    "Cancha 1 de la explanada",
+    "1 árbol",
+    "barda"
+   ],
+   "hecho": [
+    "volumen de 1 nivel con parteluces y cancel de vidrio",
+    "volumen de 2 niveles de muros ciegos",
+    "césped",
+    "cancha con sus líneas",
+    "copas con altura medida",
+    "reja"
+   ],
+   "fuentes": [
+    "Plano",
+    "Fotos",
+    "OSM",
+    "Meta/WRI"
+   ],
+   "falta": [
+    "niveles de «Edificio H, Auditorio»",
+    "fachada de «Edificio H, Auditorio»"
    ]
   },
   {
    "id": "Z37",
-   "predio": 1,
+   "area": 292.4,
    "poligono": [
     [
-     1228.8,
-     703.5
+     -9.65,
+     48.91
     ],
     [
-     1120.7,
-     703.5
+     -9.65,
+     35.49
     ],
     [
-     1120.7,
-     529.9
+     -31.44,
+     35.49
     ],
     [
-     1228.8,
-     529.9
+     -31.44,
+     48.91
     ]
    ],
-   "edificado": 0.77,
-   "sinDibujar": 0.23,
-   "elementos": [
-    {
-     "id": "edificio-i",
-     "parte": 0.77
-    }
+   "centro": [
+    -20.54,
+    42.2
    ],
-   "pendientes": [
-    "niveles de «I»"
+   "edificado": 0.33,
+   "arboles": 0,
+   "autos": 0,
+   "hay": [
+    "Edificio H, Auditorio",
+    "Edificio G, Clínicas de Odontología y Optometría",
+    "Cancha 1 de la explanada"
+   ],
+   "hecho": [
+    "volumen de 2 niveles de muros ciegos",
+    "volumen de 2 niveles con ventana corrida",
+    "cancha con sus líneas"
+   ],
+   "fuentes": [
+    "OSM",
+    "Fotos",
+    "Documentos"
+   ],
+   "falta": [
+    "niveles de «Edificio H, Auditorio»",
+    "fachada de «Edificio H, Auditorio»",
+    "fachada de «Edificio G, Clínicas de Odontología y Optometría»"
    ]
   },
   {
    "id": "Z38",
-   "predio": 1,
+   "area": 292.4,
    "poligono": [
     [
-     1336.8,
-     703.5
+     -32.65,
+     61.32
     ],
     [
-     1228.8,
-     703.5
+     -32.65,
+     48.91
     ],
     [
-     1228.8,
-     529.9
+     -55.52,
+     48.91
     ],
     [
-     1336.8,
-     529.9
+     -56.94,
+     61.32
     ]
    ],
-   "edificado": 0.95,
-   "sinDibujar": 0.05,
-   "elementos": [
-    {
-     "id": "edificio-i",
-     "parte": 0.95
-    }
+   "centro": [
+    -44.45,
+    55.18
    ],
-   "pendientes": [
-    "niveles de «I»"
+   "edificado": 0.78,
+   "arboles": 0,
+   "autos": 0,
+   "hay": [
+    "Pórtico de acceso",
+    "Edificio I, Optometría",
+    "Cancha 1 de la explanada",
+    "barda"
+   ],
+   "hecho": [
+    "volumen de 1 nivel con parteluces y cancel de vidrio",
+    "volumen de 2 niveles con ventana corrida",
+    "cancha con sus líneas",
+    "reja"
+   ],
+   "fuentes": [
+    "Plano",
+    "Fotos",
+    "OSM",
+    "Microsoft",
+    "Documentos"
+   ],
+   "falta": [
+    "niveles de «Edificio I, Optometría»",
+    "fachada de «Edificio I, Optometría»"
    ]
   },
   {
    "id": "Z39",
-   "predio": 1,
+   "area": 292.4,
    "poligono": [
     [
-     1452.2,
-     529.9
+     -9.65,
+     61.63
     ],
     [
-     1437.3,
-     703.5
+     -9.65,
+     48.91
     ],
     [
-     1336.8,
-     703.5
+     -32.65,
+     48.91
     ],
     [
-     1336.8,
-     529.9
+     -32.65,
+     61.63
     ]
    ],
-   "edificado": 0,
-   "sinDibujar": 0.99,
-   "elementos": [],
-   "pendientes": []
+   "centro": [
+    -21.15,
+    55.27
+   ],
+   "edificado": 0.62,
+   "arboles": 0,
+   "autos": 0,
+   "hay": [
+    "Edificio I, Optometría",
+    "Cancha 1 de la explanada"
+   ],
+   "hecho": [
+    "volumen de 2 niveles con ventana corrida",
+    "cancha con sus líneas"
+   ],
+   "fuentes": [
+    "OSM",
+    "Microsoft",
+    "Plano",
+    "Fotos",
+    "Documentos"
+   ],
+   "falta": [
+    "niveles de «Edificio I, Optometría»",
+    "fachada de «Edificio I, Optometría»"
+   ]
   },
   {
    "id": "Z40",
-   "predio": 1,
+   "area": 292.4,
    "poligono": [
     [
-     478.2,
-     870.3
+     -9.65,
+     74.34
     ],
     [
-     404,
-     863
+     -9.65,
+     61.63
     ],
     [
-     428.9,
-     563.7
+     -32.65,
+     61.63
     ],
     [
-     478.2,
-     563.7
+     -32.65,
+     74.34
     ]
    ],
-   "edificado": 0.07,
-   "sinDibujar": 0.89,
-   "elementos": [
-    {
-     "id": "edificio-e",
-     "parte": 0.07
-    },
-    {
-     "id": "estacionamiento-4",
-     "parte": 0.04
-    }
+   "centro": [
+    -21.15,
+    67.98
    ],
-   "pendientes": []
+   "edificado": 1,
+   "arboles": 0,
+   "autos": 0,
+   "hay": [
+    "Edificio I, Optometría"
+   ],
+   "hecho": [
+    "volumen de 2 niveles con ventana corrida"
+   ],
+   "fuentes": [
+    "OSM",
+    "Microsoft",
+    "Plano",
+    "Fotos",
+    "Documentos"
+   ],
+   "falta": [
+    "niveles de «Edificio I, Optometría»",
+    "fachada de «Edificio I, Optometría»"
+   ]
   },
   {
    "id": "Z41",
-   "predio": 1,
+   "area": 292.4,
    "poligono": [
     [
-     586.9,
-     881.1
+     5.66,
+     44.3
     ],
     [
-     478.2,
-     870.3
+     -9.65,
+     44.3
     ],
     [
-     478.2,
-     703.2
+     -9.65,
+     63.4
     ],
     [
-     586.9,
-     703.2
+     5.66,
+     63.4
     ]
    ],
-   "edificado": 0.68,
-   "sinDibujar": 0.32,
-   "elementos": [
-    {
-     "id": "edificio-e",
-     "parte": 0.68
-    }
+   "centro": [
+    -1.99,
+    53.85
    ],
-   "pendientes": []
+   "edificado": 0.41,
+   "arboles": 0,
+   "autos": 0,
+   "hay": [
+    "Edificio I, Optometría",
+    "Edificio G, Clínicas de Odontología y Optometría"
+   ],
+   "hecho": [
+    "volumen de 2 niveles con ventana corrida"
+   ],
+   "fuentes": [
+    "OSM",
+    "Microsoft",
+    "Plano",
+    "Fotos",
+    "Documentos"
+   ],
+   "falta": [
+    "niveles de «Edificio I, Optometría»",
+    "fachada de «Edificio I, Optometría»",
+    "fachada de «Edificio G, Clínicas de Odontología y Optometría»"
+   ]
   },
   {
    "id": "Z42",
-   "predio": 1,
+   "area": 292.4,
    "poligono": [
     [
-     714.3,
-     893.7
+     20.97,
+     44.3
     ],
     [
-     586.9,
-     881.1
+     5.66,
+     44.3
     ],
     [
-     586.9,
-     740.4
+     5.66,
+     63.4
     ],
     [
-     714.3,
-     740.4
+     20.97,
+     63.4
     ]
    ],
-   "edificado": 0.07,
-   "sinDibujar": 0.62,
-   "elementos": [
-    {
-     "id": "edificio-e",
-     "parte": 0.07
-    },
-    {
-     "id": "cancha-1",
-     "parte": 0.31
-    }
+   "centro": [
+    13.31,
+    53.85
    ],
-   "pendientes": []
+   "edificado": 0.31,
+   "arboles": 0,
+   "autos": 0,
+   "hay": [
+    "Edificio G, Clínicas de Odontología y Optometría",
+    "Edificio I, Optometría"
+   ],
+   "hecho": [
+    "volumen de 2 niveles con ventana corrida"
+   ],
+   "fuentes": [
+    "OSM",
+    "Fotos",
+    "Documentos",
+    "Microsoft",
+    "Plano"
+   ],
+   "falta": [
+    "fachada de «Edificio G, Clínicas de Odontología y Optometría»",
+    "niveles de «Edificio I, Optometría»",
+    "fachada de «Edificio I, Optometría»"
+   ]
   },
   {
    "id": "Z43",
-   "predio": 1,
+   "area": 292.4,
    "poligono": [
     [
-     832.1,
-     740.4
+     35.12,
+     63.4
     ],
     [
-     832.1,
-     905.3
+     37.43,
+     44.3
     ],
     [
-     714.3,
-     893.7
+     20.97,
+     44.3
     ],
     [
-     714.3,
-     740.4
+     20.97,
+     63.4
     ]
    ],
-   "edificado": 0,
-   "sinDibujar": 0.43,
-   "elementos": [
-    {
-     "id": "cancha-2",
-     "parte": 0.31
-    },
-    {
-     "id": "cancha-1",
-     "parte": 0.26
-    }
+   "centro": [
+    28.63,
+    53.61
    ],
-   "pendientes": []
+   "edificado": 0.58,
+   "arboles": 1,
+   "autos": 0,
+   "hay": [
+    "Edificio G, Clínicas de Odontología y Optometría",
+    "Edificio J, Ciencias Visuales",
+    "1 árbol",
+    "barda"
+   ],
+   "hecho": [
+    "volumen de 2 niveles con ventana corrida",
+    "volumen de 1 nivel con ventana corrida",
+    "copas con altura medida",
+    "reja"
+   ],
+   "fuentes": [
+    "OSM",
+    "Fotos",
+    "Documentos",
+    "Microsoft",
+    "Plano",
+    "Meta/WRI"
+   ],
+   "falta": [
+    "fachada de «Edificio G, Clínicas de Odontología y Optometría»",
+    "niveles de «Edificio J, Ciencias Visuales»",
+    "fachada de «Edificio J, Ciencias Visuales»"
+   ]
   },
   {
    "id": "Z44",
-   "predio": 1,
+   "area": 292.4,
    "poligono": [
     [
-     933.1,
-     915.3
+     -59.3,
+     82.04
     ],
     [
-     832.1,
-     905.3
+     -47.97,
+     84.16
     ],
     [
-     832.1,
-     724.8
+     -44.92,
+     84.49
     ],
     [
-     933.1,
-     724.8
+     -44.92,
+     61.32
+    ],
+    [
+     -56.94,
+     61.32
     ]
    ],
-   "edificado": 0,
-   "sinDibujar": 0.59,
-   "elementos": [
-    {
-     "id": "cancha-2",
-     "parte": 0.41
-    }
+   "centro": [
+    -51.42,
+    72.7
    ],
-   "pendientes": []
+   "edificado": 0.38,
+   "arboles": 3,
+   "autos": 0,
+   "hay": [
+    "Caseta de Avenida de los Maestros",
+    "Edificio I, Optometría",
+    "Área verde",
+    "3 árboles",
+    "barda"
+   ],
+   "hecho": [
+    "volumen de 1 nivel con ventanas",
+    "volumen de 2 niveles con ventana corrida",
+    "césped",
+    "copas con altura medida",
+    "reja"
+   ],
+   "fuentes": [
+    "Plano",
+    "Fotos",
+    "OSM",
+    "Microsoft",
+    "Documentos",
+    "Meta/WRI"
+   ],
+   "falta": [
+    "niveles de «Caseta de Avenida de los Maestros»",
+    "fachada de «Caseta de Avenida de los Maestros»",
+    "uso de «Caseta de Avenida de los Maestros»",
+    "niveles de «Edificio I, Optometría»",
+    "fachada de «Edificio I, Optometría»"
+   ]
   },
   {
    "id": "Z45",
-   "predio": 1,
+   "area": 292.4,
    "poligono": [
     [
-     933.1,
-     824.7
+     -44.92,
+     84.49
     ],
     [
-     933.1,
-     724.8
+     -32.65,
+     85.81
     ],
     [
-     1120.7,
-     724.8
+     -32.65,
+     61.32
     ],
     [
-     1120.7,
-     824.7
+     -44.92,
+     61.32
     ]
    ],
-   "edificado": 0.65,
-   "sinDibujar": 0.35,
-   "elementos": [
-    {
-     "id": "edificio-h",
-     "parte": 0.65
-    }
+   "centro": [
+    -38.73,
+    73.24
    ],
-   "pendientes": [
-    "niveles de «H»"
+   "edificado": 0.5,
+   "arboles": 0,
+   "autos": 0,
+   "hay": [
+    "Edificio I, Optometría",
+    "barda"
+   ],
+   "hecho": [
+    "volumen de 2 niveles con ventana corrida",
+    "reja"
+   ],
+   "fuentes": [
+    "OSM",
+    "Microsoft",
+    "Plano",
+    "Fotos",
+    "Documentos"
+   ],
+   "falta": [
+    "niveles de «Edificio I, Optometría»",
+    "fachada de «Edificio I, Optometría»"
    ]
   },
   {
    "id": "Z46",
-   "predio": 1,
+   "area": 292.4,
    "poligono": [
     [
-     1120.7,
-     822.6
+     -32.65,
+     85.81
     ],
     [
-     1120.7,
-     703.5
+     -9.65,
+     88.29
     ],
     [
-     1278.1,
-     703.5
+     -9.65,
+     74.34
     ],
     [
-     1278.1,
-     822.6
+     -32.65,
+     74.34
     ]
    ],
-   "edificado": 0.8,
-   "sinDibujar": 0.2,
-   "elementos": [
-    {
-     "id": "edificio-i",
-     "parte": 0.8
-    }
+   "centro": [
+    -20.78,
+    80.71
    ],
-   "pendientes": [
-    "niveles de «I»"
+   "edificado": 0.07,
+   "arboles": 0,
+   "autos": 0,
+   "hay": [
+    "Edificio I, Optometría",
+    "barda"
+   ],
+   "hecho": [
+    "volumen de 2 niveles con ventana corrida",
+    "reja"
+   ],
+   "fuentes": [
+    "OSM",
+    "Microsoft",
+    "Plano",
+    "Fotos",
+    "Documentos"
+   ],
+   "falta": [
+    "niveles de «Edificio I, Optometría»",
+    "fachada de «Edificio I, Optometría»"
    ]
   },
   {
    "id": "Z47",
-   "predio": 1,
+   "area": 292.4,
    "poligono": [
     [
-     1437.3,
-     703.5
+     12.76,
+     76.45
     ],
     [
-     1426.8,
-     825.2
+     12.76,
+     63.4
     ],
     [
-     1278.1,
-     825.2
+     -9.65,
+     63.4
     ],
     [
-     1278.1,
-     703.5
+     -9.65,
+     76.45
     ]
    ],
-   "edificado": 0.26,
-   "sinDibujar": 0.69,
-   "elementos": [
-    {
-     "id": "edificio-i",
-     "parte": 0.26
-    },
-    {
-     "id": "estacionamiento-7",
-     "parte": 0.05
-    }
+   "centro": [
+    1.56,
+    69.92
    ],
-   "pendientes": [
-    "niveles de «I»"
+   "edificado": 1,
+   "arboles": 0,
+   "autos": 0,
+   "hay": [
+    "Edificio I, Optometría"
+   ],
+   "hecho": [
+    "volumen de 2 niveles con ventana corrida"
+   ],
+   "fuentes": [
+    "OSM",
+    "Microsoft",
+    "Plano",
+    "Fotos",
+    "Documentos"
+   ],
+   "falta": [
+    "niveles de «Edificio I, Optometría»",
+    "fachada de «Edificio I, Optometría»"
    ]
   },
   {
    "id": "Z48",
-   "predio": 1,
+   "area": 292.4,
    "poligono": [
     [
-     1120.7,
-     933.9
+     -9.65,
+     88.29
     ],
     [
-     933.1,
-     915.3
+     12.76,
+     90.7
     ],
     [
-     933.1,
-     824.7
+     12.76,
+     76.45
     ],
     [
-     1120.7,
-     824.7
+     -9.65,
+     76.45
     ]
    ],
-   "edificado": 0.34,
-   "sinDibujar": 0.66,
-   "elementos": [
-    {
-     "id": "portico-acceso",
-     "parte": 0.19
-    },
-    {
-     "id": "edificio-h",
-     "parte": 0.15
-    }
+   "centro": [
+    1.9,
+    82.99
    ],
-   "pendientes": [
-    "niveles de «H»"
+   "edificado": 0.09,
+   "arboles": 0,
+   "autos": 0,
+   "hay": [
+    "Edificio I, Optometría",
+    "barda"
+   ],
+   "hecho": [
+    "volumen de 2 niveles con ventana corrida",
+    "reja"
+   ],
+   "fuentes": [
+    "OSM",
+    "Microsoft",
+    "Plano",
+    "Fotos",
+    "Documentos"
+   ],
+   "falta": [
+    "niveles de «Edificio I, Optometría»",
+    "fachada de «Edificio I, Optometría»"
    ]
   },
   {
    "id": "Z49",
-   "predio": 1,
+   "area": 292.4,
    "poligono": [
     [
-     1278.1,
-     949.5
+     12.76,
+     90.7
     ],
     [
-     1120.7,
-     933.9
+     31.59,
+     92.73
     ],
     [
-     1120.7,
-     822.6
+     33.49,
+     76.98
     ],
     [
-     1278.1,
-     822.6
+     12.76,
+     76.98
     ]
    ],
-   "edificado": 0.7,
-   "sinDibujar": 0.3,
-   "elementos": [
-    {
-     "id": "acceso-principal",
-     "parte": 0.04
-    },
-    {
-     "id": "edificio-i",
-     "parte": 0.6
-    },
-    {
-     "id": "portico-acceso",
-     "parte": 0.09
-    }
+   "centro": [
+    22.9,
+    84.25
    ],
-   "pendientes": [
-    "niveles de «I»"
+   "edificado": 0.39,
+   "arboles": 0,
+   "autos": 0,
+   "hay": [
+    "Edificio J, Ciencias Visuales",
+    "barda"
+   ],
+   "hecho": [
+    "volumen de 1 nivel con ventana corrida",
+    "reja"
+   ],
+   "fuentes": [
+    "Microsoft",
+    "Plano",
+    "Fotos",
+    "Documentos",
+    "OSM"
+   ],
+   "falta": [
+    "niveles de «Edificio J, Ciencias Visuales»",
+    "fachada de «Edificio J, Ciencias Visuales»"
    ]
   },
   {
    "id": "Z50",
-   "predio": 1,
+   "area": 292.4,
    "poligono": [
     [
-     1426.8,
-     825.2
+     33.49,
+     76.98
     ],
     [
-     1415,
-     963
+     35.12,
+     63.4
     ],
     [
-     1278.1,
-     949.5
+     12.76,
+     63.4
     ],
     [
-     1278.1,
-     825.2
+     12.76,
+     76.98
     ]
    ],
-   "edificado": 0.2,
-   "sinDibujar": 0.74,
-   "elementos": [
-    {
-     "id": "acceso-vehicular",
-     "parte": 0.06
-    },
-    {
-     "id": "edificio-i",
-     "parte": 0.15
-    },
-    {
-     "id": "caseta-maestros",
-     "parte": 0.06
-    }
+   "centro": [
+    23.54,
+    70.1
    ],
-   "pendientes": [
-    "uso de «Caseta de Avenida de los Maestros»",
-    "niveles de «I»"
+   "edificado": 0.47,
+   "arboles": 0,
+   "autos": 0,
+   "hay": [
+    "Edificio I, Optometría",
+    "Edificio J, Ciencias Visuales",
+    "barda"
+   ],
+   "hecho": [
+    "volumen de 2 niveles con ventana corrida",
+    "volumen de 1 nivel con ventana corrida",
+    "reja"
+   ],
+   "fuentes": [
+    "OSM",
+    "Microsoft",
+    "Plano",
+    "Fotos",
+    "Documentos"
+   ],
+   "falta": [
+    "niveles de «Edificio I, Optometría»",
+    "fachada de «Edificio I, Optometría»",
+    "niveles de «Edificio J, Ciencias Visuales»",
+    "fachada de «Edificio J, Ciencias Visuales»"
    ]
   }
  ]

@@ -1,63 +1,67 @@
-# CICS Santo Tomás · Revisión por 50 zonas
+# CICS Santo Tomás · revisión por 50 zonas
 
-El predio se dividió en 50 zonas de igual superficie, todas dentro del lindero dibujado. Cada una se contrastó con el [plano oficial](https://www.cics-sto.ipn.mx/conocenos/instalaciones.html) y con el directorio de la escuela. Falta contrastarlas con OpenStreetMap e imagen aérea.
+El predio (14,621 m²) se dividió en 50 zonas de 292 m². Todas quedan dentro del lindero y juntas lo cubren completo.
 
-- **Zonas con pendientes:** 26 de 50.
-- **Tamaño de cada zona:** un cincuentavo del predio; el plano no trae escala.
-- **Vecinos y elementos fuera del predio:** CENLEX 02 (vecino); CENLEX, cuerpo central (vecino); CENLEX 01 (vecino).
-- **Polígonos y proporciones:** [zonas.json](zonas.json).
+![Mapa de las 50 zonas](plano_50_zonas.svg)
 
-| Zona | Edificado | Sin dibujar | Qué hay | Pendiente |
-| --- | ---: | ---: | --- | --- |
-| Z01 | 7 % | 91 % | Caseta de Calzada de los Gallos; Estacionamiento, marca 1 | uso de «Caseta de Calzada de los Gallos» |
-| Z02 | 0 % | 100 % | Suelo sin detalle en el plano | — |
-| Z03 | 0 % | 100 % | Suelo sin detalle en el plano | — |
-| Z04 | 62 % | 33 % | Entrada por Calzada de los Gallos; Edificio A, Salones de Psicología; Estacionamiento, marca 1 | — |
-| Z05 | 46 % | 50 % | Edificio A, Salones de Psicología; Estacionamiento, marca 2 | — |
-| Z06 | 42 % | 57 % | Edificio D, Aulas de Optometría y Odontología; Edificio A, Salones de Psicología | — |
-| Z07 | 19 % | 81 % | Edificio D, Aulas de Optometría y Odontología; Edificio K; Edificio F, CAPPSI y Clínica Anexa de Odontología | uso de «Edificio K»; niveles de «K»; niveles de «F» |
-| Z08 | 47 % | 53 % | Edificio F, CAPPSI y Clínica Anexa de Odontología; Cuerpo entre F y G | uso de «Cuerpo entre F y G»; niveles de «F»; niveles de «Cuerpo entre F y G» |
-| Z09 | 41 % | 59 % | Edificio G, Clínicas de Odontología y Optometría; Cuerpo entre F y G | uso de «Cuerpo entre F y G»; niveles de «Cuerpo entre F y G» |
-| Z10 | 71 % | 29 % | Edificio G, Clínicas de Odontología y Optometría | — |
-| Z11 | 37 % | 63 % | Edificio J, Ciencias Visuales; Edificio G, Clínicas de Odontología y Optometría | niveles de «J» |
-| Z12 | 59 % | 41 % | Edificio B, Posgrado; Edificio A, Salones de Psicología; Edificio C, Biblioteca y Servicios Educativos | — |
-| Z13 | 79 % | 21 % | Edificio C, Biblioteca y Servicios Educativos; Edificio B, Posgrado | — |
-| Z14 | 86 % | 14 % | Edificio C, Biblioteca y Servicios Educativos; Edificio A, Salones de Psicología | — |
-| Z15 | 60 % | 36 % | Edificio D, Aulas de Optometría y Odontología; Edificio A, Salones de Psicología; Edificio C, Biblioteca y Servicios Educativos; Estacionamiento, marca 3 | — |
-| Z16 | 54 % | 46 % | Edificio D, Aulas de Optometría y Odontología; Edificio K | uso de «Edificio K»; niveles de «K» |
-| Z17 | 87 % | 13 % | Edificio F, CAPPSI y Clínica Anexa de Odontología; Edificio K | uso de «Edificio K»; niveles de «F»; niveles de «K» |
-| Z18 | 42 % | 54 % | Edificio J, Ciencias Visuales; Estacionamiento, marca 5 | niveles de «J» |
-| Z19 | 41 % | 59 % | Edificio J, Ciencias Visuales | niveles de «J» |
-| Z20 | 43 % | 57 % | Edificio C, Biblioteca y Servicios Educativos; Edificio B, Posgrado | — |
-| Z21 | 78 % | 22 % | Edificio D, Aulas de Optometría y Odontología | — |
-| Z22 | 34 % | 66 % | Edificio D, Aulas de Optometría y Odontología; Edificio F, CAPPSI y Clínica Anexa de Odontología | niveles de «F» |
-| Z23 | 67 % | 33 % | Edificio F, CAPPSI y Clínica Anexa de Odontología | niveles de «F» |
-| Z24 | 71 % | 26 % | Edificio F, CAPPSI y Clínica Anexa de Odontología; Cancha 1 de la explanada | niveles de «F» |
-| Z25 | 42 % | 58 % | Edificio F, CAPPSI y Clínica Anexa de Odontología | niveles de «F» |
-| Z26 | 68 % | 32 % | Edificio G, Clínicas de Odontología y Optometría | — |
-| Z27 | 87 % | 13 % | Edificio G, Clínicas de Odontología y Optometría | — |
-| Z28 | 55 % | 45 % | Edificio I, Optometría; Edificio G, Clínicas de Odontología y Optometría | niveles de «I» |
-| Z29 | 85 % | 14 % | Edificio I, Optometría | niveles de «I» |
-| Z30 | 0 % | 94 % | Estacionamiento, marca 6 | — |
-| Z31 | 67 % | 33 % | Edificio E, Gobierno; Edificio D, Aulas de Optometría y Odontología | — |
-| Z32 | 17 % | 37 % | Edificio E, Gobierno; Cancha 1 de la explanada | — |
-| Z33 | 0 % | 0 % | Cancha 1 de la explanada; Cancha 2 de la explanada | — |
-| Z34 | 6 % | 40 % | Edificio F, CAPPSI y Clínica Anexa de Odontología; Cancha 2 de la explanada | niveles de «F» |
-| Z35 | 59 % | 41 % | Edificio G, Clínicas de Odontología y Optometría; Edificio H, Auditorio; Edificio I, Optometría | niveles de «H»; niveles de «I» |
-| Z36 | 67 % | 33 % | Edificio H, Auditorio; Edificio I, Optometría | niveles de «H»; niveles de «I» |
-| Z37 | 77 % | 23 % | Edificio I, Optometría | niveles de «I» |
-| Z38 | 95 % | 5 % | Edificio I, Optometría | niveles de «I» |
-| Z39 | 0 % | 99 % | Suelo sin detalle en el plano | — |
-| Z40 | 7 % | 89 % | Edificio E, Gobierno; Estacionamiento, marca 4 | — |
-| Z41 | 68 % | 32 % | Edificio E, Gobierno | — |
-| Z42 | 7 % | 62 % | Edificio E, Gobierno; Cancha 1 de la explanada | — |
-| Z43 | 0 % | 43 % | Cancha 2 de la explanada; Cancha 1 de la explanada | — |
-| Z44 | 0 % | 59 % | Cancha 2 de la explanada | — |
-| Z45 | 65 % | 35 % | Edificio H, Auditorio | niveles de «H» |
-| Z46 | 80 % | 20 % | Edificio I, Optometría | niveles de «I» |
-| Z47 | 26 % | 69 % | Edificio I, Optometría; Estacionamiento, marca 7 | niveles de «I» |
-| Z48 | 34 % | 66 % | Pórtico de acceso; Edificio H, Auditorio | niveles de «H» |
-| Z49 | 70 % | 30 % | Acceso principal; Edificio I, Optometría; Pórtico de acceso | niveles de «I» |
-| Z50 | 20 % | 74 % | Entrada de vehículos; Edificio I, Optometría; Caseta de Avenida de los Maestros | uso de «Caseta de Avenida de los Maestros»; niveles de «I» |
+- **Ajuste del plano oficial:** error medio de 1.6 m contra 6 huellas (afín).
+- **Zonas con algo por confirmar:** 42 de 50.
+- **Fuentes:** OSM, Google y Microsoft son huellas abiertas vía Overture Maps. Plano, Fotos y Documentos son del IPN. Meta/WRI es la altura de los árboles. El detalle está en [FUENTES.md](FUENTES.md).
+- **Datos:** [zonas.json](zonas.json).
 
-«Edificado» es la parte de la zona cubierta por edificios. «Sin dibujar» es suelo que el plano oficial deja en blanco. Se regenera con `node generador-planteles/zonas-croquis.mjs cics-santo-tomas`.
+| Zona | Edificado | Qué hay | Qué se hizo | Fuente | Qué falta |
+| --- | ---: | --- | --- | --- | --- |
+| Z01 | 50 % | Edificio B, Posgrado; Edificio C, Biblioteca y Servicios Educativos; barda | Volumen de 3 niveles con ventana corrida; volumen de 1 nivel con cancel de vidrio y ventana corrida; reja | Microsoft, Fotos, Documentos, Plano, OSM | Fachada de «Edificio B, Posgrado»; fachada de «Edificio C, Biblioteca y Servicios Educativos» |
+| Z02 | 76 % | Edificio B, Posgrado; Edificio A, Salones de Psicología; barda | Volumen de 3 niveles con ventana corrida; volumen de 3 niveles con retícula de marcos y pasillos abiertos con barandal; reja | Microsoft, Fotos, Documentos, OSM | Fachada de «Edificio B, Posgrado»; fachada de «Edificio A, Salones de Psicología» |
+| Z03 | 67 % | Edificio C, Biblioteca y Servicios Educativos; Edificio A, Salones de Psicología | Volumen de 1 nivel con cancel de vidrio y ventana corrida; volumen de 3 niveles con retícula de marcos y pasillos abiertos con barandal | Microsoft, Plano, Fotos, Documentos | Fachada de «Edificio C, Biblioteca y Servicios Educativos»; fachada de «Edificio A, Salones de Psicología» |
+| Z04 | 15 % | Edificio A, Salones de Psicología; Caseta de Calzada de los Gallos; barda | Volumen de 3 niveles con retícula de marcos y pasillos abiertos con barandal; volumen de 1 nivel con ventanas; reja | Microsoft, Fotos, Documentos, Plano, OSM | Fachada de «Edificio A, Salones de Psicología»; niveles de «Caseta de Calzada de los Gallos»; fachada de «Caseta de Calzada de los Gallos»; uso de «Caseta de Calzada de los Gallos» |
+| Z05 | 5 % | Edificio A, Salones de Psicología; barda | Volumen de 3 niveles con retícula de marcos y pasillos abiertos con barandal; reja | Microsoft, Fotos, Documentos, OSM | Fachada de «Edificio A, Salones de Psicología» |
+| Z06 | 97 % | Edificio C, Biblioteca y Servicios Educativos; Edificio A, Salones de Psicología | Volumen de 1 nivel con cancel de vidrio y ventana corrida; volumen de 3 niveles con retícula de marcos y pasillos abiertos con barandal | Microsoft, Plano, Fotos, Documentos | Fachada de «Edificio C, Biblioteca y Servicios Educativos»; fachada de «Edificio A, Salones de Psicología» |
+| Z07 | 0 % | Barda | Reja | OSM | Nada propio de la zona |
+| Z08 | 2 % | Edificio E, Gobierno; Área verde; 3 árboles; barda | Volumen de 3 niveles con ventana corrida; césped; copas con altura medida; reja | OSM, Fotos, Documentos, Plano, Meta/WRI | Fachada de «Edificio E, Gobierno» |
+| Z09 | 36 % | Edificio C, Biblioteca y Servicios Educativos; barda | Volumen de 1 nivel con cancel de vidrio y ventana corrida; reja | Microsoft, Plano, Fotos, Documentos, OSM | Fachada de «Edificio C, Biblioteca y Servicios Educativos» |
+| Z10 | 50 % | Edificio C, Biblioteca y Servicios Educativos; Edificio A, Salones de Psicología | Volumen de 1 nivel con cancel de vidrio y ventana corrida; volumen de 3 niveles con retícula de marcos y pasillos abiertos con barandal | Microsoft, Plano, Fotos, Documentos | Fachada de «Edificio C, Biblioteca y Servicios Educativos»; fachada de «Edificio A, Salones de Psicología» |
+| Z11 | 26 % | Edificio A, Salones de Psicología | Volumen de 3 niveles con retícula de marcos y pasillos abiertos con barandal | Microsoft, Fotos, Documentos | Fachada de «Edificio A, Salones de Psicología» |
+| Z12 | 0 % | Barda | Reja | OSM | Nada propio de la zona |
+| Z13 | 75 % | Edificio E, Gobierno; Área verde; 2 árboles; barda | Volumen de 3 niveles con ventana corrida; césped; copas con altura medida; reja | OSM, Fotos, Documentos, Plano, Meta/WRI | Fachada de «Edificio E, Gobierno» |
+| Z14 | 61 % | Edificio E, Gobierno; Área verde; 3 árboles | Volumen de 3 niveles con ventana corrida; césped; copas con altura medida | OSM, Fotos, Documentos, Plano, Meta/WRI | Fachada de «Edificio E, Gobierno» |
+| Z15 | 72 % | Edificio D, Aulas de Optometría y Odontología | Volumen de 3 niveles con retícula de marcos | OSM, Fotos, Documentos | Nada propio de la zona |
+| Z16 | 67 % | Edificio D, Aulas de Optometría y Odontología | Volumen de 3 niveles con retícula de marcos | OSM, Fotos, Documentos | Nada propio de la zona |
+| Z17 | 57 % | Edificio D, Aulas de Optometría y Odontología; Edificio K; barda | Volumen de 3 niveles con retícula de marcos; volumen de 1 nivel con ventanas; reja | OSM, Fotos, Documentos, Plano | Niveles de «Edificio K»; fachada de «Edificio K»; uso de «Edificio K» |
+| Z18 | 0 % | Área verde; Cancha 2 de la explanada; 7 árboles; barda | Césped; cancha con sus líneas; copas con altura medida; reja | Plano, Meta/WRI, OSM, Fotos | Nada propio de la zona |
+| Z19 | 9 % | Edificio E, Gobierno; Cancha 2 de la explanada | Volumen de 3 niveles con ventana corrida; cancha con sus líneas | OSM, Fotos, Documentos | Fachada de «Edificio E, Gobierno» |
+| Z20 | 11 % | Edificio E, Gobierno; Edificio F, CAPPSI y Clínica Anexa de Odontología; Cancha 2 de la explanada | Volumen de 3 niveles con ventana corrida; volumen de 2 niveles con ventana corrida; cancha con sus líneas | OSM, Fotos, Documentos | Fachada de «Edificio E, Gobierno»; niveles de «Edificio F, CAPPSI y Clínica Anexa de Odontología»; fachada de «Edificio F, CAPPSI y Clínica Anexa de Odontología» |
+| Z21 | 17 % | Edificio F, CAPPSI y Clínica Anexa de Odontología; Edificio D, Aulas de Optometría y Odontología | Volumen de 2 niveles con ventana corrida; volumen de 3 niveles con retícula de marcos | OSM, Fotos, Documentos | Niveles de «Edificio F, CAPPSI y Clínica Anexa de Odontología»; fachada de «Edificio F, CAPPSI y Clínica Anexa de Odontología» |
+| Z22 | 66 % | Edificio F, CAPPSI y Clínica Anexa de Odontología | Volumen de 2 niveles con ventana corrida | OSM, Fotos, Documentos | Niveles de «Edificio F, CAPPSI y Clínica Anexa de Odontología»; fachada de «Edificio F, CAPPSI y Clínica Anexa de Odontología» |
+| Z23 | 59 % | Edificio F, CAPPSI y Clínica Anexa de Odontología; Edificio K; barda | Volumen de 2 niveles con ventana corrida; volumen de 1 nivel con ventanas; reja | OSM, Fotos, Documentos, Plano | Niveles de «Edificio F, CAPPSI y Clínica Anexa de Odontología»; fachada de «Edificio F, CAPPSI y Clínica Anexa de Odontología»; niveles de «Edificio K»; fachada de «Edificio K»; uso de «Edificio K» |
+| Z24 | 0 % | Área verde; Cancha 2 de la explanada; 3 árboles; barda | Césped; cancha con sus líneas; copas con altura medida; reja | Plano, Meta/WRI, OSM, Fotos | Nada propio de la zona |
+| Z25 | 0 % | Cancha 2 de la explanada | Cancha con sus líneas | OSM, Fotos | Nada propio de la zona |
+| Z26 | 1 % | Cancha 2 de la explanada; Área verde; 2 árboles | Cancha con sus líneas; césped; copas con altura medida | OSM, Fotos, Plano, Meta/WRI | Nada propio de la zona |
+| Z27 | 40 % | Edificio F, CAPPSI y Clínica Anexa de Odontología; Área verde; 5 árboles | Volumen de 2 niveles con ventana corrida; césped; copas con altura medida | OSM, Fotos, Documentos, Plano, Meta/WRI | Niveles de «Edificio F, CAPPSI y Clínica Anexa de Odontología»; fachada de «Edificio F, CAPPSI y Clínica Anexa de Odontología» |
+| Z28 | 100 % | Edificio F, CAPPSI y Clínica Anexa de Odontología | Volumen de 2 niveles con ventana corrida | OSM, Fotos, Documentos | Niveles de «Edificio F, CAPPSI y Clínica Anexa de Odontología»; fachada de «Edificio F, CAPPSI y Clínica Anexa de Odontología» |
+| Z29 | 59 % | Edificio F, CAPPSI y Clínica Anexa de Odontología; Cuerpo entre F y G; barda | Volumen de 2 niveles con ventana corrida; volumen de 1 nivel con ventanas; reja | OSM, Fotos, Documentos, Plano | Niveles de «Edificio F, CAPPSI y Clínica Anexa de Odontología»; fachada de «Edificio F, CAPPSI y Clínica Anexa de Odontología»; niveles de «Cuerpo entre F y G»; fachada de «Cuerpo entre F y G»; uso de «Cuerpo entre F y G» |
+| Z30 | 34 % | Edificio H, Auditorio; Área verde; Cancha 2 de la explanada; 6 árboles; barda | Volumen de 2 niveles de muros ciegos; césped; cancha con sus líneas; copas con altura medida; reja | OSM, Fotos, Plano, Meta/WRI | Niveles de «Edificio H, Auditorio»; fachada de «Edificio H, Auditorio» |
+| Z31 | 54 % | Edificio H, Auditorio; Edificio G, Clínicas de Odontología y Optometría; Cancha 2 de la explanada | Volumen de 2 niveles de muros ciegos; volumen de 2 niveles con ventana corrida; cancha con sus líneas | OSM, Fotos, Documentos | Niveles de «Edificio H, Auditorio»; fachada de «Edificio H, Auditorio»; fachada de «Edificio G, Clínicas de Odontología y Optometría» |
+| Z32 | 85 % | Edificio G, Clínicas de Odontología y Optometría; Área verde; 1 árbol | Volumen de 2 niveles con ventana corrida; césped; copas con altura medida | OSM, Fotos, Documentos, Plano, Meta/WRI | Fachada de «Edificio G, Clínicas de Odontología y Optometría» |
+| Z33 | 79 % | Edificio G, Clínicas de Odontología y Optometría; Área verde; 2 árboles | Volumen de 2 niveles con ventana corrida; césped; copas con altura medida | OSM, Fotos, Documentos, Plano, Meta/WRI | Fachada de «Edificio G, Clínicas de Odontología y Optometría» |
+| Z34 | 71 % | Edificio G, Clínicas de Odontología y Optometría | Volumen de 2 niveles con ventana corrida | OSM, Fotos, Documentos | Fachada de «Edificio G, Clínicas de Odontología y Optometría» |
+| Z35 | 52 % | Edificio G, Clínicas de Odontología y Optometría; Cuerpo entre F y G; barda | Volumen de 2 niveles con ventana corrida; volumen de 1 nivel con ventanas; reja | OSM, Fotos, Documentos, Plano | Fachada de «Edificio G, Clínicas de Odontología y Optometría»; niveles de «Cuerpo entre F y G»; fachada de «Cuerpo entre F y G»; uso de «Cuerpo entre F y G» |
+| Z36 | 25 % | Pórtico de acceso; Edificio H, Auditorio; Área verde; Cancha 1 de la explanada; 1 árbol; barda | Volumen de 1 nivel con parteluces y cancel de vidrio; volumen de 2 niveles de muros ciegos; césped; cancha con sus líneas; copas con altura medida; reja | Plano, Fotos, OSM, Meta/WRI | Niveles de «Edificio H, Auditorio»; fachada de «Edificio H, Auditorio» |
+| Z37 | 33 % | Edificio H, Auditorio; Edificio G, Clínicas de Odontología y Optometría; Cancha 1 de la explanada | Volumen de 2 niveles de muros ciegos; volumen de 2 niveles con ventana corrida; cancha con sus líneas | OSM, Fotos, Documentos | Niveles de «Edificio H, Auditorio»; fachada de «Edificio H, Auditorio»; fachada de «Edificio G, Clínicas de Odontología y Optometría» |
+| Z38 | 78 % | Pórtico de acceso; Edificio I, Optometría; Cancha 1 de la explanada; barda | Volumen de 1 nivel con parteluces y cancel de vidrio; volumen de 2 niveles con ventana corrida; cancha con sus líneas; reja | Plano, Fotos, OSM, Microsoft, Documentos | Niveles de «Edificio I, Optometría»; fachada de «Edificio I, Optometría» |
+| Z39 | 62 % | Edificio I, Optometría; Cancha 1 de la explanada | Volumen de 2 niveles con ventana corrida; cancha con sus líneas | OSM, Microsoft, Plano, Fotos, Documentos | Niveles de «Edificio I, Optometría»; fachada de «Edificio I, Optometría» |
+| Z40 | 100 % | Edificio I, Optometría | Volumen de 2 niveles con ventana corrida | OSM, Microsoft, Plano, Fotos, Documentos | Niveles de «Edificio I, Optometría»; fachada de «Edificio I, Optometría» |
+| Z41 | 41 % | Edificio I, Optometría; Edificio G, Clínicas de Odontología y Optometría | Volumen de 2 niveles con ventana corrida | OSM, Microsoft, Plano, Fotos, Documentos | Niveles de «Edificio I, Optometría»; fachada de «Edificio I, Optometría»; fachada de «Edificio G, Clínicas de Odontología y Optometría» |
+| Z42 | 31 % | Edificio G, Clínicas de Odontología y Optometría; Edificio I, Optometría | Volumen de 2 niveles con ventana corrida | OSM, Fotos, Documentos, Microsoft, Plano | Fachada de «Edificio G, Clínicas de Odontología y Optometría»; niveles de «Edificio I, Optometría»; fachada de «Edificio I, Optometría» |
+| Z43 | 58 % | Edificio G, Clínicas de Odontología y Optometría; Edificio J, Ciencias Visuales; 1 árbol; barda | Volumen de 2 niveles con ventana corrida; volumen de 1 nivel con ventana corrida; copas con altura medida; reja | OSM, Fotos, Documentos, Microsoft, Plano, Meta/WRI | Fachada de «Edificio G, Clínicas de Odontología y Optometría»; niveles de «Edificio J, Ciencias Visuales»; fachada de «Edificio J, Ciencias Visuales» |
+| Z44 | 38 % | Caseta de Avenida de los Maestros; Edificio I, Optometría; Área verde; 3 árboles; barda | Volumen de 1 nivel con ventanas; volumen de 2 niveles con ventana corrida; césped; copas con altura medida; reja | Plano, Fotos, OSM, Microsoft, Documentos, Meta/WRI | Niveles de «Caseta de Avenida de los Maestros»; fachada de «Caseta de Avenida de los Maestros»; uso de «Caseta de Avenida de los Maestros»; niveles de «Edificio I, Optometría»; fachada de «Edificio I, Optometría» |
+| Z45 | 50 % | Edificio I, Optometría; barda | Volumen de 2 niveles con ventana corrida; reja | OSM, Microsoft, Plano, Fotos, Documentos | Niveles de «Edificio I, Optometría»; fachada de «Edificio I, Optometría» |
+| Z46 | 7 % | Edificio I, Optometría; barda | Volumen de 2 niveles con ventana corrida; reja | OSM, Microsoft, Plano, Fotos, Documentos | Niveles de «Edificio I, Optometría»; fachada de «Edificio I, Optometría» |
+| Z47 | 100 % | Edificio I, Optometría | Volumen de 2 niveles con ventana corrida | OSM, Microsoft, Plano, Fotos, Documentos | Niveles de «Edificio I, Optometría»; fachada de «Edificio I, Optometría» |
+| Z48 | 9 % | Edificio I, Optometría; barda | Volumen de 2 niveles con ventana corrida; reja | OSM, Microsoft, Plano, Fotos, Documentos | Niveles de «Edificio I, Optometría»; fachada de «Edificio I, Optometría» |
+| Z49 | 39 % | Edificio J, Ciencias Visuales; barda | Volumen de 1 nivel con ventana corrida; reja | Microsoft, Plano, Fotos, Documentos, OSM | Niveles de «Edificio J, Ciencias Visuales»; fachada de «Edificio J, Ciencias Visuales» |
+| Z50 | 47 % | Edificio I, Optometría; Edificio J, Ciencias Visuales; barda | Volumen de 2 niveles con ventana corrida; volumen de 1 nivel con ventana corrida; reja | OSM, Microsoft, Plano, Fotos, Documentos | Niveles de «Edificio I, Optometría»; fachada de «Edificio I, Optometría»; niveles de «Edificio J, Ciencias Visuales»; fachada de «Edificio J, Ciencias Visuales» |
+
+En todo el plantel falta contrastar con imagen aérea y con una visita: alturas reales, puertas, escaleras, rampas y desniveles. Autos y personas son decorativos.
+
+Se regenera con `node casco-santo-tomas/zonas.mjs cics-santo-tomas`.
