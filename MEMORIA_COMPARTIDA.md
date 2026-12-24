@@ -103,3 +103,9 @@ Petición de Gabriel: que los ocho planteles coincidan entre la app Android y Gi
 - **Correcciones detectadas en la validación visual:** se reubicaron dentro del polígono `data.site` dos setos poniente y un extremo de hilera (`referencia-zona-1.js`) y un árbol sureste (`referencia-zona-3.js`) que quedaban fuera de la barda perimetral; además se ajustaron las coordenadas de `OBSERVADO` en `fachadas-vista.js` (`LAB` 6 paneles solares al oriente de los lucernarios, `1` y `GOB`) para que ninguna pieza se omita silenciosamente.
 - **Evidencia:** `ESCOM_IPN.glb` **4.02 MB** (`4 015 308` bytes; sin marca `3.90 MB`), BBox global exacto `[-150, 155] × [-185, 170]`, `extensionsUsed: ['KHR_materials_unlit']`. Todos los verificadores y los 41 assets en APK/AAB comprobados byte a byte.
 - **Alcance en Salones UAM:** la unificación aplica a ESCOM en Salones IPN. En Salones UAM, la capa de vista de Azcapotzalco sigue siendo sólo web salvo que en su repositorio decidan adoptar el mismo horneado de `InstancedMesh` y tonos `AZOTEAS`.
+
+## Detalle por 50 zonas de UPIITA · 24 de diciembre de 2026
+
+- UPIITA estrena `campus-upiita/detalle-50-zonas.mjs`: fachada propia por edificio, pasillos, escaleras, azoteas, patios, accesos y estacionamiento. El registro por zona, con lo observado y lo ilustrativo, está en [DETALLE_50_ZONAS.md](campus-upiita/DETALLE_50_ZONAS.md).
+- El generador sólo llama a ese archivo si existe, así que los demás planteles salen igual.
+- **Alcance en Salones UAM:** ninguno. La app de Android del IPN toma la maqueta nueva desde los archivos del repositorio.
