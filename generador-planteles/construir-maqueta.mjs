@@ -147,6 +147,7 @@ export async function construir(slug) {
       ...(e.nota ? {nota: e.nota} : {}),
       ...(e.incluye ? {incluye: e.incluye} : {}),
       ...(e.recorteLat ? {recorteLat: e.recorteLat} : {}),
+      ...(e.volumenPropio ? {volumenPropio: true} : {}),
       poligonos,
     });
   }
@@ -237,7 +238,10 @@ export async function construir(slug) {
     extras.push({p: c, ancho: /vehic|port[oó]n|salida/i.test(el.id + ' ' + (el.nombre || '')) ? 7 : 3.5, tipo: /vehic|port[oó]n|salida/i.test(el.id + ' ' + (el.nombre || '')) ? 'servicio' : 'peatonal', delCroquis: el.id});
   }
   const barda = plantel.sinBarda || plantel.poligono ? null : calcularBarda(predio, caminosCompletos, {extras});
-  const cajonesOsm = calcularCajones(superficies, edificios);
+  // Cajones propios del plantel, y huellas de sus piezas propias: ahí no van árboles, mobiliario ni autos.
+  const cajonesOsm = detalles?.cajones ?? calcularCajones(superficies, edificios);
+  const bloqueos = (detalles?.bloqueos ?? []).map(exterior => ({tipo: 'cubierta', poligonos: [{exterior, interiores: []}]}));
+  const ocupado = [...edificios, ...bloqueos];
   const anexosZonas = detalles?.anexosObservados ?? [];
   const superficiesExtra = detalles?.superficiesExtra ?? [];
   const superficiesParaCanchas = [
@@ -253,7 +257,8 @@ export async function construir(slug) {
     accesos: barda?.accesos ?? [],
     plazas: cajonesOsm.flatMap(c => c.plazas),
     claros: detalles?.claros ?? [],
-    anexos: anexosZonas,
+    anexos: [...anexosZonas, ...bloqueos],
+    copasLibres: detalles?.copasLibres,
   }) : [];
   for (const e of edificios) if (aerea?.azoteas[e.id]) e.azotea = aerea.azoteas[e.id];
   const ilustrativos = aerea ? [] : arbolesIlustrativos({predio, superficies, edificios, caminos, arbolesOsm: arboles, accesos: barda?.accesos ?? []});
@@ -263,17 +268,17 @@ export async function construir(slug) {
     barda,
     arbolesIlustrativos: ilustrativos,
     ...(aerea ? {arbolesObservados: observados, sueloObservado: {pasto: aerea.pasto, pavimento: aerea.pavimento}} : {}),
-    ...(detalles ? {detallesZonas: detalles} : {}),
+    ...(detalles ? {detallesZonas: Object.fromEntries(Object.entries(detalles).filter(([k]) => !['bloqueos', 'cajones'].includes(k)))} : {}),
     canchas: calcularCanchas(superficiesParaCanchas),
     cajones: cajonesOsm,
   };
   // Tercera ronda (entorno.mjs): entradas, banquetas, mobiliario, casetas, azoteas, guarniciones, autos y personas.
-  entorno.entradas = calcularEntradas(edificios, caminos);
-  entorno.mobiliario = mobiliario({predio, edificios, superficies, caminos, entradas: entorno.entradas, barda});
-  entorno.casetas = casetas(barda, predio, edificios, superficies);
-  entorno.azoteas = azoteas(edificios);
+  entorno.entradas = calcularEntradas(edificios.filter(e => !e.volumenPropio), caminos);
+  entorno.mobiliario = mobiliario({predio, edificios: ocupado, superficies, caminos, entradas: entorno.entradas, barda});
+  entorno.casetas = casetas(barda, predio, ocupado, superficies);
+  entorno.azoteas = detalles?.sinEquiposDeAzotea ? [] : azoteas(edificios);
   entorno.guarniciones = guarniciones(superficies, caminos, predio);
-  entorno.vida = vida({entorno, caminos, edificios});
+  entorno.vida = vida({entorno, caminos, edificios: ocupado});
   entorno.banquetas = {ancho: 1.8, nota: 'Banqueta de concreto de 1.8 m alrededor de cada construcción: supuesto, como en los planteles de la UAM.'};
   // Datos del croquis que describen el aspecto (correspondencia.json): testeros de ladrillo con número y asta bandera.
   for (const f of corr.fachadas ?? []) for (const id of f.ids) {

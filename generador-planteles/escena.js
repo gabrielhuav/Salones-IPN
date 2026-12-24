@@ -260,10 +260,49 @@ function contornoInterior(anillo, d) {
   return [...a, a[0]];
 }
 
+/**
+ * Piezas propias de un plantel (detalles-zonas.json → piezas). Cada grupo es una malla de un color con cajas
+ * [x, z, ancho, fondo, base, alto, giro], cilindros [x, z, radio, base, alto], prismas {p, base, alto}, planos {p, y} y
+ * triángulos [x, y, z…]. Con `edificio` la malla entra en Edificio_<id>, para que se seleccione con él.
+ */
+function piezasPropias(piezas, mundo) {
+  const suelto = new THREE.Group();
+  suelto.name = 'Piezas_propias';
+  for (const p of piezas) {
+    const geos = [];
+    if (p.cajas) geos.push(cajas(p.cajas.map(([x, z, ancho, fondo, base, alto, giro]) => ({x, z, ancho, fondo, base, alto, giro}))));
+    if (p.cilindros) geos.push(cilindros(p.cilindros.map(([x, z, radio, base, alto]) => ({x, z, radio, base, alto})), 14));
+    const solido = (q, base, alto) => {
+      const s = [{exterior: q, interiores: []}].map(forma), geo = alto ? new THREE.ExtrudeGeometry(s, {depth: alto, bevelEnabled: false}) : new THREE.ShapeGeometry(s);
+      geo.rotateX(-Math.PI / 2); geo.translate(0, base, 0);
+      geos.push(geo.index ? geo.toNonIndexed() : geo);
+    };
+    for (const q of p.prismas ?? []) solido(q.p, q.base, q.alto);
+    for (const q of p.planos ?? []) solido(q.p, q.y, 0);
+    if (p.triangulos) {
+      const t = new THREE.BufferGeometry();
+      t.setAttribute('position', new THREE.Float32BufferAttribute(p.triangulos, 3));
+      t.computeVertexNormals();
+      geos.push(t);
+    }
+    const pos = [], nor = [];
+    for (const geo of geos) { for (const v of geo.getAttribute('position').array) pos.push(v); for (const v of geo.getAttribute('normal').array) nor.push(v); geo.dispose(); }
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+    geo.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3));
+    const extra = {...(p.doble ? {side: THREE.DoubleSide} : {}), ...(p.rugosidad !== undefined ? {roughness: p.rugosidad} : {}), ...(p.metal !== undefined ? {metalness: p.metal} : {})};
+    const m = malla(geo, p.azotea ? tonoAzotea(p.color) : p.color, p.nombre, {extra});
+    if (p.azotea) m.material = new THREE.MeshStandardMaterial({color: tonoAzotea(p.color), roughness: 0.92, metalness: 0, ...extra, userData: {esAzotea: true}});
+    ((p.edificio && mundo.getObjectByName(`Edificio_${p.edificio}`)) || suelto).add(m);
+  }
+  if (suelto.children.length) mundo.add(suelto);
+}
+
 function edificio(e, alturaPiso) {
   const grupo = new THREE.Group();
   grupo.name = `Edificio_${e.id}`;
   grupo.userData = {id: e.id, nombre: e.nombre, pisos: e.pisos};
+  if (e.volumenPropio) return grupo; // su volumen llega con las piezas propias del plantel
   if (e.tipo === 'cubierta') {
     grupo.add(prisma(e.poligonos, 3.2, 0.3, COLORES.cubiertaLigera, COLORES.banda, `Cubierta_${e.id}`));
     return grupo;
@@ -420,14 +459,18 @@ function arboles(puntos, nombre, colorCopa) {
   return grupo;
 }
 
-/** Segmentos [[x1, z1, x2, z2]] como cintas planas de `ancho` metros a la altura y. */
-function rayas(segmentos, ancho, y) {
+/**
+ * Segmentos [[x1, z1, x2, z2]] como cintas planas de `ancho` metros a la altura y. Con `arriba` las caras miran al cielo; sin él
+ * conservan el sentido de los planteles anteriores, donde el material de doble cara invierte la normal y las rayas salen oscuras.
+ */
+function rayas(segmentos, ancho, y, arriba = false) {
   const pos = [], h = ancho / 2;
   for (const [x1, z1, x2, z2] of segmentos) {
     const l = Math.hypot(x2 - x1, z2 - z1);
     if (l < 0.01) continue;
     const nx = -(z2 - z1) / l * h, nz = (x2 - x1) / l * h;
-    pos.push(x1 + nx, y, z1 + nz, x2 - nx, y, z2 - nz, x2 + nx, y, z2 + nz, x1 + nx, y, z1 + nz, x1 - nx, y, z1 - nz, x2 - nx, y, z2 - nz);
+    const [p1, p2, p3, p4] = [[x1 + nx, y, z1 + nz], [x2 + nx, y, z2 + nz], [x2 - nx, y, z2 - nz], [x1 - nx, y, z1 - nz]];
+    if (arriba) pos.push(...p1, ...p2, ...p3, ...p1, ...p3, ...p4); else pos.push(...p1, ...p3, ...p2, ...p1, ...p4, ...p3);
   }
   const g = new THREE.BufferGeometry();
   g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
@@ -651,7 +694,7 @@ function entornoTres(maqueta, mundo) {
         d = (6 - ((l - d) % 6)) % 6;
       }
     }
-    if (tramos.length) g.add(malla(rayas(tramos, 0.12, 0.125), COLORES.ejeVial, 'Eje_vial', {sombra: false, extra: {side: THREE.DoubleSide}}));
+    if (tramos.length) g.add(malla(rayas(tramos, 0.12, 0.125, ent.detallesZonas?.rayasClaras), COLORES.ejeVial, 'Eje_vial', {sombra: false, extra: {side: THREE.DoubleSide}}));
     mundo.add(g);
   }
 
@@ -906,6 +949,9 @@ function entornoTres(maqueta, mundo) {
       rm.name = `Rotulo_extra_${rt.edificioId}`;
       mundo.add(rm);
     }
+
+    // 7. Piezas propias del plantel (volúmenes, cubiertas, pisos y equipamiento que las reglas generales no describen)
+    if (dz.piezas?.length) piezasPropias(dz.piezas, mundo);
   }
 }
 
@@ -920,7 +966,7 @@ export function construirMundo(maqueta) {
   // Una construcción del croquis que OSM deja fuera del contorno no debe quedar sobre el vacío: se apoya en un suelo propio de 2 m alrededor.
   for (const e of maqueta.edificios) {
     const fuera = e.poligonos.some(p => p.exterior.some(q => !maqueta.predio.some(a => dentro(q, a))));
-    if (fuera) mundo.add(losa(e.poligonos.map(p => ({exterior: ensanchar(p.exterior, 2)})), 0, COLORES.suelo, `Suelo_anexo_${e.id}`));
+    if (fuera && !e.volumenPropio) mundo.add(losa(e.poligonos.map(p => ({exterior: ensanchar(p.exterior, 2)})), 0, COLORES.suelo, `Suelo_anexo_${e.id}`));
   }
 
   const capas = CAPAS;
@@ -970,14 +1016,14 @@ export function construirMundo(maqueta) {
     const r = cancha(c, (capas[sup?.tipo] ?? 0.14) + 0.012);
     todas.seg.push(...r.seg); todas.pzs.push(...r.pzs); todas.tableros.push(...r.tableros);
   }
-  if (todas.seg.length) { const m = new THREE.Mesh(rayas(todas.seg, 0.1, 0.155), material(COLORES.linea, {side: THREE.DoubleSide})); m.name = 'Lineas_cancha'; deportes.add(m); }
+  if (todas.seg.length) { const m = new THREE.Mesh(rayas(todas.seg, 0.1, 0.155, ent.detallesZonas?.rayasClaras), material(COLORES.linea, {side: THREE.DoubleSide})); m.name = 'Lineas_cancha'; deportes.add(m); }
   if (todas.pzs.length) { const m = new THREE.Mesh(cajas(todas.pzs), material(COLORES.poste, {roughness: 0.5, metalness: 0.3})); m.name = 'Porterias_y_postes'; m.castShadow = true; deportes.add(m); }
   if (todas.tableros.length) { const m = new THREE.Mesh(cajas(todas.tableros), material(COLORES.tablero)); m.name = 'Tableros_y_redes'; m.castShadow = true; deportes.add(m); }
   mundo.add(deportes);
   if (ent.cajones?.length) {
     const g = new THREE.Group();
     g.name = 'Cajones_estacionamiento';
-    const m = new THREE.Mesh(rayas(ent.cajones.flatMap(c => c.rayas), 0.12, 0.093), material(COLORES.raya, {side: THREE.DoubleSide}));
+    const m = new THREE.Mesh(rayas(ent.cajones.flatMap(c => c.rayas), 0.12, 0.093, ent.detallesZonas?.rayasClaras), material(COLORES.raya, {side: THREE.DoubleSide}));
     m.name = 'Rayas_cajon';
     m.userData = {plazas: ent.cajones.flatMap(c => c.plazas)};
     g.add(m);

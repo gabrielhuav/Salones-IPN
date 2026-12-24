@@ -56,5 +56,13 @@
     "adicionales": [
       "way/167558032"
     ]
+  },
+  "esca-tepepan": {
+    "nombre": "ESCA Tepepan",
+    "glb": "ESCA_Tepepan_IPN.glb",
+    "sinApp": true,
+    "areas": [
+      "way/452332417"
+    ]
   }
 }
