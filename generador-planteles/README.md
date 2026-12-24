@@ -41,3 +41,17 @@ La precisión de cada plano es la del trazado de OSM, sin contraste con imagen n
 ## Referencia aérea
 
 Con el servidor abierto, `/generador-planteles/muestreo-aereo.html?plantel=<slug>` consulta Esri World Imagery z19 en el navegador, corrige el desfase entre OSM y la imagen y calcula el tono de las azoteas, las copas de los árboles y las manchas de pasto y pavimento. `guardar()` en la consola escribe `campus-<slug>/referencia-aerea.json`; la imagen no se guarda. Después: `construir-maqueta.mjs`, exportar desde el visor, `documentar.mjs`, `construir-visor.mjs`, `sitio-web/construir.mjs` y los verificadores. Con esa referencia la maqueta sustituye los árboles ilustrativos por los observados. `calibrar()` muestra los colores medidos con los que se fijaron los umbrales.
+
+## Planteles desde Overture Maps y el croquis oficial
+
+ESIA Ticomán, EST, ENMyH y ENBA siguen esta ruta, útil cuando Overpass no está disponible o cuando OSM dibuja poco. Sus entradas de [planteles.json](planteles.json) llevan `overture` con la versión y la caja del recorte.
+
+| Paso | Comando o archivo | Resultado |
+| --- | --- | --- |
+| 1. Descargar | `python3 generador-planteles/descargar-overture.py <slug>` (pyarrow y shapely) | `osm.json` con el mismo formato que Overpass, sólo del recorte de la escuela. |
+| 2. Digitalizar | `campus-<slug>/croquis.json` | Edificios, superficies, objetos y árboles del croquis oficial, cada uno con su fuente, y los puntos de control contra las huellas. |
+| 3. Convertir | `node generador-planteles/croquis-detalles.mjs <slug>` | `correspondencia.json`, `detalles-zonas.json` y `mapa.js`. |
+| 4. Construir, exportar y documentar | Los pasos 3 a 6 de la primera tabla | Los mismos archivos que en los demás planteles. |
+| 5. Revisar | `python3 generador-planteles/revisar-zonas.py <slug>` | `zonas.json`, la tabla de 50 zonas y su plano. |
+
+Lo que no viene de un trazado de OSM se marca `aproximado` y lleva ≈ en el visor. Datos © colaboradores de OpenStreetMap, Overture Maps Foundation y Microsoft (ODbL 1.0) y Google Open Buildings (CC BY 4.0).

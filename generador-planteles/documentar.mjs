@@ -7,7 +7,7 @@ import {fileURLToPath} from 'node:url';
 const aqui = path.dirname(fileURLToPath(import.meta.url));
 const raiz = path.resolve(aqui, '..');
 const planteles = JSON.parse(await fs.readFile(path.join(aqui, 'planteles.json'), 'utf8'));
-const enlaceOsm = id => `[${id}](https://www.openstreetmap.org/${id})`;
+const enlaceOsm = id => id.startsWith('overture/') ? `\`${id}\`` : `[${id}](https://www.openstreetmap.org/${id})`;
 const celda = texto => String(texto ?? '').replaceAll('|', '\\|');
 
 async function documentar(slug) {
@@ -21,11 +21,11 @@ async function documentar(slug) {
   const lineas = [
     `# ${nombre} · mapa móvil`,
     '',
-    `La app muestra ${nombre} en las vistas Mapa, 2D y 3D. Este plantel no tiene red peatonal ni galería de reconocimiento, así que no ofrece rutas ni cámara. El plano y el modelo se generan con [generador-planteles](../generador-planteles/README.md) y conservan los identificadores del [croquis web](index.html).`,
+    `${planteles[slug].overture ? `El plano y el modelo de ${nombre} cumplen el contrato de la app, que todavía no lista este plantel` : `La app muestra ${nombre} en las vistas Mapa, 2D y 3D`}. Este plantel no tiene red peatonal ni galería de reconocimiento, así que no ofrece rutas ni cámara. El plano y el modelo se generan con [generador-planteles](../generador-planteles/README.md) y conservan los identificadores del [croquis web](index.html).`,
     '',
     '## Fuentes y precisión',
     '',
-    `- **Geometría.** Huellas, superficies, caminos y árboles de OpenStreetMap, extracto con base del ${fecha}. Datos bajo ODbL 1.0, © colaboradores de OpenStreetMap. [Extracto](osm.json) · [Licencia](https://www.openstreetmap.org/copyright).`,
+    maqueta.fuentes.osm.distribucion ? `- **Geometría.** Huellas, superficies, caminos y árboles de ${maqueta.fuentes.osm.distribucion}, que redistribuye OpenStreetMap y añade construcciones detectadas por Microsoft y Google. ${maqueta.fuentes.osm.licencia}. [Extracto](osm.json).` : `- **Geometría.** Huellas, superficies, caminos y árboles de OpenStreetMap, extracto con base del ${fecha}. Datos bajo ODbL 1.0, © colaboradores de OpenStreetMap. [Extracto](osm.json) · [Licencia](https://www.openstreetmap.org/copyright).`,
     `- **Identificación.** ${corr.fuente}`,
     ...(maqueta.fuentes.aerea ? [`- **Imagen aérea.** ${maqueta.fuentes.aerea}. De ahí salen ${maqueta.entorno.arbolesObservados.length} árboles, las manchas de pasto y pavimento y el tono de ${maqueta.edificios.filter(e => e.azotea).length} azoteas. Son estimaciones; la imagen no se guarda. [Datos derivados](referencia-aerea.json).`] : []),
     `- **Alturas.** Entrepiso estimado de ${maqueta.alturaPiso} m, el mismo que ESCOM. Cada construcción indica de dónde sale su número de niveles.`,
@@ -51,14 +51,14 @@ async function documentar(slug) {
     lineas.push('| ID del croquis | Nombre | OSM | Niveles | Origen de los niveles |', '| --- | --- | --- | ---: | --- |');
     for (const e of identificados) {
       const extra = [e.incluye ? `Incluye ${e.incluye.join(', ')}.` : '', e.nota ?? ''].filter(Boolean).join(' ');
-      lineas.push(`| \`${e.id}\` | ${celda(e.nombre)} | ${e.osm.map(enlaceOsm).join(' ')} | ${e.pisos} | ${celda(e.pisosFuente)}${extra ? ' ' + celda(extra) : ''} |`);
+      lineas.push(`| \`${e.id}\` | ${celda(e.nombre)}${e.aproximado ? ' (aproximado)' : ''} | ${e.osm.map(enlaceOsm).join(' ') || celda(e.fuenteHuella)} | ${e.pisos} | ${celda(e.pisosFuente)}${extra ? (planteles[slug].overture ? '. ' : ' ') + celda(extra) : ''} |`);
     }
   } else {
     lineas.push('Ninguna. Ver la sección siguiente.');
   }
   lineas.push('', '## Construcciones sin identificar', '');
   if (sinIdentificar.length) {
-    lineas.push(`La maqueta dibuja ${sinIdentificar.length} construcciones de OSM sin asignarles un ID del croquis. Su nombre, si lo tiene, es el de OSM.`, '',
+    lineas.push(`La maqueta dibuja ${sinIdentificar.length} construcciones de ${planteles[slug].overture ? 'OSM o Microsoft' : 'OSM'} sin asignarles un ID del croquis. Su nombre, si lo tiene, es el de OSM.`, '',
       '| OSM | Nombre | Niveles |', '| --- | --- | ---: |');
     for (const e of sinIdentificar) lineas.push(`| ${e.osm.map(enlaceOsm).join(' ')} | ${celda(e.nombre)} | ${e.pisos} (${celda(e.pisosFuente)}) |`);
   } else {

@@ -103,3 +103,11 @@ Petición de Gabriel: que los ocho planteles coincidan entre la app Android y Gi
 - **Correcciones detectadas en la validación visual:** se reubicaron dentro del polígono `data.site` dos setos poniente y un extremo de hilera (`referencia-zona-1.js`) y un árbol sureste (`referencia-zona-3.js`) que quedaban fuera de la barda perimetral; además se ajustaron las coordenadas de `OBSERVADO` en `fachadas-vista.js` (`LAB` 6 paneles solares al oriente de los lucernarios, `1` y `GOB`) para que ninguna pieza se omita silenciosamente.
 - **Evidencia:** `ESCOM_IPN.glb` **4.02 MB** (`4 015 308` bytes; sin marca `3.90 MB`), BBox global exacto `[-150, 155] × [-185, 170]`, `extensionsUsed: ['KHR_materials_unlit']`. Todos los verificadores y los 41 assets en APK/AAB comprobados byte a byte.
 - **Alcance en Salones UAM:** la unificación aplica a ESCOM en Salones IPN. En Salones UAM, la capa de vista de Azcapotzalco sigue siendo sólo web salvo que en su repositorio decidan adoptar el mismo horneado de `InstancedMesh` y tonos `AZOTEAS`.
+
+## Escuelas de la zona de Ticomán · 24 de diciembre de 2026
+
+Petición de Gabriel: hacer las escuelas del IPN que faltan y revisar cada una en 50 zonas con el detalle de Salones UAM. Se agregan **ESIA Ticomán, EST, ENMyH y ENBA** al croquis web y al visor de maquetas.
+
+- **Fuentes:** Overture Maps `2026-12-16.0` (OSM y Microsoft), Google Open Buildings v3 para contrastar y el croquis oficial de cada escuela. No se guarda ninguna imagen.
+- **Zonas:** 50 de igual área por predio, todas adentro, con tabla de fuente, contraste, cambio y pendiente en `REVISION_50_ZONAS_2026-12-24.md`.
+- **Pendiente:** el muestreo aéreo del arbolado y las azoteas, y el alta de las cuatro escuelas en el enum `Unidad` de la app. Salones UAM no cambia.

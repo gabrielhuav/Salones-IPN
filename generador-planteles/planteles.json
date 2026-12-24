@@ -56,5 +56,37 @@
     "adicionales": [
       "way/167558032"
     ]
+  },
+  "esia-ticoman": {
+    "nombre": "ESIA Ticomán",
+    "glb": "ESIA_Ticoman_IPN.glb",
+    "areas": [
+      "way/80789896"
+    ],
+    "overture": {"version": "2026-12-16.0", "caja": [-99.142, 19.5, -99.124, 19.5185]}
+  },
+  "est": {
+    "nombre": "EST",
+    "glb": "EST_IPN.glb",
+    "areas": [
+      "way/363527077"
+    ],
+    "overture": {"version": "2026-12-16.0", "caja": [-99.142, 19.5, -99.124, 19.5185]}
+  },
+  "enmyh": {
+    "nombre": "ENMyH",
+    "glb": "ENMyH_IPN.glb",
+    "areas": [
+      "way/167955336"
+    ],
+    "overture": {"version": "2026-12-16.0", "caja": [-99.142, 19.5, -99.124, 19.5185]}
+  },
+  "enba": {
+    "nombre": "ENBA",
+    "glb": "ENBA_IPN.glb",
+    "areas": [
+      "way/374514601"
+    ],
+    "overture": {"version": "2026-12-16.0", "caja": [-99.142, 19.5, -99.124, 19.5185]}
   }
 }
