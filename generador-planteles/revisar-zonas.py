@@ -192,7 +192,7 @@ def revisar(slug):
         md += ['', '## Pendientes sin zona', ''] + [f"- {p['motivo']}" for p in generales]
     md += ['', '© colaboradores de OpenStreetMap, Overture Maps Foundation (ODbL) · Microsoft ML Buildings (ODbL) · Google Open Buildings (CC BY 4.0). Se genera con `python3 generador-planteles/revisar-zonas.py ' + slug + '`.', '']
     (d / f'REVISION_50_ZONAS_{FECHA}.md').write_text('\n'.join(md), encoding='utf8')
-    (d / 'plano_zonas.svg').write_text(plano(cro['titulo'], predio, edificios, superficies, zonas), encoding='utf8')
+    (d / 'plano_zonas.svg').write_text(plano(m['unidad'].get('nombre') or slug, predio, edificios, superficies, zonas), encoding='utf8')
     print(f"{slug}: 50 zonas de {total / 50:.0f} m², {con(lambda z: z['construcciones'])} con construcciones")
 
 
@@ -204,8 +204,11 @@ def origen(d):
 def plano(titulo, predio, edificios, superficies, zonas):
     E, mg = 5, 60
     x0, z0, x1, z1 = predio.bounds
-    w, h = round((x1 - x0) * E + mg * 2), round((z1 - z0) * E + mg * 2 + 40)
-    P = lambda a: ' '.join(f'{(x - x0) * E + mg:.0f},{(z - z0) * E + mg + 30:.0f}' for x, z in a)
+    # Un predio angosto se centra en un lienzo donde caben el título, la leyenda y el aviso.
+    w = max(1180, round((x1 - x0) * E + mg * 2))
+    mx = round((w - (x1 - x0) * E) / 2)
+    h = round((z1 - z0) * E + mg * 2 + 40)
+    P = lambda a: ' '.join(f'{(x - x0) * E + mx:.0f},{(z - z0) * E + mg + 30:.0f}' for x, z in a)
     color = {'cancha': '#a9c98f', 'pista': '#d9a184', 'jardin': '#cfe0b4', 'estacionamiento': '#d3d1cb', 'plaza': '#e6ded2', 'pavimento': '#e3e1db'}
     tam = max(15, round(math.sqrt(predio.area / 50) * E * .2))
     s = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" font-family="Liberation Sans, Arial, sans-serif">', f'<title>{titulo}: 50 zonas de revisión</title>', f'<rect width="{w}" height="{h}" fill="#fffdf8"/>',
@@ -215,7 +218,7 @@ def plano(titulo, predio, edificios, superficies, zonas):
     s += [f'<polygon points="{P(p.exterior.coords[:-1])}" fill="{"#c9a3ae" if e.get("aproximado") else "#741d3c"}"/>' for e, g in edificios for p in partes(g)]
     s += [f'<polygon points="{P(p)}" fill="none" stroke="#1f4a94" stroke-width="2"/>' for z in zonas for p in z['poligonos']]
     for estilo in ('fill="none" stroke="#fffdf8" stroke-width="5" stroke-linejoin="round"', 'fill="#12305f"'):
-        s += [f'<text x="{(z["centro"][0] - x0) * E + mg:.0f}" y="{(z["centro"][1] - z0) * E + mg + 30 + tam * .35:.0f}" font-size="{tam}" font-weight="700" text-anchor="middle" {estilo}>{int(z["id"][1:])}</text>' for z in zonas]
+        s += [f'<text x="{(z["centro"][0] - x0) * E + mx:.0f}" y="{(z["centro"][1] - z0) * E + mg + 30 + tam * .35:.0f}" font-size="{tam}" font-weight="700" text-anchor="middle" {estilo}>{int(z["id"][1:])}</text>' for z in zonas]
     s += [f'<text x="{mg}" y="{h - 34}" font-size="17" fill="#4f4b48">Vino: huella de OSM o Microsoft · rosa: huella aproximada · azul: zonas</text>',
           f'<text x="{mg}" y="{h - 12}" font-size="15" fill="#4f4b48">© colaboradores de OpenStreetMap, Overture Maps Foundation, Microsoft, Google Open Buildings</text>',
           f'<text x="{w - mg}" y="{h - 34}" font-size="22" font-weight="700" text-anchor="end" fill="#741d3c">copyright @gabrielhuav</text>', '</svg>', '']
