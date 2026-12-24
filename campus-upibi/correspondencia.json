@@ -1,12 +1,30 @@
 {
-  "fuente": "Las huellas de OSM no tienen nombre y ninguna reproduce la planta octagonal del Edificio 02, que sería el ancla más clara del croquis. No se asignan IDs del croquis; todas las construcciones quedan sin identificar. CIIEMAD conserva su nombre de OSM.",
+  "fuente": "La lámina oficial «Mapa de ubicación» de UPIBI permite reconocer los seis edificios en las huellas de OSM, y detalle.mjs les pone ese nombre. Los IDs del croquis siguen sin asignar porque cambiaría los IDs de la maqueta: queda pendiente del visto bueno del autor. CIIEMAD conserva su nombre de OSM.",
   "edificios": [],
   "omitidos": [
-    {"id": "edificio-01", "motivo": "Sin correspondencia segura en OSM."},
-    {"id": "edificio-02", "motivo": "OSM no tiene una huella octagonal."},
-    {"id": "edificio-03", "motivo": "Sin correspondencia segura en OSM."},
-    {"id": "edificio-04", "motivo": "Sin correspondencia segura en OSM."},
-    {"id": "edificio-05", "motivo": "Sin correspondencia segura en OSM."},
-    {"id": "edificio-06", "motivo": "Sin correspondencia segura en OSM."}
+    {
+      "id": "edificio-01",
+      "motivo": "Coincide con way/424229298 según la lámina oficial de UPIBI; falta autorizar la asignación del ID."
+    },
+    {
+      "id": "edificio-02",
+      "motivo": "Coincide con way/424229302 a 424229306 según la lámina oficial de UPIBI; falta autorizar la asignación del ID. El croquis lo dibuja octagonal y la lámina lo muestra alargado."
+    },
+    {
+      "id": "edificio-03",
+      "motivo": "Coincide con way/424229314 y 424229315 según la lámina oficial de UPIBI; falta autorizar la asignación del ID."
+    },
+    {
+      "id": "edificio-04",
+      "motivo": "Coincide con way/424229299 según la lámina oficial de UPIBI; falta autorizar la asignación del ID."
+    },
+    {
+      "id": "edificio-05",
+      "motivo": "Coincide con way/424229301 según la lámina oficial de UPIBI; falta autorizar la asignación del ID."
+    },
+    {
+      "id": "edificio-06",
+      "motivo": "Coincide con way/424229300 según la lámina oficial de UPIBI; falta autorizar la asignación del ID."
+    }
   ]
 }

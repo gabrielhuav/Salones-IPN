@@ -27,4 +27,4 @@ El dibujo usa un marco local de 600 × 270 unidades, con origen arriba a la izqu
 
 ## Mapa móvil
 
-La app Android muestra este plantel en las vistas Mapa, 2D y 3D con huellas de OpenStreetMap y los identificadores de este croquis. [Fuentes, identificación y pendientes del mapa móvil](MAPA_MOVIL.md)
+La app Android muestra este plantel en las vistas Mapa, 2D y 3D con huellas de OpenStreetMap y los identificadores de este croquis. [Fuentes, identificación y pendientes del mapa móvil](MAPA_MOVIL.md) · [Detalle por 50 zonas, fuentes y pendientes](REVISION_50_ZONAS_DETALLE_2026-12-24.md)

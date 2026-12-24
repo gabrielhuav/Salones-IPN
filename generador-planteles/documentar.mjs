@@ -58,7 +58,7 @@ async function documentar(slug) {
   }
   lineas.push('', '## Construcciones sin identificar', '');
   if (sinIdentificar.length) {
-    lineas.push(`La maqueta dibuja ${sinIdentificar.length} construcciones de OSM sin asignarles un ID del croquis. Su nombre, si lo tiene, es el de OSM.`, '',
+    lineas.push(`La maqueta dibuja ${sinIdentificar.length} construcciones de OSM sin asignarles un ID del croquis. Su nombre, si lo tiene, es el de OSM${maqueta.entorno?.piezas ? ' o el de la fuente que cita entre paréntesis' : ''}.`, '',
       '| OSM | Nombre | Niveles |', '| --- | --- | ---: |');
     for (const e of sinIdentificar) lineas.push(`| ${e.osm.map(enlaceOsm).join(' ')} | ${celda(e.nombre)} | ${e.pisos} (${celda(e.pisosFuente)}) |`);
   } else {

@@ -1,0 +1,1618 @@
+{
+ "version": 1,
+ "nota": "50 zonas que cubren sólo el predio de UPIBI, con encuadres fijos para comparar antes y después. Metros de la maqueta: +x este, +z sur.",
+ "fuentes": [
+  "Esri World Imagery (consulta del 24-dic-2026; no se guarda ninguna imagen)",
+  "Lámina «Mapa de ubicación» de upibi.ipn.mx",
+  "Foto de Gobierno en el sitio del IPN (2022)",
+  "Foto panorámica del patio publicada por UPIBI"
+ ],
+ "zonas": [
+  {
+   "id": "U01",
+   "nombre": "Acceso por Acueducto",
+   "centro": [
+    106,
+    -276
+   ],
+   "ladoCenital": 70,
+   "camara": {
+    "posicion": [
+     122,
+     5,
+     -287
+    ],
+    "objetivo": [
+     102,
+     2,
+     -268
+    ]
+   },
+   "observado": "Techo blanco de la caseta, entrada vehicular y arbolado",
+   "cambios": "Asfalto del acceso, caseta bajo su techo blanco, guarniciones",
+   "aproximado": "Pluma y muros de la caseta",
+   "celdaPrevia": "Z04",
+   "cambioVisible": {
+    "cenitalPct": 29,
+    "pisoPct": 24
+   }
+  },
+  {
+   "id": "U02",
+   "nombre": "Estacionamiento norte, punta",
+   "centro": [
+    84,
+    -272
+   ],
+   "ladoCenital": 70,
+   "camara": {
+    "posicion": [
+     99,
+     8,
+     -274
+    ],
+    "objetivo": [
+     70,
+     1,
+     -264
+    ],
+    "sol": [
+     60,
+     40
+    ]
+   },
+   "observado": "Fila de cajones junto a la barda y árbol grande",
+   "cambios": "Asfalto, cajones, autos y camellón arbolado",
+   "aproximado": "Número exacto de cajones",
+   "celdaPrevia": "Z04",
+   "cambioVisible": {
+    "cenitalPct": 42,
+    "pisoPct": 61
+   }
+  },
+  {
+   "id": "U03",
+   "nombre": "Estacionamiento norte, centro",
+   "centro": [
+    62,
+    -250
+   ],
+   "ladoCenital": 70,
+   "camara": {
+    "posicion": [
+     80,
+     8,
+     -262
+    ],
+    "objetivo": [
+     52,
+     1,
+     -240
+    ]
+   },
+   "observado": "Doble fila central, camellones y copas grandes",
+   "cambios": "Camellones con guarnición, cajones, autos y árboles grandes",
+   "aproximado": "Ancho de los camellones",
+   "celdaPrevia": "Z04",
+   "cambioVisible": {
+    "cenitalPct": 54,
+    "pisoPct": 59
+   }
+  },
+  {
+   "id": "U04",
+   "nombre": "Estacionamiento central",
+   "centro": [
+    32,
+    -212
+   ],
+   "ladoCenital": 70,
+   "camara": {
+    "posicion": [
+     52,
+     14,
+     -196
+    ],
+    "objetivo": [
+     24,
+     1,
+     -214
+    ]
+   },
+   "observado": "Filas transversales de cajones",
+   "cambios": "Filas transversales, rayas, autos y camellón",
+   "aproximado": "Número exacto de cajones",
+   "celdaPrevia": "Z08",
+   "cambioVisible": {
+    "cenitalPct": 56,
+    "pisoPct": 56
+   }
+  },
+  {
+   "id": "U05",
+   "nombre": "Estacionamiento poniente",
+   "centro": [
+    2,
+    -175
+   ],
+   "ladoCenital": 70,
+   "camara": {
+    "posicion": [
+     20,
+     8,
+     -160
+    ],
+    "objetivo": [
+     -6,
+     1,
+     -182
+    ],
+    "sol": [
+     60,
+     60
+    ]
+   },
+   "observado": "Caseta roja, dobles filas y losa clara",
+   "cambios": "Losa clara, caseta roja, cajones y autos",
+   "aproximado": "Fachada de la caseta",
+   "celdaPrevia": "Z13",
+   "cambioVisible": {
+    "cenitalPct": 38,
+    "pisoPct": 31
+   }
+  },
+  {
+   "id": "U06",
+   "nombre": "Jardín del frente",
+   "centro": [
+    136,
+    -256
+   ],
+   "ladoCenital": 70,
+   "camara": {
+    "posicion": [
+     120,
+     3,
+     -268
+    ],
+    "objetivo": [
+     146,
+     2,
+     -246
+    ],
+    "sol": [
+     -60,
+     -40
+    ]
+   },
+   "observado": "Setos en línea y árboles sueltos",
+   "cambios": "Setos y árboles donde se ven",
+   "aproximado": "Alto de los setos",
+   "celdaPrevia": "Z05",
+   "cambioVisible": {
+    "cenitalPct": 11,
+    "pisoPct": 6
+   }
+  },
+  {
+   "id": "U07",
+   "nombre": "Gobierno, fachada norte",
+   "centro": [
+    124,
+    -236
+   ],
+   "ladoCenital": 60,
+   "camara": {
+    "posicion": [
+     134,
+     4,
+     -254
+    ],
+    "objetivo": [
+     119,
+     3.5,
+     -226
+    ]
+   },
+   "observado": "Fotos del IPN: columnas, faja, ventana corrida, marquesina guinda, vestíbulo",
+   "cambios": "Fachada completa con vestíbulo, escalinata, marquesina, columnas y rótulo",
+   "aproximado": "Medidas de cada elemento",
+   "celdaPrevia": "Z09",
+   "cambioVisible": {
+    "cenitalPct": 25,
+    "pisoPct": 30
+   }
+  },
+  {
+   "id": "U08",
+   "nombre": "Gobierno, azotea",
+   "centro": [
+    119,
+    -225
+   ],
+   "ladoCenital": 60,
+   "camara": {
+    "posicion": [
+     148,
+     27,
+     -248
+    ],
+    "objetivo": [
+     118,
+     6,
+     -224
+    ]
+   },
+   "observado": "Techo oscuro central y equipos al noroeste",
+   "cambios": "Techo vidriado con retícula, faja perimetral y equipos",
+   "aproximado": "Alto del techo vidriado",
+   "celdaPrevia": "Z09",
+   "cambioVisible": {
+    "cenitalPct": 25,
+    "pisoPct": 38
+   }
+  },
+  {
+   "id": "U09",
+   "nombre": "Gobierno, fachada sur",
+   "centro": [
+    108,
+    -210
+   ],
+   "ladoCenital": 60,
+   "camara": {
+    "posicion": [
+     96,
+     4,
+     -192
+    ],
+    "objetivo": [
+     113,
+     3.5,
+     -214
+    ],
+    "sol": [
+     -40,
+     60
+    ]
+   },
+   "observado": "Setos y andador paralelos",
+   "cambios": "Columnas, ventana corrida, marquesina, tres puertas y setos",
+   "aproximado": "La fachada repite el sistema de la norte",
+   "celdaPrevia": "Z09",
+   "cambioVisible": {
+    "cenitalPct": 17,
+    "pisoPct": 24
+   }
+  },
+  {
+   "id": "U10",
+   "nombre": "Andador techado norte",
+   "centro": [
+    143,
+    -196
+   ],
+   "ladoCenital": 70,
+   "camara": {
+    "posicion": [
+     166,
+     3,
+     -216
+    ],
+    "objetivo": [
+     140,
+     2.6,
+     -192
+    ]
+   },
+   "observado": "Cubierta curva clara de unos 62 m",
+   "cambios": "Andador techado con postes, arcos y piso",
+   "aproximado": "Altura y separación de postes",
+   "celdaPrevia": "Z10",
+   "cambioVisible": {
+    "cenitalPct": 14,
+    "pisoPct": 27
+   }
+  },
+  {
+   "id": "U11",
+   "nombre": "Jardín oriente",
+   "centro": [
+    165,
+    -192
+   ],
+   "ladoCenital": 70,
+   "camara": {
+    "posicion": [
+     170,
+     3,
+     -184
+    ],
+    "objetivo": [
+     156,
+     1.6,
+     -197
+    ],
+    "sol": [
+     60,
+     60
+    ]
+   },
+   "observado": "Base circular con una pieza, setos y andadores",
+   "cambios": "Base, pieza neutra, setos y faroles",
+   "aproximado": "Forma de la pieza: no se distingue",
+   "celdaPrevia": "Z10",
+   "cambioVisible": {
+    "cenitalPct": 9,
+    "pisoPct": 14
+   }
+  },
+  {
+   "id": "U12",
+   "nombre": "Jardín del frente, extremo oriente",
+   "centro": [
+    186,
+    -200
+   ],
+   "ladoCenital": 70,
+   "camara": {
+    "posicion": [
+     200,
+     4,
+     -186
+    ],
+    "objetivo": [
+     176,
+     1.5,
+     -206
+    ],
+    "sol": [
+     60,
+     60
+    ]
+   },
+   "observado": "Pasto, andador y árboles junto a la barda",
+   "cambios": "Casi sin cambio: ya coincidía con la imagen",
+   "aproximado": "Casi sin elementos que distinguir",
+   "celdaPrevia": "Z10",
+   "cambioVisible": {
+    "cenitalPct": 4,
+    "pisoPct": 3
+   }
+  },
+  {
+   "id": "U13",
+   "nombre": "Emblema y jardín frente a Laboratorios",
+   "centro": [
+    138,
+    -162
+   ],
+   "ladoCenital": 70,
+   "camara": {
+    "posicion": [
+     143,
+     6,
+     -176
+    ],
+    "objetivo": [
+     128,
+     1,
+     -158
+    ]
+   },
+   "observado": "Pavimento verde con figura clara y setos",
+   "cambios": "Pavimento con figura de estrella, seto y faroles",
+   "aproximado": "Dibujo del emblema: esquemático, sin escudo",
+   "celdaPrevia": "Z15",
+   "cambioVisible": {
+    "cenitalPct": 8,
+    "pisoPct": 21
+   }
+  },
+  {
+   "id": "U14",
+   "nombre": "Jardín entre Gobierno y Laboratorios",
+   "centro": [
+    92,
+    -200
+   ],
+   "ladoCenital": 70,
+   "camara": {
+    "posicion": [
+     78,
+     5,
+     -222
+    ],
+    "objetivo": [
+     96,
+     1.5,
+     -196
+    ],
+    "sol": [
+     -60,
+     -40
+    ]
+   },
+   "observado": "Andadores, copas y setos",
+   "cambios": "Faroles, setos y árboles sin chocar con fachadas",
+   "aproximado": "Posición de los faroles",
+   "celdaPrevia": "Z09",
+   "cambioVisible": {
+    "cenitalPct": 17,
+    "pisoPct": 9
+   }
+  },
+  {
+   "id": "U15",
+   "nombre": "Laboratorios, ala poniente",
+   "centro": [
+    68,
+    -192
+   ],
+   "ladoCenital": 60,
+   "camara": {
+    "posicion": [
+     84,
+     5,
+     -210
+    ],
+    "objetivo": [
+     66,
+     3.5,
+     -192
+    ]
+   },
+   "observado": "Foto del patio: faja y antepecho rojos, aletas",
+   "cambios": "Faja roja volada, ventana corrida, aletas, puertas y testero blanco",
+   "aproximado": "Ubicación de las puertas",
+   "celdaPrevia": "Z09",
+   "cambioVisible": {
+    "cenitalPct": 35,
+    "pisoPct": 31
+   }
+  },
+  {
+   "id": "U16",
+   "nombre": "Laboratorios, cuerpo central",
+   "centro": [
+    96,
+    -166
+   ],
+   "ladoCenital": 60,
+   "camara": {
+    "posicion": [
+     111,
+     3,
+     -168
+    ],
+    "objetivo": [
+     92,
+     3.5,
+     -168
+    ]
+   },
+   "observado": "Azoteas rojas escalonadas y equipos",
+   "cambios": "Fachada continua sin muros internos, puertas y equipos",
+   "aproximado": "Tipo de equipos",
+   "celdaPrevia": "Z14",
+   "cambioVisible": {
+    "cenitalPct": 12,
+    "pisoPct": 39
+   }
+  },
+  {
+   "id": "U17",
+   "nombre": "Laboratorios, claustro oriente",
+   "centro": [
+    134,
+    -128
+   ],
+   "ladoCenital": 60,
+   "camara": {
+    "posicion": [
+     158,
+     24,
+     -150
+    ],
+    "objetivo": [
+     134,
+     3,
+     -126
+    ]
+   },
+   "observado": "Patio interior alargado con plantas y franja blanca en testeros",
+   "cambios": "Patio interior abierto, escaleras exteriores techadas y testeros",
+   "aproximado": "Escaleras: interpretación de la franja blanca",
+   "celdaPrevia": "Z15",
+   "cambioVisible": {
+    "cenitalPct": 15,
+    "pisoPct": 33
+   }
+  },
+  {
+   "id": "U18",
+   "nombre": "Patio de mesas",
+   "centro": [
+    50,
+    -176
+   ],
+   "ladoCenital": 50,
+   "camara": {
+    "posicion": [
+     37,
+     3.2,
+     -172
+    ],
+    "objetivo": [
+     56,
+     1.6,
+     -180
+    ],
+    "sol": [
+     -30,
+     -60
+    ]
+   },
+   "observado": "Nueve sombrillas claras; mesas redondas en la foto del patio",
+   "cambios": "Sombrillas, mesas, bancos rojos, faroles y piso",
+   "aproximado": "Número de bancos",
+   "celdaPrevia": "Z14",
+   "cambioVisible": {
+    "cenitalPct": 54,
+    "pisoPct": 56
+   }
+  },
+  {
+   "id": "U19",
+   "nombre": "Bosque entre Laboratorios y Aulas",
+   "centro": [
+    74,
+    -150
+   ],
+   "ladoCenital": 60,
+   "camara": {
+    "posicion": [
+     84,
+     2.5,
+     -140
+    ],
+    "objetivo": [
+     62,
+     2.5,
+     -158
+    ],
+    "sol": [
+     60,
+     60
+    ]
+   },
+   "observado": "Copas densas entre los dos edificios",
+   "cambios": "Árboles alejados de fachadas y nuevas fachadas a los dos lados",
+   "aproximado": "Especie y altura de los árboles",
+   "celdaPrevia": "Z14",
+   "cambioVisible": {
+    "cenitalPct": 14,
+    "pisoPct": 8
+   }
+  },
+  {
+   "id": "U20",
+   "nombre": "Andador techado sur",
+   "centro": [
+    101,
+    -130
+   ],
+   "ladoCenital": 50,
+   "camara": {
+    "posicion": [
+     109,
+     2.6,
+     -122
+    ],
+    "objetivo": [
+     98,
+     2.4,
+     -138
+    ],
+    "sol": [
+     60,
+     60
+    ]
+   },
+   "observado": "Cubierta curva entre los edificios 2 y 3",
+   "cambios": "Andador techado, árboles y fachadas",
+   "aproximado": "Altura de la cubierta",
+   "celdaPrevia": "Z14",
+   "cambioVisible": {
+    "cenitalPct": 17,
+    "pisoPct": 34
+   }
+  },
+  {
+   "id": "U21",
+   "nombre": "Jardín entre claustros",
+   "centro": [
+    122,
+    -116
+   ],
+   "ladoCenital": 50,
+   "camara": {
+    "posicion": [
+     105,
+     4,
+     -125
+    ],
+    "objetivo": [
+     128,
+     2,
+     -110
+    ],
+    "sol": [
+     -60,
+     -40
+    ]
+   },
+   "observado": "Cuatro árboles y pasto entre los claustros",
+   "cambios": "Árboles donde se ven, fachadas y puertas",
+   "aproximado": "Puertas",
+   "celdaPrevia": "Z19",
+   "cambioVisible": {
+    "cenitalPct": 19,
+    "pisoPct": 40
+   }
+  },
+  {
+   "id": "U22",
+   "nombre": "Aulas, ala poniente",
+   "centro": [
+    36,
+    -148
+   ],
+   "ladoCenital": 60,
+   "camara": {
+    "posicion": [
+     52,
+     5,
+     -160
+    ],
+    "objetivo": [
+     32,
+     3.5,
+     -148
+    ]
+   },
+   "observado": "Foto del patio y azotea roja",
+   "cambios": "Faja y antepecho rojos, aletas, puertas y testero",
+   "aproximado": "Ubicación de las puertas",
+   "celdaPrevia": "Z13",
+   "cambioVisible": {
+    "cenitalPct": 15,
+    "pisoPct": 28
+   }
+  },
+  {
+   "id": "U23",
+   "nombre": "Aulas, patio central",
+   "centro": [
+    68,
+    -118
+   ],
+   "ladoCenital": 50,
+   "camara": {
+    "posicion": [
+     46,
+     24,
+     -104
+    ],
+    "objetivo": [
+     70,
+     3,
+     -118
+    ],
+    "sol": [
+     -60,
+     60
+    ]
+   },
+   "observado": "Patio angosto con dos copas grandes",
+   "cambios": "Patio interior abierto con pasto y tres árboles",
+   "aproximado": "Ancho del patio",
+   "celdaPrevia": "Z19",
+   "cambioVisible": {
+    "cenitalPct": 16,
+    "pisoPct": 26
+   }
+  },
+  {
+   "id": "U24",
+   "nombre": "Aulas, claustro oriente",
+   "centro": [
+    112,
+    -94
+   ],
+   "ladoCenital": 60,
+   "camara": {
+    "posicion": [
+     122,
+     24,
+     -70
+    ],
+    "objetivo": [
+     111,
+     3,
+     -95
+    ],
+    "sol": [
+     60,
+     60
+    ]
+   },
+   "observado": "Patio interior alargado y franja clara en el testero",
+   "cambios": "Patio interior, escalera exterior, puertas y equipos",
+   "aproximado": "Escalera: interpretación",
+   "celdaPrevia": "Z19",
+   "cambioVisible": {
+    "cenitalPct": 19,
+    "pisoPct": 32
+   }
+  },
+  {
+   "id": "U25",
+   "nombre": "Bosque entre Aulas y Planta Piloto",
+   "centro": [
+    28,
+    -118
+   ],
+   "ladoCenital": 60,
+   "camara": {
+    "posicion": [
+     24,
+     2.6,
+     -127
+    ],
+    "objetivo": [
+     37,
+     1.6,
+     -120
+    ],
+    "sol": [
+     -60,
+     -40
+    ]
+   },
+   "observado": "Cubierta clara de 11 × 5 m entre los árboles",
+   "cambios": "Cubierta con postes y piso; árboles que no la atraviesan",
+   "aproximado": "Altura de la cubierta",
+   "celdaPrevia": "Z18",
+   "cambioVisible": {
+    "cenitalPct": 10,
+    "pisoPct": 17
+   }
+  },
+  {
+   "id": "U26",
+   "nombre": "Planta Piloto",
+   "centro": [
+    -20,
+    -98
+   ],
+   "ladoCenital": 80,
+   "camara": {
+    "posicion": [
+     -62,
+     24,
+     -112
+    ],
+    "objetivo": [
+     -20,
+     6,
+     -97
+    ],
+    "sol": [
+     -60,
+     -40
+    ]
+   },
+   "observado": "Nave central elevada a dos aguas y lucernario",
+   "cambios": "Nave con lucernario, nervaduras, ventanas altas, portones y pilastras",
+   "aproximado": "Fachadas: no hay foto",
+   "celdaPrevia": "Z18",
+   "cambioVisible": {
+    "cenitalPct": 27,
+    "pisoPct": 32
+   }
+  },
+  {
+   "id": "U27",
+   "nombre": "Jardín y acceso sur",
+   "centro": [
+    26,
+    262
+   ],
+   "ladoCenital": 90,
+   "camara": {
+    "posicion": [
+     50,
+     8,
+     296
+    ],
+    "objetivo": [
+     28,
+     1.5,
+     250
+    ],
+    "sol": [
+     60,
+     60
+    ]
+   },
+   "observado": "Vialidad asfaltada y árboles en fila",
+   "cambios": "Vialidad, guarniciones y árboles",
+   "aproximado": "Tipo de portón",
+   "celdaPrevia": "Z48",
+   "cambioVisible": {
+    "cenitalPct": 17,
+    "pisoPct": 23
+   }
+  },
+  {
+   "id": "U28",
+   "nombre": "Vialidad de la Planta Piloto",
+   "centro": [
+    -52,
+    -106
+   ],
+   "ladoCenital": 70,
+   "camara": {
+    "posicion": [
+     -64,
+     5,
+     -88
+    ],
+    "objetivo": [
+     -44,
+     1,
+     -118
+    ],
+    "sol": [
+     -60,
+     40
+    ]
+   },
+   "observado": "Pavimento rojizo, cajones y casetas",
+   "cambios": "Adoquín, cajones, autos y dos casetas",
+   "aproximado": "Tipo de adoquín",
+   "celdaPrevia": "Z17",
+   "cambioVisible": {
+    "cenitalPct": 27,
+    "pisoPct": 40
+   }
+  },
+  {
+   "id": "U29",
+   "nombre": "Aulas provisionales",
+   "centro": [
+    -3,
+    -70
+   ],
+   "ladoCenital": 50,
+   "camara": {
+    "posicion": [
+     -14,
+     4,
+     -46
+    ],
+    "objetivo": [
+     -2,
+     2,
+     -72
+    ],
+    "sol": [
+     -40,
+     60
+    ]
+   },
+   "observado": "Azotea roja; la lámina oficial marca un nivel",
+   "cambios": "Un nivel, corredor techado, puertas y ventanas",
+   "aproximado": "Ritmo de puertas",
+   "celdaPrevia": "Z18",
+   "cambioVisible": {
+    "cenitalPct": 16,
+    "pisoPct": 32
+   }
+  },
+  {
+   "id": "U30",
+   "nombre": "Talleres y CAE",
+   "centro": [
+    36,
+    -74
+   ],
+   "ladoCenital": 60,
+   "camara": {
+    "posicion": [
+     70,
+     17,
+     -58
+    ],
+    "objetivo": [
+     36,
+     4,
+     -74
+    ],
+    "sol": [
+     60,
+     40
+    ]
+   },
+   "observado": "Tres franjas claras de luz en la cubierta",
+   "cambios": "Franjas de luz, pilastras, portones, ventanas y extractores",
+   "aproximado": "Fachadas: sólo lámina",
+   "celdaPrevia": "Z18",
+   "cambioVisible": {
+    "cenitalPct": 19,
+    "pisoPct": 29
+   }
+  },
+  {
+   "id": "U31",
+   "nombre": "Anexos de Talleres",
+   "centro": [
+    24,
+    -50
+   ],
+   "ladoCenital": 60,
+   "camara": {
+    "posicion": [
+     46,
+     12,
+     -28
+    ],
+    "objetivo": [
+     22,
+     2,
+     -54
+    ],
+    "sol": [
+     60,
+     60
+    ]
+   },
+   "observado": "Volúmenes rojos bajos al sur",
+   "cambios": "Anexo rojo agregado; el anexo previo se conserva donde estaba",
+   "aproximado": "Dos anexos siguen sin trazar por no mover el previo",
+   "celdaPrevia": "Z23",
+   "cambioVisible": {
+    "cenitalPct": 16,
+    "pisoPct": 17
+   }
+  },
+  {
+   "id": "U32",
+   "nombre": "Plaza y cubiertas junto a Aulas",
+   "centro": [
+    84,
+    -80
+   ],
+   "ladoCenital": 60,
+   "camara": {
+    "posicion": [
+     68,
+     7,
+     -66
+    ],
+    "objetivo": [
+     86,
+     1.5,
+     -88
+    ],
+    "sol": [
+     -60,
+     60
+    ]
+   },
+   "observado": "Cubierta blanca, terraza rojiza y tres sombrillas",
+   "cambios": "Cubierta, terraza con pérgola, sombrillas y faroles",
+   "aproximado": "Pérgola",
+   "celdaPrevia": "Z19",
+   "cambioVisible": {
+    "cenitalPct": 15,
+    "pisoPct": 12
+   }
+  },
+  {
+   "id": "U33",
+   "nombre": "Campo de futbol, portería norte",
+   "centro": [
+    98,
+    -28
+   ],
+   "ladoCenital": 70,
+   "camara": {
+    "posicion": [
+     84,
+     5,
+     -42
+    ],
+    "objetivo": [
+     106,
+     1,
+     -18
+    ],
+    "sol": [
+     -60,
+     -40
+    ]
+   },
+   "observado": "Portería orientada a 46°",
+   "cambios": "Portería con red, líneas y campo girado a su posición",
+   "aproximado": "Líneas de cal",
+   "celdaPrevia": "Z24",
+   "cambioVisible": {
+    "cenitalPct": 34,
+    "pisoPct": 45
+   }
+  },
+  {
+   "id": "U34",
+   "nombre": "Campo de futbol, centro",
+   "centro": [
+    128,
+    4
+   ],
+   "ladoCenital": 90,
+   "camara": {
+    "posicion": [
+     100,
+     14,
+     26
+    ],
+    "objetivo": [
+     132,
+     0,
+     0
+    ],
+    "sol": [
+     -60,
+     60
+    ]
+   },
+   "observado": "Pasto seco con desgaste",
+   "cambios": "Campo con la orientación observada",
+   "aproximado": "Ancho del campo",
+   "celdaPrevia": "Z29",
+   "cambioVisible": {
+    "cenitalPct": 22,
+    "pisoPct": 6
+   }
+  },
+  {
+   "id": "U35",
+   "nombre": "Campo de futbol, portería sur",
+   "centro": [
+    158,
+    36
+   ],
+   "ladoCenital": 70,
+   "camara": {
+    "posicion": [
+     172,
+     5,
+     50
+    ],
+    "objetivo": [
+     148,
+     1,
+     26
+    ],
+    "sol": [
+     60,
+     60
+    ]
+   },
+   "observado": "Portería a 46°",
+   "cambios": "Portería con red y líneas",
+   "aproximado": "Líneas de cal",
+   "celdaPrevia": "Z30",
+   "cambioVisible": {
+    "cenitalPct": 5,
+    "pisoPct": 8
+   }
+  },
+  {
+   "id": "U36",
+   "nombre": "Vestidores del oriente",
+   "centro": [
+    155,
+    -24
+   ],
+   "ladoCenital": 60,
+   "camara": {
+    "posicion": [
+     132,
+     5,
+     -6
+    ],
+    "objetivo": [
+     154,
+     1.8,
+     -24
+    ],
+    "sol": [
+     -60,
+     60
+    ]
+   },
+   "observado": "Tres cuerpos rojos y una terraza clara",
+   "cambios": "Dos construcciones, terraza y árboles",
+   "aproximado": "Uso y fachadas",
+   "celdaPrevia": "Z25",
+   "cambioVisible": {
+    "cenitalPct": 19,
+    "pisoPct": 15
+   }
+  },
+  {
+   "id": "U37",
+   "nombre": "Esquina suroriente",
+   "centro": [
+    194,
+    64
+   ],
+   "ladoCenital": 60,
+   "camara": {
+    "posicion": [
+     176,
+     6,
+     50
+    ],
+    "objetivo": [
+     196,
+     1.6,
+     66
+    ],
+    "sol": [
+     -60,
+     -40
+    ]
+   },
+   "observado": "Dos techos metálicos",
+   "cambios": "Dos construcciones con techo claro",
+   "aproximado": "Uso y fachadas",
+   "celdaPrevia": "Z35",
+   "cambioVisible": {
+    "cenitalPct": 5,
+    "pisoPct": 9
+   }
+  },
+  {
+   "id": "U38",
+   "nombre": "Lindero poniente del campo",
+   "centro": [
+    30,
+    -12
+   ],
+   "ladoCenital": 80,
+   "camara": {
+    "posicion": [
+     52,
+     6,
+     6
+    ],
+    "objetivo": [
+     20,
+     1,
+     -10
+    ],
+    "sol": [
+     60,
+     60
+    ]
+   },
+   "observado": "Muro interior largo con pasto seco",
+   "cambios": "Muro interior con pilastras y pasto seco",
+   "aproximado": "Alto del muro",
+   "celdaPrevia": "Z23",
+   "cambioVisible": {
+    "cenitalPct": 32,
+    "pisoPct": 18
+   }
+  },
+  {
+   "id": "U39",
+   "nombre": "CIIEMAD, explanada",
+   "centro": [
+    -84,
+    -58
+   ],
+   "ladoCenital": 60,
+   "camara": {
+    "posicion": [
+     -66,
+     5,
+     -40
+    ],
+    "objetivo": [
+     -88,
+     1.8,
+     -64
+    ],
+    "sol": [
+     60,
+     40
+    ]
+   },
+   "observado": "Explanada de concreto y techo blanco",
+   "cambios": "Explanada, edificio bajo blanco y faroles",
+   "aproximado": "La cubierta previa se conserva fuera de su sitio",
+   "celdaPrevia": "Z22",
+   "cambioVisible": {
+    "cenitalPct": 25,
+    "pisoPct": 58
+   }
+  },
+  {
+   "id": "U40",
+   "nombre": "CIIEMAD, palapas",
+   "centro": [
+    -55,
+    -42
+   ],
+   "ladoCenital": 50,
+   "camara": {
+    "posicion": [
+     -73,
+     4,
+     -32
+    ],
+    "objetivo": [
+     -52,
+     1.6,
+     -46
+    ],
+    "sol": [
+     -60,
+     40
+    ]
+   },
+   "observado": "Cuatro techos redondos rojizos",
+   "cambios": "Cuatro palapas con piso y postes",
+   "aproximado": "Material del techo",
+   "celdaPrevia": "Z22",
+   "cambioVisible": {
+    "cenitalPct": 25,
+    "pisoPct": 42
+   }
+  },
+  {
+   "id": "U41",
+   "nombre": "CIIEMAD, edificio",
+   "centro": [
+    -59,
+    -7
+   ],
+   "ladoCenital": 60,
+   "camara": {
+    "posicion": [
+     -92,
+     9,
+     -24
+    ],
+    "objetivo": [
+     -58,
+     5,
+     -6
+    ],
+    "sol": [
+     -60,
+     -40
+    ]
+   },
+   "observado": "Azotea roja y franja de equipos",
+   "cambios": "Bandas, aletas, ventana corrida, acceso y equipos",
+   "aproximado": "Fachada sin foto; parece más alto de lo modelado",
+   "celdaPrevia": "Z22",
+   "cambioVisible": {
+    "cenitalPct": 25,
+    "pisoPct": 11
+   }
+  },
+  {
+   "id": "U42",
+   "nombre": "CIIEMAD, jardín",
+   "centro": [
+    -112,
+    -24
+   ],
+   "ladoCenital": 70,
+   "camara": {
+    "posicion": [
+     -94,
+     3,
+     -8
+    ],
+    "objetivo": [
+     -112,
+     1.5,
+     -4
+    ],
+    "sol": [
+     60,
+     60
+    ]
+   },
+   "observado": "Pasto, árboles y setos",
+   "cambios": "Setos, andador y jardinera redonda",
+   "aproximado": "Alto de los setos",
+   "celdaPrevia": "Z22",
+   "cambioVisible": {
+    "cenitalPct": 7,
+    "pisoPct": 7
+   }
+  },
+  {
+   "id": "U43",
+   "nombre": "CIIEMAD, estacionamiento",
+   "centro": [
+    -130,
+    18
+   ],
+   "ladoCenital": 70,
+   "camara": {
+    "posicion": [
+     -108,
+     8,
+     34
+    ],
+    "objetivo": [
+     -134,
+     1,
+     12
+    ],
+    "sol": [
+     60,
+     60
+    ]
+   },
+   "observado": "Asfalto, isleta, cajones azules",
+   "cambios": "Asfalto, isleta arbolada, cajones, autos y lugares accesibles",
+   "aproximado": "Número de cajones",
+   "celdaPrevia": "Z27",
+   "cambioVisible": {
+    "cenitalPct": 44,
+    "pisoPct": 51
+   }
+  },
+  {
+   "id": "U44",
+   "nombre": "CIIEMAD, sur",
+   "centro": [
+    -88,
+    46
+   ],
+   "ladoCenital": 70,
+   "camara": {
+    "posicion": [
+     -72,
+     6,
+     28
+    ],
+    "objetivo": [
+     -94,
+     1.5,
+     56
+    ],
+    "sol": [
+     60,
+     -40
+    ]
+   },
+   "observado": "Tres techos: rojo, gris y blanco",
+   "cambios": "Tres construcciones menores y muro",
+   "aproximado": "Uso y fachadas",
+   "celdaPrevia": "Z27",
+   "cambioVisible": {
+    "cenitalPct": 33,
+    "pisoPct": 16
+   }
+  },
+  {
+   "id": "U45",
+   "nombre": "Terreno poniente",
+   "centro": [
+    -140,
+    82
+   ],
+   "ladoCenital": 100,
+   "camara": {
+    "posicion": [
+     -172,
+     7,
+     64
+    ],
+    "objetivo": [
+     -130,
+     0.5,
+     88
+    ],
+    "sol": [
+     -60,
+     -40
+    ]
+   },
+   "observado": "Matorral ralo y árboles sólo junto al muro",
+   "cambios": "Suelo de matorral; fuera las copas falsas",
+   "aproximado": "Matas individuales",
+   "celdaPrevia": "Z31",
+   "cambioVisible": {
+    "cenitalPct": 82,
+    "pisoPct": 58
+   }
+  },
+  {
+   "id": "U46",
+   "nombre": "Terreno central y vereda",
+   "centro": [
+    -46,
+    70
+   ],
+   "ladoCenital": 90,
+   "camara": {
+    "posicion": [
+     -58,
+     5,
+     44
+    ],
+    "objetivo": [
+     -40,
+     0.5,
+     78
+    ],
+    "sol": [
+     -60,
+     -40
+    ]
+   },
+   "observado": "Vereda de tierra clara",
+   "cambios": "Vereda y matorral; fuera las copas falsas",
+   "aproximado": "Matas individuales",
+   "celdaPrevia": "Z32",
+   "cambioVisible": {
+    "cenitalPct": 86,
+    "pisoPct": 57
+   }
+  },
+  {
+   "id": "U47",
+   "nombre": "Pista, curva norte",
+   "centro": [
+    18,
+    88
+   ],
+   "ladoCenital": 110,
+   "camara": {
+    "posicion": [
+     40,
+     9,
+     80
+    ],
+    "objetivo": [
+     4,
+     0,
+     84
+    ],
+    "sol": [
+     60,
+     -40
+    ]
+   },
+   "observado": "Tezontle de unos 10 m y pasto seco",
+   "cambios": "Arroyo de tezontle con guarnición y campo interior",
+   "aproximado": "Forma exacta de la curva",
+   "celdaPrevia": "Z33",
+   "cambioVisible": {
+    "cenitalPct": 88,
+    "pisoPct": 71
+   }
+  },
+  {
+   "id": "U48",
+   "nombre": "Pista, recta y curva sur",
+   "centro": [
+    18,
+    200
+   ],
+   "ladoCenital": 110,
+   "camara": {
+    "posicion": [
+     -26,
+     9,
+     206
+    ],
+    "objetivo": [
+     20,
+     0,
+     196
+    ],
+    "sol": [
+     -60,
+     60
+    ]
+   },
+   "observado": "Tezontle, pasto seco y porterías chicas",
+   "cambios": "Arroyo, campo interior y tres porterías chicas",
+   "aproximado": "Tamaño de las porterías",
+   "celdaPrevia": "Z43",
+   "cambioVisible": {
+    "cenitalPct": 86,
+    "pisoPct": 62
+   }
+  },
+  {
+   "id": "U49",
+   "nombre": "Canchas de basquetbol",
+   "centro": [
+    88,
+    130
+   ],
+   "ladoCenital": 100,
+   "camara": {
+    "posicion": [
+     104,
+     7,
+     114
+    ],
+    "objetivo": [
+     86,
+     1,
+     134
+    ],
+    "sol": [
+     60,
+     -40
+    ]
+   },
+   "observado": "Tres canchas azules con borde rojizo y áreas verdes",
+   "cambios": "Tres canchas con líneas, áreas, tableros, aros y jardineras",
+   "aproximado": "Medidas de las líneas",
+   "celdaPrevia": "Z39",
+   "cambioVisible": {
+    "cenitalPct": 56,
+    "pisoPct": 39
+   }
+  },
+  {
+   "id": "U50",
+   "nombre": "Frontenis y voleibol",
+   "centro": [
+    124,
+    96
+   ],
+   "ladoCenital": 90,
+   "camara": {
+    "posicion": [
+     100,
+     6,
+     102
+    ],
+    "objetivo": [
+     128,
+     1.6,
+     80
+    ],
+    "sol": [
+     -60,
+     60
+    ]
+   },
+   "observado": "Tres canchas con muro y sombra; dos de voleibol",
+   "cambios": "Tres canchas con muro divisorio y dos de voleibol con red",
+   "aproximado": "Alto del muro",
+   "celdaPrevia": "Z34",
+   "cambioVisible": {
+    "cenitalPct": 32,
+    "pisoPct": 24
+   }
+  }
+ ]
+}

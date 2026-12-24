@@ -11,6 +11,7 @@ El resultado sigue el contrato de ESCOM: `georreferencia.json` con tres esquinas
 | 1. Descargar OSM | `node generador-planteles/descargar-osm.mjs <slug>` | `campus-<slug>/osm.json`: contorno, huellas, superficies, caminos y árboles. |
 | 2. Identificar | `campus-<slug>/correspondencia.json` | Qué huella de OSM corresponde a cada ID del croquis, con niveles y su evidencia. |
 | 3. Construir | `node generador-planteles/construir-maqueta.mjs <slug>` | `maqueta.json` en metros locales y `georreferencia.json`. |
+| 3b. Detalle propio (opcional) | `campus-<slug>/detalle.mjs` con `detallar(maqueta)` | Añade `entorno.piezas` (cajas, cilindros, tubos, esferas, losas y caras) que dibuja `piezasDeDetalle()` de `escena.js`. Con `fachadaPropia` un edificio conserva su volumen y toma la fachada de esas piezas. Hoy lo usa UPIBI. |
 | 4. Exportar | `node generador-planteles/servidor.mjs` y el botón **Exportar GLB y PNG** | Las dos variantes del GLB y del PNG. |
 | 5. Documentar | `node generador-planteles/documentar.mjs <slug>` | `campus-<slug>/MAPA_MOVIL.md`. |
 | 6. Visor autónomo | `node generador-planteles/construir-visor.mjs` | `Visor_planteles_autonomo.html` con Three.js y las siete maquetas incrustadas. |

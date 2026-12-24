@@ -270,8 +270,8 @@ function edificio(e, alturaPiso) {
   }
   if (e.propio) return grupo; // su cuerpo llega en entorno.arquitectura (piezasPropias)
   const alto = e.pisos * alturaPiso;
-  grupo.add(prisma(e.poligonos, 0, alto, tonoAzotea(e.azotea), COLORES.muro, `Volumen_${e.id}`, true));
-  if (e.fachadaPropia) return grupo; // ventanas, pretiles y zócalo vienen en detalle-propio.json
+  grupo.add(prisma(e.poligonos, 0, alto, tonoAzotea(e.azotea), e.muro ?? COLORES.muro, `Volumen_${e.id}`, true));
+  if (e.fachadaPropia) return grupo; // la fachada viene en detalle-propio.json (Culhuacán) o en entorno.piezas (campus-<slug>/detalle.mjs)
   const ventanas = [], cantos = [];
   for (let i = 0; i < e.pisos; i++) {
     ventanas.push([i * alturaPiso + 1.0, i * alturaPiso + 2.4]);
@@ -1096,6 +1096,60 @@ function piezasPropias(maqueta, mundo) {
   mundo.add(raiz);
 }
 
+/**
+ * Piezas de detalle propias de un plantel (entorno.piezas, escritas por campus-<slug>/detalle.mjs). Cada pieza es una malla:
+ *   {grupo | en, nombre, color, nota?, rugosidad?, metal?, opacidad?, sinSombra?, dosCaras?, cajas?, cilindros?, tubos?, esferas?, losas?, caras?}
+ *   cajas [x, z, ancho, fondo, base, alto, giro] · cilindros [x, z, radioBase, radioAlto, base, alto, lados] · tubos [x1, y1, z1, x2, y2, z2, grosor]
+ *   esferas [x, y, z, radio, aplastado] · losas {p: [[x, z]…], h?: [huecos], y} · caras [[x, y, z] × 3 o 4] (se orientan hacia arriba o según su orden).
+ * «en» cuelga la pieza de Edificio_<id>; «grupo» la reúne con las del mismo nombre.
+ */
+function piezasDeDetalle(piezas, mundo) {
+  const grupos = new Map(), materiales = new Map();
+  for (const k of piezas ?? []) {
+    const P = [], N = [], I = [];
+    const sumar = (g, matriz) => {
+      if (matriz) g.applyMatrix4(matriz);
+      const b = P.length / 3, p = g.getAttribute('position'), n = g.getAttribute('normal');
+      for (let i = 0; i < p.count; i++) { P.push(p.getX(i), p.getY(i), p.getZ(i)); N.push(n.getX(i), n.getY(i), n.getZ(i)); }
+      if (g.index) for (const i of g.index.array) I.push(b + i); else for (let i = 0; i < p.count; i++) I.push(b + i);
+      g.dispose();
+    };
+    for (const [x, z, ancho, fondo, base, alto, giro = 0] of k.cajas ?? []) sumar(new THREE.BoxGeometry(ancho, alto, fondo).rotateY(-giro).translate(x, base + alto / 2, z));
+    for (const [x, z, r0, r1, base, alto, lados = 10] of k.cilindros ?? []) sumar(new THREE.CylinderGeometry(r1, r0, alto, lados).translate(x, base + alto / 2, z));
+    for (const [x1, y1, z1, x2, y2, z2, g] of k.tubos ?? []) {
+      const a = new THREE.Vector3(x1, y1, z1), d = new THREE.Vector3(x2, y2, z2).sub(a), l = d.length();
+      if (l < 0.01) continue;
+      const q = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(1, 0, 0), d.clone().divideScalar(l));
+      sumar(new THREE.BoxGeometry(l, g, g), new THREE.Matrix4().compose(a.addScaledVector(d, 0.5), q, new THREE.Vector3(1, 1, 1)));
+    }
+    for (const [x, y, z, r, aplastado = 1] of k.esferas ?? []) sumar(new THREE.IcosahedronGeometry(r, 1).scale(1, aplastado, 1).translate(x, y, z));
+    for (const {p, h = [], y} of k.losas ?? []) sumar(new THREE.ShapeGeometry(forma({exterior: p, interiores: h})).rotateX(-Math.PI / 2).translate(0, y, 0));
+    for (const c of k.caras ?? []) {
+      const b = P.length / 3, [p, q, r] = c, u = [q[0] - p[0], q[1] - p[1], q[2] - p[2]], w = [r[0] - p[0], r[1] - p[1], r[2] - p[2]];
+      let n = [u[1] * w[2] - u[2] * w[1], u[2] * w[0] - u[0] * w[2], u[0] * w[1] - u[1] * w[0]];
+      const l = Math.hypot(...n) || 1, alReves = n[1] / l < -0.05;
+      n = n.map(v => (alReves ? -v : v) / l);
+      for (const v of c) { P.push(...v); N.push(...n); }
+      for (let i = 1; i < c.length - 1; i++) I.push(b, ...(alReves ? [b + i + 1, b + i] : [b + i, b + i + 1]));
+    }
+    if (!I.length) continue;
+    const g = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3));
+    g.setAttribute('normal', new THREE.Float32BufferAttribute(N, 3));
+    g.setIndex(I);
+    const opaca = (k.opacidad ?? 1) >= 1, dos = !opaca || k.dosCaras;
+    // Un material por color y tipo de pieza (Ventanas_298 y Ventanas_302 lo comparten): el acabado del visor se elige por el nombre.
+    const clave = JSON.stringify([k.nombre.replace(/_[A-Z0-9]+$/, ''), k.color, k.rugosidad, k.metal, k.opacidad, dos]);
+    if (!materiales.has(clave)) materiales.set(clave, new THREE.MeshStandardMaterial({color: k.color, roughness: k.rugosidad ?? 0.9, metalness: k.metal ?? 0, ...(opaca ? {} : {transparent: true, opacity: k.opacidad}), ...(dos ? {side: THREE.DoubleSide} : {})}));
+    const m = new THREE.Mesh(g, materiales.get(clave));
+    m.name = k.nombre; m.castShadow = !k.sinSombra && opaca; m.receiveShadow = true;
+    if (k.nota) m.userData = {nota: k.nota};
+    let padre = k.en ? mundo.getObjectByName(`Edificio_${k.en}`) : grupos.get(k.grupo);
+    if (!padre) { padre = new THREE.Group(); padre.name = k.grupo ?? 'Detalle'; grupos.set(k.grupo, padre); mundo.add(padre); }
+    padre.add(m);
+  }
+}
+
 const CAPAS = {jardin: 0.06, estacionamiento: 0.08, plaza: 0.1, cancha: 0.14, pista: 0.12, alberca: 0.16};
 
 /** Construye el mundo del plantel. Devuelve el grupo exportable y datos para el visor. */
@@ -1194,6 +1248,8 @@ export function construirMundo(maqueta) {
 
   entornoTres(maqueta, mundo);
   if (ent.detallePropio) detallePropio(ent.detallePropio, mundo);
+
+  piezasDeDetalle(ent.piezas, mundo);
 
   const alturaMaxima = Math.max(...maqueta.edificios.map(e => (e.tipo === 'cubierta' ? 4 : e.pisos * maqueta.alturaPiso)));
   mundo.add(marca(maqueta, alturaMaxima + 4));

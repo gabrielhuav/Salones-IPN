@@ -341,6 +341,10 @@ export async function construir(slug) {
   const propia = path.join(carpeta, 'arquitectura.mjs');
   if (await fs.access(propia).then(() => true, () => false)) maqueta.entorno.arquitectura = (await import(pathToFileURL(propia).href)).arquitectura(maqueta);
 
+  // Detalle propio del plantel, si existe: campus-<slug>/detalle.mjs recibe la maqueta y le añade entorno.piezas (ver piezasDeDetalle en escena.js).
+  const detallePropio = path.join(carpeta, 'detalle.mjs');
+  if (await fs.access(detallePropio).then(() => true, () => false)) await (await import(pathToFileURL(detallePropio).href)).detallar(maqueta);
+
   const esquina = (x, z) => pr.aGrados([x, z]).map(v => Number(v.toFixed(10)));
   const georreferencia = {
     descripcion: `${plantel.nombre} · proyección local equirectangular desde el origen; geometría de OpenStreetMap, sin levantamiento.`,
