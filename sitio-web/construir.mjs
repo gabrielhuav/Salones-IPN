@@ -18,7 +18,7 @@ const aqui = path.dirname(fileURLToPath(import.meta.url));
 export const raiz = path.resolve(aqui, '..');
 export const SALIDA_PREDETERMINADA = path.join(raiz, 'docs', 'mapas');
 
-// ESCOM es la maqueta 3D; los otros siete son croquis SVG. ESCOM no pide JSON por fetch fuera de
+// ESCOM es la maqueta 3D; siete son croquis SVG y los de tipo «visor» traen su propio visor 3D autónomo. ESCOM no pide JSON por fetch fuera de
 // http: (en Pages usa los datos incrustados), así que su carpeta sólo lleva index.html.
 export const PLANTELES = [
   {slug: 'escom', carpeta: 'campus-escom', tipo: '3d'},
@@ -29,14 +29,16 @@ export const PLANTELES = [
   {slug: 'upibi', carpeta: 'campus-upibi', tipo: 'svg'},
   {slug: 'upiicsa', carpeta: 'campus-upiicsa', tipo: 'svg'},
   {slug: 'upiita', carpeta: 'campus-upiita', tipo: 'svg'},
+  {slug: 'upiih', carpeta: 'campus-upiih', tipo: 'visor', archivo: 'Visor_UPIIH_autonomo.html'},
 ];
-export const ARCHIVOS_ESPERADOS = {'3d': ['index.html'], svg: ['index.html', 'mapa.js'], modelos: ['index.html']};
+export const ARCHIVOS_ESPERADOS = {'3d': ['index.html'], svg: ['index.html', 'mapa.js'], visor: ['index.html'], modelos: ['index.html']};
 
 // Rutas de la copia local que llevan a otro mapa → rutas del sitio publicado (selectores, portada y enlaces 3D).
 const RUTAS_PUBLICADAS = [
   ['../campus-escom/Visor_ESCOM_autonomo.html', '../escom/'],
   ['../generador-planteles/Visor_planteles_autonomo.html', '../modelos/'],
   ...PLANTELES.filter(p => p.tipo === 'svg').map(p => [`../campus-${p.slug}/index.html`, `../${p.slug}/`]),
+  ...PLANTELES.filter(p => p.tipo === 'visor').map(p => [`../${p.carpeta}/${p.archivo}`, `../${p.slug}/`]),
 ];
 /** Cambia todas las rutas locales a otros mapas; exige que aparezca al menos una. */
 function publicarRutas(texto, que, {desdeLaPortada = false} = {}) {
@@ -99,17 +101,27 @@ export function publicarModelos(html) {
   return html.replace('<p style="font-size:.8rem;color:#6b665f">', () => '<p style="font-size:.8rem;color:#741d3c;font-weight:650">copyright @gabrielhuav</p><p style="font-size:.8rem;color:#6b665f">');
 }
 
+/** Plantel con visor 3D propio: aviso fijo, sin exportación ni casilla de marca, con regreso a la portada. */
+export function publicarVisorPropio(html, slug) {
+  html = unaVez(lf(html), '<html lang="es">', '<html lang="es" data-copyright="fijo">', `la etiqueta <html> de ${slug}`);
+  html = unaVez(html, /<label class="capa"><input id="conMarca"[^>]*>[^<]*<\/label>/g, '', `la casilla de la marca de ${slug}`);
+  html = unaVez(html, '<button id="exportar">Exportar GLB y PNG</button>', '', `el botón de exportar de ${slug}`);
+  return unaVez(html, '<aside>', '<aside>' + VOLVER, `el panel de ${slug}`);
+}
+
 export async function construir(salida = SALIDA_PREDETERMINADA) {
   await fs.rm(salida, {recursive: true, force: true});
   await fs.mkdir(path.join(salida, 'comun'), {recursive: true});
   await escribir(path.join(salida, 'index.html'), publicarPortada(await leer(raiz, 'mapas-ipn', 'index.html')));
   await escribir(path.join(salida, 'comun', 'visor.css'), await leer(raiz, 'mapas-ipn', 'visor.css'));
   await escribir(path.join(salida, 'comun', 'visor.js'), publicarVisorComun(await leer(raiz, 'mapas-ipn', 'visor.js')));
-  for (const {slug, carpeta, tipo} of PLANTELES) {
+  for (const {slug, carpeta, tipo, archivo} of PLANTELES) {
     const destino = path.join(salida, slug);
     await fs.mkdir(destino);
     if (tipo === '3d') {
       await escribir(path.join(destino, 'index.html'), publicarVisor(await leer(raiz, carpeta, 'Visor_ESCOM_autonomo.html')));
+    } else if (tipo === 'visor') {
+      await escribir(path.join(destino, 'index.html'), publicarVisorPropio(await leer(raiz, carpeta, archivo), slug));
     } else {
       await escribir(path.join(destino, 'index.html'), publicarCroquis(await leer(raiz, carpeta, 'index.html')));
       await escribir(path.join(destino, 'mapa.js'), await leer(raiz, carpeta, 'mapa.js'));

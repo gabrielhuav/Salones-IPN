@@ -5,7 +5,7 @@
 // Arma el sitio en una carpeta temporal y exige: aviso de copyright fijo y sin casilla en ESCOM, las tres
 // piezas del bloqueo en su app.js, que el visor no lea la URL ni el almacenamiento del navegador, que la
 // página publicada lleve el app.js vigente, sólo los archivos esperados por carpeta, nada *_sin_marca,
-// que la portada enlace los ocho planteles y que docs/mapas/ versionado sea idéntico al recién construido.
+// que la portada enlace todos los planteles y que docs/mapas/ versionado sea idéntico al recién construido.
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import os from 'node:os';
@@ -63,10 +63,20 @@ try {
   assert.deepEqual((await fs.readdir(path.join(salida, 'escom'))).sort(), ARCHIVOS_ESPERADOS['3d'], 'escom: archivos inesperados');
   assert.deepEqual((await fs.readdir(path.join(salida, 'comun'))).sort(), ['visor.css', 'visor.js'], 'comun: archivos inesperados');
 
-  // Portada · enlaza los ocho planteles y cada enlace existe.
+  // Planteles con visor 3D propio · aviso fijo, sin exportar ni casilla de marca.
+  for (const {slug, tipo} of PLANTELES.filter(p => p.tipo === 'visor')) {
+    const html = await leer(salida, slug, 'index.html');
+    assert.match(html, /<html lang="es" data-copyright="fijo">/, `${slug}: falta la marca de copia publicada`);
+    assert.ok(html.includes('<div id="watermark">copyright @gabrielhuav</div>') && html.includes('<a href="../"'), `${slug}: falta el aviso o el regreso`);
+    assert.ok(!html.includes('id="exportar"') && !html.includes('id="conMarca"'), `${slug}: no se publica la exportación ni la casilla de marca`);
+    assert.ok(html.includes("const PUBLICADO = document.documentElement.dataset.copyright === 'fijo';"), `${slug}: falta el bloqueo de exportación`);
+    assert.deepEqual(await fs.readdir(path.join(salida, slug)), ARCHIVOS_ESPERADOS[tipo], `${slug}: archivos inesperados`);
+  }
+
+  // Portada · enlaza todos los planteles y cada enlace existe.
   const portada = await leer(salida, 'index.html');
   const enlaces = [...portada.matchAll(/href="([^"]+)"/g)].map(m => m[1]).filter(h => !/^(https?:|mailto:|\.\.\/|comun\/)/.test(h));
-  assert.deepEqual([...new Set(enlaces)].sort(), [...PLANTELES.map(p => p.slug + '/'), 'modelos/'].sort(), 'La portada debe enlazar los ocho planteles y los modelos 3D');
+  assert.deepEqual([...new Set(enlaces)].sort(), [...PLANTELES.map(p => p.slug + '/'), 'modelos/'].sort(), 'La portada debe enlazar todos los planteles y los modelos 3D');
   for (const enlace of enlaces) await fs.access(path.join(salida, enlace, 'index.html'));
   assert.ok(portada.includes('copyright @gabrielhuav'), 'La portada muestra el aviso');
 

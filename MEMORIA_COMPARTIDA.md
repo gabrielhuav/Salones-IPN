@@ -103,3 +103,12 @@ Petición de Gabriel: que los ocho planteles coincidan entre la app Android y Gi
 - **Correcciones detectadas en la validación visual:** se reubicaron dentro del polígono `data.site` dos setos poniente y un extremo de hilera (`referencia-zona-1.js`) y un árbol sureste (`referencia-zona-3.js`) que quedaban fuera de la barda perimetral; además se ajustaron las coordenadas de `OBSERVADO` en `fachadas-vista.js` (`LAB` 6 paneles solares al oriente de los lucernarios, `1` y `GOB`) para que ninguna pieza se omita silenciosamente.
 - **Evidencia:** `ESCOM_IPN.glb` **4.02 MB** (`4 015 308` bytes; sin marca `3.90 MB`), BBox global exacto `[-150, 155] × [-185, 170]`, `extensionsUsed: ['KHR_materials_unlit']`. Todos los verificadores y los 41 assets en APK/AAB comprobados byte a byte.
 - **Alcance en Salones UAM:** la unificación aplica a ESCOM en Salones IPN. En Salones UAM, la capa de vista de Azcapotzalco sigue siendo sólo web salvo que en su repositorio decidan adoptar el mismo horneado de `InstancedMesh` y tonos `AZOTEAS`.
+
+## UPIIH · mapa 3D nuevo en 50 zonas · 24 de diciembre de 2026
+
+Rama `detalle/upiih`. Petición de Gabriel: agregar las escuelas del IPN que faltan, con 50 zonas por campus. UPIIH tiene carpeta, visor y comprobador propios (`verificar-campus-upiih.mjs`) y no pasa por `generador-planteles/`, porque Esri y OSM no estaban disponibles.
+
+- **Base:** croquis y fotos del Programa Interno de Protección Civil del CECyT 16, ajustados a los centros de ocho edificios en OSM. Error interno de 2.58 m. Google Maps no se usó.
+- **Certeza a la vista:** cada elemento lleva fuente, evidencia y una letra (A documentado, B parcial, C aproximado, D ilustrativo). Lo C se dibuja con contorno ámbar punteado. Es reutilizable en Salones UAM para sedes sin levantamiento.
+- **Sitio:** `sitio-web/` acepta planteles de tipo `visor`, con su propio visor 3D autónomo.
+- **Pendiente:** contraste con Esri y OSM, lindero del predio, desniveles, Cafetería UPIIH, selector de ESCOM e integración en la app. Ver `campus-upiih/FUENTES.md`.

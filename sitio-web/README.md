@@ -13,6 +13,7 @@ GitHub Pages publica `docs/` de la rama `main` en <https://gabrielhuav.github.io
 - `mapas/index.html`: la portada de [mapas-ipn](../mapas-ipn/index.html) con enlaces `<slug>/`.
 - `mapas/escom/index.html`: [el visor autónomo de ESCOM](../campus-escom/Visor_ESCOM_autonomo.html) con tres cambios: `<html lang="es" data-copyright="fijo">`, sin la casilla del copyright y con el enlace «← Planteles del IPN». No lleva JSON: fuera de `http:` el visor usa la georreferencia y las rutas incrustadas.
 - `mapas/<plantel>/`: `index.html` y `mapa.js` de los siete croquis SVG, con el visor común en `mapas/comun/`.
+- `mapas/upiih/`: `Visor_UPIIH_autonomo.html` con aviso fijo, sin exportación y con enlace de regreso.
 
 No se publican GLB ni archivos `*_sin_marca`. El aviso de ESCOM vive en `campus-escom/app.js` (`copyrightLocked()`); después de tocar `app.js` hay que ejecutar `node campus-escom/build.mjs` y volver a construir el sitio. Los croquis SVG muestran el aviso desde `mapas-ipn/visor.js`.
 
