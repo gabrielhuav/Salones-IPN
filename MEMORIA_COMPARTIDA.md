@@ -103,3 +103,13 @@ Petición de Gabriel: que los ocho planteles coincidan entre la app Android y Gi
 - **Correcciones detectadas en la validación visual:** se reubicaron dentro del polígono `data.site` dos setos poniente y un extremo de hilera (`referencia-zona-1.js`) y un árbol sureste (`referencia-zona-3.js`) que quedaban fuera de la barda perimetral; además se ajustaron las coordenadas de `OBSERVADO` en `fachadas-vista.js` (`LAB` 6 paneles solares al oriente de los lucernarios, `1` y `GOB`) para que ninguna pieza se omita silenciosamente.
 - **Evidencia:** `ESCOM_IPN.glb` **4.02 MB** (`4 015 308` bytes; sin marca `3.90 MB`), BBox global exacto `[-150, 155] × [-185, 170]`, `extensionsUsed: ['KHR_materials_unlit']`. Todos los verificadores y los 41 assets en APK/AAB comprobados byte a byte.
 - **Alcance en Salones UAM:** la unificación aplica a ESCOM en Salones IPN. En Salones UAM, la capa de vista de Azcapotzalco sigue siendo sólo web salvo que en su repositorio decidan adoptar el mismo horneado de `InstancedMesh` y tonos `AZOTEAS`.
+
+## UPIBI · detalle por 50 zonas · 24 de diciembre de 2026
+
+Petición de Gabriel: que los planteles del IPN tengan el detalle de los de la UAM, revisados por 50 zonas. En UPIBI faltaba arquitectura por edificio. Registro completo en [campus-upibi/REVISION_50_ZONAS_DETALLE_2026-12-24.md](campus-upibi/REVISION_50_ZONAS_DETALLE_2026-12-24.md).
+
+- **Cómo:** `campus-upibi/detalle.mjs` añade `entorno.piezas` a la maqueta y `piezasDeDetalle()` de `escena.js` las dibuja. El mecanismo es genérico: otro plantel puede tener su propio `detalle.mjs`. Los otros seis planteles generados conservan `maqueta.json` y plano idénticos.
+- **Qué cambió:** fachadas y azoteas de los seis edificios y del CIIEMAD, patios interiores, andadores techados, patio de mesas, 140 cajones, canchas y pista en su sitio, construcciones menores, muros interiores y arbolado corregido. Huellas, IDs, límites del plano y georreferencia no cambian.
+- **Regla nueva:** ninguna copa sobre canchas o construcciones y ninguna pieza sin apoyo; lo comprueba `campus-upibi/verificar-detalle.mjs`.
+- **Pendiente de Gabriel:** asignar los IDs del croquis a las huellas, corregir el octágono del Edificio 2 en el croquis y mover tres anexos corridos.
+- **Visto de paso:** `rayas()` de `escena.js` orienta las caras hacia abajo y las líneas de cancha se ven oscuras en los demás planteles. No se tocó.
