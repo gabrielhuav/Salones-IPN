@@ -38,20 +38,9 @@ for i, (o, g, d) in enumerate((('way/578595673', PIT['way/578595673'], 'basketba
     E.lineas(f'cancha{i}', g, 'basketball', f); E.lineas(f'cancha{i}v', mayor(g.buffer(-1.8, join_style=2)), 'volleyball', f, color='#e3c04a', y=0.172); E.excluir.append({'osm': o, 'motivo': f'Dibujada con su piso en plano/cancha-{i}.'})
 E.pieza('piso-general', 'piso', 'aproximado', 'El plano oficial no distingue pisos; se dibuja como piso duro.', poligono=anillo(E.predio.buffer(-0.2)), color='#d3ccbf', y=0.045)
 # Cajones junto a cada marca «E» del plano: hasta seis, donde quepan sin tocar edificios ni canchas
-ocupado = unary_union([m.buffer(0.8), E.croquis['cancha-1'], E.croquis['cancha-2']] + [E.croquis[f'cancha-{i}'].buffer(0.5) for i in (1, 2)]); filas = []; pads = []
-u0 = np.subtract(*eje(E.croquis['edificio-d'])[::-1]); u0 = u0 / np.hypot(*u0); v0 = np.array([-u0[1], u0[0]])
-for i in range(1, 8):
-    c = np.array(E.p(f'estacionamiento-{i}', None).centroid.coords[0]); mejor = None
-    for n in (6, 5, 4, 3):
-        for u, v in ((u0, v0), (v0, u0)):
-            for dx in np.arange(-6, 6.1, 1.5):
-                for dz in np.arange(-6, 6.1, 1.5):
-                    p = c + u * dx + v * dz; R = Polygon([p - u * n * 1.25 - v * 2.5, p + u * n * 1.25 - v * 2.5, p + u * n * 1.25 + v * 2.5, p - u * n * 1.25 + v * 2.5])
-                    if E.predio.buffer(-0.8).contains(R) and not R.intersects(ocupado) and (mejor is None or abs(dx) + abs(dz) < mejor[0]): mejor = (abs(dx) + abs(dz), R, p - u * (n * 1.25 + .02) - v * 2.5, p + u * (n * 1.25 + .02) - v * 2.5)
-        if mejor: break
-    if mejor: filas.append(dict(a=[r2(k) for k in mejor[2]], b=[r2(k) for k in mejor[3]], hacia=1)); pads.append(mejor[1]); ocupado = unary_union([ocupado, mejor[1]]); E.croquis[f'estacionamiento-{i}'] = mejor[1]
+ocupado = unary_union([m.buffer(0.8), E.croquis['cancha-1'], E.croquis['cancha-2']] + [E.croquis[f'cancha-{i}'].buffer(0.5) for i in (1, 2)])
+filas, pads = E.cajones_junto([f'estacionamiento-{i}' for i in range(1, 8)], ocupado, np.subtract(*eje(E.croquis['edificio-d'])[::-1]))
 E.pieza('cajones', 'cajones', 'aproximado', CERTEZAS['plano'] + ' El plano marca cada estacionamiento con una letra E, sin contorno; el número de cajones es supuesto.', nombre='Cajones de estacionamiento', filas=filas, semilla=61)
-for k, R in enumerate(pads): E.sup[f'estacionamiento-{k + 1}'] = ('plaza', R, 'x')
 s = testero(E.croquis['edificio-d'], lambda x, z: x); E.pieza('rotulo-d', 'rotulo', 'foto', FOTO + ' Letra D en el testero.', texto='D', y=8.0, ancho=5.5, color='#741d3c', **s)
 s = testero(E.croquis['edificio-a'], lambda x, z: -z); E.pieza('rotulo-a', 'rotulo', 'aproximado', 'Rótulo de orientación.', texto='A', y=8.0, ancho=5, color='#741d3c', **s)
 P = E.croquis['portico-acceso']; s = testero(P, lambda x, z: x, 0.9); E.pieza('rotulo-cics', 'rotulo', 'foto', FOTO + ' Letras de la entrada.', texto='CICS UST', y=4.4, ancho=6.5, color='#f3efe6', **s)

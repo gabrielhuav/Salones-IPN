@@ -176,6 +176,24 @@ class Escuela:
             for s in (-1, 1): S.append(R(s * l, -aa / 2, s * (l - fa), aa / 2))
         for k, e in enumerate(S): self.pieza(f'linea-{id}-{k + 1}', 'raya', 'aproximado', fuente + ' Trazo de las líneas aproximado.', eje=e, color=color, ancho=ancho, y=y)
 
+    def cajones_junto(self, marcas, ocupado, dir, ns=(6, 5, 4, 3), radio=6):
+        """Una hilera de cajones lo más cerca posible de cada marca del plano, sin tocar `ocupado`. Devuelve filas para la pieza «cajones» y sus polígonos."""
+        u0 = np.array(dir) / np.hypot(*dir); v0 = np.array([-u0[1], u0[0]]); filas, pads = [], []; dentro = self.predio.buffer(-0.8); pasos = np.arange(-radio, radio + .1, 1.5)
+        for i in marcas:
+            c = np.array(self.p(i, None).centroid.coords[0]); mejor = None
+            for n in ns:
+                for u, v in ((u0, v0), (v0, u0)):
+                    for dx in pasos:
+                        for dz in pasos:
+                            if mejor is not None and abs(dx) + abs(dz) >= mejor[0]: continue
+                            p = c + u * dx + v * dz; R = Polygon([p - u * n * 1.25 - v * 2.5, p + u * n * 1.25 - v * 2.5, p + u * n * 1.25 + v * 2.5, p - u * n * 1.25 + v * 2.5])
+                            if dentro.contains(R) and not R.intersects(ocupado): mejor = (abs(dx) + abs(dz), R, p - u * (n * 1.25 + .02) - v * 2.5, p + u * (n * 1.25 + .02) - v * 2.5)
+                if mejor: break
+            if mejor:
+                filas.append(dict(a=[r2(k) for k in mejor[2]], b=[r2(k) for k in mejor[3]], hacia=1)); pads.append(mejor[1]); ocupado = unary_union([ocupado, mejor[1]])
+                self.croquis[i] = mejor[1]; self.sup[i] = ('plaza', mejor[1], 'x')
+        return filas, pads
+
     def fuera(self, corto, motivo): self.excluir.append({'osm': self.id(corto), 'motivo': motivo})
 
     # ---- arbolado

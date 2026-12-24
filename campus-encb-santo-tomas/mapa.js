@@ -3,547 +3,103 @@ window.MAPA_IPN = {
   titulo: "Escuela Nacional de Ciencias Biológicas, Unidad Santo Tomás",
   descripcion: "Localiza los 52 números del plano oficial en sus dos predios: el conjunto principal y el área anexa, unidos por el puente peatonal sobre Plan de Ayala.",
   fuente: "https://www.encb.ipn.mx/conocenos/instalaciones.html",
-  ancho: 1500,
-  alto: 997,
-  contorno: [[20,916],[341,576],[358,559],[642,269],[1089,266],[1094,274],[923,550],[1003,569],[1325,20],[1480,20],[1480,198],[1427,198],[1427,395],[1476,395],[1476,569],[1003,569],[923,550],[864,635],[667,970],[20,970]],
-  // Predios de la escuela, para dividirlos en 50 zonas (generador-planteles/zonas-predio.mjs).
-  predios: [[[20,916],[341,576],[358,559],[642,269],[1089,266],[1094,274],[923,550],[864,635],[667,970],[20,970]],[[1325,20],[1480,20],[1480,198],[1427,198],[1427,395],[1476,395],[1476,569],[1003,569]]],
+  atribucion: "© colaboradores de OpenStreetMap",
+  urlAtribucion: "https://www.openstreetmap.org/copyright",
+  ancho: 1160,
+  alto: 624,
+  metrosPorUnidad: 0.4167,
+  contorno: [[21, 526], [19, 532], [24, 537], [162, 560], [340, 592], [366, 596], [438, 605], [659, 367], [713, 365], [840, 381], [851, 384], [995, 406], [1045, 413], [1048, 393], [1051, 372], [1059, 315], [1047, 313], [1079, 131], [1127, 141], [1135, 83], [1141, 41], [1023, 25], [982, 19], [714, 348], [678, 346], [729, 280], [818, 166], [752, 149], [683, 136], [533, 117], [511, 118], [458, 166], [400, 212], [289, 298], [50, 503], [40, 510]],
+  predios: [[[21, 526], [19, 532], [24, 537], [162, 560], [340, 592], [366, 596], [438, 605], [659, 367], [713, 365], [840, 381], [851, 384], [995, 406], [1045, 413], [1048, 393], [1051, 372], [1059, 315], [1047, 313], [1079, 131], [1127, 141], [1135, 83], [1141, 41], [1023, 25], [982, 19], [714, 348], [678, 346], [729, 280], [818, 166], [752, 149], [683, 136], [533, 117], [511, 118], [458, 166], [400, 212], [289, 298], [50, 503], [40, 510]]],
   elementos: [
-    {
-      id: "edificio-1", nombre: "Edificio de Gobierno", tipo: "edificio", corto: "1",
-      poligono: [[459,784],[611,784],[611,829],[459,829]],
-      altura: 16, etiqueta: [535,806],
-      niveles: null, fuenteNiveles: "Sin dato en las fuentes consultadas; la altura del dibujo es ilustrativa.",
-      detalle: "Vestíbulo principal con mural, Dirección, Capital Humano y Recursos Materiales. Frente a la entrada principal."
-    },
-    {
-      id: "edificio-2", nombre: "Oficialía de Partes", tipo: "edificio", corto: "2",
-      poligono: [[516,921],[538,921],[538,960],[516,960]],
-      altura: 10, etiqueta: [527,940],
-      niveles: 1, fuenteNiveles: "Estimado por su tamaño.",
-      detalle: "Módulo junto a la entrada principal."
-    },
-    {
-      id: "edificio-3", nombre: "Reloj Checador", tipo: "edificio", corto: "3",
-      poligono: [[604,922],[626,922],[626,961],[604,961]],
-      altura: 10, etiqueta: [615,942],
-      niveles: 1, fuenteNiveles: "Estimado por su tamaño.",
-      detalle: "Módulo junto a la entrada principal."
-    },
-    {
-      id: "edificio-4", nombre: "Salones y Recursos Financieros", tipo: "edificio", corto: "4",
-      poligono: [[459,682],[503,682],[503,784],[459,784]],
-      altura: 30, etiqueta: [481,733],
-      niveles: 3, fuenteNiveles: "Al menos tres niveles: la leyenda cita un segundo piso.",
-      detalle: "Ala que sale de Gobierno hacia el norte. Recursos Financieros está en el segundo piso."
-    },
-    {
-      id: "edificio-5", nombre: "Cafetería", tipo: "edificio", corto: "5",
-      poligono: [[535,728],[570,728],[570,774],[535,774]],
-      altura: 10, etiqueta: [552,751],
-      niveles: 1, fuenteNiveles: "Estimado por su tamaño.",
-      detalle: "En el patio entre los edificios 4 y 6. La guía de inducción 2026 dice que la sede ya no tiene cafetería."
-    },
-    {
-      id: "edificio-6", nombre: "Gestión Escolar, Subdirecciones y salones", tipo: "edificio", corto: "6",
-      poligono: [[572,673],[611,673],[611,784],[572,784]],
-      altura: 30, etiqueta: [592,728],
-      niveles: 3, fuenteNiveles: "Al menos tres niveles: la leyenda cita un segundo piso.",
-      detalle: "Las subdirecciones están en el segundo piso."
-    },
-    {
-      id: "edificio-7", nombre: "Pagaduría", tipo: "edificio", corto: "7",
-      poligono: [[396,784],[459,784],[459,829],[396,829]],
-      altura: 16, etiqueta: [428,806],
-      niveles: null, fuenteNiveles: "Sin dato en las fuentes consultadas; la altura del dibujo es ilustrativa.",
-      detalle: "Extremo poniente del cuerpo de Gobierno."
-    },
-    {
-      id: "cuerpo-1-9", nombre: "Cuerpo entre Gobierno y Química", tipo: "edificio", corto: "",
-      poligono: [[611,784],[684,784],[684,829],[611,829]],
-      altura: 16, etiqueta: [648,806],
-      niveles: null, fuenteNiveles: "Sin dato en las fuentes consultadas; la altura del dibujo es ilustrativa.", identificado: false,
-      detalle: "Mismo color que los cuerpos 7 y 9 y sin número. Uso por confirmar."
-    },
-    {
-      id: "edificio-8", nombre: "Sombrillas y Ciber Espacio Dinámico de Aprendizaje", tipo: "andador", corto: "8",
-      poligono: [[611,673],[684,673],[684,784],[611,784]],
-      altura: 0, etiqueta: [648,728],
-      detalle: "Patio con sombrillas entre los edificios 6 y 9."
-    },
-    {
-      id: "edificio-9", nombre: "Química Orgánica e Inorgánica", tipo: "edificio", corto: "9",
-      poligono: [[684,579],[741,579],[741,829],[684,829]],
-      altura: 16, etiqueta: [712,704],
-      niveles: null, fuenteNiveles: "El plano cita sótano, sin decir cuántos pisos.",
-      detalle: "Cuerpo largo paralelo a Plan de Ayala, con Mantenimiento en el sótano."
-    },
-    {
-      id: "edificio-10", nombre: "Piscicultura", tipo: "edificio", corto: "10",
-      poligono: [[784,652],[824,680],[797,723],[754,695]],
-      altura: 16, etiqueta: [790,688],
-      niveles: null, fuenteNiveles: "Sin dato en las fuentes consultadas; la altura del dibujo es ilustrativa.",
-      detalle: "Junto a Plan de Ayala."
-    },
-    {
-      id: "edificio-11", nombre: "Biofísica y Laboratorio Central de Instrumentación", tipo: "edificio", corto: "11",
-      poligono: [[823,581],[867,608],[828,671],[784,646]],
-      altura: 16, etiqueta: [825,626],
-      niveles: null, fuenteNiveles: "Sin dato en las fuentes consultadas; la altura del dibujo es ilustrativa.",
-      detalle: "Junto a Plan de Ayala."
-    },
-    {
-      id: "edificio-12", nombre: "Salones", tipo: "edificio", corto: "12",
-      poligono: [[595,591],[684,591],[684,646],[595,646]],
-      altura: 16, etiqueta: [640,618],
-      niveles: null, fuenteNiveles: "Sin dato en las fuentes consultadas; la altura del dibujo es ilustrativa.",
-      detalle: "Une el edificio 9 con los laboratorios 13."
-    },
-    {
-      id: "edificio-13-1", nombre: "Laboratorios 13, módulo 1", tipo: "edificio", corto: "",
-      poligono: [[489,598],[510,598],[510,641],[489,641]],
-      altura: 10, etiqueta: [500,620],
-      niveles: 1, fuenteNiveles: "Estimado por su tamaño.",
-      detalle: "Laboratorios, salón de tae kwon do y cubículo de consejeros alumnos."
-    },
-    {
-      id: "edificio-13-2", nombre: "Laboratorios 13, módulo 2", tipo: "edificio", corto: "13",
-      poligono: [[516,598],[537,598],[537,641],[516,641]],
-      altura: 10, etiqueta: [526,620],
-      niveles: 1, fuenteNiveles: "Estimado por su tamaño.",
-      detalle: "Laboratorios, salón de tae kwon do y cubículo de consejeros alumnos."
-    },
-    {
-      id: "edificio-13-3", nombre: "Laboratorios 13, módulo 3", tipo: "edificio", corto: "",
-      poligono: [[542,598],[563,598],[563,641],[542,641]],
-      altura: 10, etiqueta: [552,620],
-      niveles: 1, fuenteNiveles: "Estimado por su tamaño.",
-      detalle: "Laboratorios, salón de tae kwon do y cubículo de consejeros alumnos."
-    },
-    {
-      id: "edificio-13-4", nombre: "Laboratorios 13, módulo 4", tipo: "edificio", corto: "",
-      poligono: [[568,598],[586,598],[586,641],[568,641]],
-      altura: 10, etiqueta: [577,620],
-      niveles: 1, fuenteNiveles: "Estimado por su tamaño.",
-      detalle: "Laboratorios, salón de tae kwon do y cubículo de consejeros alumnos."
-    },
-    {
-      id: "edificio-14", nombre: "Salones", tipo: "edificio", corto: "14",
-      poligono: [[410,627],[459,627],[459,682],[410,682]],
-      altura: 16, etiqueta: [434,654],
-      niveles: null, fuenteNiveles: "Sin dato en las fuentes consultadas; la altura del dibujo es ilustrativa.",
-      detalle: "Junto a la escalera de caracol del edificio 4."
-    },
-    {
-      id: "edificio-15", nombre: "Fisiología y Morfología", tipo: "edificio", corto: "15",
-      poligono: [[334,647],[389,647],[389,918],[334,918],[334,820],[325,820],[325,764],[334,764]],
-      altura: 16, etiqueta: [360,783],
-      niveles: null, fuenteNiveles: "Sin dato en las fuentes consultadas; la altura del dibujo es ilustrativa.",
-      detalle: "También aloja Servicios Estudiantiles, CEGET, Seguridad, UDIMEB y almacén general. Tiene dos escaleras exteriores al oriente."
-    },
-    {
-      id: "edificio-16", nombre: "Área de Producción de Tintas", tipo: "edificio", corto: "16",
-      poligono: [[88,889],[119,922],[202,922],[202,960],[136,960],[57,953],[41,931]],
-      altura: 16, etiqueta: [121,935],
-      niveles: null, fuenteNiveles: "Sin dato en las fuentes consultadas; la altura del dibujo es ilustrativa.",
-      detalle: "En la esquina de Prolongación de Carpio y Ferrocarril de Cuernavaca."
-    },
-    {
-      id: "edificio-17", nombre: "Sanitarios del área de Tintas", tipo: "edificio", corto: "17",
-      poligono: [[115,860],[129,881],[106,904],[89,888]],
-      altura: 10, etiqueta: [110,883],
-      niveles: 1, fuenteNiveles: "Estimado por su tamaño.",
-      detalle: "Número 17 del plano oficial."
-    },
-    {
-      id: "edificio-18", nombre: "Becas, IMSS y Seguro", tipo: "edificio", corto: "18",
-      poligono: [[164,817],[180,840],[129,882],[115,860]],
-      altura: 16, etiqueta: [147,850],
-      niveles: null, fuenteNiveles: "Sin dato en las fuentes consultadas; la altura del dibujo es ilustrativa.",
-      detalle: "Número 18 del plano oficial."
-    },
-    {
-      id: "edificio-19", nombre: "Análisis Clínicos, Servicio Médico y Dental", tipo: "edificio", corto: "19",
-      poligono: [[291,699],[325,741],[210,859],[176,816],[216,778],[202,761],[239,728],[251,741]],
-      altura: 16, etiqueta: [248,776],
-      niveles: null, fuenteNiveles: "Sin dato en las fuentes consultadas; la altura del dibujo es ilustrativa.",
-      detalle: "Servicio externo de análisis clínico, servicio médico y dental, orientación juvenil y apoyo psicológico."
-    },
-    {
-      id: "edificio-20", nombre: "Subestación derivada de 500 kVA", tipo: "edificio", corto: "20",
-      poligono: [[374,544],[382,553],[375,559],[366,550]],
-      altura: 10, etiqueta: [374,551],
-      niveles: 1, fuenteNiveles: "Estimado por su tamaño.",
-      detalle: "Número 20 del plano oficial."
-    },
-    {
-      id: "edificio-21", nombre: "Subestación", tipo: "edificio", corto: "21",
-      poligono: [[426,496],[439,509],[421,526],[405,517]],
-      altura: 10, etiqueta: [423,512],
-      niveles: 1, fuenteNiveles: "Estimado por su tamaño.",
-      detalle: "Número 21 del plano oficial."
-    },
-    {
-      id: "edificio-22", nombre: "Insectario", tipo: "edificio", corto: "22",
-      poligono: [[450,473],[464,489],[446,506],[432,494]],
-      altura: 10, etiqueta: [448,490],
-      niveles: 1, fuenteNiveles: "Estimado por su tamaño.",
-      detalle: "Número 22 del plano oficial."
-    },
-    {
-      id: "edificio-23", nombre: "Bioterio de Bioquímica", tipo: "edificio", corto: "23",
-      poligono: [[476,447],[488,460],[469,482],[454,472]],
-      altura: 10, etiqueta: [472,465],
-      niveles: 1, fuenteNiveles: "Estimado por su tamaño.",
-      detalle: "Número 23 del plano oficial."
-    },
-    {
-      id: "edificio-24", nombre: "Hidroneumático", tipo: "edificio", corto: "24",
-      poligono: [[495,488],[515,507],[504,519],[499,516],[479,537],[456,531]],
-      altura: 10, etiqueta: [487,514],
-      niveles: 1, fuenteNiveles: "Estimado por su tamaño.",
-      detalle: "Número 24 del plano oficial."
-    },
-    {
-      id: "edificio-25", nombre: "Cisterna", tipo: "referencia", corto: "25",
-      poligono: [[551,548],[547,561],[538,570],[525,574],[511,570],[502,561],[498,548],[502,534],[511,525],[525,521],[538,525],[547,534]],
-      altura: 10, etiqueta: [525,548],
-      detalle: "Tanque circular del plano."
-    },
-    {
-      id: "edificio-26", nombre: "Extensión y Apoyos Educativos, Servicio Social", tipo: "edificio", corto: "26",
-      poligono: [[604,446],[649,446],[649,547],[604,547]],
-      altura: 16, etiqueta: [626,496],
-      niveles: null, fuenteNiveles: "Sin dato en las fuentes consultadas; la altura del dibujo es ilustrativa.",
-      detalle: "Número 26 del plano oficial."
-    },
-    {
-      id: "edificio-27", nombre: "Edificio 27", tipo: "edificio", corto: "27",
-      poligono: [[650,446],[747,446],[747,547],[650,547]],
-      altura: 16, etiqueta: [698,496],
-      niveles: null, fuenteNiveles: "Sin dato en las fuentes consultadas; la altura del dibujo es ilustrativa.", identificado: false,
-      detalle: "La leyenda deja el número 27 en blanco. Uso por confirmar."
-    },
-    {
-      id: "edificio-28", nombre: "Edificio 28", tipo: "edificio", corto: "28",
-      poligono: [[749,446],[806,446],[806,547],[749,547]],
-      altura: 16, etiqueta: [778,496],
-      niveles: null, fuenteNiveles: "Sin dato en las fuentes consultadas; la altura del dibujo es ilustrativa.", identificado: false,
-      detalle: "La leyenda deja el número 28 en blanco. Uso por confirmar."
-    },
-    {
-      id: "edificio-29", nombre: "Bioterio Central", tipo: "edificio", corto: "29",
-      poligono: [[836,446],[876,446],[876,547],[836,547]],
-      altura: 16, etiqueta: [856,496],
-      niveles: null, fuenteNiveles: "Sin dato en las fuentes consultadas; la altura del dibujo es ilustrativa.",
-      detalle: "Número 29 del plano oficial."
-    },
-    {
-      id: "edificio-30", nombre: "C.Q.B. Química Orgánica", tipo: "edificio", corto: "30",
-      poligono: [[746,581],[771,581],[771,610],[746,610]],
-      altura: 10, etiqueta: [758,596],
-      niveles: 1, fuenteNiveles: "Estimado por su tamaño.",
-      detalle: "La leyenda no desarrolla la abreviatura C.Q.B."
-    },
-    {
-      id: "edificio-31", nombre: "Cárcamo", tipo: "edificio", corto: "31",
-      poligono: [[775,583],[792,583],[792,600],[775,600]],
-      altura: 10, etiqueta: [784,592],
-      niveles: 1, fuenteNiveles: "Estimado por su tamaño.",
-      detalle: "Número 31 del plano oficial."
-    },
-    {
-      id: "edificio-32", nombre: "Innovación Educativa y jefaturas de carrera", tipo: "edificio", corto: "32",
-      poligono: [[588,329],[620,363],[530,463],[497,431]],
-      altura: 16, etiqueta: [559,396],
-      niveles: null, fuenteNiveles: "Sin dato en las fuentes consultadas; la altura del dibujo es ilustrativa.",
-      detalle: "Jefaturas de Q.B.P., Q.F.I., I.B.Q. y Biología, UPIS y laboratorio de Ingeniería Bioquímica."
-    },
-    {
-      id: "edificio-32-2", nombre: "Cuerpo oriente del edificio 32", tipo: "edificio", corto: "",
-      poligono: [[601,377],[623,397],[631,384],[638,437],[586,437],[591,428],[576,416]],
-      altura: 16, etiqueta: [609,413],
-      niveles: null, fuenteNiveles: "Sin dato en las fuentes consultadas; la altura del dibujo es ilustrativa.",
-      detalle: "Volumen triangular unido al edificio 32."
-    },
-    {
-      id: "edificio-33", nombre: "Incinerador", tipo: "edificio", corto: "33",
-      poligono: [[614,311],[629,328],[610,343],[596,328]],
-      altura: 10, etiqueta: [612,327],
-      niveles: 1, fuenteNiveles: "Estimado por su tamaño.",
-      detalle: "Número 33 del plano oficial."
-    },
-    {
-      id: "edificio-34", nombre: "Contenedor de Basura", tipo: "edificio", corto: "34",
-      poligono: [[631,291],[647,306],[629,322],[614,306]],
-      altura: 10, etiqueta: [630,306],
-      niveles: 1, fuenteNiveles: "Estimado por su tamaño.",
-      detalle: "Número 34 del plano oficial."
-    },
-    {
-      id: "edificio-35", nombre: "Almacén Temporal de Residuos", tipo: "edificio", corto: "35",
-      poligono: [[648,271],[664,284],[647,300],[632,287]],
-      altura: 10, etiqueta: [648,285],
-      niveles: 1, fuenteNiveles: "Estimado por su tamaño.",
-      detalle: "Número 35 del plano oficial."
-    },
-    {
-      id: "edificio-36", nombre: "Calderas", tipo: "edificio", corto: "36",
-      poligono: [[716,355],[751,355],[751,393],[716,393]],
-      altura: 10, etiqueta: [734,374],
-      niveles: 1, fuenteNiveles: "Estimado por su tamaño.",
-      detalle: "Número 36 del plano oficial."
-    },
-    {
-      id: "edificio-37", nombre: "Biblioteca, SEPI e Informática", tipo: "edificio", corto: "37",
-      poligono: [[776,287],[923,287],[923,433],[776,433]],
-      altura: 20, etiqueta: [850,360],
-      niveles: 2, fuenteNiveles: "Planta baja y primer piso en la leyenda.",
-      detalle: "Biblioteca en planta baja; Sección de Posgrado y Unidad de Informática en el primer piso."
-    },
-    {
-      id: "edificio-38", nombre: "Área de Composteo", tipo: "referencia", corto: "38",
-      poligono: [[1069,265],[1088,265],[1088,287],[1078,287]],
-      altura: 0, etiqueta: [1081,275],
-      detalle: "Esquina de Eligio Ancona y Plan de Ayala."
-    },
-    {
-      id: "edificio-39", nombre: "Subestación principal de 500 kVA", tipo: "edificio", corto: "39",
-      poligono: [[921,509],[941,522],[932,536],[912,525]],
-      altura: 10, etiqueta: [926,523],
-      niveles: 1, fuenteNiveles: "Estimado por su tamaño.",
-      detalle: "Junto a la Puerta 7."
-    },
-    {
-      id: "edificio-40", nombre: "Departamento de Microbiología", tipo: "edificio", corto: "40",
-      poligono: [[1088,446],[1256,446],[1256,525],[1088,525]],
-      altura: 16, etiqueta: [1172,486],
-      niveles: null, fuenteNiveles: "Sin dato en las fuentes consultadas; la altura del dibujo es ilustrativa.",
-      detalle: "Área anexa, al otro lado de Plan de Ayala."
-    },
-    {
-      id: "edificio-41", nombre: "Botánica y Zoología", tipo: "edificio", corto: "41",
-      poligono: [[1273,446],[1453,446],[1453,525],[1273,525]],
-      altura: 16, etiqueta: [1363,486],
-      niveles: null, fuenteNiveles: "Sin dato en las fuentes consultadas; la altura del dibujo es ilustrativa.",
-      detalle: "Área anexa."
-    },
-    {
-      id: "edificio-42-1", nombre: "Invernadero 42, módulo 1", tipo: "edificio", corto: "42",
-      poligono: [[1392,526],[1409,526],[1409,542],[1392,542]],
-      altura: 10, etiqueta: [1400,534],
-      niveles: 1, fuenteNiveles: "Estimado por su tamaño.",
-      detalle: "Invernadero del área anexa."
-    },
-    {
-      id: "edificio-42-2", nombre: "Invernadero 42, módulo 2", tipo: "edificio", corto: "",
-      poligono: [[1425,526],[1442,526],[1442,542],[1425,542]],
-      altura: 10, etiqueta: [1434,534],
-      niveles: 1, fuenteNiveles: "Estimado por su tamaño.",
-      detalle: "Invernadero del área anexa."
-    },
-    {
-      id: "edificio-43-1", nombre: "Invernadero 43, módulo 1", tipo: "edificio", corto: "43",
-      poligono: [[1456,453],[1473,453],[1473,469],[1456,469]],
-      altura: 10, etiqueta: [1464,461],
-      niveles: 1, fuenteNiveles: "Estimado por su tamaño.",
-      detalle: "Invernadero del área anexa."
-    },
-    {
-      id: "edificio-43-2", nombre: "Invernadero 43, módulo 2", tipo: "edificio", corto: "",
-      poligono: [[1456,478],[1473,478],[1473,495],[1456,495]],
-      altura: 10, etiqueta: [1464,486],
-      niveles: 1, fuenteNiveles: "Estimado por su tamaño.",
-      detalle: "Invernadero del área anexa."
-    },
-    {
-      id: "edificio-44", nombre: "Invernadero 44", tipo: "edificio", corto: "44",
-      poligono: [[1343,385],[1395,385],[1395,433],[1343,433]],
-      altura: 10, etiqueta: [1369,409],
-      niveles: 1, fuenteNiveles: "Estimado por su tamaño.",
-      detalle: "Invernadero del área anexa."
-    },
-    {
-      id: "edificio-45", nombre: "Invernadero 45", tipo: "edificio", corto: "45",
-      poligono: [[1147,366],[1164,366],[1164,385],[1147,385]],
-      altura: 10, etiqueta: [1156,376],
-      niveles: 1, fuenteNiveles: "Estimado por su tamaño.",
-      detalle: "Invernadero del área anexa."
-    },
-    {
-      id: "edificio-46", nombre: "Invernadero 46", tipo: "edificio", corto: "46",
-      poligono: [[1107,399],[1123,399],[1123,416],[1117,416],[1117,437],[1101,437],[1101,418],[1107,418]],
-      altura: 10, etiqueta: [1112,418],
-      niveles: 1, fuenteNiveles: "Estimado por su tamaño.",
-      detalle: "Invernadero del área anexa."
-    },
-    {
-      id: "edificio-47", nombre: "Subestación de 400 kVA", tipo: "edificio", corto: "47",
-      poligono: [[1142,428],[1159,428],[1159,444],[1142,444]],
-      altura: 10, etiqueta: [1150,436],
-      niveles: 1, fuenteNiveles: "Estimado por su tamaño.",
-      detalle: "Número 47 del plano oficial."
-    },
-    {
-      id: "edificio-48", nombre: "Colecciones", tipo: "edificio", corto: "48",
-      poligono: [[1135,385],[1287,385],[1287,425],[1135,425]],
-      altura: 16, etiqueta: [1211,405],
-      niveles: null, fuenteNiveles: "Sin dato en las fuentes consultadas; la altura del dibujo es ilustrativa.",
-      detalle: "Área anexa."
-    },
-    {
-      id: "edificio-49", nombre: "Archivo Histórico", tipo: "edificio", corto: "49",
-      poligono: [[1191,325],[1235,325],[1235,364],[1191,364]],
-      altura: 16, etiqueta: [1213,344],
-      niveles: null, fuenteNiveles: "Sin dato en las fuentes consultadas; la altura del dibujo es ilustrativa.",
-      detalle: "Área anexa."
-    },
-    {
-      id: "edificio-50", nombre: "Parasitología, Inmunología y Factor de Transferencia", tipo: "edificio", corto: "50",
-      poligono: [[1268,172],[1394,172],[1394,257],[1268,257]],
-      altura: 16, etiqueta: [1331,214],
-      niveles: null, fuenteNiveles: "Sin dato en las fuentes consultadas; la altura del dibujo es ilustrativa.",
-      detalle: "Área anexa, al norte del estacionamiento."
-    },
-    {
-      id: "edificio-51", nombre: "Subestación receptora", tipo: "edificio", corto: "51",
-      poligono: [[1252,148],[1265,148],[1265,163],[1252,163]],
-      altura: 10, etiqueta: [1258,156],
-      niveles: 1, fuenteNiveles: "Estimado por su tamaño.",
-      detalle: "Número 51 del plano oficial."
-    },
-    {
-      id: "edificio-52", nombre: "Departamento de Bioquímica", tipo: "edificio", corto: "52",
-      poligono: [[1320,72],[1480,72],[1480,150],[1320,150]],
-      altura: 16, etiqueta: [1400,111],
-      niveles: null, fuenteNiveles: "Sin dato en las fuentes consultadas; la altura del dibujo es ilustrativa.",
-      detalle: "Extremo norte del área anexa."
-    },
-    {
-      id: "puente-peatonal", nombre: "Puente peatonal sobre Plan de Ayala", tipo: "andador", corto: "Puente",
-      poligono: [[823,552],[888,555],[950,552],[1008,557],[1076,564],[1071,589],[1005,583],[950,574],[888,579],[823,576]],
-      altura: 28, etiqueta: [951,568],
-      detalle: "Une el conjunto principal con el área anexa."
-    },
-    {
-      id: "sombrillas-1", nombre: "Área recreativa con sombrillas 1", tipo: "jardin", corto: "",
-      poligono: [[595,460],[587,478],[568,486],[550,478],[542,460],[550,441],[568,433],[587,441]],
-      altura: 0, etiqueta: [568,460],
-      detalle: "El plano la marca con círculos azules, sin contorno."
-    },
-    {
-      id: "sombrillas-2", nombre: "Área recreativa con sombrillas 2", tipo: "jardin", corto: "",
-      poligono: [[923,456],[915,475],[897,482],[878,475],[870,456],[878,437],[897,430],[915,437]],
-      altura: 0, etiqueta: [897,456],
-      detalle: "El plano la marca con círculos azules, sin contorno."
-    },
-    {
-      id: "sombrillas-3", nombre: "Área recreativa con sombrillas 3", tipo: "jardin", corto: "",
-      poligono: [[1306,544],[1298,563],[1279,571],[1261,563],[1253,544],[1261,526],[1279,518],[1298,526]],
-      altura: 0, etiqueta: [1279,544],
-      detalle: "El plano la marca con círculos azules, sin contorno."
-    },
-    {
-      id: "sombrillas-4", nombre: "Área recreativa con sombrillas 4", tipo: "jardin", corto: "",
-      poligono: [[1449,164],[1441,182],[1422,190],[1404,182],[1396,164],[1404,145],[1422,137],[1441,145]],
-      altura: 0, etiqueta: [1422,164],
-      detalle: "El plano la marca con círculos azules, sin contorno."
-    },
-    {
-      id: "estacionamiento-1", nombre: "Estacionamiento, marca 1", tipo: "estacionamiento", corto: "E",
-      poligono: [[285,916],[280,927],[269,932],[258,927],[253,916],[258,904],[269,900],[280,904]],
-      altura: 0, etiqueta: [269,916],
-      detalle: "El plano marca aquí estacionamiento con una letra E, sin contorno."
-    },
-    {
-      id: "estacionamiento-2", nombre: "Estacionamiento, marca 2", tipo: "estacionamiento", corto: "E",
-      poligono: [[468,925],[463,936],[452,941],[441,936],[436,925],[441,913],[452,909],[463,913]],
-      altura: 0, etiqueta: [452,925],
-      detalle: "El plano marca aquí estacionamiento con una letra E, sin contorno."
-    },
-    {
-      id: "estacionamiento-3", nombre: "Estacionamiento, marca 3", tipo: "estacionamiento", corto: "E",
-      poligono: [[478,577],[473,588],[462,593],[450,588],[445,577],[450,565],[462,561],[473,565]],
-      altura: 0, etiqueta: [462,577],
-      detalle: "El plano marca aquí estacionamiento con una letra E, sin contorno."
-    },
-    {
-      id: "estacionamiento-4", nombre: "Estacionamiento, marca 4", tipo: "estacionamiento", corto: "E",
-      poligono: [[720,315],[715,326],[704,331],[692,326],[688,315],[692,304],[704,299],[715,304]],
-      altura: 0, etiqueta: [704,315],
-      detalle: "El plano marca aquí estacionamiento con una letra E, sin contorno."
-    },
-    {
-      id: "estacionamiento-5", nombre: "Estacionamiento, marca 5", tipo: "estacionamiento", corto: "E",
-      poligono: [[995,366],[991,377],[979,382],[968,377],[963,366],[968,354],[979,350],[991,354]],
-      altura: 0, etiqueta: [979,366],
-      detalle: "El plano marca aquí estacionamiento con una letra E, sin contorno."
-    },
-    {
-      id: "estacionamiento-6", nombre: "Estacionamiento, marca 6", tipo: "estacionamiento", corto: "E",
-      poligono: [[1454,43],[1450,55],[1438,60],[1427,55],[1422,43],[1427,32],[1438,27],[1450,32]],
-      altura: 0, etiqueta: [1438,43],
-      detalle: "El plano marca aquí estacionamiento con una letra E, sin contorno."
-    },
-    {
-      id: "estacionamiento-7", nombre: "Estacionamiento, marca 7", tipo: "estacionamiento", corto: "E",
-      poligono: [[1303,135],[1298,146],[1287,151],[1275,146],[1271,135],[1275,124],[1287,119],[1298,124]],
-      altura: 0, etiqueta: [1287,135],
-      detalle: "El plano marca aquí estacionamiento con una letra E, sin contorno."
-    },
-    {
-      id: "estacionamiento-8", nombre: "Estacionamiento, marca 8", tipo: "estacionamiento", corto: "E",
-      poligono: [[1341,320],[1336,332],[1325,336],[1313,332],[1309,320],[1313,309],[1325,304],[1336,309]],
-      altura: 0, etiqueta: [1325,320],
-      detalle: "El plano marca aquí estacionamiento con una letra E, sin contorno."
-    },
-    {
-      id: "entrada-principal", nombre: "Entrada principal", tipo: "acceso", corto: "Entrada",
-      poligono: [[552,961],[596,961],[596,977],[552,977]],
-      altura: 0, etiqueta: [574,969],
-      detalle: "Por Prolongación de Carpio, frente al Edificio de Gobierno."
-    },
-    {
-      id: "puerta-1", nombre: "Puerta 1", tipo: "acceso", corto: "P1",
-      poligono: [[443,963],[464,963],[464,977],[443,977]],
-      altura: 0, etiqueta: [454,970],
-      detalle: "Numeración del plano oficial."
-    },
-    {
-      id: "puerta-2", nombre: "Puerta 2", tipo: "acceso", corto: "P2",
-      poligono: [[254,963],[276,963],[276,977],[254,977]],
-      altura: 0, etiqueta: [265,970],
-      detalle: "Numeración del plano oficial."
-    },
-    {
-      id: "puerta-3", nombre: "Puerta 3", tipo: "acceso", corto: "P3",
-      poligono: [[341,569],[349,561],[361,572],[352,580]],
-      altura: 0, etiqueta: [351,571],
-      detalle: "Numeración del plano oficial."
-    },
-    {
-      id: "puerta-4", nombre: "Puerta 4", tipo: "acceso", corto: "P4",
-      poligono: [[683,262],[705,262],[705,276],[683,276]],
-      altura: 0, etiqueta: [694,269],
-      detalle: "Numeración del plano oficial."
-    },
-    {
-      id: "puerta-5", nombre: "Puerta 5", tipo: "acceso", corto: "P5",
-      poligono: [[1149,309],[1164,284],[1174,290],[1159,315]],
-      altura: 0, etiqueta: [1162,300],
-      detalle: "Numeración del plano oficial."
-    },
-    {
-      id: "puerta-6", nombre: "Puerta 6", tipo: "acceso", corto: "P6",
-      poligono: [[1008,574],[1019,557],[1029,563],[1018,579]],
-      altura: 0, etiqueta: [1019,568],
-      detalle: "Numeración del plano oficial."
-    },
-    {
-      id: "puerta-7", nombre: "Puerta 7", tipo: "acceso", corto: "P7",
-      poligono: [[945,500],[955,484],[964,489],[954,506]],
-      altura: 0, etiqueta: [954,495],
-      detalle: "Numeración del plano oficial."
-    }
+    {"id": "edificio-1", "nombre": "Edificio de Gobierno", "tipo": "edificio", "corto": "1", "poligono": [[325, 449], [320, 448], [319, 478], [354, 483], [380, 487], [424, 494], [425, 464], [421, 463], [359, 454], [327, 449]], "altura": 35, "etiqueta": [372, 471], "niveles": 3, "fuenteNiveles": "Aproximado: se iguala con los edificios 4 y 6, donde la leyenda cita un segundo piso.", "detalle": "Vestíbulo principal con mural, Dirección, Capital Humano y Recursos Materiales. Frente a la entrada principal."},
+    {"id": "edificio-2", "nombre": "Oficialía de Partes", "tipo": "edificio", "corto": "2", "poligono": [[343, 590], [358, 593], [362, 565], [347, 563]], "altura": 17, "etiqueta": [353, 578], "niveles": 1, "fuenteNiveles": "Estimado por su tamaño.", "detalle": "Módulo junto a la entrada principal."},
+    {"id": "edificio-3", "nombre": "Reloj Checador", "tipo": "edificio", "corto": "3", "poligono": [[404, 599], [419, 601], [423, 575], [408, 572]], "altura": 17, "etiqueta": [413, 587], "niveles": 1, "fuenteNiveles": "Estimado por su tamaño.", "detalle": "Módulo junto a la entrada principal."},
+    {"id": "edificio-4", "nombre": "Salones y Recursos Financieros", "tipo": "edificio", "corto": "4", "poligono": [[359, 454], [369, 455], [369, 443], [366, 442], [361, 442], [353, 441], [360, 391], [361, 388], [359, 388], [354, 388], [335, 386], [336, 373], [334, 373], [332, 399], [332, 399], [332, 399], [331, 404], [326, 449], [327, 449]], "altura": 35, "etiqueta": [345, 421], "niveles": 3, "fuenteNiveles": "Al menos tres niveles: la leyenda cita un segundo piso.", "detalle": "Ala que sale de Gobierno hacia el norte. Recursos Financieros está en el segundo piso."},
+    {"id": "edificio-5", "nombre": "Cafetería", "tipo": "edificio", "corto": "5", "poligono": [[395, 446], [401, 410], [371, 437], [366, 442]], "altura": 17, "etiqueta": [387, 433], "niveles": 1, "fuenteNiveles": "Estimado por su tamaño.", "detalle": "En el patio entre los edificios 4 y 6. La guía de inducción 2026 dice que la sede ya no tiene cafetería."},
+    {"id": "edificio-6", "nombre": "Gestión Escolar, Subdirecciones y salones", "tipo": "edificio", "corto": "6", "poligono": [[421, 463], [430, 417], [430, 414], [401, 410], [395, 446], [395, 446], [395, 446], [394, 459]], "altura": 35, "etiqueta": [411, 436], "niveles": 3, "fuenteNiveles": "Al menos tres niveles: la leyenda cita un segundo piso.", "detalle": "Las subdirecciones están en el segundo piso."},
+    {"id": "edificio-7", "nombre": "Pagaduría", "tipo": "edificio", "corto": "7", "poligono": [[272, 441], [271, 448], [267, 470], [319, 478], [320, 448]], "altura": 35, "etiqueta": [295, 459], "niveles": 3, "fuenteNiveles": "Aproximado: se iguala con los edificios 4 y 6, donde la leyenda cita un segundo piso.", "detalle": "Extremo poniente del cuerpo de Gobierno."},
+    {"id": "cuerpo-1-9", "nombre": "Cuerpo entre Gobierno y Química", "tipo": "edificio", "corto": "", "poligono": [[471, 501], [474, 483], [476, 472], [433, 465], [425, 464], [424, 494]], "altura": 35, "etiqueta": [449, 482], "niveles": 3, "fuenteNiveles": "Aproximado: se iguala con los edificios 4 y 6, donde la leyenda cita un segundo piso.", "identificado": false, "detalle": "Mismo color que los cuerpos 7 y 9 y sin número. Uso por confirmar."},
+    {"id": "edificio-8", "nombre": "Sombrillas y Ciber Espacio Dinámico de Aprendizaje", "tipo": "andador", "corto": "8", "poligono": [[430, 444], [430, 444], [430, 444], [430, 444], [430, 444], [430, 444], [430, 444], [430, 444], [430, 444], [430, 444], [430, 444], [430, 444], [430, 444], [430, 444], [430, 444], [430, 444], [430, 444], [430, 444], [430, 444], [430, 444], [430, 444], [430, 444], [430, 444], [433, 443], [433, 443], [433, 443], [433, 443], [433, 443], [433, 443], [434, 443], [434, 443], [434, 443], [434, 443], [434, 443], [434, 443], [438, 443], [438, 443], [438, 443], [438, 443], [438, 443], [438, 443], [438, 443], [438, 443], [439, 443], [439, 443], [439, 443], [439, 443], [442, 445], [442, 445], [442, 445], [442, 445], [442, 445], [442, 445], [442, 446], [442, 446], [442, 446], [442, 446], [442, 446], [442, 446], [444, 449], [444, 449], [444, 449], [444, 449], [444, 449], [444, 449], [444, 450], [444, 450], [444, 450], [444, 450], [444, 450], [444, 450], [444, 454], [444, 454], [444, 454], [444, 454], [444, 454], [444, 454], [444, 454], [444, 454], [444, 454], [444, 454], [444, 455], [444, 455], [442, 458], [442, 458], [442, 458], [442, 458], [442, 458], [442, 458], [441, 458], [441, 458], [441, 458], [441, 458], [441, 458], [441, 458], [438, 460], [438, 460], [438, 460], [438, 460], [438, 460], [438, 460], [437, 460], [437, 460], [437, 460], [437, 460], [437, 460], [437, 460], [435, 460], [435, 460], [435, 460], [435, 460], [435, 460], [435, 460], [435, 460], [435, 460], [435, 460], [435, 460], [435, 460], [435, 460], [435, 460], [435, 460], [435, 460], [435, 460], [435, 460], [435, 463], [435, 463], [435, 463], [435, 463], [435, 463], [435, 463], [435, 463], [435, 463], [435, 463], [435, 463], [435, 463], [435, 463], [435, 463], [435, 463], [435, 463], [435, 463], [474, 469], [474, 469], [474, 469], [474, 469], [474, 469], [474, 469], [474, 469], [474, 469], [474, 469], [474, 469], [474, 469], [474, 469], [474, 469], [474, 469], [474, 469], [474, 469], [474, 469], [481, 406], [481, 406], [482, 404], [482, 404], [482, 404], [482, 404], [482, 404], [482, 404], [482, 404], [482, 404], [482, 404], [482, 404], [482, 404], [482, 404], [482, 404], [482, 404], [482, 404], [482, 404], [482, 404], [437, 397], [437, 397], [437, 397], [437, 397], [437, 397], [437, 397], [437, 397], [437, 397], [437, 397], [437, 397], [437, 397], [437, 397], [437, 397], [437, 397], [437, 397], [437, 397], [437, 397]], "altura": 0, "etiqueta": [457, 432], "detalle": "Patio con sombrillas entre los edificios 6 y 9."},
+    {"id": "edificio-9", "nombre": "Química Orgánica e Inorgánica", "tipo": "edificio", "corto": "9", "poligono": [[496, 344], [492, 343], [490, 356], [489, 367], [488, 369], [486, 389], [485, 395], [483, 406], [476, 472], [471, 501], [509, 505], [531, 349]], "altura": 35, "etiqueta": [501, 424], "niveles": 3, "fuenteNiveles": "Aproximado: el plano cita sótano, sin decir cuántos pisos.", "detalle": "Cuerpo largo paralelo a Plan de Ayala, con Mantenimiento en el sótano."},
+    {"id": "edificio-10", "nombre": "Piscicultura", "tipo": "edificio", "corto": "10", "poligono": [[557, 457], [527, 433], [522, 458], [546, 473]], "altura": 17, "etiqueta": [538, 454], "niveles": 1, "fuenteNiveles": "Aproximado: ninguna fuente consultada da sus niveles.", "detalle": "Junto a Plan de Ayala."},
+    {"id": "edificio-11", "nombre": "Biofísica y Laboratorio Central de Instrumentación", "tipo": "edificio", "corto": "11", "poligono": [[590, 355], [527, 433], [557, 457], [620, 379]], "altura": 26, "etiqueta": [574, 406], "niveles": 2, "fuenteNiveles": "Aproximado: ninguna fuente consultada da sus niveles.", "detalle": "Junto a Plan de Ayala."},
+    {"id": "edificio-12", "nombre": "Salones", "tipo": "edificio", "corto": "12", "poligono": [[472, 353], [470, 366], [380, 353], [377, 372], [408, 376], [452, 382], [452, 386], [452, 391], [476, 394], [485, 395], [486, 389], [488, 369], [489, 367], [490, 356]], "altura": 26, "etiqueta": [441, 371], "niveles": 2, "fuenteNiveles": "Aproximado: ninguna fuente consultada da sus niveles.", "detalle": "Une el edificio 9 con los laboratorios 13."},
+    {"id": "edificio-13-1", "nombre": "Laboratorios 13, módulo 1", "tipo": "edificio", "corto": "", "poligono": [[370, 364], [370, 364], [370, 364], [370, 364], [370, 364], [370, 364], [370, 364], [370, 364], [370, 364], [370, 364], [370, 364], [370, 364], [370, 364], [370, 364], [370, 364], [370, 364], [370, 364], [374, 334], [374, 334], [374, 334], [374, 334], [374, 334], [374, 334], [374, 334], [374, 334], [374, 334], [374, 334], [374, 334], [374, 334], [374, 334], [374, 334], [374, 334], [374, 334], [374, 334], [360, 332], [360, 332], [360, 332], [360, 332], [360, 332], [360, 332], [360, 332], [360, 332], [360, 332], [360, 332], [360, 332], [360, 332], [360, 332], [360, 332], [360, 332], [360, 332], [360, 332], [360, 332], [359, 360], [359, 360], [359, 360], [359, 360], [359, 360], [359, 360], [359, 361], [359, 361], [359, 361], [359, 361], [359, 361], [359, 361], [359, 361], [359, 361], [359, 361], [359, 361], [359, 361], [359, 361], [359, 361], [359, 361], [359, 361], [359, 361], [359, 361], [359, 361], [359, 361], [359, 361], [359, 361], [359, 361], [359, 361], [359, 361], [359, 361], [359, 361], [359, 361], [359, 361], [356, 361], [356, 361], [356, 361], [356, 361], [356, 361], [356, 361], [356, 361], [356, 361], [356, 361], [356, 361], [356, 361], [356, 361], [356, 361], [356, 361], [356, 361], [356, 361], [355, 362], [355, 362], [355, 362], [355, 362], [355, 362], [355, 362], [355, 362], [355, 362], [355, 362], [355, 362], [355, 362], [355, 362], [356, 362], [356, 362], [356, 362], [356, 362], [356, 362]], "altura": 17, "etiqueta": [366, 348], "niveles": 1, "fuenteNiveles": "Estimado por su tamaño.", "detalle": "Laboratorios, salón de tae kwon do y cubículo de consejeros alumnos."},
+    {"id": "edificio-13-2", "nombre": "Laboratorios 13, módulo 2", "tipo": "edificio", "corto": "13", "poligono": [[378, 365], [378, 365], [378, 365], [378, 365], [378, 365], [378, 365], [378, 365], [378, 365], [378, 365], [378, 365], [378, 365], [378, 365], [378, 365], [378, 365], [378, 365], [378, 365], [378, 365], [380, 353], [380, 353], [380, 353], [380, 353], [380, 353], [380, 353], [380, 353], [380, 353], [380, 353], [380, 353], [380, 353], [380, 353], [380, 353], [380, 353], [380, 353], [380, 353], [380, 353], [380, 353], [380, 353], [380, 353], [380, 353], [380, 353], [380, 353], [380, 353], [380, 353], [380, 353], [380, 353], [380, 353], [380, 353], [380, 353], [380, 353], [380, 353], [380, 353], [380, 353], [390, 354], [390, 354], [390, 354], [390, 354], [390, 354], [390, 354], [390, 354], [390, 354], [390, 354], [390, 354], [390, 354], [390, 354], [390, 354], [390, 354], [390, 354], [390, 354], [390, 354], [393, 337], [393, 337], [393, 337], [393, 337], [393, 337], [393, 337], [393, 337], [393, 337], [393, 337], [393, 336], [393, 336], [393, 336], [393, 336], [393, 336], [393, 336], [393, 336], [393, 336], [378, 334], [378, 334], [378, 334], [378, 334], [378, 334], [378, 334], [378, 334], [378, 334], [378, 334], [378, 334], [378, 334], [378, 334], [378, 334], [378, 334], [378, 334], [378, 335], [378, 335], [374, 364], [374, 364], [374, 365], [374, 365], [374, 365], [374, 365], [374, 365], [374, 365], [374, 365], [374, 365], [374, 365], [374, 365], [374, 365], [374, 365], [374, 365], [374, 365], [374, 365]], "altura": 17, "etiqueta": [383, 347], "niveles": 1, "fuenteNiveles": "Estimado por su tamaño.", "detalle": "Laboratorios, salón de tae kwon do y cubículo de consejeros alumnos."},
+    {"id": "edificio-13-3", "nombre": "Laboratorios 13, módulo 3", "tipo": "edificio", "corto": "", "poligono": [[411, 339], [411, 339], [411, 339], [411, 339], [411, 339], [411, 339], [411, 339], [411, 339], [411, 339], [411, 339], [411, 339], [411, 339], [411, 339], [411, 339], [411, 339], [411, 339], [411, 339], [396, 337], [396, 337], [396, 337], [396, 337], [396, 337], [396, 337], [396, 337], [396, 337], [396, 337], [396, 337], [396, 337], [396, 337], [396, 337], [396, 337], [396, 337], [396, 337], [396, 337], [394, 355], [394, 355], [394, 355], [394, 355], [394, 355], [394, 355], [394, 355], [394, 355], [394, 355], [394, 355], [394, 355], [394, 355], [394, 355], [394, 355], [394, 355], [394, 355], [394, 355], [408, 357], [408, 357], [408, 357], [408, 357], [408, 357], [408, 357], [408, 357], [408, 357], [408, 357], [408, 357], [408, 357], [408, 357], [408, 357], [408, 357], [408, 357], [408, 357], [408, 357]], "altura": 17, "etiqueta": [402, 347], "niveles": 1, "fuenteNiveles": "Estimado por su tamaño.", "detalle": "Laboratorios, salón de tae kwon do y cubículo de consejeros alumnos."},
+    {"id": "edificio-13-4", "nombre": "Laboratorios 13, módulo 4", "tipo": "edificio", "corto": "", "poligono": [[427, 342], [427, 342], [427, 342], [427, 342], [427, 342], [427, 342], [427, 342], [427, 342], [427, 342], [427, 342], [427, 342], [427, 342], [427, 342], [427, 341], [427, 341], [426, 341], [426, 341], [414, 340], [414, 340], [414, 340], [414, 340], [414, 340], [414, 340], [414, 340], [414, 340], [414, 340], [414, 340], [414, 340], [414, 340], [414, 340], [414, 340], [414, 340], [414, 340], [414, 340], [412, 357], [412, 357], [412, 357], [412, 357], [412, 357], [412, 357], [412, 357], [412, 357], [412, 357], [412, 357], [412, 358], [412, 358], [412, 358], [412, 358], [412, 358], [412, 358], [412, 358], [424, 359], [424, 359], [424, 359], [424, 359], [424, 359], [424, 359], [424, 359], [424, 359], [424, 359], [424, 359], [424, 359], [424, 359], [424, 359], [424, 359], [424, 359], [424, 359], [424, 359]], "altura": 17, "etiqueta": [419, 350], "niveles": 1, "fuenteNiveles": "Estimado por su tamaño.", "detalle": "Laboratorios, salón de tae kwon do y cubículo de consejeros alumnos."},
+    {"id": "edificio-14", "nombre": "Salones", "tipo": "edificio", "corto": "14", "poligono": [[299, 367], [297, 389], [297, 391], [302, 393], [317, 396], [332, 399], [335, 386], [335, 373]], "altura": 26, "etiqueta": [316, 383], "niveles": 2, "fuenteNiveles": "Aproximado: ninguna fuente consultada da sus niveles.", "detalle": "Junto a la escalera de caracol del edificio 4."},
+    {"id": "edificio-15", "nombre": "Fisiología y Morfología", "tipo": "edificio", "corto": "15", "poligono": [[283, 364], [284, 354], [249, 349], [236, 433], [227, 432], [226, 442], [223, 458], [232, 459], [220, 546], [254, 551], [262, 493], [263, 486], [267, 470], [271, 448], [272, 441], [276, 404], [280, 381]], "altura": 35, "etiqueta": [251, 449], "niveles": 3, "fuenteNiveles": "Aproximado: ninguna fuente consultada da sus niveles.", "detalle": "También aloja Servicios Estudiantiles, CEGET, Seguridad, UDIMEB y almacén general. Tiene dos escaleras exteriores al oriente."},
+    {"id": "edificio-16", "nombre": "Área de Producción de Tintas", "tipo": "edificio", "corto": "16", "poligono": [[54, 532], [91, 537], [94, 520], [65, 516], [50, 503], [40, 510], [54, 527]], "altura": 17, "etiqueta": [68, 522], "niveles": 1, "fuenteNiveles": "Aproximado: ninguna fuente consultada da sus niveles.", "detalle": "En la esquina de Prolongación de Carpio y Ferrocarril de Cuernavaca."},
+    {"id": "edificio-17", "nombre": "Sanitarios del área de Tintas", "tipo": "edificio", "corto": "17", "poligono": [[74, 516], [92, 502], [85, 485], [64, 503]], "altura": 17, "etiqueta": [79, 501], "niveles": 1, "fuenteNiveles": "Estimado por su tamaño.", "detalle": "Número 17 del plano oficial."},
+    {"id": "edificio-18", "nombre": "Becas, IMSS y Seguro", "tipo": "edificio", "corto": "18", "poligono": [[146, 466], [130, 448], [116, 459], [124, 468], [126, 466], [129, 468], [133, 465], [140, 472]], "altura": 17, "etiqueta": [131, 460], "niveles": 1, "fuenteNiveles": "Estimado por su tamaño.", "detalle": "Número 18 del plano oficial."},
+    {"id": "edificio-19", "nombre": "Análisis Clínicos, Servicio Médico y Dental", "tipo": "edificio", "corto": "19", "poligono": [[130, 448], [146, 466], [194, 432], [200, 427], [232, 402], [219, 385], [188, 409], [185, 405]], "altura": 26, "etiqueta": [180, 426], "niveles": 2, "fuenteNiveles": "Aproximado: ninguna fuente consultada da sus niveles.", "detalle": "Servicio externo de análisis clínico, servicio médico y dental, orientación juvenil y apoyo psicológico."},
+    {"id": "edificio-20", "nombre": "Subestación derivada de 500 kVA", "tipo": "edificio", "corto": "20", "poligono": [[292, 308], [298, 315], [303, 311], [298, 304]], "altura": 17, "etiqueta": [298, 310], "niveles": 1, "fuenteNiveles": "Estimado por su tamaño.", "detalle": "Número 20 del plano oficial."},
+    {"id": "edificio-21", "nombre": "Subestación", "tipo": "edificio", "corto": "21", "poligono": [[319, 279], [329, 287], [343, 276], [335, 266]], "altura": 17, "etiqueta": [332, 277], "niveles": 1, "fuenteNiveles": "Estimado por su tamaño.", "detalle": "Número 21 del plano oficial."},
+    {"id": "edificio-22", "nombre": "Insectario", "tipo": "edificio", "corto": "22", "poligono": [[340, 265], [348, 275], [362, 265], [354, 252]], "altura": 17, "etiqueta": [351, 264], "niveles": 1, "fuenteNiveles": "Estimado por su tamaño.", "detalle": "Número 22 del plano oficial."},
+    {"id": "edificio-23", "nombre": "Bioterio de Bioquímica", "tipo": "edificio", "corto": "23", "poligono": [[357, 252], [367, 260], [382, 247], [375, 236]], "altura": 17, "etiqueta": [370, 249], "niveles": 1, "fuenteNiveles": "Estimado por su tamaño.", "detalle": "Número 23 del plano oficial."},
+    {"id": "edificio-24", "nombre": "Hidroneumático", "tipo": "edificio", "corto": "24", "poligono": [[344, 285], [360, 272], [363, 275], [372, 267], [367, 262], [367, 262], [367, 262], [367, 262], [367, 262], [367, 262], [367, 262], [367, 262], [366, 262], [366, 262], [366, 262], [366, 262], [366, 262], [366, 262], [366, 262], [366, 261], [358, 254], [357, 254], [364, 264], [364, 264], [364, 264], [364, 264], [364, 265], [364, 265], [364, 265], [364, 265], [364, 265], [364, 265], [364, 265], [364, 266], [364, 266], [363, 266], [363, 266], [363, 266], [349, 276], [349, 276], [349, 276], [349, 276], [349, 276], [348, 276], [348, 276], [348, 276], [348, 276], [348, 276], [348, 276], [348, 276], [348, 276], [347, 276], [347, 276], [347, 276], [341, 268], [340, 269], [344, 276], [344, 276], [344, 276], [345, 276], [345, 276], [345, 276], [345, 276], [345, 276], [345, 277], [345, 277], [345, 277], [344, 277], [344, 277], [344, 277], [344, 277], [344, 277], [344, 278], [338, 282]], "altura": 17, "etiqueta": [356, 272], "niveles": 1, "fuenteNiveles": "Estimado por su tamaño.", "detalle": "Número 24 del plano oficial."},
+    {"id": "edificio-25", "nombre": "Cisterna", "tipo": "referencia", "corto": "25", "poligono": [[380, 311], [385, 308], [389, 304], [391, 299], [392, 293], [391, 288], [388, 283], [383, 279], [378, 277], [372, 277], [367, 279], [362, 282], [359, 287], [357, 292], [358, 298], [360, 303], [363, 307], [368, 310], [374, 312]], "altura": 10, "etiqueta": [375, 294], "detalle": "Tanque circular del plano."},
+    {"id": "edificio-26", "nombre": "Extensión y Apoyos Educativos, Servicio Social", "tipo": "edificio", "corto": "26", "poligono": [[444, 255], [437, 308], [477, 313], [480, 260]], "altura": 26, "etiqueta": [459, 284], "niveles": 2, "fuenteNiveles": "Aproximado: ninguna fuente consultada da sus niveles.", "detalle": "Número 26 del plano oficial."},
+    {"id": "edificio-27", "nombre": "Edificio 27", "tipo": "edificio", "corto": "27", "poligono": [[480, 260], [477, 313], [544, 321], [544, 314], [556, 316], [562, 270], [531, 266]], "altura": 26, "etiqueta": [518, 291], "niveles": 2, "fuenteNiveles": "Aproximado: ninguna fuente consultada da sus niveles.", "identificado": false, "detalle": "La leyenda deja el número 27 en blanco. Uso por confirmar."},
+    {"id": "edificio-28", "nombre": "Edificio 28", "tipo": "edificio", "corto": "28", "poligono": [[564, 258], [562, 270], [556, 316], [555, 324], [596, 330], [603, 264]], "altura": 26, "etiqueta": [579, 294], "niveles": 2, "fuenteNiveles": "Aproximado: ninguna fuente consultada da sus niveles.", "identificado": false, "detalle": "La leyenda deja el número 28 en blanco. Uso por confirmar."},
+    {"id": "edificio-29", "nombre": "Bioterio Central", "tipo": "edificio", "corto": "29", "poligono": [[603, 264], [596, 330], [631, 335], [640, 269]], "altura": 26, "etiqueta": [618, 299], "niveles": 2, "fuenteNiveles": "Aproximado: ninguna fuente consultada da sus niveles.", "detalle": "Número 29 del plano oficial."},
+    {"id": "edificio-30", "nombre": "C.Q.B. Química Orgánica", "tipo": "edificio", "corto": "30", "poligono": [[536, 366], [554, 369], [556, 349], [539, 346]], "altura": 17, "etiqueta": [546, 358], "niveles": 1, "fuenteNiveles": "Estimado por su tamaño.", "detalle": "La leyenda no desarrolla la abreviatura C.Q.B."},
+    {"id": "edificio-31", "nombre": "Cárcamo", "tipo": "edificio", "corto": "31", "poligono": [[557, 362], [569, 364], [571, 352], [559, 350]], "altura": 17, "etiqueta": [564, 357], "niveles": 1, "fuenteNiveles": "Estimado por su tamaño.", "detalle": "Número 31 del plano oficial."},
+    {"id": "edificio-32", "nombre": "Innovación Educativa y jefaturas de carrera", "tipo": "edificio", "corto": "32", "poligono": [[400, 212], [417, 234], [444, 214], [451, 221], [441, 230], [484, 237], [490, 195], [476, 204], [470, 195], [478, 188], [458, 166]], "altura": 26, "etiqueta": [450, 206], "niveles": 2, "fuenteNiveles": "Aproximado: ninguna fuente consultada da sus niveles.", "detalle": "Jefaturas de Q.B.P., Q.F.I., I.B.Q. y Biología, UPIS y laboratorio de Ingeniería Bioquímica."},
+    {"id": "edificio-32-2", "nombre": "Cuerpo oriente del edificio 32", "tipo": "edificio", "corto": "", "poligono": [[459, 187], [437, 212], [447, 222], [442, 228], [478, 233], [479, 195], [472, 203]], "altura": 16, "etiqueta": [461, 213], "niveles": null, "fuenteNiveles": "Sin dato en las fuentes consultadas; la altura del dibujo es ilustrativa.", "detalle": "Volumen triangular unido al edificio 32."},
+    {"id": "edificio-33", "nombre": "Incinerador", "tipo": "edificio", "corto": "33", "poligono": [[471, 175], [480, 166], [471, 157], [462, 165]], "altura": 17, "etiqueta": [471, 166], "niveles": 1, "fuenteNiveles": "Estimado por su tamaño.", "detalle": "Número 33 del plano oficial."},
+    {"id": "edificio-34", "nombre": "Contenedor de Basura", "tipo": "edificio", "corto": "34", "poligono": [[483, 150], [491, 163], [505, 153], [496, 141]], "altura": 17, "etiqueta": [494, 152], "niveles": 1, "fuenteNiveles": "Estimado por su tamaño.", "detalle": "Número 34 del plano oficial."},
+    {"id": "edificio-35", "nombre": "Almacén Temporal de Residuos", "tipo": "edificio", "corto": "35", "poligono": [[497, 139], [506, 150], [519, 141], [510, 130]], "altura": 17, "etiqueta": [508, 140], "niveles": 1, "fuenteNiveles": "Estimado por su tamaño.", "detalle": "Número 35 del plano oficial."},
+    {"id": "edificio-36", "nombre": "Calderas", "tipo": "edificio", "corto": "36", "poligono": [[563, 187], [544, 184], [540, 221], [559, 223]], "altura": 17, "etiqueta": [551, 204], "niveles": 1, "fuenteNiveles": "Estimado por su tamaño.", "detalle": "Número 36 del plano oficial."},
+    {"id": "edificio-37", "nombre": "Biblioteca, SEPI e Informática", "tipo": "edificio", "corto": "37", "poligono": [[665, 174], [592, 164], [589, 190], [584, 226], [583, 236], [638, 243], [656, 245], [657, 233]], "altura": 26, "etiqueta": [624, 205], "niveles": 2, "fuenteNiveles": "Planta baja y primer piso en la leyenda.", "detalle": "Biblioteca en planta baja; Sección de Posgrado y Unidad de Informática en el primer piso."},
+    {"id": "edificio-38", "nombre": "Área de Composteo", "tipo": "referencia", "corto": "38", "poligono": [[793, 156], [798, 172], [804, 173], [807, 158]], "altura": 0, "etiqueta": [800, 164], "detalle": "Esquina de Eligio Ancona y Plan de Ayala."},
+    {"id": "edificio-39", "nombre": "Subestación principal de 500 kVA", "tipo": "edificio", "corto": "39", "poligono": [[659, 324], [672, 333], [680, 324], [667, 313]], "altura": 17, "etiqueta": [670, 323], "niveles": 1, "fuenteNiveles": "Estimado por su tamaño.", "detalle": "Junto a la Puerta 7."},
+    {"id": "edificio-40", "nombre": "Departamento de Microbiología", "tipo": "edificio", "corto": "40", "poligono": [[906, 308], [780, 289], [772, 344], [852, 356], [898, 362]], "altura": 26, "etiqueta": [839, 326], "niveles": 2, "fuenteNiveles": "Aproximado: ninguna fuente consultada da sus niveles.", "detalle": "Área anexa, al otro lado de Plan de Ayala."},
+    {"id": "edificio-41", "nombre": "Botánica y Zoología", "tipo": "edificio", "corto": "41", "poligono": [[918, 310], [910, 363], [973, 373], [1037, 383], [1045, 329]], "altura": 26, "etiqueta": [978, 346], "niveles": 2, "fuenteNiveles": "Aproximado: ninguna fuente consultada da sus niveles.", "detalle": "Área anexa."},
+    {"id": "edificio-42-1", "nombre": "Invernadero 42, módulo 1", "tipo": "edificio", "corto": "42", "poligono": [[1048, 393], [997, 385], [996, 392], [995, 406], [1045, 413]], "altura": 17, "etiqueta": [1021, 399], "niveles": 1, "fuenteNiveles": "Cubierta ligera.", "detalle": "Invernadero del área anexa."},
+    {"id": "edificio-42-2", "nombre": "Invernadero 42, módulo 2", "tipo": "edificio", "corto": "", "poligono": [[1015, 377], [1013, 388], [1025, 390], [1026, 379]], "altura": 10, "etiqueta": [1020, 384], "niveles": 1, "fuenteNiveles": "Estimado por su tamaño.", "detalle": "Invernadero del área anexa."},
+    {"id": "edificio-43-1", "nombre": "Invernadero 43, módulo 1", "tipo": "edificio", "corto": "43", "poligono": [[1053, 342], [1055, 330], [1046, 329], [1046, 329], [1046, 329], [1044, 340]], "altura": 17, "etiqueta": [1050, 335], "niveles": 1, "fuenteNiveles": "Estimado por su tamaño.", "detalle": "Invernadero del área anexa."},
+    {"id": "edificio-43-2", "nombre": "Invernadero 43, módulo 2", "tipo": "edificio", "corto": "", "poligono": [[1051, 360], [1052, 348], [1043, 347], [1042, 359]], "altura": 17, "etiqueta": [1047, 353], "niveles": 1, "fuenteNiveles": "Estimado por su tamaño.", "detalle": "Invernadero del área anexa."},
+    {"id": "edificio-44", "nombre": "Invernadero 44", "tipo": "edificio", "corto": "44", "poligono": [[1039, 267], [972, 256], [965, 299], [1032, 310]], "altura": 17, "etiqueta": [1002, 283], "niveles": 1, "fuenteNiveles": "Estimado por su tamaño.", "detalle": "Invernadero del área anexa."},
+    {"id": "edificio-45", "nombre": "Invernadero 45", "tipo": "edificio", "corto": "45", "poligono": [[848, 251], [849, 237], [838, 235], [836, 249]], "altura": 17, "etiqueta": [843, 243], "niveles": 1, "fuenteNiveles": "Estimado por su tamaño.", "detalle": "Invernadero del área anexa."},
+    {"id": "edificio-46", "nombre": "Invernadero 46", "tipo": "edificio", "corto": "46", "poligono": [[801, 267], [799, 281], [810, 282], [812, 268], [816, 268], [818, 256], [807, 255], [805, 268]], "altura": 17, "etiqueta": [808, 268], "niveles": 1, "fuenteNiveles": "Estimado por su tamaño.", "detalle": "Invernadero del área anexa."},
+    {"id": "edificio-47", "nombre": "Subestación de 400 kVA", "tipo": "edificio", "corto": "47", "poligono": [[838, 292], [840, 280], [828, 279], [827, 290]], "altura": 17, "etiqueta": [833, 285], "niveles": 1, "fuenteNiveles": "Estimado por su tamaño.", "detalle": "Número 47 del plano oficial."},
+    {"id": "edificio-48", "nombre": "Colecciones", "tipo": "edificio", "corto": "48", "poligono": [[949, 247], [856, 234], [852, 263], [945, 276]], "altura": 17, "etiqueta": [901, 255], "niveles": 1, "fuenteNiveles": "Aproximado: ninguna fuente consultada da sus niveles.", "detalle": "Área anexa."},
+    {"id": "edificio-49", "nombre": "Archivo Histórico", "tipo": "edificio", "corto": "49", "poligono": [[925, 201], [902, 197], [898, 219], [921, 224]], "altura": 17, "etiqueta": [911, 210], "niveles": 1, "fuenteNiveles": "Aproximado: ninguna fuente consultada da sus niveles.", "detalle": "Área anexa."},
+    {"id": "edificio-50", "nombre": "Parasitología, Inmunología y Factor de Transferencia", "tipo": "edificio", "corto": "50", "poligono": [[955, 100], [947, 158], [1014, 168], [1036, 171], [1044, 113], [1022, 110]], "altura": 26, "etiqueta": [995, 136], "niveles": 2, "fuenteNiveles": "Aproximado: ninguna fuente consultada da sus niveles.", "detalle": "Área anexa, al norte del estacionamiento."},
+    {"id": "edificio-51", "nombre": "Subestación receptora", "tipo": "edificio", "corto": "51", "poligono": [[944, 92], [953, 93], [955, 83], [946, 81]], "altura": 17, "etiqueta": [950, 87], "niveles": 1, "fuenteNiveles": "Estimado por su tamaño.", "detalle": "Número 51 del plano oficial."},
+    {"id": "edificio-52", "nombre": "Departamento de Bioquímica", "tipo": "edificio", "corto": "52", "poligono": [[1023, 25], [1018, 67], [1038, 70], [1055, 72], [1072, 75], [1135, 83], [1141, 41]], "altura": 26, "etiqueta": [1079, 54], "niveles": 2, "fuenteNiveles": "Aproximado: ninguna fuente consultada da sus niveles.", "detalle": "Extremo norte del área anexa."},
+    {"id": "puente-peatonal", "nombre": "Puente peatonal sobre Plan de Ayala", "tipo": "andador", "corto": "Puente", "poligono": [[658, 354], [721, 361], [739, 364], [740, 358], [723, 354], [722, 354], [658, 348], [658, 348], [658, 348], [626, 352], [627, 359]], "altura": 28, "etiqueta": [683, 355], "detalle": "Une el conjunto principal con el área anexa."},
+    {"id": "sombrillas-1", "nombre": "Área recreativa con sombrillas 1", "tipo": "jardin", "corto": "", "poligono": [[413, 231], [413, 231], [412, 231], [412, 231], [412, 231], [412, 231], [411, 232], [411, 232], [411, 232], [411, 232], [410, 232], [410, 232], [410, 233], [410, 233], [410, 233], [410, 233], [409, 234], [409, 234], [409, 234], [409, 234], [409, 234], [409, 235], [409, 235], [409, 235], [408, 236], [408, 236], [408, 236], [408, 236], [408, 237], [408, 237], [408, 237], [408, 237], [408, 238], [408, 238], [409, 238], [409, 238], [409, 239], [409, 239], [415, 257], [415, 257], [415, 257], [415, 257], [416, 258], [416, 258], [416, 258], [416, 258], [416, 259], [416, 259], [417, 259], [417, 259], [417, 259], [417, 259], [418, 260], [418, 260], [418, 260], [418, 260], [419, 260], [419, 260], [419, 260], [419, 260], [420, 260], [420, 260], [421, 260], [421, 260], [421, 260], [421, 260], [422, 260], [422, 260], [422, 260], [422, 260], [423, 260], [423, 260], [423, 260], [423, 260], [424, 259], [424, 259], [433, 254], [433, 254], [433, 254], [433, 254], [433, 253], [433, 253], [434, 253], [434, 253], [434, 253], [434, 253], [434, 252], [434, 252], [435, 252], [435, 252], [435, 251], [435, 251], [435, 250], [435, 250], [435, 250], [435, 250], [435, 249], [435, 249], [435, 249], [435, 249], [435, 248], [435, 248], [435, 248], [435, 248], [435, 247], [435, 247], [430, 233], [429, 233], [429, 232], [429, 232], [429, 232], [429, 232], [429, 231], [429, 231], [428, 231], [428, 231], [428, 231], [428, 231], [427, 230], [427, 230], [427, 230], [427, 230], [426, 230], [426, 230], [426, 230], [426, 230], [425, 230], [425, 230], [425, 229], [425, 229], [425, 229], [425, 229], [425, 229], [425, 229], [425, 229], [425, 229], [425, 229], [418, 234], [418, 234], [418, 235], [418, 235], [418, 235], [418, 235], [418, 235], [418, 235], [418, 235], [418, 235], [417, 235], [417, 235], [417, 235], [417, 235], [417, 235], [417, 235], [417, 235], [417, 235], [417, 235], [417, 235], [417, 235], [417, 235], [417, 235], [417, 235], [417, 235], [417, 235], [417, 234], [417, 234], [416, 234], [416, 234], [416, 234], [416, 234], [414, 231], [414, 231], [414, 231], [414, 231], [414, 231], [414, 231], [414, 231], [414, 231], [414, 231], [414, 231], [414, 231]], "altura": 0, "etiqueta": [422, 245], "detalle": "El plano la marca con círculos azules, sin contorno."},
+    {"id": "sombrillas-2", "nombre": "Área recreativa con sombrillas 2", "tipo": "jardin", "corto": "", "poligono": [[662, 255], [662, 255], [661, 255], [661, 255], [661, 255], [661, 255], [660, 255], [660, 255], [660, 255], [660, 255], [659, 256], [659, 256], [659, 256], [659, 256], [658, 257], [658, 257], [658, 257], [658, 257], [658, 258], [658, 258], [658, 258], [658, 258], [657, 259], [657, 259], [657, 259], [657, 259], [652, 287], [652, 287], [652, 287], [652, 287], [652, 288], [652, 288], [652, 288], [652, 288], [652, 289], [652, 289], [653, 289], [653, 289], [653, 290], [653, 290], [653, 291], [653, 291], [653, 291], [653, 291], [654, 291], [654, 291], [654, 292], [654, 292], [654, 292], [654, 292], [655, 293], [655, 293], [655, 293], [655, 293], [656, 293], [656, 293], [656, 293], [656, 293], [657, 293], [657, 293], [658, 294], [658, 294], [658, 294], [658, 294], [659, 294], [659, 294], [659, 293], [659, 293], [660, 293], [660, 293], [660, 293], [660, 293], [661, 293], [661, 293], [670, 288], [670, 288], [670, 287], [670, 287], [671, 287], [671, 287], [671, 287], [671, 287], [671, 286], [671, 286], [672, 286], [672, 286], [672, 285], [672, 285], [672, 285], [672, 285], [672, 284], [672, 284], [673, 284], [673, 284], [673, 283], [673, 283], [673, 283], [673, 283], [673, 282], [673, 282], [673, 282], [673, 282], [669, 259], [669, 259], [668, 259], [668, 259], [668, 258], [668, 258], [668, 258], [668, 258], [668, 257], [668, 257], [667, 257], [667, 257], [667, 256], [667, 256], [667, 256], [667, 256], [666, 255], [666, 255], [666, 255], [666, 255], [665, 255], [665, 255], [665, 255], [665, 255], [664, 255], [664, 255], [664, 255], [663, 255], [663, 254], [663, 254], [662, 255], [662, 255]], "altura": 0, "etiqueta": [662, 275], "detalle": "El plano la marca con círculos azules, sin contorno."},
+    {"id": "sombrillas-3", "nombre": "Área recreativa con sombrillas 3", "tipo": "jardin", "corto": "", "poligono": [[915, 365], [915, 365], [914, 366], [914, 366], [914, 366], [914, 366], [913, 367], [913, 367], [913, 367], [913, 367], [913, 368], [913, 368], [913, 368], [913, 368], [912, 369], [912, 369], [912, 369], [912, 369], [912, 370], [912, 370], [912, 370], [912, 370], [912, 371], [912, 371], [912, 371], [912, 371], [912, 372], [912, 372], [913, 372], [913, 372], [913, 373], [913, 373], [913, 373], [913, 373], [913, 374], [913, 374], [914, 374], [914, 374], [914, 375], [914, 375], [915, 375], [915, 375], [915, 375], [915, 375], [916, 376], [916, 376], [916, 376], [916, 376], [917, 376], [917, 376], [917, 376], [917, 376], [918, 376], [918, 376], [918, 376], [919, 376], [919, 376], [919, 376], [920, 376], [920, 376], [920, 376], [920, 376], [921, 375], [921, 375], [921, 375], [921, 375], [922, 375], [922, 375], [922, 374], [922, 374], [922, 374], [922, 374], [923, 373], [923, 373], [923, 373], [923, 373], [923, 372], [923, 372], [923, 372], [923, 372], [924, 371], [924, 371], [924, 371], [924, 371], [924, 370], [924, 370], [924, 370], [924, 370], [924, 369], [924, 369], [923, 369], [923, 369], [923, 368], [923, 368], [923, 368], [923, 368], [923, 367], [923, 367], [922, 367], [922, 367], [922, 367], [922, 367], [922, 367], [922, 367], [922, 367], [922, 367], [922, 367], [922, 367], [915, 365], [915, 365], [915, 365], [915, 365], [915, 365], [915, 365], [915, 365], [915, 365]], "altura": 0, "etiqueta": [918, 371], "detalle": "El plano la marca con círculos azules, sin contorno."},
+    {"id": "sombrillas-4", "nombre": "Área recreativa con sombrillas 4", "tipo": "jardin", "corto": "", "poligono": [[1039, 102], [1039, 102], [1039, 102], [1039, 102], [1038, 102], [1038, 102], [1038, 103], [1038, 103], [1037, 103], [1037, 103], [1037, 103], [1037, 103], [1037, 104], [1037, 104], [1036, 104], [1036, 104], [1036, 104], [1036, 105], [1036, 105], [1036, 105], [1035, 105], [1035, 105], [1035, 106], [1035, 106], [1035, 107], [1035, 107], [1035, 107], [1035, 107], [1035, 108], [1035, 108], [1035, 108], [1035, 108], [1035, 109], [1035, 109], [1035, 109], [1035, 109], [1035, 110], [1035, 110], [1036, 110], [1036, 110], [1036, 111], [1036, 111], [1036, 111], [1036, 111], [1036, 111], [1036, 111], [1036, 111], [1036, 111], [1036, 111], [1036, 111], [1044, 112], [1044, 112], [1044, 112], [1044, 112], [1044, 112], [1045, 112], [1045, 112], [1045, 112], [1045, 112], [1045, 112], [1045, 112], [1045, 112], [1045, 112], [1045, 112], [1045, 112], [1045, 112], [1045, 113], [1045, 113], [1045, 113], [1045, 113], [1045, 113], [1045, 113], [1045, 113], [1045, 113], [1045, 113], [1045, 113], [1045, 113], [1045, 113], [1045, 113], [1045, 113], [1045, 113], [1045, 113], [1045, 113], [1045, 113], [1044, 121], [1044, 121], [1044, 121], [1044, 121], [1044, 121], [1044, 121], [1044, 121], [1044, 121], [1044, 121], [1044, 121], [1055, 134], [1055, 134], [1055, 134], [1055, 134], [1056, 135], [1056, 135], [1056, 135], [1056, 135], [1057, 135], [1057, 135], [1057, 135], [1057, 135], [1058, 136], [1058, 136], [1058, 136], [1058, 136], [1059, 136], [1059, 136], [1059, 136], [1059, 136], [1060, 136], [1060, 136], [1061, 136], [1061, 136], [1061, 136], [1061, 136], [1062, 135], [1062, 135], [1062, 135], [1062, 135], [1063, 135], [1063, 135], [1063, 135], [1063, 135], [1064, 134], [1064, 134], [1064, 134], [1064, 134], [1064, 133], [1064, 133], [1065, 133], [1065, 133], [1065, 132], [1065, 132], [1068, 123], [1068, 123], [1068, 122], [1068, 122], [1069, 122], [1069, 122], [1069, 121], [1069, 121], [1069, 121], [1069, 121], [1069, 120], [1069, 120], [1069, 119], [1069, 119], [1068, 119], [1068, 119], [1068, 118], [1068, 118], [1065, 109], [1065, 109], [1065, 108], [1065, 108], [1064, 108], [1064, 108], [1064, 107], [1064, 107], [1064, 107], [1064, 107], [1063, 107], [1063, 107], [1063, 106], [1063, 106], [1062, 106], [1062, 106], [1062, 106], [1062, 106], [1061, 106], [1061, 105], [1061, 105], [1061, 105], [1042, 102], [1042, 102], [1041, 102], [1041, 102], [1041, 102], [1041, 102], [1040, 102], [1040, 102]], "altura": 0, "etiqueta": [1054, 117], "detalle": "El plano la marca con círculos azules, sin contorno."},
+    {"id": "estacionamiento-1", "nombre": "Estacionamiento, marca 1", "tipo": "estacionamiento", "corto": "E", "poligono": [[144, 523], [203, 532], [202, 543], [142, 534]], "altura": 0, "etiqueta": [173, 533], "detalle": "El plano marca aquí estacionamiento con una letra E, sin contorno."},
+    {"id": "estacionamiento-2", "nombre": "Estacionamiento, marca 2", "tipo": "estacionamiento", "corto": "E", "poligono": [[273, 548], [333, 557], [331, 569], [272, 560]], "altura": 0, "etiqueta": [302, 559], "detalle": "El plano marca aquí estacionamiento con una letra E, sin contorno."},
+    {"id": "estacionamiento-3", "nombre": "Estacionamiento, marca 3", "tipo": "estacionamiento", "corto": "E", "poligono": [[333, 289], [324, 348], [336, 350], [345, 291]], "altura": 0, "etiqueta": [334, 320], "detalle": "El plano marca aquí estacionamiento con una letra E, sin contorno."},
+    {"id": "estacionamiento-4", "nombre": "Estacionamiento, marca 4", "tipo": "estacionamiento", "corto": "E", "poligono": [[541, 137], [600, 146], [598, 158], [539, 149]], "altura": 0, "etiqueta": [569, 148], "detalle": "El plano marca aquí estacionamiento con una letra E, sin contorno."},
+    {"id": "estacionamiento-5", "nombre": "Estacionamiento, marca 5", "tipo": "estacionamiento", "corto": "E", "poligono": [[693, 207], [752, 216], [750, 228], [691, 219]], "altura": 0, "etiqueta": [722, 218], "detalle": "El plano marca aquí estacionamiento con una letra E, sin contorno."},
+    {"id": "estacionamiento-6", "nombre": "Estacionamiento, marca 6", "tipo": "estacionamiento", "corto": "E", "poligono": [[1082, 39], [1080, 30], [1072, 26], [1064, 28], [1059, 35], [1062, 44], [1069, 49], [1078, 47]], "altura": 0, "etiqueta": [1071, 37], "detalle": "El plano marca aquí estacionamiento con una letra E, sin contorno."},
+    {"id": "estacionamiento-7", "nombre": "Estacionamiento, marca 7", "tipo": "estacionamiento", "corto": "E", "poligono": [[948, 64], [1007, 73], [1006, 85], [946, 76]], "altura": 0, "etiqueta": [977, 75], "detalle": "El plano marca aquí estacionamiento con una letra E, sin contorno."},
+    {"id": "estacionamiento-8", "nombre": "Estacionamiento, marca 8", "tipo": "estacionamiento", "corto": "E", "poligono": [[936, 211], [996, 220], [994, 232], [935, 223]], "altura": 0, "etiqueta": [965, 221], "detalle": "El plano marca aquí estacionamiento con una letra E, sin contorno."},
+    {"id": "entrada-principal", "nombre": "Entrada principal", "tipo": "acceso", "corto": "Entrada", "poligono": [[368, 595], [366, 606], [397, 611], [398, 599]], "altura": 0, "etiqueta": [382, 603], "detalle": "Por Prolongación de Carpio, frente al Edificio de Gobierno."},
+    {"id": "puerta-1", "nombre": "Puerta 1", "tipo": "acceso", "corto": "P1", "poligono": [[292, 585], [291, 595], [305, 597], [307, 587]], "altura": 0, "etiqueta": [299, 591], "detalle": "Numeración del plano oficial."},
+    {"id": "puerta-2", "nombre": "Puerta 2", "tipo": "acceso", "corto": "P2", "poligono": [[161, 565], [160, 575], [175, 578], [177, 568]], "altura": 0, "etiqueta": [168, 571], "detalle": "Numeración del plano oficial."},
+    {"id": "puerta-3", "nombre": "Puerta 3", "tipo": "acceso", "corto": "P3", "poligono": [[260, 296], [266, 305], [273, 300], [266, 291]], "altura": 0, "etiqueta": [267, 298], "detalle": "Numeración del plano oficial."},
+    {"id": "puerta-4", "nombre": "Puerta 4", "tipo": "acceso", "corto": "P4", "poligono": [[526, 114], [525, 124], [540, 126], [542, 116]], "altura": 0, "etiqueta": [533, 120], "detalle": "Numeración del plano oficial."},
+    {"id": "puerta-5", "nombre": "Puerta 5", "tipo": "acceso", "corto": "P5", "poligono": [[845, 195], [851, 201], [864, 184], [857, 179]], "altura": 0, "etiqueta": [854, 190], "detalle": "Numeración del plano oficial."},
+    {"id": "puerta-6", "nombre": "Puerta 6", "tipo": "acceso", "corto": "P6", "poligono": [[721, 368], [728, 373], [737, 362], [730, 357]], "altura": 0, "etiqueta": [729, 365], "detalle": "Numeración del plano oficial."},
+    {"id": "puerta-7", "nombre": "Puerta 7", "tipo": "acceso", "corto": "P7", "poligono": [[669, 335], [678, 337], [676, 346], [666, 343]], "altura": 0, "etiqueta": [672, 340], "detalle": "Numeración del plano oficial."},
+    {"id": "muro-escalada", "nombre": "Muro de escalada", "tipo": "edificio", "corto": "", "detalle": "", "poligono": [[300, 366], [299, 367], [336, 373], [337, 370], [337, 366], [300, 360], [300, 364]], "etiqueta": [318, 367], "altura": 35, "niveles": 3, "fuenteNiveles": "Aproximado: altura supuesta para un muro de escalada."},
+    {"id": "escalera-caracol", "nombre": "Escalera de caracol del edificio 4", "tipo": "edificio", "corto": "", "detalle": "", "poligono": [[316, 418], [319, 418], [321, 416], [323, 413], [323, 411], [323, 408], [322, 405], [332, 399], [317, 396], [317, 402], [314, 402], [312, 402], [309, 404], [308, 406], [307, 408], [306, 411], [307, 413], [308, 415], [310, 417], [313, 418]], "etiqueta": [317, 408], "altura": 35, "niveles": 3, "fuenteNiveles": "Aproximado: se iguala con el edificio 4."},
+    {"id": "cuerpo-circular", "nombre": "Cuerpo circular junto al edificio 6", "tipo": "edificio", "corto": "", "detalle": "", "poligono": [[429, 453], [430, 456], [421, 463], [433, 465], [433, 458], [437, 458], [440, 457], [442, 454], [442, 450], [441, 447], [438, 445], [434, 444], [431, 446], [429, 449]], "etiqueta": [433, 454], "altura": 35, "niveles": 3, "fuenteNiveles": "Aproximado: se iguala con el edificio 6."},
+    {"id": "gimnasio", "nombre": "Gimnasio de la ENCB", "tipo": "edificio", "corto": "", "detalle": "", "poligono": [[533, 253], [445, 242], [444, 255], [531, 266]], "etiqueta": [488, 254], "altura": 17, "niveles": 1, "fuenteNiveles": "Estimado por su tamaño."},
+    {"id": "anexo-gimnasio", "nombre": "Anexo del gimnasio", "tipo": "edificio", "corto": "", "detalle": "", "poligono": [[564, 258], [533, 253], [531, 266], [562, 270]], "etiqueta": [547, 262], "altura": 17, "niveles": 1, "fuenteNiveles": "Estimado por su tamaño."},
+    {"id": "cobertizo-37", "nombre": "Paso cubierto de la Biblioteca", "tipo": "edificio", "corto": "", "detalle": "", "poligono": [[656, 245], [638, 243], [636, 263], [654, 266]], "etiqueta": [646, 254], "altura": 17, "niveles": 1, "fuenteNiveles": "Cubierta ligera."},
+    {"id": "cobertizo-36", "nombre": "Cobertizo entre Calderas y Biblioteca", "tipo": "edificio", "corto": "", "detalle": "", "poligono": [[589, 190], [563, 187], [559, 223], [584, 226]], "etiqueta": [574, 206], "altura": 17, "niveles": 1, "fuenteNiveles": "Cubierta ligera."},
+    {"id": "mini-muro", "nombre": "Mini muro de escalada", "tipo": "edificio", "corto": "", "detalle": "", "poligono": [[283, 364], [280, 381], [285, 382], [286, 380], [286, 378], [288, 365]], "etiqueta": [284, 373], "altura": 17, "niveles": 1, "fuenteNiveles": "Estimado por su tamaño."},
+    {"id": "cobertizo-52-1", "nombre": "Cobertizo 1 de Bioquímica", "tipo": "edificio", "corto": "", "detalle": "", "poligono": [[1055, 72], [1038, 70], [1035, 93], [1052, 95]], "etiqueta": [1045, 82], "altura": 17, "niveles": 1, "fuenteNiveles": "Cubierta ligera."},
+    {"id": "cobertizo-52-2", "nombre": "Cobertizo 2 de Bioquímica", "tipo": "edificio", "corto": "", "detalle": "", "poligono": [[1072, 75], [1055, 72], [1052, 95], [1069, 97]], "etiqueta": [1062, 85], "altura": 17, "niveles": 1, "fuenteNiveles": "Cubierta ligera."}
   ]
 };
