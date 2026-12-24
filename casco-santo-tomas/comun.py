@@ -97,7 +97,7 @@ class Escuela:
                     j = min((j for j in range(4) if j not in usados), key=lambda j: np.hypot(*((pa[i] - c0) - (rb[j] - c1)))); usados.add(j)
                     ca.append(ra[i]); cb.append(rb[j])
             r = RBFInterpolator(np.array(ca), np.array(cb), kernel='thin_plate_spline', smoothing=esquinas if esquinas is not True else 1.0)
-            self.f = lambda q: r(q)
+            self.f = lambda q: np.round(r(q), 4)
             self.residuo['metodo'] = 'placa delgada sobre las esquinas de los edificios'
             self.residuo['medio'] = r2(np.hypot(*(r(np.array(ca)) - np.array(cb)).T).mean())
         print(self.slug, 'ajuste', self.residuo)
@@ -222,7 +222,7 @@ class Escuela:
                 for h in g.interiors:
                     if Polygon(h).area > 6: c0 = Polygon(h).centroid; g = g.difference(LineString([(c0.x, c0.y), (c0.x, self.predio.bounds[3] + 1)]).buffer(0.05))
                 for j, q in enumerate(partes(g)):
-                    if q.area > 6: self._al_plano(f'plano/arriate-{k + 1}' + (f'-{j + 1}' if j else ''), Polygon(q.exterior), {'leisure': 'garden', 'source': 'Suelo verde supuesto bajo las masas arboladas de Meta/WRI; el plano oficial no pinta jardines.'})
+                    if q.area > 6: self._al_plano(f'plano/arriate-{k + 1}' + (f'-{j + 1}' if j else ''), Polygon(q.exterior), {'leisure': 'garden', 'source': 'Suelo verde supuesto bajo las masas arboladas de Meta/WRI, donde el plano oficial no pinta jardín.'})
         esc('huellas-plano.json', {'nota': 'Huellas y superficies medidas sobre el plano oficial de la escuela y colocadas en grados con el ajuste a OpenStreetMap. «source» dice de dónde sale cada una. No son un levantamiento.', 'plano': self.trazo['fuente'], 'ajuste': self.residuo, 'elementos': self.plano})
         esc('correspondencia.json', {'fuente': fuente, 'edificios': self.edificios, 'excluir': self.excluir, 'omitidos': self.omitidos, **({'barda': self.barda} if self.barda else {})})
         esc('arquitectura.json', {'nota': 'Piezas propias de la escuela. certeza: huella (dato vectorial), plano (medido sobre el plano oficial), foto (se ve en foto, posición aproximada), aproximado o decorativo.', 'edificios': {}, 'piezas': self.piezas})
