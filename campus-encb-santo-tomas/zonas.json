@@ -1,0 +1,3078 @@
+{
+ "plantel": "encb-santo-tomas",
+ "unidades": "metros desde el origen de maqueta.json; x al este y z al sur",
+ "superficiePredio": 48830,
+ "superficiePorZona": 976.6,
+ "metodo": "Bisección sucesiva del predio en partes de igual superficie. Ninguna zona sale del lindero.",
+ "zonas": [
+  {
+   "id": "Z01",
+   "area": 976.6,
+   "poligono": [
+    [
+     178.81,
+     -120.46
+    ],
+    [
+     167.35,
+     -122
+    ],
+    [
+     137.18,
+     -84.88
+    ],
+    [
+     178.81,
+     -84.88
+    ]
+   ],
+   "centro": [
+    164.01,
+    -99.73
+   ],
+   "edificado": 0.14,
+   "arboles": 25,
+   "autos": 0,
+   "hay": [
+    "Subestación receptora",
+    "Parasitología, Inmunología y Factor de Transferencia",
+    "Construcción sin identificar",
+    "Área verde",
+    "25 árboles",
+    "barda"
+   ],
+   "hecho": [
+    "volumen de 1 nivel de muros ciegos",
+    "volumen de 2 niveles con ventana corrida",
+    "volumen de 1 nivel",
+    "césped",
+    "copas con altura medida",
+    "reja"
+   ],
+   "fuentes": [
+    "Plano",
+    "Fotos",
+    "OSM",
+    "Overture",
+    "Meta/WRI"
+   ],
+   "falta": [
+    "niveles de «Subestación receptora»",
+    "fachada de «Subestación receptora»",
+    "niveles de «Parasitología, Inmunología y Factor de Transferencia»",
+    "fachada de «Parasitología, Inmunología y Factor de Transferencia»",
+    "uso de la construcción sin identificar"
+   ]
+  },
+  {
+   "id": "Z02",
+   "area": 976.6,
+   "poligono": [
+    [
+     231.69,
+     -98.72
+    ],
+    [
+     233.62,
+     -113.12
+    ],
+    [
+     184.71,
+     -119.67
+    ],
+    [
+     178.81,
+     -120.46
+    ],
+    [
+     178.81,
+     -98.72
+    ]
+   ],
+   "centro": [
+    203.95,
+    -107.94
+   ],
+   "edificado": 0.88,
+   "arboles": 2,
+   "autos": 0,
+   "hay": [
+    "Departamento de Bioquímica",
+    "Cobertizo 1 de Bioquímica",
+    "2 árboles",
+    "barda"
+   ],
+   "hecho": [
+    "volumen de 2 niveles con ventana corrida",
+    "techumbre sobre apoyos",
+    "copas con altura medida",
+    "reja"
+   ],
+   "fuentes": [
+    "OSM",
+    "Plano",
+    "Fotos",
+    "Meta/WRI"
+   ],
+   "falta": [
+    "niveles de «Departamento de Bioquímica»",
+    "fachada de «Departamento de Bioquímica»",
+    "fachada de «Cobertizo 1 de Bioquímica»"
+   ]
+  },
+  {
+   "id": "Z03",
+   "area": 976.6,
+   "poligono": [
+    [
+     -8.98,
+     -50.81
+    ],
+    [
+     -8.98,
+     -80.02
+    ],
+    [
+     -19.52,
+     -81.42
+    ],
+    [
+     -28.85,
+     -80.76
+    ],
+    [
+     -45.91,
+     -65.27
+    ],
+    [
+     -45.91,
+     -50.81
+    ]
+   ],
+   "centro": [
+    -25.72,
+    -64.5
+   ],
+   "edificado": 0.12,
+   "arboles": 11,
+   "autos": 0,
+   "hay": [
+    "Incinerador",
+    "Contenedor de Basura",
+    "Almacén Temporal de Residuos",
+    "Calderas",
+    "Área verde",
+    "11 árboles",
+    "barda"
+   ],
+   "hecho": [
+    "volumen de 1 nivel de muros ciegos",
+    "volumen de 1 nivel con ventanas",
+    "césped",
+    "copas con altura medida",
+    "reja"
+   ],
+   "fuentes": [
+    "Google",
+    "Fotos",
+    "Plano",
+    "OSM",
+    "Meta/WRI"
+   ],
+   "falta": [
+    "niveles de «Incinerador»",
+    "fachada de «Incinerador»",
+    "niveles de «Contenedor de Basura»",
+    "fachada de «Contenedor de Basura»",
+    "niveles de «Almacén Temporal de Residuos»",
+    "fachada de «Almacén Temporal de Residuos»",
+    "niveles de «Calderas»",
+    "fachada de «Calderas»"
+   ]
+  },
+  {
+   "id": "Z04",
+   "area": 976.6,
+   "poligono": [
+    [
+     41.2,
+     -73.38
+    ],
+    [
+     -8.98,
+     -80.02
+    ],
+    [
+     -8.98,
+     -57.24
+    ],
+    [
+     41.2,
+     -57.24
+    ]
+   ],
+   "centro": [
+    14.68,
+    -67.07
+   ],
+   "edificado": 0.07,
+   "arboles": 22,
+   "autos": 0,
+   "hay": [
+    "Biblioteca, SEPI e Informática",
+    "Área verde",
+    "22 árboles",
+    "barda"
+   ],
+   "hecho": [
+    "volumen de 2 niveles con ventana corrida",
+    "césped",
+    "copas con altura medida",
+    "reja"
+   ],
+   "fuentes": [
+    "OSM",
+    "Fotos",
+    "Plano",
+    "Meta/WRI"
+   ],
+   "falta": [
+    "fachada de «Biblioteca, SEPI e Informática»"
+   ]
+  },
+  {
+   "id": "Z05",
+   "area": 976.6,
+   "poligono": [
+    [
+     137.18,
+     -84.88
+    ],
+    [
+     118.37,
+     -61.74
+    ],
+    [
+     118.37,
+     -48.96
+    ],
+    [
+     151.62,
+     -48.96
+    ],
+    [
+     151.62,
+     -84.88
+    ]
+   ],
+   "centro": [
+    137.3,
+    -64.63
+   ],
+   "edificado": 0.04,
+   "arboles": 29,
+   "autos": 0,
+   "hay": [
+    "Construcción sin identificar",
+    "Área verde",
+    "29 árboles",
+    "barda"
+   ],
+   "hecho": [
+    "volumen de 1 nivel",
+    "césped",
+    "copas con altura medida",
+    "reja"
+   ],
+   "fuentes": [
+    "Overture",
+    "Plano",
+    "Meta/WRI",
+    "OSM"
+   ],
+   "falta": [
+    "uso de la construcción sin identificar"
+   ]
+  },
+  {
+   "id": "Z06",
+   "area": 976.6,
+   "poligono": [
+    [
+     151.62,
+     -48.96
+    ],
+    [
+     178.81,
+     -48.96
+    ],
+    [
+     178.81,
+     -84.88
+    ],
+    [
+     151.62,
+     -84.88
+    ]
+   ],
+   "centro": [
+    165.21,
+    -66.92
+   ],
+   "edificado": 0.57,
+   "arboles": 16,
+   "autos": 0,
+   "hay": [
+    "Parasitología, Inmunología y Factor de Transferencia",
+    "Área verde",
+    "16 árboles"
+   ],
+   "hecho": [
+    "volumen de 2 niveles con ventana corrida",
+    "césped",
+    "copas con altura medida"
+   ],
+   "fuentes": [
+    "OSM",
+    "Fotos",
+    "Plano",
+    "Meta/WRI"
+   ],
+   "falta": [
+    "niveles de «Parasitología, Inmunología y Factor de Transferencia»",
+    "fachada de «Parasitología, Inmunología y Factor de Transferencia»"
+   ]
+  },
+  {
+   "id": "Z07",
+   "area": 976.6,
+   "poligono": [
+    [
+     198.43,
+     -98.72
+    ],
+    [
+     178.81,
+     -98.72
+    ],
+    [
+     178.81,
+     -48.96
+    ],
+    [
+     198.43,
+     -48.96
+    ]
+   ],
+   "centro": [
+    188.62,
+    -73.84
+   ],
+   "edificado": 0.39,
+   "arboles": 1,
+   "autos": 0,
+   "hay": [
+    "Parasitología, Inmunología y Factor de Transferencia",
+    "Cobertizo 1 de Bioquímica",
+    "Cobertizo 2 de Bioquímica",
+    "Área verde",
+    "Área recreativa con sombrillas 4",
+    "Sombrilla 22",
+    "Sombrilla 22 lona",
+    "Sombrilla 22 mesa",
+    "1 árbol"
+   ],
+   "hecho": [
+    "volumen de 2 niveles con ventana corrida",
+    "techumbre sobre apoyos",
+    "césped",
+    "piso",
+    "copas con altura medida"
+   ],
+   "fuentes": [
+    "OSM",
+    "Fotos",
+    "Plano",
+    "Meta/WRI"
+   ],
+   "falta": [
+    "niveles de «Parasitología, Inmunología y Factor de Transferencia»",
+    "fachada de «Parasitología, Inmunología y Factor de Transferencia»",
+    "fachada de «Cobertizo 1 de Bioquímica»",
+    "fachada de «Cobertizo 2 de Bioquímica»",
+    "lugar exacto de sombrilla 22 mesa"
+   ]
+  },
+  {
+   "id": "Z08",
+   "area": 976.6,
+   "poligono": [
+    [
+     203.46,
+     -48.96
+    ],
+    [
+     208.08,
+     -75.24
+    ],
+    [
+     227.97,
+     -71.32
+    ],
+    [
+     231.26,
+     -95.47
+    ],
+    [
+     231.69,
+     -98.72
+    ],
+    [
+     198.43,
+     -98.72
+    ],
+    [
+     198.43,
+     -48.96
+    ]
+   ],
+   "centro": [
+    212.2,
+    -81.95
+   ],
+   "edificado": 0.1,
+   "arboles": 25,
+   "autos": 0,
+   "hay": [
+    "Cobertizo 2 de Bioquímica",
+    "Departamento de Bioquímica",
+    "Área verde",
+    "Área recreativa con sombrillas 4",
+    "Sombrilla 20",
+    "Sombrilla 20 lona",
+    "Sombrilla 20 mesa",
+    "Sombrilla 21",
+    "Sombrilla 21 lona",
+    "Sombrilla 21 mesa",
+    "Sombrilla 23",
+    "Sombrilla 23 lona",
+    "Sombrilla 23 mesa",
+    "25 árboles",
+    "barda"
+   ],
+   "hecho": [
+    "techumbre sobre apoyos",
+    "volumen de 2 niveles con ventana corrida",
+    "césped",
+    "piso",
+    "copas con altura medida",
+    "reja"
+   ],
+   "fuentes": [
+    "OSM",
+    "Plano",
+    "Fotos",
+    "Meta/WRI"
+   ],
+   "falta": [
+    "fachada de «Cobertizo 2 de Bioquímica»",
+    "niveles de «Departamento de Bioquímica»",
+    "fachada de «Departamento de Bioquímica»",
+    "lugar exacto de sombrilla 20 mesa",
+    "lugar exacto de sombrilla 21 mesa",
+    "lugar exacto de sombrilla 23 mesa"
+   ]
+  },
+  {
+   "id": "Z09",
+   "area": 976.6,
+   "poligono": [
+    [
+     -45.91,
+     -65.27
+    ],
+    [
+     -50.65,
+     -60.97
+    ],
+    [
+     -75.16,
+     -41.58
+    ],
+    [
+     -85.17,
+     -33.79
+    ],
+    [
+     -85.17,
+     -24.37
+    ],
+    [
+     -45.91,
+     -24.37
+    ]
+   ],
+   "centro": [
+    -61.44,
+    -38.43
+   ],
+   "edificado": 0.56,
+   "arboles": 6,
+   "autos": 0,
+   "hay": [
+    "Innovación Educativa y jefaturas de carrera",
+    "Gimnasio de la ENCB",
+    "Área verde",
+    "Área recreativa con sombrillas 1",
+    "Sombrilla 10",
+    "Sombrilla 10 lona",
+    "Sombrilla 10 mesa",
+    "Sombrilla 12",
+    "Sombrilla 12 lona",
+    "Sombrilla 12 mesa",
+    "Sombrilla 13",
+    "Sombrilla 13 lona",
+    "Sombrilla 13 mesa",
+    "Sombrilla 14",
+    "Sombrilla 14 lona",
+    "Sombrilla 14 mesa",
+    "6 árboles",
+    "barda"
+   ],
+   "hecho": [
+    "volumen de 2 niveles con ventana corrida",
+    "volumen de 1 nivel con ventana corrida",
+    "césped",
+    "piso",
+    "copas con altura medida",
+    "reja"
+   ],
+   "fuentes": [
+    "OSM",
+    "Fotos",
+    "Plano",
+    "Meta/WRI"
+   ],
+   "falta": [
+    "niveles de «Innovación Educativa y jefaturas de carrera»",
+    "fachada de «Innovación Educativa y jefaturas de carrera»",
+    "niveles de «Gimnasio de la ENCB»",
+    "fachada de «Gimnasio de la ENCB»",
+    "lugar exacto de sombrilla 10 mesa",
+    "lugar exacto de sombrilla 12 mesa",
+    "lugar exacto de sombrilla 13 mesa",
+    "lugar exacto de sombrilla 14 mesa"
+   ]
+  },
+  {
+   "id": "Z10",
+   "area": 976.6,
+   "poligono": [
+    [
+     -8.98,
+     -24.37
+    ],
+    [
+     -8.98,
+     -50.81
+    ],
+    [
+     -45.91,
+     -50.81
+    ],
+    [
+     -45.91,
+     -24.37
+    ]
+   ],
+   "centro": [
+    -27.45,
+    -37.59
+   ],
+   "edificado": 0.28,
+   "arboles": 10,
+   "autos": 0,
+   "hay": [
+    "Innovación Educativa y jefaturas de carrera",
+    "Gimnasio de la ENCB",
+    "Construcción sin identificar",
+    "Calderas",
+    "Área verde",
+    "10 árboles"
+   ],
+   "hecho": [
+    "volumen de 2 niveles con ventana corrida",
+    "volumen de 1 nivel con ventana corrida",
+    "volumen de 1 nivel",
+    "volumen de 1 nivel con ventanas",
+    "césped",
+    "copas con altura medida"
+   ],
+   "fuentes": [
+    "OSM",
+    "Fotos",
+    "Plano",
+    "Overture",
+    "Meta/WRI"
+   ],
+   "falta": [
+    "niveles de «Innovación Educativa y jefaturas de carrera»",
+    "fachada de «Innovación Educativa y jefaturas de carrera»",
+    "niveles de «Gimnasio de la ENCB»",
+    "fachada de «Gimnasio de la ENCB»",
+    "uso de la construcción sin identificar",
+    "niveles de «Calderas»",
+    "fachada de «Calderas»"
+   ]
+  },
+  {
+   "id": "Z11",
+   "area": 976.6,
+   "poligono": [
+    [
+     -8.98,
+     -57.24
+    ],
+    [
+     -8.98,
+     -18.31
+    ],
+    [
+     16.11,
+     -18.31
+    ],
+    [
+     16.11,
+     -57.24
+    ]
+   ],
+   "centro": [
+    3.56,
+    -37.78
+   ],
+   "edificado": 0.62,
+   "arboles": 9,
+   "autos": 0,
+   "hay": [
+    "Calderas",
+    "Cobertizo entre Calderas y Biblioteca",
+    "Edificio 28",
+    "Biblioteca, SEPI e Informática",
+    "Bioterio Central",
+    "Área verde",
+    "9 árboles"
+   ],
+   "hecho": [
+    "volumen de 1 nivel con ventanas",
+    "techumbre sobre apoyos",
+    "volumen de 2 niveles con ventana corrida",
+    "césped",
+    "copas con altura medida"
+   ],
+   "fuentes": [
+    "OSM",
+    "Fotos",
+    "Plano",
+    "Meta/WRI"
+   ],
+   "falta": [
+    "niveles de «Calderas»",
+    "fachada de «Calderas»",
+    "fachada de «Cobertizo entre Calderas y Biblioteca»",
+    "niveles de «Edificio 28»",
+    "fachada de «Edificio 28»",
+    "uso de «Edificio 28»",
+    "fachada de «Biblioteca, SEPI e Informática»",
+    "niveles de «Bioterio Central»",
+    "fachada de «Bioterio Central»"
+   ]
+  },
+  {
+   "id": "Z12",
+   "area": 976.6,
+   "poligono": [
+    [
+     16.11,
+     -18.31
+    ],
+    [
+     41.2,
+     -18.31
+    ],
+    [
+     41.2,
+     -57.24
+    ],
+    [
+     16.11,
+     -57.24
+    ]
+   ],
+   "centro": [
+    28.65,
+    -37.78
+   ],
+   "edificado": 0.57,
+   "arboles": 5,
+   "autos": 0,
+   "hay": [
+    "Biblioteca, SEPI e Informática",
+    "Paso cubierto de la Biblioteca",
+    "Área recreativa con sombrillas 2",
+    "Área verde",
+    "Sombrilla 18",
+    "Sombrilla 18 lona",
+    "Sombrilla 18 mesa",
+    "5 árboles"
+   ],
+   "hecho": [
+    "volumen de 2 niveles con ventana corrida",
+    "techumbre sobre apoyos",
+    "piso",
+    "césped",
+    "copas con altura medida"
+   ],
+   "fuentes": [
+    "OSM",
+    "Fotos",
+    "Plano",
+    "Meta/WRI"
+   ],
+   "falta": [
+    "fachada de «Biblioteca, SEPI e Informática»",
+    "fachada de «Paso cubierto de la Biblioteca»",
+    "lugar exacto de sombrilla 18 mesa"
+   ]
+  },
+  {
+   "id": "Z13",
+   "area": 976.6,
+   "poligono": [
+    [
+     59.44,
+     -70.27
+    ],
+    [
+     42.94,
+     -73.15
+    ],
+    [
+     41.2,
+     -73.38
+    ],
+    [
+     41.2,
+     -18.31
+    ],
+    [
+     59.44,
+     -18.31
+    ]
+   ],
+   "centro": [
+    50.23,
+    -45.09
+   ],
+   "edificado": 0,
+   "arboles": 25,
+   "autos": 0,
+   "hay": [
+    "Área verde",
+    "25 árboles",
+    "barda"
+   ],
+   "hecho": [
+    "césped",
+    "copas con altura medida",
+    "reja"
+   ],
+   "fuentes": [
+    "Plano",
+    "Meta/WRI",
+    "OSM"
+   ],
+   "falta": []
+  },
+  {
+   "id": "Z14",
+   "area": 976.6,
+   "poligono": [
+    [
+     82.6,
+     -18.31
+    ],
+    [
+     66.16,
+     -18.31
+    ],
+    [
+     82.6,
+     -39.54
+    ],
+    [
+     82.6,
+     -65.17
+    ],
+    [
+     71.89,
+     -68.09
+    ],
+    [
+     59.44,
+     -70.27
+    ],
+    [
+     59.44,
+     -18.31
+    ],
+    [
+     82.6,
+     -18.31
+    ]
+   ],
+   "centro": [
+    69.7,
+    -46.36
+   ],
+   "edificado": 0,
+   "arboles": 29,
+   "autos": 0,
+   "hay": [
+    "Área verde",
+    "29 árboles",
+    "barda"
+   ],
+   "hecho": [
+    "césped",
+    "copas con altura medida",
+    "reja"
+   ],
+   "fuentes": [
+    "Plano",
+    "Meta/WRI",
+    "OSM"
+   ],
+   "falta": []
+  },
+  {
+   "id": "Z15",
+   "area": 976.6,
+   "poligono": [
+    [
+     118.37,
+     -18.31
+    ],
+    [
+     118.37,
+     -61.74
+    ],
+    [
+     83.08,
+     -18.31
+    ],
+    [
+     82.6,
+     -18.31
+    ],
+    [
+     82.6,
+     -39.54
+    ],
+    [
+     99.01,
+     -60.71
+    ],
+    [
+     82.6,
+     -65.17
+    ],
+    [
+     82.6,
+     -18.31
+    ]
+   ],
+   "centro": [
+    102.61,
+    -37.6
+   ],
+   "edificado": 0.1,
+   "arboles": 27,
+   "autos": 0,
+   "hay": [
+    "Invernadero 46",
+    "Invernadero 45",
+    "Colecciones",
+    "Área verde",
+    "27 árboles",
+    "barda"
+   ],
+   "hecho": [
+    "volumen de 1 nivel con cancel de vidrio",
+    "volumen de 1 nivel con ventana corrida",
+    "césped",
+    "copas con altura medida",
+    "reja"
+   ],
+   "fuentes": [
+    "Plano",
+    "OSM",
+    "Fotos",
+    "Meta/WRI"
+   ],
+   "falta": [
+    "niveles de «Invernadero 46»",
+    "fachada de «Invernadero 46»",
+    "niveles de «Invernadero 45»",
+    "fachada de «Invernadero 45»",
+    "niveles de «Colecciones»",
+    "fachada de «Colecciones»"
+   ]
+  },
+  {
+   "id": "Z16",
+   "area": 976.6,
+   "poligono": [
+    [
+     197.17,
+     -13.2
+    ],
+    [
+     203.46,
+     -48.96
+    ],
+    [
+     173,
+     -48.96
+    ],
+    [
+     173,
+     -13.2
+    ]
+   ],
+   "centro": [
+    186.72,
+    -31.77
+   ],
+   "edificado": 0.13,
+   "arboles": 25,
+   "autos": 0,
+   "hay": [
+    "Invernadero 44",
+    "Área verde",
+    "25 árboles",
+    "barda"
+   ],
+   "hecho": [
+    "volumen de 1 nivel con cancel de vidrio",
+    "césped",
+    "copas con altura medida",
+    "reja"
+   ],
+   "fuentes": [
+    "OSM",
+    "Plano",
+    "Meta/WRI"
+   ],
+   "falta": [
+    "niveles de «Invernadero 44»",
+    "fachada de «Invernadero 44»"
+   ]
+  },
+  {
+   "id": "Z17",
+   "area": 976.6,
+   "poligono": [
+    [
+     -85.17,
+     7.83
+    ],
+    [
+     -85.17,
+     -33.79
+    ],
+    [
+     -119.94,
+     -6.72
+    ],
+    [
+     -119.94,
+     7.83
+    ]
+   ],
+   "centro": [
+    -99.76,
+    -7.3
+   ],
+   "edificado": 0.29,
+   "arboles": 11,
+   "autos": 0,
+   "hay": [
+    "Subestación derivada de 500 kVA",
+    "Subestación",
+    "Hidroneumático",
+    "Construcción sin identificar",
+    "Insectario",
+    "Cisterna",
+    "Bioterio de Bioquímica",
+    "Área verde",
+    "11 árboles",
+    "barda"
+   ],
+   "hecho": [
+    "volumen de 1 nivel de muros ciegos",
+    "volumen de 1 nivel",
+    "césped",
+    "copas con altura medida",
+    "reja"
+   ],
+   "fuentes": [
+    "Plano",
+    "Fotos",
+    "Overture",
+    "OSM",
+    "Meta/WRI"
+   ],
+   "falta": [
+    "niveles de «Subestación derivada de 500 kVA»",
+    "fachada de «Subestación derivada de 500 kVA»",
+    "niveles de «Subestación»",
+    "fachada de «Subestación»",
+    "niveles de «Hidroneumático»",
+    "fachada de «Hidroneumático»",
+    "uso de la construcción sin identificar",
+    "niveles de «Insectario»",
+    "fachada de «Insectario»",
+    "niveles de «Bioterio de Bioquímica»",
+    "fachada de «Bioterio de Bioquímica»"
+   ]
+  },
+  {
+   "id": "Z18",
+   "area": 976.6,
+   "poligono": [
+    [
+     -59.77,
+     -24.37
+    ],
+    [
+     -85.17,
+     -24.37
+    ],
+    [
+     -85.17,
+     14.09
+    ],
+    [
+     -59.77,
+     14.09
+    ]
+   ],
+   "centro": [
+    -72.47,
+    -5.14
+   ],
+   "edificado": 0.13,
+   "arboles": 24,
+   "autos": 0,
+   "hay": [
+    "Cisterna",
+    "Laboratorios 13, módulo 2",
+    "Laboratorios 13, módulo 3",
+    "Laboratorios 13, módulo 4",
+    "Área verde",
+    "Área recreativa con sombrillas 1",
+    "Sombrilla 11",
+    "Sombrilla 11 lona",
+    "Sombrilla 11 mesa",
+    "24 árboles"
+   ],
+   "hecho": [
+    "volumen de 1 nivel de muros ciegos",
+    "volumen de 1 nivel con ventanas",
+    "césped",
+    "piso",
+    "copas con altura medida"
+   ],
+   "fuentes": [
+    "OSM",
+    "Plano",
+    "Fotos",
+    "Meta/WRI"
+   ],
+   "falta": [
+    "niveles de «Laboratorios 13, módulo 2»",
+    "fachada de «Laboratorios 13, módulo 2»",
+    "niveles de «Laboratorios 13, módulo 3»",
+    "fachada de «Laboratorios 13, módulo 3»",
+    "niveles de «Laboratorios 13, módulo 4»",
+    "fachada de «Laboratorios 13, módulo 4»",
+    "lugar exacto de sombrilla 11 mesa"
+   ]
+  },
+  {
+   "id": "Z19",
+   "area": 976.6,
+   "poligono": [
+    [
+     -34.38,
+     -24.37
+    ],
+    [
+     -59.77,
+     -24.37
+    ],
+    [
+     -59.77,
+     14.09
+    ],
+    [
+     -34.38,
+     14.09
+    ]
+   ],
+   "centro": [
+    -47.08,
+    -5.14
+   ],
+   "edificado": 0.6,
+   "arboles": 8,
+   "autos": 0,
+   "hay": [
+    "Extensión y Apoyos Educativos, Servicio Social",
+    "Gimnasio de la ENCB",
+    "Edificio 27",
+    "Área verde",
+    "8 árboles"
+   ],
+   "hecho": [
+    "volumen de 2 niveles con ventana corrida",
+    "volumen de 1 nivel con ventana corrida",
+    "césped",
+    "copas con altura medida"
+   ],
+   "fuentes": [
+    "OSM",
+    "Fotos",
+    "Plano",
+    "Meta/WRI"
+   ],
+   "falta": [
+    "niveles de «Extensión y Apoyos Educativos, Servicio Social»",
+    "fachada de «Extensión y Apoyos Educativos, Servicio Social»",
+    "niveles de «Gimnasio de la ENCB»",
+    "fachada de «Gimnasio de la ENCB»",
+    "niveles de «Edificio 27»",
+    "fachada de «Edificio 27»",
+    "uso de «Edificio 27»"
+   ]
+  },
+  {
+   "id": "Z20",
+   "area": 976.6,
+   "poligono": [
+    [
+     -8.98,
+     14.09
+    ],
+    [
+     -8.98,
+     -24.37
+    ],
+    [
+     -34.38,
+     -24.37
+    ],
+    [
+     -34.38,
+     14.09
+    ]
+   ],
+   "centro": [
+    -21.68,
+    -5.14
+   ],
+   "edificado": 0.7,
+   "arboles": 9,
+   "autos": 0,
+   "hay": [
+    "Gimnasio de la ENCB",
+    "Edificio 27",
+    "Anexo del gimnasio",
+    "Área verde",
+    "9 árboles"
+   ],
+   "hecho": [
+    "volumen de 1 nivel con ventana corrida",
+    "volumen de 2 niveles con ventana corrida",
+    "volumen de 1 nivel de muros ciegos",
+    "césped",
+    "copas con altura medida"
+   ],
+   "fuentes": [
+    "OSM",
+    "Plano",
+    "Fotos",
+    "Meta/WRI"
+   ],
+   "falta": [
+    "niveles de «Gimnasio de la ENCB»",
+    "fachada de «Gimnasio de la ENCB»",
+    "niveles de «Edificio 27»",
+    "fachada de «Edificio 27»",
+    "uso de «Edificio 27»",
+    "niveles de «Anexo del gimnasio»",
+    "fachada de «Anexo del gimnasio»"
+   ]
+  },
+  {
+   "id": "Z21",
+   "area": 976.6,
+   "poligono": [
+    [
+     39.17,
+     1.97
+    ],
+    [
+     39.17,
+     -18.31
+    ],
+    [
+     -8.98,
+     -18.31
+    ],
+    [
+     -8.98,
+     1.97
+    ]
+   ],
+   "centro": [
+    15.1,
+    -8.17
+   ],
+   "edificado": 0.69,
+   "arboles": 8,
+   "autos": 0,
+   "hay": [
+    "Edificio 27",
+    "Edificio 28",
+    "Bioterio Central",
+    "Área verde",
+    "Área recreativa con sombrillas 2",
+    "Sombrilla 15",
+    "Sombrilla 15 lona",
+    "Sombrilla 15 mesa",
+    "Sombrilla 16",
+    "Sombrilla 16 lona",
+    "Sombrilla 16 mesa",
+    "Sombrilla 17",
+    "Sombrilla 17 lona",
+    "Sombrilla 17 mesa",
+    "8 árboles"
+   ],
+   "hecho": [
+    "volumen de 2 niveles con ventana corrida",
+    "césped",
+    "piso",
+    "copas con altura medida"
+   ],
+   "fuentes": [
+    "OSM",
+    "Fotos",
+    "Plano",
+    "Meta/WRI"
+   ],
+   "falta": [
+    "niveles de «Edificio 27»",
+    "fachada de «Edificio 27»",
+    "uso de «Edificio 27»",
+    "niveles de «Edificio 28»",
+    "fachada de «Edificio 28»",
+    "uso de «Edificio 28»",
+    "niveles de «Bioterio Central»",
+    "fachada de «Bioterio Central»",
+    "lugar exacto de sombrilla 15 mesa",
+    "lugar exacto de sombrilla 16 mesa",
+    "lugar exacto de sombrilla 17 mesa"
+   ]
+  },
+  {
+   "id": "Z22",
+   "area": 976.6,
+   "poligono": [
+    [
+     118.37,
+     5.09
+    ],
+    [
+     118.37,
+     -18.31
+    ],
+    [
+     83.08,
+     -18.31
+    ],
+    [
+     74.88,
+     -8.22
+    ],
+    [
+     74.88,
+     5.09
+    ]
+   ],
+   "centro": [
+    97.43,
+    -6.26
+   ],
+   "edificado": 0.49,
+   "arboles": 10,
+   "autos": 0,
+   "hay": [
+    "Departamento de Microbiología",
+    "Invernadero 46",
+    "Subestación de 400 kVA",
+    "Área verde",
+    "10 árboles",
+    "barda"
+   ],
+   "hecho": [
+    "volumen de 2 niveles con ventana corrida",
+    "volumen de 1 nivel con cancel de vidrio",
+    "volumen de 1 nivel de muros ciegos",
+    "césped",
+    "copas con altura medida",
+    "reja"
+   ],
+   "fuentes": [
+    "OSM",
+    "Fotos",
+    "Plano",
+    "Meta/WRI"
+   ],
+   "falta": [
+    "niveles de «Departamento de Microbiología»",
+    "fachada de «Departamento de Microbiología»",
+    "niveles de «Invernadero 46»",
+    "fachada de «Invernadero 46»",
+    "niveles de «Subestación de 400 kVA»",
+    "fachada de «Subestación de 400 kVA»"
+   ]
+  },
+  {
+   "id": "Z23",
+   "area": 976.6,
+   "poligono": [
+    [
+     145.68,
+     -48.96
+    ],
+    [
+     118.37,
+     -48.96
+    ],
+    [
+     118.37,
+     -13.2
+    ],
+    [
+     145.68,
+     -13.2
+    ]
+   ],
+   "centro": [
+    132.03,
+    -31.08
+   ],
+   "edificado": 0.45,
+   "arboles": 17,
+   "autos": 0,
+   "hay": [
+    "Colecciones",
+    "Archivo Histórico",
+    "Área verde",
+    "17 árboles"
+   ],
+   "hecho": [
+    "volumen de 1 nivel con ventana corrida",
+    "césped",
+    "copas con altura medida"
+   ],
+   "fuentes": [
+    "OSM",
+    "Fotos",
+    "Plano",
+    "Meta/WRI"
+   ],
+   "falta": [
+    "niveles de «Colecciones»",
+    "fachada de «Colecciones»",
+    "niveles de «Archivo Histórico»",
+    "fachada de «Archivo Histórico»"
+   ]
+  },
+  {
+   "id": "Z24",
+   "area": 976.6,
+   "poligono": [
+    [
+     159.76,
+     10.39
+    ],
+    [
+     159.76,
+     -13.2
+    ],
+    [
+     118.37,
+     -13.2
+    ],
+    [
+     118.37,
+     10.39
+    ]
+   ],
+   "centro": [
+    139.07,
+    -1.41
+   ],
+   "edificado": 0.42,
+   "arboles": 17,
+   "autos": 0,
+   "hay": [
+    "Departamento de Microbiología",
+    "Botánica y Zoología",
+    "Área verde",
+    "17 árboles"
+   ],
+   "hecho": [
+    "volumen de 2 niveles con ventana corrida",
+    "césped",
+    "copas con altura medida"
+   ],
+   "fuentes": [
+    "OSM",
+    "Fotos",
+    "Plano",
+    "Meta/WRI"
+   ],
+   "falta": [
+    "niveles de «Departamento de Microbiología»",
+    "fachada de «Departamento de Microbiología»",
+    "niveles de «Botánica y Zoología»",
+    "fachada de «Botánica y Zoología»"
+   ]
+  },
+  {
+   "id": "Z25",
+   "area": 976.6,
+   "poligono": [
+    [
+     173,
+     -48.96
+    ],
+    [
+     145.68,
+     -48.96
+    ],
+    [
+     145.68,
+     -13.2
+    ],
+    [
+     173,
+     -13.2
+    ]
+   ],
+   "centro": [
+    159.34,
+    -31.08
+   ],
+   "edificado": 0.19,
+   "arboles": 20,
+   "autos": 0,
+   "hay": [
+    "Colecciones",
+    "Invernadero 44",
+    "Área verde",
+    "20 árboles"
+   ],
+   "hecho": [
+    "volumen de 1 nivel con ventana corrida",
+    "volumen de 1 nivel con cancel de vidrio",
+    "césped",
+    "copas con altura medida"
+   ],
+   "fuentes": [
+    "OSM",
+    "Fotos",
+    "Plano",
+    "Meta/WRI"
+   ],
+   "falta": [
+    "niveles de «Colecciones»",
+    "fachada de «Colecciones»",
+    "niveles de «Invernadero 44»",
+    "fachada de «Invernadero 44»"
+   ]
+  },
+  {
+   "id": "Z26",
+   "area": 976.6,
+   "poligono": [
+    [
+     198.02,
+     12.8
+    ],
+    [
+     199.66,
+     1.05
+    ],
+    [
+     194.81,
+     0.23
+    ],
+    [
+     197.17,
+     -13.2
+    ],
+    [
+     159.76,
+     -13.2
+    ],
+    [
+     159.76,
+     12.8
+    ]
+   ],
+   "centro": [
+    178.57,
+    -0.01
+   ],
+   "edificado": 0.6,
+   "arboles": 4,
+   "autos": 0,
+   "hay": [
+    "Botánica y Zoología",
+    "Invernadero 44",
+    "Invernadero 43, módulo 1",
+    "Área verde",
+    "4 árboles",
+    "barda"
+   ],
+   "hecho": [
+    "volumen de 2 niveles con ventana corrida",
+    "volumen de 1 nivel con cancel de vidrio",
+    "césped",
+    "copas con altura medida",
+    "reja"
+   ],
+   "fuentes": [
+    "OSM",
+    "Fotos",
+    "Plano",
+    "Meta/WRI"
+   ],
+   "falta": [
+    "niveles de «Botánica y Zoología»",
+    "fachada de «Botánica y Zoología»",
+    "niveles de «Invernadero 44»",
+    "fachada de «Invernadero 44»",
+    "niveles de «Invernadero 43, módulo 1»",
+    "fachada de «Invernadero 43, módulo 1»"
+   ]
+  },
+  {
+   "id": "Z27",
+   "area": 976.6,
+   "poligono": [
+    [
+     -119.94,
+     -6.72
+    ],
+    [
+     -121.04,
+     -5.87
+    ],
+    [
+     -154.92,
+     23.12
+    ],
+    [
+     -154.92,
+     36.08
+    ],
+    [
+     -119.94,
+     36.08
+    ]
+   ],
+   "centro": [
+    -134.31,
+    20.78
+   ],
+   "edificado": 0.43,
+   "arboles": 15,
+   "autos": 0,
+   "hay": [
+    "Análisis Clínicos, Servicio Médico y Dental",
+    "Fisiología y Morfología",
+    "Construcción sin identificar",
+    "Mini muro de escalada",
+    "Área verde",
+    "15 árboles",
+    "barda"
+   ],
+   "hecho": [
+    "volumen de 2 niveles con ventana corrida",
+    "volumen de 3 niveles con retícula de marcos",
+    "volumen de 1 nivel",
+    "volumen de 1 nivel de muros ciegos",
+    "césped",
+    "copas con altura medida",
+    "reja"
+   ],
+   "fuentes": [
+    "OSM",
+    "Fotos",
+    "Overture",
+    "Plano",
+    "Meta/WRI"
+   ],
+   "falta": [
+    "niveles de «Análisis Clínicos, Servicio Médico y Dental»",
+    "fachada de «Análisis Clínicos, Servicio Médico y Dental»",
+    "niveles de «Fisiología y Morfología»",
+    "fachada de «Fisiología y Morfología»",
+    "uso de la construcción sin identificar",
+    "niveles de «Mini muro de escalada»",
+    "fachada de «Mini muro de escalada»"
+   ]
+  },
+  {
+   "id": "Z28",
+   "area": 976.6,
+   "poligono": [
+    [
+     -85.17,
+     35.91
+    ],
+    [
+     -85.17,
+     7.83
+    ],
+    [
+     -119.94,
+     7.83
+    ],
+    [
+     -119.94,
+     35.91
+    ]
+   ],
+   "centro": [
+    -102.56,
+    21.87
+   ],
+   "edificado": 0.46,
+   "arboles": 6,
+   "autos": 0,
+   "hay": [
+    "Salones",
+    "Muro de escalada",
+    "Salones y Recursos Financieros",
+    "Construcción sin identificar",
+    "Laboratorios 13, módulo 1",
+    "Área verde",
+    "6 árboles"
+   ],
+   "hecho": [
+    "volumen de 2 niveles con ventana corrida",
+    "volumen de 3 niveles de muros ciegos",
+    "volumen de 3 niveles con ventana corrida",
+    "volumen de 1 nivel",
+    "volumen de 1 nivel con ventanas",
+    "césped",
+    "copas con altura medida"
+   ],
+   "fuentes": [
+    "OSM",
+    "Fotos",
+    "Overture",
+    "Plano",
+    "Meta/WRI"
+   ],
+   "falta": [
+    "niveles de «Salones»",
+    "fachada de «Salones»",
+    "niveles de «Muro de escalada»",
+    "fachada de «Muro de escalada»",
+    "fachada de «Salones y Recursos Financieros»",
+    "uso de la construcción sin identificar",
+    "niveles de «Laboratorios 13, módulo 1»",
+    "fachada de «Laboratorios 13, módulo 1»"
+   ]
+  },
+  {
+   "id": "Z29",
+   "area": 976.6,
+   "poligono": [
+    [
+     39.17,
+     22.25
+    ],
+    [
+     39.17,
+     1.97
+    ],
+    [
+     -8.98,
+     1.97
+    ],
+    [
+     -8.98,
+     22.25
+    ]
+   ],
+   "centro": [
+    15.1,
+    12.11
+   ],
+   "edificado": 0.24,
+   "arboles": 22,
+   "autos": 0,
+   "hay": [
+    "Edificio 28",
+    "Cárcamo",
+    "Biofísica y Laboratorio Central de Instrumentación",
+    "Bioterio Central",
+    "Subestación principal de 500 kVA",
+    "Área verde",
+    "Puente escalera poniente 1",
+    "Puente escalera poniente 2",
+    "Puente escalera poniente 3",
+    "Puente escalera poniente 4",
+    "Puente escalera poniente 5",
+    "Puente escalera poniente 6",
+    "Puente escalera poniente 7",
+    "Puente escalera poniente 8",
+    "Puente escalera poniente 9",
+    "Puente escalera poniente 10",
+    "Puente escalera poniente 11",
+    "Puente escalera poniente 12",
+    "Puente escalera poniente 13",
+    "Puente escalera poniente 14",
+    "Puente escalera poniente 15",
+    "Puente escalera poniente 16",
+    "Puente apoyo 1",
+    "22 árboles"
+   ],
+   "hecho": [
+    "volumen de 2 niveles con ventana corrida",
+    "volumen de 1 nivel de muros ciegos",
+    "césped",
+    "copas con altura medida"
+   ],
+   "fuentes": [
+    "OSM",
+    "Fotos",
+    "Plano",
+    "Meta/WRI"
+   ],
+   "falta": [
+    "niveles de «Edificio 28»",
+    "fachada de «Edificio 28»",
+    "uso de «Edificio 28»",
+    "niveles de «Cárcamo»",
+    "fachada de «Cárcamo»",
+    "niveles de «Biofísica y Laboratorio Central de Instrumentación»",
+    "fachada de «Biofísica y Laboratorio Central de Instrumentación»",
+    "niveles de «Bioterio Central»",
+    "fachada de «Bioterio Central»",
+    "niveles de «Subestación principal de 500 kVA»",
+    "fachada de «Subestación principal de 500 kVA»",
+    "lugar exacto de puente apoyo 1"
+   ]
+  },
+  {
+   "id": "Z30",
+   "area": 976.6,
+   "poligono": [
+    [
+     39.17,
+     22.6
+    ],
+    [
+     55.53,
+     22.2
+    ],
+    [
+     74.88,
+     24.67
+    ],
+    [
+     74.88,
+     -8.22
+    ],
+    [
+     55.87,
+     15.16
+    ],
+    [
+     40.9,
+     14.27
+    ],
+    [
+     62.17,
+     -13.17
+    ],
+    [
+     66.16,
+     -18.31
+    ],
+    [
+     39.17,
+     -18.31
+    ]
+   ],
+   "centro": [
+    55.56,
+    3.99
+   ],
+   "edificado": 0.01,
+   "arboles": 25,
+   "autos": 0,
+   "hay": [
+    "Área verde",
+    "Puente peatonal sobre Plan de Ayala",
+    "Puente baranda n",
+    "Puente baranda s",
+    "Puente escalera oriente 1",
+    "Puente escalera oriente 2",
+    "Puente escalera oriente 3",
+    "Puente escalera oriente 4",
+    "Puente escalera oriente 5",
+    "Puente escalera oriente 6",
+    "Puente escalera oriente 7",
+    "Puente escalera oriente 8",
+    "Puente escalera oriente 9",
+    "Puente escalera oriente 10",
+    "Puente escalera oriente 11",
+    "Puente escalera oriente 12",
+    "Puente escalera oriente 13",
+    "Puente escalera oriente 14",
+    "Puente escalera oriente 15",
+    "Puente escalera oriente 16",
+    "Puente apoyo 2",
+    "25 árboles",
+    "barda"
+   ],
+   "hecho": [
+    "césped",
+    "copas con altura medida",
+    "reja"
+   ],
+   "fuentes": [
+    "Plano",
+    "Meta/WRI",
+    "OSM"
+   ],
+   "falta": [
+    "lugar exacto de puente apoyo 2"
+   ]
+  },
+  {
+   "id": "Z31",
+   "area": 976.6,
+   "poligono": [
+    [
+     74.88,
+     24.67
+    ],
+    [
+     108.46,
+     28.95
+    ],
+    [
+     112.96,
+     30.08
+    ],
+    [
+     118.37,
+     30.89
+    ],
+    [
+     118.37,
+     5.09
+    ],
+    [
+     74.88,
+     5.09
+    ]
+   ],
+   "centro": [
+    97.6,
+    16.39
+   ],
+   "edificado": 0.42,
+   "arboles": 13,
+   "autos": 0,
+   "hay": [
+    "Departamento de Microbiología",
+    "Área verde",
+    "13 árboles",
+    "barda"
+   ],
+   "hecho": [
+    "volumen de 2 niveles con ventana corrida",
+    "césped",
+    "copas con altura medida",
+    "reja"
+   ],
+   "fuentes": [
+    "OSM",
+    "Fotos",
+    "Plano",
+    "Meta/WRI"
+   ],
+   "falta": [
+    "niveles de «Departamento de Microbiología»",
+    "fachada de «Departamento de Microbiología»"
+   ]
+  },
+  {
+   "id": "Z32",
+   "area": 976.6,
+   "poligono": [
+    [
+     118.37,
+     30.89
+    ],
+    [
+     159.76,
+     37.08
+    ],
+    [
+     159.76,
+     10.39
+    ],
+    [
+     118.37,
+     10.39
+    ]
+   ],
+   "centro": [
+    139.97,
+    22.25
+   ],
+   "edificado": 0.42,
+   "arboles": 15,
+   "autos": 0,
+   "hay": [
+    "Departamento de Microbiología",
+    "Botánica y Zoología",
+    "Área verde",
+    "Área recreativa con sombrillas 3",
+    "Sombrilla 19",
+    "Sombrilla 19 lona",
+    "Sombrilla 19 mesa",
+    "15 árboles",
+    "barda"
+   ],
+   "hecho": [
+    "volumen de 2 niveles con ventana corrida",
+    "césped",
+    "piso",
+    "copas con altura medida",
+    "reja"
+   ],
+   "fuentes": [
+    "OSM",
+    "Fotos",
+    "Plano",
+    "Meta/WRI"
+   ],
+   "falta": [
+    "niveles de «Departamento de Microbiología»",
+    "fachada de «Departamento de Microbiología»",
+    "niveles de «Botánica y Zoología»",
+    "fachada de «Botánica y Zoología»",
+    "lugar exacto de sombrilla 19 mesa"
+   ]
+  },
+  {
+   "id": "Z33",
+   "area": 976.6,
+   "poligono": [
+    [
+     159.76,
+     37.08
+    ],
+    [
+     172.77,
+     39.02
+    ],
+    [
+     193.92,
+     42.18
+    ],
+    [
+     195.09,
+     33.81
+    ],
+    [
+     196.31,
+     25.02
+    ],
+    [
+     198.02,
+     12.8
+    ],
+    [
+     159.76,
+     12.8
+    ]
+   ],
+   "centro": [
+    178.49,
+    26.03
+   ],
+   "edificado": 0.68,
+   "arboles": 0,
+   "autos": 0,
+   "hay": [
+    "Botánica y Zoología",
+    "Invernadero 42, módulo 1",
+    "Invernadero 43, módulo 2",
+    "barda"
+   ],
+   "hecho": [
+    "volumen de 2 niveles con ventana corrida",
+    "techumbre sobre apoyos",
+    "volumen de 1 nivel con cancel de vidrio",
+    "reja"
+   ],
+   "fuentes": [
+    "OSM",
+    "Fotos",
+    "Plano"
+   ],
+   "falta": [
+    "niveles de «Botánica y Zoología»",
+    "fachada de «Botánica y Zoología»",
+    "fachada de «Invernadero 42, módulo 1»",
+    "niveles de «Invernadero 43, módulo 2»",
+    "fachada de «Invernadero 43, módulo 2»"
+   ]
+  },
+  {
+   "id": "Z34",
+   "area": 976.6,
+   "poligono": [
+    [
+     -154.92,
+     23.12
+    ],
+    [
+     -202.7,
+     64
+    ],
+    [
+     -154.92,
+     64
+    ]
+   ],
+   "centro": [
+    -170.85,
+    50.37
+   ],
+   "edificado": 0.43,
+   "arboles": 11,
+   "autos": 0,
+   "hay": [
+    "Becas, IMSS y Seguro",
+    "Análisis Clínicos, Servicio Médico y Dental",
+    "Área verde",
+    "11 árboles",
+    "barda"
+   ],
+   "hecho": [
+    "volumen de 1 nivel con ventanas",
+    "volumen de 2 niveles con ventana corrida",
+    "césped",
+    "copas con altura medida",
+    "reja"
+   ],
+   "fuentes": [
+    "OSM",
+    "Plano",
+    "Fotos",
+    "Meta/WRI"
+   ],
+   "falta": [
+    "niveles de «Becas, IMSS y Seguro»",
+    "fachada de «Becas, IMSS y Seguro»",
+    "niveles de «Análisis Clínicos, Servicio Médico y Dental»",
+    "fachada de «Análisis Clínicos, Servicio Médico y Dental»"
+   ]
+  },
+  {
+   "id": "Z35",
+   "area": 976.6,
+   "poligono": [
+    [
+     -154.92,
+     36.08
+    ],
+    [
+     -154.92,
+     64
+    ],
+    [
+     -119.94,
+     64
+    ],
+    [
+     -119.94,
+     36.08
+    ]
+   ],
+   "centro": [
+    -137.43,
+    50.04
+   ],
+   "edificado": 0.63,
+   "arboles": 1,
+   "autos": 0,
+   "hay": [
+    "Análisis Clínicos, Servicio Médico y Dental",
+    "Fisiología y Morfología",
+    "Pagaduría",
+    "Área verde",
+    "1 árbol"
+   ],
+   "hecho": [
+    "volumen de 2 niveles con ventana corrida",
+    "volumen de 3 niveles con retícula de marcos",
+    "volumen de 3 niveles con ventana corrida",
+    "césped",
+    "copas con altura medida"
+   ],
+   "fuentes": [
+    "OSM",
+    "Fotos",
+    "Plano",
+    "Meta/WRI"
+   ],
+   "falta": [
+    "niveles de «Análisis Clínicos, Servicio Médico y Dental»",
+    "fachada de «Análisis Clínicos, Servicio Médico y Dental»",
+    "niveles de «Fisiología y Morfología»",
+    "fachada de «Fisiología y Morfología»",
+    "niveles de «Pagaduría»",
+    "fachada de «Pagaduría»"
+   ]
+  },
+  {
+   "id": "Z36",
+   "area": 976.6,
+   "poligono": [
+    [
+     -85.17,
+     64
+    ],
+    [
+     -85.17,
+     35.91
+    ],
+    [
+     -119.94,
+     35.91
+    ],
+    [
+     -119.94,
+     64
+    ]
+   ],
+   "centro": [
+    -102.56,
+    49.96
+   ],
+   "edificado": 0.57,
+   "arboles": 3,
+   "autos": 0,
+   "hay": [
+    "Pagaduría",
+    "Escalera de caracol del edificio 4",
+    "Edificio de Gobierno",
+    "Salones y Recursos Financieros",
+    "Cafetería",
+    "Área verde",
+    "3 árboles"
+   ],
+   "hecho": [
+    "volumen de 3 niveles con ventana corrida",
+    "volumen de 3 niveles con parteluces",
+    "volumen de 3 niveles con retícula de marcos",
+    "volumen de 1 nivel con cancel de vidrio",
+    "césped",
+    "copas con altura medida"
+   ],
+   "fuentes": [
+    "OSM",
+    "Fotos",
+    "Plano",
+    "Meta/WRI"
+   ],
+   "falta": [
+    "niveles de «Pagaduría»",
+    "fachada de «Pagaduría»",
+    "niveles de «Escalera de caracol del edificio 4»",
+    "niveles de «Edificio de Gobierno»",
+    "fachada de «Edificio de Gobierno»",
+    "fachada de «Salones y Recursos Financieros»",
+    "niveles de «Cafetería»",
+    "fachada de «Cafetería»"
+   ]
+  },
+  {
+   "id": "Z37",
+   "area": 976.6,
+   "poligono": [
+    [
+     -59.77,
+     14.09
+    ],
+    [
+     -85.17,
+     14.09
+    ],
+    [
+     -85.17,
+     52.54
+    ],
+    [
+     -59.77,
+     52.54
+    ]
+   ],
+   "centro": [
+    -72.47,
+    33.32
+   ],
+   "edificado": 0.48,
+   "arboles": 1,
+   "autos": 0,
+   "hay": [
+    "Laboratorios 13, módulo 2",
+    "Cafetería",
+    "Salones",
+    "Laboratorios 13, módulo 3",
+    "Gestión Escolar, Subdirecciones y salones",
+    "Laboratorios 13, módulo 4",
+    "Área verde",
+    "Sombrillas y Ciber Espacio Dinámico de Aprendizaje",
+    "1 árbol"
+   ],
+   "hecho": [
+    "volumen de 1 nivel con ventanas",
+    "volumen de 1 nivel con cancel de vidrio",
+    "volumen de 2 niveles con ventana corrida",
+    "volumen de 3 niveles con ventana corrida",
+    "césped",
+    "piso",
+    "copas con altura medida"
+   ],
+   "fuentes": [
+    "Plano",
+    "Fotos",
+    "OSM",
+    "Meta/WRI"
+   ],
+   "falta": [
+    "niveles de «Laboratorios 13, módulo 2»",
+    "fachada de «Laboratorios 13, módulo 2»",
+    "niveles de «Cafetería»",
+    "fachada de «Cafetería»",
+    "niveles de «Salones»",
+    "fachada de «Salones»",
+    "niveles de «Laboratorios 13, módulo 3»",
+    "fachada de «Laboratorios 13, módulo 3»",
+    "fachada de «Gestión Escolar, Subdirecciones y salones»",
+    "niveles de «Laboratorios 13, módulo 4»",
+    "fachada de «Laboratorios 13, módulo 4»"
+   ]
+  },
+  {
+   "id": "Z38",
+   "area": 976.6,
+   "poligono": [
+    [
+     -34.38,
+     14.09
+    ],
+    [
+     -59.77,
+     14.09
+    ],
+    [
+     -59.77,
+     52.54
+    ],
+    [
+     -34.38,
+     52.54
+    ]
+   ],
+   "centro": [
+    -47.08,
+    33.32
+   ],
+   "edificado": 0.45,
+   "arboles": 4,
+   "autos": 0,
+   "hay": [
+    "Salones",
+    "Química Orgánica e Inorgánica",
+    "Área verde",
+    "Sombrillas y Ciber Espacio Dinámico de Aprendizaje",
+    "Sombrilla 1",
+    "Sombrilla 1 lona",
+    "Sombrilla 1 mesa",
+    "Sombrilla 2",
+    "Sombrilla 2 lona",
+    "Sombrilla 2 mesa",
+    "Sombrilla 3",
+    "Sombrilla 3 lona",
+    "Sombrilla 3 mesa",
+    "Sombrilla 4",
+    "Sombrilla 4 lona",
+    "Sombrilla 4 mesa",
+    "Sombrilla 5",
+    "Sombrilla 5 lona",
+    "Sombrilla 5 mesa",
+    "Sombrilla 6",
+    "Sombrilla 6 lona",
+    "Sombrilla 6 mesa",
+    "Sombrilla 7",
+    "Sombrilla 7 lona",
+    "Sombrilla 7 mesa",
+    "Sombrilla 8",
+    "Sombrilla 8 lona",
+    "Sombrilla 8 mesa",
+    "Sombrilla 9",
+    "Sombrilla 9 lona",
+    "Sombrilla 9 mesa",
+    "4 árboles"
+   ],
+   "hecho": [
+    "volumen de 2 niveles con ventana corrida",
+    "volumen de 3 niveles con ventana corrida",
+    "césped",
+    "piso",
+    "copas con altura medida"
+   ],
+   "fuentes": [
+    "OSM",
+    "Plano",
+    "Fotos",
+    "Meta/WRI"
+   ],
+   "falta": [
+    "niveles de «Salones»",
+    "fachada de «Salones»",
+    "niveles de «Química Orgánica e Inorgánica»",
+    "fachada de «Química Orgánica e Inorgánica»",
+    "lugar exacto de sombrilla 1 mesa",
+    "lugar exacto de sombrilla 2 mesa",
+    "lugar exacto de sombrilla 3 mesa",
+    "lugar exacto de sombrilla 4 mesa",
+    "lugar exacto de sombrilla 5 mesa",
+    "lugar exacto de sombrilla 6 mesa",
+    "lugar exacto de sombrilla 7 mesa",
+    "lugar exacto de sombrilla 8 mesa",
+    "lugar exacto de sombrilla 9 mesa"
+   ]
+  },
+  {
+   "id": "Z39",
+   "area": 976.6,
+   "poligono": [
+    [
+     -8.98,
+     52.54
+    ],
+    [
+     -8.98,
+     14.09
+    ],
+    [
+     -34.38,
+     14.09
+    ],
+    [
+     -34.38,
+     52.54
+    ]
+   ],
+   "centro": [
+    -21.68,
+    33.32
+   ],
+   "edificado": 0.65,
+   "arboles": 0,
+   "autos": 0,
+   "hay": [
+    "Química Orgánica e Inorgánica",
+    "Biofísica y Laboratorio Central de Instrumentación",
+    "C.Q.B. Química Orgánica"
+   ],
+   "hecho": [
+    "volumen de 3 niveles con ventana corrida",
+    "volumen de 2 niveles con ventana corrida",
+    "volumen de 1 nivel con ventanas"
+   ],
+   "fuentes": [
+    "OSM",
+    "Fotos",
+    "Plano"
+   ],
+   "falta": [
+    "niveles de «Química Orgánica e Inorgánica»",
+    "fachada de «Química Orgánica e Inorgánica»",
+    "niveles de «Biofísica y Laboratorio Central de Instrumentación»",
+    "fachada de «Biofísica y Laboratorio Central de Instrumentación»",
+    "niveles de «C.Q.B. Química Orgánica»",
+    "fachada de «C.Q.B. Química Orgánica»"
+   ]
+  },
+  {
+   "id": "Z40",
+   "area": 976.6,
+   "poligono": [
+    [
+     -8.98,
+     68.1
+    ],
+    [
+     33.04,
+     22.75
+    ],
+    [
+     39.17,
+     22.6
+    ],
+    [
+     39.17,
+     22.25
+    ],
+    [
+     -8.98,
+     22.25
+    ]
+   ],
+   "centro": [
+    5.26,
+    37.49
+   ],
+   "edificado": 0.49,
+   "arboles": 14,
+   "autos": 0,
+   "hay": [
+    "Biofísica y Laboratorio Central de Instrumentación",
+    "Área verde",
+    "14 árboles",
+    "barda"
+   ],
+   "hecho": [
+    "volumen de 2 niveles con ventana corrida",
+    "césped",
+    "copas con altura medida",
+    "reja"
+   ],
+   "fuentes": [
+    "OSM",
+    "Plano",
+    "Fotos",
+    "Meta/WRI"
+   ],
+   "falta": [
+    "niveles de «Biofísica y Laboratorio Central de Instrumentación»",
+    "fachada de «Biofísica y Laboratorio Central de Instrumentación»"
+   ]
+  },
+  {
+   "id": "Z41",
+   "area": 976.6,
+   "poligono": [
+    [
+     -232.8,
+     89.35
+    ],
+    [
+     -233.62,
+     91.81
+    ],
+    [
+     -231.51,
+     93.82
+    ],
+    [
+     -191.64,
+     100.47
+    ],
+    [
+     -191.64,
+     64
+    ],
+    [
+     -202.7,
+     64
+    ],
+    [
+     -220.7,
+     79.4
+    ],
+    [
+     -224.97,
+     82.7
+    ]
+   ],
+   "centro": [
+    -207.12,
+    83.77
+   ],
+   "edificado": 0.24,
+   "arboles": 20,
+   "autos": 0,
+   "hay": [
+    "Área de Producción de Tintas",
+    "Sanitarios del área de Tintas",
+    "Área verde",
+    "20 árboles",
+    "barda"
+   ],
+   "hecho": [
+    "volumen de 1 nivel con ventana corrida",
+    "volumen de 1 nivel de muros ciegos",
+    "césped",
+    "copas con altura medida",
+    "reja"
+   ],
+   "fuentes": [
+    "OSM",
+    "Fotos",
+    "Plano",
+    "Meta/WRI"
+   ],
+   "falta": [
+    "niveles de «Área de Producción de Tintas»",
+    "fachada de «Área de Producción de Tintas»",
+    "niveles de «Sanitarios del área de Tintas»",
+    "fachada de «Sanitarios del área de Tintas»"
+   ]
+  },
+  {
+   "id": "Z42",
+   "area": 976.6,
+   "poligono": [
+    [
+     -191.64,
+     100.47
+    ],
+    [
+     -174.23,
+     103.37
+    ],
+    [
+     -166.34,
+     104.8
+    ],
+    [
+     -166.34,
+     64
+    ],
+    [
+     -191.64,
+     64
+    ]
+   ],
+   "centro": [
+    -178.75,
+    83.32
+   ],
+   "edificado": 0.01,
+   "arboles": 25,
+   "autos": 0,
+   "hay": [
+    "Área verde",
+    "25 árboles",
+    "barda"
+   ],
+   "hecho": [
+    "césped",
+    "copas con altura medida",
+    "reja"
+   ],
+   "fuentes": [
+    "Plano",
+    "Meta/WRI",
+    "OSM"
+   ],
+   "falta": []
+  },
+  {
+   "id": "Z43",
+   "area": 976.6,
+   "poligono": [
+    [
+     -166.34,
+     104.8
+    ],
+    [
+     -143.56,
+     108.93
+    ],
+    [
+     -143.56,
+     64
+    ],
+    [
+     -166.34,
+     64
+    ]
+   ],
+   "centro": [
+    -154.76,
+    85.45
+   ],
+   "edificado": 0.14,
+   "arboles": 23,
+   "autos": 0,
+   "hay": [
+    "Fisiología y Morfología",
+    "Área verde",
+    "23 árboles",
+    "barda"
+   ],
+   "hecho": [
+    "volumen de 3 niveles con retícula de marcos",
+    "césped",
+    "copas con altura medida",
+    "reja"
+   ],
+   "fuentes": [
+    "OSM",
+    "Fotos",
+    "Plano",
+    "Meta/WRI"
+   ],
+   "falta": [
+    "niveles de «Fisiología y Morfología»",
+    "fachada de «Fisiología y Morfología»"
+   ]
+  },
+  {
+   "id": "Z44",
+   "area": 976.6,
+   "poligono": [
+    [
+     -143.56,
+     108.93
+    ],
+    [
+     -122.7,
+     112.72
+    ],
+    [
+     -122.7,
+     64
+    ],
+    [
+     -143.56,
+     64
+    ]
+   ],
+   "centro": [
+    -132.99,
+    87.42
+   ],
+   "edificado": 0.39,
+   "arboles": 14,
+   "autos": 0,
+   "hay": [
+    "Fisiología y Morfología",
+    "Pagaduría",
+    "Área verde",
+    "14 árboles",
+    "barda"
+   ],
+   "hecho": [
+    "volumen de 3 niveles con retícula de marcos",
+    "volumen de 3 niveles con ventana corrida",
+    "césped",
+    "copas con altura medida",
+    "reja"
+   ],
+   "fuentes": [
+    "OSM",
+    "Fotos",
+    "Plano",
+    "Meta/WRI"
+   ],
+   "falta": [
+    "niveles de «Fisiología y Morfología»",
+    "fachada de «Fisiología y Morfología»",
+    "niveles de «Pagaduría»",
+    "fachada de «Pagaduría»"
+   ]
+  },
+  {
+   "id": "Z45",
+   "area": 976.6,
+   "poligono": [
+    [
+     -85.17,
+     90.02
+    ],
+    [
+     -85.17,
+     64
+    ],
+    [
+     -122.7,
+     64
+    ],
+    [
+     -122.7,
+     90.02
+    ]
+   ],
+   "centro": [
+    -103.94,
+    77.01
+   ],
+   "edificado": 0.23,
+   "arboles": 5,
+   "autos": 0,
+   "hay": [
+    "Pagaduría",
+    "Edificio de Gobierno",
+    "Área verde",
+    "5 árboles"
+   ],
+   "hecho": [
+    "volumen de 3 niveles con ventana corrida",
+    "volumen de 3 niveles con retícula de marcos",
+    "césped",
+    "copas con altura medida"
+   ],
+   "fuentes": [
+    "OSM",
+    "Fotos",
+    "Plano",
+    "Meta/WRI"
+   ],
+   "falta": [
+    "niveles de «Pagaduría»",
+    "fachada de «Pagaduría»",
+    "niveles de «Edificio de Gobierno»",
+    "fachada de «Edificio de Gobierno»"
+   ]
+  },
+  {
+   "id": "Z46",
+   "area": 976.6,
+   "poligono": [
+    [
+     -56.43,
+     86.52
+    ],
+    [
+     -56.43,
+     52.54
+    ],
+    [
+     -85.17,
+     52.54
+    ],
+    [
+     -85.17,
+     86.52
+    ]
+   ],
+   "centro": [
+    -70.8,
+    69.53
+   ],
+   "edificado": 0.56,
+   "arboles": 0,
+   "autos": 0,
+   "hay": [
+    "Cafetería",
+    "Edificio de Gobierno",
+    "Gestión Escolar, Subdirecciones y salones",
+    "Cuerpo circular junto al edificio 6",
+    "Cuerpo entre Gobierno y Química",
+    "Sombrillas y Ciber Espacio Dinámico de Aprendizaje"
+   ],
+   "hecho": [
+    "volumen de 1 nivel con cancel de vidrio",
+    "volumen de 3 niveles con retícula de marcos",
+    "volumen de 3 niveles con ventana corrida",
+    "volumen de 3 niveles con parteluces",
+    "piso"
+   ],
+   "fuentes": [
+    "OSM",
+    "Fotos",
+    "Plano"
+   ],
+   "falta": [
+    "niveles de «Cafetería»",
+    "fachada de «Cafetería»",
+    "niveles de «Edificio de Gobierno»",
+    "fachada de «Edificio de Gobierno»",
+    "fachada de «Gestión Escolar, Subdirecciones y salones»",
+    "niveles de «Cuerpo circular junto al edificio 6»",
+    "fachada de «Cuerpo circular junto al edificio 6»",
+    "niveles de «Cuerpo entre Gobierno y Química»",
+    "fachada de «Cuerpo entre Gobierno y Química»",
+    "uso de «Cuerpo entre Gobierno y Química»"
+   ]
+  },
+  {
+   "id": "Z47",
+   "area": 976.6,
+   "poligono": [
+    [
+     -56.43,
+     119.31
+    ],
+    [
+     -13.89,
+     73.4
+    ],
+    [
+     -56.43,
+     73.4
+    ]
+   ],
+   "centro": [
+    -42.25,
+    88.7
+   ],
+   "edificado": 0.16,
+   "arboles": 19,
+   "autos": 0,
+   "hay": [
+    "Cuerpo entre Gobierno y Química",
+    "Química Orgánica e Inorgánica",
+    "Área verde",
+    "19 árboles",
+    "barda"
+   ],
+   "hecho": [
+    "volumen de 3 niveles con ventana corrida",
+    "césped",
+    "copas con altura medida",
+    "reja"
+   ],
+   "fuentes": [
+    "OSM",
+    "Fotos",
+    "Plano",
+    "Meta/WRI"
+   ],
+   "falta": [
+    "niveles de «Cuerpo entre Gobierno y Química»",
+    "fachada de «Cuerpo entre Gobierno y Química»",
+    "uso de «Cuerpo entre Gobierno y Química»",
+    "niveles de «Química Orgánica e Inorgánica»",
+    "fachada de «Química Orgánica e Inorgánica»"
+   ]
+  },
+  {
+   "id": "Z48",
+   "area": 976.6,
+   "poligono": [
+    [
+     -13.89,
+     73.4
+    ],
+    [
+     -8.98,
+     68.1
+    ],
+    [
+     -8.98,
+     52.54
+    ],
+    [
+     -56.43,
+     52.54
+    ],
+    [
+     -56.43,
+     73.4
+    ]
+   ],
+   "centro": [
+    -33,
+    62.86
+   ],
+   "edificado": 0.61,
+   "arboles": 4,
+   "autos": 0,
+   "hay": [
+    "Cuerpo entre Gobierno y Química",
+    "Química Orgánica e Inorgánica",
+    "Piscicultura",
+    "Biofísica y Laboratorio Central de Instrumentación",
+    "Sombrillas y Ciber Espacio Dinámico de Aprendizaje",
+    "Área verde",
+    "4 árboles",
+    "barda"
+   ],
+   "hecho": [
+    "volumen de 3 niveles con ventana corrida",
+    "volumen de 1 nivel con ventana corrida",
+    "volumen de 2 niveles con ventana corrida",
+    "piso",
+    "césped",
+    "copas con altura medida",
+    "reja"
+   ],
+   "fuentes": [
+    "OSM",
+    "Fotos",
+    "Plano",
+    "Meta/WRI"
+   ],
+   "falta": [
+    "niveles de «Cuerpo entre Gobierno y Química»",
+    "fachada de «Cuerpo entre Gobierno y Química»",
+    "uso de «Cuerpo entre Gobierno y Química»",
+    "niveles de «Química Orgánica e Inorgánica»",
+    "fachada de «Química Orgánica e Inorgánica»",
+    "niveles de «Piscicultura»",
+    "fachada de «Piscicultura»",
+    "niveles de «Biofísica y Laboratorio Central de Instrumentación»",
+    "fachada de «Biofísica y Laboratorio Central de Instrumentación»"
+   ]
+  },
+  {
+   "id": "Z49",
+   "area": 976.6,
+   "poligono": [
+    [
+     -122.7,
+     112.72
+    ],
+    [
+     -99.82,
+     116.87
+    ],
+    [
+     -89.03,
+     118.53
+    ],
+    [
+     -85.17,
+     118.97
+    ],
+    [
+     -85.17,
+     90.02
+    ],
+    [
+     -122.7,
+     90.02
+    ]
+   ],
+   "centro": [
+    -103.17,
+    103.09
+   ],
+   "edificado": 0.08,
+   "arboles": 23,
+   "autos": 0,
+   "hay": [
+    "Oficialía de Partes",
+    "Área verde",
+    "23 árboles",
+    "barda"
+   ],
+   "hecho": [
+    "volumen de 1 nivel con ventanas",
+    "césped",
+    "copas con altura medida",
+    "reja"
+   ],
+   "fuentes": [
+    "Plano",
+    "Fotos",
+    "Meta/WRI",
+    "OSM"
+   ],
+   "falta": [
+    "niveles de «Oficialía de Partes»",
+    "fachada de «Oficialía de Partes»"
+   ]
+  },
+  {
+   "id": "Z50",
+   "area": 976.6,
+   "poligono": [
+    [
+     -85.17,
+     118.97
+    ],
+    [
+     -58.92,
+     122
+    ],
+    [
+     -56.43,
+     119.31
+    ],
+    [
+     -56.43,
+     86.52
+    ],
+    [
+     -85.17,
+     86.52
+    ]
+   ],
+   "centro": [
+    -70.62,
+    103.52
+   ],
+   "edificado": 0.08,
+   "arboles": 21,
+   "autos": 0,
+   "hay": [
+    "Reloj Checador",
+    "Área verde",
+    "21 árboles",
+    "barda"
+   ],
+   "hecho": [
+    "volumen de 1 nivel con ventanas",
+    "césped",
+    "copas con altura medida",
+    "reja"
+   ],
+   "fuentes": [
+    "Plano",
+    "Fotos",
+    "Meta/WRI",
+    "OSM"
+   ],
+   "falta": [
+    "niveles de «Reloj Checador»",
+    "fachada de «Reloj Checador»"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,37 @@
+{
+  "descripcion": "ESEO · proyección local equirectangular desde el origen; geometría de OpenStreetMap, sin levantamiento.",
+  "plano": "plano_2d.png",
+  "ancho": 640,
+  "alto": 600,
+  "metrosPorUnidad": 1,
+  "superiorIzquierda": [
+    19.4540371365,
+    -99.1714572618
+  ],
+  "superiorDerecha": [
+    19.4540371365,
+    -99.1699329382
+  ],
+  "inferiorIzquierda": [
+    19.4526896635,
+    -99.1714572618
+  ],
+  "calibracion": {
+    "metodo": "x = (lon − lon0)·k·cos(lat0), z = −(lat − lat0)·k, con k = π·6378137/180. Las huellas se proyectan desde OSM con la misma fórmula, así que el plano y el GLB coinciden con OSM por construcción.",
+    "origen": [
+      19.4533634,
+      -99.1706951
+    ],
+    "encuadre": {
+      "xMin": -80,
+      "xMax": 80,
+      "zMin": -75,
+      "zMax": 75,
+      "pxPorMetro": 4
+    },
+    "baseOsm": "2026-12-05",
+    "independiente": false,
+    "incertidumbreAbsolutaMetros": null,
+    "advertencia": "La exactitud depende del trazado de OSM, que no se contrastó con imagen ni con medidas de campo. No hereda la incertidumbre de ESCOM."
+  }
+}

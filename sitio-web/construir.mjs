@@ -42,6 +42,18 @@ export const PLANTELES = [
   {slug: 'upiih', carpeta: 'campus-upiih', tipo: 'visor', archivo: 'Visor_UPIIH_autonomo.html'},
   {slug: 'upiip', carpeta: 'campus-upiip', tipo: 'visor', archivo: 'Visor_UPIIP_autonomo.html'},
   {slug: 'upiiz', carpeta: 'campus-upiiz', tipo: 'svg'},
+  {slug: 'encb-santo-tomas', carpeta: 'campus-encb-santo-tomas', tipo: 'svg'},
+  {slug: 'esca-santo-tomas', carpeta: 'campus-esca-santo-tomas', tipo: 'svg'},
+  {slug: 'ese', carpeta: 'campus-ese', tipo: 'svg'},
+  {slug: 'eseo', carpeta: 'campus-eseo', tipo: 'svg'},
+  {slug: 'esm', carpeta: 'campus-esm', tipo: 'svg'},
+  {slug: 'cics-santo-tomas', carpeta: 'campus-cics-santo-tomas', tipo: 'svg'},
+  {slug: 'encb-zacatenco', carpeta: 'campus-encb-zacatenco', tipo: 'svg'},
+  {slug: 'esfm', carpeta: 'campus-esfm', tipo: 'svg'},
+  {slug: 'esia-zacatenco', carpeta: 'campus-esia-zacatenco', tipo: 'svg'},
+  {slug: 'esiqie', carpeta: 'campus-esiqie', tipo: 'svg'},
+  {slug: 'esit', carpeta: 'campus-esit', tipo: 'svg'},
+  {slug: 'upiem', carpeta: 'campus-upiem', tipo: 'svg'},
 ];
 export const ARCHIVOS_ESPERADOS = {'3d': ['index.html'], svg: ['index.html', 'mapa.js'], visor: ['index.html'], modelos: ['index.html']};
 

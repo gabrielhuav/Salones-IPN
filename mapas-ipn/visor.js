@@ -24,6 +24,18 @@
     ['UPIIH', '../campus-upiih/Visor_UPIIH_autonomo.html', ''],
     ['UPIIP Palenque (3D)', '../campus-upiip/Visor_UPIIP_autonomo.html', ''],
     ['UPIIZ', '../campus-upiiz/index.html', 'upiiz'],
+    ['ENCB Santo Tomás', '../campus-encb-santo-tomas/index.html', 'encb-santo-tomas'],
+    ['ESCA Santo Tomás', '../campus-esca-santo-tomas/index.html', 'esca-santo-tomas'],
+    ['ESE', '../campus-ese/index.html', 'ese'],
+    ['ESEO', '../campus-eseo/index.html', 'eseo'],
+    ['ESM', '../campus-esm/index.html', 'esm'],
+    ['CICS Santo Tomás', '../campus-cics-santo-tomas/index.html', 'cics-santo-tomas'],
+    ['ENCB Zacatenco', '../campus-encb-zacatenco/index.html', 'encb-zacatenco'],
+    ['ESFM', '../campus-esfm/index.html', 'esfm'],
+    ['ESIA Zacatenco', '../campus-esia-zacatenco/index.html', 'esia-zacatenco'],
+    ['ESIQIE', '../campus-esiqie/index.html', 'esiqie'],
+    ['ESIT', '../campus-esit/index.html', 'esit'],
+    ['UPIEM', '../campus-upiem/index.html', 'upiem'],
   ];
   // Un plantel que todavía no está en la lista publicada se añade a sí mismo, con su modelo 3D si ya lo tiene.
   if (mapa.slug && !PLANTELES_IPN.some(([nombre]) => nombre === mapa.nombre)) PLANTELES_IPN.push([mapa.nombre, 'index.html', mapa.slug]);

@@ -2,6 +2,8 @@
 
 Produce los mapas que la app Android muestra en las vistas Mapa, 2D y 3D para los planteles con croquis web: ESIA Tecamachalco, ESIME Azcapotzalco, Culhuacán, Ticomán y Zacatenco, UPIBI, UPIICSA y UPIITA. ESCOM no usa este generador: tiene su propio editor en [campus-escom](../campus-escom/README.md).
 
+Produce los mapas que la app Android muestra en las vistas Mapa, 2D y 3D para los trece planteles con croquis web: ESIME Azcapotzalco, Culhuacán, Ticomán y Zacatenco, UPIBI, UPIICSA, UPIITA y las seis escuelas del Casco de Santo Tomás. ESCOM no usa este generador: tiene su propio editor en [campus-escom](../campus-escom/README.md).
+
 El resultado sigue el contrato de ESCOM: `georreferencia.json` con tres esquinas del plano, `plano_2d.png` y `plano_2d_sin_marca.png` con cámara ortográfica fija y fondo transparente, y un GLB con y sin el grupo `Marca_copyright_modelo`. Los volúmenes se nombran `Edificio_<id>` con el ID del croquis web. Ningún plantel generado tiene red peatonal ni galería de reconocimiento.
 
 ## Cómo se construye un plantel
@@ -16,6 +18,9 @@ El resultado sigue el contrato de ESCOM: `georreferencia.json` con tres esquinas
 | 5. Documentar | `node generador-planteles/documentar.mjs <slug>` | `campus-<slug>/MAPA_MOVIL.md`. |
 | 6. Visor autónomo | `node generador-planteles/construir-visor.mjs` | `Visor_planteles_autonomo.html` con Three.js y las siete maquetas incrustadas. |
 | 7. Verificar | `node verificar-planteles-ipn.mjs` | Contrato de georreferencia, PNG y GLB de todos los planteles, y visor autónomo al día. |
+
+| 6. Visor autónomo | `node generador-planteles/construir-visor.mjs` | `Visor_planteles_autonomo.html` con Three.js y las trece maquetas incrustadas. |
+| 7. Verificar | `node verificar-planteles-ipn.mjs` | Contrato de georreferencia, PNG y GLB de los trece planteles, y visor autónomo al día. |
 
 Los scripts de los pasos 1, 3 y 5 aceptan `todos` en lugar de un slug. El servidor escucha en `http://127.0.0.1:8796/` y sólo escribe los cuatro archivos exportados de un plantel registrado en [planteles.json](planteles.json). La versión servida carga Three.js desde `campus-escom/vendor/`.
 
@@ -159,3 +164,7 @@ Lo que no viene de un trazado de OSM se marca `aproximado` y lleva ≈ en el vis
 | `pretilDentro` | El pretil vuela unos 30 cm sobre la fachada y desde el suelo se ve el cielo por la rendija. | Queda al paño del muro y con la cara de abajo cerrada. |
 
 Para activarlas en otro plantel: agrega `"opciones": {"banquetaExterior": true, "pretilDentro": true}` a su entrada, ejecuta `construir-maqueta.mjs`, exporta los cuatro archivos, reconstruye el visor y el sitio y pasa los verificadores. ESIA Ticomán, EST, ENMyH y ENBA ya las usan.
+
+## Casco de Santo Tomás
+
+ESCA, ENCB, ESM, ESEO, ESE y CICS toman su `osm.json` de Overture Maps, con `python3 generador-planteles/descargar_overture.py <slug>`. Su `correspondencia.json`, `huellas-plano.json`, `arquitectura.json` y `mapa.js` salen del script de cada escuela en [casco-santo-tomas](../casco-santo-tomas); no se editan a mano. Ahí mismo, `zonas.mjs` divide el predio en 50 partes de igual superficie. El estado de cada escuela está en [SANTO_TOMAS.md](../contexto-compartido/campus/SANTO_TOMAS.md).
