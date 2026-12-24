@@ -24,27 +24,27 @@ export function createEscomArchitecture({data,world,X,Z,box,material,meshPoly,li
   const depth=Math.hypot(X(p[5][0])-X(p[0][0]),Z(p[5][1])-Z(p[0][1]));
   const closed=width*.57,eave=h+.1,rise=1.05;
   box(frame,'Piso_terraza',width/2,.23,depth/2,width,.12,depth,'#aeaa99');
-  box(frame,'Cocina_y_mostrador',closed/2,h/2,depth/2,closed,h,depth,'#983f46');
-  for(const z of [.04,depth-.04])box(frame,'Ventana_taller_cafeteria',closed/2,h*.6,z,closed*.73,h*.31,.12,'#afb5a4');
+  box(frame,'Cocina_y_mostrador',closed/2,h/2,depth/2,closed,h,depth,'#9c5b45');
+  for(const z of [.04,depth-.04])box(frame,'Ventana_taller_cafeteria',closed/2,h*.6,z,closed*.73,h*.31,.12,'#7f9499');
   for(const z of [depth*.25,depth*.74]){
    box(frame,'Ventanilla_de_servicio',closed,h*.60,z,.09,h*.34,depth*.34,'#aab8aa');
    box(frame,'Repisa_de_servicio',closed+.18,h*.41,z,.44,.11,depth*.35,'#d2ccba');
   }
   for(const z of [.25,depth*.34,depth*.66,depth-.25])box(frame,'Columna_del_comedor',width-.26,eave/2,z,.20,eave,.20,'#c3c5bb');
   for(const [from,to,ya,yb] of [[0,closed,eave,eave+rise],[closed,width,eave+rise,eave]]){
-   const panel=box(frame,'Cubierta_de_lamina', (from+to)/2,(ya+yb)/2,depth/2,Math.hypot(to-from,yb-ya),.16,depth,'#afb4ac');
+   const panel=box(frame,'Cubierta_de_lamina', (from+to)/2,(ya+yb)/2,depth/2,Math.hypot(to-from,yb-ya),.16,depth,'#b5b1a8');
    panel.rotation.z=Math.atan2(yb-ya,to-from);
    for(let k=1;k<=6;k++){
-    const t=k/7;box(frame,'Nervio_de_lamina',from+(to-from)*t,ya+(yb-ya)*t+.10,depth/2,.08,.07,depth,'#bdc2ba');
+    const t=k/7;box(frame,'Nervio_de_lamina',from+(to-from)*t,ya+(yb-ya)*t+.10,depth/2,.08,.07,depth,'#c3bfb5');
    }
   }
   // Los bordes de lámina conservan el contorno exterior del pabellón que ya fija el PNG.
   for(let i=0;i<p.length;i++){
    const a=p[i],b=p[(i+1)%p.length],dx=X(b[0])-X(a[0]),dz=Z(b[1])-Z(a[1]),length=Math.hypot(dx,dz);
    const edge=new THREE.Group();edge.name='Remate_de_alero';edge.position.set((X(a[0])+X(b[0]))/2,eave,(Z(a[1])+Z(b[1]))/2);edge.rotation.y=Math.atan2(dx,dz);g.add(edge);
-   box(edge,'Borde_de_cubierta',.28,.06,0,.70,.13,length,'#a9afa8');
+   box(edge,'Borde_de_cubierta',.28,.06,0,.70,.13,length,'#aeaaa1');
    const bays=Math.max(1,Math.round(length/4.6));
-   for(let k=0;k<=bays;k++)box(edge,'Cabeza_de_correa',.36,.04,-length/2+k*length/bays,.55,.16,.50,'#aeb2a9');
+   for(let k=0;k<=bays;k++)box(edge,'Cabeza_de_correa',.36,.04,-length/2+k*length/bays,.55,.16,.50,'#b3afa6');
   }
  }
  function coffeeKiosk(b,g,h){
@@ -170,6 +170,8 @@ export function createEscomArchitecture({data,world,X,Z,box,material,meshPoly,li
   const p=area.polygon,xs=p.map(q=>X(q[0])),zs=p.map(q=>Z(q[1]));meshPoly(world,p,.28,south?'#81936a':'#c5b8a0','Área_de_estudio');
   for(let x=Math.min(...xs)+3;x<Math.max(...xs)-2;x+=5.5)for(let z=Math.min(...zs)+3;z<Math.max(...zs)-2;z+=5.5){
    if(!pointInsideRaw(x+895,z+390,p))continue;
+   // Ninguna mesa sobre un andador (tres del área sur lo tapaban).
+   if(data.walkways.some(w=>w.slice(1).some((q,i)=>{const ax=X(w[i][0]),az=Z(w[i][1]),dx=X(q[0])-ax,dz=Z(q[1])-az,t=Math.max(0,Math.min(1,((x-ax)*dx+(z-az)*dz)/(dx*dx+dz*dz)));return Math.hypot(x-ax-t*dx,z-az-t*dz)<2.4;})))continue;
    const g=new THREE.Group();g.name='Mesa_exterior';g.position.set(x,0,z);world.add(g);
    if(south){
     const concrete=material('#d1d4cb');

@@ -46,6 +46,9 @@ export function crearTaller() {
       grupo, numero,
       /** Marco local: origen (x, y, z) y giro alrededor de y. */
       marco(x = 0, y = 0, zz = 0, giro = 0) { e.set(0, giro, 0); M.compose(v.set(x, y, zz), q.setFromEuler(e), UNO); return z; },
+      marcoActual: () => M.clone(),
+      /** Recorre un marco guardado x metros sobre su eje local. */
+      correr(marco, x) { M.copy(marco).multiply(L.makeTranslation(x, 0, 0)); return z; },
       /** Marco sobre la arista a–b de una huella: x local a lo largo, z local hacia fuera. Devuelve el largo. */
       arista(a, b, haciaFuera) {
         let [p, r] = [a, b]; const nx = -(r[1] - p[1]), nz = r[0] - p[0];
