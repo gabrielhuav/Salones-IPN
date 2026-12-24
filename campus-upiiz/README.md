@@ -1,28 +1,35 @@
 # UPIIZ
 
-Mapa en preparación de la Unidad Profesional Interdisciplinaria de Ingeniería, Campus Zacatecas, del IPN. Calle Circuito del Gato 202, Ciudad Administrativa, 98160 Zacatecas, Zac.
+Plano 2D, maqueta 3D y croquis web de la Unidad Profesional Interdisciplinaria de Ingeniería, Campus Zacatecas, del IPN. Calle Circuito del Gato 202, Ciudad Administrativa, 98160 Zacatecas, Zac.
 
-**Todavía no hay plano ni maqueta.** Falta la geometría del predio y de los edificios. El plantel no está en `generador-planteles/planteles.json`, porque el verificador exige maqueta, PNG y GLB a todo plantel registrado. Lo que ya está documentado, con su fuente, está en [FUENTES.md](FUENTES.md).
+**Las 50 zonas se compararon con satélite a 10 m por píxel, no con imagen aérea.** Las fachadas y varias alturas son aproximadas. [FUENTES.md](FUENTES.md) separa lo que tiene fuente de lo que se supuso.
+
+| Archivo | Contenido |
+| --- | --- |
+| [index.html](index.html) y `mapa.js` | Croquis web con planta y relieve |
+| `UPIIZ_IPN.glb`, `plano_2d.png` y sus versiones `_sin_marca` | Exportaciones |
+| [MAPA_MOVIL.md](MAPA_MOVIL.md) | Construcciones, niveles y pendientes |
+| [REVISION_50_ZONAS_2026-12-24.md](REVISION_50_ZONAS_2026-12-24.md) | Registro de cada zona |
+| `osm.json`, `satelite.json` | Datos de entrada |
+| `correspondencia.json`, `referencia-aerea.json`, `arquitectura.json`, `zonas.json` | Datos derivados |
+
+## Cómo se genera
+
+```bash
+python3 campus-upiiz/preparar.py                          # correspondencia, tonos, piezas y croquis
+node generador-planteles/construir-maqueta.mjs upiiz      # maqueta y georreferencia
+node campus-upiiz/dividir-zonas.mjs upiiz                 # 50 zonas de igual superficie
+python3 campus-upiiz/registro_zonas.py                    # registro y mapa de zonas
+node generador-planteles/documentar.mjs upiiz
+node generador-planteles/construir-visor.mjs
+node sitio-web/construir.mjs
+```
+
+Los GLB y los PNG se exportan como explica [el generador](../generador-planteles/README.md). `leer_satelite.py` vuelve a leer las imágenes de satélite y escribe `satelite.json`; necesita NumPy y Requests.
 
 ## Qué falta
 
-| Dato | De dónde sale | Para qué |
-| --- | --- | --- |
-| Predio, huellas, caminos y superficies | OpenStreetMap, vía `overpass-api.de` o un archivo `.osm` exportado | Plano, maqueta y georreferencia |
-| Croquis oficial y puntos de reunión | `zacatecas.ipn.mx`, Conócenos: Instalaciones y Protección Civil | Nombre de cada edificio y `mapa.js` |
-| Imagen aérea para muestreo | `server.arcgisonline.com` (Esri World Imagery) | Azoteas, arbolado, pasto, pavimento y revisión de zonas |
-
-## Cómo seguir
-
-1. Añadir a `planteles.json`, después de comprobar que el contorno es el del plantel:
-
-   ```json
-   "upiiz": {"nombre": "UPIIZ", "glb": "UPIIZ_IPN.glb", "areas": ["way/847719752"]}
-   ```
-
-   El identificador `847719752` aparece en un resultado de búsqueda de Mapcarta (`W847719752`) con el nombre de la UPIIZ y del CECyT 18. No se ha abierto en OSM.
-2. Descargar OSM. Con red: `node generador-planteles/descargar-osm.mjs upiiz`. Sin red: **Exportar** en openstreetmap.org un recuadro que contenga todo el predio y ejecutar `node generador-planteles/descargar-osm.mjs upiiz --archivo <archivo.osm> --fecha <AAAA-MM-DD>`.
-3. Transcribir el croquis oficial a `mapa.js` e identificar las huellas en `correspondencia.json`, sólo con evidencia.
-4. Construir la maqueta y dividir el predio: `node generador-planteles/dividir-zonas.mjs upiiz`. Escribe `zonas.json` con 50 zonas de igual superficie, todas dentro del contorno, y lo que contiene cada una. Con las 14.8 ha que documenta el IPN, cada zona tendría unos 2 960 m².
-5. Revisar las zonas una por una y registrar en cada fila lo encontrado, lo corregido y la fuente. `zonas.json` no marca ninguna como revisada.
-6. Exportar, documentar y verificar según [el generador](../generador-planteles/README.md).
+- Contrastar las 50 zonas con imagen aérea de alta resolución.
+- Ver el croquis oficial y las fotografías del IPN para nombres, puertas y fachadas.
+- Confirmar en visita niveles, desniveles y las 12 construcciones sin nombre.
+- Añadir el plantel a la app Android.
