@@ -30,6 +30,18 @@ Abre el [visor autónomo](Visor_planteles_autonomo.html) desde una copia local y
 - **Niveles.** Primero la evidencia del croquis o de sus fuentes, después `building:levels` de OSM. Sin datos: dos niveles, o uno si la construcción mide menos de 150 m². Entrepiso de 3.4 m.
 - **Estilo.** Los colores, las franjas de ventanas y la marca repetida siguen el plano de ESCOM y el formato de Salones UAM. La marca usa el guinda del selector web del IPN.
 
+## Arquitectura propia de un plantel
+
+`campus-<slug>/arquitectura.json` es opcional. Si existe, [arquitectura.js](arquitectura.js) dibuja con forma propia los edificios que describe y añade las piezas del conjunto (pasos a cubierto, pavimentos, canchas, senderos, cajones y otras). Cada pieza declara su `certeza` y su `fuente`, que también viajan en el GLB como datos del grupo. Los edificios que no describe conservan el prisma genérico, y un plantel sin este archivo se construye igual que antes. ESIA Tecamachalco es el primero que lo usa.
+
+## Si Overpass no responde
+
+`python3 generador-planteles/descargar_overture.py <slug>` escribe el mismo `osm.json` desde Overture Maps, que redistribuye OpenStreetMap con sus identificadores y suma huellas de Google Open Buildings y Microsoft ML Buildings (ODbL 1.0). El plantel necesita `"centro": [lat, lon]` en [planteles.json](planteles.json). Esas huellas adicionales llevan el identificador `overture/…` y se revisan en `correspondencia.json`.
+
+## Sin navegador
+
+`exportar-nodo.mjs <slug>` exporta los GLB y los PNG desde la terminal, y dibuja las capturas de `campus-<slug>/vistas.json`. Necesita `gl` y `@napi-rs/canvas` fuera del repositorio (ver el encabezado del archivo).
+
 ## 50 zonas
 
 `node generador-planteles/zonas.mjs <slug>` reparte el predio en 50 zonas de la misma superficie, todas dentro del contorno, y escribe `zonas-50.json` y `ZONAS_50.md` con lo que hay en cada una y su fuente. Con `--comprobar` sólo valida el reparto.

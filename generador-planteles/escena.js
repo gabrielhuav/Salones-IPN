@@ -766,7 +766,7 @@ function entornoTres(maqueta, mundo) {
     // 2. Superficies extra observadas en Esri z19 (canchas, plazas, estacionamientos)
     if (dz.superficiesExtra?.length) {
       const g = new THREE.Group(); g.name = 'Superficies_observadas';
-      g.userData = {nota: 'Superficies observadas en Esri World Imagery z19 (revisión por 50 zonas); no trazadas en OSM.'};
+      g.userData = {nota: dz.notaSuperficies ?? 'Superficies observadas en Esri World Imagery z19 (revisión por 50 zonas); no trazadas en OSM.'};
       for (const s of dz.superficiesExtra) {
         const pol = [{exterior: s.poligono, interiores: []}];
         const y = CAPAS[s.tipo] ?? 0.09;

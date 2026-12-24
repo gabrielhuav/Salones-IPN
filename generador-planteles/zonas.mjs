@@ -43,11 +43,22 @@ export function dividir(predio, total = TOTAL) {
   const mayor = predio.reduce((a, b) => area(b) > area(a) ? b : a), {angulo} = rectanguloMinimo(mayor);
   const t = (((angulo % 90) + 135) % 90 - 45) * Math.PI / 180;   // giro mínimo respecto del norte: -45° a 45°
   const u = [Math.cos(t), Math.sin(t)], w = [-Math.sin(t), Math.cos(t)];
-  const lado = (eje, p = predio.flat().map(q => q[0] * eje[0] + q[1] * eje[1])) => Math.max(...p) - Math.min(...p);
-  const filas = Math.max(1, Math.min(total, Math.round(Math.sqrt(total * lado(w) / lado(u)))));
-  const pesos = Array.from({length: filas}, (_, i) => Math.floor((i + 1) * total / filas) - Math.floor(i * total / filas));
-  // De norte a sur y, en cada franja, de poniente a oriente.
-  return franjas(predio, w, pesos).flatMap((franja, i) => franjas(franja, u, Array(pesos[i]).fill(1)))
+  // Franjas de norte a sur y, en cada una, zonas de poniente a oriente. Se elige la combinación de franjas con las zonas más compactas.
+  const cortes = Array.from({length: total + 1}, (_, n) => n === 0 ? null : n === total ? predio : franjas(predio, w, [n, total - n])[0]);
+  const entre = (a, b) => { if (!a) return cortes[b]; const c = Math.max(...cortes[a].flat().map(q => q[0] * w[0] + q[1] * w[1])); return cortar(cortes[b], w, c, -1); };
+  // Perímetro² / superficie, relativo a un cuadrado; los puentes sin ancho entre pedazos separados también cuentan.
+  const compacta = anillos => { const l = anillos.reduce((t, a) => t + a.reduce((n, q, i) => n + Math.hypot(a[(i + 1) % a.length][0] - q[0], a[(i + 1) % a.length][1] - q[1]), 0), 0); return l * l / (16 * suma(anillos)); };
+  const MAX = Math.ceil(Math.sqrt(total) * 2.2), costo = [0], mejor = [null];
+  for (let b = 1; b <= total; b++) {
+    costo[b] = Infinity;
+    for (let a = Math.max(0, b - MAX); a < b; a++) {
+      const celdas = franjas(entre(a, b), u, Array(b - a).fill(1)), c = costo[a] + celdas.reduce((t, z) => t + compacta(z) ** 2, 0);
+      if (c < costo[b]) { costo[b] = c; mejor[b] = {a, celdas}; }
+    }
+  }
+  const zonas = [];
+  for (let b = total; b; b = mejor[b].a) zonas.unshift(...mejor[b].celdas);
+  return zonas
     .map((poligonos, i) => ({id: `Z${String(i + 1).padStart(2, '0')}`, poligonos}));
 }
 
@@ -66,10 +77,21 @@ function cruzan(l1, l2) {
   return false;
 }
 
-export function inventariar(maqueta) {
-  const arboles = maqueta.entorno?.arbolesObservados?.length ? {fuente: 'Esri World Imagery (estimado)', puntos: maqueta.entorno.arbolesObservados} :
-    {fuente: 'OSM', puntos: maqueta.arboles ?? []};
+const OMITIR = ['personas', 'rotulo', 'cajones', 'faroles', 'macetas'];
+/** Anillos que ocupa una pieza de arquitectura.json (ver arquitectura.js), para saber qué zonas toca. */
+function contornoPieza(p) {
+  if (p.poligono) return p.poligono;
+  if (!p.p) return null;
+  const m = (p.medidas?.[0] ?? p.lado ?? 2) / 2, [x, z] = p.p;
+  return [[x - m, z - m], [x + m, z - m], [x + m, z + m], [x - m, z + m]];
+}
+
+export function inventariar(maqueta, pistas = {}) {
+  const observados = maqueta.entorno?.arbolesObservados;
+  const arboles = observados?.length ? {fuente: maqueta.entorno.fuenteCopas ?? 'Esri World Imagery (estimado)', puntos: observados} : {fuente: 'OSM', puntos: maqueta.arboles ?? []};
   const punto = a => Array.isArray(a) ? a : a.punto ?? [a.x, a.z];
+  const piezas = (maqueta.entorno?.arquitectura?.piezas ?? []).filter(p => !OMITIR.includes(p.tipo) && p.certeza !== 'decorativo').map(p => ({p, c: contornoPieza(p)})).filter(q => q.c);
+  const extra = (maqueta.entorno?.detallesZonas?.superficiesExtra ?? []).map(x => ({tipo: x.tipo, osm: `zona/${x.id}`, poligonos: [{exterior: x.poligono}]})), superficies = [...maqueta.superficies, ...extra];
   return dividir(maqueta.predio).map(z => {
     const enZona = pol => z.poligonos.some(p => tocan(p, pol));
     const edificios = maqueta.edificios.filter(e => e.poligonos.some(p => enZona(p.exterior)));
@@ -78,8 +100,9 @@ export function inventariar(maqueta) {
       superficie: Math.round(suma(z.poligonos)),
       centro: centroide(z.poligonos.reduce((a, b) => area(b) > area(a) ? b : a)).map(r2),
       poligonos: z.poligonos.map(p => p.map(q => q.map(r2))),
-      edificios: edificios.map(e => ({id: e.id, nombre: e.nombre, identificado: e.identificado, osm: e.osm, pisos: e.pisos, pisosFuente: e.pisosFuente})),
-      superficies: maqueta.superficies.filter(s => s.poligonos.some(p => enZona(p.exterior))).map(s => ({tipo: s.tipo, osm: s.osm})),
+      edificios: edificios.map(e => ({id: e.id, nombre: e.nombre, identificado: e.identificado, osm: e.osm, pisos: e.pisos, pisosFuente: e.pisosFuente, ...(pistas[e.id] ? {pista: pistas[e.id]} : {})})),
+      superficies: superficies.filter(s => s.poligonos.some(p => enZona(p.exterior))).map(s => ({tipo: s.tipo, osm: s.osm})),
+      piezas: piezas.filter(q => enZona(q.c)).map(({p}) => ({id: p.id, certeza: p.certeza, fuente: p.fuente})),
       caminos: maqueta.caminos.filter(c => c.puntos.some(q => z.poligonos.some(p => puntoEnAnillo(q, p))) || z.poligonos.some(p => cruzan(cerrada(p), c.puntos))).length,
       arboles: arboles.puntos.filter(a => z.poligonos.some(p => puntoEnAnillo(punto(a), p))).length,
       fuenteArboles: arboles.fuente,
@@ -109,22 +132,40 @@ export function comprobar(maqueta, zonas) {
   return {superficie: Math.round(total), porZona: Math.round(meta)};
 }
 
+const FUENTES = [['derivado/', 'derivado de huella y altura satelital'], ['overture/', 'huella abierta (Google o Microsoft)'], ['way/', 'OSM'], ['relation/', 'OSM'], ['croquis/', 'croquis']];
+const origen = id => (FUENTES.find(([k]) => id.startsWith(k)) ?? [0, id])[1];
+const CERTEZA = {huella: 'huella', plano: 'plano', satelite: 'satélite a 10 m', foto: 'foto', aproximado: 'aproximado'};
+const lista = a => [...new Set(a)].join('; ');
+/** Primera frase de la pista y su «posible…», si lo tiene. */
+const resumir = p => `${p.split(/[,;.] /)[0].replace(/\.$/, '')} sin identificar${p.match(/Posible ([^.]+)/) ? ` (posible ${p.match(/Posible ([^.]+)/)[1]})` : ''}`;
+/** Qué hay, de dónde sale y qué tan firme es, en palabras. */
+export function describir(z) {
+  const nombres = {}; for (const e of z.edificios) { const t = e.identificado ? `**${e.nombre}**` : e.pista ? resumir(e.pista) : e.nombre; nombres[t] = 1; }
+  const grupos = new Map(); for (const p of z.piezas) { const t = p.id.replace(/(-\d+)+$/, '').replaceAll('-', ' '); if (!grupos.has(t)) grupos.set(t, p.certeza); }
+  const canchas = z.superficies.filter(s => s.tipo === 'cancha').length;
+  const que = [...Object.keys(nombres), ...[...grupos.keys()].filter(t => !/tono$/.test(t)), ...(canchas ? ['cancha'] : []), ...(z.caminos ? ['calle interior'] : []), ...(z.arboles ? [z.arboles === 1 ? '1 árbol' : `${z.arboles} árboles`] : [])];
+  const fuente = [...z.edificios.flatMap(e => e.osm.map(origen)), ...(canchas ? ['huella'] : []), ...[...grupos.values()].map(c => CERTEZA[c] ?? c), ...(z.caminos ? ['OSM'] : []), ...(z.arboles ? ['dosel'] : [])];
+  const firme = z.edificios.length ? (z.edificios.some(e => e.identificado) ? 'Posición por fuente; altura y fachada aproximadas' : 'Posición por fuente; uso, altura y fachada aproximados')
+    : grupos.size ? ([...grupos.values()].every(c => c === 'huella') ? 'Posición por fuente' : 'Bordes aproximados') : canchas ? 'Posición por fuente; deporte supuesto' : z.caminos ? 'Calles por fuente' : z.arboles ? 'Árboles estimados' : 'Sin trazos en las fuentes';
+  return {que: que.join('; ') || 'Área abierta', fuente: lista(fuente) || '—', firme};
+}
+
 function tabla(maqueta, zonas, medidas) {
-  const celda = t => String(t).replaceAll('|', '\\|'), lista = a => [...new Set(a)].join(', ');
-  const contar = a => Object.entries(a.reduce((n, s) => ({...n, [s.tipo]: (n[s.tipo] ?? 0) + 1}), {})).map(([k, v]) => v > 1 ? `${k} ×${v}` : k).join(', ');
+  const celda = t => String(t).replaceAll('|', '\\|');
   return [`# ${maqueta.unidad.nombre} · 50 zonas`, '',
     `El predio (${medidas.superficie} m²) se reparte en 50 zonas de unos ${medidas.porZona} m², todas dentro del contorno, numeradas de norte a sur y de poniente a oriente. Se genera con \`node generador-planteles/zonas.mjs ${maqueta.unidad.slug}\`.`, '',
-    'Las huellas son las que traza OpenStreetMap, sin medidas de campo. Las alturas son aproximadas en todas las zonas (entrepiso supuesto de 3.4 m). Una celda vacía significa que la fuente no traza nada ahí, no que el lugar esté vacío.', '',
-    '| Zona | Qué hay | Fuente de la huella | Niveles | Superficies | Caminos | Árboles |', '| --- | --- | --- | --- | --- | ---: | ---: |',
-    ...zonas.map(z => `| \`${z.id}\` | ${celda(lista(z.edificios.map(e => e.nombre + (e.identificado || /sin identificar/i.test(e.nombre) ? '' : ' (sin identificar)'))) || '—')} | ${celda(lista(z.edificios.flatMap(e => e.osm).concat(z.superficies.map(s => s.osm)).filter(Boolean)) || '—')} | ${celda(lista(z.edificios.map(e => `${e.pisos} (${e.pisosFuente})`)) || '—')} | ${contar(z.superficies) || '—'} | ${z.caminos} | ${z.arboles} |`), '',
-    `Árboles: ${zonas[0].fuenteArboles}.`, ''].join('\n');
+    'Todas las alturas son aproximadas y nada se midió en campo. «Área abierta» significa que las fuentes no trazan nada ahí, no que el lugar esté vacío.', '',
+    '| Zona | Qué hay | Fuente | Exacto o aproximado |', '| --- | --- | --- | --- |',
+    ...zonas.map(z => { const d = describir(z); return `| \`${z.id}\` | ${celda(d.que)} | ${celda(d.fuente)} | ${d.firme} |`; }), '',
+    `Árboles: ${zonas[0].fuenteArboles}. El detalle por elemento está en [zonas-50.json](zonas-50.json).`, ''].join('\n');
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const slug = process.argv[2];
   if (!slug) throw new Error('Indica un plantel.');
   const carpeta = path.join(raiz, `campus-${slug}`), maqueta = JSON.parse(await fs.readFile(path.join(carpeta, 'maqueta.json'), 'utf8'));
-  const zonas = inventariar(maqueta), medidas = comprobar(maqueta, zonas);
+  const {pistas} = JSON.parse(await fs.readFile(path.join(carpeta, 'correspondencia.json'), 'utf8').catch(() => '{}'));
+  const zonas = inventariar(maqueta, pistas), medidas = comprobar(maqueta, zonas);
   if (!process.argv.includes('--comprobar')) {
     await fs.writeFile(path.join(carpeta, 'zonas-50.json'), JSON.stringify({plantel: slug, ...medidas, zonas}, null, 1) + '\n', 'utf8');
     await fs.writeFile(path.join(carpeta, 'ZONAS_50.md'), tabla(maqueta, zonas, medidas), 'utf8');
