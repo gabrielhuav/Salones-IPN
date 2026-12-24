@@ -128,7 +128,7 @@ export function barda(predio, caminos, {alto = 2.4, accesoServicio = 7, accesoPe
 function azarDe(semilla) { let s = semilla >>> 0; return () => (s = (s * 1664525 + 1013904223) >>> 0) / 4294967296; }
 
 /**
- * Copas observadas en la imagen aérea (referencia-aerea.json) → árboles [x, z, radio]. La copa puede cubrir un camino o un cajón,
+ * Copas observadas en la imagen aérea (referencia-aerea.json) → árboles [x, z, radio] o [x, z, radio, altura medida]. La copa puede cubrir un camino o un cajón,
  * pero el tronco no: se corre hasta 3 m al punto libre más cercano y, si no hay, el árbol se omite.
  */
 export function arbolesObservados(copas, {predio, superficies, edificios, caminos, arbolesOsm = [], accesos = [], plazas = [], claros = [], anexos = []}) {
@@ -150,11 +150,11 @@ export function arbolesObservados(copas, {predio, superficies, edificios, camino
     && !accesos.some(a => Math.hypot(a.x - p[0], a.z - p[1]) < 5)
     && !arbolesOsm.some(q => Math.hypot(q[0] - p[0], q[1] - p[1]) < 3.5)
     && !lista.some(q => Math.hypot(q[0] - p[0], q[1] - p[1]) < 3);
-  for (const [x, z, r] of copas) {
+  for (const [x, z, r, altura] of copas) {
     if (enClaro([x, z])) continue;
     let hallado = null;
     for (const d of [0, 1, 2, 3]) { for (let k = 0; k < (d ? 8 : 1) && !hallado; k++) { const p = [x + d * Math.cos(k * Math.PI / 4), z + d * Math.sin(k * Math.PI / 4)]; if (libre(p)) hallado = p; } if (hallado) break; }
-    if (hallado) lista.push([...hallado.map(r2), r]);
+    if (hallado) lista.push([...hallado.map(r2), r, ...(altura ? [altura] : [])]);
   }
   return lista;
 }
