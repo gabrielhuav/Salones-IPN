@@ -65,5 +65,77 @@
     "areas": [
       "way/80790569"
     ]
+  },
+  "esm": {
+    "nombre": "ESM",
+    "glb": "ESM_IPN.glb",
+    "centro": [19.45148, -99.16766],
+    "radioGrados": 0.0014,
+    "areas": [
+      "way/639559118"
+    ]
+  },
+  "ese": {
+    "nombre": "ESE",
+    "glb": "ESE_IPN.glb",
+    "centro": [19.45489, -99.16764],
+    "radioGrados": 0.0015,
+    "conBarda": true,
+    "nota": "El contorno sigue el de OpenStreetMap y suma, al norte, la parte de Posgrado y sus módulos según el plano oficial. Ese tramo es aproximado.",
+    "poligono": [
+      [19.454241, -99.168288],
+      [19.454026, -99.166988],
+      [19.455654, -99.167331],
+      [19.456023, -99.167404],
+      [19.456089, -99.16802],
+      [19.455756, -99.168072],
+      [19.454849, -99.168222]
+    ]
+  },
+  "cics-santo-tomas": {
+    "nombre": "CICS Santo Tomás",
+    "glb": "CICS_Santo_Tomas_IPN.glb",
+    "centro": [19.45492, -99.16557],
+    "radioGrados": 0.0014,
+    "conBarda": true,
+    "nota": "El contorno sigue el de OpenStreetMap y suma, al norte, los edificios A, B y C según el plano oficial. Ese tramo es aproximado. El CENLEX queda fuera.",
+    "poligono": [
+      [19.454404, -99.166077],
+      [19.454385, -99.165969],
+      [19.454308, -99.165211],
+      [19.455451, -99.165065],
+      [19.455466, -99.164976],
+      [19.455929, -99.164947],
+      [19.455974, -99.165445],
+      [19.455492, -99.165489],
+      [19.455537, -99.16594]
+    ]
+  },
+  "encb-santo-tomas": {
+    "nombre": "ENCB Santo Tomás",
+    "glb": "ENCB_Santo_Tomas_IPN.glb",
+    "centro": [19.4541, -99.17109],
+    "radioGrados": 0.0024,
+    "areas": [
+      "way/81454188"
+    ]
+  },
+  "esca-santo-tomas": {
+    "nombre": "ESCA Santo Tomás",
+    "glb": "ESCA_Santo_Tomas_IPN.glb",
+    "centro": [19.45325, -99.16756],
+    "radioGrados": 0.0014,
+    "conBarda": true,
+    "nota": "El contorno sigue el de OpenStreetMap y suma, al poniente, el Edificio H de Posgrado según la lámina oficial. Ese tramo es aproximado.",
+    "poligono": [
+      [19.453701, -99.168708],
+      [19.453498, -99.168737],
+      [19.453454, -99.1684],
+      [19.452548, -99.168535],
+      [19.452316, -99.166591],
+      [19.453986, -99.166967],
+      [19.454188, -99.168286],
+      [19.453657, -99.16837]
+    ]
   }
 }
