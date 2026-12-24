@@ -8,6 +8,7 @@
 //
 //   mapas/index.html          portada, hecha de mapas-ipn/index.html con enlaces «<slug>/»
 //   mapas/escom/index.html    Visor_ESCOM_autonomo.html con el aviso fijo, sin casilla y con «volver»
+//   mapas/upiit/index.html    Visor_UPIIT_autonomo.html con enlace de regreso (su aviso ya es fijo)
 //   mapas/<plantel>/          index.html + mapa.js de cada croquis SVG
 //   mapas/comun/              visor.js y visor.css de los croquis SVG
 import fs from 'node:fs/promises';
@@ -29,13 +30,15 @@ export const PLANTELES = [
   {slug: 'upibi', carpeta: 'campus-upibi', tipo: 'svg'},
   {slug: 'upiicsa', carpeta: 'campus-upiicsa', tipo: 'svg'},
   {slug: 'upiita', carpeta: 'campus-upiita', tipo: 'svg'},
+  {slug: 'upiit', carpeta: 'campus-upiit', tipo: 'visor', archivo: 'Visor_UPIIT_autonomo.html'},
 ];
-export const ARCHIVOS_ESPERADOS = {'3d': ['index.html'], svg: ['index.html', 'mapa.js'], modelos: ['index.html']};
+export const ARCHIVOS_ESPERADOS = {'3d': ['index.html'], svg: ['index.html', 'mapa.js'], visor: ['index.html'], modelos: ['index.html']};
 
 // Rutas de la copia local que llevan a otro mapa → rutas del sitio publicado (selectores, portada y enlaces 3D).
 const RUTAS_PUBLICADAS = [
   ['../campus-escom/Visor_ESCOM_autonomo.html', '../escom/'],
   ['../generador-planteles/Visor_planteles_autonomo.html', '../modelos/'],
+  ...PLANTELES.filter(p => p.tipo === 'visor').map(p => [`../${p.carpeta}/${p.archivo}`, `../${p.slug}/`]),
   ...PLANTELES.filter(p => p.tipo === 'svg').map(p => [`../campus-${p.slug}/index.html`, `../${p.slug}/`]),
 ];
 /** Cambia todas las rutas locales a otros mapas; exige que aparezca al menos una. */
@@ -74,6 +77,14 @@ export function publicarVisor(html) {
   return publicarRutas(html, 'el selector de ESCOM');
 }
 
+/** Visor autónomo propio de un plantel: el aviso ya es fijo; sólo se marca la copia y se añade el regreso. */
+export function publicarVisorPropio(html, slug) {
+  html = unaVez(lf(html), '<html lang="es">', '<html lang="es" data-copyright="fijo">', `la etiqueta <html> de ${slug}`);
+  html = unaVez(html, '<aside>', '<aside>' + VOLVER, `el panel lateral de ${slug}`);
+  if (!html.includes('copyright @gabrielhuav</div>')) throw Error(`Falta el aviso de copyright en ${slug}.`);
+  return html;
+}
+
 /** Portada: mapas-ipn/index.html con enlaces a las carpetas publicadas. */
 export function publicarPortada(html) {
   html = unaVez(lf(html), 'href="visor.css"', 'href="comun/visor.css"', 'la hoja de estilos de la portada');
@@ -105,11 +116,13 @@ export async function construir(salida = SALIDA_PREDETERMINADA) {
   await escribir(path.join(salida, 'index.html'), publicarPortada(await leer(raiz, 'mapas-ipn', 'index.html')));
   await escribir(path.join(salida, 'comun', 'visor.css'), await leer(raiz, 'mapas-ipn', 'visor.css'));
   await escribir(path.join(salida, 'comun', 'visor.js'), publicarVisorComun(await leer(raiz, 'mapas-ipn', 'visor.js')));
-  for (const {slug, carpeta, tipo} of PLANTELES) {
+  for (const {slug, carpeta, tipo, archivo} of PLANTELES) {
     const destino = path.join(salida, slug);
     await fs.mkdir(destino);
     if (tipo === '3d') {
       await escribir(path.join(destino, 'index.html'), publicarVisor(await leer(raiz, carpeta, 'Visor_ESCOM_autonomo.html')));
+    } else if (tipo === 'visor') {
+      await escribir(path.join(destino, 'index.html'), publicarVisorPropio(await leer(raiz, carpeta, archivo), slug));
     } else {
       await escribir(path.join(destino, 'index.html'), publicarCroquis(await leer(raiz, carpeta, 'index.html')));
       await escribir(path.join(destino, 'mapa.js'), await leer(raiz, carpeta, 'mapa.js'));
