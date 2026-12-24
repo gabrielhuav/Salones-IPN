@@ -13,6 +13,9 @@
     {"id": "osm-way-174786405", "osm": ["way/174786405"], "fueraDelCroquis": true, "nombre": "Recursos materiales", "corto": "50", "pisos": 1, "pisosFuente": "Un nivel por la sombra en la imagen aérea del 24 de febrero de 2025.", "nota": "Código 50 del mapa general."},
     {"id": "osm-way-174786406", "osm": ["way/174786406"], "fueraDelCroquis": true, "nombre": "Cafetería (según OSM)", "corto": "", "nota": "OSM la marca como amenity=cafe. En el mapa general el código 14, Cafetería, cae más al norte: falta confirmarlo."}
   ],
+  "excluir": [
+    {"osm": "way/526601617", "motivo": "OSM traza una construcción en la plaza cívica; en la imagen aérea del 24 de febrero de 2025 ahí sólo hay piso de la plaza. Quitada el 24 de diciembre de 2026 por decisión de Gabriel."}
+  ],
   "omitidos": [
     {"id": "edificio-01", "motivo": "Sin correspondencia segura en OSM."},
     {"id": "edificio-02", "motivo": "Sin correspondencia segura en OSM."},

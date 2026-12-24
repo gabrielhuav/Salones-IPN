@@ -6,7 +6,7 @@ La app muestra ESIME Culhuacán en las vistas Mapa, 2D y 3D. Este plantel no tie
 
 - **Geometría.** Huellas, superficies, caminos y árboles de OpenStreetMap, extracto con base del 2026-12-16. Datos bajo ODbL 1.0, © colaboradores de OpenStreetMap. [Extracto](osm.json) · [Licencia](https://www.openstreetmap.org/copyright).
 - **Identificación.** Dos láminas oficiales de la página Instalaciones de ESIME Culhuacán (consultadas el 23 de diciembre de 2026). El croquis numerado sólo coincide por nombre con OSM en la Biblioteca: sus edificios 1 a 9 siguen sin correspondencia segura. El mapa general (mapageneral.jpg) usa otros códigos y sí permite nombrar varias huellas por su posición; esas entradas llevan «fueraDelCroquis» y conservan su ID de OSM. OSM llama «Edificio 1», «Edificio 2» y «Edificio 3» a las tres barras de aulas.
-- **Imagen aérea.** Esri World Imagery (Esri, Maxar, Earthstar Geographics), z19, consulta del 2026-12-23. De ahí salen 504 árboles, las manchas de pasto y pavimento y el tono de 16 azoteas. Son estimaciones; la imagen no se guarda. [Datos derivados](referencia-aerea.json).
+- **Imagen aérea.** Esri World Imagery (Esri, Maxar, Earthstar Geographics), z19, consulta del 2026-12-23. De ahí salen 504 árboles, las manchas de pasto y pavimento y el tono de 15 azoteas. Son estimaciones; la imagen no se guarda. [Datos derivados](referencia-aerea.json).
 - **Alturas.** Entrepiso estimado de 3.4 m, el mismo que ESCOM. Cada construcción indica de dónde sale su número de niveles.
 - **Georreferencia.** Proyección local equirectangular con origen en 19.3305617, -99.1117263. El plano y el GLB coinciden con OSM por construcción, por lo que no hay residuos internos que informar. La exactitud absoluta depende del trazado de OSM y no se contrastó con imagen ni con medidas de campo.
 
@@ -40,13 +40,12 @@ Encuadre: x de -190 a 190 m y z de -260 a 260 m respecto del origen.
 
 ## Construcciones sin identificar
 
-La maqueta dibuja 5 construcciones de OSM sin asignarles un ID del croquis. Su nombre, si lo tiene, es el de OSM.
+La maqueta dibuja 4 construcciones de OSM sin asignarles un ID del croquis. Su nombre, si lo tiene, es el de OSM.
 
 | OSM | Nombre | Niveles |
 | --- | --- | ---: |
 | [way/174786402](https://www.openstreetmap.org/way/174786402) | Centro de (nombre en OSM) | 2 (Estimado; sin dato de niveles) |
 | [way/526167596](https://www.openstreetmap.org/way/526167596) | Construcción sin identificar | 1 (Estimado; construcción de menos de 150 m²) |
-| [way/526601617](https://www.openstreetmap.org/way/526601617) | Construcción sin identificar | 2 (Estimado; sin dato de niveles) |
 | [way/527530188](https://www.openstreetmap.org/way/527530188) | Construcción sin identificar | 1 (Estimado; construcción de menos de 150 m²) |
 | [way/527530189](https://www.openstreetmap.org/way/527530189) | Construcción sin identificar | 1 (Estimado; construcción de menos de 150 m²) |
 
