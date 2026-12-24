@@ -56,5 +56,14 @@
     "adicionales": [
       "way/167558032"
     ]
+  },
+  "cics-milpa-alta": {
+    "nombre": "CICS Milpa Alta",
+    "glb": "CICS_Milpa_Alta_IPN.glb",
+    "propio": "campus-cics-milpa-alta/construir.mjs",
+    "nota": "Traza aproximada con generador propio, sin huellas de OSM ni imagen aérea. El contorno en OSM es way/673034514 y falta descargarlo.",
+    "areas": [
+      "way/673034514"
+    ]
   }
 }

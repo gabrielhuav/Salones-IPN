@@ -18,10 +18,11 @@ const aqui = path.dirname(fileURLToPath(import.meta.url));
 export const raiz = path.resolve(aqui, '..');
 export const SALIDA_PREDETERMINADA = path.join(raiz, 'docs', 'mapas');
 
-// ESCOM es la maqueta 3D; los otros siete son croquis SVG. ESCOM no pide JSON por fetch fuera de
+// ESCOM es la maqueta 3D; los otros son croquis SVG. ESCOM no pide JSON por fetch fuera de
 // http: (en Pages usa los datos incrustados), así que su carpeta sólo lleva index.html.
 export const PLANTELES = [
   {slug: 'escom', carpeta: 'campus-escom', tipo: '3d'},
+  {slug: 'cics-milpa-alta', carpeta: 'campus-cics-milpa-alta', tipo: 'svg', nombre: 'CICS Milpa Alta'},
   {slug: 'esime-azcapotzalco', carpeta: 'campus-esime-azcapotzalco', tipo: 'svg'},
   {slug: 'esime-culhuacan', carpeta: 'campus-esime-culhuacan', tipo: 'svg'},
   {slug: 'esime-ticoman', carpeta: 'campus-esime-ticoman', tipo: 'svg'},
@@ -71,6 +72,11 @@ export function publicarVisor(html) {
   html = unaVez(html, '<aside>', '<aside>' + VOLVER, 'el panel lateral');
   if (!html.includes('<div id="watermark">copyright @gabrielhuav</div>')) throw Error('Falta el aviso de copyright.');
   if (!html.includes('function copyrightLocked()')) throw Error('El visor no trae el bloqueo del aviso: reconstruye el visor autónomo.');
+  // Los planteles con `nombre` se agregan aquí al selector de ESCOM, sin tocar su maqueta.
+  for (const p of PLANTELES.filter(k => k.nombre && !html.includes(`../campus-${k.slug}/index.html`))) {
+    const primera = '<option value="" selected>ESCOM</option>';
+    html = unaVez(html, primera, `${primera}<option value="../campus-${p.slug}/index.html">${p.nombre}</option>`, 'la primera opción del selector de ESCOM');
+  }
   return publicarRutas(html, 'el selector de ESCOM');
 }
 

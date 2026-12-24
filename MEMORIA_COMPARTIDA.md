@@ -103,3 +103,10 @@ Petición de Gabriel: que los ocho planteles coincidan entre la app Android y Gi
 - **Correcciones detectadas en la validación visual:** se reubicaron dentro del polígono `data.site` dos setos poniente y un extremo de hilera (`referencia-zona-1.js`) y un árbol sureste (`referencia-zona-3.js`) que quedaban fuera de la barda perimetral; además se ajustaron las coordenadas de `OBSERVADO` en `fachadas-vista.js` (`LAB` 6 paneles solares al oriente de los lucernarios, `1` y `GOB`) para que ninguna pieza se omita silenciosamente.
 - **Evidencia:** `ESCOM_IPN.glb` **4.02 MB** (`4 015 308` bytes; sin marca `3.90 MB`), BBox global exacto `[-150, 155] × [-185, 170]`, `extensionsUsed: ['KHR_materials_unlit']`. Todos los verificadores y los 41 assets en APK/AAB comprobados byte a byte.
 - **Alcance en Salones UAM:** la unificación aplica a ESCOM en Salones IPN. En Salones UAM, la capa de vista de Azcapotzalco sigue siendo sólo web salvo que en su repositorio decidan adoptar el mismo horneado de `InstancedMesh` y tonos `AZOTEAS`.
+
+## CICS Milpa Alta · plantel nuevo con traza aproximada · 24 de diciembre de 2026
+
+- **Alcance.** Maqueta 3D, plano 2D y croquis en [campus-cics-milpa-alta](campus-cics-milpa-alta/README.md), revisados por 50 zonas. La app Android todavía no lo incluye.
+- **Sin OSM ni Esri.** Esos dominios estaban bloqueados. Los nombres y el equipamiento salen de memorias y páginas oficiales. Posición, medidas y rumbo son aproximados, y así se marca en los datos, el documento y el visor.
+- **Generador.** `planteles.json` admite `propio` y `escena.js` dibuja `fachada`, `base` y `arquitectura` con `detalle-arquitectonico.js`. Los otros planteles no cambian.
+- **Hallazgo por revisar.** Las rayas de canchas y cajones de los otros siete planteles se dibujan de espaldas y se ven oscuras. `escena.js` ya acepta `haciaArriba`; falta activarlo y volver a exportarlos.

@@ -1,6 +1,7 @@
 // Escena Three.js de un plantel a partir de campus-<slug>/maqueta.json.
 // Convención de ESCOM: suelo X/Z en metros, altura Y; +X al este (derecha del plano) y −Z al norte (arriba del plano).
 import * as THREE from 'three';
+import {edificioDetallado, gruposDePiezas} from 'detalle-arquitectonico';
 
 export const COLORES = {
   // Suelo sin pavimentar del predio con el mismo tono que ESCOM (`Predio_aproximado`, #b1be94); lo pavimentado va encima.
@@ -261,6 +262,7 @@ function contornoInterior(anillo, d) {
 }
 
 function edificio(e, alturaPiso) {
+  if (e.fachada) return edificioDetallado(e, alturaPiso);
   const grupo = new THREE.Group();
   grupo.name = `Edificio_${e.id}`;
   grupo.userData = {id: e.id, nombre: e.nombre, pisos: e.pisos};
@@ -420,13 +422,16 @@ function arboles(puntos, nombre, colorCopa) {
   return grupo;
 }
 
-/** Segmentos [[x1, z1, x2, z2]] como cintas planas de `ancho` metros a la altura y. */
-function rayas(segmentos, ancho, y) {
+/**
+ * Segmentos [[x1, z1, x2, z2]] como cintas planas de `ancho` metros a la altura y. Con `haciaArriba` las caras miran al cielo y la raya se ve blanca;
+ * sin él quedan de espaldas y oscuras. Los planteles ya exportados conservan el orden anterior hasta que se regeneren.
+ */
+function rayas(segmentos, ancho, y, haciaArriba = false) {
   const pos = [], h = ancho / 2;
   for (const [x1, z1, x2, z2] of segmentos) {
     const l = Math.hypot(x2 - x1, z2 - z1);
     if (l < 0.01) continue;
-    const nx = -(z2 - z1) / l * h, nz = (x2 - x1) / l * h;
+    const v = haciaArriba ? -h : h, nx = -(z2 - z1) / l * v, nz = (x2 - x1) / l * v;
     pos.push(x1 + nx, y, z1 + nz, x2 - nx, y, z2 - nz, x2 + nx, y, z2 + nz, x1 + nx, y, z1 + nz, x1 - nx, y, z1 - nz, x2 - nx, y, z2 - nz);
   }
   const g = new THREE.BufferGeometry();
@@ -970,14 +975,14 @@ export function construirMundo(maqueta) {
     const r = cancha(c, (capas[sup?.tipo] ?? 0.14) + 0.012);
     todas.seg.push(...r.seg); todas.pzs.push(...r.pzs); todas.tableros.push(...r.tableros);
   }
-  if (todas.seg.length) { const m = new THREE.Mesh(rayas(todas.seg, 0.1, 0.155), material(COLORES.linea, {side: THREE.DoubleSide})); m.name = 'Lineas_cancha'; deportes.add(m); }
+  if (todas.seg.length) { const m = new THREE.Mesh(rayas(todas.seg, 0.1, 0.155, !!maqueta.arquitectura), material(COLORES.linea, {side: THREE.DoubleSide})); m.name = 'Lineas_cancha'; deportes.add(m); }
   if (todas.pzs.length) { const m = new THREE.Mesh(cajas(todas.pzs), material(COLORES.poste, {roughness: 0.5, metalness: 0.3})); m.name = 'Porterias_y_postes'; m.castShadow = true; deportes.add(m); }
   if (todas.tableros.length) { const m = new THREE.Mesh(cajas(todas.tableros), material(COLORES.tablero)); m.name = 'Tableros_y_redes'; m.castShadow = true; deportes.add(m); }
   mundo.add(deportes);
   if (ent.cajones?.length) {
     const g = new THREE.Group();
     g.name = 'Cajones_estacionamiento';
-    const m = new THREE.Mesh(rayas(ent.cajones.flatMap(c => c.rayas), 0.12, 0.093), material(COLORES.raya, {side: THREE.DoubleSide}));
+    const m = new THREE.Mesh(rayas(ent.cajones.flatMap(c => c.rayas), 0.12, 0.093, !!maqueta.arquitectura), material(COLORES.raya, {side: THREE.DoubleSide}));
     m.name = 'Rayas_cajon';
     m.userData = {plazas: ent.cajones.flatMap(c => c.plazas)};
     g.add(m);
@@ -1006,8 +1011,9 @@ export function construirMundo(maqueta) {
   }
 
   entornoTres(maqueta, mundo);
+  if (maqueta.arquitectura) mundo.add(gruposDePiezas(maqueta));
 
-  const alturaMaxima = Math.max(...maqueta.edificios.map(e => (e.tipo === 'cubierta' ? 4 : e.pisos * maqueta.alturaPiso)));
+  const alturaMaxima = Math.max(...maqueta.edificios.map(e => (e.base ?? 0) + (e.tipo === 'cubierta' ? 4 : e.pisos * maqueta.alturaPiso)));
   mundo.add(marca(maqueta, alturaMaxima + 4));
   return mundo;
 }
@@ -1024,6 +1030,6 @@ export function rotulos(maqueta) {
     }
     const centro = Math.abs(a) > 1e-6 ? [cx / (3 * a), cz / (3 * a)] : anillo[0];
     return {id: e.id, texto: e.corto || '', nombre: e.nombre, osm: e.osm.join(' '), identificado: e.identificado,
-      posicion: new THREE.Vector3(centro[0], e.tipo === 'cubierta' ? 4 : e.pisos * maqueta.alturaPiso + 1, centro[1])};
+      posicion: new THREE.Vector3(centro[0], (e.base ?? 0) + (e.tipo === 'cubierta' ? 4 : e.pisos * maqueta.alturaPiso + 1), centro[1])};
   });
 }

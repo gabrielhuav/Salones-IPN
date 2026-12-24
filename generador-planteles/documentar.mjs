@@ -11,6 +11,7 @@ const enlaceOsm = id => `[${id}](https://www.openstreetmap.org/${id})`;
 const celda = texto => String(texto ?? '').replaceAll('|', '\\|');
 
 async function documentar(slug) {
+  if (planteles[slug]?.propio) throw new Error(`${slug} se documenta con su generador propio: node ${planteles[slug].propio}`);
   const dir = path.join(raiz, `campus-${slug}`);
   const leer = async nombre => JSON.parse(await fs.readFile(path.join(dir, nombre), 'utf8'));
   const [maqueta, corr, geo] = await Promise.all([leer('maqueta.json'), leer('correspondencia.json'), leer('georreferencia.json')]);
@@ -75,4 +76,4 @@ async function documentar(slug) {
 
 const pedido = process.argv[2];
 if (!pedido) throw new Error('Indica un plantel o «todos».');
-for (const slug of pedido === 'todos' ? Object.keys(planteles) : [pedido]) await documentar(slug);
+for (const slug of pedido === 'todos' ? Object.keys(planteles).filter(s => !planteles[s].propio) : [pedido]) await documentar(slug);
