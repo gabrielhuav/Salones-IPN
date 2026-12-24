@@ -159,3 +159,7 @@ Rama `detalle/upiih`. Petición de Gabriel: agregar las escuelas del IPN que fal
 - **Certeza a la vista:** cada elemento lleva fuente, evidencia y una letra (A documentado, B parcial, C aproximado, D ilustrativo). Lo C se dibuja con contorno ámbar punteado. Es reutilizable en Salones UAM para sedes sin levantamiento.
 - **Sitio:** `sitio-web/` acepta planteles de tipo `visor`, con su propio visor 3D autónomo.
 - **Pendiente:** contraste con Esri y OSM, lindero del predio, desniveles, Cafetería UPIIH, selector de ESCOM e integración en la app. Ver `campus-upiih/FUENTES.md`.
+
+## UPIIP Palenque · mapa nuevo por 50 zonas · 24 de diciembre de 2026
+
+Petición de Gabriel: mapas de las escuelas que faltan, al detalle de la UAM y por 50 zonas. `campus-upiip/` tiene escena y visor propios porque OSM no traza el campus: el trazo se midió sobre Esri World Imagery (sin guardar imágenes) y cada pieza declara si es medida, aproximada o ilustrativa. `sitio-web/` admite el tipo `visor` para planteles con visor autónomo propio. Pendiente: nombres oficiales de los edificios, límite del predio y alta en la app. Ver [FUENTES.md](campus-upiip/FUENTES.md).

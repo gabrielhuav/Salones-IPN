@@ -9,6 +9,7 @@
 //   mapas/index.html          portada, hecha de mapas-ipn/index.html con enlaces «<slug>/»
 //   mapas/escom/index.html    Visor_ESCOM_autonomo.html con el aviso fijo, sin casilla y con «volver»
 //   mapas/upiit/index.html    Visor_UPIIT_autonomo.html con enlace de regreso (su aviso ya es fijo)
+//   mapas/upiip/index.html    Visor_UPIIP_autonomo.html con enlace de regreso (su aviso ya es fijo)
 //   mapas/<plantel>/          index.html + mapa.js de cada croquis SVG
 //   mapas/comun/              visor.js y visor.css de los croquis SVG
 import fs from 'node:fs/promises';
@@ -32,6 +33,7 @@ export const PLANTELES = [
   {slug: 'upiita', carpeta: 'campus-upiita', tipo: 'svg'},
   {slug: 'upiit', carpeta: 'campus-upiit', tipo: 'visor', archivo: 'Visor_UPIIT_autonomo.html'},
   {slug: 'upiih', carpeta: 'campus-upiih', tipo: 'visor', archivo: 'Visor_UPIIH_autonomo.html'},
+  {slug: 'upiip', carpeta: 'campus-upiip', tipo: 'visor', archivo: 'Visor_UPIIP_autonomo.html'},
 ];
 export const ARCHIVOS_ESPERADOS = {'3d': ['index.html'], svg: ['index.html', 'mapa.js'], visor: ['index.html'], modelos: ['index.html']};
 

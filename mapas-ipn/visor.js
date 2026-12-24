@@ -15,6 +15,7 @@
     ['UPIITA', '../campus-upiita/index.html', 'upiita'],
     ['UPIIT Tlaxcala (3D)', '../campus-upiit/Visor_UPIIT_autonomo.html', ''],
     ['UPIIH', '../campus-upiih/Visor_UPIIH_autonomo.html', ''],
+    ['UPIIP Palenque (3D)', '../campus-upiip/Visor_UPIIP_autonomo.html', ''],
   ];
   const MODELOS_3D = '../generador-planteles/Visor_planteles_autonomo.html';
   const principal = document.getElementById('visor');

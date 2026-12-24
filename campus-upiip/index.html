@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>UPIIP Palenque · Mapa 3D</title>
+<!-- Abierto como archivo, el navegador bloquea los módulos: se usa el visor autónomo, que lo incrusta todo. -->
+<script data-solo-servido>if (location.protocol === 'file:') location.replace('Visor_UPIIP_autonomo.html');</script>
+<script type="importmap">{"imports":{"three":"../campus-escom/vendor/three.module.js","orbit":"../campus-escom/vendor/OrbitControls.js","exporter":"../campus-escom/vendor/GLTFExporter.js","trazo":"./trazo.mjs","geometria":"./geometria.mjs","escena":"./escena.js","efectos":"../campus-escom/efectos.js","efectos-solar":"../campus-escom/efectos-solar.js","sky":"../campus-escom/vendor/Sky.js","post-composer":"../campus-escom/vendor/EffectComposer.js","post-pass":"../campus-escom/vendor/Pass.js","post-shader":"../campus-escom/vendor/ShaderPass.js","post-mask":"../campus-escom/vendor/MaskPass.js","post-render":"../campus-escom/vendor/RenderPass.js","post-gtao":"../campus-escom/vendor/GTAOPass.js","post-bloom":"../campus-escom/vendor/UnrealBloomPass.js","post-output":"../campus-escom/vendor/OutputPass.js","post-smaa":"../campus-escom/vendor/SMAAPass.js","shader-copy":"../campus-escom/vendor/CopyShader.js","shader-gtao":"../campus-escom/vendor/GTAOShader.js","shader-poisson":"../campus-escom/vendor/PoissonDenoiseShader.js","shader-luminosity":"../campus-escom/vendor/LuminosityHighPassShader.js","shader-output":"../campus-escom/vendor/OutputShader.js","shader-smaa":"../campus-escom/vendor/SMAAShader.js","simplex-noise":"../campus-escom/vendor/SimplexNoise.js"}}</script>
+<style>
+:root{--guinda:#741d3c;--tinta:#262326;--tenue:#615b56;--linea:#d6d1c6;--hoja:#faf9f6;font:15px/1.45 "Segoe UI",Arial,sans-serif;color:var(--tinta);background:#e8ece6}
+*{box-sizing:border-box}
+body{margin:0;display:grid;grid-template-columns:21rem 1fr;height:100vh;height:100dvh;overflow:hidden}
+aside{background:var(--hoja);border-right:1px solid var(--linea);overflow:auto;padding:1rem 1.1rem 1.4rem}
+h1{font-size:1.45rem;line-height:1.15;margin:0}
+h1+p{margin:.25rem 0 .9rem;color:var(--tenue)}
+h2{font-size:.95rem;margin:1.2rem 0 .45rem}
+button,select{font:inherit;color:inherit;border:1px solid var(--linea);border-radius:7px;background:#fff;padding:.42rem .6rem;cursor:pointer}
+button:hover,select:hover{border-color:#a99}
+button[aria-pressed=true]{background:var(--guinda);border-color:var(--guinda);color:#fff}
+:focus-visible{outline:3px solid #d9a441;outline-offset:1px}
+.paso{display:grid;grid-template-columns:2.4rem 1fr 2.4rem;gap:.35rem}.paso select{min-width:0}
+#tour{width:100%;margin-top:.35rem}
+#ficha{border-top:1px solid var(--linea);margin-top:.8rem;padding-top:.7rem;min-height:12.5rem}
+#ficha h3{margin:0;font-size:1.05rem;line-height:1.25}#ficha p{margin:.4rem 0}#ficha ul{margin:.4rem 0;padding:0;list-style:none}
+#ficha li{display:flex;gap:.5rem;justify-content:space-between;padding:.17rem 0;border-bottom:1px dotted var(--linea);font-size:.9rem}
+#ficha li span:last-child{color:var(--tenue);white-space:nowrap}
+.etq{display:inline-block;border-radius:99px;padding:.08rem .55rem;font-size:.8rem;font-weight:600;color:#fff}
+.medido{background:#2f6f4f}.aproximado{background:#9a5b00}.ilustrativo{background:#5b6472}
+.vistas{display:grid;grid-template-columns:1fr 1fr;gap:.35rem}
+label.c{display:flex;gap:.5rem;align-items:center;padding:.16rem 0;cursor:pointer}label.c input{accent-color:var(--guinda);width:1rem;height:1rem}
+input[type=range]{width:100%;accent-color:var(--guinda)}
+.nota{font-size:.84rem;color:var(--tenue)}.nota a,aside a{color:var(--guinda)}
+#exportar{display:none}
+main{position:relative;overflow:hidden;min-width:0}
+main canvas{display:block}
+#rotulos{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.rotulo{position:absolute;left:0;top:0;white-space:nowrap;border-radius:5px;padding:.08rem .42rem;font-size:.78rem;font-weight:600;background:#fffdf8ee;border:1px solid #cfc8ba;box-shadow:0 1px 4px #0003}
+.rotulo.dudoso{border-style:dashed;border-color:#b77a1d}
+.rotulo small{font-weight:500;color:#8a5200}
+.rotulo.z{background:#741d3cd9;border-color:#fff6;color:#fff;font-size:.7rem;padding:0 .32rem}
+.rotulo.z.activa{background:#d9a441;color:#261c08;font-size:.85rem}
+#marca{position:absolute;right:.8rem;bottom:.7rem;background:#fffdf8eb;color:var(--guinda);font-weight:700;padding:.22rem .6rem;border-radius:6px;pointer-events:none;z-index:4}
+#aviso{position:absolute;left:.8rem;bottom:.7rem;max-width:min(30rem,60%);background:#fffdf8eb;border-radius:6px;padding:.3rem .6rem;font-size:.8rem;z-index:3}
+#leyenda{position:absolute;right:.8rem;top:.8rem;background:#fffdf8f2;border-radius:8px;padding:.5rem .7rem;font-size:.84rem;z-index:3}#leyenda div{display:flex;align-items:center;gap:.45rem}#leyenda i{width:.9rem;height:.9rem;border-radius:3px}
+[hidden]{display:none!important}
+@media(max-width:760px){body{grid-template-columns:1fr;grid-template-rows:56dvh 1fr}main{order:-1}aside{border-right:0;border-top:1px solid var(--linea)}#aviso{top:.5rem;bottom:auto;left:.5rem;right:.5rem;max-width:none;font-size:.72rem}#leyenda{top:3.2rem}#marca{font-size:.8rem}#ficha{min-height:0}}
+</style>
+</head>
+<body>
+<aside>
+  <h1>UPIIP Palenque</h1>
+  <p>Instituto Politécnico Nacional, Chiapas</p>
+  <h2>Recorrido de 50 zonas</h2>
+  <div class="paso"><button id="antes" aria-label="Zona anterior">‹</button><select id="zona" aria-label="Elegir zona"><option value="">Todo el campus</option></select><button id="despues" aria-label="Zona siguiente">›</button></div>
+  <button id="tour" aria-pressed="false">Recorrer las 50 zonas</button>
+  <section id="ficha" aria-live="polite"></section>
+  <h2>Vistas</h2>
+  <div class="vistas" id="vistas"></div>
+  <h2>Capas</h2>
+  <label class="c"><input type="checkbox" id="cRotulos" checked>Nombres</label>
+  <label class="c"><input type="checkbox" id="cZonas">Límites y números de zona</label>
+  <label class="c"><input type="checkbox" id="cPrecision">Colores por precisión</label>
+  <label class="c"><input type="checkbox" id="cArbolado" checked>Arbolado</label>
+  <label class="c"><input type="checkbox" id="cIlustrativo" checked>Elementos ilustrativos</label>
+  <h2><label for="hora">Hora del día: <span id="horaTxt"></span></label></h2>
+  <input type="range" id="hora" min="6" max="21" step="0.25" value="10">
+  <h2>De dónde sale</h2>
+  <p class="nota">Contornos medidos sobre Esri World Imagery (consulta del 24 dic 2026). Fachadas del conjunto norte según fotos publicadas en 2024. Superficie del predio: 14.67 ha, Auditoría Superior de la Federación. No es un plano oficial.</p>
+  <button id="exportar">Exportar GLB y PNG</button>
+</aside>
+<main id="lienzo">
+  <div id="rotulos"></div>
+  <div id="leyenda" hidden></div>
+  <div id="aviso">Alturas, usos y límite del predio aproximados. Nombre punteado: uso o forma por confirmar.</div>
+  <div id="marca">copyright @gabrielhuav</div>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>
