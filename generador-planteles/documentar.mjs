@@ -51,7 +51,7 @@ async function documentar(slug) {
     lineas.push('| ID del croquis | Nombre | OSM | Niveles | Origen de los niveles |', '| --- | --- | --- | ---: | --- |');
     for (const e of identificados) {
       const extra = [e.incluye ? `Incluye ${e.incluye.join(', ')}.` : '', e.nota ?? ''].filter(Boolean).join(' ');
-      lineas.push(`| \`${e.id}\` | ${celda(e.nombre)} | ${e.osm.map(enlaceOsm).join(' ')} | ${e.pisos} | ${celda(e.pisosFuente)}${extra ? ' ' + celda(extra) : ''} |`);
+      lineas.push(`| \`${e.id}\` | ${celda(e.nombre)} | ${e.osm.map(enlaceOsm).join(' ') || 'No trazado; huella aproximada'} | ${e.pisos} | ${celda(e.pisosFuente)}${extra ? ' ' + celda(extra) : ''} |`);
     }
   } else {
     lineas.push('Ninguna. Ver la sección siguiente.');
