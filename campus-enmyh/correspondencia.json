@@ -101,7 +101,10 @@
    "estilo": {
     "muro": "#f0efec",
     "banda": "#f0efec",
-    "pretil": "#f0efec"
+    "pretil": "#f0efec",
+    "pisosCiegos": [
+     1
+    ]
    }
   },
   {

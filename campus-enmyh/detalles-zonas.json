@@ -94,12 +94,12 @@
    "edificioId": "gimnasio",
    "texto": "ENMyH",
    "color": "#7d8088",
-   "ancho": 10,
-   "bajada": 2.4,
+   "ancho": 9,
+   "bajada": 1.7,
    "x": -58.87,
    "z": 84.45,
    "giroY": -0.6209416964671566,
-   "fuente": "Foto oficial del gimnasio"
+   "fuente": "Foto oficial del gimnasio: letras grises sobre el muro alto sin ventanas"
   }
  ],
  "arbolesCroquis": [],

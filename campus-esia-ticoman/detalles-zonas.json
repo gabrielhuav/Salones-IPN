@@ -30,14 +30,19 @@
  "rotulosExtra": [
   {
    "edificioId": "aulas",
-   "texto": "ESIA",
+   "texto": "IPN\nESIA",
    "color": "#1f4a94",
-   "ancho": 8,
-   "bajada": 5.2,
-   "x": -123,
-   "z": -36.21,
+   "ancho": 3.6,
+   "bajada": 10.2,
+   "placa": {
+    "ancho": 1.6,
+    "alto": 1.9,
+    "color": "#f4f4f2"
+   },
+   "x": -122.88,
+   "z": -36.42,
    "giroY": 2.6149800961527307,
-   "fuente": "Foto oficial de la fachada en la página Instalaciones"
+   "fuente": "Foto oficial del encabezado de Instalaciones: emblema sobre la primera franja azul, arriba del acceso. Se dibuja una placa con el texto, no el emblema; sitio exacto por confirmar"
   }
  ],
  "arbolesCroquis": [],

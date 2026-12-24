@@ -79,7 +79,8 @@
      "color": "#eceae4",
      "cada": 6.4,
      "ancho": 0.45,
-     "saliente": 0.3
+     "saliente": 0.3,
+     "pisos": 1
     }
    },
    "detalle": "Número 1 del plano: oficinas, gestión escolar y auditorio Lic. Ramón Gándara Armendariz.",
@@ -817,14 +818,19 @@
  "rotulos": [
   {
    "edificio": "gobierno",
-   "arista": [3, 0],
-   "texto": "IPN",
+   "arista": [0, 1],
+   "texto": "INSTITUTO\nPOLITÉCNICO\nNACIONAL",
    "color": "#f1efe9",
-   "ancho": 7,
+   "ancho": 5.4,
    "bajada": 1.7,
-   "t": 0.3,
-   "separacion": 0.35,
-   "fuente": "Foto oficial del acceso principal"
+   "t": 0.25,
+   "separacion": 0.42,
+   "placa": {
+    "ancho": 9.6,
+    "alto": 3.4,
+    "color": "#6d1f36"
+   },
+   "fuente": "Foto oficial del acceso principal: letras blancas sobre un paño guinda sin ventanas, a la izquierda de la fachada que da a la plaza; medida estimada"
   }
  ],
  "arbolesPx": [

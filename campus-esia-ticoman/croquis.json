@@ -321,11 +321,17 @@
   {
    "edificio": "aulas",
    "arista": [2, 3],
-   "texto": "ESIA",
+   "texto": "IPN\nESIA",
    "color": "#1f4a94",
-   "ancho": 8,
-   "bajada": 5.2,
-   "fuente": "Foto oficial de la fachada en la página Instalaciones"
+   "ancho": 3.6,
+   "bajada": 10.2,
+   "separacion": 0.42,
+   "placa": {
+    "ancho": 1.6,
+    "alto": 1.9,
+    "color": "#f4f4f2"
+   },
+   "fuente": "Foto oficial del encabezado de Instalaciones: emblema sobre la primera franja azul, arriba del acceso. Se dibuja una placa con el texto, no el emblema; sitio exacto por confirmar"
   }
  ],
  "giroBancas": 0.55

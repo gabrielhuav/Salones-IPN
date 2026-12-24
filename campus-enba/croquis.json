@@ -340,12 +340,37 @@
    "edificio": "biblioteca",
    "arista": [2, 3],
    "texto": "ENBA",
-   "color": "#6d1f36",
-   "ancho": 6,
-   "bajada": 5.4,
+   "color": "#e8ebf2",
+   "ancho": 1.5,
+   "bajada": 8.75,
    "t": 0.5,
-   "separacion": 0.45,
-   "fuente": "Rótulo ENBA en las puertas de la foto oficial; tamaño ilustrativo"
+   "separacion": 0.3,
+   "placa": {
+    "ancho": 4.4,
+    "alto": 2.9,
+    "color": "#27365f",
+    "sube": 0.0,
+    "marquesina": "#c9d6dc"
+   },
+   "fuente": "Foto oficial del edificio de Biblioteca: dos accesos contiguos con reja azul, letrero ENBA y marquesina de vidrio; sitio exacto por confirmar"
+  },
+  {
+   "edificio": "biblioteca",
+   "arista": [2, 3],
+   "texto": "ENBA",
+   "color": "#e8ebf2",
+   "ancho": 1.5,
+   "bajada": 8.75,
+   "t": 0.6428571428571429,
+   "separacion": 0.3,
+   "placa": {
+    "ancho": 4.4,
+    "alto": 2.9,
+    "color": "#27365f",
+    "sube": 0.0,
+    "marquesina": "#c9d6dc"
+   },
+   "fuente": "Foto oficial del edificio de Biblioteca: dos accesos contiguos con reja azul, letrero ENBA y marquesina de vidrio; sitio exacto por confirmar"
   }
  ],
  "arbolesPx": [

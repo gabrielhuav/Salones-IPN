@@ -455,7 +455,8 @@
      "color": "#eceae4",
      "cada": 6.4,
      "ancho": 0.45,
-     "saliente": 0.3
+     "saliente": 0.3,
+     "pisos": 1
     }
    },
    "pisos": 2,
@@ -2497,14 +2498,19 @@
    "rotulosExtra": [
     {
      "edificioId": "gobierno",
-     "texto": "IPN",
+     "texto": "INSTITUTO\nPOLITÉCNICO\nNACIONAL",
      "color": "#f1efe9",
-     "ancho": 7,
+     "ancho": 5.4,
      "bajada": 1.7,
-     "x": 2.93,
-     "z": 35.03,
-     "giroY": 2.6056627645234647,
-     "fuente": "Foto oficial del acceso principal"
+     "placa": {
+      "ancho": 9.6,
+      "alto": 3.4,
+      "color": "#6d1f36"
+     },
+     "x": -20.68,
+     "z": 30.5,
+     "giroY": -2.1065473269019663,
+     "fuente": "Foto oficial del acceso principal: letras blancas sobre un paño guinda sin ventanas, a la izquierda de la fachada que da a la plaza; medida estimada"
     }
    ],
    "arbolesCroquis": [

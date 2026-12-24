@@ -134,7 +134,10 @@
    "estilo": {
     "muro": "#f0efec",
     "banda": "#f0efec",
-    "pretil": "#f0efec"
+    "pretil": "#f0efec",
+    "pisosCiegos": [
+     1
+    ]
    },
    "detalle": "Clave 17 del plano oficial."
   },
@@ -621,9 +624,9 @@
    "arista": [0, 1],
    "texto": "ENMyH",
    "color": "#7d8088",
-   "ancho": 10,
-   "bajada": 2.4,
-   "fuente": "Foto oficial del gimnasio"
+   "ancho": 9,
+   "bajada": 1.7,
+   "fuente": "Foto oficial del gimnasio: letras grises sobre el muro alto sin ventanas"
   }
  ],
  "giroBancas": 0.9

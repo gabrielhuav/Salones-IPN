@@ -745,7 +745,10 @@
    "estilo": {
     "muro": "#f0efec",
     "banda": "#f0efec",
-    "pretil": "#f0efec"
+    "pretil": "#f0efec",
+    "pisosCiegos": [
+     1
+    ]
    },
    "pisos": 2,
    "pisosFuente": "building:levels=2 en OSM; la foto muestra una nave de doble altura",
@@ -2824,12 +2827,12 @@
      "edificioId": "gimnasio",
      "texto": "ENMyH",
      "color": "#7d8088",
-     "ancho": 10,
-     "bajada": 2.4,
+     "ancho": 9,
+     "bajada": 1.7,
      "x": -58.87,
      "z": 84.45,
      "giroY": -0.6209416964671566,
-     "fuente": "Foto oficial del gimnasio"
+     "fuente": "Foto oficial del gimnasio: letras grises sobre el muro alto sin ventanas"
     }
    ],
    "arbolesCroquis": [],

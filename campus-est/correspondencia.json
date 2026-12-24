@@ -23,7 +23,8 @@
      "color": "#eceae4",
      "cada": 6.4,
      "ancho": 0.45,
-     "saliente": 0.3
+     "saliente": 0.3,
+     "pisos": 1
     }
    },
    "patios": [
