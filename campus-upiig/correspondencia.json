@@ -1,14 +1,187 @@
 {
-  "fuente": "Edificios nombrados en FUENTES.md. Ninguna fuente consultada da su posición, así que todavía no se asigna ninguna huella de OSM.",
-  "edificios": [],
-  "omitidos": [
-    {"id": "gobierno", "motivo": "Sin posición documentada. Pista: junto al acceso y la torre de agua."},
-    {"id": "torre-agua", "motivo": "Sin posición documentada. Pista: junto a Gobierno."},
-    {"id": "biblioteca", "motivo": "Sin posición documentada. Pista: planta triangular con patio triangular."},
-    {"id": "aulas-ligeros", "motivo": "Sin posición ni número de edificios documentados."},
-    {"id": "pesados", "motivo": "Sin posición documentada."},
-    {"id": "cafeteria", "motivo": "Sin posición documentada. Pista: planta en cruz con patio interior."},
-    {"id": "polifuncional", "motivo": "Sin posición documentada. Pista: área empastada a un lado."},
-    {"id": "posgrado", "motivo": "Sin posición documentada."}
-  ]
+ "fuente": "OpenStreetMap sólo traza aquí el contorno, las calles y el dren: las huellas son de Microsoft ML Buildings y Google Open Buildings vía Overture Maps, y la de la biblioteca sale de la capa de alturas. Los nombres se asignaron por forma en planta y altura, contrastadas con la descripción de Arkin y las memorias del IPN (FUENTES.md), más los puntos con nombre de Overture Maps. No hay plano oficial de por medio.",
+ "edificios": [
+  {
+   "id": "biblioteca",
+   "nombre": "Biblioteca Bicentenario",
+   "corto": "BIB",
+   "osm": [
+    "derivado/biblioteca"
+   ],
+   "pisos": 2,
+   "pisosFuente": "Aproximado: 2 por una altura estimada de 8.8 m.",
+   "nota": "Planta triangular, como la describe Arkin; es el único volumen triangular del campus."
+  },
+  {
+   "id": "cafeteria",
+   "nombre": "Cafetería",
+   "corto": "CAF",
+   "osm": [
+    "derivado/cafeteria"
+   ],
+   "pisos": 1,
+   "pisosFuente": "Aproximado: 1 por una altura estimada de 5.8 m.",
+   "nota": "Planta en cruz, como la describe Arkin, y el punto «Cafetería UPIIG» de Overture a 7 m."
+  },
+  {
+   "id": "cafeteria-norte",
+   "nombre": "Cafetería, brazo norte",
+   "corto": "",
+   "osm": [
+    "derivado/cafeteria-norte"
+   ],
+   "pisos": 1,
+   "pisosFuente": "Aproximado: 1 por una altura estimada de 4.0 m.",
+   "nota": "Parte de la cruz."
+  },
+  {
+   "id": "cafeteria-sur",
+   "nombre": "Cafetería, brazo sur",
+   "corto": "",
+   "osm": [
+    "derivado/cafeteria-sur"
+   ],
+   "pisos": 1,
+   "pisosFuente": "Aproximado: 1 por una altura estimada de 5.8 m.",
+   "nota": "Parte de la cruz."
+  },
+  {
+   "id": "polifuncional",
+   "nombre": "Edificio Polifuncional",
+   "corto": "POL",
+   "osm": [
+    "derivado/polifuncional"
+   ],
+   "pisos": 4,
+   "pisosFuente": "Aproximado: 4 por una altura estimada de 13.8 m.",
+   "nota": "Volumen más alto del campus y punto «Auditorio» de Overture en su interior; las memorias del IPN ponen el auditorio en el Polifuncional."
+  },
+  {
+   "id": "polifuncional-poniente",
+   "nombre": "Edificio Polifuncional, cuerpo bajo poniente",
+   "corto": "",
+   "osm": [
+    "derivado/polifuncional-poniente"
+   ],
+   "pisos": 2,
+   "pisosFuente": "Aproximado: 2 por una altura estimada de 6 m.",
+   "nota": "Parte de la misma huella."
+  },
+  {
+   "id": "polifuncional-oriente",
+   "nombre": "Edificio Polifuncional, saliente oriente",
+   "corto": "",
+   "osm": [
+    "derivado/polifuncional-oriente"
+   ],
+   "pisos": 3,
+   "pisosFuente": "Aproximado: 3 por una altura estimada de 10 m.",
+   "nota": "Parte de la misma huella."
+  }
+ ],
+ "excluir": [
+  {
+   "osm": "overture/ce73a998-4777-4992-87bc-dc3de7584a5f",
+   "motivo": "Se divide por altura en polifuncional, polifuncional-poniente y polifuncional-oriente."
+  },
+  {
+   "osm": "overture/ef6d704f-0e98-41e2-b1e7-b780f398d680",
+   "motivo": "Se divide por altura en cafeteria y cafeteria-sur."
+  },
+  {
+   "osm": "overture/c97ef507-6874-4ed8-b998-7565a6b4a352",
+   "motivo": "Se divide por altura en cafeteria-norte."
+  },
+  {
+   "osm": "overture/ea542756-b640-48fd-a069-f6d19a139c5f",
+   "motivo": "Se divide por altura en frente-a y frente-b."
+  },
+  {
+   "osm": "overture/ab56db9a-e526-41ca-8168-955918743be6",
+   "motivo": "La capa de alturas marca 0 m: se dibuja como superficie (franja-rojiza-norte), no como edificio."
+  },
+  {
+   "osm": "overture/2b9df820-7f56-4fc2-8ffe-0101704633db",
+   "motivo": "La capa de alturas marca 0 m: se dibuja como superficie (franja-canal), no como edificio."
+  },
+  {
+   "osm": "overture/42497f75-8dce-49be-889e-b0a7646a90ec",
+   "motivo": "La capa de alturas marca 0.2 m: se dibuja como superficie (cuadro-poniente), no como edificio."
+  },
+  {
+   "osm": "overture/15c43f65-601f-46ba-b781-d896b2b7210d",
+   "motivo": "La capa de alturas marca 0.5 m: se dibuja como superficie (cuadro-sur), no como edificio."
+  },
+  {
+   "osm": "overture/edebd467-5360-4d3d-baff-61e46d547fca",
+   "motivo": "La capa de alturas marca 0 m: se dibuja como superficie (plancha-patio), no como edificio."
+  },
+  {
+   "osm": "overture/98b112d9-418a-41fc-a363-79cb3d1d198d",
+   "motivo": "Sin altura (0.2 m), de 31 × 17 m y color azul violeta en Sentinel-2: se dibuja como cancha (cancha-poniente)."
+  },
+  {
+   "osm": "overture/9016c145-db7a-4a89-aac3-f84576d0b5b4",
+   "motivo": "Sin altura (0.2 m), de 31 × 17 m y color azul violeta en Sentinel-2: se dibuja como cancha (cancha-oriente)."
+  },
+  {
+   "osm": "overture/e25669bf-35c1-4712-838b-1c82a8a4fbad",
+   "motivo": "Detección automática descartada: mide 11 m² y se encima con otra detección."
+  },
+  {
+   "osm": "overture/df8490bf-856c-46ba-8d67-b5af5cb296ee",
+   "motivo": "Detección automática descartada: mide 18 m² y está pegada a una barra."
+  }
+ ],
+ "pistas": {
+  "osm-overture-bae68c77-b5f3-4ee5-80e0-aa4ec3b7be82": "Barra de 90 × 11 m, unos 9.5 m de alto. Por su forma puede ser de aulas o laboratorios ligeros.",
+  "osm-overture-9320f08c-9f8f-4e3f-9d07-f34339515341": "Barra de 52 × 11 m, unos 9.5 m de alto. Por su forma puede ser de aulas o laboratorios ligeros.",
+  "osm-overture-48a757e5-8546-4eee-ba01-125bc8acd744": "Barra de 52 × 11 m, unos 11 m de alto. Por su forma puede ser de aulas o laboratorios ligeros.",
+  "osm-overture-4e460cd4-d991-404a-a9e5-ab9d499224de": "Barra de 91 × 11 m, unos 8.5 m de alto. Por su forma puede ser de aulas o laboratorios ligeros.",
+  "osm-overture-045974f1-2ec2-48e1-87ac-a33033b28c77": "Barra de 51 × 11 m, unos 8.8 m de alto. Por su forma puede ser de aulas o laboratorios ligeros.",
+  "osm-overture-072e232e-7f0c-4222-b94b-a3172bb04d4b": "Barra de 52 × 12 m, unos 8.8 m de alto. Por su forma puede ser de aulas o laboratorios ligeros.",
+  "osm-overture-bbdcc4e4-a18b-4988-8d24-30373cfbc108": "Barra de 53 × 12 m, unos 9.5 m de alto. Por su forma puede ser de aulas o laboratorios ligeros.",
+  "osm-overture-008ea6ba-07ca-40ca-8b59-3be54c75e3e2": "Barra de 90 × 11 m, unos 9.2 m de alto. Por su forma puede ser de aulas o laboratorios ligeros.",
+  "osm-overture-6b444f56-8051-4314-b7b6-69933ebc6d85": "Nave de cubierta blanca de 45 × 37 m, unos 10 m de alto. Posible laboratorio pesado.",
+  "osm-overture-c76fae8a-af89-4de1-8ec6-ebfb98451e3a": "Nave de cubierta blanca de 45 × 36 m, unos 10 m de alto. Posible laboratorio pesado.",
+  "osm-overture-5d33ed3f-c821-425a-8028-05425b81b79a": "Nave menor de cubierta blanca de 21 × 20 m, unos 6.5 m de alto.",
+  "osm-derivado-frente-a": "Cuerpo de 33 × 19 m, unos 9 m de alto, frente al acceso surponiente. Posible Edificio de Gobierno.",
+  "osm-derivado-frente-b": "Saliente norte del mismo cuerpo.",
+  "osm-overture-5ff5436c-6185-431d-82c8-8313b03f6c7b": "Cuerpo bajo de 16 × 13 m, unos 4.5 m de alto, unido al anterior.",
+  "osm-overture-a9a52004-28a1-40b8-842b-189a8beb693c": "Construcción de 17 × 12 m, unos 4.2 m de alto, junto a las canchas.",
+  "osm-overture-086c85b6-703d-4945-9584-5dc64280d7dc": "Construcción menor de 58 m²; altura sin resolver a esta escala.",
+  "osm-overture-0ea2ac1d-57fb-4c8f-a922-c8fc14f79f5d": "Construcción menor de 83 m²; altura sin resolver a esta escala.",
+  "osm-overture-303f4b69-4913-4173-879b-d23107b85c90": "Construcción menor de 58 m²; altura sin resolver a esta escala.",
+  "osm-overture-695752b2-0d4a-4468-8be5-5b4720149817": "Construcción menor de 27 m²; altura sin resolver a esta escala.",
+  "osm-overture-798b6908-7a11-4b08-a8d3-7c740879e623": "Construcción menor de 48 m²; altura sin resolver a esta escala.",
+  "osm-overture-8853a2fa-114e-451b-a536-98b4cbeb1bbf": "Construcción menor de 38 m²; altura sin resolver a esta escala.",
+  "osm-overture-bcfde600-2768-4a8e-98b8-bf98a769f05f": "Construcción menor de 16 m²; altura sin resolver a esta escala.",
+  "osm-overture-bebd02bd-ff16-424e-a89e-e46519ef2446": "Construcción menor de 95 m²; altura sin resolver a esta escala.",
+  "osm-overture-da19f40b-68a6-4187-8dda-bf9454f5b99c": "Construcción menor de 100 m²; altura sin resolver a esta escala.",
+  "osm-overture-ebbd840e-942a-459d-a146-8e37874c36e4": "Construcción menor de 22 m²; altura sin resolver a esta escala.",
+  "osm-overture-f5f516af-8e64-467d-a083-af562354e03d": "Construcción menor de 96 m²; altura sin resolver a esta escala.",
+  "osm-overture-f9bc116b-7914-4334-a757-db810177a526": "Construcción menor de 22 m²; altura sin resolver a esta escala."
+ },
+ "omitidos": [
+  {
+   "id": "gobierno",
+   "motivo": "Posible: el cuerpo de 9 m frente al acceso surponiente (derivado/frente-a). Arkin lo sitúa en el acceso, sin plano."
+  },
+  {
+   "id": "torre-agua",
+   "motivo": "Arkin la describe junto a Gobierno. Ningún dato abierto muestra su lugar; no se dibuja."
+  },
+  {
+   "id": "pesados",
+   "motivo": "Posibles: las dos naves de cubierta blanca de 45 × 37 m."
+  },
+  {
+   "id": "aulas-ligeros",
+   "motivo": "Posibles: las ocho barras de 11 m de ancho. Falta saber cuál es cuál."
+  },
+  {
+   "id": "posgrado",
+   "motivo": "Inaugurado en enero de 2017. Todos los volúmenes grandes ya aparecen en la capa de junio de 2016, así que la fecha no lo distingue."
+  }
+ ]
 }

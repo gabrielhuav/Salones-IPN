@@ -1,21 +1,27 @@
-# UPIIG · Unidad Profesional Interdisciplinaria de Ingeniería, Campus Guanajuato
+# UPIIG Guanajuato
 
-**Estado (24 dic 2026): preparado, sin mapa.** Falta la geometría: contorno del predio y huellas de los edificios. No se dibujó nada aproximado, porque las fuentes consultadas nombran los edificios pero no dicen dónde están ni cuánto miden. Mientras no exista `osm.json`, este plantel no se registra en `generador-planteles/planteles.json` ni aparece en la app o en la web.
+Mapa de la Unidad Profesional Interdisciplinaria de Ingeniería, Campus Guanajuato, del IPN, en Av. Mineral de Valenciana 200, Fracc. Industrial Puerto Interior, Silao de la Victoria. Abre [el croquis](index.html) para buscar un lugar en planta o en relieve, o [el visor de maquetas](../generador-planteles/Visor_planteles_autonomo.html) para verla en 3D.
 
-- [Fuentes y edificios documentados](FUENTES.md)
-- `correspondencia.json`: los edificios con fuente, todavía sin huella asignada.
-- `mapa.js`: ficha del plantel, sin elementos hasta tener su posición.
+| Archivo | Contenido |
+| --- | --- |
+| [FUENTES.md](FUENTES.md) | De dónde sale cada dato, qué es aproximado y qué falta. |
+| [ZONAS_50.md](ZONAS_50.md) | Las 50 zonas: qué hay, su fuente y si es exacto o aproximado. |
+| [MAPA_MOVIL.md](MAPA_MOVIL.md) | Ficha del plano y del modelo que usa la app. |
+| [arquitectura.json](arquitectura.json) | Edificios y piezas con forma propia, cada una con su certeza y su fuente. |
+| [observar.py](observar.py) y [preparar.py](preparar.py) | Reproducen las medidas y los datos. |
 
-## Cómo se completa
+## Volver a generarlo
 
-1. Registrar el plantel en `generador-planteles/planteles.json`:
+```sh
+python3 generador-planteles/descargar_overture.py upiig 2026-12-16.0     # osm.json
+python3 campus-upiig/observar.py                                         # observado.json
+python3 campus-upiig/preparar.py
+node generador-planteles/construir-maqueta.mjs upiig
+node generador-planteles/zonas.mjs upiig
+NODO_GL=<carpeta> xvfb-run -a node generador-planteles/exportar-nodo.mjs upiig   # o el botón Exportar del visor
+node generador-planteles/documentar.mjs upiig
+node generador-planteles/construir-visor.mjs && node sitio-web/construir.mjs
+node verificar-planteles-ipn.mjs && node sitio-web/verificar.mjs
+```
 
-   ```json
-   "upiig": {"nombre": "UPIIG Guanajuato", "glb": "UPIIG_IPN.glb", "areas": ["way/704571934"]}
-   ```
-
-2. `node generador-planteles/descargar-osm.mjs upiig` (necesita acceso a Overpass).
-3. Asignar en `correspondencia.json` cada huella que se identifique con evidencia.
-4. `node generador-planteles/construir-maqueta.mjs upiig` y, con acceso a Esri, el muestreo aéreo.
-5. `node generador-planteles/zonas.mjs upiig`: reparte el predio en 50 zonas de igual superficie, todas dentro del contorno, y escribe `ZONAS_50.md` con lo que hay en cada una y su fuente.
-6. Exportar GLB y PNG, documentar, reconstruir el visor y pasar los verificadores, como en [el generador](../generador-planteles/README.md).
+Con un plano oficial o una visita: cambiar `ident` y `pistas` en `preparar.py` y repetir desde ahí.

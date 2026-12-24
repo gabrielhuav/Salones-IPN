@@ -1,41 +1,47 @@
-# UPIIG · Fuentes
+# UPIIG Guanajuato · fuentes y alcance
 
-Consulta del 24 de diciembre de 2026.
+Consultas del 24 de diciembre de 2026. No se guarda ninguna imagen de terceros: sólo datos derivados.
 
-## Ubicación
+## Geometría y medidas
 
-| Dato | Valor | Fuente |
+| Dato | Fuente | Licencia |
 | --- | --- | --- |
-| Domicilio | Av. Mineral de Valenciana 200, Fracc. Industrial Puerto Interior, C.P. 36275, Silao de la Victoria, Guanajuato | [Memoria IPN 2019-2021](https://www.ipn.mx/assets/files/secgeneral/docs/memorias/m192021/uans/upiig.pdf) |
-| Punto del campus | 21.01414, −101.50262 | [Mapcarta](https://mapcarta.com/W704571934), con datos de OSM |
-| Objeto de OSM | `way/704571934`, `amenity=university` | Mapcarta. Falta confirmar en OSM que sea el contorno del predio |
-| Superficie del predio | 20 hectáreas | [Arkin, 29 feb 2024](https://arkin.mx/upiig/) |
+| Contorno del predio (19.3 ha), calles interiores, circuitos de estacionamiento y dren | OpenStreetMap, leído en Overture Maps 2026-12-16.0. Contorno: [way/704571934](https://www.openstreetmap.org/way/704571934) | ODbL 1.0, © colaboradores de OpenStreetMap |
+| Huellas de los edificios | Microsoft ML Buildings y Google Open Buildings, en Overture Maps. OSM no traza edificios aquí | ODbL 1.0 |
+| Alturas y triángulo de la biblioteca | [Google Open Buildings 2.5D Temporal](https://sites.research.google/gr/open-buildings/temporal/), 2016 a 2023. Es un conjunto abierto, distinto de Google Maps | CC BY 4.0 |
+| Tonos de azotea, pasto y superficies pavimentadas | Sentinel-2 L2A, promedio de 47 fechas despejadas de 2026 | Contiene datos modificados de Copernicus Sentinel 2026 |
+| Arbolado y su altura | [High Resolution Canopy Height Maps](https://registry.opendata.aws/dataforgood-fb-forests/) de Meta y World Resources Institute, 1 m | CC BY 4.0 |
 
-## Edificios documentados
+El contorno coincide con las 20 hectáreas que publica [Arkin](https://arkin.mx/upiig/).
 
-Ninguna fuente da su posición, sus medidas ni sus niveles.
+## Edificios con nombre
 
-| ID | Edificio | Lo que dice la fuente | Fuente |
-| --- | --- | --- | --- |
-| `gobierno` | Edificio de Gobierno | Ventanales de cristal bronce; marca el acceso al campus. Tiene explanada | Arkin; Memoria IPN 2019-2021 |
-| `torre-agua` | Torre de agua | Junto a Gobierno; funciona como mirador | Arkin |
-| `biblioteca` | Biblioteca Bicentenario | Geometría triangular, domos piramidales y patio triangular | Arkin; [Memoria IPN 2023](https://ipn.mx/assets/files/secgeneral/docs/memorias/m2023/ns/upiig-gto.pdf) |
-| `aulas-ligeros` | Aulas y laboratorios ligeros | Varios edificios con ventilación cruzada; no dice cuántos | Arkin |
-| `pesados` | Laboratorios pesados | Volumen macizo con puerta deslizable para vehículos y avionetas | Arkin |
-| `cafeteria` | Cafetería | Planta en cruz, patio interior, espejo de agua y domos escalonados | Arkin |
-| `polifuncional` | Edificio Polifuncional | Tiene auditorio; hay un área empastada a su lado | Memorias IPN 2019-2021 y 2023 |
-| `posgrado` | Edificio de Posgrado e Investigación | Aulas, laboratorios, área administrativa y sala de conferencias; inaugurado en enero de 2017 | [Comunicado IPN 56/2017](https://www.repositoriodigital.ipn.mx/bitstream/123456789/23054/1/C-056-2017.pdf) |
+| ID | Edificio | Por qué |
+| --- | --- | --- |
+| `biblioteca` | Biblioteca Bicentenario | Arkin la describe de geometría triangular. En la capa de alturas hay un solo volumen triangular, de unos 36 m de lado. El nombre viene de la [Memoria IPN 2023](https://ipn.mx/assets/files/secgeneral/docs/memorias/m2023/ns/upiig-gto.pdf). |
+| `cafeteria` | Cafetería | Arkin la describe con planta en cruz. Hay una sola planta en cruz, y el punto «Cafetería UPIIG» de Overture cae a unos metros. |
+| `polifuncional` | Edificio Polifuncional | Las memorias [2019-2021](https://www.ipn.mx/assets/files/secgeneral/docs/memorias/m192021/uans/upiig.pdf) y 2023 ponen el auditorio en el Polifuncional, y el punto «Auditorio» de Overture cae dentro de este volumen, el más alto. |
 
-También se mencionan un Makerspace (Memoria 2023), instalaciones deportivas, el CELEX y un auditorio para 300 personas ([Puerto Interior](https://puertointerior.guanajuato.gob.mx/componentes?id=5)), sin decir en qué edificio están.
+## Edificios documentados sin lugar confirmado
+
+| Edificio | Candidato | Qué falta |
+| --- | --- | --- |
+| Edificio de Gobierno | Cuerpo de 33 × 19 m y 9 m de alto frente al acceso surponiente | Arkin dice que marca el acceso, sin plano |
+| Torre de agua | Ninguno; no se dibuja | Su posición |
+| Laboratorios pesados | Dos naves de cubierta blanca de 45 × 37 m y 10 m de alto | Confirmar el uso |
+| Aulas y laboratorios ligeros | Ocho barras de 11 m de ancho | Cuál es cuál |
+| Posgrado e Investigación, inaugurado en enero de 2017 ([comunicado 56/2017](https://www.repositoriodigital.ipn.mx/bitstream/123456789/23054/1/C-056-2017.pdf)) | Ninguno | Los volúmenes grandes ya aparecen en junio de 2016, así que la fecha no lo distingue |
+
+## Qué tan exacto es
+
+- **Posición y planta:** ±5 m. Las huellas de Microsoft quedan unos 5 m al oriente y 2.5 m al sur de lo que muestra Sentinel-2; no se movieron. El triángulo de la biblioteca se ajustó a píxeles con detalle efectivo de 4 m.
+- **Alturas:** estimación satelital, con error típico de 1.5 m. Los niveles se deducen de la altura y son aproximados.
+- **Fachadas, ventanas, domos y rótulos:** supuestos. Las fotos del artículo de Arkin no se pudieron abrir; sólo se usó su texto.
+- **Superficies vistas en Sentinel-2:** borde de ±5 m, y su uso no está confirmado.
+- **Canchas:** se ven dos rectángulos de 31 × 17 m, sin altura. El deporte se supone por la medida.
+- **Autos, personas, luminarias, bancas, casetas y barda:** ilustrativos.
+- **Andadores:** ninguna fuente los traza, así que no se dibujan.
 
 ## Sin consultar
 
-La red de la sesión no permitió abrir estas fuentes:
-
-- Overpass y la API de OpenStreetMap: contorno, huellas, caminos y canchas.
-- Esri World Imagery: arbolado, pavimento y tono de azoteas.
-- [Instalaciones de la UPIIG](https://www.upiig.ipn.mx/conocenos/instalaciones.html): página oficial.
-- Fotografías del artículo de Arkin: se leyó el texto, no las imágenes.
-- Wikimedia Commons: respondió con límite de consultas (429).
-
-Google Maps no se usa como fuente de geometría.
+La red de la sesión no permitió Overpass, Esri World Imagery, [la página de instalaciones de la UPIIG](https://www.upiig.ipn.mx/conocenos/instalaciones.html) ni las fotos de Arkin. Wikimedia Commons respondió con límite de consultas. Google Maps no se usó.
