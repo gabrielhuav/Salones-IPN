@@ -1,0 +1,38 @@
+{
+  "descripcion": "UPIIP · proyección local equirectangular desde el origen; trazo propio sobre imagen satelital, sin levantamiento.",
+  "plano": "plano_2d.png",
+  "ancho": 2000,
+  "alto": 1772,
+  "metrosPorUnidad": 1,
+  "superiorIzquierda": [
+    17.5368313779,
+    -91.9963552271
+  ],
+  "superiorDerecha": [
+    17.5368313779,
+    -91.9916447729
+  ],
+  "inferiorIzquierda": [
+    17.5328518412,
+    -91.9963552271
+  ],
+  "calibracion": {
+    "metodo": "x = (lon − lon0)·k·cos(lat0), z = −(lat − lat0)·k, con k = π·6378137/180. Los contornos se midieron en la cuadrícula Web Mercator de Esri World Imagery (nivel 18) y se pasaron a metros con la misma fórmula.",
+    "origen": [
+      17.5349,
+      -91.994
+    ],
+    "encuadre": {
+      "xMin": -250,
+      "xMax": 250,
+      "zMin": -215,
+      "zMax": 228,
+      "pxPorMetro": 4
+    },
+    "base": "Esri World Imagery, consulta del 2026-12-24; fecha de captura no indicada",
+    "independiente": false,
+    "contraste": "El eje de la carretera federal 199 en OpenStreetMap y en la imagen difieren unos 4 m junto al predio.",
+    "incertidumbreAbsolutaMetros": null,
+    "advertencia": "Sin puntos de control en campo. El error de trazo se estima en 1 a 3 m, más el desplazamiento propio de la imagen."
+  }
+}
