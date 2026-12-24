@@ -1,9 +1,0 @@
-{
-  "estado": "Pendiente. Pasa a generador-planteles/planteles.json cuando exista osm.json; antes haría fallar verificar-planteles-ipn.mjs.",
-  "upiit": {
-    "nombre": "UPIIT",
-    "glb": "UPIIT_IPN.glb",
-    "areas": ["way/96166907"]
-  },
-  "porComprobar": "El objeto de OSM lleva el nombre de la UPIIT y está en la manzana de Guillermo Valle y Justo Sierra. Se vio en openstreetmap.org el 23 de diciembre de 2026 (hora de México). Falta descargarlo con descargar-osm.mjs y revisar su trazo."
-}

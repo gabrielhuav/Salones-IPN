@@ -1,6 +1,6 @@
 {
   "plantel": "upiit",
-  "nota": "Espacios que nombra una fuente. Ninguno tiene posición todavía: no se dibujan hasta contar con el trazo del predio y saber a qué huella corresponden.",
+  "nota": "Espacios que nombra una fuente del IPN. Las fuentes no dan su posición: la que tienen en el mapa es una propuesta (ver trazo.mjs).",
   "fuentes": {
     "instalaciones": "https://upiit.ipn.mx/conocenos/instalaciones.html",
     "memoria2022": "https://www.ipn.mx/assets/files/secgeneral/docs/memorias/m2022/02-ns/upiittlax.pdf",
@@ -8,34 +8,190 @@
     "memoria2024": "https://www.ipn.mx/assets/files/secgeneral/docs/memorias/m2024/ns/upiitxe.pdf"
   },
   "sedeActual": [
-    {"id": "gobierno", "nombre": "Edificio de Gobierno", "niveles": "Al menos planta baja y primer nivel", "fuente": ["instalaciones"], "espacios": [
-      {"nombre": "Entrada principal", "fuente": ["instalaciones"]},
-      {"nombre": "Lobby", "nivel": "planta baja, con lobby también en la planta alta", "fuente": ["instalaciones", "memoria2023"]},
-      {"nombre": "Ventanillas de Gestión Escolar", "fuente": ["instalaciones"]},
-      {"nombre": "Oficinas de Gestión Escolar y Extensión", "fuente": ["instalaciones"]},
-      {"nombre": "Consultorio", "nivel": "planta baja", "fuente": ["instalaciones"]},
-      {"nombre": "Lactario", "nivel": "planta baja, junto al servicio médico", "fuente": ["instalaciones"]},
-      {"nombre": "Psicología", "nivel": "planta baja, junto al lobby", "fuente": ["instalaciones"]},
-      {"nombre": "Sala de maestros", "nivel": "primer nivel", "fuente": ["instalaciones", "memoria2023"]},
-      {"nombre": "Domo", "nivel": "planta baja", "fuente": ["instalaciones", "memoria2023"]},
-      {"nombre": "Sanitarios", "nivel": "planta baja y primer piso", "fuente": ["memoria2023"]}
-    ]},
-    {"id": "aulas", "nombre": "Zona de aulas", "niveles": null, "fuente": ["instalaciones"], "espacios": [
-      {"nombre": "Siete aulas provisionales instaladas en 2022", "fuente": ["memoria2022", "memoria2023"]},
-      {"nombre": "Más aulas provisionales, recién instaladas en marzo de 2024", "cantidad": null, "nota": "En 2023 se pidieron 15; la fuente no dice cuántas se pusieron.", "fuente": ["memoria2023", "memoria2024"]},
-      {"nombre": "Patio de maniobras", "fuente": ["instalaciones", "memoria2023"]}
-    ]},
-    {"id": "laboratorios", "nombre": "Laboratorios", "niveles": null, "nota": "La fuente no dice en qué edificio están.", "fuente": ["instalaciones"], "espacios": [
-      {"nombre": "Química", "fuente": ["instalaciones", "memoria2023"]},
-      {"nombre": "Física", "fuente": ["instalaciones"]},
-      {"nombre": "Microbiología", "fuente": ["memoria2023"]},
-      {"nombre": "Cómputo I", "fuente": ["instalaciones"]}
-    ]},
-    {"id": "exteriores", "nombre": "Exteriores", "niveles": null, "fuente": ["instalaciones", "memoria2023"], "espacios": [
-      {"nombre": "Explanada frontal", "fuente": ["instalaciones", "memoria2023"]},
-      {"nombre": "Ágora", "fuente": ["instalaciones"]},
-      {"nombre": "Estacionamiento con cajones para personas con discapacidad", "fuente": ["memoria2023"]},
-      {"nombre": "Caseta de vigilancia en la entrada principal", "fuente": ["memoria2024"]}
-    ]}
+    {
+      "id": "gobierno",
+      "nombre": "Edificio de Gobierno",
+      "niveles": "Al menos planta baja y primer nivel",
+      "fuente": [
+        "instalaciones"
+      ],
+      "espacios": [
+        {
+          "nombre": "Entrada principal",
+          "fuente": [
+            "instalaciones"
+          ]
+        },
+        {
+          "nombre": "Lobby",
+          "nivel": "planta baja, con lobby también en la planta alta",
+          "fuente": [
+            "instalaciones",
+            "memoria2023"
+          ]
+        },
+        {
+          "nombre": "Ventanillas de Gestión Escolar",
+          "fuente": [
+            "instalaciones"
+          ]
+        },
+        {
+          "nombre": "Oficinas de Gestión Escolar y Extensión",
+          "fuente": [
+            "instalaciones"
+          ]
+        },
+        {
+          "nombre": "Consultorio",
+          "nivel": "planta baja",
+          "fuente": [
+            "instalaciones"
+          ]
+        },
+        {
+          "nombre": "Lactario",
+          "nivel": "planta baja, junto al servicio médico",
+          "fuente": [
+            "instalaciones"
+          ]
+        },
+        {
+          "nombre": "Psicología",
+          "nivel": "planta baja, junto al lobby",
+          "fuente": [
+            "instalaciones"
+          ]
+        },
+        {
+          "nombre": "Sala de maestros",
+          "nivel": "primer nivel",
+          "fuente": [
+            "instalaciones",
+            "memoria2023"
+          ]
+        },
+        {
+          "nombre": "Domo",
+          "nivel": "planta baja",
+          "fuente": [
+            "instalaciones",
+            "memoria2023"
+          ]
+        },
+        {
+          "nombre": "Sanitarios",
+          "nivel": "planta baja y primer piso",
+          "fuente": [
+            "memoria2023"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "aulas",
+      "nombre": "Zona de aulas",
+      "niveles": null,
+      "fuente": [
+        "instalaciones"
+      ],
+      "espacios": [
+        {
+          "nombre": "Siete aulas provisionales instaladas en 2022",
+          "fuente": [
+            "memoria2022",
+            "memoria2023"
+          ]
+        },
+        {
+          "nombre": "Más aulas provisionales, recién instaladas en marzo de 2024",
+          "cantidad": null,
+          "nota": "En 2023 se pidieron 15; la fuente no dice cuántas se pusieron.",
+          "fuente": [
+            "memoria2023",
+            "memoria2024"
+          ]
+        },
+        {
+          "nombre": "Patio de maniobras",
+          "fuente": [
+            "instalaciones",
+            "memoria2023"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "laboratorios",
+      "nombre": "Laboratorios",
+      "niveles": null,
+      "nota": "La fuente no dice en qué edificio están.",
+      "fuente": [
+        "instalaciones"
+      ],
+      "espacios": [
+        {
+          "nombre": "Química",
+          "fuente": [
+            "instalaciones",
+            "memoria2023"
+          ]
+        },
+        {
+          "nombre": "Física",
+          "fuente": [
+            "instalaciones"
+          ]
+        },
+        {
+          "nombre": "Microbiología",
+          "fuente": [
+            "memoria2023"
+          ]
+        },
+        {
+          "nombre": "Cómputo I",
+          "fuente": [
+            "instalaciones"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "exteriores",
+      "nombre": "Exteriores",
+      "niveles": null,
+      "fuente": [
+        "instalaciones",
+        "memoria2023"
+      ],
+      "espacios": [
+        {
+          "nombre": "Explanada frontal",
+          "fuente": [
+            "instalaciones",
+            "memoria2023"
+          ]
+        },
+        {
+          "nombre": "Ágora",
+          "fuente": [
+            "instalaciones"
+          ]
+        },
+        {
+          "nombre": "Estacionamiento con cajones para personas con discapacidad",
+          "fuente": [
+            "memoria2023"
+          ]
+        },
+        {
+          "nombre": "Caseta de vigilancia en la entrada principal",
+          "fuente": [
+            "memoria2024"
+          ]
+        }
+      ]
+    }
   ]
 }

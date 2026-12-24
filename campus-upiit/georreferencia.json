@@ -1,0 +1,37 @@
+{
+  "descripcion": "UPIIT · proyección local equirectangular desde el origen; geometría de OpenStreetMap y Google Open Buildings, sin levantamiento.",
+  "plano": "plano_2d.png",
+  "ancho": 1590,
+  "alto": 1260,
+  "metrosPorUnidad": 1,
+  "superiorIzquierda": [
+    19.3241983153,
+    -98.2347755093
+  ],
+  "superiorDerecha": [
+    19.3241983153,
+    -98.2322528643
+  ],
+  "inferiorIzquierda": [
+    19.3223118532,
+    -98.2347755093
+  ],
+  "calibracion": {
+    "metodo": "x = (lon − lon0)·k·cos(lat0), z = −(lat − lat0)·k, con k = π·6378137/180. Las huellas se proyectan con la misma fórmula, así que el plano y el GLB coinciden con los datos por construcción.",
+    "origen": [
+      19.3233,
+      -98.2333
+    ],
+    "encuadre": {
+      "xMin": -155,
+      "xMax": 110,
+      "zMin": -100,
+      "zMax": 110,
+      "pxPorMetro": 6
+    },
+    "base": "Overture Maps 2026-12-16.0: OpenStreetMap, Microsoft ML Buildings y Google Open Buildings",
+    "independiente": false,
+    "incertidumbreAbsolutaMetros": null,
+    "advertencia": "La exactitud depende del trazado de las bases abiertas. No se contrastó con imagen aérea ni con medidas de campo."
+  }
+}
