@@ -38,6 +38,15 @@ Gradle copia los archivos de cada `campus-<slug>/` a `assets/campus/<slug>/` (ve
 
 La precisión de cada plano es la del trazado de OSM, sin contraste con imagen ni medidas de campo. Cambiar el contorno o el polígono de trabajo mueve el origen y el encuadre: hay que regenerar los cuatro archivos exportados y volver a verificar. Datos derivados de OpenStreetMap bajo ODbL 1.0, © colaboradores de OpenStreetMap.
 
+## Arquitectura propia de un plantel
+
+Un plantel puede tener `campus-<slug>/arquitectura.mjs`, que exporta `arquitectura(maqueta)`. `construir-maqueta.mjs` la llama al final y guarda lo que devuelve en `entorno.arquitectura`; `piezasPropias` en `escena.js` lo dibuja. Sin ese archivo, la maqueta sale idéntica a como salía. ESIME Ticomán es el primero que lo usa.
+
+En `correspondencia.json`, un edificio acepta además:
+
+- `"propio": true`: el generador no dibuja su caja, ventanas, accesos ni equipos; los pone `arquitectura.mjs`.
+- `"poligono": [[x, z]…]`: huella aproximada para una construcción que OSM no traza. No cambia el encuadre y `MAPA_MOVIL.md` la marca como aproximada.
+
 ## Referencia aérea
 
 Con el servidor abierto, `/generador-planteles/muestreo-aereo.html?plantel=<slug>` consulta Esri World Imagery z19 en el navegador, corrige el desfase entre OSM y la imagen y calcula el tono de las azoteas, las copas de los árboles y las manchas de pasto y pavimento. `guardar()` en la consola escribe `campus-<slug>/referencia-aerea.json`; la imagen no se guarda. Después: `construir-maqueta.mjs`, exportar desde el visor, `documentar.mjs`, `construir-visor.mjs`, `sitio-web/construir.mjs` y los verificadores. Con esa referencia la maqueta sustituye los árboles ilustrativos por los observados. `calibrar()` muestra los colores medidos con los que se fijaron los umbrales.

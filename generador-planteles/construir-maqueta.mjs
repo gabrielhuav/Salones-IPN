@@ -5,7 +5,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import vm from 'node:vm';
-import {fileURLToPath} from 'node:url';
+import {fileURLToPath, pathToFileURL} from 'node:url';
 import {proyeccion, anillosDe, area, centroide, puntoEnAnillo, recortarZ, recortarPolilinea} from './geometria.mjs';
 import {barda as calcularBarda, superficieEntre, entradas as calcularEntradas, mobiliario, casetas, azoteas, guarniciones, vida, puntoEntre, distAnillo, testeros, arbolesIlustrativos, arbolesObservados, canchas as calcularCanchas, cajones as calcularCajones} from './entorno.mjs';
 
@@ -105,7 +105,7 @@ export async function construir(slug) {
   const asignados = new Map();
   for (const e of corr.edificios ?? []) {
     if (!delCroquis.has(e.id) && !e.fueraDelCroquis) throw new Error(`${slug}: el croquis no tiene el id ${e.id}`);
-    for (const id of e.osm) {
+    for (const id of e.osm ?? []) {
       // Una huella sólo puede repartirse entre varios IDs si cada parte declara su recorte.
       if (asignados.has(id) && !(e.recorteLat && asignados.get(id).recorteLat)) throw new Error(`${slug}: ${id} está asignado dos veces`);
       asignados.set(id, e);
@@ -122,7 +122,9 @@ export async function construir(slug) {
   for (const e of corr.edificios ?? []) {
     const poligonos = [];
     const niveles = [];
-    for (const id of e.osm) {
+    // Construcción que OSM no traza: huella aproximada en metros del modelo, con su fuente en `nota` (p. ej. la lámina del plantel).
+    if (e.poligono) poligonos.push({exterior: e.poligono.map(p => p.map(redondear)), interiores: []});
+    for (const id of e.osm ?? []) {
       const fuente = porOsm.get(id);
       if (!fuente) throw new Error(`${slug}: ${id} no está en osm.json`);
       let partes = poligonosDe(fuente, aModelo) ?? [];
@@ -144,10 +146,12 @@ export async function construir(slug) {
       corto: e.corto ?? delCroquis.get(e.id)?.corto ?? '',
       tipo: e.tipo ?? 'edificio',
       identificado: true,
-      osm: e.osm,
+      osm: e.osm ?? [],
       pisos,
       pisosFuente: e.pisosFuente ?? (pisosOsm ? `building:levels=${pisosOsm} en OSM` : 'Estimado; sin dato de niveles'),
       ...(e.nota ? {nota: e.nota} : {}),
+      ...(e.propio ? {propio: true} : {}),
+      ...(e.poligono ? {aproximado: true} : {}),
       ...(e.incluye ? {incluye: e.incluye} : {}),
       ...(e.recorteLat ? {recorteLat: e.recorteLat} : {}),
       poligonos,
@@ -221,7 +225,7 @@ export async function construir(slug) {
   }
 
   // Encuadre del plano: el predio y las construcciones identificadas, con margen, en múltiplos de 5 m.
-  const puntosEncuadre = [...predio.flat(), ...edificios.filter(e => e.identificado).flatMap(e => e.poligonos.flatMap(p => p.exterior))];
+  const puntosEncuadre = [...predio.flat(), ...edificios.filter(e => e.identificado && !e.aproximado).flatMap(e => e.poligonos.flatMap(p => p.exterior))];
   const xs = puntosEncuadre.map(p => p[0]), zs = puntosEncuadre.map(p => p[1]);
   const abajo = v => Math.floor(v / 5) * 5, arriba = v => Math.ceil(v / 5) * 5;
   const plano = {xMin: abajo(Math.min(...xs) - MARGEN), xMax: arriba(Math.max(...xs) + MARGEN), zMin: abajo(Math.min(...zs) - MARGEN), zMax: arriba(Math.max(...zs) + MARGEN)};
@@ -272,10 +276,12 @@ export async function construir(slug) {
     cajones: cajonesOsm,
   };
   // Tercera ronda (entorno.mjs): entradas, banquetas, mobiliario, casetas, azoteas, guarniciones, autos y personas.
-  entorno.entradas = calcularEntradas(edificios, caminos);
+  // Las construcciones con arquitectura propia (`propio`) traen sus puertas y azotea en campus-<slug>/arquitectura.mjs.
+  const genericos = edificios.filter(e => !e.propio);
+  entorno.entradas = calcularEntradas(genericos, caminos);
   entorno.mobiliario = mobiliario({predio, edificios, superficies, caminos, entradas: entorno.entradas, barda});
   entorno.casetas = casetas(barda, predio, edificios, superficies);
-  entorno.azoteas = azoteas(edificios);
+  entorno.azoteas = azoteas(genericos);
   entorno.guarniciones = guarniciones(superficies, caminos, predio);
   entorno.vida = vida({entorno, caminos, edificios});
   entorno.banquetas = {ancho: 1.8, nota: 'Banqueta de concreto de 1.8 m alrededor de cada construcción: supuesto, como en los planteles de la UAM.'};
@@ -331,6 +337,10 @@ export async function construir(slug) {
     excluidos: [...excluidos].map(([osmId, motivo]) => ({osm: osmId, motivo})),
   };
 
+  // Arquitectura propia del plantel, si tiene campus-<slug>/arquitectura.mjs. Recibe la maqueta terminada y puede completarla.
+  const propia = path.join(carpeta, 'arquitectura.mjs');
+  if (await fs.access(propia).then(() => true, () => false)) maqueta.entorno.arquitectura = (await import(pathToFileURL(propia).href)).arquitectura(maqueta);
+
   const esquina = (x, z) => pr.aGrados([x, z]).map(v => Number(v.toFixed(10)));
   const georreferencia = {
     descripcion: `${plantel.nombre} · proyección local equirectangular desde el origen; geometría de OpenStreetMap, sin levantamiento.`,
@@ -352,7 +362,11 @@ export async function construir(slug) {
     },
   };
 
-  await fs.writeFile(path.join(carpeta, 'maqueta.json'), JSON.stringify(maqueta, null, 1) + '\n', 'utf8');
+  // La arquitectura propia son miles de números: va en una línea por grupo para que el diff se pueda leer.
+  const arq = maqueta.entorno.arquitectura, renglon = '"@arquitectura"';
+  let texto = JSON.stringify(arq ? {...maqueta, entorno: {...maqueta.entorno, arquitectura: '@arquitectura'}} : maqueta, null, 1);
+  if (arq) texto = texto.replace(renglon, () => `{"nota": ${JSON.stringify(arq.nota)},\n"materiales": ${JSON.stringify(arq.materiales)},\n"grupos": [\n${arq.grupos.map(g => JSON.stringify(g)).join(',\n')}\n]}`);
+  await fs.writeFile(path.join(carpeta, 'maqueta.json'), texto + '\n', 'utf8');
   await fs.writeFile(path.join(carpeta, 'georreferencia.json'), JSON.stringify(georreferencia, null, 2) + '\n', 'utf8');
   const identificados = edificios.filter(e => e.identificado).length;
   console.log(`${slug}: ${edificios.length} construcciones (${identificados} del croquis), ${superficies.length} superficies, ` +

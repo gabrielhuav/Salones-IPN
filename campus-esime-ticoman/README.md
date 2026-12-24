@@ -20,6 +20,14 @@ Las huellas se dibujaron a mano sobre un sistema local de 1500 × 1000 unidades 
 
 La posición exacta de puertas, la distribución de los interiores, la vigencia de los accesos y los linderos requieren comprobación en sitio. La lámina publicada carece de escala métrica y de fecha visible de levantamiento.
 
+## Maqueta 3D
+
+La maqueta usa el plano que el IPN publica hoy en la misma dirección de la lámina (consulta del 24 de diciembre de 2026). Ese plano nombra más edificios y no coincide con este croquis, que sigue la lámina anterior. En la maqueta el edificio en cruz es la Biblioteca y Posgrado es el Edificio D.
+
+- [Registro de las 50 zonas](REVISION_50_ZONAS_2026-12-24.md): qué había, qué cambió, de dónde sale y qué falta comprobar.
+- `arquitectura.mjs`: fachadas, techos, aeronaves, plazas y reja. `trazo.mjs`: las herramientas de dibujo que usa.
+- `capturas-2026-12-24/`: vistas de antes y después.
+
 ## Mapa móvil
 
 La app Android muestra este plantel en las vistas Mapa, 2D y 3D con huellas de OpenStreetMap y los identificadores de este croquis. [Fuentes, identificación y pendientes del mapa móvil](MAPA_MOVIL.md)
