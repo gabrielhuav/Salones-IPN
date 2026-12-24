@@ -2,7 +2,7 @@
 (() => {
   'use strict';
   const mapa = window.MAPA_IPN;
-  // Los ocho mapas del IPN, para cambiar de plantel desde cualquiera. Rutas de la copia local; sitio-web/construir.mjs
+  // Los mapas del IPN, para cambiar de plantel desde cualquiera. Rutas de la copia local; sitio-web/construir.mjs
   // las cambia por las del sitio publicado. El último campo es el slug del modelo 3D (Visor_planteles_autonomo.html).
   const PLANTELES_IPN = [
     ['ESCOM', '../campus-escom/Visor_ESCOM_autonomo.html', ''],
@@ -10,6 +10,10 @@
     ['ESIME Culhuacán', '../campus-esime-culhuacan/index.html', 'esime-culhuacan'],
     ['ESIME Ticomán', '../campus-esime-ticoman/index.html', 'esime-ticoman'],
     ['ESIME Zacatenco', '../campus-esime-zacatenco/index.html', 'esime-zacatenco'],
+    ['ESIA Ticomán', '../campus-esia-ticoman/index.html', 'esia-ticoman'],
+    ['EST', '../campus-est/index.html', 'est'],
+    ['ENMyH', '../campus-enmyh/index.html', 'enmyh'],
+    ['ENBA', '../campus-enba/index.html', 'enba'],
     ['UPIBI', '../campus-upibi/index.html', 'upibi'],
     ['UPIICSA', '../campus-upiicsa/index.html', 'upiicsa'],
     ['UPIITA', '../campus-upiita/index.html', 'upiita'],

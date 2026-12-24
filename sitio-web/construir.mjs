@@ -18,7 +18,7 @@ const aqui = path.dirname(fileURLToPath(import.meta.url));
 export const raiz = path.resolve(aqui, '..');
 export const SALIDA_PREDETERMINADA = path.join(raiz, 'docs', 'mapas');
 
-// ESCOM es la maqueta 3D; los otros siete son croquis SVG. ESCOM no pide JSON por fetch fuera de
+// ESCOM es la maqueta 3D; los demás son croquis SVG. ESCOM no pide JSON por fetch fuera de
 // http: (en Pages usa los datos incrustados), así que su carpeta sólo lleva index.html.
 export const PLANTELES = [
   {slug: 'escom', carpeta: 'campus-escom', tipo: '3d'},
@@ -26,6 +26,10 @@ export const PLANTELES = [
   {slug: 'esime-culhuacan', carpeta: 'campus-esime-culhuacan', tipo: 'svg'},
   {slug: 'esime-ticoman', carpeta: 'campus-esime-ticoman', tipo: 'svg'},
   {slug: 'esime-zacatenco', carpeta: 'campus-esime-zacatenco', tipo: 'svg'},
+  {slug: 'esia-ticoman', carpeta: 'campus-esia-ticoman', tipo: 'svg'},
+  {slug: 'est', carpeta: 'campus-est', tipo: 'svg'},
+  {slug: 'enmyh', carpeta: 'campus-enmyh', tipo: 'svg'},
+  {slug: 'enba', carpeta: 'campus-enba', tipo: 'svg'},
   {slug: 'upibi', carpeta: 'campus-upibi', tipo: 'svg'},
   {slug: 'upiicsa', carpeta: 'campus-upiicsa', tipo: 'svg'},
   {slug: 'upiita', carpeta: 'campus-upiita', tipo: 'svg'},
@@ -89,7 +93,7 @@ export function publicarCroquis(html) {
 
 export const publicarVisorComun = js => publicarRutas(unaVez(lf(js), '../mapas-ipn/index.html', '../', 'el regreso a la portada'), 'el selector de los croquis');
 
-/** Maquetas 3D de los siete croquis: aviso fijo, sin exportación ni casilla de marca, con regreso a la portada. */
+/** Maquetas 3D de los croquis: aviso fijo, sin exportación ni casilla de marca, con regreso a la portada. */
 export function publicarModelos(html) {
   html = unaVez(lf(html), '<html lang="es">', '<html lang="es" data-copyright="fijo">', 'la etiqueta <html> de los modelos');
   html = unaVez(html, '<label><input id="conMarca" type="checkbox" checked>Marca en la maqueta</label>', '', 'la casilla de la marca');
