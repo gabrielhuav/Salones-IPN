@@ -1,0 +1,4701 @@
+{
+ "version": 2,
+ "unidad": {
+  "nombre": "CICS Santo Tomás",
+  "titulo": "Centro Interdisciplinario de Ciencias de la Salud, Unidad Santo Tomás",
+  "slug": "cics-santo-tomas",
+  "glb": "CICS_Santo_Tomas_IPN.glb",
+  "acento": "#741d3c",
+  "origen": [
+   19.455141,
+   -99.165512
+  ],
+  "plano": {
+   "xMin": -75,
+   "xMax": 75,
+   "zMin": -105,
+   "zMax": 105,
+   "pxPorMetro": 4
+  }
+ },
+ "alturaPiso": 3.4,
+ "fuentes": {
+  "osm": {
+   "base": "2026-12-05",
+   "licencia": "ODbL 1.0 · © colaboradores de OpenStreetMap · https://www.openstreetmap.org/copyright · Huellas «overture/…»: Google Open Buildings y Microsoft ML Buildings vía Overture Maps Foundation (ODbL 1.0)"
+  },
+  "croquis": "https://www.cics-sto.ipn.mx/conocenos/instalaciones.html",
+  "nota": "Huellas, superficies y caminos derivados de OpenStreetMap (ODbL). Nombres e IDs del croquis del plantel. Alturas de un entrepiso estimado de 3.4 m. Sin levantamiento de campo.",
+  "aerea": "Altura de dosel de 1 m de Meta y World Resources Institute (High Resolution Canopy Height Maps, CC BY 4.0) y plano oficial del IPN",
+  "aereaResumen": "Sin Esri World Imagery en este plantel. Las 46 copas candidatas y su altura salen de los mapas de altura de dosel de 1 m de Meta y World Resources Institute (CC BY 4.0). Marcan masas arboladas reales; cada tronco es una estimación. Los tonos de azotea son aproximados.",
+  "predio": "El contorno sigue el de OpenStreetMap y suma, al norte, los edificios A, B y C según el plano oficial. Ese tramo es aproximado. El CENLEX queda fuera."
+ },
+ "predio": [
+  [
+   [
+    -59.3,
+    82.04
+   ],
+   [
+    -47.97,
+    84.16
+   ],
+   [
+    31.59,
+    92.73
+   ],
+   [
+    46.92,
+    -34.51
+   ],
+   [
+    56.26,
+    -36.18
+   ],
+   [
+    59.3,
+    -87.72
+   ],
+   [
+    7.03,
+    -92.73
+   ],
+   [
+    2.41,
+    -39.07
+   ],
+   [
+    -44.92,
+    -44.08
+   ]
+  ]
+ ],
+ "edificios": [
+  {
+   "id": "caseta-gallos",
+   "nombre": "Caseta de Calzada de los Gallos",
+   "corto": "",
+   "tipo": "edificio",
+   "identificado": true,
+   "osm": [
+    "plano/caseta-gallos"
+   ],
+   "pisos": 1,
+   "pisosFuente": "Estimado por su tamaño.",
+   "nota": "Medida sobre el plano oficial, ya ajustado a las huellas de OSM.",
+   "fachada": {
+    "muro": "#efece5",
+    "entrepiso": 2.7,
+    "lados": {
+     "todos": {
+      "t": "ventanas",
+      "vano": 1.8
+     }
+    },
+    "remate": "#7a2f41",
+    "fuente": "Fachada aproximada: no hallé foto exterior."
+   },
+   "poligonos": [
+    {
+     "exterior": [
+      [
+       44.5,
+       -86.7
+      ],
+      [
+       43.94,
+       -80.13
+      ],
+      [
+       46.94,
+       -79.81
+      ],
+      [
+       47.5,
+       -86.63
+      ]
+     ],
+     "interiores": []
+    }
+   ],
+   "azotea": "#bdb6aa"
+  },
+  {
+   "id": "caseta-maestros",
+   "nombre": "Caseta de Avenida de los Maestros",
+   "corto": "",
+   "tipo": "edificio",
+   "identificado": true,
+   "osm": [
+    "plano/caseta-maestros"
+   ],
+   "pisos": 1,
+   "pisosFuente": "Estimado por su tamaño.",
+   "nota": "Medida sobre el plano oficial, ya ajustado a las huellas de OSM. El ajuste la dejaba fuera del lindero; se corrió 5.6 m al norte.",
+   "fachada": {
+    "muro": "#efece5",
+    "entrepiso": 2.7,
+    "lados": {
+     "todos": {
+      "t": "ventanas",
+      "vano": 1.8
+     }
+    },
+    "remate": "#7a2f41",
+    "fuente": "Fachada aproximada: no hallé foto exterior."
+   },
+   "poligonos": [
+    {
+     "exterior": [
+      [
+       -57.33,
+       79.5
+      ],
+      [
+       -57.56,
+       82.08
+      ],
+      [
+       -51.04,
+       82.57
+      ],
+      [
+       -50.82,
+       79.86
+      ]
+     ],
+     "interiores": []
+    }
+   ],
+   "azotea": "#bdb6aa"
+  },
+  {
+   "id": "cuerpo-f-g",
+   "nombre": "Cuerpo entre F y G",
+   "corto": "",
+   "tipo": "edificio",
+   "identificado": true,
+   "osm": [
+    "plano/cuerpo-f-g"
+   ],
+   "pisos": 1,
+   "pisosFuente": "Aproximado: sin dato.",
+   "nota": "Medida sobre el plano oficial, ya ajustado a las huellas de OSM.",
+   "fachada": {
+    "muro": "#d2cdc2",
+    "fuente": "Fachada aproximada: no hallé foto exterior."
+   },
+   "poligonos": [
+    {
+     "exterior": [
+      [
+       30.38,
+       27.78
+      ],
+      [
+       31.82,
+       27.96
+      ],
+      [
+       34.5,
+       27.96
+      ],
+      [
+       35.11,
+       17.76
+      ],
+      [
+       31,
+       17.24
+      ]
+     ],
+     "interiores": []
+    }
+   ],
+   "azotea": "#bfb8ac"
+  },
+  {
+   "id": "edificio-a",
+   "nombre": "Edificio A, Salones de Psicología",
+   "corto": "A",
+   "tipo": "edificio",
+   "identificado": true,
+   "osm": [
+    "plano/edificio-a"
+   ],
+   "pisos": 3,
+   "pisosFuente": "Tres niveles según el programa interno de protección civil.",
+   "nota": "Huella de Microsoft ML Buildings vía Overture Maps (ODbL 1.0). Quince aulas.",
+   "fachada": {
+    "muro": "#efece5",
+    "marco": "#7a2f41",
+    "antepecho": "#efece5",
+    "banda": "#7a2f41",
+    "lados": {
+     "e": "reticula",
+     "o": "corredor",
+     "n": "ciego",
+     "s": "ciego"
+    },
+    "remate": "#7a2f41",
+    "fuente": "Se supone igual al Edificio D. Fachada aproximada: no hallé foto exterior.",
+    "columna": "#7a2f41"
+   },
+   "poligonos": [
+    {
+     "exterior": [
+      [
+       32.87,
+       -39
+      ],
+      [
+       38.05,
+       -87.03
+      ],
+      [
+       25.24,
+       -88.41
+      ],
+      [
+       20.08,
+       -40.38
+      ]
+     ],
+     "interiores": []
+    }
+   ],
+   "azotea": "#c4bdb1"
+  },
+  {
+   "id": "edificio-b",
+   "nombre": "Edificio B, Posgrado",
+   "corto": "B",
+   "tipo": "edificio",
+   "identificado": true,
+   "osm": [
+    "plano/edificio-b"
+   ],
+   "pisos": 3,
+   "pisosFuente": "Tres niveles según el programa interno de protección civil.",
+   "nota": "Huella de Microsoft ML Buildings vía Overture Maps (ODbL 1.0).",
+   "fachada": {
+    "muro": "#efece5",
+    "banda": "#d2cdc2",
+    "lados": {
+     "s": "cinta",
+     "n": "cinta",
+     "todos": "ciego"
+    },
+    "remate": "#7a2f41",
+    "fuente": "Fachada aproximada: no hallé foto exterior."
+   },
+   "poligonos": [
+    {
+     "exterior": [
+      [
+       6.67,
+       -78.93
+      ],
+      [
+       23.93,
+       -78.06
+      ],
+      [
+       24.21,
+       -80.63
+      ],
+      [
+       24.59,
+       -88.45
+      ],
+      [
+       7.18,
+       -89.32
+      ]
+     ],
+     "interiores": []
+    }
+   ],
+   "azotea": "#c4bdb1"
+  },
+  {
+   "id": "edificio-c",
+   "nombre": "Edificio C, Biblioteca y Servicios Educativos",
+   "corto": "C",
+   "tipo": "edificio",
+   "identificado": true,
+   "osm": [
+    "plano/edificio-c"
+   ],
+   "pisos": 1,
+   "pisosFuente": "Un nivel según el programa interno de protección civil.",
+   "nota": "Medida sobre el plano oficial, ya ajustado a las huellas de OSM. Microsoft detecta sólo su extremo sur.",
+   "fachada": {
+    "muro": "#efece5",
+    "entrepiso": 4,
+    "lados": {
+     "e": "vidrio",
+     "todos": "cinta",
+     "o": "ciego"
+    },
+    "remate": "#7a2f41",
+    "fuente": "Fachada aproximada: no hallé foto exterior."
+   },
+   "poligonos": [
+    {
+     "exterior": [
+      [
+       5.27,
+       -40.55
+      ],
+      [
+       20.05,
+       -39.94
+      ],
+      [
+       20.05,
+       -39.98
+      ],
+      [
+       20.04,
+       -39.98
+      ],
+      [
+       20,
+       -39.98
+      ],
+      [
+       19.96,
+       -39.99
+      ],
+      [
+       19.92,
+       -40.01
+      ],
+      [
+       19.89,
+       -40.02
+      ],
+      [
+       19.85,
+       -40.05
+      ],
+      [
+       19.82,
+       -40.07
+      ],
+      [
+       19.79,
+       -40.1
+      ],
+      [
+       19.77,
+       -40.12
+      ],
+      [
+       19.74,
+       -40.16
+      ],
+      [
+       19.73,
+       -40.19
+      ],
+      [
+       19.71,
+       -40.23
+      ],
+      [
+       19.7,
+       -40.26
+      ],
+      [
+       19.69,
+       -40.3
+      ],
+      [
+       19.68,
+       -40.34
+      ],
+      [
+       19.68,
+       -40.38
+      ],
+      [
+       19.68,
+       -40.42
+      ],
+      [
+       22.69,
+       -68.38
+      ],
+      [
+       8.24,
+       -69.3
+      ]
+     ],
+     "interiores": []
+    }
+   ],
+   "azotea": "#c9c2b6"
+  },
+  {
+   "id": "edificio-d",
+   "nombre": "Edificio D, Aulas de Optometría y Odontología",
+   "corto": "D",
+   "tipo": "edificio",
+   "identificado": true,
+   "osm": [
+    "way/1189226493"
+   ],
+   "pisos": 3,
+   "pisosFuente": "Tres niveles según el programa interno de protección civil.",
+   "nota": "Huella de OpenStreetMap (ODbL 1.0).",
+   "fachada": {
+    "muro": "#efece5",
+    "marco": "#7a2f41",
+    "antepecho": "#efece5",
+    "banda": "#7a2f41",
+    "lados": {
+     "n": "reticula",
+     "s": "reticula",
+     "e": "ciego",
+     "o": "ciego"
+    },
+    "remate": "#7a2f41",
+    "fuente": "Fotografías de cics-sto.ipn.mx. Retícula guinda con muros blancos y la letra D en el testero."
+   },
+   "poligonos": [
+    {
+     "exterior": [
+      [
+       -4.79,
+       -31.59
+      ],
+      [
+       -6.31,
+       -19.44
+      ],
+      [
+       39.99,
+       -13.65
+      ],
+      [
+       41.51,
+       -25.8
+      ]
+     ],
+     "interiores": []
+    }
+   ],
+   "azotea": "#c4bdb1"
+  },
+  {
+   "id": "edificio-e",
+   "nombre": "Edificio E, Gobierno",
+   "corto": "E",
+   "tipo": "edificio",
+   "identificado": true,
+   "osm": [
+    "way/1189226494"
+   ],
+   "pisos": 3,
+   "pisosFuente": "Tres niveles según el programa interno de protección civil.",
+   "nota": "Huella de OpenStreetMap (ODbL 1.0).",
+   "fachada": {
+    "muro": "#efece5",
+    "banda": "#d2cdc2",
+    "lados": {
+     "s": {
+      "t": "cinta",
+      "pb": "vidrio"
+     },
+     "n": "cinta",
+     "e": "cinta",
+     "o": "ciego"
+    },
+    "remate": "#7a2f41",
+    "fuente": "Programa interno de protección civil del CICS. Fachada aproximada: no hallé foto exterior."
+   },
+   "poligonos": [
+    {
+     "exterior": [
+      [
+       -40.94,
+       -35.2
+      ],
+      [
+       -42.8,
+       -19.79
+      ],
+      [
+       -14.64,
+       -16.38
+      ],
+      [
+       -12.77,
+       -31.78
+      ]
+     ],
+     "interiores": []
+    }
+   ],
+   "azotea": "#c4bdb1"
+  },
+  {
+   "id": "edificio-f",
+   "nombre": "Edificio F, CAPPSI y Clínica Anexa de Odontología",
+   "corto": "F",
+   "tipo": "edificio",
+   "identificado": true,
+   "osm": [
+    "way/1189226492"
+   ],
+   "pisos": 2,
+   "pisosFuente": "Aproximado: sin dato en el programa interno.",
+   "nota": "Huella de OpenStreetMap (ODbL 1.0).",
+   "fachada": {
+    "muro": "#efece5",
+    "banda": "#d2cdc2",
+    "lados": {
+     "n": "cinta",
+     "s": "cinta",
+     "o": "cinta",
+     "e": "ciego"
+    },
+    "remate": "#7a2f41",
+    "fuente": "Fachada aproximada: no hallé foto exterior."
+   },
+   "poligonos": [
+    {
+     "exterior": [
+      [
+       38.41,
+       -2
+      ],
+      [
+       -7.82,
+       -7.84
+      ],
+      [
+       -10.3,
+       11.72
+      ],
+      [
+       35.94,
+       17.57
+      ]
+     ],
+     "interiores": []
+    }
+   ],
+   "azotea": "#c4bdb1"
+  },
+  {
+   "id": "edificio-g",
+   "nombre": "Edificio G, Clínicas de Odontología y Optometría",
+   "corto": "G",
+   "tipo": "edificio",
+   "identificado": true,
+   "osm": [
+    "way/1189226491"
+   ],
+   "pisos": 2,
+   "pisosFuente": "Dos niveles para la Clínica de Optometría; el de Odontología no consta.",
+   "nota": "Huella de OpenStreetMap (ODbL 1.0).",
+   "fachada": {
+    "muro": "#efece5",
+    "banda": "#d2cdc2",
+    "lados": {
+     "s": {
+      "t": "cinta",
+      "pb": "vidrio"
+     },
+     "n": "cinta",
+     "o": "cinta",
+     "e": "ciego"
+    },
+    "remate": "#7a2f41",
+    "fuente": "Programa interno de protección civil del CICS. Fachada aproximada: no hallé foto exterior."
+   },
+   "poligonos": [
+    {
+     "exterior": [
+      [
+       -11.24,
+       22.93
+      ],
+      [
+       -13.72,
+       42.89
+      ],
+      [
+       32.84,
+       48.65
+      ],
+      [
+       35.31,
+       28.7
+      ]
+     ],
+     "interiores": []
+    }
+   ],
+   "azotea": "#c4bdb1"
+  },
+  {
+   "id": "edificio-h",
+   "nombre": "Edificio H, Auditorio",
+   "corto": "H",
+   "tipo": "edificio",
+   "identificado": true,
+   "osm": [
+    "way/1189226490"
+   ],
+   "pisos": 2,
+   "pisosFuente": "Aproximado: un solo recinto, dibujado con la altura de dos pisos.",
+   "nota": "Huella de OpenStreetMap (ODbL 1.0).",
+   "fachada": {
+    "muro": "#efece5",
+    "lados": {
+     "todos": "ciego",
+     "n": {
+      "t": "ciego",
+      "pb": "vidrio"
+     }
+    },
+    "cubierta": {
+     "tipo": "escalonada",
+     "n": 1,
+     "paso": 2.4,
+     "alto": 1
+    },
+    "remate": "#7a2f41",
+    "fuente": "Fachada aproximada: no hallé foto exterior."
+   },
+   "poligonos": [
+    {
+     "exterior": [
+      [
+       -41.06,
+       38.66
+      ],
+      [
+       -18.95,
+       41.66
+      ],
+      [
+       -16.98,
+       27.2
+      ],
+      [
+       -39.1,
+       24.2
+      ]
+     ],
+     "interiores": []
+    }
+   ],
+   "azotea": "#c9c2b6"
+  },
+  {
+   "id": "edificio-i",
+   "nombre": "Edificio I, Optometría",
+   "corto": "I",
+   "tipo": "edificio",
+   "identificado": true,
+   "osm": [
+    "plano/edificio-i"
+   ],
+   "pisos": 2,
+   "pisosFuente": "Aproximado: sin dato en el programa interno.",
+   "nota": "Huella de OpenStreetMap (ODbL 1.0). El cuerpo que sale al norte es de Microsoft y coincide con el plano oficial.",
+   "fachada": {
+    "muro": "#efece5",
+    "banda": "#d2cdc2",
+    "lados": {
+     "n": "cinta",
+     "s": "cinta",
+     "o": {
+      "t": "cinta",
+      "pb": "vidrio"
+     },
+     "e": "ciego"
+    },
+    "remate": "#7a2f41",
+    "fuente": "Fachada aproximada: no hallé foto exterior."
+   },
+   "poligonos": [
+    {
+     "exterior": [
+      [
+       15.52,
+       57.67
+      ],
+      [
+       -51.85,
+       50.51
+      ],
+      [
+       -54.11,
+       71.69
+      ],
+      [
+       13.27,
+       78.86
+      ]
+     ],
+     "interiores": []
+    }
+   ],
+   "azotea": "#c4bdb1"
+  },
+  {
+   "id": "edificio-j",
+   "nombre": "Edificio J, Ciencias Visuales",
+   "corto": "J",
+   "tipo": "edificio",
+   "identificado": true,
+   "osm": [
+    "plano/edificio-j"
+   ],
+   "pisos": 1,
+   "pisosFuente": "Aproximado: sin dato en el programa interno.",
+   "nota": "Medida sobre el plano oficial, ya ajustado a las huellas de OSM. Microsoft detecta un cuerpo del mismo tamaño unos 10 m al oriente, sobre el lindero con el Estadio; su lugar exacto queda por confirmar.",
+   "fachada": {
+    "muro": "#efece5",
+    "lados": {
+     "o": "cinta",
+     "todos": "ciego"
+    },
+    "remate": "#7a2f41",
+    "fuente": "Fachada aproximada: no hallé foto exterior."
+   },
+   "poligonos": [
+    {
+     "exterior": [
+      [
+       20.47,
+       89.96
+      ],
+      [
+       28.99,
+       90.45
+      ],
+      [
+       32.32,
+       49.19
+      ],
+      [
+       31.19,
+       49.05
+      ],
+      [
+       23.69,
+       48.63
+      ]
+     ],
+     "interiores": []
+    }
+   ],
+   "azotea": "#c4bdb1"
+  },
+  {
+   "id": "edificio-k",
+   "nombre": "Edificio K",
+   "corto": "K",
+   "tipo": "edificio",
+   "identificado": true,
+   "osm": [
+    "plano/edificio-k"
+   ],
+   "pisos": 1,
+   "pisosFuente": "Aproximado: sin dato.",
+   "nota": "Medida sobre el plano oficial, ya ajustado a las huellas de OSM.",
+   "fachada": {
+    "muro": "#d2cdc2",
+    "fuente": "Fachada aproximada: no hallé foto exterior."
+   },
+   "poligonos": [
+    {
+     "exterior": [
+      [
+       28.3,
+       -3.94
+      ],
+      [
+       36.94,
+       -3.58
+      ],
+      [
+       37.86,
+       -13.51
+      ],
+      [
+       29.49,
+       -14.56
+      ]
+     ],
+     "interiores": []
+    }
+   ],
+   "azotea": "#bfb8ac"
+  },
+  {
+   "id": "portico-acceso",
+   "nombre": "Pórtico de acceso",
+   "corto": "Pórtico",
+   "tipo": "edificio",
+   "identificado": true,
+   "osm": [
+    "plano/portico-acceso"
+   ],
+   "pisos": 1,
+   "pisosFuente": "Un nivel visible en la foto institucional.",
+   "nota": "Medida sobre el plano oficial, ya ajustado a las huellas de OSM.",
+   "fachada": {
+    "muro": "#7a2f41",
+    "marco": "#7a2f41",
+    "lama": "#e8e4da",
+    "lados": {
+     "o": "parteluces",
+     "e": "vidrio",
+     "todos": "ciego"
+    },
+    "remate": "#efece5",
+    "fuente": "Fotografías de cics-sto.ipn.mx. Entrada con las letras IPN, CICS y UST en celosía."
+   },
+   "poligonos": [
+    {
+     "exterior": [
+      [
+       -56.19,
+       59.15
+      ],
+      [
+       -53.33,
+       59.36
+      ],
+      [
+       -52.65,
+       52.39
+      ],
+      [
+       -52.56,
+       52.39
+      ],
+      [
+       -52.35,
+       50.45
+      ],
+      [
+       -52.34,
+       50.4
+      ],
+      [
+       -52.33,
+       50.36
+      ],
+      [
+       -52.31,
+       50.31
+      ],
+      [
+       -52.29,
+       50.27
+      ],
+      [
+       -52.27,
+       50.22
+      ],
+      [
+       -52.24,
+       50.19
+      ],
+      [
+       -52.2,
+       50.15
+      ],
+      [
+       -52.17,
+       50.12
+      ],
+      [
+       -52.13,
+       50.09
+      ],
+      [
+       -52.08,
+       50.06
+      ],
+      [
+       -52.04,
+       50.04
+      ],
+      [
+       -51.99,
+       50.03
+      ],
+      [
+       -51.95,
+       50.01
+      ],
+      [
+       -51.9,
+       50.01
+      ],
+      [
+       -51.85,
+       50.01
+      ],
+      [
+       -51.8,
+       50.01
+      ],
+      [
+       -49.22,
+       50.28
+      ],
+      [
+       -48.38,
+       41.11
+      ],
+      [
+       -54.11,
+       40.88
+      ]
+     ],
+     "interiores": []
+    }
+   ],
+   "azotea": "#8d5a66"
+  }
+ ],
+ "superficies": [
+  {
+   "tipo": "cancha",
+   "osm": "plano/cancha-1",
+   "deporte": "basketball",
+   "poligonos": [
+    {
+     "exterior": [
+      [
+       -22.82,
+       52.6
+      ],
+      [
+       -22.81,
+       52.6
+      ],
+      [
+       -22.81,
+       52.6
+      ],
+      [
+       -22.8,
+       52.6
+      ],
+      [
+       -22.8,
+       52.6
+      ],
+      [
+       -22.79,
+       52.6
+      ],
+      [
+       -22.79,
+       52.6
+      ],
+      [
+       -22.78,
+       52.6
+      ],
+      [
+       -22.78,
+       52.59
+      ],
+      [
+       -22.78,
+       52.59
+      ],
+      [
+       -22.77,
+       52.59
+      ],
+      [
+       -22.77,
+       52.58
+      ],
+      [
+       -22.77,
+       52.58
+      ],
+      [
+       -22.76,
+       52.57
+      ],
+      [
+       -22.76,
+       52.57
+      ],
+      [
+       -22.76,
+       52.56
+      ],
+      [
+       -22.76,
+       52.56
+      ],
+      [
+       -21.59,
+       41.86
+      ],
+      [
+       -21.59,
+       41.86
+      ],
+      [
+       -21.59,
+       41.85
+      ],
+      [
+       -21.59,
+       41.85
+      ],
+      [
+       -21.59,
+       41.84
+      ],
+      [
+       -21.59,
+       41.84
+      ],
+      [
+       -21.59,
+       41.83
+      ],
+      [
+       -21.59,
+       41.83
+      ],
+      [
+       -21.6,
+       41.82
+      ],
+      [
+       -21.6,
+       41.82
+      ],
+      [
+       -21.6,
+       41.82
+      ],
+      [
+       -21.61,
+       41.81
+      ],
+      [
+       -21.61,
+       41.81
+      ],
+      [
+       -21.62,
+       41.81
+      ],
+      [
+       -21.62,
+       41.81
+      ],
+      [
+       -21.63,
+       41.81
+      ],
+      [
+       -21.63,
+       41.81
+      ],
+      [
+       -46.37,
+       39.08
+      ],
+      [
+       -46.37,
+       39.08
+      ],
+      [
+       -46.37,
+       39.08
+      ],
+      [
+       -46.38,
+       39.08
+      ],
+      [
+       -46.38,
+       39.08
+      ],
+      [
+       -46.39,
+       39.08
+      ],
+      [
+       -46.39,
+       39.08
+      ],
+      [
+       -46.4,
+       39.09
+      ],
+      [
+       -46.4,
+       39.09
+      ],
+      [
+       -46.41,
+       39.09
+      ],
+      [
+       -46.41,
+       39.1
+      ],
+      [
+       -46.41,
+       39.1
+      ],
+      [
+       -46.41,
+       39.1
+      ],
+      [
+       -46.42,
+       39.11
+      ],
+      [
+       -46.42,
+       39.11
+      ],
+      [
+       -46.42,
+       39.12
+      ],
+      [
+       -46.42,
+       39.12
+      ],
+      [
+       -47.6,
+       49.82
+      ],
+      [
+       -47.6,
+       49.83
+      ],
+      [
+       -47.6,
+       49.83
+      ],
+      [
+       -47.59,
+       49.84
+      ],
+      [
+       -47.59,
+       49.84
+      ],
+      [
+       -47.59,
+       49.85
+      ],
+      [
+       -47.59,
+       49.85
+      ],
+      [
+       -47.59,
+       49.85
+      ],
+      [
+       -47.58,
+       49.86
+      ],
+      [
+       -47.58,
+       49.86
+      ],
+      [
+       -47.58,
+       49.87
+      ],
+      [
+       -47.57,
+       49.87
+      ],
+      [
+       -47.57,
+       49.87
+      ],
+      [
+       -47.57,
+       49.87
+      ],
+      [
+       -47.56,
+       49.87
+      ],
+      [
+       -47.56,
+       49.88
+      ],
+      [
+       -47.55,
+       49.88
+      ]
+     ],
+     "interiores": []
+    }
+   ]
+  },
+  {
+   "tipo": "cancha",
+   "osm": "plano/cancha-2",
+   "deporte": "basketball",
+   "poligonos": [
+    {
+     "exterior": [
+      [
+       -14.25,
+       26.53
+      ],
+      [
+       -14.25,
+       26.53
+      ],
+      [
+       -14.24,
+       26.53
+      ],
+      [
+       -14.24,
+       26.53
+      ],
+      [
+       -14.23,
+       26.53
+      ],
+      [
+       -14.23,
+       26.53
+      ],
+      [
+       -14.22,
+       26.53
+      ],
+      [
+       -14.22,
+       26.53
+      ],
+      [
+       -14.21,
+       26.52
+      ],
+      [
+       -14.21,
+       26.52
+      ],
+      [
+       -14.21,
+       26.52
+      ],
+      [
+       -14.2,
+       26.51
+      ],
+      [
+       -14.2,
+       26.51
+      ],
+      [
+       -14.2,
+       26.5
+      ],
+      [
+       -14.2,
+       26.5
+      ],
+      [
+       -14.2,
+       26.49
+      ],
+      [
+       -14.2,
+       26.49
+      ],
+      [
+       -10.09,
+       -5.94
+      ],
+      [
+       -10.09,
+       -5.94
+      ],
+      [
+       -10.09,
+       -5.95
+      ],
+      [
+       -10.09,
+       -5.95
+      ],
+      [
+       -10.09,
+       -5.96
+      ],
+      [
+       -10.1,
+       -5.96
+      ],
+      [
+       -10.1,
+       -5.97
+      ],
+      [
+       -10.1,
+       -5.97
+      ],
+      [
+       -10.1,
+       -5.98
+      ],
+      [
+       -10.11,
+       -5.98
+      ],
+      [
+       -10.11,
+       -5.98
+      ],
+      [
+       -10.11,
+       -5.99
+      ],
+      [
+       -10.12,
+       -5.99
+      ],
+      [
+       -10.12,
+       -5.99
+      ],
+      [
+       -10.13,
+       -5.99
+      ],
+      [
+       -10.13,
+       -5.99
+      ],
+      [
+       -10.14,
+       -6
+      ],
+      [
+       -40.45,
+       -9.83
+      ],
+      [
+       -40.45,
+       -9.83
+      ],
+      [
+       -40.46,
+       -9.83
+      ],
+      [
+       -40.46,
+       -9.83
+      ],
+      [
+       -40.46,
+       -9.83
+      ],
+      [
+       -40.47,
+       -9.83
+      ],
+      [
+       -40.47,
+       -9.83
+      ],
+      [
+       -40.48,
+       -9.83
+      ],
+      [
+       -40.48,
+       -9.82
+      ],
+      [
+       -40.49,
+       -9.82
+      ],
+      [
+       -40.49,
+       -9.82
+      ],
+      [
+       -40.49,
+       -9.81
+      ],
+      [
+       -40.49,
+       -9.81
+      ],
+      [
+       -40.5,
+       -9.81
+      ],
+      [
+       -40.5,
+       -9.8
+      ],
+      [
+       -40.5,
+       -9.8
+      ],
+      [
+       -40.5,
+       -9.79
+      ],
+      [
+       -44.6,
+       22.64
+      ],
+      [
+       -44.6,
+       22.64
+      ],
+      [
+       -44.6,
+       22.65
+      ],
+      [
+       -44.6,
+       22.65
+      ],
+      [
+       -44.6,
+       22.66
+      ],
+      [
+       -44.6,
+       22.66
+      ],
+      [
+       -44.6,
+       22.67
+      ],
+      [
+       -44.6,
+       22.67
+      ],
+      [
+       -44.59,
+       22.67
+      ],
+      [
+       -44.59,
+       22.68
+      ],
+      [
+       -44.59,
+       22.68
+      ],
+      [
+       -44.58,
+       22.68
+      ],
+      [
+       -44.58,
+       22.69
+      ],
+      [
+       -44.57,
+       22.69
+      ],
+      [
+       -44.57,
+       22.69
+      ],
+      [
+       -44.56,
+       22.69
+      ],
+      [
+       -44.56,
+       22.69
+      ]
+     ],
+     "interiores": []
+    }
+   ]
+  },
+  {
+   "tipo": "jardin",
+   "osm": "plano/arriate-1",
+   "poligonos": [
+    {
+     "exterior": [
+      [
+       -51.17,
+       13.31
+      ],
+      [
+       -49.73,
+       15.19
+      ],
+      [
+       -50.58,
+       17.64
+      ],
+      [
+       -50.21,
+       19.21
+      ],
+      [
+       -48.74,
+       20.35
+      ],
+      [
+       -46.89,
+       19.91
+      ],
+      [
+       -45.82,
+       18.16
+      ],
+      [
+       -46.41,
+       15.22
+      ],
+      [
+       -44.09,
+       14.08
+      ],
+      [
+       -43.71,
+       11.59
+      ],
+      [
+       -44.28,
+       10.96
+      ],
+      [
+       -46.3,
+       10.79
+      ],
+      [
+       -46.99,
+       9.64
+      ],
+      [
+       -46.42,
+       6.59
+      ],
+      [
+       -44.1,
+       5.31
+      ],
+      [
+       -43.18,
+       3.72
+      ],
+      [
+       -43.36,
+       2.1
+      ],
+      [
+       -44.99,
+       -0.12
+      ],
+      [
+       -43.9,
+       -2.73
+      ],
+      [
+       -44.18,
+       -5.33
+      ],
+      [
+       -43.37,
+       -6.34
+      ],
+      [
+       -41.48,
+       -6.5
+      ],
+      [
+       -41.01,
+       -9.8
+      ],
+      [
+       -41.43,
+       -10.31
+      ],
+      [
+       -43.59,
+       -10.22
+      ],
+      [
+       -44.42,
+       -11.4
+      ],
+      [
+       -44.05,
+       -12.55
+      ],
+      [
+       -42,
+       -13.45
+      ],
+      [
+       -41.28,
+       -14.85
+      ],
+      [
+       -42.79,
+       -18.61
+      ],
+      [
+       -43.79,
+       -19.63
+      ],
+      [
+       -43.03,
+       -26.23
+      ],
+      [
+       -43.43,
+       -27.6
+      ],
+      [
+       -42.72,
+       -28.81
+      ],
+      [
+       -41.85,
+       -35.61
+      ],
+      [
+       -40.01,
+       -36.21
+      ],
+      [
+       -38.87,
+       -37.76
+      ],
+      [
+       -39.73,
+       -39.83
+      ],
+      [
+       -38.03,
+       -41.8
+      ],
+      [
+       -38.28,
+       -43.07
+      ],
+      [
+       -41.09,
+       -43.23
+      ],
+      [
+       -41.42,
+       -40.96
+      ],
+      [
+       -43.4,
+       -39.78
+      ],
+      [
+       -44.22,
+       -38.43
+      ],
+      [
+       -43.08,
+       -34.87
+      ],
+      [
+       -45.62,
+       -32.02
+      ],
+      [
+       -45.62,
+       -30.56
+      ],
+      [
+       -44.51,
+       -28.26
+      ],
+      [
+       -46.64,
+       -26.28
+      ],
+      [
+       -46.95,
+       -23.58
+      ],
+      [
+       -46.18,
+       -21.87
+      ],
+      [
+       -47.3,
+       -19.35
+      ],
+      [
+       -46.88,
+       -17.95
+      ],
+      [
+       -45.29,
+       -16.39
+      ],
+      [
+       -45.17,
+       -13.8
+      ],
+      [
+       -45.84,
+       -12.77
+      ],
+      [
+       -48.28,
+       -11.95
+      ],
+      [
+       -48.4,
+       -6.73
+      ],
+      [
+       -49.47,
+       -1.54
+      ],
+      [
+       -47.84,
+       0.45
+      ],
+      [
+       -48.66,
+       2.97
+      ],
+      [
+       -48.14,
+       5.45
+      ],
+      [
+       -49.74,
+       7.41
+      ],
+      [
+       -49.61,
+       9.6
+      ],
+      [
+       -50.88,
+       10.97
+      ]
+     ],
+     "interiores": []
+    }
+   ]
+  },
+  {
+   "tipo": "jardin",
+   "osm": "plano/arriate-2",
+   "poligonos": [
+    {
+     "exterior": [
+      [
+       -12.98,
+       20.84
+      ],
+      [
+       -12.38,
+       21.7
+      ],
+      [
+       -11.2,
+       21.92
+      ],
+      [
+       -9.38,
+       20.16
+      ],
+      [
+       -8.35,
+       19.97
+      ],
+      [
+       -6.81,
+       20.94
+      ],
+      [
+       -4.76,
+       21.06
+      ],
+      [
+       -3.68,
+       22.84
+      ],
+      [
+       -1.47,
+       23.13
+      ],
+      [
+       -0.03,
+       21.09
+      ],
+      [
+       4.04,
+       20.13
+      ],
+      [
+       5.61,
+       21.07
+      ],
+      [
+       6.3,
+       23.43
+      ],
+      [
+       7.52,
+       23.95
+      ],
+      [
+       9.66,
+       22.22
+      ],
+      [
+       11.22,
+       21.77
+      ],
+      [
+       11.75,
+       20.68
+      ],
+      [
+       10.27,
+       17.18
+      ],
+      [
+       8.36,
+       16.34
+      ],
+      [
+       7.51,
+       14.99
+      ],
+      [
+       5.38,
+       14.86
+      ],
+      [
+       5.11,
+       16.9
+      ],
+      [
+       3.88,
+       17.69
+      ],
+      [
+       1.86,
+       16.83
+      ],
+      [
+       -0.23,
+       16.99
+      ],
+      [
+       -1.89,
+       15.46
+      ],
+      [
+       -3.33,
+       15.25
+      ],
+      [
+       -4.49,
+       15.93
+      ],
+      [
+       -5.54,
+       17.76
+      ],
+      [
+       -7.4,
+       18.14
+      ],
+      [
+       -8.56,
+       17.33
+      ],
+      [
+       -8.89,
+       14.9
+      ],
+      [
+       -10.32,
+       14.18
+      ],
+      [
+       -11.9,
+       15.26
+      ],
+      [
+       -11.54,
+       17.86
+      ],
+      [
+       -12.76,
+       19.28
+      ]
+     ],
+     "interiores": []
+    }
+   ]
+  },
+  {
+   "tipo": "jardin",
+   "osm": "plano/arriate-3",
+   "poligonos": [
+    {
+     "exterior": [
+      [
+       -53.8,
+       36.38
+      ],
+      [
+       -51.7,
+       37.71
+      ],
+      [
+       -50.98,
+       39.94
+      ],
+      [
+       -47.95,
+       39.94
+      ],
+      [
+       -47.64,
+       38.69
+      ],
+      [
+       -48.31,
+       36.48
+      ],
+      [
+       -46.52,
+       34.69
+      ],
+      [
+       -46.42,
+       32.09
+      ],
+      [
+       -44.36,
+       30.49
+      ],
+      [
+       -44.5,
+       28.2
+      ],
+      [
+       -42.99,
+       25.92
+      ],
+      [
+       -43.7,
+       24.15
+      ],
+      [
+       -44.98,
+       23.68
+      ],
+      [
+       -47.09,
+       24.14
+      ],
+      [
+       -49.34,
+       22.66
+      ],
+      [
+       -51.7,
+       23.61
+      ],
+      [
+       -52.27,
+       25.18
+      ],
+      [
+       -51.77,
+       27.36
+      ],
+      [
+       -52.95,
+       29.02
+      ],
+      [
+       -52.89,
+       32.08
+      ]
+     ],
+     "interiores": []
+    }
+   ]
+  },
+  {
+   "tipo": "jardin",
+   "osm": "plano/arriate-4",
+   "poligonos": [
+    {
+     "exterior": [
+      [
+       -12.09,
+       -28.76
+      ],
+      [
+       -12.41,
+       -22.84
+      ],
+      [
+       -11.54,
+       -21.93
+      ],
+      [
+       -10.29,
+       -21.77
+      ],
+      [
+       -9.17,
+       -22.52
+      ],
+      [
+       -8.36,
+       -24.38
+      ],
+      [
+       -6.67,
+       -25.04
+      ],
+      [
+       -6.3,
+       -27.83
+      ],
+      [
+       -7.56,
+       -28.85
+      ],
+      [
+       -8.22,
+       -30.84
+      ],
+      [
+       -9.64,
+       -31.26
+      ]
+     ],
+     "interiores": []
+    }
+   ]
+  },
+  {
+   "tipo": "jardin",
+   "osm": "plano/arriate-5",
+   "poligonos": [
+    {
+     "exterior": [
+      [
+       -49.43,
+       83.24
+      ],
+      [
+       -45.17,
+       84.01
+      ],
+      [
+       -44.89,
+       79.88
+      ],
+      [
+       -47.6,
+       79.56
+      ],
+      [
+       -48.98,
+       80.72
+      ]
+     ],
+     "interiores": []
+    }
+   ]
+  },
+  {
+   "tipo": "jardin",
+   "osm": "plano/arriate-6",
+   "poligonos": [
+    {
+     "exterior": [
+      [
+       -57.04,
+       66.76
+      ],
+      [
+       -57.81,
+       71.89
+      ],
+      [
+       -55.45,
+       72.43
+      ],
+      [
+       -54.72,
+       67.59
+      ],
+      [
+       -55.94,
+       66.05
+      ]
+     ],
+     "interiores": []
+    }
+   ]
+  }
+ ],
+ "caminos": [
+  {
+   "tipo": "servicio",
+   "osm": "way/876545098",
+   "puntos": [
+    [
+     -58.51,
+     75.14
+    ],
+    [
+     12.26,
+     83.33
+    ]
+   ]
+  },
+  {
+   "tipo": "servicio",
+   "osm": "way/1189237369",
+   "puntos": [
+    [
+     51.06,
+     -88.51
+    ],
+    [
+     50.97,
+     -85.03
+    ],
+    [
+     52.28,
+     -75.01
+    ],
+    [
+     55.07,
+     -53.57
+    ]
+   ]
+  },
+  {
+   "tipo": "peatonal",
+   "osm": "way/1390572480",
+   "puntos": [
+    [
+     55.07,
+     -53.57
+    ],
+    [
+     56.24,
+     -39.01
+    ]
+   ]
+  }
+ ],
+ "arboles": [],
+ "entorno": {
+  "nota": "Derivado de huellas de OSM y Overture, del plano oficial del IPN, de fotografías institucionales y de la altura de dosel de Meta/WRI, sin visita: la barda, las líneas de juego, los cajones y las fachadas sin foto son aproximaciones.",
+  "barda": {
+   "alto": 2.6,
+   "grueso": 0.25,
+   "tramos": [
+    [
+     [
+      57.48,
+      -56.93
+     ],
+     [
+      59.3,
+      -87.72
+     ],
+     [
+      52.05,
+      -88.41
+     ]
+    ],
+    [
+     [
+      40.58,
+      -89.51
+     ],
+     [
+      7.03,
+      -92.73
+     ],
+     [
+      2.41,
+      -39.07
+     ],
+     [
+      -44.92,
+      -44.08
+     ],
+     [
+      -55.86,
+      51.88
+     ]
+    ],
+    [
+     [
+      -56.26,
+      55.36
+     ],
+     [
+      -58.3,
+      73.23
+     ]
+    ],
+    [
+     [
+      -59.09,
+      80.19
+     ],
+     [
+      -59.3,
+      82.04
+     ],
+     [
+      -47.97,
+      84.16
+     ],
+     [
+      31.59,
+      92.73
+     ],
+     [
+      46.92,
+      -34.51
+     ],
+     [
+      56.26,
+      -36.18
+     ],
+     [
+      57.07,
+      -49.95
+     ]
+    ]
+   ],
+   "accesos": [
+    {
+     "x": 57.28,
+     "z": -53.44,
+     "ancho": 7,
+     "tipo": "servicio",
+     "contorno": 0
+    },
+    {
+     "x": 46.32,
+     "z": -88.96,
+     "ancho": 11.52,
+     "tipo": "servicio",
+     "contorno": 0
+    },
+    {
+     "x": -56.06,
+     "z": 53.62,
+     "ancho": 3.5,
+     "tipo": "peatonal",
+     "contorno": 0
+    },
+    {
+     "x": -58.69,
+     "z": 76.71,
+     "ancho": 7,
+     "tipo": "servicio",
+     "contorno": 0
+    }
+   ],
+   "supuesto": "Reja sobre murete, aproximada: sigue el contorno y se abre donde un camino de OSM o un acceso del plano lo cruzan.",
+   "reja": {
+    "color": "#7a2f41",
+    "murete": 0.7
+   }
+  },
+  "arbolesIlustrativos": [],
+  "arbolesObservados": [
+   [
+    -46.1,
+    82.7,
+    4.5,
+    20.9
+   ],
+   [
+    -47,
+    -3.3,
+    4.2,
+    18.7
+   ],
+   [
+    -56.6,
+    69.8,
+    4,
+    17.6
+   ],
+   [
+    -45.9,
+    3.2,
+    3.7,
+    15.4
+   ],
+   [
+    -46.8,
+    -9.8,
+    3.7,
+    15.4
+   ],
+   [
+    -44.1,
+    -31.3,
+    3.5,
+    14.3
+   ],
+   [
+    -41.8,
+    -37.9,
+    3.3,
+    13.2
+   ],
+   [
+    -44.8,
+    -24.7,
+    3.3,
+    13.2
+   ],
+   [
+    -49.8,
+    25.2,
+    3.3,
+    13.2
+   ],
+   [
+    -56.21,
+    63.11,
+    3.3,
+    13.2
+   ],
+   [
+    -44.9,
+    -18.3,
+    3.2,
+    12.1
+   ],
+   [
+    -48.2,
+    17.9,
+    3.2,
+    12.1
+   ],
+   [
+    -50.9,
+    30.2,
+    3.2,
+    12.1
+   ],
+   [
+    -52.3,
+    35,
+    3,
+    11
+   ],
+   [
+    1.5,
+    18.9,
+    2.8,
+    9.9
+   ],
+   [
+    -2.9,
+    17.3,
+    2.8,
+    9.9
+   ],
+   [
+    -49.4,
+    12.4,
+    2.8,
+    9.9
+   ],
+   [
+    -41.7,
+    -8.3,
+    2.7,
+    8.8
+   ],
+   [
+    -43.3,
+    -15,
+    2.7,
+    8.8
+   ],
+   [
+    -45,
+    25.7,
+    2.7,
+    8.8
+   ],
+   [
+    5.8,
+    18.9,
+    2.5,
+    7.7
+   ],
+   [
+    -8.31,
+    -25.89,
+    2.5,
+    7.7
+   ],
+   [
+    -10.7,
+    -23.6,
+    2.5,
+    7.7
+   ],
+   [
+    -50.21,
+    38.19,
+    2.5,
+    7.7
+   ],
+   [
+    -3.11,
+    21.09,
+    2.3,
+    6.6
+   ],
+   [
+    -10.3,
+    15.9,
+    2.3,
+    6.6
+   ],
+   [
+    -39.6,
+    -42.5,
+    2.3,
+    6.6
+   ],
+   [
+    -44.8,
+    12.6,
+    2.3,
+    6.6
+   ],
+   [
+    7.5,
+    22.3,
+    2.2,
+    5.5
+   ],
+   [
+    -11.5,
+    20.3,
+    2.2,
+    5.5
+   ],
+   [
+    -45.9,
+    29.9,
+    2.2,
+    5.5
+   ],
+   [
+    -48.2,
+    8,
+    2.2,
+    5.5
+   ],
+   [
+    -6.4,
+    19.5,
+    2,
+    4.4
+   ],
+   [
+    -9.3,
+    -29.8,
+    2,
+    4.4
+   ],
+   [
+    -35.8,
+    -37.9,
+    2,
+    4.4
+   ],
+   [
+    -47.9,
+    34.1,
+    2,
+    4.4
+   ],
+   [
+    34,
+    63,
+    1.8,
+    3.3
+   ],
+   [
+    10.4,
+    20.7,
+    1.8,
+    3.3
+   ],
+   [
+    8.49,
+    17.29,
+    1.8,
+    3.3
+   ]
+  ],
+  "sueloObservado": {
+   "pasto": [],
+   "pavimento": []
+  },
+  "fuenteCopas": "altura de dosel de Meta/WRI, 1 m",
+  "arquitectura": {
+   "nota": "Piezas propias de la escuela. certeza: huella (dato vectorial), plano (medido sobre el plano oficial), foto (se ve en foto, posición aproximada), aproximado o decorativo.",
+   "edificios": {},
+   "piezas": [
+    {
+     "id": "cancha-1-piso",
+     "tipo": "piso",
+     "certeza": "huella",
+     "fuente": "Cancha de OpenStreetMap (way/578595673). Fotografías de cics-sto.ipn.mx. Piso verde con líneas de varios deportes.",
+     "poligono": [
+      [
+       -47.6,
+       49.87
+      ],
+      [
+       -22.77,
+       52.61
+      ],
+      [
+       -21.58,
+       41.81
+      ],
+      [
+       -46.41,
+       39.07
+      ]
+     ],
+     "color": "#5f927c",
+     "y": 0.146,
+     "capa": "cancha"
+    },
+    {
+     "id": "linea-cancha1-1",
+     "tipo": "raya",
+     "certeza": "aproximado",
+     "fuente": "Cancha de OpenStreetMap (way/578595673). Fotografías de cics-sto.ipn.mx. Piso verde con líneas de varios deportes. Trazo de las líneas aproximado.",
+     "eje": [
+      [
+       -22.24,
+       42.34
+      ],
+      [
+       -45.88,
+       39.74
+      ],
+      [
+       -46.94,
+       49.34
+      ],
+      [
+       -23.3,
+       51.95
+      ],
+      [
+       -22.24,
+       42.34
+      ]
+     ],
+     "color": "#f3f1e8",
+     "ancho": 0.1,
+     "y": 0.168
+    },
+    {
+     "id": "linea-cancha1-2",
+     "tipo": "raya",
+     "certeza": "aproximado",
+     "fuente": "Cancha de OpenStreetMap (way/578595673). Fotografías de cics-sto.ipn.mx. Piso verde con líneas de varios deportes. Trazo de las líneas aproximado.",
+     "eje": [
+      [
+       -34.06,
+       41.04
+      ],
+      [
+       -35.12,
+       50.64
+      ]
+     ],
+     "color": "#f3f1e8",
+     "ancho": 0.1,
+     "y": 0.168
+    },
+    {
+     "id": "linea-cancha1-3",
+     "tipo": "raya",
+     "certeza": "aproximado",
+     "fuente": "Cancha de OpenStreetMap (way/578595673). Fotografías de cics-sto.ipn.mx. Piso verde con líneas de varios deportes. Trazo de las líneas aproximado.",
+     "eje": [
+      [
+       -35.79,
+       45.71
+      ],
+      [
+       -35.78,
+       46.02
+      ],
+      [
+       -35.7,
+       46.33
+      ],
+      [
+       -35.53,
+       46.6
+      ],
+      [
+       -35.31,
+       46.81
+      ],
+      [
+       -35.03,
+       46.97
+      ],
+      [
+       -34.72,
+       47.04
+      ],
+      [
+       -34.41,
+       47.04
+      ],
+      [
+       -34.11,
+       46.95
+      ],
+      [
+       -33.84,
+       46.78
+      ],
+      [
+       -33.62,
+       46.56
+      ],
+      [
+       -33.47,
+       46.28
+      ],
+      [
+       -33.39,
+       45.97
+      ],
+      [
+       -33.4,
+       45.66
+      ],
+      [
+       -33.48,
+       45.36
+      ],
+      [
+       -33.65,
+       45.09
+      ],
+      [
+       -33.88,
+       44.87
+      ],
+      [
+       -34.15,
+       44.72
+      ],
+      [
+       -34.46,
+       44.64
+      ],
+      [
+       -34.77,
+       44.65
+      ],
+      [
+       -35.08,
+       44.74
+      ],
+      [
+       -35.35,
+       44.9
+      ],
+      [
+       -35.56,
+       45.13
+      ],
+      [
+       -35.72,
+       45.4
+      ],
+      [
+       -35.79,
+       45.71
+      ]
+     ],
+     "color": "#f3f1e8",
+     "ancho": 0.1,
+     "y": 0.168
+    },
+    {
+     "id": "linea-cancha1-4",
+     "tipo": "raya",
+     "certeza": "aproximado",
+     "fuente": "Cancha de OpenStreetMap (way/578595673). Fotografías de cics-sto.ipn.mx. Piso verde con líneas de varios deportes. Trazo de las líneas aproximado.",
+     "eje": [
+      [
+       -22.59,
+       45.51
+      ],
+      [
+       -27.55,
+       44.96
+      ],
+      [
+       -27.91,
+       48.23
+      ],
+      [
+       -22.95,
+       48.78
+      ],
+      [
+       -22.59,
+       45.51
+      ]
+     ],
+     "color": "#f3f1e8",
+     "ancho": 0.1,
+     "y": 0.168
+    },
+    {
+     "id": "linea-cancha1-5",
+     "tipo": "raya",
+     "certeza": "aproximado",
+     "fuente": "Cancha de OpenStreetMap (way/578595673). Fotografías de cics-sto.ipn.mx. Piso verde con líneas de varios deportes. Trazo de las líneas aproximado.",
+     "eje": [
+      [
+       -27.6,
+       45.39
+      ],
+      [
+       -27.84,
+       45.39
+      ],
+      [
+       -28.07,
+       45.43
+      ],
+      [
+       -28.29,
+       45.52
+      ],
+      [
+       -28.49,
+       45.65
+      ],
+      [
+       -28.66,
+       45.82
+      ],
+      [
+       -28.8,
+       46.01
+      ],
+      [
+       -28.89,
+       46.23
+      ],
+      [
+       -28.94,
+       46.46
+      ],
+      [
+       -28.94,
+       46.7
+      ],
+      [
+       -28.9,
+       46.94
+      ],
+      [
+       -28.81,
+       47.16
+      ],
+      [
+       -28.68,
+       47.36
+      ],
+      [
+       -28.52,
+       47.53
+      ],
+      [
+       -28.32,
+       47.66
+      ],
+      [
+       -28.1,
+       47.76
+      ],
+      [
+       -27.87,
+       47.81
+      ]
+     ],
+     "color": "#f3f1e8",
+     "ancho": 0.1,
+     "y": 0.168
+    },
+    {
+     "id": "linea-cancha1-6",
+     "tipo": "raya",
+     "certeza": "aproximado",
+     "fuente": "Cancha de OpenStreetMap (way/578595673). Fotografías de cics-sto.ipn.mx. Piso verde con líneas de varios deportes. Trazo de las líneas aproximado.",
+     "eje": [
+      [
+       -46.23,
+       42.9
+      ],
+      [
+       -41.27,
+       43.45
+      ],
+      [
+       -41.63,
+       46.72
+      ],
+      [
+       -46.59,
+       46.17
+      ],
+      [
+       -46.23,
+       42.9
+      ]
+     ],
+     "color": "#f3f1e8",
+     "ancho": 0.1,
+     "y": 0.168
+    },
+    {
+     "id": "linea-cancha1-7",
+     "tipo": "raya",
+     "certeza": "aproximado",
+     "fuente": "Cancha de OpenStreetMap (way/578595673). Fotografías de cics-sto.ipn.mx. Piso verde con líneas de varios deportes. Trazo de las líneas aproximado.",
+     "eje": [
+      [
+       -41.58,
+       46.29
+      ],
+      [
+       -41.34,
+       46.3
+      ],
+      [
+       -41.11,
+       46.25
+      ],
+      [
+       -40.89,
+       46.16
+      ],
+      [
+       -40.69,
+       46.03
+      ],
+      [
+       -40.52,
+       45.87
+      ],
+      [
+       -40.38,
+       45.67
+      ],
+      [
+       -40.29,
+       45.45
+      ],
+      [
+       -40.24,
+       45.22
+      ],
+      [
+       -40.24,
+       44.98
+      ],
+      [
+       -40.28,
+       44.75
+      ],
+      [
+       -40.37,
+       44.52
+      ],
+      [
+       -40.5,
+       44.33
+      ],
+      [
+       -40.67,
+       44.15
+      ],
+      [
+       -40.86,
+       44.02
+      ],
+      [
+       -41.08,
+       43.93
+      ],
+      [
+       -41.31,
+       43.88
+      ]
+     ],
+     "color": "#f3f1e8",
+     "ancho": 0.1,
+     "y": 0.168
+    },
+    {
+     "id": "linea-cancha1v-1",
+     "tipo": "raya",
+     "certeza": "aproximado",
+     "fuente": "Cancha de OpenStreetMap (way/578595673). Fotografías de cics-sto.ipn.mx. Piso verde con líneas de varios deportes. Trazo de las líneas aproximado.",
+     "eje": [
+      [
+       -24.23,
+       43.93
+      ],
+      [
+       -44.29,
+       41.72
+      ],
+      [
+       -44.96,
+       47.75
+      ],
+      [
+       -24.89,
+       49.96
+      ],
+      [
+       -24.23,
+       43.93
+      ]
+     ],
+     "color": "#e3c04a",
+     "ancho": 0.1,
+     "y": 0.172
+    },
+    {
+     "id": "linea-cancha1v-2",
+     "tipo": "raya",
+     "certeza": "aproximado",
+     "fuente": "Cancha de OpenStreetMap (way/578595673). Fotografías de cics-sto.ipn.mx. Piso verde con líneas de varios deportes. Trazo de las líneas aproximado.",
+     "eje": [
+      [
+       -34.26,
+       42.83
+      ],
+      [
+       -34.92,
+       48.85
+      ]
+     ],
+     "color": "#e3c04a",
+     "ancho": 0.1,
+     "y": 0.172
+    },
+    {
+     "id": "linea-cancha1v-3",
+     "tipo": "raya",
+     "certeza": "aproximado",
+     "fuente": "Cancha de OpenStreetMap (way/578595673). Fotografías de cics-sto.ipn.mx. Piso verde con líneas de varios deportes. Trazo de las líneas aproximado.",
+     "eje": [
+      [
+       -28.94,
+       43.41
+      ],
+      [
+       -29.61,
+       49.44
+      ]
+     ],
+     "color": "#e3c04a",
+     "ancho": 0.1,
+     "y": 0.172
+    },
+    {
+     "id": "linea-cancha1v-4",
+     "tipo": "raya",
+     "certeza": "aproximado",
+     "fuente": "Cancha de OpenStreetMap (way/578595673). Fotografías de cics-sto.ipn.mx. Piso verde con líneas de varios deportes. Trazo de las líneas aproximado.",
+     "eje": [
+      [
+       -39.58,
+       42.24
+      ],
+      [
+       -40.24,
+       48.27
+      ]
+     ],
+     "color": "#e3c04a",
+     "ancho": 0.1,
+     "y": 0.172
+    },
+    {
+     "id": "linea-cancha1v-5",
+     "tipo": "raya",
+     "certeza": "aproximado",
+     "fuente": "Cancha de OpenStreetMap (way/578595673). Fotografías de cics-sto.ipn.mx. Piso verde con líneas de varios deportes. Trazo de las líneas aproximado.",
+     "eje": [
+      [
+       -29.27,
+       46.43
+      ],
+      [
+       -39.91,
+       45.26
+      ]
+     ],
+     "color": "#e3c04a",
+     "ancho": 0.1,
+     "y": 0.172
+    },
+    {
+     "id": "cancha-2-piso",
+     "tipo": "piso",
+     "certeza": "huella",
+     "fuente": "Cancha de OpenStreetMap (way/578595672). Fotografías de cics-sto.ipn.mx. Piso verde con líneas de varios deportes.",
+     "poligono": [
+      [
+       -44.61,
+       22.69
+      ],
+      [
+       -14.2,
+       26.54
+      ],
+      [
+       -10.09,
+       -5.99
+      ],
+      [
+       -40.49,
+       -9.84
+      ]
+     ],
+     "color": "#5f927c",
+     "y": 0.146,
+     "capa": "cancha"
+    },
+    {
+     "id": "linea-cancha2-1",
+     "tipo": "raya",
+     "certeza": "aproximado",
+     "fuente": "Cancha de OpenStreetMap (way/578595672). Fotografías de cics-sto.ipn.mx. Piso verde con líneas de varios deportes. Trazo de las líneas aproximado.",
+     "eje": [
+      [
+       -14.72,
+       25.87
+      ],
+      [
+       -10.76,
+       -5.47
+      ],
+      [
+       -39.97,
+       -9.17
+      ],
+      [
+       -43.94,
+       22.17
+      ],
+      [
+       -14.72,
+       25.87
+      ]
+     ],
+     "color": "#f3f1e8",
+     "ancho": 0.1,
+     "y": 0.168
+    },
+    {
+     "id": "linea-cancha2-2",
+     "tipo": "raya",
+     "certeza": "aproximado",
+     "fuente": "Cancha de OpenStreetMap (way/578595672). Fotografías de cics-sto.ipn.mx. Piso verde con líneas de varios deportes. Trazo de las líneas aproximado.",
+     "eje": [
+      [
+       -12.74,
+       10.2
+      ],
+      [
+       -41.96,
+       6.5
+      ]
+     ],
+     "color": "#f3f1e8",
+     "ancho": 0.1,
+     "y": 0.168
+    },
+    {
+     "id": "linea-cancha2-3",
+     "tipo": "raya",
+     "certeza": "aproximado",
+     "fuente": "Cancha de OpenStreetMap (way/578595672). Fotografías de cics-sto.ipn.mx. Piso verde con líneas de varios deportes. Trazo de las líneas aproximado.",
+     "eje": [
+      [
+       -27.12,
+       6.56
+      ],
+      [
+       -27.59,
+       6.57
+      ],
+      [
+       -28.05,
+       6.69
+      ],
+      [
+       -28.45,
+       6.93
+      ],
+      [
+       -28.78,
+       7.26
+      ],
+      [
+       -29.01,
+       7.67
+      ],
+      [
+       -29.13,
+       8.12
+      ],
+      [
+       -29.13,
+       8.59
+      ],
+      [
+       -29.01,
+       9.05
+      ],
+      [
+       -28.77,
+       9.45
+      ],
+      [
+       -28.44,
+       9.78
+      ],
+      [
+       -28.03,
+       10.02
+      ],
+      [
+       -27.57,
+       10.13
+      ],
+      [
+       -27.1,
+       10.13
+      ],
+      [
+       -26.65,
+       10.01
+      ],
+      [
+       -26.25,
+       9.77
+      ],
+      [
+       -25.91,
+       9.44
+      ],
+      [
+       -25.68,
+       9.03
+      ],
+      [
+       -25.56,
+       8.57
+      ],
+      [
+       -25.56,
+       8.1
+      ],
+      [
+       -25.69,
+       7.65
+      ],
+      [
+       -25.93,
+       7.25
+      ],
+      [
+       -26.26,
+       6.92
+      ],
+      [
+       -26.67,
+       6.68
+      ],
+      [
+       -27.12,
+       6.56
+      ]
+     ],
+     "color": "#f3f1e8",
+     "ancho": 0.1,
+     "y": 0.168
+    },
+    {
+     "id": "linea-cancha2-4",
+     "tipo": "raya",
+     "certeza": "aproximado",
+     "fuente": "Cancha de OpenStreetMap (way/578595672). Fotografías de cics-sto.ipn.mx. Piso verde con líneas de varios deportes. Trazo de las líneas aproximado.",
+     "eje": [
+      [
+       -26.9,
+       24.33
+      ],
+      [
+       -26.17,
+       18.57
+      ],
+      [
+       -31.03,
+       17.96
+      ],
+      [
+       -31.76,
+       23.71
+      ],
+      [
+       -26.9,
+       24.33
+      ]
+     ],
+     "color": "#f3f1e8",
+     "ancho": 0.1,
+     "y": 0.168
+    },
+    {
+     "id": "linea-cancha2-5",
+     "tipo": "raya",
+     "certeza": "aproximado",
+     "fuente": "Cancha de OpenStreetMap (way/578595672). Fotografías de cics-sto.ipn.mx. Piso verde con líneas de varios deportes. Trazo de las líneas aproximado.",
+     "eje": [
+      [
+       -26.8,
+       18.49
+      ],
+      [
+       -26.79,
+       18.14
+      ],
+      [
+       -26.85,
+       17.79
+      ],
+      [
+       -26.98,
+       17.46
+      ],
+      [
+       -27.17,
+       17.15
+      ],
+      [
+       -27.41,
+       16.9
+      ],
+      [
+       -27.7,
+       16.69
+      ],
+      [
+       -28.03,
+       16.55
+      ],
+      [
+       -28.38,
+       16.47
+      ],
+      [
+       -28.73,
+       16.46
+      ],
+      [
+       -29.08,
+       16.52
+      ],
+      [
+       -29.41,
+       16.64
+      ],
+      [
+       -29.71,
+       16.83
+      ],
+      [
+       -29.97,
+       17.08
+      ],
+      [
+       -30.18,
+       17.37
+      ],
+      [
+       -30.32,
+       17.69
+      ],
+      [
+       -30.4,
+       18.04
+      ]
+     ],
+     "color": "#f3f1e8",
+     "ancho": 0.1,
+     "y": 0.168
+    },
+    {
+     "id": "linea-cancha2-6",
+     "tipo": "raya",
+     "certeza": "aproximado",
+     "fuente": "Cancha de OpenStreetMap (way/578595672). Fotografías de cics-sto.ipn.mx. Piso verde con líneas de varios deportes. Trazo de las líneas aproximado.",
+     "eje": [
+      [
+       -22.94,
+       -7.01
+      ],
+      [
+       -23.66,
+       -1.26
+      ],
+      [
+       -28.52,
+       -1.88
+      ],
+      [
+       -27.8,
+       -7.63
+      ],
+      [
+       -22.94,
+       -7.01
+      ]
+     ],
+     "color": "#f3f1e8",
+     "ancho": 0.1,
+     "y": 0.168
+    },
+    {
+     "id": "linea-cancha2-7",
+     "tipo": "raya",
+     "certeza": "aproximado",
+     "fuente": "Cancha de OpenStreetMap (way/578595672). Fotografías de cics-sto.ipn.mx. Piso verde con líneas de varios deportes. Trazo de las líneas aproximado.",
+     "eje": [
+      [
+       -27.89,
+       -1.8
+      ],
+      [
+       -27.9,
+       -1.44
+      ],
+      [
+       -27.84,
+       -1.09
+      ],
+      [
+       -27.72,
+       -0.76
+      ],
+      [
+       -27.53,
+       -0.46
+      ],
+      [
+       -27.28,
+       -0.2
+      ],
+      [
+       -26.99,
+       0.01
+      ],
+      [
+       -26.67,
+       0.15
+      ],
+      [
+       -26.32,
+       0.23
+      ],
+      [
+       -25.97,
+       0.24
+      ],
+      [
+       -25.62,
+       0.18
+      ],
+      [
+       -25.28,
+       0.05
+      ],
+      [
+       -24.98,
+       -0.14
+      ],
+      [
+       -24.72,
+       -0.38
+      ],
+      [
+       -24.52,
+       -0.67
+      ],
+      [
+       -24.37,
+       -0.99
+      ],
+      [
+       -24.3,
+       -1.34
+      ]
+     ],
+     "color": "#f3f1e8",
+     "ancho": 0.1,
+     "y": 0.168
+    },
+    {
+     "id": "linea-cancha2v-1",
+     "tipo": "raya",
+     "certeza": "aproximado",
+     "fuente": "Cancha de OpenStreetMap (way/578595672). Fotografías de cics-sto.ipn.mx. Piso verde con líneas de varios deportes. Trazo de las líneas aproximado.",
+     "eje": [
+      [
+       -38.42,
+       -7.16
+      ],
+      [
+       -41.93,
+       20.61
+      ],
+      [
+       -16.28,
+       23.86
+      ],
+      [
+       -12.77,
+       -3.91
+      ],
+      [
+       -38.42,
+       -7.16
+      ]
+     ],
+     "color": "#e3c04a",
+     "ancho": 0.1,
+     "y": 0.172
+    },
+    {
+     "id": "linea-cancha2v-2",
+     "tipo": "raya",
+     "certeza": "aproximado",
+     "fuente": "Cancha de OpenStreetMap (way/578595672). Fotografías de cics-sto.ipn.mx. Piso verde con líneas de varios deportes. Trazo de las líneas aproximado.",
+     "eje": [
+      [
+       -40.17,
+       6.73
+      ],
+      [
+       -14.52,
+       9.97
+      ]
+     ],
+     "color": "#e3c04a",
+     "ancho": 0.1,
+     "y": 0.172
+    },
+    {
+     "id": "linea-cancha2v-3",
+     "tipo": "raya",
+     "certeza": "aproximado",
+     "fuente": "Cancha de OpenStreetMap (way/578595672). Fotografías de cics-sto.ipn.mx. Piso verde con líneas de varios deportes. Trazo de las líneas aproximado.",
+     "eje": [
+      [
+       -39.37,
+       0.38
+      ],
+      [
+       -13.72,
+       3.62
+      ]
+     ],
+     "color": "#e3c04a",
+     "ancho": 0.1,
+     "y": 0.172
+    },
+    {
+     "id": "linea-cancha2v-4",
+     "tipo": "raya",
+     "certeza": "aproximado",
+     "fuente": "Cancha de OpenStreetMap (way/578595672). Fotografías de cics-sto.ipn.mx. Piso verde con líneas de varios deportes. Trazo de las líneas aproximado.",
+     "eje": [
+      [
+       -40.97,
+       13.08
+      ],
+      [
+       -15.33,
+       16.32
+      ]
+     ],
+     "color": "#e3c04a",
+     "ancho": 0.1,
+     "y": 0.172
+    },
+    {
+     "id": "linea-cancha2v-5",
+     "tipo": "raya",
+     "certeza": "aproximado",
+     "fuente": "Cancha de OpenStreetMap (way/578595672). Fotografías de cics-sto.ipn.mx. Piso verde con líneas de varios deportes. Trazo de las líneas aproximado.",
+     "eje": [
+      [
+       -26.55,
+       2
+      ],
+      [
+       -28.15,
+       14.7
+      ]
+     ],
+     "color": "#e3c04a",
+     "ancho": 0.1,
+     "y": 0.172
+    },
+    {
+     "id": "piso-general",
+     "tipo": "piso",
+     "certeza": "aproximado",
+     "fuente": "El plano oficial no distingue pisos; se dibuja como piso duro.",
+     "poligono": [
+      [
+       -59.08,
+       81.88
+      ],
+      [
+       -47.94,
+       83.96
+      ],
+      [
+       31.42,
+       92.51
+      ],
+      [
+       46.72,
+       -34.53
+      ],
+      [
+       46.72,
+       -34.55
+      ],
+      [
+       46.73,
+       -34.57
+      ],
+      [
+       46.74,
+       -34.59
+      ],
+      [
+       46.74,
+       -34.61
+      ],
+      [
+       46.75,
+       -34.62
+      ],
+      [
+       46.77,
+       -34.64
+      ],
+      [
+       46.78,
+       -34.65
+      ],
+      [
+       46.79,
+       -34.67
+      ],
+      [
+       46.81,
+       -34.68
+      ],
+      [
+       46.83,
+       -34.69
+      ],
+      [
+       46.85,
+       -34.7
+      ],
+      [
+       46.86,
+       -34.7
+      ],
+      [
+       46.88,
+       -34.71
+      ],
+      [
+       56.07,
+       -36.35
+      ],
+      [
+       59.09,
+       -87.54
+      ],
+      [
+       7.21,
+       -92.51
+      ],
+      [
+       2.61,
+       -39.06
+      ],
+      [
+       2.61,
+       -39.04
+      ],
+      [
+       2.61,
+       -39.02
+      ],
+      [
+       2.6,
+       -39
+      ],
+      [
+       2.59,
+       -38.98
+      ],
+      [
+       2.58,
+       -38.96
+      ],
+      [
+       2.57,
+       -38.95
+      ],
+      [
+       2.56,
+       -38.93
+      ],
+      [
+       2.54,
+       -38.92
+      ],
+      [
+       2.53,
+       -38.91
+      ],
+      [
+       2.51,
+       -38.9
+      ],
+      [
+       2.49,
+       -38.89
+      ],
+      [
+       2.47,
+       -38.88
+      ],
+      [
+       2.45,
+       -38.88
+      ],
+      [
+       2.43,
+       -38.87
+      ],
+      [
+       2.41,
+       -38.87
+      ],
+      [
+       2.39,
+       -38.87
+      ],
+      [
+       -44.75,
+       -43.86
+      ]
+     ],
+     "color": "#d3ccbf",
+     "y": 0.045
+    },
+    {
+     "id": "cajones",
+     "tipo": "cajones",
+     "certeza": "aproximado",
+     "fuente": "Medida sobre el plano oficial, ya ajustado a las huellas de OSM. El plano marca cada estacionamiento con una letra E, sin contorno; el número de cajones es supuesto.",
+     "nombre": "Cajones de estacionamiento",
+     "filas": [
+      {
+       "a": [
+        41.36,
+        -79.36
+       ],
+       "b": [
+        39.49,
+        -64.43
+       ],
+       "hacia": 1
+      },
+      {
+       "a": [
+        37.7,
+        -55.58
+       ],
+       "b": [
+        35.84,
+        -40.65
+       ],
+       "hacia": 1
+      },
+      {
+       "a": [
+        12.94,
+        -38.61
+       ],
+       "b": [
+        27.87,
+        -36.75
+       ],
+       "hacia": 1
+      },
+      {
+       "a": [
+        -31.78,
+        -41.7
+       ],
+       "b": [
+        -16.86,
+        -39.83
+       ],
+       "hacia": 1
+      },
+      {
+       "a": [
+        16.62,
+        60.59
+       ],
+       "b": [
+        14.75,
+        75.52
+       ],
+       "hacia": 1
+      },
+      {
+       "a": [
+        -4.9,
+        80.64
+       ],
+       "b": [
+        10.03,
+        82.51
+       ],
+       "hacia": 1
+      },
+      {
+       "a": [
+        -44.03,
+        78.12
+       ],
+       "b": [
+        -29.11,
+        79.98
+       ],
+       "hacia": 1
+      }
+     ],
+     "semilla": 61
+    },
+    {
+     "id": "rotulo-d",
+     "tipo": "rotulo",
+     "certeza": "foto",
+     "fuente": "Fotografías de cics-sto.ipn.mx. Letra D en el testero.",
+     "texto": "D",
+     "y": 8,
+     "ancho": 5.5,
+     "color": "#741d3c",
+     "p": [
+      -5.9,
+      -25.56
+     ],
+     "giroY": -1.7
+    },
+    {
+     "id": "rotulo-a",
+     "tipo": "rotulo",
+     "certeza": "aproximado",
+     "fuente": "Rótulo de orientación.",
+     "texto": "A",
+     "y": 8,
+     "ancho": 5,
+     "color": "#741d3c",
+     "p": [
+      26.43,
+      -39.34
+     ],
+     "giroY": -0.11
+    },
+    {
+     "id": "rotulo-cics",
+     "tipo": "rotulo",
+     "certeza": "foto",
+     "fuente": "Fotografías de cics-sto.ipn.mx. Letras de la entrada.",
+     "texto": "CICS UST",
+     "y": 4.4,
+     "ancho": 6.5,
+     "color": "#f3efe6",
+     "p": [
+      -56.02,
+      49.7
+     ],
+     "giroY": -1.68
+    },
+    {
+     "id": "personas-explanada",
+     "tipo": "personas",
+     "certeza": "decorativo",
+     "fuente": "Personas decorativas.",
+     "poligono": [
+      [
+       -40.81,
+       -12.81
+      ],
+      [
+       -40.82,
+       -12.81
+      ],
+      [
+       -41.11,
+       -12.76
+      ],
+      [
+       -41.11,
+       -12.76
+      ],
+      [
+       -41.4,
+       -12.68
+      ],
+      [
+       -41.4,
+       -12.68
+      ],
+      [
+       -41.68,
+       -12.58
+      ],
+      [
+       -41.68,
+       -12.58
+      ],
+      [
+       -41.94,
+       -12.44
+      ],
+      [
+       -41.95,
+       -12.44
+      ],
+      [
+       -42.2,
+       -12.29
+      ],
+      [
+       -42.2,
+       -12.28
+      ],
+      [
+       -42.43,
+       -12.1
+      ],
+      [
+       -42.44,
+       -12.1
+      ],
+      [
+       -42.65,
+       -11.9
+      ],
+      [
+       -42.66,
+       -11.89
+      ],
+      [
+       -42.85,
+       -11.67
+      ],
+      [
+       -42.85,
+       -11.67
+      ],
+      [
+       -43.02,
+       -11.43
+      ],
+      [
+       -43.02,
+       -11.42
+      ],
+      [
+       -43.17,
+       -11.17
+      ],
+      [
+       -43.17,
+       -11.16
+      ],
+      [
+       -43.29,
+       -10.89
+      ],
+      [
+       -43.29,
+       -10.89
+      ],
+      [
+       -43.39,
+       -10.61
+      ],
+      [
+       -43.39,
+       -10.61
+      ],
+      [
+       -43.45,
+       -10.32
+      ],
+      [
+       -43.46,
+       -10.31
+      ],
+      [
+       -43.48,
+       -10.17
+      ],
+      [
+       -47.58,
+       22.26
+      ],
+      [
+       -49.4,
+       38.8
+      ],
+      [
+       -49.56,
+       40.26
+      ],
+      [
+       -48.35,
+       40.31
+      ],
+      [
+       -48.27,
+       40.31
+      ],
+      [
+       -48.2,
+       40.33
+      ],
+      [
+       -48.12,
+       40.35
+      ],
+      [
+       -48.05,
+       40.38
+      ],
+      [
+       -47.98,
+       40.41
+      ],
+      [
+       -47.92,
+       40.45
+      ],
+      [
+       -47.86,
+       40.5
+      ],
+      [
+       -47.8,
+       40.55
+      ],
+      [
+       -47.75,
+       40.61
+      ],
+      [
+       -47.71,
+       40.67
+      ],
+      [
+       -47.67,
+       40.74
+      ],
+      [
+       -47.64,
+       40.81
+      ],
+      [
+       -47.61,
+       40.88
+      ],
+      [
+       -47.59,
+       40.95
+      ],
+      [
+       -47.58,
+       41.03
+      ],
+      [
+       -47.58,
+       41.1
+      ],
+      [
+       -47.58,
+       41.18
+      ],
+      [
+       -48.4,
+       50.07
+      ],
+      [
+       -19.79,
+       53.11
+      ],
+      [
+       -13.37,
+       33.58
+      ],
+      [
+       -12.04,
+       22.83
+      ],
+      [
+       -12.02,
+       22.76
+      ],
+      [
+       -12,
+       22.68
+      ],
+      [
+       -11.97,
+       22.61
+      ],
+      [
+       -11.94,
+       22.54
+      ],
+      [
+       -11.9,
+       22.47
+      ],
+      [
+       -11.85,
+       22.41
+      ],
+      [
+       -11.79,
+       22.35
+      ],
+      [
+       -11.73,
+       22.3
+      ],
+      [
+       -11.67,
+       22.26
+      ],
+      [
+       -11.6,
+       22.22
+      ],
+      [
+       -11.53,
+       22.19
+      ],
+      [
+       -11.45,
+       22.16
+      ],
+      [
+       -11.38,
+       22.14
+      ],
+      [
+       -11.3,
+       22.13
+      ],
+      [
+       -11.22,
+       22.13
+      ],
+      [
+       -11.14,
+       22.14
+      ],
+      [
+       -10.63,
+       22.2
+      ],
+      [
+       -9.42,
+       12.64
+      ],
+      [
+       -10.4,
+       12.52
+      ],
+      [
+       -10.47,
+       12.5
+      ],
+      [
+       -10.55,
+       12.48
+      ],
+      [
+       -10.62,
+       12.45
+      ],
+      [
+       -10.69,
+       12.42
+      ],
+      [
+       -10.76,
+       12.37
+      ],
+      [
+       -10.82,
+       12.33
+      ],
+      [
+       -10.88,
+       12.27
+      ],
+      [
+       -10.93,
+       12.21
+      ],
+      [
+       -10.97,
+       12.15
+      ],
+      [
+       -11.01,
+       12.08
+      ],
+      [
+       -11.04,
+       12.01
+      ],
+      [
+       -11.07,
+       11.93
+      ],
+      [
+       -11.09,
+       11.86
+      ],
+      [
+       -11.09,
+       11.78
+      ],
+      [
+       -11.1,
+       11.7
+      ],
+      [
+       -11.09,
+       11.62
+      ],
+      [
+       -8.61,
+       -7.94
+      ],
+      [
+       -8.6,
+       -8.01
+      ],
+      [
+       -8.58,
+       -8.09
+      ],
+      [
+       -8.55,
+       -8.16
+      ],
+      [
+       -8.51,
+       -8.23
+      ],
+      [
+       -8.47,
+       -8.3
+      ],
+      [
+       -8.42,
+       -8.36
+      ],
+      [
+       -8.37,
+       -8.42
+      ],
+      [
+       -8.37,
+       -8.42
+      ],
+      [
+       -8.5,
+       -8.52
+      ],
+      [
+       -8.5,
+       -8.52
+      ],
+      [
+       -8.76,
+       -8.66
+      ],
+      [
+       -8.76,
+       -8.67
+      ],
+      [
+       -9.03,
+       -8.79
+      ],
+      [
+       -9.04,
+       -8.79
+      ],
+      [
+       -9.32,
+       -8.88
+      ],
+      [
+       -9.32,
+       -8.88
+      ],
+      [
+       -9.61,
+       -8.95
+      ],
+      [
+       -9.61,
+       -8.95
+      ],
+      [
+       -9.76,
+       -8.97
+      ],
+      [
+       -40.07,
+       -12.81
+      ],
+      [
+       -40.21,
+       -12.83
+      ],
+      [
+       -40.22,
+       -12.83
+      ],
+      [
+       -40.51,
+       -12.83
+      ],
+      [
+       -40.52,
+       -12.83
+      ]
+     ],
+     "cuantas": 36,
+     "semilla": 62
+    }
+   ]
+  },
+  "canchas": [
+   {
+    "osm": "plano/cancha-1",
+    "deporte": "basketball",
+    "rectangular": true,
+    "centro": [
+     -34.59,
+     45.84
+    ],
+    "largo": 24.99,
+    "ancho": 10.87,
+    "angulo": 0.1095
+   },
+   {
+    "osm": "plano/cancha-2",
+    "deporte": "basketball",
+    "rectangular": true,
+    "centro": [
+     -27.35,
+     8.35
+    ],
+    "largo": 32.79,
+    "ancho": 30.66,
+    "angulo": -1.4451
+   }
+  ],
+  "cajones": [],
+  "entradas": [],
+  "mobiliario": {
+   "luminarias": [
+    {
+     "x": -46.98,
+     "z": 79.9,
+     "giro": 0.1152
+    },
+    {
+     "x": -23.14,
+     "z": 82.66,
+     "giro": 0.1152
+    },
+    {
+     "x": 0.7,
+     "z": 85.42,
+     "giro": 0.1152
+    },
+    {
+     "x": 48.7,
+     "z": -76.14,
+     "giro": 1.4408
+    },
+    {
+     "x": 54.34,
+     "z": -41.47,
+     "giro": 1.4906
+    }
+   ],
+   "bancas": [],
+   "botes": []
+  },
+  "casetas": [
+   {
+    "x": 54.12,
+    "z": -59.34,
+    "giro": -1.5119,
+    "pluma": {
+     "x": 54.97,
+     "z": -56.78,
+     "largo": 6.2
+    }
+   }
+  ],
+  "azoteas": [
+   {
+    "id": "edificio-d",
+    "tinacos": [
+     [
+      32.14,
+      -18.58
+     ]
+    ],
+    "escalera": [
+     3.01,
+     -26.3
+    ],
+    "giro": 0.1244
+   },
+   {
+    "id": "edificio-a",
+    "tinacos": [
+     [
+      33.02,
+      -78.83
+     ]
+    ],
+    "escalera": [
+     25.48,
+     -48.54
+    ],
+    "giro": -1.4634
+   },
+   {
+    "id": "edificio-b",
+    "tinacos": [
+     [
+      10.15,
+      -85.84
+     ]
+    ]
+   },
+   {
+    "id": "edificio-e",
+    "tinacos": [
+     [
+      -36.47,
+      -29.65
+     ]
+    ],
+    "escalera": [
+     -19.06,
+     -22.38
+    ],
+    "giro": -3.0208
+   },
+   {
+    "id": "edificio-f",
+    "tinacos": [
+     [
+      27.47,
+      10.14
+     ],
+     [
+      29.35,
+      10.37
+     ]
+    ],
+    "escalera": [
+     -0.37,
+     0.05
+    ],
+    "giro": 0.1258
+   },
+   {
+    "id": "edificio-g",
+    "tinacos": [
+     [
+      24.31,
+      41.11
+     ],
+     [
+      26.19,
+      41.35
+     ]
+    ],
+    "escalera": [
+     -3.73,
+     30.95
+    ],
+    "giro": 0.1232
+   },
+   {
+    "id": "edificio-i",
+    "tinacos": [
+     [
+      -0.03,
+      70.59
+     ],
+     [
+      1.86,
+      70.79
+     ],
+     [
+      3.75,
+      70.99
+     ]
+    ],
+    "escalera": [
+     -40.52,
+     59.21
+    ],
+    "giro": 0.106
+   },
+   {
+    "id": "edificio-j",
+    "tinacos": [
+     [
+      23.81,
+      82.71
+     ]
+    ]
+   }
+  ],
+  "guarniciones": {
+   "estacionamientos": [],
+   "viales": [
+    [
+     [
+      -58.21,
+      72.56
+     ],
+     [
+      12.56,
+      80.75
+     ]
+    ],
+    [
+     [
+      53.56,
+      -85.26
+     ],
+     [
+      54.86,
+      -75.35
+     ]
+    ],
+    [
+     [
+      48.46,
+      -88.58
+     ],
+     [
+      48.38,
+      -84.8
+     ],
+     [
+      49.7,
+      -74.67
+     ],
+     [
+      52.49,
+      -53.23
+     ]
+    ]
+   ],
+   "ejes": [
+    [
+     [
+      -58.51,
+      75.14
+     ],
+     [
+      12.26,
+      83.33
+     ]
+    ],
+    [
+     [
+      51.06,
+      -88.51
+     ],
+     [
+      50.97,
+      -85.03
+     ],
+     [
+      52.28,
+      -75.01
+     ],
+     [
+      55.07,
+      -53.57
+     ]
+    ]
+   ]
+  },
+  "vida": {
+   "autos": [],
+   "personas": [
+    [
+     55.65,
+     -52.85,
+     1.1864,
+     24
+    ]
+   ]
+  },
+  "banquetas": {
+   "ancho": 1.8,
+   "nota": "Banqueta de concreto de 1.8 m alrededor de cada construcción: supuesto, como en los planteles de la UAM."
+  }
+ },
+ "excluidos": [
+  {
+   "osm": "overture/dca7c671-3117-41a4-aaee-2ff1f7a85b1a",
+   "motivo": "Es el Edificio A (plano/edificio-a)."
+  },
+  {
+   "osm": "overture/231f6a9c-456a-4051-ad65-8cc1db1f3ca2",
+   "motivo": "Es el Edificio B (plano/edificio-b)."
+  },
+  {
+   "osm": "way/1189226489",
+   "motivo": "Unida a su cuerpo norte en plano/edificio-i."
+  },
+  {
+   "osm": "overture/b73e944a-be0c-4c62-b925-2f51ec8dfc35",
+   "motivo": "Unida al Edificio I en plano/edificio-i."
+  },
+  {
+   "osm": "way/578595673",
+   "motivo": "Dibujada con su piso en plano/cancha-1."
+  },
+  {
+   "osm": "way/578595672",
+   "motivo": "Dibujada con su piso en plano/cancha-2."
+  },
+  {
+   "osm": "overture/918219a9-de75-40c6-8aa8-d4ac86c48bee",
+   "motivo": "Se encima con una construcción ya dibujada; se conserva la de la lista de edificios."
+  },
+  {
+   "osm": "overture/e842ed67-d4e5-4736-9531-320dfa1b7d2b",
+   "motivo": "Se encima con una construcción ya dibujada; se conserva la de la lista de edificios."
+  }
+ ]
+}

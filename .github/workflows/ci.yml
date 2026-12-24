@@ -19,6 +19,7 @@ jobs:
           node-version: '22'
           package-manager-cache: false
       - run: node verificar-campus-escom.mjs
+      - run: node verificar-campus-upiih.mjs
 
   sitio:
     name: Sitio de mapas en GitHub Pages
@@ -59,7 +60,7 @@ jobs:
       - uses: gradle/actions/setup-gradle@v6
       - run: chmod +x gradlew
       - run: ./gradlew :shared:testAndroidHostTest :androidApp:assembleDebug
-      - name: Comprobar identidad y empaquetado de los ocho planteles
+      - name: Comprobar identidad y empaquetado de los planteles
         run: |
           python3 - <<'PY'
           import json
@@ -69,12 +70,41 @@ jobs:
           salida = Path("androidApp/build/outputs/apk/debug")
           meta = json.loads((salida / "output-metadata.json").read_text())
           assert meta["applicationId"] == "ovh.gabrielhuav.salonesipn"
-          # ESCOM con rutas; los otros siete planteles salen de generador-planteles/ sin red peatonal.
+          # Los 32 planteles de nivel superior del IPN (sólo ESCOM incluye rutas.json).
+          # No se empaqueta modelo_sin_marca.glb: Campus3D.android.kt oculta Copyright_integrado_* por capa en modelo.glb.
           planteles = {
-              "escom": "ESCOM_IPN", "esime-azcapotzalco": "ESIME_Azcapotzalco_IPN",
-              "esime-culhuacan": "ESIME_Culhuacan_IPN", "esime-ticoman": "ESIME_Ticoman_IPN",
-              "esime-zacatenco": "ESIME_Zacatenco_IPN", "upibi": "UPIBI_IPN",
-              "upiicsa": "UPIICSA_IPN", "upiita": "UPIITA_IPN",
+              "escom": "ESCOM_IPN",
+              "cics-milpa-alta": "CICS_Milpa_Alta_IPN",
+              "cics-santo-tomas": "CICS_Santo_Tomas_IPN",
+              "enba": "ENBA_IPN",
+              "encb-santo-tomas": "ENCB_Santo_Tomas_IPN",
+              "encb-zacatenco": "ENCB_Zacatenco_IPN",
+              "enmyh": "ENMyH_IPN",
+              "esca-santo-tomas": "ESCA_Santo_Tomas_IPN",
+              "esca-tepepan": "ESCA_Tepepan_IPN",
+              "ese": "ESE_IPN",
+              "eseo": "ESEO_IPN",
+              "esfm": "ESFM_IPN",
+              "esia-tecamachalco": "ESIA_Tecamachalco_IPN",
+              "esia-ticoman": "ESIA_Ticoman_IPN",
+              "esia-zacatenco": "ESIA_Zacatenco_IPN",
+              "esime-azcapotzalco": "ESIME_Azcapotzalco_IPN",
+              "esime-culhuacan": "ESIME_Culhuacan_IPN",
+              "esime-ticoman": "ESIME_Ticoman_IPN",
+              "esime-zacatenco": "ESIME_Zacatenco_IPN",
+              "esiqie": "ESIQIE_IPN",
+              "esit": "ESIT_IPN",
+              "esm": "ESM_IPN",
+              "est": "EST_IPN",
+              "upibi": "UPIBI_IPN",
+              "upiem": "UPIEM_IPN",
+              "upiicsa": "UPIICSA_IPN",
+              "upiig": "UPIIG_IPN",
+              "upiih": "UPIIH_IPN",
+              "upiip": "UPIIP_Palenque_IPN",
+              "upiit": "UPIIT_Tlaxcala_IPN",
+              "upiita": "UPIITA_IPN",
+              "upiiz": "UPIIZ_IPN",
           }
           esperado = {}
           for slug, glb in planteles.items():
@@ -82,7 +112,6 @@ jobs:
               origen = Path("..") / f"campus-{slug}"
               esperado.update({
                   base + "modelo.glb": origen / f"{glb}.glb",
-                  base + "modelo_sin_marca.glb": origen / f"{glb}_sin_marca.glb",
                   base + "plano_2d.png": origen / "plano_2d.png",
                   base + "plano_2d_sin_marca.png": origen / "plano_2d_sin_marca.png",
                   base + "georreferencia.json": origen / "georreferencia.json",

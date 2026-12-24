@@ -1,0 +1,2134 @@
+{
+ "metodo": "Partición de Voronói con centros equilibrados (Lloyd): 50 celdas contiguas que cubren todo el predio de OSM y no salen de él. Numeradas de norte a sur y, dentro de cada franja, de poniente a oriente.",
+ "areaPredio": 37694,
+ "zonas": [
+  {
+   "zona": "Z01",
+   "area": 673,
+   "centro": [
+    76.2,
+    -90.7
+   ],
+   "edificios": [
+    "caseta-norte"
+   ],
+   "piezas": [
+    "jardin-norte",
+    "estacionamiento-norte",
+    "isleta-n1",
+    "cajones-norte"
+   ],
+   "arboles": 0,
+   "poligono": [
+    [
+     78.6,
+     -73.0
+    ],
+    [
+     92.6,
+     -92.2
+    ],
+    [
+     80.3,
+     -110.4
+    ],
+    [
+     64.9,
+     -95.5
+    ],
+    [
+     57.2,
+     -85.8
+    ]
+   ]
+  },
+  {
+   "zona": "Z02",
+   "area": 822,
+   "centro": [
+    100.0,
+    -106.7
+   ],
+   "edificios": [
+    "aulas-pf",
+    "cae"
+   ],
+   "piezas": [
+    "estacionamiento-norte"
+   ],
+   "arboles": 3,
+   "poligono": [
+    [
+     92.6,
+     -92.2
+    ],
+    [
+     108.2,
+     -90.2
+    ],
+    [
+     118.3,
+     -100.0
+    ],
+    [
+     103.8,
+     -127.6
+    ],
+    [
+     103.3,
+     -127.4
+    ],
+    [
+     82.0,
+     -112.0
+    ],
+    [
+     80.3,
+     -110.4
+    ]
+   ]
+  },
+  {
+   "zona": "Z03",
+   "area": 763,
+   "centro": [
+    122.9,
+    -118.9
+   ],
+   "edificios": [
+    "aulas-pf",
+    "cae"
+   ],
+   "piezas": [],
+   "arboles": 12,
+   "poligono": [
+    [
+     118.3,
+     -100.0
+    ],
+    [
+     121.7,
+     -100.2
+    ],
+    [
+     141.8,
+     -116.1
+    ],
+    [
+     129.2,
+     -135.5
+    ],
+    [
+     103.8,
+     -127.6
+    ]
+   ]
+  },
+  {
+   "zona": "Z04",
+   "area": 759,
+   "centro": [
+    124.5,
+    -81.7
+   ],
+   "edificios": [
+    "ute",
+    "anexo-norte",
+    "aulas-pf"
+   ],
+   "piezas": [],
+   "arboles": 8,
+   "poligono": [
+    [
+     134.4,
+     -64.8
+    ],
+    [
+     144.1,
+     -77.5
+    ],
+    [
+     121.7,
+     -100.2
+    ],
+    [
+     118.3,
+     -100.0
+    ],
+    [
+     108.2,
+     -90.2
+    ],
+    [
+     111.5,
+     -72.8
+    ]
+   ]
+  },
+  {
+   "zona": "Z05",
+   "area": 653,
+   "centro": [
+    140.2,
+    -97.2
+   ],
+   "edificios": [
+    "aulas-pf"
+   ],
+   "piezas": [],
+   "arboles": 26,
+   "poligono": [
+    [
+     121.7,
+     -100.2
+    ],
+    [
+     144.1,
+     -77.5
+    ],
+    [
+     145.8,
+     -79.7
+    ],
+    [
+     155.9,
+     -94.3
+    ],
+    [
+     141.8,
+     -116.1
+    ]
+   ]
+  },
+  {
+   "zona": "Z06",
+   "area": 722,
+   "centro": [
+    43.6,
+    -45.1
+   ],
+   "edificios": [],
+   "piezas": [
+    "jardin-norte",
+    "arriate-n2"
+   ],
+   "arboles": 19,
+   "poligono": [
+    [
+     40.3,
+     -28.1
+    ],
+    [
+     48.7,
+     -28.6
+    ],
+    [
+     61.1,
+     -48.9
+    ],
+    [
+     42.2,
+     -64.9
+    ],
+    [
+     32.9,
+     -51.5
+    ],
+    [
+     25.5,
+     -43.0
+    ]
+   ]
+  },
+  {
+   "zona": "Z07",
+   "area": 828,
+   "centro": [
+    61.9,
+    -66.6
+   ],
+   "edificios": [
+    "salon-pf-1",
+    "salon-pf-2",
+    "salon-pf-3"
+   ],
+   "piezas": [
+    "jardin-norte",
+    "estacionamiento-norte",
+    "andador-canchas",
+    "cajones-norte"
+   ],
+   "arboles": 0,
+   "poligono": [
+    [
+     61.1,
+     -48.9
+    ],
+    [
+     68.5,
+     -49.7
+    ],
+    [
+     80.4,
+     -66.6
+    ],
+    [
+     78.6,
+     -73.0
+    ],
+    [
+     57.2,
+     -85.8
+    ],
+    [
+     51.8,
+     -78.9
+    ],
+    [
+     42.2,
+     -64.9
+    ]
+   ]
+  },
+  {
+   "zona": "Z08",
+   "area": 769,
+   "centro": [
+    86.6,
+    -49.2
+   ],
+   "edificios": [],
+   "piezas": [
+    "jardin-norte",
+    "estacionamiento-norte",
+    "isleta-n1",
+    "andador-canchas",
+    "multicancha",
+    "cajones-norte"
+   ],
+   "arboles": 4,
+   "poligono": [
+    [
+     68.5,
+     -49.7
+    ],
+    [
+     82.8,
+     -32.6
+    ],
+    [
+     93.5,
+     -32.6
+    ],
+    [
+     103.1,
+     -47.8
+    ],
+    [
+     99.5,
+     -59.9
+    ],
+    [
+     80.4,
+     -66.6
+    ]
+   ]
+  },
+  {
+   "zona": "Z09",
+   "area": 719,
+   "centro": [
+    96.1,
+    -76.2
+   ],
+   "edificios": [
+    "ute",
+    "anexo-norte"
+   ],
+   "piezas": [
+    "estacionamiento-norte",
+    "isleta-n1",
+    "cajones-norte"
+   ],
+   "arboles": 0,
+   "poligono": [
+    [
+     80.4,
+     -66.6
+    ],
+    [
+     99.5,
+     -59.9
+    ],
+    [
+     111.5,
+     -72.8
+    ],
+    [
+     108.2,
+     -90.2
+    ],
+    [
+     92.6,
+     -92.2
+    ],
+    [
+     78.6,
+     -73.0
+    ]
+   ]
+  },
+  {
+   "zona": "Z10",
+   "area": 656,
+   "centro": [
+    116.0,
+    -57.8
+   ],
+   "edificios": [
+    "ute"
+   ],
+   "piezas": [
+    "estacionamiento-norte",
+    "multicancha",
+    "cajones-norte"
+   ],
+   "arboles": 8,
+   "poligono": [
+    [
+     103.1,
+     -47.8
+    ],
+    [
+     127.1,
+     -43.1
+    ],
+    [
+     128.0,
+     -56.3
+    ],
+    [
+     134.4,
+     -64.8
+    ],
+    [
+     111.5,
+     -72.8
+    ],
+    [
+     99.5,
+     -59.9
+    ]
+   ]
+  },
+  {
+   "zona": "Z11",
+   "area": 742,
+   "centro": [
+    -2.7,
+    -15.5
+   ],
+   "edificios": [],
+   "piezas": [
+    "explanada",
+    "jardin-norte",
+    "patio-cafeteria",
+    "paso-oriente",
+    "portico-explanada",
+    "macetas-explanada",
+    "faroles-explanada"
+   ],
+   "arboles": 5,
+   "poligono": [
+    [
+     -14.3,
+     -3.1
+    ],
+    [
+     1.6,
+     1.1
+    ],
+    [
+     13.8,
+     -10.7
+    ],
+    [
+     6.1,
+     -31.7
+    ],
+    [
+     -18.7,
+     -26.1
+    ]
+   ]
+  },
+  {
+   "zona": "Z12",
+   "area": 714,
+   "centro": [
+    23.1,
+    -24.7
+   ],
+   "edificios": [
+    "cafeteria"
+   ],
+   "piezas": [
+    "jardin-norte",
+    "patio-cafeteria",
+    "arriate-n1",
+    "seto-cafeteria"
+   ],
+   "arboles": 1,
+   "poligono": [
+    [
+     28.4,
+     -8.1
+    ],
+    [
+     40.3,
+     -28.1
+    ],
+    [
+     25.5,
+     -43.0
+    ],
+    [
+     22.5,
+     -39.5
+    ],
+    [
+     8.6,
+     -32.2
+    ],
+    [
+     6.1,
+     -31.7
+    ],
+    [
+     13.8,
+     -10.7
+    ]
+   ]
+  },
+  {
+   "zona": "Z13",
+   "area": 723,
+   "centro": [
+    65.7,
+    -31.6
+   ],
+   "edificios": [],
+   "piezas": [
+    "jardin-norte",
+    "patio-cafeteria",
+    "arriate-n2",
+    "andador-canchas",
+    "multicancha"
+   ],
+   "arboles": 6,
+   "poligono": [
+    [
+     63.8,
+     -13.5
+    ],
+    [
+     68.7,
+     -13.7
+    ],
+    [
+     82.8,
+     -32.6
+    ],
+    [
+     68.5,
+     -49.7
+    ],
+    [
+     61.1,
+     -48.9
+    ],
+    [
+     48.7,
+     -28.6
+    ]
+   ]
+  },
+  {
+   "zona": "Z14",
+   "area": 751,
+   "centro": [
+    87.0,
+    -15.9
+   ],
+   "edificios": [
+    "laboratorios"
+   ],
+   "piezas": [
+    "patio-cafeteria",
+    "multicancha",
+    "contenedor"
+   ],
+   "arboles": 2,
+   "poligono": [
+    [
+     68.7,
+     -13.7
+    ],
+    [
+     83.5,
+     0.8
+    ],
+    [
+     97.0,
+     -1.2
+    ],
+    [
+     102.2,
+     -20.5
+    ],
+    [
+     93.5,
+     -32.6
+    ],
+    [
+     82.8,
+     -32.6
+    ]
+   ]
+  },
+  {
+   "zona": "Z15",
+   "area": 696,
+   "centro": [
+    111.4,
+    -33.5
+   ],
+   "edificios": [
+    "gimnasio"
+   ],
+   "piezas": [
+    "multicancha"
+   ],
+   "arboles": 6,
+   "poligono": [
+    [
+     102.2,
+     -20.5
+    ],
+    [
+     125.6,
+     -22.2
+    ],
+    [
+     127.1,
+     -43.1
+    ],
+    [
+     103.1,
+     -47.8
+    ],
+    [
+     93.5,
+     -32.6
+    ]
+   ]
+  },
+  {
+   "zona": "Z16",
+   "area": 752,
+   "centro": [
+    -86.0,
+    -3.1
+   ],
+   "edificios": [],
+   "piezas": [
+    "estacionamiento-poniente",
+    "cajones-poniente"
+   ],
+   "arboles": 12,
+   "poligono": [
+    [
+     -95.5,
+     13.1
+    ],
+    [
+     -90.4,
+     15.6
+    ],
+    [
+     -70.5,
+     3.5
+    ],
+    [
+     -74.2,
+     -19.1
+    ],
+    [
+     -97.0,
+     -15.2
+    ],
+    [
+     -101.9,
+     -13.9
+    ]
+   ]
+  },
+  {
+   "zona": "Z17",
+   "area": 778,
+   "centro": [
+    -58.0,
+    -7.7
+   ],
+   "edificios": [],
+   "piezas": [
+    "explanada",
+    "paso-principal",
+    "faroles-explanada"
+   ],
+   "arboles": 13,
+   "poligono": [
+    [
+     -70.5,
+     3.5
+    ],
+    [
+     -57.0,
+     10.2
+    ],
+    [
+     -43.0,
+     0.2
+    ],
+    [
+     -45.0,
+     -22.5
+    ],
+    [
+     -65.0,
+     -21.0
+    ],
+    [
+     -71.1,
+     -19.7
+    ],
+    [
+     -74.2,
+     -19.1
+    ]
+   ]
+  },
+  {
+   "zona": "Z18",
+   "area": 751,
+   "centro": [
+    -29.8,
+    -10.3
+   ],
+   "edificios": [],
+   "piezas": [
+    "explanada",
+    "faroles-explanada"
+   ],
+   "arboles": 14,
+   "poligono": [
+    [
+     -43.0,
+     0.2
+    ],
+    [
+     -26.3,
+     6.8
+    ],
+    [
+     -14.3,
+     -3.1
+    ],
+    [
+     -18.7,
+     -26.1
+    ],
+    [
+     -29.5,
+     -23.7
+    ],
+    [
+     -45.0,
+     -22.5
+    ]
+   ]
+  },
+  {
+   "zona": "Z19",
+   "area": 740,
+   "centro": [
+    45.4,
+    -11.5
+   ],
+   "edificios": [
+    "cafeteria"
+   ],
+   "piezas": [
+    "jardin-norte",
+    "patio-cafeteria",
+    "seto-cafeteria"
+   ],
+   "arboles": 6,
+   "poligono": [
+    [
+     50.0,
+     4.5
+    ],
+    [
+     63.8,
+     -13.5
+    ],
+    [
+     48.7,
+     -28.6
+    ],
+    [
+     40.3,
+     -28.1
+    ],
+    [
+     28.4,
+     -8.1
+    ],
+    [
+     34.9,
+     2.2
+    ]
+   ]
+  },
+  {
+   "zona": "Z20",
+   "area": 663,
+   "centro": [
+    113.2,
+    -8.9
+   ],
+   "edificios": [
+    "laboratorios",
+    "gimnasio"
+   ],
+   "piezas": [],
+   "arboles": 10,
+   "poligono": [
+    [
+     104.4,
+     5.2
+    ],
+    [
+     129.4,
+     -1.2
+    ],
+    [
+     125.6,
+     -21.1
+    ],
+    [
+     125.6,
+     -22.2
+    ],
+    [
+     102.2,
+     -20.5
+    ],
+    [
+     97.0,
+     -1.2
+    ]
+   ]
+  },
+  {
+   "zona": "Z21",
+   "area": 715,
+   "centro": [
+    -111.3,
+    3.0
+   ],
+   "edificios": [],
+   "piezas": [
+    "estacionamiento-poniente",
+    "isleta-o1",
+    "cajones-poniente"
+   ],
+   "arboles": 7,
+   "poligono": [
+    [
+     -113.4,
+     19.0
+    ],
+    [
+     -95.5,
+     13.1
+    ],
+    [
+     -101.9,
+     -13.9
+    ],
+    [
+     -116.0,
+     -10.1
+    ],
+    [
+     -125.6,
+     -2.6
+    ],
+    [
+     -131.5,
+     2.4
+    ]
+   ]
+  },
+  {
+   "zona": "Z22",
+   "area": 777,
+   "centro": [
+    -10.3,
+    13.4
+   ],
+   "edificios": [],
+   "piezas": [
+    "explanada",
+    "jardin-entre-1-y-2",
+    "marca-explanada",
+    "raya-explanada",
+    "paso-oriente",
+    "paso-sur",
+    "macetas-explanada"
+   ],
+   "arboles": 0,
+   "poligono": [
+    [
+     -24.3,
+     23.6
+    ],
+    [
+     -6.4,
+     30.3
+    ],
+    [
+     6.5,
+     19.5
+    ],
+    [
+     1.6,
+     1.1
+    ],
+    [
+     -14.3,
+     -3.1
+    ],
+    [
+     -26.3,
+     6.8
+    ]
+   ]
+  },
+  {
+   "zona": "Z23",
+   "area": 780,
+   "centro": [
+    17.8,
+    5.9
+   ],
+   "edificios": [
+    "edificio-2",
+    "cafeteria"
+   ],
+   "piezas": [
+    "explanada",
+    "patio-cafeteria",
+    "paso-oriente",
+    "macetas-explanada"
+   ],
+   "arboles": 10,
+   "poligono": [
+    [
+     6.5,
+     19.5
+    ],
+    [
+     22.9,
+     23.9
+    ],
+    [
+     34.9,
+     2.2
+    ],
+    [
+     28.4,
+     -8.1
+    ],
+    [
+     13.8,
+     -10.7
+    ],
+    [
+     1.6,
+     1.1
+    ]
+   ]
+  },
+  {
+   "zona": "Z24",
+   "area": 734,
+   "centro": [
+    66.7,
+    4.3
+   ],
+   "edificios": [
+    "edificio-2"
+   ],
+   "piezas": [
+    "patio-cafeteria",
+    "andador-canchas"
+   ],
+   "arboles": 14,
+   "poligono": [
+    [
+     50.0,
+     4.5
+    ],
+    [
+     58.2,
+     19.7
+    ],
+    [
+     75.1,
+     19.1
+    ],
+    [
+     83.5,
+     0.8
+    ],
+    [
+     68.7,
+     -13.7
+    ],
+    [
+     63.8,
+     -13.5
+    ]
+   ]
+  },
+  {
+   "zona": "Z25",
+   "area": 609,
+   "centro": [
+    119.0,
+    13.4
+   ],
+   "edificios": [
+    "laboratorios"
+   ],
+   "piezas": [],
+   "arboles": 21,
+   "poligono": [
+    [
+     104.4,
+     5.2
+    ],
+    [
+     106.3,
+     25.9
+    ],
+    [
+     124.0,
+     24.2
+    ],
+    [
+     134.1,
+     23.4
+    ],
+    [
+     129.4,
+     -1.2
+    ]
+   ]
+  },
+  {
+   "zona": "Z26",
+   "area": 726,
+   "centro": [
+    -129.2,
+    22.5
+   ],
+   "edificios": [],
+   "piezas": [
+    "estacionamiento-poniente",
+    "cajones-poniente"
+   ],
+   "arboles": 9,
+   "poligono": [
+    [
+     -119.4,
+     38.7
+    ],
+    [
+     -113.4,
+     19.0
+    ],
+    [
+     -131.5,
+     2.4
+    ],
+    [
+     -137.3,
+     7.2
+    ],
+    [
+     -144.2,
+     29.1
+    ],
+    [
+     -146.0,
+     33.2
+    ]
+   ]
+  },
+  {
+   "zona": "Z27",
+   "area": 788,
+   "centro": [
+    -71.9,
+    20.3
+   ],
+   "edificios": [
+    "gobierno"
+   ],
+   "piezas": [
+    "explanada",
+    "estacionamiento-poniente",
+    "paso-principal",
+    "cajones-poniente"
+   ],
+   "arboles": 0,
+   "poligono": [
+    [
+     -84.8,
+     31.7
+    ],
+    [
+     -68.8,
+     36.8
+    ],
+    [
+     -55.4,
+     25.4
+    ],
+    [
+     -57.0,
+     10.2
+    ],
+    [
+     -70.5,
+     3.5
+    ],
+    [
+     -90.4,
+     15.6
+    ]
+   ]
+  },
+  {
+   "zona": "Z28",
+   "area": 784,
+   "centro": [
+    -40.4,
+    17.0
+   ],
+   "edificios": [
+    "gobierno"
+   ],
+   "piezas": [
+    "explanada",
+    "raya-explanada",
+    "pabellon",
+    "paso-sur"
+   ],
+   "arboles": 0,
+   "poligono": [
+    [
+     -37.1,
+     34.4
+    ],
+    [
+     -24.3,
+     23.6
+    ],
+    [
+     -26.3,
+     6.8
+    ],
+    [
+     -43.0,
+     0.2
+    ],
+    [
+     -57.0,
+     10.2
+    ],
+    [
+     -55.4,
+     25.4
+    ]
+   ]
+  },
+  {
+   "zona": "Z29",
+   "area": 745,
+   "centro": [
+    41.0,
+    18.5
+   ],
+   "edificios": [
+    "edificio-2"
+   ],
+   "piezas": [
+    "patio-cafeteria",
+    "jardin-edificio-3",
+    "sendero-b",
+    "seto-j2"
+   ],
+   "arboles": 7,
+   "poligono": [
+    [
+     26.7,
+     30.2
+    ],
+    [
+     50.7,
+     32.5
+    ],
+    [
+     58.2,
+     19.7
+    ],
+    [
+     50.0,
+     4.5
+    ],
+    [
+     34.9,
+     2.2
+    ],
+    [
+     22.9,
+     23.9
+    ]
+   ]
+  },
+  {
+   "zona": "Z30",
+   "area": 769,
+   "centro": [
+    91.6,
+    15.9
+   ],
+   "edificios": [
+    "edificio-2",
+    "laboratorios"
+   ],
+   "piezas": [
+    "jardin-edificio-3"
+   ],
+   "arboles": 9,
+   "poligono": [
+    [
+     104.4,
+     5.2
+    ],
+    [
+     97.0,
+     -1.2
+    ],
+    [
+     83.5,
+     0.8
+    ],
+    [
+     75.1,
+     19.1
+    ],
+    [
+     87.3,
+     34.9
+    ],
+    [
+     102.9,
+     26.2
+    ],
+    [
+     106.3,
+     25.9
+    ]
+   ]
+  },
+  {
+   "zona": "Z31",
+   "area": 825,
+   "centro": [
+    -102.2,
+    30.8
+   ],
+   "edificios": [],
+   "piezas": [
+    "estacionamiento-poniente",
+    "isleta-o1",
+    "cajones-poniente"
+   ],
+   "arboles": 0,
+   "poligono": [
+    [
+     -115.7,
+     45.0
+    ],
+    [
+     -97.9,
+     47.2
+    ],
+    [
+     -84.8,
+     31.7
+    ],
+    [
+     -90.4,
+     15.6
+    ],
+    [
+     -95.5,
+     13.1
+    ],
+    [
+     -113.4,
+     19.0
+    ],
+    [
+     -119.4,
+     38.7
+    ]
+   ]
+  },
+  {
+   "zona": "Z32",
+   "area": 747,
+   "centro": [
+    -53.0,
+    42.5
+   ],
+   "edificios": [
+    "gobierno"
+   ],
+   "piezas": [
+    "jardin-entre-1-y-2"
+   ],
+   "arboles": 14,
+   "poligono": [
+    [
+     -64.8,
+     55.4
+    ],
+    [
+     -55.6,
+     60.2
+    ],
+    [
+     -36.4,
+     46.5
+    ],
+    [
+     -37.1,
+     34.4
+    ],
+    [
+     -55.4,
+     25.4
+    ],
+    [
+     -68.8,
+     36.8
+    ]
+   ]
+  },
+  {
+   "zona": "Z33",
+   "area": 792,
+   "centro": [
+    -20.5,
+    40.5
+   ],
+   "edificios": [],
+   "piezas": [
+    "explanada",
+    "jardin-entre-1-y-2",
+    "raya-explanada",
+    "paso-sur",
+    "macetas-explanada"
+   ],
+   "arboles": 22,
+   "poligono": [
+    [
+     -37.1,
+     34.4
+    ],
+    [
+     -36.4,
+     46.5
+    ],
+    [
+     -22.3,
+     57.3
+    ],
+    [
+     -4.1,
+     50.2
+    ],
+    [
+     -6.4,
+     30.3
+    ],
+    [
+     -24.3,
+     23.6
+    ]
+   ]
+  },
+  {
+   "zona": "Z34",
+   "area": 860,
+   "centro": [
+    9.6,
+    37.1
+   ],
+   "edificios": [
+    "edificio-1",
+    "edificio-2"
+   ],
+   "piezas": [
+    "jardin-edificio-3",
+    "jardin-entre-1-y-2",
+    "paso-oriente",
+    "paso-sur",
+    "antena",
+    "pasarela-1-2",
+    "escalinata-bauhaus",
+    "mural-bauhaus",
+    "sendero-a",
+    "seto-j1"
+   ],
+   "arboles": 8,
+   "poligono": [
+    [
+     4.6,
+     55.5
+    ],
+    [
+     22.1,
+     48.3
+    ],
+    [
+     26.7,
+     30.2
+    ],
+    [
+     22.9,
+     23.9
+    ],
+    [
+     6.5,
+     19.5
+    ],
+    [
+     -6.4,
+     30.3
+    ],
+    [
+     -4.1,
+     50.2
+    ]
+   ]
+  },
+  {
+   "zona": "Z35",
+   "area": 787,
+   "centro": [
+    67.7,
+    34.2
+   ],
+   "edificios": [
+    "edificio-2"
+   ],
+   "piezas": [
+    "jardin-edificio-3",
+    "sendero-a",
+    "sendero-b",
+    "foro-jardin",
+    "espejo-jardin"
+   ],
+   "arboles": 12,
+   "poligono": [
+    [
+     50.7,
+     32.5
+    ],
+    [
+     55.4,
+     45.8
+    ],
+    [
+     74.0,
+     52.0
+    ],
+    [
+     75.0,
+     46.8
+    ],
+    [
+     84.7,
+     36.3
+    ],
+    [
+     87.3,
+     34.9
+    ],
+    [
+     75.1,
+     19.1
+    ],
+    [
+     58.2,
+     19.7
+    ]
+   ]
+  },
+  {
+   "zona": "Z36",
+   "area": 855,
+   "centro": [
+    -134.8,
+    49.7
+   ],
+   "edificios": [],
+   "piezas": [
+    "estacionamiento-poniente",
+    "cajones-poniente"
+   ],
+   "arboles": 5,
+   "poligono": [
+    [
+     -115.7,
+     45.0
+    ],
+    [
+     -119.4,
+     38.7
+    ],
+    [
+     -146.0,
+     33.2
+    ],
+    [
+     -148.2,
+     38.4
+    ],
+    [
+     -147.7,
+     45.4
+    ],
+    [
+     -155.9,
+     60.3
+    ],
+    [
+     -130.5,
+     63.8
+    ],
+    [
+     -125.4,
+     67.3
+    ]
+   ]
+  },
+  {
+   "zona": "Z37",
+   "area": 860,
+   "centro": [
+    -106.0,
+    62.1
+   ],
+   "edificios": [],
+   "piezas": [
+    "estacionamiento-poniente"
+   ],
+   "arboles": 1,
+   "poligono": [
+    [
+     -87.2,
+     66.9
+    ],
+    [
+     -97.9,
+     47.2
+    ],
+    [
+     -115.7,
+     45.0
+    ],
+    [
+     -125.4,
+     67.3
+    ],
+    [
+     -111.7,
+     76.6
+    ],
+    [
+     -91.8,
+     75.5
+    ],
+    [
+     -89.9,
+     76.5
+    ]
+   ]
+  },
+  {
+   "zona": "Z38",
+   "area": 731,
+   "centro": [
+    -81.0,
+    48.6
+   ],
+   "edificios": [
+    "gobierno"
+   ],
+   "piezas": [
+    "jardin-entre-1-y-2",
+    "estacionamiento-poniente",
+    "cajones-poniente"
+   ],
+   "arboles": 11,
+   "poligono": [
+    [
+     -97.9,
+     47.2
+    ],
+    [
+     -87.2,
+     66.9
+    ],
+    [
+     -64.8,
+     55.4
+    ],
+    [
+     -68.8,
+     36.8
+    ],
+    [
+     -84.8,
+     31.7
+    ]
+   ]
+  },
+  {
+   "zona": "Z39",
+   "area": 716,
+   "centro": [
+    38.4,
+    44.4
+   ],
+   "edificios": [
+    "edificio-3"
+   ],
+   "piezas": [
+    "jardin-edificio-3",
+    "sendero-a",
+    "sendero-b",
+    "seto-j1",
+    "seto-j2",
+    "escultura-jardin"
+   ],
+   "arboles": 0,
+   "poligono": [
+    [
+     39.6,
+     63.0
+    ],
+    [
+     55.4,
+     45.8
+    ],
+    [
+     50.7,
+     32.5
+    ],
+    [
+     26.7,
+     30.2
+    ],
+    [
+     22.1,
+     48.3
+    ]
+   ]
+  },
+  {
+   "zona": "Z40",
+   "area": 739,
+   "centro": [
+    58.2,
+    62.6
+   ],
+   "edificios": [
+    "edificio-3"
+   ],
+   "piezas": [],
+   "arboles": 12,
+   "poligono": [
+    [
+     39.6,
+     63.0
+    ],
+    [
+     39.9,
+     66.5
+    ],
+    [
+     63.8,
+     82.1
+    ],
+    [
+     64.6,
+     80.8
+    ],
+    [
+     71.5,
+     64.8
+    ],
+    [
+     74.0,
+     52.0
+    ],
+    [
+     55.4,
+     45.8
+    ]
+   ]
+  },
+  {
+   "zona": "Z41",
+   "area": 836,
+   "centro": [
+    -68.7,
+    72.5
+   ],
+   "edificios": [
+    "edificio-1"
+   ],
+   "piezas": [
+    "jardin-entre-1-y-2"
+   ],
+   "arboles": 10,
+   "poligono": [
+    [
+     -89.9,
+     76.5
+    ],
+    [
+     -69.5,
+     86.5
+    ],
+    [
+     -60.7,
+     91.2
+    ],
+    [
+     -51.4,
+     74.5
+    ],
+    [
+     -55.6,
+     60.2
+    ],
+    [
+     -64.8,
+     55.4
+    ],
+    [
+     -87.2,
+     66.9
+    ]
+   ]
+  },
+  {
+   "zona": "Z42",
+   "area": 708,
+   "centro": [
+    -38.0,
+    63.4
+   ],
+   "edificios": [
+    "edificio-1"
+   ],
+   "piezas": [
+    "jardin-entre-1-y-2"
+   ],
+   "arboles": 13,
+   "poligono": [
+    [
+     -51.4,
+     74.5
+    ],
+    [
+     -25.7,
+     77.3
+    ],
+    [
+     -22.3,
+     57.3
+    ],
+    [
+     -36.4,
+     46.5
+    ],
+    [
+     -55.6,
+     60.2
+    ]
+   ]
+  },
+  {
+   "zona": "Z43",
+   "area": 847,
+   "centro": [
+    -9.5,
+    68.4
+   ],
+   "edificios": [
+    "edificio-1"
+   ],
+   "piezas": [
+    "jardin-entre-1-y-2",
+    "estacionamiento-sur",
+    "cajones-sur"
+   ],
+   "arboles": 10,
+   "poligono": [
+    [
+     -22.3,
+     57.3
+    ],
+    [
+     -25.7,
+     77.3
+    ],
+    [
+     -22.1,
+     82.9
+    ],
+    [
+     -7.9,
+     86.1
+    ],
+    [
+     6.5,
+     73.5
+    ],
+    [
+     4.6,
+     55.5
+    ],
+    [
+     -4.1,
+     50.2
+    ]
+   ]
+  },
+  {
+   "zona": "Z44",
+   "area": 776,
+   "centro": [
+    21.1,
+    65.0
+   ],
+   "edificios": [
+    "edificio-1",
+    "edificio-3"
+   ],
+   "piezas": [
+    "estacionamiento-sur",
+    "pasarela-1-2"
+   ],
+   "arboles": 5,
+   "poligono": [
+    [
+     4.6,
+     55.5
+    ],
+    [
+     6.5,
+     73.5
+    ],
+    [
+     25.8,
+     82.5
+    ],
+    [
+     39.9,
+     66.5
+    ],
+    [
+     39.6,
+     63.0
+    ],
+    [
+     22.1,
+     48.3
+    ]
+   ]
+  },
+  {
+   "zona": "Z45",
+   "area": 784,
+   "centro": [
+    43.7,
+    84.9
+   ],
+   "edificios": [
+    "edificio-3"
+   ],
+   "piezas": [],
+   "arboles": 25,
+   "poligono": [
+    [
+     27.0,
+     90.3
+    ],
+    [
+     48.2,
+     103.7
+    ],
+    [
+     63.8,
+     82.1
+    ],
+    [
+     39.9,
+     66.5
+    ],
+    [
+     25.8,
+     82.5
+    ]
+   ]
+  },
+  {
+   "zona": "Z46",
+   "area": 750,
+   "centro": [
+    -40.8,
+    88.1
+   ],
+   "edificios": [
+    "edificio-1"
+   ],
+   "piezas": [
+    "estacionamiento-sur",
+    "cajones-sur"
+   ],
+   "arboles": 8,
+   "poligono": [
+    [
+     -22.1,
+     82.9
+    ],
+    [
+     -25.7,
+     77.3
+    ],
+    [
+     -51.4,
+     74.5
+    ],
+    [
+     -60.7,
+     91.2
+    ],
+    [
+     -54.1,
+     94.7
+    ],
+    [
+     -35.3,
+     106.8
+    ]
+   ]
+  },
+  {
+   "zona": "Z47",
+   "area": 800,
+   "centro": [
+    -16.8,
+    101.4
+   ],
+   "edificios": [],
+   "piezas": [
+    "estacionamiento-sur",
+    "cajones-sur"
+   ],
+   "arboles": 0,
+   "poligono": [
+    [
+     -35.3,
+     106.8
+    ],
+    [
+     -19.1,
+     117.1
+    ],
+    [
+     -14.3,
+     121.5
+    ],
+    [
+     0.1,
+     104.4
+    ],
+    [
+     -7.9,
+     86.1
+    ],
+    [
+     -22.1,
+     82.9
+    ]
+   ]
+  },
+  {
+   "zona": "Z48",
+   "area": 766,
+   "centro": [
+    5.8,
+    120.5
+   ],
+   "edificios": [
+    "caseta-sur"
+   ],
+   "piezas": [
+    "estacionamiento-sur",
+    "cajones-sur"
+   ],
+   "arboles": 3,
+   "poligono": [
+    [
+     13.1,
+     105.9
+    ],
+    [
+     0.1,
+     104.4
+    ],
+    [
+     -14.3,
+     121.5
+    ],
+    [
+     -5.3,
+     129.7
+    ],
+    [
+     3.0,
+     135.5
+    ],
+    [
+     20.6,
+     131.5
+    ],
+    [
+     24.9,
+     127.7
+    ]
+   ]
+  },
+  {
+   "zona": "Z49",
+   "area": 736,
+   "centro": [
+    9.5,
+    90.0
+   ],
+   "edificios": [],
+   "piezas": [
+    "estacionamiento-sur",
+    "cajones-sur"
+   ],
+   "arboles": 5,
+   "poligono": [
+    [
+     0.1,
+     104.4
+    ],
+    [
+     13.1,
+     105.9
+    ],
+    [
+     27.0,
+     90.3
+    ],
+    [
+     25.8,
+     82.5
+    ],
+    [
+     6.5,
+     73.5
+    ],
+    [
+     -7.9,
+     86.1
+    ]
+   ]
+  },
+  {
+   "zona": "Z50",
+   "area": 679,
+   "centro": [
+    29.3,
+    107.8
+   ],
+   "edificios": [],
+   "piezas": [
+    "estacionamiento-sur",
+    "cajones-sur"
+   ],
+   "arboles": 22,
+   "poligono": [
+    [
+     27.0,
+     90.3
+    ],
+    [
+     13.1,
+     105.9
+    ],
+    [
+     24.9,
+     127.7
+    ],
+    [
+     42.0,
+     112.3
+    ],
+    [
+     48.2,
+     103.7
+    ]
+   ]
+  }
+ ]
+}

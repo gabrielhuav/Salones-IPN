@@ -138,6 +138,9 @@ export function crearGente({scene, acabado}) {
     const estorbos = rejilla(8), p = new THREE.Vector3(), m4 = new THREE.Matrix4();
     for (const a of ctx.autos || []) estorbos.meter(a[0], a[1], Math.max(a[2] || 0, 2.9));
     for (const arbol of world.getObjectByName('Vegetación')?.children || []) estorbos.meter(arbol.position.x, arbol.position.z, 1.4);
+    // Mobiliario y obra de las 50 zonas (taller-zonas.js): se prueba la huella girada de cada pieza con 32 cm de holgura.
+    const obra = (ctx.estorbos || []).map(({p}) => ({p: p.map(([x, z]) => ({x, z})), x0: Math.min(...p.map(q => q[0])) - .32, x1: Math.max(...p.map(q => q[0])) + .32, z0: Math.min(...p.map(q => q[1])) - .32, z1: Math.max(...p.map(q => q[1])) + .32}));
+    const cuerpo = [[0, 0], [.32, 0], [-.32, 0], [0, .32], [0, -.32]], enObra = (x, z) => obra.some(o => x > o.x0 && x < o.x1 && z > o.z0 && z < o.z1 && cuerpo.some(([i, j]) => pointInside({x: x + i, z: z + j}, o.p)));
     const troncos = scene.getObjectByName('Troncos_observados');
     if (troncos?.isInstancedMesh) for (let i = 0; i < troncos.count; i++) { troncos.getMatrixAt(i, m4); p.setFromMatrixPosition(m4); estorbos.meter(p.x, p.z, 1.5); }
 
@@ -148,7 +151,7 @@ export function crearGente({scene, acabado}) {
       for (const poly of girados) if (anillo.some(([dx, dz]) => pointInside({x: x + dx, z: z + dz}, poly))) return false;
       // Pasto o tierra: se prueba el punto y un pequeño anillo para no pisar el borde del jardín.
       if (esVerde(x, z) || esVerde(x + .5, z) || esVerde(x - .5, z) || esVerde(x, z + .5) || esVerde(x, z - .5)) return false;
-      return !estorbos.toca(x, z);
+      return !estorbos.toca(x, z) && !enObra(x, z);
     };
 
     // Primera criba (barata) y separación entre figuras de grupos distintos.
@@ -166,7 +169,7 @@ export function crearGente({scene, acabado}) {
     const porCelda = rejilla(6); figuras.forEach((f, i) => { f.mallas = []; porCelda.meter(f.x, f.z, 0, i); });
     const a = {x: 0, z: 0}, b = {x: 0, z: 0}, HOLGURA = .32;        // holgura: medio cuerpo alrededor del punto de apoyo
     if (figuras.length) world.traverse(o => {
-      if (!o.isMesh || !o.geometry?.attributes?.position) return;
+      if (!o.isMesh || !o.geometry?.attributes?.position || (/^Z\d\d_/.test(o.name) && !/^Z\d\d_(concreto|suelo)/.test(o.name))) return;
       const g = o.geometry;
       if (!g.boundingBox) g.computeBoundingBox();
       // Caja de mundo sin objetos intermedios: centro transformado ± |matriz| · semiejes.

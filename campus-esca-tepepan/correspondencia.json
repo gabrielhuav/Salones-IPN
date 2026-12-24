@@ -1,0 +1,111 @@
+{
+ "fuente": "Croquis oficial de la escuela (https://www.escatep.ipn.mx/conocenos/instalaciones.html) y croquis por niveles de su Sección de Posgrado (https://www.sepi.escatep.ipn.mx/conocenos/instalaciones.html), consultados el 24 de diciembre de 2026. Cada huella de OSM se identificó por su forma y su lugar en el conjunto; las seis construcciones con nombre y los tres andadores del croquis tienen una huella clara. No se tomó geometría de los croquis.",
+ "edificios": [
+  {
+   "id": "gobierno",
+   "osm": [
+    "way/452332420"
+   ],
+   "pisos": 2,
+   "pisosFuente": "IPN: planta baja y primer nivel en el croquis de Posgrado",
+   "volumenPropio": true
+  },
+  {
+   "id": "edificio-a",
+   "osm": [
+    "way/452332421"
+   ],
+   "pisos": 4,
+   "pisosFuente": "IPN: niveles contados en el croquis por niveles y en las fotografías del sitio de la escuela.",
+   "volumenPropio": true
+  },
+  {
+   "id": "edificio-b",
+   "osm": [
+    "way/452332419"
+   ],
+   "pisos": 4,
+   "pisosFuente": "IPN: niveles contados en el croquis por niveles y en las fotografías del sitio de la escuela.",
+   "volumenPropio": true
+  },
+  {
+   "id": "edificio-c",
+   "osm": [
+    "way/452332418"
+   ],
+   "pisos": 4,
+   "pisosFuente": "IPN: niveles contados en el croquis por niveles y en las fotografías del sitio de la escuela.",
+   "volumenPropio": true
+  },
+  {
+   "id": "cafeteria",
+   "osm": [
+    "way/452332426"
+   ],
+   "pisos": 2,
+   "pisosFuente": "IPN: el croquis ubica la Sala de Maestros en la planta alta de la cafetería.",
+   "nota": "La huella de OSM sigue el borde del cascarón, no el del cuerpo cerrado.",
+   "volumenPropio": true
+  },
+  {
+   "id": "gimnasio",
+   "osm": [
+    "way/452332422"
+   ],
+   "pisos": 2,
+   "pisosFuente": "Estimado; el sitio oficial no publica niveles ni altura",
+   "volumenPropio": true
+  },
+  {
+   "id": "andador-gobierno-a",
+   "osm": [
+    "way/453544633"
+   ],
+   "tipo": "cubierta",
+   "pisos": 1,
+   "pisosFuente": "Cubierta ligera.",
+   "volumenPropio": true
+  },
+  {
+   "id": "andador-a-b",
+   "osm": [
+    "way/453544634"
+   ],
+   "tipo": "cubierta",
+   "pisos": 1,
+   "pisosFuente": "Cubierta ligera.",
+   "nota": "En la imagen aérea el techo queda unos 3 m al sur de la huella de OSM.",
+   "volumenPropio": true
+  },
+  {
+   "id": "andador-periferico",
+   "osm": [
+    "way/453544635"
+   ],
+   "tipo": "cubierta",
+   "pisos": 1,
+   "pisosFuente": "Cubierta ligera.",
+   "volumenPropio": true
+  }
+ ],
+ "excluir": [
+  {
+   "osm": "way/452332432",
+   "motivo": "OSM marca como alberca todo el recinto. Se dibuja como andén, con una lámina de agua del tamaño que se ve en la imagen aérea."
+  }
+ ],
+ "omitidos": [
+  {
+   "id": "aulas-prefabricadas",
+   "motivo": "El croquis de Posgrado rotula «Aulas» en el estacionamiento de Av. Arenal, sin número ni contorno. Se dibujan las que se ven en la imagen, sin nombre."
+  },
+  {
+   "id": "salones",
+   "motivo": "Las fuentes públicas citan salones 301 a 307 y un laboratorio de cómputo en el tercer nivel de B, sin su posición en planta. No se dibujan interiores."
+  },
+  {
+   "id": "mesas-de-concreto",
+   "motivo": "La Memoria 2022 del IPN menciona 19 mesas de concreto sin ubicarlas."
+  }
+ ]
+}

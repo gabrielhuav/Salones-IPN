@@ -1,0 +1,196 @@
+{
+ "fuente": "Plano oficial de instalaciones de la ESIA Tecamachalco (esiatec.ipn.mx/conocenos/instalaciones.html), superpuesto a las huellas de OpenStreetMap: los seis edificios principales coinciden con un residuo medio de 1.0 m, y los nombres de OSM concuerdan con los del plano.",
+ "edificios": [
+  {
+   "id": "gobierno",
+   "nombre": "Edificio de Gobierno",
+   "corto": "G",
+   "osm": [
+    "way/1539101286"
+   ],
+   "pisos": 2,
+   "pisosFuente": "Planta baja y planta alta en el directorio oficial de instalaciones; building:levels=2 en OSM."
+  },
+  {
+   "id": "edificio-1",
+   "nombre": "Edificio 1",
+   "corto": "1",
+   "osm": [
+    "way/1539101287"
+   ],
+   "pisos": 4,
+   "pisosFuente": "Planta baja y tres pisos (aulas 1-101 a 1-311) en el directorio oficial; building:levels=4 en OSM."
+  },
+  {
+   "id": "edificio-2",
+   "nombre": "Edificio 2",
+   "corto": "2",
+   "osm": [
+    "way/1539101288"
+   ],
+   "pisos": 4,
+   "pisosFuente": "Planta baja y tres pisos (aulas 2-001 a 2-213 y posgrado) en el directorio oficial; building:levels=4 en OSM."
+  },
+  {
+   "id": "edificio-3",
+   "nombre": "Edificio 3 y Biblioteca",
+   "corto": "3",
+   "osm": [
+    "way/1539101289"
+   ],
+   "pisos": 1,
+   "pisosFuente": "building:levels=1 en OSM; el directorio oficial no lo divide en pisos (aulas 3-001 a 3-006). El nivel va sobre pilotis.",
+   "incluye": [
+    "biblioteca"
+   ]
+  },
+  {
+   "id": "cafeteria",
+   "nombre": "Cafetería",
+   "corto": "CAF",
+   "osm": [
+    "way/1539101290"
+   ],
+   "pisos": 2,
+   "pisosFuente": "building:levels=2 en OSM."
+  },
+  {
+   "id": "laboratorios",
+   "nombre": "Laboratorios",
+   "corto": "LAB",
+   "osm": [
+    "way/1539101291"
+   ],
+   "pisos": 2,
+   "pisosFuente": "Nivel de canchas y primer piso en el directorio oficial. OSM dice building:levels=1."
+  },
+  {
+   "id": "gimnasio",
+   "nombre": "Gimnasio",
+   "corto": "GIM",
+   "osm": [
+    "way/1539101293"
+   ],
+   "pisos": 1,
+   "pisosFuente": "Aproximado: sin dato de niveles en OSM ni en el directorio."
+  },
+  {
+   "id": "ute",
+   "nombre": "Unidad de Tecnología Educativa y Campus Virtual",
+   "corto": "UTE",
+   "osm": [
+    "overture/9af65954-d368-48fc-a5de-e3465ed462b1"
+   ],
+   "pisos": 1,
+   "pisosFuente": "Aproximado: sin dato de niveles."
+  },
+  {
+   "id": "anexo-norte",
+   "nombre": "Anexo entre la UTE y las Aulas PF",
+   "corto": "",
+   "osm": [
+    "way/1539101295"
+   ],
+   "pisos": 1,
+   "pisosFuente": "building:levels=1 en OSM. El plano oficial lo muestra sin rótulo."
+  },
+  {
+   "id": "aulas-pf",
+   "nombre": "Aulas PF",
+   "corto": "PF",
+   "osm": [
+    "way/1539101294"
+   ],
+   "pisos": 1,
+   "pisosFuente": "building:levels=1 en OSM."
+  },
+  {
+   "id": "cae",
+   "nombre": "Centro de Apoyo a Estudiantes",
+   "corto": "CAE",
+   "osm": [
+    "way/1539101296"
+   ],
+   "pisos": 1,
+   "pisosFuente": "building:levels=1 en OSM, con el nombre «Centro de Atención Escolar»."
+  },
+  {
+   "id": "salon-pf-1",
+   "nombre": "Salón PF 1",
+   "corto": "",
+   "osm": [
+    "way/1539101299"
+   ],
+   "pisos": 1,
+   "pisosFuente": "building:levels=1 en OSM."
+  },
+  {
+   "id": "salon-pf-2",
+   "nombre": "Salón PF 2",
+   "corto": "",
+   "osm": [
+    "way/1539101298"
+   ],
+   "pisos": 1,
+   "pisosFuente": "building:levels=1 en OSM."
+  },
+  {
+   "id": "salon-pf-3",
+   "nombre": "Salón PF 3",
+   "corto": "",
+   "osm": [
+    "way/1539101297"
+   ],
+   "pisos": 1,
+   "pisosFuente": "building:levels=1 en OSM."
+  },
+  {
+   "id": "caseta-norte",
+   "nombre": "Caseta del acceso vehicular norte",
+   "corto": "",
+   "osm": [
+    "overture/15d506b5-3cfd-4647-97a5-1e99edd41fa5"
+   ],
+   "pisos": 1,
+   "pisosFuente": "Aproximado por su tamaño (14 m²). El uso se deduce de su posición junto al acceso."
+  },
+  {
+   "id": "caseta-sur",
+   "nombre": "Construcción menor del estacionamiento sur",
+   "corto": "",
+   "osm": [
+    "overture/22b0e341-8b6c-4276-8944-132c47c1c8ac"
+   ],
+   "pisos": 1,
+   "pisosFuente": "Aproximado por su tamaño (15 m²)."
+  }
+ ],
+ "excluir": [
+  {
+   "osm": "overture/1a42a555-6731-47bc-a7b5-4e27447d91a2",
+   "motivo": "Es el paso a cubierto oriente de la explanada: se dibuja como paso con columnas (arquitectura.json)."
+  },
+  {
+   "osm": "way/1539101292",
+   "motivo": "La multicancha se dibuja con su pintura y porterías desde arquitectura.json, sobre el mismo polígono de OSM."
+  },
+  {
+   "osm": "overture/090a6e0c-b411-4486-9781-3870c0aaf4b8",
+   "motivo": "Detección automática sobre la explanada y sus pasos a cubierto; el plano oficial y las fotos muestran ahí la plaza abierta."
+  },
+  {
+   "osm": "overture/c6d219b9-5dd7-471f-84ca-b0dfd78961cf",
+   "motivo": "Detección automática sobre la explanada y sus pasos a cubierto; el plano oficial y las fotos muestran ahí la plaza abierta."
+  },
+  {
+   "osm": "overture/c9916d04-30e7-4de1-8546-fcf0b0fae780",
+   "motivo": "Detección automática sobre la explanada y sus pasos a cubierto; el plano oficial y las fotos muestran ahí la plaza abierta."
+  }
+ ],
+ "omitidos": [
+  {
+   "id": "biblioteca",
+   "motivo": "Comparte la huella del Edificio 3. El plano oficial le asigna la parte sur, cerca de tres quintos del edificio; el muro divisorio requiere visita."
+  }
+ ]
+}

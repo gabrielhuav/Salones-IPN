@@ -1,0 +1,1775 @@
+{
+ "nota": "Cuerpos y piezas propias de la ESIA Tecamachalco. certeza: huella (dato vectorial), plano (medido sobre el plano oficial), foto (se ve en foto, posición aproximada), aproximado o decorativo.",
+ "fuentes": {
+  "osm": "Huella de OpenStreetMap (ODbL 1.0).",
+  "plano": "Plano oficial de la escuela (esiatec.ipn.mx, Instalaciones), georreferenciado con seis edificios de OSM: residuo medio de 1.0 m.",
+  "foto": "Fotografías oficiales de la escuela (esiatec.ipn.mx: Instalaciones, Historia e Inicio).",
+  "1974": "Fotografía de archivo publicada por la escuela en Historia (antecedentes.jpg).",
+  "135": "Fotografías de la explanada en .135 Mag, 13 feb 2020 (entrevista a Gerardo Buendía).",
+  "ob": "Huella de Google Open Buildings vía Overture Maps (ODbL 1.0).",
+  "ms": "Huella de Microsoft ML Buildings vía Overture Maps (ODbL 1.0)."
+ },
+ "edificios": {
+  "edificio-1": {
+   "tipo": "bloque",
+   "niveles": 4,
+   "entrepiso": 3.4,
+   "lados": {
+    "n": "cinta",
+    "s": "cinta",
+    "e": "ciego",
+    "o": "ciego"
+   },
+   "muro": "#ebe8df",
+   "muroCiego": "#f1eee6",
+   "remate": "#9c3a33",
+   "fuente": "Fotografía de archivo publicada por la escuela en Historia (antecedentes.jpg). Fotografías de la explanada en .135 Mag, 13 feb 2020 (entrevista a Gerardo Buendía). Antepechos claros corridos, cintas de ventana, testeros ciegos y remate rojo."
+  },
+  "edificio-2": {
+   "tipo": "bloque",
+   "niveles": 4,
+   "entrepiso": 3.4,
+   "lados": {
+    "n": "cinta",
+    "s": "cinta",
+    "e": "ciego",
+    "o": "ciego"
+   },
+   "muro": "#ebe8df",
+   "muroCiego": "#f1eee6",
+   "remate": "#9c3a33",
+   "fuente": "Fotografía de archivo publicada por la escuela en Historia (antecedentes.jpg). Fotografías de la explanada en .135 Mag, 13 feb 2020 (entrevista a Gerardo Buendía). Antepechos claros corridos, cintas de ventana, testeros ciegos y remate rojo."
+  },
+  "laboratorios": {
+   "tipo": "bloque",
+   "niveles": 2,
+   "entrepiso": 3.4,
+   "lados": {
+    "n": "cinta",
+    "s": "cinta",
+    "e": "cinta",
+    "o": "cinta"
+   },
+   "muro": "#dfdbd0",
+   "muroCiego": "#f1eee6",
+   "fuente": "Fotografías oficiales de la escuela (esiatec.ipn.mx: Instalaciones, Historia e Inicio). En la foto de las canchas se ven dos bandas de ventana sobre muro claro. Las fachadas sur y oriente son aproximadas."
+  },
+  "gobierno": {
+   "tipo": "voladizo",
+   "planta": 3.6,
+   "entrepiso": 3.8,
+   "remetido": {
+    "n": 2.6,
+    "e": 3.4,
+    "s": 0.8,
+    "o": 0.8
+   },
+   "muro": "#ddd6c9",
+   "muroCiego": "#cfc7b8",
+   "remate": "#9c3a33",
+   "remate2": "#2b3548",
+   "lados": {
+    "e": "ciego",
+    "n": {
+     "ciegoHasta": 9,
+     "desde": "fin"
+    },
+    "s": "cinta",
+    "o": "cinta"
+   },
+   "pilotis": {
+    "ejesU": 6,
+    "ejesV": 3,
+    "color": "#c9cdc4",
+    "seccion": [
+     0.6,
+     0.95
+    ]
+   },
+   "mural": {
+    "u": 8,
+    "v": -4,
+    "largo": 14,
+    "color": "#a06a52"
+   },
+   "cubos": [
+    [
+     -52.7,
+     28.9,
+     2.6
+    ],
+    [
+     -70.5,
+     25,
+     2.2
+    ]
+   ],
+   "fuente": "Fotografías de la explanada en .135 Mag, 13 feb 2020 (entrevista a Gerardo Buendía). Fotografías oficiales de la escuela (esiatec.ipn.mx: Instalaciones, Historia e Inicio). Volumen alto de piedra clara, ciego hacia la explanada, sobre pilotis; planta baja acristalada con mural y vestíbulo. Los dos cubos de azotea están en el plano oficial. El largo del paño ciego norte y la posición del mural son aproximados."
+  },
+  "edificio-3": {
+   "tipo": "bovedas",
+   "planta": 3,
+   "alto": 3.4,
+   "franjas": 8,
+   "flecha": 0.8,
+   "muro": "#ddd8cc",
+   "nucleo": {
+    "largo": 0.72,
+    "color": "#8b5e4c"
+   },
+   "pilotis": {
+    "ejesU": 5,
+    "ejesV": 3,
+    "color": "#e4e2da",
+    "seccion": [
+     0.7,
+     0.45
+    ]
+   },
+   "fuente": "Fotografías oficiales de la escuela (esiatec.ipn.mx: Instalaciones, Historia e Inicio). La foto del jardín muestra el volumen sobre pilotis. Plano oficial de la escuela (esiatec.ipn.mx, Instalaciones), georreferenciado con seis edificios de OSM: residuo medio de 1.0 m. Las franjas longitudinales de la cubierta se ven en el plano; su perfil abovedado y su número son aproximados."
+  },
+  "cafeteria": {
+   "tipo": "hojas",
+   "color": "#c96f5b",
+   "altoCresta": 7.6,
+   "altoBorde": 5.6,
+   "arranqueBorde": 2.3,
+   "sinBanqueta": true,
+   "crestas": [
+    [
+     [
+      19,
+      -9.8
+     ],
+     [
+      51.4,
+      -15.5
+     ]
+    ],
+    [
+     [
+      20.8,
+      -3.8
+     ],
+     [
+      53,
+      -10.6
+     ]
+    ],
+    [
+     [
+      21,
+      0
+     ],
+     [
+      54.2,
+      -5.8
+     ]
+    ]
+   ],
+   "bordes": [
+    [
+     [
+      24,
+      -12.6
+     ],
+     [
+      43.8,
+      -16.3
+     ]
+    ],
+    [
+     [
+      24.8,
+      -7.2
+     ],
+     [
+      47,
+      -11.2
+     ]
+    ],
+    [
+     [
+      27.6,
+      -1
+     ],
+     [
+      48,
+      -6.2
+     ]
+    ],
+    [
+     [
+      26.6,
+      3.4
+     ],
+     [
+      48.8,
+      -1.2
+     ]
+    ]
+   ],
+   "cuerpo": [
+    [
+     29.6,
+     -11.3
+    ],
+    [
+     42.8,
+     -13.7
+    ],
+    [
+     44.9,
+     -2.3
+    ],
+    [
+     31.7,
+     0.1
+    ]
+   ],
+   "fuente": "Huella de OpenStreetMap (ODbL 1.0). La planta en puntas sale de OSM y del plano oficial. Fotografías oficiales de la escuela (esiatec.ipn.mx: Instalaciones, Historia e Inicio). En la foto de las canchas las hojas color coral bajan hasta el terreno. Las alturas y el pliegue intermedio son aproximados."
+  },
+  "gimnasio": {
+   "tipo": "bloque",
+   "niveles": 1,
+   "entrepiso": 4.6,
+   "lados": {},
+   "muro": "#ded9cd",
+   "modulo": 2.4,
+   "fuente": "Huella de OpenStreetMap (ODbL 1.0). Fachada aproximada."
+  },
+  "ute": {
+   "tipo": "bloque",
+   "niveles": 1,
+   "entrepiso": 3.0,
+   "lados": {},
+   "muro": "#e6e3da",
+   "modulo": 2.4,
+   "fuente": "Huella de Microsoft ML Buildings vía Overture Maps (ODbL 1.0). Plano oficial de la escuela (esiatec.ipn.mx, Instalaciones), georreferenciado con seis edificios de OSM: residuo medio de 1.0 m. Fachada aproximada."
+  },
+  "anexo-norte": {
+   "tipo": "bloque",
+   "niveles": 1,
+   "entrepiso": 3.0,
+   "lados": {},
+   "muro": "#f0eee8",
+   "modulo": 2.4,
+   "fuente": "Huella de OpenStreetMap (ODbL 1.0). La cubierta clara se ve en el plano oficial. Fachada aproximada."
+  },
+  "aulas-pf": {
+   "tipo": "bloque",
+   "niveles": 1,
+   "entrepiso": 3.0,
+   "lados": {
+    "e": "ciego",
+    "o": "ciego"
+   },
+   "muro": "#eceae2",
+   "modulo": 2.4,
+   "fuente": "Huella de OpenStreetMap (ODbL 1.0). Plano oficial de la escuela (esiatec.ipn.mx, Instalaciones), georreferenciado con seis edificios de OSM: residuo medio de 1.0 m. Fachada aproximada."
+  },
+  "cae": {
+   "tipo": "bloque",
+   "niveles": 1,
+   "entrepiso": 3.0,
+   "lados": {},
+   "muro": "#e4dfd2",
+   "modulo": 2.4,
+   "fuente": "Huella de OpenStreetMap (ODbL 1.0). Plano oficial de la escuela (esiatec.ipn.mx, Instalaciones), georreferenciado con seis edificios de OSM: residuo medio de 1.0 m. Fachada aproximada."
+  },
+  "salon-pf-1": {
+   "tipo": "bloque",
+   "niveles": 1,
+   "entrepiso": 3.0,
+   "lados": {
+    "n": "ciego",
+    "s": "ciego"
+   },
+   "muro": "#f1efe9",
+   "modulo": 2.4,
+   "fuente": "Huella de OpenStreetMap (ODbL 1.0). Aula ligera: fachada aproximada."
+  },
+  "salon-pf-2": {
+   "tipo": "bloque",
+   "niveles": 1,
+   "entrepiso": 3.0,
+   "lados": {
+    "n": "ciego",
+    "s": "ciego"
+   },
+   "muro": "#f1efe9",
+   "modulo": 2.4,
+   "fuente": "Huella de OpenStreetMap (ODbL 1.0). Aula ligera: fachada aproximada."
+  },
+  "salon-pf-3": {
+   "tipo": "bloque",
+   "niveles": 1,
+   "entrepiso": 3.0,
+   "lados": {
+    "n": "ciego",
+    "s": "ciego"
+   },
+   "muro": "#f1efe9",
+   "modulo": 2.4,
+   "fuente": "Huella de OpenStreetMap (ODbL 1.0). Aula ligera: fachada aproximada."
+  }
+ },
+ "piezas": [
+  {
+   "id": "explanada",
+   "tipo": "piso",
+   "poligono": [
+    [
+     4.9,
+     8.5
+    ],
+    [
+     6.6,
+     18.2
+    ],
+    [
+     4.6,
+     21.4
+    ],
+    [
+     1.4,
+     22.2
+    ],
+    [
+     -35.5,
+     31.4
+    ],
+    [
+     -35.4,
+     30.2
+    ],
+    [
+     -40.2,
+     6.9
+    ],
+    [
+     -64.2,
+     11.8
+    ],
+    [
+     -66.4,
+     2.2
+    ],
+    [
+     -40.0,
+     -4.6
+    ],
+    [
+     -0.9,
+     -13.4
+    ],
+    [
+     1.4,
+     -13.4
+    ]
+   ],
+   "color": "#8f867c",
+   "y": 0.105,
+   "certeza": "plano",
+   "fuente": "Plano oficial de la escuela (esiatec.ipn.mx, Instalaciones), georreferenciado con seis edificios de OSM: residuo medio de 1.0 m. Fotografías de la explanada en .135 Mag, 13 feb 2020 (entrevista a Gerardo Buendía). Adoquín oscuro."
+  },
+  {
+   "id": "jardin-norte",
+   "tipo": "piso",
+   "capa": "jardin",
+   "poligono": [
+    [
+     -1.0,
+     -27.4
+    ],
+    [
+     8.6,
+     -31.0
+    ],
+    [
+     22.5,
+     -38.4
+    ],
+    [
+     33.0,
+     -50.4
+    ],
+    [
+     51.8,
+     -77.4
+    ],
+    [
+     62.0,
+     -89.5
+    ],
+    [
+     70.5,
+     -92.5
+    ],
+    [
+     76.5,
+     -70.0
+    ],
+    [
+     77.5,
+     -58.0
+    ],
+    [
+     69.0,
+     -56.0
+    ],
+    [
+     66.5,
+     -43.0
+    ],
+    [
+     70.0,
+     -21.5
+    ],
+    [
+     59.0,
+     -23.2
+    ],
+    [
+     16.0,
+     -14.6
+    ],
+    [
+     6.6,
+     -13.0
+    ],
+    [
+     4.4,
+     -28.0
+    ]
+   ],
+   "color": "#8fb865",
+   "y": 0.06,
+   "certeza": "plano",
+   "fuente": "Plano oficial de la escuela (esiatec.ipn.mx, Instalaciones), georreferenciado con seis edificios de OSM: residuo medio de 1.0 m."
+  },
+  {
+   "id": "patio-cafeteria",
+   "tipo": "piso",
+   "poligono": [
+    [
+     59.0,
+     -23.2
+    ],
+    [
+     72.5,
+     -20.6
+    ],
+    [
+     74.5,
+     -10.0
+    ],
+    [
+     70.0,
+     -7.0
+    ],
+    [
+     56.5,
+     -4.0
+    ],
+    [
+     55.0,
+     1.0
+    ],
+    [
+     24.0,
+     7.0
+    ],
+    [
+     9.8,
+     9.6
+    ],
+    [
+     6.6,
+     -13.0
+    ],
+    [
+     16.0,
+     -14.6
+    ]
+   ],
+   "color": "#b9aea1",
+   "y": 0.09,
+   "certeza": "plano",
+   "fuente": "Plano oficial de la escuela (esiatec.ipn.mx, Instalaciones), georreferenciado con seis edificios de OSM: residuo medio de 1.0 m."
+  },
+  {
+   "id": "jardin-edificio-3",
+   "tipo": "piso",
+   "capa": "jardin",
+   "poligono": [
+    [
+     23.4,
+     35.4
+    ],
+    [
+     87.0,
+     23.0
+    ],
+    [
+     73.0,
+     45.0
+    ],
+    [
+     54.0,
+     43.0
+    ],
+    [
+     47.6,
+     38.6
+    ],
+    [
+     47.0,
+     36.1
+    ],
+    [
+     23.3,
+     40.7
+    ]
+   ],
+   "color": "#8fb865",
+   "y": 0.06,
+   "certeza": "plano",
+   "fuente": "Plano oficial de la escuela (esiatec.ipn.mx, Instalaciones), georreferenciado con seis edificios de OSM: residuo medio de 1.0 m. Fotografías oficiales de la escuela (esiatec.ipn.mx: Instalaciones, Historia e Inicio)."
+  },
+  {
+   "id": "jardin-entre-1-y-2",
+   "tipo": "piso",
+   "capa": "jardin",
+   "poligono": [
+    [
+     2.0,
+     27.0
+    ],
+    [
+     7.4,
+     36.0
+    ],
+    [
+     14.6,
+     34.8
+    ],
+    [
+     17.4,
+     50.0
+    ],
+    [
+     -58.0,
+     64.6
+    ],
+    [
+     -80.0,
+     47.0
+    ],
+    [
+     -36.0,
+     38.0
+    ],
+    [
+     -34.5,
+     36.2
+    ]
+   ],
+   "color": "#7fa85a",
+   "y": 0.055,
+   "certeza": "plano",
+   "fuente": "Plano oficial de la escuela (esiatec.ipn.mx, Instalaciones), georreferenciado con seis edificios de OSM: residuo medio de 1.0 m."
+  },
+  {
+   "id": "estacionamiento-sur",
+   "tipo": "piso",
+   "capa": "estacionamiento",
+   "poligono": [
+    [
+     21.5,
+     79.0
+    ],
+    [
+     24.5,
+     95.0
+    ],
+    [
+     20.0,
+     111.0
+    ],
+    [
+     3.0,
+     117.5
+    ],
+    [
+     -14.0,
+     109.5
+    ],
+    [
+     -39.0,
+     96.0
+    ],
+    [
+     -37.5,
+     86.5
+    ]
+   ],
+   "color": "#8d8a84",
+   "y": 0.08,
+   "certeza": "plano",
+   "fuente": "Plano oficial de la escuela (esiatec.ipn.mx, Instalaciones), georreferenciado con seis edificios de OSM: residuo medio de 1.0 m. Circuito vial de OSM."
+  },
+  {
+   "id": "estacionamiento-poniente",
+   "tipo": "piso",
+   "capa": "estacionamiento",
+   "poligono": [
+    [
+     -88.4,
+     14.0
+    ],
+    [
+     -82.6,
+     46.0
+    ],
+    [
+     -98.0,
+     49.0
+    ],
+    [
+     -131.0,
+     53.0
+    ],
+    [
+     -141.0,
+     30.0
+    ],
+    [
+     -134.5,
+     5.0
+    ],
+    [
+     -122.0,
+     -5.5
+    ],
+    [
+     -104.0,
+     -10.5
+    ],
+    [
+     -92.4,
+     -7.0
+    ]
+   ],
+   "color": "#8d8a84",
+   "y": 0.08,
+   "certeza": "plano",
+   "fuente": "Plano oficial de la escuela (esiatec.ipn.mx, Instalaciones), georreferenciado con seis edificios de OSM: residuo medio de 1.0 m. Circuito vial de OSM."
+  },
+  {
+   "id": "estacionamiento-norte",
+   "tipo": "piso",
+   "capa": "estacionamiento",
+   "poligono": [
+    [
+     72.5,
+     -101.0
+    ],
+    [
+     79.0,
+     -108.0
+    ],
+    [
+     95.6,
+     -103.4
+    ],
+    [
+     97.5,
+     -84.0
+    ],
+    [
+     102.6,
+     -84.4
+    ],
+    [
+     104.0,
+     -75.6
+    ],
+    [
+     107.6,
+     -52.6
+    ],
+    [
+     84.0,
+     -51.0
+    ],
+    [
+     77.8,
+     -57.0
+    ],
+    [
+     76.6,
+     -70.0
+    ]
+   ],
+   "color": "#8d8a84",
+   "y": 0.08,
+   "certeza": "plano",
+   "fuente": "Plano oficial de la escuela (esiatec.ipn.mx, Instalaciones), georreferenciado con seis edificios de OSM: residuo medio de 1.0 m. Circuito vial de OSM."
+  },
+  {
+   "id": "isleta-o1",
+   "tipo": "piso",
+   "capa": "jardin",
+   "poligono": [
+    [
+     -108.6,
+     0.0
+    ],
+    [
+     -104.4,
+     0.0
+    ],
+    [
+     -99.6,
+     34.0
+    ],
+    [
+     -104.6,
+     41.0
+    ],
+    [
+     -110.6,
+     42.0
+    ],
+    [
+     -113.6,
+     8.0
+    ]
+   ],
+   "color": "#8fb865",
+   "y": 0.1,
+   "certeza": "plano",
+   "fuente": "Plano oficial de la escuela (esiatec.ipn.mx, Instalaciones), georreferenciado con seis edificios de OSM: residuo medio de 1.0 m. Isleta arbolada entre los carriles."
+  },
+  {
+   "id": "isleta-n1",
+   "tipo": "piso",
+   "capa": "jardin",
+   "poligono": [
+    [
+     87.6,
+     -63.0
+    ],
+    [
+     93.4,
+     -64.0
+    ],
+    [
+     89.4,
+     -93.0
+    ],
+    [
+     82.2,
+     -92.4
+    ]
+   ],
+   "color": "#9fae7c",
+   "y": 0.1,
+   "certeza": "aproximado",
+   "fuente": "Isleta central del circuito vial de OSM. Su borde es aproximado."
+  },
+  {
+   "id": "marca-explanada",
+   "tipo": "cuadro",
+   "p": [
+    -19.6,
+    6.4
+   ],
+   "lado": 9.2,
+   "giro": -0.194,
+   "color": "#3f9f6b",
+   "certeza": "plano",
+   "fuente": "Plano oficial de la escuela (esiatec.ipn.mx, Instalaciones), georreferenciado con seis edificios de OSM: residuo medio de 1.0 m. Fotografías de la explanada en .135 Mag, 13 feb 2020 (entrevista a Gerardo Buendía). Cuadro verde con borde blanco y centro claro."
+  },
+  {
+   "id": "raya-explanada",
+   "tipo": "raya",
+   "eje": [
+    [
+     -34.0,
+     27.0
+    ],
+    [
+     3.2,
+     17.8
+    ]
+   ],
+   "color": "#8fc3de",
+   "ancho": 0.16,
+   "certeza": "foto",
+   "fuente": "Fotografías de la explanada en .135 Mag, 13 feb 2020 (entrevista a Gerardo Buendía). Posición aproximada."
+  },
+  {
+   "id": "pabellon",
+   "tipo": "piramide",
+   "p": [
+    -28.6,
+    24.6
+   ],
+   "lado": 5.4,
+   "alto": 5.2,
+   "giro": -0.24,
+   "certeza": "foto",
+   "fuente": "Fotografías de la explanada en .135 Mag, 13 feb 2020 (entrevista a Gerardo Buendía). Pabellón del arq. Alejandro Sánchez Aragón, frente al Edificio 1. Medidas y punto exacto aproximados."
+  },
+  {
+   "id": "paso-oriente",
+   "tipo": "paso",
+   "eje": [
+    [
+     7.4,
+     19.4
+    ],
+    [
+     1.5,
+     -25.6
+    ]
+   ],
+   "ancho": 4.6,
+   "cada": 4.6,
+   "certeza": "huella",
+   "fuente": "Huella de Google Open Buildings vía Overture Maps (ODbL 1.0). Fotografías de la explanada en .135 Mag, 13 feb 2020 (entrevista a Gerardo Buendía)."
+  },
+  {
+   "id": "portico-explanada",
+   "tipo": "paso",
+   "eje": [
+    [
+     1.6,
+     -26.4
+    ],
+    [
+     -7.6,
+     -25.0
+    ]
+   ],
+   "ancho": 4.2,
+   "cada": 4.4,
+   "certeza": "huella",
+   "fuente": "Huella de Google Open Buildings vía Overture Maps (ODbL 1.0). Remate del paso oriente, en la puerta que el plano oficial rotula «Salida»."
+  },
+  {
+   "id": "paso-sur",
+   "tipo": "paso",
+   "eje": [
+    [
+     4.8,
+     23.6
+    ],
+    [
+     -34.6,
+     33.6
+    ]
+   ],
+   "ancho": 4.6,
+   "cada": 4.5,
+   "colores": [
+    "#eceae3",
+    "#2f6fb3",
+    "#eceae3",
+    "#eceae3",
+    "#c8392f",
+    "#eceae3",
+    "#e3b233",
+    "#eceae3"
+   ],
+   "certeza": "plano",
+   "fuente": "Plano oficial de la escuela (esiatec.ipn.mx, Instalaciones), georreferenciado con seis edificios de OSM: residuo medio de 1.0 m. Fotografías de la explanada en .135 Mag, 13 feb 2020 (entrevista a Gerardo Buendía). Losa de canto claro, remate rojo y algunas columnas de color."
+  },
+  {
+   "id": "paso-principal",
+   "tipo": "paso",
+   "eje": [
+    [
+     -64.6,
+     11.0
+    ],
+    [
+     -70.4,
+     -17.6
+    ]
+   ],
+   "ancho": 3.6,
+   "cada": 4.6,
+   "certeza": "plano",
+   "fuente": "Plano oficial de la escuela (esiatec.ipn.mx, Instalaciones), georreferenciado con seis edificios de OSM: residuo medio de 1.0 m. Eje del andador de OSM. El plano deja ver el tramo junto a Gobierno; el resto es aproximado."
+  },
+  {
+   "id": "macetas-explanada",
+   "tipo": "macetas",
+   "puntos": [
+    [
+     3.2,
+     4.6
+    ],
+    [
+     2.6,
+     0.9
+    ],
+    [
+     2.0,
+     -2.8
+    ],
+    [
+     1.3,
+     -6.5
+    ],
+    [
+     0.7,
+     -10.2
+    ],
+    [
+     -2.8,
+     21.4
+    ],
+    [
+     -8.6,
+     22.9
+    ],
+    [
+     -14.4,
+     24.3
+    ],
+    [
+     -20.2,
+     25.8
+    ],
+    [
+     -26.0,
+     27.3
+    ]
+   ],
+   "certeza": "foto",
+   "fuente": "Fotografías de la explanada en .135 Mag, 13 feb 2020 (entrevista a Gerardo Buendía). Reparto aproximado."
+  },
+  {
+   "id": "faroles-explanada",
+   "tipo": "faroles",
+   "puntos": [
+    [
+     -8,
+     -10.4
+    ],
+    [
+     -30,
+     -5.2
+    ],
+    [
+     -52,
+     0.2
+    ]
+   ],
+   "giro": -0.23,
+   "certeza": "foto",
+   "fuente": "Fotografías de la explanada en .135 Mag, 13 feb 2020 (entrevista a Gerardo Buendía). Un farol rojo doble visible; el reparto es aproximado."
+  },
+  {
+   "id": "antena",
+   "tipo": "antena",
+   "p": [
+    12.5,
+    23.6
+   ],
+   "base": 13.65,
+   "alto": 22,
+   "certeza": "foto",
+   "fuente": "Fotografías de la explanada en .135 Mag, 13 feb 2020 (entrevista a Gerardo Buendía). Torre roja y blanca sobre la azotea del Edificio 2. Altura estimada con la foto."
+  },
+  {
+   "id": "rotulo-gobierno",
+   "tipo": "rotulo",
+   "texto": "ESIA",
+   "p": [
+    -36.55,
+    22.6
+   ],
+   "y": 6.1,
+   "ancho": 7,
+   "giroY": 1.768,
+   "color": "#1f4fa8",
+   "certeza": "aproximado",
+   "fuente": "Rótulo de orientación; no reproduce los emblemas de la fachada."
+  },
+  {
+   "id": "rotulo-edificio-2",
+   "tipo": "rotulo",
+   "texto": "2",
+   "p": [
+    5.9,
+    28.7
+   ],
+   "y": 11.4,
+   "ancho": 6,
+   "giroY": -1.768,
+   "color": "#741d3c",
+   "certeza": "aproximado",
+   "fuente": "Rótulo de orientación."
+  },
+  {
+   "id": "rotulo-edificio-1",
+   "tipo": "rotulo",
+   "texto": "1",
+   "p": [
+    21.1,
+    57.8
+   ],
+   "y": 11.4,
+   "ancho": 6,
+   "giroY": 1.374,
+   "color": "#741d3c",
+   "certeza": "aproximado",
+   "fuente": "Rótulo de orientación."
+  },
+  {
+   "id": "pasarela-1-2",
+   "tipo": "paso",
+   "eje": [
+    [
+     16.5,
+     34.0
+    ],
+    [
+     19.5,
+     50.8
+    ]
+   ],
+   "ancho": 4.4,
+   "base": 1.5,
+   "alto": 2.8,
+   "cada": 4.2,
+   "abreEn": 2,
+   "certeza": "foto",
+   "fuente": "Fotografía de archivo publicada por la escuela en Historia (antecedentes.jpg). Plano oficial de la escuela (esiatec.ipn.mx, Instalaciones), georreferenciado con seis edificios de OSM: residuo medio de 1.0 m. La altura del tablero es aproximada: la maqueta no representa los desniveles del terreno."
+  },
+  {
+   "id": "escalinata-bauhaus",
+   "tipo": "escalinata",
+   "p": [
+    15.7,
+    43
+   ],
+   "giro": -0.18,
+   "ancho": 5,
+   "alto": 1.5,
+   "escalones": 10,
+   "colores": [
+    "#c9302c",
+    "#e2a51f",
+    "#1f4fa8",
+    "#17181a"
+   ],
+   "certeza": "aproximado",
+   "fuente": "Fotografías oficiales de la escuela (esiatec.ipn.mx: Instalaciones, Historia e Inicio). Escalinata intervenida en 2019 por los 100 años de la Bauhaus. Existe en foto; su lugar junto a la pasarela es una inferencia."
+  },
+  {
+   "id": "mural-bauhaus",
+   "tipo": "mural",
+   "p": [
+    13.2,
+    47
+   ],
+   "giro": -0.18,
+   "largo": 5,
+   "alto": 2.6,
+   "certeza": "aproximado",
+   "fuente": "Fotografías oficiales de la escuela (esiatec.ipn.mx: Instalaciones, Historia e Inicio). Mural contiguo a la escalinata. Lugar inferido."
+  },
+  {
+   "id": "sendero-a",
+   "tipo": "sendero",
+   "eje": [
+    [
+     21.0,
+     38.6
+    ],
+    [
+     31.3,
+     33.8
+    ],
+    [
+     40.0,
+     32.6
+    ],
+    [
+     47.6,
+     35.0
+    ],
+    [
+     53.5,
+     36.5
+    ]
+   ],
+   "ancho": 1.8,
+   "certeza": "plano",
+   "fuente": "Plano oficial de la escuela (esiatec.ipn.mx, Instalaciones), georreferenciado con seis edificios de OSM: residuo medio de 1.0 m. Fotografías oficiales de la escuela (esiatec.ipn.mx: Instalaciones, Historia e Inicio)."
+  },
+  {
+   "id": "sendero-b",
+   "tipo": "sendero",
+   "eje": [
+    [
+     27.0,
+     37.8
+    ],
+    [
+     35.0,
+     36.6
+    ],
+    [
+     43.0,
+     32.0
+    ],
+    [
+     52.0,
+     28.8
+    ],
+    [
+     64.0,
+     28.4
+    ]
+   ],
+   "ancho": 1.8,
+   "certeza": "plano",
+   "fuente": "Plano oficial de la escuela (esiatec.ipn.mx, Instalaciones), georreferenciado con seis edificios de OSM: residuo medio de 1.0 m. Fotografías oficiales de la escuela (esiatec.ipn.mx: Instalaciones, Historia e Inicio)."
+  },
+  {
+   "id": "foro-jardin",
+   "tipo": "gradas",
+   "p": [
+    56,
+    33.6
+   ],
+   "radio": 3.6,
+   "filas": 3,
+   "desde": 3.3,
+   "hasta": 5.9,
+   "certeza": "plano",
+   "fuente": "Plano oficial de la escuela (esiatec.ipn.mx, Instalaciones), georreferenciado con seis edificios de OSM: residuo medio de 1.0 m. Superficie circular clara junto al Edificio 3. Las gradas son aproximadas."
+  },
+  {
+   "id": "espejo-jardin",
+   "tipo": "piso",
+   "capa": "alberca",
+   "poligono": [
+    [
+     58.0,
+     38.6
+    ],
+    [
+     62.4,
+     36.6
+    ],
+    [
+     66.0,
+     38.0
+    ],
+    [
+     64.4,
+     42.0
+    ],
+    [
+     59.6,
+     43.2
+    ],
+    [
+     56.6,
+     41.4
+    ]
+   ],
+   "color": "#7fbfae",
+   "y": 0.11,
+   "certeza": "plano",
+   "fuente": "Plano oficial de la escuela (esiatec.ipn.mx, Instalaciones), georreferenciado con seis edificios de OSM: residuo medio de 1.0 m. Superficie color turquesa. El plano no aclara si es agua."
+  },
+  {
+   "id": "seto-j1",
+   "tipo": "seto",
+   "eje": [
+    [
+     24.0,
+     40.0
+    ],
+    [
+     31.5,
+     35.6
+    ],
+    [
+     40.0,
+     34.4
+    ],
+    [
+     45.0,
+     35.4
+    ]
+   ],
+   "ancho": 0.9,
+   "alto": 1.1,
+   "color": "#a9a83a",
+   "certeza": "foto",
+   "fuente": "Fotografías oficiales de la escuela (esiatec.ipn.mx: Instalaciones, Historia e Inicio). Seto verde amarillento a lo largo del sendero. Trazo aproximado."
+  },
+  {
+   "id": "seto-j2",
+   "tipo": "seto",
+   "eje": [
+    [
+     29.0,
+     32.3
+    ],
+    [
+     38.0,
+     30.8
+    ],
+    [
+     44.0,
+     29.6
+    ],
+    [
+     52.0,
+     27.2
+    ]
+   ],
+   "ancho": 0.9,
+   "alto": 1.1,
+   "color": "#a9a83a",
+   "certeza": "foto",
+   "fuente": "Fotografías oficiales de la escuela (esiatec.ipn.mx: Instalaciones, Historia e Inicio). Trazo aproximado."
+  },
+  {
+   "id": "escultura-jardin",
+   "tipo": "volumen",
+   "p": [
+    36.5,
+    34.6
+   ],
+   "medidas": [
+    0.5,
+    0.5,
+    1.9
+   ],
+   "color": "#9aa0a2",
+   "certeza": "foto",
+   "fuente": "Fotografías oficiales de la escuela (esiatec.ipn.mx: Instalaciones, Historia e Inicio). Pieza metálica pequeña entre setos. Forma esquemática."
+  },
+  {
+   "id": "arriate-n1",
+   "tipo": "seto",
+   "eje": [
+    [
+     26.9,
+     -26.6
+    ],
+    [
+     26.5,
+     -25.1
+    ],
+    [
+     25.4,
+     -24.0
+    ],
+    [
+     23.9,
+     -23.6
+    ],
+    [
+     22.4,
+     -24.0
+    ],
+    [
+     21.3,
+     -25.1
+    ],
+    [
+     20.9,
+     -26.6
+    ],
+    [
+     21.3,
+     -28.1
+    ],
+    [
+     22.4,
+     -29.2
+    ],
+    [
+     23.9,
+     -29.6
+    ],
+    [
+     25.4,
+     -29.2
+    ],
+    [
+     26.5,
+     -28.1
+    ],
+    [
+     26.9,
+     -26.6
+    ]
+   ],
+   "ancho": 0.8,
+   "alto": 0.7,
+   "color": "#6f9440",
+   "certeza": "plano",
+   "fuente": "Plano oficial de la escuela (esiatec.ipn.mx, Instalaciones), georreferenciado con seis edificios de OSM: residuo medio de 1.0 m. Arriate circular del jardín."
+  },
+  {
+   "id": "arriate-n2",
+   "tipo": "seto",
+   "eje": [
+    [
+     55.8,
+     -38.4
+    ],
+    [
+     55.45,
+     -37.1
+    ],
+    [
+     54.5,
+     -36.15
+    ],
+    [
+     53.2,
+     -35.8
+    ],
+    [
+     51.9,
+     -36.15
+    ],
+    [
+     50.95,
+     -37.1
+    ],
+    [
+     50.6,
+     -38.4
+    ],
+    [
+     50.95,
+     -39.7
+    ],
+    [
+     51.9,
+     -40.65
+    ],
+    [
+     53.2,
+     -41.0
+    ],
+    [
+     54.5,
+     -40.65
+    ],
+    [
+     55.45,
+     -39.7
+    ],
+    [
+     55.8,
+     -38.4
+    ]
+   ],
+   "ancho": 0.8,
+   "alto": 0.7,
+   "color": "#6f9440",
+   "certeza": "plano",
+   "fuente": "Plano oficial de la escuela (esiatec.ipn.mx, Instalaciones), georreferenciado con seis edificios de OSM: residuo medio de 1.0 m. Arriate del jardín."
+  },
+  {
+   "id": "andador-canchas",
+   "tipo": "sendero",
+   "eje": [
+    [
+     66.0,
+     -13.0
+    ],
+    [
+     67.8,
+     -26.0
+    ],
+    [
+     65.6,
+     -40.0
+    ],
+    [
+     66.6,
+     -54.0
+    ],
+    [
+     76.0,
+     -58.5
+    ]
+   ],
+   "ancho": 2.6,
+   "certeza": "plano",
+   "fuente": "Plano oficial de la escuela (esiatec.ipn.mx, Instalaciones), georreferenciado con seis edificios de OSM: residuo medio de 1.0 m. Franja pavimentada entre el jardín y la cancha."
+  },
+  {
+   "id": "seto-cafeteria",
+   "tipo": "seto",
+   "recto": true,
+   "eje": [
+    [
+     18.0,
+     -16.6
+    ],
+    [
+     40.0,
+     -20.9
+    ]
+   ],
+   "ancho": 0.8,
+   "alto": 0.7,
+   "certeza": "aproximado",
+   "fuente": "Borde entre el patio y el jardín; aproximado."
+  },
+  {
+   "id": "multicancha",
+   "tipo": "multicancha",
+   "poligono": [
+    [
+     70.1,
+     -43.3
+    ],
+    [
+     74.7,
+     -17.0
+    ],
+    [
+     110.3,
+     -23.3
+    ],
+    [
+     109.6,
+     -29.7
+    ],
+    [
+     106.3,
+     -49.9
+    ]
+   ],
+   "color": "#1f6fc4",
+   "borde": "#c4553f",
+   "certeza": "huella",
+   "fuente": "Huella de OpenStreetMap (ODbL 1.0). Fotografías oficiales de la escuela (esiatec.ipn.mx: Instalaciones, Historia e Inicio). Azul con margen terracota, zonas grises, líneas amarillas y porterías. El trazo de las líneas es aproximado."
+  },
+  {
+   "id": "contenedor",
+   "tipo": "volumen",
+   "p": [
+    84.6,
+    -11.4
+   ],
+   "medidas": [
+    6.1,
+    2.4,
+    2.6
+   ],
+   "giro": -0.176,
+   "color": "#eceef0",
+   "certeza": "foto",
+   "fuente": "Fotografías oficiales de la escuela (esiatec.ipn.mx: Instalaciones, Historia e Inicio). Contenedor blanco al sur de la cancha. Punto aproximado."
+  },
+  {
+   "id": "cajones-poniente",
+   "tipo": "cajones",
+   "semilla": 11,
+   "filas": [
+    {
+     "a": [
+      -94.4,
+      -2
+     ],
+     "b": [
+      -87.6,
+      40
+     ],
+     "hacia": -1
+    },
+    {
+     "a": [
+      -121.6,
+      3
+     ],
+     "b": [
+      -117,
+      42
+     ],
+     "hacia": 1
+    },
+    {
+     "a": [
+      -134.6,
+      14
+     ],
+     "b": [
+      -131.8,
+      46
+     ],
+     "hacia": 1
+    }
+   ],
+   "certeza": "plano",
+   "fuente": "Plano oficial de la escuela (esiatec.ipn.mx, Instalaciones), georreferenciado con seis edificios de OSM: residuo medio de 1.0 m. Hileras de autos en el plano. Las rayas y la ocupación son decorativas."
+  },
+  {
+   "id": "cajones-sur",
+   "tipo": "cajones",
+   "semilla": 12,
+   "filas": [
+    {
+     "a": [
+      10,
+      80.2
+     ],
+     "b": [
+      -34,
+      89
+     ],
+     "hacia": 1
+    },
+    {
+     "a": [
+      8,
+      91.8
+     ],
+     "b": [
+      -18,
+      97.8
+     ],
+     "hacia": 1
+    },
+    {
+     "a": [
+      8,
+      91.8
+     ],
+     "b": [
+      -18,
+      97.8
+     ],
+     "hacia": -1
+    },
+    {
+     "a": [
+      12,
+      103.6
+     ],
+     "b": [
+      -10,
+      108.8
+     ],
+     "hacia": -1
+    }
+   ],
+   "certeza": "plano",
+   "fuente": "Plano oficial de la escuela (esiatec.ipn.mx, Instalaciones), georreferenciado con seis edificios de OSM: residuo medio de 1.0 m. Decorativo en rayas y ocupación."
+  },
+  {
+   "id": "cajones-norte",
+   "tipo": "cajones",
+   "semilla": 13,
+   "filas": [
+    {
+     "a": [
+      102,
+      -60
+     ],
+     "b": [
+      98.8,
+      -83
+     ],
+     "cordon": true,
+     "hacia": 1
+    },
+    {
+     "a": [
+      91,
+      -64.4
+     ],
+     "b": [
+      87,
+      -92
+     ],
+     "hacia": 1
+    },
+    {
+     "a": [
+      80.8,
+      -62
+     ],
+     "b": [
+      74.4,
+      -91
+     ],
+     "cordon": true,
+     "hacia": -1
+    }
+   ],
+   "certeza": "plano",
+   "fuente": "Plano oficial de la escuela (esiatec.ipn.mx, Instalaciones), georreferenciado con seis edificios de OSM: residuo medio de 1.0 m. Decorativo en rayas y ocupación."
+  },
+  {
+   "id": "personas-explanada",
+   "tipo": "personas",
+   "poligono": [
+    [
+     4.9,
+     8.5
+    ],
+    [
+     6.6,
+     18.2
+    ],
+    [
+     4.6,
+     21.4
+    ],
+    [
+     1.4,
+     22.2
+    ],
+    [
+     -35.5,
+     31.4
+    ],
+    [
+     -35.4,
+     30.2
+    ],
+    [
+     -40.2,
+     6.9
+    ],
+    [
+     -64.2,
+     11.8
+    ],
+    [
+     -66.4,
+     2.2
+    ],
+    [
+     -40.0,
+     -4.6
+    ],
+    [
+     -0.9,
+     -13.4
+    ],
+    [
+     1.4,
+     -13.4
+    ]
+   ],
+   "huecos": [
+    [
+     -28.6,
+     24.6,
+     4.5
+    ]
+   ],
+   "cuantas": 34,
+   "semilla": 21,
+   "certeza": "decorativo",
+   "fuente": "Personas decorativas."
+  },
+  {
+   "id": "personas-patio",
+   "tipo": "personas",
+   "poligono": [
+    [
+     12.0,
+     -10.0
+    ],
+    [
+     18.0,
+     -13.0
+    ],
+    [
+     58.0,
+     -22.0
+    ],
+    [
+     68.0,
+     -20.0
+    ],
+    [
+     68.0,
+     -12.0
+    ],
+    [
+     56.0,
+     -14.0
+    ],
+    [
+     44.0,
+     -18.6
+    ],
+    [
+     22.0,
+     -14.0
+    ]
+   ],
+   "cuantas": 12,
+   "semilla": 22,
+   "certeza": "decorativo",
+   "fuente": "Personas decorativas."
+  },
+  {
+   "id": "personas-jardin",
+   "tipo": "personas",
+   "poligono": [
+    [
+     23.0,
+     38.6
+    ],
+    [
+     31.3,
+     34.6
+    ],
+    [
+     40.0,
+     33.3
+    ],
+    [
+     46.0,
+     34.4
+    ],
+    [
+     46.0,
+     35.2
+    ],
+    [
+     40.0,
+     34.0
+    ],
+    [
+     31.5,
+     35.4
+    ],
+    [
+     24.0,
+     39.2
+    ]
+   ],
+   "cuantas": 6,
+   "semilla": 23,
+   "certeza": "decorativo",
+   "fuente": "Personas decorativas."
+  }
+ ]
+}

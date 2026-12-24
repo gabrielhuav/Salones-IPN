@@ -1,7 +1,20 @@
 {
-  "fuente": "Sólo la Biblioteca coincide por nombre entre OSM y el croquis. OSM llama «Edificio 1», «Edificio 2» y «Edificio 3» a tres barras paralelas e iguales que no encajan con Gobierno, Posgrado e Informática del croquis; se conservan como construcciones sin identificar con su nombre de OSM.",
+  "fuente": "Dos láminas oficiales de la página Instalaciones de ESIME Culhuacán (consultadas el 23 de diciembre de 2026). El croquis numerado sólo coincide por nombre con OSM en la Biblioteca: sus edificios 1 a 9 siguen sin correspondencia segura. El mapa general (mapageneral.jpg) usa otros códigos y sí permite nombrar varias huellas por su posición; esas entradas llevan «fueraDelCroquis» y conservan su ID de OSM. OSM llama «Edificio 1», «Edificio 2» y «Edificio 3» a las tres barras de aulas.",
   "edificios": [
-    {"id": "edificio-10", "osm": ["way/174786401"], "pisos": 2, "pisosFuente": "Estimado; ni OSM ni el croquis dan niveles."}
+    {"id": "edificio-10", "osm": ["way/174786401"], "pisos": 2, "pisosFuente": "Estimado; ni OSM ni el croquis dan niveles."},
+    {"id": "osm-way-174786399", "osm": ["way/174786399"], "fueraDelCroquis": true, "nombre": "Edificio 1 · Aulas ICE", "corto": "60", "pisos": 4, "pisosFuente": "Cuatro niveles en la fotografía oficial de Instalaciones y por la sombra en la imagen aérea del 24 de febrero de 2025.", "nota": "Código 60 del mapa general."},
+    {"id": "osm-way-174786398", "osm": ["way/174786398"], "fueraDelCroquis": true, "nombre": "Edificio 2 · Aulas IC", "corto": "61", "pisos": 4, "pisosFuente": "Cuatro niveles por la fotografía oficial de Instalaciones (misma barra) y por la sombra en la imagen aérea del 24 de febrero de 2025.", "nota": "Código 61 del mapa general."},
+    {"id": "osm-way-174786397", "osm": ["way/174786397"], "fueraDelCroquis": true, "nombre": "Edificio 3 · Aulas IM", "corto": "62", "pisos": 4, "pisosFuente": "Cuatro niveles por la fotografía oficial de Instalaciones (misma barra) y por la sombra en la imagen aérea del 24 de febrero de 2025.", "nota": "Código 62 del mapa general."},
+    {"id": "osm-way-80893856", "osm": ["way/80893856"], "fueraDelCroquis": true, "nombre": "Edificio de Gobierno", "corto": "04", "pisos": 4, "pisosFuente": "Estimado en cuatro niveles por la sombra en la imagen aérea del 24 de febrero de 2025 y la fotografía de Commons de 2016; por confirmar.", "nota": "Código 04 del mapa general. OSM lo llama XHUPC-FM."},
+    {"id": "osm-way-174786404", "osm": ["way/174786404"], "fueraDelCroquis": true, "nombre": "Laboratorios ligeros", "corto": "70", "nota": "Código 70 del mapa general; nombre de OSM."},
+    {"id": "osm-way-627699231", "osm": ["way/627699231"], "fueraDelCroquis": true, "nombre": "Laboratorios pesados", "corto": "70", "nota": "Código 70 del mapa general; nombre de OSM."},
+    {"id": "osm-way-174786400", "osm": ["way/174786400"], "fueraDelCroquis": true, "nombre": "Gimnasio", "corto": "17", "pisosFuente": "Una nave alta; dos entrepisos estimados.", "nota": "Código 17 del mapa general."},
+    {"id": "osm-way-174786403", "osm": ["way/174786403"], "fueraDelCroquis": true, "nombre": "Vestidores de la alberca", "corto": "27", "pisos": 1, "pisosFuente": "Un nivel por la sombra en la imagen aérea del 24 de febrero de 2025.", "nota": "Código 27 del mapa general."},
+    {"id": "osm-way-174786405", "osm": ["way/174786405"], "fueraDelCroquis": true, "nombre": "Recursos materiales", "corto": "50", "pisos": 1, "pisosFuente": "Un nivel por la sombra en la imagen aérea del 24 de febrero de 2025.", "nota": "Código 50 del mapa general."},
+    {"id": "osm-way-174786406", "osm": ["way/174786406"], "fueraDelCroquis": true, "nombre": "Cafetería (según OSM)", "corto": "", "nota": "OSM la marca como amenity=cafe. En el mapa general el código 14, Cafetería, cae más al norte: falta confirmarlo."}
+  ],
+  "excluir": [
+    {"osm": "way/526601617", "motivo": "OSM traza una construcción en la plaza cívica; en la imagen aérea del 24 de febrero de 2025 ahí sólo hay piso de la plaza. Quitada el 24 de diciembre de 2026 por decisión de Gabriel."}
   ],
   "omitidos": [
     {"id": "edificio-01", "motivo": "Sin correspondencia segura en OSM."},

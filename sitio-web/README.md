@@ -12,14 +12,21 @@ GitHub Pages publica `docs/` de la rama `main` en <https://gabrielhuav.github.io
 
 - `mapas/index.html`: la portada de [mapas-ipn](../mapas-ipn/index.html) con enlaces `<slug>/`.
 - `mapas/escom/index.html`: [el visor autónomo de ESCOM](../campus-escom/Visor_ESCOM_autonomo.html) con tres cambios: `<html lang="es" data-copyright="fijo">`, sin la casilla del copyright y con el enlace «← Planteles del IPN». No lleva JSON: fuera de `http:` el visor usa la georreferencia y las rutas incrustadas.
-- `mapas/<plantel>/`: `index.html` y `mapa.js` de los siete croquis SVG, con el visor común en `mapas/comun/`.
+- `mapas/upiit/index.html`: [el visor autónomo de UPIIT](../campus-upiit/Visor_UPIIT_autonomo.html) con el enlace de regreso. Tras editar `campus-upiit/`, ejecuta `node campus-upiit/construir.mjs` antes de construir el sitio.
+- `mapas/upiip/index.html`: [el visor autónomo de UPIIP](../campus-upiip/Visor_UPIIP_autonomo.html) con el enlace de regreso. Tras editar `campus-upiip/`, ejecuta `node campus-upiip/construir.mjs` antes de construir el sitio.
+- `mapas/<plantel>/`: `index.html` y `mapa.js` de los croquis SVG, con el visor común en `mapas/comun/`.
+- `mapas/upiih/`: `Visor_UPIIH_autonomo.html` con aviso fijo, sin exportación y con enlace de regreso.
+
+- `mapas/<plantel>/`: `index.html` y `mapa.js` de los trece croquis SVG, con el visor común en `mapas/comun/`.
 
 No se publican GLB ni archivos `*_sin_marca`. El aviso de ESCOM vive en `campus-escom/app.js` (`copyrightLocked()`); después de tocar `app.js` hay que ejecutar `node campus-escom/build.mjs` y volver a construir el sitio. Los croquis SVG muestran el aviso desde `mapas-ipn/visor.js`.
 
 ## Publicar
 
 1. `node sitio-web/construir.mjs` y `node sitio-web/verificar.mjs`.
-2. Revisa con `node sitio-web/servir.mjs` los ocho planteles y `privacidad.html`.
+2. Revisa con `node sitio-web/servir.mjs` todos los planteles y `privacidad.html`.
+
+2. Revisa con `node sitio-web/servir.mjs` los catorce planteles y `privacidad.html`.
 3. Confirma `docs/mapas/` y abre un PR hacia `main`. Publicar es que llegue a `main`; GitHub Pages despliega solo.
 4. Tras el despliegue, comprueba la página pública, el aviso fijo, la consola y que `privacidad.html` siga respondiendo igual.
 

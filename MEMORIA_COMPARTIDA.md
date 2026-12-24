@@ -103,3 +103,132 @@ Petición de Gabriel: que los ocho planteles coincidan entre la app Android y Gi
 - **Correcciones detectadas en la validación visual:** se reubicaron dentro del polígono `data.site` dos setos poniente y un extremo de hilera (`referencia-zona-1.js`) y un árbol sureste (`referencia-zona-3.js`) que quedaban fuera de la barda perimetral; además se ajustaron las coordenadas de `OBSERVADO` en `fachadas-vista.js` (`LAB` 6 paneles solares al oriente de los lucernarios, `1` y `GOB`) para que ninguna pieza se omita silenciosamente.
 - **Evidencia:** `ESCOM_IPN.glb` **4.02 MB** (`4 015 308` bytes; sin marca `3.90 MB`), BBox global exacto `[-150, 155] × [-185, 170]`, `extensionsUsed: ['KHR_materials_unlit']`. Todos los verificadores y los 41 assets en APK/AAB comprobados byte a byte.
 - **Alcance en Salones UAM:** la unificación aplica a ESCOM en Salones IPN. En Salones UAM, la capa de vista de Azcapotzalco sigue siendo sólo web salvo que en su repositorio decidan adoptar el mismo horneado de `InstancedMesh` y tonos `AZOTEAS`.
+
+## UPIBI · detalle por 50 zonas · 24 de diciembre de 2026
+
+Petición de Gabriel: que los planteles del IPN tengan el detalle de los de la UAM, revisados por 50 zonas. En UPIBI faltaba arquitectura por edificio. Registro completo en [campus-upibi/REVISION_50_ZONAS_DETALLE_2026-12-24.md](campus-upibi/REVISION_50_ZONAS_DETALLE_2026-12-24.md).
+
+- **Cómo:** `campus-upibi/detalle.mjs` añade `entorno.piezas` a la maqueta y `piezasDeDetalle()` de `escena.js` las dibuja. El mecanismo es genérico: otro plantel puede tener su propio `detalle.mjs`. Los otros seis planteles generados conservan `maqueta.json` y plano idénticos.
+- **Qué cambió:** fachadas y azoteas de los seis edificios y del CIIEMAD, patios interiores, andadores techados, patio de mesas, 140 cajones, canchas y pista en su sitio, construcciones menores, muros interiores y arbolado corregido. Huellas, IDs, límites del plano y georreferencia no cambian.
+- **Regla nueva:** ninguna copa sobre canchas o construcciones y ninguna pieza sin apoyo; lo comprueba `campus-upibi/verificar-detalle.mjs`.
+- **Pendiente de Gabriel:** asignar los IDs del croquis a las huellas, corregir el octágono del Edificio 2 en el croquis y mover tres anexos corridos.
+- **Visto de paso:** `rayas()` de `escena.js` orienta las caras hacia abajo y las líneas de cancha se ven oscuras en los demás planteles. No se tocó.
+
+## Detalle propio por plantel en el generador · 24 de diciembre de 2026
+
+Petición de Gabriel: que cada plantel del IPN tenga el nivel de detalle de los modelos de la UAM, revisado en 50 zonas. UPIICSA estrena un mecanismo opcional del generador: `campus-<slug>/detalle-propio.mjs` deja primitivas en `entorno.detallePropio` y `escena.js` las dibuja. Sin ese archivo, las maquetas salen idénticas (comprobado en los otros seis planteles). Registro en [campus-upiicsa/REVISION_50_ZONAS_2026-12-24.md](campus-upiicsa/REVISION_50_ZONAS_2026-12-24.md).
+
+- **App y web:** el detalle entra al GLB y al PNG, así que la app Android también lo muestra. GLB de UPIICSA: de 7.7 a 10.0 MB. Falta probarlo en teléfono.
+- **Google Maps no se usa como fuente** de las maquetas; sus condiciones no lo permiten. Sí Esri, OSM, planos del IPN y fotos con licencia libre.
+- **Alcance en Salones UAM:** sin cambios; aquel repositorio modela cada campus con su propio código.
+
+## Detalle por 50 zonas de UPIITA · 24 de diciembre de 2026
+
+- UPIITA estrena `campus-upiita/detalle-50-zonas.mjs`: fachada propia por edificio, pasillos, escaleras, azoteas, patios, accesos y estacionamiento. El registro por zona, con lo observado y lo ilustrativo, está en [DETALLE_50_ZONAS.md](campus-upiita/DETALLE_50_ZONAS.md).
+- El generador sólo llama a ese archivo si existe, así que los demás planteles salen igual.
+- **Alcance en Salones UAM:** ninguno. La app de Android del IPN toma la maqueta nueva desde los archivos del repositorio.
+
+## Detalle por piezas en ESIME Zacatenco · 24 de diciembre de 2026
+
+Petición de Gabriel: que los planteles del IPN tengan el detalle de los de la UAM. ESIME Zacatenco estrena `generador-planteles/detalle-fino.js`, que dibuja piezas parametrizadas desde `campus-esime-zacatenco/detalle-50-zonas.json`. Los demás planteles generados no cambian. Registro, fuentes y pendientes en [DETALLE_50_ZONAS_2026-12-24.md](campus-esime-zacatenco/DETALLE_50_ZONAS_2026-12-24.md). La georreferencia, el encuadre y los identificadores se conservan; se agregan `pesados-1` y `udi`. **Alcance en Salones UAM:** ninguno; el formato es reutilizable si se quiere detallar una maqueta generada desde OSM.
+
+## ESIME Azcapotzalco al detalle de las unidades UAM · 24 de diciembre de 2026
+
+Petición de Gabriel: que cada campus del IPN tenga el detalle de los de la UAM, con mejoras muy visibles y revisión en 50 zonas. Rama `detalle/esime-azcapotzalco`. Registro por zona en [campus-esime-azcapotzalco/REVISION_50_ZONAS_2026-12-24.md](campus-esime-azcapotzalco/REVISION_50_ZONAS_2026-12-24.md).
+
+- **Qué cambió.** Volúmenes, cubiertas y fachadas propias en los edificios 1 a 6, 8 y 10; once construcciones que OSM no traza; reja, accesos, andadores, patios y cancha cubierta. El GLB pasa de 49,028 a 117,821 triángulos (Lerma tiene 117,843). IDs, huellas, georreferencia y encuadre sin cambios.
+- **Regla de fuentes.** Google Maps y Street View sólo se consultaron a la vista. Las posiciones salen de OSM, de los datos ya derivados de Esri y de relaciones entre huellas.
+- **Código común.** `construir-maqueta.mjs` y `escena.js` aceptan un detalle por plantel opcional; el visor muestra un aviso fijo de copyright en todos.
+- **Alcance en Salones UAM.** Los datos son de este plantel. La comprobación de piezas flotantes de `verificar-detalle.mjs` puede servir en Salones UAM si allí se decide usarla.
+
+## Detalle de ESCOM por 50 zonas · 24 de diciembre de 2026
+
+Petición de Gabriel (23 dic): igualar el detalle de los campus del IPN con el de la UAM, 50 zonas por campus. Rama `detalle/escom`. [Registro por zona](campus-escom/REVISION_DETALLE_50_ZONAS_2026-12-24.md).
+
+- **Decisión:** las 50 zonas son lugares del plantel, no celdas; el detalle entra en `world`, así que viaja en el GLB y en el plano 2D (Android incluido), y cada grupo `Zona50_NN_…` lleva evidencia y fuente. Huellas, IDs, rutas, georreferencia y límites del PNG sin cambios.
+- **Corrección:** troncos y copas fuera de las tres canchas y de los edificios (visor, GLB y plano).
+- **Evidencia:** GLB de 4,0 a 14,3 MB y de unos 128 000 a unos 310 000 triángulos con la capa horneada; mallas de `world` de 4 700 a 2 300. Verificadores de ESCOM y del sitio en verde. **Sin probar en un teléfono:** revisar tiempo de carga y memoria antes de publicar en tiendas.
+- **Supuestos y pendientes:** en el registro (puentes 1 y 2, andador norte, estacionamiento oriente, color de azoteas).
+- **Alcance en Salones UAM:** `taller-zonas.js` y la regla de árboles fuera de canchas son reutilizables; no se tocó su repositorio.
+
+## UPIIH · mapa 3D nuevo en 50 zonas · 24 de diciembre de 2026
+
+Rama `detalle/upiih`. Petición de Gabriel: agregar las escuelas del IPN que faltan, con 50 zonas por campus. UPIIH tiene carpeta, visor y comprobador propios (`verificar-campus-upiih.mjs`) y no pasa por `generador-planteles/`, porque Esri y OSM no estaban disponibles.
+
+- **Base:** croquis y fotos del Programa Interno de Protección Civil del CECyT 16, ajustados a los centros de ocho edificios en OSM. Error interno de 2.58 m. Google Maps no se usó.
+- **Certeza a la vista:** cada elemento lleva fuente, evidencia y una letra (A documentado, B parcial, C aproximado, D ilustrativo). Lo C se dibuja con contorno ámbar punteado. Es reutilizable en Salones UAM para sedes sin levantamiento.
+- **Sitio:** `sitio-web/` acepta planteles de tipo `visor`, con su propio visor 3D autónomo.
+- **Pendiente:** contraste con Esri y OSM, lindero del predio, desniveles, Cafetería UPIIH, selector de ESCOM e integración en la app. Ver `campus-upiih/FUENTES.md`.
+
+## UPIIP Palenque · mapa nuevo por 50 zonas · 24 de diciembre de 2026
+
+Petición de Gabriel: mapas de las escuelas que faltan, al detalle de la UAM y por 50 zonas. `campus-upiip/` tiene escena y visor propios porque OSM no traza el campus: el trazo se midió sobre Esri World Imagery (sin guardar imágenes) y cada pieza declara si es medida, aproximada o ilustrativa. `sitio-web/` admite el tipo `visor` para planteles con visor autónomo propio. Pendiente: nombres oficiales de los edificios, límite del predio y alta en la app. Ver [FUENTES.md](campus-upiip/FUENTES.md).
+
+## CICS Milpa Alta · plantel nuevo con traza aproximada · 24 de diciembre de 2026
+
+- **Alcance.** Maqueta 3D, plano 2D y croquis en [campus-cics-milpa-alta](campus-cics-milpa-alta/README.md), revisados por 50 zonas. La app Android todavía no lo incluye.
+- **Sin OSM ni Esri.** Esos dominios estaban bloqueados. Los nombres y el equipamiento salen de memorias y páginas oficiales. Posición, medidas y rumbo son aproximados, y así se marca en los datos, el documento y el visor.
+- **Generador.** `planteles.json` admite `propio` y `escena.js` dibuja `fachada`, `base` y `arquitectura` con `detalle-arquitectonico.js`. Los otros planteles no cambian.
+- **Hallazgo por revisar.** Las rayas de canchas y cajones de los otros siete planteles se dibujan de espaldas y se ven oscuras. `escena.js` ya acepta `haciaArriba`; falta activarlo y volver a exportarlos.
+
+## ESIA Tecamachalco: plantel nuevo por 50 zonas · 24 de diciembre de 2026
+
+Petición de Gabriel: hacer las escuelas del IPN que faltan con el detalle de los mapas de la UAM y revisarlas por 50 zonas. Rama `esia-tecamachalco-50-zonas`, desde `main` `fcbbbf8`. Registro en [campus-esia-tecamachalco/REVISION_50_ZONAS_2026-12-24.md](campus-esia-tecamachalco/REVISION_50_ZONAS_2026-12-24.md) y fuentes en [campus-esia-tecamachalco/FUENTES.md](campus-esia-tecamachalco/FUENTES.md).
+
+- **Noveno plantel del IPN:** croquis web, plano 2D, GLB, visor 3D y sede en la app con Mapa, 2D y 3D, sin rutas. 19 construcciones, 16 con nombre, y 45 piezas de explanada, jardines, canchas y estacionamientos.
+- **Generador:** `arquitectura.json` es un archivo opcional por plantel. Describe edificios con forma propia y piezas del conjunto, cada una con su certeza y su fuente; `arquitectura.js` las construye. Los otros siete planteles no lo tienen y su maqueta no cambia.
+- **Datos sin Overpass ni Esri:** `descargar_overture.py` lee OSM desde Overture Maps, y la altura del arbolado sale del mapa de dosel de Meta y WRI.
+- **Alcance en Salones UAM:** el formato de `arquitectura.json` y las dos fuentes abiertas sirven para sus planteles. Los datos son específicos del IPN.
+
+## UPIIZ Zacatecas · plantel nuevo por 50 zonas · 24 de diciembre de 2026
+
+Petición de Gabriel: mapas de las escuelas del IPN que faltaban, con el detalle de los de la UAM y revisión por 50 zonas.
+
+- **Datos (`campus-upiiz/`):** geometría de OpenStreetMap y huellas de Google Open Buildings y Microsoft, leídas de Overture Maps 2026-12-16.0. Fuente y licencia de cada huella en [FUENTES.md](campus-upiiz/FUENTES.md).
+- **Revisión:** las 50 zonas se compararon con dos fechas de Sentinel-2 a 10 m por píxel. Falta contrastarlas con imagen aérea de alta resolución y con el croquis oficial.
+- **Generador:** se tomaron sin cambios los archivos de la rama de ESIA Tecamachalco (PR 16) que admiten huellas de Overture y `arquitectura.json`. `documentar.mjs` acepta además `documento` en `correspondencia.json`, para textos propios del plantel; sin esa clave escribe lo mismo que antes.
+- **Verificador:** un plantel puede tener cero árboles cuando su referencia declara la lista de copas vacía.
+- **Alcance en Salones UAM:** ninguno. La app Android de Salones IPN todavía no incluye este plantel.
+
+## Escuelas de Zacatenco · 24 de diciembre de 2026
+
+Petición de Gabriel: sumar las demás escuelas de la Unidad Adolfo López Mateos con 50 zonas cada una. Rama `detalle/zacatenco-escuelas`.
+
+- **Mapas nuevos:** ENCB Zacatenco, ESIA Zacatenco, ESIQIE, ESFM, ESIT y UPIEM, con maqueta, GLB, PNG, croquis web, revisión por 50 zonas y detalle por piezas. Fuentes: OpenStreetMap (respaldos de Politécnico Open World y Overture Maps), planos y fotos oficiales del IPN, y altura de dosel de Meta/WRI.
+- **Analogías:** los edificios 6 a 9 y el resto del Z siguen a los 1 a 5 y Z de ESIME, de la misma planta. Falta confirmar sus niveles en campo.
+- **Límite por decidir:** el polígono de trabajo de ESIME Zacatenco cruza la mitad sur del edificio de la ESIT (unos 3 970 m²). ESIME no dibuja ese edificio, así que no está repetido.
+- **Alcance:** no entran todavía a la app ni a la portada del sitio. Al fusionar sí aparecerían en `mapas/modelos/`. Los siete planteles anteriores no cambian. No aplica a Salones UAM.
+
+## Escuelas de la zona de Ticomán · 24 de diciembre de 2026
+
+Petición de Gabriel: hacer las escuelas del IPN que faltan y revisar cada una en 50 zonas con el detalle de Salones UAM. Se agregan **ESIA Ticomán, EST, ENMyH y ENBA** al croquis web y al visor de maquetas.
+
+- **Fuentes:** Overture Maps `2026-12-16.0` (OSM y Microsoft), Google Open Buildings v3 para contrastar y el croquis oficial de cada escuela. No se guarda ninguna imagen.
+- **Zonas:** 50 de igual área por predio, todas adentro, con tabla de fuente, contraste, cambio y pendiente en `REVISION_50_ZONAS_2026-12-24.md`.
+- **Pendiente:** el muestreo aéreo del arbolado y las azoteas, y el alta de las cuatro escuelas en el enum `Unidad` de la app. Salones UAM no cambia.
+
+## UPIIG Guanajuato: plantel nuevo por 50 zonas · 24 de diciembre de 2026
+
+Petición de Gabriel: hacer las escuelas del IPN que faltan con el detalle de los mapas de la UAM, en 50 zonas. Rama `detalle/upiig`, desde `main` `fcbbbf8`. Fuentes y límites en [campus-upiig/FUENTES.md](campus-upiig/FUENTES.md).
+
+- **Plantel nuevo:** croquis web, plano 2D, GLB, visor 3D y sede en la app con Mapa, 2D y 3D, sin rutas. 34 construcciones; tres edificios con nombre (Biblioteca, Cafetería y Polifuncional) y el resto sin identificar, con una pista de su uso.
+- **50 zonas dentro del predio:** `zonas.mjs` reparte el contorno, no su recuadro, en 50 zonas de igual superficie y anota qué hay en cada una y con qué fuente. Sirve para cualquier plantel generado.
+- **Alturas abiertas:** Google Open Buildings 2.5D Temporal da alturas y volúmenes que faltan en las huellas; aquí apareció la biblioteca triangular.
+- **Generador:** usa `arquitectura.js` y `descargar_overture.py` del PR 16 sin cambios. `exportar-nodo.mjs` exporta sin navegador.
+- **Alcance en Salones UAM:** `zonas.mjs` y la capa de alturas sirven para sus planteles generados.
+
+## Publicación de todas las escuelas superiores del IPN · 24 de diciembre de 2026
+
+- **Integrado:** escuelas de Zacatenco, Ticomán y Santo Tomás, UPIIG y los ajustes de ESCOM (puentes 1 y 2), Culhuacán, Ticomán, Zacatenco (UDI y límite con ESIT) y UPIBI (tres anexos).
+- **`fachada` en `correspondencia.json`:** si es texto (`paneles`, `modulo`) la dibuja `edificioDetallado` (CICS Milpa Alta); si es objeto, `cuerpoConFachada` (Santo Tomás).
+- **`opciones`:** `banquetaExterior` y `pretilDentro` quedan activas también en los cuatro ESIME, UPIBI, UPIICSA y UPIITA, con GLB y planos exportados de nuevo.
+- **App Android:** incluye ESCOM, ESIA Tecamachalco, los cuatro ESIME, UPIBI, UPIICSA, UPIITA y UPIIG. Las demás escuelas sólo están en la web.
+- **Alcance en Salones UAM:** ninguno.
+
+## Integración de los 32 planteles del IPN en la app Android · 24 de diciembre de 2026
+
+Petición de Gabriel: incorporar en la app móvil los 22 planteles que faltaban tras la publicación de las 32 escuelas superiores del IPN en GitHub Pages (`351de39`).
+
+- **App Android (`app-kmp`):** `Unidad` (`Tema.kt`), `copiarCampus` (`androidApp/build.gradle.kts`), `SedesTest.kt` y `.github/workflows/ci.yml` incluyen ahora los **32 planteles** (sólo ESCOM mantiene rutas y reconocimiento).
+- **Optimización de tamaño para Google Play:** se dejó de empaquetar `modelo_sin_marca.glb` en `app-kmp` (**−188 MB** sin comprimir) porque `Campus3D.android.kt` abre únicamente `modelo.glb` y oculta `Copyright_integrado_*` con `setLayerMask` en modo desarrollador. Los **129 assets** resultantes (`modelo.glb`, `plano_2d.png`, `plano_2d_sin_marca.png`, `georreferencia.json` × 32 + `escom/rutas.json`) mantienen intactas todas las funciones.
+- **Alcance en Salones UAM:** la misma eliminación de `modelo_sin_marca.glb` del empaquetado de `CopiarCampus` aplica si su `Campus3D.android.kt` ya oculta la marca por capa en Filament.

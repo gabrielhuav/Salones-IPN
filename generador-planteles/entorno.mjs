@@ -15,7 +15,7 @@ function distSeg([px, pz], [ax, az], [bx, bz]) {
   const t = l2 ? Math.max(0, Math.min(1, ((px - ax) * dx + (pz - az) * dz) / l2)) : 0;
   return Math.hypot(px - ax - dx * t, pz - az - dz * t);
 }
-const distAnillo = (p, a) => { let d = Infinity; for (let i = 0; i < a.length; i++) d = Math.min(d, distSeg(p, a[i], a[(i + 1) % a.length])); return d; };
+export const distAnillo = (p, a) => { let d = Infinity; for (let i = 0; i < a.length; i++) d = Math.min(d, distSeg(p, a[i], a[(i + 1) % a.length])); return d; };
 const distPolilinea = (p, l) => { let d = Infinity; for (let i = 1; i < l.length; i++) d = Math.min(d, distSeg(p, l[i - 1], l[i])); return d; };
 
 /** Posición (metros recorridos) de la proyección de p sobre el anillo, y su distancia. */
@@ -128,10 +128,10 @@ export function barda(predio, caminos, {alto = 2.4, accesoServicio = 7, accesoPe
 function azarDe(semilla) { let s = semilla >>> 0; return () => (s = (s * 1664525 + 1013904223) >>> 0) / 4294967296; }
 
 /**
- * Copas observadas en la imagen aérea (referencia-aerea.json) → árboles [x, z, radio]. La copa puede cubrir un camino o un cajón,
+ * Copas observadas en la imagen aérea (referencia-aerea.json) → árboles [x, z, radio] o [x, z, radio, altura medida]. La copa puede cubrir un camino o un cajón,
  * pero el tronco no: se corre hasta 3 m al punto libre más cercano y, si no hay, el árbol se omite.
  */
-export function arbolesObservados(copas, {predio, superficies, edificios, caminos, arbolesOsm = [], accesos = [], plazas = [], claros = [], anexos = []}) {
+export function arbolesObservados(copas, {predio, superficies, edificios, caminos, arbolesOsm = [], accesos = [], plazas = [], claros = [], anexos = [], copasLibres = false}) {
   const huellas = [...edificios, ...anexos].flatMap(e => (e.poligonos ?? [{exterior: e.poligono}]).map(p => ({a: p.exterior, m: e.tipo === 'cubierta' ? 0.6 : 2.4})));
   const juego = superficies.filter(s => ['cancha', 'pista', 'alberca'].includes(s.tipo)).flatMap(s => (s.poligonos ?? [{exterior: s.poligono}]).map(p => p.exterior));
   const enClaro = p => claros.some(c => p[0] >= Math.min(c[0], c[2]) && p[0] <= Math.max(c[0], c[2]) && p[1] >= Math.min(c[1], c[3]) && p[1] <= Math.max(c[1], c[3]));
@@ -150,11 +150,13 @@ export function arbolesObservados(copas, {predio, superficies, edificios, camino
     && !accesos.some(a => Math.hypot(a.x - p[0], a.z - p[1]) < 5)
     && !arbolesOsm.some(q => Math.hypot(q[0] - p[0], q[1] - p[1]) < 3.5)
     && !lista.some(q => Math.hypot(q[0] - p[0], q[1] - p[1]) < 3);
-  for (const [x, z, r] of copas) {
+  for (const [x, z, r, altura] of copas) {
     if (enClaro([x, z])) continue;
     let hallado = null;
     for (const d of [0, 1, 2, 3]) { for (let k = 0; k < (d ? 8 : 1) && !hallado; k++) { const p = [x + d * Math.cos(k * Math.PI / 4), z + d * Math.sin(k * Math.PI / 4)]; if (libre(p)) hallado = p; } if (hallado) break; }
-    if (hallado) lista.push([...hallado.map(r2), r]);
+    // copasLibres: la copa se achica para no entrar en construcciones ni canchas.
+    const holgura = a => Math.max(1.5, Math.min(r, ...a.filter(h => cerca(hallado, h.c)).map(h => distAnillo(hallado, h.a) + 0.2)));
+    if (hallado) lista.push([...hallado.map(r2), copasLibres ? r2(holgura([...H, ...J])) : r, ...(altura ? [altura] : [])]);
   }
   return lista;
 }
@@ -162,7 +164,7 @@ export function arbolesObservados(copas, {predio, superficies, edificios, camino
 /** Árboles ilustrativos en los jardines de OSM: rejilla con desplazamiento, con distancias mínimas a lo construido. */
 export function arbolesIlustrativos({predio, superficies, edificios, caminos, arbolesOsm, accesos = []}, {paso = 8.5, semilla = 20261219} = {}) {
   const azar = azarDe(semilla);
-  const jardines = superficies.filter(s => s.tipo === 'jardin').flatMap(s => s.poligonos);
+  const jardines = superficies.filter(s => s.tipo === 'jardin' && !s.sinArboles).flatMap(s => s.poligonos);
   const duras = superficies.filter(s => s.tipo !== 'jardin').flatMap(s => s.poligonos.map(p => p.exterior));
   const huellas = edificios.flatMap(e => e.poligonos.map(p => p.exterior));
   const lista = [];
@@ -226,14 +228,19 @@ export function cajones(superficies, edificios) {
       const libre = q => puntoEnAnillo(q, p.exterior) && !(p.interiores || []).some(h => puntoEnAnillo(q, h)) && !huellas.some(h => puntoEnAnillo(q, h));
       const rayas = [], plazas = [];
       const filas = [];
-      for (let v = -r.ancho / 2 + 0.5; v + 5 <= r.ancho / 2 - 0.3; v += 16) { filas.push(v); if (v + 11 + 5 <= r.ancho / 2 - 0.3) filas.push(v + 11); }
+      // Dato del croquis: una isla entre pasillos lleva dos filas espalda con espalda; una franja, una sola. Del fondo que quepa.
+      const util = s.isla || s.fila ? Math.min(r.ancho, area(p.exterior) / r.largo) : r.ancho;
+      const fondo = s.isla ? Math.min(5, util / 2 - 0.1) : s.fila ? Math.min(5, util - 0.2) : 5;
+      if (s.isla) filas.push(-fondo, 0);
+      else if (s.fila) filas.push(-fondo / 2);
+      else for (let v = -r.ancho / 2 + 0.5; v + 5 <= r.ancho / 2 - 0.3; v += 16) { filas.push(v); if (v + 11 + 5 <= r.ancho / 2 - 0.3) filas.push(v + 11); }
       for (const v0 of filas) {
         for (let u = -r.largo / 2 + 1; u + 2.5 <= r.largo / 2 - 1; u += 2.5) {
-          const esquinas = [[u, v0], [u + 2.5, v0], [u + 2.5, v0 + 5], [u, v0 + 5]].map(([a, b]) => aMundo(a, b));
+          const esquinas = [[u, v0], [u + 2.5, v0], [u + 2.5, v0 + fondo], [u, v0 + fondo]].map(([a, b]) => aMundo(a, b));
           if (!esquinas.every(libre)) continue;
-          plazas.push([...aMundo(u + 1.25, v0 + 2.5).map(r2), Math.round((r.angulo + Math.PI / 2) * 1e4) / 1e4]);
+          plazas.push([...aMundo(u + 1.25, v0 + fondo / 2).map(r2), Math.round((r.angulo + Math.PI / 2) * 1e4) / 1e4]);
           for (const uu of [u, u + 2.5]) {
-            const raya = [...aMundo(uu, v0), ...aMundo(uu, v0 + 5)].map(r2);
+            const raya = [...aMundo(uu, v0), ...aMundo(uu, v0 + fondo)].map(r2);
             if (!rayas.some(x => Math.abs(x[0] - raya[0]) < 0.05 && Math.abs(x[1] - raya[1]) < 0.05)) rayas.push(raya);
           }
         }
@@ -485,4 +492,45 @@ export function testeros(e) {
     }
   }
   return lista;
+}
+
+/**
+ * Banquetas por fuera de cada construcción (opción banquetaExterior de planteles.json). Cada muestra del contorno avanza hacia
+ * fuera hasta el ancho pedido o hasta topar con el lindero, otra construcción, una cancha, la vialidad o un auto.
+ * Devuelve por construcción tramos de parejas [punto al pie del muro, punto exterior].
+ */
+export function banquetas({edificios, predio, superficies, caminos, autos = [], accesos = [], ancho = 1.8}) {
+  const anillos = edificios.map(e => e.poligonos.map(p => p.exterior)), canchas = superficies.filter(s => ['cancha', 'pista'].includes(s.tipo)).flatMap(s => s.poligonos.map(p => p.exterior));
+  const viales = caminos.filter(c => c.tipo === 'servicio').map(c => c.puntos);
+  const enAuto = p => autos.some(([x, z, giro]) => { const dx = p[0] - x, dz = p[1] - z, c = Math.cos(giro), s = Math.sin(giro), u = dx * c - dz * s, v = dx * s + dz * c; return Math.max(Math.abs(u), Math.abs(v)) < 2.6 && Math.min(Math.abs(u), Math.abs(v)) < 1.2; });
+  const libre = (p, i) => predio.some(a => puntoEnAnillo(p, a) && distAnillo(p, a) > 0.35) && !dentroDeAlguno(p, anillos[i])
+    && !anillos.some((l, k) => k !== i && l.some(a => puntoEnAnillo(p, a) || distAnillo(p, a) < 0.05))
+    && !canchas.some(a => puntoEnAnillo(p, a) || distAnillo(p, a) < 0.3) && !viales.some(l => distPolilinea(p, l) < 2.7)
+    && !accesos.some(a => Math.hypot(p[0] - a.x, p[1] - a.z) < a.ancho / 2 + 0.3) && !enAuto(p);
+  return edificios.map((e, i) => {
+    if (e.tipo === 'cubierta') return null;
+    const tramos = [];
+    for (const a of anillos[i]) {
+      const n = a.length, normales = a.map((p, k) => normalHaciaFuera(p, a[(k + 1) % n], a)), muestras = [];
+      for (let k = 0; k < n; k++) {
+        const p = a[k], q = a[(k + 1) % n], largo = Math.hypot(q[0] - p[0], q[1] - p[1]), previa = normales[(k - 1 + n) % n], propia = normales[k];
+        // Esquina a inglete: la banqueta conserva su ancho en los dos lados.
+        const bx = previa[0] + propia[0], bz = previa[1] + propia[1], m = Math.hypot(bx, bz) || 1, coseno = Math.max(0.5, (bx * propia[0] + bz * propia[1]) / m);
+        muestras.push([p, [bx / m, bz / m], ancho / coseno]);
+        const pasos = Math.max(1, Math.round(largo / 1.2));
+        for (let j = 1; j < pasos; j++) muestras.push([[p[0] + (q[0] - p[0]) * j / pasos, p[1] + (q[1] - p[1]) * j / pasos], propia, ancho]);
+      }
+      const parejas = muestras.map(([p, u, tope]) => {
+        let d = 0;
+        for (let t = 0.1; t <= tope + 1e-6; t += 0.1) { if (!libre([p[0] + u[0] * t, p[1] + u[1] * t], i)) break; d = t; }
+        if (d > tope - 0.11 && libre([p[0] + u[0] * tope, p[1] + u[1] * tope], i)) d = tope;
+        return d >= 0.5 ? [p.map(r2), [r2(p[0] + u[0] * d), r2(p[1] + u[1] * d)]] : null;
+      });
+      // Se recorre el anillo desde un hueco para no partir un tramo en dos.
+      const hueco = parejas.indexOf(null), orden = hueco < 0 ? [...parejas, parejas[0]] : [...parejas.slice(hueco), ...parejas.slice(0, hueco)];
+      let actual = [];
+      for (const m of [...orden, null]) if (m) actual.push(m); else { if (actual.length > 1) tramos.push(actual); actual = []; }
+    }
+    return tramos.length ? {edificio: e.id, tramos} : null;
+  }).filter(Boolean);
 }

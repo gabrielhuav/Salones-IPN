@@ -1,0 +1,37 @@
+{
+  "descripcion": "ESIQIE · proyección local equirectangular desde el origen; geometría de OpenStreetMap, sin levantamiento.",
+  "plano": "plano_2d.png",
+  "ancho": 1600,
+  "alto": 1260,
+  "metrosPorUnidad": 1,
+  "superiorIzquierda": [
+    19.5027737256,
+    -99.1360069716
+  ],
+  "superiorDerecha": [
+    19.5027737256,
+    -99.1321950284
+  ],
+  "inferiorIzquierda": [
+    19.4999440325,
+    -99.1360069716
+  ],
+  "calibracion": {
+    "metodo": "x = (lon − lon0)·k·cos(lat0), z = −(lat − lat0)·k, con k = π·6378137/180. Las huellas se proyectan desde OSM con la misma fórmula, así que el plano y el GLB coinciden con OSM por construcción.",
+    "origen": [
+      19.501561,
+      -99.134101
+    ],
+    "encuadre": {
+      "xMin": -200,
+      "xMax": 200,
+      "zMin": -135,
+      "zMax": 180,
+      "pxPorMetro": 4
+    },
+    "baseOsm": "2026-12-05T00:52:59Z",
+    "independiente": false,
+    "incertidumbreAbsolutaMetros": null,
+    "advertencia": "La exactitud depende del trazado de OSM, que no se contrastó con imagen ni con medidas de campo. No hereda la incertidumbre de ESCOM."
+  }
+}

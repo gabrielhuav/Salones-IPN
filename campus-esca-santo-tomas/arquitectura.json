@@ -1,0 +1,1427 @@
+{
+ "nota": "Piezas propias de la escuela. certeza: huella (dato vectorial), plano (medido sobre el plano oficial), foto (se ve en foto, posición aproximada), aproximado o decorativo.",
+ "edificios": {},
+ "piezas": [
+  {
+   "id": "cancha-piso",
+   "tipo": "piso",
+   "certeza": "huella",
+   "fuente": "Cancha de OpenStreetMap (way/1189235721). La memoria del programa la describe para basquetbol y voleibol. Color aproximado.",
+   "poligono": [
+    [
+     -51.18,
+     -58.94
+    ],
+    [
+     -20.98,
+     -54.73
+    ],
+    [
+     -18.5,
+     -72.51
+    ],
+    [
+     -48.7,
+     -76.72
+    ]
+   ],
+   "color": "#6d8fa3",
+   "y": 0.146,
+   "capa": "cancha"
+  },
+  {
+   "id": "linea-cancha-1",
+   "tipo": "raya",
+   "certeza": "aproximado",
+   "fuente": "Cancha de OpenStreetMap (way/1189235721). La memoria del programa la describe para basquetbol y voleibol. Trazo de las líneas aproximado.",
+   "eje": [
+    [
+     -18.95,
+     -72.17
+    ],
+    [
+     -48.36,
+     -76.27
+    ],
+    [
+     -50.73,
+     -59.28
+    ],
+    [
+     -21.32,
+     -55.18
+    ],
+    [
+     -18.95,
+     -72.17
+    ]
+   ],
+   "color": "#f3f1e8",
+   "ancho": 0.1,
+   "y": 0.168
+  },
+  {
+   "id": "linea-cancha-2",
+   "tipo": "raya",
+   "certeza": "aproximado",
+   "fuente": "Cancha de OpenStreetMap (way/1189235721). La memoria del programa la describe para basquetbol y voleibol. Trazo de las líneas aproximado.",
+   "eje": [
+    [
+     -33.66,
+     -74.22
+    ],
+    [
+     -36.02,
+     -57.23
+    ]
+   ],
+   "color": "#f3f1e8",
+   "ancho": 0.1,
+   "y": 0.168
+  },
+  {
+   "id": "linea-cancha-3",
+   "tipo": "raya",
+   "certeza": "aproximado",
+   "fuente": "Cancha de OpenStreetMap (way/1189235721). La memoria del programa la describe para basquetbol y voleibol. Trazo de las líneas aproximado.",
+   "eje": [
+    [
+     -36.62,
+     -65.97
+    ],
+    [
+     -36.63,
+     -65.5
+    ],
+    [
+     -36.51,
+     -65.05
+    ],
+    [
+     -36.28,
+     -64.64
+    ],
+    [
+     -35.95,
+     -64.3
+    ],
+    [
+     -35.54,
+     -64.06
+    ],
+    [
+     -35.09,
+     -63.94
+    ],
+    [
+     -34.62,
+     -63.94
+    ],
+    [
+     -34.16,
+     -64.05
+    ],
+    [
+     -33.75,
+     -64.29
+    ],
+    [
+     -33.42,
+     -64.62
+    ],
+    [
+     -33.18,
+     -65.02
+    ],
+    [
+     -33.06,
+     -65.47
+    ],
+    [
+     -33.05,
+     -65.94
+    ],
+    [
+     -33.17,
+     -66.4
+    ],
+    [
+     -33.4,
+     -66.81
+    ],
+    [
+     -33.73,
+     -67.14
+    ],
+    [
+     -34.14,
+     -67.38
+    ],
+    [
+     -34.59,
+     -67.51
+    ],
+    [
+     -35.06,
+     -67.51
+    ],
+    [
+     -35.52,
+     -67.39
+    ],
+    [
+     -35.92,
+     -67.16
+    ],
+    [
+     -36.26,
+     -66.83
+    ],
+    [
+     -36.5,
+     -66.42
+    ],
+    [
+     -36.62,
+     -65.97
+    ]
+   ],
+   "color": "#f3f1e8",
+   "ancho": 0.1,
+   "y": 0.168
+  },
+  {
+   "id": "linea-cancha-4",
+   "tipo": "raya",
+   "certeza": "aproximado",
+   "fuente": "Cancha de OpenStreetMap (way/1189235721). La memoria del programa la describe para basquetbol y voleibol. Trazo de las líneas aproximado.",
+   "eje": [
+    [
+     -19.8,
+     -66.1
+    ],
+    [
+     -25.54,
+     -66.9
+    ],
+    [
+     -26.22,
+     -62.05
+    ],
+    [
+     -20.47,
+     -61.25
+    ],
+    [
+     -19.8,
+     -66.1
+    ]
+   ],
+   "color": "#f3f1e8",
+   "ancho": 0.1,
+   "y": 0.168
+  },
+  {
+   "id": "linea-cancha-5",
+   "tipo": "raya",
+   "certeza": "aproximado",
+   "fuente": "Cancha de OpenStreetMap (way/1189235721). La memoria del programa la describe para basquetbol y voleibol. Trazo de las líneas aproximado.",
+   "eje": [
+    [
+     -25.63,
+     -66.27
+    ],
+    [
+     -25.98,
+     -66.28
+    ],
+    [
+     -26.34,
+     -66.23
+    ],
+    [
+     -26.67,
+     -66.11
+    ],
+    [
+     -26.97,
+     -65.92
+    ],
+    [
+     -27.23,
+     -65.68
+    ],
+    [
+     -27.44,
+     -65.39
+    ],
+    [
+     -27.59,
+     -65.07
+    ],
+    [
+     -27.68,
+     -64.72
+    ],
+    [
+     -27.69,
+     -64.37
+    ],
+    [
+     -27.63,
+     -64.02
+    ],
+    [
+     -27.51,
+     -63.68
+    ],
+    [
+     -27.33,
+     -63.38
+    ],
+    [
+     -27.09,
+     -63.12
+    ],
+    [
+     -26.8,
+     -62.91
+    ],
+    [
+     -26.48,
+     -62.76
+    ],
+    [
+     -26.13,
+     -62.68
+    ]
+   ],
+   "color": "#f3f1e8",
+   "ancho": 0.1,
+   "y": 0.168
+  },
+  {
+   "id": "linea-cancha-6",
+   "tipo": "raya",
+   "certeza": "aproximado",
+   "fuente": "Cancha de OpenStreetMap (way/1189235721). La memoria del programa la describe para basquetbol y voleibol. Trazo de las líneas aproximado.",
+   "eje": [
+    [
+     -49.21,
+     -70.2
+    ],
+    [
+     -43.46,
+     -69.4
+    ],
+    [
+     -44.14,
+     -64.54
+    ],
+    [
+     -49.88,
+     -65.34
+    ],
+    [
+     -49.21,
+     -70.2
+    ]
+   ],
+   "color": "#f3f1e8",
+   "ancho": 0.1,
+   "y": 0.168
+  },
+  {
+   "id": "linea-cancha-7",
+   "tipo": "raya",
+   "certeza": "aproximado",
+   "fuente": "Cancha de OpenStreetMap (way/1189235721). La memoria del programa la describe para basquetbol y voleibol. Trazo de las líneas aproximado.",
+   "eje": [
+    [
+     -44.05,
+     -65.18
+    ],
+    [
+     -43.69,
+     -65.16
+    ],
+    [
+     -43.34,
+     -65.22
+    ],
+    [
+     -43.01,
+     -65.34
+    ],
+    [
+     -42.71,
+     -65.52
+    ],
+    [
+     -42.45,
+     -65.77
+    ],
+    [
+     -42.24,
+     -66.05
+    ],
+    [
+     -42.09,
+     -66.38
+    ],
+    [
+     -42.0,
+     -66.72
+    ],
+    [
+     -41.99,
+     -67.08
+    ],
+    [
+     -42.04,
+     -67.43
+    ],
+    [
+     -42.17,
+     -67.76
+    ],
+    [
+     -42.35,
+     -68.06
+    ],
+    [
+     -42.59,
+     -68.33
+    ],
+    [
+     -42.88,
+     -68.53
+    ],
+    [
+     -43.2,
+     -68.68
+    ],
+    [
+     -43.55,
+     -68.77
+    ]
+   ],
+   "color": "#f3f1e8",
+   "ancho": 0.1,
+   "y": 0.168
+  },
+  {
+   "id": "linea-cancha-v-1",
+   "tipo": "raya",
+   "certeza": "aproximado",
+   "fuente": "Cancha de OpenStreetMap (way/1189235721). La memoria del programa la describe para basquetbol y voleibol. Trazo de las líneas aproximado.",
+   "eje": [
+    [
+     -21.66,
+     -70.12
+    ],
+    [
+     -46.31,
+     -73.56
+    ],
+    [
+     -48.02,
+     -61.32
+    ],
+    [
+     -23.37,
+     -57.89
+    ],
+    [
+     -21.66,
+     -70.12
+    ]
+   ],
+   "color": "#e3c04a",
+   "ancho": 0.1,
+   "y": 0.172
+  },
+  {
+   "id": "linea-cancha-v-2",
+   "tipo": "raya",
+   "certeza": "aproximado",
+   "fuente": "Cancha de OpenStreetMap (way/1189235721). La memoria del programa la describe para basquetbol y voleibol. Trazo de las líneas aproximado.",
+   "eje": [
+    [
+     -33.99,
+     -71.84
+    ],
+    [
+     -35.69,
+     -59.6
+    ]
+   ],
+   "color": "#e3c04a",
+   "ancho": 0.1,
+   "y": 0.172
+  },
+  {
+   "id": "linea-cancha-v-3",
+   "tipo": "raya",
+   "certeza": "aproximado",
+   "fuente": "Cancha de OpenStreetMap (way/1189235721). La memoria del programa la describe para basquetbol y voleibol. Trazo de las líneas aproximado.",
+   "eje": [
+    [
+     -27.65,
+     -70.96
+    ],
+    [
+     -29.35,
+     -58.72
+    ]
+   ],
+   "color": "#e3c04a",
+   "ancho": 0.1,
+   "y": 0.172
+  },
+  {
+   "id": "linea-cancha-v-4",
+   "tipo": "raya",
+   "certeza": "aproximado",
+   "fuente": "Cancha de OpenStreetMap (way/1189235721). La memoria del programa la describe para basquetbol y voleibol. Trazo de las líneas aproximado.",
+   "eje": [
+    [
+     -40.33,
+     -72.72
+    ],
+    [
+     -42.03,
+     -60.49
+    ]
+   ],
+   "color": "#e3c04a",
+   "ancho": 0.1,
+   "y": 0.172
+  },
+  {
+   "id": "linea-cancha-v-5",
+   "tipo": "raya",
+   "certeza": "aproximado",
+   "fuente": "Cancha de OpenStreetMap (way/1189235721). La memoria del programa la describe para basquetbol y voleibol. Trazo de las líneas aproximado.",
+   "eje": [
+    [
+     -28.5,
+     -64.84
+    ],
+    [
+     -41.18,
+     -66.61
+    ]
+   ],
+   "color": "#e3c04a",
+   "ancho": 0.1,
+   "y": 0.172
+  },
+  {
+   "id": "piso-general",
+   "tipo": "piso",
+   "certeza": "aproximado",
+   "fuente": "La lámina oficial pinta las plazas de gris; el resto se dibuja como piso duro.",
+   "poligono": [
+    [
+     -109.41,
+     -49.76
+    ],
+    [
+     -112.4,
+     -27.56
+    ],
+    [
+     -77.23,
+     -22.68
+    ],
+    [
+     -77.21,
+     -22.68
+    ],
+    [
+     -77.19,
+     -22.68
+    ],
+    [
+     -77.17,
+     -22.67
+    ],
+    [
+     -77.15,
+     -22.66
+    ],
+    [
+     -77.14,
+     -22.65
+    ],
+    [
+     -77.12,
+     -22.64
+    ],
+    [
+     -77.11,
+     -22.62
+    ],
+    [
+     -77.09,
+     -22.61
+    ],
+    [
+     -77.08,
+     -22.59
+    ],
+    [
+     -77.07,
+     -22.57
+    ],
+    [
+     -77.07,
+     -22.56
+    ],
+    [
+     -77.06,
+     -22.54
+    ],
+    [
+     -77.06,
+     -22.52
+    ],
+    [
+     -77.05,
+     -22.5
+    ],
+    [
+     -77.05,
+     -22.48
+    ],
+    [
+     -77.06,
+     -22.46
+    ],
+    [
+     -91.2,
+     78.2
+    ],
+    [
+     112.37,
+     103.96
+    ],
+    [
+     72.99,
+     -81.53
+    ],
+    [
+     -65.12,
+     -103.97
+    ],
+    [
+     -73.91,
+     -45.05
+    ],
+    [
+     -73.91,
+     -45.04
+    ],
+    [
+     -73.92,
+     -45.02
+    ],
+    [
+     -73.92,
+     -45.0
+    ],
+    [
+     -73.93,
+     -44.98
+    ],
+    [
+     -73.94,
+     -44.97
+    ],
+    [
+     -73.96,
+     -44.95
+    ],
+    [
+     -73.97,
+     -44.94
+    ],
+    [
+     -73.99,
+     -44.92
+    ],
+    [
+     -74.0,
+     -44.91
+    ],
+    [
+     -74.02,
+     -44.9
+    ],
+    [
+     -74.04,
+     -44.9
+    ],
+    [
+     -74.06,
+     -44.89
+    ],
+    [
+     -74.07,
+     -44.89
+    ],
+    [
+     -74.09,
+     -44.88
+    ],
+    [
+     -74.11,
+     -44.88
+    ],
+    [
+     -74.13,
+     -44.89
+    ]
+   ],
+   "color": "#d3ccbf",
+   "y": 0.045
+  },
+  {
+   "id": "andador-poniente",
+   "tipo": "paso",
+   "certeza": "plano",
+   "fuente": "Lámina en perspectiva de escasto.ipn.mx (Conócenos, Instalaciones). Pasillo cubierto de losa guinda con columnas. La lámina oficial está en perspectiva y sin escala: su orden entre los edificios es el de la lámina y la medida es aproximada.",
+   "nombre": "Pasillo techado F, G y C",
+   "eje": [
+    [
+     -49.8,
+     -82.0
+    ],
+    [
+     -55.6,
+     -40.0
+    ],
+    [
+     -57.6,
+     -25.0
+    ],
+    [
+     -60.4,
+     -20.0
+    ],
+    [
+     -63.4,
+     3.0
+    ],
+    [
+     -62.4,
+     21.5
+    ]
+   ],
+   "ancho": 2.6,
+   "cada": 5,
+   "alto": 2.8,
+   "techo": "#8a3446",
+   "colores": [
+    "#d9d4c9"
+   ]
+  },
+  {
+   "id": "andador-central",
+   "tipo": "paso",
+   "certeza": "plano",
+   "fuente": "Lámina en perspectiva de escasto.ipn.mx (Conócenos, Instalaciones). Pasillo cubierto de losa guinda con columnas. La lámina oficial está en perspectiva y sin escala: su orden entre los edificios es el de la lámina y la medida es aproximada.",
+   "nombre": "Pasillo techado E y Auditorio",
+   "eje": [
+    [
+     -12.8,
+     -83.5
+    ],
+    [
+     -22.3,
+     -4.0
+    ],
+    [
+     -24.6,
+     26.2
+    ]
+   ],
+   "ancho": 2.6,
+   "cada": 5,
+   "alto": 2.8,
+   "techo": "#8a3446",
+   "colores": [
+    "#d9d4c9"
+   ]
+  },
+  {
+   "id": "andador-e",
+   "tipo": "paso",
+   "certeza": "plano",
+   "fuente": "Lámina en perspectiva de escasto.ipn.mx (Conócenos, Instalaciones). Pasillo cubierto de losa guinda con columnas. La lámina oficial está en perspectiva y sin escala: su orden entre los edificios es el de la lámina y la medida es aproximada.",
+   "nombre": "Pasillo techado frente a E",
+   "eje": [
+    [
+     -14.5,
+     -83.4
+    ],
+    [
+     21.2,
+     -77.6
+    ]
+   ],
+   "ancho": 2.6,
+   "cada": 5,
+   "alto": 2.8,
+   "techo": "#8a3446",
+   "colores": [
+    "#d9d4c9"
+   ]
+  },
+  {
+   "id": "andador-h",
+   "tipo": "paso",
+   "certeza": "plano",
+   "fuente": "Lámina en perspectiva de escasto.ipn.mx (Conócenos, Instalaciones). Pasillo cubierto de losa guinda con columnas. La lámina oficial está en perspectiva y sin escala: su orden entre los edificios es el de la lámina y la medida es aproximada.",
+   "nombre": "Pasillo techado G y H",
+   "eje": [
+    [
+     -80.6,
+     -35.6
+    ],
+    [
+     -57.6,
+     -32.6
+    ]
+   ],
+   "ancho": 2.6,
+   "cada": 5,
+   "alto": 2.8,
+   "techo": "#8a3446",
+   "colores": [
+    "#d9d4c9"
+   ]
+  },
+  {
+   "id": "andador-transversal",
+   "tipo": "paso",
+   "certeza": "plano",
+   "fuente": "Lámina en perspectiva de escasto.ipn.mx (Conócenos, Instalaciones). Pasillo cubierto de losa guinda con columnas. La lámina oficial está en perspectiva y sin escala: su orden entre los edificios es el de la lámina y la medida es aproximada.",
+   "nombre": "Pasillo techado Auditorio, D y B",
+   "eje": [
+    [
+     -55.0,
+     -32.2
+    ],
+    [
+     -6.4,
+     -26.0
+    ]
+   ],
+   "ancho": 2.6,
+   "cada": 5,
+   "alto": 2.8,
+   "techo": "#8a3446",
+   "colores": [
+    "#d9d4c9"
+   ]
+  },
+  {
+   "id": "andador-transversal-2",
+   "tipo": "paso",
+   "certeza": "plano",
+   "fuente": "Lámina en perspectiva de escasto.ipn.mx (Conócenos, Instalaciones). Pasillo cubierto de losa guinda con columnas. La lámina oficial está en perspectiva y sin escala: su orden entre los edificios es el de la lámina y la medida es aproximada.",
+   "nombre": "Pasillo techado entre D y B",
+   "eje": [
+    [
+     12.6,
+     -24.4
+    ],
+    [
+     32.2,
+     -21.8
+    ]
+   ],
+   "ancho": 2.6,
+   "cada": 5,
+   "alto": 2.8,
+   "techo": "#8a3446",
+   "colores": [
+    "#d9d4c9"
+   ]
+  },
+  {
+   "id": "cajones",
+   "tipo": "cajones",
+   "certeza": "aproximado",
+   "fuente": "Lámina en perspectiva de escasto.ipn.mx (Conócenos, Instalaciones). Tres zonas de estacionamiento, puestas junto a los caminos de servicio de OSM. El número de cajones es supuesto.",
+   "nombre": "Cajones de estacionamiento",
+   "filas": [
+    {
+     "a": [
+      -70.0,
+      48.9
+     ],
+     "b": [
+      -50.23,
+      52.08
+     ],
+     "hacia": -1
+    },
+    {
+     "a": [
+      -35.44,
+      54.46
+     ],
+     "b": [
+      -0.87,
+      60.02
+     ],
+     "hacia": -1
+    },
+    {
+     "a": [
+      14.0,
+      62.3
+     ],
+     "b": [
+      56.13,
+      68.08
+     ],
+     "hacia": -1
+    },
+    {
+     "a": [
+      -72.6,
+      -12.0
+     ],
+     "b": [
+      -79.8,
+      40.02
+     ],
+     "hacia": 1
+    }
+   ],
+   "semilla": 71
+  },
+  {
+   "id": "asta",
+   "tipo": "volumen",
+   "certeza": "plano",
+   "fuente": "Lámina en perspectiva de escasto.ipn.mx (Conócenos, Instalaciones). Asta de la plaza cívica. Sin bandera ni emblema.",
+   "nombre": "Asta de la plaza cívica",
+   "p": [
+    68.5,
+    49.5
+   ],
+   "medidas": [
+    0.16,
+    0.16,
+    11
+   ],
+   "giro": 0,
+   "color": "#e8e8e6"
+  },
+  {
+   "id": "asta-base",
+   "tipo": "volumen",
+   "certeza": "aproximado",
+   "fuente": "Base del asta, aproximada.",
+   "nombre": "Base del asta",
+   "p": [
+    68.5,
+    49.5
+   ],
+   "medidas": [
+    2.6,
+    2.6,
+    0.5
+   ],
+   "giro": 0.13,
+   "color": "#cbc6ba"
+  },
+  {
+   "id": "jardineras-plaza",
+   "tipo": "macetas",
+   "certeza": "plano",
+   "fuente": "Lámina en perspectiva de escasto.ipn.mx (Conócenos, Instalaciones). Jardineras de la plaza cívica. Número y lugar aproximados.",
+   "nombre": "Jardineras de la plaza",
+   "puntos": [
+    [
+     73.57,
+     51.64
+    ],
+    [
+     69.43,
+     54.92
+    ],
+    [
+     64.44,
+     53.22
+    ],
+    [
+     63.57,
+     47.07
+    ],
+    [
+     67.88,
+     44.03
+    ],
+    [
+     72.77,
+     46.03
+    ]
+   ]
+  },
+  {
+   "id": "muro-e",
+   "tipo": "volumen",
+   "certeza": "foto",
+   "fuente": "Lámina en perspectiva de escasto.ipn.mx (Conócenos, Instalaciones). Muro rojo junto al cubo de escalera del Edificio E. Sin emblema; medidas aproximadas.",
+   "nombre": "Muro rojo del Edificio E",
+   "p": [
+    -28.6,
+    -80.3
+   ],
+   "medidas": [
+    4.2,
+    0.35,
+    11.5
+   ],
+   "giro": 0.13,
+   "color": "#94414a"
+  },
+  {
+   "id": "torre-c",
+   "tipo": "volumen",
+   "certeza": "foto",
+   "fuente": "Lámina en perspectiva de escasto.ipn.mx (Conócenos, Instalaciones). Torre de concreto junto a la entrada del Edificio C. Sin escudo; medidas aproximadas.",
+   "nombre": "Torre de la entrada",
+   "p": [
+    8.5,
+    51.2
+   ],
+   "medidas": [
+    3.4,
+    2.0,
+    15.5
+   ],
+   "giro": 0.13,
+   "color": "#b9b4a8"
+  },
+  {
+   "id": "rotulo-d",
+   "tipo": "rotulo",
+   "certeza": "aproximado",
+   "fuente": "Rótulo de orientación.",
+   "texto": "D",
+   "y": 11.4,
+   "ancho": 4.5,
+   "color": "#741d3c",
+   "p": [
+    0.25,
+    -2.51
+   ],
+   "giroY": -0.13
+  },
+  {
+   "id": "rotulo-g",
+   "tipo": "rotulo",
+   "certeza": "aproximado",
+   "fuente": "Rótulo de orientación.",
+   "texto": "G",
+   "y": 11.4,
+   "ancho": 4.5,
+   "color": "#741d3c",
+   "p": [
+    -65.63,
+    -40.7
+   ],
+   "giroY": -0.15
+  },
+  {
+   "id": "rotulo-f",
+   "tipo": "rotulo",
+   "certeza": "aproximado",
+   "fuente": "Rótulo de orientación.",
+   "texto": "F",
+   "y": 8,
+   "ancho": 4.5,
+   "color": "#741d3c",
+   "p": [
+    -55.48,
+    -101.27
+   ],
+   "giroY": 2.98
+  },
+  {
+   "id": "rotulo-b",
+   "tipo": "rotulo",
+   "certeza": "aproximado",
+   "fuente": "Rótulo de orientación.",
+   "texto": "B",
+   "y": 8,
+   "ancho": 4.5,
+   "color": "#741d3c",
+   "p": [
+    46.38,
+    -84.29
+   ],
+   "giroY": 3.0
+  },
+  {
+   "id": "rotulo-esca",
+   "tipo": "rotulo",
+   "certeza": "aproximado",
+   "fuente": "Rótulo de orientación; no reproduce emblemas.",
+   "texto": "ESCA",
+   "p": [
+    -30.0,
+    42.2
+   ],
+   "y": 9.75,
+   "ancho": 9,
+   "giroY": -0.13,
+   "color": "#741d3c"
+  },
+  {
+   "id": "personas-patio",
+   "tipo": "personas",
+   "certeza": "decorativo",
+   "fuente": "Personas decorativas.",
+   "poligono": [
+    [
+     -10.0,
+     26.0
+    ],
+    [
+     18.0,
+     26.0
+    ],
+    [
+     10.0,
+     1.0
+    ],
+    [
+     -10.0,
+     -2.0
+    ],
+    [
+     -20.18,
+     -2.93
+    ],
+    [
+     -21.33,
+     12.24
+    ]
+   ],
+   "cuantas": 26,
+   "semilla": 72
+  },
+  {
+   "id": "personas-andador",
+   "tipo": "personas",
+   "certeza": "decorativo",
+   "fuente": "Personas decorativas.",
+   "poligono": [
+    [
+     -23.29,
+     -4.12
+    ],
+    [
+     -23.3,
+     -4.02
+    ],
+    [
+     -23.3,
+     -3.92
+    ],
+    [
+     -23.28,
+     -3.83
+    ],
+    [
+     -23.26,
+     -3.73
+    ],
+    [
+     -23.23,
+     -3.64
+    ],
+    [
+     -23.19,
+     -3.55
+    ],
+    [
+     -23.14,
+     -3.46
+    ],
+    [
+     -23.09,
+     -3.38
+    ],
+    [
+     -23.02,
+     -3.31
+    ],
+    [
+     -22.95,
+     -3.24
+    ],
+    [
+     -22.87,
+     -3.18
+    ],
+    [
+     -22.79,
+     -3.13
+    ],
+    [
+     -22.7,
+     -3.08
+    ],
+    [
+     -22.61,
+     -3.05
+    ],
+    [
+     -22.52,
+     -3.02
+    ],
+    [
+     -22.42,
+     -3.01
+    ],
+    [
+     -22.32,
+     -3.0
+    ],
+    [
+     -22.22,
+     -3.0
+    ],
+    [
+     -22.13,
+     -3.02
+    ],
+    [
+     -22.03,
+     -3.04
+    ],
+    [
+     -21.94,
+     -3.07
+    ],
+    [
+     -21.85,
+     -3.11
+    ],
+    [
+     -21.76,
+     -3.16
+    ],
+    [
+     -21.68,
+     -3.21
+    ],
+    [
+     -21.61,
+     -3.28
+    ],
+    [
+     -21.54,
+     -3.35
+    ],
+    [
+     -21.48,
+     -3.43
+    ],
+    [
+     -21.43,
+     -3.51
+    ],
+    [
+     -21.38,
+     -3.6
+    ],
+    [
+     -21.35,
+     -3.69
+    ],
+    [
+     -21.32,
+     -3.78
+    ],
+    [
+     -21.31,
+     -3.88
+    ],
+    [
+     -11.81,
+     -83.38
+    ],
+    [
+     -11.8,
+     -83.48
+    ],
+    [
+     -11.8,
+     -83.58
+    ],
+    [
+     -11.82,
+     -83.67
+    ],
+    [
+     -11.84,
+     -83.77
+    ],
+    [
+     -11.87,
+     -83.86
+    ],
+    [
+     -11.91,
+     -83.95
+    ],
+    [
+     -11.96,
+     -84.04
+    ],
+    [
+     -12.01,
+     -84.12
+    ],
+    [
+     -12.08,
+     -84.19
+    ],
+    [
+     -12.15,
+     -84.26
+    ],
+    [
+     -12.23,
+     -84.32
+    ],
+    [
+     -12.31,
+     -84.37
+    ],
+    [
+     -12.4,
+     -84.42
+    ],
+    [
+     -12.49,
+     -84.45
+    ],
+    [
+     -12.58,
+     -84.48
+    ],
+    [
+     -12.68,
+     -84.49
+    ],
+    [
+     -12.78,
+     -84.5
+    ],
+    [
+     -12.88,
+     -84.5
+    ],
+    [
+     -12.97,
+     -84.48
+    ],
+    [
+     -13.07,
+     -84.46
+    ],
+    [
+     -13.16,
+     -84.43
+    ],
+    [
+     -13.25,
+     -84.39
+    ],
+    [
+     -13.34,
+     -84.34
+    ],
+    [
+     -13.42,
+     -84.29
+    ],
+    [
+     -13.49,
+     -84.22
+    ],
+    [
+     -13.56,
+     -84.15
+    ],
+    [
+     -13.62,
+     -84.07
+    ],
+    [
+     -13.67,
+     -83.99
+    ],
+    [
+     -13.72,
+     -83.9
+    ],
+    [
+     -13.75,
+     -83.81
+    ],
+    [
+     -13.78,
+     -83.72
+    ],
+    [
+     -13.79,
+     -83.62
+    ]
+   ],
+   "cuantas": 22,
+   "semilla": 73
+  },
+  {
+   "id": "personas-plaza",
+   "tipo": "personas",
+   "certeza": "decorativo",
+   "fuente": "Personas decorativas.",
+   "poligono": [
+    [
+     66.65,
+     42.07
+    ],
+    [
+     60.64,
+     49.37
+    ],
+    [
+     62.21,
+     55.66
+    ],
+    [
+     73.6,
+     57.28
+    ],
+    [
+     74.42,
+     42.85
+    ]
+   ],
+   "cuantas": 12,
+   "semilla": 74
+  }
+ ]
+}

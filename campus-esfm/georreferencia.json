@@ -1,0 +1,37 @@
+{
+  "descripcion": "ESFM · proyección local equirectangular desde el origen; geometría de OpenStreetMap, sin levantamiento.",
+  "plano": "plano_2d.png",
+  "ancho": 1480,
+  "alto": 840,
+  "metrosPorUnidad": 1,
+  "superiorIzquierda": [
+    19.503547231,
+    -99.1356375351
+  ],
+  "superiorDerecha": [
+    19.503547231,
+    -99.1321114649
+  ],
+  "inferiorIzquierda": [
+    19.501660769,
+    -99.1356375351
+  ],
+  "calibracion": {
+    "metodo": "x = (lon − lon0)·k·cos(lat0), z = −(lat − lat0)·k, con k = π·6378137/180. Las huellas se proyectan desde OSM con la misma fórmula, así que el plano y el GLB coinciden con OSM por construcción.",
+    "origen": [
+      19.502604,
+      -99.1338745
+    ],
+    "encuadre": {
+      "xMin": -185,
+      "xMax": 185,
+      "zMin": -105,
+      "zMax": 105,
+      "pxPorMetro": 4
+    },
+    "baseOsm": "2026-12-05T00:52:59Z",
+    "independiente": false,
+    "incertidumbreAbsolutaMetros": null,
+    "advertencia": "La exactitud depende del trazado de OSM, que no se contrastó con imagen ni con medidas de campo. No hereda la incertidumbre de ESCOM."
+  }
+}

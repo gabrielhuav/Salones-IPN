@@ -8,7 +8,8 @@
   {
    "osm": null,
    "etiquetas": {
-    "name": "Polígono de trabajo"
+    "name": "Polígono de trabajo",
+    "note": "Recortado el 2026-12-24 en el límite sur y poniente del polígono de trabajo de ESIT (campus-esit). Los extremos de latitud y longitud no cambian, así que el origen y el encuadre son los mismos."
    },
    "puntos": [
     [
@@ -20,8 +21,20 @@
      -99.1354
     ],
     [
+     19.5004753,
+     -99.1335933
+    ],
+    [
      19.5005,
-     -99.133
+     -99.1334281
+    ],
+    [
+     19.5000091,
+     -99.1335336
+    ],
+    [
+     19.4998551,
+     -99.1327277
     ],
     [
      19.4996,

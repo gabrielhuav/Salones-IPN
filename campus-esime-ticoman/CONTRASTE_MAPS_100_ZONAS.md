@@ -1,5 +1,7 @@
 # ESIME Ticomán · Contraste de 100 zonas
 
+> **Histórico.** Esta tabla describe la lámina anterior del IPN. El 24 de diciembre de 2026 el croquis se rehízo con el plano actual, que cambia de lugar varias letras. Las anclas `edificio-c1`, `edificio-c2`, `edificio-c3`, `edificio-d`, `nave-contigua-hangar`, `plaza-central`, `jardin-posgrado`, `area-verde-d`, `estacionamiento-b` y `referencia-cecyt2` ya no existen en `mapa.js`. No conviene pasar oficinas de esta tabla al croquis nuevo sin confirmarlas.
+
 Consulta del 4 de diciembre de 2026. El directorio ilustrado del IPN proporciona las letras, las posiciones relativas y buena parte de las plantas. El informe distingue recintos, conjuntos de aulas y sectores concretos de los exteriores. Las anclas son los identificadores de `mapa.js`. «Superior» e «inferior» describen la lámina, y PB, P1, P2 y P3 sus niveles.
 
 ## Qué pudo cotejarse en Google Maps

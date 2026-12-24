@@ -1,0 +1,392 @@
+{
+ "titulo": "Escuela Nacional de Biblioteconomía y Archivonomía",
+ "url": "https://www.enba.ipn.mx/conocenos/instalaciones.html",
+ "consulta": "2026-12-24",
+ "descripcion": "Localiza los edificios A a E del croquis oficial, la explanada, los estacionamientos y los accesos, en calzada Ticomán 645.",
+ "fuente": "Croquis oficial de la ENBA y fotos de la página Instalaciones (sitio oficial del IPN, consulta del 24 de diciembre de 2026) y OpenStreetMap vía Overture Maps.",
+ "fuenteCorta": "croquis oficial de la ENBA",
+ "identificacion": "El croquis oficial nombra A Gobierno, B Aulas, C Biblioteca, D Salón de deporte y E Almacén, y da sus niveles. A coincide con la huella de OSM; B y C con huellas de Google Open Buildings; E con una de Microsoft. D sólo está en el croquis.",
+ "controles": [
+  [552, 337, -17.4, -11.3],
+  [598, 366, -5.1, -3.4],
+  [503, 519, -32.4, 36.1],
+  [458, 490, -42.8, 29.9],
+  [603, 194, -2.4, -53.6],
+  [668, 234, 16.1, -41.9],
+  [608, 336, -1.9, -13.1],
+  [540, 295, -20.4, -24.8],
+  [698, 37, 22.1, -97.5],
+  [811, 106, 54.5, -76.9],
+  [749, 209, 36.3, -48],
+  [637, 137, 4, -68.6],
+  [540, 553, -24.7, 48.2],
+  [592, 586, -8.5, 57.4],
+  [569, 620, -13.4, 65.9],
+  [516, 583, -29.5, 56.7],
+  [710, 13, 26.1, -105.4],
+  [829, 93, 59.3, -82.1],
+  [536, 547, -21.4, 45.1],
+  [597, 590, -3, 57.7],
+  [487, 757, -36.7, 105.4],
+  [398, 628, -59.3, 70.3]
+ ],
+ "edificios": [
+  {
+   "id": "gobierno",
+   "nombre": "A · Gobierno",
+   "corto": "A",
+   "osm": [
+    "way/986117407"
+   ],
+   "pisos": 2,
+   "pisosFuente": "Croquis oficial: planta baja y planta alta; building:levels=2 en OSM",
+   "estilo": {
+    "muro": "#f3f2ef",
+    "banda": "#e4e2dc",
+    "pretil": "#f3f2ef",
+    "remate": "#6d1f36",
+    "ventana": "#55616b",
+    "columnas": {
+     "color": "#6d1f36",
+     "cada": 5.6,
+     "ancho": 0.5,
+     "saliente": 0.32
+    }
+   },
+   "detalle": "Edificio A: Dirección, gestión escolar, cafetería, servicio médico y sala infantil Nahúm Pérez Paz.",
+   "nota": "Foto oficial: muros blancos con columnas y remate guinda, y un reloj en la esquina."
+  },
+  {
+   "id": "aulas",
+   "nombre": "B · Aulas",
+   "corto": "B",
+   "osm": [
+    "overture/585599b5-d695-49d3-b8bd-42a60ba26094"
+   ],
+   "pisos": 2,
+   "pisosFuente": "Croquis oficial: planta baja y planta alta",
+   "fuenteHuella": "Google Open Buildings v3",
+   "aproximado": true,
+   "estilo": {
+    "muro": "#f3f2ef",
+    "banda": "#e4e2dc",
+    "pretil": "#f3f2ef",
+    "remate": "#6d1f36",
+    "ventana": "#55616b",
+    "columnas": {
+     "color": "#6d1f36",
+     "cada": 5.6,
+     "ancho": 0.5,
+     "saliente": 0.32
+    }
+   },
+   "detalle": "Edificio B: Subdirección Académica, coordinaciones y aulas."
+  },
+  {
+   "id": "biblioteca",
+   "nombre": "C · Biblioteca Francisco Orozco Muñoz",
+   "corto": "C",
+   "m": [
+    [54.51, -76.89],
+    [22.12, -97.5],
+    [3.96, -68.61],
+    [36.35, -48.01]
+   ],
+   "pisos": 3,
+   "pisosFuente": "Croquis oficial: planta baja y pisos 1 y 2",
+   "fuenteHuella": "Google Open Buildings v3 (confianza 0.91)",
+   "estilo": {
+    "muro": "#f3f2ef",
+    "banda": "#e4e2dc",
+    "pretil": "#f3f2ef",
+    "remate": "#6d1f36",
+    "ventana": "#55616b",
+    "columnas": {
+     "color": "#6d1f36",
+     "cada": 5.6,
+     "ancho": 0.5,
+     "saliente": 0.32
+    }
+   },
+   "detalle": "Edificio C: biblioteca, El Cubo (salón de usos múltiples), laboratorios de cómputo, sala de cine y cubículos.",
+   "nota": "Foto oficial: tres niveles, columnas guinda y dos accesos con marquesina de vidrio hacia la explanada."
+  },
+  {
+   "id": "deporte",
+   "nombre": "D · Salón de deporte",
+   "corto": "D",
+   "px": [
+    [632, 162],
+    [655, 176],
+    [640, 198],
+    [617, 184]
+   ],
+   "pisos": 1,
+   "pisosFuente": "Foto oficial: módulo prefabricado de un nivel",
+   "fuenteHuella": "Croquis oficial",
+   "estilo": {
+    "muro": "#eceae3",
+    "azotea": "#dedfdb"
+   },
+   "detalle": "Edificio D del croquis oficial."
+  },
+  {
+   "id": "almacen",
+   "nombre": "E · Almacén",
+   "corto": "E",
+   "osm": [
+    "overture/fa55b9af-7c35-4d21-ba1a-8a898518840a"
+   ],
+   "pisos": 1,
+   "pisosFuente": "Estimado",
+   "fuenteHuella": "Microsoft ML Buildings (vía Overture)",
+   "aproximado": true,
+   "detalle": "Edificio E del croquis oficial."
+  },
+  {
+   "id": "vigilancia",
+   "nombre": "Caseta de vigilancia",
+   "corto": "Vigilancia",
+   "osm": [
+    "overture/86039c9f-2b44-469c-8102-c5cc6ffd1b47"
+   ],
+   "pisos": 1,
+   "pisosFuente": "Estimado",
+   "fuenteHuella": "Google Open Buildings v3",
+   "aproximado": true,
+   "estilo": {
+    "muro": "#6d1f36"
+   },
+   "detalle": "Caseta rotulada en el croquis oficial."
+  }
+ ],
+ "excluir": [
+  {
+   "osm": "overture/2409e5fa-e601-47eb-aac6-421b7c40c97e",
+   "motivo": "Cae sobre el estacionamiento adoquinado del croquis y de las fotos oficiales: detección errónea."
+  },
+  {
+   "osm": "overture/521fe1e9-f57e-4191-bb76-37d976bc8d86",
+   "motivo": "Cae sobre la explanada del croquis y de las fotos oficiales, que es un espacio abierto: detección errónea."
+  },
+  {
+   "osm": "overture/cc12aad0-b45b-462a-8dcc-9d9f317e81c7",
+   "motivo": "Está sobre el lindero norte."
+  },
+  {
+   "osm": "overture/b6c0980e-eeea-4789-a865-19b7e090841a",
+   "motivo": "Está sobre el lindero norte."
+  },
+  {
+   "osm": "overture/bddef27c-afc0-4dc3-8cab-95a8ce3d9811",
+   "motivo": "Detección automática sin correspondencia en el croquis oficial ni en OSM; queda por confirmar en sitio."
+  },
+  {
+   "osm": "overture/37ce01da-b6f7-420a-b150-7fe9a0b496ed",
+   "motivo": "El croquis dibuja ahí un registro en el estacionamiento."
+  }
+ ],
+ "pendientes": [
+  {
+   "id": "cisterna",
+   "en": [-12, -12],
+   "motivo": "Objeto pequeño entre A y B en el croquis, sin rótulo."
+  },
+  {
+   "id": "fachada-b",
+   "en": [-2, -33],
+   "motivo": "La foto del edificio de Aulas es parcial; se usan los mismos colores que en A y C."
+  },
+  {
+   "id": "orientacion-deporte",
+   "en": [6, -57],
+   "motivo": "Medida exacta del salón de deporte."
+  }
+ ],
+ "accesos": [
+  {
+   "id": "acceso-principal",
+   "nombre": "Acceso principal, calzada Ticomán",
+   "en": [-55.4, 76.5],
+   "vehicular": true
+  },
+  {
+   "id": "acceso-estacionamiento",
+   "nombre": "Acceso al estacionamiento",
+   "en": [-39.4, 101.2],
+   "vehicular": true
+  }
+ ],
+ "superficies": [
+  {
+   "id": "adoquin",
+   "nombre": "Andador y espacios comunes",
+   "tipo": "plaza",
+   "color": "#a98476",
+   "px": [
+    [650, 170],
+    [663, 160],
+    [745, 210],
+    [716, 262],
+    [690, 300],
+    [541, 541],
+    [503, 522],
+    [600, 366],
+    [612, 336],
+    [670, 234],
+    [643, 205]
+   ]
+  },
+  {
+   "id": "explanada",
+   "nombre": "Explanada, zona de seguridad",
+   "tipo": "cancha",
+   "rect": true,
+   "deporte": "volleyball",
+   "cesped": false,
+   "color": "#a5796b",
+   "px": [
+    [664, 165],
+    [720, 199],
+    [699, 232],
+    [646, 199]
+   ]
+  },
+  {
+   "id": "estacionamiento-adoquin",
+   "nombre": "Estacionamiento adoquinado",
+   "tipo": "estacionamiento",
+   "color": "#a98476",
+   "cajones": true,
+   "px": [
+    [466, 497],
+    [503, 520],
+    [533, 543],
+    [514, 584],
+    [463, 660],
+    [440, 650],
+    [404, 628]
+   ]
+  },
+  {
+   "id": "patio-acceso",
+   "tipo": "plaza",
+   "color": "#b7a99e",
+   "px": [
+    [402, 630],
+    [440, 651],
+    [463, 662],
+    [479, 692],
+    [463, 716],
+    [443, 697]
+   ]
+  },
+  {
+   "id": "estacionamiento-asfalto",
+   "nombre": "Estacionamiento",
+   "tipo": "estacionamiento",
+   "color": "#77797c",
+   "cajones": true,
+   "px": [
+    [517, 585],
+    [567, 619],
+    [488, 752],
+    [469, 726],
+    [480, 692],
+    [468, 662]
+   ]
+  }
+ ],
+ "objetos": [
+  {
+   "id": "mesas-andador",
+   "tipo": "mesa",
+   "repetirPx": [
+    [706, 264],
+    [693, 285],
+    [644, 363],
+    [615, 410],
+    [592, 447],
+    [568, 486]
+   ],
+   "giro": -1.0,
+   "sombrilla": "#2f63b8",
+   "fuente": "Símbolos azules del croquis; la foto de Gobierno muestra mesas con sombrillas en este andador"
+  },
+  {
+   "id": "mesas-explanada",
+   "tipo": "mesa",
+   "repetirPx": [
+    [731, 215],
+    [725, 228]
+   ],
+   "giro": -1.0,
+   "fuente": "Símbolo de mesas del croquis y foto de la explanada"
+  },
+  {
+   "id": "jardinera-andador",
+   "tipo": "jardinera",
+   "px": [
+    [560, 455],
+    [568, 460],
+    [556, 480],
+    [548, 475]
+   ],
+   "fuente": "Foto oficial del Edificio de Gobierno: jardinera blanca en el andador; posición aproximada"
+  }
+ ],
+ "rotulos": [
+  {
+   "edificio": "biblioteca",
+   "arista": [2, 3],
+   "texto": "ENBA",
+   "color": "#e8ebf2",
+   "ancho": 1.5,
+   "bajada": 8.75,
+   "t": 0.5,
+   "separacion": 0.3,
+   "placa": {
+    "ancho": 4.4,
+    "alto": 2.9,
+    "color": "#27365f",
+    "sube": 0.0,
+    "marquesina": "#c9d6dc"
+   },
+   "fuente": "Foto oficial del edificio de Biblioteca: dos accesos contiguos con reja azul, letrero ENBA y marquesina de vidrio; sitio exacto por confirmar"
+  },
+  {
+   "edificio": "biblioteca",
+   "arista": [2, 3],
+   "texto": "ENBA",
+   "color": "#e8ebf2",
+   "ancho": 1.5,
+   "bajada": 8.75,
+   "t": 0.6428571428571429,
+   "separacion": 0.3,
+   "placa": {
+    "ancho": 4.4,
+    "alto": 2.9,
+    "color": "#27365f",
+    "sube": 0.0,
+    "marquesina": "#c9d6dc"
+   },
+   "fuente": "Foto oficial del edificio de Biblioteca: dos accesos contiguos con reja azul, letrero ENBA y marquesina de vidrio; sitio exacto por confirmar"
+  }
+ ],
+ "arbolesPx": [
+  [636, 150, 3.4],
+  [671, 242, 3],
+  [660, 262, 3],
+  [628, 314, 3],
+  [463, 502, 3],
+  [406, 614, 3],
+  [681, 299, 1.8],
+  [658, 336, 1.8],
+  [628, 385, 1.8],
+  [601, 424, 1.8],
+  [578, 464, 1.8],
+  [551, 505, 1.8],
+  [534, 531, 1.8],
+  [648, 322, 1.8]
+ ]
+}

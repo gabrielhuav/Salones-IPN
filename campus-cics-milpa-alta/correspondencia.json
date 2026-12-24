@@ -1,0 +1,127 @@
+{
+  "fuente": "Los nombres salen de las memorias del CICS y del Manual de Organización; no hay huellas de OSM que asignar. Qué volumen es cada edificio está por confirmar.",
+  "edificios": [
+    {
+      "id": "edificio-gobierno",
+      "osm": [],
+      "fuentes": [
+        "memoria-2019-2021",
+        "memoria-2023",
+        "memoria-2017"
+      ]
+    },
+    {
+      "id": "edificio-clinicas",
+      "osm": [],
+      "fuentes": [
+        "manual",
+        "memoria-2017",
+        "memoria-2024"
+      ]
+    },
+    {
+      "id": "edificio-laboratorios",
+      "osm": [],
+      "fuentes": [
+        "manual",
+        "sepi",
+        "fotos-oficiales"
+      ]
+    },
+    {
+      "id": "edificio-metrologia",
+      "osm": [],
+      "fuentes": [
+        "manual",
+        "sepi",
+        "memoria-2017",
+        "memoria-2023"
+      ]
+    },
+    {
+      "id": "edificio-morfologia",
+      "osm": [],
+      "fuentes": [
+        "memoria-2017",
+        "memoria-2019-2021"
+      ]
+    },
+    {
+      "id": "modulo-bajo",
+      "osm": [],
+      "fuentes": [
+        "fotos-oficiales"
+      ]
+    },
+    {
+      "id": "aula-prefabricada-1",
+      "osm": [],
+      "fuentes": [
+        "memoria-2017",
+        "fotos-oficiales"
+      ]
+    },
+    {
+      "id": "aula-prefabricada-2",
+      "osm": [],
+      "fuentes": [
+        "memoria-2017"
+      ]
+    },
+    {
+      "id": "cuarto-de-bombas",
+      "osm": [],
+      "fuentes": [
+        "memoria-2017",
+        "memoria-2024"
+      ]
+    },
+    {
+      "id": "planta-de-emergencia",
+      "osm": [],
+      "fuentes": [
+        "memoria-2019-2021"
+      ]
+    },
+    {
+      "id": "bioterio",
+      "osm": [],
+      "fuentes": [
+        "memoria-2018"
+      ]
+    },
+    {
+      "id": "taller-mecanico",
+      "osm": [],
+      "fuentes": [
+        "memoria-2017"
+      ]
+    }
+  ],
+  "omitidos": [
+    {
+      "id": "auditorio",
+      "motivo": "Auditorio Dr. Luis López Antúnez: documentado, sin edificio ni nivel conocido."
+    },
+    {
+      "id": "biblioteca",
+      "motivo": "Documentada; edificio por confirmar."
+    },
+    {
+      "id": "quirofano",
+      "motivo": "Documentado; edificio por confirmar."
+    },
+    {
+      "id": "anfiteatro",
+      "motivo": "Documentado; edificio por confirmar."
+    },
+    {
+      "id": "almacen-rpbi",
+      "motivo": "Almacén de residuos biológico-infecciosos: documentado, lugar por confirmar."
+    },
+    {
+      "id": "barda",
+      "motivo": "No hay fuente de una barda perimetral; no se dibuja."
+    }
+  ]
+}

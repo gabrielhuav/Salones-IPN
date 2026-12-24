@@ -58,6 +58,9 @@ const ES_ACERO = /barandal|pasamanos|tubo|cercha|diagonal|costilla|cord[oó]n|po
 
 // ESCOM: piezas que se reconocen por su nombre (todas las mallas que comparten el material deben cumplirlo).
 const POR_NOMBRE_ESCOM = [
+  // Detalle de las 50 zonas (taller-zonas.js): el nombre ya dice el acabado.
+  ...['concreto', 'vidrio', 'metal', 'pintura', 'piedra', 'terracota', 'pasto', 'follaje', 'asfalto'].map(c => [new RegExp('^Z\\d\\d_' + c + '_'), c]),
+  [/^Z\d\d_hoja_/, 'follaje'], [/^Z\d\d_(azotea|suelo)_/, 'pintura'],
   [/_cubierta$/, 'azotea'],                 // cubiertas de los edificios (renderBuilding de architecture.js)
   [/^Base maqueta$/, 'piedra'],             // base de la maqueta fuera del predio: suelo neutro, no pasto
   [/_cuerpo_\d+$/, 'concreto'],            // cuerpos de los edificios

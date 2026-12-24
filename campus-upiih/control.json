@@ -1,0 +1,40 @@
+{
+  "descripcion": "Puntos de control para llevar el croquis del IPN (fig. 5.1 del Programa Interno de Protección Civil 2024-2025) a coordenadas geográficas, y para rectificar la foto aérea del mismo documento (fig. 3.2).",
+  "unidadesCroquis": "Píxeles de una captura del croquis a 2.61×; x a la derecha (este), y hacia abajo (sur).",
+  "origen": [20.1125, -98.8455],
+  "osm": {
+    "nota": "Centros de los objetos de OpenStreetMap publicados en la ficha de cada objeto en Mapcarta (consulta del 24 de diciembre de 2026). © colaboradores de OpenStreetMap, ODbL 1.0. Sólo son centros: no se tuvo acceso al trazado de las huellas.",
+    "puntos": [
+      {"id": "1", "way": 983724492, "nombre": "Edificio 1", "grados": [20.112174, -98.844491], "croquis": [1016, 428], "niveles": 4, "alto": 12},
+      {"id": "2", "way": 983724728, "nombre": "Edificio 2", "grados": [20.112174, -98.845604], "croquis": [693.5, 425], "niveles": 4, "alto": 12},
+      {"id": "3", "way": 983724729, "nombre": "Edificio 3", "grados": [20.112504, -98.8456], "croquis": [693, 319], "niveles": 4, "alto": 12},
+      {"id": "4", "way": 983724730, "nombre": "Edificio 4", "grados": [20.112887, -98.845598], "croquis": [687.5, 200], "niveles": 3, "alto": 9},
+      {"id": "5", "way": 983724731, "nombre": "Edificio 5", "grados": [20.113102, -98.845457], "croquis": [723.5, 126], "niveles": 4, "alto": 12},
+      {"id": "6", "way": 983728377, "nombre": "Laboratorios Pesados", "grados": [20.112315, -98.846501], "croquis": [407.5, 373], "niveles": 2, "alto": 8},
+      {"id": "7", "way": 983728376, "nombre": "Laboratorios ligeros", "grados": [20.112928, -98.846523], "croquis": [398.5, 172.5], "niveles": 2, "alto": 8},
+      {"id": "8", "way": 983728379, "nombre": "Cafeteria CECyT 16", "grados": [20.113277, -98.846124], "croquis": [528, 62]}
+    ],
+    "sinCroquis": [
+      {"id": "arcotecho", "way": 983728378, "nombre": "Arcotecho explanada laboratorios ligeros", "grados": [20.112977, -98.846118], "niveles": 1, "alto": 6},
+      {"id": "cancha-poniente", "way": 984444995, "nombre": "Cancha baloncesto IPN", "grados": [20.111356, -98.846551]},
+      {"id": "cancha-oriente", "way": 984444996, "nombre": "Cancha baloncesto IPN", "grados": [20.111353, -98.846351]},
+      {"id": "cafeteria-upiih", "way": 983728636, "nombre": "Cafeteria UPIIH", "grados": [20.115882, -98.843883]},
+      {"id": "campus", "way": 731794876, "nombre": "Ud. Prof. Interdisciplinaria de Ing. Campus Hidalgo UPIIH IPN", "grados": [20.113701, -98.842628]}
+    ]
+  },
+  "foto": {
+    "nota": "Correspondencias entre la foto aérea del IPN (fig. 3.2, píxeles de una captura a 3.29×) y el croquis. Homografía plana: ignora el desnivel del terreno.",
+    "puntos": [
+      ["Edificio 2, esquina SE", [613, 310], [784.5, 446.5]], ["Edificio 2, esquina SO", [320, 285], [601.5, 446.5]],
+      ["Edificio 1, esquina SO", [880, 352], [924.5, 449.5]], ["Edificio 1, esquina SE", [1312, 405], [1107.5, 449.5]],
+      ["Muro superior poniente, fin", [285, 430], [703, 627]], ["Muro superior centro, inicio", [375, 445], [752, 627]],
+      ["Muro superior centro, fin", [762, 512], [923, 627]], ["Muro superior oriente, inicio", [888, 540], [961, 627]],
+      ["Muro superior oriente, fin", [1428, 625], [1131, 627]], ["Muro inferior poniente, fin", [203, 482], [703, 682]],
+      ["Muro inferior centro, inicio", [297, 508], [752, 682]], ["Muro inferior centro, fin", [708, 580], [923, 682]],
+      ["Muro inferior oriente, inicio", [843, 612], [961, 682]], ["Plaza circular, centro", [815, 257], [853.5, 323]],
+      ["Edificio 3, esquina SE", [710, 245], [784.5, 340.5]], ["Edificio 5, esquina SE", [860, 180], [815, 147.5]],
+      ["Edificio 4, esquina SE", [773, 198], [779, 220.5]], ["Edificio 6, esquina SE", [213, 258], [482.5, 429.5]],
+      ["Edificio 6, esquina SO", [40, 235], [332.5, 429.5]]
+    ]
+  }
+}

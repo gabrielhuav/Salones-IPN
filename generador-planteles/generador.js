@@ -105,7 +105,8 @@ async function cargar(slug) {
   ver3d();
   history.replaceState(null, '', `?plantel=${slug}`);
   const ident = maqueta.edificios.filter(e => e.identificado).length;
-  estado(`${maqueta.unidad.nombre}: ${maqueta.edificios.length} construcciones, ${ident} identificadas en el croquis.\nPNG ${(xMax - xMin) * maqueta.unidad.plano.pxPorMetro}×${(zMax - zMin) * maqueta.unidad.plano.pxPorMetro}.`);
+  const aviso = maqueta.entorno?.detallesZonas?.aviso ?? maqueta.unidad.aviso ?? planteles[slug]?.aviso;
+  estado(`${maqueta.unidad.nombre}: ${maqueta.edificios.length} construcciones, ${ident} identificadas en el croquis.\nPNG ${(xMax - xMin) * maqueta.unidad.plano.pxPorMetro}×${(zMax - zMin) * maqueta.unidad.plano.pxPorMetro}.` + (aviso ? `\n${aviso}` : ''));
 }
 
 function actualizarRotulos() {
@@ -147,7 +148,9 @@ function ver3d() {
   controles.enabled = true;
   const cx = (xMin + xMax) / 2, cz = (zMin + zMax) / 2;
   controles.target.set(cx, 0, cz);
-  camara.position.set(cx - lado * 0.36, lado * 0.77, cz + lado * 0.93);
+  // En una ventana más alta que ancha (teléfono) la cámara se aleja lo necesario para que el plantel quepa.
+  const lejos = perspectiva.aspect >= 1 ? 1 : Math.max(1, (xMax - xMin) / lado * 1.55 / perspectiva.aspect);
+  camara.position.set(cx - lado * 0.36 * lejos, lado * 0.77 * lejos, cz + lado * 0.93 * lejos);
   controles.update();
   $('vista3d').setAttribute('aria-pressed', 'true');
   $('planta').setAttribute('aria-pressed', 'false');

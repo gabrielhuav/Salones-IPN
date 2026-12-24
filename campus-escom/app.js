@@ -10,6 +10,7 @@ import {createEfectos,formatoHora} from 'efectos';
 import {crearLotes,CAPA_PIEZAS} from 'lotes-vista';
 import {crearAcabado} from 'acabado-vista';
 import {crearVida} from 'vida-vista';
+import {ZONAS_ESCOM} from 'zonas-escom';
 import {AZOTEAS,ARBOLADO,HILERAS,ARBOLES,CLAROS,SETOS} from 'referencia-aerea';
 let escomArchitecture,focusBounds=null;
 
@@ -83,8 +84,23 @@ function building(b){
  escomArchitecture.renderBuilding(b,g);
  const r=b.rects[0];if(b.mapLabel!=='')label(b.mapLabel||b.id,X((r[0]+r[2])/2)+g.position.x,b.floors*data.storeyHeight+4,Z((r[1]+r[3])/2)+g.position.z);return g;
 }
+// Ningún tronco ni copa sobre las canchas: un árbol a menos de `r` m del borde se recorre hacia fuera por la orilla más próxima.
+function fueraDeCancha(x,z,r,edificios=[]){
+ for(const c of [...data.courts,...edificios]){const p=c.map(q=>[X(q[0]),Z(q[1])]);let d=Infinity,cx=0,cz=0;
+  for(let i=0;i<p.length;i++){const a=p[i],b=p[(i+1)%p.length],dx=b[0]-a[0],dz=b[1]-a[1],t=Math.max(0,Math.min(1,((x-a[0])*dx+(z-a[1])*dz)/(dx*dx+dz*dz))),qx=a[0]+t*dx,qz=a[1]+t*dz,e=Math.hypot(x-qx,z-qz);if(e<d){d=e;cx=qx;cz=qz;}}
+  const adentro=inside(x,z,p);if(!adentro&&d>=r)continue;
+  const s=adentro?-1:1,l=d||1;return [cx+(x-cx)/l*s*r,cz+(z-cz)/l*s*r];}
+ return [x,z];
+}
+// Alcance de una copa del arbolado: 1,4 veces su radio. Si no cabe junto a la cancha, el tronco se aparta a 3,1 m y la copa se reduce.
+function sinCancha(x0,z0,r0){const [x,z]=fueraDeCancha(x0,z0,3.1);let d=Infinity;for(const c of data.courts)for(let i=0;i<c.length;i++){const a=c[i],b=c[(i+1)%c.length],ax=X(a[0]),az=Z(a[1]),dx=X(b[0])-ax,dz=Z(b[1])-az,t=Math.max(0,Math.min(1,((x-ax)*dx+(z-az)*dz)/(dx*dx+dz*dz)));d=Math.min(d,Math.hypot(x-ax-t*dx,z-az-t*dz));}
+ // Y ni tronco dentro de un edificio ni copa metida en su fachada.
+ for(const b of data.buildings)for(const c of b.polygons){const p=c.map(q=>[X(q[0])+(b.offsetX||0),Z(q[1])+(b.offsetZ||0)]);let e=Infinity;for(let i=0;i<p.length;i++){const a=p[i],q=p[(i+1)%p.length],dx=q[0]-a[0],dz=q[1]-a[1],t=Math.max(0,Math.min(1,((x-a[0])*dx+(z-a[1])*dz)/(dx*dx+dz*dz)));e=Math.min(e,Math.hypot(x-a[0]-t*dx,z-a[1]-t*dz));}if(inside(x,z,p))return {x,z,r:0};d=Math.min(d,e*1.3);}
+ // Tampoco sobre los puentes altos.
+ for(const b of data.bridges){const ax=X(b.a[0]),az=Z(b.a[1]),dx=X(b.b[0])-ax,dz=Z(b.b[1])-az,t=Math.max(0,Math.min(1,((x-ax)*dx+(z-az)*dz)/(dx*dx+dz*dz))),e=Math.hypot(x-ax-t*dx,z-az-t*dz)-b.width/2;if(e<=0)return {x,z,r:0};d=Math.min(d,e*1.3);}
+ return {x,z,r:Math.min(r0,d/1.4)};}
 function tree(px,py,size=1,palm=false,elevation=0,planterOffset){
- const group=new THREE.Group();group.name=palm?'Palmera_editable':'Árbol_editable';group.position.set(X(px)+(planterOffset?.[0]||0),0,Z(py)+(planterOffset?.[1]||0));vegetation.add(group);
+ const group=new THREE.Group(),[tx,tz]=fueraDeCancha(X(px)+(planterOffset?.[0]||0),Z(py)+(planterOffset?.[1]||0),3.4*size,planterOffset?[]:data.buildings.flatMap(b=>b.polygons));group.name=palm?'Palmera_editable':'Árbol_editable';group.position.set(tx,0,tz);vegetation.add(group);
  registerEditable('tree_'+px+'_'+py,(palm?'Palmera':'Árbol')+' · '+Math.round(X(px))+', '+Math.round(Z(py))+' m','tree',group);
  if(planterOffset){
   const planter=new THREE.Group();planter.name='Alcorque_cuadrado';planter.rotation.y=data.campusYaw;group.add(planter);
@@ -99,9 +115,9 @@ function tree(px,py,size=1,palm=false,elevation=0,planterOffset){
   }
   return;
  }
- const x=0,z=0,trunk=new THREE.Mesh(cylinder,material('#75654c'));trunk.name=palm?'Palmera_tronco':'Árbol_tronco';trunk.scale.set(palm?.3:.4,palm?12:4,.4);trunk.position.set(x,(palm?6:2)+elevation,z);trunk.castShadow=true;group.add(trunk);
+ const x=0,z=0,trunk=new THREE.Mesh(cylinder,material('#857257'));trunk.name=palm?'Palmera_tronco':'Árbol_tronco';trunk.scale.set(palm?.3:.26,palm?12:5.4,palm?.4:.26);trunk.position.set(x,(palm?6:2.7)+elevation,z);trunk.castShadow=true;group.add(trunk);
  if(palm){for(let a=0;a<8;a++){const leaf=new THREE.Mesh(crown,material('#567d3d'));leaf.scale.set(3.5,.4,.8);leaf.rotation.y=a*Math.PI/4;leaf.position.set(x+1.2*Math.cos(a*Math.PI/4),12+elevation,z+1.2*Math.sin(a*Math.PI/4));group.add(leaf);}}
- else {const c=new THREE.Mesh(crown,material(['#47774e','#5b8557','#689460'][Math.floor(px+py)%3]));c.scale.set(2.9*size,3.3*size,2.9*size);c.position.set(x,5*size+elevation,z);c.castShadow=true;group.add(c);}
+ else {const c=new THREE.Mesh(crown,material(['#47774e','#5b8557','#689460'][Math.floor(px+py)%3]));c.scale.set(2.9*size,3.3*size,2.9*size);c.position.set(x,6.7*size+elevation,z);c.castShadow=true;group.add(c);}
 }
 function inside(px,py,poly){let v=false;for(let i=0,j=poly.length-1;i<poly.length;j=i++){let a=poly[i],b=poly[j];if((a[1]>py)!=(b[1]>py)&&px<(b[0]-a[0])*(py-a[1])/(b[1]-a[1])+a[0])v=!v;}return v;}
 function excluded(x,y){return data.buildings.some(b=>b.polygons.some(p=>inside(x,y,p)))||data.plazas.some(p=>inside(x,y,p.polygon))||data.parkingPolygons.some(p=>inside(x,y,p.polygon))||data.studyAreas.some(p=>inside(x,y,p.polygon))||data.courts.some(p=>inside(x,y,p));}
@@ -206,7 +222,7 @@ $('apply').onclick=()=>{const b=data.buildings.find(b=>b.id===selected);if(!b)re
 function resize(){
  const w=mount.clientWidth,h=mount.clientHeight;renderer.setSize(w,h);efectos.resize(w,h,renderer.getPixelRatio());perspective.aspect=w/h;perspective.updateProjectionMatrix();
  const span=Math.max((UNIT.plan.xMax-UNIT.plan.xMin)/2,(UNIT.plan.zMax-UNIT.plan.zMin)/2*w/h)*1.1;ortho.left=-span;ortho.right=span;ortho.top=span*h/w;ortho.bottom=-span*h/w;ortho.updateProjectionMatrix();
- if(!topMode){
+ if(!topMode&&!zonaActiva){
   // Ajustar las ocho esquinas, para el predio completo y las cámaras de detalle.
   const inverse=perspective.quaternion.clone().invert(),tv=Math.tan(THREE.MathUtils.degToRad(perspective.fov/2)),th=tv*perspective.aspect,p=focusBounds?{xMin:focusBounds[0],xMax:focusBounds[1],zMin:focusBounds[2],zMax:focusBounds[3]}:UNIT.plan;let distance=0;
   for(const x of [p.xMin,p.xMax])for(const y of [0,focusBounds?.[4]||40])for(const z of [p.zMin,p.zMax]){const v=new THREE.Vector3(x,y,z).sub(controls.target).applyQuaternion(inverse);distance=Math.max(distance,Math.abs(v.x)/th+v.z,Math.abs(v.y)/tv+v.z);}
@@ -224,7 +240,20 @@ function campusNorth(geo){
  if(Math.abs(det)<1e-18)return null;
  const x=-bx/det,z=ax/det,length=Math.hypot(x,z);return {x:x/length,z:z/length};
 }
+// Recorrido de 50 zonas (zonas-escom.js): los mismos encuadres a nivel de piso con que se revisó cada zona.
+let zonaActiva='';
+function verZona(id){
+ const z=ZONAS_ESCOM.find(z=>z.id===id);if(!z){view('maps');return;}
+ zonaActiva=id;topMode=focusMode=false;focusBounds=null;camera=perspective;controls.object=camera;controls.enableRotate=true;controls.autoRotate=false;controls.minDistance=2;controls.maxPolarAngle=1.63;
+ perspective.fov=58;perspective.near=.2;camera.zoom=1;camera.up.set(0,1,0);camera.position.set(...z.ojo);controls.target.set(...z.mira);resize();controls.update();
+ $('zona').value=id;$('zonaTexto').textContent=z.cambio+' Fuente: '+z.fuente+'.';for(const b of ['approved','permanent','modules','nature','sign','maps','top','spin'])$(b).classList.remove('active');
+}
+for(const z of ZONAS_ESCOM){const o=document.createElement('option');o.value=z.id;o.textContent=z.id+' · '+z.titulo;$('zona').append(o);}
+$('zona').onchange=e=>verZona(e.target.value);
+const saltarZona=d=>{const i=ZONAS_ESCOM.findIndex(z=>z.id===zonaActiva);verZona(ZONAS_ESCOM[(i+d+ZONAS_ESCOM.length+(i<0&&d<0?1:0))%ZONAS_ESCOM.length].id);};
+$('zonaAnterior').onclick=()=>saltarZona(-1);$('zonaSiguiente').onclick=()=>saltarZona(1);
 function view(mode){
+ if(zonaActiva){zonaActiva='';$('zona').value='';$('zonaTexto').textContent='';controls.minDistance=30;controls.maxPolarAngle=THREE.MathUtils.degToRad(78);perspective.fov=42;perspective.near=1;}
  topMode=mode==='top';focusMode=['approved','permanent','modules','nature','sign'].includes(mode);focusBounds=focusMode?data.cameras[mode==='approved'?'academic':mode]:null;
 
  camera=topMode?ortho:perspective;controls.object=camera;controls.enableRotate=!topMode;controls.target.set(focusBounds?(focusBounds[0]+focusBounds[1])/2:0,0,focusBounds?(focusBounds[2]+focusBounds[3])/2:0);camera.zoom=1;camera.up.set(0,1,0);const north=campusNorth(georeference)||{x:0,z:-1};
@@ -385,8 +414,10 @@ function mapaDeSuelo(){
  const ocultos=[vegetation,world.getObjectByName('Marca_copyright_modelo'),editHelper,highlight,routeEditor?.group,vida.grupo,fachadas?.grupo,gente?.grupo,grid].filter(Boolean).map(node=>({node,visible:node.visible}));
  const salirPlano=efectos.modoPlano(),fog=scene.fog;acabado.activar(false);
  for(const o of ocultos)o.node.visible=false;scene.fog=null;
+ // Las juntas, bandas y pisos del detalle por zonas se leen como pavimento (gris): su tono café se confundía con tierra.
+ const pavimento=new THREE.MeshStandardMaterial({color:'#8e9296'}),piezas=[];world.traverse(o=>{if(o.isMesh&&/^Z\d\d_(?!pasto|follaje|hoja)/.test(o.name)){piezas.push([o,o.material]);o.material=pavimento;}});
  try{lotes.actualizar();renderer.setRenderTarget(destino);renderer.clear();renderer.render(scene,cam);renderer.readRenderTargetPixels(destino,0,0,ancho,fondo,px);}
- finally{renderer.setRenderTarget(null);for(const o of ocultos)o.node.visible=o.visible;scene.fog=fog;salirPlano();acabado.activar(true);destino.dispose();}
+ finally{for(const [o,m]of piezas)o.material=m;pavimento.dispose();renderer.setRenderTarget(null);for(const o of ocultos)o.node.visible=o.visible;scene.fog=fog;salirPlano();acabado.activar(true);destino.dispose();}
  const tono=v=>Math.pow(v/255,1/2.2);
  const verde=new Uint8Array(ancho*fondo);
  for(let k=0,n=0;n<verde.length;k+=4,n++){const R=tono(px[k]),G=tono(px[k+1]),B=tono(px[k+2]);
@@ -416,10 +447,13 @@ function vestirCampus(){
  const fijos=[...ARBOLES];for(const [x0,z0,x1,z1,paso,radio] of HILERAS){const n=Math.max(1,Math.round(Math.hypot(x1-x0,z1-z0)/paso)),largo=Math.hypot(x1-x0,z1-z0)||1,nx=-(z1-z0)/largo,nz=(x1-x0)/largo;for(let i=0;i<=n;i++){const d=((i*7)%3-1)*.9;fijos.push([x0+(x1-x0)*i/n+nx*d,z0+(z1-z0)*i/n+nz*d,radio*(.9+((i*5)%4)*.06)]);}}
  // La barda perimetral (architecture.js) sigue `data.site`: ningún tronco a menos de 0,9 m de su eje.
  const barda=[];for(let i=0;i<data.site.length;i++){const a=data.site[i],b=data.site[(i+1)%data.site.length],ax=X(a[0]),az=Z(a[1]),bx=X(b[0]),bz=Z(b[1]),n=Math.ceil(Math.hypot(bx-ax,bz-az));for(let k=0;k<=n;k++)barda.push([ax+(bx-ax)*k/n,az+(bz-az)*k/n,.9]);}
- vida.plantar(ARBOLADO,esVerde.plantable,[...autos,...delModelo,...barda],{fijos,claros:CLAROS,setos:SETOS});
+ const {estorbos,reservas}=escomArchitecture.taller,obra=[];
+ for(const e of estorbos){const x=e.p.reduce((s,p)=>s+p[0]/4,0),z=e.p.reduce((s,p)=>s+p[1]/4,0),r=Math.max(...e.p.map(p=>Math.hypot(p[0]-x,p[1]-z)));if(r<3)obra.push([x,z,r+.55]);else for(let i=0;i<4;i++){const a=e.p[i],b=e.p[(i+1)%4],n=Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])/1.2);for(let k=0;k<n;k++)obra.push([a[0]+(b[0]-a[0])*k/n,a[1]+(b[1]-a[1])*k/n,1]);}}
+ for(const r of reservas)obra.push([r[0],r[1],r[2]]);
+ vida.plantar(ARBOLADO,esVerde.plantable,[...autos,...delModelo,...barda,...obra],{fijos,claros:CLAROS,setos:SETOS,sinCancha});
  vida.arboles.visible=$('trees').checked;vida.autos.visible=$('autos').checked;
  const caja=p=>[Math.min(...p.map(q=>q[0])),Math.min(...p.map(q=>q[1])),Math.max(...p.map(q=>q[0])),Math.max(...p.map(q=>q[1]))];
- const ctx={world,data,PLANO,X,Z,esVerde,autos,edificios:data.buildings.map(b=>{const poligonos=b.polygons.map(p=>poligono(b,p));return {id:b.id,datos:b,rects:poligonos.map(caja),poligonos};})};
+ const ctx={world,data,PLANO,X,Z,esVerde,autos,estorbos,edificios:data.buildings.map(b=>{const poligonos=b.polygons.map(p=>poligono(b,p));return {id:b.id,datos:b,rects:poligonos.map(caja),poligonos};})};
  for(const capa of [fachadas,gente])try{capa?.construir(ctx);}catch(error){console.error('Capa de vista con error',error);}
  if(gente)gente.grupo.visible=$('personas').checked;
 }

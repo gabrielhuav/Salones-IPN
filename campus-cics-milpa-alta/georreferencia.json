@@ -1,0 +1,37 @@
+{
+  "descripcion": "CICS Milpa Alta · proyección local equirectangular desde el origen; traza aproximada, sin levantamiento.",
+  "plano": "plano_2d.png",
+  "ancho": 1720,
+  "alto": 1400,
+  "metrosPorUnidad": 1,
+  "superiorIzquierda": [
+    19.0807442517,
+    -98.9604621395
+  ],
+  "superiorDerecha": [
+    19.0807442517,
+    -98.9563748605
+  ],
+  "inferiorIzquierda": [
+    19.0776001483,
+    -98.9604621395
+  ],
+  "calibracion": {
+    "metodo": "x = (lon − lon0)·k·cos(lat0), z = −(lat − lat0)·k, con k = π·6378137/180. El origen sale de un solo punto publicado (SIC, ficha 3581).",
+    "origen": [
+      19.0791722,
+      -98.9584185
+    ],
+    "encuadre": {
+      "xMin": -215,
+      "xMax": 215,
+      "zMin": -175,
+      "zMax": 175,
+      "pxPorMetro": 4
+    },
+    "baseOsm": null,
+    "independiente": false,
+    "incertidumbreAbsolutaMetros": null,
+    "advertencia": "Sólo el punto del plantel tiene fuente. Las posiciones internas y el rumbo son aproximados: no usar para medir ni para trazar rutas."
+  }
+}

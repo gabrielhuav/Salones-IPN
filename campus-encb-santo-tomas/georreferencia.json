@@ -1,0 +1,37 @@
+{
+  "descripcion": "ENCB Santo Tomás · proyección local equirectangular desde el origen; geometría de OpenStreetMap, sin levantamiento.",
+  "plano": "plano_2d.png",
+  "ancho": 2000,
+  "alto": 1080,
+  "metrosPorUnidad": 1,
+  "superiorIzquierda": [
+    19.4553167256,
+    -99.1734717667
+  ],
+  "superiorDerecha": [
+    19.4553167256,
+    -99.1687082333
+  ],
+  "inferiorIzquierda": [
+    19.4528912744,
+    -99.1734717667
+  ],
+  "calibracion": {
+    "metodo": "x = (lon − lon0)·k·cos(lat0), z = −(lat − lat0)·k, con k = π·6378137/180. Las huellas se proyectan desde OSM con la misma fórmula, así que el plano y el GLB coinciden con OSM por construcción.",
+    "origen": [
+      19.454104,
+      -99.17109
+    ],
+    "encuadre": {
+      "xMin": -250,
+      "xMax": 250,
+      "zMin": -135,
+      "zMax": 135,
+      "pxPorMetro": 4
+    },
+    "baseOsm": "2026-12-05",
+    "independiente": false,
+    "incertidumbreAbsolutaMetros": null,
+    "advertencia": "La exactitud depende del trazado de OSM, que no se contrastó con imagen ni con medidas de campo. No hereda la incertidumbre de ESCOM."
+  }
+}

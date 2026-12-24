@@ -48,6 +48,7 @@ function compactar(elemento) {
 async function descargar(slug) {
   const plantel = planteles[slug];
   if (!plantel) throw new Error(`Plantel desconocido: ${slug}`);
+  if (plantel.planoConjunto) throw new Error('sus construcciones salen de la planta de conjunto oficial: usa extraer-osm-respaldo.mjs');
   const consulta = consultaDe(plantel);
   const datos = await consultarOverpass(consulta);
   const zonas = new Set(plantel.areas || []);

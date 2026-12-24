@@ -96,21 +96,45 @@ abstract class CopiarCampus : DefaultTask() {
 }
 
 val copiarCampus = tasks.register<CopiarCampus>("copiarCampus") {
-    // ESCOM sale de su editor; los otros siete, de generador-planteles/ (maqueta.json → GLB, PNG y georreferencia).
+    // Los 32 planteles de nivel superior del IPN (ESCOM sale de su editor; el resto, de generador-planteles/ o su generador).
+    // No se copia modelo_sin_marca.glb: Campus3D.android.kt oculta Copyright_integrado_* por capa en modelo.glb,
+    // lo que ahorra ~188 MB y mantiene el AAB por debajo del límite base de 200 MB de Google Play.
     listOf(
         "campus-escom" to "ESCOM_IPN.glb",
+        "campus-cics-milpa-alta" to "CICS_Milpa_Alta_IPN.glb",
+        "campus-cics-santo-tomas" to "CICS_Santo_Tomas_IPN.glb",
+        "campus-enba" to "ENBA_IPN.glb",
+        "campus-encb-santo-tomas" to "ENCB_Santo_Tomas_IPN.glb",
+        "campus-encb-zacatenco" to "ENCB_Zacatenco_IPN.glb",
+        "campus-enmyh" to "ENMyH_IPN.glb",
+        "campus-esca-santo-tomas" to "ESCA_Santo_Tomas_IPN.glb",
+        "campus-esca-tepepan" to "ESCA_Tepepan_IPN.glb",
+        "campus-ese" to "ESE_IPN.glb",
+        "campus-eseo" to "ESEO_IPN.glb",
+        "campus-esfm" to "ESFM_IPN.glb",
+        "campus-esia-tecamachalco" to "ESIA_Tecamachalco_IPN.glb",
+        "campus-esia-ticoman" to "ESIA_Ticoman_IPN.glb",
+        "campus-esia-zacatenco" to "ESIA_Zacatenco_IPN.glb",
         "campus-esime-azcapotzalco" to "ESIME_Azcapotzalco_IPN.glb",
         "campus-esime-culhuacan" to "ESIME_Culhuacan_IPN.glb",
         "campus-esime-ticoman" to "ESIME_Ticoman_IPN.glb",
         "campus-esime-zacatenco" to "ESIME_Zacatenco_IPN.glb",
+        "campus-esiqie" to "ESIQIE_IPN.glb",
+        "campus-esit" to "ESIT_IPN.glb",
+        "campus-esm" to "ESM_IPN.glb",
+        "campus-est" to "EST_IPN.glb",
         "campus-upibi" to "UPIBI_IPN.glb",
         "campus-upiicsa" to "UPIICSA_IPN.glb",
+        "campus-upiig" to "UPIIG_IPN.glb",
+        "campus-upiih" to "UPIIH_IPN.glb",
+        "campus-upiip" to "UPIIP_Palenque_IPN.glb",
+        "campus-upiit" to "UPIIT_Tlaxcala_IPN.glb",
         "campus-upiita" to "UPIITA_IPN.glb",
+        "campus-upiiz" to "UPIIZ_IPN.glb",
+        "campus-upiem" to "UPIEM_IPN.glb",
     ).forEach { (carpeta, glb) ->
-        // Con y sin marca de agua: la segunda la usa el modo desarrollador.
-        val sinMarca = glb.removeSuffix(".glb") + "_sin_marca.glb"
         archivos.from(
-            listOf(glb, sinMarca, "plano_2d.png", "plano_2d_sin_marca.png", "georreferencia.json", "rutas.json")
+            listOf(glb, "plano_2d.png", "plano_2d_sin_marca.png", "georreferencia.json", "rutas.json")
                 .map { rootProject.file("../$carpeta/$it") }
                 // Sólo ESCOM tiene red peatonal; los demás archivos son obligatorios y su falta rompe la compilación.
                 .filter { it.name != "rutas.json" || it.exists() },

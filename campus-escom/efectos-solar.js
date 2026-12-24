@@ -103,7 +103,7 @@ export function paletaLuz(el, nublado = 0) {
   const m = (k) => mezcla(a[k], b[k], t), mc = (k) => mezclaRGB(a[k], b[k], t);
   const luna = el < -3, fLuna = luna ? 1 - suave(-9, -3, el) : 0;
   let solColor = luna ? LUNA.color : mc('solColor'), solInt = luna ? LUNA.intensidad * fLuna : m('solInt');
-  let hemiCielo = mc('hemiCielo'), hemiSuelo = mc('hemiSuelo'), hemiInt = m('hemiInt'), expo = m('expo');
+  let hemiCielo = mc('hemiCielo'), hemiSuelo = gris(mc('hemiSuelo'), .7), hemiInt = m('hemiInt'), expo = m('expo');
   const c = lim(nublado, 0, 1);
   if (c > 0) {                                     // cielo cubierto: poca luz directa, mucha difusa y más gris
     solInt *= 1 - 0.85 * c; solColor = gris(solColor, 0.7 * c);

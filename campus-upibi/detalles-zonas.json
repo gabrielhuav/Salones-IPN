@@ -250,23 +250,23 @@
       "alto": 3.5,
       "azotea": "#ecebe5",
       "zona": "Z24",
-      "nota": "Cubierta ligera blanca junto a los edificios principales.",
+      "nota": "Cubierta ligera blanca junto a los edificios principales. Recolocada el 24-dic-2026 sobre su contorno en la imagen aérea.",
       "poligono": [
         [
-          75.94,
-          -71.79
+          77.4,
+          -76.6
         ],
         [
-          87.97,
-          -61.24
+          89.5,
+          -67.6
         ],
         [
-          80.06,
-          -52.21
+          82.7,
+          -57.4
         ],
         [
-          68.03,
-          -62.76
+          70.2,
+          -67
         ]
       ]
     },
@@ -276,23 +276,23 @@
       "alto": 3.5,
       "azotea": "#e6e5df",
       "zona": "Z22",
-      "nota": "Cubierta blanca rectangular al noroeste de la unidad.",
+      "nota": "Cubierta blanca rectangular al noroeste de la unidad. Recolocada el 24-dic-2026 sobre su contorno en la imagen aérea.",
       "poligono": [
         [
-          -92.22,
-          -60.35
+          -101.4,
+          -55.3
         ],
         [
-          -77.19,
-          -47.17
+          -89,
+          -45.8
         ],
         [
-          -83.78,
-          -39.65
+          -93.8,
+          -39
         ],
         [
-          -98.81,
-          -52.83
+          -106,
+          -49.6
         ]
       ]
     },
@@ -302,23 +302,35 @@
       "pisos": 1,
       "azotea": "#b86b54",
       "zona": "Z23",
-      "nota": "Construcción baja terracota junto al costado sur del núcleo de aulas.",
+      "nota": "Construcción baja terracota al sur de Talleres, en escuadra. Recolocada el 24-dic-2026 sobre su contorno en la imagen aérea.",
       "poligono": [
         [
-          9.83,
-          -58.47
+          14.8,
+          -57.7
         ],
         [
-          35.4,
-          -36.05
+          29.3,
+          -46.3
         ],
         [
-          26.17,
-          -25.53
+          33.6,
+          -52.4
         ],
         [
-          0.6,
-          -47.95
+          39,
+          -48.4
+        ],
+        [
+          32,
+          -34.6
+        ],
+        [
+          25.2,
+          -40.6
+        ],
+        [
+          11.6,
+          -53.2
         ]
       ]
     }

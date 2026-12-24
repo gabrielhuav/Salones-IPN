@@ -1,0 +1,1852 @@
+{
+ "nota": "certeza: huella (dato vectorial), satelite (visto a 10 m), aproximado o decorativo.",
+ "fuentes": {
+  "gob": "Altura: mediana 2016–2023 de Google Open Buildings 2.5D Temporal (CC BY 4.0), error típico de 1.5 m.",
+  "s2": "Sentinel-2 de Copernicus, 10 m: promedio de fechas despejadas de 2026.",
+  "arkin": "Artículo de Arkin sobre la obra de David Muñoz Suárez Arquitectos (arkin.mx/upiig, 29 feb 2024).",
+  "osm": "Trazo de OpenStreetMap (ODbL 1.0).",
+  "dosel": "Altura de dosel de 1 m de Meta y World Resources Institute (CC BY 4.0)."
+ },
+ "edificios": {
+  "osm-overture-bae68c77-b5f3-4ee5-80e0-aa4ec3b7be82": {
+   "tipo": "bloque",
+   "niveles": 3,
+   "entrepiso": 3.02,
+   "sill": 0.95,
+   "lados": {
+    "n": "cinta",
+    "s": "cinta",
+    "e": "ciego",
+    "o": "ciego"
+   },
+   "muro": "#ebe5d8",
+   "muroCiego": "#d9cbb8",
+   "remate": "#8f4a3b",
+   "fuente": "Huella de Microsoft ML Buildings vía Overture Maps (ODbL 1.0). Altura: mediana 2016–2023 de Google Open Buildings 2.5D Temporal (CC BY 4.0), error típico de 1.5 m. Tono de azotea: Sentinel-2 de Copernicus, 10 m: promedio de fechas despejadas de 2026. Artículo de Arkin sobre la obra de David Muñoz Suárez Arquitectos (arkin.mx/upiig, 29 feb 2024). Describe aulas con ventilación cruzada: de ahí las cintas de ventana en los lados largos. La fachada es genérica: no hay foto con licencia abierta. Los tres niveles son aproximados."
+  },
+  "osm-overture-9320f08c-9f8f-4e3f-9d07-f34339515341": {
+   "tipo": "bloque",
+   "niveles": 3,
+   "entrepiso": 3.02,
+   "sill": 0.95,
+   "lados": {
+    "n": "cinta",
+    "s": "cinta",
+    "e": "ciego",
+    "o": "ciego"
+   },
+   "muro": "#ebe5d8",
+   "muroCiego": "#d9cbb8",
+   "remate": "#8f4a3b",
+   "fuente": "Huella de Microsoft ML Buildings vía Overture Maps (ODbL 1.0). Altura: mediana 2016–2023 de Google Open Buildings 2.5D Temporal (CC BY 4.0), error típico de 1.5 m. Tono de azotea: Sentinel-2 de Copernicus, 10 m: promedio de fechas despejadas de 2026. Artículo de Arkin sobre la obra de David Muñoz Suárez Arquitectos (arkin.mx/upiig, 29 feb 2024). Describe aulas con ventilación cruzada: de ahí las cintas de ventana en los lados largos. La fachada es genérica: no hay foto con licencia abierta. Los tres niveles son aproximados."
+  },
+  "osm-overture-48a757e5-8546-4eee-ba01-125bc8acd744": {
+   "tipo": "bloque",
+   "niveles": 3,
+   "entrepiso": 3.52,
+   "sill": 0.95,
+   "lados": {
+    "n": "cinta",
+    "s": "cinta",
+    "e": "ciego",
+    "o": "ciego"
+   },
+   "muro": "#ebe5d8",
+   "muroCiego": "#d9cbb8",
+   "remate": "#8f4a3b",
+   "fuente": "Huella de Microsoft ML Buildings vía Overture Maps (ODbL 1.0). Altura: mediana 2016–2023 de Google Open Buildings 2.5D Temporal (CC BY 4.0), error típico de 1.5 m. Tono de azotea: Sentinel-2 de Copernicus, 10 m: promedio de fechas despejadas de 2026. Artículo de Arkin sobre la obra de David Muñoz Suárez Arquitectos (arkin.mx/upiig, 29 feb 2024). Describe aulas con ventilación cruzada: de ahí las cintas de ventana en los lados largos. La fachada es genérica: no hay foto con licencia abierta. Los tres niveles son aproximados."
+  },
+  "osm-overture-4e460cd4-d991-404a-a9e5-ab9d499224de": {
+   "tipo": "bloque",
+   "niveles": 3,
+   "entrepiso": 2.68,
+   "sill": 0.95,
+   "lados": {
+    "n": "cinta",
+    "s": "cinta",
+    "e": "ciego",
+    "o": "ciego"
+   },
+   "muro": "#ebe5d8",
+   "muroCiego": "#d9cbb8",
+   "remate": "#8f4a3b",
+   "fuente": "Huella de Microsoft ML Buildings vía Overture Maps (ODbL 1.0). Altura: mediana 2016–2023 de Google Open Buildings 2.5D Temporal (CC BY 4.0), error típico de 1.5 m. Tono de azotea: Sentinel-2 de Copernicus, 10 m: promedio de fechas despejadas de 2026. Artículo de Arkin sobre la obra de David Muñoz Suárez Arquitectos (arkin.mx/upiig, 29 feb 2024). Describe aulas con ventilación cruzada: de ahí las cintas de ventana en los lados largos. La fachada es genérica: no hay foto con licencia abierta. Los tres niveles son aproximados."
+  },
+  "osm-overture-045974f1-2ec2-48e1-87ac-a33033b28c77": {
+   "tipo": "bloque",
+   "niveles": 3,
+   "entrepiso": 2.78,
+   "sill": 0.95,
+   "lados": {
+    "n": "cinta",
+    "s": "cinta",
+    "e": "ciego",
+    "o": "ciego"
+   },
+   "muro": "#ebe5d8",
+   "muroCiego": "#d9cbb8",
+   "remate": "#8d8a84",
+   "fuente": "Huella de Microsoft ML Buildings vía Overture Maps (ODbL 1.0). Altura: mediana 2016–2023 de Google Open Buildings 2.5D Temporal (CC BY 4.0), error típico de 1.5 m. Tono de azotea: Sentinel-2 de Copernicus, 10 m: promedio de fechas despejadas de 2026. Artículo de Arkin sobre la obra de David Muñoz Suárez Arquitectos (arkin.mx/upiig, 29 feb 2024). Describe aulas con ventilación cruzada: de ahí las cintas de ventana en los lados largos. La fachada es genérica: no hay foto con licencia abierta. Los tres niveles son aproximados."
+  },
+  "osm-overture-072e232e-7f0c-4222-b94b-a3172bb04d4b": {
+   "tipo": "bloque",
+   "niveles": 3,
+   "entrepiso": 2.78,
+   "sill": 0.95,
+   "lados": {
+    "n": "cinta",
+    "s": "cinta",
+    "e": "ciego",
+    "o": "ciego"
+   },
+   "muro": "#ebe5d8",
+   "muroCiego": "#d9cbb8",
+   "remate": "#8d8a84",
+   "fuente": "Huella de Microsoft ML Buildings vía Overture Maps (ODbL 1.0). Altura: mediana 2016–2023 de Google Open Buildings 2.5D Temporal (CC BY 4.0), error típico de 1.5 m. Tono de azotea: Sentinel-2 de Copernicus, 10 m: promedio de fechas despejadas de 2026. Artículo de Arkin sobre la obra de David Muñoz Suárez Arquitectos (arkin.mx/upiig, 29 feb 2024). Describe aulas con ventilación cruzada: de ahí las cintas de ventana en los lados largos. La fachada es genérica: no hay foto con licencia abierta. Los tres niveles son aproximados."
+  },
+  "osm-overture-bbdcc4e4-a18b-4988-8d24-30373cfbc108": {
+   "tipo": "bloque",
+   "niveles": 3,
+   "entrepiso": 3.02,
+   "sill": 0.95,
+   "lados": {
+    "n": "cinta",
+    "s": "cinta",
+    "e": "ciego",
+    "o": "ciego"
+   },
+   "muro": "#ebe5d8",
+   "muroCiego": "#d9cbb8",
+   "remate": "#8d8a84",
+   "fuente": "Huella de Microsoft ML Buildings vía Overture Maps (ODbL 1.0). Altura: mediana 2016–2023 de Google Open Buildings 2.5D Temporal (CC BY 4.0), error típico de 1.5 m. Tono de azotea: Sentinel-2 de Copernicus, 10 m: promedio de fechas despejadas de 2026. Artículo de Arkin sobre la obra de David Muñoz Suárez Arquitectos (arkin.mx/upiig, 29 feb 2024). Describe aulas con ventilación cruzada: de ahí las cintas de ventana en los lados largos. La fachada es genérica: no hay foto con licencia abierta. Los tres niveles son aproximados."
+  },
+  "osm-overture-008ea6ba-07ca-40ca-8b59-3be54c75e3e2": {
+   "tipo": "bloque",
+   "niveles": 3,
+   "entrepiso": 2.92,
+   "sill": 0.95,
+   "lados": {
+    "n": "cinta",
+    "s": "cinta",
+    "e": "ciego",
+    "o": "ciego"
+   },
+   "muro": "#ebe5d8",
+   "muroCiego": "#d9cbb8",
+   "remate": "#8f4a3b",
+   "fuente": "Huella de Microsoft ML Buildings vía Overture Maps (ODbL 1.0). Altura: mediana 2016–2023 de Google Open Buildings 2.5D Temporal (CC BY 4.0), error típico de 1.5 m. Tono de azotea: Sentinel-2 de Copernicus, 10 m: promedio de fechas despejadas de 2026. Artículo de Arkin sobre la obra de David Muñoz Suárez Arquitectos (arkin.mx/upiig, 29 feb 2024). Describe aulas con ventilación cruzada: de ahí las cintas de ventana en los lados largos. La fachada es genérica: no hay foto con licencia abierta. Los tres niveles son aproximados."
+  },
+  "osm-overture-6b444f56-8051-4314-b7b6-69933ebc6d85": {
+   "tipo": "bloque",
+   "niveles": 1,
+   "entrepiso": 9.55,
+   "sill": 7.2,
+   "modulo": 4.5,
+   "lados": {},
+   "muro": "#dcdcd6",
+   "remate": "#b9bcbb",
+   "fuente": "Huella de Microsoft ML Buildings vía Overture Maps (ODbL 1.0). Altura: mediana 2016–2023 de Google Open Buildings 2.5D Temporal (CC BY 4.0), error típico de 1.5 m. Cubierta blanca: Sentinel-2 de Copernicus, 10 m: promedio de fechas despejadas de 2026. La fachada es genérica: no hay foto con licencia abierta. La franja alta de ventana es supuesta."
+  },
+  "osm-overture-c76fae8a-af89-4de1-8ec6-ebfb98451e3a": {
+   "tipo": "bloque",
+   "niveles": 1,
+   "entrepiso": 9.55,
+   "sill": 7.2,
+   "modulo": 4.5,
+   "lados": {},
+   "muro": "#dcdcd6",
+   "remate": "#b9bcbb",
+   "fuente": "Huella de Microsoft ML Buildings vía Overture Maps (ODbL 1.0). Altura: mediana 2016–2023 de Google Open Buildings 2.5D Temporal (CC BY 4.0), error típico de 1.5 m. Cubierta blanca: Sentinel-2 de Copernicus, 10 m: promedio de fechas despejadas de 2026. La fachada es genérica: no hay foto con licencia abierta. La franja alta de ventana es supuesta."
+  },
+  "osm-overture-5d33ed3f-c821-425a-8028-05425b81b79a": {
+   "tipo": "bloque",
+   "niveles": 1,
+   "entrepiso": 6.05,
+   "sill": 3.8,
+   "modulo": 4.5,
+   "lados": {},
+   "muro": "#dcdcd6",
+   "remate": "#b9bcbb",
+   "fuente": "Huella de Microsoft ML Buildings vía Overture Maps (ODbL 1.0). Altura: mediana 2016–2023 de Google Open Buildings 2.5D Temporal (CC BY 4.0), error típico de 1.5 m. Cubierta blanca: Sentinel-2 de Copernicus, 10 m: promedio de fechas despejadas de 2026. La fachada es genérica: no hay foto con licencia abierta. La franja alta de ventana es supuesta."
+  },
+  "cafeteria": {
+   "tipo": "bloque",
+   "niveles": 1,
+   "entrepiso": 4.95,
+   "sill": 1.0,
+   "modulo": 2.4,
+   "lados": {
+    "e": "ciego",
+    "o": "ciego"
+   },
+   "muro": "#ebe5d8",
+   "remate": "#8f4a3b",
+   "fuente": "Huella de Microsoft ML Buildings vía Overture Maps (ODbL 1.0). Altura: mediana 2016–2023 de Google Open Buildings 2.5D Temporal (CC BY 4.0), error típico de 1.5 m. La fachada es genérica: no hay foto con licencia abierta.",
+   "sinBanqueta": true
+  },
+  "cafeteria-norte": {
+   "tipo": "bloque",
+   "niveles": 1,
+   "entrepiso": 4.15,
+   "sill": 1.0,
+   "modulo": 2.4,
+   "lados": {},
+   "muro": "#ebe5d8",
+   "remate": "#8f4a3b",
+   "fuente": "Huella de Microsoft ML Buildings vía Overture Maps (ODbL 1.0). Altura: mediana 2016–2023 de Google Open Buildings 2.5D Temporal (CC BY 4.0), error típico de 1.5 m. La fachada es genérica: no hay foto con licencia abierta.",
+   "sinBanqueta": true
+  },
+  "cafeteria-sur": {
+   "tipo": "bloque",
+   "niveles": 1,
+   "entrepiso": 4.35,
+   "sill": 1.0,
+   "modulo": 2.4,
+   "lados": {},
+   "muro": "#ebe5d8",
+   "remate": "#8f4a3b",
+   "fuente": "Huella de Microsoft ML Buildings vía Overture Maps (ODbL 1.0). Altura: mediana 2016–2023 de Google Open Buildings 2.5D Temporal (CC BY 4.0), error típico de 1.5 m. La fachada es genérica: no hay foto con licencia abierta.",
+   "sinBanqueta": true
+  },
+  "polifuncional": {
+   "tipo": "bloque",
+   "niveles": 4,
+   "entrepiso": 3.35,
+   "sill": 1.5,
+   "modulo": 3,
+   "lados": {
+    "n": {
+     "ciegoHasta": 18
+    },
+    "s": {
+     "ciegoHasta": 18
+    },
+    "e": "cinta",
+    "o": "ciego"
+   },
+   "muro": "#e6ded0",
+   "muroCiego": "#d8c9b6",
+   "remate": "#a06a5c",
+   "fuente": "Huella de Microsoft ML Buildings vía Overture Maps (ODbL 1.0). Altura: mediana 2016–2023 de Google Open Buildings 2.5D Temporal (CC BY 4.0), error típico de 1.5 m. Tono de azotea: Sentinel-2 de Copernicus, 10 m: promedio de fechas despejadas de 2026. La fachada es genérica: no hay foto con licencia abierta. Los cuatro niveles y los paños ciegos son supuestos."
+  },
+  "osm-derivado-frente-a": {
+   "tipo": "bloque",
+   "niveles": 2,
+   "entrepiso": 4.25,
+   "sill": 0.7,
+   "modulo": 2.2,
+   "lados": {},
+   "muro": "#ebe5d8",
+   "remate": "#8a7f72",
+   "fuente": "Huella de Microsoft ML Buildings vía Overture Maps (ODbL 1.0). Altura: mediana 2016–2023 de Google Open Buildings 2.5D Temporal (CC BY 4.0), error típico de 1.5 m. La fachada es genérica: no hay foto con licencia abierta."
+  },
+  "osm-overture-5ff5436c-6185-431d-82c8-8313b03f6c7b": {
+   "tipo": "bloque",
+   "niveles": 1,
+   "entrepiso": 4.05,
+   "sill": 1.0,
+   "modulo": 2.4,
+   "lados": {},
+   "muro": "#ebe5d8",
+   "remate": "#8f4a3b",
+   "fuente": "Huella de Microsoft ML Buildings vía Overture Maps (ODbL 1.0). Altura: mediana 2016–2023 de Google Open Buildings 2.5D Temporal (CC BY 4.0), error típico de 1.5 m. La fachada es genérica: no hay foto con licencia abierta."
+  },
+  "osm-overture-a9a52004-28a1-40b8-842b-189a8beb693c": {
+   "tipo": "bloque",
+   "niveles": 1,
+   "entrepiso": 3.75,
+   "sill": 1.0,
+   "modulo": 2.4,
+   "lados": {},
+   "muro": "#ebe5d8",
+   "remate": "#8f4a3b",
+   "fuente": "Huella de Microsoft ML Buildings vía Overture Maps (ODbL 1.0). Altura: mediana 2016–2023 de Google Open Buildings 2.5D Temporal (CC BY 4.0), error típico de 1.5 m. La fachada es genérica: no hay foto con licencia abierta."
+  }
+ },
+ "piezas": [
+  {
+   "id": "canal",
+   "tipo": "piso",
+   "capa": "jardin",
+   "poligono": [
+    [
+     -66.8,
+     69.3
+    ],
+    [
+     -52.4,
+     95.7
+    ],
+    [
+     -45.9,
+     92.1
+    ],
+    [
+     -40.6,
+     86.0
+    ],
+    [
+     -51.4,
+     66.3
+    ],
+    [
+     -14.8,
+     -227.0
+    ],
+    [
+     -10.8,
+     -234.8
+    ],
+    [
+     -17.4,
+     -238.1
+    ],
+    [
+     -25.4,
+     -239.3
+    ],
+    [
+     -29.4,
+     -231.4
+    ]
+   ],
+   "color": "#a18f70",
+   "y": 0.045,
+   "certeza": "huella",
+   "fuente": "Eje del dren: Trazo de OpenStreetMap (ODbL 1.0). Ancho de unos 15 m: Sentinel-2 de Copernicus, 10 m: promedio de fechas despejadas de 2026. Borde trazado sobre píxeles de 10 m: ±5 m."
+  },
+  {
+   "id": "canal-fondo",
+   "tipo": "piso",
+   "capa": "jardin",
+   "poligono": [
+    [
+     -61.2,
+     68.2
+    ],
+    [
+     -47.6,
+     93.1
+    ],
+    [
+     -45.9,
+     92.1
+    ],
+    [
+     -44.4,
+     90.4
+    ],
+    [
+     -57.0,
+     67.4
+    ],
+    [
+     -20.2,
+     -228.6
+    ],
+    [
+     -15.7,
+     -237.3
+    ],
+    [
+     -17.4,
+     -238.1
+    ],
+    [
+     -19.6,
+     -238.5
+    ],
+    [
+     -24.0,
+     -229.8
+    ]
+   ],
+   "color": "#7f7c5c",
+   "y": 0.052,
+   "certeza": "aproximado",
+   "fuente": "Fondo del dren; ancho supuesto."
+  },
+  {
+   "id": "patio-pavimentado",
+   "tipo": "piso",
+   "capa": "estacionamiento",
+   "poligono": [
+    [
+     -103.5,
+     -194.0
+    ],
+    [
+     -62.5,
+     -188.6
+    ],
+    [
+     -69.4,
+     -139.0
+    ],
+    [
+     -110.4,
+     -144.5
+    ]
+   ],
+   "color": "#aaa7a0",
+   "y": 0.075,
+   "certeza": "satelite",
+   "fuente": "Superficie gris continua. Sentinel-2 de Copernicus, 10 m: promedio de fechas despejadas de 2026. Borde trazado sobre píxeles de 10 m: ±5 m. Uso no identificado."
+  },
+  {
+   "id": "estacionamiento-oriente",
+   "tipo": "piso",
+   "capa": "estacionamiento",
+   "poligono": [
+    [
+     237.2,
+     -32.1
+    ],
+    [
+     241.3,
+     -32.8
+    ],
+    [
+     241.6,
+     -32.8
+    ],
+    [
+     241.9,
+     -32.9
+    ],
+    [
+     242.2,
+     -33.1
+    ],
+    [
+     244.1,
+     -34.0
+    ],
+    [
+     244.5,
+     -34.2
+    ],
+    [
+     246.4,
+     -35.5
+    ],
+    [
+     246.6,
+     -35.7
+    ],
+    [
+     246.9,
+     -35.9
+    ],
+    [
+     247.1,
+     -36.1
+    ],
+    [
+     248.5,
+     -37.8
+    ],
+    [
+     248.7,
+     -38.1
+    ],
+    [
+     248.9,
+     -38.4
+    ],
+    [
+     249.0,
+     -38.7
+    ],
+    [
+     249.1,
+     -39.0
+    ],
+    [
+     249.2,
+     -39.4
+    ],
+    [
+     265.8,
+     -146.4
+    ],
+    [
+     265.8,
+     -146.7
+    ],
+    [
+     265.8,
+     -147.0
+    ],
+    [
+     265.8,
+     -147.3
+    ],
+    [
+     265.7,
+     -147.6
+    ],
+    [
+     265.7,
+     -147.9
+    ],
+    [
+     265.5,
+     -148.1
+    ],
+    [
+     265.4,
+     -148.4
+    ],
+    [
+     264.3,
+     -150.5
+    ],
+    [
+     264.1,
+     -150.8
+    ],
+    [
+     263.9,
+     -151.0
+    ],
+    [
+     263.7,
+     -151.3
+    ],
+    [
+     263.5,
+     -151.5
+    ],
+    [
+     261.9,
+     -152.8
+    ],
+    [
+     261.6,
+     -153.0
+    ],
+    [
+     260.3,
+     -153.8
+    ],
+    [
+     260.0,
+     -154.0
+    ],
+    [
+     259.7,
+     -154.1
+    ],
+    [
+     259.4,
+     -154.2
+    ],
+    [
+     259.1,
+     -154.3
+    ],
+    [
+     257.4,
+     -154.6
+    ],
+    [
+     257.1,
+     -154.6
+    ],
+    [
+     256.8,
+     -154.6
+    ],
+    [
+     256.4,
+     -154.6
+    ],
+    [
+     253.7,
+     -154.2
+    ],
+    [
+     253.4,
+     -154.1
+    ],
+    [
+     253.2,
+     -154.0
+    ],
+    [
+     249.2,
+     -152.7
+    ],
+    [
+     248.9,
+     -152.6
+    ],
+    [
+     248.6,
+     -152.4
+    ],
+    [
+     248.3,
+     -152.2
+    ],
+    [
+     248.1,
+     -152.0
+    ],
+    [
+     247.8,
+     -151.8
+    ],
+    [
+     247.6,
+     -151.5
+    ],
+    [
+     247.5,
+     -151.3
+    ],
+    [
+     247.3,
+     -151.0
+    ],
+    [
+     245.3,
+     -146.6
+    ],
+    [
+     245.2,
+     -146.3
+    ],
+    [
+     245.1,
+     -146.0
+    ],
+    [
+     243.9,
+     -141.0
+    ],
+    [
+     243.8,
+     -140.7
+    ],
+    [
+     229.3,
+     -41.5
+    ],
+    [
+     229.3,
+     -41.1
+    ],
+    [
+     229.3,
+     -40.8
+    ],
+    [
+     229.3,
+     -40.4
+    ],
+    [
+     230.0,
+     -37.0
+    ],
+    [
+     230.0,
+     -36.7
+    ],
+    [
+     230.2,
+     -36.4
+    ],
+    [
+     230.3,
+     -36.1
+    ],
+    [
+     230.5,
+     -35.8
+    ],
+    [
+     230.7,
+     -35.5
+    ],
+    [
+     230.9,
+     -35.3
+    ],
+    [
+     232.6,
+     -33.7
+    ],
+    [
+     232.8,
+     -33.5
+    ],
+    [
+     233.1,
+     -33.3
+    ],
+    [
+     233.4,
+     -33.1
+    ],
+    [
+     233.7,
+     -33.0
+    ],
+    [
+     235.5,
+     -32.3
+    ],
+    [
+     235.9,
+     -32.2
+    ],
+    [
+     236.2,
+     -32.1
+    ],
+    [
+     236.5,
+     -32.1
+    ],
+    [
+     236.9,
+     -32.1
+    ]
+   ],
+   "color": "#8f8d88",
+   "y": 0.07,
+   "certeza": "huella",
+   "fuente": "Circuito vial de OSM y superficie gris. Sentinel-2 de Copernicus, 10 m: promedio de fechas despejadas de 2026."
+  },
+  {
+   "id": "estacionamiento-surponiente",
+   "tipo": "piso",
+   "capa": "estacionamiento",
+   "poligono": [
+    [
+     -116.6,
+     87.4
+    ],
+    [
+     -116.6,
+     87.7
+    ],
+    [
+     -116.5,
+     87.9
+    ],
+    [
+     -116.5,
+     88.1
+    ],
+    [
+     -116.4,
+     88.4
+    ],
+    [
+     -116.3,
+     88.6
+    ],
+    [
+     -116.2,
+     88.8
+    ],
+    [
+     -116.1,
+     89.0
+    ],
+    [
+     -115.9,
+     89.2
+    ],
+    [
+     -115.8,
+     89.4
+    ],
+    [
+     -115.6,
+     89.5
+    ],
+    [
+     -115.4,
+     89.7
+    ],
+    [
+     -115.2,
+     89.8
+    ],
+    [
+     -115.0,
+     89.9
+    ],
+    [
+     -114.7,
+     89.9
+    ],
+    [
+     -114.5,
+     90.0
+    ],
+    [
+     -81.5,
+     94.6
+    ],
+    [
+     -81.3,
+     94.6
+    ],
+    [
+     -81.0,
+     94.6
+    ],
+    [
+     -80.8,
+     94.6
+    ],
+    [
+     -78.2,
+     94.1
+    ],
+    [
+     -77.9,
+     94.0
+    ],
+    [
+     -77.7,
+     93.9
+    ],
+    [
+     -77.5,
+     93.8
+    ],
+    [
+     -77.3,
+     93.7
+    ],
+    [
+     -77.1,
+     93.6
+    ],
+    [
+     -76.9,
+     93.4
+    ],
+    [
+     -75.1,
+     91.6
+    ],
+    [
+     -74.9,
+     91.4
+    ],
+    [
+     -74.8,
+     91.2
+    ],
+    [
+     -74.7,
+     91.0
+    ],
+    [
+     -74.6,
+     90.7
+    ],
+    [
+     -74.5,
+     90.5
+    ],
+    [
+     -74.4,
+     90.3
+    ],
+    [
+     -73.3,
+     82.4
+    ],
+    [
+     -73.2,
+     82.3
+    ],
+    [
+     -72.5,
+     71.7
+    ],
+    [
+     -72.5,
+     71.5
+    ],
+    [
+     -72.5,
+     71.3
+    ],
+    [
+     -72.5,
+     71.1
+    ],
+    [
+     -72.6,
+     70.8
+    ],
+    [
+     -72.6,
+     70.6
+    ],
+    [
+     -72.7,
+     70.4
+    ],
+    [
+     -73.9,
+     68.3
+    ],
+    [
+     -74.0,
+     68.1
+    ],
+    [
+     -74.1,
+     67.9
+    ],
+    [
+     -74.3,
+     67.8
+    ],
+    [
+     -74.5,
+     67.6
+    ],
+    [
+     -74.7,
+     67.5
+    ],
+    [
+     -74.9,
+     67.3
+    ],
+    [
+     -77.9,
+     65.8
+    ],
+    [
+     -78.1,
+     65.7
+    ],
+    [
+     -78.4,
+     65.6
+    ],
+    [
+     -78.7,
+     65.6
+    ],
+    [
+     -112.1,
+     61.1
+    ],
+    [
+     -112.3,
+     61.1
+    ],
+    [
+     -112.6,
+     61.1
+    ],
+    [
+     -112.8,
+     61.1
+    ],
+    [
+     -113.0,
+     61.2
+    ],
+    [
+     -113.2,
+     61.3
+    ],
+    [
+     -113.5,
+     61.4
+    ],
+    [
+     -113.7,
+     61.5
+    ],
+    [
+     -113.9,
+     61.6
+    ],
+    [
+     -114.0,
+     61.7
+    ],
+    [
+     -114.2,
+     61.9
+    ],
+    [
+     -114.3,
+     62.1
+    ],
+    [
+     -114.5,
+     62.3
+    ],
+    [
+     -114.6,
+     62.5
+    ],
+    [
+     -114.7,
+     62.7
+    ],
+    [
+     -114.7,
+     62.9
+    ],
+    [
+     -114.8,
+     63.1
+    ],
+    [
+     -114.8,
+     63.3
+    ]
+   ],
+   "color": "#8f8d88",
+   "y": 0.07,
+   "certeza": "huella",
+   "fuente": "Circuito con pasillo de estacionamiento (parking_aisle) en OSM. Trazo de OpenStreetMap (ODbL 1.0)."
+  },
+  {
+   "id": "frente-sur",
+   "tipo": "piso",
+   "capa": "estacionamiento",
+   "poligono": [
+    [
+     37.6,
+     -62.0
+    ],
+    [
+     158.6,
+     -41.8
+    ],
+    [
+     163.8,
+     -39.8
+    ],
+    [
+     161.8,
+     -23.6
+    ],
+    [
+     35.6,
+     -43.2
+    ]
+   ],
+   "color": "#a3a09a",
+   "y": 0.07,
+   "certeza": "satelite",
+   "fuente": "Superficie gris continua entre dos calles de OSM. Sentinel-2 de Copernicus, 10 m: promedio de fechas despejadas de 2026. Borde trazado sobre píxeles de 10 m: ±5 m. Puede ser estacionamiento."
+  },
+  {
+   "id": "frente-suroriente",
+   "tipo": "piso",
+   "capa": "estacionamiento",
+   "poligono": [
+    [
+     182.0,
+     -25.6
+    ],
+    [
+     234.4,
+     -18.4
+    ],
+    [
+     251.6,
+     -16.2
+    ],
+    [
+     333.6,
+     -5.0
+    ],
+    [
+     336.0,
+     -2.4
+    ],
+    [
+     336.0,
+     1.6
+    ],
+    [
+     333.8,
+     3.4
+    ],
+    [
+     252.0,
+     -8.8
+    ],
+    [
+     182.0,
+     -20.2
+    ]
+   ],
+   "color": "#a3a09a",
+   "y": 0.07,
+   "certeza": "satelite",
+   "fuente": "Franja gris entre dos calles de OSM. Sentinel-2 de Copernicus, 10 m: promedio de fechas despejadas de 2026. Borde trazado sobre píxeles de 10 m: ±5 m."
+  },
+  {
+   "id": "terreno-despejado",
+   "tipo": "piso",
+   "capa": "jardin",
+   "poligono": [
+    [
+     -263.0,
+     82.0
+    ],
+    [
+     -181.0,
+     84.0
+    ],
+    [
+     -196.0,
+     238.0
+    ],
+    [
+     -276.0,
+     232.0
+    ]
+   ],
+   "color": "#c4a583",
+   "y": 0.05,
+   "certeza": "satelite",
+   "fuente": "Terreno sin vegetación de unos 80 × 150 m con hileras de árboles a los lados. Sentinel-2 de Copernicus, 10 m: promedio de fechas despejadas de 2026. Borde trazado sobre píxeles de 10 m: ±5 m. Uso no identificado."
+  },
+  {
+   "id": "patio-biblioteca",
+   "tipo": "piso",
+   "capa": "plaza",
+   "poligono": [
+    [
+     -168.5,
+     -229.5
+    ],
+    [
+     -206.2,
+     -199.6
+    ],
+    [
+     -187.0,
+     -196.0
+    ],
+    [
+     -168.0,
+     -210.0
+    ]
+   ],
+   "color": "#d9d2c2",
+   "y": 0.08,
+   "certeza": "aproximado",
+   "fuente": "Mancha clara junto al lado largo de la biblioteca. Sentinel-2 de Copernicus, 10 m: promedio de fechas despejadas de 2026. Borde trazado sobre píxeles de 10 m: ±5 m. Coincide con el patio triangular que describe Arkin; el borde es aproximado."
+  },
+  {
+   "id": "mancha-clara",
+   "tipo": "piso",
+   "capa": "plaza",
+   "poligono": [
+    [
+     -200.4,
+     -183.0
+    ],
+    [
+     -200.7,
+     -181.1
+    ],
+    [
+     -201.4,
+     -179.4
+    ],
+    [
+     -202.7,
+     -178.0
+    ],
+    [
+     -204.3,
+     -177.0
+    ],
+    [
+     -206.1,
+     -176.5
+    ],
+    [
+     -207.9,
+     -176.5
+    ],
+    [
+     -209.7,
+     -177.0
+    ],
+    [
+     -211.3,
+     -178.0
+    ],
+    [
+     -212.6,
+     -179.4
+    ],
+    [
+     -213.3,
+     -181.1
+    ],
+    [
+     -213.6,
+     -183.0
+    ],
+    [
+     -213.3,
+     -184.9
+    ],
+    [
+     -212.6,
+     -186.6
+    ],
+    [
+     -211.3,
+     -188.0
+    ],
+    [
+     -209.7,
+     -189.0
+    ],
+    [
+     -207.9,
+     -189.5
+    ],
+    [
+     -206.1,
+     -189.5
+    ],
+    [
+     -204.3,
+     -189.0
+    ],
+    [
+     -202.7,
+     -188.0
+    ],
+    [
+     -201.4,
+     -186.6
+    ],
+    [
+     -200.7,
+     -184.9
+    ]
+   ],
+   "color": "#efece2",
+   "y": 0.085,
+   "certeza": "satelite",
+   "fuente": "Superficie muy clara de unos 13 m, sin altura en Open Buildings. Sentinel-2 de Copernicus, 10 m: promedio de fechas despejadas de 2026. Borde trazado sobre píxeles de 10 m: ±5 m. Uso no identificado."
+  },
+  {
+   "id": "franja-rojiza-norte",
+   "tipo": "piso",
+   "capa": "plaza",
+   "poligono": [
+    [
+     244.4,
+     -173.1
+    ],
+    [
+     245.5,
+     -182.0
+    ],
+    [
+     194.2,
+     -188.9
+    ],
+    [
+     193.1,
+     -180.1
+    ]
+   ],
+   "color": "#a98468",
+   "y": 0.07,
+   "certeza": "huella",
+   "fuente": "Huella de Google Open Buildings vía Overture Maps (ODbL 1.0). Sin altura. Uso no identificado."
+  },
+  {
+   "id": "franja-canal",
+   "tipo": "piso",
+   "capa": "plaza",
+   "poligono": [
+    [
+     -23.1,
+     -194.3
+    ],
+    [
+     -19.3,
+     -224.6
+    ],
+    [
+     -25.3,
+     -225.4
+    ],
+    [
+     -29.1,
+     -195.1
+    ]
+   ],
+   "color": "#b3a68e",
+   "y": 0.075,
+   "certeza": "huella",
+   "fuente": "Huella de Google Open Buildings vía Overture Maps (ODbL 1.0). Sin altura, sobre el dren. Uso no identificado."
+  },
+  {
+   "id": "cuadro-poniente",
+   "tipo": "piso",
+   "capa": "plaza",
+   "poligono": [
+    [
+     -304.7,
+     146.4
+    ],
+    [
+     -305.0,
+     156.9
+    ],
+    [
+     -294.9,
+     157.2
+    ],
+    [
+     -294.6,
+     146.7
+    ]
+   ],
+   "color": "#c3b595",
+   "y": 0.07,
+   "certeza": "huella",
+   "fuente": "Huella de Microsoft ML Buildings vía Overture Maps (ODbL 1.0). Sin altura. Uso no identificado."
+  },
+  {
+   "id": "cuadro-sur",
+   "tipo": "piso",
+   "capa": "plaza",
+   "poligono": [
+    [
+     -312.2,
+     229.5
+    ],
+    [
+     -307.4,
+     230.0
+    ],
+    [
+     -306.3,
+     218.4
+    ],
+    [
+     -313.6,
+     217.6
+    ],
+    [
+     -314.4,
+     225.0
+    ],
+    [
+     -311.7,
+     225.2
+    ]
+   ],
+   "color": "#b5a888",
+   "y": 0.07,
+   "certeza": "huella",
+   "fuente": "Huella de Google Open Buildings vía Overture Maps (ODbL 1.0). Sin altura. Uso no identificado."
+  },
+  {
+   "id": "plancha-patio",
+   "tipo": "piso",
+   "capa": "plaza",
+   "poligono": [
+    [
+     -111.6,
+     -132.2
+    ],
+    [
+     -104.8,
+     -131.7
+    ],
+    [
+     -104.6,
+     -134.2
+    ],
+    [
+     -99.8,
+     -133.9
+    ],
+    [
+     -99.4,
+     -138.2
+    ],
+    [
+     -111.0,
+     -139.1
+    ]
+   ],
+   "color": "#b8b09f",
+   "y": 0.085,
+   "certeza": "huella",
+   "fuente": "Huella de Google Open Buildings vía Overture Maps (ODbL 1.0). Sin altura. Uso no identificado."
+  },
+  {
+   "id": "cajones-oriente",
+   "tipo": "cajones",
+   "semilla": 11,
+   "ocupacion": 0.6,
+   "filas": [
+    {
+     "a": [
+      240.6,
+      -46
+     ],
+     "b": [
+      253.6,
+      -141
+     ],
+     "hacia": 1
+    },
+    {
+     "a": [
+      240.6,
+      -46
+     ],
+     "b": [
+      253.6,
+      -141
+     ],
+     "hacia": -1
+    }
+   ],
+   "certeza": "aproximado",
+   "fuente": "Fila doble al centro del circuito de OSM. Las rayas y los autos son decorativos."
+  },
+  {
+   "id": "cajones-surponiente",
+   "tipo": "cajones",
+   "semilla": 12,
+   "ocupacion": 0.6,
+   "filas": [
+    {
+     "a": [
+      -109.8,
+      69.2
+     ],
+     "b": [
+      -79.6,
+      73.4
+     ],
+     "hacia": 1
+    },
+    {
+     "a": [
+      -110.4,
+      86.2
+     ],
+     "b": [
+      -80,
+      90.2
+     ],
+     "hacia": -1
+    }
+   ],
+   "certeza": "aproximado",
+   "fuente": "Filas junto al pasillo de estacionamiento de OSM. Las rayas y los autos son decorativos."
+  },
+  {
+   "id": "domo-biblioteca-1-1",
+   "tipo": "volumen",
+   "p": [
+    -198.6,
+    -228.6
+   ],
+   "base": 7.0,
+   "medidas": [
+    4.6,
+    4.6,
+    0.55
+   ],
+   "giro": 0.124,
+   "color": "#d7dde0",
+   "certeza": "aproximado",
+   "fuente": "Artículo de Arkin sobre la obra de David Muñoz Suárez Arquitectos (arkin.mx/upiig, 29 feb 2024). Domos piramidales; número, tamaño y lugar supuestos."
+  },
+  {
+   "id": "domo-biblioteca-1-2",
+   "tipo": "volumen",
+   "p": [
+    -198.6,
+    -228.6
+   ],
+   "base": 7.55,
+   "medidas": [
+    3.5,
+    3.5,
+    0.55
+   ],
+   "giro": 0.124,
+   "color": "#b9c7cd",
+   "certeza": "aproximado",
+   "fuente": "Artículo de Arkin sobre la obra de David Muñoz Suárez Arquitectos (arkin.mx/upiig, 29 feb 2024). Domos piramidales; número, tamaño y lugar supuestos."
+  },
+  {
+   "id": "domo-biblioteca-1-3",
+   "tipo": "volumen",
+   "p": [
+    -198.6,
+    -228.6
+   ],
+   "base": 8.1,
+   "medidas": [
+    2.39,
+    2.39,
+    0.55
+   ],
+   "giro": 0.124,
+   "color": "#9fb3bc",
+   "certeza": "aproximado",
+   "fuente": "Artículo de Arkin sobre la obra de David Muñoz Suárez Arquitectos (arkin.mx/upiig, 29 feb 2024). Domos piramidales; número, tamaño y lugar supuestos."
+  },
+  {
+   "id": "domo-biblioteca-2-1",
+   "tipo": "volumen",
+   "p": [
+    -187.6,
+    -228
+   ],
+   "base": 7.0,
+   "medidas": [
+    4.6,
+    4.6,
+    0.55
+   ],
+   "giro": 0.124,
+   "color": "#d7dde0",
+   "certeza": "aproximado",
+   "fuente": "Artículo de Arkin sobre la obra de David Muñoz Suárez Arquitectos (arkin.mx/upiig, 29 feb 2024). Domos piramidales; número, tamaño y lugar supuestos."
+  },
+  {
+   "id": "domo-biblioteca-2-2",
+   "tipo": "volumen",
+   "p": [
+    -187.6,
+    -228
+   ],
+   "base": 7.55,
+   "medidas": [
+    3.5,
+    3.5,
+    0.55
+   ],
+   "giro": 0.124,
+   "color": "#b9c7cd",
+   "certeza": "aproximado",
+   "fuente": "Artículo de Arkin sobre la obra de David Muñoz Suárez Arquitectos (arkin.mx/upiig, 29 feb 2024). Domos piramidales; número, tamaño y lugar supuestos."
+  },
+  {
+   "id": "domo-biblioteca-2-3",
+   "tipo": "volumen",
+   "p": [
+    -187.6,
+    -228
+   ],
+   "base": 8.1,
+   "medidas": [
+    2.39,
+    2.39,
+    0.55
+   ],
+   "giro": 0.124,
+   "color": "#9fb3bc",
+   "certeza": "aproximado",
+   "fuente": "Artículo de Arkin sobre la obra de David Muñoz Suárez Arquitectos (arkin.mx/upiig, 29 feb 2024). Domos piramidales; número, tamaño y lugar supuestos."
+  },
+  {
+   "id": "domo-biblioteca-3-1",
+   "tipo": "volumen",
+   "p": [
+    -200,
+    -217.4
+   ],
+   "base": 7.0,
+   "medidas": [
+    4.6,
+    4.6,
+    0.55
+   ],
+   "giro": 0.124,
+   "color": "#d7dde0",
+   "certeza": "aproximado",
+   "fuente": "Artículo de Arkin sobre la obra de David Muñoz Suárez Arquitectos (arkin.mx/upiig, 29 feb 2024). Domos piramidales; número, tamaño y lugar supuestos."
+  },
+  {
+   "id": "domo-biblioteca-3-2",
+   "tipo": "volumen",
+   "p": [
+    -200,
+    -217.4
+   ],
+   "base": 7.55,
+   "medidas": [
+    3.5,
+    3.5,
+    0.55
+   ],
+   "giro": 0.124,
+   "color": "#b9c7cd",
+   "certeza": "aproximado",
+   "fuente": "Artículo de Arkin sobre la obra de David Muñoz Suárez Arquitectos (arkin.mx/upiig, 29 feb 2024). Domos piramidales; número, tamaño y lugar supuestos."
+  },
+  {
+   "id": "domo-biblioteca-3-3",
+   "tipo": "volumen",
+   "p": [
+    -200,
+    -217.4
+   ],
+   "base": 8.1,
+   "medidas": [
+    2.39,
+    2.39,
+    0.55
+   ],
+   "giro": 0.124,
+   "color": "#9fb3bc",
+   "certeza": "aproximado",
+   "fuente": "Artículo de Arkin sobre la obra de David Muñoz Suárez Arquitectos (arkin.mx/upiig, 29 feb 2024). Domos piramidales; número, tamaño y lugar supuestos."
+  },
+  {
+   "id": "domo-cafeteria-1",
+   "tipo": "volumen",
+   "p": [
+    -199.6,
+    -111.6
+   ],
+   "base": 5.4,
+   "medidas": [
+    6.4,
+    6.4,
+    0.55
+   ],
+   "giro": 0.09,
+   "color": "#d7dde0",
+   "certeza": "aproximado",
+   "fuente": "Artículo de Arkin sobre la obra de David Muñoz Suárez Arquitectos (arkin.mx/upiig, 29 feb 2024). Domos escalonados; número, tamaño y lugar supuestos."
+  },
+  {
+   "id": "domo-cafeteria-2",
+   "tipo": "volumen",
+   "p": [
+    -199.6,
+    -111.6
+   ],
+   "base": 5.95,
+   "medidas": [
+    5.25,
+    5.25,
+    0.55
+   ],
+   "giro": 0.09,
+   "color": "#b9c7cd",
+   "certeza": "aproximado",
+   "fuente": "Artículo de Arkin sobre la obra de David Muñoz Suárez Arquitectos (arkin.mx/upiig, 29 feb 2024). Domos escalonados; número, tamaño y lugar supuestos."
+  },
+  {
+   "id": "domo-cafeteria-3",
+   "tipo": "volumen",
+   "p": [
+    -199.6,
+    -111.6
+   ],
+   "base": 6.5,
+   "medidas": [
+    4.1,
+    4.1,
+    0.55
+   ],
+   "giro": 0.09,
+   "color": "#9fb3bc",
+   "certeza": "aproximado",
+   "fuente": "Artículo de Arkin sobre la obra de David Muñoz Suárez Arquitectos (arkin.mx/upiig, 29 feb 2024). Domos escalonados; número, tamaño y lugar supuestos."
+  },
+  {
+   "id": "domo-cafeteria-4",
+   "tipo": "volumen",
+   "p": [
+    -199.6,
+    -111.6
+   ],
+   "base": 7.05,
+   "medidas": [
+    2.94,
+    2.94,
+    0.55
+   ],
+   "giro": 0.09,
+   "color": "#d7dde0",
+   "certeza": "aproximado",
+   "fuente": "Artículo de Arkin sobre la obra de David Muñoz Suárez Arquitectos (arkin.mx/upiig, 29 feb 2024). Domos escalonados; número, tamaño y lugar supuestos."
+  },
+  {
+   "id": "rotulo-biblioteca",
+   "tipo": "rotulo",
+   "texto": "BIBLIOTECA",
+   "p": [
+    -188.35,
+    -216.35
+   ],
+   "y": 3.4,
+   "ancho": 5,
+   "giroY": 0.68,
+   "color": "#741d3c",
+   "certeza": "aproximado",
+   "fuente": "Rótulo de orientación; no reproduce ningún letrero."
+  },
+  {
+   "id": "rotulo-cafeteria",
+   "tipo": "rotulo",
+   "texto": "CAFETERÍA",
+   "p": [
+    -181.9,
+    -109.7
+   ],
+   "y": 3.1,
+   "ancho": 7,
+   "giroY": 1.49,
+   "color": "#741d3c",
+   "certeza": "aproximado",
+   "fuente": "Rótulo de orientación; no reproduce ningún letrero."
+  },
+  {
+   "id": "rotulo-polifuncional",
+   "tipo": "rotulo",
+   "texto": "POLIFUNCIONAL",
+   "p": [
+    -141.05,
+    -57.2
+   ],
+   "y": 8.2,
+   "ancho": 14,
+   "giroY": 1.47,
+   "color": "#741d3c",
+   "certeza": "aproximado",
+   "fuente": "Rótulo de orientación; no reproduce ningún letrero."
+  },
+  {
+   "id": "personas-biblioteca",
+   "tipo": "personas",
+   "poligono": [
+    [
+     -176.0,
+     -222.0
+    ],
+    [
+     -198.0,
+     -203.0
+    ],
+    [
+     -188.0,
+     -198.0
+    ],
+    [
+     -171.0,
+     -211.0
+    ]
+   ],
+   "cuantas": 12,
+   "semilla": 21,
+   "certeza": "decorativo",
+   "fuente": "Personas decorativas."
+  },
+  {
+   "id": "personas-patio",
+   "tipo": "personas",
+   "poligono": [
+    [
+     -103.5,
+     -194.0
+    ],
+    [
+     -62.5,
+     -188.6
+    ],
+    [
+     -69.4,
+     -139.0
+    ],
+    [
+     -110.4,
+     -144.5
+    ]
+   ],
+   "cuantas": 22,
+   "semilla": 22,
+   "certeza": "decorativo",
+   "fuente": "Personas decorativas."
+  },
+  {
+   "id": "personas-cafeteria",
+   "tipo": "personas",
+   "poligono": [
+    [
+     -180.0,
+     -114.0
+    ],
+    [
+     -140.0,
+     -110.0
+    ],
+    [
+     -141.0,
+     -98.0
+    ],
+    [
+     -181.0,
+     -102.0
+    ]
+   ],
+   "cuantas": 14,
+   "semilla": 23,
+   "certeza": "decorativo",
+   "fuente": "Personas decorativas."
+  },
+  {
+   "id": "personas-canchas",
+   "tipo": "personas",
+   "poligono": [
+    [
+     -137.0,
+     143.0
+    ],
+    [
+     -117.0,
+     141.0
+    ],
+    [
+     -116.0,
+     146.0
+    ],
+    [
+     -137.0,
+     148.0
+    ]
+   ],
+   "cuantas": 6,
+   "semilla": 24,
+   "certeza": "decorativo",
+   "fuente": "Personas decorativas."
+  }
+ ]
+}

@@ -1,0 +1,2786 @@
+{
+ "plantel": "upiig",
+ "superficie": 193154,
+ "porZona": 3863,
+ "zonas": [
+  {
+   "id": "Z01",
+   "superficie": 3863,
+   "centro": [
+    -196.33,
+    -232.49
+   ],
+   "poligonos": [
+    [
+     [
+      -224.23,
+      -268.34
+     ],
+     [
+      -228.45,
+      -204.5
+     ],
+     [
+      -171.01,
+      -196.11
+     ],
+     [
+      -161.8,
+      -259.23
+     ]
+    ]
+   ],
+   "edificios": [
+    {
+     "id": "biblioteca",
+     "nombre": "Biblioteca Bicentenario",
+     "identificado": true,
+     "osm": [
+      "derivado/biblioteca"
+     ],
+     "pisos": 2,
+     "pisosFuente": "Aproximado: 2 por una altura estimada de 8.8 m."
+    }
+   ],
+   "superficies": [],
+   "piezas": [
+    {
+     "id": "patio-biblioteca",
+     "certeza": "aproximado",
+     "fuente": "Mancha clara junto al lado largo de la biblioteca. Sentinel-2 de Copernicus, 10 m: promedio de fechas despejadas de 2026. Borde trazado sobre píxeles de 10 m: ±5 m. Coincide con el patio triangular que describe Arkin; el borde es aproximado."
+    },
+    {
+     "id": "domo-biblioteca-1-1",
+     "certeza": "aproximado",
+     "fuente": "Artículo de Arkin sobre la obra de David Muñoz Suárez Arquitectos (arkin.mx/upiig, 29 feb 2024). Domos piramidales; número, tamaño y lugar supuestos."
+    },
+    {
+     "id": "domo-biblioteca-1-2",
+     "certeza": "aproximado",
+     "fuente": "Artículo de Arkin sobre la obra de David Muñoz Suárez Arquitectos (arkin.mx/upiig, 29 feb 2024). Domos piramidales; número, tamaño y lugar supuestos."
+    },
+    {
+     "id": "domo-biblioteca-1-3",
+     "certeza": "aproximado",
+     "fuente": "Artículo de Arkin sobre la obra de David Muñoz Suárez Arquitectos (arkin.mx/upiig, 29 feb 2024). Domos piramidales; número, tamaño y lugar supuestos."
+    },
+    {
+     "id": "domo-biblioteca-2-1",
+     "certeza": "aproximado",
+     "fuente": "Artículo de Arkin sobre la obra de David Muñoz Suárez Arquitectos (arkin.mx/upiig, 29 feb 2024). Domos piramidales; número, tamaño y lugar supuestos."
+    },
+    {
+     "id": "domo-biblioteca-2-2",
+     "certeza": "aproximado",
+     "fuente": "Artículo de Arkin sobre la obra de David Muñoz Suárez Arquitectos (arkin.mx/upiig, 29 feb 2024). Domos piramidales; número, tamaño y lugar supuestos."
+    },
+    {
+     "id": "domo-biblioteca-2-3",
+     "certeza": "aproximado",
+     "fuente": "Artículo de Arkin sobre la obra de David Muñoz Suárez Arquitectos (arkin.mx/upiig, 29 feb 2024). Domos piramidales; número, tamaño y lugar supuestos."
+    },
+    {
+     "id": "domo-biblioteca-3-1",
+     "certeza": "aproximado",
+     "fuente": "Artículo de Arkin sobre la obra de David Muñoz Suárez Arquitectos (arkin.mx/upiig, 29 feb 2024). Domos piramidales; número, tamaño y lugar supuestos."
+    },
+    {
+     "id": "domo-biblioteca-3-2",
+     "certeza": "aproximado",
+     "fuente": "Artículo de Arkin sobre la obra de David Muñoz Suárez Arquitectos (arkin.mx/upiig, 29 feb 2024). Domos piramidales; número, tamaño y lugar supuestos."
+    },
+    {
+     "id": "domo-biblioteca-3-3",
+     "certeza": "aproximado",
+     "fuente": "Artículo de Arkin sobre la obra de David Muñoz Suárez Arquitectos (arkin.mx/upiig, 29 feb 2024). Domos piramidales; número, tamaño y lugar supuestos."
+    }
+   ],
+   "caminos": 2,
+   "arboles": 17,
+   "fuenteArboles": "altura de dosel de Meta/WRI, 1 m"
+  },
+  {
+   "id": "Z02",
+   "superficie": 3863,
+   "centro": [
+    -136.44,
+    -223.29
+   ],
+   "poligonos": [
+    [
+     [
+      -171.01,
+      -196.11
+     ],
+     [
+      -111.08,
+      -187.36
+     ],
+     [
+      -101.87,
+      -250.47
+     ],
+     [
+      -161.8,
+      -259.23
+     ]
+    ]
+   ],
+   "edificios": [
+    {
+     "id": "osm-overture-bae68c77-b5f3-4ee5-80e0-aa4ec3b7be82",
+     "nombre": "Construcción sin identificar",
+     "identificado": false,
+     "osm": [
+      "overture/bae68c77-b5f3-4ee5-80e0-aa4ec3b7be82"
+     ],
+     "pisos": 2,
+     "pisosFuente": "Estimado; sin dato de niveles",
+     "pista": "Barra de 90 × 11 m, unos 9.5 m de alto. Por su forma puede ser de aulas o laboratorios ligeros."
+    }
+   ],
+   "superficies": [],
+   "piezas": [
+    {
+     "id": "patio-biblioteca",
+     "certeza": "aproximado",
+     "fuente": "Mancha clara junto al lado largo de la biblioteca. Sentinel-2 de Copernicus, 10 m: promedio de fechas despejadas de 2026. Borde trazado sobre píxeles de 10 m: ±5 m. Coincide con el patio triangular que describe Arkin; el borde es aproximado."
+    }
+   ],
+   "caminos": 4,
+   "arboles": 54,
+   "fuenteArboles": "altura de dosel de Meta/WRI, 1 m"
+  },
+  {
+   "id": "Z03",
+   "superficie": 3863,
+   "centro": [
+    -76.51,
+    -214.54
+   ],
+   "poligonos": [
+    [
+     [
+      -111.08,
+      -187.36
+     ],
+     [
+      -51.15,
+      -178.61
+     ],
+     [
+      -41.93,
+      -241.72
+     ],
+     [
+      -101.87,
+      -250.47
+     ]
+    ]
+   ],
+   "edificios": [
+    {
+     "id": "osm-overture-9320f08c-9f8f-4e3f-9d07-f34339515341",
+     "nombre": "Construcción sin identificar",
+     "identificado": false,
+     "osm": [
+      "overture/9320f08c-9f8f-4e3f-9d07-f34339515341"
+     ],
+     "pisos": 2,
+     "pisosFuente": "Estimado; sin dato de niveles",
+     "pista": "Barra de 52 × 11 m, unos 9.5 m de alto. Por su forma puede ser de aulas o laboratorios ligeros."
+    }
+   ],
+   "superficies": [],
+   "piezas": [
+    {
+     "id": "patio-pavimentado",
+     "certeza": "satelite",
+     "fuente": "Superficie gris continua. Sentinel-2 de Copernicus, 10 m: promedio de fechas despejadas de 2026. Borde trazado sobre píxeles de 10 m: ±5 m. Uso no identificado."
+    }
+   ],
+   "caminos": 3,
+   "arboles": 54,
+   "fuenteArboles": "altura de dosel de Meta/WRI, 1 m"
+  },
+  {
+   "id": "Z04",
+   "superficie": 3863,
+   "centro": [
+    -16.57,
+    -205.79
+   ],
+   "poligonos": [
+    [
+     [
+      -51.15,
+      -178.61
+     ],
+     [
+      8.79,
+      -169.86
+     ],
+     [
+      18,
+      -232.97
+     ],
+     [
+      -41.93,
+      -241.72
+     ]
+    ]
+   ],
+   "edificios": [
+    {
+     "id": "osm-overture-9320f08c-9f8f-4e3f-9d07-f34339515341",
+     "nombre": "Construcción sin identificar",
+     "identificado": false,
+     "osm": [
+      "overture/9320f08c-9f8f-4e3f-9d07-f34339515341"
+     ],
+     "pisos": 2,
+     "pisosFuente": "Estimado; sin dato de niveles",
+     "pista": "Barra de 52 × 11 m, unos 9.5 m de alto. Por su forma puede ser de aulas o laboratorios ligeros."
+    }
+   ],
+   "superficies": [],
+   "piezas": [
+    {
+     "id": "canal",
+     "certeza": "huella",
+     "fuente": "Eje del dren: Trazo de OpenStreetMap (ODbL 1.0). Ancho de unos 15 m: Sentinel-2 de Copernicus, 10 m: promedio de fechas despejadas de 2026. Borde trazado sobre píxeles de 10 m: ±5 m."
+    },
+    {
+     "id": "canal-fondo",
+     "certeza": "aproximado",
+     "fuente": "Fondo del dren; ancho supuesto."
+    },
+    {
+     "id": "franja-canal",
+     "certeza": "huella",
+     "fuente": "Huella de Google Open Buildings vía Overture Maps (ODbL 1.0). Sin altura, sobre el dren. Uso no identificado."
+    }
+   ],
+   "caminos": 1,
+   "arboles": 52,
+   "fuenteArboles": "altura de dosel de Meta/WRI, 1 m"
+  },
+  {
+   "id": "Z05",
+   "superficie": 3863,
+   "centro": [
+    43.36,
+    -197.04
+   ],
+   "poligonos": [
+    [
+     [
+      8.79,
+      -169.86
+     ],
+     [
+      68.72,
+      -161.11
+     ],
+     [
+      77.94,
+      -224.22
+     ],
+     [
+      18,
+      -232.97
+     ]
+    ]
+   ],
+   "edificios": [
+    {
+     "id": "osm-overture-045974f1-2ec2-48e1-87ac-a33033b28c77",
+     "nombre": "Construcción sin identificar",
+     "identificado": false,
+     "osm": [
+      "overture/045974f1-2ec2-48e1-87ac-a33033b28c77"
+     ],
+     "pisos": 2,
+     "pisosFuente": "Estimado; sin dato de niveles",
+     "pista": "Barra de 51 × 11 m, unos 8.8 m de alto. Por su forma puede ser de aulas o laboratorios ligeros."
+    }
+   ],
+   "superficies": [],
+   "piezas": [],
+   "caminos": 1,
+   "arboles": 86,
+   "fuenteArboles": "altura de dosel de Meta/WRI, 1 m"
+  },
+  {
+   "id": "Z06",
+   "superficie": 3863,
+   "centro": [
+    103.3,
+    -188.29
+   ],
+   "poligonos": [
+    [
+     [
+      68.72,
+      -161.11
+     ],
+     [
+      128.66,
+      -152.36
+     ],
+     [
+      137.87,
+      -215.47
+     ],
+     [
+      77.94,
+      -224.22
+     ]
+    ]
+   ],
+   "edificios": [
+    {
+     "id": "osm-overture-072e232e-7f0c-4222-b94b-a3172bb04d4b",
+     "nombre": "Construcción sin identificar",
+     "identificado": false,
+     "osm": [
+      "overture/072e232e-7f0c-4222-b94b-a3172bb04d4b"
+     ],
+     "pisos": 2,
+     "pisosFuente": "Estimado; sin dato de niveles",
+     "pista": "Barra de 52 × 12 m, unos 8.8 m de alto. Por su forma puede ser de aulas o laboratorios ligeros."
+    },
+    {
+     "id": "osm-overture-045974f1-2ec2-48e1-87ac-a33033b28c77",
+     "nombre": "Construcción sin identificar",
+     "identificado": false,
+     "osm": [
+      "overture/045974f1-2ec2-48e1-87ac-a33033b28c77"
+     ],
+     "pisos": 2,
+     "pisosFuente": "Estimado; sin dato de niveles",
+     "pista": "Barra de 51 × 11 m, unos 8.8 m de alto. Por su forma puede ser de aulas o laboratorios ligeros."
+    },
+    {
+     "id": "osm-overture-da19f40b-68a6-4187-8dda-bf9454f5b99c",
+     "nombre": "Construcción sin identificar",
+     "identificado": false,
+     "osm": [
+      "overture/da19f40b-68a6-4187-8dda-bf9454f5b99c"
+     ],
+     "pisos": 1,
+     "pisosFuente": "Estimado; construcción de menos de 150 m²",
+     "pista": "Construcción menor de 100 m²; altura sin resolver a esta escala."
+    }
+   ],
+   "superficies": [],
+   "piezas": [],
+   "caminos": 2,
+   "arboles": 42,
+   "fuenteArboles": "altura de dosel de Meta/WRI, 1 m"
+  },
+  {
+   "id": "Z07",
+   "superficie": 3863,
+   "centro": [
+    163.23,
+    -179.54
+   ],
+   "poligonos": [
+    [
+     [
+      128.66,
+      -152.36
+     ],
+     [
+      188.59,
+      -143.61
+     ],
+     [
+      197.8,
+      -206.72
+     ],
+     [
+      137.87,
+      -215.47
+     ]
+    ]
+   ],
+   "edificios": [
+    {
+     "id": "osm-overture-072e232e-7f0c-4222-b94b-a3172bb04d4b",
+     "nombre": "Construcción sin identificar",
+     "identificado": false,
+     "osm": [
+      "overture/072e232e-7f0c-4222-b94b-a3172bb04d4b"
+     ],
+     "pisos": 2,
+     "pisosFuente": "Estimado; sin dato de niveles",
+     "pista": "Barra de 52 × 12 m, unos 8.8 m de alto. Por su forma puede ser de aulas o laboratorios ligeros."
+    },
+    {
+     "id": "osm-overture-303f4b69-4913-4173-879b-d23107b85c90",
+     "nombre": "Construcción sin identificar",
+     "identificado": false,
+     "osm": [
+      "overture/303f4b69-4913-4173-879b-d23107b85c90"
+     ],
+     "pisos": 1,
+     "pisosFuente": "Estimado; construcción de menos de 150 m²",
+     "pista": "Construcción menor de 58 m²; altura sin resolver a esta escala."
+    }
+   ],
+   "superficies": [],
+   "piezas": [
+    {
+     "id": "franja-rojiza-norte",
+     "certeza": "huella",
+     "fuente": "Huella de Google Open Buildings vía Overture Maps (ODbL 1.0). Sin altura. Uso no identificado."
+    }
+   ],
+   "caminos": 1,
+   "arboles": 20,
+   "fuenteArboles": "altura de dosel de Meta/WRI, 1 m"
+  },
+  {
+   "id": "Z08",
+   "superficie": 3863,
+   "centro": [
+    223.16,
+    -170.79
+   ],
+   "poligonos": [
+    [
+     [
+      188.59,
+      -143.61
+     ],
+     [
+      248.52,
+      -134.86
+     ],
+     [
+      257.74,
+      -197.97
+     ],
+     [
+      197.8,
+      -206.72
+     ]
+    ]
+   ],
+   "edificios": [
+    {
+     "id": "osm-overture-bbdcc4e4-a18b-4988-8d24-30373cfbc108",
+     "nombre": "Construcción sin identificar",
+     "identificado": false,
+     "osm": [
+      "overture/bbdcc4e4-a18b-4988-8d24-30373cfbc108"
+     ],
+     "pisos": 2,
+     "pisosFuente": "Estimado; sin dato de niveles",
+     "pista": "Barra de 53 × 12 m, unos 9.5 m de alto. Por su forma puede ser de aulas o laboratorios ligeros."
+    }
+   ],
+   "superficies": [],
+   "piezas": [
+    {
+     "id": "estacionamiento-oriente",
+     "certeza": "huella",
+     "fuente": "Circuito vial de OSM y superficie gris. Sentinel-2 de Copernicus, 10 m: promedio de fechas despejadas de 2026."
+    },
+    {
+     "id": "franja-rojiza-norte",
+     "certeza": "huella",
+     "fuente": "Huella de Google Open Buildings vía Overture Maps (ODbL 1.0). Sin altura. Uso no identificado."
+    }
+   ],
+   "caminos": 2,
+   "arboles": 3,
+   "fuenteArboles": "altura de dosel de Meta/WRI, 1 m"
+  },
+  {
+   "id": "Z09",
+   "superficie": 3863,
+   "centro": [
+    283.1,
+    -162.04
+   ],
+   "poligonos": [
+    [
+     [
+      248.52,
+      -134.86
+     ],
+     [
+      308.46,
+      -126.11
+     ],
+     [
+      317.67,
+      -189.22
+     ],
+     [
+      257.74,
+      -197.97
+     ]
+    ]
+   ],
+   "edificios": [
+    {
+     "id": "osm-overture-bbdcc4e4-a18b-4988-8d24-30373cfbc108",
+     "nombre": "Construcción sin identificar",
+     "identificado": false,
+     "osm": [
+      "overture/bbdcc4e4-a18b-4988-8d24-30373cfbc108"
+     ],
+     "pisos": 2,
+     "pisosFuente": "Estimado; sin dato de niveles",
+     "pista": "Barra de 53 × 12 m, unos 9.5 m de alto. Por su forma puede ser de aulas o laboratorios ligeros."
+    }
+   ],
+   "superficies": [],
+   "piezas": [
+    {
+     "id": "estacionamiento-oriente",
+     "certeza": "huella",
+     "fuente": "Circuito vial de OSM y superficie gris. Sentinel-2 de Copernicus, 10 m: promedio de fechas despejadas de 2026."
+    }
+   ],
+   "caminos": 1,
+   "arboles": 0,
+   "fuenteArboles": "altura de dosel de Meta/WRI, 1 m"
+  },
+  {
+   "id": "Z10",
+   "superficie": 3863,
+   "centro": [
+    343.3,
+    -150.9
+   ],
+   "poligonos": [
+    [
+     [
+      308.46,
+      -126.11
+     ],
+     [
+      375.83,
+      -116.28
+     ],
+     [
+      378.13,
+      -154.27
+     ],
+     [
+      356.18,
+      -183.6
+     ],
+     [
+      317.67,
+      -189.22
+     ]
+    ]
+   ],
+   "edificios": [],
+   "superficies": [],
+   "piezas": [],
+   "caminos": 0,
+   "arboles": 0,
+   "fuenteArboles": "altura de dosel de Meta/WRI, 1 m"
+  },
+  {
+   "id": "Z11",
+   "superficie": 3863,
+   "centro": [
+    -203.22,
+    -166.25
+   ],
+   "poligonos": [
+    [
+     [
+      -228.45,
+      -204.5
+     ],
+     [
+      -233.05,
+      -134.87
+     ],
+     [
+      -180.83,
+      -127.25
+     ],
+     [
+      -170.78,
+      -196.08
+     ]
+    ]
+   ],
+   "edificios": [
+    {
+     "id": "biblioteca",
+     "nombre": "Biblioteca Bicentenario",
+     "identificado": true,
+     "osm": [
+      "derivado/biblioteca"
+     ],
+     "pisos": 2,
+     "pisosFuente": "Aproximado: 2 por una altura estimada de 8.8 m."
+    },
+    {
+     "id": "cafeteria-norte",
+     "nombre": "Cafetería, brazo norte",
+     "identificado": true,
+     "osm": [
+      "derivado/cafeteria-norte"
+     ],
+     "pisos": 1,
+     "pisosFuente": "Aproximado: 1 por una altura estimada de 4.0 m."
+    }
+   ],
+   "superficies": [],
+   "piezas": [
+    {
+     "id": "patio-biblioteca",
+     "certeza": "aproximado",
+     "fuente": "Mancha clara junto al lado largo de la biblioteca. Sentinel-2 de Copernicus, 10 m: promedio de fechas despejadas de 2026. Borde trazado sobre píxeles de 10 m: ±5 m. Coincide con el patio triangular que describe Arkin; el borde es aproximado."
+    },
+    {
+     "id": "mancha-clara",
+     "certeza": "satelite",
+     "fuente": "Superficie muy clara de unos 13 m, sin altura en Open Buildings. Sentinel-2 de Copernicus, 10 m: promedio de fechas despejadas de 2026. Borde trazado sobre píxeles de 10 m: ±5 m. Uso no identificado."
+    }
+   ],
+   "caminos": 1,
+   "arboles": 36,
+   "fuenteArboles": "altura de dosel de Meta/WRI, 1 m"
+  },
+  {
+   "id": "Z12",
+   "superficie": 3863,
+   "centro": [
+    -148.33,
+    -157.65
+   ],
+   "poligonos": [
+    [
+     [
+      -180.83,
+      -127.25
+     ],
+     [
+      -125.88,
+      -119.22
+     ],
+     [
+      -115.83,
+      -188.06
+     ],
+     [
+      -170.78,
+      -196.08
+     ]
+    ]
+   ],
+   "edificios": [
+    {
+     "id": "osm-overture-bae68c77-b5f3-4ee5-80e0-aa4ec3b7be82",
+     "nombre": "Construcción sin identificar",
+     "identificado": false,
+     "osm": [
+      "overture/bae68c77-b5f3-4ee5-80e0-aa4ec3b7be82"
+     ],
+     "pisos": 2,
+     "pisosFuente": "Estimado; sin dato de niveles",
+     "pista": "Barra de 90 × 11 m, unos 9.5 m de alto. Por su forma puede ser de aulas o laboratorios ligeros."
+    }
+   ],
+   "superficies": [],
+   "piezas": [],
+   "caminos": 3,
+   "arboles": 31,
+   "fuenteArboles": "altura de dosel de Meta/WRI, 1 m"
+  },
+  {
+   "id": "Z13",
+   "superficie": 3863,
+   "centro": [
+    -93.38,
+    -149.63
+   ],
+   "poligonos": [
+    [
+     [
+      -125.88,
+      -119.22
+     ],
+     [
+      -70.93,
+      -111.2
+     ],
+     [
+      -60.88,
+      -180.03
+     ],
+     [
+      -115.83,
+      -188.06
+     ]
+    ]
+   ],
+   "edificios": [
+    {
+     "id": "osm-overture-798b6908-7a11-4b08-a8d3-7c740879e623",
+     "nombre": "Construcción sin identificar",
+     "identificado": false,
+     "osm": [
+      "overture/798b6908-7a11-4b08-a8d3-7c740879e623"
+     ],
+     "pisos": 1,
+     "pisosFuente": "Estimado; construcción de menos de 150 m²",
+     "pista": "Construcción menor de 48 m²; altura sin resolver a esta escala."
+    }
+   ],
+   "superficies": [],
+   "piezas": [
+    {
+     "id": "patio-pavimentado",
+     "certeza": "satelite",
+     "fuente": "Superficie gris continua. Sentinel-2 de Copernicus, 10 m: promedio de fechas despejadas de 2026. Borde trazado sobre píxeles de 10 m: ±5 m. Uso no identificado."
+    },
+    {
+     "id": "plancha-patio",
+     "certeza": "huella",
+     "fuente": "Huella de Google Open Buildings vía Overture Maps (ODbL 1.0). Sin altura. Uso no identificado."
+    }
+   ],
+   "caminos": 1,
+   "arboles": 22,
+   "fuenteArboles": "altura de dosel de Meta/WRI, 1 m"
+  },
+  {
+   "id": "Z14",
+   "superficie": 3863,
+   "centro": [
+    -38.43,
+    -141.61
+   ],
+   "poligonos": [
+    [
+     [
+      -70.93,
+      -111.2
+     ],
+     [
+      -15.98,
+      -103.18
+     ],
+     [
+      -5.93,
+      -172.01
+     ],
+     [
+      -60.88,
+      -180.03
+     ]
+    ]
+   ],
+   "edificios": [],
+   "superficies": [],
+   "piezas": [
+    {
+     "id": "canal",
+     "certeza": "huella",
+     "fuente": "Eje del dren: Trazo de OpenStreetMap (ODbL 1.0). Ancho de unos 15 m: Sentinel-2 de Copernicus, 10 m: promedio de fechas despejadas de 2026. Borde trazado sobre píxeles de 10 m: ±5 m."
+    },
+    {
+     "id": "canal-fondo",
+     "certeza": "aproximado",
+     "fuente": "Fondo del dren; ancho supuesto."
+    }
+   ],
+   "caminos": 2,
+   "arboles": 24,
+   "fuenteArboles": "altura de dosel de Meta/WRI, 1 m"
+  },
+  {
+   "id": "Z15",
+   "superficie": 3863,
+   "centro": [
+    16.52,
+    -133.58
+   ],
+   "poligonos": [
+    [
+     [
+      -15.98,
+      -103.18
+     ],
+     [
+      38.97,
+      -95.15
+     ],
+     [
+      49.02,
+      -163.99
+     ],
+     [
+      -5.93,
+      -172.01
+     ]
+    ]
+   ],
+   "edificios": [
+    {
+     "id": "osm-overture-4e460cd4-d991-404a-a9e5-ab9d499224de",
+     "nombre": "Construcción sin identificar",
+     "identificado": false,
+     "osm": [
+      "overture/4e460cd4-d991-404a-a9e5-ab9d499224de"
+     ],
+     "pisos": 2,
+     "pisosFuente": "Estimado; sin dato de niveles",
+     "pista": "Barra de 91 × 11 m, unos 8.5 m de alto. Por su forma puede ser de aulas o laboratorios ligeros."
+    }
+   ],
+   "superficies": [],
+   "piezas": [],
+   "caminos": 1,
+   "arboles": 0,
+   "fuenteArboles": "altura de dosel de Meta/WRI, 1 m"
+  },
+  {
+   "id": "Z16",
+   "superficie": 3863,
+   "centro": [
+    71.47,
+    -125.56
+   ],
+   "poligonos": [
+    [
+     [
+      38.97,
+      -95.15
+     ],
+     [
+      93.92,
+      -87.13
+     ],
+     [
+      103.97,
+      -155.97
+     ],
+     [
+      49.02,
+      -163.99
+     ]
+    ]
+   ],
+   "edificios": [
+    {
+     "id": "osm-overture-6b444f56-8051-4314-b7b6-69933ebc6d85",
+     "nombre": "Construcción sin identificar",
+     "identificado": false,
+     "osm": [
+      "overture/6b444f56-8051-4314-b7b6-69933ebc6d85"
+     ],
+     "pisos": 2,
+     "pisosFuente": "Estimado; sin dato de niveles",
+     "pista": "Nave de cubierta blanca de 45 × 37 m, unos 10 m de alto. Posible laboratorio pesado."
+    },
+    {
+     "id": "osm-overture-bebd02bd-ff16-424e-a89e-e46519ef2446",
+     "nombre": "Construcción sin identificar",
+     "identificado": false,
+     "osm": [
+      "overture/bebd02bd-ff16-424e-a89e-e46519ef2446"
+     ],
+     "pisos": 1,
+     "pisosFuente": "Estimado; construcción de menos de 150 m²",
+     "pista": "Construcción menor de 95 m²; altura sin resolver a esta escala."
+    },
+    {
+     "id": "osm-overture-c76fae8a-af89-4de1-8ec6-ebfb98451e3a",
+     "nombre": "Construcción sin identificar",
+     "identificado": false,
+     "osm": [
+      "overture/c76fae8a-af89-4de1-8ec6-ebfb98451e3a"
+     ],
+     "pisos": 2,
+     "pisosFuente": "Estimado; sin dato de niveles",
+     "pista": "Nave de cubierta blanca de 45 × 36 m, unos 10 m de alto. Posible laboratorio pesado."
+    }
+   ],
+   "superficies": [],
+   "piezas": [],
+   "caminos": 1,
+   "arboles": 9,
+   "fuenteArboles": "altura de dosel de Meta/WRI, 1 m"
+  },
+  {
+   "id": "Z17",
+   "superficie": 3863,
+   "centro": [
+    126.42,
+    -117.54
+   ],
+   "poligonos": [
+    [
+     [
+      93.92,
+      -87.13
+     ],
+     [
+      148.87,
+      -79.11
+     ],
+     [
+      158.92,
+      -147.94
+     ],
+     [
+      103.97,
+      -155.97
+     ]
+    ]
+   ],
+   "edificios": [
+    {
+     "id": "osm-overture-0ea2ac1d-57fb-4c8f-a922-c8fc14f79f5d",
+     "nombre": "Construcción sin identificar",
+     "identificado": false,
+     "osm": [
+      "overture/0ea2ac1d-57fb-4c8f-a922-c8fc14f79f5d"
+     ],
+     "pisos": 1,
+     "pisosFuente": "Estimado; construcción de menos de 150 m²",
+     "pista": "Construcción menor de 83 m²; altura sin resolver a esta escala."
+    },
+    {
+     "id": "osm-overture-5d33ed3f-c821-425a-8028-05425b81b79a",
+     "nombre": "Construcción sin identificar",
+     "identificado": false,
+     "osm": [
+      "overture/5d33ed3f-c821-425a-8028-05425b81b79a"
+     ],
+     "pisos": 2,
+     "pisosFuente": "Estimado; sin dato de niveles",
+     "pista": "Nave menor de cubierta blanca de 21 × 20 m, unos 6.5 m de alto."
+    },
+    {
+     "id": "osm-overture-c76fae8a-af89-4de1-8ec6-ebfb98451e3a",
+     "nombre": "Construcción sin identificar",
+     "identificado": false,
+     "osm": [
+      "overture/c76fae8a-af89-4de1-8ec6-ebfb98451e3a"
+     ],
+     "pisos": 2,
+     "pisosFuente": "Estimado; sin dato de niveles",
+     "pista": "Nave de cubierta blanca de 45 × 36 m, unos 10 m de alto. Posible laboratorio pesado."
+    },
+    {
+     "id": "osm-overture-f5f516af-8e64-467d-a083-af562354e03d",
+     "nombre": "Construcción sin identificar",
+     "identificado": false,
+     "osm": [
+      "overture/f5f516af-8e64-467d-a083-af562354e03d"
+     ],
+     "pisos": 1,
+     "pisosFuente": "Estimado; construcción de menos de 150 m²",
+     "pista": "Construcción menor de 96 m²; altura sin resolver a esta escala."
+    }
+   ],
+   "superficies": [],
+   "piezas": [],
+   "caminos": 0,
+   "arboles": 6,
+   "fuenteArboles": "altura de dosel de Meta/WRI, 1 m"
+  },
+  {
+   "id": "Z18",
+   "superficie": 3863,
+   "centro": [
+    181.37,
+    -109.52
+   ],
+   "poligonos": [
+    [
+     [
+      148.87,
+      -79.11
+     ],
+     [
+      203.82,
+      -71.09
+     ],
+     [
+      213.87,
+      -139.92
+     ],
+     [
+      158.92,
+      -147.94
+     ]
+    ]
+   ],
+   "edificios": [
+    {
+     "id": "osm-overture-5d33ed3f-c821-425a-8028-05425b81b79a",
+     "nombre": "Construcción sin identificar",
+     "identificado": false,
+     "osm": [
+      "overture/5d33ed3f-c821-425a-8028-05425b81b79a"
+     ],
+     "pisos": 2,
+     "pisosFuente": "Estimado; sin dato de niveles",
+     "pista": "Nave menor de cubierta blanca de 21 × 20 m, unos 6.5 m de alto."
+    },
+    {
+     "id": "osm-overture-695752b2-0d4a-4468-8be5-5b4720149817",
+     "nombre": "Construcción sin identificar",
+     "identificado": false,
+     "osm": [
+      "overture/695752b2-0d4a-4468-8be5-5b4720149817"
+     ],
+     "pisos": 1,
+     "pisosFuente": "Estimado; construcción de menos de 150 m²",
+     "pista": "Construcción menor de 27 m²; altura sin resolver a esta escala."
+    }
+   ],
+   "superficies": [],
+   "piezas": [],
+   "caminos": 0,
+   "arboles": 4,
+   "fuenteArboles": "altura de dosel de Meta/WRI, 1 m"
+  },
+  {
+   "id": "Z19",
+   "superficie": 3863,
+   "centro": [
+    236.32,
+    -101.49
+   ],
+   "poligonos": [
+    [
+     [
+      203.82,
+      -71.09
+     ],
+     [
+      258.77,
+      -63.06
+     ],
+     [
+      268.82,
+      -131.9
+     ],
+     [
+      213.87,
+      -139.92
+     ]
+    ]
+   ],
+   "edificios": [
+    {
+     "id": "osm-overture-008ea6ba-07ca-40ca-8b59-3be54c75e3e2",
+     "nombre": "Construcción sin identificar",
+     "identificado": false,
+     "osm": [
+      "overture/008ea6ba-07ca-40ca-8b59-3be54c75e3e2"
+     ],
+     "pisos": 2,
+     "pisosFuente": "Estimado; sin dato de niveles",
+     "pista": "Barra de 90 × 11 m, unos 9.2 m de alto. Por su forma puede ser de aulas o laboratorios ligeros."
+    }
+   ],
+   "superficies": [],
+   "piezas": [
+    {
+     "id": "estacionamiento-oriente",
+     "certeza": "huella",
+     "fuente": "Circuito vial de OSM y superficie gris. Sentinel-2 de Copernicus, 10 m: promedio de fechas despejadas de 2026."
+    }
+   ],
+   "caminos": 1,
+   "arboles": 0,
+   "fuenteArboles": "altura de dosel de Meta/WRI, 1 m"
+  },
+  {
+   "id": "Z20",
+   "superficie": 3863,
+   "centro": [
+    291.27,
+    -93.47
+   ],
+   "poligonos": [
+    [
+     [
+      258.77,
+      -63.06
+     ],
+     [
+      313.72,
+      -55.04
+     ],
+     [
+      323.77,
+      -123.88
+     ],
+     [
+      268.82,
+      -131.9
+     ]
+    ]
+   ],
+   "edificios": [],
+   "superficies": [],
+   "piezas": [],
+   "caminos": 0,
+   "arboles": 0,
+   "fuenteArboles": "altura de dosel de Meta/WRI, 1 m"
+  },
+  {
+   "id": "Z21",
+   "superficie": 3863,
+   "centro": [
+    346.16,
+    -84.85
+   ],
+   "poligonos": [
+    [
+     [
+      313.72,
+      -55.04
+     ],
+     [
+      370.51,
+      -46.75
+     ],
+     [
+      371.79,
+      -49.54
+     ],
+     [
+      375.83,
+      -116.28
+     ],
+     [
+      323.77,
+      -123.88
+     ]
+    ]
+   ],
+   "edificios": [],
+   "superficies": [],
+   "piezas": [],
+   "caminos": 0,
+   "arboles": 0,
+   "fuenteArboles": "altura de dosel de Meta/WRI, 1 m"
+  },
+  {
+   "id": "Z22",
+   "superficie": 3863,
+   "centro": [
+    -205.44,
+    -98.39
+   ],
+   "poligonos": [
+    [
+     [
+      -233.05,
+      -134.87
+     ],
+     [
+      -236.67,
+      -80.18
+     ],
+     [
+      -228.27,
+      -67.49
+     ],
+     [
+      -181.29,
+      -60.63
+     ],
+     [
+      -171.75,
+      -125.92
+     ]
+    ]
+   ],
+   "edificios": [
+    {
+     "id": "cafeteria",
+     "nombre": "Cafetería",
+     "identificado": true,
+     "osm": [
+      "derivado/cafeteria"
+     ],
+     "pisos": 1,
+     "pisosFuente": "Aproximado: 1 por una altura estimada de 5.8 m."
+    },
+    {
+     "id": "cafeteria-norte",
+     "nombre": "Cafetería, brazo norte",
+     "identificado": true,
+     "osm": [
+      "derivado/cafeteria-norte"
+     ],
+     "pisos": 1,
+     "pisosFuente": "Aproximado: 1 por una altura estimada de 4.0 m."
+    },
+    {
+     "id": "cafeteria-sur",
+     "nombre": "Cafetería, brazo sur",
+     "identificado": true,
+     "osm": [
+      "derivado/cafeteria-sur"
+     ],
+     "pisos": 1,
+     "pisosFuente": "Aproximado: 1 por una altura estimada de 5.8 m."
+    },
+    {
+     "id": "polifuncional-poniente",
+     "nombre": "Edificio Polifuncional, cuerpo bajo poniente",
+     "identificado": true,
+     "osm": [
+      "derivado/polifuncional-poniente"
+     ],
+     "pisos": 2,
+     "pisosFuente": "Aproximado: 2 por una altura estimada de 6 m."
+    }
+   ],
+   "superficies": [],
+   "piezas": [
+    {
+     "id": "domo-cafeteria-1",
+     "certeza": "aproximado",
+     "fuente": "Artículo de Arkin sobre la obra de David Muñoz Suárez Arquitectos (arkin.mx/upiig, 29 feb 2024). Domos escalonados; número, tamaño y lugar supuestos."
+    },
+    {
+     "id": "domo-cafeteria-2",
+     "certeza": "aproximado",
+     "fuente": "Artículo de Arkin sobre la obra de David Muñoz Suárez Arquitectos (arkin.mx/upiig, 29 feb 2024). Domos escalonados; número, tamaño y lugar supuestos."
+    },
+    {
+     "id": "domo-cafeteria-3",
+     "certeza": "aproximado",
+     "fuente": "Artículo de Arkin sobre la obra de David Muñoz Suárez Arquitectos (arkin.mx/upiig, 29 feb 2024). Domos escalonados; número, tamaño y lugar supuestos."
+    },
+    {
+     "id": "domo-cafeteria-4",
+     "certeza": "aproximado",
+     "fuente": "Artículo de Arkin sobre la obra de David Muñoz Suárez Arquitectos (arkin.mx/upiig, 29 feb 2024). Domos escalonados; número, tamaño y lugar supuestos."
+    }
+   ],
+   "caminos": 0,
+   "arboles": 8,
+   "fuenteArboles": "altura de dosel de Meta/WRI, 1 m"
+  },
+  {
+   "id": "Z23",
+   "superficie": 3863,
+   "centro": [
+    -147.55,
+    -89.05
+   ],
+   "poligonos": [
+    [
+     [
+      -181.29,
+      -60.63
+     ],
+     [
+      -123.35,
+      -52.17
+     ],
+     [
+      -113.82,
+      -117.46
+     ],
+     [
+      -171.75,
+      -125.92
+     ]
+    ]
+   ],
+   "edificios": [
+    {
+     "id": "polifuncional",
+     "nombre": "Edificio Polifuncional",
+     "identificado": true,
+     "osm": [
+      "derivado/polifuncional"
+     ],
+     "pisos": 4,
+     "pisosFuente": "Aproximado: 4 por una altura estimada de 13.8 m."
+    },
+    {
+     "id": "polifuncional-poniente",
+     "nombre": "Edificio Polifuncional, cuerpo bajo poniente",
+     "identificado": true,
+     "osm": [
+      "derivado/polifuncional-poniente"
+     ],
+     "pisos": 2,
+     "pisosFuente": "Aproximado: 2 por una altura estimada de 6 m."
+    },
+    {
+     "id": "osm-overture-48a757e5-8546-4eee-ba01-125bc8acd744",
+     "nombre": "Construcción sin identificar",
+     "identificado": false,
+     "osm": [
+      "overture/48a757e5-8546-4eee-ba01-125bc8acd744"
+     ],
+     "pisos": 2,
+     "pisosFuente": "Estimado; sin dato de niveles",
+     "pista": "Barra de 52 × 11 m, unos 11 m de alto. Por su forma puede ser de aulas o laboratorios ligeros."
+    }
+   ],
+   "superficies": [],
+   "piezas": [],
+   "caminos": 0,
+   "arboles": 0,
+   "fuenteArboles": "altura de dosel de Meta/WRI, 1 m"
+  },
+  {
+   "id": "Z24",
+   "superficie": 3863,
+   "centro": [
+    -89.62,
+    -80.59
+   ],
+   "poligonos": [
+    [
+     [
+      -123.35,
+      -52.17
+     ],
+     [
+      -65.42,
+      -43.71
+     ],
+     [
+      -55.89,
+      -109
+     ],
+     [
+      -113.82,
+      -117.46
+     ]
+    ]
+   ],
+   "edificios": [
+    {
+     "id": "osm-derivado-frente-a",
+     "nombre": "Construcción sin identificar",
+     "identificado": false,
+     "osm": [
+      "derivado/frente-a"
+     ],
+     "pisos": 2,
+     "pisosFuente": "Estimado; sin dato de niveles",
+     "pista": "Cuerpo de 33 × 19 m, unos 9 m de alto, frente al acceso surponiente. Posible Edificio de Gobierno."
+    },
+    {
+     "id": "osm-derivado-frente-b",
+     "nombre": "Construcción sin identificar",
+     "identificado": false,
+     "osm": [
+      "derivado/frente-b"
+     ],
+     "pisos": 1,
+     "pisosFuente": "Estimado; construcción de menos de 150 m²",
+     "pista": "Saliente norte del mismo cuerpo."
+    },
+    {
+     "id": "osm-overture-48a757e5-8546-4eee-ba01-125bc8acd744",
+     "nombre": "Construcción sin identificar",
+     "identificado": false,
+     "osm": [
+      "overture/48a757e5-8546-4eee-ba01-125bc8acd744"
+     ],
+     "pisos": 2,
+     "pisosFuente": "Estimado; sin dato de niveles",
+     "pista": "Barra de 52 × 11 m, unos 11 m de alto. Por su forma puede ser de aulas o laboratorios ligeros."
+    }
+   ],
+   "superficies": [],
+   "piezas": [],
+   "caminos": 2,
+   "arboles": 33,
+   "fuenteArboles": "altura de dosel de Meta/WRI, 1 m"
+  },
+  {
+   "id": "Z25",
+   "superficie": 3863,
+   "centro": [
+    -31.69,
+    -72.13
+   ],
+   "poligonos": [
+    [
+     [
+      -65.42,
+      -43.71
+     ],
+     [
+      -7.49,
+      -35.25
+     ],
+     [
+      2.04,
+      -100.55
+     ],
+     [
+      -55.89,
+      -109
+     ]
+    ]
+   ],
+   "edificios": [
+    {
+     "id": "osm-derivado-frente-a",
+     "nombre": "Construcción sin identificar",
+     "identificado": false,
+     "osm": [
+      "derivado/frente-a"
+     ],
+     "pisos": 2,
+     "pisosFuente": "Estimado; sin dato de niveles",
+     "pista": "Cuerpo de 33 × 19 m, unos 9 m de alto, frente al acceso surponiente. Posible Edificio de Gobierno."
+    },
+    {
+     "id": "osm-derivado-frente-b",
+     "nombre": "Construcción sin identificar",
+     "identificado": false,
+     "osm": [
+      "derivado/frente-b"
+     ],
+     "pisos": 1,
+     "pisosFuente": "Estimado; construcción de menos de 150 m²",
+     "pista": "Saliente norte del mismo cuerpo."
+    }
+   ],
+   "superficies": [],
+   "piezas": [
+    {
+     "id": "canal",
+     "certeza": "huella",
+     "fuente": "Eje del dren: Trazo de OpenStreetMap (ODbL 1.0). Ancho de unos 15 m: Sentinel-2 de Copernicus, 10 m: promedio de fechas despejadas de 2026. Borde trazado sobre píxeles de 10 m: ±5 m."
+    },
+    {
+     "id": "canal-fondo",
+     "certeza": "aproximado",
+     "fuente": "Fondo del dren; ancho supuesto."
+    }
+   ],
+   "caminos": 1,
+   "arboles": 30,
+   "fuenteArboles": "altura de dosel de Meta/WRI, 1 m"
+  },
+  {
+   "id": "Z26",
+   "superficie": 3863,
+   "centro": [
+    26.26,
+    -63.75
+   ],
+   "poligonos": [
+    [
+     [
+      -7.49,
+      -35.25
+     ],
+     [
+      46.07,
+      -27.43
+     ],
+     [
+      47.22,
+      -29.74
+     ],
+     [
+      50.95,
+      -29.2
+     ],
+     [
+      60.13,
+      -92.07
+     ],
+     [
+      2.04,
+      -100.55
+     ]
+    ]
+   ],
+   "edificios": [
+    {
+     "id": "osm-overture-4e460cd4-d991-404a-a9e5-ab9d499224de",
+     "nombre": "Construcción sin identificar",
+     "identificado": false,
+     "osm": [
+      "overture/4e460cd4-d991-404a-a9e5-ab9d499224de"
+     ],
+     "pisos": 2,
+     "pisosFuente": "Estimado; sin dato de niveles",
+     "pista": "Barra de 91 × 11 m, unos 8.5 m de alto. Por su forma puede ser de aulas o laboratorios ligeros."
+    },
+    {
+     "id": "osm-overture-6b444f56-8051-4314-b7b6-69933ebc6d85",
+     "nombre": "Construcción sin identificar",
+     "identificado": false,
+     "osm": [
+      "overture/6b444f56-8051-4314-b7b6-69933ebc6d85"
+     ],
+     "pisos": 2,
+     "pisosFuente": "Estimado; sin dato de niveles",
+     "pista": "Nave de cubierta blanca de 45 × 37 m, unos 10 m de alto. Posible laboratorio pesado."
+    },
+    {
+     "id": "osm-overture-086c85b6-703d-4945-9584-5dc64280d7dc",
+     "nombre": "Construcción sin identificar",
+     "identificado": false,
+     "osm": [
+      "overture/086c85b6-703d-4945-9584-5dc64280d7dc"
+     ],
+     "pisos": 1,
+     "pisosFuente": "Estimado; construcción de menos de 150 m²",
+     "pista": "Construcción menor de 58 m²; altura sin resolver a esta escala."
+    },
+    {
+     "id": "osm-overture-f9bc116b-7914-4334-a757-db810177a526",
+     "nombre": "Construcción sin identificar",
+     "identificado": false,
+     "osm": [
+      "overture/f9bc116b-7914-4334-a757-db810177a526"
+     ],
+     "pisos": 1,
+     "pisosFuente": "Estimado; construcción de menos de 150 m²",
+     "pista": "Construcción menor de 22 m²; altura sin resolver a esta escala."
+    }
+   ],
+   "superficies": [],
+   "piezas": [
+    {
+     "id": "frente-sur",
+     "certeza": "satelite",
+     "fuente": "Superficie gris continua entre dos calles de OSM. Sentinel-2 de Copernicus, 10 m: promedio de fechas despejadas de 2026. Borde trazado sobre píxeles de 10 m: ±5 m. Puede ser estacionamiento."
+    }
+   ],
+   "caminos": 6,
+   "arboles": 29,
+   "fuenteArboles": "altura de dosel de Meta/WRI, 1 m"
+  },
+  {
+   "id": "Z27",
+   "superficie": 3863,
+   "centro": [
+    85.63,
+    -56.25
+   ],
+   "poligonos": [
+    [
+     [
+      50.95,
+      -29.2
+     ],
+     [
+      111.13,
+      -20.44
+     ],
+     [
+      120.31,
+      -83.28
+     ],
+     [
+      60.13,
+      -92.07
+     ]
+    ]
+   ],
+   "edificios": [
+    {
+     "id": "osm-overture-6b444f56-8051-4314-b7b6-69933ebc6d85",
+     "nombre": "Construcción sin identificar",
+     "identificado": false,
+     "osm": [
+      "overture/6b444f56-8051-4314-b7b6-69933ebc6d85"
+     ],
+     "pisos": 2,
+     "pisosFuente": "Estimado; sin dato de niveles",
+     "pista": "Nave de cubierta blanca de 45 × 37 m, unos 10 m de alto. Posible laboratorio pesado."
+    },
+    {
+     "id": "osm-overture-c76fae8a-af89-4de1-8ec6-ebfb98451e3a",
+     "nombre": "Construcción sin identificar",
+     "identificado": false,
+     "osm": [
+      "overture/c76fae8a-af89-4de1-8ec6-ebfb98451e3a"
+     ],
+     "pisos": 2,
+     "pisosFuente": "Estimado; sin dato de niveles",
+     "pista": "Nave de cubierta blanca de 45 × 36 m, unos 10 m de alto. Posible laboratorio pesado."
+    }
+   ],
+   "superficies": [],
+   "piezas": [
+    {
+     "id": "frente-sur",
+     "certeza": "satelite",
+     "fuente": "Superficie gris continua entre dos calles de OSM. Sentinel-2 de Copernicus, 10 m: promedio de fechas despejadas de 2026. Borde trazado sobre píxeles de 10 m: ±5 m. Puede ser estacionamiento."
+    }
+   ],
+   "caminos": 2,
+   "arboles": 0,
+   "fuenteArboles": "altura de dosel de Meta/WRI, 1 m"
+  },
+  {
+   "id": "Z28",
+   "superficie": 3863,
+   "centro": [
+    145.82,
+    -47.47
+   ],
+   "poligonos": [
+    [
+     [
+      111.13,
+      -20.44
+     ],
+     [
+      171.34,
+      -11.68
+     ],
+     [
+      180.51,
+      -74.49
+     ],
+     [
+      120.31,
+      -83.28
+     ]
+    ]
+   ],
+   "edificios": [
+    {
+     "id": "osm-overture-5d33ed3f-c821-425a-8028-05425b81b79a",
+     "nombre": "Construcción sin identificar",
+     "identificado": false,
+     "osm": [
+      "overture/5d33ed3f-c821-425a-8028-05425b81b79a"
+     ],
+     "pisos": 2,
+     "pisosFuente": "Estimado; sin dato de niveles",
+     "pista": "Nave menor de cubierta blanca de 21 × 20 m, unos 6.5 m de alto."
+    },
+    {
+     "id": "osm-overture-695752b2-0d4a-4468-8be5-5b4720149817",
+     "nombre": "Construcción sin identificar",
+     "identificado": false,
+     "osm": [
+      "overture/695752b2-0d4a-4468-8be5-5b4720149817"
+     ],
+     "pisos": 1,
+     "pisosFuente": "Estimado; construcción de menos de 150 m²",
+     "pista": "Construcción menor de 27 m²; altura sin resolver a esta escala."
+    },
+    {
+     "id": "osm-overture-bcfde600-2768-4a8e-98b8-bf98a769f05f",
+     "nombre": "Construcción sin identificar",
+     "identificado": false,
+     "osm": [
+      "overture/bcfde600-2768-4a8e-98b8-bf98a769f05f"
+     ],
+     "pisos": 1,
+     "pisosFuente": "Estimado; construcción de menos de 150 m²",
+     "pista": "Construcción menor de 16 m²; altura sin resolver a esta escala."
+    },
+    {
+     "id": "osm-overture-c76fae8a-af89-4de1-8ec6-ebfb98451e3a",
+     "nombre": "Construcción sin identificar",
+     "identificado": false,
+     "osm": [
+      "overture/c76fae8a-af89-4de1-8ec6-ebfb98451e3a"
+     ],
+     "pisos": 2,
+     "pisosFuente": "Estimado; sin dato de niveles",
+     "pista": "Nave de cubierta blanca de 45 × 36 m, unos 10 m de alto. Posible laboratorio pesado."
+    }
+   ],
+   "superficies": [],
+   "piezas": [
+    {
+     "id": "frente-sur",
+     "certeza": "satelite",
+     "fuente": "Superficie gris continua entre dos calles de OSM. Sentinel-2 de Copernicus, 10 m: promedio de fechas despejadas de 2026. Borde trazado sobre píxeles de 10 m: ±5 m. Puede ser estacionamiento."
+    }
+   ],
+   "caminos": 6,
+   "arboles": 0,
+   "fuenteArboles": "altura de dosel de Meta/WRI, 1 m"
+  },
+  {
+   "id": "Z29",
+   "superficie": 3863,
+   "centro": [
+    206.04,
+    -38.69
+   ],
+   "poligonos": [
+    [
+     [
+      171.34,
+      -11.68
+     ],
+     [
+      231.57,
+      -2.91
+     ],
+     [
+      240.74,
+      -65.7
+     ],
+     [
+      180.51,
+      -74.49
+     ]
+    ]
+   ],
+   "edificios": [
+    {
+     "id": "osm-overture-008ea6ba-07ca-40ca-8b59-3be54c75e3e2",
+     "nombre": "Construcción sin identificar",
+     "identificado": false,
+     "osm": [
+      "overture/008ea6ba-07ca-40ca-8b59-3be54c75e3e2"
+     ],
+     "pisos": 2,
+     "pisosFuente": "Estimado; sin dato de niveles",
+     "pista": "Barra de 90 × 11 m, unos 9.2 m de alto. Por su forma puede ser de aulas o laboratorios ligeros."
+    },
+    {
+     "id": "osm-overture-bcfde600-2768-4a8e-98b8-bf98a769f05f",
+     "nombre": "Construcción sin identificar",
+     "identificado": false,
+     "osm": [
+      "overture/bcfde600-2768-4a8e-98b8-bf98a769f05f"
+     ],
+     "pisos": 1,
+     "pisosFuente": "Estimado; construcción de menos de 150 m²",
+     "pista": "Construcción menor de 16 m²; altura sin resolver a esta escala."
+    }
+   ],
+   "superficies": [],
+   "piezas": [
+    {
+     "id": "estacionamiento-oriente",
+     "certeza": "huella",
+     "fuente": "Circuito vial de OSM y superficie gris. Sentinel-2 de Copernicus, 10 m: promedio de fechas despejadas de 2026."
+    },
+    {
+     "id": "frente-suroriente",
+     "certeza": "satelite",
+     "fuente": "Franja gris entre dos calles de OSM. Sentinel-2 de Copernicus, 10 m: promedio de fechas despejadas de 2026. Borde trazado sobre píxeles de 10 m: ±5 m."
+    }
+   ],
+   "caminos": 6,
+   "arboles": 0,
+   "fuenteArboles": "altura de dosel de Meta/WRI, 1 m"
+  },
+  {
+   "id": "Z30",
+   "superficie": 3863,
+   "centro": [
+    266.28,
+    -29.91
+   ],
+   "poligonos": [
+    [
+     [
+      231.57,
+      -2.91
+     ],
+     [
+      291.83,
+      5.86
+     ],
+     [
+      301,
+      -56.9
+     ],
+     [
+      240.74,
+      -65.7
+     ]
+    ]
+   ],
+   "edificios": [],
+   "superficies": [],
+   "piezas": [
+    {
+     "id": "estacionamiento-oriente",
+     "certeza": "huella",
+     "fuente": "Circuito vial de OSM y superficie gris. Sentinel-2 de Copernicus, 10 m: promedio de fechas despejadas de 2026."
+    },
+    {
+     "id": "frente-suroriente",
+     "certeza": "satelite",
+     "fuente": "Franja gris entre dos calles de OSM. Sentinel-2 de Copernicus, 10 m: promedio de fechas despejadas de 2026. Borde trazado sobre píxeles de 10 m: ±5 m."
+    }
+   ],
+   "caminos": 3,
+   "arboles": 0,
+   "fuenteArboles": "altura de dosel de Meta/WRI, 1 m"
+  },
+  {
+   "id": "Z31",
+   "superficie": 3863,
+   "centro": [
+    327.02,
+    -22.69
+   ],
+   "poligonos": [
+    [
+     [
+      291.83,
+      5.86
+     ],
+     [
+      342.89,
+      13.29
+     ],
+     [
+      370.51,
+      -46.75
+     ],
+     [
+      301,
+      -56.9
+     ]
+    ]
+   ],
+   "edificios": [],
+   "superficies": [],
+   "piezas": [
+    {
+     "id": "frente-suroriente",
+     "certeza": "satelite",
+     "fuente": "Franja gris entre dos calles de OSM. Sentinel-2 de Copernicus, 10 m: promedio de fechas despejadas de 2026. Borde trazado sobre píxeles de 10 m: ±5 m."
+    }
+   ],
+   "caminos": 1,
+   "arboles": 1,
+   "fuenteArboles": "altura de dosel de Meta/WRI, 1 m"
+  },
+  {
+   "id": "Z32",
+   "superficie": 3863,
+   "centro": [
+    -189.46,
+    -32.17
+   ],
+   "poligonos": [
+    [
+     [
+      -228.27,
+      -67.49
+     ],
+     [
+      -224.96,
+      -62.49
+     ],
+     [
+      -219.39,
+      -42.85
+     ],
+     [
+      -218.83,
+      -12.88
+     ],
+     [
+      -221.83,
+      -4.82
+     ],
+     [
+      -162.59,
+      3.83
+     ],
+     [
+      -153.77,
+      -56.61
+     ]
+    ]
+   ],
+   "edificios": [
+    {
+     "id": "polifuncional",
+     "nombre": "Edificio Polifuncional",
+     "identificado": true,
+     "osm": [
+      "derivado/polifuncional"
+     ],
+     "pisos": 4,
+     "pisosFuente": "Aproximado: 4 por una altura estimada de 13.8 m."
+    },
+    {
+     "id": "polifuncional-poniente",
+     "nombre": "Edificio Polifuncional, cuerpo bajo poniente",
+     "identificado": true,
+     "osm": [
+      "derivado/polifuncional-poniente"
+     ],
+     "pisos": 2,
+     "pisosFuente": "Aproximado: 2 por una altura estimada de 6 m."
+    },
+    {
+     "id": "osm-overture-8853a2fa-114e-451b-a536-98b4cbeb1bbf",
+     "nombre": "Construcción sin identificar",
+     "identificado": false,
+     "osm": [
+      "overture/8853a2fa-114e-451b-a536-98b4cbeb1bbf"
+     ],
+     "pisos": 1,
+     "pisosFuente": "Estimado; construcción de menos de 150 m²",
+     "pista": "Construcción menor de 38 m²; altura sin resolver a esta escala."
+    }
+   ],
+   "superficies": [],
+   "piezas": [],
+   "caminos": 0,
+   "arboles": 34,
+   "fuenteArboles": "altura de dosel de Meta/WRI, 1 m"
+  },
+  {
+   "id": "Z33",
+   "superficie": 3863,
+   "centro": [
+    -126.89,
+    -21.82
+   ],
+   "poligonos": [
+    [
+     [
+      -162.59,
+      3.83
+     ],
+     [
+      -100.01,
+      12.96
+     ],
+     [
+      -91.18,
+      -47.47
+     ],
+     [
+      -153.77,
+      -56.61
+     ]
+    ]
+   ],
+   "edificios": [
+    {
+     "id": "polifuncional",
+     "nombre": "Edificio Polifuncional",
+     "identificado": true,
+     "osm": [
+      "derivado/polifuncional"
+     ],
+     "pisos": 4,
+     "pisosFuente": "Aproximado: 4 por una altura estimada de 13.8 m."
+    },
+    {
+     "id": "polifuncional-oriente",
+     "nombre": "Edificio Polifuncional, saliente oriente",
+     "identificado": true,
+     "osm": [
+      "derivado/polifuncional-oriente"
+     ],
+     "pisos": 3,
+     "pisosFuente": "Aproximado: 3 por una altura estimada de 10 m."
+    }
+   ],
+   "superficies": [],
+   "piezas": [],
+   "caminos": 1,
+   "arboles": 22,
+   "fuenteArboles": "altura de dosel de Meta/WRI, 1 m"
+  },
+  {
+   "id": "Z34",
+   "superficie": 3863,
+   "centro": [
+    -64.3,
+    -12.69
+   ],
+   "poligonos": [
+    [
+     [
+      -100.01,
+      12.96
+     ],
+     [
+      -37.42,
+      22.1
+     ],
+     [
+      -28.6,
+      -38.34
+     ],
+     [
+      -91.18,
+      -47.47
+     ]
+    ]
+   ],
+   "edificios": [
+    {
+     "id": "osm-derivado-frente-a",
+     "nombre": "Construcción sin identificar",
+     "identificado": false,
+     "osm": [
+      "derivado/frente-a"
+     ],
+     "pisos": 2,
+     "pisosFuente": "Estimado; sin dato de niveles",
+     "pista": "Cuerpo de 33 × 19 m, unos 9 m de alto, frente al acceso surponiente. Posible Edificio de Gobierno."
+    },
+    {
+     "id": "osm-overture-5ff5436c-6185-431d-82c8-8313b03f6c7b",
+     "nombre": "Construcción sin identificar",
+     "identificado": false,
+     "osm": [
+      "overture/5ff5436c-6185-431d-82c8-8313b03f6c7b"
+     ],
+     "pisos": 2,
+     "pisosFuente": "Estimado; sin dato de niveles",
+     "pista": "Cuerpo bajo de 16 × 13 m, unos 4.5 m de alto, unido al anterior."
+    }
+   ],
+   "superficies": [],
+   "piezas": [
+    {
+     "id": "canal",
+     "certeza": "huella",
+     "fuente": "Eje del dren: Trazo de OpenStreetMap (ODbL 1.0). Ancho de unos 15 m: Sentinel-2 de Copernicus, 10 m: promedio de fechas despejadas de 2026. Borde trazado sobre píxeles de 10 m: ±5 m."
+    },
+    {
+     "id": "canal-fondo",
+     "certeza": "aproximado",
+     "fuente": "Fondo del dren; ancho supuesto."
+    }
+   ],
+   "caminos": 0,
+   "arboles": 48,
+   "fuenteArboles": "altura de dosel de Meta/WRI, 1 m"
+  },
+  {
+   "id": "Z35",
+   "superficie": 3863,
+   "centro": [
+    -0.82,
+    -5.77
+   ],
+   "poligonos": [
+    [
+     [
+      -37.42,
+      22.1
+     ],
+     [
+      8.48,
+      28.8
+     ],
+     [
+      31.33,
+      2.17
+     ],
+     [
+      46.07,
+      -27.43
+     ],
+     [
+      -28.6,
+      -38.34
+     ]
+    ]
+   ],
+   "edificios": [
+    {
+     "id": "osm-overture-f9bc116b-7914-4334-a757-db810177a526",
+     "nombre": "Construcción sin identificar",
+     "identificado": false,
+     "osm": [
+      "overture/f9bc116b-7914-4334-a757-db810177a526"
+     ],
+     "pisos": 1,
+     "pisosFuente": "Estimado; construcción de menos de 150 m²",
+     "pista": "Construcción menor de 22 m²; altura sin resolver a esta escala."
+    }
+   ],
+   "superficies": [],
+   "piezas": [],
+   "caminos": 3,
+   "arboles": 27,
+   "fuenteArboles": "altura de dosel de Meta/WRI, 1 m"
+  },
+  {
+   "id": "Z36",
+   "superficie": 3863,
+   "centro": [
+    -216.05,
+    34.29
+   ],
+   "poligonos": [
+    [
+     [
+      -221.83,
+      -4.82
+     ],
+     [
+      -228.16,
+      12.2
+     ],
+     [
+      -243.5,
+      26.42
+     ],
+     [
+      -266.16,
+      57.46
+     ],
+     [
+      -191.22,
+      68.4
+     ],
+     [
+      -181.39,
+      1.08
+     ]
+    ]
+   ],
+   "edificios": [],
+   "superficies": [],
+   "piezas": [],
+   "caminos": 1,
+   "arboles": 16,
+   "fuenteArboles": "altura de dosel de Meta/WRI, 1 m"
+  },
+  {
+   "id": "Z37",
+   "superficie": 3863,
+   "centro": [
+    -158.21,
+    38.84
+   ],
+   "poligonos": [
+    [
+     [
+      -191.22,
+      68.4
+     ],
+     [
+      -135.03,
+      76.6
+     ],
+     [
+      -125.2,
+      9.29
+     ],
+     [
+      -181.39,
+      1.08
+     ]
+    ]
+   ],
+   "edificios": [
+    {
+     "id": "osm-overture-a9a52004-28a1-40b8-842b-189a8beb693c",
+     "nombre": "Construcción sin identificar",
+     "identificado": false,
+     "osm": [
+      "overture/a9a52004-28a1-40b8-842b-189a8beb693c"
+     ],
+     "pisos": 2,
+     "pisosFuente": "Estimado; sin dato de niveles",
+     "pista": "Construcción de 17 × 12 m, unos 4.2 m de alto, junto a las canchas."
+    }
+   ],
+   "superficies": [],
+   "piezas": [],
+   "caminos": 1,
+   "arboles": 40,
+   "fuenteArboles": "altura de dosel de Meta/WRI, 1 m"
+  },
+  {
+   "id": "Z38",
+   "superficie": 3863,
+   "centro": [
+    -102.02,
+    47.05
+   ],
+   "poligonos": [
+    [
+     [
+      -135.03,
+      76.6
+     ],
+     [
+      -78.84,
+      84.81
+     ],
+     [
+      -69.01,
+      17.49
+     ],
+     [
+      -125.2,
+      9.29
+     ]
+    ]
+   ],
+   "edificios": [],
+   "superficies": [],
+   "piezas": [
+    {
+     "id": "estacionamiento-surponiente",
+     "certeza": "huella",
+     "fuente": "Circuito con pasillo de estacionamiento (parking_aisle) en OSM. Trazo de OpenStreetMap (ODbL 1.0)."
+    }
+   ],
+   "caminos": 7,
+   "arboles": 52,
+   "fuenteArboles": "altura de dosel de Meta/WRI, 1 m"
+  },
+  {
+   "id": "Z39",
+   "superficie": 3863,
+   "centro": [
+    -43.87,
+    51.19
+   ],
+   "poligonos": [
+    [
+     [
+      -78.84,
+      84.81
+     ],
+     [
+      -43.95,
+      89.9
+     ],
+     [
+      8.48,
+      28.8
+     ],
+     [
+      -69.01,
+      17.49
+     ]
+    ]
+   ],
+   "edificios": [],
+   "superficies": [],
+   "piezas": [
+    {
+     "id": "canal",
+     "certeza": "huella",
+     "fuente": "Eje del dren: Trazo de OpenStreetMap (ODbL 1.0). Ancho de unos 15 m: Sentinel-2 de Copernicus, 10 m: promedio de fechas despejadas de 2026. Borde trazado sobre píxeles de 10 m: ±5 m."
+    },
+    {
+     "id": "canal-fondo",
+     "certeza": "aproximado",
+     "fuente": "Fondo del dren; ancho supuesto."
+    },
+    {
+     "id": "estacionamiento-surponiente",
+     "certeza": "huella",
+     "fuente": "Circuito con pasillo de estacionamiento (parking_aisle) en OSM. Trazo de OpenStreetMap (ODbL 1.0)."
+    }
+   ],
+   "caminos": 4,
+   "arboles": 51,
+   "fuenteArboles": "altura de dosel de Meta/WRI, 1 m"
+  },
+  {
+   "id": "Z40",
+   "superficie": 3863,
+   "centro": [
+    -264.51,
+    97.13
+   ],
+   "poligonos": [
+    [
+     [
+      -266.16,
+      57.46
+     ],
+     [
+      -286.84,
+      85.78
+     ],
+     [
+      -315.35,
+      120.73
+     ],
+     [
+      -240.36,
+      131.68
+     ],
+     [
+      -230.28,
+      62.7
+     ]
+    ]
+   ],
+   "edificios": [],
+   "superficies": [],
+   "piezas": [
+    {
+     "id": "terreno-despejado",
+     "certeza": "satelite",
+     "fuente": "Terreno sin vegetación de unos 80 × 150 m con hileras de árboles a los lados. Sentinel-2 de Copernicus, 10 m: promedio de fechas despejadas de 2026. Borde trazado sobre píxeles de 10 m: ±5 m. Uso no identificado."
+    }
+   ],
+   "caminos": 0,
+   "arboles": 7,
+   "fuenteArboles": "altura de dosel de Meta/WRI, 1 m"
+  },
+  {
+   "id": "Z41",
+   "superficie": 3863,
+   "centro": [
+    -207.9,
+    101.19
+   ],
+   "poligonos": [
+    [
+     [
+      -240.36,
+      131.68
+     ],
+     [
+      -185.52,
+      139.68
+     ],
+     [
+      -175.45,
+      70.7
+     ],
+     [
+      -230.28,
+      62.7
+     ]
+    ]
+   ],
+   "edificios": [],
+   "superficies": [],
+   "piezas": [
+    {
+     "id": "terreno-despejado",
+     "certeza": "satelite",
+     "fuente": "Terreno sin vegetación de unos 80 × 150 m con hileras de árboles a los lados. Sentinel-2 de Copernicus, 10 m: promedio de fechas despejadas de 2026. Borde trazado sobre píxeles de 10 m: ±5 m. Uso no identificado."
+    }
+   ],
+   "caminos": 0,
+   "arboles": 3,
+   "fuenteArboles": "altura de dosel de Meta/WRI, 1 m"
+  },
+  {
+   "id": "Z42",
+   "superficie": 3863,
+   "centro": [
+    -153.07,
+    109.19
+   ],
+   "poligonos": [
+    [
+     [
+      -185.52,
+      139.68
+     ],
+     [
+      -130.69,
+      147.69
+     ],
+     [
+      -120.62,
+      78.71
+     ],
+     [
+      -175.45,
+      70.7
+     ]
+    ]
+   ],
+   "edificios": [],
+   "superficies": [
+    {
+     "tipo": "cancha",
+     "osm": "zona/cancha-poniente"
+    },
+    {
+     "tipo": "cancha",
+     "osm": "zona/cancha-oriente"
+    }
+   ],
+   "piezas": [],
+   "caminos": 2,
+   "arboles": 10,
+   "fuenteArboles": "altura de dosel de Meta/WRI, 1 m"
+  },
+  {
+   "id": "Z43",
+   "superficie": 3863,
+   "centro": [
+    -96.12,
+    112.84
+   ],
+   "poligonos": [
+    [
+     [
+      -130.69,
+      147.69
+     ],
+     [
+      -97.68,
+      152.51
+     ],
+     [
+      -43.95,
+      89.9
+     ],
+     [
+      -120.62,
+      78.71
+     ]
+    ]
+   ],
+   "edificios": [
+    {
+     "id": "osm-overture-ebbd840e-942a-459d-a146-8e37874c36e4",
+     "nombre": "Construcción sin identificar",
+     "identificado": false,
+     "osm": [
+      "overture/ebbd840e-942a-459d-a146-8e37874c36e4"
+     ],
+     "pisos": 1,
+     "pisosFuente": "Estimado; construcción de menos de 150 m²",
+     "pista": "Construcción menor de 22 m²; altura sin resolver a esta escala."
+    }
+   ],
+   "superficies": [
+    {
+     "tipo": "cancha",
+     "osm": "zona/cancha-oriente"
+    }
+   ],
+   "piezas": [
+    {
+     "id": "canal",
+     "certeza": "huella",
+     "fuente": "Eje del dren: Trazo de OpenStreetMap (ODbL 1.0). Ancho de unos 15 m: Sentinel-2 de Copernicus, 10 m: promedio de fechas despejadas de 2026. Borde trazado sobre píxeles de 10 m: ±5 m."
+    },
+    {
+     "id": "canal-fondo",
+     "certeza": "aproximado",
+     "fuente": "Fondo del dren; ancho supuesto."
+    },
+    {
+     "id": "estacionamiento-surponiente",
+     "certeza": "huella",
+     "fuente": "Circuito con pasillo de estacionamiento (parking_aisle) en OSM. Trazo de OpenStreetMap (ODbL 1.0)."
+    }
+   ],
+   "caminos": 6,
+   "arboles": 30,
+   "fuenteArboles": "altura de dosel de Meta/WRI, 1 m"
+  },
+  {
+   "id": "Z44",
+   "superficie": 3863,
+   "centro": [
+    -316.32,
+    160.87
+   ],
+   "poligonos": [
+    [
+     [
+      -315.35,
+      120.73
+     ],
+     [
+      -367.39,
+      184.51
+     ],
+     [
+      -292.36,
+      195.46
+     ],
+     [
+      -282.15,
+      125.57
+     ]
+    ]
+   ],
+   "edificios": [],
+   "superficies": [],
+   "piezas": [
+    {
+     "id": "cuadro-poniente",
+     "certeza": "huella",
+     "fuente": "Huella de Microsoft ML Buildings vía Overture Maps (ODbL 1.0). Sin altura. Uso no identificado."
+    }
+   ],
+   "caminos": 0,
+   "arboles": 10,
+   "fuenteArboles": "altura de dosel de Meta/WRI, 1 m"
+  },
+  {
+   "id": "Z45",
+   "superficie": 3863,
+   "centro": [
+    -260.19,
+    164.47
+   ],
+   "poligonos": [
+    [
+     [
+      -292.36,
+      195.46
+     ],
+     [
+      -238.24,
+      203.37
+     ],
+     [
+      -228.03,
+      133.47
+     ],
+     [
+      -282.15,
+      125.57
+     ]
+    ]
+   ],
+   "edificios": [],
+   "superficies": [],
+   "piezas": [
+    {
+     "id": "terreno-despejado",
+     "certeza": "satelite",
+     "fuente": "Terreno sin vegetación de unos 80 × 150 m con hileras de árboles a los lados. Sentinel-2 de Copernicus, 10 m: promedio de fechas despejadas de 2026. Borde trazado sobre píxeles de 10 m: ±5 m. Uso no identificado."
+    }
+   ],
+   "caminos": 0,
+   "arboles": 22,
+   "fuenteArboles": "altura de dosel de Meta/WRI, 1 m"
+  },
+  {
+   "id": "Z46",
+   "superficie": 3863,
+   "centro": [
+    -206.08,
+    172.37
+   ],
+   "poligonos": [
+    [
+     [
+      -238.24,
+      203.37
+     ],
+     [
+      -184.12,
+      211.27
+     ],
+     [
+      -173.91,
+      141.38
+     ],
+     [
+      -228.03,
+      133.47
+     ]
+    ]
+   ],
+   "edificios": [],
+   "superficies": [],
+   "piezas": [
+    {
+     "id": "terreno-despejado",
+     "certeza": "satelite",
+     "fuente": "Terreno sin vegetación de unos 80 × 150 m con hileras de árboles a los lados. Sentinel-2 de Copernicus, 10 m: promedio de fechas despejadas de 2026. Borde trazado sobre píxeles de 10 m: ±5 m. Uso no identificado."
+    }
+   ],
+   "caminos": 0,
+   "arboles": 0,
+   "fuenteArboles": "altura de dosel de Meta/WRI, 1 m"
+  },
+  {
+   "id": "Z47",
+   "superficie": 3863,
+   "centro": [
+    -149.76,
+    175.73
+   ],
+   "poligonos": [
+    [
+     [
+      -184.12,
+      211.27
+     ],
+     [
+      -152.11,
+      215.94
+     ],
+     [
+      -97.68,
+      152.51
+     ],
+     [
+      -173.91,
+      141.38
+     ]
+    ]
+   ],
+   "edificios": [],
+   "superficies": [],
+   "piezas": [],
+   "caminos": 0,
+   "arboles": 20,
+   "fuenteArboles": "altura de dosel de Meta/WRI, 1 m"
+  },
+  {
+   "id": "Z48",
+   "superficie": 3863,
+   "centro": [
+    -339.27,
+    216.52
+   ],
+   "poligonos": [
+    [
+     [
+      -367.39,
+      184.51
+     ],
+     [
+      -369.62,
+      187.24
+     ],
+     [
+      -378.12,
+      202.43
+     ],
+     [
+      -375.88,
+      220.27
+     ],
+     [
+      -359.3,
+      243.96
+     ],
+     [
+      -310.23,
+      251.34
+     ],
+     [
+      -301.87,
+      194.08
+     ]
+    ]
+   ],
+   "edificios": [],
+   "superficies": [],
+   "piezas": [
+    {
+     "id": "cuadro-sur",
+     "certeza": "huella",
+     "fuente": "Huella de Google Open Buildings vía Overture Maps (ODbL 1.0). Sin altura. Uso no identificado."
+    }
+   ],
+   "caminos": 0,
+   "arboles": 0,
+   "fuenteArboles": "altura de dosel de Meta/WRI, 1 m"
+  },
+  {
+   "id": "Z49",
+   "superficie": 3863,
+   "centro": [
+    -273.08,
+    227.59
+   ],
+   "poligonos": [
+    [
+     [
+      -310.23,
+      251.34
+     ],
+     [
+      -244.37,
+      261.24
+     ],
+     [
+      -235.97,
+      203.7
+     ],
+     [
+      -301.87,
+      194.08
+     ]
+    ]
+   ],
+   "edificios": [],
+   "superficies": [],
+   "piezas": [
+    {
+     "id": "terreno-despejado",
+     "certeza": "satelite",
+     "fuente": "Terreno sin vegetación de unos 80 × 150 m con hileras de árboles a los lados. Sentinel-2 de Copernicus, 10 m: promedio de fechas despejadas de 2026. Borde trazado sobre píxeles de 10 m: ±5 m. Uso no identificado."
+    }
+   ],
+   "caminos": 0,
+   "arboles": 0,
+   "fuenteArboles": "altura de dosel de Meta/WRI, 1 m"
+  },
+  {
+   "id": "Z50",
+   "superficie": 3863,
+   "centro": [
+    -206.13,
+    234.76
+   ],
+   "poligonos": [
+    [
+     [
+      -244.37,
+      261.24
+     ],
+     [
+      -197.09,
+      268.35
+     ],
+     [
+      -152.11,
+      215.94
+     ],
+     [
+      -235.97,
+      203.7
+     ]
+    ]
+   ],
+   "edificios": [],
+   "superficies": [],
+   "piezas": [
+    {
+     "id": "terreno-despejado",
+     "certeza": "satelite",
+     "fuente": "Terreno sin vegetación de unos 80 × 150 m con hileras de árboles a los lados. Sentinel-2 de Copernicus, 10 m: promedio de fechas despejadas de 2026. Borde trazado sobre píxeles de 10 m: ±5 m. Uso no identificado."
+    }
+   ],
+   "caminos": 0,
+   "arboles": 0,
+   "fuenteArboles": "altura de dosel de Meta/WRI, 1 m"
+  }
+ ]
+}

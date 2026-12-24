@@ -4,6 +4,8 @@ Abre [el mapa](index.html) para localizar los edificios 1 a 8 y 10, la bibliotec
 
 La [revisión de 100 zonas](CONTRASTE_MAPS_100_ZONAS.md) documenta las referencias de Google Maps, dos marcadores discrepantes del SIC y las fuentes de cada espacio. Incluye las correspondencias entre los números del plano de la SEPI y sus salas.
 
+La [revisión de 50 zonas del 24 de diciembre](REVISION_50_ZONAS_2026-12-24.md) describe el detalle del modelo 3D: qué se observó, qué es aproximado y qué falta decidir.
+
 ## Fuentes
 
 - El IPN rotula los edificios, las dos entradas, los estacionamientos y los servicios en su lámina de instalaciones. Se interpretaron sus posiciones relativas y se simplificaron las siluetas para dibujar una planta propia. El 10 se encuentra entre el 4 y el 5. El 7 se sitúa junto a las aulas prefabricadas. [Croquis ilustrado de ESIME Azcapotzalco](https://www.esimeazc.ipn.mx/assets/files/esimeazc/img/instalaciones/mapa33.jpg).

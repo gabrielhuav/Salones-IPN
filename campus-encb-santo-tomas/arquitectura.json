@@ -1,0 +1,3249 @@
+{
+ "nota": "Piezas propias de la escuela. certeza: huella (dato vectorial), plano (medido sobre el plano oficial), foto (se ve en foto, posición aproximada), aproximado o decorativo.",
+ "edificios": {},
+ "piezas": [
+  {
+   "id": "piso-general",
+   "tipo": "piso",
+   "certeza": "aproximado",
+   "fuente": "El plano oficial no distingue pisos; se dibuja como piso duro.",
+   "poligono": [
+    [
+     -233.39,
+     91.75
+    ],
+    [
+     -231.42,
+     93.63
+    ],
+    [
+     -174.2,
+     103.17
+    ],
+    [
+     -174.19,
+     103.17
+    ],
+    [
+     -99.79,
+     116.68
+    ],
+    [
+     -89.0,
+     118.33
+    ],
+    [
+     -58.99,
+     121.78
+    ],
+    [
+     32.9,
+     22.62
+    ],
+    [
+     32.91,
+     22.6
+    ],
+    [
+     32.93,
+     22.59
+    ],
+    [
+     32.94,
+     22.58
+    ],
+    [
+     32.96,
+     22.57
+    ],
+    [
+     32.98,
+     22.56
+    ],
+    [
+     33.0,
+     22.56
+    ],
+    [
+     33.02,
+     22.56
+    ],
+    [
+     33.04,
+     22.55
+    ],
+    [
+     33.16,
+     22.55
+    ],
+    [
+     40.73,
+     14.38
+    ],
+    [
+     40.73,
+     14.37
+    ],
+    [
+     40.72,
+     14.35
+    ],
+    [
+     40.72,
+     14.34
+    ],
+    [
+     40.71,
+     14.32
+    ],
+    [
+     40.71,
+     14.3
+    ],
+    [
+     40.7,
+     14.28
+    ],
+    [
+     40.7,
+     14.26
+    ],
+    [
+     40.71,
+     14.24
+    ],
+    [
+     40.71,
+     14.22
+    ],
+    [
+     40.72,
+     14.2
+    ],
+    [
+     40.73,
+     14.18
+    ],
+    [
+     40.74,
+     14.16
+    ],
+    [
+     40.75,
+     14.15
+    ],
+    [
+     62.01,
+     -13.29
+    ],
+    [
+     98.67,
+     -60.6
+    ],
+    [
+     71.85,
+     -67.9
+    ],
+    [
+     42.91,
+     -72.95
+    ],
+    [
+     -19.53,
+     -81.22
+    ],
+    [
+     -28.77,
+     -80.57
+    ],
+    [
+     -50.51,
+     -60.82
+    ],
+    [
+     -50.52,
+     -60.81
+    ],
+    [
+     -75.04,
+     -41.42
+    ],
+    [
+     -75.04,
+     -41.42
+    ],
+    [
+     -120.92,
+     -5.71
+    ],
+    [
+     -220.57,
+     79.56
+    ],
+    [
+     -220.58,
+     79.56
+    ],
+    [
+     -224.84,
+     82.85
+    ],
+    [
+     -232.63,
+     89.46
+    ]
+   ],
+   "color": "#d3ccbf",
+   "y": 0.045
+  },
+  {
+   "id": "piso-general-2-piso",
+   "tipo": "piso",
+   "certeza": "aproximado",
+   "fuente": "El plano oficial no distingue pisos; se dibuja como piso duro.",
+   "poligono": [
+    [
+     108.48,
+     28.76
+    ],
+    [
+     108.51,
+     28.76
+    ],
+    [
+     113.0,
+     29.88
+    ],
+    [
+     172.8,
+     38.82
+    ],
+    [
+     193.75,
+     41.95
+    ],
+    [
+     194.89,
+     33.78
+    ],
+    [
+     196.12,
+     25.0
+    ],
+    [
+     199.44,
+     1.21
+    ],
+    [
+     194.78,
+     0.43
+    ],
+    [
+     194.76,
+     0.43
+    ],
+    [
+     194.74,
+     0.42
+    ],
+    [
+     194.72,
+     0.41
+    ],
+    [
+     194.71,
+     0.4
+    ],
+    [
+     194.69,
+     0.39
+    ],
+    [
+     194.68,
+     0.38
+    ],
+    [
+     194.66,
+     0.36
+    ],
+    [
+     194.65,
+     0.35
+    ],
+    [
+     194.64,
+     0.33
+    ],
+    [
+     194.63,
+     0.31
+    ],
+    [
+     194.62,
+     0.3
+    ],
+    [
+     194.62,
+     0.28
+    ],
+    [
+     194.61,
+     0.26
+    ],
+    [
+     194.61,
+     0.24
+    ],
+    [
+     194.61,
+     0.22
+    ],
+    [
+     194.62,
+     0.2
+    ],
+    [
+     207.88,
+     -75.28
+    ],
+    [
+     207.89,
+     -75.29
+    ],
+    [
+     207.89,
+     -75.31
+    ],
+    [
+     207.9,
+     -75.33
+    ],
+    [
+     207.91,
+     -75.35
+    ],
+    [
+     207.92,
+     -75.37
+    ],
+    [
+     207.94,
+     -75.38
+    ],
+    [
+     207.95,
+     -75.39
+    ],
+    [
+     207.97,
+     -75.41
+    ],
+    [
+     207.98,
+     -75.42
+    ],
+    [
+     208.0,
+     -75.42
+    ],
+    [
+     208.02,
+     -75.43
+    ],
+    [
+     208.04,
+     -75.44
+    ],
+    [
+     208.06,
+     -75.44
+    ],
+    [
+     208.08,
+     -75.44
+    ],
+    [
+     208.1,
+     -75.44
+    ],
+    [
+     208.12,
+     -75.44
+    ],
+    [
+     227.8,
+     -71.56
+    ],
+    [
+     231.06,
+     -95.49
+    ],
+    [
+     233.39,
+     -112.95
+    ],
+    [
+     184.68,
+     -119.47
+    ],
+    [
+     167.44,
+     -121.78
+    ],
+    [
+     56.03,
+     15.29
+    ],
+    [
+     56.01,
+     15.3
+    ],
+    [
+     56.0,
+     15.31
+    ],
+    [
+     55.99,
+     15.33
+    ],
+    [
+     55.97,
+     15.34
+    ],
+    [
+     55.95,
+     15.34
+    ],
+    [
+     55.94,
+     15.35
+    ],
+    [
+     55.92,
+     15.36
+    ],
+    [
+     55.91,
+     15.36
+    ],
+    [
+     55.59,
+     22.0
+    ]
+   ],
+   "color": "#d3ccbf",
+   "y": 0.045
+  },
+  {
+   "id": "cajones",
+   "tipo": "cajones",
+   "certeza": "aproximado",
+   "fuente": "Plano oficial ENCB Santo Tomás. Marca cada estacionamiento con una letra E, sin contorno; el lugar exacto y el número de cajones son supuestos.",
+   "nombre": "Cajones de estacionamiento",
+   "filas": [
+    {
+     "a": [
+      -181.62,
+      87.71
+     ],
+     "b": [
+      -156.86,
+      91.47
+     ],
+     "hacia": 1
+    },
+    {
+     "a": [
+      -127.71,
+      98.45
+     ],
+     "b": [
+      -102.95,
+      102.21
+     ],
+     "hacia": 1
+    },
+    {
+     "a": [
+      -102.89,
+      -9.55
+     ],
+     "b": [
+      -106.64,
+      15.21
+     ],
+     "hacia": 1
+    },
+    {
+     "a": [
+      -16.39,
+      -72.79
+     ],
+     "b": [
+      8.37,
+      -69.03
+     ],
+     "hacia": 1
+    },
+    {
+     "a": [
+      47.01,
+      -43.57
+     ],
+     "b": [
+      71.77,
+      -39.82
+     ],
+     "hacia": 1
+    },
+    {
+     "a": [
+      153.37,
+      -103.15
+     ],
+     "b": [
+      178.13,
+      -99.39
+     ],
+     "hacia": 1
+    },
+    {
+     "a": [
+      148.53,
+      -42.13
+     ],
+     "b": [
+      173.28,
+      -38.37
+     ],
+     "hacia": 1
+    }
+   ],
+   "semilla": 81
+  },
+  {
+   "id": "sombrilla-1",
+   "tipo": "volumen",
+   "certeza": "huella",
+   "fuente": "Sombrilla trazada en OSM (building=shelter) en el patio 8.",
+   "p": [
+    -57.96,
+    44.89
+   ],
+   "medidas": [
+    0.09,
+    0.09,
+    2.35
+   ],
+   "giro": 0.4,
+   "color": "#d9d9d6"
+  },
+  {
+   "id": "sombrilla-1-lona",
+   "tipo": "volumen",
+   "certeza": "huella",
+   "fuente": "Sombrilla trazada en OSM (building=shelter) en el patio 8.",
+   "p": [
+    -57.96,
+    44.89
+   ],
+   "medidas": [
+    2.3,
+    2.3,
+    0.14
+   ],
+   "base": 2.3,
+   "giro": 0.4,
+   "color": "#4f7fa6"
+  },
+  {
+   "id": "sombrilla-1-mesa",
+   "tipo": "volumen",
+   "certeza": "aproximado",
+   "fuente": "Sombrilla trazada en OSM (building=shelter) en el patio 8.",
+   "p": [
+    -57.96,
+    44.89
+   ],
+   "medidas": [
+    1.0,
+    1.0,
+    0.74
+   ],
+   "giro": 0.4,
+   "color": "#c9c4b8"
+  },
+  {
+   "id": "sombrilla-2",
+   "tipo": "volumen",
+   "certeza": "huella",
+   "fuente": "Sombrilla trazada en OSM (building=shelter) en el patio 8.",
+   "p": [
+    -57.18,
+    49.04
+   ],
+   "medidas": [
+    0.09,
+    0.09,
+    2.35
+   ],
+   "giro": 0.4,
+   "color": "#d9d9d6"
+  },
+  {
+   "id": "sombrilla-2-lona",
+   "tipo": "volumen",
+   "certeza": "huella",
+   "fuente": "Sombrilla trazada en OSM (building=shelter) en el patio 8.",
+   "p": [
+    -57.18,
+    49.04
+   ],
+   "medidas": [
+    2.3,
+    2.3,
+    0.14
+   ],
+   "base": 2.3,
+   "giro": 0.4,
+   "color": "#4f7fa6"
+  },
+  {
+   "id": "sombrilla-2-mesa",
+   "tipo": "volumen",
+   "certeza": "aproximado",
+   "fuente": "Sombrilla trazada en OSM (building=shelter) en el patio 8.",
+   "p": [
+    -57.18,
+    49.04
+   ],
+   "medidas": [
+    1.0,
+    1.0,
+    0.74
+   ],
+   "giro": 0.4,
+   "color": "#c9c4b8"
+  },
+  {
+   "id": "sombrilla-3",
+   "tipo": "volumen",
+   "certeza": "huella",
+   "fuente": "Sombrilla trazada en OSM (building=shelter) en el patio 8.",
+   "p": [
+    -53.18,
+    45.63
+   ],
+   "medidas": [
+    0.09,
+    0.09,
+    2.35
+   ],
+   "giro": 0.4,
+   "color": "#d9d9d6"
+  },
+  {
+   "id": "sombrilla-3-lona",
+   "tipo": "volumen",
+   "certeza": "huella",
+   "fuente": "Sombrilla trazada en OSM (building=shelter) en el patio 8.",
+   "p": [
+    -53.18,
+    45.63
+   ],
+   "medidas": [
+    2.3,
+    2.3,
+    0.14
+   ],
+   "base": 2.3,
+   "giro": 0.4,
+   "color": "#4f7fa6"
+  },
+  {
+   "id": "sombrilla-3-mesa",
+   "tipo": "volumen",
+   "certeza": "aproximado",
+   "fuente": "Sombrilla trazada en OSM (building=shelter) en el patio 8.",
+   "p": [
+    -53.18,
+    45.63
+   ],
+   "medidas": [
+    1.0,
+    1.0,
+    0.74
+   ],
+   "giro": 0.4,
+   "color": "#c9c4b8"
+  },
+  {
+   "id": "sombrilla-4",
+   "tipo": "volumen",
+   "certeza": "huella",
+   "fuente": "Sombrilla trazada en OSM (building=shelter) en el patio 8.",
+   "p": [
+    -52.0,
+    39.58
+   ],
+   "medidas": [
+    0.09,
+    0.09,
+    2.35
+   ],
+   "giro": 0.4,
+   "color": "#d9d9d6"
+  },
+  {
+   "id": "sombrilla-4-lona",
+   "tipo": "volumen",
+   "certeza": "huella",
+   "fuente": "Sombrilla trazada en OSM (building=shelter) en el patio 8.",
+   "p": [
+    -52.0,
+    39.58
+   ],
+   "medidas": [
+    2.3,
+    2.3,
+    0.14
+   ],
+   "base": 2.3,
+   "giro": 0.4,
+   "color": "#4f7fa6"
+  },
+  {
+   "id": "sombrilla-4-mesa",
+   "tipo": "volumen",
+   "certeza": "aproximado",
+   "fuente": "Sombrilla trazada en OSM (building=shelter) en el patio 8.",
+   "p": [
+    -52.0,
+    39.58
+   ],
+   "medidas": [
+    1.0,
+    1.0,
+    0.74
+   ],
+   "giro": 0.4,
+   "color": "#c9c4b8"
+  },
+  {
+   "id": "sombrilla-5",
+   "tipo": "volumen",
+   "certeza": "huella",
+   "fuente": "Sombrilla trazada en OSM (building=shelter) en el patio 8.",
+   "p": [
+    -56.02,
+    40.7
+   ],
+   "medidas": [
+    0.09,
+    0.09,
+    2.35
+   ],
+   "giro": 0.4,
+   "color": "#d9d9d6"
+  },
+  {
+   "id": "sombrilla-5-lona",
+   "tipo": "volumen",
+   "certeza": "huella",
+   "fuente": "Sombrilla trazada en OSM (building=shelter) en el patio 8.",
+   "p": [
+    -56.02,
+    40.7
+   ],
+   "medidas": [
+    2.3,
+    2.3,
+    0.14
+   ],
+   "base": 2.3,
+   "giro": 0.4,
+   "color": "#4f7fa6"
+  },
+  {
+   "id": "sombrilla-5-mesa",
+   "tipo": "volumen",
+   "certeza": "aproximado",
+   "fuente": "Sombrilla trazada en OSM (building=shelter) en el patio 8.",
+   "p": [
+    -56.02,
+    40.7
+   ],
+   "medidas": [
+    1.0,
+    1.0,
+    0.74
+   ],
+   "giro": 0.4,
+   "color": "#c9c4b8"
+  },
+  {
+   "id": "sombrilla-6",
+   "tipo": "volumen",
+   "certeza": "huella",
+   "fuente": "Sombrilla trazada en OSM (building=shelter) en el patio 8.",
+   "p": [
+    -48.87,
+    42.11
+   ],
+   "medidas": [
+    0.09,
+    0.09,
+    2.35
+   ],
+   "giro": 0.4,
+   "color": "#d9d9d6"
+  },
+  {
+   "id": "sombrilla-6-lona",
+   "tipo": "volumen",
+   "certeza": "huella",
+   "fuente": "Sombrilla trazada en OSM (building=shelter) en el patio 8.",
+   "p": [
+    -48.87,
+    42.11
+   ],
+   "medidas": [
+    2.3,
+    2.3,
+    0.14
+   ],
+   "base": 2.3,
+   "giro": 0.4,
+   "color": "#4f7fa6"
+  },
+  {
+   "id": "sombrilla-6-mesa",
+   "tipo": "volumen",
+   "certeza": "aproximado",
+   "fuente": "Sombrilla trazada en OSM (building=shelter) en el patio 8.",
+   "p": [
+    -48.87,
+    42.11
+   ],
+   "medidas": [
+    1.0,
+    1.0,
+    0.74
+   ],
+   "giro": 0.4,
+   "color": "#c9c4b8"
+  },
+  {
+   "id": "sombrilla-7",
+   "tipo": "volumen",
+   "certeza": "huella",
+   "fuente": "Sombrilla trazada en OSM (building=shelter) en el patio 8.",
+   "p": [
+    -47.63,
+    46.25
+   ],
+   "medidas": [
+    0.09,
+    0.09,
+    2.35
+   ],
+   "giro": 0.4,
+   "color": "#d9d9d6"
+  },
+  {
+   "id": "sombrilla-7-lona",
+   "tipo": "volumen",
+   "certeza": "huella",
+   "fuente": "Sombrilla trazada en OSM (building=shelter) en el patio 8.",
+   "p": [
+    -47.63,
+    46.25
+   ],
+   "medidas": [
+    2.3,
+    2.3,
+    0.14
+   ],
+   "base": 2.3,
+   "giro": 0.4,
+   "color": "#4f7fa6"
+  },
+  {
+   "id": "sombrilla-7-mesa",
+   "tipo": "volumen",
+   "certeza": "aproximado",
+   "fuente": "Sombrilla trazada en OSM (building=shelter) en el patio 8.",
+   "p": [
+    -47.63,
+    46.25
+   ],
+   "medidas": [
+    1.0,
+    1.0,
+    0.74
+   ],
+   "giro": 0.4,
+   "color": "#c9c4b8"
+  },
+  {
+   "id": "sombrilla-8",
+   "tipo": "volumen",
+   "certeza": "huella",
+   "fuente": "Sombrilla trazada en OSM (building=shelter) en el patio 8.",
+   "p": [
+    -49.66,
+    49.97
+   ],
+   "medidas": [
+    0.09,
+    0.09,
+    2.35
+   ],
+   "giro": 0.4,
+   "color": "#d9d9d6"
+  },
+  {
+   "id": "sombrilla-8-lona",
+   "tipo": "volumen",
+   "certeza": "huella",
+   "fuente": "Sombrilla trazada en OSM (building=shelter) en el patio 8.",
+   "p": [
+    -49.66,
+    49.97
+   ],
+   "medidas": [
+    2.3,
+    2.3,
+    0.14
+   ],
+   "base": 2.3,
+   "giro": 0.4,
+   "color": "#4f7fa6"
+  },
+  {
+   "id": "sombrilla-8-mesa",
+   "tipo": "volumen",
+   "certeza": "aproximado",
+   "fuente": "Sombrilla trazada en OSM (building=shelter) en el patio 8.",
+   "p": [
+    -49.66,
+    49.97
+   ],
+   "medidas": [
+    1.0,
+    1.0,
+    0.74
+   ],
+   "giro": 0.4,
+   "color": "#c9c4b8"
+  },
+  {
+   "id": "sombrilla-9",
+   "tipo": "volumen",
+   "certeza": "huella",
+   "fuente": "Sombrilla trazada en OSM (building=shelter) en el patio 8.",
+   "p": [
+    -54.08,
+    51.57
+   ],
+   "medidas": [
+    0.09,
+    0.09,
+    2.35
+   ],
+   "giro": 0.4,
+   "color": "#d9d9d6"
+  },
+  {
+   "id": "sombrilla-9-lona",
+   "tipo": "volumen",
+   "certeza": "huella",
+   "fuente": "Sombrilla trazada en OSM (building=shelter) en el patio 8.",
+   "p": [
+    -54.08,
+    51.57
+   ],
+   "medidas": [
+    2.3,
+    2.3,
+    0.14
+   ],
+   "base": 2.3,
+   "giro": 0.4,
+   "color": "#4f7fa6"
+  },
+  {
+   "id": "sombrilla-9-mesa",
+   "tipo": "volumen",
+   "certeza": "aproximado",
+   "fuente": "Sombrilla trazada en OSM (building=shelter) en el patio 8.",
+   "p": [
+    -54.08,
+    51.57
+   ],
+   "medidas": [
+    1.0,
+    1.0,
+    0.74
+   ],
+   "giro": 0.4,
+   "color": "#c9c4b8"
+  },
+  {
+   "id": "sombrilla-10",
+   "tipo": "volumen",
+   "certeza": "plano",
+   "fuente": "Plano oficial ENCB Santo Tomás. Área recreativa con sombrillas 1. Número y lugar aproximados.",
+   "p": [
+    -62.73,
+    -26.1
+   ],
+   "medidas": [
+    0.09,
+    0.09,
+    2.35
+   ],
+   "giro": 0.4,
+   "color": "#d9d9d6"
+  },
+  {
+   "id": "sombrilla-10-lona",
+   "tipo": "volumen",
+   "certeza": "plano",
+   "fuente": "Plano oficial ENCB Santo Tomás. Área recreativa con sombrillas 1. Número y lugar aproximados.",
+   "p": [
+    -62.73,
+    -26.1
+   ],
+   "medidas": [
+    2.3,
+    2.3,
+    0.14
+   ],
+   "base": 2.3,
+   "giro": 0.4,
+   "color": "#4f7fa6"
+  },
+  {
+   "id": "sombrilla-10-mesa",
+   "tipo": "volumen",
+   "certeza": "aproximado",
+   "fuente": "Plano oficial ENCB Santo Tomás. Área recreativa con sombrillas 1. Número y lugar aproximados.",
+   "p": [
+    -62.73,
+    -26.1
+   ],
+   "medidas": [
+    1.0,
+    1.0,
+    0.74
+   ],
+   "giro": 0.4,
+   "color": "#c9c4b8"
+  },
+  {
+   "id": "sombrilla-11",
+   "tipo": "volumen",
+   "certeza": "plano",
+   "fuente": "Plano oficial ENCB Santo Tomás. Área recreativa con sombrillas 1. Número y lugar aproximados.",
+   "p": [
+    -66.38,
+    -23.88
+   ],
+   "medidas": [
+    0.09,
+    0.09,
+    2.35
+   ],
+   "giro": 0.4,
+   "color": "#d9d9d6"
+  },
+  {
+   "id": "sombrilla-11-lona",
+   "tipo": "volumen",
+   "certeza": "plano",
+   "fuente": "Plano oficial ENCB Santo Tomás. Área recreativa con sombrillas 1. Número y lugar aproximados.",
+   "p": [
+    -66.38,
+    -23.88
+   ],
+   "medidas": [
+    2.3,
+    2.3,
+    0.14
+   ],
+   "base": 2.3,
+   "giro": 0.4,
+   "color": "#4f7fa6"
+  },
+  {
+   "id": "sombrilla-11-mesa",
+   "tipo": "volumen",
+   "certeza": "aproximado",
+   "fuente": "Plano oficial ENCB Santo Tomás. Área recreativa con sombrillas 1. Número y lugar aproximados.",
+   "p": [
+    -66.38,
+    -23.88
+   ],
+   "medidas": [
+    1.0,
+    1.0,
+    0.74
+   ],
+   "giro": 0.4,
+   "color": "#c9c4b8"
+  },
+  {
+   "id": "sombrilla-12",
+   "tipo": "volumen",
+   "certeza": "plano",
+   "fuente": "Plano oficial ENCB Santo Tomás. Área recreativa con sombrillas 1. Número y lugar aproximados.",
+   "p": [
+    -66.29,
+    -28.15
+   ],
+   "medidas": [
+    0.09,
+    0.09,
+    2.35
+   ],
+   "giro": 0.4,
+   "color": "#d9d9d6"
+  },
+  {
+   "id": "sombrilla-12-lona",
+   "tipo": "volumen",
+   "certeza": "plano",
+   "fuente": "Plano oficial ENCB Santo Tomás. Área recreativa con sombrillas 1. Número y lugar aproximados.",
+   "p": [
+    -66.29,
+    -28.15
+   ],
+   "medidas": [
+    2.3,
+    2.3,
+    0.14
+   ],
+   "base": 2.3,
+   "giro": 0.4,
+   "color": "#4f7fa6"
+  },
+  {
+   "id": "sombrilla-12-mesa",
+   "tipo": "volumen",
+   "certeza": "aproximado",
+   "fuente": "Plano oficial ENCB Santo Tomás. Área recreativa con sombrillas 1. Número y lugar aproximados.",
+   "p": [
+    -66.29,
+    -28.15
+   ],
+   "medidas": [
+    1.0,
+    1.0,
+    0.74
+   ],
+   "giro": 0.4,
+   "color": "#c9c4b8"
+  },
+  {
+   "id": "sombrilla-13",
+   "tipo": "volumen",
+   "certeza": "plano",
+   "fuente": "Plano oficial ENCB Santo Tomás. Área recreativa con sombrillas 1. Número y lugar aproximados.",
+   "p": [
+    -69.11,
+    -31.37
+   ],
+   "medidas": [
+    0.09,
+    0.09,
+    2.35
+   ],
+   "giro": 0.4,
+   "color": "#d9d9d6"
+  },
+  {
+   "id": "sombrilla-13-lona",
+   "tipo": "volumen",
+   "certeza": "plano",
+   "fuente": "Plano oficial ENCB Santo Tomás. Área recreativa con sombrillas 1. Número y lugar aproximados.",
+   "p": [
+    -69.11,
+    -31.37
+   ],
+   "medidas": [
+    2.3,
+    2.3,
+    0.14
+   ],
+   "base": 2.3,
+   "giro": 0.4,
+   "color": "#4f7fa6"
+  },
+  {
+   "id": "sombrilla-13-mesa",
+   "tipo": "volumen",
+   "certeza": "aproximado",
+   "fuente": "Plano oficial ENCB Santo Tomás. Área recreativa con sombrillas 1. Número y lugar aproximados.",
+   "p": [
+    -69.11,
+    -31.37
+   ],
+   "medidas": [
+    1.0,
+    1.0,
+    0.74
+   ],
+   "giro": 0.4,
+   "color": "#c9c4b8"
+  },
+  {
+   "id": "sombrilla-14",
+   "tipo": "volumen",
+   "certeza": "plano",
+   "fuente": "Plano oficial ENCB Santo Tomás. Área recreativa con sombrillas 1. Número y lugar aproximados.",
+   "p": [
+    -64.88,
+    -32.02
+   ],
+   "medidas": [
+    0.09,
+    0.09,
+    2.35
+   ],
+   "giro": 0.4,
+   "color": "#d9d9d6"
+  },
+  {
+   "id": "sombrilla-14-lona",
+   "tipo": "volumen",
+   "certeza": "plano",
+   "fuente": "Plano oficial ENCB Santo Tomás. Área recreativa con sombrillas 1. Número y lugar aproximados.",
+   "p": [
+    -64.88,
+    -32.02
+   ],
+   "medidas": [
+    2.3,
+    2.3,
+    0.14
+   ],
+   "base": 2.3,
+   "giro": 0.4,
+   "color": "#4f7fa6"
+  },
+  {
+   "id": "sombrilla-14-mesa",
+   "tipo": "volumen",
+   "certeza": "aproximado",
+   "fuente": "Plano oficial ENCB Santo Tomás. Área recreativa con sombrillas 1. Número y lugar aproximados.",
+   "p": [
+    -64.88,
+    -32.02
+   ],
+   "medidas": [
+    1.0,
+    1.0,
+    0.74
+   ],
+   "giro": 0.4,
+   "color": "#c9c4b8"
+  },
+  {
+   "id": "sombrilla-15",
+   "tipo": "volumen",
+   "certeza": "plano",
+   "fuente": "Plano oficial ENCB Santo Tomás. Área recreativa con sombrillas 2. Número y lugar aproximados.",
+   "p": [
+    34.7,
+    -16.19
+   ],
+   "medidas": [
+    0.09,
+    0.09,
+    2.35
+   ],
+   "giro": 0.4,
+   "color": "#d9d9d6"
+  },
+  {
+   "id": "sombrilla-15-lona",
+   "tipo": "volumen",
+   "certeza": "plano",
+   "fuente": "Plano oficial ENCB Santo Tomás. Área recreativa con sombrillas 2. Número y lugar aproximados.",
+   "p": [
+    34.7,
+    -16.19
+   ],
+   "medidas": [
+    2.3,
+    2.3,
+    0.14
+   ],
+   "base": 2.3,
+   "giro": 0.4,
+   "color": "#4f7fa6"
+  },
+  {
+   "id": "sombrilla-15-mesa",
+   "tipo": "volumen",
+   "certeza": "aproximado",
+   "fuente": "Plano oficial ENCB Santo Tomás. Área recreativa con sombrillas 2. Número y lugar aproximados.",
+   "p": [
+    34.7,
+    -16.19
+   ],
+   "medidas": [
+    1.0,
+    1.0,
+    0.74
+   ],
+   "giro": 0.4,
+   "color": "#c9c4b8"
+  },
+  {
+   "id": "sombrilla-16",
+   "tipo": "volumen",
+   "certeza": "plano",
+   "fuente": "Plano oficial ENCB Santo Tomás. Área recreativa con sombrillas 2. Número y lugar aproximados.",
+   "p": [
+    36.25,
+    -12.2
+   ],
+   "medidas": [
+    0.09,
+    0.09,
+    2.35
+   ],
+   "giro": 0.4,
+   "color": "#d9d9d6"
+  },
+  {
+   "id": "sombrilla-16-lona",
+   "tipo": "volumen",
+   "certeza": "plano",
+   "fuente": "Plano oficial ENCB Santo Tomás. Área recreativa con sombrillas 2. Número y lugar aproximados.",
+   "p": [
+    36.25,
+    -12.2
+   ],
+   "medidas": [
+    2.3,
+    2.3,
+    0.14
+   ],
+   "base": 2.3,
+   "giro": 0.4,
+   "color": "#4f7fa6"
+  },
+  {
+   "id": "sombrilla-16-mesa",
+   "tipo": "volumen",
+   "certeza": "aproximado",
+   "fuente": "Plano oficial ENCB Santo Tomás. Área recreativa con sombrillas 2. Número y lugar aproximados.",
+   "p": [
+    36.25,
+    -12.2
+   ],
+   "medidas": [
+    1.0,
+    1.0,
+    0.74
+   ],
+   "giro": 0.4,
+   "color": "#c9c4b8"
+  },
+  {
+   "id": "sombrilla-17",
+   "tipo": "volumen",
+   "certeza": "plano",
+   "fuente": "Plano oficial ENCB Santo Tomás. Área recreativa con sombrillas 2. Número y lugar aproximados.",
+   "p": [
+    32.58,
+    -10.08
+   ],
+   "medidas": [
+    0.09,
+    0.09,
+    2.35
+   ],
+   "giro": 0.4,
+   "color": "#d9d9d6"
+  },
+  {
+   "id": "sombrilla-17-lona",
+   "tipo": "volumen",
+   "certeza": "plano",
+   "fuente": "Plano oficial ENCB Santo Tomás. Área recreativa con sombrillas 2. Número y lugar aproximados.",
+   "p": [
+    32.58,
+    -10.08
+   ],
+   "medidas": [
+    2.3,
+    2.3,
+    0.14
+   ],
+   "base": 2.3,
+   "giro": 0.4,
+   "color": "#4f7fa6"
+  },
+  {
+   "id": "sombrilla-17-mesa",
+   "tipo": "volumen",
+   "certeza": "aproximado",
+   "fuente": "Plano oficial ENCB Santo Tomás. Área recreativa con sombrillas 2. Número y lugar aproximados.",
+   "p": [
+    32.58,
+    -10.08
+   ],
+   "medidas": [
+    1.0,
+    1.0,
+    0.74
+   ],
+   "giro": 0.4,
+   "color": "#c9c4b8"
+  },
+  {
+   "id": "sombrilla-18",
+   "tipo": "volumen",
+   "certeza": "plano",
+   "fuente": "Plano oficial ENCB Santo Tomás. Área recreativa con sombrillas 2. Número y lugar aproximados.",
+   "p": [
+    34.6,
+    -21.56
+   ],
+   "medidas": [
+    0.09,
+    0.09,
+    2.35
+   ],
+   "giro": 0.4,
+   "color": "#d9d9d6"
+  },
+  {
+   "id": "sombrilla-18-lona",
+   "tipo": "volumen",
+   "certeza": "plano",
+   "fuente": "Plano oficial ENCB Santo Tomás. Área recreativa con sombrillas 2. Número y lugar aproximados.",
+   "p": [
+    34.6,
+    -21.56
+   ],
+   "medidas": [
+    2.3,
+    2.3,
+    0.14
+   ],
+   "base": 2.3,
+   "giro": 0.4,
+   "color": "#4f7fa6"
+  },
+  {
+   "id": "sombrilla-18-mesa",
+   "tipo": "volumen",
+   "certeza": "aproximado",
+   "fuente": "Plano oficial ENCB Santo Tomás. Área recreativa con sombrillas 2. Número y lugar aproximados.",
+   "p": [
+    34.6,
+    -21.56
+   ],
+   "medidas": [
+    1.0,
+    1.0,
+    0.74
+   ],
+   "giro": 0.4,
+   "color": "#c9c4b8"
+  },
+  {
+   "id": "sombrilla-19",
+   "tipo": "volumen",
+   "certeza": "plano",
+   "fuente": "Plano oficial ENCB Santo Tomás. Área recreativa con sombrillas 3. Número y lugar aproximados.",
+   "p": [
+    140.85,
+    24.27
+   ],
+   "medidas": [
+    0.09,
+    0.09,
+    2.35
+   ],
+   "giro": 0.4,
+   "color": "#d9d9d6"
+  },
+  {
+   "id": "sombrilla-19-lona",
+   "tipo": "volumen",
+   "certeza": "plano",
+   "fuente": "Plano oficial ENCB Santo Tomás. Área recreativa con sombrillas 3. Número y lugar aproximados.",
+   "p": [
+    140.85,
+    24.27
+   ],
+   "medidas": [
+    2.3,
+    2.3,
+    0.14
+   ],
+   "base": 2.3,
+   "giro": 0.4,
+   "color": "#4f7fa6"
+  },
+  {
+   "id": "sombrilla-19-mesa",
+   "tipo": "volumen",
+   "certeza": "aproximado",
+   "fuente": "Plano oficial ENCB Santo Tomás. Área recreativa con sombrillas 3. Número y lugar aproximados.",
+   "p": [
+    140.85,
+    24.27
+   ],
+   "medidas": [
+    1.0,
+    1.0,
+    0.74
+   ],
+   "giro": 0.4,
+   "color": "#c9c4b8"
+  },
+  {
+   "id": "sombrilla-20",
+   "tipo": "volumen",
+   "certeza": "plano",
+   "fuente": "Plano oficial ENCB Santo Tomás. Área recreativa con sombrillas 4. Número y lugar aproximados.",
+   "p": [
+    201.26,
+    -79.75
+   ],
+   "medidas": [
+    0.09,
+    0.09,
+    2.35
+   ],
+   "giro": 0.4,
+   "color": "#d9d9d6"
+  },
+  {
+   "id": "sombrilla-20-lona",
+   "tipo": "volumen",
+   "certeza": "plano",
+   "fuente": "Plano oficial ENCB Santo Tomás. Área recreativa con sombrillas 4. Número y lugar aproximados.",
+   "p": [
+    201.26,
+    -79.75
+   ],
+   "medidas": [
+    2.3,
+    2.3,
+    0.14
+   ],
+   "base": 2.3,
+   "giro": 0.4,
+   "color": "#4f7fa6"
+  },
+  {
+   "id": "sombrilla-20-mesa",
+   "tipo": "volumen",
+   "certeza": "aproximado",
+   "fuente": "Plano oficial ENCB Santo Tomás. Área recreativa con sombrillas 4. Número y lugar aproximados.",
+   "p": [
+    201.26,
+    -79.75
+   ],
+   "medidas": [
+    1.0,
+    1.0,
+    0.74
+   ],
+   "giro": 0.4,
+   "color": "#c9c4b8"
+  },
+  {
+   "id": "sombrilla-21",
+   "tipo": "volumen",
+   "certeza": "plano",
+   "fuente": "Plano oficial ENCB Santo Tomás. Área recreativa con sombrillas 4. Número y lugar aproximados.",
+   "p": [
+    199.81,
+    -75.77
+   ],
+   "medidas": [
+    0.09,
+    0.09,
+    2.35
+   ],
+   "giro": 0.4,
+   "color": "#d9d9d6"
+  },
+  {
+   "id": "sombrilla-21-lona",
+   "tipo": "volumen",
+   "certeza": "plano",
+   "fuente": "Plano oficial ENCB Santo Tomás. Área recreativa con sombrillas 4. Número y lugar aproximados.",
+   "p": [
+    199.81,
+    -75.77
+   ],
+   "medidas": [
+    2.3,
+    2.3,
+    0.14
+   ],
+   "base": 2.3,
+   "giro": 0.4,
+   "color": "#4f7fa6"
+  },
+  {
+   "id": "sombrilla-21-mesa",
+   "tipo": "volumen",
+   "certeza": "aproximado",
+   "fuente": "Plano oficial ENCB Santo Tomás. Área recreativa con sombrillas 4. Número y lugar aproximados.",
+   "p": [
+    199.81,
+    -75.77
+   ],
+   "medidas": [
+    1.0,
+    1.0,
+    0.74
+   ],
+   "giro": 0.4,
+   "color": "#c9c4b8"
+  },
+  {
+   "id": "sombrilla-22",
+   "tipo": "volumen",
+   "certeza": "plano",
+   "fuente": "Plano oficial ENCB Santo Tomás. Área recreativa con sombrillas 4. Número y lugar aproximados.",
+   "p": [
+    191.96,
+    -85.12
+   ],
+   "medidas": [
+    0.09,
+    0.09,
+    2.35
+   ],
+   "giro": 0.4,
+   "color": "#d9d9d6"
+  },
+  {
+   "id": "sombrilla-22-lona",
+   "tipo": "volumen",
+   "certeza": "plano",
+   "fuente": "Plano oficial ENCB Santo Tomás. Área recreativa con sombrillas 4. Número y lugar aproximados.",
+   "p": [
+    191.96,
+    -85.12
+   ],
+   "medidas": [
+    2.3,
+    2.3,
+    0.14
+   ],
+   "base": 2.3,
+   "giro": 0.4,
+   "color": "#4f7fa6"
+  },
+  {
+   "id": "sombrilla-22-mesa",
+   "tipo": "volumen",
+   "certeza": "aproximado",
+   "fuente": "Plano oficial ENCB Santo Tomás. Área recreativa con sombrillas 4. Número y lugar aproximados.",
+   "p": [
+    191.96,
+    -85.12
+   ],
+   "medidas": [
+    1.0,
+    1.0,
+    0.74
+   ],
+   "giro": 0.4,
+   "color": "#c9c4b8"
+  },
+  {
+   "id": "sombrilla-23",
+   "tipo": "volumen",
+   "certeza": "plano",
+   "fuente": "Plano oficial ENCB Santo Tomás. Área recreativa con sombrillas 4. Número y lugar aproximados.",
+   "p": [
+    199.81,
+    -83.74
+   ],
+   "medidas": [
+    0.09,
+    0.09,
+    2.35
+   ],
+   "giro": 0.4,
+   "color": "#d9d9d6"
+  },
+  {
+   "id": "sombrilla-23-lona",
+   "tipo": "volumen",
+   "certeza": "plano",
+   "fuente": "Plano oficial ENCB Santo Tomás. Área recreativa con sombrillas 4. Número y lugar aproximados.",
+   "p": [
+    199.81,
+    -83.74
+   ],
+   "medidas": [
+    2.3,
+    2.3,
+    0.14
+   ],
+   "base": 2.3,
+   "giro": 0.4,
+   "color": "#4f7fa6"
+  },
+  {
+   "id": "sombrilla-23-mesa",
+   "tipo": "volumen",
+   "certeza": "aproximado",
+   "fuente": "Plano oficial ENCB Santo Tomás. Área recreativa con sombrillas 4. Número y lugar aproximados.",
+   "p": [
+    199.81,
+    -83.74
+   ],
+   "medidas": [
+    1.0,
+    1.0,
+    0.74
+   ],
+   "giro": 0.4,
+   "color": "#c9c4b8"
+  },
+  {
+   "id": "puente",
+   "tipo": "volumen",
+   "certeza": "huella",
+   "fuente": "Puente peatonal del plano oficial. OSM traza su paso y sus dos escaleras (way/1189246437, 1189246436 y 1189246434). Altura y barandal aproximados.",
+   "p": [
+    45.9,
+    17.6
+   ],
+   "medidas": [
+    26.75,
+    2.6,
+    0.35
+   ],
+   "base": 4.85,
+   "giro": 0.1,
+   "color": "#bdb9ae",
+   "nombre": "Puente peatonal sobre Plan de Ayala"
+  },
+  {
+   "id": "puente-baranda-n",
+   "tipo": "volumen",
+   "certeza": "huella",
+   "fuente": "Puente peatonal del plano oficial. OSM traza su paso y sus dos escaleras (way/1189246437, 1189246436 y 1189246434). Altura y barandal aproximados.",
+   "p": [
+    46.03,
+    16.36
+   ],
+   "medidas": [
+    26.75,
+    0.08,
+    1.15
+   ],
+   "base": 5.2,
+   "giro": 0.1,
+   "color": "#5e7a68"
+  },
+  {
+   "id": "puente-baranda-s",
+   "tipo": "volumen",
+   "certeza": "huella",
+   "fuente": "Puente peatonal del plano oficial. OSM traza su paso y sus dos escaleras (way/1189246437, 1189246436 y 1189246434). Altura y barandal aproximados.",
+   "p": [
+    45.77,
+    18.84
+   ],
+   "medidas": [
+    26.75,
+    0.08,
+    1.15
+   ],
+   "base": 5.2,
+   "giro": 0.1,
+   "color": "#5e7a68"
+  },
+  {
+   "id": "puente-escalera-poniente-1",
+   "tipo": "volumen",
+   "certeza": "huella",
+   "fuente": "Puente peatonal del plano oficial. OSM traza su paso y sus dos escaleras (way/1189246437, 1189246436 y 1189246434). Altura y barandal aproximados.",
+   "p": [
+    19.81,
+    17.94
+   ],
+   "medidas": [
+    0.83,
+    2.2,
+    0.325
+   ],
+   "base": 0.0,
+   "giro": -0.14,
+   "color": "#c9c4b8"
+  },
+  {
+   "id": "puente-escalera-poniente-2",
+   "tipo": "volumen",
+   "certeza": "huella",
+   "fuente": "Puente peatonal del plano oficial. OSM traza su paso y sus dos escaleras (way/1189246437, 1189246436 y 1189246434). Altura y barandal aproximados.",
+   "p": [
+    20.64,
+    17.83
+   ],
+   "medidas": [
+    0.83,
+    2.2,
+    0.5
+   ],
+   "base": 0.15,
+   "giro": -0.14,
+   "color": "#c9c4b8"
+  },
+  {
+   "id": "puente-escalera-poniente-3",
+   "tipo": "volumen",
+   "certeza": "huella",
+   "fuente": "Puente peatonal del plano oficial. OSM traza su paso y sus dos escaleras (way/1189246437, 1189246436 y 1189246434). Altura y barandal aproximados.",
+   "p": [
+    21.46,
+    17.72
+   ],
+   "medidas": [
+    0.83,
+    2.2,
+    0.5
+   ],
+   "base": 0.48,
+   "giro": -0.14,
+   "color": "#c9c4b8"
+  },
+  {
+   "id": "puente-escalera-poniente-4",
+   "tipo": "volumen",
+   "certeza": "huella",
+   "fuente": "Puente peatonal del plano oficial. OSM traza su paso y sus dos escaleras (way/1189246437, 1189246436 y 1189246434). Altura y barandal aproximados.",
+   "p": [
+    22.29,
+    17.61
+   ],
+   "medidas": [
+    0.83,
+    2.2,
+    0.5
+   ],
+   "base": 0.8,
+   "giro": -0.14,
+   "color": "#c9c4b8"
+  },
+  {
+   "id": "puente-escalera-poniente-5",
+   "tipo": "volumen",
+   "certeza": "huella",
+   "fuente": "Puente peatonal del plano oficial. OSM traza su paso y sus dos escaleras (way/1189246437, 1189246436 y 1189246434). Altura y barandal aproximados.",
+   "p": [
+    23.11,
+    17.49
+   ],
+   "medidas": [
+    0.83,
+    2.2,
+    0.5
+   ],
+   "base": 1.12,
+   "giro": -0.14,
+   "color": "#c9c4b8"
+  },
+  {
+   "id": "puente-escalera-poniente-6",
+   "tipo": "volumen",
+   "certeza": "huella",
+   "fuente": "Puente peatonal del plano oficial. OSM traza su paso y sus dos escaleras (way/1189246437, 1189246436 y 1189246434). Altura y barandal aproximados.",
+   "p": [
+    23.94,
+    17.38
+   ],
+   "medidas": [
+    0.83,
+    2.2,
+    0.5
+   ],
+   "base": 1.45,
+   "giro": -0.14,
+   "color": "#c9c4b8"
+  },
+  {
+   "id": "puente-escalera-poniente-7",
+   "tipo": "volumen",
+   "certeza": "huella",
+   "fuente": "Puente peatonal del plano oficial. OSM traza su paso y sus dos escaleras (way/1189246437, 1189246436 y 1189246434). Altura y barandal aproximados.",
+   "p": [
+    24.76,
+    17.27
+   ],
+   "medidas": [
+    0.83,
+    2.2,
+    0.5
+   ],
+   "base": 1.77,
+   "giro": -0.14,
+   "color": "#c9c4b8"
+  },
+  {
+   "id": "puente-escalera-poniente-8",
+   "tipo": "volumen",
+   "certeza": "huella",
+   "fuente": "Puente peatonal del plano oficial. OSM traza su paso y sus dos escaleras (way/1189246437, 1189246436 y 1189246434). Altura y barandal aproximados.",
+   "p": [
+    25.59,
+    17.16
+   ],
+   "medidas": [
+    0.83,
+    2.2,
+    0.5
+   ],
+   "base": 2.1,
+   "giro": -0.14,
+   "color": "#c9c4b8"
+  },
+  {
+   "id": "puente-escalera-poniente-9",
+   "tipo": "volumen",
+   "certeza": "huella",
+   "fuente": "Puente peatonal del plano oficial. OSM traza su paso y sus dos escaleras (way/1189246437, 1189246436 y 1189246434). Altura y barandal aproximados.",
+   "p": [
+    26.41,
+    17.04
+   ],
+   "medidas": [
+    0.83,
+    2.2,
+    0.5
+   ],
+   "base": 2.43,
+   "giro": -0.14,
+   "color": "#c9c4b8"
+  },
+  {
+   "id": "puente-escalera-poniente-10",
+   "tipo": "volumen",
+   "certeza": "huella",
+   "fuente": "Puente peatonal del plano oficial. OSM traza su paso y sus dos escaleras (way/1189246437, 1189246436 y 1189246434). Altura y barandal aproximados.",
+   "p": [
+    27.24,
+    16.93
+   ],
+   "medidas": [
+    0.83,
+    2.2,
+    0.5
+   ],
+   "base": 2.75,
+   "giro": -0.14,
+   "color": "#c9c4b8"
+  },
+  {
+   "id": "puente-escalera-poniente-11",
+   "tipo": "volumen",
+   "certeza": "huella",
+   "fuente": "Puente peatonal del plano oficial. OSM traza su paso y sus dos escaleras (way/1189246437, 1189246436 y 1189246434). Altura y barandal aproximados.",
+   "p": [
+    28.06,
+    16.82
+   ],
+   "medidas": [
+    0.83,
+    2.2,
+    0.5
+   ],
+   "base": 3.08,
+   "giro": -0.14,
+   "color": "#c9c4b8"
+  },
+  {
+   "id": "puente-escalera-poniente-12",
+   "tipo": "volumen",
+   "certeza": "huella",
+   "fuente": "Puente peatonal del plano oficial. OSM traza su paso y sus dos escaleras (way/1189246437, 1189246436 y 1189246434). Altura y barandal aproximados.",
+   "p": [
+    28.89,
+    16.71
+   ],
+   "medidas": [
+    0.83,
+    2.2,
+    0.5
+   ],
+   "base": 3.4,
+   "giro": -0.14,
+   "color": "#c9c4b8"
+  },
+  {
+   "id": "puente-escalera-poniente-13",
+   "tipo": "volumen",
+   "certeza": "huella",
+   "fuente": "Puente peatonal del plano oficial. OSM traza su paso y sus dos escaleras (way/1189246437, 1189246436 y 1189246434). Altura y barandal aproximados.",
+   "p": [
+    29.71,
+    16.59
+   ],
+   "medidas": [
+    0.83,
+    2.2,
+    0.5
+   ],
+   "base": 3.73,
+   "giro": -0.14,
+   "color": "#c9c4b8"
+  },
+  {
+   "id": "puente-escalera-poniente-14",
+   "tipo": "volumen",
+   "certeza": "huella",
+   "fuente": "Puente peatonal del plano oficial. OSM traza su paso y sus dos escaleras (way/1189246437, 1189246436 y 1189246434). Altura y barandal aproximados.",
+   "p": [
+    30.54,
+    16.48
+   ],
+   "medidas": [
+    0.83,
+    2.2,
+    0.5
+   ],
+   "base": 4.05,
+   "giro": -0.14,
+   "color": "#c9c4b8"
+  },
+  {
+   "id": "puente-escalera-poniente-15",
+   "tipo": "volumen",
+   "certeza": "huella",
+   "fuente": "Puente peatonal del plano oficial. OSM traza su paso y sus dos escaleras (way/1189246437, 1189246436 y 1189246434). Altura y barandal aproximados.",
+   "p": [
+    31.36,
+    16.37
+   ],
+   "medidas": [
+    0.83,
+    2.2,
+    0.5
+   ],
+   "base": 4.38,
+   "giro": -0.14,
+   "color": "#c9c4b8"
+  },
+  {
+   "id": "puente-escalera-poniente-16",
+   "tipo": "volumen",
+   "certeza": "huella",
+   "fuente": "Puente peatonal del plano oficial. OSM traza su paso y sus dos escaleras (way/1189246437, 1189246436 y 1189246434). Altura y barandal aproximados.",
+   "p": [
+    32.19,
+    16.26
+   ],
+   "medidas": [
+    0.83,
+    2.2,
+    0.5
+   ],
+   "base": 4.7,
+   "giro": -0.14,
+   "color": "#c9c4b8"
+  },
+  {
+   "id": "puente-escalera-oriente-1",
+   "tipo": "volumen",
+   "certeza": "huella",
+   "fuente": "Puente peatonal del plano oficial. OSM traza su paso y sus dos escaleras (way/1189246437, 1189246436 y 1189246434). Altura y barandal aproximados.",
+   "p": [
+    66.18,
+    20.36
+   ],
+   "medidas": [
+    0.46,
+    2.2,
+    0.325
+   ],
+   "base": 0.0,
+   "giro": -2.95,
+   "color": "#c9c4b8"
+  },
+  {
+   "id": "puente-escalera-oriente-2",
+   "tipo": "volumen",
+   "certeza": "huella",
+   "fuente": "Puente peatonal del plano oficial. OSM traza su paso y sus dos escaleras (way/1189246437, 1189246436 y 1189246434). Altura y barandal aproximados.",
+   "p": [
+    65.72,
+    20.27
+   ],
+   "medidas": [
+    0.46,
+    2.2,
+    0.5
+   ],
+   "base": 0.15,
+   "giro": -2.95,
+   "color": "#c9c4b8"
+  },
+  {
+   "id": "puente-escalera-oriente-3",
+   "tipo": "volumen",
+   "certeza": "huella",
+   "fuente": "Puente peatonal del plano oficial. OSM traza su paso y sus dos escaleras (way/1189246437, 1189246436 y 1189246434). Altura y barandal aproximados.",
+   "p": [
+    65.28,
+    20.18
+   ],
+   "medidas": [
+    0.46,
+    2.2,
+    0.5
+   ],
+   "base": 0.48,
+   "giro": -2.95,
+   "color": "#c9c4b8"
+  },
+  {
+   "id": "puente-escalera-oriente-4",
+   "tipo": "volumen",
+   "certeza": "huella",
+   "fuente": "Puente peatonal del plano oficial. OSM traza su paso y sus dos escaleras (way/1189246437, 1189246436 y 1189246434). Altura y barandal aproximados.",
+   "p": [
+    64.83,
+    20.09
+   ],
+   "medidas": [
+    0.46,
+    2.2,
+    0.5
+   ],
+   "base": 0.8,
+   "giro": -2.95,
+   "color": "#c9c4b8"
+  },
+  {
+   "id": "puente-escalera-oriente-5",
+   "tipo": "volumen",
+   "certeza": "huella",
+   "fuente": "Puente peatonal del plano oficial. OSM traza su paso y sus dos escaleras (way/1189246437, 1189246436 y 1189246434). Altura y barandal aproximados.",
+   "p": [
+    64.38,
+    20.01
+   ],
+   "medidas": [
+    0.46,
+    2.2,
+    0.5
+   ],
+   "base": 1.12,
+   "giro": -2.95,
+   "color": "#c9c4b8"
+  },
+  {
+   "id": "puente-escalera-oriente-6",
+   "tipo": "volumen",
+   "certeza": "huella",
+   "fuente": "Puente peatonal del plano oficial. OSM traza su paso y sus dos escaleras (way/1189246437, 1189246436 y 1189246434). Altura y barandal aproximados.",
+   "p": [
+    63.93,
+    19.92
+   ],
+   "medidas": [
+    0.46,
+    2.2,
+    0.5
+   ],
+   "base": 1.45,
+   "giro": -2.95,
+   "color": "#c9c4b8"
+  },
+  {
+   "id": "puente-escalera-oriente-7",
+   "tipo": "volumen",
+   "certeza": "huella",
+   "fuente": "Puente peatonal del plano oficial. OSM traza su paso y sus dos escaleras (way/1189246437, 1189246436 y 1189246434). Altura y barandal aproximados.",
+   "p": [
+    63.48,
+    19.83
+   ],
+   "medidas": [
+    0.46,
+    2.2,
+    0.5
+   ],
+   "base": 1.77,
+   "giro": -2.95,
+   "color": "#c9c4b8"
+  },
+  {
+   "id": "puente-escalera-oriente-8",
+   "tipo": "volumen",
+   "certeza": "huella",
+   "fuente": "Puente peatonal del plano oficial. OSM traza su paso y sus dos escaleras (way/1189246437, 1189246436 y 1189246434). Altura y barandal aproximados.",
+   "p": [
+    63.03,
+    19.74
+   ],
+   "medidas": [
+    0.46,
+    2.2,
+    0.5
+   ],
+   "base": 2.1,
+   "giro": -2.95,
+   "color": "#c9c4b8"
+  },
+  {
+   "id": "puente-escalera-oriente-9",
+   "tipo": "volumen",
+   "certeza": "huella",
+   "fuente": "Puente peatonal del plano oficial. OSM traza su paso y sus dos escaleras (way/1189246437, 1189246436 y 1189246434). Altura y barandal aproximados.",
+   "p": [
+    62.58,
+    19.66
+   ],
+   "medidas": [
+    0.46,
+    2.2,
+    0.5
+   ],
+   "base": 2.43,
+   "giro": -2.95,
+   "color": "#c9c4b8"
+  },
+  {
+   "id": "puente-escalera-oriente-10",
+   "tipo": "volumen",
+   "certeza": "huella",
+   "fuente": "Puente peatonal del plano oficial. OSM traza su paso y sus dos escaleras (way/1189246437, 1189246436 y 1189246434). Altura y barandal aproximados.",
+   "p": [
+    62.12,
+    19.57
+   ],
+   "medidas": [
+    0.46,
+    2.2,
+    0.5
+   ],
+   "base": 2.75,
+   "giro": -2.95,
+   "color": "#c9c4b8"
+  },
+  {
+   "id": "puente-escalera-oriente-11",
+   "tipo": "volumen",
+   "certeza": "huella",
+   "fuente": "Puente peatonal del plano oficial. OSM traza su paso y sus dos escaleras (way/1189246437, 1189246436 y 1189246434). Altura y barandal aproximados.",
+   "p": [
+    61.68,
+    19.48
+   ],
+   "medidas": [
+    0.46,
+    2.2,
+    0.5
+   ],
+   "base": 3.08,
+   "giro": -2.95,
+   "color": "#c9c4b8"
+  },
+  {
+   "id": "puente-escalera-oriente-12",
+   "tipo": "volumen",
+   "certeza": "huella",
+   "fuente": "Puente peatonal del plano oficial. OSM traza su paso y sus dos escaleras (way/1189246437, 1189246436 y 1189246434). Altura y barandal aproximados.",
+   "p": [
+    61.23,
+    19.39
+   ],
+   "medidas": [
+    0.46,
+    2.2,
+    0.5
+   ],
+   "base": 3.4,
+   "giro": -2.95,
+   "color": "#c9c4b8"
+  },
+  {
+   "id": "puente-escalera-oriente-13",
+   "tipo": "volumen",
+   "certeza": "huella",
+   "fuente": "Puente peatonal del plano oficial. OSM traza su paso y sus dos escaleras (way/1189246437, 1189246436 y 1189246434). Altura y barandal aproximados.",
+   "p": [
+    60.78,
+    19.31
+   ],
+   "medidas": [
+    0.46,
+    2.2,
+    0.5
+   ],
+   "base": 3.73,
+   "giro": -2.95,
+   "color": "#c9c4b8"
+  },
+  {
+   "id": "puente-escalera-oriente-14",
+   "tipo": "volumen",
+   "certeza": "huella",
+   "fuente": "Puente peatonal del plano oficial. OSM traza su paso y sus dos escaleras (way/1189246437, 1189246436 y 1189246434). Altura y barandal aproximados.",
+   "p": [
+    60.33,
+    19.22
+   ],
+   "medidas": [
+    0.46,
+    2.2,
+    0.5
+   ],
+   "base": 4.05,
+   "giro": -2.95,
+   "color": "#c9c4b8"
+  },
+  {
+   "id": "puente-escalera-oriente-15",
+   "tipo": "volumen",
+   "certeza": "huella",
+   "fuente": "Puente peatonal del plano oficial. OSM traza su paso y sus dos escaleras (way/1189246437, 1189246436 y 1189246434). Altura y barandal aproximados.",
+   "p": [
+    59.88,
+    19.13
+   ],
+   "medidas": [
+    0.46,
+    2.2,
+    0.5
+   ],
+   "base": 4.38,
+   "giro": -2.95,
+   "color": "#c9c4b8"
+  },
+  {
+   "id": "puente-escalera-oriente-16",
+   "tipo": "volumen",
+   "certeza": "huella",
+   "fuente": "Puente peatonal del plano oficial. OSM traza su paso y sus dos escaleras (way/1189246437, 1189246436 y 1189246434). Altura y barandal aproximados.",
+   "p": [
+    59.43,
+    19.04
+   ],
+   "medidas": [
+    0.46,
+    2.2,
+    0.5
+   ],
+   "base": 4.7,
+   "giro": -2.95,
+   "color": "#c9c4b8"
+  },
+  {
+   "id": "puente-apoyo-1",
+   "tipo": "volumen",
+   "certeza": "aproximado",
+   "fuente": "Puente peatonal del plano oficial. OSM traza su paso y sus dos escaleras (way/1189246437, 1189246436 y 1189246434). Altura y barandal aproximados.",
+   "p": [
+    33.4,
+    16.28
+   ],
+   "medidas": [
+    0.5,
+    1.8,
+    4.8500000000000005
+   ],
+   "giro": 0.1,
+   "color": "#cbc6ba"
+  },
+  {
+   "id": "puente-apoyo-2",
+   "tipo": "volumen",
+   "certeza": "aproximado",
+   "fuente": "Puente peatonal del plano oficial. OSM traza su paso y sus dos escaleras (way/1189246437, 1189246436 y 1189246434). Altura y barandal aproximados.",
+   "p": [
+    58.4,
+    18.92
+   ],
+   "medidas": [
+    0.5,
+    1.8,
+    4.8500000000000005
+   ],
+   "giro": 0.1,
+   "color": "#cbc6ba"
+  },
+  {
+   "id": "rotulo-encb",
+   "tipo": "rotulo",
+   "certeza": "aproximado",
+   "fuente": "Rótulo de orientación; no reproduce emblemas.",
+   "texto": "ENCB",
+   "y": 8.2,
+   "ancho": 8,
+   "color": "#741d3c",
+   "p": [
+    -144.89,
+    98.71
+   ],
+   "giroY": -0.15
+  },
+  {
+   "id": "rotulo-37",
+   "tipo": "rotulo",
+   "certeza": "aproximado",
+   "fuente": "Rótulo de orientación con el número del plano.",
+   "texto": "37",
+   "y": 6.8999999999999995,
+   "ancho": 4,
+   "color": "#741d3c",
+   "p": [
+    16.46,
+    -29.4
+   ],
+   "giroY": -0.12
+  },
+  {
+   "id": "rotulo-40",
+   "tipo": "rotulo",
+   "certeza": "aproximado",
+   "fuente": "Rótulo de orientación con el número del plano.",
+   "texto": "40",
+   "y": 6.8999999999999995,
+   "ancho": 4,
+   "color": "#741d3c",
+   "p": [
+    106.17,
+    17.43
+   ],
+   "giroY": -0.15
+  },
+  {
+   "id": "rotulo-41",
+   "tipo": "rotulo",
+   "certeza": "aproximado",
+   "fuente": "Rótulo de orientación con el número del plano.",
+   "texto": "41",
+   "y": 6.8999999999999995,
+   "ancho": 4,
+   "color": "#741d3c",
+   "p": [
+    163.93,
+    25.81
+   ],
+   "giroY": -0.15
+  },
+  {
+   "id": "rotulo-50",
+   "tipo": "rotulo",
+   "certeza": "aproximado",
+   "fuente": "Rótulo de orientación con el número del plano.",
+   "texto": "50",
+   "y": 6.8999999999999995,
+   "ancho": 4,
+   "color": "#741d3c",
+   "p": [
+    171.34,
+    -61.02
+   ],
+   "giroY": -0.15
+  },
+  {
+   "id": "rotulo-52",
+   "tipo": "rotulo",
+   "certeza": "aproximado",
+   "fuente": "Rótulo de orientación con el número del plano.",
+   "texto": "52",
+   "y": 6.8999999999999995,
+   "ancho": 4,
+   "color": "#741d3c",
+   "p": [
+    206.75,
+    -98.39
+   ],
+   "giroY": -0.13
+  },
+  {
+   "id": "rotulo-9",
+   "tipo": "rotulo",
+   "certeza": "aproximado",
+   "fuente": "Rótulo de orientación con el número del plano.",
+   "texto": "9",
+   "y": 10.299999999999999,
+   "ancho": 4,
+   "color": "#741d3c",
+   "p": [
+    -37.66,
+    80.21
+   ],
+   "giroY": -0.14
+  },
+  {
+   "id": "personas-patio-8",
+   "tipo": "personas",
+   "certeza": "decorativo",
+   "fuente": "Personas decorativas.",
+   "poligono": [
+    [
+     -59.65,
+     35.47
+    ],
+    [
+     -62.34,
+     55.09
+    ],
+    [
+     -61.16,
+     54.49
+    ],
+    [
+     -61.08,
+     54.46
+    ],
+    [
+     -61.0,
+     54.43
+    ],
+    [
+     -60.92,
+     54.41
+    ],
+    [
+     -60.83,
+     54.4
+    ],
+    [
+     -60.75,
+     54.4
+    ],
+    [
+     -59.21,
+     54.49
+    ],
+    [
+     -59.12,
+     54.5
+    ],
+    [
+     -59.04,
+     54.52
+    ],
+    [
+     -58.96,
+     54.55
+    ],
+    [
+     -58.89,
+     54.58
+    ],
+    [
+     -58.82,
+     54.62
+    ],
+    [
+     -57.53,
+     55.46
+    ],
+    [
+     -57.47,
+     55.51
+    ],
+    [
+     -57.4,
+     55.56
+    ],
+    [
+     -57.35,
+     55.63
+    ],
+    [
+     -57.3,
+     55.69
+    ],
+    [
+     -57.26,
+     55.77
+    ],
+    [
+     -56.57,
+     57.13
+    ],
+    [
+     -56.54,
+     57.2
+    ],
+    [
+     -56.52,
+     57.28
+    ],
+    [
+     -56.5,
+     57.36
+    ],
+    [
+     -56.49,
+     57.44
+    ],
+    [
+     -56.49,
+     57.52
+    ],
+    [
+     -56.56,
+     59.04
+    ],
+    [
+     -56.57,
+     59.12
+    ],
+    [
+     -56.59,
+     59.2
+    ],
+    [
+     -56.61,
+     59.28
+    ],
+    [
+     -56.65,
+     59.36
+    ],
+    [
+     -56.69,
+     59.43
+    ],
+    [
+     -57.51,
+     60.71
+    ],
+    [
+     -57.56,
+     60.78
+    ],
+    [
+     -57.61,
+     60.84
+    ],
+    [
+     -57.67,
+     60.9
+    ],
+    [
+     -57.74,
+     60.95
+    ],
+    [
+     -57.81,
+     60.99
+    ],
+    [
+     -59.17,
+     61.69
+    ],
+    [
+     -59.24,
+     61.73
+    ],
+    [
+     -59.32,
+     61.75
+    ],
+    [
+     -59.4,
+     61.77
+    ],
+    [
+     -59.48,
+     61.78
+    ],
+    [
+     -59.56,
+     61.78
+    ],
+    [
+     -60.29,
+     61.75
+    ],
+    [
+     -60.34,
+     63.1
+    ],
+    [
+     -44.09,
+     65.56
+    ],
+    [
+     -41.03,
+     39.09
+    ],
+    [
+     -41.03,
+     39.08
+    ],
+    [
+     -40.92,
+     38.26
+    ]
+   ],
+   "cuantas": 30,
+   "semilla": 82
+  },
+  {
+   "id": "personas-entrada",
+   "tipo": "personas",
+   "certeza": "decorativo",
+   "fuente": "Personas decorativas.",
+   "poligono": [
+    [
+     -90.78,
+     113.72
+    ],
+    [
+     -90.8,
+     113.9
+    ],
+    [
+     -90.8,
+     114.07
+    ],
+    [
+     -90.78,
+     114.25
+    ],
+    [
+     -90.75,
+     114.42
+    ],
+    [
+     -90.7,
+     114.59
+    ],
+    [
+     -90.63,
+     114.76
+    ],
+    [
+     -90.55,
+     114.91
+    ],
+    [
+     -90.45,
+     115.06
+    ],
+    [
+     -90.34,
+     115.2
+    ],
+    [
+     -90.22,
+     115.32
+    ],
+    [
+     -90.08,
+     115.44
+    ],
+    [
+     -89.94,
+     115.54
+    ],
+    [
+     -89.78,
+     115.62
+    ],
+    [
+     -89.62,
+     115.69
+    ],
+    [
+     -89.45,
+     115.74
+    ],
+    [
+     -89.28,
+     115.78
+    ],
+    [
+     -89.1,
+     115.8
+    ],
+    [
+     -88.93,
+     115.8
+    ],
+    [
+     -88.75,
+     115.78
+    ],
+    [
+     -88.58,
+     115.75
+    ],
+    [
+     -88.41,
+     115.7
+    ],
+    [
+     -88.24,
+     115.63
+    ],
+    [
+     -88.09,
+     115.55
+    ],
+    [
+     -87.94,
+     115.45
+    ],
+    [
+     -87.8,
+     115.34
+    ],
+    [
+     -87.68,
+     115.22
+    ],
+    [
+     -87.56,
+     115.08
+    ],
+    [
+     -87.46,
+     114.94
+    ],
+    [
+     -87.38,
+     114.78
+    ],
+    [
+     -87.31,
+     114.62
+    ],
+    [
+     -87.26,
+     114.45
+    ],
+    [
+     -87.22,
+     114.28
+    ],
+    [
+     -82.22,
+     82.28
+    ],
+    [
+     -82.2,
+     82.1
+    ],
+    [
+     -82.2,
+     81.93
+    ],
+    [
+     -82.22,
+     81.75
+    ],
+    [
+     -82.25,
+     81.58
+    ],
+    [
+     -82.3,
+     81.41
+    ],
+    [
+     -82.37,
+     81.24
+    ],
+    [
+     -82.45,
+     81.09
+    ],
+    [
+     -82.55,
+     80.94
+    ],
+    [
+     -82.66,
+     80.8
+    ],
+    [
+     -82.78,
+     80.68
+    ],
+    [
+     -82.92,
+     80.56
+    ],
+    [
+     -83.06,
+     80.46
+    ],
+    [
+     -83.22,
+     80.38
+    ],
+    [
+     -83.38,
+     80.31
+    ],
+    [
+     -83.55,
+     80.26
+    ],
+    [
+     -83.72,
+     80.22
+    ],
+    [
+     -83.9,
+     80.2
+    ],
+    [
+     -84.07,
+     80.2
+    ],
+    [
+     -84.25,
+     80.22
+    ],
+    [
+     -84.42,
+     80.25
+    ],
+    [
+     -84.59,
+     80.3
+    ],
+    [
+     -84.76,
+     80.37
+    ],
+    [
+     -84.91,
+     80.45
+    ],
+    [
+     -85.06,
+     80.55
+    ],
+    [
+     -85.2,
+     80.66
+    ],
+    [
+     -85.32,
+     80.78
+    ],
+    [
+     -85.44,
+     80.92
+    ],
+    [
+     -85.54,
+     81.06
+    ],
+    [
+     -85.62,
+     81.22
+    ],
+    [
+     -85.69,
+     81.38
+    ],
+    [
+     -85.74,
+     81.55
+    ],
+    [
+     -85.78,
+     81.72
+    ]
+   ],
+   "cuantas": 16,
+   "semilla": 83
+  },
+  {
+   "id": "personas-anexa",
+   "tipo": "personas",
+   "certeza": "decorativo",
+   "fuente": "Personas decorativas.",
+   "poligono": [
+    [
+     133.79,
+     29.59
+    ],
+    [
+     133.95,
+     29.6
+    ],
+    [
+     134.11,
+     29.6
+    ],
+    [
+     134.26,
+     29.58
+    ],
+    [
+     134.42,
+     29.54
+    ],
+    [
+     134.57,
+     29.5
+    ],
+    [
+     134.71,
+     29.43
+    ],
+    [
+     134.85,
+     29.36
+    ],
+    [
+     134.98,
+     29.27
+    ],
+    [
+     135.1,
+     29.17
+    ],
+    [
+     135.21,
+     29.05
+    ],
+    [
+     135.3,
+     28.93
+    ],
+    [
+     135.39,
+     28.8
+    ],
+    [
+     135.46,
+     28.66
+    ],
+    [
+     135.52,
+     28.51
+    ],
+    [
+     135.56,
+     28.36
+    ],
+    [
+     135.59,
+     28.21
+    ],
+    [
+     135.6,
+     28.05
+    ],
+    [
+     135.6,
+     27.89
+    ],
+    [
+     135.58,
+     27.74
+    ],
+    [
+     135.54,
+     27.58
+    ],
+    [
+     135.5,
+     27.43
+    ],
+    [
+     135.43,
+     27.29
+    ],
+    [
+     135.36,
+     27.15
+    ],
+    [
+     135.27,
+     27.02
+    ],
+    [
+     135.17,
+     26.9
+    ],
+    [
+     135.05,
+     26.79
+    ],
+    [
+     134.93,
+     26.7
+    ],
+    [
+     134.8,
+     26.61
+    ],
+    [
+     134.66,
+     26.54
+    ],
+    [
+     134.51,
+     26.48
+    ],
+    [
+     134.36,
+     26.44
+    ],
+    [
+     134.21,
+     26.41
+    ],
+    [
+     80.21,
+     19.41
+    ],
+    [
+     80.05,
+     19.4
+    ],
+    [
+     79.89,
+     19.4
+    ],
+    [
+     79.74,
+     19.42
+    ],
+    [
+     79.58,
+     19.46
+    ],
+    [
+     79.43,
+     19.5
+    ],
+    [
+     79.29,
+     19.57
+    ],
+    [
+     79.15,
+     19.64
+    ],
+    [
+     79.02,
+     19.73
+    ],
+    [
+     78.9,
+     19.83
+    ],
+    [
+     78.79,
+     19.95
+    ],
+    [
+     78.7,
+     20.07
+    ],
+    [
+     78.61,
+     20.2
+    ],
+    [
+     78.54,
+     20.34
+    ],
+    [
+     78.48,
+     20.49
+    ],
+    [
+     78.44,
+     20.64
+    ],
+    [
+     78.41,
+     20.79
+    ],
+    [
+     78.4,
+     20.95
+    ],
+    [
+     78.4,
+     21.11
+    ],
+    [
+     78.42,
+     21.26
+    ],
+    [
+     78.46,
+     21.42
+    ],
+    [
+     78.5,
+     21.57
+    ],
+    [
+     78.57,
+     21.71
+    ],
+    [
+     78.64,
+     21.85
+    ],
+    [
+     78.73,
+     21.98
+    ],
+    [
+     78.83,
+     22.1
+    ],
+    [
+     78.95,
+     22.21
+    ],
+    [
+     79.07,
+     22.3
+    ],
+    [
+     79.2,
+     22.39
+    ],
+    [
+     79.34,
+     22.46
+    ],
+    [
+     79.49,
+     22.52
+    ],
+    [
+     79.64,
+     22.56
+    ],
+    [
+     79.79,
+     22.59
+    ]
+   ],
+   "cuantas": 16,
+   "semilla": 84
+  }
+ ]
+}
