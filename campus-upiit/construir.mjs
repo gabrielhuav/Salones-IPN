@@ -1,9 +1,10 @@
 // Regenera los derivados de la UPIIT: contexto.json, zonas.json, georreferencia.json, la tabla de revisión y Visor_UPIIT_autonomo.html.
-// Uso: node campus-upiit/construir.mjs     El GLB y los PNG salen del navegador: node campus-upiit/exportar.mjs
+// Uso: node campus-upiit/construir.mjs     El GLB y los PNG salen de exportar-nodo.mjs.
 import fs from 'node:fs/promises';
 import * as T from './trazo.mjs';
 import {area, centroide, dentro, distancia, entre, proyeccion} from './geometria.mjs';
 import {construirZonas} from './dividir-zonas.mjs';
+import {mirada} from './miradas.mjs';
 
 const leer = p => fs.readFile(new URL(p, import.meta.url), 'utf8');
 const escribir = (p, t) => fs.writeFile(new URL(p, import.meta.url), t, 'utf8');
@@ -21,10 +22,13 @@ export function georreferencia(osm) {
 export function contexto(osm, veg) {
   const pr = proyeccion(T.ORIGEN), P = e => e.puntos.map(p => pr.aModelo(p).map(red)), cerca = p => p.some(q => Math.hypot(q[0] + 20, q[1]) < 190);
   const ANCHO = {primary: 7.5, tertiary: 7, residential: 6.5, unclassified: 6, service: 4.5}, propios = new Set([...T.EDIFICIOS.map(e => e.osm), T.CALLE.osm]);
-  const calles = [], verdes = [], camellones = [], vecinos = [], orden = {undefined: 0, 'Google Open Buildings': 1, 'Microsoft ML Buildings': 2};
+  const calles = [], verdes = [], camellones = [], vecinos = [], estacionamientos = [], cruces = [], semaforos = [], rejas = [], fuentes = [], orden = {undefined: 0, 'Google Open Buildings': 1, 'Microsoft ML Buildings': 2};
+  const puntos = [];
   for (const e of osm.elementos) {
     const p = P(e), t = e.etiquetas; if (!cerca(p) || propios.has(e.osm)) continue;
     if (ANCHO[t.highway]) calles.push({ancho: ANCHO[t.highway], nombre: t.name && t.name !== '.' ? t.name : '', puntos: p});
+    else if (t.infra === 'parking' || (t.amenity === 'parking' && p.length > 3)) estacionamientos.push(p.slice(0, -1));
+    else if (t.infra) puntos.push([t.infra, p[0]]);
     else if (t.leisure === 'garden') camellones.push(p.slice(0, -1));
     else if (t.leisure === 'park' || t.amenity === 'grave_yard') verdes.push(p.slice(0, -1));
   }
@@ -33,10 +37,18 @@ export function contexto(osm, veg) {
     if (vecinos.some(v => dentro(centroide(p), v) || dentro(centroide(v), p) || p.some(q => dentro(q, v)))) continue;
     vecinos.push(p);
   }
+  // Una «construcción» con la fuente pública dentro es una mancha de pavimento, no un edificio.
+  for (const [k, q] of puntos) if (k === 'fountain') { const i = vecinos.findIndex(v => dentro(q, v)); if (i >= 0) vecinos.splice(i, 1); }
+  // Cruces y rejas toman el giro y el ancho de la calle que pasa por su punto.
+  for (const [clase, q] of puntos) {
+    if (clase === 'traffic_signals') { semaforos.push(q); continue; } if (clase === 'fountain') { fuentes.push(q); continue; }
+    let m = null; for (const c of calles) c.puntos.slice(1).forEach((b, i) => { const a = c.puntos[i], l = distancia(a, b) || 1, t = Math.max(0, Math.min(1, ((q[0] - a[0]) * (b[0] - a[0]) + (q[1] - a[1]) * (b[1] - a[1])) / l / l)), d = distancia(q, entre(a, b, t)); if (!m || d < m.d) m = {d, ancho: c.ancho, giro: +Math.atan2(b[1] - a[1], b[0] - a[0]).toFixed(3)}; });
+    if (m && m.d < 1) (clase === 'crossing' ? cruces : clase === 'gate' ? rejas : []).push({punto: q, giro: m.giro, ancho: m.ancho});
+  }
   // Un tronco no puede caer en el arroyo, en un edificio ni en el predio.
   const enCalle = q => !camellones.some(c => dentro(q, c)) && calles.some(c => c.puntos.some((a, i) => { const b = c.puntos[i + 1]; if (!b) return false; const l = distancia(a, b) || 1, t = Math.max(0, Math.min(1, ((q[0] - a[0]) * (b[0] - a[0]) + (q[1] - a[1]) * (b[1] - a[1])) / l / l)); return distancia(q, entre(a, b, t)) < c.ancho / 2 + 0.4; }));
   const copas = veg.copas.filter(q => !dentro(q, T.PREDIO) && !enCalle(q) && !vecinos.some(v => dentro(q, v)));
-  return {nota: 'Derivado de osm.json y vegetacion.json. Sólo lo usa el visor; no se exporta.', calles, camellones, verdes, vecinos, copas};
+  return {nota: 'Derivado de osm.json y vegetacion.json. Sólo lo usa el visor; no se exporta.', calles, camellones, verdes, estacionamientos, cruces, semaforos, rejas, fuentes, vecinos, copas};
 }
 
 const num = n => n.toLocaleString('es-MX');
@@ -66,14 +78,14 @@ export async function visorAutonomo(datos) {
   return salida;
 }
 export async function derivados() {
-  const osm = JSON.parse(await leer('osm.json')), vegetacion = JSON.parse(await leer('vegetacion.json')), zonas = (await construirZonas()).map(z => ({...z, clase: clase(z)}));
-  return {vegetacion, contexto: contexto(osm, vegetacion), zonas: {nota: '50 zonas de igual superficie dentro del predio. m2 son metros cuadrados en planta dentro de la zona.', zonas}, geo: georreferencia(osm)};
+  const osm = JSON.parse(await leer('osm.json')), vegetacion = JSON.parse(await leer('vegetacion.json')), zonas = (await construirZonas()).map(z => ({...z, clase: clase(z), aPie: mirada(z, vegetacion.copas)}));
+  return {vegetacion, contexto: contexto(osm, vegetacion), zonas: {nota: '50 zonas de igual superficie dentro del predio. m2 son metros cuadrados en planta dentro de la zona. aPie es la cámara a nivel de piso.', zonas}, geo: georreferencia(osm)};
 }
 
 if (import.meta.url === new URL(process.argv[1], 'file://').href) {
   const {geo, ...datos} = await derivados(), lista = (n, l) => `  "${n}": [\n${l.map(x => '    ' + JSON.stringify(x)).join(',\n')}\n  ]`;
   await escribir('zonas.json', `{\n  "nota": ${JSON.stringify(datos.zonas.nota)},\n${lista('zonas', datos.zonas.zonas)}\n}\n`);
-  await escribir('contexto.json', `{\n  "nota": ${JSON.stringify(datos.contexto.nota)},\n${['calles', 'camellones', 'verdes', 'vecinos', 'copas'].map(k => lista(k, datos.contexto[k])).join(',\n')}\n}\n`);
+  await escribir('contexto.json', `{\n  "nota": ${JSON.stringify(datos.contexto.nota)},\n${['calles', 'camellones', 'verdes', 'estacionamientos', 'cruces', 'semaforos', 'rejas', 'fuentes', 'vecinos', 'copas'].map(k => lista(k, datos.contexto[k])).join(',\n')}\n}\n`);
   await escribir('georreferencia.json', JSON.stringify(geo, null, 2) + '\n');
   const v = await visorAutonomo(datos); await escribir('Visor_UPIIT_autonomo.html', v);
   const rev = await leer('REVISION_50_ZONAS.md').catch(() => null);

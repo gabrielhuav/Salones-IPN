@@ -5,7 +5,7 @@ import {OrbitControls} from 'orbit';
 import {GLTFExporter} from 'exporter';
 import {ORIGEN, PLANO, EDIFICIOS, SUPERFICIES, DOMO, AGORA, CASETA, CALLE} from 'trazo';
 import {centroide} from 'geometria';
-import {construirMundo, construirIlustrativo, construirContexto, alturaRotulo, material} from 'escena';
+import {construirMundo, construirIlustrativo, construirContexto, alturaRotulo, iluminar, material} from 'escena';
 import {createEfectos, formatoHora} from 'efectos';
 
 const $ = id => document.getElementById(id);
@@ -38,13 +38,17 @@ const camara = new THREE.PerspectiveCamera(40, 1, 2, 4500);
 const controles = new OrbitControls(camara, renderer.domElement);
 controles.enableDamping = true;
 controles.maxPolarAngle = THREE.MathUtils.degToRad(86);
-controles.minDistance = 8;
+controles.minDistance = 3;
 controles.maxDistance = 620;
 
-const mundo = construirMundo(DATOS.vegetacion), ilustrativo = construirIlustrativo(), contexto = construirContexto(DATOS.contexto);
+const mundo = construirMundo(DATOS.vegetacion), ilustrativo = construirIlustrativo(ZONAS.map(z => z.aPie.ojo)), contexto = construirContexto(DATOS.contexto);
 escena.add(mundo, ilustrativo, contexto);
 const efectos = createEfectos({renderer, scene: escena, getCamera: () => camara, getSun: () => sol, hemi, fog: escena.fog,
   opciones: {horaInicial: 10, exposicion: 0.86, ambiente: 0.8, exposicionNoche: 1.9, ambienteNoche: 2.6, entornoIntensidad: 0.24, sitio: {lat: ORIGEN[0], lon: ORIGEN[1]}}});
+
+// ── Noche: luminarias, sus halos y algunas ventanas encendidas. Es ilustrativo y no pasa al GLB ni al plano. ──
+const encender = n => iluminar(ilustrativo, n);
+efectos.onModoPlano = plano => encender(plano ? 0 : efectos.estado?.noche ?? 0);
 
 // ── Texturas del suelo: sólo en la vista; al exportar se retiran. ──
 const conTextura = {concreto: ['concreto', 1.4], explanada: ['concreto', 1.6], azotea: ['concreto', 0.9], muro: ['concreto', 1.6], muroClaro: ['concreto', 1.6], asfalto: ['asfalto', 1.2], calle: ['asfalto', 1.2]};
@@ -94,6 +98,8 @@ for (const z of ZONAS) $('zona').add(new Option(`${z.id} · ${z.nombre}`, z.id))
 
 // ── Cámara ──
 let vuelo = null;
+/** A pie se permite mirar un poco hacia arriba y acercarse más. */
+function alPiso(si) { controles.maxPolarAngle = THREE.MathUtils.degToRad(si ? 104 : 86); camara.near = si ? 0.3 : 2; camara.updateProjectionMatrix(); }
 function volar(pos, mira, ms = 1100) {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) ms = 0;
   vuelo = {t0: performance.now(), ms, p0: camara.position.clone(), m0: controles.target.clone(), p1: new THREE.Vector3(...pos), m1: new THREE.Vector3(...mira)};
@@ -106,8 +112,8 @@ const VISTAS = {
   agora: ['Ágora', [-96, 14, 98], [-70, 1, 68]], norte: ['Edificio norte', [-104, 30, -34], [-44, 2, -48]],
   aulas: ['Zona oriente', [8, 34, 26], [50, 1, -26]], acceso: ['Acceso vehicular', [118, 18, 14], [60, 1, -10]],
 };
-let vistaActual = 'general';
-function irVista(k, ms) { vistaActual = k; const [, p, m] = VISTAS[k]; volar(p, m, ms); marcarVista(); }
+let vistaActual = 'general', aPie = false;
+function irVista(k, ms) { alPiso(false); vistaActual = k; const [, p, m] = VISTAS[k]; volar(p, m, ms); marcarVista(); }
 function marcarVista() { for (const b of $('vistas').children) b.setAttribute('aria-pressed', String(b.dataset.v === vistaActual)); }
 for (const [k, [nombre]] of Object.entries(VISTAS)) { const b = document.createElement('button'); b.textContent = nombre; b.dataset.v = k; b.onclick = () => { elegir('', false); irVista(k); }; $('vistas').append(b); }
 
@@ -121,9 +127,17 @@ function elegir(id, mover = true, ms) {
   if (!mover) return;
   if (!z) { irVista('general', ms); return; }
   vistaActual = ''; marcarVista();
+  alPiso(aPie); if (aPie) { volar([z.aPie.ojo[0], 1.7, z.aPie.ojo[1]], z.aPie.mira, ms); return; }
   const [x, y] = z.centro, alto = z.construido_m2 > 300 ? 1 : 0.92;
   volar([x + 22 * alto, 40 * alto, y + 42 * alto], [x, 2, y + 2], ms);
 }
+$('pie').onclick = () => { aPie = !aPie; $('pie').setAttribute('aria-pressed', String(aPie)); if ($('zona').value) elegir($('zona').value); else if (aPie) elegir('Z19'); };
+// ── Buscador: zonas y lugares con nombre. ──
+const DESTINOS = new Map([...ZONAS.map(z => [`${z.id} · ${z.nombre}`, z.id]), ...[...EDIFICIOS, ...SUPERFICIES, DOMO, AGORA, CASETA, CALLE].map(e => [e.nombre + (e.precision === 'dato' ? '' : ' ≈'), [...ZONAS].map(z => [z.elementos.find(q => q.id === e.id)?.m2 ?? 0, z.id]).sort((a, b) => b[0] - a[0])[0][1]])]);
+for (const n of DESTINOS.keys()) $('destinos').append(new Option('', n));
+const llano = t => t.normalize('NFD').replace(/[\u0300-\u036f≈]/g, '').toLowerCase().trim();
+function buscar() { const q = llano($('buscar').value); if (!q) { $('hallado').textContent = ''; return; } const n = [...DESTINOS.keys()].find(k => llano(k) === q) ?? [...DESTINOS.keys()].find(k => llano(k).includes(q)); $('hallado').textContent = n ? '' : 'No hay un lugar con ese nombre en el mapa.'; if (n) { parar(); elegir(DESTINOS.get(n)); } }
+$('buscar').onchange = buscar;
 const paso = d => { const i = ZONAS.findIndex(z => z.id === $('zona').value); elegir(ZONAS[(i + d + ZONAS.length + (i < 0 && d < 0 ? 1 : 0)) % ZONAS.length].id); };
 let recorrido = 0;
 function parar() { clearInterval(recorrido); recorrido = 0; $('tour').setAttribute('aria-pressed', 'false'); $('tour').textContent = 'Recorrer las 50 zonas'; }
@@ -149,7 +163,10 @@ $('cZonas').onchange = () => { gZonas.visible = $('cZonas').checked; };
 $('cPrecision').onchange = () => pintarPrecision($('cPrecision').checked);
 $('cContexto').onchange = () => { contexto.visible = $('cContexto').checked; };
 $('cIlustrativo').onchange = () => { ilustrativo.visible = $('cIlustrativo').checked; };
-function ponerHora(h) { $('hora').value = h; efectos.setHora(+h); $('horaTxt').textContent = formatoHora(+h); }
+function ponerHora(h) { $('hora').value = h; efectos.setHora(+h); $('horaTxt').textContent = formatoHora(+h); encender(efectos.estado?.noche ?? 0); }
+$('dia').onclick = () => ponerHora(11);
+$('noche').onclick = () => ponerHora(20.5);
+$('foto').onclick = () => { cuadro(); renderer.domElement.toBlob(async b => { const i = await createImageBitmap(b), c = document.createElement('canvas'), x = c.getContext('2d'); c.width = i.width; c.height = i.height; x.drawImage(i, 0, 0); const k = c.width / lienzo.clientWidth, t = 'copyright @gabrielhuav'; x.font = `700 ${16 * k}px "Segoe UI",Arial,sans-serif`; const a = x.measureText(t).width + 16 * k; x.fillStyle = 'rgba(255,253,248,.92)'; x.fillRect(c.width - a - 10 * k, c.height - 38 * k, a, 28 * k); x.fillStyle = '#741d3c'; x.textBaseline = 'middle'; x.fillText(t, c.width - a - 2 * k, c.height - 24 * k); const e = document.createElement('a'); e.download = 'UPIIT_vista.png'; e.href = c.toDataURL('image/png'); e.click(); }); };
 $('hora').oninput = () => ponerHora($('hora').value);
 
 // ── Cuadro a cuadro ──
@@ -207,10 +224,10 @@ function aligerar(g, conUv) {
 }
 async function glb(conMarca) {
   const marca = mundo.getObjectByName('Marca_copyright_modelo'), cambios = [];
-  marca.visible = conMarca; vestir(false);
+  marca.visible = conMarca; vestir(false); encender(0);
   mundo.traverse(o => { if (o.isMesh) { cambios.push([o, o.geometry]); o.geometry = aligerar(o.geometry, !!o.material.map); } });
-  try { return new Blob([await new GLTFExporter().parseAsync(mundo, {binary: true, onlyVisible: true})], {type: 'model/gltf-binary'}); } finally { for (const [o, g] of cambios) o.geometry = g; marca.visible = true; vestir(true); }
+  try { return new Blob([await new GLTFExporter().parseAsync(mundo, {binary: true, onlyVisible: true})], {type: 'model/gltf-binary'}); } finally { for (const [o, g] of cambios) o.geometry = g; marca.visible = true; vestir(true); encender(efectos.estado?.noche ?? 0); }
 }
 
 ajustar(); elegir('', false); ponerHora(11); irVista('general', 0);
-window.upiit = {THREE, camara, controles, elegir, irVista, volar, ponerHora, planoPng, glb, mundo, cuadro, VISTAS, ZONAS, PLANO, pausar: si => { animando = !si; }, info: () => renderer.info.render, listo: true};
+window.upiit = {THREE, camara, controles, elegir, irVista, volar, ponerHora, planoPng, glb, mundo, cuadro, VISTAS, ZONAS, PLANO, DESTINOS, encender, pausar: si => { animando = !si; }, info: () => renderer.info.render, listo: true};

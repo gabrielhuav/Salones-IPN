@@ -6,6 +6,8 @@
 
 - Contorno, edificios, calles y huellas: Overture Maps, depósito oficial en S3. Trae objetos de OpenStreetMap con su
   identificador y huellas de Microsoft ML Buildings y Google Open Buildings (tema «buildings», ODbL 1.0).
+- Cruces, semáforos, rejas, fuente y estacionamientos vecinos: tema «base/infrastructure» de Overture (OpenStreetMap, ODbL 1.0).
+- Punto de la escuela: tema «places» de Overture. Sólo se guarda el del IPN.
 - Copas: High Resolution Canopy Height Maps de Meta y World Resources Institute, 1 m (CC BY 4.0).
 """
 import concurrent.futures as cf, io, json, math, pathlib, re, struct, sys, zlib
@@ -17,6 +19,7 @@ CHM = 'https://dataforgood-fb-data.s3.amazonaws.com/forests/v1/alsgedi_global_v6
 ORIGEN = (19.3233, -98.2333)                       # el mismo de trazo.mjs
 CAJA = (-98.2352, 19.3218, -98.2313, 19.3247)      # oeste, sur, este, norte
 PREDIO = 'way/96166907'
+INFRA = ('parking', 'crossing', 'gate', 'lift_gate', 'fountain', 'traffic_signals', 'bus_stop')
 K = math.pi / 180 * 6378137; KX = K * math.cos(math.radians(ORIGEN[0]))
 metros = lambda lon, lat: ((lon - ORIGEN[1]) * KX, -(lat - ORIGEN[0]) * K)
 S = requests.Session(); S.mount('https://', requests.adapters.HTTPAdapter(pool_maxsize=16, max_retries=3))
@@ -75,9 +78,11 @@ def anillo(b):
 
 def overture(version):
     contornos, elementos, vistos, base = [], [], set(), ''
-    for tema, tipo in [('buildings', 'building'), ('base', 'land_use'), ('transportation', 'segment')]:
+    for tema, tipo in [('buildings', 'building'), ('base', 'land_use'), ('transportation', 'segment'), ('base', 'infrastructure'), ('places', 'place')]:
         with cf.ThreadPoolExecutor(12) as ex: filas = [r for f in ex.map(leer, listar(f'release/{version}/theme={tema}/type={tipo}/')) for r in f]
         for r in filas:
+            if tipo == 'place' and not (r.get('names') or {}).get('primary', '').startswith('Instituto Politécnico Nacional'): continue
+            if tipo == 'infrastructure' and r.get('class') not in INFRA: continue
             s = r['sources'][0]; m = re.fullmatch(r'([nwr])(\d+)@\d+', str(s.get('record_id') or '')); clase, p = anillo(r['geometry'])
             oid = {'n': 'node', 'w': 'way', 'r': 'relation'}[m[1]] + '/' + m[2] if s['dataset'] == 'OpenStreetMap' and m else 'overture/' + r['id']
             if not clase or oid in vistos: continue
@@ -86,6 +91,8 @@ def overture(version):
             if (r.get('names') or {}).get('primary'): t['name'] = r['names']['primary']
             if tipo == 'building': t['building'] = r.get('class') or 'yes'
             if tipo == 'segment': t['highway'] = r.get('class') or 'yes'
+            if tipo == 'infrastructure': t['infra'] = r['class']
+            if tipo == 'place': t['lugar'] = 'IPN'; s = {**s, 'confidence': r.get('confidence')}
             if oid.startswith('overture/'): t['source'] = s['dataset']; t.update({'confidence': round(s['confidence'], 2)} if s.get('confidence') else {})
             else: base = max(base, str(s.get('update_time') or ''))
             (contornos if oid == PREDIO else elementos).append({'osm': oid, 'etiquetas': t, 'puntos': [[round(b, 7), round(a, 7)] for a, b in p]})

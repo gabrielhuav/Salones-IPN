@@ -24,18 +24,19 @@ Las fuentes no coinciden en dos datos: el auditorio tiene 170 lugares en unas y 
 
 | Sigla | Qué aporta | Fuente | Licencia |
 | --- | --- | --- | --- |
-| OSM | Contorno, Edificio de Gobierno, edificio norte, acceso vehicular y calles | OpenStreetMap: [contorno](https://www.openstreetmap.org/way/96166907), [Gobierno](https://www.openstreetmap.org/way/324526718), [norte](https://www.openstreetmap.org/way/324526719), [acceso](https://www.openstreetmap.org/way/324526720) | ODbL 1.0, © colaboradores de OpenStreetMap |
+| OSM | Contorno, Edificio de Gobierno, edificio norte, acceso vehicular, calles, cruces, rejas y fuente vecina | OpenStreetMap: [contorno](https://www.openstreetmap.org/way/96166907), [Gobierno](https://www.openstreetmap.org/way/324526718), [norte](https://www.openstreetmap.org/way/324526719), [acceso](https://www.openstreetmap.org/way/324526720) | ODbL 1.0, © colaboradores de OpenStreetMap |
 | Google | Construcción oriente (confianza 0.78) y construcción menor (0.70) | Google Open Buildings. Es un conjunto abierto de huellas, distinto de Google Maps | ODbL 1.0 en Overture |
 | Microsoft | Mancha clara del patio poniente | Microsoft ML Buildings | ODbL 1.0 |
+| Meta | Punto de la escuela, dentro de la huella mayor (confianza 0.93) | Meta, en Overture | [CDLA Permissive 2.0](https://cdla.dev/permissive-2-0/) |
 | Meta/WRI | Copas de árbol y su altura | [High Resolution Canopy Height Maps](https://registry.opendata.aws/dataforgood-fb-forests/), 1 m, imagen del 3 de febrero de 2019 | CC BY 4.0 |
 | IPN | Nombres de los espacios | [Instalaciones](https://upiit.ipn.mx/conocenos/instalaciones.html) y memorias [2022](https://www.ipn.mx/assets/files/secgeneral/docs/memorias/m2022/02-ns/upiittlax.pdf), [2023](https://ipn.mx/assets/files/secgeneral/docs/memorias/m2023/ns/upiit-tlax.pdf) y [2024](https://www.ipn.mx/assets/files/secgeneral/docs/memorias/m2024/ns/upiitxe.pdf) | Se citan los datos; no se reproduce ninguna foto |
 
-Las tres primeras se leyeron en [Overture Maps](https://docs.overturemaps.org/attribution), versión 2026-12-16.0. Los espacios están en [inventario.json](inventario.json), cada uno con su fuente.
+Las cuatro primeras se leyeron en [Overture Maps](https://docs.overturemaps.org/attribution), versión 2026-12-16.0. Los espacios están en [inventario.json](inventario.json), cada uno con su fuente.
 
 ## Decisiones que conviene revisar
 
 - **Límite oriente.** El contorno de OSM incluye el parque de la fuente, al otro lado de la calle Tepeticpac. El mapa se corta 4 m antes del eje de esa calle.
-- **Edificio de Gobierno.** Se asigna a la huella mayor por su tamaño. Ninguna fuente lo rotula en un plano. OSM trazó esa huella en 2017.
+- **Edificio de Gobierno.** Se asigna a la huella mayor por su tamaño. El punto de la escuela en Overture cae ahí, pero ninguna fuente rotula el edificio. OSM trazó esa huella en 2017.
 - **Construcción oriente.** Puede ser la zona de aulas provisionales de 2022, pero ninguna fuente lo dice.
 - **Patio poniente.** Microsoft lo toma por construcción y las otras dos bases no. Se dibuja como pavimento.
 - **Lugares propuestos.** Explanada, patio de maniobras, estacionamiento, ágora, caseta, puerta y domo existen según el IPN, pero su posición es una propuesta.

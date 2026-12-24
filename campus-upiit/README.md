@@ -5,7 +5,7 @@ Maqueta de la Unidad Profesional Interdisciplinaria de Ingeniería, campus Tlaxc
 La UPIIT construye otra sede en Contla y dejará ésta al mudarse. Falta decidir cuál debe quedar en el mapa.
 
 - **Abrir:** [Visor_UPIIT_autonomo.html](Visor_UPIIT_autonomo.html) con doble clic, sin servidor.
-- **Revisión:** [tabla de las 50 zonas](REVISION_50_ZONAS.md) · [fuentes y dudas](FUENTES.md) · [archivos para la app](MAPA_MOVIL.md).
+- **Revisión:** [tabla de las 50 zonas](REVISION_50_ZONAS.md) · [fuentes y dudas](FUENTES.md) · [comparación con la UAM](COMPARACION_UAM.md) · [archivos para la app](MAPA_MOVIL.md).
 
 ## Qué tan seguro es
 
@@ -25,6 +25,7 @@ La UPIIT construye otra sede en Contla y dejará ésta al mudarse. Falta decidir
 | `fichas-zonas.mjs` | Nombre, descripción y pendiente de cada zona. |
 | `osm.json`, `vegetacion.json` | Datos abiertos que baja `descargar.py`. |
 | `inventario.json` | Espacios que nombran las fuentes del IPN. |
+| `miradas.mjs` | Cámara a nivel de piso de cada zona. |
 | `escena.js`, `app.js`, `index.html` | Escena Three.js y visor. |
 | `zonas.json`, `contexto.json`, `georreferencia.json`, `Visor_UPIIT_autonomo.html` | Generados por `construir.mjs`. |
 | `UPIIT_Tlaxcala_IPN*.glb`, `plano_2d*.png` | Generados por `exportar-nodo.mjs`, con y sin marca. |

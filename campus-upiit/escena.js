@@ -2,7 +2,7 @@
 // `mundo` es lo que se exporta (GLB y plano); `ilustrativo` y `contexto` sólo se ven en el visor.
 // Las utilerías Lote, marco, caja y rotuloPlano vienen de campus-upiip/escena.js.
 import * as THREE from 'three';
-import {PREDIO, EDIFICIOS, SUPERFICIES, CALLE, CAJONES, DOMO, AGORA, CASETA, PUERTA} from 'trazo';
+import {PREDIO, EDIFICIOS, SUPERFICIES, CALLE, CAJONES, DOMO, AGORA, CASETA, PUERTA, LUMINARIAS} from 'trazo';
 import {banda, centroide, dentro, distancia, ensanchar, enPolilinea, entre, largo, mezcla} from 'geometria';
 
 export const ACENTO = '#741d3c';
@@ -143,6 +143,15 @@ function lado(a, i) {
 
 // ─────────────────────────────── Edificios ───────────────────────────────
 
+/** Puerta de dos hojas: umbral, marco y cancel por delante del zócalo, para que llegue al piso. */
+function hueco(L, F, s, ancho, alto) {
+  const a = ancho / 2;
+  caja(L, 'gradaClara', F, s - a - 0.25, s + a + 0.25, 0, 0.12, 0, 0.95); caja(L, 'puerta', F, s - a, s + a, 0.12, alto, -0.3, 0.09);
+  for (const [u, v] of [[s - a - 0.12, s - a], [s + a, s + a + 0.12]]) caja(L, 'remate', F, u, v, 0.12, alto + 0.12, -0.1, 0.16);
+  caja(L, 'remate', F, s - a, s + a, alto, alto + 0.12, -0.1, 0.16);
+  for (const u of [-a + 0.12, 0.1]) caja(L, 'vidrio', F, s + u, s + u + a - 0.22, 0.95, alto - 0.15, 0.09, 0.11);
+  caja(L, 'cancel', F, s - 0.02, s + 0.02, 0.12, alto, 0.09, 0.13); for (const u of [-0.16, 0.1]) caja(L, 'acero', F, s + u, s + u + 0.06, 0.95, 1.35, 0.11, 0.17);
+}
 /** Fachada supuesta de un lado: zócalo, columnas, cancelería por nivel, franjas de entrepiso y pretil. */
 function fachada(L, F, e, i) {
   const H = e.niveles * e.entrepiso, n = reparto(F.l, 5.4), m = F.l / n, corto = F.l < 4.2;
@@ -159,8 +168,8 @@ function fachada(L, F, e, i) {
       if (ciego) { caja(L, 'muro', F, s0, s1, y + 1.05, techo - 0.7, -0.35, -0.08); for (let v = y + 1.35; v < techo - 0.8; v += 0.32) caja(L, 'persiana', F, s0 + 0.35, s1 - 0.35, v, v + 0.12, -0.08, 0.02); continue; }
       const c = reparto(s1 - s0, 1.3);
       for (let j = 1; j < c; j++) { const s = mezcla(s0, s1, j / c); caja(L, 'cancel', F, s - 0.03, s + 0.03, y + 1.05, techo - 0.7, -0.27, -0.19); }
-      caja(L, 'cancel', F, s0, s1, y + 2.35, y + 2.42, -0.27, -0.18);
-      if (!p && (k + i) % 4 === 1) { const s = (s0 + s1) / 2; caja(L, 'puerta', F, s - 0.85, s + 0.85, 0.05, 2.35, -0.3, 0.03); caja(L, 'cancel', F, s - 0.03, s + 0.03, 0.05, 2.3, 0.03, 0.07); }
+      caja(L, 'cancel', F, s0, s1, y + 2.35, y + 2.42, -0.27, -0.18); caja(L, 'remate', F, s0, s1, y + 1.03, y + 1.11, -0.27, 0.07);
+      if (!p && (k + i) % 4 === 1) { const s = (s0 + s1) / 2; hueco(L, F, s, 1.7, 2.35); }
     }
   }
   if (!corto) for (let k = 0; k <= n; k++) { const s = Math.min(F.l - 0.4, Math.max(0, k * m - 0.2)); caja(L, 'columna', F, s, s + 0.4, 0, H, -0.35, 0.24); }
@@ -239,6 +248,12 @@ function obraExterior() {
       const l = distancia(f.a, f.b), n = Math.floor(l / 2.5), u = [(f.b[0] - f.a[0]) / l, (f.b[1] - f.a[1]) / l], w = [-u[1] * f.lado, u[0] * f.lado], P = (i, d) => [f.a[0] + u[0] * 2.5 * i + w[0] * d, f.a[1] + u[1] * 2.5 * i + w[1] * d];
       for (let i = 0; i <= n; i++) L.prisma('raya', banda([P(i, 0), P(i, 4.8)], 0.1), s.y, s.y + 0.012, {sinLados: true});
       for (let i = 0; i < (f.discapacidad ?? 0); i++) L.prisma('azul', [P(i + 0.1, 0.4), P(i + 0.9, 0.4), P(i + 0.9, 4.4), P(i + 0.1, 4.4)], s.y, s.y + 0.008, {sinLados: true});
+    }
+    if (s.asfalto) {
+      // Guarnición en el borde, salvo hacia el patio y en el cruce con la calle interior; un tope por cajón.
+      const via = banda(CALLE.puntos, CALLE.ancho + 1), c = s.contorno;
+      c.forEach((a, i) => { if (!i) return; const b = c[(i + 1) % c.length], n = reparto(distancia(a, b), 1.5); for (let k = 0; k < n; k++) { const [p, q] = [entre(a, b, k / n), entre(a, b, (k + 1) / n)]; if (!dentro(entre(p, q, 0.5), via)) L.prisma('guarnicion', banda([p, q], 0.18), 0, s.y + 0.14); } });
+      for (const f of CAJONES) { const l = distancia(f.a, f.b), u = [(f.b[0] - f.a[0]) / l, (f.b[1] - f.a[1]) / l], w = [-u[1] * f.lado, u[0] * f.lado], P = (i, d) => [f.a[0] + u[0] * 2.5 * i + w[0] * d, f.a[1] + u[1] * 2.5 * i + w[1] * d]; for (let i = 0; i < Math.floor(l / 2.5); i++) L.prisma('guarnicion', banda([P(i + 0.16, 0.45), P(i + 0.84, 0.45)], 0.16), s.y, s.y + 0.12); }
     }
     g.add(conDatos(L.a(nuevo(`Superficie_${s.id}`), s.id, {sombra: false}), s));
   }
@@ -326,15 +341,32 @@ function marca() {
   return g;
 }
 
-/** Autos, personas, bancas y luminarias: no salen de ninguna fuente. Sólo en el visor. */
-export function construirIlustrativo() {
+function persona(L, [x, z], h, giro, ropa) {
+  const c = Math.cos(giro), s = Math.sin(giro), P = (u, y, v = 0) => [x + u * c - v * s, y, z + u * s + v * c];
+  for (const d of [-1, 1]) { L.barra('ropa1', P(d * 0.09, 0.1, d * 0.1), P(d * 0.08, h * 0.5, 0), 0.14); L.barra(ropa, P(d * 0.21, h * 0.81), P(d * 0.25, h * 0.5, d * -0.08), 0.09); }
+  L.hexa(ropa, [P(-0.15, h * 0.48, -0.09), P(0.15, h * 0.48, -0.09), P(0.15, h * 0.48, 0.09), P(-0.15, h * 0.48, 0.09)], [P(-0.2, h * 0.84, -0.11), P(0.2, h * 0.84, -0.11), P(0.2, h * 0.84, 0.11), P(-0.2, h * 0.84, 0.11)]);
+  L.barra('piel', P(0, h * 0.84), P(0, h * 0.88), 0.09); L.barra('piel', P(0, h * 0.87), P(0, h), 0.19); L.barra('llanta', P(0, h * 0.96), P(0, h + 0.02), 0.2);
+}
+/** Enciende luminarias, halos y ventanas: n va de 0 (día) a 1 (noche). Ilustrativo. */
+export function iluminar(ilustrativo, n) {
+  for (const [k, color, fuerza] of [['luz', '#ffe2a8', 2.2], ['vidrio', '#ffd99a', 0.22]]) { const m = material(k); m.emissive.set(n ? color : '#000000'); m.emissiveIntensity = n ? n * fuerza : 1; }
+  const h = ilustrativo.getObjectByName('Halos'); h.visible = n > 0.05; for (const q of h.children) q.material.opacity = n * 0.32;
+}
+/** `ojos`: cámaras a pie, para no poner a nadie justo delante. Autos, personas, bancas y luminarias: no salen de ninguna fuente. Sólo en el visor. */
+export function construirIlustrativo(ojos = []) {
   const g = nuevo('Ilustrativo'), L = new Lote(), A = azar(1936); g.userData = {id: 'ilustrativo', nombre: 'Elementos ilustrativos', precision: 'ilustrativo'};
-  const auto = (x, z, giro, k) => { const c = Math.cos(giro), s = Math.sin(giro), P = (u, y, v) => [x + u * c - v * s, y, z + u * s + v * c], B = (m, u0, u1, y0, y1, w, w2 = w) => L.hexa(m, [P(u0, y0, -w), P(u1, y0, -w), P(u1, y0, w), P(u0, y0, w)], [P(u0 + (w2 < w ? 0.35 : 0), y1, -w2), P(u1 - (w2 < w ? 0.35 : 0), y1, -w2), P(u1 - (w2 < w ? 0.35 : 0), y1, w2), P(u0 + (w2 < w ? 0.35 : 0), y1, w2)]); B(k, -2.1, 2.1, 0.42, 0.98, 0.88); B('cristal', -1.35, 0.95, 0.98, 1.5, 0.8, 0.66); for (const u of [-1.35, 1.35]) B('llanta', u - 0.32, u + 0.32, 0.12, 0.72, 0.9); };
+  const auto = (x, z, giro, k) => { const c = Math.cos(giro), s = Math.sin(giro), P = (u, y, v) => [x + u * c - v * s, y, z + u * s + v * c], B = (m, u0, u1, y0, y1, w, w2 = w) => L.hexa(m, [P(u0, y0, -w), P(u1, y0, -w), P(u1, y0, w), P(u0, y0, w)], [P(u0 + (w2 < w ? 0.35 : 0), y1, -w2), P(u1 - (w2 < w ? 0.35 : 0), y1, -w2), P(u1 - (w2 < w ? 0.35 : 0), y1, w2), P(u0 + (w2 < w ? 0.35 : 0), y1, w2)]); const B2 = (m, u0, u1, y0, y1, v) => L.hexa(m, [P(u0, y0, v - 0.18), P(u1, y0, v - 0.18), P(u1, y0, v + 0.18), P(u0, y0, v + 0.18)], [P(u0, y1, v - 0.18), P(u1, y1, v - 0.18), P(u1, y1, v + 0.18), P(u0, y1, v + 0.18)]); B(k, -2.1, 2.1, 0.32, 0.98, 0.88); B('cristal', -1.35, 0.95, 0.98, 1.5, 0.8, 0.66); for (const v of [-0.6, 0.6]) { B2('luz', 2.1, 2.13, 0.66, 0.82, v); B2('auto3', -2.13, -2.1, 0.68, 0.84, v); }
+    for (const u of [-1.32, 1.32]) for (const lado of [-1, 1]) { const N = 12, Q = (i, r, v) => { const t = i / N * 2 * Math.PI; return P(u + r * Math.cos(t), 0.42 + r * Math.sin(t), v * lado); }; for (let i = 0; i < N; i++) { L.quad('llanta', Q(i, 0.32, 0.72), Q(i + 1, 0.32, 0.72), Q(i + 1, 0.32, 0.91), Q(i, 0.32, 0.91)); L.tri('llanta', Q(i, 0.32, 0.91), Q(i + 1, 0.32, 0.91), P(u, 0.42, 0.91 * lado)); L.tri('acero', Q(i, 0.17, 0.92), Q(i + 1, 0.17, 0.92), P(u, 0.42, 0.92 * lado)); } } };
   for (const f of CAJONES) { const l = distancia(f.a, f.b), n = Math.floor(l / 2.5), u = [(f.b[0] - f.a[0]) / l, (f.b[1] - f.a[1]) / l], w = [-u[1] * f.lado, u[0] * f.lado]; for (let i = f.discapacidad ?? 0; i < n; i++) if (A() < 0.62) auto(f.a[0] + u[0] * 2.5 * (i + 0.5) + w[0] * 2.4, f.a[1] + u[1] * 2.5 * (i + 0.5) + w[1] * 2.4, Math.atan2(w[1], w[0]), `auto${1 + Math.floor(A() * 4)}`); }
   const libre = p => dentro(p, PREDIO) && !EDIFICIOS.some(e => dentro(p, ensanchar(e.contorno, 1))) && distancia(p, AGORA.centro) > AGORA.radio + 1 && distancia(p, CASETA.centro) > 6;
-  for (const [s, n] of [[SUPERFICIES[1], 26], [SUPERFICIES[2], 14], [SUPERFICIES[0], 10]]) { const xs = s.contorno.map(p => p[0]), zs = s.contorno.map(p => p[1]); for (let i = 0, k = 0; k < n && i < 900; i++) { const p = [mezcla(Math.min(...xs), Math.max(...xs), A()), mezcla(Math.min(...zs), Math.max(...zs), A())]; if (!dentro(p, s.contorno) || !libre(p)) continue; k++; const h = 1.55 + A() * 0.25; L.barra('ropa1', [p[0], 0.1, p[1]], [p[0], 0.85, p[1]], 0.26); L.barra(`ropa${1 + Math.floor(A() * 4)}`, [p[0], 0.85, p[1]], [p[0], h - 0.25, p[1]], 0.36); L.barra('piel', [p[0], h - 0.24, p[1]], [p[0], h, p[1]], 0.21); } }
+  for (const [s, n] of [[SUPERFICIES[1], 26], [SUPERFICIES[2], 14], [SUPERFICIES[0], 10]]) { const xs = s.contorno.map(p => p[0]), zs = s.contorno.map(p => p[1]); for (let i = 0, k = 0; k < n && i < 900; i++) { const p = [mezcla(Math.min(...xs), Math.max(...xs), A()), mezcla(Math.min(...zs), Math.max(...zs), A())]; if (!dentro(p, s.contorno) || !libre(p) || ojos.some(o => distancia(p, o) < 5)) continue; k++; const h = 1.55 + A() * 0.25; persona(L, p, h, A() * 6.28, `ropa${1 + Math.floor(A() * 4)}`); } }
   for (const [x, z] of [[-58, 34], [-46, 42], [-38, 62], [-24, 46], [-10, 38]]) { if (!libre([x, z])) continue; for (const d of [-0.7, 0.7]) L.barra('gradaClara', [x + d, 0.1, z], [x + d, 0.5, z], 0.28); L.barra('madera', [x - 1, 0.55, z], [x + 1, 0.55, z], 0.12); L.barra('madera', [x - 1, 0.55, z + 0.18], [x + 1, 0.55, z + 0.18], 0.12); }
-  for (const [x, z] of [[-60, 52], [-44, 66], [-14, 50], [-100, -20], [-108, 20], [-84, 40], [6, -30], [30, -18], [24, 20], [48, 6]]) { if (!libre([x, z])) continue; L.barra('cancel', [x, 0, z], [x, 5.4, z], 0.12); L.barra('cancel', [x - 0.9, 5.4, z], [x + 0.9, 5.4, z], 0.08); for (const d of [-0.9, 0.9]) L.barra('luz', [x + d - 0.25, 5.36, z], [x + d + 0.25, 5.36, z], 0.16); }
+  for (const [x, z] of LUMINARIAS) { if (!libre([x, z])) continue; L.barra('cancel', [x, 0, z], [x, 5.4, z], 0.12); L.barra('cancel', [x - 0.9, 5.4, z], [x + 0.9, 5.4, z], 0.08); for (const d of [-0.9, 0.9]) L.barra('luz', [x + d - 0.25, 5.36, z], [x + d + 0.25, 5.36, z], 0.16); }
+  // Charcos de luz para la noche; app.js los enciende según la hora.
+  const halo = new THREE.CircleGeometry(7, 32), c = halo.getAttribute('position'), color = []; for (let i = 0; i < c.count; i++) { const k = i ? 0 : 1; color.push(k, k * 0.86, k * 0.6); }
+  halo.setAttribute('color', new THREE.Float32BufferAttribute(color, 3)); halo.rotateX(-Math.PI / 2);
+  const luz = nuevo('Halos'), m = new THREE.MeshBasicMaterial({vertexColors: true, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false, name: 'halo'});
+  for (const p of LUMINARIAS) if (libre(p)) { const q = new THREE.Mesh(halo, m); q.position.set(p[0], 0.2, p[1]); luz.add(q); } luz.visible = false; g.add(luz);
   return L.a(g, 'ilustrativo');
 }
 
@@ -345,6 +377,13 @@ export function construirContexto(ctx) {
   for (const p of ctx.verdes) L.prisma('verde', p, -0.12, -0.07, {sinLados: true});
   for (const c of ctx.calles) L.prisma('banqueta', banda(c.puntos, c.ancho + 3), -0.12, -0.05, {sinLados: true});
   for (const c of ctx.calles) L.prisma('calle', banda(c.puntos, c.ancho), -0.12, -0.02, {sinLados: true});
+  for (const p of ctx.estacionamientos) L.prisma('calle', p, -0.12, -0.04, {sinLados: true});
+  // Rayas de carril en las avenidas y cruces peatonales de OSM, sobre la calle más cercana.
+  for (const c of ctx.calles.filter(c => c.ancho >= 7)) { const t = largo(c.puntos); for (let d = 1; d < t - 2; d += 6) L.prisma('raya', banda([enPolilinea(c.puntos, d / t), enPolilinea(c.puntos, (d + 2.4) / t)], 0.12), -0.02, -0.008, {sinLados: true}); }
+  for (const {punto: [x, z], giro, ancho} of ctx.cruces) for (let u = -ancho / 2 + 0.4; u < ancho / 2 - 0.3; u += 0.9) { const C = Math.cos(giro), S = Math.sin(giro), P = (a, b) => [x + a * C - b * S, z + a * S + b * C]; L.prisma('raya', [P(-1.6, u), P(1.6, u), P(1.6, u + 0.45), P(-1.6, u + 0.45)], -0.02, -0.004, {sinLados: true}); }
+  for (const [x, z] of ctx.semaforos) { L.barra('cancel', [x, -0.1, z], [x, 4.6, z], 0.14); L.barra('cancel', [x, 3.5, z], [x, 4.6, z], 0.34); ['auto3', 'luz', 'verde'].forEach((k, i) => L.barra(k, [x - 0.19, 4.35 - i * 0.33, z], [x + 0.19, 4.35 - i * 0.33, z], 0.2)); }
+  for (const {punto: [x, z], giro, ancho} of ctx.rejas) { const C = Math.cos(giro), S = Math.sin(giro), P = (b, y) => [x - b * S, y, z + b * C], h = ancho / 2; for (const b of [-h, h]) L.barra('barda', P(b, -0.1), P(b, 2.4), 0.35); for (const y of [0.2, 2.1]) L.barra('reja', P(-h, y), P(h, y), 0.07); for (let b = -h + 0.2; b < h; b += 0.25) L.barra('reja', P(b, 0.2), P(b, 2.1), 0.04); }
+  for (const [x, z] of ctx.fuentes) { L.prisma('concreto', Array.from({length: 32}, (_, i) => [x + 4 * Math.cos(i / 16 * Math.PI), z + 4 * Math.sin(i / 16 * Math.PI)]), -0.1, 0.04); for (let i = 0; i < 8; i++) L.barra('domo', [x + 2.4 * Math.cos(i / 4 * Math.PI), 0.04, z + 2.4 * Math.sin(i / 4 * Math.PI)], [x + 2.4 * Math.cos(i / 4 * Math.PI), 1.5, z + 2.4 * Math.sin(i / 4 * Math.PI)], 0.1); }
   for (const p of ctx.camellones) L.prisma('guarnicion', p, -0.1, 0.12, {tapa: 'verde'});
   for (const p of ctx.vecinos) L.prisma('vecino', p, -0.1, 3.2 + Math.floor(A() * 2.4) * 2.6, {tapa: 'vecinoTecho'});
   L.a(g, 'contexto'); g.add(arbolado(ctx.copas, 'Arbolado_alrededor'));

@@ -2,7 +2,7 @@
 
 Revisión del 24 de diciembre de 2026, sede de Guillermo Valle. El predio de 20 428 m² se dividió en 50 zonas de 409 m², todas dentro del contorno. Van de poniente a oriente en diez franjas; en cada franja, del lindero norte al bulevar.
 
-Cada zona se miró por separado en la maqueta: piezas flotantes, edificios encimados y árboles o autos fuera de lugar.
+Cada zona se miró por separado en la maqueta, desde arriba y a nivel de piso: piezas flotantes, edificios encimados y árboles o autos fuera de lugar.
 
 | Certeza | Significado | Zonas |
 | --- | --- | ---: |

@@ -77,12 +77,12 @@ async function exportar() {
 
 const TINTE = {dato: '#4f9d76', aproximado: '#e0912b', ilustrativo: '#7d8796'};
 async function capturas(salida, archivo) {
-  const vistas = JSON.parse(await fs.readFile(archivo, 'utf8')), {zonas} = await J('zonas.json'), mundo = E.construirMundo(vegetacion), ilustrativo = E.construirIlustrativo(), contexto = E.construirContexto(await J('contexto.json'));
+  const vistas = JSON.parse(await fs.readFile(archivo, 'utf8')), {zonas} = await J('zonas.json'), mundo = E.construirMundo(vegetacion), ilustrativo = E.construirIlustrativo(zonas.map(z => z.aPie.ojo)), contexto = E.construirContexto(await J('contexto.json'));
   mundo.getObjectByName('Marca_copyright_modelo').visible = false; await fs.mkdir(salida, {recursive: true});
   const {s, hemi, sol} = escenaBase(mundo, ilustrativo, contexto); hemi.color.set('#dfeaf6'); hemi.groundColor.set('#a59a80'); hemi.intensity = 1.35; sol.intensity = 2.6; s.background = new THREE.Color('#bcd4e8'); s.fog = new THREE.Fog('#cfdde8', 380, 1100);
   const propios = new Map();
   for (const v of vistas) {
-    const [w, h] = v.tamano ?? [1600, 900], f = 2, {r, gl} = crearRenderer(w * f, h * f); r.toneMappingExposure = 0.85; ilustrativo.visible = v.ilustrativo !== false; contexto.visible = v.contexto !== false; s.fog.far = v.planta ? 9000 : 1100; s.fog.near = v.planta ? 8000 : 380;
+    const [w, h] = v.tamano ?? [1600, 900], f = 2, {r, gl} = crearRenderer(w * f, h * f); r.toneMappingExposure = v.noche ? 1.1 : 0.85; E.iluminar(ilustrativo, v.noche ? 1 : 0); hemi.intensity = v.noche ? 0.3 : 1.35; sol.intensity = v.noche ? 0.2 : 2.6; s.background.set(v.noche ? '#1b2536' : '#bcd4e8'); s.fog.color.set(v.noche ? '#1b2536' : '#cfdde8'); ilustrativo.visible = v.ilustrativo !== false; contexto.visible = v.contexto !== false; s.fog.far = v.planta ? 9000 : 1100; s.fog.near = v.planta ? 8000 : 380;
     for (const g of [mundo, ilustrativo]) g.traverse(o => { if (!o.isMesh || o.material.map) return; if (v.certeza) { let p = o; while (p && !p.userData.precision) p = p.parent; if (!p) return; propios.set(o, o.material); o.material = new THREE.MeshStandardMaterial({color: TINTE[p.userData.precision], roughness: 0.9, side: THREE.DoubleSide}); } else if (propios.has(o)) { o.material = propios.get(o); propios.delete(o); } });
     let cam; if (v.planta) cam = cenital(v.planta); else { cam = new THREE.PerspectiveCamera(v.fov ?? 40, w / h, 0.5, 4000); cam.position.set(...v.camara); cam.lookAt(...v.objetivo); }
     r.render(s, cam); const c = leer(gl, w * f, h * f, f), x = c.getContext('2d'), P = ([a, b], y = 0.3) => { const q = new THREE.Vector3(a, y, b).project(cam); return [(q.x + 1) / 2 * w, (1 - q.y) / 2 * h]; };

@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import * as T from './trazo.mjs';
 import {area, banda, dentro, distancia, entre, proyeccion} from './geometria.mjs';
+import {ojoLibre} from './miradas.mjs';
 import {ELEMENTOS} from './dividir-zonas.mjs';
 import {derivados, tabla, visorAutonomo} from './construir.mjs';
 
@@ -43,6 +44,13 @@ for (const e of piezas) assert(zonas.some(z => z.elementos.some(x => x.id === e.
 assert((await texto('REVISION_50_ZONAS.md')).includes(tabla(zonas)), 'Tabla de revisión al día');
 for (const [c, t] of [['huella', 'Con huella'], ['nombrada', 'Lugar aproximado'], ['sin-dato', 'Sin dato']]) assert(new RegExp(`\\| ${t} \\| [^|]+ \\| ${zonas.filter(z => z.clase === c).length} \\|`).test(await texto('REVISION_50_ZONAS.md')), `Conteo de «${t}» al día`);
 
+// Cámaras a pie: dentro del predio, fuera de edificios y copas.
+const {copas} = await J('vegetacion.json');
+for (const z of zonas) assert(ojoLibre(z.aPie.ojo, copas, 0.9), `${z.id}: la vista a pie queda dentro de algo`);
+// El punto de la escuela en Overture cae en el Edificio de Gobierno, y ningún vecino tapa la fuente.
+const ipn = osm.elementos.find(e => e.etiquetas.lugar === 'IPN'); assert(dentro(pr.aModelo(ipn.puntos[0]), T.EDIFICIOS[0].contorno), 'El punto del IPN cae en Gobierno');
+const ctx = await J('contexto.json'); assert(ctx.cruces.length && ctx.rejas.length && ctx.fuentes.every(f => !ctx.vecinos.some(v => dentro(f, v))), 'Entorno: cruces, rejas y fuente libre');
+
 // PNG y GLB.
 const [x, z] = pr.aModelo(geo.superiorDerecha); assert(Math.abs(x - T.PLANO.xMax) < 0.01 && Math.abs(z - T.PLANO.zMin) < 0.01, 'Esquinas reproducibles');
 for (const f of ['plano_2d.png', 'plano_2d_sin_marca.png']) { const b = await leer(f); assert.equal(b.readUInt32BE(16), geo.ancho); assert.equal(b.readUInt32BE(20), geo.alto); assert.equal(b[25], 6, `${f}: RGBA`); }
@@ -54,6 +62,9 @@ for (const [f, marca] of [['UPIIT_Tlaxcala_IPN.glb', true], ['UPIIT_Tlaxcala_IPN
   // Nada bajo el suelo ni por encima de lo previsto.
   const pos = g.nodes.filter(q => q.mesh !== undefined && !/copyright/i.test(q.name)).flatMap(q => g.meshes[q.mesh].primitives.map(p => g.accessors[p.attributes.POSITION])); assert(Math.min(...pos.map(a => a.min[1])) > -0.8 && Math.max(...pos.map(a => a.max[1])) < 16, `${f}: alturas razonables`);
 }
+
+// Las puertas llegan al piso.
+assert(/caja\(L, 'gradaClara', F, s - a - 0\.25, s \+ a \+ 0\.25, 0, 0\.12/.test(await texto('escena.js')), 'Umbral de las puertas a ras de piso');
 
 // Visor: copyright fijo, sin guardar nada y copia autónoma al día.
 const html = await texto('index.html'), app = await texto('app.js'), autonomo = await texto('Visor_UPIIT_autonomo.html');

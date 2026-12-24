@@ -55,6 +55,9 @@ export const CALLE = {id: 'acceso-vehicular', nombre: 'Acceso vehicular', precis
 /** Filas de cajones [inicio, fin, lado]. Número y lugar supuestos. */
 export const CAJONES = [{a: [17, 7.2], b: [36, -3.2], lado: 1, discapacidad: 2}, {a: [31, 21.3], b: [49, 9.6], lado: -1}, {a: [46, -11.2], b: [59, -11.7], lado: 1}];
 
+/** Luminarias ilustrativas del visor: no salen de ninguna fuente. */
+export const LUMINARIAS = [[-60, 52], [-44, 66], [-14, 50], [-100, -20], [-108, 20], [-84, 40], [6, -30], [30, -18], [24, 20], [48, 6]];
+
 export const DOMO = {id: 'domo', nombre: 'Domo', precision: 'aproximado', centro: [-44, -1], radio: 7.5,
   nota: 'La página de instalaciones y la memoria 2023 lo sitúan en la planta baja del Edificio de Gobierno. Lugar, forma y tamaño supuestos.'};
 export const AGORA = {id: 'agora', nombre: 'Ágora', precision: 'aproximado', centro: [-72, 70], radio: 8.5,
