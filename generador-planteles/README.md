@@ -67,3 +67,13 @@ Si existe `campus-<slug>/detalle-propio.json`, `construir-maqueta.mjs` lo incluy
 | `sustituye` | Construcciones y canchas cuyo acabado genérico se omite. El volumen `Edificio_<id>` se conserva. |
 | `huellas` | Suelo ocupado: sin árboles, bancas, luminarias ni autos genéricos. Con tipo `juego` o `edificio`, la copa completa de los árboles queda fuera. |
 | `accesos` | Aberturas de la barda que ningún camino de OSM marca. |
+
+## Detalle propio de un plantel (opcional)
+
+Si existe `campus-<slug>/detalle-50-zonas.mjs`, `construir-maqueta.mjs` llama a su función `aplicar(maqueta)` antes de guardar. Sin ese archivo, la salida del plantel no cambia. El módulo puede agregar:
+
+- `edificio.cuerpo`: lista de volúmenes `{poligono, base, alto, azotea?, color?}` que sustituye al volumen genérico y sus ventanas.
+- `entorno.zonas50`: zonas con nombre, condición (documentado, observado, derivado o ilustrativo), fuente y piezas. El formato está en el comentario de `zonas50()` en `escena.js`.
+- `superficie.color`: tono propio de una superficie de OSM.
+
+El primer plantel que lo usa es [UPIITA](../campus-upiita/DETALLE_50_ZONAS.md).

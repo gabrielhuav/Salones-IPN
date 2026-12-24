@@ -46,3 +46,5 @@ Los edificios se elevan en unidades visuales. Las láminas distinguen tres nivel
 ## Mapa móvil
 
 La app Android muestra UPIITA en las vistas Mapa, 2D y 3D con las mismas huellas de OpenStreetMap de la tabla anterior. [Fuentes, identificación y pendientes del mapa móvil](MAPA_MOVIL.md)
+
+El detalle de fachadas, pasillos, azoteas, patios y accesos se registra zona por zona, con su fuente y lo que es ilustrativo. [Detalle por 50 zonas](DETALLE_50_ZONAS.md)

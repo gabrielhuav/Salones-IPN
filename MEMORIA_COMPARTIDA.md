@@ -121,3 +121,9 @@ Petición de Gabriel: que cada plantel del IPN tenga el nivel de detalle de los 
 - **App y web:** el detalle entra al GLB y al PNG, así que la app Android también lo muestra. GLB de UPIICSA: de 7.7 a 10.0 MB. Falta probarlo en teléfono.
 - **Google Maps no se usa como fuente** de las maquetas; sus condiciones no lo permiten. Sí Esri, OSM, planos del IPN y fotos con licencia libre.
 - **Alcance en Salones UAM:** sin cambios; aquel repositorio modela cada campus con su propio código.
+
+## Detalle por 50 zonas de UPIITA · 24 de diciembre de 2026
+
+- UPIITA estrena `campus-upiita/detalle-50-zonas.mjs`: fachada propia por edificio, pasillos, escaleras, azoteas, patios, accesos y estacionamiento. El registro por zona, con lo observado y lo ilustrativo, está en [DETALLE_50_ZONAS.md](campus-upiita/DETALLE_50_ZONAS.md).
+- El generador sólo llama a ese archivo si existe, así que los demás planteles salen igual.
+- **Alcance en Salones UAM:** ninguno. La app de Android del IPN toma la maqueta nueva desde los archivos del repositorio.

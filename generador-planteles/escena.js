@@ -271,6 +271,11 @@ function edificio(e, alturaPiso) {
   }
   if (e.propio) return grupo; // su cuerpo llega en entorno.arquitectura (piezasPropias)
   const alto = e.pisos * alturaPiso;
+  // Cuerpo propio (campus-<slug>/detalle-50-zonas.mjs): volúmenes retranqueados; las fachadas llegan con zonas50().
+  if (e.cuerpo) {
+    e.cuerpo.forEach((v, i) => grupo.add(prisma([{exterior: v.poligono}], v.base, v.alto, v.azotea ? tonoAzotea(e.azotea) : v.color ?? COLORES.muro, v.color ?? COLORES.muro, i ? `Volumen_${e.id}_${i}` : `Volumen_${e.id}`, !!v.azotea)));
+    return grupo;
+  }
   grupo.add(prisma(e.poligonos, 0, alto, tonoAzotea(e.azotea), e.muro ?? COLORES.muro, `Volumen_${e.id}`, true));
   if (e.fachadaPropia) return grupo; // la fachada viene en detalle-propio.json (Culhuacán) o en entorno.piezas (campus-<slug>/detalle.mjs)
   const ventanas = [], cantos = [];
@@ -1235,6 +1240,68 @@ function detallePropioUpiicsa(maqueta, mundo) {
   }
 }
 
+/**
+ * Detalle propio por zonas (entorno.zonas50, lo escribe campus-<slug>/detalle-50-zonas.mjs). Sin ese dato no dibuja nada.
+ * Cada zona trae conjuntos {giro, edificio?, piezas: {material: {tipo: 'n,n,…;n,n,…'}}} en metros sobre ejes girados `giro` rad respecto de x/z:
+ *   caja [u, v, largo u, largo v, base, alto] · placa [u, v, ancho, base, alto, lado 0..3 = +v, −v, +u, −u] · tapa [u, v, largo u, largo v, y]
+ *   cil [u, v, radio, base, alto] · mata [u, v, y, radio, alto] · cara [cuatro esquinas u, y, v]
+ */
+function zonas50(datos, mundo) {
+  const raizZonas = new THREE.Group();
+  raizZonas.name = 'Detalle_50_zonas'; raizZonas.userData = {nota: datos.nota};
+  const PARTES = {
+    caja: ([u, v, a, f, b, h]) => new THREE.BoxGeometry(a, h, f).translate(u, b + h / 2, v),
+    placa: ([u, v, a, b, h, l]) => new THREE.PlaneGeometry(a, h).rotateY([0, Math.PI, Math.PI / 2, -Math.PI / 2][l]).translate(u, b + h / 2, v),
+    tapa: ([u, v, a, f, y]) => new THREE.PlaneGeometry(a, f).rotateX(-Math.PI / 2).translate(u, y, v),
+    cil: ([u, v, r, b, h]) => new THREE.CylinderGeometry(r, r, h, r < 0.12 ? 6 : 12).translate(u, b + h / 2, v),
+    mata: ([u, v, y, r, h]) => new THREE.IcosahedronGeometry(1, 1).scale(r, h / 2, r).translate(u, y + h / 2, v),
+    cara: q => {
+      const g = new THREE.BufferGeometry();
+      g.setAttribute('position', new THREE.Float32BufferAttribute(q, 3)); g.setIndex([0, 1, 2, 0, 2, 3]); g.computeVertexNormals();
+      return g;
+    },
+  };
+  for (const zona of datos.zonas) {
+    const gz = new THREE.Group();
+    gz.name = `Zona50_${zona.id}`;
+    gz.userData = {zona: zona.id, nombre: zona.nombre, condicion: zona.condicion, fuente: zona.fuente};
+    for (const [k, c] of zona.conjuntos.entries()) {
+      const destino = c.edificio ? mundo.getObjectByName(`Edificio_${c.edificio}`) ?? gz : gz;
+      for (const [mat, tipos] of Object.entries(c.piezas)) {
+        const pos = [], nor = [], ind = [], estilo = datos.materiales[mat];
+        for (const [tipo, texto] of Object.entries(tipos)) for (const pieza of texto.split(';')) {
+          const g = PARTES[tipo](pieza.split(',').map(Number)).rotateY(-c.giro), base = pos.length / 3, P = g.getAttribute('position'), N = g.getAttribute('normal');
+          for (let i = 0; i < P.count; i++) { pos.push(P.getX(i), P.getY(i), P.getZ(i)); nor.push(N.getX(i), N.getY(i), N.getZ(i)); }
+          if (g.index) for (const i of g.index.array) ind.push(base + i); else for (let i = 0; i < P.count; i++) ind.push(base + i);
+          g.dispose();
+        }
+        const g = new THREE.BufferGeometry();
+        g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+        g.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3));
+        g.setIndex(ind);
+        const {color, sombra = true, ...extra} = estilo;
+        const m = malla(g, color, `Zona50_${zona.id}_${mat}${k ? '_' + k : ''}`, {sombra, extra: tipos.cara ? {side: THREE.DoubleSide, ...extra} : extra});
+        m.userData = {zona: zona.id};
+        destino.add(m);
+      }
+    }
+    for (const [k, r] of (zona.rotulos ?? []).entries()) {
+      const lienzo = document.createElement('canvas'); lienzo.width = 768; lienzo.height = Math.max(64, Math.round(768 * r.alto / r.ancho));
+      const x = lienzo.getContext('2d');
+      if (r.fondo) { x.fillStyle = r.fondo; x.fillRect(0, 0, lienzo.width, lienzo.height); }
+      x.font = `bold ${Math.round(lienzo.height * 0.72)}px "Segoe UI",Arial,sans-serif`; x.textAlign = 'center'; x.textBaseline = 'middle';
+      x.fillStyle = r.color; x.fillText(r.texto, lienzo.width / 2, lienzo.height * 0.54, lienzo.width * 0.94);
+      const t = new THREE.CanvasTexture(lienzo); t.colorSpace = THREE.SRGBColorSpace;
+      const g = new THREE.PlaneGeometry(r.ancho, r.alto).rotateY([0, Math.PI, Math.PI / 2, -Math.PI / 2][r.lado]).translate(r.u, r.y, r.v).rotateY(-r.giro);
+      const m = new THREE.Mesh(g, new THREE.MeshStandardMaterial({map: t, transparent: !r.fondo, roughness: 0.6}));
+      m.name = `Zona50_${zona.id}_rotulo_${k}`; m.userData = {zona: zona.id, texto: r.texto};
+      gz.add(m);
+    }
+    raizZonas.add(gz);
+  }
+  mundo.add(raizZonas);
+}
+
 const CAPAS = {jardin: 0.06, estacionamiento: 0.08, plaza: 0.1, cancha: 0.14, pista: 0.12, alberca: 0.16};
 
 /** Construye el mundo del plantel. Devuelve el grupo exportable y datos para el visor. */
@@ -1253,7 +1320,7 @@ export function construirMundo(maqueta) {
   const superficies = new THREE.Group();
   superficies.name = 'Superficies';
   for (const s of maqueta.superficies) {
-    const color = s.tipo === 'cancha' ? (s.cesped ? COLORES.cancha : COLORES.canchaDura) : COLORES[s.tipo];
+    const color = s.color ? s.color : s.tipo === 'cancha' ? (s.cesped ? COLORES.cancha : COLORES.canchaDura) : COLORES[s.tipo];
     superficies.add(losa(s.poligonos, capas[s.tipo] ?? 0.05, color, `${s.tipo}_${s.osm.replace('/', '_')}`));
   }
   mundo.add(superficies);
@@ -1332,6 +1399,7 @@ export function construirMundo(maqueta) {
     mundo.add(g);
   }
 
+  if (ent.zonas50) zonas50(ent.zonas50, mundo);
   entornoTres(maqueta, mundo);
   if (ent.detallePropio?.zonas) detallePropio(ent.detallePropio, mundo);
 

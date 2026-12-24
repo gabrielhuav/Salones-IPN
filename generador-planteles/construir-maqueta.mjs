@@ -349,6 +349,10 @@ export async function construir(slug) {
   const detalleUpiicsa = path.join(carpeta, 'detalle-propio.mjs');
   if (await fs.access(detalleUpiicsa).then(() => true, () => false)) (await import(pathToFileURL(detalleUpiicsa))).detallar(maqueta);
 
+  // Detalle propio del plantel (opcional): campus-<slug>/detalle-50-zonas.mjs completa la maqueta sin tocar huellas, IDs ni encuadre.
+  const detalle50 = path.join(carpeta, 'detalle-50-zonas.mjs');
+  if (await fs.access(detalle50).then(() => true, () => false)) (await import(pathToFileURL(detalle50))).aplicar(maqueta);
+
   const esquina = (x, z) => pr.aGrados([x, z]).map(v => Number(v.toFixed(10)));
   const georreferencia = {
     descripcion: `${plantel.nombre} · proyección local equirectangular desde el origen; geometría de OpenStreetMap, sin levantamiento.`,
