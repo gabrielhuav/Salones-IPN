@@ -1,0 +1,37 @@
+{
+  "descripcion": "ESCA Tepepan · proyección local equirectangular desde el origen; geometría de OpenStreetMap, sin levantamiento.",
+  "plano": "plano_2d.png",
+  "ancho": 1920,
+  "alto": 1080,
+  "metrosPorUnidad": 1,
+  "superiorIzquierda": [
+    19.2854398256,
+    -99.151148214
+  ],
+  "superiorDerecha": [
+    19.2854398256,
+    -99.146579986
+  ],
+  "inferiorIzquierda": [
+    19.2830143744,
+    -99.151148214
+  ],
+  "calibracion": {
+    "metodo": "x = (lon − lon0)·k·cos(lat0), z = −(lat − lat0)·k, con k = π·6378137/180. Las huellas se proyectan desde OSM con la misma fórmula, así que el plano y el GLB coinciden con OSM por construcción.",
+    "origen": [
+      19.2842271,
+      -99.1488641
+    ],
+    "encuadre": {
+      "xMin": -240,
+      "xMax": 240,
+      "zMin": -135,
+      "zMax": 135,
+      "pxPorMetro": 4
+    },
+    "baseOsm": "2026-12-24T04:42:00Z",
+    "independiente": false,
+    "incertidumbreAbsolutaMetros": null,
+    "advertencia": "La exactitud depende del trazado de OSM, que no se contrastó con imagen ni con medidas de campo. No hereda la incertidumbre de ESCOM."
+  }
+}
