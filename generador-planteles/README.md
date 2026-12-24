@@ -55,3 +55,14 @@ ESIA Ticomán, EST, ENMyH y ENBA siguen esta ruta, útil cuando Overpass no est�
 | 5. Revisar | `python3 generador-planteles/revisar-zonas.py <slug>` | `zonas.json`, la tabla de 50 zonas y su plano. |
 
 Lo que no viene de un trazado de OSM se marca `aproximado` y lleva ≈ en el visor. Datos © colaboradores de OpenStreetMap, Overture Maps Foundation y Microsoft (ODbL 1.0) y Google Open Buildings (CC BY 4.0).
+
+## Opciones por plantel
+
+`opciones`, en la entrada de un plantel de [planteles.json](planteles.json), activa dos correcciones de la maqueta. Sin ella, la maqueta y sus exportaciones quedan como estaban.
+
+| Opción | Sin ella | Con ella |
+| --- | --- | --- |
+| `banquetaExterior` | La banqueta de 1.8 m se traza hacia dentro y queda escondida en el edificio. | Rodea el edificio por fuera y se angosta o se corta ante el lindero, otra construcción, una cancha, la vialidad o un auto. |
+| `pretilDentro` | El pretil vuela unos 30 cm sobre la fachada y desde el suelo se ve el cielo por la rendija. | Queda al paño del muro y con la cara de abajo cerrada. |
+
+Para activarlas en otro plantel: agrega `"opciones": {"banquetaExterior": true, "pretilDentro": true}` a su entrada, ejecuta `construir-maqueta.mjs`, exporta los cuatro archivos, reconstruye el visor y el sitio y pasa los verificadores. ESIA Ticomán, EST, ENMyH y ENBA ya las usan.

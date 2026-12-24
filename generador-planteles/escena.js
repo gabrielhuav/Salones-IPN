@@ -147,7 +147,7 @@ function panos(poligonos, niveles, sep, modulo = 1.8, parteluz = 0.22) {
 }
 
 /** Muro de `grueso` metros sobre una polilínea (abierta), de base a base + alto. Cada tramo se alarga medio grueso para cerrar las esquinas. */
-function muro(tramos, grueso, base, alto) {
+function muro(tramos, grueso, base, alto, caraInferior = false) {
   const pos = [], nor = [];
   const cara = (p, n) => { pos.push(...p); for (let k = 0; k < 6; k++) nor.push(...n); };
   const y0 = base, y1 = base + alto, h = grueso / 2;
@@ -165,7 +165,7 @@ function muro(tramos, grueso, base, alto) {
       cara([...q(b2, y0), ...q(a2, y0), ...q(a2, y1), ...q(b2, y0), ...q(a2, y1), ...q(b2, y1)], [-nx, 0, -nz]);
       cara([...q(a1, y1), ...q(b1, y1), ...q(b2, y1), ...q(a1, y1), ...q(b2, y1), ...q(a2, y1)], [0, 1, 0]);
       // Cara de abajo: sin ella, lo que vuela sobre la fachada deja ver el cielo desde el suelo.
-      if (y0 > 0) cara([...q(a1, y0), ...q(b2, y0), ...q(b1, y0), ...q(a1, y0), ...q(a2, y0), ...q(b2, y0)], [0, -1, 0]);
+      if (caraInferior) cara([...q(a1, y0), ...q(b2, y0), ...q(b1, y0), ...q(a1, y0), ...q(a2, y0), ...q(b2, y0)], [0, -1, 0]);
       cara([...q(a2, y0), ...q(a1, y0), ...q(a1, y1), ...q(a2, y0), ...q(a1, y1), ...q(a2, y1)], [-ux, 0, -uz]);
       cara([...q(b1, y0), ...q(b2, y0), ...q(b2, y1), ...q(b1, y0), ...q(b2, y1), ...q(b1, y1)], [ux, 0, uz]);
     }
@@ -262,8 +262,7 @@ function texturaBandera() {
 
 /** Anillo desplazado hacia dentro, cerrado como polilínea (para pretiles). */
 function contornoInterior(anillo, d) {
-  // ensanchar() desplaza hacia dentro cuando d es positivo.
-  const a = ensanchar(anillo, d);
+  const a = ensanchar(anillo, -d);
   return [...a, a[0]];
 }
 
@@ -297,7 +296,7 @@ function fachada(grupo, e, es, alto, alturaPiso) {
   }
 }
 
-function edificio(e, alturaPiso) {
+function edificio(e, alturaPiso, {pretilDentro = false} = {}) {
   const grupo = new THREE.Group();
   grupo.name = `Edificio_${e.id}`;
   grupo.userData = {id: e.id, nombre: e.nombre, pisos: e.pisos};
@@ -331,11 +330,13 @@ function edificio(e, alturaPiso) {
   z.name = `Zocalo_${e.id}`;
   grupo.add(z);
   // Pretil de 0.7 m con albardilla sobre la azotea, metido 0.15 m del borde (supuesto: azoteas planas, como en ESCOM).
-  const bordes = e.poligonos.map(p => contornoInterior(p.exterior, 0.15));
-  const pretil = new THREE.Mesh(muro(bordes, 0.22, alto, 0.7), material(es.pretil ?? COLORES.pretil));
+  // ensanchar() desplaza hacia dentro cuando d es positivo, así que el trazo anterior vuela unos 30 cm sobre la fachada.
+  // La opción pretilDentro (planteles.json) lo mete al paño y le cierra la cara de abajo.
+  const bordes = e.poligonos.map(p => contornoInterior(p.exterior, pretilDentro ? -0.15 : 0.15));
+  const pretil = new THREE.Mesh(muro(bordes, 0.22, alto, 0.7, pretilDentro), material(es.pretil ?? COLORES.pretil));
   pretil.name = `Pretil_${e.id}`;
   pretil.castShadow = true;
-  const albardilla = new THREE.Mesh(muro(bordes, 0.34, alto + 0.7, 0.06), material(es.remate ?? COLORES.albardilla));
+  const albardilla = new THREE.Mesh(muro(bordes, 0.34, alto + 0.7, 0.06, pretilDentro), material(es.remate ?? COLORES.albardilla));
   albardilla.name = `Albardilla_${e.id}`;
   grupo.add(pretil, albardilla);
   return grupo;
@@ -583,6 +584,32 @@ function marca(maqueta, altura) {
   return grupo;
 }
 
+/** Banqueta calculada en entorno.mjs: losa de 15 cm entre el pie del muro y el borde exterior, con su guarnición. */
+function banquetaExterior({edificio, tramos}) {
+  const g = new THREE.Group(), y = 0.15, piso = [], borde = [];
+  g.name = `Banqueta_${edificio}`;
+  const cuadro = (v, a, b, c, d) => v.push(...a, ...b, ...c, ...a, ...c, ...d);
+  for (const t of tramos) {
+    for (let i = 1; i < t.length; i++) {
+      const [[p, q], [r, s]] = [t[i - 1], t[i]];
+      // Los vértices van en el orden que deja la cara hacia arriba, venga como venga trazado el contorno.
+      const c = [p, q, s, r], giro = c.reduce((t2, [x1, z1], k) => t2 + x1 * c[(k + 1) % 4][1] - c[(k + 1) % 4][0] * z1, 0);
+      cuadro(piso, ...(giro > 0 ? c.reverse() : c).map(([x, z]) => [x, y, z]));
+      cuadro(borde, [q[0], 0, q[1]], [s[0], 0, s[1]], [s[0], y, s[1]], [q[0], y, q[1]]);
+    }
+    for (const [p, q] of [t[0], t.at(-1)]) cuadro(borde, [p[0], 0, p[1]], [q[0], 0, q[1]], [q[0], y, q[1]], [p[0], y, p[1]]);
+  }
+  for (const [v, color, nombre] of [[piso, COLORES.banqueta, 'Piso'], [borde, COLORES.guarnicion, 'Borde']]) {
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.Float32BufferAttribute(v, 3));
+    geo.computeVertexNormals();
+    const m = new THREE.Mesh(geo, material(color, {side: THREE.DoubleSide}));
+    m.name = `Banqueta_${nombre}_${edificio}`; m.receiveShadow = true;
+    g.add(m);
+  }
+  return g;
+}
+
 /** Tercera ronda: lo derivado en entorno.mjs (entradas, banquetas, mobiliario, casetas, azoteas, guarniciones, autos, personas, testeros y asta). */
 function entornoTres(maqueta, mundo) {
   const ent = maqueta.entorno ?? {}, alturaPiso = maqueta.alturaPiso;
@@ -592,7 +619,8 @@ function entornoTres(maqueta, mundo) {
   // Banquetas de 1.8 m y 15 cm alrededor de cada construcción (supuesto).
   if (ent.banquetas) {
     const g = new THREE.Group(); g.name = 'Banquetas'; g.userData = {nota: ent.banquetas.nota};
-    for (const e of maqueta.edificios) {
+    if (ent.banquetas.tramos) for (const b of ent.banquetas.tramos) g.add(banquetaExterior(b));
+    else for (const e of maqueta.edificios) {
       if (e.tipo === 'cubierta') continue;
       const pol = e.poligonos.map(p => ({exterior: ensanchar(p.exterior, ent.banquetas.ancho), interiores: [p.exterior]}));
       g.add(prisma(pol, 0, 0.15, COLORES.banqueta, COLORES.guarnicion, `Banqueta_${e.id}`));
@@ -1012,7 +1040,7 @@ export function construirMundo(maqueta) {
 
   const edificios = new THREE.Group();
   edificios.name = 'Edificios';
-  for (const e of maqueta.edificios) edificios.add(edificio(e, maqueta.alturaPiso));
+  for (const e of maqueta.edificios) edificios.add(edificio(e, maqueta.alturaPiso, maqueta.opciones));
   mundo.add(edificios);
   mundo.add(arboles(maqueta.arboles, 'Vegetacion', COLORES.copa));
 

@@ -147,8 +147,8 @@ function ver3d() {
   controles.enabled = true;
   const cx = (xMin + xMax) / 2, cz = (zMin + zMax) / 2;
   controles.target.set(cx, 0, cz);
-  // En una ventana angosta (teléfono) la cámara se aleja lo necesario para que el ancho del plantel quepa.
-  const lejos = Math.max(1, (xMax - xMin) / lado * 1.55 / perspectiva.aspect);
+  // En una ventana más alta que ancha (teléfono) la cámara se aleja lo necesario para que el plantel quepa.
+  const lejos = perspectiva.aspect >= 1 ? 1 : Math.max(1, (xMax - xMin) / lado * 1.55 / perspectiva.aspect);
   camara.position.set(cx - lado * 0.36 * lejos, lado * 0.77 * lejos, cz + lado * 0.93 * lejos);
   controles.update();
   $('vista3d').setAttribute('aria-pressed', 'true');

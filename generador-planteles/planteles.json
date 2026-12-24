@@ -63,7 +63,8 @@
     "areas": [
       "way/80789896"
     ],
-    "overture": {"version": "2026-12-16.0", "caja": [-99.142, 19.5, -99.124, 19.5185]}
+    "overture": {"version": "2026-12-16.0", "caja": [-99.142, 19.5, -99.124, 19.5185]},
+    "opciones": {"banquetaExterior": true, "pretilDentro": true}
   },
   "est": {
     "nombre": "EST",
@@ -71,7 +72,8 @@
     "areas": [
       "way/363527077"
     ],
-    "overture": {"version": "2026-12-16.0", "caja": [-99.142, 19.5, -99.124, 19.5185]}
+    "overture": {"version": "2026-12-16.0", "caja": [-99.142, 19.5, -99.124, 19.5185]},
+    "opciones": {"banquetaExterior": true, "pretilDentro": true}
   },
   "enmyh": {
     "nombre": "ENMyH",
@@ -79,7 +81,8 @@
     "areas": [
       "way/167955336"
     ],
-    "overture": {"version": "2026-12-16.0", "caja": [-99.142, 19.5, -99.124, 19.5185]}
+    "overture": {"version": "2026-12-16.0", "caja": [-99.142, 19.5, -99.124, 19.5185]},
+    "opciones": {"banquetaExterior": true, "pretilDentro": true}
   },
   "enba": {
     "nombre": "ENBA",
@@ -87,6 +90,7 @@
     "areas": [
       "way/374514601"
     ],
-    "overture": {"version": "2026-12-16.0", "caja": [-99.142, 19.5, -99.124, 19.5185]}
+    "overture": {"version": "2026-12-16.0", "caja": [-99.142, 19.5, -99.124, 19.5185]},
+    "opciones": {"banquetaExterior": true, "pretilDentro": true}
   }
 }

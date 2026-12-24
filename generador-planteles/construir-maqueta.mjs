@@ -7,7 +7,7 @@ import path from 'node:path';
 import vm from 'node:vm';
 import {fileURLToPath} from 'node:url';
 import {proyeccion, anillosDe, area, centroide, puntoEnAnillo, recortarZ, recortarPolilinea} from './geometria.mjs';
-import {barda as calcularBarda, superficieEntre, entradas as calcularEntradas, mobiliario, casetas, azoteas, guarniciones, vida, puntoEntre, testeros, arbolesIlustrativos, arbolesObservados, canchas as calcularCanchas, cajones as calcularCajones} from './entorno.mjs';
+import {barda as calcularBarda, superficieEntre, entradas as calcularEntradas, mobiliario, casetas, azoteas, guarniciones, vida, banquetas as banquetasExteriores, puntoEntre, testeros, arbolesIlustrativos, arbolesObservados, canchas as calcularCanchas, cajones as calcularCajones} from './entorno.mjs';
 
 const aqui = path.dirname(fileURLToPath(import.meta.url));
 const raiz = path.resolve(aqui, '..');
@@ -292,6 +292,8 @@ export async function construir(slug) {
   entorno.guarniciones = guarniciones(superficies, caminos, predio);
   entorno.vida = vida({entorno, caminos, edificios});
   entorno.banquetas = {ancho: 1.8, nota: 'Banqueta de concreto de 1.8 m alrededor de cada construcción: supuesto, como en los planteles de la UAM.'};
+  // Opción por plantel (planteles.json): sin ella, la banqueta conserva el trazo anterior.
+  if (plantel.opciones?.banquetaExterior) entorno.banquetas.tramos = banquetasExteriores({edificios, predio, superficies: superficiesParaCanchas, caminos, autos: entorno.vida.autos, accesos: barda?.accesos ?? [], ancho: 1.8});
   // Datos del croquis que describen el aspecto (correspondencia.json): testeros de ladrillo con número y asta bandera.
   for (const f of corr.fachadas ?? []) for (const id of f.ids) {
     const e = edificios.find(x => x.id === id);
@@ -307,6 +309,7 @@ export async function construir(slug) {
   const maqueta = {
     version: 2,
     unidad: {nombre: plantel.nombre, titulo: croquis.titulo, slug, glb: plantel.glb, acento: ACENTO_IPN, origen, plano},
+    ...(plantel.opciones ? {opciones: plantel.opciones} : {}),
     alturaPiso: ALTURA_PISO,
     fuentes: {
       osm: {base: osm.baseOsm, licencia: osm.licencia, ...(osm.distribucion ? {distribucion: osm.fuente} : {})},

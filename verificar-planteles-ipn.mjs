@@ -83,6 +83,12 @@ async function revisarOverture(slug, maqueta, arboles) {
   const canchas = [...maqueta.superficies.filter(s => ['cancha', 'pista'].includes(s.tipo)).flatMap(s => s.poligonos.map(p => p.exterior)), ...detalles.superficiesExtra.filter(s => s.tipo === 'cancha').map(s => s.poligono)];
   for (const p of arboles) assert(!canchas.some(c => puntoEnAnillo(p, c)), `${slug}: árbol sobre una cancha en ${p}`);
   for (const e of maqueta.edificios) assert(e.osm.length || (e.fuenteHuella && e.aproximado), `${slug}: ${e.id} sin fuente de huella`);
+  // Banquetas por fuera: dentro del predio, sin pisar canchas ni otras construcciones.
+  for (const b of maqueta.entorno.banquetas.tramos ?? []) for (const t of b.tramos) for (const [, q] of t) {
+    assert(maqueta.predio.some(a => puntoEnAnillo(q, a)), `${slug}: banqueta de ${b.edificio} fuera del predio en ${q}`);
+    assert(!canchas.some(c => puntoEnAnillo(q, c)), `${slug}: banqueta de ${b.edificio} sobre una cancha en ${q}`);
+    assert(!maqueta.edificios.some(e => e.poligonos.some(p => puntoEnAnillo(q, p.exterior))), `${slug}: banqueta de ${b.edificio} dentro de una construcción en ${q}`);
+  }
   // Nada flota: cada pieza toca el suelo, una azotea u otra pieza de su grupo.
   const techos = new Set([0, ...maqueta.edificios.map(e => e.pisos * maqueta.alturaPiso)].map(y => y.toFixed(2)));
   for (const p of detalles.piezas ?? []) {
