@@ -757,42 +757,6 @@
    "fachadaPropia": true
   },
   {
-   "id": "osm-way-526601617",
-   "nombre": "Construcción sin identificar",
-   "corto": "",
-   "tipo": "edificio",
-   "identificado": false,
-   "osm": [
-    "way/526601617"
-   ],
-   "pisos": 2,
-   "pisosFuente": "Estimado; sin dato de niveles",
-   "poligonos": [
-    {
-     "exterior": [
-      [
-       55.18,
-       209.66
-      ],
-      [
-       73.74,
-       211.33
-      ],
-      [
-       74.77,
-       199.82
-      ],
-      [
-       56.21,
-       198.15
-      ]
-     ],
-     "interiores": []
-    }
-   ],
-   "azotea": "#949079"
-  },
-  {
    "id": "osm-way-527530188",
    "nombre": "Construcción sin identificar",
    "corto": "",
@@ -4474,7 +4438,7 @@
     2.6
    ],
    [
-    86.5,
+    84.5,
     216.5,
     2.6
    ],
@@ -9742,23 +9706,23 @@
      "alto": 3.2,
      "azotea": "#e6e4dc",
      "zona": "Z49",
-     "nota": "Cubierta ligera blanca junto a acceso suroriente.",
+     "nota": "Cubierta ligera blanca al surponiente de Gobierno. Recorrida el 24 de diciembre de 2026 a su lugar en la imagen aérea del 24 de febrero de 2025, con unos 2 m más al poniente para no meterse en la huella de OSM de Gobierno. Precisión aproximada de 1 m.",
      "poligono": [
       [
-       78.69,
-       196.86
+       74,
+       204.8
       ],
       [
-       86.19,
-       197.16
+       80.58,
+       205.37
       ],
       [
-       85.31,
-       219.14
+       79.12,
+       222.11
       ],
       [
-       77.81,
-       218.84
+       72.55,
+       221.54
       ]
      ]
     },
@@ -9768,23 +9732,23 @@
      "alto": 3.2,
      "azotea": "#e6e4dc",
      "zona": "Z50",
-     "nota": "Cubierta ligera blanca junto a acceso suroriente.",
+     "nota": "Cubierta ligera blanca al sur de Gobierno. Recorrida el 24 de diciembre de 2026 a su lugar en la imagen aérea del 24 de febrero de 2025. Su extremo norte se recorta unos 4 m donde la huella de OSM de Gobierno llega más al sur que el edificio de la imagen. Precisión aproximada de 1 m.",
      "poligono": [
       [
-       98.69,
-       197.86
+       94.9,
+       212.25
       ],
       [
-       106.19,
-       198.16
+       101.77,
+       212.85
       ],
       [
-       105.31,
-       220.14
+       99.89,
+       234.56
       ],
       [
-       97.81,
-       219.84
+       93.02,
+       233.97
       ]
      ]
     }
@@ -14160,17 +14124,7 @@
     }
    }
   ],
-  "azoteas": [
-   {
-    "id": "osm-way-526601617",
-    "tinacos": [
-     [
-      70.73,
-      207.35
-     ]
-    ]
-   }
-  ],
+  "azoteas": [],
   "guarniciones": {
    "estacionamientos": [
     [
@@ -22537,5 +22491,10 @@
    ]
   }
  },
- "excluidos": []
+ "excluidos": [
+  {
+   "osm": "way/526601617",
+   "motivo": "OSM traza una construcción en la plaza cívica; en la imagen aérea del 24 de febrero de 2025 ahí sólo hay piso de la plaza. Quitada el 24 de diciembre de 2026 por decisión de Gabriel."
+  }
+ ]
 }

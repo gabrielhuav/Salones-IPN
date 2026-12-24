@@ -86,7 +86,9 @@ export default function zonasGobierno() {
     for (const [x, y, g] of [[88.8, 217, 0.08], [88.4, 224.2, 0.08], [88, 231, 0.08]]) banca(z, x, y, g);
     // Rosetas claras del piso.
     for (const [x, y] of [[88.6, 220.6]]) for (let k = 0; k < 4; k++) { const a = k * Math.PI / 2 + 0.785; z.linea('losaClara', 0.18, x + 0.3 * Math.cos(a), y + 0.3 * Math.sin(a), x + 1.1 * Math.cos(a), y + 1.1 * Math.sin(a), 0.4); }
-    // Cubiertas ligeras existentes: cumbrera y postes intermedios.
+    // Cubiertas ligeras cubierta-sur-1 y cubierta-sur-2 (detalles-zonas.json): ninguna copa ni mueble encima o debajo.
+    z.huella([[74.0, 204.8], [80.58, 205.37], [79.12, 222.11], [72.55, 221.54]], 'edificio').huella([[94.9, 212.25], [101.77, 212.85], [99.89, 234.56], [93.02, 233.97]], 'edificio');
+    // Sendero y bancas del jardín suroriente.
     const s = [[116, 222], [126, 227], [138, 230], [152, 233]]; for (let i = 1; i < s.length; i++) z.linea('losaClara', 0.12, ...s[i - 1], ...s[i], 1.8);
     for (const [x, y, g] of [[124, 224.2, 0.4], [142, 229, 0.2]]) banca(z, x, y, g);
     for (const [x, y] of [[146, 206], [158, 222], [137, 219]]) { mesa(z, x, y, 0.4); z.huella([[x - 1.8, y - 1.8], [x + 1.8, y - 1.8], [x + 1.8, y + 1.8], [x - 1.8, y + 1.8]]); }

@@ -75,17 +75,26 @@ Google Maps y Street View no se usaron como fuente. No se guardan teselas ni cap
 | 46 | Andador a Cafetales y acceso oriente | Techo terracota con quiebre junto a la puerta (E); caseta código 36 (M). | Torniquetes y posición de la caseta. | Planta |
 | 47 | Edificio de Gobierno | Patio, volumen alto y sombras de dos mástiles (E); cristal azul y antepechos claros (C1). | Cuatro niveles y altura de mástiles por la sombra; acceso. | Foto y planta |
 | 48 | Plaza cívica y jardín escultórico | Franjas claras, estrado y jardín (E); esculturas (C1); asta y fila de mástiles (C5). | Altura del asta y figuras esquemáticas. | Foto y planta |
-| 49 | Patio de jardineras y esquina suroriente | Seis jardineras cuadradas (E) con árboles podados (C5). | Senderos y mesas de la esquina. | Foto y planta |
+| 49 | Patio de jardineras y esquina suroriente | Seis jardineras cuadradas y dos cubiertas blancas (E) con árboles podados (C5). | Senderos y mesas de la esquina. | Foto y planta |
 | 50 | Acceso Santa Ana y franja sur | Pórtico de techo rojo y puerta clara de la plaza (E). | Columnas, torniquetes y caseta. | Planta |
 
 Las alturas salen de la sombra en la imagen o de un entrepiso de 3.4 m. Personas, autos, motos, bancas y mesas son decorativos.
 
+## Ajustes del 24 de diciembre de 2026
+
+Por decisión de Gabriel, con la imagen aérea del 24 de febrero de 2025. Precisión aproximada de 1 m.
+
+| ID | Cambio | Alcance |
+|---|---|---|
+| `osm-way-526601617` | Se quitó de la plaza cívica. La imagen sólo muestra piso. | El elemento sigue en `osm.json` y se omite en `correspondencia.json` (`excluir`). |
+| `cubierta-sur-1` | Se recorrió unos 4 m al poniente. Va de z 204.8 a 222.1. | Queda unos 2 m más al poniente que en la imagen, para no meterse en la huella de Gobierno. |
+| `cubierta-sur-2` | Se recorrió al sur de Gobierno. Va de z 212.3 a 234.6. | Mide unos 4 m menos que en la imagen: el extremo norte se recortó. |
+
+La huella de Gobierno viene de OSM y llega unos 5 m más al sur que el edificio de la imagen. No se tocó.
+
 ## Decisiones pendientes
 
-No se movió ni se quitó ninguna construcción que ya estaba en el modelo.
-
-- **`osm-way-526601617`, en la plaza cívica.** La imagen de 2025 muestra ahí piso de la plaza y ninguna construcción. Falta decidir si se quita.
-- **`cubierta-sur-1` y `cubierta-sur-2`.** Se enciman con Gobierno. En la imagen están entre 3 y 12 m más al sur y unos 4 m más al poniente, y hay una tercera al oriente. Falta decidir si se recorren y se agrega la tercera.
+- **Tercera cubierta.** En la imagen hay otra cubierta blanca, paralela y al oriente de `cubierta-sur-2`. No está en el modelo.
 - **Cafetería.** OSM marca así la cubierta roja plegada. El mapa general pone el código 14 más al norte, cerca de «Centro de».
 - **Letrero de Edificio 1.** Las fotos son de 2013 y 2016.
 
