@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import {crearTaller} from 'taller-zonas';
 import {crearDetalleEdificios} from 'detalle-edificios';
-import {crearDetalleExteriores} from 'detalle-exteriores';
+import {crearDetalleExteriores,ladosDePuente} from 'detalle-exteriores';
 
 // Geometría propia de ESCOM. Niveles documentados; detalles de fachada interpretados de fotografías.
 export function createEscomArchitecture({data,world,X,Z,box,material,meshPoly,line,label,tree,registerEditable,roofColor}){
@@ -272,10 +272,13 @@ export function createEscomArchitecture({data,world,X,Z,box,material,meshPoly,li
   for(const b of data.bridges)for(const level of [1,2]){
    const a=[X(b.a[0]),Z(b.a[1])],p=[X(b.b[0]),Z(b.b[1])],dx=p[0]-a[0],dz=p[1]-a[1],len=Math.hypot(dx,dz),g=new THREE.Group();g.name='Puente_entre_edificios_P'+level;g.position.set((a[0]+p[0])/2,level*H+.2,(a[1]+p[1])/2);g.rotation.y=Math.atan2(dx,dz);world.add(g);
    box(g,'Losa_puente',0,0,0,b.width,.22,len,'#d6d5c8');
-   for(const x of [-b.width/2,b.width/2]){
-    box(g,'Antepecho_opaco_del_puente',x,.54,0,.09,.88,len,'#d4d5ce');
-    box(g,'Remate_superior_del_puente',x,1.055,0,.09,.29,len,'#b4bbb6');
+   const lados=ladosDePuente(b,data.bridges);
+   for(const s of [-1,1])for(const [z0,z1]of lados[s]){
+    box(g,'Antepecho_opaco_del_puente',s*b.width/2,.54,(z0+z1)/2,.09,.88,z1-z0,'#d4d5ce');
+    box(g,'Remate_superior_del_puente',s*b.width/2,1.09,(z0+z1)/2,.09,.22,z1-z0,'#b4bbb6');
    }
+   // El puente que dobla se cierra en la punta: el paso sigue por el ramal.
+   if(lados.cierre)for(const [n,y,h,c]of [['Antepecho_opaco_del_puente',.54,.88,'#d4d5ce'],['Remate_superior_del_puente',1.09,.22,'#b4bbb6']])box(g,n,-lados.cierre*.0225,y,len/2,b.width+.045,h,.09,c);
   }
   for(const m of data.landmarks)marker(m);
   for(const gate of data.gates){const x=X(gate.point[0]),z=Z(gate.point[1]);accesoAbierto(gate,x,z);label(gate.name,x,4,z,'pedestrian');}

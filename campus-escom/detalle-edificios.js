@@ -78,6 +78,9 @@ export function crearDetalleEdificios({taller, data, X, Z, volume, box, roofColo
   const mundo = p => p.map(q => [X(q[0]), Z(q[1])]);
   const aristaTipo = (b, i, l) => ARISTAS[b.id]?.[i] || (l < 1 ? 'i' : 'm');
 
+  /** Tramos [x0, x1] de la arista a–c donde un puente termina sobre la fachada. */
+  const llegadas = (a, c) => { const l = Math.hypot(c[0] - a[0], c[1] - a[1]), ux = (c[0] - a[0]) / l, uz = (c[1] - a[1]) / l; return data.bridges.flatMap(r => [r.a, r.b].map(p => [X(p[0]) - a[0], Z(p[1]) - a[1]]).filter(([x, y]) => Math.abs(x * uz - y * ux) < .15 && x * ux + y * uz > 2 && x * ux + y * uz < l - 2).map(([x, y]) => [x * ux + y * uz - r.width / 2, x * ux + y * uz + r.width / 2])); };
+
   /** Reparto de una galería: devuelve tramos con inicio y fin en metros a partir del extremo norte. */
   function reparto(clave, L, voltear) { const t = AULAS[clave], total = t.reduce((s, r) => s + r[0], 0); let x = 0; return t.map(r => { const a = x / total * L; x += r[0]; const c = x / total * L; return {tipo: r[1], rotulos: r.slice(2), a: voltear ? L - c : a, b: voltear ? L - a : c}; }); }
 
@@ -91,12 +94,15 @@ export function crearDetalleEdificios({taller, data, X, Z, volume, box, roofColo
     juntas(z, L, y0, y1, frente);
   }
   /** Galería abierta: corredor retranqueado con muro malva, ventanas altas, puertas con número, luminarias y barandal. */
-  function galeria(z, L, b, clave, voltear, {base = false, puertas = true, pasos = [], accesos = []} = {}) {
+  function galeria(z, L, b, clave, voltear, {base = false, puertas = true, pasos = [], accesos = [], puentes = []} = {}) {
     const R = HUECO.g, h = b.floors * H, tramos = clave ? reparto(clave, L, voltear) : [];
     for (let k = 1; k < b.floors; k++) {
       z.caja('Losa_de_corredor', L / 2, B + k * H - .16, -R / 2, L, .3, R + .02, 'concreto', SOFITO, null, true);
-      banda(z, L, B + k * H - .72, B + k * H + 1.05);
-      z.caja('Pasamanos_de_corredor', L / 2, B + k * H + 1.1, .06, L, .06, .1, 'metal', '#8d9391');
+      if (!puentes.length) { banda(z, L, B + k * H - .72, B + k * H + 1.05); z.caja('Pasamanos_de_corredor', L / 2, B + k * H + 1.1, .06, L, .06, .1, 'metal', '#8d9391'); continue; }
+      // Donde llega un puente la banda baja hasta la losa y queda un umbral a paño.
+      const y0 = B + k * H, tramo = (a, c, d, e) => z.caja('Banda_prefabricada', (a + c) / 2, (d + e) / 2, .06, c - a, e - d, .2, 'concreto', CONCRETO, null, true);
+      for (const [a, c] of restar(0, L, puentes)) { tramo(a, c, y0 - .72, y0 + 1.05); z.lamina('Junta_horizontal_de_panel', (a + c) / 2, y0 + .165, .165, c - a - .1, .035, 'concreto', JUNTA); const n = Math.max(1, Math.round((c - a) / 6.8)); for (let j = 1; j < n; j++) z.lamina('Junta_vertical_de_panel', a + j * (c - a) / n, y0 + .165, .166, .05, 1.71, 'concreto', JUNTA); z.caja('Pasamanos_de_corredor', (a + c) / 2, y0 + 1.1, .06, c - a, .06, .1, 'metal', '#8d9391'); }
+      for (const [a, c] of puentes) { tramo(a, c, y0 - .72, y0 - .17); z.caja('Umbral_de_puente', (a + c) / 2, y0 - .02, 0, c - a, .19, .3, 'concreto', '#a7a59c', null, true); }
     }
     banda(z, L, B + h - .82, B + h + .72, .22, .17);
     z.caja('Plafon_de_corredor', L / 2, B + h - .06, -R / 2, L, .1, R, 'concreto', SOFITO, null, true);
@@ -219,7 +225,7 @@ export function crearDetalleEdificios({taller, data, X, Z, volume, box, roofColo
       const [ini, fin] = d.directo ? [d.a, d.c] : [d.c, d.a], x = cruzar(q, ini, fin), pasos = x ? [x] : [], accesos = [...entradas(ini, fin), ...(t === 'g' ? cruces(ini, fin) : [])].filter(e => !pasos.some(k => e > k[0] - 1 && e < k[1] + 1)); if (x) bocas.push(x[2]);
       if (t === 'g') {
         const z = abrir(b.id === 'LAB' ? (i === 1 ? N.p : N.o) : N.g, 'documentada', PLANOS + ' (salones, sanitarios y escaleras); ' + FLICKR + ' (bandas de concreto, corredor malva, puertas)');
-        z.arista(d.a, d.c, d.nf); galeria(z, L, b, clave(i), d.voltear, {base: b.id === 'LAB', pasos, accesos});
+        z.arista(d.a, d.c, d.nf); galeria(z, L, b, clave(i), d.voltear, {base: b.id === 'LAB', pasos, accesos, puentes: llegadas(ini, fin)});
         z.arista(d.a, d.c, d.nf); instalaciones(z, L, h, 20.7, false, [...pasos, ...accesos.map(e => [e - 1.5, e + 1.5])]);
       } else if (t === 'v') {
         const k = b.id === '5' ? (i === 9 ? N.v : i === 3 ? N.o : N.s) : N.v;

@@ -96,6 +96,8 @@ function fueraDeCancha(x,z,r,edificios=[]){
 function sinCancha(x0,z0,r0){const [x,z]=fueraDeCancha(x0,z0,3.1);let d=Infinity;for(const c of data.courts)for(let i=0;i<c.length;i++){const a=c[i],b=c[(i+1)%c.length],ax=X(a[0]),az=Z(a[1]),dx=X(b[0])-ax,dz=Z(b[1])-az,t=Math.max(0,Math.min(1,((x-ax)*dx+(z-az)*dz)/(dx*dx+dz*dz)));d=Math.min(d,Math.hypot(x-ax-t*dx,z-az-t*dz));}
  // Y ni tronco dentro de un edificio ni copa metida en su fachada.
  for(const b of data.buildings)for(const c of b.polygons){const p=c.map(q=>[X(q[0])+(b.offsetX||0),Z(q[1])+(b.offsetZ||0)]);let e=Infinity;for(let i=0;i<p.length;i++){const a=p[i],q=p[(i+1)%p.length],dx=q[0]-a[0],dz=q[1]-a[1],t=Math.max(0,Math.min(1,((x-a[0])*dx+(z-a[1])*dz)/(dx*dx+dz*dz)));e=Math.min(e,Math.hypot(x-a[0]-t*dx,z-a[1]-t*dz));}if(inside(x,z,p))return {x,z,r:0};d=Math.min(d,e*1.3);}
+ // Tampoco sobre los puentes altos.
+ for(const b of data.bridges){const ax=X(b.a[0]),az=Z(b.a[1]),dx=X(b.b[0])-ax,dz=Z(b.b[1])-az,t=Math.max(0,Math.min(1,((x-ax)*dx+(z-az)*dz)/(dx*dx+dz*dz))),e=Math.hypot(x-ax-t*dx,z-az-t*dz)-b.width/2;if(e<=0)return {x,z,r:0};d=Math.min(d,e*1.3);}
  return {x,z,r:Math.min(r0,d/1.4)};}
 function tree(px,py,size=1,palm=false,elevation=0,planterOffset){
  const group=new THREE.Group(),[tx,tz]=fueraDeCancha(X(px)+(planterOffset?.[0]||0),Z(py)+(planterOffset?.[1]||0),3.4*size,planterOffset?[]:data.buildings.flatMap(b=>b.polygons));group.name=palm?'Palmera_editable':'Árbol_editable';group.position.set(tx,0,tz);vegetation.add(group);

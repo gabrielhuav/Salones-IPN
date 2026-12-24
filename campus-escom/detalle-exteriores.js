@@ -9,6 +9,14 @@ const NEGRO = '#2b2f31', CONCRETO = '#c9c6bb', CLARO = '#dedbd0', MADERA = '#946
 const VERDES = ['#3f6b3b', '#4c7a43', '#5d8a4c', '#376138'], FLOR = ['#c2417c', '#e0b13a', '#efe9dc', '#b8433d'];
 const ILUSTRATIVO = 'Posición y diseño ilustrativos';
 
+/** Tramos de antepecho por lado (-1, 1) de un puente, en metros sobre su eje local; se abren donde nace un ramal. `cierre`: lado (-1, 1) hacia el que dobla la punta final; 0 si sigue abierta. */
+export function ladosDePuente(b, puentes) {
+  const dx = b.b[0] - b.a[0], dz = b.b[1] - b.a[1], L = Math.hypot(dx, dz), sx = dx / L, sz = dz / L, sal = {[-1]: [[-L / 2, L / 2]], 1: [[-L / 2, L / 2]], cierre: 0};
+  for (const r of puentes) { if (r === b || !r.ramalDe || puentes[r.ramalDe - 1] !== b) continue;
+    const ex = r.a[0] - (b.a[0] + b.b[0]) / 2, ez = r.a[1] - (b.a[1] + b.b[1]) / 2, s = Math.sign(ex * sz - ez * sx), q = ex * sx + ez * sz, h = [q - r.width / 2, q + r.width / 2];
+    sal[s] = sal[s].flatMap(([p, c]) => [[p, Math.min(c, h[0])], [Math.max(p, h[1]), c]].filter(t => t[1] - t[0] > .1)); if (h[1] > L / 2 - .1) { sal.cierre = s; sal[-s].at(-1)[1] = L / 2 - .045; } }
+  return sal;
+}
 export function crearDetalleExteriores({taller, data, world, X, Z}) {
   const yaw = data.campusYaw, m = p => [X(p[0]), Z(p[1])], poli = ps => ps.map(m), abiertas = {}, omitidas = {};
   const andadores = data.walkways.map(poli), edificios = data.buildings.flatMap(b => b.polygons.map(poli)), canchas = data.courts.map(poli), plazas = data.plazas.map(p => poli(p.polygon)), estudio = data.studyAreas.map(a => poli(a.polygon)), autos = data.parkingPolygons.map(p => poli(p.polygon));
@@ -247,16 +255,18 @@ export function crearDetalleExteriores({taller, data, world, X, Z}) {
     const [lx, lz] = sitio || [0, 0]; if (sitio) { z.marco(lx, 0, lz, yaw + Math.PI); z.caja('Base_de_letras', 0, .42, 0, 7.8, .2, 1, 'concreto', '#e4e1d6'); [...'ESCOM'].forEach((c, i) => { const px = (i - 2) * 1.48; for (let d = 0; d < 6; d++) z.texto('Letra_volumetrica', c, px, 1.3, -.2 + d * .08, 1.5, 'pintura', d === 5 ? '#ffffff' : AZUL, null, 1); z.marco(lx, 0, lz, yaw); z.texto('Letra_volumetrica', c, -px, 1.3, .21, 1.5, 'pintura', AZUL, null, 1); z.marco(lx, 0, lz, yaw + Math.PI); }); for (let s = -2.4; s < 3; s += 1.2) z.reservar(s, 0, 1.1); z.marco(); } else omitidas.letras = 1;
   }
   function puentes(H) {
-    const z = zona('28', 'Puentes_entre_edificios', 'documentada', 'Planos 2022 (enlaces en P1 y P2) y foto pública de Flickr 2014 (puentes sobre pilas altas); el tramo de liga hasta el corredor del Edificio 1 es ilustrativo: la huella guardada del puente termina antes'), e1 = poli(data.buildings.find(b => b.id === '1').polygons[0]);
+    const z = zona('28', 'Puentes_entre_edificios', 'documentada', 'Planos 2022 (enlaces en P1 y P2) y foto pública de Flickr 2014 (puentes sobre pilas altas); la llegada de los puentes 1 y 2 al Edificio 1 la confirmó Gabriel el 24 dic 2026, con trazo y medida aproximados');
     data.bridges.forEach((b, i) => { const a = m(b.a), c = m(b.b), L = Math.hypot(c[0] - a[0], c[1] - a[1]), g = Math.atan2(c[0] - a[0], c[1] - a[1]), w = b.width; z.marco((a[0] + c[0]) / 2, 0, (a[1] + c[1]) / 2, g);
-      for (const n of [1, 2]) { const y = n * H + .2; vestir(z, w, L, y); }
-      for (const t of L > 12 ? [-.28, .28] : [0]) { const [px, pq] = [(a[0] + c[0]) / 2 + Math.sin(g) * t * L, (a[1] + c[1]) / 2 + Math.cos(g) * t * L]; const s = [0, .8, -.8, 1.6, -1.6, 2.4, -2.4].find(s => aRuta(px + Math.sin(g) * s, pq + Math.cos(g) * s) > .95 && !en(px + Math.sin(g) * s, pq + Math.cos(g) * s, edificios, .4)); if (s === undefined) continue; for (const e of [-1, 1]) z.caja('Pila_de_puente', e * (w / 2 - .2), H + .1, t * L + s, .3, 2 * H - .1, .55, 'concreto', '#b7b5ad'); z.caja('Zapata_de_pila', 0, .34, t * L + s, w + .1, .16, .8, 'concreto', '#a7a59c'); } });
-    // Ligas al corredor del Edificio 1 desde el extremo suelto de los puentes 1 y 2.
-    for (const q of [m(data.bridges[0].b), m(data.bridges[1].a)]) { const [a, b] = [e1[2], e1[3]], dx = b[0] - a[0], dz = b[1] - a[1], t = ((q[0] - a[0]) * dx + (q[1] - a[1]) * dz) / (dx * dx + dz * dz), f = [a[0] + dx * t, a[1] + dz * t], L = Math.hypot(f[0] - q[0], f[1] - q[1]) + .1, g = Math.atan2(f[0] - q[0], f[1] - q[1]); if (t < .02 || t > .98) continue; z.marco((q[0] + f[0]) / 2, 0, (q[1] + f[1]) / 2, g);
-      for (const n of [1, 2]) { const y = n * H + .2, w = 2.4; z.caja('Losa_de_liga', 0, y, 0, w, .22, L + 1.2, 'concreto', '#d6d5c8', null, true); for (const s of [-1, 1]) { z.caja('Antepecho_de_liga', s * w / 2, y + .54, 0, .09, .88, L - .1, 'concreto', '#d4d5ce', null, true); } vestir(z, w, L, y); } for (const e of [-1, 1]) if (aRuta(q[0], q[1]) > .9) z.caja('Pila_de_puente', e, H + .1, -L / 2 + .3, .3, 2 * H - .1, .55, 'concreto', '#b7b5ad'); }
+      for (const n of [1, 2]) { const y = n * H + .2; vestir(z, w, L, y, ladosDePuente(b, data.bridges)); }
+      for (const t of L > 12 ? [-.28, .28] : [0]) { const [px, pq] = [(a[0] + c[0]) / 2 + Math.sin(g) * t * L, (a[1] + c[1]) / 2 + Math.cos(g) * t * L]; const s = [0, .8, -.8, 1.6, -1.6, 2.4, -2.4, 3.2, -3.2].find(s => [-1, 1].every(e => aRuta(px + Math.sin(g) * s + Math.cos(g) * e * (w / 2 - .2), pq + Math.cos(g) * s - Math.sin(g) * e * (w / 2 - .2)) > .95) && !en(px + Math.sin(g) * s, pq + Math.cos(g) * s, edificios, .4)); if (s === undefined) continue; for (const e of [-1, 1]) z.caja('Pila_de_puente', e * (w / 2 - .2), H + .1, t * L + s, .3, 2 * H - .1, .55, 'concreto', '#b7b5ad'); z.caja('Zapata_de_pila', 0, .34, t * L + s, w + .1, .16, .8, 'concreto', '#a7a59c'); } });
     z.marco();
   }
-  function vestir(z, w, L, y) { for (const s of [-1, 1]) { z.caja('Trabe_de_puente', s * (w / 2 - .12), y - .27, 0, .24, .34, L, 'concreto', '#bfbdb4', null, true); z.caja('Pasamanos_de_puente', s * (w / 2), y + 1.28, 0, .07, .07, L, 'metal', '#7a6d70', null, true); for (let q = -L / 2 + .6; q < L / 2; q += 1.5) { z.lamina('Junta_de_antepecho', s * (w / 2 + .05), y + .5, q, .04, .84, 'concreto', '#94928a', [0, s * Math.PI / 2, 0]); z.caja('Montante_de_puente', s * w / 2, y + 1.12, q, .05, .3, .05, 'metal', '#7a6d70', null, true); } } for (let q = -L / 2 + 2; q < L / 2; q += 3.4) z.caja('Luminaria_de_puente', 0, y - .14, q, .24, .05, .7, 'pintura', '#fff4cf', null, true); }
+  function vestir(z, w, L, y, lados) {
+    for (const s of [-1, 1]) { z.caja('Trabe_de_puente', s * (w / 2 - .12), y - .27, 0, .24, .34, L, 'concreto', '#bfbdb4', null, true);
+      for (const [z0, z1] of lados[s]) { z.caja('Pasamanos_de_puente', s * (w / 2), y + 1.28, (z0 + z1) / 2, .07, .07, z1 - z0, 'metal', '#7a6d70', null, true); for (let q = z0 + .6; q < z1; q += 1.5) { z.lamina('Junta_de_antepecho', s * (w / 2 + .05), y + .5, q, .04, .84, 'concreto', '#94928a', [0, s * Math.PI / 2, 0]); z.caja('Montante_de_puente', s * w / 2, y + 1.12, q, .05, .3, .05, 'metal', '#7a6d70', null, true); } } }
+    if (lados.cierre) z.caja('Pasamanos_de_puente', -lados.cierre * .0175, y + 1.28, L / 2, w + .035, .07, .07, 'metal', '#7a6d70', null, true);
+    for (let q = -L / 2 + 2; q < L / 2; q += 3.4) z.caja('Luminaria_de_puente', 0, y - .14, q, .24, .05, .7, 'pintura', '#fff4cf', null, true);
+  }
 
   function patios() {
     const z = zona('39', 'Patios_poniente_y_oriente', 'documentada', 'Planos 2022 (patios entre edificios y Laboratorios); jardineras, bancas, juntas y luminarias ilustrativas');

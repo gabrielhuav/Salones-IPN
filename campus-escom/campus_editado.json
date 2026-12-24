@@ -1301,14 +1301,15 @@
     },
     {
       "a": [
-        870.639,
-        376.017
+        860.861,
+        371.718
       ],
       "b": [
         880.8,
         380.485
       ],
-      "width": 2.4
+      "width": 2.4,
+      "conexion": "Llega al Edificio 1: confirmado por Gabriel el 24 dic 2026. Trazo y medida aproximados."
     },
     {
       "a": [
@@ -1320,6 +1321,19 @@
         404.353
       ],
       "width": 2.4
+    },
+    {
+      "a": [
+        878.084,
+        351.597
+      ],
+      "b": [
+        871.862,
+        348.758
+      ],
+      "width": 2.4,
+      "ramalDe": 1,
+      "conexion": "Llega al Edificio 1: confirmado por Gabriel el 24 dic 2026. Trazo y medida aproximados."
     }
   ],
   "campusYaw": -0.450225596260715,
