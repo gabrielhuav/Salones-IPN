@@ -6,13 +6,17 @@ Esta carpeta contiene la maqueta que utiliza Salones IPN. Abre el [visor autóno
 
 El [registro de 100 zonas](CONTRASTE_MAPS_100_ZONAS.md) relaciona las aulas y servicios con las siete láminas del IPN y distingue los dos pines que el SIC enlaza en Google Maps. Desde la explanada se lee el nombre de la escuela en la fachada de Laboratorios.
 
+## Detalle por 50 zonas (24 de diciembre)
+
+[Qué cambió en cada zona, con qué evidencia y de qué fuente](REVISION_DETALLE_50_ZONAS_2026-12-24.md). El visor las recorre en «Recorrido de 50 zonas». El detalle está en `taller-zonas.js`, `detalle-edificios.js`, `detalle-exteriores.js` y `zonas-escom.js`.
+
 ## Archivos compartidos con la app
 
 | Archivo | Uso |
 |---|---|
 | `campus_editado.json` | Estado editable, geometría, niveles, posiciones y bandera `showCopyright` |
-| `ESCOM_IPN.glb` | Maqueta 3D exportada (~4.02 MB); incluye azoteas observadas, equipos/paneles solares de `LAB`, arbolado/setos, autos, personas y marca azul integrada en `Marca_copyright_modelo` |
-| `ESCOM_IPN_sin_marca.glb` | Mismo campus (~3.90 MB) sin el grupo de copyright |
+| `ESCOM_IPN.glb` | Maqueta 3D exportada (~14.3 MB); incluye el detalle de las 50 zonas, azoteas observadas, equipos/paneles solares de `LAB`, arbolado/setos, autos, personas y marca azul integrada en `Marca_copyright_modelo` |
+| `ESCOM_IPN_sin_marca.glb` | Mismo campus (~14.2 MB) sin el grupo de copyright |
 | `plano_2d.png` | Vista superior transparente con marca, 1220×1420 (incluye las capas observadas y vida del campus) |
 | `plano_2d_sin_marca.png` | Mismo encuadre y resolución, sin marca |
 | `georreferencia.json` | Tres esquinas lat/lon y metadatos de calibración |

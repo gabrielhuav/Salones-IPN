@@ -140,3 +140,13 @@ Petición de Gabriel: que cada campus del IPN tenga el detalle de los de la UAM,
 - **Regla de fuentes.** Google Maps y Street View sólo se consultaron a la vista. Las posiciones salen de OSM, de los datos ya derivados de Esri y de relaciones entre huellas.
 - **Código común.** `construir-maqueta.mjs` y `escena.js` aceptan un detalle por plantel opcional; el visor muestra un aviso fijo de copyright en todos.
 - **Alcance en Salones UAM.** Los datos son de este plantel. La comprobación de piezas flotantes de `verificar-detalle.mjs` puede servir en Salones UAM si allí se decide usarla.
+
+## Detalle de ESCOM por 50 zonas · 24 de diciembre de 2026
+
+Petición de Gabriel (23 dic): igualar el detalle de los campus del IPN con el de la UAM, 50 zonas por campus. Rama `detalle/escom`. [Registro por zona](campus-escom/REVISION_DETALLE_50_ZONAS_2026-12-24.md).
+
+- **Decisión:** las 50 zonas son lugares del plantel, no celdas; el detalle entra en `world`, así que viaja en el GLB y en el plano 2D (Android incluido), y cada grupo `Zona50_NN_…` lleva evidencia y fuente. Huellas, IDs, rutas, georreferencia y límites del PNG sin cambios.
+- **Corrección:** troncos y copas fuera de las tres canchas y de los edificios (visor, GLB y plano).
+- **Evidencia:** GLB de 4,0 a 14,3 MB y de unos 128 000 a unos 310 000 triángulos con la capa horneada; mallas de `world` de 4 700 a 2 300. Verificadores de ESCOM y del sitio en verde. **Sin probar en un teléfono:** revisar tiempo de carga y memoria antes de publicar en tiendas.
+- **Supuestos y pendientes:** en el registro (puentes 1 y 2, andador norte, estacionamiento oriente, color de azoteas).
+- **Alcance en Salones UAM:** `taller-zonas.js` y la regla de árboles fuera de canchas son reutilizables; no se tocó su repositorio.
