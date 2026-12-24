@@ -1,0 +1,10027 @@
+{
+ "version": 2,
+ "unidad": {
+  "nombre": "ESIA Ticomán",
+  "titulo": "Escuela Superior de Ingeniería y Arquitectura, Unidad Ticomán · Ciencias de la Tierra",
+  "slug": "esia-ticoman",
+  "glb": "ESIA_Ticoman_IPN.glb",
+  "acento": "#741d3c",
+  "origen": [
+   19.5076396,
+   -99.1315823
+  ],
+  "plano": {
+   "xMin": -185,
+   "xMax": 185,
+   "zMin": -205,
+   "zMax": 205,
+   "pxPorMetro": 4
+  }
+ },
+ "alturaPiso": 3.4,
+ "fuentes": {
+  "osm": {
+   "base": "2026-12-16",
+   "licencia": "ODbL 1.0 · © colaboradores de OpenStreetMap, Overture Maps Foundation · Microsoft ML Buildings (ODbL) · Google Open Buildings (CC BY 4.0) · https://docs.overturemaps.org/attribution/",
+   "distribucion": "Overture Maps 2026-12-16.0 (S3 público de la Overture Maps Foundation)"
+  },
+  "croquis": "https://www.esiatic.ipn.mx/conocenos/instalaciones.html",
+  "nota": "Huellas, superficies y caminos derivados de OpenStreetMap (ODbL). Nombres e IDs del croquis del plantel. Alturas de un entrepiso estimado de 3.4 m. Sin levantamiento de campo."
+ },
+ "predio": [
+  [
+   [
+    -172.77,
+    -38.83
+   ],
+   [
+    -14.27,
+    64.36
+   ],
+   [
+    67.18,
+    117.52
+   ],
+   [
+    58.91,
+    130.61
+   ],
+   [
+    56.33,
+    134.7
+   ],
+   [
+    132.75,
+    172.28
+   ],
+   [
+    172.78,
+    191.85
+   ],
+   [
+    9.23,
+    -70.68
+   ],
+   [
+    -16.22,
+    -119.16
+   ],
+   [
+    -68.75,
+    -191.84
+   ],
+   [
+    -103.65,
+    -140.05
+   ],
+   [
+    -113.57,
+    -147.42
+   ],
+   [
+    -139.58,
+    -107.49
+   ],
+   [
+    -145.19,
+    -97
+   ]
+  ]
+ ],
+ "edificios": [
+  {
+   "id": "aulas",
+   "nombre": "2 · Aulas",
+   "corto": "Aulas",
+   "tipo": "edificio",
+   "identificado": true,
+   "osm": [
+    "way/335487038"
+   ],
+   "estilo": {
+    "bandaAlto": 0.32,
+    "muro": "#f1f0ec",
+    "banda": "#1f4a94",
+    "bandaSuperior": "#1f4a94",
+    "pretil": "#f1f0ec",
+    "ventana": "#3b4550"
+   },
+   "pisos": 4,
+   "pisosFuente": "Planos oficiales de planta baja y pisos 1 a 3; building:levels=4 en OSM",
+   "nota": "Foto oficial de la fachada en la página Instalaciones: muro blanco con franjas azules y emblema sobre el acceso.",
+   "poligonos": [
+    {
+     "exterior": [
+      [
+       -156.07,
+       -33.71
+      ],
+      [
+       -108.82,
+       -6.23
+      ],
+      [
+       -99.47,
+       -22.32
+      ],
+      [
+       -146.72,
+       -49.79
+      ]
+     ],
+     "interiores": []
+    }
+   ]
+  },
+  {
+   "id": "cafeteria",
+   "nombre": "Cafetería",
+   "corto": "Cafetería",
+   "tipo": "edificio",
+   "identificado": true,
+   "osm": [
+    "way/335487044"
+   ],
+   "aproximado": true,
+   "pisos": 1,
+   "pisosFuente": "Estimado; construcción de menos de 150 m²",
+   "poligonos": [
+    {
+     "exterior": [
+      [
+       -55.43,
+       -78.55
+      ],
+      [
+       -61.31,
+       -69.64
+      ],
+      [
+       -49.83,
+       -62.34
+      ],
+      [
+       -43.7,
+       -71.12
+      ]
+     ],
+     "interiores": []
+    }
+   ]
+  },
+  {
+   "id": "caseta-norte",
+   "nombre": "Caseta del acceso vehicular norte",
+   "corto": "Caseta N",
+   "tipo": "edificio",
+   "identificado": true,
+   "osm": [
+    "overture/da6718ac-0eb4-4f5b-ae07-cc83c852ea43"
+   ],
+   "fuenteHuella": "Google Open Buildings v3",
+   "aproximado": true,
+   "pisos": 1,
+   "pisosFuente": "Estimado",
+   "poligonos": [
+    {
+     "exterior": [
+      [
+       0.02,
+       -60.82
+      ],
+      [
+       6.72,
+       -64.62
+      ],
+      [
+       3.59,
+       -70.19
+      ],
+      [
+       -3.11,
+       -66.39
+      ]
+     ],
+     "interiores": []
+    }
+   ]
+  },
+  {
+   "id": "caseta-sur",
+   "nombre": "Caseta del acceso vehicular sur",
+   "corto": "Caseta S",
+   "tipo": "edificio",
+   "identificado": true,
+   "osm": [
+    "overture/ca33f681-4aef-4aff-a1c4-fdebc853eb6a"
+   ],
+   "fuenteHuella": "Google Open Buildings v3",
+   "aproximado": true,
+   "pisos": 1,
+   "pisosFuente": "Estimado",
+   "poligonos": [
+    {
+     "exterior": [
+      [
+       65.73,
+       50.43
+      ],
+      [
+       68.53,
+       50.1
+      ],
+      [
+       68.02,
+       45.62
+      ],
+      [
+       65.21,
+       45.94
+      ]
+     ],
+     "interiores": []
+    }
+   ]
+  },
+  {
+   "id": "gobierno",
+   "nombre": "3 · Gobierno y Biblioteca Daniel Gutiérrez Gutiérrez",
+   "corto": "Gobierno",
+   "tipo": "edificio",
+   "identificado": true,
+   "osm": [
+    "way/335487036"
+   ],
+   "estilo": {
+    "muro": "#dedcd6",
+    "banda": "#cfccc4",
+    "pretil": "#dedcd6",
+    "ventana": "#40566b",
+    "cristal": {
+     "color": "#2f6fa8",
+     "marco": "#e8e8e6",
+     "tramos": [
+      [
+       16,
+       24
+      ]
+     ]
+    }
+   },
+   "pisos": 3,
+   "pisosFuente": "Planos oficiales de planta baja y pisos 1 y 2; building:levels=3 en OSM",
+   "nota": "Foto oficial de la fachada en la página Instalaciones: precolados claros y muro cortina curvo azul; el muro curvo sigue los vértices curvos de la huella de OSM.",
+   "poligonos": [
+    {
+     "exterior": [
+      [
+       -19.82,
+       13.69
+      ],
+      [
+       -33.51,
+       4.01
+      ],
+      [
+       -42.55,
+       17.19
+      ],
+      [
+       -27.53,
+       27.72
+      ],
+      [
+       -28.25,
+       29.59
+      ],
+      [
+       -28.55,
+       31.23
+      ],
+      [
+       -28.27,
+       33.18
+      ],
+      [
+       -27.37,
+       35.15
+      ],
+      [
+       -25.74,
+       37.26
+      ],
+      [
+       -23.41,
+       39.05
+      ],
+      [
+       -21.32,
+       39.37
+      ],
+      [
+       -18.32,
+       39.21
+      ],
+      [
+       -16.22,
+       37.99
+      ],
+      [
+       -14.34,
+       35.66
+      ],
+      [
+       -2.4,
+       42.72
+      ],
+      [
+       5.2,
+       29.88
+      ],
+      [
+       -6.37,
+       23.02
+      ],
+      [
+       -5.3,
+       21.21
+      ],
+      [
+       -7.36,
+       19.98
+      ],
+      [
+       -7.92,
+       18.1
+      ],
+      [
+       -10.06,
+       15.63
+      ],
+      [
+       -12.7,
+       14.43
+      ],
+      [
+       -14.49,
+       13.98
+      ],
+      [
+       -16.3,
+       14.5
+      ],
+      [
+       -19.15,
+       12.65
+      ]
+     ],
+     "interiores": []
+    }
+   ]
+  },
+  {
+   "id": "laboratorios",
+   "nombre": "1 · Laboratorios",
+   "corto": "Laboratorios",
+   "tipo": "edificio",
+   "identificado": true,
+   "osm": [
+    "way/335487037"
+   ],
+   "estilo": {
+    "bandaAlto": 0.32,
+    "muro": "#f1f0ec",
+    "banda": "#1f4a94",
+    "bandaSuperior": "#1f4a94",
+    "pretil": "#f1f0ec",
+    "ventana": "#3b4550"
+   },
+   "pisos": 4,
+   "pisosFuente": "Planos oficiales de planta baja y pisos 1 a 3; building:levels=4 en OSM",
+   "nota": "Foto oficial de la fachada en la página Instalaciones: muro blanco con franjas azules.",
+   "poligonos": [
+    {
+     "exterior": [
+      [
+       -54.07,
+       7.28
+      ],
+      [
+       -88.04,
+       -12.46
+      ],
+      [
+       -89.05,
+       -10.71
+      ],
+      [
+       -96.38,
+       1.89
+      ],
+      [
+       -62.41,
+       21.63
+      ]
+     ],
+     "interiores": []
+    }
+   ]
+  },
+  {
+   "id": "museo",
+   "nombre": "M · Museo de Geología y Paleontología, UPIS",
+   "corto": "Museo",
+   "tipo": "edificio",
+   "identificado": true,
+   "osm": [
+    "way/1164918673"
+   ],
+   "pisos": 1,
+   "pisosFuente": "La escuela sólo publica plano de planta baja",
+   "nota": "La foto oficial muestra un mural en un muro más alto que un nivel; falta saber en qué fachada está.",
+   "poligonos": [
+    {
+     "exterior": [
+      [
+       -35.97,
+       -114.4
+      ],
+      [
+       -44.07,
+       -109.19
+      ],
+      [
+       -18.23,
+       -68.76
+      ],
+      [
+       -10.97,
+       -73.08
+      ],
+      [
+       -22.95,
+       -92.02
+      ],
+      [
+       -14.27,
+       -97.59
+      ],
+      [
+       -24.36,
+       -113.3
+      ],
+      [
+       -32.08,
+       -108.34
+      ]
+     ],
+     "interiores": []
+    }
+   ]
+  },
+  {
+   "id": "posgrado",
+   "nombre": "4 · Posgrado",
+   "corto": "Posgrado",
+   "tipo": "edificio",
+   "identificado": true,
+   "osm": [
+    "way/1164918669"
+   ],
+   "estilo": {
+    "muro": "#f1f0ec",
+    "bandaSuperior": "#1f4a94",
+    "pretil": "#f1f0ec"
+   },
+   "pisos": 1,
+   "pisosFuente": "La escuela sólo publica plano de planta baja",
+   "poligonos": [
+    {
+     "exterior": [
+      [
+       -79.28,
+       -112.57
+      ],
+      [
+       -117.9,
+       -135.71
+      ],
+      [
+       -132.06,
+       -112.08
+      ],
+      [
+       -67.6,
+       -73.46
+      ],
+      [
+       -53.44,
+       -97.08
+      ],
+      [
+       -74.1,
+       -109.46
+      ]
+     ],
+     "interiores": []
+    }
+   ]
+  },
+  {
+   "id": "osm-way-1164918672",
+   "nombre": "Construcción sin identificar",
+   "corto": "",
+   "tipo": "edificio",
+   "identificado": false,
+   "osm": [
+    "way/1164918672"
+   ],
+   "pisos": 1,
+   "pisosFuente": "building:levels=1 en OSM",
+   "poligonos": [
+    {
+     "exterior": [
+      [
+       -10.97,
+       -73.08
+      ],
+      [
+       -18.23,
+       -68.76
+      ],
+      [
+       -10.52,
+       -55.83
+      ],
+      [
+       -3.27,
+       -60.15
+      ]
+     ],
+     "interiores": []
+    }
+   ]
+  },
+  {
+   "id": "osm-way-1164918674",
+   "nombre": "Construcción sin identificar",
+   "corto": "",
+   "tipo": "edificio",
+   "identificado": false,
+   "osm": [
+    "way/1164918674"
+   ],
+   "pisos": 2,
+   "pisosFuente": "Estimado; sin dato de niveles",
+   "poligonos": [
+    {
+     "exterior": [
+      [
+       -49.39,
+       -105.63
+      ],
+      [
+       -44.07,
+       -109.19
+      ],
+      [
+       -35.97,
+       -114.4
+      ],
+      [
+       -48.08,
+       -133
+      ],
+      [
+       -61.47,
+       -124.38
+      ],
+      [
+       -58.87,
+       -120.34
+      ],
+      [
+       -54.32,
+       -113.29
+      ]
+     ],
+     "interiores": []
+    }
+   ]
+  },
+  {
+   "id": "osm-way-1164918675",
+   "nombre": "Construcción sin identificar",
+   "corto": "",
+   "tipo": "edificio",
+   "identificado": false,
+   "osm": [
+    "way/1164918675"
+   ],
+   "pisos": 1,
+   "pisosFuente": "Estimado; construcción de menos de 150 m²",
+   "poligonos": [
+    {
+     "exterior": [
+      [
+       -70.9,
+       -112.17
+      ],
+      [
+       -66.19,
+       -105.23
+      ],
+      [
+       -54.32,
+       -113.29
+      ],
+      [
+       -58.87,
+       -120.34
+      ],
+      [
+       -63.12,
+       -117.45
+      ]
+     ],
+     "interiores": []
+    }
+   ]
+  },
+  {
+   "id": "osm-way-1164918676",
+   "nombre": "Construcción sin identificar",
+   "corto": "",
+   "tipo": "edificio",
+   "identificado": false,
+   "osm": [
+    "way/1164918676"
+   ],
+   "pisos": 2,
+   "pisosFuente": "Estimado; sin dato de niveles",
+   "poligonos": [
+    {
+     "exterior": [
+      [
+       -70.9,
+       -112.17
+      ],
+      [
+       -63.12,
+       -117.45
+      ],
+      [
+       -68.12,
+       -127.34
+      ],
+      [
+       -83.3,
+       -118.28
+      ],
+      [
+       -79.28,
+       -112.57
+      ],
+      [
+       -74.1,
+       -109.46
+      ]
+     ],
+     "interiores": []
+    }
+   ]
+  },
+  {
+   "id": "osm-way-1164918677",
+   "nombre": "Construcción sin identificar",
+   "corto": "",
+   "tipo": "cubierta",
+   "identificado": false,
+   "osm": [
+    "way/1164918677"
+   ],
+   "pisos": 1,
+   "pisosFuente": "Cubierta ligera",
+   "poligonos": [
+    {
+     "exterior": [
+      [
+       -136.27,
+       -66.8
+      ],
+      [
+       -144.1,
+       -71.39
+      ],
+      [
+       -151.94,
+       -58.01
+      ],
+      [
+       -144.11,
+       -53.42
+      ]
+     ],
+     "interiores": []
+    }
+   ]
+  },
+  {
+   "id": "osm-way-1176705428",
+   "nombre": "Construcción sin identificar",
+   "corto": "",
+   "tipo": "edificio",
+   "identificado": false,
+   "osm": [
+    "way/1176705428"
+   ],
+   "pisos": 2,
+   "pisosFuente": "Estimado; sin dato de niveles",
+   "poligonos": [
+    {
+     "exterior": [
+      [
+       -70.87,
+       -178.24
+      ],
+      [
+       -95.51,
+       -137.45
+      ],
+      [
+       -87.65,
+       -132.7
+      ],
+      [
+       -63.02,
+       -173.51
+      ]
+     ],
+     "interiores": []
+    }
+   ]
+  },
+  {
+   "id": "osm-way-1176705430",
+   "nombre": "Construcción sin identificar",
+   "corto": "",
+   "tipo": "cubierta",
+   "identificado": false,
+   "osm": [
+    "way/1176705430"
+   ],
+   "pisos": 1,
+   "pisosFuente": "Cubierta ligera",
+   "poligonos": [
+    {
+     "exterior": [
+      [
+       -35.06,
+       28.88
+      ],
+      [
+       -42.3,
+       24.98
+      ],
+      [
+       -49.86,
+       26.46
+      ],
+      [
+       -52.41,
+       32.87
+      ],
+      [
+       -46.88,
+       39.14
+      ],
+      [
+       -40.16,
+       39.65
+      ],
+      [
+       -35.35,
+       35.78
+      ],
+      [
+       -34.11,
+       34.15
+      ]
+     ],
+     "interiores": []
+    }
+   ]
+  },
+  {
+   "id": "osm-way-1176705432",
+   "nombre": "Construcción sin identificar",
+   "corto": "",
+   "tipo": "edificio",
+   "identificado": false,
+   "osm": [
+    "way/1176705432"
+   ],
+   "pisos": 1,
+   "pisosFuente": "Estimado; construcción de menos de 150 m²",
+   "poligonos": [
+    {
+     "exterior": [
+      [
+       -99.63,
+       -0.03
+      ],
+      [
+       -96.38,
+       1.89
+      ],
+      [
+       -89.05,
+       -10.71
+      ],
+      [
+       -92.17,
+       -12.56
+      ]
+     ],
+     "interiores": []
+    }
+   ]
+  }
+ ],
+ "superficies": [
+  {
+   "tipo": "estacionamiento",
+   "osm": "way/1088053648",
+   "poligonos": [
+    {
+     "exterior": [
+      [
+       14.83,
+       30.13
+      ],
+      [
+       -6.18,
+       63.64
+      ],
+      [
+       21.86,
+       81.52
+      ],
+      [
+       42.08,
+       47.44
+      ]
+     ],
+     "interiores": []
+    }
+   ]
+  },
+  {
+   "tipo": "estacionamiento",
+   "osm": "way/1088053649",
+   "poligonos": [
+    {
+     "exterior": [
+      [
+       -143.86,
+       -73.57
+      ],
+      [
+       -134.29,
+       -67.75
+      ],
+      [
+       -143.86,
+       -52.03
+      ],
+      [
+       -47.86,
+       6.41
+      ],
+      [
+       -42.95,
+       -2.13
+      ],
+      [
+       -34.68,
+       -15.44
+      ],
+      [
+       -28.17,
+       -25.93
+      ],
+      [
+       -30.52,
+       -32.63
+      ],
+      [
+       -41.25,
+       -38.88
+      ],
+      [
+       -43.92,
+       -49.38
+      ],
+      [
+       -125.95,
+       -99.53
+      ],
+      [
+       -129.14,
+       -94.3
+      ],
+      [
+       -140.86,
+       -101.47
+      ],
+      [
+       -144.88,
+       -94.88
+      ],
+      [
+       -134.67,
+       -88.65
+      ]
+     ],
+     "interiores": []
+    }
+   ]
+  },
+  {
+   "tipo": "plaza",
+   "osm": "way/1088053650",
+   "poligonos": [
+    {
+     "exterior": [
+      [
+       -8.86,
+       -25.04
+      ],
+      [
+       -21.17,
+       -5.9
+      ],
+      [
+       -25.38,
+       0.65
+      ],
+      [
+       13.92,
+       26
+      ],
+      [
+       27.55,
+       7.24
+      ],
+      [
+       28.45,
+       -6.39
+      ],
+      [
+       -5.28,
+       -26.72
+      ]
+     ],
+     "interiores": []
+    }
+   ]
+  },
+  {
+   "tipo": "jardin",
+   "osm": "way/1390744581",
+   "poligonos": [
+    {
+     "exterior": [
+      [
+       34.17,
+       63.07
+      ],
+      [
+       20.44,
+       84.88
+      ],
+      [
+       68.58,
+       117.71
+      ],
+      [
+       58.67,
+       134.74
+      ],
+      [
+       140.25,
+       175.16
+      ],
+      [
+       78.75,
+       91.74
+      ],
+      [
+       76.55,
+       95.9
+      ],
+      [
+       73,
+       94.06
+      ],
+      [
+       66.63,
+       104.72
+      ],
+      [
+       30.37,
+       82.43
+      ],
+      [
+       38.7,
+       68.95
+      ],
+      [
+       36.13,
+       67.24
+      ],
+      [
+       37.6,
+       65.52
+      ]
+     ],
+     "interiores": []
+    }
+   ]
+  },
+  {
+   "tipo": "jardin",
+   "osm": "way/1390744582",
+   "poligonos": [
+    {
+     "exterior": [
+      [
+       50.94,
+       50.33
+      ],
+      [
+       54.37,
+       54.74
+      ],
+      [
+       86.35,
+       73.85
+      ],
+      [
+       80.84,
+       84.64
+      ],
+      [
+       145.88,
+       176.63
+      ],
+      [
+       168.18,
+       188.27
+      ],
+      [
+       78.02,
+       42.29
+      ]
+     ],
+     "interiores": []
+    }
+   ]
+  },
+  {
+   "tipo": "jardin",
+   "osm": "way/1390744583",
+   "poligonos": [
+    {
+     "exterior": [
+      [
+       -39.71,
+       -52.15
+      ],
+      [
+       -28.56,
+       -45.3
+      ],
+      [
+       -13.86,
+       -54.11
+      ],
+      [
+       -26.47,
+       -74.94
+      ]
+     ],
+     "interiores": []
+    }
+   ]
+  },
+  {
+   "tipo": "jardin",
+   "osm": "way/1390744584",
+   "poligonos": [
+    {
+     "exterior": [
+      [
+       -49.51,
+       -58.78
+      ],
+      [
+       -43.26,
+       -55.1
+      ],
+      [
+       -28.69,
+       -77.63
+      ],
+      [
+       -33.34,
+       -85.24
+      ],
+      [
+       -53.67,
+       -79.35
+      ],
+      [
+       -42.28,
+       -71.51
+      ],
+      [
+       -51.1,
+       -59.88
+      ]
+     ],
+     "interiores": []
+    }
+   ]
+  },
+  {
+   "tipo": "jardin",
+   "osm": "way/1390744585",
+   "poligonos": [
+    {
+     "exterior": [
+      [
+       -61.51,
+       -78.74
+      ],
+      [
+       -57.96,
+       -83.65
+      ],
+      [
+       -36.16,
+       -88.54
+      ],
+      [
+       -45.47,
+       -105.32
+      ],
+      [
+       -50.49,
+       -102.26
+      ],
+      [
+       -53.67,
+       -108.64
+      ],
+      [
+       -63.23,
+       -103.85
+      ],
+      [
+       -52.57,
+       -96.75
+      ],
+      [
+       -62.5,
+       -79.96
+      ]
+     ],
+     "interiores": []
+    }
+   ]
+  },
+  {
+   "tipo": "jardin",
+   "osm": "way/1390744586",
+   "poligonos": [
+    {
+     "exterior": [
+      [
+       1.08,
+       49.65
+      ],
+      [
+       -13.99,
+       38.86
+      ],
+      [
+       -16.06,
+       40.21
+      ],
+      [
+       -21.57,
+       41.19
+      ],
+      [
+       -26.84,
+       38.25
+      ],
+      [
+       -29.54,
+       33.23
+      ],
+      [
+       -29.42,
+       27.84
+      ],
+      [
+       -43.63,
+       17.91
+      ],
+      [
+       -32.84,
+       1.99
+      ],
+      [
+       -42.53,
+       -0.33
+      ],
+      [
+       -47.67,
+       9.09
+      ],
+      [
+       -44.41,
+       24.45
+      ],
+      [
+       -45.68,
+       24.8
+      ],
+      [
+       -48.77,
+       9.46
+      ],
+      [
+       -51.59,
+       7.63
+      ],
+      [
+       -54.53,
+       11.67
+      ],
+      [
+       -63.1,
+       26.25
+      ],
+      [
+       -7.49,
+       62.26
+      ]
+     ],
+     "interiores": []
+    }
+   ]
+  },
+  {
+   "tipo": "jardin",
+   "osm": "way/1390744587",
+   "poligonos": [
+    {
+     "exterior": [
+      [
+       37.6,
+       33.54
+      ],
+      [
+       39.31,
+       30.97
+      ],
+      [
+       35.39,
+       27.53
+      ],
+      [
+       35.39,
+       21.16
+      ],
+      [
+       41.88,
+       17.49
+      ],
+      [
+       48.26,
+       18.96
+      ],
+      [
+       50.7,
+       24.96
+      ],
+      [
+       47.16,
+       31.83
+      ],
+      [
+       42.37,
+       32.93
+      ],
+      [
+       39.93,
+       35.62
+      ],
+      [
+       45.88,
+       41.07
+      ],
+      [
+       69.69,
+       35.62
+      ],
+      [
+       55.36,
+       14.67
+      ],
+      [
+       46.17,
+       12.71
+      ],
+      [
+       37.72,
+       15.04
+      ],
+      [
+       31.84,
+       15.41
+      ],
+      [
+       25.1,
+       26.18
+      ]
+     ],
+     "interiores": []
+    }
+   ]
+  },
+  {
+   "tipo": "jardin",
+   "osm": "way/1390744588",
+   "poligonos": [
+    {
+     "exterior": [
+      [
+       -21.2,
+       -21.81
+      ],
+      [
+       -15.64,
+       -17.97
+      ],
+      [
+       -9.36,
+       -27.04
+      ],
+      [
+       -5.73,
+       -27.89
+      ],
+      [
+       26.26,
+       -8.79
+      ],
+      [
+       31.81,
+       -24.05
+      ],
+      [
+       17.42,
+       -48.05
+      ],
+      [
+       5.57,
+       -55.08
+      ],
+      [
+       0.35,
+       -51.89
+      ],
+      [
+       2.06,
+       -48.15
+      ],
+      [
+       -2.53,
+       -46.23
+      ],
+      [
+       -5.09,
+       -47.4
+      ]
+     ],
+     "interiores": []
+    }
+   ]
+  },
+  {
+   "tipo": "jardin",
+   "osm": "way/1390744589",
+   "poligonos": [
+    {
+     "exterior": [
+      [
+       -42.57,
+       -49.62
+      ],
+      [
+       -40.31,
+       -40.33
+      ],
+      [
+       -36.17,
+       -38.15
+      ],
+      [
+       -30.32,
+       -42.09
+      ]
+     ],
+     "interiores": []
+    }
+   ]
+  },
+  {
+   "tipo": "jardin",
+   "osm": "way/1390744590",
+   "poligonos": [
+    {
+     "exterior": [
+      [
+       -31.11,
+       -13.63
+      ],
+      [
+       -9.46,
+       -46.05
+      ],
+      [
+       -30.52,
+       -32.63
+      ],
+      [
+       -28.17,
+       -25.93
+      ],
+      [
+       -34.68,
+       -15.44
+      ]
+     ],
+     "interiores": []
+    }
+   ]
+  },
+  {
+   "tipo": "jardin",
+   "osm": "way/1390744591",
+   "poligonos": [
+    {
+     "exterior": [
+      [
+       -35.38,
+       -12.03
+      ],
+      [
+       -40.92,
+       -3.4
+      ],
+      [
+       -26.96,
+       0.45
+      ],
+      [
+       -22.58,
+       -5.21
+      ]
+     ],
+     "interiores": []
+    }
+   ]
+  },
+  {
+   "tipo": "cancha",
+   "osm": "way/335487034",
+   "deporte": "basketball",
+   "poligonos": [
+    {
+     "exterior": [
+      [
+       49.58,
+       54.11
+      ],
+      [
+       31.43,
+       82.04
+      ],
+      [
+       47.43,
+       92.45
+      ],
+      [
+       65.58,
+       64.51
+      ]
+     ],
+     "interiores": []
+    }
+   ]
+  },
+  {
+   "tipo": "cancha",
+   "osm": "way/335487035",
+   "deporte": "basketball",
+   "poligonos": [
+    {
+     "exterior": [
+      [
+       65.58,
+       64.51
+      ],
+      [
+       47.43,
+       92.45
+      ],
+      [
+       65.94,
+       103.45
+      ],
+      [
+       76.13,
+       87.35
+      ],
+      [
+       78.27,
+       84.39
+      ],
+      [
+       83.77,
+       76.8
+      ]
+     ],
+     "interiores": []
+    }
+   ]
+  },
+  {
+   "tipo": "estacionamiento",
+   "osm": "way/335488359",
+   "poligonos": [
+    {
+     "exterior": [
+      [
+       -141.07,
+       -52.31
+      ],
+      [
+       -142.77,
+       -49.46
+      ],
+      [
+       -129.41,
+       -41.51
+      ],
+      [
+       -127.71,
+       -44.36
+      ]
+     ],
+     "interiores": []
+    }
+   ]
+  }
+ ],
+ "caminos": [
+  {
+   "tipo": "peatonal",
+   "osm": "way/1176705410",
+   "puntos": [
+    [
+     -32.64,
+     -87.46
+    ],
+    [
+     -55.94,
+     -80.88
+    ],
+    [
+     -59.66,
+     -74.88
+    ],
+    [
+     -65.26,
+     -65.87
+    ]
+   ]
+  },
+  {
+   "tipo": "peatonal",
+   "osm": "way/1176705411",
+   "puntos": [
+    [
+     -137.61,
+     -108.68
+    ],
+    [
+     -119.97,
+     -135.64
+    ],
+    [
+     -120.53,
+     -136.74
+    ]
+   ]
+  },
+  {
+   "tipo": "peatonal",
+   "osm": "way/1176705429",
+   "puntos": [
+    [
+     -42.27,
+     -51.64
+    ],
+    [
+     -26.74,
+     -77.91
+    ]
+   ]
+  },
+  {
+   "tipo": "peatonal",
+   "osm": "way/335487033",
+   "puntos": [
+    [
+     142.99,
+     177.29
+    ],
+    [
+     128.84,
+     155.39
+    ],
+    [
+     98.99,
+     113.85
+    ],
+    [
+     80.63,
+     87.12
+    ],
+    [
+     78.27,
+     84.39
+    ],
+    [
+     83.77,
+     76.8
+    ],
+    [
+     49.58,
+     54.11
+    ],
+    [
+     44.71,
+     46.82
+    ],
+    [
+     15.45,
+     27.56
+    ],
+    [
+     -29.34,
+     0.89
+    ],
+    [
+     -42.95,
+     -2.13
+    ]
+   ]
+  },
+  {
+   "tipo": "peatonal",
+   "osm": "way/335488353",
+   "puntos": [
+    [
+     -11.58,
+     -53.37
+    ],
+    [
+     -27.86,
+     -42.69
+    ],
+    [
+     -42.27,
+     -51.64
+    ],
+    [
+     -57.36,
+     -61.03
+    ],
+    [
+     -65.26,
+     -65.87
+    ],
+    [
+     -66.49,
+     -66.62
+    ],
+    [
+     -137.61,
+     -108.68
+    ],
+    [
+     -138.47,
+     -109.19
+    ]
+   ]
+  },
+  {
+   "tipo": "peatonal",
+   "osm": "way/335488354",
+   "puntos": [
+    [
+     -142.77,
+     -49.46
+    ],
+    [
+     -129.41,
+     -41.51
+    ],
+    [
+     -48.53,
+     7.17
+    ],
+    [
+     -42.95,
+     -2.13
+    ],
+    [
+     -35.53,
+     -14.5
+    ],
+    [
+     -30.71,
+     -11.21
+    ],
+    [
+     -21.17,
+     -5.9
+    ]
+   ]
+  },
+  {
+   "tipo": "peatonal",
+   "osm": "way/335488355",
+   "puntos": [
+    [
+     -23.89,
+     -21.96
+    ],
+    [
+     -7.42,
+     -46.61
+    ],
+    [
+     -10.09,
+     -50.96
+    ],
+    [
+     -11.58,
+     -53.37
+    ],
+    [
+     -26.74,
+     -77.91
+    ],
+    [
+     -32.64,
+     -87.46
+    ],
+    [
+     -44.93,
+     -107.51
+    ],
+    [
+     -49.56,
+     -104.41
+    ],
+    [
+     -53.84,
+     -110.87
+    ],
+    [
+     -56.67,
+     -109.06
+    ],
+    [
+     -61.44,
+     -106.02
+    ]
+   ]
+  },
+  {
+   "tipo": "peatonal",
+   "osm": "way/335488357",
+   "puntos": [
+    [
+     -23.89,
+     -21.96
+    ],
+    [
+     -30.71,
+     -11.21
+    ]
+   ]
+  },
+  {
+   "tipo": "servicio",
+   "osm": "way/425972290",
+   "puntos": [
+    [
+     -142.79,
+     -99.61
+    ],
+    [
+     -126.78,
+     -89.96
+    ],
+    [
+     -110.05,
+     -80.31
+    ],
+    [
+     -94.72,
+     -71.01
+    ],
+    [
+     -79.03,
+     -62.02
+    ],
+    [
+     -63.77,
+     -53.01
+    ],
+    [
+     -49.15,
+     -44.39
+    ],
+    [
+     -33.7,
+     -35.29
+    ]
+   ]
+  },
+  {
+   "tipo": "servicio",
+   "osm": "way/884664934",
+   "puntos": [
+    [
+     -67.11,
+     -15.8
+    ],
+    [
+     -49.15,
+     -44.39
+    ]
+   ]
+  },
+  {
+   "tipo": "servicio",
+   "osm": "way/884664935",
+   "puntos": [
+    [
+     -63.77,
+     -53.01
+    ],
+    [
+     -81.27,
+     -25.12
+    ]
+   ]
+  },
+  {
+   "tipo": "servicio",
+   "osm": "way/884664936",
+   "puntos": [
+    [
+     -95.7,
+     -34.21
+    ],
+    [
+     -79.03,
+     -62.02
+    ]
+   ]
+  },
+  {
+   "tipo": "servicio",
+   "osm": "way/884664937",
+   "puntos": [
+    [
+     -110.03,
+     -43.39
+    ],
+    [
+     -94.72,
+     -71.01
+    ]
+   ]
+  },
+  {
+   "tipo": "servicio",
+   "osm": "way/884664939",
+   "puntos": [
+    [
+     -81.27,
+     -25.12
+    ],
+    [
+     -95.7,
+     -34.21
+    ],
+    [
+     -110.03,
+     -43.39
+    ],
+    [
+     -122.65,
+     -51.08
+    ],
+    [
+     -123.98,
+     -52.53
+    ],
+    [
+     -124.64,
+     -54.41
+    ],
+    [
+     -124.41,
+     -56.65
+    ],
+    [
+     -123.53,
+     -58.38
+    ],
+    [
+     -110.05,
+     -80.31
+    ]
+   ]
+  },
+  {
+   "tipo": "servicio",
+   "osm": "way/884664940",
+   "puntos": [
+    [
+     34.55,
+     41.63
+    ],
+    [
+     20.14,
+     66.97
+    ],
+    [
+     18.79,
+     68.49
+    ],
+    [
+     16.96,
+     69.36
+    ],
+    [
+     14.92,
+     69.42
+    ],
+    [
+     13.03,
+     68.66
+    ],
+    [
+     8.04,
+     65.34
+    ],
+    [
+     6.69,
+     64.04
+    ],
+    [
+     5.94,
+     62.33
+    ],
+    [
+     5.86,
+     60.46
+    ],
+    [
+     6.47,
+     58.69
+    ],
+    [
+     18.7,
+     37.48
+    ],
+    [
+     20.02,
+     35.95
+    ],
+    [
+     21.57,
+     35.24
+    ]
+   ]
+  },
+  {
+   "tipo": "servicio",
+   "osm": "way/884664941",
+   "puntos": [
+    [
+     76.23,
+     36.87
+    ],
+    [
+     71.88,
+     38.13
+    ],
+    [
+     64.63,
+     40.59
+    ],
+    [
+     46.11,
+     46.58
+    ],
+    [
+     44.71,
+     46.82
+    ],
+    [
+     43.3,
+     46.65
+    ],
+    [
+     41.99,
+     46.11
+    ],
+    [
+     34.55,
+     41.63
+    ],
+    [
+     25.64,
+     36.28
+    ],
+    [
+     23.54,
+     35.28
+    ],
+    [
+     21.57,
+     35.24
+    ]
+   ]
+  },
+  {
+   "tipo": "servicio",
+   "osm": "way/885017686",
+   "puntos": [
+    [
+     -81.27,
+     -25.12
+    ],
+    [
+     -67.11,
+     -15.8
+    ]
+   ]
+  },
+  {
+   "tipo": "servicio",
+   "osm": "way/885017687",
+   "puntos": [
+    [
+     -33.7,
+     -35.29
+    ],
+    [
+     -46.47,
+     -9.26
+    ],
+    [
+     -47.76,
+     -7.63
+    ],
+    [
+     -49.6,
+     -6.66
+    ],
+    [
+     -51.69,
+     -6.52
+    ],
+    [
+     -53.64,
+     -7.25
+    ],
+    [
+     -67.11,
+     -15.8
+    ]
+   ]
+  },
+  {
+   "tipo": "servicio",
+   "osm": "way/885017688",
+   "puntos": [
+    [
+     13.09,
+     -64.49
+    ],
+    [
+     4.33,
+     -59.39
+    ],
+    [
+     1.94,
+     -57.63
+    ],
+    [
+     -10.09,
+     -50.96
+    ],
+    [
+     -17.34,
+     -45.75
+    ],
+    [
+     -33.7,
+     -35.29
+    ]
+   ]
+  },
+  {
+   "tipo": "servicio",
+   "osm": "way/885755578",
+   "puntos": [
+    [
+     -137.89,
+     -71.63
+    ],
+    [
+     -126.78,
+     -89.96
+    ]
+   ]
+  }
+ ],
+ "arboles": [],
+ "entorno": {
+  "nota": "Derivado de la geometría de OSM con reglas fijas, sin imagen aérea ni visita: la barda, los árboles ilustrativos, las líneas de juego y los cajones son aproximaciones.",
+  "barda": {
+   "alto": 2.4,
+   "grueso": 0.25,
+   "tramos": [
+    [
+     [
+      158.57,
+      169.04
+     ],
+     [
+      77.89,
+      39.53
+     ]
+    ],
+    [
+     [
+      74.18,
+      33.59
+     ],
+     [
+      45.42,
+      -12.6
+     ]
+    ],
+    [
+     [
+      43.56,
+      -15.57
+     ],
+     [
+      15.08,
+      -61.29
+     ]
+    ],
+    [
+     [
+      11.38,
+      -67.23
+     ],
+     [
+      9.23,
+      -70.68
+     ],
+     [
+      -16.22,
+      -119.16
+     ],
+     [
+      -68.75,
+      -191.84
+     ],
+     [
+      -103.65,
+      -140.05
+     ],
+     [
+      -113.57,
+      -147.42
+     ],
+     [
+      -137.93,
+      -110.03
+     ]
+    ],
+    [
+     [
+      -144.04,
+      -99.15
+     ],
+     [
+      -145.19,
+      -97
+     ],
+     [
+      -172.77,
+      -38.83
+     ],
+     [
+      -14.27,
+      64.36
+     ],
+     [
+      67.18,
+      117.52
+     ],
+     [
+      58.91,
+      130.61
+     ],
+     [
+      56.33,
+      134.7
+     ],
+     [
+      132.75,
+      172.28
+     ],
+     [
+      172.78,
+      191.85
+     ],
+     [
+      160.42,
+      172.01
+     ]
+    ]
+   ],
+   "accesos": [
+    {
+     "x": 159.5,
+     "z": 170.53,
+     "ancho": 3.5,
+     "tipo": "peatonal",
+     "contorno": 0
+    },
+    {
+     "x": 76.04,
+     "z": 36.56,
+     "ancho": 7,
+     "tipo": "servicio",
+     "contorno": 0
+    },
+    {
+     "x": 44.49,
+     "z": -14.08,
+     "ancho": 3.5,
+     "tipo": "peatonal",
+     "contorno": 0
+    },
+    {
+     "x": 13.23,
+     "z": -64.26,
+     "ancho": 7,
+     "tipo": "servicio",
+     "contorno": 0
+    },
+    {
+     "x": -141.1,
+     "z": -104.65,
+     "ancho": 12.49,
+     "tipo": "servicio",
+     "contorno": 0
+    }
+   ],
+   "supuesto": "Aproximación: sigue el contorno del predio de OSM, con 2.4 m de alto estimados. Se abre donde un camino de OSM cruza el contorno o llega a menos de 3 m. Sin imagen aérea ni visita."
+  },
+  "arbolesIlustrativos": [
+   [
+    33.14,
+    68.71
+   ],
+   [
+    31.06,
+    77.27
+   ],
+   [
+    41.57,
+    91.67
+   ],
+   [
+    52.08,
+    100.42
+   ],
+   [
+    64.82,
+    109.19
+   ],
+   [
+    69.27,
+    128.33
+   ],
+   [
+    66.91,
+    135.09
+   ],
+   [
+    75.57,
+    103.84
+   ],
+   [
+    74.22,
+    112.03
+   ],
+   [
+    73.51,
+    116.11
+   ],
+   [
+    77,
+    128.52
+   ],
+   [
+    74.77,
+    134.46
+   ],
+   [
+    86.4,
+    108.22
+   ],
+   [
+    82.56,
+    116.94
+   ],
+   [
+    83.21,
+    125
+   ],
+   [
+    86.25,
+    134.13
+   ],
+   [
+    85.88,
+    142.78
+   ],
+   [
+    95.1,
+    116.85
+   ],
+   [
+    95.11,
+    127.73
+   ],
+   [
+    94.82,
+    133.19
+   ],
+   [
+    93.59,
+    145.18
+   ],
+   [
+    101.13,
+    126.47
+   ],
+   [
+    102.57,
+    136.29
+   ],
+   [
+    99.92,
+    141.59
+   ],
+   [
+    102.06,
+    153.64
+   ],
+   [
+    109.17,
+    142.7
+   ],
+   [
+    108.58,
+    153.16
+   ],
+   [
+    119.81,
+    150.96
+   ],
+   [
+    116.93,
+    160.59
+   ],
+   [
+    125.44,
+    160.22
+   ],
+   [
+    69.77,
+    54.66
+   ],
+   [
+    73.92,
+    62.09
+   ],
+   [
+    78.19,
+    55.8
+   ],
+   [
+    78.31,
+    61.63
+   ],
+   [
+    91.07,
+    74.43
+   ],
+   [
+    89.45,
+    78.36
+   ],
+   [
+    86.94,
+    87.06
+   ],
+   [
+    96.5,
+    88.33
+   ],
+   [
+    98.11,
+    97.97
+   ],
+   [
+    104.56,
+    90
+   ],
+   [
+    105.83,
+    98.72
+   ],
+   [
+    103.71,
+    103.55
+   ],
+   [
+    107.6,
+    114.2
+   ],
+   [
+    114.53,
+    105.94
+   ],
+   [
+    116.05,
+    115.78
+   ],
+   [
+    114.03,
+    124.71
+   ],
+   [
+    123.59,
+    122.73
+   ],
+   [
+    125.16,
+    133.14
+   ],
+   [
+    125.13,
+    141.22
+   ],
+   [
+    129.22,
+    138.49
+   ],
+   [
+    131.81,
+    150.83
+   ],
+   [
+    138.84,
+    149.56
+   ],
+   [
+    142.48,
+    155.36
+   ],
+   [
+    147.52,
+    163.64
+   ],
+   [
+    149.4,
+    175.35
+   ],
+   [
+    -35.15,
+    -54.31
+   ],
+   [
+    -25.19,
+    -60.26
+   ],
+   [
+    -28.04,
+    -51.2
+   ],
+   [
+    -19.75,
+    -52.62
+   ],
+   [
+    -38.67,
+    -80.37
+   ],
+   [
+    -39.6,
+    -73.2
+   ],
+   [
+    -50,
+    -89.48
+   ],
+   [
+    -58.44,
+    22.58
+   ],
+   [
+    -57.64,
+    27.51
+   ],
+   [
+    -50.19,
+    10.97
+   ],
+   [
+    -48.83,
+    19.67
+   ],
+   [
+    -39.68,
+    5.49
+   ],
+   [
+    -23.57,
+    44.08
+   ],
+   [
+    -16.36,
+    44.18
+   ],
+   [
+    -18.22,
+    53.42
+   ],
+   [
+    -9.12,
+    47.06
+   ],
+   [
+    -6.8,
+    53.64
+   ],
+   [
+    30.19,
+    25.04
+   ],
+   [
+    52.96,
+    19.2
+   ],
+   [
+    54.36,
+    25.92
+   ],
+   [
+    53.82,
+    33.54
+   ],
+   [
+    61.12,
+    32.19
+   ],
+   [
+    -7.56,
+    -32.84
+   ],
+   [
+    1.4,
+    -42.65
+   ],
+   [
+    -2.1,
+    -33.57
+   ],
+   [
+    7.37,
+    -44.73
+   ],
+   [
+    7.25,
+    -32.99
+   ],
+   [
+    10.65,
+    -25.38
+   ],
+   [
+    18.36,
+    -41.1
+   ],
+   [
+    14.51,
+    -32.49
+   ],
+   [
+    18.74,
+    -26.43
+   ],
+   [
+    17.51,
+    -17.71
+   ],
+   [
+    23.75,
+    -23.69
+   ],
+   [
+    27.68,
+    -19.09
+   ],
+   [
+    -31.59,
+    -15.8
+   ],
+   [
+    -22.24,
+    -34.57
+   ],
+   [
+    -36.24,
+    -6.25
+   ]
+  ],
+  "detallesZonas": {
+   "fuente": "Croquis de Instalaciones de la ESIA Ticomán y sus planos por nivel (sitio oficial del IPN, consulta del 24 de diciembre de 2026) y OpenStreetMap vía Overture Maps.",
+   "notaSuperficies": "Superficies del croquis oficial (croquis oficial de la ESIA Ticomán), en posición aproximada.",
+   "ajuste": {
+    "controles": 12,
+    "rmsAfinMetros": 7.77,
+    "errorValidacionMetros": 9.59,
+    "errorMaximoMetros": 24.88
+   },
+   "claros": [],
+   "setos": [],
+   "superficiesExtra": [
+    {
+     "id": "andador-acceso",
+     "tipo": "plaza",
+     "nombre": "Andador del acceso peatonal",
+     "y": 0.105,
+     "nota": "croquis oficial de la ESIA Ticomán",
+     "poligono": [
+      [
+       45.6,
+       -11.6
+      ],
+      [
+       43,
+       -16
+      ],
+      [
+       27.5,
+       -8
+      ],
+      [
+       27.5,
+       -3
+      ]
+     ]
+    }
+   ],
+   "anexosObservados": [],
+   "equiposAzoteaExtra": [],
+   "singulares": [],
+   "rotulosExtra": [
+    {
+     "edificioId": "aulas",
+     "texto": "ESIA",
+     "color": "#1f4a94",
+     "ancho": 8,
+     "bajada": 5.2,
+     "x": -123,
+     "z": -36.21,
+     "giroY": 2.6149800961527307,
+     "fuente": "Foto oficial de la fachada en la página Instalaciones"
+    }
+   ],
+   "arbolesCroquis": [],
+   "piezas": [
+    {
+     "grupo": "torre-de-agua",
+     "forma": "cilindro",
+     "x": -0.3,
+     "z": -41,
+     "radio": 3.3,
+     "base": 0,
+     "alto": 0.4,
+     "color": "#cfcabd",
+     "giro": 0,
+     "fuente": "OSM way/1034620559 (man_made=water_tower); forma según foto oficial, altura estimada"
+    },
+    {
+     "grupo": "torre-de-agua",
+     "forma": "cilindro",
+     "x": -0.3,
+     "z": -41,
+     "radio": 1.15,
+     "base": 0.4,
+     "alto": 7,
+     "color": "#ecebe6",
+     "giro": 0,
+     "fuente": "OSM way/1034620559 (man_made=water_tower); forma según foto oficial, altura estimada"
+    },
+    {
+     "grupo": "torre-de-agua",
+     "forma": "cilindro",
+     "x": -0.3,
+     "z": -41,
+     "radio": 2.4,
+     "base": 7.4,
+     "alto": 0.5,
+     "color": "#ecebe6",
+     "giro": 0,
+     "fuente": "OSM way/1034620559 (man_made=water_tower); forma según foto oficial, altura estimada"
+    },
+    {
+     "grupo": "torre-de-agua",
+     "forma": "cilindro",
+     "x": -0.3,
+     "z": -41,
+     "radio": 3.2,
+     "base": 7.9,
+     "alto": 2.4,
+     "color": "#f2f1ec",
+     "giro": 0,
+     "fuente": "OSM way/1034620559 (man_made=water_tower); forma según foto oficial, altura estimada"
+    },
+    {
+     "grupo": "torre-de-agua",
+     "forma": "cilindro",
+     "x": -0.3,
+     "z": -41,
+     "radio": 3.24,
+     "base": 8.9,
+     "alto": 0.35,
+     "color": "#1f4a94",
+     "giro": 0,
+     "fuente": "OSM way/1034620559 (man_made=water_tower); forma según foto oficial, altura estimada"
+    },
+    {
+     "grupo": "torre-de-agua",
+     "forma": "cilindro",
+     "x": -0.3,
+     "z": -41,
+     "radio": 2.3,
+     "base": 10.3,
+     "alto": 0.55,
+     "color": "#ecebe6",
+     "giro": 0,
+     "fuente": "OSM way/1034620559 (man_made=water_tower); forma según foto oficial, altura estimada"
+    },
+    {
+     "grupo": "portico-acceso",
+     "forma": "caja",
+     "x": 39.05,
+     "z": -17.65,
+     "ancho": 3.61,
+     "fondo": 0.4,
+     "base": 0,
+     "alto": 2.85,
+     "giro": 3.0509,
+     "color": "#e4e1d8",
+     "fuente": "Dos muros curvos en el acceso peatonal del croquis oficial; tamaño estimado"
+    },
+    {
+     "grupo": "portico-acceso",
+     "forma": "caja",
+     "x": 35.9,
+     "z": -16.6,
+     "ancho": 3.8,
+     "fondo": 0.4,
+     "base": 0,
+     "alto": 3.2,
+     "giro": 2.6012,
+     "color": "#e4e1d8",
+     "fuente": "Dos muros curvos en el acceso peatonal del croquis oficial; tamaño estimado"
+    },
+    {
+     "grupo": "portico-acceso",
+     "forma": "caja",
+     "x": 33.5,
+     "z": -14.2,
+     "ancho": 3.8,
+     "fondo": 0.4,
+     "base": 0,
+     "alto": 2.85,
+     "giro": 2.1112,
+     "color": "#e4e1d8",
+     "fuente": "Dos muros curvos en el acceso peatonal del croquis oficial; tamaño estimado"
+    },
+    {
+     "grupo": "portico-acceso-b",
+     "forma": "caja",
+     "x": 46.65,
+     "z": -4.5,
+     "ancho": 3.77,
+     "fondo": 0.4,
+     "base": 0,
+     "alto": 2.85,
+     "giro": 2.295,
+     "color": "#e4e1d8",
+     "fuente": "Dos muros curvos en el acceso peatonal del croquis oficial; tamaño estimado"
+    },
+    {
+     "grupo": "portico-acceso-b",
+     "forma": "caja",
+     "x": 43.85,
+     "z": -2.55,
+     "ancho": 3.85,
+     "fondo": 0.4,
+     "base": 0,
+     "alto": 3.2,
+     "giro": 2.7662999999999998,
+     "color": "#e4e1d8",
+     "fuente": "Dos muros curvos en el acceso peatonal del croquis oficial; tamaño estimado"
+    },
+    {
+     "grupo": "portico-acceso-b",
+     "forma": "caja",
+     "x": 40.5,
+     "z": -2.1,
+     "ancho": 3.72,
+     "fondo": 0.4,
+     "base": 0,
+     "alto": 2.85,
+     "giro": -3.0244999999999997,
+     "color": "#e4e1d8",
+     "fuente": "Dos muros curvos en el acceso peatonal del croquis oficial; tamaño estimado"
+    },
+    {
+     "grupo": "subestacion",
+     "forma": "prisma",
+     "poligono": [
+      [
+       -103.4,
+       -6
+      ],
+      [
+       -99.4,
+       -3.7
+      ],
+      [
+       -93.2,
+       -13.6
+      ],
+      [
+       -97.2,
+       -16.2
+      ]
+     ],
+     "base": 0,
+     "alto": 2.6,
+     "color": "#c9c7c0",
+     "giro": 0,
+     "fuente": "OSM way/1176705431 (power=substation); altura estimada"
+    },
+    {
+     "grupo": "techumbre-motos",
+     "forma": "caja",
+     "x": -141.1,
+     "z": -52.3,
+     "ancho": 0.16,
+     "fondo": 0.16,
+     "base": 0,
+     "alto": 2.5,
+     "giro": 0,
+     "color": "#4b5054",
+     "fuente": "OSM way/335488359 (bicycle_parking); techumbre según foto oficial, posición por confirmar"
+    },
+    {
+     "grupo": "techumbre-motos",
+     "forma": "caja",
+     "x": -142.8,
+     "z": -49.5,
+     "ancho": 0.16,
+     "fondo": 0.16,
+     "base": 0,
+     "alto": 2.5,
+     "giro": 0,
+     "color": "#4b5054",
+     "fuente": "OSM way/335488359 (bicycle_parking); techumbre según foto oficial, posición por confirmar"
+    },
+    {
+     "grupo": "techumbre-motos",
+     "forma": "caja",
+     "x": -129.4,
+     "z": -41.5,
+     "ancho": 0.16,
+     "fondo": 0.16,
+     "base": 0,
+     "alto": 2.5,
+     "giro": 0,
+     "color": "#4b5054",
+     "fuente": "OSM way/335488359 (bicycle_parking); techumbre según foto oficial, posición por confirmar"
+    },
+    {
+     "grupo": "techumbre-motos",
+     "forma": "caja",
+     "x": -127.7,
+     "z": -44.4,
+     "ancho": 0.16,
+     "fondo": 0.16,
+     "base": 0,
+     "alto": 2.5,
+     "giro": 0,
+     "color": "#4b5054",
+     "fuente": "OSM way/335488359 (bicycle_parking); techumbre según foto oficial, posición por confirmar"
+    },
+    {
+     "grupo": "techumbre-motos",
+     "forma": "prisma",
+     "poligono": [
+      [
+       -141.1,
+       -52.3
+      ],
+      [
+       -142.8,
+       -49.5
+      ],
+      [
+       -129.4,
+       -41.5
+      ],
+      [
+       -127.7,
+       -44.4
+      ]
+     ],
+     "base": 2.5,
+     "alto": 0.15,
+     "color": "#aeb4b8",
+     "giro": 0,
+     "fuente": "OSM way/335488359 (bicycle_parking); techumbre según foto oficial, posición por confirmar"
+    },
+    {
+     "grupo": "mesas-cafeteria-1",
+     "forma": "caja",
+     "x": -37.5,
+     "z": -76,
+     "ancho": 0.5,
+     "fondo": 0.4,
+     "base": 0,
+     "alto": 0.72,
+     "giro": 0.55,
+     "color": "#c9c6bd",
+     "fuente": "Símbolo de mesas del croquis oficial, posición aproximada"
+    },
+    {
+     "grupo": "mesas-cafeteria-1",
+     "forma": "caja",
+     "x": -37.5,
+     "z": -76,
+     "ancho": 1.6,
+     "fondo": 0.8,
+     "base": 0.72,
+     "alto": 0.08,
+     "giro": 0.55,
+     "color": "#c9c6bd",
+     "fuente": "Símbolo de mesas del croquis oficial, posición aproximada"
+    },
+    {
+     "grupo": "mesas-cafeteria-1",
+     "forma": "caja",
+     "x": -37.05571585540894,
+     "z": -76.72464584375058,
+     "ancho": 1.5,
+     "fondo": 0.35,
+     "base": 0,
+     "alto": 0.44,
+     "giro": 0.55,
+     "color": "#c9c6bd",
+     "fuente": "Símbolo de mesas del croquis oficial, posición aproximada"
+    },
+    {
+     "grupo": "mesas-cafeteria-1",
+     "forma": "caja",
+     "x": -37.94428414459106,
+     "z": -75.27535415624942,
+     "ancho": 1.5,
+     "fondo": 0.35,
+     "base": 0,
+     "alto": 0.44,
+     "giro": 0.55,
+     "color": "#c9c6bd",
+     "fuente": "Símbolo de mesas del croquis oficial, posición aproximada"
+    },
+    {
+     "grupo": "mesas-cafeteria-2",
+     "forma": "caja",
+     "x": -33,
+     "z": -79.5,
+     "ancho": 0.5,
+     "fondo": 0.4,
+     "base": 0,
+     "alto": 0.72,
+     "giro": 0.55,
+     "color": "#c9c6bd",
+     "fuente": "Símbolo de mesas del croquis oficial, posición aproximada"
+    },
+    {
+     "grupo": "mesas-cafeteria-2",
+     "forma": "caja",
+     "x": -33,
+     "z": -79.5,
+     "ancho": 1.6,
+     "fondo": 0.8,
+     "base": 0.72,
+     "alto": 0.08,
+     "giro": 0.55,
+     "color": "#c9c6bd",
+     "fuente": "Símbolo de mesas del croquis oficial, posición aproximada"
+    },
+    {
+     "grupo": "mesas-cafeteria-2",
+     "forma": "caja",
+     "x": -32.55571585540894,
+     "z": -80.22464584375058,
+     "ancho": 1.5,
+     "fondo": 0.35,
+     "base": 0,
+     "alto": 0.44,
+     "giro": 0.55,
+     "color": "#c9c6bd",
+     "fuente": "Símbolo de mesas del croquis oficial, posición aproximada"
+    },
+    {
+     "grupo": "mesas-cafeteria-2",
+     "forma": "caja",
+     "x": -33.44428414459106,
+     "z": -78.77535415624942,
+     "ancho": 1.5,
+     "fondo": 0.35,
+     "base": 0,
+     "alto": 0.44,
+     "giro": 0.55,
+     "color": "#c9c6bd",
+     "fuente": "Símbolo de mesas del croquis oficial, posición aproximada"
+    },
+    {
+     "grupo": "mesas-cafeteria-3",
+     "forma": "caja",
+     "x": -41,
+     "z": -81.5,
+     "ancho": 0.5,
+     "fondo": 0.4,
+     "base": 0,
+     "alto": 0.72,
+     "giro": 0.55,
+     "color": "#c9c6bd",
+     "fuente": "Símbolo de mesas del croquis oficial, posición aproximada"
+    },
+    {
+     "grupo": "mesas-cafeteria-3",
+     "forma": "caja",
+     "x": -41,
+     "z": -81.5,
+     "ancho": 1.6,
+     "fondo": 0.8,
+     "base": 0.72,
+     "alto": 0.08,
+     "giro": 0.55,
+     "color": "#c9c6bd",
+     "fuente": "Símbolo de mesas del croquis oficial, posición aproximada"
+    },
+    {
+     "grupo": "mesas-cafeteria-3",
+     "forma": "caja",
+     "x": -40.55571585540894,
+     "z": -82.22464584375058,
+     "ancho": 1.5,
+     "fondo": 0.35,
+     "base": 0,
+     "alto": 0.44,
+     "giro": 0.55,
+     "color": "#c9c6bd",
+     "fuente": "Símbolo de mesas del croquis oficial, posición aproximada"
+    },
+    {
+     "grupo": "mesas-cafeteria-3",
+     "forma": "caja",
+     "x": -41.44428414459106,
+     "z": -80.77535415624942,
+     "ancho": 1.5,
+     "fondo": 0.35,
+     "base": 0,
+     "alto": 0.44,
+     "giro": 0.55,
+     "color": "#c9c6bd",
+     "fuente": "Símbolo de mesas del croquis oficial, posición aproximada"
+    },
+    {
+     "grupo": "mesas-gobierno-1",
+     "forma": "caja",
+     "x": -38,
+     "z": -7.5,
+     "ancho": 0.5,
+     "fondo": 0.4,
+     "base": 0,
+     "alto": 0.72,
+     "giro": 0.55,
+     "color": "#c9c6bd",
+     "fuente": "Símbolo de mesas del croquis oficial, posición aproximada"
+    },
+    {
+     "grupo": "mesas-gobierno-1",
+     "forma": "caja",
+     "x": -38,
+     "z": -7.5,
+     "ancho": 1.6,
+     "fondo": 0.8,
+     "base": 0.72,
+     "alto": 0.08,
+     "giro": 0.55,
+     "color": "#c9c6bd",
+     "fuente": "Símbolo de mesas del croquis oficial, posición aproximada"
+    },
+    {
+     "grupo": "mesas-gobierno-1",
+     "forma": "caja",
+     "x": -37.55571585540894,
+     "z": -8.22464584375058,
+     "ancho": 1.5,
+     "fondo": 0.35,
+     "base": 0,
+     "alto": 0.44,
+     "giro": 0.55,
+     "color": "#c9c6bd",
+     "fuente": "Símbolo de mesas del croquis oficial, posición aproximada"
+    },
+    {
+     "grupo": "mesas-gobierno-1",
+     "forma": "caja",
+     "x": -38.44428414459106,
+     "z": -6.775354156249421,
+     "ancho": 1.5,
+     "fondo": 0.35,
+     "base": 0,
+     "alto": 0.44,
+     "giro": 0.55,
+     "color": "#c9c6bd",
+     "fuente": "Símbolo de mesas del croquis oficial, posición aproximada"
+    },
+    {
+     "grupo": "mesas-gobierno-2",
+     "forma": "caja",
+     "x": -33.5,
+     "z": -5.2,
+     "ancho": 0.5,
+     "fondo": 0.4,
+     "base": 0,
+     "alto": 0.72,
+     "giro": 0.55,
+     "color": "#c9c6bd",
+     "fuente": "Símbolo de mesas del croquis oficial, posición aproximada"
+    },
+    {
+     "grupo": "mesas-gobierno-2",
+     "forma": "caja",
+     "x": -33.5,
+     "z": -5.2,
+     "ancho": 1.6,
+     "fondo": 0.8,
+     "base": 0.72,
+     "alto": 0.08,
+     "giro": 0.55,
+     "color": "#c9c6bd",
+     "fuente": "Símbolo de mesas del croquis oficial, posición aproximada"
+    },
+    {
+     "grupo": "mesas-gobierno-2",
+     "forma": "caja",
+     "x": -33.05571585540894,
+     "z": -5.9246458437505805,
+     "ancho": 1.5,
+     "fondo": 0.35,
+     "base": 0,
+     "alto": 0.44,
+     "giro": 0.55,
+     "color": "#c9c6bd",
+     "fuente": "Símbolo de mesas del croquis oficial, posición aproximada"
+    },
+    {
+     "grupo": "mesas-gobierno-2",
+     "forma": "caja",
+     "x": -33.94428414459106,
+     "z": -4.47535415624942,
+     "ancho": 1.5,
+     "fondo": 0.35,
+     "base": 0,
+     "alto": 0.44,
+     "giro": 0.55,
+     "color": "#c9c6bd",
+     "fuente": "Símbolo de mesas del croquis oficial, posición aproximada"
+    },
+    {
+     "grupo": "banca-osm-1",
+     "forma": "caja",
+     "x": 40.33,
+     "z": 29.07,
+     "ancho": 1.7,
+     "fondo": 0.4,
+     "base": 0,
+     "alto": 0.4,
+     "giro": 0.55,
+     "color": "#a9a59a",
+     "fuente": "OSM node/10292556811"
+    },
+    {
+     "grupo": "banca-osm-1",
+     "forma": "caja",
+     "x": 40.33,
+     "z": 29.07,
+     "ancho": 1.8,
+     "fondo": 0.5,
+     "base": 0.4,
+     "alto": 0.07,
+     "giro": 0.55,
+     "color": "#8a6a4a",
+     "fuente": "OSM node/10292556811"
+    },
+    {
+     "grupo": "banca-osm-2",
+     "forma": "caja",
+     "x": 37.7,
+     "z": 24.18,
+     "ancho": 1.7,
+     "fondo": 0.4,
+     "base": 0,
+     "alto": 0.4,
+     "giro": 0.55,
+     "color": "#a9a59a",
+     "fuente": "OSM node/10292556812"
+    },
+    {
+     "grupo": "banca-osm-2",
+     "forma": "caja",
+     "x": 37.7,
+     "z": 24.18,
+     "ancho": 1.8,
+     "fondo": 0.5,
+     "base": 0.4,
+     "alto": 0.07,
+     "giro": 0.55,
+     "color": "#8a6a4a",
+     "fuente": "OSM node/10292556812"
+    },
+    {
+     "grupo": "banca-osm-3",
+     "forma": "caja",
+     "x": 37.22,
+     "z": 28.24,
+     "ancho": 1.7,
+     "fondo": 0.4,
+     "base": 0,
+     "alto": 0.4,
+     "giro": 0.55,
+     "color": "#a9a59a",
+     "fuente": "OSM node/10292556909"
+    },
+    {
+     "grupo": "banca-osm-3",
+     "forma": "caja",
+     "x": 37.22,
+     "z": 28.24,
+     "ancho": 1.8,
+     "fondo": 0.5,
+     "base": 0.4,
+     "alto": 0.07,
+     "giro": 0.55,
+     "color": "#8a6a4a",
+     "fuente": "OSM node/10292556909"
+    },
+    {
+     "grupo": "banca-osm-4",
+     "forma": "caja",
+     "x": 41.62,
+     "z": 25.38,
+     "ancho": 1.7,
+     "fondo": 0.4,
+     "base": 0,
+     "alto": 0.4,
+     "giro": 0.55,
+     "color": "#a9a59a",
+     "fuente": "OSM node/10292557009"
+    },
+    {
+     "grupo": "banca-osm-4",
+     "forma": "caja",
+     "x": 41.62,
+     "z": 25.38,
+     "ancho": 1.8,
+     "fondo": 0.5,
+     "base": 0.4,
+     "alto": 0.07,
+     "giro": 0.55,
+     "color": "#8a6a4a",
+     "fuente": "OSM node/10292557009"
+    },
+    {
+     "grupo": "banca-osm-5",
+     "forma": "caja",
+     "x": 59.88,
+     "z": 75.13,
+     "ancho": 1.7,
+     "fondo": 0.4,
+     "base": 0,
+     "alto": 0.4,
+     "giro": 0.55,
+     "color": "#a9a59a",
+     "fuente": "OSM node/10675462008"
+    },
+    {
+     "grupo": "banca-osm-5",
+     "forma": "caja",
+     "x": 59.88,
+     "z": 75.13,
+     "ancho": 1.8,
+     "fondo": 0.5,
+     "base": 0.4,
+     "alto": 0.07,
+     "giro": 0.55,
+     "color": "#8a6a4a",
+     "fuente": "OSM node/10675462008"
+    },
+    {
+     "grupo": "banca-osm-6",
+     "forma": "caja",
+     "x": 57.26,
+     "z": 73.88,
+     "ancho": 1.7,
+     "fondo": 0.4,
+     "base": 0,
+     "alto": 0.4,
+     "giro": 0.55,
+     "color": "#a9a59a",
+     "fuente": "OSM node/10675462009"
+    },
+    {
+     "grupo": "banca-osm-6",
+     "forma": "caja",
+     "x": 57.26,
+     "z": 73.88,
+     "ancho": 1.8,
+     "fondo": 0.5,
+     "base": 0.4,
+     "alto": 0.07,
+     "giro": 0.55,
+     "color": "#8a6a4a",
+     "fuente": "OSM node/10675462009"
+    },
+    {
+     "grupo": "banca-osm-7",
+     "forma": "caja",
+     "x": 57.61,
+     "z": 78.69,
+     "ancho": 1.7,
+     "fondo": 0.4,
+     "base": 0,
+     "alto": 0.4,
+     "giro": 0.55,
+     "color": "#a9a59a",
+     "fuente": "OSM node/10847129708"
+    },
+    {
+     "grupo": "banca-osm-7",
+     "forma": "caja",
+     "x": 57.61,
+     "z": 78.69,
+     "ancho": 1.8,
+     "fondo": 0.5,
+     "base": 0.4,
+     "alto": 0.07,
+     "giro": 0.55,
+     "color": "#8a6a4a",
+     "fuente": "OSM node/10847129708"
+    },
+    {
+     "grupo": "banca-osm-8",
+     "forma": "caja",
+     "x": 55.17,
+     "z": 77.39,
+     "ancho": 1.7,
+     "fondo": 0.4,
+     "base": 0,
+     "alto": 0.4,
+     "giro": 0.55,
+     "color": "#a9a59a",
+     "fuente": "OSM node/10847129709"
+    },
+    {
+     "grupo": "banca-osm-8",
+     "forma": "caja",
+     "x": 55.17,
+     "z": 77.39,
+     "ancho": 1.8,
+     "fondo": 0.5,
+     "base": 0.4,
+     "alto": 0.07,
+     "giro": 0.55,
+     "color": "#8a6a4a",
+     "fuente": "OSM node/10847129709"
+    },
+    {
+     "grupo": "banca-osm-9",
+     "forma": "caja",
+     "x": 54.42,
+     "z": 82.27,
+     "ancho": 1.7,
+     "fondo": 0.4,
+     "base": 0,
+     "alto": 0.4,
+     "giro": 0.55,
+     "color": "#a9a59a",
+     "fuente": "OSM node/10847152805"
+    },
+    {
+     "grupo": "banca-osm-9",
+     "forma": "caja",
+     "x": 54.42,
+     "z": 82.27,
+     "ancho": 1.8,
+     "fondo": 0.5,
+     "base": 0.4,
+     "alto": 0.07,
+     "giro": 0.55,
+     "color": "#8a6a4a",
+     "fuente": "OSM node/10847152805"
+    }
+   ]
+  },
+  "canchas": [
+   {
+    "osm": "way/335487034",
+    "deporte": "basketball",
+    "rectangular": true,
+    "centro": [
+     48.51,
+     73.28
+    ],
+    "largo": 33.32,
+    "ancho": 19.09,
+    "angulo": 2.1471
+   },
+   {
+    "osm": "way/335487035",
+    "deporte": "basketball",
+    "rectangular": true,
+    "centro": [
+     65.71,
+     84.46
+    ],
+    "largo": 33.32,
+    "ancho": 21.95,
+    "angulo": 2.1469
+   }
+  ],
+  "cajones": [
+   {
+    "osm": "way/1088053648",
+    "rayas": [
+     [
+      31.43,
+      65.32,
+      27.19,
+      62.67
+     ],
+     [
+      30.1,
+      67.44,
+      25.86,
+      64.78
+     ],
+     [
+      28.77,
+      69.56,
+      24.53,
+      66.9
+     ],
+     [
+      27.44,
+      71.68,
+      23.21,
+      69.02
+     ],
+     [
+      26.11,
+      73.79,
+      21.88,
+      71.14
+     ],
+     [
+      24.79,
+      75.91,
+      20.55,
+      73.26
+     ],
+     [
+      23.46,
+      78.03,
+      19.22,
+      75.37
+     ],
+     [
+      22.13,
+      80.15,
+      17.89,
+      77.49
+     ],
+     [
+      32.73,
+      42.53,
+      28.49,
+      39.88
+     ],
+     [
+      31.4,
+      44.65,
+      27.17,
+      42
+     ],
+     [
+      30.07,
+      46.77,
+      25.84,
+      44.11
+     ],
+     [
+      28.75,
+      48.89,
+      24.51,
+      46.23
+     ],
+     [
+      27.42,
+      51.01,
+      23.18,
+      48.35
+     ],
+     [
+      26.09,
+      53.12,
+      21.85,
+      50.47
+     ],
+     [
+      24.76,
+      55.24,
+      20.53,
+      52.59
+     ],
+     [
+      23.43,
+      57.36,
+      19.2,
+      54.7
+     ],
+     [
+      22.11,
+      59.48,
+      17.87,
+      56.82
+     ],
+     [
+      20.78,
+      61.6,
+      16.54,
+      58.94
+     ],
+     [
+      19.45,
+      63.71,
+      15.21,
+      61.06
+     ],
+     [
+      18.12,
+      65.83,
+      13.89,
+      63.18
+     ],
+     [
+      16.79,
+      67.95,
+      12.56,
+      65.29
+     ],
+     [
+      15.47,
+      70.07,
+      11.23,
+      67.41
+     ],
+     [
+      14.14,
+      72.19,
+      9.9,
+      69.53
+     ],
+     [
+      12.81,
+      74.31,
+      8.57,
+      71.65
+     ],
+     [
+      28.49,
+      39.88,
+      24.26,
+      37.22
+     ],
+     [
+      27.17,
+      42,
+      22.93,
+      39.34
+     ],
+     [
+      25.84,
+      44.11,
+      21.6,
+      41.46
+     ],
+     [
+      24.51,
+      46.23,
+      20.27,
+      43.58
+     ],
+     [
+      23.18,
+      48.35,
+      18.95,
+      45.69
+     ],
+     [
+      21.85,
+      50.47,
+      17.62,
+      47.81
+     ],
+     [
+      20.53,
+      52.59,
+      16.29,
+      49.93
+     ],
+     [
+      19.2,
+      54.7,
+      14.96,
+      52.05
+     ],
+     [
+      17.87,
+      56.82,
+      13.63,
+      54.17
+     ],
+     [
+      16.54,
+      58.94,
+      12.31,
+      56.28
+     ],
+     [
+      15.21,
+      61.06,
+      10.98,
+      58.4
+     ],
+     [
+      13.89,
+      63.18,
+      9.65,
+      60.52
+     ],
+     [
+      12.56,
+      65.29,
+      8.32,
+      62.64
+     ],
+     [
+      11.23,
+      67.41,
+      6.99,
+      64.76
+     ],
+     [
+      9.9,
+      69.53,
+      5.67,
+      66.87
+     ],
+     [
+      8.57,
+      71.65,
+      4.34,
+      68.99
+     ],
+     [
+      19.17,
+      34.03,
+      14.94,
+      31.38
+     ],
+     [
+      17.85,
+      36.15,
+      13.61,
+      33.5
+     ],
+     [
+      16.52,
+      38.27,
+      12.28,
+      35.61
+     ],
+     [
+      15.19,
+      40.39,
+      10.95,
+      37.73
+     ],
+     [
+      13.86,
+      42.51,
+      9.63,
+      39.85
+     ],
+     [
+      12.53,
+      44.62,
+      8.3,
+      41.97
+     ],
+     [
+      11.21,
+      46.74,
+      6.97,
+      44.09
+     ],
+     [
+      9.88,
+      48.86,
+      5.64,
+      46.2
+     ],
+     [
+      8.55,
+      50.98,
+      4.31,
+      48.32
+     ],
+     [
+      7.22,
+      53.1,
+      2.99,
+      50.44
+     ],
+     [
+      5.89,
+      55.22,
+      1.66,
+      52.56
+     ],
+     [
+      4.57,
+      57.33,
+      0.33,
+      54.68
+     ],
+     [
+      3.24,
+      59.45,
+      -1,
+      56.8
+     ],
+     [
+      1.91,
+      61.57,
+      -2.33,
+      58.91
+     ],
+     [
+      0.58,
+      63.69,
+      -3.65,
+      61.03
+     ],
+     [
+      -0.75,
+      65.81,
+      -4.98,
+      63.15
+     ]
+    ],
+    "plazas": [
+     [
+      28.64,
+      65.05,
+      3.7016
+     ],
+     [
+      27.32,
+      67.17,
+      3.7016
+     ],
+     [
+      25.99,
+      69.29,
+      3.7016
+     ],
+     [
+      24.66,
+      71.41,
+      3.7016
+     ],
+     [
+      23.33,
+      73.52,
+      3.7016
+     ],
+     [
+      22,
+      75.64,
+      3.7016
+     ],
+     [
+      20.68,
+      77.76,
+      3.7016
+     ],
+     [
+      29.95,
+      42.26,
+      3.7016
+     ],
+     [
+      28.62,
+      44.38,
+      3.7016
+     ],
+     [
+      27.29,
+      46.5,
+      3.7016
+     ],
+     [
+      25.96,
+      48.62,
+      3.7016
+     ],
+     [
+      24.64,
+      50.74,
+      3.7016
+     ],
+     [
+      23.31,
+      52.85,
+      3.7016
+     ],
+     [
+      21.98,
+      54.97,
+      3.7016
+     ],
+     [
+      20.65,
+      57.09,
+      3.7016
+     ],
+     [
+      19.32,
+      59.21,
+      3.7016
+     ],
+     [
+      18,
+      61.33,
+      3.7016
+     ],
+     [
+      16.67,
+      63.45,
+      3.7016
+     ],
+     [
+      15.34,
+      65.56,
+      3.7016
+     ],
+     [
+      14.01,
+      67.68,
+      3.7016
+     ],
+     [
+      12.68,
+      69.8,
+      3.7016
+     ],
+     [
+      11.36,
+      71.92,
+      3.7016
+     ],
+     [
+      25.71,
+      39.61,
+      3.7016
+     ],
+     [
+      24.38,
+      41.73,
+      3.7016
+     ],
+     [
+      23.06,
+      43.84,
+      3.7016
+     ],
+     [
+      21.73,
+      45.96,
+      3.7016
+     ],
+     [
+      20.4,
+      48.08,
+      3.7016
+     ],
+     [
+      19.07,
+      50.2,
+      3.7016
+     ],
+     [
+      17.74,
+      52.32,
+      3.7016
+     ],
+     [
+      16.42,
+      54.44,
+      3.7016
+     ],
+     [
+      15.09,
+      56.55,
+      3.7016
+     ],
+     [
+      13.76,
+      58.67,
+      3.7016
+     ],
+     [
+      12.43,
+      60.79,
+      3.7016
+     ],
+     [
+      11.1,
+      62.91,
+      3.7016
+     ],
+     [
+      9.78,
+      65.03,
+      3.7016
+     ],
+     [
+      8.45,
+      67.14,
+      3.7016
+     ],
+     [
+      7.12,
+      69.26,
+      3.7016
+     ],
+     [
+      16.39,
+      33.77,
+      3.7016
+     ],
+     [
+      15.06,
+      35.88,
+      3.7016
+     ],
+     [
+      13.74,
+      38,
+      3.7016
+     ],
+     [
+      12.41,
+      40.12,
+      3.7016
+     ],
+     [
+      11.08,
+      42.24,
+      3.7016
+     ],
+     [
+      9.75,
+      44.36,
+      3.7016
+     ],
+     [
+      8.42,
+      46.47,
+      3.7016
+     ],
+     [
+      7.1,
+      48.59,
+      3.7016
+     ],
+     [
+      5.77,
+      50.71,
+      3.7016
+     ],
+     [
+      4.44,
+      52.83,
+      3.7016
+     ],
+     [
+      3.11,
+      54.95,
+      3.7016
+     ],
+     [
+      1.78,
+      57.06,
+      3.7016
+     ],
+     [
+      0.46,
+      59.18,
+      3.7016
+     ],
+     [
+      -0.87,
+      61.3,
+      3.7016
+     ],
+     [
+      -2.2,
+      63.42,
+      3.7016
+     ]
+    ]
+   },
+   {
+    "osm": "way/1088053649",
+    "rayas": [
+     [
+      -48.45,
+      5.47,
+      -45.85,
+      1.2
+     ],
+     [
+      -50.59,
+      4.17,
+      -47.99,
+      -0.1
+     ],
+     [
+      -52.72,
+      2.87,
+      -50.12,
+      -1.4
+     ],
+     [
+      -54.86,
+      1.57,
+      -52.26,
+      -2.7
+     ],
+     [
+      -57,
+      0.27,
+      -54.4,
+      -4
+     ],
+     [
+      -59.13,
+      -1.03,
+      -56.53,
+      -5.3
+     ],
+     [
+      -61.27,
+      -2.33,
+      -58.67,
+      -6.6
+     ],
+     [
+      -63.4,
+      -3.63,
+      -60.8,
+      -7.9
+     ],
+     [
+      -65.54,
+      -4.93,
+      -62.94,
+      -9.2
+     ],
+     [
+      -67.67,
+      -6.23,
+      -65.07,
+      -10.5
+     ],
+     [
+      -69.81,
+      -7.53,
+      -67.21,
+      -11.8
+     ],
+     [
+      -71.94,
+      -8.83,
+      -69.34,
+      -13.1
+     ],
+     [
+      -74.08,
+      -10.13,
+      -71.48,
+      -14.4
+     ],
+     [
+      -76.21,
+      -11.43,
+      -73.61,
+      -15.7
+     ],
+     [
+      -78.35,
+      -12.73,
+      -75.75,
+      -17
+     ],
+     [
+      -80.49,
+      -14.03,
+      -77.89,
+      -18.3
+     ],
+     [
+      -82.62,
+      -15.33,
+      -80.02,
+      -19.6
+     ],
+     [
+      -84.76,
+      -16.63,
+      -82.16,
+      -20.9
+     ],
+     [
+      -86.89,
+      -17.93,
+      -84.29,
+      -22.2
+     ],
+     [
+      -89.03,
+      -19.23,
+      -86.43,
+      -23.5
+     ],
+     [
+      -91.16,
+      -20.53,
+      -88.56,
+      -24.8
+     ],
+     [
+      -93.3,
+      -21.83,
+      -90.7,
+      -26.1
+     ],
+     [
+      -95.43,
+      -23.13,
+      -92.83,
+      -27.4
+     ],
+     [
+      -97.57,
+      -24.43,
+      -94.97,
+      -28.7
+     ],
+     [
+      -99.7,
+      -25.73,
+      -97.1,
+      -30
+     ],
+     [
+      -101.84,
+      -27.03,
+      -99.24,
+      -31.3
+     ],
+     [
+      -103.97,
+      -28.33,
+      -101.37,
+      -32.6
+     ],
+     [
+      -106.11,
+      -29.63,
+      -103.51,
+      -33.9
+     ],
+     [
+      -108.25,
+      -30.93,
+      -105.65,
+      -35.2
+     ],
+     [
+      -110.38,
+      -32.23,
+      -107.78,
+      -36.5
+     ],
+     [
+      -112.52,
+      -33.53,
+      -109.92,
+      -37.8
+     ],
+     [
+      -114.65,
+      -34.83,
+      -112.05,
+      -39.1
+     ],
+     [
+      -116.79,
+      -36.13,
+      -114.19,
+      -40.4
+     ],
+     [
+      -118.92,
+      -37.43,
+      -116.32,
+      -41.7
+     ],
+     [
+      -121.06,
+      -38.73,
+      -118.46,
+      -43
+     ],
+     [
+      -123.19,
+      -40.03,
+      -120.59,
+      -44.3
+     ],
+     [
+      -125.33,
+      -41.33,
+      -122.73,
+      -45.6
+     ],
+     [
+      -127.46,
+      -42.63,
+      -124.86,
+      -46.9
+     ],
+     [
+      -129.6,
+      -43.93,
+      -127,
+      -48.2
+     ],
+     [
+      -131.74,
+      -45.23,
+      -129.14,
+      -49.5
+     ],
+     [
+      -133.87,
+      -46.53,
+      -131.27,
+      -50.8
+     ],
+     [
+      -136.01,
+      -47.83,
+      -133.41,
+      -52.1
+     ],
+     [
+      -138.14,
+      -49.13,
+      -135.54,
+      -53.4
+     ],
+     [
+      -140.28,
+      -50.43,
+      -137.68,
+      -54.7
+     ],
+     [
+      -142.41,
+      -51.73,
+      -139.81,
+      -56
+     ],
+     [
+      -42.73,
+      -3.93,
+      -40.13,
+      -8.2
+     ],
+     [
+      -44.87,
+      -5.23,
+      -42.27,
+      -9.5
+     ],
+     [
+      -47,
+      -6.53,
+      -44.4,
+      -10.8
+     ],
+     [
+      -49.14,
+      -7.83,
+      -46.54,
+      -12.1
+     ],
+     [
+      -51.28,
+      -9.13,
+      -48.68,
+      -13.4
+     ],
+     [
+      -53.41,
+      -10.43,
+      -50.81,
+      -14.7
+     ],
+     [
+      -55.55,
+      -11.73,
+      -52.95,
+      -16
+     ],
+     [
+      -57.68,
+      -13.03,
+      -55.08,
+      -17.3
+     ],
+     [
+      -59.82,
+      -14.33,
+      -57.22,
+      -18.6
+     ],
+     [
+      -61.95,
+      -15.63,
+      -59.35,
+      -19.9
+     ],
+     [
+      -64.09,
+      -16.93,
+      -61.49,
+      -21.2
+     ],
+     [
+      -66.22,
+      -18.23,
+      -63.62,
+      -22.5
+     ],
+     [
+      -68.36,
+      -19.53,
+      -65.76,
+      -23.8
+     ],
+     [
+      -70.49,
+      -20.83,
+      -67.89,
+      -25.1
+     ],
+     [
+      -72.63,
+      -22.13,
+      -70.03,
+      -26.4
+     ],
+     [
+      -74.77,
+      -23.43,
+      -72.17,
+      -27.7
+     ],
+     [
+      -76.9,
+      -24.73,
+      -74.3,
+      -29
+     ],
+     [
+      -79.04,
+      -26.03,
+      -76.44,
+      -30.3
+     ],
+     [
+      -81.17,
+      -27.33,
+      -78.57,
+      -31.6
+     ],
+     [
+      -83.31,
+      -28.63,
+      -80.71,
+      -32.9
+     ],
+     [
+      -85.44,
+      -29.93,
+      -82.84,
+      -34.2
+     ],
+     [
+      -87.58,
+      -31.23,
+      -84.98,
+      -35.5
+     ],
+     [
+      -89.71,
+      -32.53,
+      -87.11,
+      -36.8
+     ],
+     [
+      -91.85,
+      -33.83,
+      -89.25,
+      -38.1
+     ],
+     [
+      -93.98,
+      -35.13,
+      -91.38,
+      -39.4
+     ],
+     [
+      -96.12,
+      -36.43,
+      -93.52,
+      -40.7
+     ],
+     [
+      -98.25,
+      -37.73,
+      -95.65,
+      -42
+     ],
+     [
+      -100.39,
+      -39.03,
+      -97.79,
+      -43.3
+     ],
+     [
+      -102.53,
+      -40.33,
+      -99.93,
+      -44.6
+     ],
+     [
+      -104.66,
+      -41.63,
+      -102.06,
+      -45.9
+     ],
+     [
+      -106.8,
+      -42.93,
+      -104.2,
+      -47.2
+     ],
+     [
+      -108.93,
+      -44.23,
+      -106.33,
+      -48.5
+     ],
+     [
+      -111.07,
+      -45.53,
+      -108.47,
+      -49.8
+     ],
+     [
+      -113.2,
+      -46.83,
+      -110.6,
+      -51.1
+     ],
+     [
+      -115.34,
+      -48.13,
+      -112.74,
+      -52.4
+     ],
+     [
+      -117.47,
+      -49.43,
+      -114.87,
+      -53.7
+     ],
+     [
+      -119.61,
+      -50.73,
+      -117.01,
+      -55
+     ],
+     [
+      -121.74,
+      -52.03,
+      -119.14,
+      -56.3
+     ],
+     [
+      -123.88,
+      -53.33,
+      -121.28,
+      -57.6
+     ],
+     [
+      -126.02,
+      -54.63,
+      -123.42,
+      -58.9
+     ],
+     [
+      -128.15,
+      -55.93,
+      -125.55,
+      -60.2
+     ],
+     [
+      -130.29,
+      -57.23,
+      -127.69,
+      -61.5
+     ],
+     [
+      -132.42,
+      -58.53,
+      -129.82,
+      -62.8
+     ],
+     [
+      -134.56,
+      -59.83,
+      -131.96,
+      -64.1
+     ],
+     [
+      -136.69,
+      -61.13,
+      -134.09,
+      -65.4
+     ],
+     [
+      -40.13,
+      -8.2,
+      -37.53,
+      -12.47
+     ],
+     [
+      -42.27,
+      -9.5,
+      -39.67,
+      -13.77
+     ],
+     [
+      -44.4,
+      -10.8,
+      -41.8,
+      -15.07
+     ],
+     [
+      -46.54,
+      -12.1,
+      -43.94,
+      -16.37
+     ],
+     [
+      -48.68,
+      -13.4,
+      -46.08,
+      -17.67
+     ],
+     [
+      -50.81,
+      -14.7,
+      -48.21,
+      -18.97
+     ],
+     [
+      -52.95,
+      -16,
+      -50.35,
+      -20.27
+     ],
+     [
+      -55.08,
+      -17.3,
+      -52.48,
+      -21.57
+     ],
+     [
+      -57.22,
+      -18.6,
+      -54.62,
+      -22.87
+     ],
+     [
+      -59.35,
+      -19.9,
+      -56.75,
+      -24.17
+     ],
+     [
+      -61.49,
+      -21.2,
+      -58.89,
+      -25.47
+     ],
+     [
+      -63.62,
+      -22.5,
+      -61.02,
+      -26.77
+     ],
+     [
+      -65.76,
+      -23.8,
+      -63.16,
+      -28.07
+     ],
+     [
+      -67.89,
+      -25.1,
+      -65.29,
+      -29.37
+     ],
+     [
+      -70.03,
+      -26.4,
+      -67.43,
+      -30.67
+     ],
+     [
+      -72.17,
+      -27.7,
+      -69.57,
+      -31.97
+     ],
+     [
+      -74.3,
+      -29,
+      -71.7,
+      -33.27
+     ],
+     [
+      -76.44,
+      -30.3,
+      -73.84,
+      -34.57
+     ],
+     [
+      -78.57,
+      -31.6,
+      -75.97,
+      -35.87
+     ],
+     [
+      -80.71,
+      -32.9,
+      -78.11,
+      -37.17
+     ],
+     [
+      -82.84,
+      -34.2,
+      -80.24,
+      -38.47
+     ],
+     [
+      -84.98,
+      -35.5,
+      -82.38,
+      -39.77
+     ],
+     [
+      -87.11,
+      -36.8,
+      -84.51,
+      -41.07
+     ],
+     [
+      -89.25,
+      -38.1,
+      -86.65,
+      -42.37
+     ],
+     [
+      -91.38,
+      -39.4,
+      -88.78,
+      -43.67
+     ],
+     [
+      -93.52,
+      -40.7,
+      -90.92,
+      -44.97
+     ],
+     [
+      -95.65,
+      -42,
+      -93.05,
+      -46.27
+     ],
+     [
+      -97.79,
+      -43.3,
+      -95.19,
+      -47.57
+     ],
+     [
+      -99.93,
+      -44.6,
+      -97.33,
+      -48.87
+     ],
+     [
+      -102.06,
+      -45.9,
+      -99.46,
+      -50.17
+     ],
+     [
+      -104.2,
+      -47.2,
+      -101.6,
+      -51.47
+     ],
+     [
+      -106.33,
+      -48.5,
+      -103.73,
+      -52.77
+     ],
+     [
+      -108.47,
+      -49.8,
+      -105.87,
+      -54.07
+     ],
+     [
+      -110.6,
+      -51.1,
+      -108,
+      -55.37
+     ],
+     [
+      -112.74,
+      -52.4,
+      -110.14,
+      -56.67
+     ],
+     [
+      -114.87,
+      -53.7,
+      -112.27,
+      -57.97
+     ],
+     [
+      -117.01,
+      -55,
+      -114.41,
+      -59.27
+     ],
+     [
+      -119.14,
+      -56.3,
+      -116.54,
+      -60.57
+     ],
+     [
+      -121.28,
+      -57.6,
+      -118.68,
+      -61.87
+     ],
+     [
+      -123.42,
+      -58.9,
+      -120.82,
+      -63.17
+     ],
+     [
+      -125.55,
+      -60.2,
+      -122.95,
+      -64.47
+     ],
+     [
+      -127.69,
+      -61.5,
+      -125.09,
+      -65.77
+     ],
+     [
+      -129.82,
+      -62.8,
+      -127.22,
+      -67.07
+     ],
+     [
+      -131.96,
+      -64.1,
+      -129.36,
+      -68.37
+     ],
+     [
+      -134.09,
+      -65.4,
+      -131.49,
+      -69.67
+     ],
+     [
+      -34.41,
+      -17.6,
+      -31.81,
+      -21.87
+     ],
+     [
+      -36.55,
+      -18.9,
+      -33.95,
+      -23.17
+     ],
+     [
+      -38.68,
+      -20.2,
+      -36.08,
+      -24.47
+     ],
+     [
+      -40.82,
+      -21.5,
+      -38.22,
+      -25.77
+     ],
+     [
+      -42.96,
+      -22.8,
+      -40.36,
+      -27.07
+     ],
+     [
+      -45.09,
+      -24.1,
+      -42.49,
+      -28.37
+     ],
+     [
+      -47.23,
+      -25.4,
+      -44.63,
+      -29.67
+     ],
+     [
+      -49.36,
+      -26.7,
+      -46.76,
+      -30.97
+     ],
+     [
+      -51.5,
+      -28,
+      -48.9,
+      -32.27
+     ],
+     [
+      -53.63,
+      -29.3,
+      -51.03,
+      -33.57
+     ],
+     [
+      -55.77,
+      -30.6,
+      -53.17,
+      -34.87
+     ],
+     [
+      -57.9,
+      -31.9,
+      -55.3,
+      -36.17
+     ],
+     [
+      -60.04,
+      -33.2,
+      -57.44,
+      -37.47
+     ],
+     [
+      -62.17,
+      -34.5,
+      -59.57,
+      -38.77
+     ],
+     [
+      -64.31,
+      -35.8,
+      -61.71,
+      -40.07
+     ],
+     [
+      -66.45,
+      -37.1,
+      -63.85,
+      -41.37
+     ],
+     [
+      -68.58,
+      -38.4,
+      -65.98,
+      -42.67
+     ],
+     [
+      -70.72,
+      -39.7,
+      -68.12,
+      -43.97
+     ],
+     [
+      -72.85,
+      -41,
+      -70.25,
+      -45.27
+     ],
+     [
+      -74.99,
+      -42.3,
+      -72.39,
+      -46.57
+     ],
+     [
+      -77.12,
+      -43.6,
+      -74.52,
+      -47.87
+     ],
+     [
+      -79.26,
+      -44.9,
+      -76.66,
+      -49.17
+     ],
+     [
+      -81.39,
+      -46.2,
+      -78.79,
+      -50.47
+     ],
+     [
+      -83.53,
+      -47.5,
+      -80.93,
+      -51.77
+     ],
+     [
+      -85.66,
+      -48.8,
+      -83.06,
+      -53.07
+     ],
+     [
+      -87.8,
+      -50.1,
+      -85.2,
+      -54.37
+     ],
+     [
+      -89.93,
+      -51.4,
+      -87.33,
+      -55.67
+     ],
+     [
+      -92.07,
+      -52.7,
+      -89.47,
+      -56.97
+     ],
+     [
+      -94.21,
+      -54,
+      -91.61,
+      -58.27
+     ],
+     [
+      -96.34,
+      -55.3,
+      -93.74,
+      -59.57
+     ],
+     [
+      -98.48,
+      -56.6,
+      -95.88,
+      -60.87
+     ],
+     [
+      -100.61,
+      -57.9,
+      -98.01,
+      -62.17
+     ],
+     [
+      -102.75,
+      -59.2,
+      -100.15,
+      -63.47
+     ],
+     [
+      -104.88,
+      -60.5,
+      -102.28,
+      -64.77
+     ],
+     [
+      -107.02,
+      -61.8,
+      -104.42,
+      -66.07
+     ],
+     [
+      -109.15,
+      -63.1,
+      -106.55,
+      -67.37
+     ],
+     [
+      -111.29,
+      -64.4,
+      -108.69,
+      -68.67
+     ],
+     [
+      -113.42,
+      -65.7,
+      -110.82,
+      -69.97
+     ],
+     [
+      -115.56,
+      -67,
+      -112.96,
+      -71.27
+     ],
+     [
+      -117.7,
+      -68.3,
+      -115.1,
+      -72.57
+     ],
+     [
+      -119.83,
+      -69.6,
+      -117.23,
+      -73.87
+     ],
+     [
+      -121.97,
+      -70.9,
+      -119.37,
+      -75.17
+     ],
+     [
+      -124.1,
+      -72.2,
+      -121.5,
+      -76.47
+     ],
+     [
+      -126.24,
+      -73.5,
+      -123.64,
+      -77.77
+     ],
+     [
+      -128.37,
+      -74.8,
+      -125.77,
+      -79.07
+     ],
+     [
+      -130.51,
+      -76.1,
+      -127.91,
+      -80.37
+     ],
+     [
+      -132.64,
+      -77.4,
+      -130.04,
+      -81.67
+     ],
+     [
+      -134.78,
+      -78.7,
+      -132.18,
+      -82.97
+     ],
+     [
+      -136.91,
+      -80,
+      -134.31,
+      -84.27
+     ],
+     [
+      -139.05,
+      -81.3,
+      -136.45,
+      -85.57
+     ],
+     [
+      -31.81,
+      -21.87,
+      -29.21,
+      -26.14
+     ],
+     [
+      -33.95,
+      -23.17,
+      -31.35,
+      -27.44
+     ],
+     [
+      -36.08,
+      -24.47,
+      -33.48,
+      -28.74
+     ],
+     [
+      -38.22,
+      -25.77,
+      -35.62,
+      -30.04
+     ],
+     [
+      -40.36,
+      -27.07,
+      -37.76,
+      -31.34
+     ],
+     [
+      -42.49,
+      -28.37,
+      -39.89,
+      -32.64
+     ],
+     [
+      -44.63,
+      -29.67,
+      -42.03,
+      -33.94
+     ],
+     [
+      -46.76,
+      -30.97,
+      -44.16,
+      -35.24
+     ],
+     [
+      -48.9,
+      -32.27,
+      -46.3,
+      -36.54
+     ],
+     [
+      -51.03,
+      -33.57,
+      -48.43,
+      -37.84
+     ],
+     [
+      -53.17,
+      -34.87,
+      -50.57,
+      -39.14
+     ],
+     [
+      -55.3,
+      -36.17,
+      -52.7,
+      -40.44
+     ],
+     [
+      -57.44,
+      -37.47,
+      -54.84,
+      -41.74
+     ],
+     [
+      -59.57,
+      -38.77,
+      -56.97,
+      -43.04
+     ],
+     [
+      -61.71,
+      -40.07,
+      -59.11,
+      -44.34
+     ],
+     [
+      -63.85,
+      -41.37,
+      -61.25,
+      -45.64
+     ],
+     [
+      -65.98,
+      -42.67,
+      -63.38,
+      -46.94
+     ],
+     [
+      -68.12,
+      -43.97,
+      -65.52,
+      -48.24
+     ],
+     [
+      -70.25,
+      -45.27,
+      -67.65,
+      -49.54
+     ],
+     [
+      -72.39,
+      -46.57,
+      -69.79,
+      -50.84
+     ],
+     [
+      -74.52,
+      -47.87,
+      -71.92,
+      -52.14
+     ],
+     [
+      -76.66,
+      -49.17,
+      -74.06,
+      -53.44
+     ],
+     [
+      -78.79,
+      -50.47,
+      -76.19,
+      -54.74
+     ],
+     [
+      -80.93,
+      -51.77,
+      -78.33,
+      -56.04
+     ],
+     [
+      -83.06,
+      -53.07,
+      -80.46,
+      -57.34
+     ],
+     [
+      -85.2,
+      -54.37,
+      -82.6,
+      -58.64
+     ],
+     [
+      -87.33,
+      -55.67,
+      -84.73,
+      -59.94
+     ],
+     [
+      -89.47,
+      -56.97,
+      -86.87,
+      -61.24
+     ],
+     [
+      -91.61,
+      -58.27,
+      -89.01,
+      -62.54
+     ],
+     [
+      -93.74,
+      -59.57,
+      -91.14,
+      -63.84
+     ],
+     [
+      -95.88,
+      -60.87,
+      -93.28,
+      -65.14
+     ],
+     [
+      -98.01,
+      -62.17,
+      -95.41,
+      -66.44
+     ],
+     [
+      -100.15,
+      -63.47,
+      -97.55,
+      -67.74
+     ],
+     [
+      -102.28,
+      -64.77,
+      -99.68,
+      -69.04
+     ],
+     [
+      -104.42,
+      -66.07,
+      -101.82,
+      -70.34
+     ],
+     [
+      -106.55,
+      -67.37,
+      -103.95,
+      -71.64
+     ],
+     [
+      -108.69,
+      -68.67,
+      -106.09,
+      -72.94
+     ],
+     [
+      -110.82,
+      -69.97,
+      -108.22,
+      -74.24
+     ],
+     [
+      -112.96,
+      -71.27,
+      -110.36,
+      -75.54
+     ],
+     [
+      -115.1,
+      -72.57,
+      -112.5,
+      -76.84
+     ],
+     [
+      -117.23,
+      -73.87,
+      -114.63,
+      -78.14
+     ],
+     [
+      -119.37,
+      -75.17,
+      -116.77,
+      -79.44
+     ],
+     [
+      -121.5,
+      -76.47,
+      -118.9,
+      -80.74
+     ],
+     [
+      -123.64,
+      -77.77,
+      -121.04,
+      -82.04
+     ],
+     [
+      -125.77,
+      -79.07,
+      -123.17,
+      -83.34
+     ],
+     [
+      -127.91,
+      -80.37,
+      -125.31,
+      -84.64
+     ],
+     [
+      -130.04,
+      -81.67,
+      -127.44,
+      -85.94
+     ],
+     [
+      -132.18,
+      -82.97,
+      -129.58,
+      -87.24
+     ],
+     [
+      -134.31,
+      -84.27,
+      -131.71,
+      -88.54
+     ],
+     [
+      -136.45,
+      -85.57,
+      -133.85,
+      -89.84
+     ],
+     [
+      -47.45,
+      -44.26,
+      -44.85,
+      -48.53
+     ],
+     [
+      -49.58,
+      -45.56,
+      -46.98,
+      -49.83
+     ],
+     [
+      -51.72,
+      -46.86,
+      -49.12,
+      -51.13
+     ],
+     [
+      -53.85,
+      -48.16,
+      -51.25,
+      -52.43
+     ],
+     [
+      -55.99,
+      -49.46,
+      -53.39,
+      -53.73
+     ],
+     [
+      -58.13,
+      -50.76,
+      -55.53,
+      -55.03
+     ],
+     [
+      -60.26,
+      -52.06,
+      -57.66,
+      -56.33
+     ],
+     [
+      -62.4,
+      -53.36,
+      -59.8,
+      -57.63
+     ],
+     [
+      -64.53,
+      -54.66,
+      -61.93,
+      -58.93
+     ],
+     [
+      -66.67,
+      -55.96,
+      -64.07,
+      -60.23
+     ],
+     [
+      -68.8,
+      -57.26,
+      -66.2,
+      -61.53
+     ],
+     [
+      -70.94,
+      -58.56,
+      -68.34,
+      -62.83
+     ],
+     [
+      -73.07,
+      -59.86,
+      -70.47,
+      -64.13
+     ],
+     [
+      -75.21,
+      -61.16,
+      -72.61,
+      -65.43
+     ],
+     [
+      -77.34,
+      -62.46,
+      -74.74,
+      -66.73
+     ],
+     [
+      -79.48,
+      -63.76,
+      -76.88,
+      -68.03
+     ],
+     [
+      -81.61,
+      -65.06,
+      -79.01,
+      -69.33
+     ],
+     [
+      -83.75,
+      -66.36,
+      -81.15,
+      -70.63
+     ],
+     [
+      -85.89,
+      -67.66,
+      -83.29,
+      -71.93
+     ],
+     [
+      -88.02,
+      -68.96,
+      -85.42,
+      -73.23
+     ],
+     [
+      -90.16,
+      -70.26,
+      -87.56,
+      -74.53
+     ],
+     [
+      -92.29,
+      -71.56,
+      -89.69,
+      -75.83
+     ],
+     [
+      -94.43,
+      -72.86,
+      -91.83,
+      -77.13
+     ],
+     [
+      -96.56,
+      -74.16,
+      -93.96,
+      -78.43
+     ],
+     [
+      -98.7,
+      -75.46,
+      -96.1,
+      -79.73
+     ],
+     [
+      -100.83,
+      -76.76,
+      -98.23,
+      -81.03
+     ],
+     [
+      -102.97,
+      -78.06,
+      -100.37,
+      -82.33
+     ],
+     [
+      -105.1,
+      -79.36,
+      -102.5,
+      -83.63
+     ],
+     [
+      -107.24,
+      -80.66,
+      -104.64,
+      -84.93
+     ],
+     [
+      -109.38,
+      -81.96,
+      -106.78,
+      -86.23
+     ],
+     [
+      -111.51,
+      -83.26,
+      -108.91,
+      -87.53
+     ],
+     [
+      -113.65,
+      -84.56,
+      -111.05,
+      -88.83
+     ],
+     [
+      -115.78,
+      -85.86,
+      -113.18,
+      -90.13
+     ],
+     [
+      -117.92,
+      -87.16,
+      -115.32,
+      -91.43
+     ],
+     [
+      -120.05,
+      -88.46,
+      -117.45,
+      -92.73
+     ],
+     [
+      -122.19,
+      -89.76,
+      -119.59,
+      -94.03
+     ],
+     [
+      -124.32,
+      -91.06,
+      -121.72,
+      -95.33
+     ],
+     [
+      -126.46,
+      -92.36,
+      -123.86,
+      -96.63
+     ],
+     [
+      -128.59,
+      -93.66,
+      -125.99,
+      -97.93
+     ]
+    ],
+    "plazas": [
+     [
+      -48.22,
+      2.68,
+      5.2592
+     ],
+     [
+      -50.36,
+      1.38,
+      5.2592
+     ],
+     [
+      -52.49,
+      0.08,
+      5.2592
+     ],
+     [
+      -54.63,
+      -1.22,
+      5.2592
+     ],
+     [
+      -56.76,
+      -2.52,
+      5.2592
+     ],
+     [
+      -58.9,
+      -3.82,
+      5.2592
+     ],
+     [
+      -61.03,
+      -5.12,
+      5.2592
+     ],
+     [
+      -63.17,
+      -6.42,
+      5.2592
+     ],
+     [
+      -65.3,
+      -7.72,
+      5.2592
+     ],
+     [
+      -67.44,
+      -9.02,
+      5.2592
+     ],
+     [
+      -69.58,
+      -10.32,
+      5.2592
+     ],
+     [
+      -71.71,
+      -11.62,
+      5.2592
+     ],
+     [
+      -73.85,
+      -12.92,
+      5.2592
+     ],
+     [
+      -75.98,
+      -14.22,
+      5.2592
+     ],
+     [
+      -78.12,
+      -15.52,
+      5.2592
+     ],
+     [
+      -80.25,
+      -16.82,
+      5.2592
+     ],
+     [
+      -82.39,
+      -18.12,
+      5.2592
+     ],
+     [
+      -84.52,
+      -19.42,
+      5.2592
+     ],
+     [
+      -86.66,
+      -20.72,
+      5.2592
+     ],
+     [
+      -88.79,
+      -22.02,
+      5.2592
+     ],
+     [
+      -90.93,
+      -23.32,
+      5.2592
+     ],
+     [
+      -93.07,
+      -24.62,
+      5.2592
+     ],
+     [
+      -95.2,
+      -25.92,
+      5.2592
+     ],
+     [
+      -97.34,
+      -27.22,
+      5.2592
+     ],
+     [
+      -99.47,
+      -28.52,
+      5.2592
+     ],
+     [
+      -101.61,
+      -29.82,
+      5.2592
+     ],
+     [
+      -103.74,
+      -31.12,
+      5.2592
+     ],
+     [
+      -105.88,
+      -32.42,
+      5.2592
+     ],
+     [
+      -108.01,
+      -33.72,
+      5.2592
+     ],
+     [
+      -110.15,
+      -35.02,
+      5.2592
+     ],
+     [
+      -112.28,
+      -36.32,
+      5.2592
+     ],
+     [
+      -114.42,
+      -37.62,
+      5.2592
+     ],
+     [
+      -116.55,
+      -38.92,
+      5.2592
+     ],
+     [
+      -118.69,
+      -40.22,
+      5.2592
+     ],
+     [
+      -120.83,
+      -41.52,
+      5.2592
+     ],
+     [
+      -122.96,
+      -42.82,
+      5.2592
+     ],
+     [
+      -125.1,
+      -44.12,
+      5.2592
+     ],
+     [
+      -127.23,
+      -45.42,
+      5.2592
+     ],
+     [
+      -129.37,
+      -46.72,
+      5.2592
+     ],
+     [
+      -131.5,
+      -48.02,
+      5.2592
+     ],
+     [
+      -133.64,
+      -49.32,
+      5.2592
+     ],
+     [
+      -135.77,
+      -50.62,
+      5.2592
+     ],
+     [
+      -137.91,
+      -51.92,
+      5.2592
+     ],
+     [
+      -140.04,
+      -53.22,
+      5.2592
+     ],
+     [
+      -42.5,
+      -6.72,
+      5.2592
+     ],
+     [
+      -44.64,
+      -8.02,
+      5.2592
+     ],
+     [
+      -46.77,
+      -9.32,
+      5.2592
+     ],
+     [
+      -48.91,
+      -10.62,
+      5.2592
+     ],
+     [
+      -51.04,
+      -11.92,
+      5.2592
+     ],
+     [
+      -53.18,
+      -13.22,
+      5.2592
+     ],
+     [
+      -55.31,
+      -14.52,
+      5.2592
+     ],
+     [
+      -57.45,
+      -15.82,
+      5.2592
+     ],
+     [
+      -59.58,
+      -17.12,
+      5.2592
+     ],
+     [
+      -61.72,
+      -18.42,
+      5.2592
+     ],
+     [
+      -63.86,
+      -19.72,
+      5.2592
+     ],
+     [
+      -65.99,
+      -21.02,
+      5.2592
+     ],
+     [
+      -68.13,
+      -22.32,
+      5.2592
+     ],
+     [
+      -70.26,
+      -23.62,
+      5.2592
+     ],
+     [
+      -72.4,
+      -24.92,
+      5.2592
+     ],
+     [
+      -74.53,
+      -26.22,
+      5.2592
+     ],
+     [
+      -76.67,
+      -27.52,
+      5.2592
+     ],
+     [
+      -78.8,
+      -28.82,
+      5.2592
+     ],
+     [
+      -80.94,
+      -30.12,
+      5.2592
+     ],
+     [
+      -83.07,
+      -31.42,
+      5.2592
+     ],
+     [
+      -85.21,
+      -32.72,
+      5.2592
+     ],
+     [
+      -87.35,
+      -34.02,
+      5.2592
+     ],
+     [
+      -89.48,
+      -35.32,
+      5.2592
+     ],
+     [
+      -91.62,
+      -36.62,
+      5.2592
+     ],
+     [
+      -93.75,
+      -37.92,
+      5.2592
+     ],
+     [
+      -95.89,
+      -39.22,
+      5.2592
+     ],
+     [
+      -98.02,
+      -40.52,
+      5.2592
+     ],
+     [
+      -100.16,
+      -41.82,
+      5.2592
+     ],
+     [
+      -102.29,
+      -43.12,
+      5.2592
+     ],
+     [
+      -104.43,
+      -44.42,
+      5.2592
+     ],
+     [
+      -106.56,
+      -45.72,
+      5.2592
+     ],
+     [
+      -108.7,
+      -47.02,
+      5.2592
+     ],
+     [
+      -110.83,
+      -48.32,
+      5.2592
+     ],
+     [
+      -112.97,
+      -49.62,
+      5.2592
+     ],
+     [
+      -115.11,
+      -50.92,
+      5.2592
+     ],
+     [
+      -117.24,
+      -52.22,
+      5.2592
+     ],
+     [
+      -119.38,
+      -53.52,
+      5.2592
+     ],
+     [
+      -121.51,
+      -54.82,
+      5.2592
+     ],
+     [
+      -123.65,
+      -56.12,
+      5.2592
+     ],
+     [
+      -125.78,
+      -57.42,
+      5.2592
+     ],
+     [
+      -127.92,
+      -58.72,
+      5.2592
+     ],
+     [
+      -130.05,
+      -60.02,
+      5.2592
+     ],
+     [
+      -132.19,
+      -61.32,
+      5.2592
+     ],
+     [
+      -134.32,
+      -62.62,
+      5.2592
+     ],
+     [
+      -39.9,
+      -10.99,
+      5.2592
+     ],
+     [
+      -42.04,
+      -12.29,
+      5.2592
+     ],
+     [
+      -44.17,
+      -13.59,
+      5.2592
+     ],
+     [
+      -46.31,
+      -14.89,
+      5.2592
+     ],
+     [
+      -48.44,
+      -16.19,
+      5.2592
+     ],
+     [
+      -50.58,
+      -17.49,
+      5.2592
+     ],
+     [
+      -52.71,
+      -18.79,
+      5.2592
+     ],
+     [
+      -54.85,
+      -20.09,
+      5.2592
+     ],
+     [
+      -56.98,
+      -21.39,
+      5.2592
+     ],
+     [
+      -59.12,
+      -22.69,
+      5.2592
+     ],
+     [
+      -61.26,
+      -23.99,
+      5.2592
+     ],
+     [
+      -63.39,
+      -25.29,
+      5.2592
+     ],
+     [
+      -65.53,
+      -26.59,
+      5.2592
+     ],
+     [
+      -67.66,
+      -27.89,
+      5.2592
+     ],
+     [
+      -69.8,
+      -29.19,
+      5.2592
+     ],
+     [
+      -71.93,
+      -30.49,
+      5.2592
+     ],
+     [
+      -74.07,
+      -31.79,
+      5.2592
+     ],
+     [
+      -76.2,
+      -33.09,
+      5.2592
+     ],
+     [
+      -78.34,
+      -34.39,
+      5.2592
+     ],
+     [
+      -80.47,
+      -35.69,
+      5.2592
+     ],
+     [
+      -82.61,
+      -36.99,
+      5.2592
+     ],
+     [
+      -84.75,
+      -38.29,
+      5.2592
+     ],
+     [
+      -86.88,
+      -39.59,
+      5.2592
+     ],
+     [
+      -89.02,
+      -40.89,
+      5.2592
+     ],
+     [
+      -91.15,
+      -42.19,
+      5.2592
+     ],
+     [
+      -93.29,
+      -43.49,
+      5.2592
+     ],
+     [
+      -95.42,
+      -44.79,
+      5.2592
+     ],
+     [
+      -97.56,
+      -46.09,
+      5.2592
+     ],
+     [
+      -99.69,
+      -47.39,
+      5.2592
+     ],
+     [
+      -101.83,
+      -48.69,
+      5.2592
+     ],
+     [
+      -103.96,
+      -49.99,
+      5.2592
+     ],
+     [
+      -106.1,
+      -51.29,
+      5.2592
+     ],
+     [
+      -108.23,
+      -52.59,
+      5.2592
+     ],
+     [
+      -110.37,
+      -53.89,
+      5.2592
+     ],
+     [
+      -112.51,
+      -55.19,
+      5.2592
+     ],
+     [
+      -114.64,
+      -56.49,
+      5.2592
+     ],
+     [
+      -116.78,
+      -57.79,
+      5.2592
+     ],
+     [
+      -118.91,
+      -59.09,
+      5.2592
+     ],
+     [
+      -121.05,
+      -60.39,
+      5.2592
+     ],
+     [
+      -123.18,
+      -61.69,
+      5.2592
+     ],
+     [
+      -125.32,
+      -62.99,
+      5.2592
+     ],
+     [
+      -127.45,
+      -64.29,
+      5.2592
+     ],
+     [
+      -129.59,
+      -65.59,
+      5.2592
+     ],
+     [
+      -131.72,
+      -66.89,
+      5.2592
+     ],
+     [
+      -34.18,
+      -20.38,
+      5.2592
+     ],
+     [
+      -36.32,
+      -21.68,
+      5.2592
+     ],
+     [
+      -38.45,
+      -22.98,
+      5.2592
+     ],
+     [
+      -40.59,
+      -24.28,
+      5.2592
+     ],
+     [
+      -42.72,
+      -25.58,
+      5.2592
+     ],
+     [
+      -44.86,
+      -26.88,
+      5.2592
+     ],
+     [
+      -46.99,
+      -28.18,
+      5.2592
+     ],
+     [
+      -49.13,
+      -29.48,
+      5.2592
+     ],
+     [
+      -51.26,
+      -30.78,
+      5.2592
+     ],
+     [
+      -53.4,
+      -32.08,
+      5.2592
+     ],
+     [
+      -55.54,
+      -33.38,
+      5.2592
+     ],
+     [
+      -57.67,
+      -34.68,
+      5.2592
+     ],
+     [
+      -59.81,
+      -35.98,
+      5.2592
+     ],
+     [
+      -61.94,
+      -37.28,
+      5.2592
+     ],
+     [
+      -64.08,
+      -38.58,
+      5.2592
+     ],
+     [
+      -66.21,
+      -39.88,
+      5.2592
+     ],
+     [
+      -68.35,
+      -41.18,
+      5.2592
+     ],
+     [
+      -70.48,
+      -42.48,
+      5.2592
+     ],
+     [
+      -72.62,
+      -43.78,
+      5.2592
+     ],
+     [
+      -74.75,
+      -45.08,
+      5.2592
+     ],
+     [
+      -76.89,
+      -46.38,
+      5.2592
+     ],
+     [
+      -79.03,
+      -47.68,
+      5.2592
+     ],
+     [
+      -81.16,
+      -48.98,
+      5.2592
+     ],
+     [
+      -83.3,
+      -50.28,
+      5.2592
+     ],
+     [
+      -85.43,
+      -51.58,
+      5.2592
+     ],
+     [
+      -87.57,
+      -52.88,
+      5.2592
+     ],
+     [
+      -89.7,
+      -54.18,
+      5.2592
+     ],
+     [
+      -91.84,
+      -55.48,
+      5.2592
+     ],
+     [
+      -93.97,
+      -56.78,
+      5.2592
+     ],
+     [
+      -96.11,
+      -58.08,
+      5.2592
+     ],
+     [
+      -98.24,
+      -59.38,
+      5.2592
+     ],
+     [
+      -100.38,
+      -60.68,
+      5.2592
+     ],
+     [
+      -102.51,
+      -61.98,
+      5.2592
+     ],
+     [
+      -104.65,
+      -63.28,
+      5.2592
+     ],
+     [
+      -106.79,
+      -64.58,
+      5.2592
+     ],
+     [
+      -108.92,
+      -65.88,
+      5.2592
+     ],
+     [
+      -111.06,
+      -67.18,
+      5.2592
+     ],
+     [
+      -113.19,
+      -68.48,
+      5.2592
+     ],
+     [
+      -115.33,
+      -69.78,
+      5.2592
+     ],
+     [
+      -117.46,
+      -71.08,
+      5.2592
+     ],
+     [
+      -119.6,
+      -72.38,
+      5.2592
+     ],
+     [
+      -121.73,
+      -73.68,
+      5.2592
+     ],
+     [
+      -123.87,
+      -74.98,
+      5.2592
+     ],
+     [
+      -126,
+      -76.28,
+      5.2592
+     ],
+     [
+      -128.14,
+      -77.58,
+      5.2592
+     ],
+     [
+      -130.28,
+      -78.88,
+      5.2592
+     ],
+     [
+      -132.41,
+      -80.18,
+      5.2592
+     ],
+     [
+      -134.55,
+      -81.48,
+      5.2592
+     ],
+     [
+      -136.68,
+      -82.78,
+      5.2592
+     ],
+     [
+      -31.58,
+      -24.65,
+      5.2592
+     ],
+     [
+      -33.72,
+      -25.95,
+      5.2592
+     ],
+     [
+      -35.85,
+      -27.25,
+      5.2592
+     ],
+     [
+      -37.99,
+      -28.55,
+      5.2592
+     ],
+     [
+      -40.12,
+      -29.85,
+      5.2592
+     ],
+     [
+      -42.26,
+      -31.15,
+      5.2592
+     ],
+     [
+      -44.39,
+      -32.45,
+      5.2592
+     ],
+     [
+      -46.53,
+      -33.75,
+      5.2592
+     ],
+     [
+      -48.66,
+      -35.05,
+      5.2592
+     ],
+     [
+      -50.8,
+      -36.35,
+      5.2592
+     ],
+     [
+      -52.94,
+      -37.65,
+      5.2592
+     ],
+     [
+      -55.07,
+      -38.95,
+      5.2592
+     ],
+     [
+      -57.21,
+      -40.25,
+      5.2592
+     ],
+     [
+      -59.34,
+      -41.55,
+      5.2592
+     ],
+     [
+      -61.48,
+      -42.85,
+      5.2592
+     ],
+     [
+      -63.61,
+      -44.15,
+      5.2592
+     ],
+     [
+      -65.75,
+      -45.45,
+      5.2592
+     ],
+     [
+      -67.88,
+      -46.75,
+      5.2592
+     ],
+     [
+      -70.02,
+      -48.05,
+      5.2592
+     ],
+     [
+      -72.15,
+      -49.35,
+      5.2592
+     ],
+     [
+      -74.29,
+      -50.65,
+      5.2592
+     ],
+     [
+      -76.43,
+      -51.95,
+      5.2592
+     ],
+     [
+      -78.56,
+      -53.25,
+      5.2592
+     ],
+     [
+      -80.7,
+      -54.55,
+      5.2592
+     ],
+     [
+      -82.83,
+      -55.85,
+      5.2592
+     ],
+     [
+      -84.97,
+      -57.15,
+      5.2592
+     ],
+     [
+      -87.1,
+      -58.45,
+      5.2592
+     ],
+     [
+      -89.24,
+      -59.75,
+      5.2592
+     ],
+     [
+      -91.37,
+      -61.05,
+      5.2592
+     ],
+     [
+      -93.51,
+      -62.35,
+      5.2592
+     ],
+     [
+      -95.64,
+      -63.65,
+      5.2592
+     ],
+     [
+      -97.78,
+      -64.95,
+      5.2592
+     ],
+     [
+      -99.91,
+      -66.25,
+      5.2592
+     ],
+     [
+      -102.05,
+      -67.55,
+      5.2592
+     ],
+     [
+      -104.19,
+      -68.85,
+      5.2592
+     ],
+     [
+      -106.32,
+      -70.15,
+      5.2592
+     ],
+     [
+      -108.46,
+      -71.45,
+      5.2592
+     ],
+     [
+      -110.59,
+      -72.75,
+      5.2592
+     ],
+     [
+      -112.73,
+      -74.05,
+      5.2592
+     ],
+     [
+      -114.86,
+      -75.35,
+      5.2592
+     ],
+     [
+      -117,
+      -76.65,
+      5.2592
+     ],
+     [
+      -119.13,
+      -77.95,
+      5.2592
+     ],
+     [
+      -121.27,
+      -79.25,
+      5.2592
+     ],
+     [
+      -123.4,
+      -80.55,
+      5.2592
+     ],
+     [
+      -125.54,
+      -81.85,
+      5.2592
+     ],
+     [
+      -127.68,
+      -83.15,
+      5.2592
+     ],
+     [
+      -129.81,
+      -84.45,
+      5.2592
+     ],
+     [
+      -131.95,
+      -85.75,
+      5.2592
+     ],
+     [
+      -134.08,
+      -87.05,
+      5.2592
+     ],
+     [
+      -47.22,
+      -47.05,
+      5.2592
+     ],
+     [
+      -49.35,
+      -48.35,
+      5.2592
+     ],
+     [
+      -51.49,
+      -49.65,
+      5.2592
+     ],
+     [
+      -53.62,
+      -50.95,
+      5.2592
+     ],
+     [
+      -55.76,
+      -52.25,
+      5.2592
+     ],
+     [
+      -57.89,
+      -53.55,
+      5.2592
+     ],
+     [
+      -60.03,
+      -54.85,
+      5.2592
+     ],
+     [
+      -62.16,
+      -56.15,
+      5.2592
+     ],
+     [
+      -64.3,
+      -57.45,
+      5.2592
+     ],
+     [
+      -66.43,
+      -58.75,
+      5.2592
+     ],
+     [
+      -68.57,
+      -60.05,
+      5.2592
+     ],
+     [
+      -70.71,
+      -61.35,
+      5.2592
+     ],
+     [
+      -72.84,
+      -62.65,
+      5.2592
+     ],
+     [
+      -74.98,
+      -63.95,
+      5.2592
+     ],
+     [
+      -77.11,
+      -65.25,
+      5.2592
+     ],
+     [
+      -79.25,
+      -66.55,
+      5.2592
+     ],
+     [
+      -81.38,
+      -67.85,
+      5.2592
+     ],
+     [
+      -83.52,
+      -69.15,
+      5.2592
+     ],
+     [
+      -85.65,
+      -70.45,
+      5.2592
+     ],
+     [
+      -87.79,
+      -71.75,
+      5.2592
+     ],
+     [
+      -89.92,
+      -73.05,
+      5.2592
+     ],
+     [
+      -92.06,
+      -74.35,
+      5.2592
+     ],
+     [
+      -94.19,
+      -75.65,
+      5.2592
+     ],
+     [
+      -96.33,
+      -76.95,
+      5.2592
+     ],
+     [
+      -98.47,
+      -78.25,
+      5.2592
+     ],
+     [
+      -100.6,
+      -79.55,
+      5.2592
+     ],
+     [
+      -102.74,
+      -80.85,
+      5.2592
+     ],
+     [
+      -104.87,
+      -82.15,
+      5.2592
+     ],
+     [
+      -107.01,
+      -83.45,
+      5.2592
+     ],
+     [
+      -109.14,
+      -84.75,
+      5.2592
+     ],
+     [
+      -111.28,
+      -86.05,
+      5.2592
+     ],
+     [
+      -113.41,
+      -87.35,
+      5.2592
+     ],
+     [
+      -115.55,
+      -88.65,
+      5.2592
+     ],
+     [
+      -117.68,
+      -89.95,
+      5.2592
+     ],
+     [
+      -119.82,
+      -91.25,
+      5.2592
+     ],
+     [
+      -121.96,
+      -92.55,
+      5.2592
+     ],
+     [
+      -124.09,
+      -93.85,
+      5.2592
+     ],
+     [
+      -126.23,
+      -95.15,
+      5.2592
+     ]
+    ]
+   }
+  ],
+  "entradas": [
+   {
+    "id": "aulas",
+    "x": -143.62,
+    "z": -47.99,
+    "nx": 0.5,
+    "nz": -0.86,
+    "giro": -2.615
+   },
+   {
+    "id": "museo",
+    "x": -30.89,
+    "z": -88.58,
+    "nx": -0.84,
+    "nz": 0.54,
+    "giro": 1.0021
+   },
+   {
+    "id": "museo",
+    "x": -24.85,
+    "z": -79.12,
+    "nx": -0.84,
+    "nz": 0.54,
+    "giro": 1.0021
+   },
+   {
+    "id": "osm-way-1164918675",
+    "x": -62.57,
+    "z": -107.69,
+    "nx": 0.56,
+    "nz": 0.83,
+    "giro": -0.5965
+   }
+  ],
+  "mobiliario": {
+   "luminarias": [
+    {
+     "x": -44.65,
+     "z": -85.83,
+     "giro": 2.8664
+    },
+    {
+     "x": -63.6,
+     "z": -71.76,
+     "giro": 2.1269
+    },
+    {
+     "x": -34.7,
+     "z": -61.1,
+     "giro": -1.0369
+    },
+    {
+     "x": 137.91,
+     "z": 166.29,
+     "giro": -2.1444
+    },
+    {
+     "x": 124.43,
+     "z": 146.34,
+     "giro": -2.1939
+    },
+    {
+     "x": 110.42,
+     "z": 126.85,
+     "giro": -2.1939
+    },
+    {
+     "x": 96.56,
+     "z": 107.3,
+     "giro": -2.1727
+    },
+    {
+     "x": 82.97,
+     "z": 87.52,
+     "giro": -2.1727
+    },
+    {
+     "x": 76.91,
+     "z": 70.21,
+     "giro": -2.5557
+    },
+    {
+     "x": 56.91,
+     "z": 56.93,
+     "giro": -2.5557
+    },
+    {
+     "x": 19.28,
+     "z": 28.05,
+     "giro": -2.5594
+    },
+    {
+     "x": -1.32,
+     "z": 15.59,
+     "giro": -2.6045
+    },
+    {
+     "x": -21.94,
+     "z": 3.32,
+     "giro": -2.6045
+    },
+    {
+     "x": -22.55,
+     "z": -48.21,
+     "giro": 2.561
+    },
+    {
+     "x": -82.05,
+     "z": -77.8,
+     "giro": -2.6075
+    },
+    {
+     "x": -102.71,
+     "z": -90.02,
+     "giro": -2.6075
+    },
+    {
+     "x": -123.37,
+     "z": -102.23,
+     "giro": -2.6075
+    },
+    {
+     "x": -92.2,
+     "z": -17.13,
+     "giro": 0.5418
+    },
+    {
+     "x": -71.64,
+     "z": -4.75,
+     "giro": 0.5418
+    },
+    {
+     "x": -51.07,
+     "z": 7.62,
+     "giro": 0.5418
+    },
+    {
+     "x": -35.73,
+     "z": -10.87,
+     "giro": -1.0305
+    },
+    {
+     "x": -15.81,
+     "z": -30.99,
+     "giro": -0.9818
+    },
+    {
+     "x": -134.27,
+     "z": -90.5,
+     "giro": 0.5424
+    },
+    {
+     "x": -92.89,
+     "z": -66.04,
+     "giro": 0.5203
+    },
+    {
+     "x": -72.17,
+     "z": -54.02,
+     "giro": 0.5334
+    },
+    {
+     "x": -57.85,
+     "z": -24.15,
+     "giro": -1.0099
+    },
+    {
+     "x": -86.61,
+     "z": -42.75,
+     "giro": -1.0308
+    },
+    {
+     "x": -101.24,
+     "z": -52.24,
+     "giro": -1.0647
+    },
+    {
+     "x": -119.06,
+     "z": -59.15,
+     "giro": -1.0197
+    },
+    {
+     "x": 25.66,
+     "z": 50.38,
+     "giro": 2.0879
+    },
+    {
+     "x": 15.49,
+     "z": 65.99,
+     "giro": -2.7593
+    },
+    {
+     "x": 63.71,
+     "z": 37.31,
+     "giro": 2.8145
+    },
+    {
+     "x": 43.66,
+     "z": 43.15,
+     "giro": -2.5996
+    },
+    {
+     "x": -42.04,
+     "z": -26.01,
+     "giro": 2.0269
+    },
+    {
+     "x": -51.2,
+     "z": -9.97,
+     "giro": -2.7834
+    }
+   ],
+   "bancas": [
+    {
+     "x": -49.47,
+     "z": -80.84,
+     "giro": 2.8664
+    },
+    {
+     "x": -34.66,
+     "z": -68.05,
+     "giro": -1.0369
+    },
+    {
+     "x": 131.71,
+     "z": 163.15,
+     "giro": -2.1444
+    },
+    {
+     "x": 111.08,
+     "z": 133.76,
+     "giro": -2.1939
+    },
+    {
+     "x": 90.27,
+     "z": 104.34,
+     "giro": -2.1727
+    },
+    {
+     "x": -39.89,
+     "z": 0.39,
+     "giro": -2.9232
+    },
+    {
+     "x": -58.14,
+     "z": -59.39,
+     "giro": -2.585
+    },
+    {
+     "x": -89,
+     "z": -77.84,
+     "giro": -2.6075
+    },
+    {
+     "x": -119.99,
+     "z": -96.17,
+     "giro": -2.6075
+    },
+    {
+     "x": -15.39,
+     "z": -37.93,
+     "giro": -0.9818
+    },
+    {
+     "x": -21.74,
+     "z": -66.39,
+     "giro": -2.1242
+    },
+    {
+     "x": -40.63,
+     "z": -97.05,
+     "giro": -2.1207
+    },
+    {
+     "x": -144.79,
+     "z": -52.35,
+     "giro": -2.615
+    }
+   ],
+   "botes": [
+    {
+     "x": -51.01,
+     "z": -80.4,
+     "giro": 2.8664
+    },
+    {
+     "x": -33.85,
+     "z": -69.43,
+     "giro": -1.0369
+    },
+    {
+     "x": 130.84,
+     "z": 161.8,
+     "giro": -2.1444
+    },
+    {
+     "x": 89.37,
+     "z": 103.02,
+     "giro": -2.1727
+    },
+    {
+     "x": -59.49,
+     "z": -60.24,
+     "giro": -2.585
+    },
+    {
+     "x": -121.36,
+     "z": -96.98,
+     "giro": -2.6075
+    },
+    {
+     "x": -14.5,
+     "z": -39.26,
+     "giro": -0.9818
+    },
+    {
+     "x": -41.46,
+     "z": -98.41,
+     "giro": -2.1207
+    }
+   ]
+  },
+  "casetas": [
+   {
+    "x": 70.06,
+    "z": 33.57,
+    "giro": -2.1279,
+    "pluma": {
+     "x": 72.23,
+     "z": 35.17,
+     "largo": 6.2
+    }
+   }
+  ],
+  "azoteas": [
+   {
+    "id": "laboratorios",
+    "tinacos": [
+     [
+      -65.86,
+      13.49
+     ]
+    ],
+    "escalera": [
+     -84.84,
+     -3.88
+    ],
+    "giro": 0.5264
+   },
+   {
+    "id": "aulas",
+    "tinacos": [
+     [
+      -140.38,
+      -39.22
+     ],
+     [
+      -142.03,
+      -40.18
+     ]
+    ],
+    "escalera": [
+     -114.05,
+     -16.81
+    ],
+    "giro": 3.6683
+   },
+   {
+    "id": "gobierno",
+    "tinacos": [
+     [
+      -28.45,
+      13.44
+     ],
+     [
+      -30.02,
+      12.37
+     ]
+    ],
+    "escalera": [
+     -34.25,
+     20.22
+    ],
+    "giro": 3.7428
+   },
+   {
+    "id": "posgrado",
+    "tinacos": [
+     [
+      -108.38,
+      -119.73
+     ],
+     [
+      -110.01,
+      -120.71
+     ],
+     [
+      -111.64,
+      -121.68
+     ],
+     [
+      -113.27,
+      -122.66
+     ]
+    ],
+    "escalera": [
+     -74.24,
+     -88.68
+    ],
+    "giro": -2.6018
+   },
+   {
+    "id": "museo",
+    "tinacos": [
+     [
+      -17.68,
+      -79.11
+     ]
+    ]
+   },
+   {
+    "id": "osm-way-1164918674",
+    "tinacos": [
+     [
+      -47.26,
+      -111.79
+     ]
+    ]
+   },
+   {
+    "id": "osm-way-1164918676",
+    "tinacos": [
+     [
+      -78.55,
+      -116.53
+     ]
+    ]
+   },
+   {
+    "id": "osm-way-1176705428",
+    "tinacos": [
+     [
+      -69.97,
+      -167.68
+     ]
+    ],
+    "escalera": [
+     -88.33,
+     -143.13
+    ],
+    "giro": -1.0278
+   }
+  ],
+  "guarniciones": {
+   "estacionamientos": [
+    [
+     [
+      14.83,
+      30.13
+     ],
+     [
+      -6.18,
+      63.64
+     ],
+     [
+      21.86,
+      81.52
+     ],
+     [
+      42.08,
+      47.44
+     ],
+     [
+      14.83,
+      30.13
+     ]
+    ],
+    [
+     [
+      -143.86,
+      -73.57
+     ],
+     [
+      -134.29,
+      -67.75
+     ],
+     [
+      -143.86,
+      -52.03
+     ],
+     [
+      -47.86,
+      6.41
+     ],
+     [
+      -42.95,
+      -2.13
+     ],
+     [
+      -34.68,
+      -15.44
+     ],
+     [
+      -28.17,
+      -25.93
+     ],
+     [
+      -30.52,
+      -32.63
+     ],
+     [
+      -41.25,
+      -38.88
+     ],
+     [
+      -43.92,
+      -49.38
+     ],
+     [
+      -125.95,
+      -99.53
+     ],
+     [
+      -129.14,
+      -94.3
+     ],
+     [
+      -140.86,
+      -101.47
+     ],
+     [
+      -144.88,
+      -94.88
+     ],
+     [
+      -134.67,
+      -88.65
+     ],
+     [
+      -143.86,
+      -73.57
+     ]
+    ],
+    [
+     [
+      -141.07,
+      -52.31
+     ],
+     [
+      -142.77,
+      -49.46
+     ],
+     [
+      -129.41,
+      -41.51
+     ],
+     [
+      -127.71,
+      -44.36
+     ],
+     [
+      -141.07,
+      -52.31
+     ]
+    ]
+   ],
+   "viales": [
+    [
+     [
+      -141.45,
+      -101.84
+     ],
+     [
+      -125.46,
+      -92.2
+     ],
+     [
+      -108.73,
+      -82.55
+     ],
+     [
+      -93.4,
+      -73.25
+     ],
+     [
+      -77.72,
+      -64.27
+     ],
+     [
+      -62.45,
+      -55.25
+     ],
+     [
+      -47.83,
+      -46.63
+     ],
+     [
+      -32.38,
+      -37.53
+     ]
+    ],
+    [
+     [
+      -144.13,
+      -97.38
+     ],
+     [
+      -128.1,
+      -87.72
+     ],
+     [
+      -111.37,
+      -78.07
+     ],
+     [
+      -96.04,
+      -68.77
+     ],
+     [
+      -80.34,
+      -59.77
+     ],
+     [
+      -65.09,
+      -50.77
+     ],
+     [
+      -50.47,
+      -42.15
+     ],
+     [
+      -35.02,
+      -33.05
+     ]
+    ],
+    [
+     [
+      -69.31,
+      -17.18
+     ],
+     [
+      -51.35,
+      -45.77
+     ]
+    ],
+    [
+     [
+      -64.91,
+      -14.42
+     ],
+     [
+      -46.95,
+      -43.01
+     ]
+    ],
+    [
+     [
+      -61.57,
+      -51.63
+     ],
+     [
+      -79.07,
+      -23.74
+     ]
+    ],
+    [
+     [
+      -65.97,
+      -54.39
+     ],
+     [
+      -83.47,
+      -26.5
+     ]
+    ],
+    [
+     [
+      -97.93,
+      -35.55
+     ],
+     [
+      -81.26,
+      -63.36
+     ]
+    ],
+    [
+     [
+      -93.47,
+      -32.87
+     ],
+     [
+      -76.8,
+      -60.68
+     ]
+    ],
+    [
+     [
+      -112.3,
+      -44.65
+     ],
+     [
+      -96.99,
+      -72.27
+     ]
+    ],
+    [
+     [
+      -107.76,
+      -42.13
+     ],
+     [
+      -92.45,
+      -69.75
+     ]
+    ],
+    [
+     [
+      -82.66,
+      -22.92
+     ],
+     [
+      -97.09,
+      -32.02
+     ],
+     [
+      -111.41,
+      -41.19
+     ],
+     [
+      -124.07,
+      -48.91
+     ],
+     [
+      -126.21,
+      -51.2
+     ],
+     [
+      -127.23,
+      -54.14
+     ],
+     [
+      -126.91,
+      -57.35
+     ],
+     [
+      -125.75,
+      -59.73
+     ],
+     [
+      -112.27,
+      -81.67
+     ]
+    ],
+    [
+     [
+      -79.88,
+      -27.32
+     ],
+     [
+      -94.31,
+      -36.4
+     ],
+     [
+      -108.65,
+      -45.59
+     ],
+     [
+      -121.23,
+      -53.25
+     ],
+     [
+      -121.75,
+      -53.86
+     ],
+     [
+      -122.05,
+      -54.68
+     ],
+     [
+      -121.91,
+      -55.95
+     ],
+     [
+      -121.31,
+      -57.03
+     ],
+     [
+      -107.83,
+      -78.95
+     ]
+    ],
+    [
+     [
+      36.81,
+      42.92
+     ],
+     [
+      22.38,
+      68.29
+     ],
+     [
+      20.35,
+      70.57
+     ],
+     [
+      17.57,
+      71.89
+     ],
+     [
+      14.46,
+      71.98
+     ],
+     [
+      11.7,
+      70.9
+     ],
+     [
+      6.51,
+      67.44
+     ],
+     [
+      4.56,
+      65.53
+     ],
+     [
+      3.41,
+      62.92
+     ],
+     [
+      3.29,
+      60.09
+     ],
+     [
+      4.2,
+      57.42
+     ],
+     [
+      16.47,
+      36.15
+     ],
+     [
+      18.42,
+      33.9
+     ],
+     [
+      20.49,
+      32.88
+     ]
+    ],
+    [
+     [
+      32.29,
+      40.34
+     ],
+     [
+      17.9,
+      65.65
+     ],
+     [
+      17.23,
+      66.41
+     ],
+     [
+      16.35,
+      66.83
+     ],
+     [
+      15.38,
+      66.86
+     ],
+     [
+      14.36,
+      66.42
+     ],
+     [
+      9.57,
+      63.24
+     ],
+     [
+      8.82,
+      62.55
+     ],
+     [
+      8.47,
+      61.74
+     ],
+     [
+      8.43,
+      60.83
+     ],
+     [
+      8.74,
+      59.96
+     ],
+     [
+      20.93,
+      38.81
+     ],
+     [
+      21.62,
+      38
+     ],
+     [
+      22.65,
+      37.6
+     ]
+    ],
+    [
+     [
+      76.95,
+      39.37
+     ],
+     [
+      72.67,
+      40.61
+     ],
+     [
+      65.44,
+      43.06
+     ],
+     [
+      46.89,
+      49.06
+     ],
+     [
+      44.77,
+      49.42
+     ],
+     [
+      42.64,
+      49.17
+     ],
+     [
+      40.7,
+      48.37
+     ],
+     [
+      33.21,
+      43.86
+     ],
+     [
+      24.34,
+      38.53
+     ],
+     [
+      22.9,
+      37.8
+     ],
+     [
+      21.52,
+      37.84
+     ]
+    ],
+    [
+     [
+      71.09,
+      35.65
+     ],
+     [
+      63.82,
+      38.12
+     ],
+     [
+      45.33,
+      44.1
+     ],
+     [
+      44.65,
+      44.22
+     ],
+     [
+      43.96,
+      44.13
+     ],
+     [
+      43.28,
+      43.85
+     ],
+     [
+      35.89,
+      39.4
+     ],
+     [
+      26.94,
+      34.03
+     ],
+     [
+      24.18,
+      32.76
+     ],
+     [
+      21.62,
+      32.64
+     ]
+    ],
+    [
+     [
+      -79.84,
+      -27.29
+     ],
+     [
+      -65.68,
+      -17.97
+     ]
+    ],
+    [
+     [
+      -82.7,
+      -22.95
+     ],
+     [
+      -68.54,
+      -13.63
+     ]
+    ],
+    [
+     [
+      -31.37,
+      -34.14
+     ],
+     [
+      -44.15,
+      -8.08
+     ],
+     [
+      -46.1,
+      -5.63
+     ],
+     [
+      -48.89,
+      -4.16
+     ],
+     [
+      -52.07,
+      -3.95
+     ],
+     [
+      -54.98,
+      -5.02
+     ],
+     [
+      -68.5,
+      -13.6
+     ]
+    ],
+    [
+     [
+      -36.03,
+      -36.44
+     ],
+     [
+      -48.79,
+      -10.44
+     ],
+     [
+      -49.42,
+      -9.63
+     ],
+     [
+      -50.31,
+      -9.16
+     ],
+     [
+      -51.31,
+      -9.09
+     ],
+     [
+      -52.3,
+      -9.48
+     ],
+     [
+      -65.72,
+      -18
+     ]
+    ],
+    [
+     [
+      14.4,
+      -62.24
+     ],
+     [
+      5.69,
+      -57.18
+     ],
+     [
+      3.25,
+      -55.39
+     ],
+     [
+      -8.73,
+      -48.75
+     ],
+     [
+      -15.9,
+      -43.58
+     ],
+     [
+      -32.3,
+      -33.1
+     ]
+    ],
+    [
+     [
+      2.97,
+      -61.6
+     ],
+     [
+      0.63,
+      -59.87
+     ],
+     [
+      -11.45,
+      -53.17
+     ],
+     [
+      -18.78,
+      -47.92
+     ],
+     [
+      -35.1,
+      -37.48
+     ]
+    ],
+    [
+     [
+      -140.11,
+      -72.98
+     ],
+     [
+      -129,
+      -91.31
+     ]
+    ],
+    [
+     [
+      -135.67,
+      -70.28
+     ],
+     [
+      -124.56,
+      -88.61
+     ]
+    ]
+   ],
+   "ejes": [
+    [
+     [
+      -142.79,
+      -99.61
+     ],
+     [
+      -126.78,
+      -89.96
+     ],
+     [
+      -110.05,
+      -80.31
+     ],
+     [
+      -94.72,
+      -71.01
+     ],
+     [
+      -79.03,
+      -62.02
+     ],
+     [
+      -63.77,
+      -53.01
+     ],
+     [
+      -49.15,
+      -44.39
+     ],
+     [
+      -33.7,
+      -35.29
+     ]
+    ],
+    [
+     [
+      -67.11,
+      -15.8
+     ],
+     [
+      -49.15,
+      -44.39
+     ]
+    ],
+    [
+     [
+      -63.77,
+      -53.01
+     ],
+     [
+      -81.27,
+      -25.12
+     ]
+    ],
+    [
+     [
+      -95.7,
+      -34.21
+     ],
+     [
+      -79.03,
+      -62.02
+     ]
+    ],
+    [
+     [
+      -110.03,
+      -43.39
+     ],
+     [
+      -94.72,
+      -71.01
+     ]
+    ],
+    [
+     [
+      -81.27,
+      -25.12
+     ],
+     [
+      -95.7,
+      -34.21
+     ],
+     [
+      -110.03,
+      -43.39
+     ],
+     [
+      -122.65,
+      -51.08
+     ],
+     [
+      -123.98,
+      -52.53
+     ],
+     [
+      -124.64,
+      -54.41
+     ],
+     [
+      -124.41,
+      -56.65
+     ],
+     [
+      -123.53,
+      -58.38
+     ],
+     [
+      -110.05,
+      -80.31
+     ]
+    ],
+    [
+     [
+      34.55,
+      41.63
+     ],
+     [
+      20.14,
+      66.97
+     ],
+     [
+      18.79,
+      68.49
+     ],
+     [
+      16.96,
+      69.36
+     ],
+     [
+      14.92,
+      69.42
+     ],
+     [
+      13.03,
+      68.66
+     ],
+     [
+      8.04,
+      65.34
+     ],
+     [
+      6.69,
+      64.04
+     ],
+     [
+      5.94,
+      62.33
+     ],
+     [
+      5.86,
+      60.46
+     ],
+     [
+      6.47,
+      58.69
+     ],
+     [
+      18.7,
+      37.48
+     ],
+     [
+      20.02,
+      35.95
+     ],
+     [
+      21.57,
+      35.24
+     ]
+    ],
+    [
+     [
+      76.23,
+      36.87
+     ],
+     [
+      71.88,
+      38.13
+     ],
+     [
+      64.63,
+      40.59
+     ],
+     [
+      46.11,
+      46.58
+     ],
+     [
+      44.71,
+      46.82
+     ],
+     [
+      43.3,
+      46.65
+     ],
+     [
+      41.99,
+      46.11
+     ],
+     [
+      34.55,
+      41.63
+     ],
+     [
+      25.64,
+      36.28
+     ],
+     [
+      23.54,
+      35.28
+     ],
+     [
+      21.57,
+      35.24
+     ]
+    ],
+    [
+     [
+      -81.27,
+      -25.12
+     ],
+     [
+      -67.11,
+      -15.8
+     ]
+    ],
+    [
+     [
+      -33.7,
+      -35.29
+     ],
+     [
+      -46.47,
+      -9.26
+     ],
+     [
+      -47.76,
+      -7.63
+     ],
+     [
+      -49.6,
+      -6.66
+     ],
+     [
+      -51.69,
+      -6.52
+     ],
+     [
+      -53.64,
+      -7.25
+     ],
+     [
+      -67.11,
+      -15.8
+     ]
+    ],
+    [
+     [
+      13.09,
+      -64.49
+     ],
+     [
+      4.33,
+      -59.39
+     ],
+     [
+      1.94,
+      -57.63
+     ],
+     [
+      -10.09,
+      -50.96
+     ],
+     [
+      -17.34,
+      -45.75
+     ],
+     [
+      -33.7,
+      -35.29
+     ]
+    ],
+    [
+     [
+      -137.89,
+      -71.63
+     ],
+     [
+      -126.78,
+      -89.96
+     ]
+    ]
+   ]
+  },
+  "vida": {
+   "autos": [
+    [
+     28.64,
+     65.05,
+     6.8178,
+     3
+    ],
+    [
+     27.32,
+     67.17,
+     6.8163,
+     4
+    ],
+    [
+     25.99,
+     69.29,
+     6.8446,
+     0
+    ],
+    [
+     24.66,
+     71.41,
+     6.8649,
+     9
+    ],
+    [
+     22,
+     75.64,
+     3.6822,
+     2
+    ],
+    [
+     28.62,
+     44.38,
+     3.6988,
+     4
+    ],
+    [
+     25.96,
+     48.62,
+     3.7249,
+     1
+    ],
+    [
+     24.64,
+     50.74,
+     3.6841,
+     1
+    ],
+    [
+     20.65,
+     57.09,
+     3.6998,
+     0
+    ],
+    [
+     18,
+     61.33,
+     3.6833,
+     7
+    ],
+    [
+     15.34,
+     65.56,
+     6.8606,
+     2
+    ],
+    [
+     14.01,
+     67.68,
+     3.72,
+     6
+    ],
+    [
+     12.68,
+     69.8,
+     6.8418,
+     2
+    ],
+    [
+     24.38,
+     41.73,
+     3.7279,
+     9
+    ],
+    [
+     23.06,
+     43.84,
+     6.8431,
+     8
+    ],
+    [
+     21.73,
+     45.96,
+     6.8393,
+     5
+    ],
+    [
+     19.07,
+     50.2,
+     3.711,
+     6
+    ],
+    [
+     17.74,
+     52.32,
+     3.6818,
+     0
+    ],
+    [
+     15.09,
+     56.55,
+     6.8654,
+     3
+    ],
+    [
+     9.78,
+     65.03,
+     6.8501,
+     0
+    ],
+    [
+     8.45,
+     67.14,
+     3.729,
+     8
+    ],
+    [
+     7.12,
+     69.26,
+     6.8176,
+     6
+    ],
+    [
+     15.06,
+     35.88,
+     3.7264,
+     6
+    ],
+    [
+     13.74,
+     38,
+     6.8135,
+     1
+    ],
+    [
+     12.41,
+     40.12,
+     3.6957,
+     2
+    ],
+    [
+     11.08,
+     42.24,
+     3.7245,
+     5
+    ],
+    [
+     9.75,
+     44.36,
+     6.8484,
+     1
+    ],
+    [
+     8.42,
+     46.47,
+     6.8656,
+     3
+    ],
+    [
+     7.1,
+     48.59,
+     6.8238,
+     6
+    ],
+    [
+     3.11,
+     54.95,
+     3.6835,
+     1
+    ],
+    [
+     1.78,
+     57.06,
+     6.8153,
+     3
+    ],
+    [
+     0.46,
+     59.18,
+     3.7261,
+     7
+    ],
+    [
+     -0.87,
+     61.3,
+     6.8689,
+     9
+    ],
+    [
+     -2.2,
+     63.42,
+     6.8178,
+     7
+    ],
+    [
+     -48.22,
+     2.68,
+     5.2646,
+     3
+    ],
+    [
+     -52.49,
+     0.08,
+     8.3992,
+     7
+    ],
+    [
+     -56.76,
+     -2.52,
+     5.2418,
+     9
+    ],
+    [
+     -58.9,
+     -3.82,
+     8.4162,
+     8
+    ],
+    [
+     -61.03,
+     -5.12,
+     8.3769,
+     9
+    ],
+    [
+     -63.17,
+     -6.42,
+     5.2294,
+     2
+    ],
+    [
+     -67.44,
+     -9.02,
+     8.4184,
+     1
+    ],
+    [
+     -69.58,
+     -10.32,
+     5.2681,
+     4
+    ],
+    [
+     -75.98,
+     -14.22,
+     5.2404,
+     1
+    ],
+    [
+     -78.12,
+     -15.52,
+     8.3793,
+     9
+    ],
+    [
+     -80.25,
+     -16.82,
+     5.247,
+     1
+    ],
+    [
+     -82.39,
+     -18.12,
+     5.2373,
+     4
+    ],
+    [
+     -84.52,
+     -19.42,
+     5.2491,
+     2
+    ],
+    [
+     -88.79,
+     -22.02,
+     8.4092,
+     5
+    ],
+    [
+     -90.93,
+     -23.32,
+     5.2634,
+     1
+    ],
+    [
+     -95.2,
+     -25.92,
+     5.2699,
+     9
+    ],
+    [
+     -97.34,
+     -27.22,
+     5.2752,
+     9
+    ],
+    [
+     -99.47,
+     -28.52,
+     5.2585,
+     2
+    ],
+    [
+     -101.61,
+     -29.82,
+     8.3934,
+     4
+    ],
+    [
+     -103.74,
+     -31.12,
+     8.4142,
+     9
+    ],
+    [
+     -105.88,
+     -32.42,
+     5.2825,
+     7
+    ],
+    [
+     -108.01,
+     -33.72,
+     8.4007,
+     4
+    ],
+    [
+     -110.15,
+     -35.02,
+     5.2707,
+     2
+    ],
+    [
+     -112.28,
+     -36.32,
+     5.2747,
+     5
+    ],
+    [
+     -114.42,
+     -37.62,
+     5.2818,
+     5
+    ],
+    [
+     -116.55,
+     -38.92,
+     8.4173,
+     8
+    ],
+    [
+     -122.96,
+     -42.82,
+     8.429,
+     2
+    ],
+    [
+     -127.23,
+     -45.42,
+     8.3805,
+     9
+    ],
+    [
+     -129.37,
+     -46.72,
+     8.3947,
+     2
+    ],
+    [
+     -131.5,
+     -48.02,
+     5.27,
+     4
+    ],
+    [
+     -133.64,
+     -49.32,
+     5.2354,
+     3
+    ],
+    [
+     -135.77,
+     -50.62,
+     5.2741,
+     2
+    ],
+    [
+     -137.91,
+     -51.92,
+     8.4235,
+     8
+    ],
+    [
+     -42.5,
+     -6.72,
+     8.3906,
+     1
+    ],
+    [
+     -48.91,
+     -10.62,
+     5.2737,
+     8
+    ],
+    [
+     -51.04,
+     -11.92,
+     8.3981,
+     1
+    ],
+    [
+     -53.18,
+     -13.22,
+     8.3967,
+     6
+    ],
+    [
+     -55.31,
+     -14.52,
+     8.423,
+     6
+    ],
+    [
+     -57.45,
+     -15.82,
+     8.3805,
+     1
+    ],
+    [
+     -59.58,
+     -17.12,
+     8.3899,
+     7
+    ],
+    [
+     -63.86,
+     -19.72,
+     5.2728,
+     8
+    ],
+    [
+     -65.99,
+     -21.02,
+     8.3861,
+     3
+    ],
+    [
+     -68.13,
+     -22.32,
+     5.2383,
+     9
+    ],
+    [
+     -70.26,
+     -23.62,
+     5.2626,
+     7
+    ],
+    [
+     -72.4,
+     -24.92,
+     5.2696,
+     9
+    ],
+    [
+     -74.53,
+     -26.22,
+     8.4135,
+     7
+    ],
+    [
+     -78.8,
+     -28.82,
+     8.3951,
+     7
+    ],
+    [
+     -80.94,
+     -30.12,
+     8.403,
+     4
+    ],
+    [
+     -83.07,
+     -31.42,
+     5.2857,
+     0
+    ],
+    [
+     -91.62,
+     -36.62,
+     5.288,
+     5
+    ],
+    [
+     -93.75,
+     -37.92,
+     5.243,
+     2
+    ],
+    [
+     -104.43,
+     -44.42,
+     8.4214,
+     7
+    ],
+    [
+     -106.56,
+     -45.72,
+     8.4117,
+     9
+    ],
+    [
+     -108.7,
+     -47.02,
+     8.3976,
+     1
+    ],
+    [
+     -112.97,
+     -49.62,
+     8.3774,
+     1
+    ],
+    [
+     -115.11,
+     -50.92,
+     8.4121,
+     8
+    ],
+    [
+     -117.24,
+     -52.22,
+     8.3735,
+     2
+    ],
+    [
+     -119.38,
+     -53.52,
+     8.409,
+     5
+    ],
+    [
+     -125.78,
+     -57.42,
+     5.2578,
+     6
+    ],
+    [
+     -127.92,
+     -58.72,
+     5.2819,
+     6
+    ],
+    [
+     -132.19,
+     -61.32,
+     8.3773,
+     5
+    ],
+    [
+     -134.32,
+     -62.62,
+     5.2482,
+     7
+    ],
+    [
+     -39.9,
+     -10.99,
+     8.43,
+     7
+    ],
+    [
+     -42.04,
+     -12.29,
+     8.3723,
+     4
+    ],
+    [
+     -46.31,
+     -14.89,
+     8.43,
+     6
+    ],
+    [
+     -48.44,
+     -16.19,
+     5.2746,
+     2
+    ],
+    [
+     -50.58,
+     -17.49,
+     5.2425,
+     6
+    ],
+    [
+     -54.85,
+     -20.09,
+     8.4261,
+     4
+    ],
+    [
+     -56.98,
+     -21.39,
+     5.2308,
+     5
+    ],
+    [
+     -59.12,
+     -22.69,
+     5.2349,
+     0
+    ],
+    [
+     -61.26,
+     -23.99,
+     8.3761,
+     4
+    ],
+    [
+     -63.39,
+     -25.29,
+     8.3714,
+     6
+    ],
+    [
+     -65.53,
+     -26.59,
+     8.4098,
+     4
+    ],
+    [
+     -67.66,
+     -27.89,
+     5.2666,
+     7
+    ],
+    [
+     -76.2,
+     -33.09,
+     5.2443,
+     2
+    ],
+    [
+     -80.47,
+     -35.69,
+     5.2876,
+     7
+    ],
+    [
+     -82.61,
+     -36.99,
+     8.3716,
+     0
+    ],
+    [
+     -84.75,
+     -38.29,
+     5.2504,
+     0
+    ],
+    [
+     -86.88,
+     -39.59,
+     5.2313,
+     7
+    ],
+    [
+     -91.15,
+     -42.19,
+     8.3736,
+     8
+    ],
+    [
+     -95.42,
+     -44.79,
+     8.3743,
+     1
+    ],
+    [
+     -97.56,
+     -46.09,
+     8.4106,
+     4
+    ],
+    [
+     -101.83,
+     -48.69,
+     8.425,
+     4
+    ],
+    [
+     -103.96,
+     -49.99,
+     5.2876,
+     4
+    ],
+    [
+     -106.1,
+     -51.29,
+     8.4039,
+     1
+    ],
+    [
+     -110.37,
+     -53.89,
+     5.2673,
+     3
+    ],
+    [
+     -112.51,
+     -55.19,
+     8.4205,
+     3
+    ],
+    [
+     -116.78,
+     -57.79,
+     5.2748,
+     9
+    ],
+    [
+     -118.91,
+     -59.09,
+     8.3925,
+     5
+    ],
+    [
+     -121.05,
+     -60.39,
+     5.2669,
+     8
+    ],
+    [
+     -125.32,
+     -62.99,
+     5.2847,
+     9
+    ],
+    [
+     -129.59,
+     -65.59,
+     5.2647,
+     7
+    ],
+    [
+     -131.72,
+     -66.89,
+     8.3756,
+     9
+    ],
+    [
+     -40.59,
+     -24.28,
+     8.3946,
+     5
+    ],
+    [
+     -42.72,
+     -25.58,
+     5.2732,
+     4
+    ],
+    [
+     -46.99,
+     -28.18,
+     8.4121,
+     4
+    ],
+    [
+     -51.26,
+     -30.78,
+     8.4174,
+     4
+    ],
+    [
+     -53.4,
+     -32.08,
+     5.2493,
+     2
+    ],
+    [
+     -61.94,
+     -37.28,
+     8.4083,
+     6
+    ],
+    [
+     -64.08,
+     -38.58,
+     8.3833,
+     6
+    ],
+    [
+     -66.21,
+     -39.88,
+     5.2565,
+     9
+    ],
+    [
+     -68.35,
+     -41.18,
+     8.3802,
+     7
+    ],
+    [
+     -72.62,
+     -43.78,
+     8.3928,
+     6
+    ],
+    [
+     -76.89,
+     -46.38,
+     8.3996,
+     7
+    ],
+    [
+     -81.16,
+     -48.98,
+     5.2443,
+     4
+    ],
+    [
+     -89.7,
+     -54.18,
+     5.2552,
+     7
+    ],
+    [
+     -91.84,
+     -55.48,
+     8.4137,
+     8
+    ],
+    [
+     -96.11,
+     -58.08,
+     5.288,
+     3
+    ],
+    [
+     -100.38,
+     -60.68,
+     5.2459,
+     9
+    ],
+    [
+     -102.51,
+     -61.98,
+     8.4215,
+     1
+    ],
+    [
+     -106.79,
+     -64.58,
+     8.3781,
+     3
+    ],
+    [
+     -108.92,
+     -65.88,
+     8.4239,
+     8
+    ],
+    [
+     -117.46,
+     -71.08,
+     8.3797,
+     1
+    ],
+    [
+     -119.6,
+     -72.38,
+     5.2606,
+     5
+    ],
+    [
+     -121.73,
+     -73.68,
+     5.2771,
+     0
+    ],
+    [
+     -123.87,
+     -74.98,
+     5.239,
+     1
+    ],
+    [
+     -126,
+     -76.28,
+     5.2755,
+     5
+    ],
+    [
+     -132.41,
+     -80.18,
+     5.2691,
+     6
+    ],
+    [
+     -136.68,
+     -82.78,
+     8.417,
+     4
+    ],
+    [
+     -31.58,
+     -24.65,
+     8.4022,
+     9
+    ],
+    [
+     -37.99,
+     -28.55,
+     8.4183,
+     6
+    ],
+    [
+     -40.12,
+     -29.85,
+     8.3719,
+     8
+    ],
+    [
+     -46.53,
+     -33.75,
+     8.3899,
+     3
+    ],
+    [
+     -52.94,
+     -37.65,
+     8.3981,
+     8
+    ],
+    [
+     -55.07,
+     -38.95,
+     5.2749,
+     6
+    ],
+    [
+     -61.48,
+     -42.85,
+     5.2487,
+     3
+    ],
+    [
+     -63.61,
+     -44.15,
+     5.2862,
+     1
+    ],
+    [
+     -65.75,
+     -45.45,
+     5.2639,
+     8
+    ],
+    [
+     -67.88,
+     -46.75,
+     5.2769,
+     6
+    ],
+    [
+     -72.15,
+     -49.35,
+     5.2664,
+     3
+    ],
+    [
+     -74.29,
+     -50.65,
+     5.289,
+     2
+    ],
+    [
+     -76.43,
+     -51.95,
+     5.2432,
+     4
+    ],
+    [
+     -82.83,
+     -55.85,
+     8.3962,
+     2
+    ],
+    [
+     -89.24,
+     -59.75,
+     5.2569,
+     7
+    ],
+    [
+     -91.37,
+     -61.05,
+     8.3784,
+     6
+    ],
+    [
+     -95.64,
+     -63.65,
+     8.4117,
+     6
+    ],
+    [
+     -97.78,
+     -64.95,
+     5.2647,
+     4
+    ],
+    [
+     -102.05,
+     -67.55,
+     8.4179,
+     6
+    ],
+    [
+     -104.19,
+     -68.85,
+     5.2536,
+     6
+    ],
+    [
+     -108.46,
+     -71.45,
+     8.3852,
+     0
+    ],
+    [
+     -110.59,
+     -72.75,
+     8.4164,
+     3
+    ],
+    [
+     -112.73,
+     -74.05,
+     5.2812,
+     0
+    ],
+    [
+     -114.86,
+     -75.35,
+     5.2308,
+     3
+    ],
+    [
+     -117,
+     -76.65,
+     5.2478,
+     1
+    ],
+    [
+     -119.13,
+     -77.95,
+     5.2591,
+     2
+    ],
+    [
+     -121.27,
+     -79.25,
+     5.2562,
+     6
+    ],
+    [
+     -125.54,
+     -81.85,
+     5.2779,
+     3
+    ],
+    [
+     -127.68,
+     -83.15,
+     8.4189,
+     5
+    ],
+    [
+     -131.95,
+     -85.75,
+     5.2483,
+     6
+    ],
+    [
+     -47.22,
+     -47.05,
+     5.2408,
+     6
+    ],
+    [
+     -49.35,
+     -48.35,
+     8.4123,
+     2
+    ],
+    [
+     -57.89,
+     -53.55,
+     8.4044,
+     3
+    ],
+    [
+     -60.03,
+     -54.85,
+     5.28,
+     8
+    ],
+    [
+     -62.16,
+     -56.15,
+     5.2728,
+     6
+    ],
+    [
+     -68.57,
+     -60.05,
+     5.2589,
+     2
+    ],
+    [
+     -70.71,
+     -61.35,
+     8.3888,
+     6
+    ],
+    [
+     -72.84,
+     -62.65,
+     5.2857,
+     6
+    ],
+    [
+     -77.11,
+     -65.25,
+     5.2833,
+     1
+    ],
+    [
+     -79.25,
+     -66.55,
+     5.239,
+     7
+    ],
+    [
+     -83.52,
+     -69.15,
+     8.4267,
+     9
+    ],
+    [
+     -87.79,
+     -71.75,
+     5.2473,
+     7
+    ],
+    [
+     -94.19,
+     -75.65,
+     5.2778,
+     0
+    ],
+    [
+     -96.33,
+     -76.95,
+     5.2346,
+     3
+    ],
+    [
+     -107.01,
+     -83.45,
+     8.4248,
+     1
+    ],
+    [
+     -111.28,
+     -86.05,
+     8.4223,
+     1
+    ],
+    [
+     -113.41,
+     -87.35,
+     5.2735,
+     1
+    ],
+    [
+     -115.55,
+     -88.65,
+     5.2769,
+     8
+    ],
+    [
+     -119.82,
+     -91.25,
+     5.2304,
+     5
+    ],
+    [
+     -121.96,
+     -92.55,
+     5.2445,
+     7
+    ],
+    [
+     -126.23,
+     -95.15,
+     8.3753,
+     8
+    ]
+   ],
+   "personas": [
+    [
+     -41.64,
+     -85.23,
+     1.3222,
+     66
+    ],
+    [
+     -57.64,
+     -78.7,
+     1.5539,
+     59
+    ],
+    [
+     -127.18,
+     -124.8,
+     3.4478,
+     40
+    ],
+    [
+     -37.67,
+     -59.16,
+     2.4734,
+     73
+    ],
+    [
+     143.18,
+     176.75,
+     5.8485,
+     99
+    ],
+    [
+     134.45,
+     163.23,
+     5.1932,
+     8
+    ],
+    [
+     125.44,
+     149.88,
+     3.4797,
+     81
+    ],
+    [
+     106.66,
+     123.74,
+     3.2193,
+     74
+    ],
+    [
+     97.33,
+     110.63,
+     4.7193,
+     4
+    ],
+    [
+     88.22,
+     97.37,
+     1.1159,
+     73
+    ],
+    [
+     78.78,
+     84.29,
+     2.5037,
+     30
+    ],
+    [
+     78.64,
+     72.85,
+     5.2302,
+     82
+    ],
+    [
+     51.82,
+     55.05,
+     1.453,
+     49
+    ],
+    [
+     -27.61,
+     1.39,
+     4.3019,
+     21
+    ],
+    [
+     -30.11,
+     -44.49,
+     1.5747,
+     62
+    ],
+    [
+     -45.44,
+     -54.02,
+     1.5695,
+     4
+    ],
+    [
+     -60.78,
+     -63.53,
+     0.0804,
+     25
+    ],
+    [
+     -91.81,
+     -81.99,
+     6.2118,
+     15
+    ],
+    [
+     -122.88,
+     -100.37,
+     4.1209,
+     71
+    ],
+    [
+     -126.67,
+     -39.85,
+     2.6236,
+     61
+    ],
+    [
+     -111.37,
+     -30.65,
+     1.8313,
+     2
+    ],
+    [
+     -96.07,
+     -21.44,
+     0.1972,
+     13
+    ],
+    [
+     -80.78,
+     -12.23,
+     4.6264,
+     77
+    ],
+    [
+     -21.14,
+     -24.97,
+     1.8709,
+     41
+    ],
+    [
+     -37.65,
+     -96.81,
+     4.2799,
+     27
+    ],
+    [
+     -43.94,
+     -107.07,
+     1.9357,
+     70
+    ],
+    [
+     -25.62,
+     -20.45,
+     3.4971,
+     58
+    ],
+    [
+     -142.52,
+     -49.88,
+     2.4603,
+     67
+    ],
+    [
+     -32.74,
+     -87.39,
+     4.362,
+     43
+    ],
+    [
+     -26.7,
+     -77.93,
+     0.0901,
+     47
+    ],
+    [
+     -61.34,
+     -105.86,
+     1.0793,
+     63
+    ]
+   ]
+  },
+  "banquetas": {
+   "ancho": 1.8,
+   "nota": "Banqueta de concreto de 1.8 m alrededor de cada construcción: supuesto, como en los planteles de la UAM."
+  }
+ },
+ "excluidos": [
+  {
+   "osm": "overture/a4c43f14-9785-4847-b5ac-2ad4d3c4a1de",
+   "motivo": "Se encima con la subestación eléctrica de OSM."
+  },
+  {
+   "osm": "overture/cd6b40da-2c12-423b-b7a9-815e3d75e1e4",
+   "motivo": "Detección automática sin correspondencia en el croquis oficial ni en OSM; queda por confirmar en sitio."
+  },
+  {
+   "osm": "overture/05e88b16-4545-45d4-bb80-ff7b369e76c6",
+   "motivo": "Detección automática sin correspondencia en el croquis oficial ni en OSM; queda por confirmar en sitio."
+  },
+  {
+   "osm": "overture/b8dee061-0795-4dbb-a9c7-9a861888a4c2",
+   "motivo": "Detección automática sin correspondencia en el croquis oficial ni en OSM; queda por confirmar en sitio."
+  },
+  {
+   "osm": "overture/8ce20284-0dc3-4d3a-af72-a106f5a63068",
+   "motivo": "Detección automática sin correspondencia en el croquis oficial ni en OSM; queda por confirmar en sitio."
+  },
+  {
+   "osm": "overture/bd491b6b-9b45-4e61-a3bc-e6b4ea1692d8",
+   "motivo": "Está sobre los cajones del estacionamiento: probable vehículo."
+  },
+  {
+   "osm": "overture/b3437ae7-bc5c-4834-b248-b3359d7abfa4",
+   "motivo": "Está sobre los cajones del estacionamiento: probable vehículo."
+  },
+  {
+   "osm": "overture/fe39ba45-e94b-4275-8f9c-68b8d90739b4",
+   "motivo": "Detección automática sin correspondencia en el croquis oficial ni en OSM; queda por confirmar en sitio."
+  }
+ ]
+}

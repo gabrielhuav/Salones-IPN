@@ -1,0 +1,235 @@
+{
+ "fuente": "El plano oficial 2024 numera 15 lugares. Sus edificios 1, 2, 3 y 6 y el campo 12 coinciden en forma y posición con huellas de OSM; el 4 coincide con huellas de Google y Microsoft. Los lugares 5, 7, 11, 13, 14 y 15 sólo están en el plano y se colocan por su ajuste a las huellas.",
+ "edificios": [
+  {
+   "id": "gobierno",
+   "nombre": "1 · Edificio de Gobierno y Cultura",
+   "corto": "Gobierno",
+   "osm": [
+    "way/421576246"
+   ],
+   "pisos": 2,
+   "pisosFuente": "Plano oficial 2024: planta baja y primer piso",
+   "nota": "Foto oficial: primer piso guinda sobre planta baja con columnas. El patio interior viene del plano.",
+   "estilo": {
+    "muro": "#e6e2da",
+    "banda": "#6d1f36",
+    "pretil": "#6d1f36",
+    "remate": "#5a182c",
+    "pisosDeColor": {
+     "1": "#6d1f36"
+    },
+    "columnas": {
+     "color": "#eceae4",
+     "cada": 6.4,
+     "ancho": 0.45,
+     "saliente": 0.3
+    }
+   },
+   "patios": [
+    [
+     [-15.65, 46.7],
+     [-12.34, 41.64],
+     [-1.03, 47.82],
+     [-4.27, 52.97]
+    ]
+   ]
+  },
+  {
+   "id": "edificio-a",
+   "nombre": "2 · Edificio de Aulas y Laboratorios A",
+   "corto": "A",
+   "osm": [
+    "way/419133760"
+   ],
+   "pisos": 4,
+   "pisosFuente": "Plano oficial 2024: planta baja y pisos 1 a 3; building:levels=4 en OSM",
+   "estilo": {
+    "muro": "#d8d6d0",
+    "banda": "#8f9296",
+    "bandaSuperior": "#a7a9ab",
+    "pretil": "#d8d6d0"
+   }
+  },
+  {
+   "id": "edificio-b",
+   "nombre": "3 · Edificio de Aulas y Laboratorios B",
+   "corto": "B",
+   "osm": [
+    "way/1079343737"
+   ],
+   "pisos": 4,
+   "pisosFuente": "Página Instalaciones: planta baja, primer, segundo y tercer piso",
+   "estilo": {
+    "muro": "#d8d6d0",
+    "banda": "#8f9296",
+    "bandaSuperior": "#a7a9ab",
+    "pretil": "#d8d6d0"
+   }
+  },
+  {
+   "id": "bicentenario",
+   "nombre": "4 · Salones Bicentenario",
+   "corto": "Bicentenario",
+   "osm": [
+    "overture/f72805ea-dc7a-491f-8b9f-fd050b46464b"
+   ],
+   "poligono": [
+    [48.88, 27.28],
+    [32.02, 56.26],
+    [38.28, 59.95],
+    [56.27, 31.64]
+   ],
+   "pisos": 1,
+   "pisosFuente": "Estimado",
+   "nota": "La huella detectada rebasa el lindero de OSM; se recortó a la barda.",
+   "fuenteHuella": "Google Open Buildings v3",
+   "aproximado": true
+  },
+  {
+   "id": "bicentenario-poniente",
+   "nombre": "4 · Salones Bicentenario, ala poniente",
+   "corto": "",
+   "poligono": [
+    [32.92, 56.79],
+    [22.85, 50.85],
+    [18.52, 58.28],
+    [28.59, 64.22]
+   ],
+   "pisos": 1,
+   "pisosFuente": "Estimado",
+   "fuenteHuella": "Google Open Buildings v3 (confianza 0.86)",
+   "aproximado": true
+  },
+  {
+   "id": "bicentenario-oriente",
+   "nombre": "4 · Salones Bicentenario, ala oriente",
+   "corto": "",
+   "osm": [
+    "overture/d7d5d98a-3f6c-4d28-83d7-c49c37f1f036"
+   ],
+   "pisos": 1,
+   "pisosFuente": "Estimado",
+   "fuenteHuella": "Microsoft ML Buildings (vía Overture)",
+   "aproximado": true
+  },
+  {
+   "id": "almacen",
+   "nombre": "5 · Almacén y mantenimiento",
+   "corto": "Almacén",
+   "poligono": [
+    [29.84, -153.46],
+    [40.63, -167.98],
+    [48.1, -163.88],
+    [38.02, -152.68]
+   ],
+   "pisos": 1,
+   "pisosFuente": "Estimado",
+   "fuenteHuella": "Plano oficial 2024",
+   "aproximado": true
+  },
+  {
+   "id": "deportes",
+   "nombre": "6 · Coordinación de Actividades Deportivas",
+   "corto": "Deportes",
+   "osm": [
+    "way/421576247"
+   ],
+   "pisos": 1,
+   "pisosFuente": "Estimado; el plano sólo da una planta"
+  },
+  {
+   "id": "cafeteria",
+   "nombre": "7 · Cafetería",
+   "corto": "Cafetería",
+   "poligono": [
+    [-49.79, -4.34],
+    [-45.52, -10.44],
+    [-30.69, 4.12],
+    [-34.11, 9.08]
+   ],
+   "pisos": 1,
+   "pisosFuente": "Estimado",
+   "fuenteHuella": "Plano oficial 2024",
+   "aproximado": true
+  },
+  {
+   "id": "subestacion-1",
+   "nombre": "13 · Subestación eléctrica 1",
+   "corto": "",
+   "poligono": [
+    [-102.36, 24.67],
+    [-104.16, 21.58],
+    [-100.47, 20.26],
+    [-98.08, 23.65]
+   ],
+   "pisos": 1,
+   "pisosFuente": "Estimado",
+   "fuenteHuella": "Plano oficial 2024",
+   "aproximado": true
+  },
+  {
+   "id": "subestacion-2",
+   "nombre": "14 · Subestación eléctrica 2",
+   "corto": "",
+   "poligono": [
+    [36.3, -26.3],
+    [39.1, -31.2],
+    [46, -28.1],
+    [43.2, -23.3]
+   ],
+   "pisos": 1,
+   "pisosFuente": "Estimado",
+   "nota": "Recorrida 6 m para no encimarse con la huella del Edificio B.",
+   "fuenteHuella": "Plano oficial 2024",
+   "aproximado": true
+  }
+ ],
+ "excluir": [
+  {
+   "osm": "overture/eff98917-d695-40ea-b6ec-587e364aabd8",
+   "motivo": "Coincide con la plaza cívica del plano oficial 2024, que es un espacio abierto: detección errónea o techumbre posterior por confirmar."
+  },
+  {
+   "osm": "overture/0d582528-d8f3-4dbf-9c24-1b50f0e1a6db",
+   "motivo": "Está dentro de la plaza cívica del plano oficial; sin confirmar."
+  },
+  {
+   "osm": "overture/9bd2ad12-bc8a-4212-ac7d-69b082acc510",
+   "motivo": "Se encima con el ala poniente de los Salones Bicentenario."
+  },
+  {
+   "osm": "overture/0869d365-c6c6-432c-9d29-2685ab50e8c8",
+   "motivo": "Está sobre el lindero; el plano oficial no dibuja ninguna construcción de la escuela ahí."
+  },
+  {
+   "osm": "overture/d0bc8f65-0e17-45e3-a033-a7515024a595",
+   "motivo": "Detección automática sin correspondencia en el croquis oficial ni en OSM; queda por confirmar en sitio."
+  },
+  {
+   "osm": "overture/2993d1a4-81ea-4f5d-bd26-2df4add2394b",
+   "motivo": "Detección automática sin correspondencia en el croquis oficial ni en OSM; queda por confirmar en sitio."
+  },
+  {
+   "osm": "overture/cfd6f001-d7af-4aa8-a671-c35268908fde",
+   "motivo": "Detección automática sin correspondencia en el croquis oficial ni en OSM; queda por confirmar en sitio."
+  }
+ ],
+ "omitidos": [
+  {
+   "id": "construcciones-sur",
+   "en": [60, 10],
+   "motivo": "Tres construcciones pequeñas junto a los Salones Bicentenario aparecen en el plano sin número: falta su uso."
+  },
+  {
+   "id": "techumbre-plaza",
+   "en": [-60, 30],
+   "motivo": "Google detecta una cubierta de unos 1 500 m² sobre la plaza cívica que el plano 2024 no dibuja: confirmar si hay techumbre."
+  },
+  {
+   "id": "fachadas-a-b",
+   "en": [34, -26],
+   "motivo": "Sólo hay foto parcial del Edificio A (gris con franjas); el color del B se supone igual."
+  }
+ ]
+}

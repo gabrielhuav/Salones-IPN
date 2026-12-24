@@ -1,0 +1,630 @@
+{
+ "titulo": "Escuela Nacional de Medicina y Homeopatía",
+ "url": "https://www.enmh.ipn.mx/conocenos/instalaciones.html",
+ "consulta": "2026-12-24",
+ "descripcion": "Localiza los edificios y servicios con clave en el plano oficial, las clínicas, el jardín botánico y las áreas deportivas, en Guillermo Massieu Helguera 239.",
+ "fuente": "Plano oficial de la ENMyH y foto de sus edificios (página Instalaciones, sitio oficial del IPN, consulta del 24 de diciembre de 2026) y OpenStreetMap vía Overture Maps.",
+ "fuenteCorta": "plano oficial de la ENMyH",
+ "identificacion": "El plano oficial da una clave a cada edificio. OSM nombra Gobierno, Posgrado, Biblioteca, Gimnasio, Laboratorios y Aulas, Farmacia y las aulas provisionales, en la misma disposición. El plano separa en la huella de Gobierno el cuerpo 04 (Gobierno) y el 70 (laboratorios), y llama «60, edificio de aulas» al que la escuela y OSM llaman hoy Posgrado.",
+ "controles": [
+  [703, 203, -8, -57.6],
+  [838, 152, 33.1, -27.3],
+  [910, 368, -19.4, 54.1],
+  [785, 418, -60, 24.2],
+  [677, 168, 3.4, -83.4],
+  [1058, 84, 126.3, 39.7],
+  [1148, 199, 88.6, 102.8],
+  [928, 329, -0.7, 38.5],
+  [918, 404, -21.9, 69.3],
+  [1010, 360, 22.3, 99.1],
+  [1122, 579, -40.3, 195.3],
+  [906, 657, -126.3, 132.5],
+  [813, 436, -58.3, 34.3],
+  [706, 479, -99.6, 4.6],
+  [590, 198, -23.4, -115.3],
+  [460, 251, -63.9, -166.6],
+  [404, 184, -46, -195.3],
+  [589, 52, 43, -138.6],
+  [897, 450, -49, 73.5],
+  [981, 404, -11.5, 93],
+  [997, 455, -24.5, 112]
+ ],
+ "edificios": [
+  {
+   "id": "gobierno",
+   "nombre": "04 · Edificio de Gobierno",
+   "corto": "Gobierno",
+   "osm": [
+    "way/363527533"
+   ],
+   "vertices": [
+    10,
+    11,
+    12,
+    13,
+    14,
+    0,
+    1
+   ],
+   "pisos": 2,
+   "pisosFuente": "Foto oficial: cuerpo bajo de dos niveles junto al acceso",
+   "estilo": {
+    "bandaAlto": 0.28,
+    "muro": "#f0efec",
+    "banda": "#2b4a8c",
+    "bandaSuperior": "#2b4a8c",
+    "pretil": "#f0efec",
+    "ventana": "#4b5a66"
+   },
+   "aproximado": true,
+   "detalle": "Clave 04 del plano oficial: Dirección, Gestión Escolar, anfiteatro y auditorio.",
+   "nota": "El corte entre 04 y 70 se deduce del plano y de la foto; OSM traza una sola huella."
+  },
+  {
+   "id": "laboratorios",
+   "nombre": "70 · Edificio de laboratorios (Gobierno)",
+   "corto": "Laboratorios",
+   "osm": [
+    "way/363527533"
+   ],
+   "vertices": [
+    10,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "pisos": 4,
+   "pisosFuente": "Página Instalaciones: planta baja y pisos 1 a 3; building:levels=4 en OSM",
+   "estilo": {
+    "bandaAlto": 0.28,
+    "muro": "#f0efec",
+    "banda": "#2b4a8c",
+    "bandaSuperior": "#2b4a8c",
+    "pretil": "#f0efec",
+    "ventana": "#4b5a66"
+   },
+   "aproximado": true,
+   "detalle": "Clave 70 del plano oficial; la escuela lo agrupa hoy en el Edificio de Gobierno."
+  },
+  {
+   "id": "posgrado",
+   "nombre": "60 · Edificio de Posgrado y clínicas",
+   "corto": "Posgrado",
+   "osm": [
+    "way/363528253"
+   ],
+   "pisos": 4,
+   "pisosFuente": "Página Instalaciones: planta baja y pisos 1 a 3; building:levels=4 en OSM",
+   "estilo": {
+    "bandaAlto": 0.28,
+    "muro": "#f0efec",
+    "banda": "#2b4a8c",
+    "bandaSuperior": "#2b4a8c",
+    "pretil": "#f0efec",
+    "ventana": "#4b5a66"
+   },
+   "detalle": "Clave 60 del plano. Planta baja: clínicas de Acupuntura, Dental y Homeopatía. Pisos superiores: laboratorios y posgrado."
+  },
+  {
+   "id": "biblioteca",
+   "nombre": "11 · Biblioteca",
+   "corto": "Biblioteca",
+   "osm": [
+    "way/363528787"
+   ],
+   "pisos": 1,
+   "pisosFuente": "building:levels=1 en OSM",
+   "detalle": "Clave 11 del plano oficial."
+  },
+  {
+   "id": "gimnasio",
+   "nombre": "17 · Gimnasio, Sala Deportiva Dr. Joaquín Segura y Pesado",
+   "corto": "Gimnasio",
+   "osm": [
+    "way/363529018"
+   ],
+   "pisos": 2,
+   "pisosFuente": "building:levels=2 en OSM; la foto muestra una nave de doble altura",
+   "estilo": {
+    "muro": "#f0efec",
+    "banda": "#f0efec",
+    "pretil": "#f0efec"
+   },
+   "detalle": "Clave 17 del plano oficial."
+  },
+  {
+   "id": "edificio-a",
+   "nombre": "A · Edificio de Aulas y Laboratorios",
+   "corto": "A",
+   "osm": [
+    "way/363530719"
+   ],
+   "pisos": 3,
+   "pisosFuente": "building:levels=3 en OSM",
+   "detalle": "Clave A del plano oficial."
+  },
+  {
+   "id": "farmacia",
+   "nombre": "J · Farmacia Homeopática",
+   "corto": "Farmacia",
+   "osm": [
+    "way/363528061"
+   ],
+   "pisos": 1,
+   "pisosFuente": "building:levels=1 en OSM",
+   "detalle": "Clave J del plano oficial."
+  },
+  {
+   "id": "aulas-22-23",
+   "nombre": "Aulas 22-23 (provisionales)",
+   "corto": "22-23",
+   "osm": [
+    "way/364045197"
+   ],
+   "pisos": 1,
+   "pisosFuente": "building:levels=1 en OSM",
+   "detalle": "Clave 61 del plano oficial, aulas provisionales."
+  },
+  {
+   "id": "aulas-24-25",
+   "nombre": "Aulas 24-25 (provisionales)",
+   "corto": "24-25",
+   "osm": [
+    "way/364045654"
+   ],
+   "pisos": 1,
+   "pisosFuente": "building:levels=1 en OSM",
+   "detalle": "Clave 61 del plano oficial, aulas provisionales."
+  },
+  {
+   "id": "aulas-26-27",
+   "nombre": "Aulas 26-27 (provisionales)",
+   "corto": "26-27",
+   "osm": [
+    "way/364046319"
+   ],
+   "pisos": 1,
+   "pisosFuente": "building:levels=1 en OSM",
+   "detalle": "Clave 61 del plano oficial, aulas provisionales."
+  },
+  {
+   "id": "aulas-28-29",
+   "nombre": "Aulas 28-29 (provisionales)",
+   "corto": "28-29",
+   "osm": [
+    "way/364046863"
+   ],
+   "pisos": 1,
+   "pisosFuente": "building:levels=1 en OSM",
+   "detalle": "Clave 61 del plano oficial, aulas provisionales."
+  },
+  {
+   "id": "aulas-30",
+   "nombre": "Aula 30 (provisionales)",
+   "corto": "30",
+   "osm": [
+    "way/363652001"
+   ],
+   "pisos": 1,
+   "pisosFuente": "building:levels=1 en OSM",
+   "detalle": "Clave 61 del plano oficial, aulas provisionales."
+  },
+  {
+   "id": "aulas-31",
+   "nombre": "Aula 31 (provisionales)",
+   "corto": "31",
+   "osm": [
+    "way/363651945"
+   ],
+   "pisos": 1,
+   "pisosFuente": "building:levels=1 en OSM",
+   "detalle": "Clave 61 del plano oficial, aulas provisionales."
+  },
+  {
+   "id": "aulas-32",
+   "nombre": "Aula 32 (provisionales)",
+   "corto": "32",
+   "osm": [
+    "way/363651916"
+   ],
+   "pisos": 1,
+   "pisosFuente": "building:levels=1 en OSM",
+   "detalle": "Clave 61 del plano oficial, aulas provisionales."
+  },
+  {
+   "id": "cafeteria",
+   "nombre": "I · Cafetería",
+   "corto": "Cafetería",
+   "osm": [
+    "overture/1f107312-3b42-4bc4-a346-ab84c565c1c6"
+   ],
+   "pisos": 1,
+   "pisosFuente": "Estimado",
+   "fuenteHuella": "Microsoft ML Buildings (vía Overture)",
+   "aproximado": true,
+   "detalle": "Clave I del plano oficial."
+  },
+  {
+   "id": "bioterio",
+   "nombre": "H · Bioterio",
+   "corto": "Bioterio",
+   "osm": [
+    "overture/81e49266-e222-412c-87dc-e2255c93f044"
+   ],
+   "pisos": 1,
+   "pisosFuente": "Estimado",
+   "fuenteHuella": "Microsoft ML Buildings (vía Overture)",
+   "aproximado": true,
+   "detalle": "Clave H del plano oficial, en la esquina del edificio A."
+  },
+  {
+   "id": "caseta-1",
+   "nombre": "36-1 · Caseta de vigilancia 1",
+   "corto": "Caseta 1",
+   "osm": [
+    "overture/661566ec-d07a-46e9-93ae-7dc607a74dd6"
+   ],
+   "pisos": 1,
+   "pisosFuente": "Estimado",
+   "fuenteHuella": "Google Open Buildings v3",
+   "aproximado": true,
+   "detalle": "Clave 36-1 del plano oficial."
+  },
+  {
+   "id": "caseta-2",
+   "nombre": "36-2 · Caseta de vigilancia 2",
+   "corto": "Caseta 2",
+   "px": [
+    [1104, 568],
+    [1114, 568],
+    [1114, 577],
+    [1104, 577]
+   ],
+   "pisos": 1,
+   "pisosFuente": "Estimado",
+   "fuenteHuella": "Plano oficial",
+   "detalle": "Clave 36-2 del plano oficial."
+  },
+  {
+   "id": "mantenimiento",
+   "nombre": "D · Área de mantenimiento",
+   "corto": "Mantenimiento",
+   "m": [
+    [-54.5, -34.1],
+    [-48.6, -30.2],
+    [-50.8, -26.9],
+    [-56.7, -30.8]
+   ],
+   "pisos": 1,
+   "pisosFuente": "Estimado",
+   "fuenteHuella": "Plano oficial; colocada al sur de las aulas 30 a 32, como en el plano",
+   "detalle": "Clave D del plano oficial."
+  },
+  {
+   "id": "almacen",
+   "nombre": "07 · Almacén",
+   "corto": "Almacén",
+   "m": [
+    [-15.9, 139.4],
+    [-10.0, 145.1],
+    [-17.7, 154.4],
+    [-24.0, 149.0]
+   ],
+   "pisos": 1,
+   "pisosFuente": "Estimado",
+   "fuenteHuella": "Plano oficial",
+   "detalle": "Clave 07 del plano oficial.",
+   "nota": "Recorrido 6 m para no encimarse con la huella de Laboratorios."
+  },
+  {
+   "id": "bombas",
+   "nombre": "48 · Área de servicios, bombas",
+   "corto": "",
+   "m": [
+    [-31.25, 81.65],
+    [-26.79, 85.09],
+    [-30.19, 89.47],
+    [-34.83, 86.07]
+   ],
+   "pisos": 1,
+   "pisosFuente": "Estimado",
+   "fuenteHuella": "Plano oficial",
+   "detalle": "Clave 48 del plano oficial.",
+   "nota": "Recorrida 3.6 m para librar el gimnasio y un árbol de OSM."
+  },
+  {
+   "id": "policia-1",
+   "nombre": "Policía Bancaria, cuerpo 1",
+   "corto": "Policía Bancaria",
+   "osm": [
+    "way/421189771"
+   ],
+   "pisos": 1,
+   "pisosFuente": "Estimado; construcción de menos de 150 m²",
+   "detalle": "Rótulo «Policía Bancaria» del plano oficial."
+  },
+  {
+   "id": "policia-2",
+   "nombre": "Policía Bancaria, cuerpo 2",
+   "corto": "",
+   "osm": [
+    "way/421189770"
+   ],
+   "pisos": 1,
+   "pisosFuente": "Estimado; construcción de menos de 150 m²",
+   "detalle": "Rótulo «Policía Bancaria» del plano oficial."
+  },
+  {
+   "id": "policia-3",
+   "nombre": "Policía Bancaria, cuerpo 3",
+   "corto": "",
+   "osm": [
+    "way/421189769"
+   ],
+   "pisos": 1,
+   "pisosFuente": "Estimado; construcción de menos de 150 m²",
+   "detalle": "Rótulo «Policía Bancaria» del plano oficial."
+  }
+ ],
+ "excluir": [
+  {
+   "osm": "way/364043969",
+   "motivo": "Son las gradas del campo de futbol en el plano oficial: se modelan como gradas, no como edificio."
+  },
+  {
+   "osm": "overture/7f75847e-d29f-4d70-b713-7b8c15fb9048",
+   "motivo": "Cae sobre la cancha del plano oficial y de OSM: detección errónea o techumbre posterior por confirmar."
+  },
+  {
+   "osm": "overture/601b4c84-b717-4c37-84ec-56b13413e3a0",
+   "motivo": "Cae sobre el estacionamiento 38 del plano oficial y de OSM."
+  },
+  {
+   "osm": "overture/31b43513-ee2a-413d-b2be-941d91136e06",
+   "motivo": "Detección automática sin correspondencia en el croquis oficial ni en OSM; queda por confirmar en sitio."
+  },
+  {
+   "osm": "overture/37a9c08c-aed2-4be2-9ce9-1faf3c1034b1",
+   "motivo": "Está sobre el lindero norte."
+  },
+  {
+   "osm": "overture/1af9f601-732f-46d5-9923-92652f564d86",
+   "motivo": "Está sobre el lindero oriente."
+  },
+  {
+   "osm": "overture/01159497-1154-4e0c-b17b-7acd287aa7de",
+   "motivo": "Está sobre el lindero oriente."
+  },
+  {
+   "osm": "overture/137a701d-80ae-4fbd-9617-61e17a0ab016",
+   "motivo": "Está sobre el lindero oriente."
+  },
+  {
+   "osm": "overture/4151ed06-0bc9-4e2b-80ff-bb4fe790e991",
+   "motivo": "Detección automática sin correspondencia en el croquis oficial ni en OSM; queda por confirmar en sitio."
+  },
+  {
+   "osm": "overture/7f6be036-bcf5-43ad-8afd-c36e1d48d4f8",
+   "motivo": "Detección automática sin correspondencia en el croquis oficial ni en OSM; queda por confirmar en sitio."
+  }
+ ],
+ "pendientes": [
+  {
+   "id": "busto-hahnemann",
+   "en": [-25, 112],
+   "motivo": "OSM ubica tres bancas y el busto de Samuel Hahnemann dentro de la huella de Posgrado: falta saber si es vestíbulo o patio; no se dibujan."
+  },
+  {
+   "id": "gimnasio-pesas",
+   "en": [-12, 93],
+   "motivo": "Clave F-2, gimnasio de pesas: el plano la rotula junto a la biblioteca sin dibujar su contorno."
+  },
+  {
+   "id": "bodegas",
+   "en": [-17, 133],
+   "motivo": "Clave 13, bodegas: contorno ilegible junto a la farmacia."
+  },
+  {
+   "id": "cancha-basquet",
+   "en": [-42, -50],
+   "motivo": "El plano dibuja basquetbol donde OSM marca tenis; se conserva OSM."
+  },
+  {
+   "id": "techumbre-cancha",
+   "en": [-42, -50],
+   "motivo": "Microsoft detecta 415 m² techados sobre esa cancha: confirmar en sitio."
+  },
+  {
+   "id": "fachada-a",
+   "en": [50, 50],
+   "motivo": "Sin foto de la fachada del edificio A."
+  }
+ ],
+ "accesos": [
+  {
+   "id": "acceso-principal",
+   "nombre": "Acceso peatonal de Massieu Helguera",
+   "en": [-88.5, 160]
+  },
+  {
+   "id": "acceso-vehicular-1",
+   "nombre": "Acceso vehicular, caseta 1",
+   "en": [-114, 140.5],
+   "vehicular": true
+  },
+  {
+   "id": "acceso-vehicular-2",
+   "nombre": "Acceso vehicular, caseta 2",
+   "en": [-46.5, 190.8],
+   "vehicular": true
+  },
+  {
+   "id": "acceso-plan-san-luis",
+   "nombre": "Acceso de Plan de San Luis",
+   "en": [-55, -181],
+   "vehicular": true
+  }
+ ],
+ "superficies": [
+  {
+   "id": "jardin-botanico",
+   "nombre": "B · Jardín botánico",
+   "tipo": "jardin",
+   "color": "#6f9a58",
+   "px": [
+    [651, 336],
+    [716, 309],
+    [766, 444],
+    [708, 470]
+   ]
+  },
+  {
+   "id": "plaza-cafeteria",
+   "nombre": "Plazoleta de la cafetería",
+   "tipo": "plaza",
+   "px": [
+    [862, 207],
+    [985, 166],
+    [1022, 225],
+    [926, 282],
+    [905, 264],
+    [914, 240],
+    [905, 215],
+    [885, 203]
+   ]
+  },
+  {
+   "id": "jardin-acceso",
+   "tipo": "jardin",
+   "px": [
+    [929, 601],
+    [957, 591],
+    [962, 624],
+    [940, 640]
+   ]
+  },
+  {
+   "id": "areas-verdes-oriente",
+   "nombre": "32 · Áreas verdes, oriente",
+   "tipo": "jardin",
+   "arbolado": true,
+   "px": [
+    [848, 137],
+    [1050, 94],
+    [1134, 194],
+    [1118, 182],
+    [1060, 192],
+    [1031, 236],
+    [1022, 225],
+    [985, 164],
+    [862, 204]
+   ]
+  },
+  {
+   "id": "areas-verdes-norte",
+   "nombre": "32 · Áreas verdes, norte",
+   "tipo": "jardin",
+   "arbolado": true,
+   "px": [
+    [594, 196],
+    [640, 130],
+    [676, 172],
+    [836, 140],
+    [838, 150],
+    [703, 200],
+    [690, 205],
+    [611, 230]
+   ]
+  }
+ ],
+ "objetos": [
+  {
+   "id": "gradas",
+   "nombre": "Gradas",
+   "tipo": "gradas",
+   "escalones": 5,
+   "m": [
+    [6.9, 13.6],
+    [23.1, -11.5],
+    [26.8, -8.9],
+    [10.5, 16.0]
+   ],
+   "fuente": "OSM way/364043969 y gradas dibujadas en el plano oficial; altura estimada"
+  },
+  {
+   "id": "jardineras",
+   "tipo": "jardinera",
+   "px": [
+    [916, 200],
+    [928, 200],
+    [928, 212],
+    [916, 212]
+   ],
+   "fuente": "Círculos verdes de la plazoleta en el plano oficial"
+  },
+  {
+   "id": "jardineras-b",
+   "tipo": "jardinera",
+   "px": [
+    [953, 200],
+    [965, 200],
+    [965, 212],
+    [953, 212]
+   ],
+   "fuente": "Círculos verdes de la plazoleta en el plano oficial"
+  },
+  {
+   "id": "jardineras-c",
+   "tipo": "jardinera",
+   "px": [
+    [929, 230],
+    [941, 230],
+    [941, 242],
+    [929, 242]
+   ],
+   "fuente": "Círculos verdes de la plazoleta en el plano oficial"
+  },
+  {
+   "id": "subestacion",
+   "tipo": "plataforma",
+   "alto": 2.4,
+   "px": [
+    [1061, 551],
+    [1070, 548],
+    [1073, 557],
+    [1064, 560]
+   ],
+   "fuente": "Clave E del plano oficial, subestación; altura estimada"
+  }
+ ],
+ "lucernarios": [
+  {
+   "edificio": "gimnasio",
+   "arista": [0, 1],
+   "fondo": 3,
+   "n": 4,
+   "ancho": 1.6,
+   "alto": 1.5,
+   "color": "#8d2f2c",
+   "fuente": "Foto oficial: cuatro remates sobre la cubierta del gimnasio"
+  }
+ ],
+ "rotulos": [
+  {
+   "edificio": "gimnasio",
+   "arista": [0, 1],
+   "texto": "ENMyH",
+   "color": "#7d8088",
+   "ancho": 10,
+   "bajada": 2.4,
+   "fuente": "Foto oficial del gimnasio"
+  }
+ ],
+ "giroBancas": 0.9
+}

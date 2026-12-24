@@ -1,0 +1,678 @@
+{
+ "fuente": "Plano oficial de la ENMyH y foto de sus edificios (página Instalaciones, sitio oficial del IPN, consulta del 24 de diciembre de 2026) y OpenStreetMap vía Overture Maps.",
+ "notaSuperficies": "Superficies del croquis oficial (plano oficial de la ENMyH), en posición aproximada.",
+ "ajuste": {
+  "controles": 21,
+  "rmsAfinMetros": 9.37,
+  "errorValidacionMetros": 8.62,
+  "errorMaximoMetros": 20.78
+ },
+ "claros": [],
+ "setos": [],
+ "superficiesExtra": [
+  {
+   "id": "jardin-botanico",
+   "tipo": "jardin",
+   "nombre": "B · Jardín botánico",
+   "color": "#6f9a58",
+   "nota": "plano oficial de la ENMyH",
+   "poligono": [
+    [-59.22, -53.6],
+    [-36.68, -33.88],
+    [-72.87, 20.77],
+    [-95.88, 3.1]
+   ]
+  },
+  {
+   "id": "plaza-cafeteria",
+   "tipo": "plaza",
+   "nombre": "Plazoleta de la cafetería",
+   "nota": "plano oficial de la ENMyH",
+   "poligono": [
+    [26.4, -4.11],
+    [73.25, 32.97],
+    [60.24, 62.44],
+    [17.99, 34.64],
+    [19.82, 23.98],
+    [30.06, 22.65],
+    [35.79, 13.84],
+    [33.8, 3.59]
+   ]
+  },
+  {
+   "id": "jardin-acceso",
+   "tipo": "jardin",
+   "nota": "plano oficial de la ENMyH",
+   "poligono": [
+    [-97.42, 125.17],
+    [-86.46, 132.98],
+    [-98.66, 144.13],
+    [-111.23, 140.62]
+   ]
+  },
+  {
+   "id": "areas-verdes-oriente",
+   "tipo": "jardin",
+   "nombre": "32 · Áreas verdes, oriente",
+   "arbolado": true,
+   "nota": "plano oficial de la ENMyH",
+   "poligono": [
+    [41.77, -27.1],
+    [120.69, 39.13],
+    [87.93, 96.15],
+    [90.65, 87.37],
+    [79.4, 68.61],
+    [58.35, 68.88],
+    [60.24, 62.44],
+    [74.01, 32.47],
+    [27.1, -4.82]
+   ]
+  },
+  {
+   "id": "areas-verdes-norte",
+   "tipo": "jardin",
+   "nombre": "32 · Áreas verdes, norte",
+   "arbolado": true,
+   "nota": "plano oficial de la ENMyH",
+   "poligono": [
+    [-21.83, -114.18],
+    [12.11, -107.68],
+    [1.73, -82.72],
+    [37.59, -31.11],
+    [33.85, -27.81],
+    [-6.85, -58.46],
+    [-10.6, -63.43],
+    [-30.45, -97.21]
+   ]
+  }
+ ],
+ "anexosObservados": [],
+ "equiposAzoteaExtra": [],
+ "singulares": [],
+ "rotulosExtra": [
+  {
+   "edificioId": "gimnasio",
+   "texto": "ENMyH",
+   "color": "#7d8088",
+   "ancho": 10,
+   "bajada": 2.4,
+   "x": -58.87,
+   "z": 84.45,
+   "giroY": -0.6209416964671566,
+   "fuente": "Foto oficial del gimnasio"
+  }
+ ],
+ "arbolesCroquis": [],
+ "piezas": [
+  {
+   "grupo": "gradas",
+   "forma": "prisma",
+   "poligono": [
+    [6.9, 13.6],
+    [23.1, -11.5],
+    [26.8, -8.9],
+    [10.5, 16]
+   ],
+   "base": 0,
+   "alto": 0.42,
+   "color": "#d6d2c6",
+   "giro": 0,
+   "fuente": "OSM way/364043969 y gradas dibujadas en el plano oficial; altura estimada"
+  },
+  {
+   "grupo": "gradas",
+   "forma": "prisma",
+   "poligono": [
+    [7.62, 14.08],
+    [23.84, -10.98],
+    [26.8, -8.9],
+    [10.5, 16]
+   ],
+   "base": 0.42,
+   "alto": 0.42,
+   "color": "#c9c5b8",
+   "giro": 0,
+   "fuente": "OSM way/364043969 y gradas dibujadas en el plano oficial; altura estimada"
+  },
+  {
+   "grupo": "gradas",
+   "forma": "prisma",
+   "poligono": [
+    [8.34, 14.56],
+    [24.58, -10.46],
+    [26.8, -8.9],
+    [10.5, 16]
+   ],
+   "base": 0.84,
+   "alto": 0.42,
+   "color": "#d6d2c6",
+   "giro": 0,
+   "fuente": "OSM way/364043969 y gradas dibujadas en el plano oficial; altura estimada"
+  },
+  {
+   "grupo": "gradas",
+   "forma": "prisma",
+   "poligono": [
+    [9.06, 15.04],
+    [25.32, -9.94],
+    [26.8, -8.9],
+    [10.5, 16]
+   ],
+   "base": 1.26,
+   "alto": 0.42,
+   "color": "#c9c5b8",
+   "giro": 0,
+   "fuente": "OSM way/364043969 y gradas dibujadas en el plano oficial; altura estimada"
+  },
+  {
+   "grupo": "gradas",
+   "forma": "prisma",
+   "poligono": [
+    [9.78, 15.52],
+    [26.06, -9.42],
+    [26.8, -8.9],
+    [10.5, 16]
+   ],
+   "base": 1.68,
+   "alto": 0.42,
+   "color": "#d6d2c6",
+   "giro": 0,
+   "fuente": "OSM way/364043969 y gradas dibujadas en el plano oficial; altura estimada"
+  },
+  {
+   "grupo": "jardineras",
+   "forma": "prisma",
+   "poligono": [
+    [43.39, 14.59],
+    [46.61, 19.18],
+    [42.69, 21.94],
+    [39.6, 17.34]
+   ],
+   "base": 0,
+   "alto": 0.45,
+   "color": "#e9e6df",
+   "giro": 0,
+   "fuente": "Círculos verdes de la plazoleta en el plano oficial"
+  },
+  {
+   "grupo": "jardineras",
+   "forma": "prisma",
+   "poligono": [
+    [43.36, 14.94],
+    [46.27, 19.09],
+    [42.73, 21.59],
+    [39.94, 17.43]
+   ],
+   "base": 0.45,
+   "alto": 0.1,
+   "color": "#648f4f",
+   "giro": 0,
+   "fuente": "Círculos verdes de la plazoleta en el plano oficial"
+  },
+  {
+   "grupo": "jardineras-b",
+   "forma": "prisma",
+   "poligono": [
+    [53.04, 28.87],
+    [56.01, 33.57],
+    [51.85, 36.44],
+    [48.94, 31.69]
+   ],
+   "base": 0,
+   "alto": 0.45,
+   "color": "#e9e6df",
+   "giro": 0,
+   "fuente": "Círculos verdes de la plazoleta en el plano oficial"
+  },
+  {
+   "grupo": "jardineras-b",
+   "forma": "prisma",
+   "poligono": [
+    [52.99, 29.22],
+    [55.67, 33.48],
+    [51.91, 36.09],
+    [49.28, 31.78]
+   ],
+   "base": 0.45,
+   "alto": 0.1,
+   "color": "#648f4f",
+   "giro": 0,
+   "fuente": "Círculos verdes de la plazoleta en el plano oficial"
+  },
+  {
+   "grupo": "jardineras-c",
+   "forma": "prisma",
+   "poligono": [
+    [37.01, 26.32],
+    [39.91, 31.02],
+    [35.83, 33.6],
+    [32.97, 28.85]
+   ],
+   "base": 0,
+   "alto": 0.45,
+   "color": "#e9e6df",
+   "giro": 0,
+   "fuente": "Círculos verdes de la plazoleta en el plano oficial"
+  },
+  {
+   "grupo": "jardineras-c",
+   "forma": "prisma",
+   "poligono": [
+    [36.95, 26.67],
+    [39.58, 30.92],
+    [35.89, 33.25],
+    [33.3, 28.96]
+   ],
+   "base": 0.45,
+   "alto": 0.1,
+   "color": "#648f4f",
+   "giro": 0,
+   "fuente": "Círculos verdes de la plazoleta en el plano oficial"
+  },
+  {
+   "grupo": "subestacion",
+   "forma": "prisma",
+   "poligono": [
+    [-46.2, 163.26],
+    [-42.87, 166.12],
+    [-45.12, 169.72],
+    [-48.53, 166.85]
+   ],
+   "base": 0,
+   "alto": 2.4,
+   "color": "#c9c7c0",
+   "giro": 0,
+   "fuente": "Clave E del plano oficial, subestación; altura estimada"
+  },
+  {
+   "grupo": "banca-osm-1",
+   "forma": "caja",
+   "x": -59.14,
+   "z": 168.4,
+   "ancho": 1.7,
+   "fondo": 0.4,
+   "base": 0,
+   "alto": 0.4,
+   "giro": 0.9,
+   "color": "#a9a59a",
+   "fuente": "OSM node/4213292013"
+  },
+  {
+   "grupo": "banca-osm-1",
+   "forma": "caja",
+   "x": -59.14,
+   "z": 168.4,
+   "ancho": 1.8,
+   "fondo": 0.5,
+   "base": 0.4,
+   "alto": 0.07,
+   "giro": 0.9,
+   "color": "#8a6a4a",
+   "fuente": "OSM node/4213292013"
+  },
+  {
+   "grupo": "banca-osm-2",
+   "forma": "caja",
+   "x": -66.74,
+   "z": 162.92,
+   "ancho": 1.7,
+   "fondo": 0.4,
+   "base": 0,
+   "alto": 0.4,
+   "giro": 0.9,
+   "color": "#a9a59a",
+   "fuente": "OSM node/4213292014"
+  },
+  {
+   "grupo": "banca-osm-2",
+   "forma": "caja",
+   "x": -66.74,
+   "z": 162.92,
+   "ancho": 1.8,
+   "fondo": 0.5,
+   "base": 0.4,
+   "alto": 0.07,
+   "giro": 0.9,
+   "color": "#8a6a4a",
+   "fuente": "OSM node/4213292014"
+  },
+  {
+   "grupo": "banca-osm-3",
+   "forma": "caja",
+   "x": -40.28,
+   "z": 89.73,
+   "ancho": 1.7,
+   "fondo": 0.4,
+   "base": 0,
+   "alto": 0.4,
+   "giro": 0.9,
+   "color": "#a9a59a",
+   "fuente": "OSM node/4213292015"
+  },
+  {
+   "grupo": "banca-osm-3",
+   "forma": "caja",
+   "x": -40.28,
+   "z": 89.73,
+   "ancho": 1.8,
+   "fondo": 0.5,
+   "base": 0.4,
+   "alto": 0.07,
+   "giro": 0.9,
+   "color": "#8a6a4a",
+   "fuente": "OSM node/4213292015"
+  },
+  {
+   "grupo": "banca-osm-4",
+   "forma": "caja",
+   "x": -31.07,
+   "z": 77.14,
+   "ancho": 1.7,
+   "fondo": 0.4,
+   "base": 0,
+   "alto": 0.4,
+   "giro": 0.9,
+   "color": "#a9a59a",
+   "fuente": "OSM node/4213292016"
+  },
+  {
+   "grupo": "banca-osm-4",
+   "forma": "caja",
+   "x": -31.07,
+   "z": 77.14,
+   "ancho": 1.8,
+   "fondo": 0.5,
+   "base": 0.4,
+   "alto": 0.07,
+   "giro": 0.9,
+   "color": "#8a6a4a",
+   "fuente": "OSM node/4213292016"
+  },
+  {
+   "grupo": "banca-osm-5",
+   "forma": "caja",
+   "x": 29.52,
+   "z": 1.58,
+   "ancho": 1.7,
+   "fondo": 0.4,
+   "base": 0,
+   "alto": 0.4,
+   "giro": 0.9,
+   "color": "#a9a59a",
+   "fuente": "OSM node/4213292017"
+  },
+  {
+   "grupo": "banca-osm-5",
+   "forma": "caja",
+   "x": 29.52,
+   "z": 1.58,
+   "ancho": 1.8,
+   "fondo": 0.5,
+   "base": 0.4,
+   "alto": 0.07,
+   "giro": 0.9,
+   "color": "#8a6a4a",
+   "fuente": "OSM node/4213292017"
+  },
+  {
+   "grupo": "banca-osm-6",
+   "forma": "caja",
+   "x": 36.55,
+   "z": 7.21,
+   "ancho": 1.7,
+   "fondo": 0.4,
+   "base": 0,
+   "alto": 0.4,
+   "giro": 0.9,
+   "color": "#a9a59a",
+   "fuente": "OSM node/4213292018"
+  },
+  {
+   "grupo": "banca-osm-6",
+   "forma": "caja",
+   "x": 36.55,
+   "z": 7.21,
+   "ancho": 1.8,
+   "fondo": 0.5,
+   "base": 0.4,
+   "alto": 0.07,
+   "giro": 0.9,
+   "color": "#8a6a4a",
+   "fuente": "OSM node/4213292018"
+  },
+  {
+   "grupo": "banca-osm-7",
+   "forma": "caja",
+   "x": 46.32,
+   "z": 14.87,
+   "ancho": 1.7,
+   "fondo": 0.4,
+   "base": 0,
+   "alto": 0.4,
+   "giro": 0.9,
+   "color": "#a9a59a",
+   "fuente": "OSM node/4213292019"
+  },
+  {
+   "grupo": "banca-osm-7",
+   "forma": "caja",
+   "x": 46.32,
+   "z": 14.87,
+   "ancho": 1.8,
+   "fondo": 0.5,
+   "base": 0.4,
+   "alto": 0.07,
+   "giro": 0.9,
+   "color": "#8a6a4a",
+   "fuente": "OSM node/4213292019"
+  },
+  {
+   "grupo": "banca-osm-8",
+   "forma": "caja",
+   "x": 51.53,
+   "z": 41.76,
+   "ancho": 1.7,
+   "fondo": 0.4,
+   "base": 0,
+   "alto": 0.4,
+   "giro": 0.9,
+   "color": "#a9a59a",
+   "fuente": "OSM node/4213292020"
+  },
+  {
+   "grupo": "banca-osm-8",
+   "forma": "caja",
+   "x": 51.53,
+   "z": 41.76,
+   "ancho": 1.8,
+   "fondo": 0.5,
+   "base": 0.4,
+   "alto": 0.07,
+   "giro": 0.9,
+   "color": "#8a6a4a",
+   "fuente": "OSM node/4213292020"
+  },
+  {
+   "grupo": "banca-osm-9",
+   "forma": "caja",
+   "x": 55.19,
+   "z": 36.55,
+   "ancho": 1.7,
+   "fondo": 0.4,
+   "base": 0,
+   "alto": 0.4,
+   "giro": 0.9,
+   "color": "#a9a59a",
+   "fuente": "OSM node/4213292021"
+  },
+  {
+   "grupo": "banca-osm-9",
+   "forma": "caja",
+   "x": 55.19,
+   "z": 36.55,
+   "ancho": 1.8,
+   "fondo": 0.5,
+   "base": 0.4,
+   "alto": 0.07,
+   "giro": 0.9,
+   "color": "#8a6a4a",
+   "fuente": "OSM node/4213292021"
+  },
+  {
+   "grupo": "banca-osm-10",
+   "forma": "caja",
+   "x": 59.35,
+   "z": 30.99,
+   "ancho": 1.7,
+   "fondo": 0.4,
+   "base": 0,
+   "alto": 0.4,
+   "giro": 0.9,
+   "color": "#a9a59a",
+   "fuente": "OSM node/4213292022"
+  },
+  {
+   "grupo": "banca-osm-10",
+   "forma": "caja",
+   "x": 59.35,
+   "z": 30.99,
+   "ancho": 1.8,
+   "fondo": 0.5,
+   "base": 0.4,
+   "alto": 0.07,
+   "giro": 0.9,
+   "color": "#8a6a4a",
+   "fuente": "OSM node/4213292022"
+  },
+  {
+   "grupo": "banca-osm-11",
+   "forma": "caja",
+   "x": 53.29,
+   "z": 20.86,
+   "ancho": 1.7,
+   "fondo": 0.4,
+   "base": 0,
+   "alto": 0.4,
+   "giro": 0.9,
+   "color": "#a9a59a",
+   "fuente": "OSM node/4213292023"
+  },
+  {
+   "grupo": "banca-osm-11",
+   "forma": "caja",
+   "x": 53.29,
+   "z": 20.86,
+   "ancho": 1.8,
+   "fondo": 0.5,
+   "base": 0.4,
+   "alto": 0.07,
+   "giro": 0.9,
+   "color": "#8a6a4a",
+   "fuente": "OSM node/4213292023"
+  },
+  {
+   "grupo": "banca-osm-12",
+   "forma": "caja",
+   "x": -63.86,
+   "z": -29.17,
+   "ancho": 1.7,
+   "fondo": 0.4,
+   "base": 0,
+   "alto": 0.4,
+   "giro": 0.9,
+   "color": "#a9a59a",
+   "fuente": "OSM node/4213292024"
+  },
+  {
+   "grupo": "banca-osm-12",
+   "forma": "caja",
+   "x": -63.86,
+   "z": -29.17,
+   "ancho": 1.8,
+   "fondo": 0.5,
+   "base": 0.4,
+   "alto": 0.07,
+   "giro": 0.9,
+   "color": "#8a6a4a",
+   "fuente": "OSM node/4213292024"
+  },
+  {
+   "grupo": "banca-osm-13",
+   "forma": "caja",
+   "x": -58.37,
+   "z": -26.28,
+   "ancho": 1.7,
+   "fondo": 0.4,
+   "base": 0,
+   "alto": 0.4,
+   "giro": 0.9,
+   "color": "#a9a59a",
+   "fuente": "OSM node/4213292025"
+  },
+  {
+   "grupo": "banca-osm-13",
+   "forma": "caja",
+   "x": -58.37,
+   "z": -26.28,
+   "ancho": 1.8,
+   "fondo": 0.5,
+   "base": 0.4,
+   "alto": 0.07,
+   "giro": 0.9,
+   "color": "#8a6a4a",
+   "fuente": "OSM node/4213292025"
+  },
+  {
+   "grupo": "lucernarios-gimnasio",
+   "forma": "caja",
+   "x": -58.99,
+   "z": 66.21,
+   "ancho": 1.6,
+   "fondo": 23.93,
+   "base": 6.8,
+   "alto": 1.5,
+   "giro": 0.6209416964671566,
+   "color": "#8d2f2c",
+   "fuente": "Foto oficial: cuatro remates sobre la cubierta del gimnasio"
+  },
+  {
+   "grupo": "lucernarios-gimnasio",
+   "forma": "caja",
+   "x": -53.18,
+   "z": 70.36,
+   "ancho": 1.6,
+   "fondo": 23.93,
+   "base": 6.8,
+   "alto": 1.5,
+   "giro": 0.6209416964671566,
+   "color": "#8d2f2c",
+   "fuente": "Foto oficial: cuatro remates sobre la cubierta del gimnasio"
+  },
+  {
+   "grupo": "lucernarios-gimnasio",
+   "forma": "caja",
+   "x": -47.38,
+   "z": 74.52,
+   "ancho": 1.6,
+   "fondo": 23.93,
+   "base": 6.8,
+   "alto": 1.5,
+   "giro": 0.6209416964671566,
+   "color": "#8d2f2c",
+   "fuente": "Foto oficial: cuatro remates sobre la cubierta del gimnasio"
+  },
+  {
+   "grupo": "lucernarios-gimnasio",
+   "forma": "caja",
+   "x": -41.57,
+   "z": 78.67,
+   "ancho": 1.6,
+   "fondo": 23.93,
+   "base": 6.8,
+   "alto": 1.5,
+   "giro": 0.6209416964671566,
+   "color": "#8d2f2c",
+   "fuente": "Foto oficial: cuatro remates sobre la cubierta del gimnasio"
+  }
+ ]
+}
