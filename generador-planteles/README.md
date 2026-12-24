@@ -54,6 +54,15 @@ El visor muestra además un aviso fijo de copyright (`#aviso`) en todos los plan
 
 `python3 generador-planteles/descargar_overture.py <slug>` escribe el mismo `osm.json` desde Overture Maps, que redistribuye OpenStreetMap con sus identificadores y suma huellas de Google Open Buildings y Microsoft ML Buildings (ODbL 1.0). El plantel necesita `"centro": [lat, lon]` en [planteles.json](planteles.json). Esas huellas adicionales llevan el identificador `overture/…` y se revisan en `correspondencia.json`.
 
+
+## Sin navegador
+
+`exportar-nodo.mjs <slug>` exporta los GLB y los PNG desde la terminal, y dibuja las capturas de `campus-<slug>/vistas.json`. Necesita `gl` y `@napi-rs/canvas` fuera del repositorio (ver el encabezado del archivo).
+
+## 50 zonas
+
+`node generador-planteles/zonas.mjs <slug>` reparte el predio en 50 zonas de la misma superficie, todas dentro del contorno, y escribe `zonas-50.json` y `ZONAS_50.md` con lo que hay en cada una y su fuente. Con `--comprobar` sólo valida el reparto.
+
 ## Integrar en la app
 
 Gradle copia los archivos de cada `campus-<slug>/` a `assets/campus/<slug>/` (ver `app-kmp/androidApp/build.gradle.kts`). El enum `Unidad` de `Tema.kt` registra nombre, color, carpeta, centro y radio. El centro es el origen de `maqueta.json`; el radio, la distancia a la esquina más lejana del predio.

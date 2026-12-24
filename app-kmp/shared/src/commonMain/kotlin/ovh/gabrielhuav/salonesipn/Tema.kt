@@ -42,7 +42,8 @@ enum class Unidad(
     ESIME_ZACATENCO("ESIME Zacatenco", GUINDA_IPN, "esime-zacatenco", Ubicacion(19.498650, -99.134165), 270.0),
     UPIBI("UPIBI", GUINDA_IPN, "upibi", Ubicacion(19.514412, -99.128179), 320.0),
     UPIICSA("UPIICSA", GUINDA_IPN, "upiicsa", Ubicacion(19.395522, -99.092214), 340.0),
-    UPIITA("UPIITA", GUINDA_IPN, "upiita", Ubicacion(19.511165, -99.126100), 190.0);
+    UPIITA("UPIITA", GUINDA_IPN, "upiita", Ubicacion(19.511165, -99.126100), 190.0),
+    UPIIG("UPIIG Guanajuato", GUINDA_IPN, "upiig", Ubicacion(21.014140, -101.502624), 440.0);
 
     val titulo: String get() = "la $nombre (IPN)"
 }

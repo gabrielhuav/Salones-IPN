@@ -1,0 +1,58 @@
+{
+ "fuente": "Huellas de Google Open Buildings vía Overture Maps, capa de alturas de Open Buildings Temporal y Sentinel-2.",
+ "notaSuperficies": "Canchas: huellas de Google Open Buildings (ODbL 1.0) sin altura y de color azul violeta en Sentinel-2. El deporte se supone por la medida.",
+ "superficiesExtra": [
+  {
+   "id": "cancha-poniente",
+   "tipo": "cancha",
+   "deporte": "basketball",
+   "cesped": false,
+   "color": "#7f76a0",
+   "poligono": [
+    [
+     -151.1,
+     137.7
+    ],
+    [
+     -146.6,
+     106.9
+    ],
+    [
+     -164.1,
+     104.3
+    ],
+    [
+     -168.6,
+     135.1
+    ]
+   ],
+   "nota": "Huella de Google Open Buildings vía Overture Maps (ODbL 1.0). Sentinel-2 de Copernicus, 10 m: promedio de fechas despejadas de 2026. Deporte supuesto por la medida."
+  },
+  {
+   "id": "cancha-oriente",
+   "tipo": "cancha",
+   "deporte": "basketball",
+   "cesped": false,
+   "color": "#7f76a0",
+   "poligono": [
+    [
+     -122.6,
+     140.4
+    ],
+    [
+     -118.5,
+     109.8
+    ],
+    [
+     -135.5,
+     107.5
+    ],
+    [
+     -139.6,
+     138.1
+    ]
+   ],
+   "nota": "Huella de Google Open Buildings vía Overture Maps (ODbL 1.0). Sentinel-2 de Copernicus, 10 m: promedio de fechas despejadas de 2026. Deporte supuesto por la medida."
+  }
+ ]
+}

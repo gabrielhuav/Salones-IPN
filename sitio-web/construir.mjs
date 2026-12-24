@@ -38,6 +38,7 @@ export const PLANTELES = [
   {slug: 'upibi', carpeta: 'campus-upibi', tipo: 'svg'},
   {slug: 'upiicsa', carpeta: 'campus-upiicsa', tipo: 'svg'},
   {slug: 'upiita', carpeta: 'campus-upiita', tipo: 'svg'},
+  {slug: 'upiig', carpeta: 'campus-upiig', tipo: 'svg'},
   {slug: 'upiit', carpeta: 'campus-upiit', tipo: 'visor', archivo: 'Visor_UPIIT_autonomo.html'},
   {slug: 'upiih', carpeta: 'campus-upiih', tipo: 'visor', archivo: 'Visor_UPIIH_autonomo.html'},
   {slug: 'upiip', carpeta: 'campus-upiip', tipo: 'visor', archivo: 'Visor_UPIIP_autonomo.html'},

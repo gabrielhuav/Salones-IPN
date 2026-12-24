@@ -358,5 +358,14 @@
       [19.454188, -99.168286],
       [19.453657, -99.16837]
     ]
+  },
+  "upiig": {
+    "nombre": "UPIIG Guanajuato",
+    "glb": "UPIIG_IPN.glb",
+    "centro": [21.01414, -101.50262],
+    "radioGrados": 0.0045,
+    "areas": [
+      "way/704571934"
+    ]
   }
 }

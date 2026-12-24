@@ -20,6 +20,7 @@
     ['UPIBI', '../campus-upibi/index.html', 'upibi'],
     ['UPIICSA', '../campus-upiicsa/index.html', 'upiicsa'],
     ['UPIITA', '../campus-upiita/index.html', 'upiita'],
+    ['UPIIG Guanajuato', '../campus-upiig/index.html', 'upiig'],
     ['UPIIT Tlaxcala (3D)', '../campus-upiit/Visor_UPIIT_autonomo.html', ''],
     ['UPIIH', '../campus-upiih/Visor_UPIIH_autonomo.html', ''],
     ['UPIIP Palenque (3D)', '../campus-upiip/Visor_UPIIP_autonomo.html', ''],
