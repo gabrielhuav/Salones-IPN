@@ -144,7 +144,7 @@ export async function convertir(slug) {
   const rotulosExtra = (cro.rotulos ?? []).map(t => {
     const a = anilloDe(edificios.find(x => x.id === t.edificio)), p = a[t.arista[0]], q = a[t.arista[1]], l = Math.hypot(q[0] - p[0], q[1] - p[1]); let nx = (q[1] - p[1]) / l, nz = -(q[0] - p[0]) / l;
     const k = t.t ?? 0.5, c = [p[0] + (q[0] - p[0]) * k, p[1] + (q[1] - p[1]) * k]; if (puntoEnAnillo([c[0] + nx, c[1] + nz], a)) { nx = -nx; nz = -nz; }
-    return {edificioId: t.edificio, texto: t.texto, color: t.color, ancho: t.ancho, bajada: t.bajada, x: r2(c[0] + nx * (t.separacion ?? 0.18)), z: r2(c[1] + nz * (t.separacion ?? 0.18)), giroY: Math.atan2(nx, nz), fuente: t.fuente};
+    return {edificioId: t.edificio, texto: t.texto, color: t.color, ancho: t.ancho, bajada: t.bajada, ...(t.placa ? {placa: t.placa} : {}), x: r2(c[0] + nx * (t.separacion ?? 0.18)), z: r2(c[1] + nz * (t.separacion ?? 0.18)), giroY: Math.atan2(nx, nz), fuente: t.fuente};
   });
   const cruz = cro.controles?.length > 4 ? errorCruzado(cro.controles) : null;
   const detalles = {

@@ -164,6 +164,8 @@ function muro(tramos, grueso, base, alto) {
       cara([...q(a1, y0), ...q(b1, y0), ...q(b1, y1), ...q(a1, y0), ...q(b1, y1), ...q(a1, y1)], [nx, 0, nz]);
       cara([...q(b2, y0), ...q(a2, y0), ...q(a2, y1), ...q(b2, y0), ...q(a2, y1), ...q(b2, y1)], [-nx, 0, -nz]);
       cara([...q(a1, y1), ...q(b1, y1), ...q(b2, y1), ...q(a1, y1), ...q(b2, y1), ...q(a2, y1)], [0, 1, 0]);
+      // Cara de abajo: sin ella, lo que vuela sobre la fachada deja ver el cielo desde el suelo.
+      if (y0 > 0) cara([...q(a1, y0), ...q(b2, y0), ...q(b1, y0), ...q(a1, y0), ...q(a2, y0), ...q(b2, y0)], [0, -1, 0]);
       cara([...q(a2, y0), ...q(a1, y0), ...q(a1, y1), ...q(a2, y0), ...q(a1, y1), ...q(a2, y1)], [-ux, 0, -uz]);
       cara([...q(b1, y0), ...q(b2, y0), ...q(b2, y1), ...q(b1, y0), ...q(b2, y1), ...q(b1, y1)], [ux, 0, uz]);
     }
@@ -235,9 +237,13 @@ function texturaRotulo(texto, color = '#d9dbdc') {
   const lienzo = document.createElement('canvas');
   lienzo.width = 512; lienzo.height = 192;
   const c = lienzo.getContext('2d');
-  c.font = 'bold 150px "Segoe UI",Arial,sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
-  c.fillStyle = 'rgba(40,30,25,.55)'; c.fillText(texto, 262, 104, 480);
-  c.fillStyle = color; c.fillText(texto, 256, 98, 480);
+  const lineas = texto.split('\n'), paso = 192 / lineas.length;
+  c.font = `bold ${lineas.length > 1 ? Math.round(paso * 0.8) : 150}px "Segoe UI",Arial,sans-serif`; c.textAlign = 'center'; c.textBaseline = 'middle';
+  lineas.forEach((l, i) => {
+    const y = lineas.length > 1 ? paso * (i + 0.5) : 98, d = lineas.length > 1 ? 2 : 6;
+    c.fillStyle = 'rgba(40,30,25,.55)'; c.fillText(l, 256 + d, y + d, 480);
+    c.fillStyle = color; c.fillText(l, 256, y, 480);
+  });
   const t = new THREE.CanvasTexture(lienzo);
   t.colorSpace = THREE.SRGBColorSpace;
   return t;
@@ -256,7 +262,8 @@ function texturaBandera() {
 
 /** Anillo desplazado hacia dentro, cerrado como polilínea (para pretiles). */
 function contornoInterior(anillo, d) {
-  const a = ensanchar(anillo, -d);
+  // ensanchar() desplaza hacia dentro cuando d es positivo.
+  const a = ensanchar(anillo, d);
   return [...a, a[0]];
 }
 
@@ -266,12 +273,12 @@ function fachada(grupo, e, es, alto, alturaPiso) {
   if (es.bandaSuperior) grupo.add(malla(franjas(e.poligonos, [[alto - 0.45, alto]], 0.1), es.bandaSuperior, `Banda_superior_${e.id}`, {sombra: false, extra: {side: THREE.DoubleSide}}));
   for (const [piso, color] of Object.entries(es.pisosDeColor ?? {})) grupo.add(malla(franjas(e.poligonos, [[piso * alturaPiso, (Number(piso) + 1) * alturaPiso]], 0.03), color, `Piso_${piso}_color_${e.id}`, {sombra: false, extra: {side: THREE.DoubleSide}}));
   if (es.columnas) {
-    const {color, cada = 6, ancho = 0.5, saliente = 0.35} = es.columnas, lista = [];
+    const {color, cada = 6, ancho = 0.5, saliente = 0.35, pisos} = es.columnas, lista = [];
     for (const {exterior: a} of e.poligonos) for (let i = 0; i < a.length; i++) {
       const [x1, z1] = a[i], [x2, z2] = a[(i + 1) % a.length], largo = Math.hypot(x2 - x1, z2 - z1);
       if (largo < 5) continue;
       const n = Math.max(1, Math.round(largo / cada)), giro = Math.atan2(z2 - z1, x2 - x1);
-      for (let k = 0; k <= n; k++) lista.push({x: x1 + (x2 - x1) * k / n, z: z1 + (z2 - z1) * k / n, ancho, fondo: saliente * 2, base: 0, alto: alto + 0.72, giro});
+      for (let k = 0; k <= n; k++) lista.push({x: x1 + (x2 - x1) * k / n, z: z1 + (z2 - z1) * k / n, ancho, fondo: saliente * 2, base: 0, alto: pisos ? pisos * alturaPiso : alto + 0.72, giro});
     }
     if (lista.length) grupo.add(malla(cajas(lista), color, `Columnas_fachada_${e.id}`));
   }
@@ -304,7 +311,7 @@ function edificio(e, alturaPiso) {
   fachada(grupo, e, es, alto, alturaPiso);
   const ventanas = [], cantos = [];
   for (let i = 0; i < e.pisos; i++) {
-    ventanas.push([i * alturaPiso + 1.0, i * alturaPiso + 2.4]);
+    if (!es.pisosCiegos?.includes(i)) ventanas.push([i * alturaPiso + 1.0, i * alturaPiso + 2.4]);
     if (i > 0) cantos.push([i * alturaPiso - (es.bandaAlto ?? 0.18), i * alturaPiso + (es.bandaAlto ?? 0.18)]);
   }
   // Paños de ventana con parteluz cada 1.8 m (antes era una franja corrida); las construcciones de menos de 40 m² no llevan ventanas.
@@ -956,6 +963,13 @@ function entornoTres(maqueta, mundo) {
       geo.translate(rt.x, altoR - (rt.bajada ?? 1.6), rt.z);
       const rm = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({map: texturaRotulo(rt.texto, rt.color), transparent: true, roughness: 0.4, metalness: 0.5}));
       rm.name = `Rotulo_extra_${rt.edificioId}`;
+      // Placa o puerta que lleva el texto, y su marquesina: cajas pegadas al muro.
+      if (rt.placa) {
+        const {ancho: w, alto: h, color, fondo = 0.3, marquesina, sube = 0} = rt.placa, sx = Math.sin(rt.giroY), sz = Math.cos(rt.giroY), y = altoR - rt.bajada + sube;
+        const caja = (d, o) => cajas([{x: rt.x - sx * d, z: rt.z - sz * d, giro: -rt.giroY, ...o}]);
+        mundo.add(malla(caja(fondo / 2 + 0.02, {ancho: w, fondo, base: y - h / 2, alto: h}), color, `Placa_${rt.edificioId}`));
+        if (marquesina) mundo.add(malla(caja(-0.5, {ancho: w * 0.7, fondo: 1.6, base: y + h / 2 + 0.25, alto: 0.08}), marquesina, `Marquesina_${rt.edificioId}`));
+      }
       mundo.add(rm);
     }
   }
