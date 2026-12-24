@@ -106,13 +106,80 @@ function tree(px,py,size=1,palm=false,elevation=0,planterOffset){
 function inside(px,py,poly){let v=false;for(let i=0,j=poly.length-1;i<poly.length;j=i++){let a=poly[i],b=poly[j];if((a[1]>py)!=(b[1]>py)&&px<(b[0]-a[0])*(py-a[1])/(b[1]-a[1])+a[0])v=!v;}return v;}
 function excluded(x,y){return data.buildings.some(b=>b.polygons.some(p=>inside(x,y,p)))||data.plazas.some(p=>inside(x,y,p.polygon))||data.parkingPolygons.some(p=>inside(x,y,p.polygon))||data.studyAreas.some(p=>inside(x,y,p.polygon))||data.courts.some(p=>inside(x,y,p));}
 
+function roofColor(b){const c=AZOTEAS[b.id];if(!c)return b.roof;const t={h:0,s:0,l:0};new THREE.Color(c).getHSL(t,THREE.SRGBColorSpace);return t.l<.29?b.roof:c;}
+// Hornea los InstancedMesh de la capa de vista en mallas estándar indexadas glTF 2.0 (sin EXT_mesh_gpu_instancing,
+// porque Filament no aplica _COLOR_0 por instancia) para que GLB y web coincidan en azoteas, equipos, árboles, autos y gente.
+function hornearInstancias(im){
+ const src=im.geometry,pSrc=src.attributes.position,nSrc=src.attributes.normal,cSrc=src.attributes.color;
+ if(!pSrc||!im.count)return null;
+ const bPos=[],bNor=[],bCol=cSrc?[]:null,bIdx=[];
+ if(src.index){
+  for(let i=0;i<pSrc.count;i++){
+   bPos.push(pSrc.getX(i),pSrc.getY(i),pSrc.getZ(i));
+   if(nSrc)bNor.push(nSrc.getX(i),nSrc.getY(i),nSrc.getZ(i));else bNor.push(0,1,0);
+   if(cSrc)bCol.push(cSrc.getX(i),cSrc.getY(i),cSrc.getZ(i));
+  }
+  for(let i=0;i<src.index.count;i++)bIdx.push(src.index.getX(i));
+ }else{
+  const mapa=new Map();
+  for(let i=0;i<pSrc.count;i++){
+   const px=pSrc.getX(i),py=pSrc.getY(i),pz=pSrc.getZ(i);
+   const nx=nSrc?nSrc.getX(i):0,ny=nSrc?nSrc.getY(i):1,nz=nSrc?nSrc.getZ(i):0;
+   const cr=cSrc?cSrc.getX(i):1,cg=cSrc?cSrc.getY(i):1,cb=cSrc?cSrc.getZ(i):1;
+   const k=px.toFixed(5)+','+py.toFixed(5)+','+pz.toFixed(5)+'|'+nx.toFixed(4)+','+ny.toFixed(4)+','+nz.toFixed(4)+(cSrc?'|'+cr.toFixed(4)+','+cg.toFixed(4)+','+cb.toFixed(4):'');
+   let idx=mapa.get(k);
+   if(idx===undefined){idx=bPos.length/3;mapa.set(k,idx);bPos.push(px,py,pz);bNor.push(nx,ny,nz);if(cSrc)bCol.push(cr,cg,cb);}
+   bIdx.push(idx);
+  }
+ }
+ const baseV=bPos.length/3,n=im.count,totalV=n*baseV,tieneInstCol=!!im.instanceColor,tieneCol=tieneInstCol||!!cSrc;
+ const posOut=new Float32Array(totalV*3),norOut=new Float32Array(totalV*3),colOut=tieneCol?new Float32Array(totalV*3):null;
+ const idxOut=totalV>65535?new Uint32Array(n*bIdx.length):new Uint16Array(n*bIdx.length);
+ im.updateWorldMatrix(true,false);
+ const mW=im.matrixWorld,mI=new THREE.Matrix4(),mT=new THREE.Matrix4(),nMat=new THREE.Matrix3(),v=new THREE.Vector3(),no=new THREE.Vector3(),ci=new THREE.Color();
+ for(let i=0;i<n;i++){
+  im.getMatrixAt(i,mI);mT.multiplyMatrices(mW,mI);nMat.getNormalMatrix(mT);
+  const flip=mT.determinant()<0,vOff=i*baseV,tOff=i*bIdx.length;
+  if(tieneInstCol)im.getColorAt(i,ci);else ci.setRGB(1,1,1);
+  for(let j=0;j<baseV;j++){
+   const j3=j*3,o3=(vOff+j)*3;
+   v.set(bPos[j3],bPos[j3+1],bPos[j3+2]).applyMatrix4(mT);posOut[o3]=v.x;posOut[o3+1]=v.y;posOut[o3+2]=v.z;
+   no.set(bNor[j3],bNor[j3+1],bNor[j3+2]).applyMatrix3(nMat).normalize();norOut[o3]=no.x;norOut[o3+1]=no.y;norOut[o3+2]=no.z;
+   if(tieneCol){colOut[o3]=(bCol?bCol[j3]:1)*ci.r;colOut[o3+1]=(bCol?bCol[j3+1]:1)*ci.g;colOut[o3+2]=(bCol?bCol[j3+2]:1)*ci.b;}
+  }
+  for(let t=0;t<bIdx.length;t+=3){
+   idxOut[tOff+t]=vOff+bIdx[t];
+   if(flip){idxOut[tOff+t+1]=vOff+bIdx[t+2];idxOut[tOff+t+2]=vOff+bIdx[t+1];}
+   else{idxOut[tOff+t+1]=vOff+bIdx[t+1];idxOut[tOff+t+2]=vOff+bIdx[t+2];}
+  }
+ }
+ const geo=new THREE.BufferGeometry();
+ geo.setAttribute('position',new THREE.BufferAttribute(posOut,3));
+ geo.setAttribute('normal',new THREE.BufferAttribute(norOut,3));
+ if(tieneCol)geo.setAttribute('color',new THREE.BufferAttribute(colOut,3));
+ geo.setIndex(new THREE.BufferAttribute(idxOut,1));
+ const mat=new THREE.MeshStandardMaterial({color:im.material.color.clone(),roughness:im.material.roughness??.9,metalness:im.material.metalness??0,vertexColors:tieneCol,side:im.material.side});
+ const mesh=new THREE.Mesh(geo,mat);mesh.name=im.name||'Detalle_observado';mesh.castShadow=im.castShadow;mesh.receiveShadow=im.receiveShadow;
+ return mesh;
+}
+function hornearCapasVista(){
+ const grupo=new THREE.Group();grupo.name='Detalles_observados_ESCOM';
+ grupo.userData={aproximado:true,fuente:'Referencia aérea Esri z19 y revisión por 50 zonas (23 dic 2026); incluye equipos/paneles de azotea, arbolado y setos observados, autos y personas.'};
+ const fuentes=[fachadas?.grupo,vida.arboles,vida.autos,gente?.grupo].filter(Boolean);
+ for(const src of fuentes){
+  src.updateMatrixWorld(true);
+  src.traverse(o=>{if(o.isInstancedMesh&&o.count>0){const m=hornearInstancias(o);if(m)grupo.add(m);}});
+ }
+ grupo.userData.limpiar=()=>{grupo.removeFromParent();for(const h of [...grupo.children]){h.geometry?.dispose();h.material?.dispose();}grupo.clear();};
+ return grupo;
+}
 function generate(){
  lotes.limpiar();
  if(world){scene.remove(world);world.traverse(o=>{if(o.geometry&&![cube,cylinder,crown].includes(o.geometry))o.geometry.dispose();if(o.userData.disposeCopyrightMaterial){o.material.map?.dispose();o.material.dispose();}if(o.userData.disposeMaterial){o.material.map?.dispose();o.material.dispose();}});}
  clearEditSelection();labelLayer.replaceChildren();labels=[];buildingGroups.clear();editables.clear();world=new THREE.Group();world.name='ESCOM_IPN';world.userData={units:'meters',approximate:true,reference:data.reference,unit:UNIT.name,dataLicense:data.license};scene.add(world);
  vegetation=new THREE.Group();vegetation.name='Vegetación';world.add(vegetation);const p=UNIT.plan;
  box(world,'Base maqueta',(p.xMin+p.xMax)/2,-2,(p.zMin+p.zMax)/2,p.xMax-p.xMin,4,p.zMax-p.zMin,'#bbc3b5');meshPoly(world,data.site,.1,'#b1be94','Predio_aproximado');
- escomArchitecture=createEscomArchitecture({data,world,X,Z,box,material,meshPoly,line,label,tree,registerEditable});
+ escomArchitecture=createEscomArchitecture({data,world,X,Z,box,material,meshPoly,line,label,tree,registerEditable,roofColor});
  for(const r of data.paths)slab(world,r,'#d5cbb1');for(const plaza of data.plazas){meshPoly(world,plaza.polygon,.25,'#c9bda2',plaza.id);label(plaza.name,X((plaza.rect[0]+plaza.rect[2])/2),1,Z((plaza.rect[1]+plaza.rect[3])/2),'place');}
  for(const [i,r]of data.parking.entries())parkingArea(r,'parking_'+i,'Estacionamiento '+(i+1));for(const [i,p]of(data.extraParking||[]).entries())parkingArea(p.rect,p.id,'Estacionamiento nuevo '+(i+1));
  for(const b of data.buildings)building(b);
@@ -179,7 +246,7 @@ $('personas').onchange=()=>{if(gente)gente.grupo.visible=$('personas').checked;r
 function message(text){$('status').textContent=text;clearTimeout(message.timer);message.timer=setTimeout(()=>$('status').textContent='',6500);}
 function download(blob,name){const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),6000);}
 async function save(blob,kind,name){if(location.protocol==='http:'&&['localhost','127.0.0.1'].includes(location.hostname)){const res=await fetch('/guardar/'+kind,{method:'POST',body:blob});if(!res.ok)throw Error('No se pudo guardar');const r=await res.json();message('Guardado en la carpeta del modelo: '+r.saved);}else{download(blob,name);message('Archivo preparado para descargar.');}}
-$('saveglb').onclick=async()=>{if(isSaving)return;const btn=$('saveglb');btn.disabled=true;message('Preparando modelo GLB…');const was=vegetation.visible;try{vegetation.visible=true;const result=await new GLTFExporter().parseAsync(world,{binary:true,onlyVisible:true});await save(new Blob([result],{type:'model/gltf-binary'}),'glb',UNIT.glb);}catch(e){$('error').textContent=e.message;}finally{vegetation.visible=was;btn.disabled=false;}};
+$('saveglb').onclick=async()=>{if(isSaving)return;const btn=$('saveglb');btn.disabled=true;message('Preparando modelo GLB…');const was=vegetation.visible,capaObs=hornearCapasVista();try{vegetation.visible=true;world.add(capaObs);const result=await new GLTFExporter().parseAsync(world,{binary:true,onlyVisible:true});await save(new Blob([result],{type:'model/gltf-binary'}),'glb',UNIT.glb);}catch(e){$('error').textContent=e.message;}finally{capaObs.userData.limpiar();vegetation.visible=was;btn.disabled=false;}};
 $('savejson').onclick=()=>saveEditorChanges(false);
 $('savepng').onclick=async()=>{renderViewport();const canvas=document.createElement('canvas');canvas.width=renderer.domElement.width;canvas.height=renderer.domElement.height;const ctx=canvas.getContext('2d');ctx.drawImage(renderer.domElement,0,0);const factor=canvas.width/mount.clientWidth;if($('names').checked)for(const l of labels){if(l.el.style.display==='none')continue;const x=parseFloat(l.el.style.left)*factor,y=parseFloat(l.el.style.top)*factor;ctx.font=`600 ${12*factor}px sans-serif`;const w=ctx.measureText(l.el.textContent).width+12*factor;ctx.fillStyle=l.el.classList.contains('vehicle')?'#bc3535':l.el.classList.contains('pedestrian')?'#1d72b6':'#fffdf0';ctx.fillRect(x-w/2,y-10*factor,w,20*factor);ctx.fillStyle=['vehicle','pedestrian'].some(c=>l.el.classList.contains(c))?'white':'#243b2e';ctx.textAlign='center';ctx.fillText(l.el.textContent,x,y+4*factor);}
  ctx.textAlign='left';ctx.font=`${12*factor}px sans-serif`;ctx.fillStyle='#344d3f';ctx.fillText('ESCOM · IPN · Modelo aproximado',18*factor,canvas.height-18*factor);drawWatermark(ctx);canvas.toBlob(async b=>{try{await save(b,'png','Vista_ESCOM.png');}catch(e){message(e.message);}},'image/png');};
@@ -302,13 +369,13 @@ async function planoBlob(withMark=true){
  const cam=new THREE.OrthographicCamera(PLANO.xMin,PLANO.xMax,-PLANO.zMin,-PLANO.zMax,1,2500);cam.position.set(0,1000,0);cam.up.set(0,0,-1);cam.lookAt(0,0,0);
  // El plano dibuja las piezas originales, no sus lotes: así cada píxel sale por el mismo camino que antes de la capa de vista.
  cam.layers.enable(CAPA_PIEZAS);
- const ocultos=[...['Base maqueta','Eje_5_Norte_Montevideo','Av_San_Pablo'].map(n=>world.getObjectByName(n)),editHelper,highlight,lotes.grupo,vida.grupo,fachadas?.grupo,gente?.grupo].filter(Boolean).map(node=>({node,visible:node.visible})),was=vegetation.visible,fog=scene.fog,g=grid.visible;
- for(const o of ocultos)o.node.visible=false;vegetation.visible=true;scene.fog=null;grid.visible=false;
+ const ocultos=[...['Base maqueta','Eje_5_Norte_Montevideo','Av_San_Pablo'].map(n=>world.getObjectByName(n)),editHelper,highlight,routeEditor?.group,lotes.grupo].filter(Boolean).map(node=>({node,visible:node.visible})),visibles=[vegetation,vida.grupo,vida.arboles,vida.autos,fachadas?.grupo,gente?.grupo].filter(Boolean).map(node=>({node,visible:node.visible})),fog=scene.fog,g=grid.visible;
+ for(const o of ocultos)o.node.visible=false;for(const v of visibles)v.node.visible=true;scene.fog=null;grid.visible=false;
  try{
   // Sólo durante este dibujo (síncrono) los materiales se compilan sin la inyección de la vista: programas originales.
   acabado.sinInyeccion(true);try{r.render(scene,cam);}finally{acabado.sinInyeccion(false);}
   return await watermarkedPlan(r.domElement,withMark);}
- finally{for(const o of ocultos)o.node.visible=o.visible;vegetation.visible=was;scene.fog=fog;grid.visible=g;r.dispose();salirPlano();acabado.activar(true);}
+ finally{for(const o of ocultos)o.node.visible=o.visible;for(const v of visibles)v.node.visible=v.visible;scene.fog=fog;grid.visible=g;r.dispose();salirPlano();acabado.activar(true);}
 }
 // Mapa cenital del suelo del modelo (2 px = 1 m, colores planos): dice dónde hay área verde o tierra para el arbolado de la vista.
 // `esVerde.cercano(x,z,radio)` devuelve el punto verde más próximo (p. ej. el jardín junto a una copa que se observa sobre el pavimento).
@@ -359,10 +426,10 @@ function vestirCampus(){
 async function saveEditorChanges(withModel=true){
  if(isSaving||!routeEditor)return;let routeSnapshot;try{routeSnapshot=routeEditor.exportNet();}catch(e){message(e.message);return;}isSaving=true;resetDraw();updateSaveState();const buttons=['copyrightToggle','saveChanges','saveglb','savejson','apply','applyObject','deleteObject','resetObject','loadjson','toggleEdit','editUndo','editRedo'];for(const id of buttons)if($(id))$(id).disabled=true;
  const snapshot=JSON.stringify(data);try{
-  if(withModel){const was=vegetation.visible,mark=world.getObjectByName('Marca_copyright_modelo'),visible=mark?.visible;vegetation.visible=true;try{
+  if(withModel){const was=vegetation.visible,mark=world.getObjectByName('Marca_copyright_modelo'),visible=mark?.visible,capaObs=hornearCapasVista();vegetation.visible=true;world.add(capaObs);try{
    let result=await new GLTFExporter().parseAsync(world,{binary:true,onlyVisible:true});await save(new Blob([result],{type:'model/gltf-binary'}),'glb',UNIT.glb);await save(await planoBlob(),'plano','plano_2d.png');
    if(mark)mark.visible=false;result=await new GLTFExporter().parseAsync(world,{binary:true,onlyVisible:true});await save(new Blob([result],{type:'model/gltf-binary'}),'glb-sin-marca','ESCOM_IPN_sin_marca.glb');await save(await planoBlob(false),'plano-sin-marca','plano_2d_sin_marca.png');
-  }finally{vegetation.visible=was;if(mark)mark.visible=visible;}}
+  }finally{capaObs.userData.limpiar();vegetation.visible=was;if(mark)mark.visible=visible;}}
   await save(new Blob([JSON.stringify(JSON.parse(snapshot),null,2)],{type:'application/json'}),'json','campus_editado.json');await save(new Blob([JSON.stringify(routeSnapshot,null,2)],{type:'application/json'}),'rutas','rutas.json');savedData=snapshot;routeEditor.markSaved(routeSnapshot);message(withModel?'Campus, rutas.json y variantes con/sin marca guardados.':'Datos editables y rutas.json guardados.');
  }catch(e){message('No se pudo completar el guardado: '+e.message);}finally{isSaving=false;for(const id of buttons)if($(id))$(id).disabled=false;updateSaveState();}
 }

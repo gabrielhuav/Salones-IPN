@@ -1,4 +1,4 @@
-// gente-vista.js · Personas decorativas en andadores y plazas (sólo vista: cuelga de `scene`, no entra al GLB ni al plano).
+// gente-vista.js · Personas decorativas en andadores y plazas (en ESCOM se hornean al exportar GLB y se dibujan en el plano 2D).
 // Figuras estáticas y sobrias repartidas sobre la red peatonal del proyecto (aristas exteriores de `route-data`), con más
 // densidad en plazas y accesos. Cuatro mallas instanciadas en total: piernas, torso, cabeza y mochila.
 // Copiado de Salones UAM (campus/gente-vista.js, rama feature/azc-realismo) y adaptado a ESCOM: todas las huellas son polígonos

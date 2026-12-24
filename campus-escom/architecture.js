@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 
 // Geometría propia de ESCOM. Niveles documentados; detalles de fachada interpretados de fotografías.
-export function createEscomArchitecture({data,world,X,Z,box,material,meshPoly,line,label,tree,registerEditable}){
+export function createEscomArchitecture({data,world,X,Z,box,material,meshPoly,line,label,tree,registerEditable,roofColor}){
  const H=data.storeyHeight;
  function volume(parent,poly,y,h,color,name){
   const s=new THREE.Shape();poly.forEach((p,i)=>i?s.lineTo(X(p[0]),-Z(p[1])):s.moveTo(X(p[0]),-Z(p[1])));s.closePath();
@@ -187,7 +187,7 @@ export function createEscomArchitecture({data,world,X,Z,box,material,meshPoly,li
     });
    }
    volume(g,body,.25,h,academic?'#687b7d':'#c9c8bd',b.id+'_cuerpo_'+pi);
-   volume(g,p,h+.25,.18,b.roof,b.id+'_cubierta');
+   volume(g,p,h+.25,.18,roofColor?roofColor(b):b.roof,b.id+'_cubierta');
    if(front>=0)publicFront(b,g,p,h);
    const area=p.reduce((s,a,i)=>{const b=p[(i+1)%p.length];return s+a[0]*b[1]-b[0]*a[1];},0),winding=Math.sign(area);
    for(let i=0;i<p.length;i++){

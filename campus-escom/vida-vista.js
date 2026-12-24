@@ -1,5 +1,5 @@
 // vida-vista.js · Arbolado observado en la imagen aérea y autos en los cajones del modelo.
-// Sólo vista: todo es instanciado y cuelga de `scene`; nada entra al GLB ni al plano 2D.
+// En ESCOM, al exportar el GLB y el plano 2D, app.js hornea estos elementos para que coincidan con la vista web.
 //  · Arbolado: puntos de copa de referencia-aerea.js, plantados donde el modelo tiene área verde o suelo sin pavimentar del predio (ver `esVerde.plantable` en app.js).
 //    No es un inventario: da la densidad y la distribución que se observan desde arriba.
 //  · Autos: decorativos y deterministas, en los cajones del modelo con una ocupación parcial. No son un conteo de plazas.
@@ -12,14 +12,21 @@ function azarDe(semilla) { let s = semilla >>> 0; return () => (s = (s * 1664525
 
 /** Copa irregular: icosaedro con los vértices desplazados (misma geometría para todas las copas; cada una gira y se escala distinto). */
 function geometriaCopa() {
-  const geo = new THREE.IcosahedronGeometry(1, 1), p = geo.attributes.position, v = new THREE.Vector3(), azar = azarDe(4711), bultos = new Map();
-  for (let i = 0; i < p.count; i++) {
-    v.fromBufferAttribute(p, i);
+  const base = new THREE.IcosahedronGeometry(1, 0).getAttribute('position');
+  const verts = [], indices = [], mapa = new Map(), v = new THREE.Vector3(), azar = azarDe(4711);
+  for (let i = 0; i < base.count; i++) {
+    v.fromBufferAttribute(base, i);
     const clave = v.x.toFixed(3) + ',' + v.y.toFixed(3) + ',' + v.z.toFixed(3);
-    if (!bultos.has(clave)) bultos.set(clave, .8 + azar() * .42);
-    v.multiplyScalar(bultos.get(clave)); if (v.y < 0) v.y *= .72;
-    p.setXYZ(i, v.x, v.y, v.z);
+    if (!mapa.has(clave)) {
+      mapa.set(clave, verts.length / 3);
+      v.multiplyScalar(.82 + azar() * .38); if (v.y < 0) v.y *= .72;
+      verts.push(v.x, v.y, v.z);
+    }
+    indices.push(mapa.get(clave));
   }
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.Float32BufferAttribute(verts, 3));
+  geo.setIndex(indices);
   geo.computeVertexNormals();
   return geo;
 }
@@ -31,7 +38,7 @@ export function crearVida({scene, vestir = null}) {
   const grupo = new THREE.Group(); grupo.name = 'Vida_del_visor'; scene.add(grupo);
   const arboles = new THREE.Group(); arboles.name = 'Arbolado_observado'; grupo.add(arboles);
   const autos = new THREE.Group(); autos.name = 'Autos_decorativos'; grupo.add(autos);
-  const copa = geometriaCopa(), tronco = new THREE.CylinderGeometry(.75, 1, 1, 6), caja = new THREE.BoxGeometry(1, 1, 1);
+  const copa = geometriaCopa(), tronco = new THREE.CylinderGeometry(.75, 1, 1, 6, 1, true), caja = new THREE.BoxGeometry(1, 1, 1);
   const matCopa = new THREE.MeshStandardMaterial({color: '#ffffff', roughness: .95, metalness: 0});
   const matTronco = new THREE.MeshStandardMaterial({color: '#5b4a3a', roughness: .97, metalness: 0});
   const matCarro = new THREE.MeshStandardMaterial({color: '#ffffff', roughness: .38, metalness: .35});
