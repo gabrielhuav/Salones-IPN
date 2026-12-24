@@ -354,6 +354,7 @@ export async function construir(slug) {
     entorno.azoteas = entorno.azoteas.filter(x => !propios.has(x.id));
   }
 
+
   const maqueta = {
     version: 2,
     unidad: {nombre: plantel.nombre, titulo: croquis.titulo, slug, glb: plantel.glb, acento: ACENTO_IPN, origen, plano},

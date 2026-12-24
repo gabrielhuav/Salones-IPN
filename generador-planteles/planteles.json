@@ -81,5 +81,15 @@
     "areas": [
       "way/673034514"
     ]
+  },
+  "upiiz": {
+    "nombre": "UPIIZ Zacatecas",
+    "aviso": "Aproximado: suelo y techos vistos en Sentinel-2 a 10 m por píxel; fachadas, barda, cajones, naves y cafetería supuestos. Las 12 construcciones sin nombre las detectaron Google y Microsoft por computadora y falta confirmarlas.",
+    "glb": "UPIIZ_IPN.glb",
+    "centro": [22.7831409, -102.6160297],
+    "radioGrados": 0.006,
+    "areas": [
+      "way/847719752"
+    ]
   }
 }

@@ -37,6 +37,7 @@ export const PLANTELES = [
   {slug: 'upiit', carpeta: 'campus-upiit', tipo: 'visor', archivo: 'Visor_UPIIT_autonomo.html'},
   {slug: 'upiih', carpeta: 'campus-upiih', tipo: 'visor', archivo: 'Visor_UPIIH_autonomo.html'},
   {slug: 'upiip', carpeta: 'campus-upiip', tipo: 'visor', archivo: 'Visor_UPIIP_autonomo.html'},
+  {slug: 'upiiz', carpeta: 'campus-upiiz', tipo: 'svg'},
 ];
 export const ARCHIVOS_ESPERADOS = {'3d': ['index.html'], svg: ['index.html', 'mapa.js'], visor: ['index.html'], modelos: ['index.html']};
 

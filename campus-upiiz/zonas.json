@@ -1,0 +1,1958 @@
+{
+ "plantel": "upiiz",
+ "metodo": "El predio se parte en dos una y otra vez hasta tener zonas de igual superficie, todas de una pieza y dentro del contorno. Límites en metros locales (x al este, z al sur).",
+ "superficiePredio": 140506.94,
+ "zonas": [
+  {
+   "id": "Z01",
+   "limites": {
+    "xMin": -445.08,
+    "xMax": -348.8,
+    "zMin": -112.19,
+    "zMax": -60.09
+   },
+   "superficie": 2810.14,
+   "centro": [-384.02, -77.85],
+   "poligonos": [
+    [
+     [-348.8, -112.19],
+     [-436.17, -71.18],
+     [-445.08, -60.09],
+     [-348.8, -60.09]
+    ]
+   ],
+   "contenido": {
+    "edificios": [],
+    "superficies": [],
+    "caminos": [],
+    "piezas": [
+     "suelo-base-1",
+     "vegetacion-1"
+    ],
+    "accesos": [],
+    "arboles": 0
+   }
+  },
+  {
+   "id": "Z02",
+   "limites": {
+    "xMin": -457.74,
+    "xMax": -385.32,
+    "zMin": -60.09,
+    "zMax": 4.52
+   },
+   "superficie": 2809.97,
+   "centro": [-412.8, -36.91],
+   "poligonos": [
+    [
+     [-445.08, -60.09],
+     [-457.74, -44.34],
+     [-385.32, 4.52],
+     [-385.32, -60.09]
+    ]
+   ],
+   "contenido": {
+    "edificios": [],
+    "superficies": [],
+    "caminos": [],
+    "piezas": [
+     "suelo-base-1",
+     "vegetacion-1"
+    ],
+    "accesos": [],
+    "arboles": 0
+   }
+  },
+  {
+   "id": "Z03",
+   "limites": {
+    "xMin": -385.32,
+    "xMax": -348.8,
+    "zMin": -60.09,
+    "zMax": 29.17
+   },
+   "superficie": 2809.87,
+   "centro": [-366.08, -21.29],
+   "poligonos": [
+    [
+     [-385.32, 4.52],
+     [-348.8, 29.17],
+     [-348.8, -60.09],
+     [-385.32, -60.09]
+    ]
+   ],
+   "contenido": {
+    "edificios": [],
+    "superficies": [],
+    "caminos": [],
+    "piezas": [
+     "suelo-base-1",
+     "vegetacion-1",
+     "suelo-claro-8"
+    ],
+    "accesos": [],
+    "arboles": 0
+   }
+  },
+  {
+   "id": "Z04",
+   "limites": {
+    "xMin": -348.8,
+    "xMax": -289.24,
+    "zMin": -128.66,
+    "zMax": -73.87
+   },
+   "superficie": 2810.04,
+   "centro": [-317.39, -97.68],
+   "poligonos": [
+    [
+     [-289.24, -128.66],
+     [-289.24, -128.66],
+     [-342.23, -115.27],
+     [-348.8, -112.19],
+     [-348.8, -112.19],
+     [-348.8, -73.87],
+     [-289.24, -73.87]
+    ]
+   ],
+   "contenido": {
+    "edificios": [],
+    "superficies": [],
+    "caminos": [],
+    "piezas": [
+     "suelo-base-1",
+     "vegetacion-1",
+     "suelo-claro-8"
+    ],
+    "accesos": [],
+    "arboles": 0
+   }
+  },
+  {
+   "id": "Z05",
+   "limites": {
+    "xMin": -348.8,
+    "xMax": -289.24,
+    "zMin": -73.87,
+    "zMax": -26.68
+   },
+   "superficie": 2810.22,
+   "centro": [-319.02, -50.28],
+   "poligonos": [
+    [
+     [-289.24, -73.87],
+     [-289.24, -73.87],
+     [-348.8, -73.87],
+     [-348.8, -73.87],
+     [-348.8, -26.68],
+     [-289.24, -26.68]
+    ]
+   ],
+   "contenido": {
+    "edificios": [],
+    "superficies": [
+     {
+      "tipo": "cancha",
+      "osm": "way/1335185508"
+     }
+    ],
+    "caminos": [],
+    "piezas": [
+     "suelo-base-1",
+     "vegetacion-1",
+     "suelo-claro-8",
+     "piso-basquetbol"
+    ],
+    "accesos": [],
+    "arboles": 0
+   }
+  },
+  {
+   "id": "Z06",
+   "limites": {
+    "xMin": -348.8,
+    "xMax": -289.24,
+    "zMin": -26.68,
+    "zMax": 36.19
+   },
+   "superficie": 2810.32,
+   "centro": [-322.95, -1.77],
+   "poligonos": [
+    [
+     [-338.39, 36.19],
+     [-289.24, -0.32],
+     [-289.24, -0.32],
+     [-289.24, -0.32],
+     [-289.24, -26.68],
+     [-348.8, -26.68],
+     [-348.8, 29.17],
+     [-348.8, 29.17],
+     [-348.8, 29.17]
+    ]
+   ],
+   "contenido": {
+    "edificios": [],
+    "superficies": [],
+    "caminos": [
+     {
+      "tipo": "servicio",
+      "osm": "way/911158940"
+     }
+    ],
+    "piezas": [
+     "suelo-base-1",
+     "vegetacion-1",
+     "suelo-claro-8"
+    ],
+    "accesos": [
+     "servicio"
+    ],
+    "arboles": 0
+   }
+  },
+  {
+   "id": "Z07",
+   "limites": {
+    "xMin": -289.24,
+    "xMax": -229.31,
+    "zMin": -144.24,
+    "zMax": -89.41
+   },
+   "superficie": 2810.19,
+   "centro": [-257.63, -113.07],
+   "poligonos": [
+    [
+     [-229.31, -144.24],
+     [-249.25, -138.76],
+     [-289.24, -128.66],
+     [-289.24, -89.41],
+     [-229.31, -89.41]
+    ]
+   ],
+   "contenido": {
+    "edificios": [],
+    "superficies": [],
+    "caminos": [],
+    "piezas": [
+     "suelo-base-1",
+     "vegetacion-1",
+     "suelo-claro-3"
+    ],
+    "accesos": [],
+    "arboles": 0
+   }
+  },
+  {
+   "id": "Z08",
+   "limites": {
+    "xMin": -229.31,
+    "xMax": -183.35,
+    "zMin": -156.86,
+    "zMax": -89.41
+   },
+   "superficie": 2810.34,
+   "centro": [-205.54, -120.09],
+   "poligonos": [
+    [
+     [-183.35, -156.86],
+     [-229.31, -144.24],
+     [-229.31, -89.41],
+     [-183.35, -89.41]
+    ]
+   ],
+   "contenido": {
+    "edificios": [
+     "gobierno"
+    ],
+    "superficies": [],
+    "caminos": [
+     {
+      "tipo": "servicio",
+      "osm": "way/911158940"
+     }
+    ],
+    "piezas": [
+     "suelo-base-1",
+     "vegetacion-1",
+     "suelo-claro-6"
+    ],
+    "accesos": [],
+    "arboles": 0
+   }
+  },
+  {
+   "id": "Z09",
+   "limites": {
+    "xMin": -183.35,
+    "xMax": -144.72,
+    "zMin": -167.47,
+    "zMax": -89.41
+   },
+   "superficie": 2810.22,
+   "centro": [-163.56, -125.85],
+   "poligonos": [
+    [
+     [-144.72, -167.47],
+     [-144.72, -167.47],
+     [-183.35, -156.86],
+     [-183.35, -89.41],
+     [-144.72, -89.41]
+    ]
+   ],
+   "contenido": {
+    "edificios": [
+     "gobierno"
+    ],
+    "superficies": [],
+    "caminos": [
+     {
+      "tipo": "peatonal",
+      "osm": "way/847719747"
+     },
+     {
+      "tipo": "servicio",
+      "osm": "way/911158940"
+     }
+    ],
+    "piezas": [
+     "suelo-base-1",
+     "vegetacion-1",
+     "suelo-claro-1"
+    ],
+    "accesos": [],
+    "arboles": 0
+   }
+  },
+  {
+   "id": "Z10",
+   "limites": {
+    "xMin": -289.24,
+    "xMax": -252.8,
+    "zMin": -89.41,
+    "zMax": -0.32
+   },
+   "superficie": 2810.09,
+   "centro": [-271.83, -50.62],
+   "poligonos": [
+    [
+     [-289.24, -0.32],
+     [-269.37, -15.09],
+     [-252.8, -20.56],
+     [-252.8, -89.41],
+     [-289.24, -89.41]
+    ]
+   ],
+   "contenido": {
+    "edificios": [],
+    "superficies": [
+     {
+      "tipo": "cancha",
+      "osm": "way/847719751"
+     },
+     {
+      "tipo": "cancha",
+      "osm": "way/1335185508"
+     }
+    ],
+    "caminos": [
+     {
+      "tipo": "servicio",
+      "osm": "way/911158940"
+     }
+    ],
+    "piezas": [
+     "suelo-base-1",
+     "vegetacion-1",
+     "suelo-claro-8",
+     "piso-basquetbol",
+     "cesped-futbol"
+    ],
+    "accesos": [],
+    "arboles": 0
+   }
+  },
+  {
+   "id": "Z11",
+   "limites": {
+    "xMin": -252.8,
+    "xMax": -206.94,
+    "zMin": -89.41,
+    "zMax": -20.56
+   },
+   "superficie": 2810.08,
+   "centro": [-230.81, -58.61],
+   "poligonos": [
+    [
+     [-252.8, -20.56],
+     [-206.94, -35.7],
+     [-206.94, -89.41],
+     [-252.8, -89.41]
+    ]
+   ],
+   "contenido": {
+    "edificios": [],
+    "superficies": [
+     {
+      "tipo": "cancha",
+      "osm": "way/847719751"
+     }
+    ],
+    "caminos": [
+     {
+      "tipo": "servicio",
+      "osm": "way/911158940"
+     }
+    ],
+    "piezas": [
+     "suelo-base-1",
+     "vegetacion-2",
+     "suelo-claro-6",
+     "cesped-futbol"
+    ],
+    "accesos": [],
+    "arboles": 0
+   }
+  },
+  {
+   "id": "Z12",
+   "limites": {
+    "xMin": -206.94,
+    "xMax": -144.72,
+    "zMin": -89.41,
+    "zMax": -35.7
+   },
+   "superficie": 2810.2,
+   "centro": [-177.33, -66.65],
+   "poligonos": [
+    [
+     [-206.94, -35.7],
+     [-170.64, -47.69],
+     [-144.72, -47.94],
+     [-144.72, -47.94],
+     [-144.72, -89.41],
+     [-206.94, -89.41]
+    ]
+   ],
+   "contenido": {
+    "edificios": [
+     "gobierno"
+    ],
+    "superficies": [],
+    "caminos": [],
+    "piezas": [
+     "suelo-base-1",
+     "vegetacion-2",
+     "suelo-claro-1",
+     "suelo-claro-6"
+    ],
+    "accesos": [],
+    "arboles": 0
+   }
+  },
+  {
+   "id": "Z13",
+   "limites": {
+    "xMin": -144.72,
+    "xMax": -97.89,
+    "zMin": -177.53,
+    "zMax": -112.7
+   },
+   "superficie": 2810.17,
+   "centro": [-120.67, -142.77],
+   "poligonos": [
+    [
+     [-97.89, -177.53],
+     [-137.57, -169.43],
+     [-144.72, -167.47],
+     [-144.72, -112.7],
+     [-97.89, -112.7]
+    ]
+   ],
+   "contenido": {
+    "edificios": [
+     "aulas-2",
+     "gobierno"
+    ],
+    "superficies": [],
+    "caminos": [
+     {
+      "tipo": "servicio",
+      "osm": "way/911158940"
+     }
+    ],
+    "piezas": [
+     "suelo-base-1",
+     "vegetacion-1",
+     "suelo-claro-1"
+    ],
+    "accesos": [],
+    "arboles": 0
+   }
+  },
+  {
+   "id": "Z14",
+   "limites": {
+    "xMin": -97.89,
+    "xMax": -20.61,
+    "zMin": -192.92,
+    "zMax": -149.06
+   },
+   "superficie": 2810.03,
+   "centro": [-56.46, -167.52],
+   "poligonos": [
+    [
+     [-20.61, -149.06],
+     [-20.61, -192.91],
+     [-22.54, -192.92],
+     [-97.89, -177.53],
+     [-97.89, -149.06]
+    ]
+   ],
+   "contenido": {
+    "edificios": [],
+    "superficies": [],
+    "caminos": [],
+    "piezas": [
+     "suelo-base-1",
+     "vegetacion-1"
+    ],
+    "accesos": [],
+    "arboles": 0
+   }
+  },
+  {
+   "id": "Z15",
+   "limites": {
+    "xMin": -97.89,
+    "xMax": -20.61,
+    "zMin": -149.06,
+    "zMax": -112.7
+   },
+   "superficie": 2809.86,
+   "centro": [-59.25, -130.88],
+   "poligonos": [
+    [
+     [-20.61, -112.7],
+     [-20.61, -149.06],
+     [-97.89, -149.06],
+     [-97.89, -112.7]
+    ]
+   ],
+   "contenido": {
+    "edificios": [
+     "aulas-2"
+    ],
+    "superficies": [],
+    "caminos": [
+     {
+      "tipo": "servicio",
+      "osm": "way/911158940"
+     }
+    ],
+    "piezas": [
+     "suelo-base-1",
+     "vegetacion-1"
+    ],
+    "accesos": [],
+    "arboles": 0
+   }
+  },
+  {
+   "id": "Z16",
+   "limites": {
+    "xMin": -144.72,
+    "xMax": -101.18,
+    "zMin": -112.7,
+    "zMax": -47.94
+   },
+   "superficie": 2810.11,
+   "centro": [-122.98, -80.43],
+   "poligonos": [
+    [
+     [-144.72, -47.94],
+     [-101.18, -48.37],
+     [-101.18, -112.7],
+     [-144.72, -112.7]
+    ]
+   ],
+   "contenido": {
+    "edificios": [
+     "aulas-1",
+     "aulas-2",
+     "gobierno"
+    ],
+    "superficies": [],
+    "caminos": [
+     {
+      "tipo": "peatonal",
+      "osm": "way/847719747"
+     },
+     {
+      "tipo": "peatonal",
+      "osm": "way/847719748"
+     }
+    ],
+    "piezas": [
+     "suelo-base-1",
+     "suelo-claro-1"
+    ],
+    "accesos": [],
+    "arboles": 0
+   }
+  },
+  {
+   "id": "Z17",
+   "limites": {
+    "xMin": -101.18,
+    "xMax": -20.61,
+    "zMin": -112.7,
+    "zMax": -77.82
+   },
+   "superficie": 2810.14,
+   "centro": [-60.9, -95.26],
+   "poligonos": [
+    [
+     [-20.61, -77.82],
+     [-20.61, -112.7],
+     [-101.18, -112.7],
+     [-101.18, -77.82]
+    ]
+   ],
+   "contenido": {
+    "edificios": [
+     "aulas-1",
+     "aulas-2"
+    ],
+    "superficies": [],
+    "caminos": [
+     {
+      "tipo": "peatonal",
+      "osm": "way/847719747"
+     }
+    ],
+    "piezas": [
+     "suelo-base-1",
+     "suelo-claro-7"
+    ],
+    "accesos": [],
+    "arboles": 0
+   }
+  },
+  {
+   "id": "Z18",
+   "limites": {
+    "xMin": -101.18,
+    "xMax": -20.61,
+    "zMin": -77.82,
+    "zMax": -31.05
+   },
+   "superficie": 2810.05,
+   "centro": [-57.21, -59.9],
+   "poligonos": [
+    [
+     [-101.18, -48.37],
+     [-72.39, -48.65],
+     [-20.61, -31.05],
+     [-20.61, -77.82],
+     [-101.18, -77.82]
+    ]
+   ],
+   "contenido": {
+    "edificios": [
+     "aulas-1",
+     "osm-overture-15f4042f-9285-4c18-bf33-1ce5c783f27e",
+     "osm-overture-befc4533-b5f5-42ab-9ae4-cb87242e5dd1"
+    ],
+    "superficies": [],
+    "caminos": [
+     {
+      "tipo": "peatonal",
+      "osm": "way/847719748"
+     }
+    ],
+    "piezas": [
+     "suelo-base-1",
+     "suelo-claro-7"
+    ],
+    "accesos": [],
+    "arboles": 0
+   }
+  },
+  {
+   "id": "Z19",
+   "limites": {
+    "xMin": -20.61,
+    "xMax": 13.86,
+    "zMin": -192.91,
+    "zMax": -111.29
+   },
+   "superficie": 2810.12,
+   "centro": [-3.38, -152.05],
+   "poligonos": [
+    [
+     [13.86, -192.71],
+     [-20.61, -192.91],
+     [-20.61, -192.91],
+     [-20.61, -111.29],
+     [13.86, -111.29]
+    ]
+   ],
+   "contenido": {
+    "edificios": [],
+    "superficies": [],
+    "caminos": [
+     {
+      "tipo": "peatonal",
+      "osm": "way/847719747"
+     },
+     {
+      "tipo": "servicio",
+      "osm": "way/911158940"
+     },
+     {
+      "tipo": "peatonal",
+      "osm": "way/1090839354"
+     }
+    ],
+    "piezas": [
+     "suelo-base-1",
+     "vegetacion-1"
+    ],
+    "accesos": [],
+    "arboles": 0
+   }
+  },
+  {
+   "id": "Z20",
+   "limites": {
+    "xMin": 13.86,
+    "xMax": 84.04,
+    "zMin": -192.71,
+    "zMax": -151.34
+   },
+   "superficie": 2809.93,
+   "centro": [48.15, -171.41],
+   "poligonos": [
+    [
+     [84.04, -186.16],
+     [84.04, -186.16],
+     [58.47, -192.44],
+     [13.86, -192.71],
+     [13.86, -192.71],
+     [13.86, -151.34],
+     [84.04, -151.34],
+     [84.04, -186.16]
+    ]
+   ],
+   "contenido": {
+    "edificios": [],
+    "superficies": [],
+    "caminos": [
+     {
+      "tipo": "servicio",
+      "osm": "way/911158940"
+     }
+    ],
+    "piezas": [
+     "suelo-base-1",
+     "vegetacion-1"
+    ],
+    "accesos": [],
+    "arboles": 0
+   }
+  },
+  {
+   "id": "Z21",
+   "limites": {
+    "xMin": 13.86,
+    "xMax": 84.04,
+    "zMin": -151.34,
+    "zMax": -111.29
+   },
+   "superficie": 2810.51,
+   "centro": [48.95, -131.31],
+   "poligonos": [
+    [
+     [13.86, -111.29],
+     [13.86, -111.29],
+     [84.04, -111.29],
+     [84.04, -111.29],
+     [84.04, -151.34],
+     [13.86, -151.34]
+    ]
+   ],
+   "contenido": {
+    "edificios": [
+     "osm-overture-b9b7c7f0-fd6f-4b92-89c2-4f03b18f5208"
+    ],
+    "superficies": [],
+    "caminos": [
+     {
+      "tipo": "peatonal",
+      "osm": "way/847719745"
+     },
+     {
+      "tipo": "peatonal",
+      "osm": "way/847719747"
+     },
+     {
+      "tipo": "servicio",
+      "osm": "way/911158940"
+     }
+    ],
+    "piezas": [
+     "suelo-base-1",
+     "vegetacion-1"
+    ],
+    "accesos": [],
+    "arboles": 0
+   }
+  },
+  {
+   "id": "Z22",
+   "limites": {
+    "xMin": -20.61,
+    "xMax": 31.71,
+    "zMin": -111.29,
+    "zMax": -57.59
+   },
+   "superficie": 2809.76,
+   "centro": [5.55, -84.44],
+   "poligonos": [
+    [
+     [31.71, -111.29],
+     [-20.61, -111.29],
+     [-20.61, -111.29],
+     [-20.61, -57.59],
+     [31.71, -57.59]
+    ]
+   ],
+   "contenido": {
+    "edificios": [],
+    "superficies": [],
+    "caminos": [
+     {
+      "tipo": "peatonal",
+      "osm": "way/847719747"
+     },
+     {
+      "tipo": "peatonal",
+      "osm": "way/1090839354"
+     }
+    ],
+    "piezas": [
+     "suelo-base-1",
+     "suelo-claro-7",
+     "explanada-central"
+    ],
+    "accesos": [],
+    "arboles": 0
+   }
+  },
+  {
+   "id": "Z23",
+   "limites": {
+    "xMin": 31.71,
+    "xMax": 84.04,
+    "zMin": -111.29,
+    "zMax": -57.59
+   },
+   "superficie": 2809.76,
+   "centro": [57.88, -84.44],
+   "poligonos": [
+    [
+     [84.04, -111.29],
+     [84.04, -111.29],
+     [31.71, -111.29],
+     [31.71, -57.59],
+     [84.04, -57.59]
+    ]
+   ],
+   "contenido": {
+    "edificios": [
+     "ligeros-1"
+    ],
+    "superficies": [],
+    "caminos": [
+     {
+      "tipo": "peatonal",
+      "osm": "way/847719745"
+     }
+    ],
+    "piezas": [
+     "suelo-base-1",
+     "explanada-central"
+    ],
+    "accesos": [],
+    "arboles": 0
+   }
+  },
+  {
+   "id": "Z24",
+   "limites": {
+    "xMin": -20.61,
+    "xMax": 46.14,
+    "zMin": -57.59,
+    "zMax": 4.54
+   },
+   "superficie": 2810.76,
+   "centro": [17.65, -35.17],
+   "poligonos": [
+    [
+     [-20.61, -31.05],
+     [2.39, -23.24],
+     [46.14, 4.54],
+     [46.14, -57.59],
+     [-20.61, -57.59],
+     [-20.61, -31.05],
+     [-20.61, -31.05]
+    ]
+   ],
+   "contenido": {
+    "edificios": [
+     "osm-overture-15f4042f-9285-4c18-bf33-1ce5c783f27e",
+     "osm-overture-e4929f2c-78e6-45ee-8280-8dc3d757df82"
+    ],
+    "superficies": [],
+    "caminos": [
+     {
+      "tipo": "peatonal",
+      "osm": "way/847719745"
+     },
+     {
+      "tipo": "peatonal",
+      "osm": "way/847719748"
+     },
+     {
+      "tipo": "peatonal",
+      "osm": "way/847719749"
+     },
+     {
+      "tipo": "peatonal",
+      "osm": "way/847719750"
+     },
+     {
+      "tipo": "peatonal",
+      "osm": "way/1090839354"
+     }
+    ],
+    "piezas": [
+     "suelo-base-1",
+     "suelo-claro-7",
+     "suelo-claro-10",
+     "explanada-central"
+    ],
+    "accesos": [
+     "peatonal"
+    ],
+    "arboles": 0
+   }
+  },
+  {
+   "id": "Z25",
+   "limites": {
+    "xMin": 46.14,
+    "xMax": 84.04,
+    "zMin": -57.59,
+    "zMax": 28.61
+   },
+   "superficie": 2810.59,
+   "centro": [66.11, -20.18],
+   "poligonos": [
+    [
+     [46.14, 4.54],
+     [84.04, 28.61],
+     [84.04, 28.61],
+     [84.04, 28.61],
+     [84.04, -57.59],
+     [46.14, -57.59]
+    ]
+   ],
+   "contenido": {
+    "edificios": [
+     "ligeros-1",
+     "pesados-1",
+     "osm-overture-e4929f2c-78e6-45ee-8280-8dc3d757df82"
+    ],
+    "superficies": [],
+    "caminos": [
+     {
+      "tipo": "peatonal",
+      "osm": "way/847719745"
+     },
+     {
+      "tipo": "peatonal",
+      "osm": "way/847719745"
+     }
+    ],
+    "piezas": [
+     "suelo-base-1",
+     "explanada-central"
+    ],
+    "accesos": [],
+    "arboles": 0
+   }
+  },
+  {
+   "id": "Z26",
+   "limites": {
+    "xMin": 84.04,
+    "xMax": 119.65,
+    "zMin": -186.16,
+    "zMax": -102.88
+   },
+   "superficie": 2810.15,
+   "centro": [101.52, -142.37],
+   "poligonos": [
+    [
+     [119.65, -177.41],
+     [84.04, -186.16],
+     [84.04, -102.88],
+     [119.65, -102.88]
+    ]
+   ],
+   "contenido": {
+    "edificios": [
+     "cafeteria"
+    ],
+    "superficies": [],
+    "caminos": [
+     {
+      "tipo": "peatonal",
+      "osm": "way/847719745"
+     },
+     {
+      "tipo": "peatonal",
+      "osm": "way/847719746"
+     },
+     {
+      "tipo": "servicio",
+      "osm": "way/911158940"
+     }
+    ],
+    "piezas": [
+     "suelo-base-1",
+     "vegetacion-1"
+    ],
+    "accesos": [],
+    "arboles": 0
+   }
+  },
+  {
+   "id": "Z27",
+   "limites": {
+    "xMin": 119.65,
+    "xMax": 160.45,
+    "zMin": -177.41,
+    "zMax": -102.88
+   },
+   "superficie": 2810.2,
+   "centro": [139.43, -137.42],
+   "poligonos": [
+    [
+     [160.45, -164.54],
+     [142.34, -171.83],
+     [119.65, -177.41],
+     [119.65, -102.88],
+     [160.45, -102.88]
+    ]
+   ],
+   "contenido": {
+    "edificios": [
+     "cafeteria",
+     "osm-overture-b058c574-9b18-460b-83ee-9295fa4d76ff"
+    ],
+    "superficies": [],
+    "caminos": [
+     {
+      "tipo": "peatonal",
+      "osm": "way/847719745"
+     },
+     {
+      "tipo": "servicio",
+      "osm": "way/911158940"
+     }
+    ],
+    "piezas": [
+     "suelo-base-1",
+     "vegetacion-1",
+     "suelo-claro-2"
+    ],
+    "accesos": [],
+    "arboles": 0
+   }
+  },
+  {
+   "id": "Z28",
+   "limites": {
+    "xMin": 160.45,
+    "xMax": 216.16,
+    "zMin": -164.54,
+    "zMax": -102.88
+   },
+   "superficie": 2810.25,
+   "centro": [186.24, -128.52],
+   "poligonos": [
+    [
+     [216.16, -142.11],
+     [160.45, -164.54],
+     [160.45, -102.88],
+     [216.16, -102.88],
+     [216.16, -142.11]
+    ]
+   ],
+   "contenido": {
+    "edificios": [],
+    "superficies": [],
+    "caminos": [
+     {
+      "tipo": "peatonal",
+      "osm": "way/847719745"
+     },
+     {
+      "tipo": "servicio",
+      "osm": "way/911158940"
+     }
+    ],
+    "piezas": [
+     "suelo-base-1",
+     "vegetacion-1",
+     "suelo-claro-2",
+     "suelo-claro-4"
+    ],
+    "accesos": [],
+    "arboles": 0
+   }
+  },
+  {
+   "id": "Z29",
+   "limites": {
+    "xMin": 84.04,
+    "xMax": 128.08,
+    "zMin": -102.88,
+    "zMax": -39.07
+   },
+   "superficie": 2810.13,
+   "centro": [106.06, -70.98],
+   "poligonos": [
+    [
+     [84.04, -102.88],
+     [84.04, -39.07],
+     [128.08, -39.07],
+     [128.08, -102.88]
+    ]
+   ],
+   "contenido": {
+    "edificios": [
+     "ligeros-1",
+     "ligeros-2",
+     "osm-overture-75261d0a-7f06-490b-9568-c397cdd249b8"
+    ],
+    "superficies": [],
+    "caminos": [
+     {
+      "tipo": "peatonal",
+      "osm": "way/847719745"
+     }
+    ],
+    "piezas": [
+     "suelo-base-1",
+     "patio-laboratorios"
+    ],
+    "accesos": [],
+    "arboles": 0
+   }
+  },
+  {
+   "id": "Z30",
+   "limites": {
+    "xMin": 128.08,
+    "xMax": 172.12,
+    "zMin": -102.88,
+    "zMax": -39.07
+   },
+   "superficie": 2810.17,
+   "centro": [150.1, -70.97],
+   "poligonos": [
+    [
+     [128.08, -39.07],
+     [172.12, -39.07],
+     [172.12, -102.88],
+     [128.08, -102.88]
+    ]
+   ],
+   "contenido": {
+    "edificios": [
+     "ligeros-2",
+     "osm-overture-9ed035d4-88ac-4888-962d-dc781dcf215b"
+    ],
+    "superficies": [],
+    "caminos": [
+     {
+      "tipo": "peatonal",
+      "osm": "way/847719745"
+     },
+     {
+      "tipo": "peatonal",
+      "osm": "way/847719745"
+     }
+    ],
+    "piezas": [
+     "suelo-base-1",
+     "suelo-claro-9"
+    ],
+    "accesos": [],
+    "arboles": 0
+   }
+  },
+  {
+   "id": "Z31",
+   "limites": {
+    "xMin": 172.12,
+    "xMax": 216.16,
+    "zMin": -102.88,
+    "zMax": -39.07
+   },
+   "superficie": 2810.17,
+   "centro": [194.14, -70.97],
+   "poligonos": [
+    [
+     [172.12, -39.07],
+     [216.16, -39.07],
+     [216.16, -39.07],
+     [216.16, -102.88],
+     [172.12, -102.88]
+    ]
+   ],
+   "contenido": {
+    "edificios": [],
+    "superficies": [],
+    "caminos": [
+     {
+      "tipo": "servicio",
+      "osm": "way/911158940"
+     }
+    ],
+    "piezas": [
+     "suelo-base-1",
+     "vegetacion-1",
+     "suelo-claro-4",
+     "suelo-claro-9"
+    ],
+    "accesos": [],
+    "arboles": 0
+   }
+  },
+  {
+   "id": "Z32",
+   "limites": {
+    "xMin": 216.16,
+    "xMax": 316.68,
+    "zMin": -142.11,
+    "zMax": -94.99
+   },
+   "superficie": 2809.98,
+   "centro": [255.4, -110.98],
+   "poligonos": [
+    [
+     [316.68, -105.02],
+     [253.06, -127.25],
+     [216.16, -142.11],
+     [216.16, -94.99],
+     [316.68, -94.99],
+     [316.68, -105.02]
+    ]
+   ],
+   "contenido": {
+    "edificios": [],
+    "superficies": [],
+    "caminos": [],
+    "piezas": [
+     "suelo-base-1",
+     "vegetacion-1"
+    ],
+    "accesos": [],
+    "arboles": 0
+   }
+  },
+  {
+   "id": "Z33",
+   "limites": {
+    "xMin": 216.16,
+    "xMax": 266.42,
+    "zMin": -94.99,
+    "zMax": -39.07
+   },
+   "superficie": 2810.31,
+   "centro": [241.29, -67.03],
+   "poligonos": [
+    [
+     [216.16, -94.99],
+     [216.16, -39.07],
+     [266.42, -39.07],
+     [266.42, -94.99]
+    ]
+   ],
+   "contenido": {
+    "edificios": [],
+    "superficies": [],
+    "caminos": [],
+    "piezas": [
+     "suelo-base-1",
+     "vegetacion-1"
+    ],
+    "accesos": [],
+    "arboles": 0
+   }
+  },
+  {
+   "id": "Z34",
+   "limites": {
+    "xMin": 266.42,
+    "xMax": 316.68,
+    "zMin": -94.99,
+    "zMax": -39.07
+   },
+   "superficie": 2810.44,
+   "centro": [291.55, -67.03],
+   "poligonos": [
+    [
+     [266.42, -39.07],
+     [316.68, -39.07],
+     [316.68, -39.07],
+     [316.68, -94.99],
+     [266.42, -94.99]
+    ]
+   ],
+   "contenido": {
+    "edificios": [
+     "osm-overture-1105b5f1-bf7c-4390-98d8-b490124e002b"
+    ],
+    "superficies": [],
+    "caminos": [],
+    "piezas": [
+     "suelo-base-1",
+     "vegetacion-1"
+    ],
+    "accesos": [],
+    "arboles": 0
+   }
+  },
+  {
+   "id": "Z35",
+   "limites": {
+    "xMin": 316.68,
+    "xMax": 362.36,
+    "zMin": -105.02,
+    "zMax": -39.07
+   },
+   "superficie": 2810.19,
+   "centro": [339.27, -69.85],
+   "poligonos": [
+    [
+     [362.36, -99.95],
+     [332.63, -99.45],
+     [316.68, -105.02],
+     [316.68, -39.07],
+     [362.36, -39.07]
+    ]
+   ],
+   "contenido": {
+    "edificios": [
+     "osm-overture-1105b5f1-bf7c-4390-98d8-b490124e002b",
+     "osm-overture-3320a27a-63eb-4592-9ae2-d6de6d20f4a6",
+     "osm-overture-edf25af2-792a-4070-a086-a45a41457c2f"
+    ],
+    "superficies": [],
+    "caminos": [],
+    "piezas": [
+     "suelo-base-1",
+     "vegetacion-1"
+    ],
+    "accesos": [],
+    "arboles": 0
+   }
+  },
+  {
+   "id": "Z36",
+   "limites": {
+    "xMin": 362.36,
+    "xMax": 407.37,
+    "zMin": -106.88,
+    "zMax": -39.07
+   },
+   "superficie": 2810.26,
+   "centro": [385.23, -70.32],
+   "poligonos": [
+    [
+     [407.37, -106.88],
+     [390.14, -100.41],
+     [362.36, -99.95],
+     [362.36, -39.07],
+     [407.37, -39.07]
+    ]
+   ],
+   "contenido": {
+    "edificios": [],
+    "superficies": [],
+    "caminos": [],
+    "piezas": [
+     "suelo-base-1",
+     "vegetacion-1",
+     "suelo-claro-5"
+    ],
+    "accesos": [],
+    "arboles": 0
+   }
+  },
+  {
+   "id": "Z37",
+   "limites": {
+    "xMin": 407.37,
+    "xMax": 457.73,
+    "zMin": -113.36,
+    "zMax": -39.07
+   },
+   "superficie": 2810.38,
+   "centro": [427.8, -73.24],
+   "poligonos": [
+    [
+     [431.96, -39.07],
+     [457.73, -55.36],
+     [441.91, -100.89],
+     [424.65, -113.36],
+     [407.37, -106.88],
+     [407.37, -39.07]
+    ]
+   ],
+   "contenido": {
+    "edificios": [],
+    "superficies": [],
+    "caminos": [],
+    "piezas": [
+     "suelo-base-1",
+     "vegetacion-1",
+     "suelo-claro-5"
+    ],
+    "accesos": [],
+    "arboles": 0
+   }
+  },
+  {
+   "id": "Z38",
+   "limites": {
+    "xMin": 84.04,
+    "xMax": 133.24,
+    "zMin": -39.07,
+    "zMax": 18.05
+   },
+   "superficie": 2810.14,
+   "centro": [108.64, -10.51],
+   "poligonos": [
+    [
+     [133.24, -39.07],
+     [84.04, -39.07],
+     [84.04, 18.05],
+     [133.24, 18.05]
+    ]
+   ],
+   "contenido": {
+    "edificios": [
+     "pesados-1",
+     "pesados-2",
+     "osm-overture-2b12b715-ac7c-4622-9539-e13b7e55cedc"
+    ],
+    "superficies": [],
+    "caminos": [
+     {
+      "tipo": "peatonal",
+      "osm": "way/847719745"
+     }
+    ],
+    "piezas": [
+     "suelo-base-1"
+    ],
+    "accesos": [],
+    "arboles": 0
+   }
+  },
+  {
+   "id": "Z39",
+   "limites": {
+    "xMin": 133.24,
+    "xMax": 182.43,
+    "zMin": -39.07,
+    "zMax": 18.05
+   },
+   "superficie": 2809.99,
+   "centro": [157.83, -10.51],
+   "poligonos": [
+    [
+     [182.43, -39.07],
+     [133.24, -39.07],
+     [133.24, 18.05],
+     [182.43, 18.05]
+    ]
+   ],
+   "contenido": {
+    "edificios": [
+     "pesados-2"
+    ],
+    "superficies": [],
+    "caminos": [
+     {
+      "tipo": "peatonal",
+      "osm": "way/847719745"
+     }
+    ],
+    "piezas": [
+     "suelo-base-1",
+     "suelo-claro-9"
+    ],
+    "accesos": [],
+    "arboles": 0
+   }
+  },
+  {
+   "id": "Z40",
+   "limites": {
+    "xMin": 182.43,
+    "xMax": 231.62,
+    "zMin": -39.07,
+    "zMax": 18.05
+   },
+   "superficie": 2809.91,
+   "centro": [207.03, -10.51],
+   "poligonos": [
+    [
+     [231.62, 18.05],
+     [231.62, -39.07],
+     [182.43, -39.07],
+     [182.43, 18.05]
+    ]
+   ],
+   "contenido": {
+    "edificios": [],
+    "superficies": [
+     {
+      "tipo": "estacionamiento",
+      "osm": "way/847719744"
+     }
+    ],
+    "caminos": [
+     {
+      "tipo": "servicio",
+      "osm": "way/911158939"
+     },
+     {
+      "tipo": "servicio",
+      "osm": "way/911158940"
+     }
+    ],
+    "piezas": [
+     "suelo-base-1",
+     "vegetacion-1",
+     "suelo-claro-9"
+    ],
+    "accesos": [],
+    "arboles": 0
+   }
+  },
+  {
+   "id": "Z41",
+   "limites": {
+    "xMin": 84.04,
+    "xMax": 163.13,
+    "zMin": 18.05,
+    "zMax": 78.49
+   },
+   "superficie": 2810.05,
+   "centro": [132.83, 38.73],
+   "poligonos": [
+    [
+     [84.04, 28.61],
+     [98.25, 37.63],
+     [163.13, 78.49],
+     [163.13, 18.05],
+     [84.04, 18.05]
+    ]
+   ],
+   "contenido": {
+    "edificios": [
+     "osm-overture-b71693db-9200-4675-b0e1-1cab91ff6c4c"
+    ],
+    "superficies": [],
+    "caminos": [
+     {
+      "tipo": "servicio",
+      "osm": "way/911158941"
+     }
+    ],
+    "piezas": [
+     "suelo-base-1",
+     "suelo-claro-9"
+    ],
+    "accesos": [],
+    "arboles": 0
+   }
+  },
+  {
+   "id": "Z42",
+   "limites": {
+    "xMin": 163.13,
+    "xMax": 231.62,
+    "zMin": 18.05,
+    "zMax": 59.08
+   },
+   "superficie": 2810.04,
+   "centro": [197.38, 38.57],
+   "poligonos": [
+    [
+     [231.62, 59.08],
+     [231.62, 18.05],
+     [163.13, 18.05],
+     [163.13, 18.05],
+     [163.13, 59.08]
+    ]
+   ],
+   "contenido": {
+    "edificios": [],
+    "superficies": [
+     {
+      "tipo": "estacionamiento",
+      "osm": "way/847719744"
+     }
+    ],
+    "caminos": [
+     {
+      "tipo": "servicio",
+      "osm": "way/911158939"
+     },
+     {
+      "tipo": "servicio",
+      "osm": "way/911158940"
+     },
+     {
+      "tipo": "servicio",
+      "osm": "way/911158941"
+     }
+    ],
+    "piezas": [
+     "suelo-base-1",
+     "vegetacion-1",
+     "suelo-claro-9"
+    ],
+    "accesos": [],
+    "arboles": 0
+   }
+  },
+  {
+   "id": "Z43",
+   "limites": {
+    "xMin": 163.13,
+    "xMax": 231.62,
+    "zMin": 59.08,
+    "zMax": 122.63
+   },
+   "superficie": 2810.12,
+   "centro": [203.42, 81.52],
+   "poligonos": [
+    [
+     [163.13, 78.49],
+     [223.82, 116.71],
+     [231.62, 122.63],
+     [231.62, 59.08],
+     [163.13, 59.08],
+     [163.13, 78.49]
+    ]
+   ],
+   "contenido": {
+    "edificios": [],
+    "superficies": [
+     {
+      "tipo": "estacionamiento",
+      "osm": "way/847719744"
+     }
+    ],
+    "caminos": [
+     {
+      "tipo": "servicio",
+      "osm": "way/911158939"
+     },
+     {
+      "tipo": "servicio",
+      "osm": "way/911158940"
+     },
+     {
+      "tipo": "servicio",
+      "osm": "way/911158941"
+     }
+    ],
+    "piezas": [
+     "suelo-base-1"
+    ],
+    "accesos": [],
+    "arboles": 0
+   }
+  },
+  {
+   "id": "Z44",
+   "limites": {
+    "xMin": 231.62,
+    "xMax": 281.47,
+    "zMin": -39.07,
+    "zMax": 17.3
+   },
+   "superficie": 2810.09,
+   "centro": [256.55, -10.89],
+   "poligonos": [
+    [
+     [281.47, -39.07],
+     [231.62, -39.07],
+     [231.62, -39.07],
+     [231.62, 17.3],
+     [281.47, 17.3]
+    ]
+   ],
+   "contenido": {
+    "edificios": [],
+    "superficies": [],
+    "caminos": [],
+    "piezas": [
+     "vegetacion-1"
+    ],
+    "accesos": [],
+    "arboles": 0
+   }
+  },
+  {
+   "id": "Z45",
+   "limites": {
+    "xMin": 281.47,
+    "xMax": 331.32,
+    "zMin": -39.07,
+    "zMax": 17.3
+   },
+   "superficie": 2810.07,
+   "centro": [306.4, -10.89],
+   "poligonos": [
+    [
+     [331.32, -39.07],
+     [281.47, -39.07],
+     [281.47, 17.3],
+     [331.32, 17.3]
+    ]
+   ],
+   "contenido": {
+    "edificios": [],
+    "superficies": [],
+    "caminos": [],
+    "piezas": [
+     "vegetacion-1"
+    ],
+    "accesos": [],
+    "arboles": 0
+   }
+  },
+  {
+   "id": "Z46",
+   "limites": {
+    "xMin": 331.32,
+    "xMax": 431.96,
+    "zMin": -39.07,
+    "zMax": 17.3
+   },
+   "superficie": 2810.02,
+   "centro": [365.5, -20.76],
+   "poligonos": [
+    [
+     [337.16, 17.3],
+     [347.49, 4.55],
+     [406.91, -23.24],
+     [431.96, -39.07],
+     [331.32, -39.07],
+     [331.32, 17.3]
+    ]
+   ],
+   "contenido": {
+    "edificios": [],
+    "superficies": [],
+    "caminos": [],
+    "piezas": [
+     "suelo-base-1",
+     "vegetacion-1"
+    ],
+    "accesos": [],
+    "arboles": 0
+   }
+  },
+  {
+   "id": "Z47",
+   "limites": {
+    "xMin": 231.62,
+    "xMax": 273.41,
+    "zMin": 17.3,
+    "zMax": 84.54
+   },
+   "superficie": 2810.05,
+   "centro": [252.52, 50.92],
+   "poligonos": [
+    [
+     [273.41, 17.3],
+     [231.62, 17.3],
+     [231.62, 17.3],
+     [231.62, 84.54],
+     [273.41, 84.54]
+    ]
+   ],
+   "contenido": {
+    "edificios": [],
+    "superficies": [
+     {
+      "tipo": "estacionamiento",
+      "osm": "way/847719744"
+     }
+    ],
+    "caminos": [
+     {
+      "tipo": "servicio",
+      "osm": "way/911158939"
+     }
+    ],
+    "piezas": [
+     "suelo-base-1",
+     "vegetacion-1",
+     "suelo-claro-11"
+    ],
+    "accesos": [],
+    "arboles": 0
+   }
+  },
+  {
+   "id": "Z48",
+   "limites": {
+    "xMin": 273.41,
+    "xMax": 337.16,
+    "zMin": 17.3,
+    "zMax": 84.54
+   },
+   "superficie": 2809.95,
+   "centro": [295.52, 46.51],
+   "poligonos": [
+    [
+     [304.82, 84.54],
+     [308.66, 52.49],
+     [337.16, 17.3],
+     [273.41, 17.3],
+     [273.41, 84.54]
+    ]
+   ],
+   "contenido": {
+    "edificios": [],
+    "superficies": [],
+    "caminos": [],
+    "piezas": [
+     "suelo-base-1",
+     "vegetacion-1",
+     "suelo-claro-11"
+    ],
+    "accesos": [],
+    "arboles": 0
+   }
+  },
+  {
+   "id": "Z49",
+   "limites": {
+    "xMin": 231.62,
+    "xMax": 307.46,
+    "zMin": 84.54,
+    "zMax": 123.43
+   },
+   "superficie": 2810.05,
+   "centro": [267.77, 104.06],
+   "poligonos": [
+    [
+     [231.62, 122.63],
+     [232.68, 123.43],
+     [307.46, 123.43],
+     [301.95, 108.56],
+     [304.82, 84.54],
+     [231.62, 84.54],
+     [231.62, 122.63],
+     [231.62, 122.63]
+    ]
+   ],
+   "contenido": {
+    "edificios": [],
+    "superficies": [
+     {
+      "tipo": "estacionamiento",
+      "osm": "way/847719744"
+     }
+    ],
+    "caminos": [
+     {
+      "tipo": "servicio",
+      "osm": "way/911158939"
+     },
+     {
+      "tipo": "servicio",
+      "osm": "way/911158941"
+     }
+    ],
+    "piezas": [
+     "suelo-base-1",
+     "vegetacion-1",
+     "vegetacion-3",
+     "suelo-claro-11"
+    ],
+    "accesos": [],
+    "arboles": 0
+   }
+  },
+  {
+   "id": "Z50",
+   "limites": {
+    "xMin": 232.68,
+    "xMax": 327.35,
+    "zMin": 123.43,
+    "zMax": 192.92
+   },
+   "superficie": 2810.09,
+   "centro": [290.49, 147.94],
+   "poligonos": [
+    [
+     [232.68, 123.43],
+     [305.31, 178.55],
+     [324.96, 192.92],
+     [327.35, 183.81],
+     [316.33, 147.39],
+     [307.46, 123.43]
+    ]
+   ],
+   "contenido": {
+    "edificios": [],
+    "superficies": [
+     {
+      "tipo": "estacionamiento",
+      "osm": "way/847719744"
+     }
+    ],
+    "caminos": [
+     {
+      "tipo": "servicio",
+      "osm": "way/911158941"
+     }
+    ],
+    "piezas": [
+     "suelo-base-1",
+     "vegetacion-3"
+    ],
+    "accesos": [
+     "servicio"
+    ],
+    "arboles": 0
+   }
+  }
+ ]
+}

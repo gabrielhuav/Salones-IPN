@@ -105,7 +105,7 @@ async function cargar(slug) {
   ver3d();
   history.replaceState(null, '', `?plantel=${slug}`);
   const ident = maqueta.edificios.filter(e => e.identificado).length;
-  const aviso = maqueta.entorno?.detallesZonas?.aviso ?? maqueta.unidad.aviso;
+  const aviso = maqueta.entorno?.detallesZonas?.aviso ?? maqueta.unidad.aviso ?? planteles[slug]?.aviso;
   estado(`${maqueta.unidad.nombre}: ${maqueta.edificios.length} construcciones, ${ident} identificadas en el croquis.\nPNG ${(xMax - xMin) * maqueta.unidad.plano.pxPorMetro}×${(zMax - zMin) * maqueta.unidad.plano.pxPorMetro}.` + (aviso ? `\n${aviso}` : ''));
 }
 

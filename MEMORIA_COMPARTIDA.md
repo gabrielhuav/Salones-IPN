@@ -179,3 +179,13 @@ Petición de Gabriel: hacer las escuelas del IPN que faltan con el detalle de lo
 - **Generador:** `arquitectura.json` es un archivo opcional por plantel. Describe edificios con forma propia y piezas del conjunto, cada una con su certeza y su fuente; `arquitectura.js` las construye. Los otros siete planteles no lo tienen y su maqueta no cambia.
 - **Datos sin Overpass ni Esri:** `descargar_overture.py` lee OSM desde Overture Maps, y la altura del arbolado sale del mapa de dosel de Meta y WRI.
 - **Alcance en Salones UAM:** el formato de `arquitectura.json` y las dos fuentes abiertas sirven para sus planteles. Los datos son específicos del IPN.
+
+## UPIIZ Zacatecas · plantel nuevo por 50 zonas · 24 de diciembre de 2026
+
+Petición de Gabriel: mapas de las escuelas del IPN que faltaban, con el detalle de los de la UAM y revisión por 50 zonas.
+
+- **Datos (`campus-upiiz/`):** geometría de OpenStreetMap y huellas de Google Open Buildings y Microsoft, leídas de Overture Maps 2026-12-16.0. Fuente y licencia de cada huella en [FUENTES.md](campus-upiiz/FUENTES.md).
+- **Revisión:** las 50 zonas se compararon con dos fechas de Sentinel-2 a 10 m por píxel. Falta contrastarlas con imagen aérea de alta resolución y con el croquis oficial.
+- **Generador:** se tomaron sin cambios los archivos de la rama de ESIA Tecamachalco (PR 16) que admiten huellas de Overture y `arquitectura.json`. `documentar.mjs` acepta además `documento` en `correspondencia.json`, para textos propios del plantel; sin esa clave escribe lo mismo que antes.
+- **Verificador:** un plantel puede tener cero árboles cuando su referencia declara la lista de copas vacía.
+- **Alcance en Salones UAM:** ninguno. La app Android de Salones IPN todavía no incluye este plantel.

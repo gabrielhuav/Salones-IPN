@@ -1,0 +1,27 @@
+window.MAPA_IPN = {
+  nombre: "UPIIZ",
+  titulo: "Unidad Profesional Interdisciplinaria de Ingeniería, Campus Zacatecas",
+  descripcion: "Edificios, laboratorios, canchas y accesos de la unidad en Ciudad Administrativa, Zacatecas. El norte queda hacia arriba y las alturas son esquemáticas. Lo aproximado se indica en cada lugar.",
+  fuente: "https://www.openstreetmap.org/way/847719752",
+  atribucion: "© colaboradores de OpenStreetMap",
+  urlAtribucion: "https://www.openstreetmap.org/copyright",
+  ancho: 1051,
+  alto: 468,
+  contorno: [[153, 274], [229, 218], [338, 182], [446, 181], [528, 209], [634, 276], [772, 363], [861, 431], [883, 446], [886, 436], [873, 396], [858, 354], [865, 292], [908, 239], [973, 209], [1029, 173], [1012, 123], [993, 110], [955, 124], [891, 125], [804, 94], [682, 45], [590, 23], [501, 22], [374, 48], [251, 82], [149, 107], [46, 156], [22, 185]],
+  elementos: [
+    {"id": "explanada", "nombre": "Explanada central", "corto": "EXP", "tipo": "referencia", "altura": 0, "poligono": [[523, 118], [590, 119], [590, 190], [523, 190]], "etiqueta": [556, 154], "detalle": "Superficie clara y despejada entre las aulas y los laboratorios. Se distingue en la imagen de satélite; su contorno es aproximado."},
+    {"id": "cancha-futbol", "nombre": "Cancha de futbol", "corto": "F", "tipo": "referencia", "altura": 0, "poligono": [[235, 144], [231, 180], [254, 182], [259, 146]], "etiqueta": [245, 163], "detalle": "Cancha de césped con iluminación, según OpenStreetMap."},
+    {"id": "cancha-basquetbol", "nombre": "Cancha de básquetbol", "corto": "B", "tipo": "referencia", "altura": 0, "poligono": [[202, 156], [206, 189], [227, 185], [223, 152]], "etiqueta": [214, 171], "detalle": "Cancha con dos canastas, según OpenStreetMap."},
+    {"id": "estacionamiento", "nombre": "Estacionamiento", "corto": "E", "tipo": "estacionamiento", "altura": 0, "poligono": [[811, 362], [825, 335], [736, 239], [728, 245], [726, 321], [813, 387], [819, 374], [742, 316], [744, 296]], "etiqueta": [772, 302], "detalle": "Estacionamiento de asfalto junto al acceso vehicular."},
+    {"id": "aulas-1", "nombre": "Aulas 1", "corto": "A1", "tipo": "edificio", "altura": 21, "poligono": [[403, 158], [402, 161], [403, 162], [404, 163], [405, 164], [486, 165], [487, 164], [487, 162], [487, 161], [486, 160], [484, 160], [483, 160], [483, 149], [407, 147], [407, 158]], "etiqueta": [448, 160], "detalle": "Edificio de tres niveles. El manual del IPN reparte entre los dos edificios de aulas 36 salones, 6 aulas magnas y 36 cubículos."},
+    {"id": "aulas-2", "nombre": "Aulas 2", "corto": "A2", "tipo": "edificio", "altura": 21, "poligono": [[403, 113], [403, 116], [403, 117], [404, 118], [405, 118], [486, 119], [488, 119], [488, 117], [487, 115], [486, 114], [485, 114], [483, 114], [483, 103], [407, 102], [407, 112]], "etiqueta": [448, 114], "detalle": "Edificio de tres niveles, al norte de Aulas 1."},
+    {"id": "gobierno", "nombre": "Gobierno: Gestión Escolar y auditorio", "corto": "G", "tipo": "edificio", "altura": 16, "poligono": [[300, 112], [333, 148], [345, 131], [373, 110], [343, 75]], "etiqueta": [339, 115], "detalle": "OSM lo nombra «Gestión Escolar y auditorio». El manual del IPN prevé la biblioteca y el auditorio en el edificio de Gobierno."},
+    {"id": "ligeros-1", "nombre": "Laboratorios Ligeros I", "corto": "LL1", "tipo": "edificio", "altura": 16, "poligono": [[647, 136], [609, 135], [609, 182], [646, 182]], "etiqueta": [628, 159], "detalle": "Los dos edificios de laboratorios ligeros reúnen química, biología, física, control, electrónica y cómputo. El reparto entre ambos no está documentado."},
+    {"id": "ligeros-2", "nombre": "Laboratorios Ligeros II", "corto": "LL2", "tipo": "edificio", "altura": 16, "poligono": [[701, 135], [665, 136], [665, 182], [701, 182]], "etiqueta": [683, 159], "detalle": "Comparte usos con Laboratorios Ligeros I. El reparto entre ambos no está documentado."},
+    {"id": "pesados-1", "nombre": "Laboratorios Pesados I", "corto": "LP1", "tipo": "edificio", "altura": 11, "poligono": [[650, 191], [607, 191], [607, 247], [650, 247]], "etiqueta": [629, 219], "detalle": "Uno de los dos edificios de laboratorios pesados: Mecatrónica, o Alimentos y Ambiental. Falta confirmar cuál. Altura aproximada."},
+    {"id": "pesados-2", "nombre": "Laboratorios Pesados II", "corto": "LP2", "tipo": "edificio", "altura": 11, "poligono": [[708, 206], [664, 206], [664, 249], [708, 249]], "etiqueta": [686, 228], "detalle": "Uno de los dos edificios de laboratorios pesados: Mecatrónica, o Alimentos y Ambiental. Falta confirmar cuál. Altura aproximada."},
+    {"id": "cafeteria", "nombre": "Cafeterías Empresariales", "corto": "CAF", "tipo": "edificio", "altura": 11, "poligono": [[672, 79], [637, 78], [637, 85], [637, 91], [672, 92]], "etiqueta": [651, 85], "detalle": "Nombre de OpenStreetMap. La página de instalaciones de la UPIIZ muestra la cafetería por separado. Altura aproximada."},
+    {"id": "acceso-peatonal", "nombre": "Acceso peatonal", "corto": "A", "tipo": "acceso", "altura": 0, "poligono": [[538, 219], [546, 219], [546, 228], [538, 228]], "etiqueta": [542, 223], "detalle": "Un andador de OpenStreetMap llega aquí desde la bahía del Circuito Cerro del Gato. Falta confirmar la puerta."},
+    {"id": "acceso-vehicular", "nombre": "Acceso vehicular", "corto": "A", "tipo": "acceso", "altura": 0, "poligono": [[809, 389], [818, 389], [818, 398], [809, 398]], "etiqueta": [814, 394], "detalle": "Puerta registrada en OpenStreetMap, junto al estacionamiento."}
+  ]
+};

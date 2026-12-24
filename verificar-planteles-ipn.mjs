@@ -106,7 +106,8 @@ for (const [slug, plantel] of Object.entries(planteles)) {
   } else {
   const aerea = await leerJson(dir + 'referencia-aerea.json');
   const obs = maqueta.entorno.arbolesObservados;
-  assert(obs?.length && obs.length <= aerea.copas.length, `${slug}: arbolado observado`);
+  // Un predio sin copas observadas (UPIIZ, en zona semiárida) no lleva árboles.
+  assert(obs && (obs.length || !aerea.copas.length) && obs.length <= aerea.copas.length, `${slug}: arbolado observado`);
   assert.deepEqual(maqueta.entorno.sueloObservado, {pasto: aerea.pasto, pavimento: aerea.pavimento}, `${slug}: suelo observado al día (construir-maqueta.mjs)`);
   for (const e of maqueta.edificios) assert.equal(e.azotea, aerea.azoteas[e.id], `${slug}: tono de azotea de ${e.id}`);
   for (const p of obs) {

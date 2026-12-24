@@ -1,0 +1,30 @@
+{
+ "fuente": "Copernicus Sentinel-2 L2A (datos modificados de Copernicus Sentinel, 2026) y altura de dosel de Meta y World Resources Institute (CC BY 4.0)",
+ "resumen": "Sin Esri World Imagery en este plantel. El suelo, la vegetación y el tono de los ocho techos con nombre salen de Copernicus Sentinel-2 a 10 m por píxel, en una fecha húmeda y una seca de 2026. El mapa de altura de dosel de Meta y World Resources Institute (CC BY 4.0) no muestra árboles de 3 m o más en el predio, así que la maqueta no dibuja ninguno. Las construcciones sin identificar llevan un tono neutro por falta de dato.",
+ "notaEntorno": "Derivado de huellas de OSM y de Sentinel-2 a 10 m por píxel, sin visita: la barda, las líneas de juego, los cajones y las fachadas son aproximaciones. Cada pieza de arquitectura.json declara su certeza.",
+ "azoteas": {
+  "aulas-1": "#b68170",
+  "aulas-2": "#b37e6b",
+  "gobierno": "#bb7d70",
+  "ligeros-1": "#9b746e",
+  "ligeros-2": "#9b736c",
+  "pesados-2": "#f8f8f1",
+  "pesados-1": "#f4e8dd",
+  "cafeteria": "#a6897b",
+  "osm-overture-1105b5f1-bf7c-4390-98d8-b490124e002b": "#cfcac0",
+  "osm-overture-15f4042f-9285-4c18-bf33-1ce5c783f27e": "#cfcac0",
+  "osm-overture-2b12b715-ac7c-4622-9539-e13b7e55cedc": "#cfcac0",
+  "osm-overture-3320a27a-63eb-4592-9ae2-d6de6d20f4a6": "#cfcac0",
+  "osm-overture-75261d0a-7f06-490b-9568-c397cdd249b8": "#cfcac0",
+  "osm-overture-9ed035d4-88ac-4888-962d-dc781dcf215b": "#cfcac0",
+  "osm-overture-b058c574-9b18-460b-83ee-9295fa4d76ff": "#cfcac0",
+  "osm-overture-b71693db-9200-4675-b0e1-1cab91ff6c4c": "#cfcac0",
+  "osm-overture-b9b7c7f0-fd6f-4b92-89c2-4f03b18f5208": "#cfcac0",
+  "osm-overture-befc4533-b5f5-42ab-9ae4-cb87242e5dd1": "#cfcac0",
+  "osm-overture-e4929f2c-78e6-45ee-8280-8dc3d757df82": "#cfcac0",
+  "osm-overture-edf25af2-792a-4070-a086-a45a41457c2f": "#cfcac0"
+ },
+ "copas": [],
+ "pasto": [],
+ "pavimento": []
+}
