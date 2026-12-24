@@ -3,7 +3,7 @@
 Cada escuela tiene su script (<slug>.py) con lo que se sabe de ella. Aquí están: el ajuste del plano oficial sobre las huellas
 de Overture/OSM, la escritura de los archivos que lee el generador y el arbolado de Meta/WRI.
 
-    python3 -m pip install numpy scipy shapely rasterio
+    python3 -m pip install numpy shapely rasterio
     python3 generador-planteles/descargar_overture.py <slug>       # osm.json
     python3 casco-santo-tomas/<slug>.py [--copas]
 """
@@ -11,7 +11,6 @@ import json, math, pathlib, sys
 import numpy as np
 import shapely
 import shapely.affinity
-from scipy.interpolate import RBFInterpolator
 from shapely.geometry import LineString, MultiPolygon, Point, Polygon
 from shapely.ops import unary_union
 
@@ -74,8 +73,8 @@ class Escuela:
         return q[0]
     def h(self, *cortos): return unary_union([self.H[self.id(c)] for c in cortos])
 
-    def ajustar(self, pares, esquinas=False):
-        """Plano oficial → metros. pares: [(ids del trazo, ids de huellas)]. Afín por mínimos cuadrados; con esquinas=True, placa delgada (láminas en perspectiva)."""
+    def ajustar(self, pares):
+        """Plano oficial → metros. pares: [(ids del trazo, ids de huellas)]. Afín por mínimos cuadrados."""
         a, b = [], []
         for t, o in pares:
             g, k = unary_union([self.poli(i) for i in t.split('+')]), self.h(*o.split('+'))
@@ -86,20 +85,6 @@ class Escuela:
         self.residuo = {'pares': len(a), 'medio': r2(res.mean()), 'maximo': r2(res.max()), 'metodo': 'afín'}
         self.M = M
         self.f = lambda q: np.c_[q, np.ones(len(q))] @ M
-        if esquinas:
-            ca, cb = [], []
-            for t, o in pares:
-                g, k = unary_union([self.poli(i) for i in t.split('+')]), self.h(*o.split('+'))
-                ra = np.array(g.minimum_rotated_rectangle.exterior.coords)[:4]; rb = np.array(k.minimum_rotated_rectangle.exterior.coords)[:4]
-                pa, usados = self.f(ra), set()
-                c0, c1 = pa.mean(0), rb.mean(0)
-                for i in np.argsort(-np.hypot(*(pa - c0).T)):
-                    j = min((j for j in range(4) if j not in usados), key=lambda j: np.hypot(*((pa[i] - c0) - (rb[j] - c1)))); usados.add(j)
-                    ca.append(ra[i]); cb.append(rb[j])
-            r = RBFInterpolator(np.array(ca), np.array(cb), kernel='thin_plate_spline', smoothing=esquinas if esquinas is not True else 1.0)
-            self.f = lambda q: np.round(r(q), 4)
-            self.residuo['metodo'] = 'placa delgada sobre las esquinas de los edificios'
-            self.residuo['medio'] = r2(np.hypot(*(r(np.array(ca)) - np.array(cb)).T).mean())
         print(self.slug, 'ajuste', self.residuo)
 
     def poli(self, i): return Polygon(self.T[i]['poligono']).buffer(0)
@@ -296,7 +281,7 @@ Consulta del 24 de diciembre de 2026. Las láminas y fotografías se miraron en 
 """ + ''.join(f'| {cel(u)} | [{cel(n)}]({w}) | Consulta; sólo datos y rasgos |\n' for n, w, u in F['fuentes']) + f"""
 ## Cómo se colocó el plano oficial
 
-Se ajustó sobre {self.residuo['pares']} huellas ({self.residuo['metodo']}). El error medio es de {self.residuo['medio']} m y el máximo de {self.residuo.get('maximo', '—')} m. Lo que sólo sale del plano hereda ese error. Está en [huellas-plano.json](huellas-plano.json), con el origen de cada polígono.
+Se ajustó sobre {self.residuo['pares']} huellas ({self.residuo['metodo']}). El error medio es de {self.residuo['medio']} m y el máximo de {self.residuo.get('maximo', '—')} m. {F.get('ajuste', 'Lo que sólo sale del plano hereda ese error.')} Está en [huellas-plano.json](huellas-plano.json), con el origen de cada polígono.
 
 ## Construcciones
 

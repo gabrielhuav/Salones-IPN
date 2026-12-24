@@ -3,9 +3,9 @@
  "plano": "https://www.escasto.ipn.mx/conocenos/instalaciones.html",
  "ajuste": {
   "pares": 10,
-  "medio": 0.2,
+  "medio": 8.82,
   "maximo": 20.19,
-  "metodo": "placa delgada sobre las esquinas de los edificios"
+  "metodo": "afín"
  },
  "elementos": [
   {

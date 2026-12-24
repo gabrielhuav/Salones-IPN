@@ -4,7 +4,7 @@ El predio (32,237 m²) se dividió en 50 zonas de 645 m². Todas quedan dentro d
 
 ![Mapa de las 50 zonas](plano_50_zonas.svg)
 
-- **Ajuste del plano oficial:** error medio de 0.2 m contra 10 huellas (placa delgada sobre las esquinas de los edificios).
+- **Ajuste del plano oficial:** error medio de 8.82 m contra 10 huellas (afín).
 - **Zonas con algo por confirmar:** 28 de 50.
 - **Fuentes:** OSM, Google y Microsoft son huellas abiertas vía Overture Maps. Plano, Fotos y Documentos son del IPN. Meta/WRI es la altura de los árboles. El detalle está en [FUENTES.md](FUENTES.md).
 - **Datos:** [zonas.json](zonas.json).

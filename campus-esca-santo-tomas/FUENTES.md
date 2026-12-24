@@ -12,7 +12,7 @@ Consulta del 24 de diciembre de 2026. Las láminas y fotografías se miraron en 
 
 ## Cómo se colocó el plano oficial
 
-Se ajustó sobre 10 huellas (placa delgada sobre las esquinas de los edificios). El error medio es de 0.2 m y el máximo de 20.19 m. Lo que sólo sale del plano hereda ese error. Está en [huellas-plano.json](huellas-plano.json), con el origen de cada polígono.
+Se ajustó sobre 10 huellas (afín). El error medio es de 8.82 m y el máximo de 20.19 m. La lámina está en perspectiva, así que el ajuste sólo sirvió para reconocer cada edificio: ninguna medida sale de él. Está en [huellas-plano.json](huellas-plano.json), con el origen de cada polígono.
 
 ## Construcciones
 
@@ -64,6 +64,6 @@ Se ajustó sobre 10 huellas (placa delgada sobre las esquinas de los edificios).
 
 ## Límites
 
-- El ajuste de la lámina sólo sirve para reconocer cada edificio; ninguna huella de edificio con letra sale de ella.
+- La lámina no permite medir: ninguna huella de edificio con letra sale de ella.
 - Cada nivel mide 3.4 m por supuesto, salvo casetas y techumbres; ninguna altura se midió.
 - La maqueta es plana. No se consultó Esri World Imagery, porque la red de esta sesión no lo permite, y no hubo visita.

@@ -18,7 +18,7 @@ Escuela Nacional de Ciencias Biológicas del IPN, Unidad Lázaro Cárdenas, en P
 - **Niveles.** Sólo constan los de los edificios 4, 6 y 37. Los demás son una estimación y falta verlos en sitio.
 - **Fachadas.** No hallé fotografías exteriores utilizables: todas son genéricas.
 - **Construcciones chicas** (2, 3, 13, 17, 20 a 24, 30, 31, 34, 35, 39, 43, 45, 46, 47 y 51): su huella sale del plano, con un error medio de 3 m. Algunas se corrieron para no quedar fuera del lindero.
-- **Estacionamientos y sombrillas del plano.** El plano sólo pone una marca; el acomodo es supuesto.
+- **Estacionamientos y sombrillas del plano.** El plano sólo pone una marca; el acomodo es supuesto. La marca 6 no se dibuja, porque cae sobre la huella del edificio 52.
 - **Jardines.** El plano no los pinta; se supone suelo verde donde hay árboles.
 - **Árboles.** Marcan masas reales; cada tronco es una estimación. Autos y personas son decorativos.
 

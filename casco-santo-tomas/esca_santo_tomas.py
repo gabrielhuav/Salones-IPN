@@ -2,7 +2,7 @@
 """Escuela Superior de Comercio y Administración, Unidad Santo Tomás. Uso: python3 casco-santo-tomas/esca_santo_tomas.py [--copas]"""
 from comun import *
 E = Escuela('esca-santo-tomas')
-E.ajustar([('edificio-e', '595674'), ('edificio-d', '226525'), ('edificio-b', '226520'), ('edificio-a', '226522'), ('edificio-c', '226523+226521'), ('edificio-f', '226517'), ('edificio-g', '226524'), ('auditorio', '226519'), ('biblioteca', '226518'), ('edificio-h', '516739')], esquinas=True)
+E.ajustar([('edificio-e', '595674'), ('edificio-d', '226525'), ('edificio-b', '226520'), ('edificio-a', '226522'), ('edificio-c', '226523+226521'), ('edificio-f', '226517'), ('edificio-g', '226524'), ('auditorio', '226519'), ('biblioteca', '226518'), ('edificio-h', '516739')])
 LAM = 'Lámina en perspectiva de escasto.ipn.mx (Conócenos, Instalaciones).'
 DIR = 'Directorio de instalaciones de la ESCA Santo Tomás.'
 APROX = 'Fachada aproximada: no hallé foto exterior.'
@@ -85,7 +85,7 @@ E.pieza('personas-andador', 'personas', 'decorativo', 'Personas decorativas.', p
 E.pieza('personas-plaza', 'personas', 'decorativo', 'Personas decorativas.', poligono=anillo(pz.buffer(-1.5)), cuantas=12, semilla=74)
 E.barda = {'alto': 2.6, 'reja': {'color': '#6d2b3a', 'murete': 0.6}, 'supuesto': 'Reja sobre murete, aproximada: sigue el contorno de OSM y se abre donde un camino de OSM lo cruza.'}
 E.guardar('Lámina oficial de la ESCA Santo Tomás (escasto.ipn.mx, Conócenos, Instalaciones). Las letras son las de la lámina; las huellas son de OpenStreetMap.', extra_duras=[pp, vias, pz], arriates=True,
-          fuentes={'intro': 'Escuela Superior de Comercio y Administración del IPN, Unidad Santo Tomás, en Prolongación de Carpio, Casco de Santo Tomás, Ciudad de México. Incluye los edificios G y H de Posgrado.',
+          fuentes={'ajuste': 'La lámina está en perspectiva, así que el ajuste sólo sirvió para reconocer cada edificio: ninguna medida sale de él.', 'intro': 'Escuela Superior de Comercio y Administración del IPN, Unidad Santo Tomás, en Prolongación de Carpio, Casco de Santo Tomás, Ciudad de México. Incluye los edificios G y H de Posgrado.',
                    'fuentes': [('Instalaciones de la ESCA Santo Tomás', 'https://www.escasto.ipn.mx/conocenos/instalaciones.html', 'Lámina en perspectiva y directorio por piso'), ('Memoria documental 2013 a 2018 del POI-IPN', 'https://www.poi.ipn.mx/assets/files/poi/docs/Memorias/memoria-documental-2013-2018.pdf', 'Cancha compartida')],
                    'aproximado': ['**Pasillos techados, jardines, plaza cívica y casetas.** La lámina está en perspectiva: se respeta su orden y se acomodan entre las huellas de OSM.', '**Contorno poniente.** OSM no incluye el Edificio H en el predio; ese tramo se trazó alrededor de su huella.', '**Frente sur.** OSM lleva el predio más al sur que la lámina. Las construcciones que ahí detectan Google y Microsoft quedan sin identificar.', '**Alturas** del Auditorio y de los cuerpos bajos: se leen en la lámina.', '**Árboles.** Marcan masas reales; cada tronco es una estimación. Autos y personas son decorativos.'],
-                   'limites': ['El ajuste de la lámina sólo sirve para reconocer cada edificio; ninguna huella de edificio con letra sale de ella.']})
+                   'limites': ['La lámina no permite medir: ninguna huella de edificio con letra sale de ella.']})
