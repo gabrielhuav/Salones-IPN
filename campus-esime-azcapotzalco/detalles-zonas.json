@@ -113,41 +113,7 @@
       ]
     }
   ],
-  "equiposAzoteaExtra": [
-    {
-      "tipo": "aire",
-      "edificioId": "edificio-2",
-      "x": -26.0,
-      "z": -64.0,
-      "ancho": 2.4,
-      "fondo": 2.0,
-      "alto": 1.0,
-      "giro": 0.1,
-      "zona": "Z13"
-    },
-    {
-      "tipo": "aire",
-      "edificioId": "edificio-2",
-      "x": -28.0,
-      "z": -42.0,
-      "ancho": 2.4,
-      "fondo": 2.0,
-      "alto": 1.0,
-      "giro": 0.1,
-      "zona": "Z18"
-    },
-    {
-      "tipo": "aire",
-      "edificioId": "edificio-2",
-      "x": -31.0,
-      "z": -22.0,
-      "ancho": 2.4,
-      "fondo": 2.0,
-      "alto": 1.0,
-      "giro": 0.1,
-      "zona": "Z23"
-    }
-  ],
+  "equiposAzoteaExtra": [],
   "singulares": [],
   "rotulosExtra": []
 }

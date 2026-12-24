@@ -131,3 +131,12 @@ Petición de Gabriel: que cada plantel del IPN tenga el nivel de detalle de los 
 ## Detalle por piezas en ESIME Zacatenco · 24 de diciembre de 2026
 
 Petición de Gabriel: que los planteles del IPN tengan el detalle de los de la UAM. ESIME Zacatenco estrena `generador-planteles/detalle-fino.js`, que dibuja piezas parametrizadas desde `campus-esime-zacatenco/detalle-50-zonas.json`. Los demás planteles generados no cambian. Registro, fuentes y pendientes en [DETALLE_50_ZONAS_2026-12-24.md](campus-esime-zacatenco/DETALLE_50_ZONAS_2026-12-24.md). La georreferencia, el encuadre y los identificadores se conservan; se agregan `pesados-1` y `udi`. **Alcance en Salones UAM:** ninguno; el formato es reutilizable si se quiere detallar una maqueta generada desde OSM.
+
+## ESIME Azcapotzalco al detalle de las unidades UAM · 24 de diciembre de 2026
+
+Petición de Gabriel: que cada campus del IPN tenga el detalle de los de la UAM, con mejoras muy visibles y revisión en 50 zonas. Rama `detalle/esime-azcapotzalco`. Registro por zona en [campus-esime-azcapotzalco/REVISION_50_ZONAS_2026-12-24.md](campus-esime-azcapotzalco/REVISION_50_ZONAS_2026-12-24.md).
+
+- **Qué cambió.** Volúmenes, cubiertas y fachadas propias en los edificios 1 a 6, 8 y 10; once construcciones que OSM no traza; reja, accesos, andadores, patios y cancha cubierta. El GLB pasa de 49,028 a 117,821 triángulos (Lerma tiene 117,843). IDs, huellas, georreferencia y encuadre sin cambios.
+- **Regla de fuentes.** Google Maps y Street View sólo se consultaron a la vista. Las posiciones salen de OSM, de los datos ya derivados de Esri y de relaciones entre huellas.
+- **Código común.** `construir-maqueta.mjs` y `escena.js` aceptan un detalle por plantel opcional; el visor muestra un aviso fijo de copyright en todos.
+- **Alcance en Salones UAM.** Los datos son de este plantel. La comprobación de piezas flotantes de `verificar-detalle.mjs` puede servir en Salones UAM si allí se decide usarla.

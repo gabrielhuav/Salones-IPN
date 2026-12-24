@@ -2,6 +2,7 @@
 // Convención de ESCOM: suelo X/Z en metros, altura Y; +X al este (derecha del plano) y −Z al norte (arriba del plano).
 import * as THREE from 'three';
 import {construirDetalleFino} from 'detalle-fino';
+import {detallarEsimeAzcapotzalco} from 'detalle-esime-azcapotzalco';
 
 export const COLORES = {
   // Suelo sin pavimentar del predio con el mismo tono que ESCOM (`Predio_aproximado`, #b1be94); lo pavimentado va encima.
@@ -1408,6 +1409,8 @@ export function construirMundo(maqueta) {
   piezasDeDetalle(ent.piezas, mundo);
   detallePropioUpiicsa(maqueta, mundo);
   construirDetalleFino(maqueta, mundo);
+
+  detallarEsimeAzcapotzalco(mundo, maqueta, {material}); // sólo actúa en ese plantel
 
   const alturaMaxima = Math.max(...maqueta.edificios.map(e => (e.tipo === 'cubierta' ? 4 : e.pisos * maqueta.alturaPiso)));
   mundo.add(marca(maqueta, alturaMaxima + 4));

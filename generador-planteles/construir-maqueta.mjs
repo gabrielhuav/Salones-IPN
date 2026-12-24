@@ -328,6 +328,13 @@ export async function construir(slug) {
     entorno.vida.autos.push(...(fino.autos ?? []));
   }
 
+  // Detalle propio de un plantel (opcional): campus-<slug>/detalle-maqueta.mjs exporta ajustar(), que completa caminos, superficies y entorno.
+  const detalleMaqueta = path.join(carpeta, 'detalle-maqueta.mjs');
+  if (await fs.access(detalleMaqueta).then(() => true, () => false)) {
+    const {ajustar} = await import(pathToFileURL(detalleMaqueta).href);
+    ajustar({predio, edificios, superficies, caminos, caminosCompletos, arboles, entorno, aerea, detalles});
+  }
+
   const maqueta = {
     version: 2,
     unidad: {nombre: plantel.nombre, titulo: croquis.titulo, slug, glb: plantel.glb, acento: ACENTO_IPN, origen, plano},
