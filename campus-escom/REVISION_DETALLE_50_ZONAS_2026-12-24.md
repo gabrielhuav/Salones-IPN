@@ -37,7 +37,7 @@ Petición de Gabriel (23 dic): que cada campus del IPN tenga un detalle comparab
 | 25 | Azoteas de los edificios 1 y 2 | Z23 | Juntas, traslapes, tinacos, extractores, tubería, reflectores y pretil con remate en las dos azoteas. | ilustrativa | Color y registros de Esri z19 (17 y 23 dic 2026) |
 | 26 | Edificio 2, frente a la explanada | Z28 | Corredores abiertos con salones 2001–2207, puertas, avisos, escalera, barandal y andador al pie. | documentada | Planos ESCOM 2022 y foto pública de Flickr 2014 |
 | 27 | Edificio 2, lado oriente | Z29 | Ventana corrida con cancelería, paneles con juntas, bajadas, aire acondicionado, seto y boca del paso peatonal. | documentada | Plan de regreso 2020, p. 28; red peatonal del proyecto |
-| 28 | Puentes entre edificios | Z23 | Puentes sobre pilas, con trabes, barandal, juntas y luz; se añade la liga que faltaba hasta el Edificio 1. | documentada | Planos ESCOM 2022 y foto pública de Flickr 2014; liga ilustrativa |
+| 28 | Puentes entre edificios | Z23 | Puentes sobre pilas, con trabes, barandal, juntas y luz; los puentes 1 y 2 llegan al corredor del Edificio 1. | documentada | Planos ESCOM 2022 y foto pública de Flickr 2014; llegada al Edificio 1 confirmada por Gabriel, medida aproximada |
 | 29 | Portada de Laboratorios | Z28 | Portada con testero de paneles, corredores a los costados, tapete de acceso y mástiles al frente. | documentada | Foto pública de Flickr 2005 y planos ESCOM 2022 |
 | 30 | Laboratorios, lado poniente | Z32 | Corredor con murete y zócalo de piedra, laboratorios rotulados según plano, columnas y paso interior abierto. | documentada | Planos ESCOM 2022; paso 3–LAB–4 confirmado por Gabriel (21 oct 2026) |
 | 31 | Laboratorios, lado oriente | Z33 | Corredor con laboratorios rotulados, paso interior abierto hacia el Edificio 4 y andador al pie. | documentada | Planos ESCOM 2022; paso 3–LAB–4 confirmado por Gabriel (21 oct 2026) |
@@ -71,7 +71,8 @@ Petición de Gabriel (23 dic): que cada campus del IPN tenga un detalle comparab
 
 ## Pendiente de Gabriel o de campo
 
-- La huella guardada de los puentes 1 y 2 termina unos 8 y 10 m antes del Edificio 1. No se movió: se añadió un tramo de liga marcado como ilustrativo.
+- Los puentes 1 y 2 llegan ya al Edificio 1, en P1 y P2: lo confirmó Gabriel el 24 dic 2026. El 2 se alargó 10,7 m sobre su mismo eje; el 1 dobla en su punta con un ramal de 6,8 m (`ramalDe` en `bridges`). El trazo y la medida exacta son aproximados. Sustituye al tramo ilustrativo anterior.
+- La huella guardada del puente 3 termina unos 2,8 m antes del Edificio 2. Sin cambio: falta que Gabriel lo confirme.
 - El andador guardado del lado norte entra al Edificio 1 sin que haya un paso documentado; la red peatonal no lo usa. Sin cambio.
 - El estacionamiento oriente guardado rebasa la barda entre 2 y 5 m por el sureste. Sin cambio.
 - Color de azotea de 1–4 y Laboratorios: el Plan 2020 (p. 25) las muestra rojizas; se conserva el tono de Esri del 17 dic.
