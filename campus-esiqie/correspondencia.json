@@ -1,0 +1,746 @@
+{
+ "fuente": "Directorio oficial de la ESIQIE (mayo de 2026) para los usos, y nombres de OpenStreetMap para los edificios 6, 7 y 8, la biblioteca, las cafeterías y los laboratorios. Todas las huellas son de OSM.",
+ "urlFuente": "https://www.ipn.mx/assets/files/esiqie/docs/conocenos/directorio/derectorio-esiqie/directorio-esiqie-2026-2-18052026-1.pdf",
+ "notaRecortes": "recorteLat es [latitud sur, latitud norte] del tramo. El edificio Z es una sola huella de OSM: ESIME Zacatenco dibuja Z-1 a Z-4 hasta 19.500062 y aquí empieza Z-5. Los cortes pasan al norte de los salientes de la huella.",
+ "edificios": [
+  {
+   "azotea": "#a4675e",
+   "id": "edificio-6",
+   "nombre": "Edificio 6",
+   "corto": "6",
+   "osm": [
+    "way/293804730"
+   ],
+   "pisos": 4,
+   "pisosFuente": "Analogía con los edificios 2 a 5 de ESIME Zacatenco, de la misma planta: planta baja y tres pisos. OSM no da niveles.",
+   "detalle": "Planta baja: laboratorios de Ingeniería Eléctrica y Electrónica, Electromagnetismo y Corrosión. Primer piso: aulas de profesores de Ciencias Básicas y Aula Siglo XXI."
+  },
+  {
+   "azotea": "#a4675e",
+   "id": "edificio-7",
+   "nombre": "Edificio 7",
+   "corto": "7",
+   "osm": [
+    "way/293804731"
+   ],
+   "pisos": 4,
+   "pisosFuente": "Analogía con los edificios 2 a 5 de ESIME Zacatenco, de la misma planta: planta baja y tres pisos. OSM no da niveles.",
+   "detalle": "Dirección oficial de la escuela en la planta baja. Aulas de profesores de Ingeniería Química Industrial."
+  },
+  {
+   "azotea": "#a4675e",
+   "id": "edificio-8",
+   "nombre": "Edificio 8",
+   "corto": "8",
+   "osm": [
+    "way/293804732"
+   ],
+   "pisos": 4,
+   "pisosFuente": "Analogía con los edificios 2 a 5 de ESIME Zacatenco, de la misma planta: planta baja y tres pisos. OSM no da niveles.",
+   "detalle": "Laboratorio de Corrosión y aulas de Seis Sigma y Gas Natural. La sección de posgrado ubica aquí la hemeroteca Fred Kurata."
+  },
+  {
+   "azotea": "#a4675e",
+   "id": "edificio-z5",
+   "nombre": "Edificio Z, sección 5",
+   "corto": "Z-5",
+   "osm": [
+    "way/293805608"
+   ],
+   "pisos": 4,
+   "pisosFuente": "Analogía con los edificios 2 a 5 de ESIME Zacatenco, de la misma planta: planta baja y tres pisos. OSM no da niveles.",
+   "detalle": "Laboratorios de Química Básica, Polímeros, Química Analítica, Nanotecnología, Ingeniería Ambiental y Electroquímica.",
+   "recorteLat": [
+    19.500062,
+    19.50074
+   ],
+   "nota": "Queda al sur del polígono de la ESIQIE, junto al Z-4 de ESIME. El corte con Z-6 es una estimación por el saliente de la huella."
+  },
+  {
+   "azotea": "#a4675e",
+   "id": "edificio-z6",
+   "nombre": "Edificio Z, sección 6",
+   "corto": "Z-6",
+   "osm": [
+    "way/293805608"
+   ],
+   "pisos": 4,
+   "pisosFuente": "Analogía con los edificios 2 a 5 de ESIME Zacatenco, de la misma planta: planta baja y tres pisos. OSM no da niveles.",
+   "detalle": "Análisis Metalúrgicos, posgrado, Análisis Instrumental, Siderurgia, Fisicoquímica y Química Orgánica.",
+   "recorteLat": [
+    19.50074,
+    19.50138
+   ]
+  },
+  {
+   "azotea": "#a4675e",
+   "id": "edificio-z-norte",
+   "nombre": "Edificio Z, extremo norte",
+   "corto": "Z norte",
+   "osm": [
+    "way/293805608"
+   ],
+   "pisos": 4,
+   "pisosFuente": "Analogía con los edificios 2 a 5 de ESIME Zacatenco, de la misma planta: planta baja y tres pisos. OSM no da niveles.",
+   "detalle": "Remate norte del edificio Z.",
+   "recorteLat": [
+    19.50138,
+    19.5018
+   ],
+   "nota": "El directorio de la ESIQIE sólo nombra Z5 y Z6: falta saber qué escuela usa este tramo."
+  },
+  {
+   "azotea": "#9c5a4c",
+   "id": "laboratorios-pesados",
+   "nombre": "Laboratorios pesados",
+   "corto": "Pesados",
+   "osm": [
+    "way/293805764"
+   ],
+   "pisos": 2,
+   "pisosFuente": "Nave de doble altura; altura estimada por analogía con los Laboratorios Pesados de ESIME Zacatenco.",
+   "detalle": "Nave de Metalurgia. Las fotos oficiales muestran dentro muros de ladrillo y cubierta de dientes de sierra.",
+   "nota": "OSM la llama sólo «Laboratorios». Falta ubicar CEPROMIM y Operaciones Unitarias dentro de la nave."
+  },
+  {
+   "azotea": "#b3a79a",
+   "id": "biblioteca",
+   "nombre": "Biblioteca de ESIQIE",
+   "corto": "Biblioteca",
+   "osm": [
+    "way/293805765"
+   ],
+   "pisos": 2,
+   "pisosFuente": "Estimado; sin dato de niveles.",
+   "detalle": "Biblioteca Ing. Hilario Ariza Dávila, al norte de los laboratorios pesados.",
+   "nota": "Nombre en OSM; el nombre completo es el que usa la escuela."
+  },
+  {
+   "azotea": "#c9c1b2",
+   "id": "cafeteria-6",
+   "nombre": "Cafetería 6",
+   "corto": "Caf. 6",
+   "osm": [
+    "way/293884328"
+   ],
+   "pisos": 1,
+   "pisosFuente": "Volumen bajo estimado.",
+   "detalle": "Construcción baja junto al edificio 6.",
+   "nota": "Nombre en OSM."
+  },
+  {
+   "azotea": "#c9c1b2",
+   "id": "cafeteria-7",
+   "nombre": "Cafetería 7",
+   "corto": "Caf. 7",
+   "osm": [
+    "way/293884330"
+   ],
+   "pisos": 1,
+   "pisosFuente": "Volumen bajo estimado.",
+   "detalle": "Construcción baja junto al edificio 7.",
+   "nota": "Nombre en OSM."
+  },
+  {
+   "azotea": "#c9c1b2",
+   "id": "cafeteria-8",
+   "nombre": "Cafetería 8",
+   "corto": "Caf. 8",
+   "osm": [
+    "way/293884332"
+   ],
+   "pisos": 1,
+   "pisosFuente": "Volumen bajo estimado.",
+   "detalle": "Construcción baja junto al edificio 8.",
+   "nota": "Nombre en OSM."
+  }
+ ],
+ "omitidos": [
+  {
+   "id": "cepromim",
+   "motivo": "La sección de posgrado nombra el CEPROMIM y Operaciones Unitarias en los laboratorios pesados, sin decir en qué parte.",
+   "punto": [
+    19.5014,
+    -99.1327
+   ]
+  },
+  {
+   "id": "niveles-6-7-8",
+   "motivo": "Confirmar en campo que los edificios 6, 7 y 8 tienen planta baja y tres pisos.",
+   "punto": [
+    19.50141,
+    -99.13444
+   ]
+  },
+  {
+   "id": "uso-z-norte",
+   "motivo": "Confirmar qué escuela ocupa el extremo norte del edificio Z.",
+   "punto": [
+    19.50155,
+    -99.1334
+   ]
+  }
+ ],
+ "superficiesDelCroquis": {
+  "nota": "OSM no traza jardines ni la forma de los estacionamientos: se colocaron entre sus andadores y pasillos. Bordes aproximados.",
+  "lista": [
+   {
+    "id": "jardin-edificio-8",
+    "nombre": "Jardín del edificio 8",
+    "tipo": "jardin",
+    "poligono": [
+     [
+      19.5025122,
+      -99.1348696
+     ],
+     [
+      19.5022902,
+      -99.1336376
+     ],
+     [
+      19.5017049,
+      -99.1337515
+     ],
+     [
+      19.501922,
+      -99.1349758
+     ]
+    ],
+    "nota": "Suelo entre los andadores de OSM. La altura de dosel de Meta/WRI muestra árboles ahí; el borde del jardín es aproximado."
+   },
+   {
+    "id": "jardin-edificio-7",
+    "nombre": "Jardín del edificio 7",
+    "tipo": "jardin",
+    "poligono": [
+     [
+      19.5019049,
+      -99.1349809
+     ],
+     [
+      19.501678,
+      -99.1337567
+     ],
+     [
+      19.501022,
+      -99.1338835
+     ],
+     [
+      19.5012683,
+      -99.1351
+     ]
+    ],
+    "nota": "Suelo entre los andadores de OSM. La altura de dosel de Meta/WRI muestra árboles ahí; el borde del jardín es aproximado."
+   },
+   {
+    "id": "jardin-edificio-6",
+    "nombre": "Jardín del edificio 6",
+    "tipo": "jardin",
+    "poligono": [
+     [
+      19.5012512,
+      -99.1351052
+     ],
+     [
+      19.5009951,
+      -99.1338887
+     ],
+     [
+      19.500522,
+      -99.1339793
+     ],
+     [
+      19.500522,
+      -99.1352398
+     ],
+     [
+      19.5006585,
+      -99.1352139
+     ]
+    ],
+    "nota": "Suelo entre los andadores de OSM. La altura de dosel de Meta/WRI muestra árboles ahí; el borde del jardín es aproximado."
+   },
+   {
+    "id": "jardin-poniente-norte",
+    "nombre": "Área verde poniente, tramo norte",
+    "tipo": "jardin",
+    "poligono": [
+     [
+      19.5025659,
+      -99.1350664
+     ],
+     [
+      19.5025122,
+      -99.1348852
+     ],
+     [
+      19.5019171,
+      -99.1349939
+     ],
+     [
+      19.501961,
+      -99.1351595
+     ],
+     [
+      19.5020488,
+      -99.1351854
+     ],
+     [
+      19.5021366,
+      -99.1354235
+     ],
+     [
+      19.5022195,
+      -99.1351129
+     ]
+    ],
+    "nota": "Suelo entre los andadores de OSM. La altura de dosel de Meta/WRI muestra árboles ahí; el borde del jardín es aproximado."
+   },
+   {
+    "id": "jardin-poniente-centro",
+    "nombre": "Área verde poniente, tramo centro",
+    "tipo": "jardin",
+    "poligono": [
+     [
+      19.5019415,
+      -99.1351751
+     ],
+     [
+      19.5019024,
+      -99.1349991
+     ],
+     [
+      19.5012683,
+      -99.1351181
+     ],
+     [
+      19.5013024,
+      -99.1352993
+     ],
+     [
+      19.5014049,
+      -99.1352889
+     ],
+     [
+      19.5014537,
+      -99.1353355
+     ],
+     [
+      19.5016537,
+      -99.1352268
+     ]
+    ],
+    "nota": "Suelo entre los andadores de OSM. La altura de dosel de Meta/WRI muestra árboles ahí; el borde del jardín es aproximado."
+   },
+   {
+    "id": "jardin-poniente-sur",
+    "nombre": "Área verde poniente, tramo sur",
+    "tipo": "jardin",
+    "poligono": [
+     [
+      19.501278,
+      -99.1353045
+     ],
+     [
+      19.5012488,
+      -99.1351233
+     ],
+     [
+      19.5006,
+      -99.1352372
+     ],
+     [
+      19.5006439,
+      -99.1354339
+     ],
+     [
+      19.5007707,
+      -99.135408
+     ],
+     [
+      19.501039,
+      -99.1353355
+     ]
+    ],
+    "nota": "Suelo entre los andadores de OSM. La altura de dosel de Meta/WRI muestra árboles ahí; el borde del jardín es aproximado."
+   },
+   {
+    "id": "jardin-z6",
+    "nombre": "Área verde entre los edificios 7 y Z",
+    "tipo": "jardin",
+    "poligono": [
+     [
+      19.5019073,
+      -99.1336998
+     ],
+     [
+      19.501839,
+      -99.1332494
+     ],
+     [
+      19.5016878,
+      -99.1332494
+     ],
+     [
+      19.5016683,
+      -99.133472
+     ],
+     [
+      19.5013756,
+      -99.1335341
+     ],
+     [
+      19.5013854,
+      -99.1336118
+     ],
+     [
+      19.5013805,
+      -99.1338033
+     ],
+     [
+      19.5016976,
+      -99.133736
+     ]
+    ],
+    "nota": "Suelo entre los andadores de OSM. La altura de dosel de Meta/WRI muestra árboles ahí; el borde del jardín es aproximado."
+   },
+   {
+    "id": "jardin-z5",
+    "nombre": "Área verde entre los edificios 6 y Z",
+    "tipo": "jardin",
+    "poligono": [
+     [
+      19.5013561,
+      -99.1338136
+     ],
+     [
+      19.501322,
+      -99.1336169
+     ],
+     [
+      19.5012878,
+      -99.1335445
+     ],
+     [
+      19.5007268,
+      -99.133648
+     ],
+     [
+      19.5007415,
+      -99.1337205
+     ],
+     [
+      19.500722,
+      -99.1339275
+     ],
+     [
+      19.501,
+      -99.1338706
+     ]
+    ],
+    "nota": "Suelo entre los andadores de OSM. La altura de dosel de Meta/WRI muestra árboles ahí; el borde del jardín es aproximado."
+   },
+   {
+    "id": "jardin-pesados",
+    "nombre": "Franja verde al oriente de los laboratorios pesados",
+    "tipo": "jardin",
+    "poligono": [
+     [
+      19.5017659,
+      -99.1326386
+     ],
+     [
+      19.5017659,
+      -99.1324315
+     ],
+     [
+      19.5017122,
+      -99.1323384
+     ],
+     [
+      19.5013317,
+      -99.1324264
+     ],
+     [
+      19.5014537,
+      -99.1324419
+     ]
+    ],
+    "nota": "Suelo entre los andadores de OSM. La altura de dosel de Meta/WRI muestra árboles ahí; el borde del jardín es aproximado."
+   },
+   {
+    "id": "jardin-biblioteca",
+    "nombre": "Área verde de la biblioteca",
+    "tipo": "jardin",
+    "poligono": [
+     [
+      19.5022976,
+      -99.1336144
+     ],
+     [
+      19.5022927,
+      -99.1334306
+     ],
+     [
+      19.5020244,
+      -99.1334772
+     ],
+     [
+      19.5019854,
+      -99.1332184
+     ],
+     [
+      19.5018829,
+      -99.1332365
+     ],
+     [
+      19.5019366,
+      -99.1336791
+     ]
+    ],
+    "nota": "Suelo entre los andadores de OSM. La altura de dosel de Meta/WRI muestra árboles ahí; el borde del jardín es aproximado."
+   },
+   {
+    "id": "estacionamiento-8-1",
+    "nombre": "Estacionamiento 8, isla 1",
+    "tipo": "estacionamiento",
+    "poligono": [
+     [
+      19.5026108,
+      -99.1354075
+     ],
+     [
+      19.5025585,
+      -99.135099
+     ],
+     [
+      19.5024628,
+      -99.1351179
+     ],
+     [
+      19.5025215,
+      -99.1354227
+     ]
+    ],
+    "nota": "Isla entre pasillos de servicio de OSM; los cajones son ilustrativos.",
+    "isla": true
+   },
+   {
+    "id": "estacionamiento-8-2",
+    "nombre": "Estacionamiento 8, isla 2",
+    "tipo": "estacionamiento",
+    "poligono": [
+     [
+      19.5024713,
+      -99.1354187
+     ],
+     [
+      19.5024154,
+      -99.1351287
+     ],
+     [
+      19.5023523,
+      -99.1351451
+     ],
+     [
+      19.5023965,
+      -99.1354019
+     ]
+    ],
+    "nota": "Isla entre pasillos de servicio de OSM; los cajones son ilustrativos.",
+    "isla": true
+   },
+   {
+    "id": "estacionamiento-7-1",
+    "nombre": "Estacionamiento 7, isla 1",
+    "tipo": "estacionamiento",
+    "poligono": [
+     [
+      19.5020831,
+      -99.1355064
+     ],
+     [
+      19.5020201,
+      -99.1352034
+     ],
+     [
+      19.5019451,
+      -99.1352129
+     ],
+     [
+      19.5019931,
+      -99.1355231
+     ]
+    ],
+    "nota": "Isla entre pasillos de servicio de OSM; los cajones son ilustrativos.",
+    "isla": true
+   },
+   {
+    "id": "estacionamiento-7-2",
+    "nombre": "Estacionamiento 7, isla 2",
+    "tipo": "estacionamiento",
+    "poligono": [
+     [
+      19.5019453,
+      -99.1355316
+     ],
+     [
+      19.5018971,
+      -99.13522
+     ],
+     [
+      19.5018061,
+      -99.1352352
+     ],
+     [
+      19.5018564,
+      -99.1355468
+     ]
+    ],
+    "nota": "Isla entre pasillos de servicio de OSM; los cajones son ilustrativos.",
+    "isla": true
+   },
+   {
+    "id": "estacionamiento-7-3",
+    "nombre": "Estacionamiento 7, isla 3",
+    "tipo": "estacionamiento",
+    "poligono": [
+     [
+      19.5018086,
+      -99.1355549
+     ],
+     [
+      19.5017583,
+      -99.1352438
+     ],
+     [
+      19.5016841,
+      -99.135258
+     ],
+     [
+      19.5017344,
+      -99.1355675
+     ]
+    ],
+    "nota": "Isla entre pasillos de servicio de OSM; los cajones son ilustrativos.",
+    "isla": true
+   },
+   {
+    "id": "estacionamiento-6-1",
+    "nombre": "Estacionamiento 6, isla 1",
+    "tipo": "estacionamiento",
+    "poligono": [
+     [
+      19.5014465,
+      -99.1356323
+     ],
+     [
+      19.5013858,
+      -99.1353327
+     ],
+     [
+      19.5013281,
+      -99.1353398
+     ],
+     [
+      19.5013761,
+      -99.135643
+     ]
+    ],
+    "nota": "Isla entre pasillos de servicio de OSM; los cajones son ilustrativos.",
+    "isla": true
+   },
+   {
+    "id": "estacionamiento-6-2",
+    "nombre": "Estacionamiento 6, isla 2",
+    "tipo": "estacionamiento",
+    "poligono": [
+     [
+      19.5013281,
+      -99.1356507
+     ],
+     [
+      19.5012798,
+      -99.1353453
+     ],
+     [
+      19.5012243,
+      -99.1353509
+     ],
+     [
+      19.5012555,
+      -99.135663
+     ]
+    ],
+    "nota": "Isla entre pasillos de servicio de OSM; los cajones son ilustrativos.",
+    "isla": true
+   },
+   {
+    "id": "estacionamiento-6-3",
+    "nombre": "Estacionamiento 6, isla 3",
+    "tipo": "estacionamiento",
+    "poligono": [
+     [
+      19.5012076,
+      -99.1356711
+     ],
+     [
+      19.5011762,
+      -99.1353581
+     ],
+     [
+      19.501069,
+      -99.1353791
+     ],
+     [
+      19.5011424,
+      -99.1356818
+     ]
+    ],
+    "nota": "Isla entre pasillos de servicio de OSM; los cajones son ilustrativos.",
+    "isla": true
+   },
+   {
+    "id": "estacionamiento-sur-1",
+    "nombre": "Estacionamiento sur, isla 1",
+    "tipo": "estacionamiento",
+    "poligono": [
+     [
+      19.500807,
+      -99.1357571
+     ],
+     [
+      19.5007446,
+      -99.1354478
+     ],
+     [
+      19.5006604,
+      -99.1354627
+     ],
+     [
+      19.5007171,
+      -99.1357638
+     ]
+    ],
+    "nota": "Isla entre pasillos de servicio de OSM; los cajones son ilustrativos.",
+    "isla": true
+   }
+  ]
+ },
+ "notaAzoteas": "Tonos supuestos por analogía con ESIME Zacatenco; no se muestreó ninguna imagen.",
+ "croquis": {
+  "descripcion": "Los edificios 6, 7 y 8 van de sur a norte al poniente del edificio Z. Al oriente quedan los laboratorios pesados y la biblioteca. Norte arriba.",
+  "fuente": "https://www.ipn.mx/assets/files/esiqie/docs/conocenos/directorio/derectorio-esiqie/directorio-esiqie-2026-2-18052026-1.pdf",
+  "andadores": [
+   {
+    "id": "andador-poniente",
+    "nombre": "Andador poniente",
+    "osm": [
+     "way/293890213"
+    ],
+    "detalle": "Eje peatonal que une los edificios de aulas por el poniente."
+   }
+  ],
+  "referencias": []
+ }
+}

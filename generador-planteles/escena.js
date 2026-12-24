@@ -589,7 +589,10 @@ function marca(maqueta, altura) {
   const textura = new THREE.CanvasTexture(lienzo);
   textura.colorSpace = THREE.SRGBColorSpace;
   const mat = new THREE.MeshBasicMaterial({map: textura, transparent: true, opacity: 0.84, toneMapped: false, side: THREE.DoubleSide, depthWrite: false});
-  for (const [i, p] of panelesMarca(maqueta.predio).entries()) {
+  // En un predio chico no caben cinco paneles del tamaño normal: se usan más angostos y juntos.
+  let paneles = panelesMarca(maqueta.predio);
+  if (paneles.length < 5) paneles = panelesMarca(maqueta.predio, {anchoMaximo: 56, separacion: 14});
+  for (const [i, p] of paneles.entries()) {
     const m = new THREE.Mesh(new THREE.PlaneGeometry(p.ancho, p.ancho / 8), mat);
     m.name = `Copyright_integrado_${i}`;
     m.rotation.x = -Math.PI / 2;
@@ -839,7 +842,7 @@ function entornoTres(maqueta, mundo) {
     // 3. Anexos/cubiertas observados en Esri z19 que OSM no traza
     if (dz.anexosObservados?.length) {
       const g = new THREE.Group(); g.name = 'Anexos_observados';
-      g.userData = {nota: 'Construcciones o cubiertas observadas en Esri World Imagery z19 (revisión por 50 zonas); no trazadas en OSM.'};
+      g.userData = {nota: dz.notaAnexos ?? 'Construcciones o cubiertas observadas en Esri World Imagery z19 (revisión por 50 zonas); no trazadas en OSM.'};
       for (const a of dz.anexosObservados) {
         const pol = [{exterior: a.poligono, interiores: []}];
         const ga = new THREE.Group(); ga.name = `Anexo_obs_${a.id}`;

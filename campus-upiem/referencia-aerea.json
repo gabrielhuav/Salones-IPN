@@ -1,0 +1,13 @@
+{"fuente":"Altura de dosel de 1 m de Meta y World Resources Institute (High Resolution Canopy Height Maps, imagen del 10 de abril de 2020, CC BY 4.0)","resumen":"Las 13 copas candidatas y su altura salen de los mapas de altura de dosel de 1 m de Meta y World Resources Institute (CC BY 4.0), con imagen del 10 de abril de 2020. Marcan masas arboladas reales; cada tronco es una estimación. No se muestreó Esri World Imagery: los tonos de azotea son aproximados.","fuenteCopas":"altura de dosel de Meta/WRI, 1 m","notaEntorno":"Derivado de OpenStreetMap, de los planos oficiales del IPN y de la altura de dosel de Meta/WRI, sin visita: las líneas de juego, los cajones y las superficies añadidas a mano son aproximaciones.","azoteas":{"edificio-04":"#ddd8ce","edificio-50":"#ddd8ce","edificio-14":"#ddd8ce","edificio-36":"#ddd8ce","edificio-48":"#ddd8ce","edificio-49":"#ddd8ce","edificio-60":"#ddd8ce","edificio-61":"#ddd8ce","edificio-62":"#ddd8ce","edificio-63":"#ddd8ce","edificio-64":"#ddd8ce","edificio-65":"#ddd8ce","edificio-66":"#ddd8ce","edificio-67":"#ddd8ce","edificio-68":"#ddd8ce","edificio-70":"#ddd8ce","edificio-71":"#ddd8ce","sanitarios-oriente":"#ddd8ce"},"copas":[[-24,33.5,5.2,13],
+[-15,34.7,4.4,10],
+[-17.3,48.2,4.3,10],
+[-38.7,39.2,3.9,8],
+[-18.4,29,3.2,8],
+[6.4,60.6,2.9,5],
+[-10.5,39.2,2.4,5],
+[-20.6,39.2,2.1,3],
+[-8.3,54.9,2.1,4],
+[-34.2,41.4,1.9,4],
+[-12.8,52.7,1.8,3],
+[-9.4,34.7,1.8,3],
+[-11.6,48.2,1.5,3]],"pasto":[],"pavimento":[]}

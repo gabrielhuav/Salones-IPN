@@ -189,3 +189,12 @@ Petición de Gabriel: mapas de las escuelas del IPN que faltaban, con el detalle
 - **Generador:** se tomaron sin cambios los archivos de la rama de ESIA Tecamachalco (PR 16) que admiten huellas de Overture y `arquitectura.json`. `documentar.mjs` acepta además `documento` en `correspondencia.json`, para textos propios del plantel; sin esa clave escribe lo mismo que antes.
 - **Verificador:** un plantel puede tener cero árboles cuando su referencia declara la lista de copas vacía.
 - **Alcance en Salones UAM:** ninguno. La app Android de Salones IPN todavía no incluye este plantel.
+
+## Escuelas de Zacatenco · 24 de diciembre de 2026
+
+Petición de Gabriel: sumar las demás escuelas de la Unidad Adolfo López Mateos con 50 zonas cada una. Rama `detalle/zacatenco-escuelas`.
+
+- **Mapas nuevos:** ENCB Zacatenco, ESIA Zacatenco, ESIQIE, ESFM, ESIT y UPIEM, con maqueta, GLB, PNG, croquis web, revisión por 50 zonas y detalle por piezas. Fuentes: OpenStreetMap (respaldos de Politécnico Open World y Overture Maps), planos y fotos oficiales del IPN, y altura de dosel de Meta/WRI.
+- **Analogías:** los edificios 6 a 9 y el resto del Z siguen a los 1 a 5 y Z de ESIME, de la misma planta. Falta confirmar sus niveles en campo.
+- **Límite por decidir:** el polígono de trabajo de ESIME Zacatenco cruza la mitad sur del edificio de la ESIT (unos 3 970 m²). ESIME no dibuja ese edificio, así que no está repetido.
+- **Alcance:** no entran todavía a la app ni a la portada del sitio. Al fusionar sí aparecerían en `mapas/modelos/`. Los siete planteles anteriores no cambian. No aplica a Salones UAM.

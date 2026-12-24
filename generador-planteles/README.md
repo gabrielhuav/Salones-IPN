@@ -115,3 +115,22 @@ Un plantel sin huellas de OSM puede tener su propio `construir.mjs`. Se registra
 - `arquitectura.grupos`: piezas sueltas con su nota, su fuente y su `certeza` (documentado, foto o ilustrativo).
 
 El primero es [CICS Milpa Alta](../campus-cics-milpa-alta/README.md), con posiciones aproximadas.
+
+## Planteles sin Overpass ni imagen aérea
+
+ENCB Zacatenco, ESIA Zacatenco, ESIT, UPIEM, ESIQIE y ESFM se hicieron el 24 de diciembre de 2026 en una sesión sin acceso a Overpass ni a Esri. Cambian estos pasos:
+
+| Paso | Comando | Resultado |
+| --- | --- | --- |
+| 1. Extraer | `node generador-planteles/extraer-osm-respaldo.mjs <slug> <paquete> <celda> …` | `osm.json` con los respaldos de OSM de Politécnico Open World y, si el plantel tiene `planoConjunto`, con las construcciones de su plano oficial (`plano-conjunto.json`). |
+| 2. Descargar | `node generador-planteles/descargar-fuentes-abiertas.mjs <carpeta> <oeste,sur,este,norte>` | Overture Maps y altura de dosel de Meta/WRI en una carpeta de trabajo. Necesita `hyparquet` y `geotiff`, que el repositorio no instala. |
+| 3. Completar | `node generador-planteles/aplicar-fuentes-abiertas.mjs <carpeta> <slug> …` | Añade a `osm.json` lo que falte, sin borrar nada, y escribe `referencia-aerea.json` con los árboles medidos. |
+| 4. Croquis web | `node generador-planteles/croquis-desde-osm.mjs <slug>` | `mapa.js` e `index.html` a partir de la sección `croquis` de `correspondencia.json`. |
+| 5. Revisar | `node generador-planteles/revisar-zonas.mjs <slug>` | `zonas-50.json` y la revisión: 50 zonas de la misma superficie, todas dentro del predio. Requiere `maqueta.json`. |
+| 6. Detallar | `node campus-<slug>/detalle-50-zonas.mjs` | `detalle-50-zonas.json`. Después se repiten `construir-maqueta.mjs` y el paso 5. |
+
+Los identificadores `overture/…` son huellas detectadas por computadora (Google Open Buildings o Microsoft ML Buildings) y pueden variar 1 o 2 m. Los tonos de azotea se anotan en `correspondencia.json`. Estos planteles aún no están en la app ni en la portada del sitio.
+
+### Detalle por piezas
+
+[detalle-fino.js](detalle-fino.js) dibuja `detalle-50-zonas.json` y es el mismo archivo que usa el detalle de ESIME Zacatenco. [piezas-fachada.mjs](piezas-fachada.mjs) reúne las fachadas, cubiertas y equipos con que se escribe. Cada grupo declara su fuente y su clase: `observado`, `analogia` o `ilustrativo`. Un plantel sin ese archivo se dibuja como antes.
