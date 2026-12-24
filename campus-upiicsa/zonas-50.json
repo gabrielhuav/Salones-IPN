@@ -1,0 +1,670 @@
+{
+ "regla": "Cada punto del predio pertenece a la zona cuyo centro está más cerca; así las 50 zonas cubren todo el predio sin huecos ni traslapes. Coordenadas en metros del modelo (x al este, z al sur).",
+ "areaPredioM2": 111426,
+ "zonas": [
+  {
+   "id": "U01",
+   "lugar": "Estacionamiento de Graduados, acceso por Resina",
+   "centro": [
+    -262,
+    -181
+   ],
+   "areaM2": 2217,
+   "cuadros2026_12_23": [
+    "Z01",
+    "Z02"
+   ]
+  },
+  {
+   "id": "U02",
+   "lugar": "Estacionamiento de Graduados, lado oriente",
+   "centro": [
+    -190,
+    -172
+   ],
+   "areaM2": 2698,
+   "cuadros2026_12_23": [
+    "Z02",
+    "Z03"
+   ]
+  },
+  {
+   "id": "U03",
+   "lugar": "Graduados, fachada norte y acceso",
+   "centro": [
+    -236,
+    -157
+   ],
+   "areaM2": 1664,
+   "cuadros2026_12_23": [
+    "Z02",
+    "Z01"
+   ]
+  },
+  {
+   "id": "U04",
+   "lugar": "Graduados, patios y azotea",
+   "centro": [
+    -236,
+    -134
+   ],
+   "areaM2": 1619,
+   "cuadros2026_12_23": [
+    "Z02",
+    "Z01"
+   ]
+  },
+  {
+   "id": "U05",
+   "lugar": "Graduados, fachada sur y jardín",
+   "centro": [
+    -240,
+    -112
+   ],
+   "areaM2": 2026,
+   "cuadros2026_12_23": [
+    "Z12",
+    "Z11",
+    "Z01"
+   ]
+  },
+  {
+   "id": "U06",
+   "lugar": "Jardín y andador al oriente de Graduados",
+   "centro": [
+    -180,
+    -112
+   ],
+   "areaM2": 2055,
+   "cuadros2026_12_23": [
+    "Z12",
+    "Z13",
+    "Z03",
+    "Z02"
+   ]
+  },
+  {
+   "id": "U07",
+   "lugar": "Laboratorios Ligeros, fachada norte a Canela",
+   "centro": [
+    -116,
+    -171
+   ],
+   "areaM2": 1465,
+   "cuadros2026_12_23": [
+    "Z04",
+    "Z03"
+   ]
+  },
+  {
+   "id": "U08",
+   "lugar": "Laboratorios Ligeros, accesos del sur",
+   "centro": [
+    -116,
+    -146
+   ],
+   "areaM2": 1200,
+   "cuadros2026_12_23": [
+    "Z04",
+    "Z03"
+   ]
+  },
+  {
+   "id": "U09",
+   "lugar": "Pasillo techado Graduados–Básicas",
+   "centro": [
+    -138,
+    -133
+   ],
+   "areaM2": 1441,
+   "cuadros2026_12_23": [
+    "Z03"
+   ]
+  },
+  {
+   "id": "U10",
+   "lugar": "Formación Básica, torres del norte",
+   "centro": [
+    -120,
+    -118
+   ],
+   "areaM2": 1081,
+   "cuadros2026_12_23": [
+    "Z14",
+    "Z04",
+    "Z13"
+   ]
+  },
+  {
+   "id": "U11",
+   "lugar": "Formación Básica, testero poniente",
+   "centro": [
+    -162,
+    -106
+   ],
+   "areaM2": 974,
+   "cuadros2026_12_23": [
+    "Z13",
+    "Z03"
+   ]
+  },
+  {
+   "id": "U12",
+   "lugar": "Formación Básica, testero oriente",
+   "centro": [
+    -84,
+    -95
+   ],
+   "areaM2": 1398,
+   "cuadros2026_12_23": [
+    "Z14"
+   ]
+  },
+  {
+   "id": "U13",
+   "lugar": "Formación Básica, fachada sur y accesos",
+   "centro": [
+    -122,
+    -87
+   ],
+   "areaM2": 1313,
+   "cuadros2026_12_23": [
+    "Z14",
+    "Z13"
+   ]
+  },
+  {
+   "id": "U14",
+   "lugar": "Jardín y acceso de avenida Té junto a Básicas",
+   "centro": [
+    -150,
+    -79
+   ],
+   "areaM2": 818,
+   "cuadros2026_12_23": [
+    "Z13"
+   ]
+  },
+  {
+   "id": "U15",
+   "lugar": "Jardín del punto de reunión, avenida Té",
+   "centro": [
+    -88,
+    -62
+   ],
+   "areaM2": 1709,
+   "cuadros2026_12_23": [
+    "Z14",
+    "Z24"
+   ]
+  },
+  {
+   "id": "U16",
+   "lugar": "Pasillos techados entre Básicas y Sociales",
+   "centro": [
+    -62,
+    -121
+   ],
+   "areaM2": 1374,
+   "cuadros2026_12_23": [
+    "Z04",
+    "Z15",
+    "Z14",
+    "Z05"
+   ]
+  },
+  {
+   "id": "U17",
+   "lugar": "Estacionamiento de Gobierno",
+   "centro": [
+    -55,
+    -154
+   ],
+   "areaM2": 1534,
+   "cuadros2026_12_23": [
+    "Z05",
+    "Z04"
+   ]
+  },
+  {
+   "id": "U18",
+   "lugar": "Ciencias Sociales, torres y fachada norte",
+   "centro": [
+    22,
+    -151
+   ],
+   "areaM2": 1396,
+   "cuadros2026_12_23": [
+    "Z06",
+    "Z05"
+   ]
+  },
+  {
+   "id": "U19",
+   "lugar": "Ciencias Sociales, testero poniente",
+   "centro": [
+    -31,
+    -137
+   ],
+   "areaM2": 1737,
+   "cuadros2026_12_23": [
+    "Z05",
+    "Z15"
+   ]
+  },
+  {
+   "id": "U20",
+   "lugar": "Ciencias Sociales, testero oriente",
+   "centro": [
+    72,
+    -122
+   ],
+   "areaM2": 2658,
+   "cuadros2026_12_23": [
+    "Z07",
+    "Z17",
+    "Z06",
+    "Z16"
+   ]
+  },
+  {
+   "id": "U21",
+   "lugar": "Ciencias Sociales, fachada sur y pasillo techado",
+   "centro": [
+    20,
+    -114
+   ],
+   "areaM2": 1685,
+   "cuadros2026_12_23": [
+    "Z16",
+    "Z06",
+    "Z15"
+   ]
+  },
+  {
+   "id": "U22",
+   "lugar": "Jardín norte de Gobierno",
+   "centro": [
+    -36,
+    -98
+   ],
+   "areaM2": 1761,
+   "cuadros2026_12_23": [
+    "Z15"
+   ]
+  },
+  {
+   "id": "U23",
+   "lugar": "Gobierno, fachada poniente, patio y azotea",
+   "centro": [
+    -52,
+    -60
+   ],
+   "areaM2": 1552,
+   "cuadros2026_12_23": [
+    "Z15",
+    "Z14"
+   ]
+  },
+  {
+   "id": "U24",
+   "lugar": "Gobierno, escalinatas y fachada oriente",
+   "centro": [
+    -6,
+    -58
+   ],
+   "areaM2": 1654,
+   "cuadros2026_12_23": [
+    "Z15",
+    "Z16",
+    "Z25"
+   ]
+  },
+  {
+   "id": "U25",
+   "lugar": "Gobierno, fachada sur y jardín",
+   "centro": [
+    -38,
+    -28
+   ],
+   "areaM2": 2070,
+   "cuadros2026_12_23": [
+    "Z25",
+    "Z15"
+   ]
+  },
+  {
+   "id": "U26",
+   "lugar": "Explanada norte",
+   "centro": [
+    22,
+    -88
+   ],
+   "areaM2": 1910,
+   "cuadros2026_12_23": [
+    "Z16"
+   ]
+  },
+  {
+   "id": "U27",
+   "lugar": "Explanada central y asta bandera",
+   "centro": [
+    22,
+    -42
+   ],
+   "areaM2": 1611,
+   "cuadros2026_12_23": [
+    "Z26",
+    "Z16"
+   ]
+  },
+  {
+   "id": "U28",
+   "lugar": "Explanada sur y acceso de avenida Té",
+   "centro": [
+    14,
+    4
+   ],
+   "areaM2": 2139,
+   "cuadros2026_12_23": [
+    "Z26",
+    "Z25"
+   ]
+  },
+  {
+   "id": "U29",
+   "lugar": "Muro del acceso principal y jardín",
+   "centro": [
+    44,
+    38
+   ],
+   "areaM2": 2213,
+   "cuadros2026_12_23": [
+    "Z26",
+    "Z36",
+    "Z37"
+   ]
+  },
+  {
+   "id": "U30",
+   "lugar": "Actividades Culturales, escalinata y fachada poniente",
+   "centro": [
+    55,
+    -42
+   ],
+   "areaM2": 2135,
+   "cuadros2026_12_23": [
+    "Z16",
+    "Z26",
+    "Z17",
+    "Z27"
+   ]
+  },
+  {
+   "id": "U31",
+   "lugar": "Actividades Culturales, escalinata y fachada norte",
+   "centro": [
+    100,
+    -79
+   ],
+   "areaM2": 1987,
+   "cuadros2026_12_23": [
+    "Z17"
+   ]
+  },
+  {
+   "id": "U32",
+   "lugar": "Actividades Culturales, patio y azotea",
+   "centro": [
+    92,
+    -32
+   ],
+   "areaM2": 1733,
+   "cuadros2026_12_23": [
+    "Z27",
+    "Z17"
+   ]
+  },
+  {
+   "id": "U33",
+   "lugar": "Actividades Culturales, fachada oriente",
+   "centro": [
+    136,
+    -35
+   ],
+   "areaM2": 2532,
+   "cuadros2026_12_23": [
+    "Z28",
+    "Z18",
+    "Z27"
+   ]
+  },
+  {
+   "id": "U34",
+   "lugar": "Actividades Culturales, fachada sur y andador",
+   "centro": [
+    85,
+    4
+   ],
+   "areaM2": 2060,
+   "cuadros2026_12_23": [
+    "Z27",
+    "Z26"
+   ]
+  },
+  {
+   "id": "U35",
+   "lugar": "Estacionamiento de Básicas (norte)",
+   "centro": [
+    125,
+    -126
+   ],
+   "areaM2": 2152,
+   "cuadros2026_12_23": [
+    "Z08",
+    "Z18",
+    "Z07",
+    "Z17"
+   ]
+  },
+  {
+   "id": "U36",
+   "lugar": "Pasillos techados del norte",
+   "centro": [
+    118,
+    -95
+   ],
+   "areaM2": 2041,
+   "cuadros2026_12_23": [
+    "Z18",
+    "Z17"
+   ]
+  },
+  {
+   "id": "U37",
+   "lugar": "Pasillo techado del oriente",
+   "centro": [
+    163,
+    -40
+   ],
+   "areaM2": 2552,
+   "cuadros2026_12_23": [
+    "Z18",
+    "Z28"
+   ]
+  },
+  {
+   "id": "U38",
+   "lugar": "Salón de los espejos",
+   "centro": [
+    206,
+    -106
+   ],
+   "areaM2": 3142,
+   "cuadros2026_12_23": [
+    "Z19",
+    "Z18",
+    "Z09"
+   ]
+  },
+  {
+   "id": "U39",
+   "lugar": "Gimnasio",
+   "centro": [
+    245,
+    -98
+   ],
+   "areaM2": 2283,
+   "cuadros2026_12_23": [
+    "Z20",
+    "Z19"
+   ]
+  },
+  {
+   "id": "U40",
+   "lugar": "Estacionamiento del gimnasio y esquina de Añil",
+   "centro": [
+    293,
+    -92
+   ],
+   "areaM2": 2143,
+   "cuadros2026_12_23": [
+    "Z20"
+   ]
+  },
+  {
+   "id": "U41",
+   "lugar": "Campo de futbol americano",
+   "centro": [
+    220,
+    -55
+   ],
+   "areaM2": 2597,
+   "cuadros2026_12_23": [
+    "Z19",
+    "Z29",
+    "Z20"
+   ]
+  },
+  {
+   "id": "U42",
+   "lugar": "Canchas de basquetbol",
+   "centro": [
+    198,
+    -18
+   ],
+   "areaM2": 2806,
+   "cuadros2026_12_23": [
+    "Z29",
+    "Z28"
+   ]
+  },
+  {
+   "id": "U43",
+   "lugar": "Canchas de futbol rápido y tenis",
+   "centro": [
+    250,
+    -14
+   ],
+   "areaM2": 5078,
+   "cuadros2026_12_23": [
+    "Z30",
+    "Z29"
+   ]
+  },
+  {
+   "id": "U44",
+   "lugar": "Ingeniería, testero poniente y torres del norte",
+   "centro": [
+    104,
+    32
+   ],
+   "areaM2": 3619,
+   "cuadros2026_12_23": [
+    "Z37",
+    "Z27",
+    "Z28"
+   ]
+  },
+  {
+   "id": "U45",
+   "lugar": "Ingeniería, fachada sur y accesos",
+   "centro": [
+    152,
+    60
+   ],
+   "areaM2": 3195,
+   "cuadros2026_12_23": [
+    "Z38",
+    "Z28"
+   ]
+  },
+  {
+   "id": "U46",
+   "lugar": "Estacionamiento de Ingeniería",
+   "centro": [
+    145,
+    96
+   ],
+   "areaM2": 3898,
+   "cuadros2026_12_23": [
+    "Z38",
+    "Z37",
+    "Z48"
+   ]
+  },
+  {
+   "id": "U47",
+   "lugar": "Pasillos techados del sur",
+   "centro": [
+    207,
+    45
+   ],
+   "areaM2": 3890,
+   "cuadros2026_12_23": [
+    "Z39",
+    "Z29"
+   ]
+  },
+  {
+   "id": "U48",
+   "lugar": "Laboratorios Pesados, fachada poniente",
+   "centro": [
+    216,
+    100
+   ],
+   "areaM2": 4217,
+   "cuadros2026_12_23": [
+    "Z39",
+    "Z49"
+   ]
+  },
+  {
+   "id": "U49",
+   "lugar": "Laboratorios Pesados, fachada oriente y estacionamiento",
+   "centro": [
+    264,
+    88
+   ],
+   "areaM2": 5016,
+   "cuadros2026_12_23": [
+    "Z40",
+    "Z39",
+    "Z50"
+   ]
+  },
+  {
+   "id": "U50",
+   "lugar": "Jardín triangular del sur",
+   "centro": [
+    230,
+    177
+   ],
+   "areaM2": 3378,
+   "cuadros2026_12_23": [
+    "Z49",
+    "Z50"
+   ]
+  }
+ ]
+}

@@ -22,8 +22,8 @@
    "osm": [
     "way/460830573"
    ],
-   "pisos": 3,
-   "pisosFuente": "building:levels=3 en OSM.",
+   "pisos": 4,
+   "pisosFuente": "PB y tres pisos: el directorio del IPN sitúa la academia de Finanzas en el piso 3. OSM indica 3.",
    "nota": "OSM lo llama «Ciencias Administrativas»; el croquis ubica aquí las academias de Administración, Economía y Finanzas."
   },
   {
@@ -31,8 +31,8 @@
    "osm": [
     "way/460830575"
    ],
-   "pisos": 3,
-   "pisosFuente": "building:levels=3 en OSM."
+   "pisos": 4,
+   "pisosFuente": "PB y tres pisos: el plano del IPN sitúa la academia de Física en el piso 3. OSM indica 3."
   },
   {
    "id": "ligeros",
@@ -55,8 +55,8 @@
    "osm": [
     "way/460830574"
    ],
-   "pisos": 3,
-   "pisosFuente": "building:levels=3 en OSM.",
+   "pisos": 4,
+   "pisosFuente": "Cuatro niveles visibles en fotografías libres de 2007 y 2017; el directorio del IPN llega al piso 3 (aula 310). OSM indica 3.",
    "nota": "OSM lo llama «Ciencias de la Ingeniería»."
   },
   {
@@ -64,8 +64,8 @@
    "osm": [
     "way/216808581"
    ],
-   "pisos": 1,
-   "pisosFuente": "Nave de un nivel según OSM."
+   "pisos": 2,
+   "pisosFuente": "Talleres en planta baja y salas SUN y Cisco en el primer piso según el plano y el directorio del IPN; OSM indica 1 nivel."
   },
   {
    "id": "gimnasio",

@@ -113,3 +113,11 @@ Petición de Gabriel: que los planteles del IPN tengan el detalle de los de la U
 - **Regla nueva:** ninguna copa sobre canchas o construcciones y ninguna pieza sin apoyo; lo comprueba `campus-upibi/verificar-detalle.mjs`.
 - **Pendiente de Gabriel:** asignar los IDs del croquis a las huellas, corregir el octágono del Edificio 2 en el croquis y mover tres anexos corridos.
 - **Visto de paso:** `rayas()` de `escena.js` orienta las caras hacia abajo y las líneas de cancha se ven oscuras en los demás planteles. No se tocó.
+
+## Detalle propio por plantel en el generador · 24 de diciembre de 2026
+
+Petición de Gabriel: que cada plantel del IPN tenga el nivel de detalle de los modelos de la UAM, revisado en 50 zonas. UPIICSA estrena un mecanismo opcional del generador: `campus-<slug>/detalle-propio.mjs` deja primitivas en `entorno.detallePropio` y `escena.js` las dibuja. Sin ese archivo, las maquetas salen idénticas (comprobado en los otros seis planteles). Registro en [campus-upiicsa/REVISION_50_ZONAS_2026-12-24.md](campus-upiicsa/REVISION_50_ZONAS_2026-12-24.md).
+
+- **App y web:** el detalle entra al GLB y al PNG, así que la app Android también lo muestra. GLB de UPIICSA: de 7.7 a 10.0 MB. Falta probarlo en teléfono.
+- **Google Maps no se usa como fuente** de las maquetas; sus condiciones no lo permiten. Sí Esri, OSM, planos del IPN y fotos con licencia libre.
+- **Alcance en Salones UAM:** sin cambios; aquel repositorio modela cada campus con su propio código.

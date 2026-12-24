@@ -26,15 +26,15 @@ Encuadre: x de -325 a 325 m y z de -215 a 215 m respecto del origen.
 
 | ID del croquis | Nombre | OSM | Niveles | Origen de los niveles |
 | --- | --- | --- | ---: | --- |
-| `basicas` | Edificio de Formación Básica | [way/460830575](https://www.openstreetmap.org/way/460830575) | 3 | building:levels=3 en OSM. |
+| `basicas` | Edificio de Formación Básica | [way/460830575](https://www.openstreetmap.org/way/460830575) | 4 | PB y tres pisos: el plano del IPN sitúa la academia de Física en el piso 3. OSM indica 3. |
 | `culturales` | Edificio de Actividades Culturales | [relation/6808095](https://www.openstreetmap.org/relation/6808095) | 2 | Planta baja y primer piso según el croquis. |
 | `gimnasio` | Gimnasio | [way/460830577](https://www.openstreetmap.org/way/460830577) | 2 | Planta baja y primer piso según el croquis. Huella sin nombre en OSM, identificada por su posición al norte de Pesados y junto al Salón de los espejos. |
 | `gobierno` | Edificio de Gobierno | [relation/6810015](https://www.openstreetmap.org/relation/6810015) | 2 | Gestión Escolar en planta baja y Dirección en el primer piso según el croquis; OSM indica 1 nivel. |
 | `graduados` | Edificio de Graduados (SEPI) | [relation/6808094](https://www.openstreetmap.org/relation/6808094) | 3 | El croquis sitúa la Sala de Consejo en el segundo piso; OSM indica 2 niveles. |
-| `ingenieria` | Desarrollo Profesional Específico (Ingeniería) | [way/460830574](https://www.openstreetmap.org/way/460830574) | 3 | building:levels=3 en OSM. OSM lo llama «Ciencias de la Ingeniería». |
+| `ingenieria` | Desarrollo Profesional Específico (Ingeniería) | [way/460830574](https://www.openstreetmap.org/way/460830574) | 4 | Cuatro niveles visibles en fotografías libres de 2007 y 2017; el directorio del IPN llega al piso 3 (aula 310). OSM indica 3. OSM lo llama «Ciencias de la Ingeniería». |
 | `ligeros` | Laboratorios Ligeros | [way/460830576](https://www.openstreetmap.org/way/460830576) | 2 | Laboratorios 1 a 6 en planta baja y 7 a 12 en el primer piso según el croquis. |
-| `pesados` | Competencias Integrales e Institucionales (Pesados) | [way/216808581](https://www.openstreetmap.org/way/216808581) | 1 | Nave de un nivel según OSM. |
-| `sociales` | Estudios Profesionales Genéricos (Sociales) | [way/460830573](https://www.openstreetmap.org/way/460830573) | 3 | building:levels=3 en OSM. OSM lo llama «Ciencias Administrativas»; el croquis ubica aquí las academias de Administración, Economía y Finanzas. |
+| `pesados` | Competencias Integrales e Institucionales (Pesados) | [way/216808581](https://www.openstreetmap.org/way/216808581) | 2 | Talleres en planta baja y salas SUN y Cisco en el primer piso según el plano y el directorio del IPN; OSM indica 1 nivel. |
+| `sociales` | Estudios Profesionales Genéricos (Sociales) | [way/460830573](https://www.openstreetmap.org/way/460830573) | 4 | PB y tres pisos: el directorio del IPN sitúa la academia de Finanzas en el piso 3. OSM indica 3. OSM lo llama «Ciencias Administrativas»; el croquis ubica aquí las academias de Administración, Economía y Finanzas. |
 
 ## Construcciones sin identificar
 
