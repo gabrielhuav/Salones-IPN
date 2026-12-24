@@ -33,7 +33,7 @@ Las fotos del IPN se miraron en su sitio y no se copiaron al repositorio.
 - **Analogía**: lo muestra una fuente en un edificio gemelo del mismo conjunto. Por ejemplo, las persianas de los edificios 1 y 4 se toman de la foto del 3.
 - **Ilustrativo**: supuesto razonable, sin fuente que lo muestre.
 
-De los 162 grupos de piezas, 102 son observados, 41 van por analogía y 19 son ilustrativos. Cada grupo lleva su clase y su fuente en [detalle-50-zonas.json](detalle-50-zonas.json) y dentro del GLB. «Antes» y «después» cuentan triángulos por zona, sin vegetación, autos ni personas.
+De los 161 grupos de piezas, 101 son observados, 41 van por analogía y 19 son ilustrativos. Cada grupo lleva su clase y su fuente en [detalle-50-zonas.json](detalle-50-zonas.json) y dentro del GLB. «Antes» y «después» cuentan triángulos por zona, sin vegetación, autos ni personas.
 
 ## Registro por zona
 
@@ -107,6 +107,14 @@ El enlace de cada zona abre su captura antes y después.
 
 Ningún edificio cambió de lugar ni de identificador. Se agregaron `pesados-1` y `udi`, que ya existían en el croquis web. El origen, el encuadre y las dimensiones de los planos son los mismos.
 
+## Ajuste posterior: UDI y límite con ESIT
+
+[Captura antes y después](revision-detalle-2026-12-24/ajuste-udi-y-limite.jpg). El registro por zona de arriba conserva las cifras de la primera entrega.
+
+- **UDI en el croquis web** (`mapa.js`): pasa de estar junto a Z-4 al sur del edificio Z, entre el edificio 1 y Pesados 1, donde la rotula el croquis del IPN y donde ya estaba en la maqueta 3D.
+- **Límite del predio** (`contornos` de `osm.json`): se recortó la esquina nororiente en el borde del polígono de trabajo de ESIT, junto a los andadores de OSM way/293885753 y way/293890219. Salen 3 974 m², que incluían 2 216 m² de la huella de ESIT, 7 árboles y casi todo el ramal way/293890223. En la esquina norte se añadieron 18 m² para conservar la latitud máxima; así no cambian el origen, el encuadre ni las dimensiones de los planos.
+- **Fuente del polígono.** `osm.json` se genera con `descargar-osm.mjs` a partir de `poligono` en `generador-planteles/planteles.json`. Mientras ahí siga el polígono anterior, una descarga nueva desharía el recorte.
+
 ## Sin respaldo suficiente
 
 - **Altura de los anexos.** La tesis los dibuja de un nivel; el directorio nombra una planta alta en los anexos 3, 4 y 5. Se modelaron con 4.2 m, pendientes de confirmar en sitio.
@@ -114,12 +122,12 @@ Ningún edificio cambió de lugar ni de identificador. Se agregaron `pesados-1` 
 - **UDI, LaNTA, cafeterías y DAE**: no hay foto de fachada; su aspecto es ilustrativo.
 - **Lado del patio de Pesados 1.** La foto no dice su orientación; el oriente se dedujo de la sombra y del estacionamiento del croquis.
 - **Aulas provisionales.** La tesis dibuja una fila junto a Pesados 2, pero el croquis vigente ya no las muestra. No se agregaron.
-- **UDI en el croquis web** (`mapa.js`): sigue junto a Z-4, mientras el croquis del IPN la pone al sur. No se movió; queda como propuesta para Gabriel.
 
 ## Cómo regenerar
 
 ```
-node campus-esime-zacatenco/detalle-50-zonas.mjs          # detalle-50-zonas.json
+node campus-esime-zacatenco/detalle-50-zonas.mjs          # detalle-50-zonas.json; lee los andadores de maqueta.json:
+                                                          # si cambia el límite, construye la maqueta antes y después
 node generador-planteles/construir-maqueta.mjs esime-zacatenco
 node generador-planteles/servidor.mjs                     # y «Exportar GLB y PNG» en el navegador
 node generador-planteles/documentar.mjs esime-zacatenco
