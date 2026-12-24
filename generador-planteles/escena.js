@@ -973,6 +973,21 @@ function detallePropio(det, mundo) {
     g.setIndex(I);
     return g;
   };
+  // Un letrero repetido (los números del campo y de los carriles) comparte textura: cada una pesa en el GLB.
+  const letreros = new Map();
+  const letrero = t => {
+    const fuente = `${t.estilo ?? 'bold'} 96px "Segoe UI",Arial,sans-serif`, clave = [t.texto, t.color, fuente].join('|');
+    if (letreros.has(clave)) return letreros.get(clave);
+    const lienzo = document.createElement('canvas'), c0 = lienzo.getContext('2d');
+    c0.font = fuente;
+    lienzo.width = Math.ceil(c0.measureText(t.texto).width) + 24; lienzo.height = 128;
+    const c = lienzo.getContext('2d');
+    c.font = fuente; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = t.color; c.fillText(t.texto, lienzo.width / 2, 68);
+    const mapa = new THREE.CanvasTexture(lienzo); mapa.colorSpace = THREE.SRGBColorSpace;
+    const r = {lienzo, material: new THREE.MeshStandardMaterial({map: mapa, transparent: true, roughness: 0.7})};
+    letreros.set(clave, r);
+    return r;
+  };
   const raizDetalle = new THREE.Group();
   raizDetalle.name = 'Detalle_propio';
   raizDetalle.userData = {nota: det.nota};
@@ -987,17 +1002,11 @@ function detallePropio(det, mundo) {
       grupo.add(m);
     }
     for (const t of zona.textos ?? []) {
-      const lienzo = document.createElement('canvas'), c0 = lienzo.getContext('2d'), fuente = `${t.estilo ?? 'bold'} 96px "Segoe UI",Arial,sans-serif`;
-      c0.font = fuente;
-      lienzo.width = Math.ceil(c0.measureText(t.texto).width) + 24; lienzo.height = 128;
-      const c = lienzo.getContext('2d');
-      c.font = fuente; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = t.color; c.fillText(t.texto, lienzo.width / 2, 68);
-      const mapa = new THREE.CanvasTexture(lienzo); mapa.colorSpace = THREE.SRGBColorSpace;
-      const alto = t.ancho * lienzo.height / lienzo.width, g = new THREE.PlaneGeometry(t.ancho, alto);
+      const {lienzo, material: rotulo} = letrero(t), alto = t.ancho * lienzo.height / lienzo.width, g = new THREE.PlaneGeometry(t.ancho, alto);
       if (t.plano) g.rotateX(-Math.PI / 2);
       if (t.ladeo) g.rotateZ(t.ladeo);
       g.rotateY(t.giroY ?? 0); g.translate(t.x, t.y, t.z);
-      const m = new THREE.Mesh(g, new THREE.MeshStandardMaterial({map: mapa, transparent: true, roughness: 0.7}));
+      const m = new THREE.Mesh(g, rotulo);
       m.name = `Rotulo_detalle_z${zona.numero}`;
       grupo.add(m);
     }
