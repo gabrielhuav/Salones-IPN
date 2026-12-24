@@ -16,6 +16,10 @@ El resultado sigue el contrato de ESCOM: `georreferencia.json` con tres esquinas
 | 6. Visor autónomo | `node generador-planteles/construir-visor.mjs` | `Visor_planteles_autonomo.html` con Three.js y las siete maquetas incrustadas. |
 | 7. Verificar | `node verificar-planteles-ipn.mjs` | Contrato de georreferencia, PNG y GLB de los siete planteles, y visor autónomo al día. |
 
+Sin acceso a Overpass, el paso 1 lee un archivo exportado desde openstreetmap.org que contenga todo el predio: `node generador-planteles/descargar-osm.mjs <slug> --archivo <archivo.osm> --fecha <AAAA-MM-DD>`.
+
+Para revisar por zonas, `node generador-planteles/dividir-zonas.mjs <slug>` escribe `campus-<slug>/zonas.json` a partir de la maqueta: 50 zonas de igual superficie, todas dentro del predio, con lo que contiene cada una. No marca ninguna como revisada.
+
 Los scripts de los pasos 1, 3 y 5 aceptan `todos` en lugar de un slug. El servidor escucha en `http://127.0.0.1:8796/` y sólo escribe los cuatro archivos exportados de un plantel registrado en [planteles.json](planteles.json). La versión servida carga Three.js desde `campus-escom/vendor/`.
 
 ## Ver las maquetas sin servidor
