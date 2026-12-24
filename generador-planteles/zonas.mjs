@@ -132,7 +132,7 @@ export function comprobar(maqueta, zonas) {
   return {superficie: Math.round(total), porZona: Math.round(meta)};
 }
 
-const FUENTES = [['derivado/', 'derivado de huella y altura satelital'], ['overture/', 'huella abierta (Google o Microsoft)'], ['way/', 'OSM'], ['relation/', 'OSM'], ['croquis/', 'croquis']];
+const FUENTES = [['derivado/', 'huella y altura satelital'], ['overture/', 'huella abierta'], ['way/', 'OSM'], ['relation/', 'OSM'], ['croquis/', 'croquis']];
 const origen = id => (FUENTES.find(([k]) => id.startsWith(k)) ?? [0, id])[1];
 const CERTEZA = {huella: 'huella', plano: 'plano', satelite: 'satélite a 10 m', foto: 'foto', aproximado: 'aproximado'};
 const lista = a => [...new Set(a)].join('; ');
@@ -140,20 +140,22 @@ const lista = a => [...new Set(a)].join('; ');
 const resumir = p => `${p.split(/[,;.] /)[0].replace(/\.$/, '')} sin identificar${p.match(/Posible ([^.]+)/) ? ` (posible ${p.match(/Posible ([^.]+)/)[1]})` : ''}`;
 /** Qué hay, de dónde sale y qué tan firme es, en palabras. */
 export function describir(z) {
-  const nombres = {}; for (const e of z.edificios) { const t = e.identificado ? `**${e.nombre}**` : e.pista ? resumir(e.pista) : e.nombre; nombres[t] = 1; }
-  const grupos = new Map(); for (const p of z.piezas) { const t = p.id.replace(/(-\d+)+$/, '').replaceAll('-', ' '); if (!grupos.has(t)) grupos.set(t, p.certeza); }
+  const nombres = new Set(); let menores = 0;
+  for (const e of z.edificios) { if (/^Construcción menor/.test(e.pista ?? '')) menores++; else nombres.add(e.identificado ? `**${e.nombre}**` : e.pista ? resumir(e.pista) : e.nombre); }
+  const grupos = new Map(); for (const p of z.piezas) { const t = p.id.replace(/(-\d+)+$/, '').replaceAll('-', ' '); if (!/ (fondo|tono)$/.test(t) && !grupos.has(t)) grupos.set(t, p.certeza); }
   const canchas = z.superficies.filter(s => s.tipo === 'cancha').length;
-  const que = [...Object.keys(nombres), ...[...grupos.keys()].filter(t => !/tono$/.test(t)), ...(canchas ? ['cancha'] : []), ...(z.caminos ? ['calle interior'] : []), ...(z.arboles ? [z.arboles === 1 ? '1 árbol' : `${z.arboles} árboles`] : [])];
-  const fuente = [...z.edificios.flatMap(e => e.osm.map(origen)), ...(canchas ? ['huella'] : []), ...[...grupos.values()].map(c => CERTEZA[c] ?? c), ...(z.caminos ? ['OSM'] : []), ...(z.arboles ? ['dosel'] : [])];
-  const firme = z.edificios.length ? (z.edificios.some(e => e.identificado) ? 'Posición por fuente; altura y fachada aproximadas' : 'Posición por fuente; uso, altura y fachada aproximados')
-    : grupos.size ? ([...grupos.values()].every(c => c === 'huella') ? 'Posición por fuente' : 'Bordes aproximados') : canchas ? 'Posición por fuente; deporte supuesto' : z.caminos ? 'Calles por fuente' : z.arboles ? 'Árboles estimados' : 'Sin trazos en las fuentes';
-  return {que: que.join('; ') || 'Área abierta', fuente: lista(fuente) || '—', firme};
+  const que = [...nombres, ...(menores ? [menores === 1 ? '1 construcción menor' : `${menores} construcciones menores`] : []), ...grupos.keys(), ...(canchas ? [canchas === 1 ? 'cancha' : `${canchas} canchas`] : []), ...(z.caminos ? ['calles'] : []), ...(z.arboles ? [z.arboles === 1 ? '1 árbol' : `${z.arboles} árboles`] : [])].join('; ');
+  const fuente = [...z.edificios.flatMap(e => e.osm.map(origen)), ...(canchas ? ['huella abierta'] : []), ...[...grupos.values()].filter(c => c !== 'aproximado').map(c => CERTEZA[c] ?? c), ...(z.caminos ? ['OSM'] : []), ...(z.arboles ? ['dosel'] : [])];
+  const firme = z.edificios.length ? (z.edificios.some(e => !e.identificado) ? 'Planta por fuente; uso, altura y fachada aproximados' : 'Planta por fuente; altura y fachada aproximadas')
+    : grupos.size ? ([...grupos.values()].every(c => c === 'huella') ? 'Trazo por fuente' : 'Bordes aproximados') : canchas ? 'Trazo por fuente; deporte supuesto' : z.caminos ? 'Calles por fuente' : z.arboles ? 'Árboles estimados' : 'Sin trazos en las fuentes';
+  return {que: que ? que.replace(/^(\**)(.)/, (_, a, b) => a + b.toUpperCase()) : 'Área abierta', fuente: lista(fuente) || '—', firme};
 }
 
 function tabla(maqueta, zonas, medidas) {
   const celda = t => String(t).replaceAll('|', '\\|');
   return [`# ${maqueta.unidad.nombre} · 50 zonas`, '',
     `El predio (${medidas.superficie} m²) se reparte en 50 zonas de unos ${medidas.porZona} m², todas dentro del contorno, numeradas de norte a sur y de poniente a oriente. Se genera con \`node generador-planteles/zonas.mjs ${maqueta.unidad.slug}\`.`, '',
+    '**Fuentes.** Huella abierta: Google Open Buildings o Microsoft ML Buildings. Huella: trazo de OSM o huella abierta. Satélite: Sentinel-2. Dosel: altura de copas. Una construcción menor mide 100 m² o menos.', '',
     'Todas las alturas son aproximadas y nada se midió en campo. «Área abierta» significa que las fuentes no trazan nada ahí, no que el lugar esté vacío.', '',
     '| Zona | Qué hay | Fuente | Exacto o aproximado |', '| --- | --- | --- | --- |',
     ...zonas.map(z => { const d = describir(z); return `| \`${z.id}\` | ${celda(d.que)} | ${celda(d.fuente)} | ${d.firme} |`; }), '',
