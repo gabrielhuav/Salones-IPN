@@ -93,6 +93,10 @@ const OBSERVADO = {
 };
 // Cubiertas que no son azotea transitable: la lámina a dos aguas de la cafetería y la losa volada de la barra de café.
 const SIN_REMATE = new Set(['CAF', 'CAFE']);
+// El pretil de estos edificios ya va en el modelo (detalle-edificios.js, 24 dic 2026).
+const CON_PRETIL = new Set(['1', '2', '3', '4', '5', 'LAB', 'GOB', 'AUD']);
+/** Centros [x, z, radio] de los equipos observados, para no encimar tinacos ni extractores ilustrativos. */
+export function equiposObservados() { return Object.values(OBSERVADO).flatMap(o => o.piezas.flatMap(p => p[0] === 'fila' ? Array.from({length: p[6]}, (_, i) => { const t = i / (p[6] - 1); return [p[2] + (p[4] - p[2]) * t, p[3] + (p[5] - p[3]) * t, 5.6]; }) : [[p[1], p[2], Math.hypot(p[3], p[4]) / 2]])); }
 
 const GRIS_PRETIL = '#c2c5b7', GRIS_REMATE = '#d3d5ca', GRIS_BASE = '#b4b7ab', CLARO = '#dcdfda', OSCURO = '#565d60', TUBO = '#3f4548', VIDRIO = '#3b4a4f', PANEL_SOLAR = '#1d314a';
 const NO_ES_TECHO = /copa|[áa]rbol|follaje|jacaranda|palmera|tronco|rama|seto|arbusto|copyright/i;
@@ -108,7 +112,7 @@ function medirModelo(mundo, rects) {
   const celdas = new Map(), bbox = new THREE.Box3(), rayo = new THREE.Raycaster(), abajo = new THREE.Vector3(0, -1, 0), toques = [];
   const cerca = b => rects.some(r => b.max.x > r[0] - 1.5 && b.min.x < r[2] + 1.5 && b.max.z > r[1] - 1.5 && b.min.z < r[3] + 1.5);
   (function recorrer(o) {
-    if (!o.visible || NO_ES_TECHO.test(o.name)) return;
+    if (!o.visible || NO_ES_TECHO.test(o.name) || /^Zona50_/.test(o.name)) return;   // el detalle por zonas no cuenta como cubierta
     if (o.isMesh && !o.isInstancedMesh && o.geometry?.attributes?.position) {
       const g = o.geometry; if (!g.boundingBox) g.computeBoundingBox();
       bbox.copy(g.boundingBox).applyMatrix4(o.matrixWorld);
@@ -241,7 +245,7 @@ export function crearFachadas({scene, acabado}) {
       const planos = edificio.poligonos.map(p => planoDeAzotea(altura, p));
       porEdificio[edificio.id] = planos.map(y => y === null ? null : +y.toFixed(2));
       if (planos.every(y => y === null)) cuenta.sinAzoteaPlana.push(edificio.id);
-      edificio.poligonos.forEach((p, k) => { if (planos[k] !== null) rematar(p, planos[k]); });
+      if (!CON_PRETIL.has(edificio.id)) edificio.poligonos.forEach((p, k) => { if (planos[k] !== null) rematar(p, planos[k]); });
       const obs = OBSERVADO[edificio.id];
       if (obs) equipar(edificio, planos, obs);
     }

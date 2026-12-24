@@ -138,6 +138,7 @@ export function crearGente({scene, acabado}) {
     const estorbos = rejilla(8), p = new THREE.Vector3(), m4 = new THREE.Matrix4();
     for (const a of ctx.autos || []) estorbos.meter(a[0], a[1], Math.max(a[2] || 0, 2.9));
     for (const arbol of world.getObjectByName('Vegetación')?.children || []) estorbos.meter(arbol.position.x, arbol.position.z, 1.4);
+    for (const o of ctx.obra || []) estorbos.meter(o[0], o[1], o[2]);   // mobiliario y obra de las 50 zonas (taller-zonas.js)
     const troncos = scene.getObjectByName('Troncos_observados');
     if (troncos?.isInstancedMesh) for (let i = 0; i < troncos.count; i++) { troncos.getMatrixAt(i, m4); p.setFromMatrixPosition(m4); estorbos.meter(p.x, p.z, 1.5); }
 
@@ -166,7 +167,7 @@ export function crearGente({scene, acabado}) {
     const porCelda = rejilla(6); figuras.forEach((f, i) => { f.mallas = []; porCelda.meter(f.x, f.z, 0, i); });
     const a = {x: 0, z: 0}, b = {x: 0, z: 0}, HOLGURA = .32;        // holgura: medio cuerpo alrededor del punto de apoyo
     if (figuras.length) world.traverse(o => {
-      if (!o.isMesh || !o.geometry?.attributes?.position) return;
+      if (!o.isMesh || !o.geometry?.attributes?.position || (/^Z\d\d_/.test(o.name) && !/^Z\d\d_(concreto|suelo)/.test(o.name))) return;
       const g = o.geometry;
       if (!g.boundingBox) g.computeBoundingBox();
       // Caja de mundo sin objetos intermedios: centro transformado ± |matriz| · semiejes.

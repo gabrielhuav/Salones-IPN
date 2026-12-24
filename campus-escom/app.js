@@ -10,6 +10,7 @@ import {createEfectos,formatoHora} from 'efectos';
 import {crearLotes,CAPA_PIEZAS} from 'lotes-vista';
 import {crearAcabado} from 'acabado-vista';
 import {crearVida} from 'vida-vista';
+import {ZONAS_ESCOM} from 'zonas-escom';
 import {AZOTEAS,ARBOLADO,HILERAS,ARBOLES,CLAROS,SETOS} from 'referencia-aerea';
 let escomArchitecture,focusBounds=null;
 
@@ -83,8 +84,18 @@ function building(b){
  escomArchitecture.renderBuilding(b,g);
  const r=b.rects[0];if(b.mapLabel!=='')label(b.mapLabel||b.id,X((r[0]+r[2])/2)+g.position.x,b.floors*data.storeyHeight+4,Z((r[1]+r[3])/2)+g.position.z);return g;
 }
+// Ningún tronco ni copa sobre las canchas: un árbol a menos de `r` m del borde se recorre hacia fuera por la orilla más próxima.
+function fueraDeCancha(x,z,r){
+ for(const c of data.courts){const p=c.map(q=>[X(q[0]),Z(q[1])]);let d=Infinity,cx=0,cz=0;
+  for(let i=0;i<p.length;i++){const a=p[i],b=p[(i+1)%p.length],dx=b[0]-a[0],dz=b[1]-a[1],t=Math.max(0,Math.min(1,((x-a[0])*dx+(z-a[1])*dz)/(dx*dx+dz*dz))),qx=a[0]+t*dx,qz=a[1]+t*dz,e=Math.hypot(x-qx,z-qz);if(e<d){d=e;cx=qx;cz=qz;}}
+  const adentro=inside(x,z,p);if(!adentro&&d>=r)continue;
+  const s=adentro?-1:1,l=d||1;return [cx+(x-cx)/l*s*r,cz+(z-cz)/l*s*r];}
+ return [x,z];
+}
+// Alcance de una copa del arbolado: 1,4 veces su radio. Si no cabe junto a la cancha, el tronco se aparta a 3,1 m y la copa se reduce.
+function sinCancha(x0,z0,r0){const [x,z]=fueraDeCancha(x0,z0,3.1);let d=Infinity;for(const c of data.courts)for(let i=0;i<c.length;i++){const a=c[i],b=c[(i+1)%c.length],ax=X(a[0]),az=Z(a[1]),dx=X(b[0])-ax,dz=Z(b[1])-az,t=Math.max(0,Math.min(1,((x-ax)*dx+(z-az)*dz)/(dx*dx+dz*dz)));d=Math.min(d,Math.hypot(x-ax-t*dx,z-az-t*dz));}return {x,z,r:Math.min(r0,d/1.4)};}
 function tree(px,py,size=1,palm=false,elevation=0,planterOffset){
- const group=new THREE.Group();group.name=palm?'Palmera_editable':'Árbol_editable';group.position.set(X(px)+(planterOffset?.[0]||0),0,Z(py)+(planterOffset?.[1]||0));vegetation.add(group);
+ const group=new THREE.Group(),[tx,tz]=fueraDeCancha(X(px)+(planterOffset?.[0]||0),Z(py)+(planterOffset?.[1]||0),3.4*size);group.name=palm?'Palmera_editable':'Árbol_editable';group.position.set(tx,0,tz);vegetation.add(group);
  registerEditable('tree_'+px+'_'+py,(palm?'Palmera':'Árbol')+' · '+Math.round(X(px))+', '+Math.round(Z(py))+' m','tree',group);
  if(planterOffset){
   const planter=new THREE.Group();planter.name='Alcorque_cuadrado';planter.rotation.y=data.campusYaw;group.add(planter);
@@ -416,10 +427,13 @@ function vestirCampus(){
  const fijos=[...ARBOLES];for(const [x0,z0,x1,z1,paso,radio] of HILERAS){const n=Math.max(1,Math.round(Math.hypot(x1-x0,z1-z0)/paso)),largo=Math.hypot(x1-x0,z1-z0)||1,nx=-(z1-z0)/largo,nz=(x1-x0)/largo;for(let i=0;i<=n;i++){const d=((i*7)%3-1)*.9;fijos.push([x0+(x1-x0)*i/n+nx*d,z0+(z1-z0)*i/n+nz*d,radio*(.9+((i*5)%4)*.06)]);}}
  // La barda perimetral (architecture.js) sigue `data.site`: ningún tronco a menos de 0,9 m de su eje.
  const barda=[];for(let i=0;i<data.site.length;i++){const a=data.site[i],b=data.site[(i+1)%data.site.length],ax=X(a[0]),az=Z(a[1]),bx=X(b[0]),bz=Z(b[1]),n=Math.ceil(Math.hypot(bx-ax,bz-az));for(let k=0;k<=n;k++)barda.push([ax+(bx-ax)*k/n,az+(bz-az)*k/n,.9]);}
- vida.plantar(ARBOLADO,esVerde.plantable,[...autos,...delModelo,...barda],{fijos,claros:CLAROS,setos:SETOS});
+ const {estorbos,reservas}=escomArchitecture.taller,obra=[];
+ for(const e of estorbos){const x=e.p.reduce((s,p)=>s+p[0]/4,0),z=e.p.reduce((s,p)=>s+p[1]/4,0),r=Math.max(...e.p.map(p=>Math.hypot(p[0]-x,p[1]-z)));if(r<3)obra.push([x,z,r+.55]);else for(let i=0;i<4;i++){const a=e.p[i],b=e.p[(i+1)%4],n=Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])/1.2);for(let k=0;k<n;k++)obra.push([a[0]+(b[0]-a[0])*k/n,a[1]+(b[1]-a[1])*k/n,1]);}}
+ for(const r of reservas)obra.push([r[0],r[1],r[2]]);
+ vida.plantar(ARBOLADO,esVerde.plantable,[...autos,...delModelo,...barda,...obra],{fijos,claros:CLAROS,setos:SETOS,sinCancha});
  vida.arboles.visible=$('trees').checked;vida.autos.visible=$('autos').checked;
  const caja=p=>[Math.min(...p.map(q=>q[0])),Math.min(...p.map(q=>q[1])),Math.max(...p.map(q=>q[0])),Math.max(...p.map(q=>q[1]))];
- const ctx={world,data,PLANO,X,Z,esVerde,autos,edificios:data.buildings.map(b=>{const poligonos=b.polygons.map(p=>poligono(b,p));return {id:b.id,datos:b,rects:poligonos.map(caja),poligonos};})};
+ const ctx={world,data,PLANO,X,Z,esVerde,autos,obra,edificios:data.buildings.map(b=>{const poligonos=b.polygons.map(p=>poligono(b,p));return {id:b.id,datos:b,rects:poligonos.map(caja),poligonos};})};
  for(const capa of [fachadas,gente])try{capa?.construir(ctx);}catch(error){console.error('Capa de vista con error',error);}
  if(gente)gente.grupo.visible=$('personas').checked;
 }
