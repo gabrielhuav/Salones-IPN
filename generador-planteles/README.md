@@ -41,3 +41,15 @@ La precisión de cada plano es la del trazado de OSM, sin contraste con imagen n
 ## Referencia aérea
 
 Con el servidor abierto, `/generador-planteles/muestreo-aereo.html?plantel=<slug>` consulta Esri World Imagery z19 en el navegador, corrige el desfase entre OSM y la imagen y calcula el tono de las azoteas, las copas de los árboles y las manchas de pasto y pavimento. `guardar()` en la consola escribe `campus-<slug>/referencia-aerea.json`; la imagen no se guarda. Después: `construir-maqueta.mjs`, exportar desde el visor, `documentar.mjs`, `construir-visor.mjs`, `sitio-web/construir.mjs` y los verificadores. Con esa referencia la maqueta sustituye los árboles ilustrativos por los observados. `calibrar()` muestra los colores medidos con los que se fijaron los umbrales.
+
+## Detalle propio de un plantel
+
+Si existe `campus-<slug>/detalle-propio.json`, `construir-maqueta.mjs` lo incluye en `maqueta.json` y `escena.js` dibuja un grupo por zona. Los planteles sin ese archivo no cambian. Hoy lo usa [ESIME Culhuacán](../campus-esime-culhuacan/REVISION_50_ZONAS_DETALLE.md).
+
+| Campo | Uso |
+| --- | --- |
+| `materiales` | Nombre de malla, color y acabado de cada material. |
+| `zonas` | Piezas por material (cajas, barras, cilindros, domos, follaje, cuadros y prismas) y rótulos. El formato está en el comentario de `detallePropio()` en `escena.js`. |
+| `sustituye` | Construcciones y canchas cuyo acabado genérico se omite. El volumen `Edificio_<id>` se conserva. |
+| `huellas` | Suelo ocupado: sin árboles, bancas, luminarias ni autos genéricos. Con tipo `juego` o `edificio`, la copa completa de los árboles queda fuera. |
+| `accesos` | Aberturas de la barda que ningún camino de OSM marca. |

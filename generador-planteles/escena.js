@@ -270,6 +270,7 @@ function edificio(e, alturaPiso) {
   }
   const alto = e.pisos * alturaPiso;
   grupo.add(prisma(e.poligonos, 0, alto, tonoAzotea(e.azotea), COLORES.muro, `Volumen_${e.id}`, true));
+  if (e.fachadaPropia) return grupo; // ventanas, pretiles y zócalo vienen en detalle-propio.json
   const ventanas = [], cantos = [];
   for (let i = 0; i < e.pisos; i++) {
     ventanas.push([i * alturaPiso + 1.0, i * alturaPiso + 2.4]);
@@ -909,6 +910,102 @@ function entornoTres(maqueta, mundo) {
   }
 }
 
+/**
+ * Detalle propio de un plantel (campus-<slug>/detalle-propio.json, opcional). Un grupo por zona, `Zona50_NN_…`, y una malla por material.
+ * Las piezas van como renglones de números separados por «;»:
+ *   b caja      x,z,ancho,fondo,base,alto[,giro]          v barra    x1,y1,z1,x2,y2,z2,grueso
+ *   c cilindro  x,z,radio,base,alto[,radioAlto[,lados]]   d domo     x,z,radio,base,alto[,lados]
+ *   f follaje   x,z,radio,base,alto                       q cuadro   cuatro puntos x,y,z
+ * y p = [{y, alto?, e: exterior, h?: huecos}] para losas (sin alto) y prismas.
+ */
+function detallePropio(det, mundo) {
+  const filas = t => (t ? t.split(';').map(r => r.split(',').map(Number)) : []);
+  const mats = new Map();
+  const mat = k => {
+    if (!mats.has(k)) { const d = det.materiales[k]; mats.set(k, new THREE.MeshStandardMaterial({color: d.color, roughness: d.rugosidad ?? 0.9, metalness: d.metal ?? 0, ...(d.doble ? {side: THREE.DoubleSide} : {}), ...(d.opacidad ? {transparent: true, opacity: d.opacidad} : {})})); }
+    return mats.get(k);
+  };
+  const geometria = z => {
+    const P = [], N = [], I = [];
+    const cuadro = (a, b, c, d, n) => {
+      if (!n) { const u = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], w = [d[0] - a[0], d[1] - a[1], d[2] - a[2]]; n = [u[1] * w[2] - u[2] * w[1], u[2] * w[0] - u[0] * w[2], u[0] * w[1] - u[1] * w[0]]; const l = Math.hypot(...n) || 1; n = n.map(v => v / l); }
+      const k = P.length / 3; P.push(...a, ...b, ...c, ...d); N.push(...n, ...n, ...n, ...n); I.push(k, k + 1, k + 2, k, k + 2, k + 3);
+    };
+    for (const [x, zz, an, fo, y, al, g = 0] of filas(z.b)) {
+      const c = Math.cos(g), s = Math.sin(g), Q = (u, v, h) => [x + u * an / 2 * c - v * fo / 2 * s, y + h * al, zz + u * an / 2 * s + v * fo / 2 * c];
+      cuadro(Q(-1, 1, 0), Q(1, 1, 0), Q(1, 1, 1), Q(-1, 1, 1), [-s, 0, c]); cuadro(Q(1, -1, 0), Q(-1, -1, 0), Q(-1, -1, 1), Q(1, -1, 1), [s, 0, -c]);
+      cuadro(Q(1, 1, 0), Q(1, -1, 0), Q(1, -1, 1), Q(1, 1, 1), [c, 0, s]); cuadro(Q(-1, -1, 0), Q(-1, 1, 0), Q(-1, 1, 1), Q(-1, -1, 1), [-c, 0, -s]);
+      cuadro(Q(-1, 1, 1), Q(1, 1, 1), Q(1, -1, 1), Q(-1, -1, 1), [0, 1, 0]);
+      if (y > 1.2) cuadro(Q(-1, -1, 0), Q(1, -1, 0), Q(1, 1, 0), Q(-1, 1, 0), [0, -1, 0]);
+    }
+    for (const [x1, y1, z1, x2, y2, z2, w] of filas(z.v)) {
+      const d = new THREE.Vector3(x2 - x1, y2 - y1, z2 - z1).normalize(), u = (Math.abs(d.y) > 0.9 ? new THREE.Vector3(1, 0, 0) : new THREE.Vector3(0, 1, 0)).cross(d).normalize(), t = d.clone().cross(u);
+      const Q = (a, b, f) => [(f ? x2 : x1) + (u.x * a + t.x * b) * w / 2, Math.max(0, (f ? y2 : y1) + (u.y * a + t.y * b) * w / 2), (f ? z2 : z1) + (u.z * a + t.z * b) * w / 2];
+      for (const [a, b, c, e] of [[-1, -1, 1, -1], [1, -1, 1, 1], [1, 1, -1, 1], [-1, 1, -1, -1]]) cuadro(Q(a, b, 0), Q(c, e, 0), Q(c, e, 1), Q(a, b, 1));
+    }
+    const revolucion = (x, zz, anillos, lados, tapa, bulto) => {
+      const k = P.length / 3;
+      for (const [r, y, nr, ny] of anillos) for (let i = 0; i < lados; i++) { const a = i / lados * Math.PI * 2, f = bulto ? bulto() : 1; P.push(x + Math.cos(a) * r * f, y, zz + Math.sin(a) * r * f); N.push(Math.cos(a) * nr, ny, Math.sin(a) * nr); }
+      for (let j = 0; j + 1 < anillos.length; j++) for (let i = 0; i < lados; i++) { const a = k + j * lados + i, b = k + j * lados + (i + 1) % lados; I.push(a, a + lados, b, b, a + lados, b + lados); }
+      if (tapa === null) return;
+      const c = P.length / 3; P.push(x, tapa, zz); N.push(0, 1, 0);
+      const [r, y] = anillos.at(-1);
+      for (let i = 0; i < lados; i++) { const a = i / lados * Math.PI * 2; P.push(x + Math.cos(a) * r, y, zz + Math.sin(a) * r); N.push(0, 1, 0); }
+      for (let i = 0; i < lados; i++) I.push(c, c + 1 + (i + 1) % lados, c + 1 + i);
+    };
+    for (const [x, zz, r, y, al, r1 = r, lados = 10] of filas(z.c)) revolucion(x, zz, [[r, y, 1, 0], [r1, y + al, 1, 0]], lados, y + al);
+    for (const [x, zz, r, y, al, lados = 8] of filas(z.d)) revolucion(x, zz, [0, 0.6, 1.1].map(t => [r * Math.cos(t), y + al * Math.sin(t), Math.cos(t), Math.sin(t)]), lados, y + al);
+    for (const [x, zz, r, y, al] of filas(z.f)) {
+      const azar = azarDe(semillaDe([x, zz]));
+      revolucion(x, zz, [-1.25, -0.5, 0.25, 0.95].map(t => [r * Math.cos(t), y + al * (0.5 + 0.5 * Math.sin(t)), Math.cos(t), Math.sin(t)]), 7, y + al, () => 0.86 + azar() * 0.26);
+    }
+    for (const r of filas(z.q)) cuadro(r.slice(0, 3), r.slice(3, 6), r.slice(6, 9), r.slice(9, 12));
+    for (const o of z.p ?? []) {
+      const s = forma({exterior: o.e, interiores: o.h ?? []}), g = o.alto ? new THREE.ExtrudeGeometry(s, {depth: o.alto, bevelEnabled: false}) : new THREE.ShapeGeometry(s);
+      g.rotateX(-Math.PI / 2);
+      const a = g.getAttribute('position'), n = g.getAttribute('normal'), k = P.length / 3;
+      for (let i = 0; i < a.count; i++) { P.push(a.getX(i), a.getY(i) + o.y, a.getZ(i)); N.push(n.getX(i), n.getY(i), n.getZ(i)); }
+      if (g.index) for (const i of g.index.array) I.push(k + i); else for (let i = 0; i < a.count; i++) I.push(k + i);
+    }
+    const g = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3));
+    g.setAttribute('normal', new THREE.Float32BufferAttribute(N, 3));
+    g.setIndex(I);
+    return g;
+  };
+  const raizDetalle = new THREE.Group();
+  raizDetalle.name = 'Detalle_propio';
+  raizDetalle.userData = {nota: det.nota};
+  for (const zona of det.zonas) {
+    const grupo = new THREE.Group();
+    grupo.name = zona.grupo;
+    grupo.userData = {zona: zona.numero, nombre: zona.nombre};
+    for (const [k, piezas] of Object.entries(zona.piezas)) {
+      const m = new THREE.Mesh(geometria(piezas), mat(k));
+      m.name = `${det.materiales[k].nombre}_z${zona.numero}`;
+      m.castShadow = !det.materiales[k].sinSombra; m.receiveShadow = true;
+      grupo.add(m);
+    }
+    for (const t of zona.textos ?? []) {
+      const lienzo = document.createElement('canvas'), c0 = lienzo.getContext('2d'), fuente = `${t.estilo ?? 'bold'} 96px "Segoe UI",Arial,sans-serif`;
+      c0.font = fuente;
+      lienzo.width = Math.ceil(c0.measureText(t.texto).width) + 24; lienzo.height = 128;
+      const c = lienzo.getContext('2d');
+      c.font = fuente; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = t.color; c.fillText(t.texto, lienzo.width / 2, 68);
+      const mapa = new THREE.CanvasTexture(lienzo); mapa.colorSpace = THREE.SRGBColorSpace;
+      const alto = t.ancho * lienzo.height / lienzo.width, g = new THREE.PlaneGeometry(t.ancho, alto);
+      if (t.plano) g.rotateX(-Math.PI / 2);
+      if (t.ladeo) g.rotateZ(t.ladeo);
+      g.rotateY(t.giroY ?? 0); g.translate(t.x, t.y, t.z);
+      const m = new THREE.Mesh(g, new THREE.MeshStandardMaterial({map: mapa, transparent: true, roughness: 0.7}));
+      m.name = `Rotulo_detalle_z${zona.numero}`;
+      grupo.add(m);
+    }
+    raizDetalle.add(grupo);
+  }
+  mundo.add(raizDetalle);
+}
+
 const CAPAS = {jardin: 0.06, estacionamiento: 0.08, plaza: 0.1, cancha: 0.14, pista: 0.12, alberca: 0.16};
 
 /** Construye el mundo del plantel. Devuelve el grupo exportable y datos para el visor. */
@@ -1006,6 +1103,7 @@ export function construirMundo(maqueta) {
   }
 
   entornoTres(maqueta, mundo);
+  if (ent.detallePropio) detallePropio(ent.detallePropio, mundo);
 
   const alturaMaxima = Math.max(...maqueta.edificios.map(e => (e.tipo === 'cubierta' ? 4 : e.pisos * maqueta.alturaPiso)));
   mundo.add(marca(maqueta, alturaMaxima + 4));

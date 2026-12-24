@@ -15,7 +15,7 @@ function distSeg([px, pz], [ax, az], [bx, bz]) {
   const t = l2 ? Math.max(0, Math.min(1, ((px - ax) * dx + (pz - az) * dz) / l2)) : 0;
   return Math.hypot(px - ax - dx * t, pz - az - dz * t);
 }
-const distAnillo = (p, a) => { let d = Infinity; for (let i = 0; i < a.length; i++) d = Math.min(d, distSeg(p, a[i], a[(i + 1) % a.length])); return d; };
+export const distAnillo = (p, a) => { let d = Infinity; for (let i = 0; i < a.length; i++) d = Math.min(d, distSeg(p, a[i], a[(i + 1) % a.length])); return d; };
 const distPolilinea = (p, l) => { let d = Infinity; for (let i = 1; i < l.length; i++) d = Math.min(d, distSeg(p, l[i - 1], l[i])); return d; };
 
 /** Posición (metros recorridos) de la proyección de p sobre el anillo, y su distancia. */
