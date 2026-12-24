@@ -112,7 +112,7 @@ Ningún edificio cambió de lugar ni de identificador. Se agregaron `pesados-1` 
 [Captura antes y después](revision-detalle-2026-12-24/ajuste-udi-y-limite.jpg). El registro por zona de arriba conserva las cifras de la primera entrega.
 
 - **UDI en el croquis web** (`mapa.js`): pasa de estar junto a Z-4 al sur del edificio Z, entre el edificio 1 y Pesados 1, donde la rotula el croquis del IPN y donde ya estaba en la maqueta 3D.
-- **Límite del predio** (`contornos` de `osm.json`): se recortó la esquina nororiente en el borde del polígono de trabajo de ESIT, junto a los andadores de OSM way/293885753 y way/293890219. Salen 3 974 m², que incluían 2 216 m² de la huella de ESIT, 7 árboles y casi todo el ramal way/293890223. En la esquina norte se añadieron 18 m² para conservar la latitud máxima; así no cambian el origen, el encuadre ni las dimensiones de los planos.
+- **Límite del predio** (`contornos` de `osm.json`): se recortó la esquina nororiente en el borde del polígono de trabajo de ESIT, junto a los andadores de OSM way/293885753 y way/293890219. Salen 3 973 m², que incluían 2 216 m² de la huella de ESIT, 7 árboles y casi todo el ramal way/293890223. En la esquina norte se añadieron 17 m² para conservar la latitud máxima; así no cambian el origen, el encuadre ni las dimensiones de los planos.
 - **Fuente del polígono.** `osm.json` se genera con `descargar-osm.mjs` a partir de `poligono` en `generador-planteles/planteles.json`. Mientras ahí siga el polígono anterior, una descarga nueva desharía el recorte.
 
 ## Sin respaldo suficiente
