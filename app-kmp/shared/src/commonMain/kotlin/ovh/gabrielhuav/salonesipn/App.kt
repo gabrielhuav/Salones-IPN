@@ -54,7 +54,7 @@ expect fun Mapa(centro: Ubicacion, marcador: Ubicacion?, proveedor: Int, centrar
  * la tarjeta se titula «Campus IPN» y el mensaje de ubicación nombra el plantel activo.
  * Con «Tema ▾» se elige modo claro u oscuro, el color del plantel
  * y si el campus se ve de día o de noche (por defecto, según la hora del teléfono).
- * Al elegir otro plantel en «Tema ▾», la app pregunta si quieres ir a él: los ocho tienen Mapa, 2D y 3D,
+ * Al elegir otro plantel en «Tema ▾», la app pregunta si quieres ir a él: los 32 tienen Mapa, 2D y 3D,
  * y sólo ESCOM tiene rutas y reconocimiento con cámara.
  */
 @Composable

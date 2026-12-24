@@ -1,14 +1,14 @@
 # Salones IPN
 
-App para orientarse en planteles del IPN. ESCOM tiene mapa georreferenciado, plano 2D, modelo 3D y rutas peatonales en planta baja. ESIME Azcapotzalco, Culhuacán, Ticomán y Zacatenco, UPIBI, UPIICSA, UPIITA y UPIIG Guanajuato tienen mapa, plano 2D y modelo 3D. La app puede mostrar tu ubicación por GPS y guardar tus preferencias de visualización.
+App para orientarse en planteles del IPN. ESCOM tiene mapa georreferenciado, plano 2D, modelo 3D y rutas peatonales en planta baja. Los otros 31 planteles de nivel superior del IPN tienen mapa, plano 2D y modelo 3D. La app puede mostrar tu ubicación por GPS y guardar tus preferencias de visualización.
 
 ## Qué incluye
 
 | Dónde | Planteles y funciones |
 | --- | --- |
-| Android para Google Play | **ESCOM** con plano 2D, modelo 3D y rutas. **ESIME Azcapotzalco, Culhuacán, Ticomán y Zacatenco**, **UPIBI**, **UPIICSA**, **UPIITA** y **UPIIG Guanajuato** con plano 2D y modelo 3D. GPS y mapas de OpenStreetMap, OSM Humanitario, CyclOSM y OpenTopoMap. |
+| Android para Google Play | **ESCOM** con plano 2D, modelo 3D y rutas. **31 planteles adicionales** (todas las escuelas de nivel superior del IPN en Zacatenco, Santo Tomás, Ticomán, Azcapotzalco, Culhuacán, Tepepan, Tecamachalco, Milpa Alta, Guanajuato, Hidalgo, Palenque, Tlaxcala y Zacatecas) con plano 2D y modelo 3D. GPS y mapas de OpenStreetMap, OSM Humanitario, CyclOSM y OpenTopoMap. |
 | Android de desarrollo | Interfaz de ESCOM y reconocimiento experimental con cámara y las galerías **Actual**, **Maestro confirmado** y **Combinado experimental**. |
-| Visores web | **ESCOM**, **ESCA Tepepan**, **ESIA Tecamachalco**, **ESIME Azcapotzalco, Culhuacán, Ticomán y Zacatenco**, **UPIBI**, **UPIICSA**, **UPIITA**, **UPIIZ Zacatecas** y **UPIIG Guanajuato**. Los croquis adicionales ofrecen planta y relieve. **[UPIIT Tlaxcala](campus-upiit/README.md)** (sede de Guillermo Valle) tiene maqueta 3D con recorrido de 50 zonas; aún no está en la app. **[UPIIH](campus-upiih/README.md)** tiene mapa 3D en 50 zonas; todavía no está en la app. **[UPIIP Palenque](campus-upiip/README.md)** tiene maqueta 3D con recorrido de 50 zonas; aún no está en la app. También **ESIA Ticomán**, **EST**, **ENMyH**, **ENBA**, **ENCB Zacatenco**, **ESIA Zacatenco**, **ESIQIE**, **ESFM**, **ESIT** y **UPIEM**, y, en Santo Tomás, **ESCA**, **ENCB**, **ESM**, **ESEO**, **ESE** y **CICS**, que todavía no están en la app. |
+| Visores web | Los **32 planteles de nivel superior del IPN** publicados en `docs/mapas/` (ESCOM en 3D, croquis SVG y visor 3D de modelos). |
 
 Abre el [selector de mapas del IPN](mapas-ipn/index.html) desde una copia local. Para ESCOM también puedes abrir el [visor autónomo de ESCOM](campus-escom/Visor_ESCOM_autonomo.html). La documentación de cada plantel indica el alcance de su croquis y las fuentes consultadas. [Mapa, fuentes y red de ESCOM](campus-escom/README.md)
 

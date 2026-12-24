@@ -224,3 +224,11 @@ Petición de Gabriel: hacer las escuelas del IPN que faltan con el detalle de lo
 - **`opciones`:** `banquetaExterior` y `pretilDentro` quedan activas también en los cuatro ESIME, UPIBI, UPIICSA y UPIITA, con GLB y planos exportados de nuevo.
 - **App Android:** incluye ESCOM, ESIA Tecamachalco, los cuatro ESIME, UPIBI, UPIICSA, UPIITA y UPIIG. Las demás escuelas sólo están en la web.
 - **Alcance en Salones UAM:** ninguno.
+
+## Integración de los 32 planteles del IPN en la app Android · 24 de diciembre de 2026
+
+Petición de Gabriel: incorporar en la app móvil los 22 planteles que faltaban tras la publicación de las 32 escuelas superiores del IPN en GitHub Pages (`351de39`).
+
+- **App Android (`app-kmp`):** `Unidad` (`Tema.kt`), `copiarCampus` (`androidApp/build.gradle.kts`), `SedesTest.kt` y `.github/workflows/ci.yml` incluyen ahora los **32 planteles** (sólo ESCOM mantiene rutas y reconocimiento).
+- **Optimización de tamaño para Google Play:** se dejó de empaquetar `modelo_sin_marca.glb` en `app-kmp` (**−188 MB** sin comprimir) porque `Campus3D.android.kt` abre únicamente `modelo.glb` y oculta `Copyright_integrado_*` con `setLayerMask` en modo desarrollador. Los **129 assets** resultantes (`modelo.glb`, `plano_2d.png`, `plano_2d_sin_marca.png`, `georreferencia.json` × 32 + `escom/rutas.json`) mantienen intactas todas las funciones.
+- **Alcance en Salones UAM:** la misma eliminación de `modelo_sin_marca.glb` del empaquetado de `CopiarCampus` aplica si su `Campus3D.android.kt` ya oculta la marca por capa en Filament.
