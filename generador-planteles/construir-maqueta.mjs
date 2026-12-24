@@ -5,7 +5,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import vm from 'node:vm';
-import {fileURLToPath} from 'node:url';
+import {fileURLToPath, pathToFileURL} from 'node:url';
 import {proyeccion, anillosDe, area, centroide, puntoEnAnillo, recortarZ, recortarPolilinea} from './geometria.mjs';
 import {barda as calcularBarda, superficieEntre, entradas as calcularEntradas, mobiliario, casetas, azoteas, guarniciones, vida, puntoEntre, testeros, arbolesIlustrativos, arbolesObservados, canchas as calcularCanchas, cajones as calcularCajones} from './entorno.mjs';
 
@@ -306,6 +306,10 @@ export async function construir(slug) {
     entorno,
     excluidos: [...excluidos].map(([osmId, motivo]) => ({osm: osmId, motivo})),
   };
+
+  // Detalle propio del plantel, si existe (hoy sólo UPIICSA): añade entorno.detallePropio y marca los edificios que ya no usan la fachada genérica.
+  const propio = path.join(carpeta, 'detalle-propio.mjs');
+  if (await fs.access(propio).then(() => true, () => false)) (await import(pathToFileURL(propio))).detallar(maqueta);
 
   const esquina = (x, z) => pr.aGrados([x, z]).map(v => Number(v.toFixed(10)));
   const georreferencia = {

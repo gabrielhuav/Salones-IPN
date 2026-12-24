@@ -103,3 +103,11 @@ Petición de Gabriel: que los ocho planteles coincidan entre la app Android y Gi
 - **Correcciones detectadas en la validación visual:** se reubicaron dentro del polígono `data.site` dos setos poniente y un extremo de hilera (`referencia-zona-1.js`) y un árbol sureste (`referencia-zona-3.js`) que quedaban fuera de la barda perimetral; además se ajustaron las coordenadas de `OBSERVADO` en `fachadas-vista.js` (`LAB` 6 paneles solares al oriente de los lucernarios, `1` y `GOB`) para que ninguna pieza se omita silenciosamente.
 - **Evidencia:** `ESCOM_IPN.glb` **4.02 MB** (`4 015 308` bytes; sin marca `3.90 MB`), BBox global exacto `[-150, 155] × [-185, 170]`, `extensionsUsed: ['KHR_materials_unlit']`. Todos los verificadores y los 41 assets en APK/AAB comprobados byte a byte.
 - **Alcance en Salones UAM:** la unificación aplica a ESCOM en Salones IPN. En Salones UAM, la capa de vista de Azcapotzalco sigue siendo sólo web salvo que en su repositorio decidan adoptar el mismo horneado de `InstancedMesh` y tonos `AZOTEAS`.
+
+## Detalle propio por plantel en el generador · 24 de diciembre de 2026
+
+Petición de Gabriel: que cada plantel del IPN tenga el nivel de detalle de los modelos de la UAM, revisado en 50 zonas. UPIICSA estrena un mecanismo opcional del generador: `campus-<slug>/detalle-propio.mjs` deja primitivas en `entorno.detallePropio` y `escena.js` las dibuja. Sin ese archivo, las maquetas salen idénticas (comprobado en los otros seis planteles). Registro en [campus-upiicsa/REVISION_50_ZONAS_2026-12-24.md](campus-upiicsa/REVISION_50_ZONAS_2026-12-24.md).
+
+- **App y web:** el detalle entra al GLB y al PNG, así que la app Android también lo muestra. GLB de UPIICSA: de 7.7 a 10.0 MB. Falta probarlo en teléfono.
+- **Google Maps no se usa como fuente** de las maquetas; sus condiciones no lo permiten. Sí Esri, OSM, planos del IPN y fotos con licencia libre.
+- **Alcance en Salones UAM:** sin cambios; aquel repositorio modela cada campus con su propio código.

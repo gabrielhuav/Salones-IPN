@@ -264,6 +264,7 @@ function edificio(e, alturaPiso) {
   const grupo = new THREE.Group();
   grupo.name = `Edificio_${e.id}`;
   grupo.userData = {id: e.id, nombre: e.nombre, pisos: e.pisos};
+  if (e.modeloPropio) return grupo; // lo llena detallePropio()
   if (e.tipo === 'cubierta') {
     grupo.add(prisma(e.poligonos, 3.2, 0.3, COLORES.cubiertaLigera, COLORES.banda, `Cubierta_${e.id}`));
     return grupo;
@@ -909,6 +910,90 @@ function entornoTres(maqueta, mundo) {
   }
 }
 
+/**
+ * Detalle propio de un plantel (campus-<slug>/detalle-propio.mjs): primitivas agrupadas por material que ese archivo deja en
+ * entorno.detallePropio. Los planteles sin ese archivo no pasan por aquí. Las listas llegan como texto «a b c;a b c».
+ */
+function detallePropio(maqueta, mundo) {
+  const d = maqueta.entorno?.detallePropio;
+  if (!d) return;
+  const filas = s => (s ? s.split(';').map(t => t.split(' ').map(Number)) : []);
+  const acumulador = () => ({p: [], n: [], i: []});
+  const cara = (A, a, b, c, e) => { // cuadrilátero con normal propia, visible por ambos lados según el material
+    const u = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], v = [e[0] - a[0], e[1] - a[1], e[2] - a[2]];
+    const n = [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]], l = Math.hypot(...n) || 1, k = A.p.length / 3;
+    A.p.push(...a, ...b, ...c, ...e); for (let q = 0; q < 4; q++) A.n.push(n[0] / l, n[1] / l, n[2] / l);
+    A.i.push(k, k + 1, k + 2, k, k + 2, k + 3);
+  };
+  const caja = (A, [x, z, an, fo, y, al, g = 0, caras = 0]) => { // caras: 0 todas, ±1 frente y costados, ±2 sólo el frente (−v; con signo menos, +v)
+    const c = Math.cos(g), s = Math.sin(g), P = (u, v, h) => [x + u * c - v * s, y + h, z + u * s + v * c], a = an / 2, f = fo / 2;
+    if (caras <= 0) cara(A, P(-a, f, 0), P(a, f, 0), P(a, f, al), P(-a, f, al));
+    if (caras >= 0) cara(A, P(a, -f, 0), P(-a, -f, 0), P(-a, -f, al), P(a, -f, al));
+    if (Math.abs(caras) === 2) return;
+    cara(A, P(a, f, 0), P(a, -f, 0), P(a, -f, al), P(a, f, al)); cara(A, P(-a, -f, 0), P(-a, f, 0), P(-a, f, al), P(-a, -f, al));
+    if (caras) return;
+    cara(A, P(-a, f, al), P(a, f, al), P(a, -f, al), P(-a, -f, al)); if (y > 0.3) cara(A, P(-a, -f, 0), P(a, -f, 0), P(a, f, 0), P(-a, f, 0));
+  };
+  const sumar = (A, geo) => { // geometría de Three ya colocada
+    const k = A.p.length / 3, g = geo.index ? geo : geo.clone(), n = g.getAttribute('position').count;
+    A.p.push(...g.getAttribute('position').array); A.n.push(...g.getAttribute('normal').array);
+    if (g.index) for (const i of g.index.array) A.i.push(k + i); else for (let i = 0; i < n; i++) A.i.push(k + i);
+  };
+  const geometria = A => { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(A.p, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(A.n, 3)); g.setIndex(A.i); return g; };
+  const poner = (nodo, A, mat, nombre, sombra = true) => { const m = new THREE.Mesh(geometria(A), mat); m.name = nombre; m.castShadow = sombra; m.receiveShadow = true; nodo.add(m); };
+
+  for (const g of d.grupos) {
+    let nodo = g.edificio && mundo.getObjectByName(`Edificio_${g.edificio}`);
+    if (!nodo) { nodo = new THREE.Group(); nodo.name = `Detalle_${g.nombre}`; if (g.nota) nodo.userData = {nota: g.nota}; mundo.add(nodo); }
+    const e = g.edificio && maqueta.edificios.find(x => x.id === g.edificio);
+    for (const p of g.piezas) {
+      const A = acumulador();
+      for (const c of filas(p.cajas)) caja(A, c);
+      for (const [x, z, r, y, al, r1] of filas(p.cilindros)) { const c = new THREE.CylinderGeometry(r1, r, al, r > 1.5 ? 16 : 8); c.translate(x, y + al / 2, z); sumar(A, c); c.dispose(); }
+      for (const [x, y, z, r] of filas(p.esferas)) { const c = new THREE.SphereGeometry(r, 8, 6); c.translate(x, y, z); sumar(A, c); c.dispose(); }
+      for (const [x1, z1, x2, z2, an, y] of filas(p.rayas)) { const l = Math.hypot(x2 - x1, z2 - z1) || 1, nx = -(z2 - z1) / l * an / 2, nz = (x2 - x1) / l * an / 2; cara(A, [x1 + nx, y, z1 + nz], [x2 + nx, y, z2 + nz], [x2 - nx, y, z2 - nz], [x1 - nx, y, z1 - nz]); }
+      for (const q of filas(p.caras)) cara(A, q.slice(0, 3), q.slice(3, 6), q.slice(6, 9), q.slice(9, 12));
+      for (const q of p.prismas ?? []) { const t = new THREE.ExtrudeGeometry([forma({exterior: q.e, interiores: q.i})], {depth: q.h, bevelEnabled: false}); t.rotateX(-Math.PI / 2); t.translate(0, q.b, 0); sumar(A, t); t.dispose(); }
+      const {opacity, ...extra} = p.extra ?? {}, planas = p.rayas || p.caras;
+      const mat = p.azotea ? new THREE.MeshStandardMaterial({color: tonoAzotea(e?.azotea), roughness: 0.92, metalness: 0, userData: {esAzotea: true}})
+        : material(p.color, {...extra, ...(planas || opacity ? {side: THREE.DoubleSide} : {}), ...(opacity ? {transparent: true, opacity, depthWrite: false} : {})});
+      poner(nodo, A, mat, p.nombre, !opacity);
+    }
+  }
+
+  // Arbolado con copa de varios lóbulos: puntos «x z radio tono(0 verde, 1 jacaranda) encalado».
+  if (d.arbolado) {
+    const grupo = new THREE.Group(); grupo.name = 'Vegetacion_detallada'; grupo.userData = {nota: d.arbolado.nota};
+    const molde = nivel => { const b = new THREE.IcosahedronGeometry(1, nivel).getAttribute('position'), v = [], c = [], ix = new Map(); for (let i = 0; i < b.count; i++) { const q = [b.getX(i), b.getY(i), b.getZ(i)], k = q.map(n => n.toFixed(3)).join(); if (!ix.has(k)) { ix.set(k, v.length); v.push(q); } c.push(ix.get(k)); } return {v, c}; };
+    const M = [molde(1), molde(1), molde(0)], tonos = [...COLORES.follaje, '#a98bc0', '#b9a0cc'], copas = tonos.map(acumulador), T = acumulador(), B = acumulador();
+    for (const [x, z, r, jacaranda, encalado] of filas(d.arbolado.puntos)) {
+      const azar = azarDe(semillaDe([x, z])); azar();
+      const C = copas[jacaranda ? 4 + Math.floor(azar() * 2) : Math.floor(azar() * 4)], tronco = 1.7 + r * 0.6 + azar() * 0.9, alto = r * (0.75 + azar() * 0.25);
+      const lobulo = (cx, cy, cz, R, H, {v, c}) => { const k = C.p.length / 3; for (const [a, b, e] of v) { const t = 0.86 + azar() * 0.28; C.p.push(cx + a * R * t, cy + b * H * t * (b < 0 ? 0.6 : 1), cz + e * R * t); C.n.push(a, b, e); } for (const i of c) C.i.push(k + i); };
+      const cy = tronco + alto * 0.6, a0 = azar() * 6.28;
+      lobulo(x, cy + alto * 0.18, z, r * 0.74, alto * 0.86, M[0]);
+      for (let k = 0; k < 3; k++) { const a = a0 + k * 2.09 + azar() * 0.5, q = r * 0.47; lobulo(x + Math.cos(a) * q, cy - alto * (0.05 + azar() * 0.18), z + Math.sin(a) * q, r * 0.5, alto * 0.55, M[2]); }
+      const g = 0.11 + r * 0.035, tubo = (A, y0, y1, g0, g1) => { const k = A.p.length / 3; for (let q = 0; q < 6; q++) { const a = q / 6 * Math.PI * 2, c = Math.cos(a), s = Math.sin(a); A.p.push(x + c * g0, y0, z + s * g0, x + c * g1, y1, z + s * g1); A.n.push(c, 0, s, c, 0, s); } for (let q = 0; q < 6; q++) { const a = k + q * 2, b = k + (q + 1) % 6 * 2; A.i.push(a, a + 1, b, b, a + 1, b + 1); } };
+      if (encalado) tubo(B, 0, 1.3, g * 1.42, g * 1.25);
+      tubo(T, 0, cy, g * 1.35, g * 0.75);
+    }
+    poner(grupo, T, material(COLORES.tronco), 'Troncos_observados', false); if (B.p.length) poner(grupo, B, material('#efece4'), 'Troncos_encalados', false);
+    copas.forEach((A, k) => { if (A.p.length) poner(grupo, A, material(tonos[k]), `Copas_observadas_${k < 4 ? k : 'jacaranda_' + (k - 4)}`); });
+    mundo.add(grupo);
+  }
+
+  // Letreros de varias líneas sobre un muro.
+  for (const c of d.carteles ?? []) {
+    const lienzo = document.createElement('canvas'); lienzo.width = 1536; lienzo.height = Math.round(1536 * c.alto / c.ancho);
+    const k = lienzo.getContext('2d'), total = c.lineas.reduce((s, [, t]) => s + t * 1.18, 0), f = lienzo.height / total; let y = 0;
+    k.fillStyle = c.color; k.textAlign = 'center'; k.textBaseline = 'middle';
+    for (const [texto, t] of c.lineas) { k.font = `bold ${Math.round(t * f)}px "Segoe UI",Arial,sans-serif`; k.fillText(texto, 768, (y + t * 0.59) * f, 1500); y += t * 1.18; }
+    const tx = new THREE.CanvasTexture(lienzo); tx.colorSpace = THREE.SRGBColorSpace;
+    const geo = new THREE.PlaneGeometry(c.ancho, c.alto); geo.rotateY(c.giroY); geo.translate(c.x, c.y, c.z);
+    const m = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({map: tx, transparent: true, roughness: 0.6})); m.name = c.nombre; mundo.add(m);
+  }
+}
+
 const CAPAS = {jardin: 0.06, estacionamiento: 0.08, plaza: 0.1, cancha: 0.14, pista: 0.12, alberca: 0.16};
 
 /** Construye el mundo del plantel. Devuelve el grupo exportable y datos para el visor. */
@@ -948,7 +1033,8 @@ export function construirMundo(maqueta) {
   edificios.name = 'Edificios';
   for (const e of maqueta.edificios) edificios.add(edificio(e, maqueta.alturaPiso));
   mundo.add(edificios);
-  mundo.add(arboles(maqueta.arboles, 'Vegetacion', COLORES.copa));
+  const arboladoPropio = Boolean(maqueta.entorno?.detallePropio?.arbolado);
+  if (!arboladoPropio) mundo.add(arboles(maqueta.arboles, 'Vegetacion', COLORES.copa));
 
   // Entorno derivado (entorno.mjs): aproximaciones a partir de OSM, cada una en su grupo para poder ocultarla o quitarla.
   const ent = maqueta.entorno ?? {};
@@ -956,7 +1042,7 @@ export function construirMundo(maqueta) {
   for (const [lista, y, color, nombre] of [[ent.sueloObservado?.pavimento, 0.022, COLORES.pavimentoObservado, 'Pavimento_observado'], [ent.sueloObservado?.pasto, 0.042, COLORES.jardin, 'Pasto_observado']]) {
     if (lista?.length) superficies.add(losa(lista, y, color, nombre));
   }
-  if (ent.arbolesObservados?.length) mundo.add(arboladoObservado(ent.arbolesObservados));
+  if (ent.arbolesObservados?.length && !arboladoPropio) mundo.add(arboladoObservado(ent.arbolesObservados));
   if (ent.arbolesIlustrativos?.length) {
     const g = arboles(ent.arbolesIlustrativos, 'Vegetacion_ilustrativa', COLORES.copaIlustrativa);
     g.userData = {nota: 'Árboles ilustrativos repartidos en los jardines de OSM; no son un inventario.'};
@@ -1006,6 +1092,7 @@ export function construirMundo(maqueta) {
   }
 
   entornoTres(maqueta, mundo);
+  detallePropio(maqueta, mundo);
 
   const alturaMaxima = Math.max(...maqueta.edificios.map(e => (e.tipo === 'cubierta' ? 4 : e.pisos * maqueta.alturaPiso)));
   mundo.add(marca(maqueta, alturaMaxima + 4));
