@@ -86,6 +86,8 @@ export async function construir(slug) {
   // Observaciones de la imagen aérea (muestreo-aereo.js) y revisión por 50 zonas (detalles-zonas.json).
   const aerea = await fs.readFile(path.join(carpeta, 'referencia-aerea.json'), 'utf8').then(JSON.parse, () => null);
   const detalles = await fs.readFile(path.join(carpeta, 'detalles-zonas.json'), 'utf8').then(JSON.parse, () => null);
+  // Detalle arquitectónico por piezas (opcional; lo dibuja detalle-fino.js).
+  const fino = await fs.readFile(path.join(carpeta, 'detalle-50-zonas.json'), 'utf8').then(JSON.parse, () => null);
   const croquis = await inventarioCroquis(slug);
   const delCroquis = new Map(croquis.elementos.map(e => [e.id, e]));
 
@@ -252,7 +254,7 @@ export async function construir(slug) {
     arbolesOsm: arboles,
     accesos: barda?.accesos ?? [],
     plazas: cajonesOsm.flatMap(c => c.plazas),
-    claros: detalles?.claros ?? [],
+    claros: [...(detalles?.claros ?? []), ...(fino?.claros ?? [])],
     anexos: anexosZonas,
   }) : [];
   for (const e of edificios) if (aerea?.azoteas[e.id]) e.azotea = aerea.azoteas[e.id];
@@ -287,6 +289,15 @@ export async function construir(slug) {
     entorno.asta = {punto: puntoEntre(a, b), alto: 15, fuente: corr.asta.fuente};
   }
 
+  // Con cuerpo propio, las entradas, testeros y equipos genéricos sobran; las banquetas y el mobiliario se conservan.
+  if (fino) {
+    const propio = new Set(fino.cuerpoPropio);
+    entorno.entradas = entorno.entradas.filter(e => !propio.has(e.id));
+    entorno.azoteas = entorno.azoteas.filter(e => !propio.has(e.id));
+    if (entorno.fachadas) entorno.fachadas = entorno.fachadas.filter(e => !propio.has(e.id));
+    entorno.vida.autos.push(...(fino.autos ?? []));
+  }
+
   const maqueta = {
     version: 2,
     unidad: {nombre: plantel.nombre, titulo: croquis.titulo, slug, glb: plantel.glb, acento: ACENTO_IPN, origen, plano},
@@ -305,6 +316,7 @@ export async function construir(slug) {
     arboles,
     entorno,
     excluidos: [...excluidos].map(([osmId, motivo]) => ({osm: osmId, motivo})),
+    ...(fino ? {detalleFino: {nota: fino.nota, cuerpoPropio: fino.cuerpoPropio, materiales: fino.materiales, grupos: fino.grupos}} : {}),
   };
 
   const esquina = (x, z) => pr.aGrados([x, z]).map(v => Number(v.toFixed(10)));
