@@ -3,279 +3,54 @@ window.MAPA_IPN = {
   titulo: "Escuela Superior de Economía",
   descripcion: "Localiza los edificios A a J, los módulos, los estacionamientos y las áreas verdes del plano oficial. Se conserva la orientación de esa lámina.",
   fuente: "https://www.ese.ipn.mx/conocenos/instalaciones.html",
-  ancho: 1481,
-  alto: 1000,
-  contorno: [[20,20],[1461,20],[1461,497],[20,980]],
-  // Predios de la escuela, para dividirlos en 50 zonas (generador-planteles/zonas-predio.mjs).
-  predios: [[[20,20],[1461,20],[1461,497],[20,980]]],
+  atribucion: "© colaboradores de OpenStreetMap",
+  urlAtribucion: "https://www.openstreetmap.org/copyright",
+  ancho: 608,
+  alto: 980,
+  metrosPorUnidad: 0.2506,
+  contorno: [[32, 853], [576, 948], [433, 225], [402, 61], [144, 32], [122, 180], [60, 583]],
+  predios: [[[32, 853], [576, 948], [433, 225], [402, 61], [144, 32], [122, 180], [60, 583]]],
   elementos: [
-    {
-      id: "edificio-a", nombre: "Edificio A, Gobierno", tipo: "edificio", corto: "A",
-      poligono: [[289,462],[363,462],[363,624],[396,624],[396,701],[417,701],[417,757],[396,757],[396,793],[289,793]],
-      altura: 45, etiqueta: [339,646],
-      niveles: 3, fuenteNiveles: "Contados en la foto institucional.",
-      detalle: "Se une por el costado con el Auditorio Central. La fachada tiene muros blancos inclinados con vanos triangulares y zoclo guinda."
-    },
-    {
-      id: "edificio-b", nombre: "Edificio B, Aulas", tipo: "edificio", corto: "B",
-      poligono: [[411,406],[939,406],[939,548],[411,548]],
-      altura: 30, etiqueta: [675,477],
-      niveles: 2, fuenteNiveles: "Contados en la foto institucional.",
-      detalle: "Cuerpo largo de aulas. Muros blancos con trabes guinda, una letra B sobre el muro ciego y mural en el extremo."
-    },
-    {
-      id: "edificio-c", nombre: "Edificio C, Biblioteca", tipo: "edificio", corto: "C",
-      poligono: [[451,157],[939,157],[939,193],[968,193],[968,236],[939,236],[939,287],[451,287]],
-      altura: 30, etiqueta: [700,222],
-      niveles: 2, fuenteNiveles: "Contados en la foto institucional.",
-      detalle: "Paralelo al B, con jardín de por medio y andador techado de estructura guinda."
-    },
-    {
-      id: "edificio-d", nombre: "Edificio D, Servicio Médico y Aulas", tipo: "edificio", corto: "D",
-      poligono: [[1040,311],[1155,311],[1155,573],[1121,573],[1121,606],[1077,606],[1077,573],[1040,573]],
-      altura: 45, etiqueta: [1098,449],
-      niveles: 3, fuenteNiveles: "Contados en la foto institucional.",
-      detalle: "Perpendicular a B y C. Ventanas corridas entre trabes y testero blanco con zoclo guinda."
-    },
-    {
-      id: "edificio-e", nombre: "Edificio E, Almacenes", tipo: "edificio", corto: "E",
-      poligono: [[187,40],[331,40],[331,25],[377,25],[377,70],[345,70],[345,127],[187,127]],
-      altura: 24, etiqueta: [276,79],
-      niveles: null, fuenteNiveles: "Sin dato en las fuentes consultadas; la altura del dibujo es ilustrativa.",
-      detalle: "Sobre el lindero opuesto a la avenida."
-    },
-    {
-      id: "edificio-f", nombre: "Edificio F, Cafetería", tipo: "edificio", corto: "F",
-      poligono: [[25,25],[153,25],[153,135],[114,135],[114,139],[62,139],[25,110]],
-      altura: 24, etiqueta: [90,80],
-      niveles: null, fuenteNiveles: "Sin dato en las fuentes consultadas; la altura del dibujo es ilustrativa.",
-      detalle: "En la esquina, junto a los módulos y el estacionamiento."
-    },
-    {
-      id: "edificio-g", nombre: "Edificio G, Salón de Usos Múltiples", tipo: "edificio", corto: "G",
-      poligono: [[25,592],[113,592],[113,661],[25,661]],
-      altura: 24, etiqueta: [69,626],
-      niveles: null, fuenteNiveles: "Sin dato en las fuentes consultadas; la altura del dibujo es ilustrativa.",
-      detalle: "Entre los dos estacionamientos del extremo."
-    },
-    {
-      id: "edificio-h", nombre: "Edificio H, Auditorio Central", tipo: "edificio", corto: "H",
-      poligono: [[428,666],[559,699],[559,682],[585,682],[585,774],[559,774],[559,759],[428,792],[417,732]],
-      altura: 24, etiqueta: [496,729],
-      niveles: null, fuenteNiveles: "Sin dato en las fuentes consultadas; la altura del dibujo es ilustrativa.",
-      detalle: "Planta en abanico unida al Edificio A."
-    },
-    {
-      id: "edificio-i", nombre: "Edificio I, Canchas Deportivas", tipo: "referencia", corto: "I",
-      poligono: [[999,72],[1207,72],[1207,292],[999,292]],
-      altura: 0, etiqueta: [1103,182],
-      detalle: "El plano le da letra de edificio, pero la leyenda dice canchas. Falta confirmar si tiene cubierta."
-    },
-    {
-      id: "edificio-j", nombre: "Edificio J, Posgrado (SEPI)", tipo: "edificio", corto: "J",
-      poligono: [[1241,57],[1265,57],[1265,62],[1439,62],[1439,57],[1458,57],[1458,183],[1440,183],[1440,175],[1261,175],[1261,185],[1240,185],[1240,156],[1226,156],[1226,121],[1241,121]],
-      altura: 45, etiqueta: [1347,119],
-      niveles: 3, fuenteNiveles: "Directorio de la SEPI ESE: planta baja, primer y segundo piso.",
-      detalle: "Planta baja con oficinas, biblioteca y auditorio de posgrado; primer piso con salones 1 a 8; segundo piso con laboratorios y cubículos. Fachada de concreto claro con ventana corrida y rampa azul."
-    },
-    {
-      id: "modulo-f1", nombre: "Módulo 1 junto a la Cafetería", tipo: "edificio", corto: "",
-      poligono: [[34,159],[79,159],[79,214],[34,214]],
-      altura: 15, etiqueta: [56,186],
-      niveles: 1, fuenteNiveles: "Estimado por su tamaño.", identificado: false,
-      detalle: "Módulo sin letra en el plano. Uso por confirmar."
-    },
-    {
-      id: "modulo-f2", nombre: "Módulo 2 junto a la Cafetería", tipo: "edificio", corto: "",
-      poligono: [[34,225],[79,225],[79,280],[34,280]],
-      altura: 15, etiqueta: [56,252],
-      niveles: 1, fuenteNiveles: "Estimado por su tamaño.", identificado: false,
-      detalle: "Módulo sin letra en el plano. Uso por confirmar."
-    },
-    {
-      id: "modulo-f3", nombre: "Módulo 3 junto a la Cafetería", tipo: "edificio", corto: "",
-      poligono: [[34,284],[77,284],[77,339],[34,339]],
-      altura: 15, etiqueta: [56,312],
-      niveles: 1, fuenteNiveles: "Estimado por su tamaño.", identificado: false,
-      detalle: "Módulo sin letra en el plano. Uso por confirmar."
-    },
-    {
-      id: "modulo-f4", nombre: "Módulo 4 junto a la Cafetería", tipo: "edificio", corto: "",
-      poligono: [[99,225],[142,225],[142,280],[99,280]],
-      altura: 15, etiqueta: [120,252],
-      niveles: 1, fuenteNiveles: "Estimado por su tamaño.", identificado: false,
-      detalle: "Módulo sin letra en el plano. Uso por confirmar."
-    },
-    {
-      id: "modulo-f5", nombre: "Módulo 5 junto a la Cafetería", tipo: "edificio", corto: "",
-      poligono: [[99,284],[142,284],[142,339],[99,339]],
-      altura: 15, etiqueta: [120,312],
-      niveles: 1, fuenteNiveles: "Estimado por su tamaño.", identificado: false,
-      detalle: "Módulo sin letra en el plano. Uso por confirmar."
-    },
-    {
-      id: "modulo-j1", nombre: "Módulo 1 junto a Posgrado", tipo: "edificio", corto: "",
-      poligono: [[1229,288],[1270,288],[1270,340],[1229,340]],
-      altura: 15, etiqueta: [1250,314],
-      niveles: 1, fuenteNiveles: "Estimado por su tamaño.", identificado: false,
-      detalle: "Módulo sin letra en el plano. Uso por confirmar."
-    },
-    {
-      id: "modulo-j2", nombre: "Módulo 2 junto a Posgrado", tipo: "edificio", corto: "",
-      poligono: [[1284,288],[1324,288],[1324,340],[1284,340]],
-      altura: 15, etiqueta: [1304,314],
-      niveles: 1, fuenteNiveles: "Estimado por su tamaño.", identificado: false,
-      detalle: "Módulo sin letra en el plano. Uso por confirmar."
-    },
-    {
-      id: "modulo-j3", nombre: "Módulo 3 junto a Posgrado", tipo: "edificio", corto: "",
-      poligono: [[1229,348],[1270,348],[1270,399],[1229,399]],
-      altura: 15, etiqueta: [1250,374],
-      niveles: 1, fuenteNiveles: "Estimado por su tamaño.", identificado: false,
-      detalle: "Módulo sin letra en el plano. Uso por confirmar."
-    },
-    {
-      id: "modulo-j4", nombre: "Módulo 4 junto a Posgrado", tipo: "edificio", corto: "",
-      poligono: [[1284,348],[1324,348],[1324,399],[1284,399]],
-      altura: 15, etiqueta: [1304,374],
-      niveles: 1, fuenteNiveles: "Estimado por su tamaño.", identificado: false,
-      detalle: "Módulo sin letra en el plano. Uso por confirmar."
-    },
-    {
-      id: "modulo-j5", nombre: "Módulo 5 junto a Posgrado", tipo: "edificio", corto: "",
-      poligono: [[1229,408],[1270,408],[1270,461],[1229,461]],
-      altura: 15, etiqueta: [1250,434],
-      niveles: 1, fuenteNiveles: "Estimado por su tamaño.", identificado: false,
-      detalle: "Módulo sin letra en el plano. Uso por confirmar."
-    },
-    {
-      id: "modulo-j6", nombre: "Módulo 6 junto a Posgrado", tipo: "edificio", corto: "",
-      poligono: [[1284,408],[1324,408],[1324,461],[1284,461]],
-      altura: 15, etiqueta: [1304,434],
-      niveles: 1, fuenteNiveles: "Estimado por su tamaño.", identificado: false,
-      detalle: "Módulo sin letra en el plano. Uso por confirmar."
-    },
-    {
-      id: "estacionamiento-1", nombre: "Estacionamiento principal", tipo: "estacionamiento", corto: "E",
-      poligono: [[151,167],[349,167],[349,449],[270,449],[270,556],[173,590],[173,583],[32,583],[32,352],[151,352]],
-      altura: 0, etiqueta: [199,384],
-      detalle: "Patio entre la Cafetería, los Almacenes y Gobierno."
-    },
-    {
-      id: "estacionamiento-2", nombre: "Estacionamiento junto al Edificio G", tipo: "estacionamiento", corto: "E",
-      poligono: [[34,670],[122,670],[122,912],[34,912]],
-      altura: 0, etiqueta: [78,791],
-      detalle: "Franja junto al lindero."
-    },
-    {
-      id: "estacionamiento-3", nombre: "Estacionamiento de Posgrado", tipo: "estacionamiento", corto: "E",
-      poligono: [[1353,210],[1446,210],[1446,410],[1422,432],[1422,501],[1389,512],[1387,469],[1353,469]],
-      altura: 0, etiqueta: [1398,342],
-      detalle: "Frente al Edificio J."
-    },
-    {
-      id: "via-gobierno", nombre: "Vía de entrada junto a Gobierno", tipo: "andador", corto: "",
-      poligono: [[135,583],[173,590],[173,921],[135,935]],
-      altura: 0, etiqueta: [154,757],
-      detalle: "Paso desde la avenida hacia el estacionamiento principal."
-    },
-    {
-      id: "caseta-1", nombre: "Caseta de Posgrado", tipo: "edificio", corto: "",
-      poligono: [[1359,483],[1386,483],[1386,507],[1359,507]],
-      altura: 15, etiqueta: [1372,495],
-      niveles: 1, fuenteNiveles: "Estimado por su tamaño.", identificado: false,
-      detalle: "Cuadro gris junto a la salida del estacionamiento de Posgrado; se lee como caseta."
-    },
-    {
-      id: "caseta-2", nombre: "Caseta de Gobierno", tipo: "edificio", corto: "",
-      poligono: [[99,919],[122,919],[122,939],[99,939]],
-      altura: 15, etiqueta: [110,929],
-      niveles: 1, fuenteNiveles: "Estimado por su tamaño.", identificado: false,
-      detalle: "Cuadro gris junto a la entrada de vehículos; se lee como caseta."
-    },
-    {
-      id: "jardin-1", nombre: "Jardín detrás de la Biblioteca", tipo: "jardin", corto: "",
-      poligono: [[408,25],[987,25],[987,157],[451,157],[451,212],[408,212]],
-      altura: 0, etiqueta: [689,94],
-      detalle: "Área verde del plano."
-    },
-    {
-      id: "jardin-2", nombre: "Jardín lateral de la Biblioteca", tipo: "jardin", corto: "",
-      poligono: [[408,231],[451,231],[451,287],[623,287],[623,313],[408,313]],
-      altura: 0, etiqueta: [490,288],
-      detalle: "Área verde del plano."
-    },
-    {
-      id: "jardin-3", nombre: "Jardín frente a la Biblioteca", tipo: "jardin", corto: "",
-      poligono: [[667,287],[942,287],[942,311],[667,311]],
-      altura: 0, etiqueta: [804,299],
-      detalle: "Área verde del plano."
-    },
-    {
-      id: "jardin-4", nombre: "Jardín entre B y C", tipo: "jardin", corto: "",
-      poligono: [[408,325],[942,325],[942,394],[408,394]],
-      altura: 0, etiqueta: [675,360],
-      detalle: "Área verde del plano."
-    },
-    {
-      id: "jardin-5", nombre: "Jardín grande de la avenida", tipo: "jardin", corto: "",
-      poligono: [[971,325],[1040,325],[1040,573],[1077,573],[1077,606],[1121,606],[1121,573],[1155,573],[1155,309],[1223,309],[1223,469],[1359,469],[1359,507],[1385,507],[1385,520],[589,785],[589,657],[411,657],[411,552],[945,552],[945,486],[971,486]],
-      altura: 0, etiqueta: [873,573],
-      detalle: "Área verde del plano."
-    },
-    {
-      id: "jardin-6", nombre: "Jardín de Gobierno, parte alta", tipo: "jardin", corto: "",
-      poligono: [[190,599],[276,567],[276,709],[190,709]],
-      altura: 0, etiqueta: [235,646],
-      detalle: "Área verde del plano."
-    },
-    {
-      id: "jardin-7", nombre: "Jardín de Gobierno, parte baja", tipo: "jardin", corto: "",
-      poligono: [[190,723],[276,723],[276,888],[190,917]],
-      altura: 0, etiqueta: [232,813],
-      detalle: "Área verde del plano."
-    },
-    {
-      id: "jardin-8", nombre: "Jardín del Auditorio", tipo: "jardin", corto: "",
-      poligono: [[411,814],[437,812],[565,785],[589,788],[411,847]],
-      altura: 0, etiqueta: [479,814],
-      detalle: "Área verde del plano."
-    },
-    {
-      id: "jardin-9", nombre: "Jardín de Posgrado", tipo: "jardin", corto: "",
-      poligono: [[1268,32],[1437,32],[1437,55],[1268,55]],
-      altura: 0, etiqueta: [1352,44],
-      detalle: "Área verde del plano."
-    },
-    {
-      id: "jardin-10", nombre: "Camellón de los módulos de Posgrado", tipo: "jardin", corto: "",
-      poligono: [[1330,284],[1348,284],[1348,462],[1330,462]],
-      altura: 0, etiqueta: [1339,373],
-      detalle: "Área verde del plano."
-    },
-    {
-      id: "jardin-11", nombre: "Jardín de la esquina", tipo: "jardin", corto: "",
-      poligono: [[28,921],[98,917],[98,944],[28,971]],
-      altura: 0, etiqueta: [60,939],
-      detalle: "Área verde del plano."
-    },
-    {
-      id: "jardin-12", nombre: "Seto del estacionamiento", tipo: "jardin", corto: "",
-      poligono: [[123,676],[132,676],[132,886],[123,886]],
-      altura: 0, etiqueta: [128,781],
-      detalle: "Área verde del plano."
-    },
-    {
-      id: "acceso-gobierno", nombre: "Acceso junto a Gobierno", tipo: "acceso", corto: "Acceso",
-      poligono: [[135,924],[175,910],[179,921],[138,935]],
-      altura: 0, etiqueta: [157,922],
-      detalle: "La vía llega al lindero de la avenida en este punto. El plano no rotula los accesos."
-    },
-    {
-      id: "acceso-posgrado", nombre: "Acceso junto a Posgrado", tipo: "acceso", corto: "Acceso",
-      poligono: [[1387,508],[1424,497],[1428,507],[1390,519]],
-      altura: 0, etiqueta: [1407,508],
-      detalle: "La salida del estacionamiento llega aquí al lindero. El plano no rotula los accesos."
-    }
+    {"id": "edificio-a", "nombre": "Edificio A, Gobierno", "tipo": "edificio", "corto": "A", "poligono": [[313, 698], [307, 750], [498, 772], [504, 720]], "altura": 35, "etiqueta": [406, 735], "niveles": 3, "fuenteNiveles": "Contados en la foto institucional.", "detalle": "Se une por el costado con el Auditorio Central. La fachada tiene muros blancos inclinados con vanos triangulares y zoclo guinda."},
+    {"id": "edificio-b", "nombre": "Edificio B, Aulas", "tipo": "edificio", "corto": "B", "poligono": [[321, 364], [279, 671], [366, 683], [409, 376]], "altura": 26, "etiqueta": [344, 524], "niveles": 2, "fuenteNiveles": "Contados en la foto institucional.", "detalle": "Cuerpo largo de aulas. Muros blancos con trabes guinda, una letra B sobre el muro ciego y mural en el extremo."},
+    {"id": "edificio-c", "nombre": "Edificio C, Biblioteca", "tipo": "edificio", "corto": "C", "poligono": [[215, 648], [258, 359], [184, 348], [141, 637]], "altura": 26, "etiqueta": [199, 498], "niveles": 2, "fuenteNiveles": "Contados en la foto institucional.", "detalle": "Paralelo al B, con jardín de por medio y andador techado de estructura guinda."},
+    {"id": "edificio-d", "nombre": "Edificio D, Servicio Médico y Aulas", "tipo": "edificio", "corto": "D", "poligono": [[289, 230], [279, 299], [427, 321], [437, 252]], "altura": 35, "etiqueta": [358, 276], "niveles": 3, "fuenteNiveles": "Contados en la foto institucional.", "detalle": "Perpendicular a B y C. Ventanas corridas entre trabes y testero blanco con zoclo guinda."},
+    {"id": "edificio-e", "nombre": "Edificio E, Almacenes", "tipo": "edificio", "corto": "E", "poligono": [[66, 694], [56, 775], [103, 781], [114, 700]], "altura": 17, "etiqueta": [85, 738], "niveles": 1, "fuenteNiveles": "Aproximado: bodega sin dato de niveles.", "detalle": "Sobre el lindero opuesto a la avenida."},
+    {"id": "edificio-f", "nombre": "Edificio F, Cafetería", "tipo": "edificio", "corto": "F", "poligono": [[110, 801], [47, 793], [41, 834], [71, 838], [68, 856], [102, 861]], "altura": 17, "etiqueta": [78, 824], "niveles": 1, "fuenteNiveles": "Aproximado: sin dato de niveles.", "detalle": "En la esquina, junto a los módulos y el estacionamiento."},
+    {"id": "edificio-g", "nombre": "Edificio G, Salón de Usos Múltiples", "tipo": "edificio", "corto": "G", "poligono": [[358, 888], [355, 908], [395, 915], [397, 893]], "altura": 17, "etiqueta": [376, 901], "niveles": 1, "fuenteNiveles": "Aproximado: sin dato de niveles.", "detalle": "Entre los dos estacionamientos del extremo."},
+    {"id": "edificio-h", "nombre": "Edificio H, Auditorio Central", "tipo": "edificio", "corto": "H", "poligono": [[498, 701], [509, 613], [453, 606], [443, 695]], "altura": 26, "etiqueta": [476, 654], "niveles": 2, "fuenteNiveles": "Aproximado: un solo recinto, dibujado con la altura de dos pisos.", "detalle": "Planta en abanico unida al Edificio A."},
+    {"id": "edificio-i", "nombre": "Edificio I, Canchas Deportivas", "tipo": "referencia", "corto": "I", "poligono": [[277, 202], [153, 185], [139, 293], [263, 309]], "altura": 0, "etiqueta": [208, 247], "detalle": "El plano le da letra de edificio, pero la leyenda dice canchas. Falta confirmar si tiene cubierta."},
+    {"id": "edificio-j", "nombre": "Edificio J, Posgrado (SEPI)", "tipo": "edificio", "corto": "J", "poligono": [[164, 38], [146, 162], [219, 172], [236, 48]], "altura": 35, "etiqueta": [191, 105], "niveles": 3, "fuenteNiveles": "Directorio de la SEPI ESE: planta baja, primer y segundo piso.", "detalle": "Planta baja con oficinas, biblioteca y auditorio de posgrado; primer piso con salones 1 a 8; segundo piso con laboratorios y cubículos. Fachada de concreto claro con ventana corrida y rampa azul."},
+    {"id": "modulo-f1", "nombre": "Módulo 1 junto a la Cafetería", "tipo": "edificio", "corto": "", "poligono": [[144, 863], [114, 860], [114, 865], [143, 870]], "altura": 17, "etiqueta": [130, 865], "niveles": 1, "fuenteNiveles": "Estimado por su tamaño.", "identificado": false, "detalle": "Módulo sin letra en el plano. Uso por confirmar."},
+    {"id": "modulo-f2", "nombre": "Módulo 2 junto a la Cafetería", "tipo": "edificio", "corto": "", "poligono": [[182, 868], [152, 864], [151, 872], [181, 877]], "altura": 17, "etiqueta": [167, 870], "niveles": 1, "fuenteNiveles": "Estimado por su tamaño.", "identificado": false, "detalle": "Módulo sin letra en el plano. Uso por confirmar."},
+    {"id": "modulo-f3", "nombre": "Módulo 3 junto a la Cafetería", "tipo": "edificio", "corto": "", "poligono": [[215, 873], [185, 869], [184, 878], [214, 883]], "altura": 17, "etiqueta": [200, 876], "niveles": 1, "fuenteNiveles": "Estimado por su tamaño.", "identificado": false, "detalle": "Módulo sin letra en el plano. Uso por confirmar."},
+    {"id": "modulo-f4", "nombre": "Módulo 4 junto a la Cafetería", "tipo": "edificio", "corto": "", "poligono": [[184, 855], [187, 830], [157, 827], [154, 851]], "altura": 17, "etiqueta": [170, 841], "niveles": 1, "fuenteNiveles": "Estimado por su tamaño.", "identificado": false, "detalle": "Módulo sin letra en el plano. Uso por confirmar."},
+    {"id": "modulo-f5", "nombre": "Módulo 5 junto a la Cafetería", "tipo": "edificio", "corto": "", "poligono": [[217, 859], [221, 834], [190, 831], [187, 855]], "altura": 17, "etiqueta": [204, 845], "niveles": 1, "fuenteNiveles": "Estimado por su tamaño.", "identificado": false, "detalle": "Módulo sin letra en el plano. Uso por confirmar."},
+    {"id": "modulo-j1", "nombre": "Módulo 1 junto a Posgrado", "tipo": "edificio", "corto": "", "poligono": [[307, 190], [310, 166], [282, 163], [279, 186]], "altura": 17, "etiqueta": [295, 176], "niveles": 1, "fuenteNiveles": "Estimado por su tamaño.", "identificado": false, "detalle": "Módulo sin letra en el plano. Uso por confirmar."},
+    {"id": "modulo-j2", "nombre": "Módulo 2 junto a Posgrado", "tipo": "edificio", "corto": "", "poligono": [[312, 157], [315, 135], [286, 131], [283, 154]], "altura": 17, "etiqueta": [299, 144], "niveles": 1, "fuenteNiveles": "Estimado por su tamaño.", "identificado": false, "detalle": "Módulo sin letra en el plano. Uso por confirmar."},
+    {"id": "modulo-j3", "nombre": "Módulo 3 junto a Posgrado", "tipo": "edificio", "corto": "", "poligono": [[341, 193], [344, 170], [316, 167], [313, 190]], "altura": 17, "etiqueta": [329, 180], "niveles": 1, "fuenteNiveles": "Estimado por su tamaño.", "identificado": false, "detalle": "Módulo sin letra en el plano. Uso por confirmar."},
+    {"id": "modulo-j4", "nombre": "Módulo 4 junto a Posgrado", "tipo": "edificio", "corto": "", "poligono": [[345, 161], [348, 138], [321, 135], [317, 158]], "altura": 17, "etiqueta": [333, 148], "niveles": 1, "fuenteNiveles": "Estimado por su tamaño.", "identificado": false, "detalle": "Módulo sin letra en el plano. Uso por confirmar."},
+    {"id": "modulo-j5", "nombre": "Módulo 5 junto a Posgrado", "tipo": "edificio", "corto": "", "poligono": [[376, 198], [379, 175], [350, 171], [347, 194]], "altura": 17, "etiqueta": [363, 184], "niveles": 1, "fuenteNiveles": "Estimado por su tamaño.", "identificado": false, "detalle": "Módulo sin letra en el plano. Uso por confirmar."},
+    {"id": "modulo-j6", "nombre": "Módulo 6 junto a Posgrado", "tipo": "edificio", "corto": "", "poligono": [[381, 165], [384, 143], [355, 139], [352, 162]], "altura": 17, "etiqueta": [368, 152], "niveles": 1, "fuenteNiveles": "Estimado por su tamaño.", "identificado": false, "detalle": "Módulo sin letra en el plano. Uso por confirmar."},
+    {"id": "estacionamiento-1", "nombre": "Estacionamiento principal", "tipo": "estacionamiento", "corto": "E", "poligono": [[222, 885], [222, 885], [222, 885], [222, 885], [222, 885], [222, 885], [222, 885], [222, 885], [222, 885], [222, 885], [222, 885], [222, 885], [222, 885], [222, 885], [222, 885], [222, 885], [222, 885], [351, 908], [351, 908], [351, 908], [351, 908], [351, 908], [351, 908], [351, 908], [351, 908], [351, 908], [351, 908], [351, 907], [351, 907], [352, 907], [352, 907], [352, 907], [352, 907], [352, 907], [352, 907], [352, 907], [352, 907], [354, 887], [354, 887], [354, 887], [354, 887], [354, 887], [354, 887], [354, 886], [354, 886], [354, 886], [354, 886], [355, 886], [355, 886], [355, 885], [355, 885], [355, 885], [355, 885], [355, 885], [355, 885], [355, 885], [355, 885], [355, 885], [355, 885], [355, 885], [355, 885], [363, 832], [363, 832], [363, 832], [366, 832], [366, 832], [366, 832], [366, 832], [366, 832], [366, 832], [366, 832], [366, 832], [366, 832], [366, 832], [366, 832], [366, 832], [366, 832], [366, 832], [366, 832], [366, 832], [366, 832], [366, 832], [366, 832], [366, 832], [355, 773], [355, 773], [355, 773], [355, 773], [355, 772], [355, 772], [355, 772], [355, 772], [355, 772], [355, 772], [355, 772], [355, 772], [355, 772], [355, 772], [294, 765], [294, 765], [294, 765], [300, 719], [300, 719], [300, 719], [300, 719], [300, 719], [300, 719], [300, 719], [300, 719], [300, 719], [300, 719], [300, 719], [300, 719], [300, 719], [300, 719], [300, 719], [300, 719], [300, 719], [140, 700], [140, 700], [140, 700], [140, 700], [140, 700], [140, 700], [140, 700], [140, 700], [140, 700], [140, 700], [140, 700], [140, 700], [140, 700], [140, 700], [140, 700], [140, 700], [140, 700], [124, 817], [124, 817], [124, 817], [124, 817], [124, 817], [124, 817], [124, 817], [124, 817], [124, 817], [124, 817], [124, 817], [124, 817], [124, 817], [124, 817], [124, 817], [124, 817], [124, 817], [229, 829], [229, 829], [229, 829]], "altura": 0, "etiqueta": [250, 798], "detalle": "Patio entre la Cafetería, los Almacenes y Gobierno."},
+    {"id": "estacionamiento-2", "nombre": "Estacionamiento junto al Edificio G", "tipo": "estacionamiento", "corto": "E", "poligono": [[546, 884], [546, 884], [546, 884], [546, 884], [546, 884], [546, 884], [546, 884], [546, 884], [546, 884], [546, 884], [546, 884], [546, 884], [546, 884], [546, 884], [546, 884], [546, 884], [545, 884], [408, 868], [408, 868], [408, 868], [408, 868], [408, 868], [408, 868], [408, 868], [408, 868], [408, 868], [408, 868], [408, 868], [408, 868], [408, 868], [408, 868], [408, 868], [408, 868], [408, 868], [401, 916], [401, 916], [401, 916], [401, 916], [401, 916], [401, 916], [401, 916], [402, 916], [402, 916], [402, 916], [402, 916], [402, 916], [402, 916], [402, 916], [402, 916], [402, 916], [402, 916], [460, 927], [460, 927], [539, 936], [539, 936], [539, 936], [539, 936], [539, 936], [539, 936], [539, 936], [539, 936], [539, 936], [539, 936], [539, 936], [539, 936], [539, 936], [539, 936], [539, 936], [539, 936], [539, 936]], "altura": 0, "etiqueta": [474, 901], "detalle": "Franja junto al lindero."},
+    {"id": "estacionamiento-3", "nombre": "Estacionamiento de Posgrado", "tipo": "estacionamiento", "corto": "E", "poligono": [[376, 82], [376, 82], [365, 66], [365, 66], [365, 66], [365, 66], [365, 66], [365, 66], [365, 66], [365, 66], [365, 66], [365, 66], [251, 53], [251, 53], [251, 53], [251, 53], [251, 53], [251, 53], [251, 53], [251, 53], [251, 53], [251, 53], [251, 53], [251, 53], [251, 53], [251, 53], [251, 53], [251, 53], [251, 53], [244, 108], [244, 108], [244, 108], [244, 108], [244, 108], [244, 108], [244, 108], [244, 108], [244, 108], [244, 108], [244, 108], [244, 108], [244, 108], [244, 108], [244, 108], [244, 108], [244, 108], [391, 125], [391, 125], [391, 125], [391, 125], [391, 125], [391, 125], [391, 125], [391, 125], [391, 125], [391, 125], [391, 125], [391, 125], [391, 125], [391, 125], [391, 125], [391, 125], [391, 125], [394, 105], [394, 105], [394, 105], [398, 106], [398, 106], [398, 106], [398, 106], [398, 106], [398, 106], [398, 106], [398, 106], [398, 106], [398, 105], [398, 105], [398, 105], [398, 105], [398, 105], [398, 105], [398, 105], [399, 105], [399, 105], [399, 105], [399, 105], [399, 104], [399, 104], [399, 104], [399, 104], [400, 104], [400, 104], [400, 104], [400, 104], [400, 104], [400, 104], [400, 103], [400, 103], [401, 103], [401, 103], [401, 103], [401, 103], [401, 103], [401, 103], [402, 103], [402, 103], [402, 103], [402, 103], [409, 104], [409, 104], [409, 104], [409, 104], [409, 104], [409, 104], [409, 104], [409, 104], [409, 104], [409, 104], [409, 104], [409, 104], [409, 104], [409, 104], [409, 104], [409, 104], [409, 104], [409, 104], [409, 104], [409, 104], [405, 86], [405, 86], [405, 86], [405, 86], [405, 86], [405, 86], [405, 86], [405, 86], [405, 86], [405, 86], [405, 86], [405, 86], [405, 86], [405, 86], [376, 82]], "altura": 0, "etiqueta": [320, 90], "detalle": "Frente al Edificio J."},
+    {"id": "via-gobierno", "nombre": "Vía de entrada junto a Gobierno", "tipo": "andador", "corto": "", "poligono": [[560, 878], [560, 878], [560, 878], [560, 878], [560, 878], [560, 878], [560, 877], [560, 877], [560, 877], [560, 877], [560, 877], [560, 877], [560, 877], [560, 877], [560, 877], [560, 877], [560, 877], [560, 877], [560, 877], [560, 877], [555, 854], [555, 854], [555, 854], [555, 854], [555, 854], [555, 854], [555, 854], [555, 854], [555, 854], [555, 854], [555, 854], [555, 854], [555, 854], [555, 854], [492, 847], [367, 832], [367, 832], [367, 832], [367, 832], [367, 832], [367, 832], [367, 832], [367, 832], [367, 832], [367, 832], [367, 832], [366, 832], [366, 832], [366, 832], [366, 832], [360, 854], [360, 854], [360, 854], [360, 854], [360, 854], [360, 854], [360, 854], [360, 854], [360, 854], [360, 854], [360, 854], [360, 854], [360, 854], [360, 854], [360, 854], [360, 854], [360, 854], [360, 854], [360, 854], [460, 866]], "altura": 0, "etiqueta": [460, 855], "detalle": "Paso desde la avenida hacia el estacionamiento principal."},
+    {"id": "caseta-1", "nombre": "Caseta de Posgrado", "tipo": "edificio", "corto": "", "poligono": [[412, 124], [409, 108], [402, 107], [400, 123]], "altura": 17, "etiqueta": [406, 116], "niveles": 1, "fuenteNiveles": "Estimado por su tamaño.", "identificado": false, "detalle": "Cuadro gris junto a la salida del estacionamiento de Posgrado; se lee como caseta."},
+    {"id": "caseta-2", "nombre": "Caseta de Gobierno", "tipo": "edificio", "corto": "", "poligono": [[559, 899], [561, 885], [550, 884], [548, 898]], "altura": 17, "etiqueta": [554, 892], "niveles": 1, "fuenteNiveles": "Estimado por su tamaño.", "identificado": false, "detalle": "Cuadro gris junto a la entrada de vehículos; se lee como caseta."},
+    {"id": "jardin-1", "nombre": "Jardín detrás de la Biblioteca", "tipo": "jardin", "corto": "", "poligono": [[173, 646], [173, 646], [173, 646], [173, 646], [173, 646], [173, 646], [173, 646], [173, 646], [173, 646], [173, 646], [173, 646], [173, 646], [173, 646], [173, 646], [173, 646], [173, 646], [173, 646], [141, 641], [141, 641], [140, 641], [140, 641], [140, 641], [140, 641], [140, 640], [140, 640], [139, 640], [139, 640], [139, 640], [139, 640], [139, 640], [139, 640], [138, 640], [138, 640], [138, 639], [138, 639], [138, 639], [138, 639], [138, 639], [138, 639], [138, 638], [138, 638], [137, 638], [137, 638], [137, 637], [137, 637], [137, 637], [137, 637], [137, 637], [137, 637], [137, 636], [137, 636], [180, 347], [180, 347], [180, 347], [180, 347], [180, 347], [180, 347], [180, 346], [180, 346], [181, 346], [181, 346], [181, 345], [181, 345], [181, 345], [181, 345], [181, 345], [181, 345], [181, 345], [181, 345], [181, 345], [181, 345], [181, 345], [181, 345], [181, 345], [181, 345], [181, 345], [185, 322], [185, 322], [185, 322], [185, 322], [185, 321], [185, 321], [185, 321], [185, 321], [185, 321], [185, 321], [184, 321], [184, 321], [184, 321], [184, 321], [184, 321], [184, 321], [184, 321], [110, 313], [110, 313], [110, 313], [110, 313], [110, 313], [110, 313], [110, 313], [110, 313], [110, 313], [110, 313], [109, 313], [109, 313], [109, 313], [109, 313], [109, 313], [109, 313], [109, 313], [64, 655], [64, 655], [64, 655], [64, 655], [64, 655], [64, 655], [64, 655], [64, 655], [64, 655], [64, 655], [64, 655], [64, 655], [64, 655], [64, 655], [64, 655], [64, 655], [64, 655], [170, 668], [170, 668], [170, 668], [170, 668], [170, 668], [170, 668], [170, 668], [170, 668], [170, 668], [170, 668], [170, 668], [170, 668], [170, 668], [170, 668], [170, 668], [170, 668], [170, 668]], "altura": 0, "etiqueta": [124, 492], "detalle": "Área verde del plano."},
+    {"id": "jardin-2", "nombre": "Jardín lateral de la Biblioteca", "tipo": "jardin", "corto": "", "poligono": [[244, 547], [244, 547], [244, 547], [244, 547], [244, 547], [244, 547], [244, 547], [244, 547], [244, 547], [244, 547], [244, 547], [244, 547], [244, 547], [244, 547], [244, 547], [244, 547], [244, 547], [234, 546], [234, 546], [234, 546], [234, 546], [234, 546], [234, 546], [234, 546], [234, 546], [234, 546], [234, 546], [234, 546], [234, 546], [234, 546], [234, 546], [234, 546], [234, 546], [234, 546], [219, 648], [219, 648], [219, 649], [219, 649], [219, 649], [219, 649], [218, 649], [218, 649], [218, 650], [218, 650], [218, 650], [218, 650], [218, 650], [218, 650], [217, 651], [217, 651], [217, 651], [217, 651], [217, 651], [217, 651], [217, 651], [217, 651], [216, 651], [216, 651], [216, 652], [216, 652], [215, 652], [215, 652], [215, 652], [215, 652], [215, 652], [215, 652], [214, 652], [214, 652], [184, 647], [184, 647], [184, 647], [184, 647], [184, 647], [184, 647], [184, 647], [184, 647], [184, 647], [184, 647], [184, 647], [184, 647], [184, 647], [184, 647], [184, 647], [184, 647], [184, 647], [181, 669], [181, 669], [181, 669], [181, 669], [181, 669], [181, 669], [181, 669], [181, 669], [181, 669], [181, 669], [181, 669], [181, 669], [181, 669], [181, 669], [181, 669], [181, 669], [181, 669], [227, 675], [227, 675], [227, 675], [227, 675], [227, 675], [227, 675], [227, 675], [227, 675], [227, 674], [227, 674], [227, 674], [227, 674], [227, 674], [227, 674], [227, 674], [227, 674], [227, 674]], "altura": 0, "etiqueta": [232, 597], "detalle": "Área verde del plano."},
+    {"id": "jardin-3", "nombre": "Jardín frente a la Biblioteca", "tipo": "jardin", "corto": "", "poligono": [[269, 358], [269, 358], [269, 358], [269, 358], [269, 358], [269, 358], [269, 358], [269, 358], [269, 358], [269, 358], [269, 358], [269, 358], [269, 358], [269, 358], [269, 358], [268, 358], [268, 358], [262, 357], [262, 357], [262, 357], [262, 357], [262, 357], [262, 357], [262, 357], [261, 357], [261, 357], [261, 357], [261, 357], [261, 358], [261, 358], [261, 358], [261, 358], [261, 358], [261, 358], [261, 358], [261, 358], [261, 358], [261, 358], [261, 358], [261, 358], [262, 358], [262, 358], [262, 359], [262, 359], [262, 359], [262, 359], [262, 359], [262, 359], [238, 520], [238, 520], [238, 520], [238, 520], [238, 520], [238, 520], [238, 520], [238, 520], [238, 520], [238, 520], [238, 520], [238, 520], [238, 520], [238, 520], [238, 520], [238, 520], [238, 520], [247, 521], [247, 521], [247, 521], [247, 521], [247, 521], [247, 521], [247, 521], [247, 521], [247, 521], [247, 521], [247, 521], [247, 521], [247, 521], [247, 521], [247, 521], [247, 521], [247, 521]], "altura": 0, "etiqueta": [253, 443], "detalle": "Área verde del plano."},
+    {"id": "jardin-4", "nombre": "Jardín entre B y C", "tipo": "jardin", "corto": "", "poligono": [[275, 672], [275, 672], [275, 672], [275, 672], [275, 672], [275, 672], [275, 671], [275, 671], [275, 671], [275, 671], [275, 671], [275, 671], [280, 635], [280, 635], [316, 364], [316, 364], [316, 364], [316, 364], [316, 364], [316, 364], [316, 364], [316, 364], [316, 364], [316, 364], [316, 364], [316, 364], [316, 364], [316, 364], [316, 364], [316, 364], [316, 364], [277, 359], [277, 359], [277, 359], [277, 359], [277, 359], [277, 359], [277, 359], [277, 359], [277, 359], [277, 359], [277, 359], [277, 359], [277, 359], [277, 359], [277, 359], [277, 359], [277, 359], [234, 675], [234, 675], [234, 675], [234, 675], [234, 675], [234, 675], [234, 675], [234, 675], [234, 675], [234, 675], [234, 675], [234, 675], [234, 675], [234, 675], [234, 675], [235, 675], [235, 675], [273, 680], [273, 680], [273, 680], [273, 680], [273, 680], [273, 680], [273, 680], [273, 680], [274, 680], [274, 680], [274, 680], [274, 680], [274, 680], [274, 680], [274, 680], [274, 680], [274, 680]], "altura": 0, "etiqueta": [275, 520], "detalle": "Área verde del plano."},
+    {"id": "jardin-5", "nombre": "Jardín grande de la avenida", "tipo": "jardin", "corto": "", "poligono": [[369, 366], [369, 366], [369, 366], [369, 366], [369, 366], [369, 366], [369, 367], [369, 367], [369, 367], [369, 367], [369, 367], [369, 367], [369, 367], [369, 367], [369, 367], [369, 367], [369, 367], [409, 372], [409, 372], [409, 372], [409, 372], [410, 372], [410, 372], [410, 373], [410, 373], [411, 373], [411, 373], [411, 373], [411, 373], [411, 373], [411, 373], [411, 373], [411, 373], [412, 374], [412, 374], [412, 374], [412, 374], [412, 374], [412, 374], [412, 375], [412, 375], [412, 375], [412, 375], [412, 376], [412, 376], [413, 376], [413, 376], [413, 376], [413, 376], [412, 377], [412, 377], [370, 684], [370, 684], [370, 684], [370, 684], [370, 685], [370, 685], [369, 685], [369, 685], [369, 685], [369, 685], [369, 686], [369, 686], [369, 686], [369, 686], [369, 686], [369, 686], [368, 686], [368, 686], [368, 687], [368, 687], [368, 687], [368, 687], [367, 687], [367, 687], [367, 687], [367, 687], [366, 687], [366, 687], [366, 687], [366, 687], [366, 687], [366, 687], [365, 687], [365, 687], [364, 687], [364, 687], [364, 687], [364, 687], [364, 687], [364, 687], [364, 687], [364, 687], [364, 687], [364, 687], [364, 687], [364, 687], [364, 687], [364, 687], [364, 687], [364, 687], [364, 687], [364, 688], [364, 688], [364, 688], [364, 689], [364, 689], [364, 689], [364, 689], [364, 689], [364, 689], [364, 689], [364, 689], [364, 689], [364, 689], [364, 689], [364, 689], [364, 689], [364, 689], [423, 696], [423, 696], [423, 696], [423, 696], [423, 696], [423, 696], [423, 696], [423, 696], [423, 696], [423, 696], [423, 696], [423, 696], [423, 696], [423, 696], [423, 695], [424, 695], [424, 695], [438, 590], [438, 590], [438, 590], [505, 598], [505, 598], [505, 598], [505, 598], [505, 598], [505, 598], [505, 598], [505, 598], [505, 598], [505, 598], [506, 598], [506, 598], [506, 598], [506, 598], [506, 598], [506, 598], [506, 598], [506, 598], [506, 598], [506, 598], [446, 298], [446, 298], [446, 298], [446, 298], [446, 298], [446, 298], [446, 298], [446, 298], [446, 298], [446, 298], [446, 298], [446, 298], [446, 298], [446, 298], [435, 296], [435, 296], [435, 296], [435, 296], [435, 296], [435, 296], [435, 296], [435, 296], [435, 296], [435, 297], [434, 297], [434, 297], [434, 297], [434, 297], [434, 297], [434, 297], [434, 297], [431, 322], [431, 322], [431, 322], [431, 322], [431, 323], [431, 323], [430, 323], [430, 323], [430, 323], [430, 323], [430, 324], [430, 324], [430, 324], [430, 324], [429, 324], [429, 324], [429, 325], [429, 325], [429, 325], [429, 325], [428, 325], [428, 325], [428, 325], [428, 325], [428, 325], [428, 325], [427, 325], [427, 325], [427, 325], [427, 325], [427, 325], [427, 325], [426, 325], [426, 325], [284, 304], [284, 304], [284, 304], [284, 304], [284, 304], [284, 304], [284, 304], [284, 304], [284, 304], [284, 304], [284, 304], [284, 304], [284, 304], [284, 304], [284, 304], [284, 304], [284, 304], [279, 342], [279, 342], [279, 342], [279, 342], [279, 342], [279, 342], [279, 342], [279, 342], [279, 342], [279, 342], [279, 342], [279, 342], [279, 342], [279, 342], [279, 342], [279, 342], [279, 342], [371, 353], [371, 353], [371, 353]], "altura": 0, "etiqueta": [419, 484], "detalle": "Área verde del plano."},
+    {"id": "jardin-6", "nombre": "Jardín de Gobierno, parte alta", "tipo": "jardin", "corto": "", "poligono": [[442, 779], [442, 779], [442, 779], [442, 779], [442, 779], [442, 779], [442, 779], [442, 779], [442, 779], [442, 779], [442, 779], [442, 779], [442, 779], [442, 779], [442, 779], [442, 779], [442, 779], [362, 770], [362, 770], [362, 770], [362, 770], [362, 770], [362, 770], [362, 770], [362, 770], [362, 770], [362, 770], [362, 770], [362, 770], [362, 770], [362, 770], [362, 770], [362, 770], [362, 770], [362, 770], [362, 770], [362, 770], [373, 823], [373, 823], [373, 823], [373, 823], [373, 823], [373, 823], [373, 823], [373, 823], [373, 823], [373, 823], [373, 823], [373, 823], [373, 823], [373, 823], [435, 830], [435, 830], [435, 830], [435, 830], [435, 830], [435, 830], [435, 830], [435, 830], [436, 830], [436, 830], [436, 830], [436, 830], [436, 830], [436, 830], [436, 830], [436, 830], [436, 830]], "altura": 0, "etiqueta": [403, 799], "detalle": "Área verde del plano."},
+    {"id": "jardin-7", "nombre": "Jardín de Gobierno, parte baja", "tipo": "jardin", "corto": "", "poligono": [[554, 844], [554, 844], [554, 844], [554, 844], [554, 844], [554, 844], [554, 844], [554, 844], [554, 844], [554, 844], [554, 844], [554, 844], [554, 844], [554, 844], [554, 844], [554, 844], [554, 844], [554, 844], [554, 844], [554, 844], [548, 814], [548, 814], [544, 791], [544, 791], [544, 791], [544, 791], [544, 791], [544, 791], [544, 791], [544, 791], [544, 791], [544, 791], [544, 791], [544, 791], [544, 791], [544, 791], [513, 787], [451, 780], [451, 780], [450, 780], [450, 780], [450, 780], [450, 780], [450, 780], [450, 780], [450, 780], [450, 780], [450, 780], [450, 780], [450, 780], [450, 780], [450, 780], [450, 780], [450, 780], [444, 831], [444, 831], [444, 831], [444, 831], [444, 831], [444, 831], [444, 831], [444, 831], [444, 831], [444, 831], [444, 831], [444, 831], [444, 831], [444, 831], [444, 831], [444, 831], [444, 831], [526, 841]], "altura": 0, "etiqueta": [498, 812], "detalle": "Área verde del plano."},
+    {"id": "jardin-8", "nombre": "Jardín del Auditorio", "tipo": "jardin", "corto": "", "poligono": [[511, 627], [511, 627], [511, 627], [511, 627], [511, 627], [511, 627], [511, 627], [511, 627], [511, 627], [511, 627], [511, 627], [511, 627], [511, 627], [511, 627], [511, 627], [511, 627], [511, 627], [511, 627], [511, 627], [511, 627], [511, 627], [511, 627], [511, 627], [511, 627], [511, 627], [511, 627], [511, 627], [511, 627], [511, 627], [511, 627], [510, 635], [510, 635], [510, 635], [514, 691], [514, 691], [513, 706], [513, 706], [513, 706], [513, 706], [513, 706], [513, 706], [513, 706], [513, 706], [513, 706], [513, 706], [513, 706], [513, 706], [513, 706], [513, 706], [513, 706], [513, 706], [527, 708], [527, 708], [527, 708], [527, 708], [527, 708], [527, 708], [527, 708], [527, 708], [527, 708], [527, 708], [527, 708], [527, 708], [527, 708], [527, 708], [527, 708], [527, 708], [527, 708], [527, 708], [527, 708], [527, 707]], "altura": 0, "etiqueta": [517, 678], "detalle": "Área verde del plano."},
+    {"id": "jardin-9", "nombre": "Jardín de Posgrado", "tipo": "jardin", "corto": "", "poligono": [[149, 47], [149, 47], [149, 47], [149, 47], [149, 47], [149, 47], [149, 47], [149, 47], [149, 47], [149, 47], [149, 47], [149, 47], [149, 47], [149, 47], [149, 47], [149, 47], [149, 47], [136, 146], [136, 146], [136, 147], [136, 147], [136, 147], [136, 147], [136, 147], [136, 147], [136, 147], [136, 147], [136, 147], [136, 147], [136, 147], [136, 147], [136, 147], [136, 147], [136, 147], [144, 148], [144, 148], [144, 148], [144, 148], [144, 148], [144, 148], [144, 148], [144, 148], [144, 148], [144, 148], [144, 148], [144, 148], [144, 148], [144, 148], [144, 148], [145, 148], [145, 148], [159, 48], [159, 48], [159, 48], [159, 48], [159, 48], [159, 48], [158, 48], [158, 48], [158, 48], [158, 48], [158, 48], [158, 48], [158, 48], [158, 48], [158, 48], [158, 48], [158, 48]], "altura": 0, "etiqueta": [147, 97], "detalle": "Área verde del plano."},
+    {"id": "jardin-10", "nombre": "Camellón de los módulos de Posgrado", "tipo": "jardin", "corto": "", "poligono": [[387, 128], [387, 128], [387, 128], [387, 128], [387, 128], [387, 128], [387, 128], [387, 128], [387, 128], [387, 128], [387, 128], [387, 128], [387, 128], [387, 128], [387, 128], [387, 128], [387, 128], [286, 116], [286, 116], [286, 116], [286, 116], [286, 116], [286, 116], [286, 116], [286, 116], [286, 116], [286, 116], [285, 116], [285, 116], [285, 116], [285, 116], [285, 116], [285, 116], [285, 116], [284, 127], [284, 127], [284, 127], [284, 127], [284, 127], [284, 127], [284, 127], [284, 127], [284, 127], [284, 127], [284, 127], [284, 127], [284, 127], [284, 127], [284, 127], [284, 127], [284, 127], [385, 139], [385, 139], [385, 139], [385, 139], [385, 139], [385, 139], [385, 139], [385, 138], [385, 138], [385, 138], [385, 138], [385, 138], [385, 138], [385, 138], [385, 138], [385, 138], [385, 138]], "altura": 0, "etiqueta": [335, 127], "detalle": "Área verde del plano."},
+    {"id": "jardin-11", "nombre": "Jardín de la esquina", "tipo": "jardin", "corto": "", "poligono": [[547, 902], [547, 902], [547, 902], [547, 902], [547, 902], [547, 902], [546, 902], [546, 902], [546, 902], [546, 902], [546, 902], [546, 902], [546, 902], [546, 902], [546, 902], [546, 902], [546, 902], [546, 902], [546, 902], [543, 940], [543, 940], [543, 940], [543, 940], [543, 940], [543, 940], [543, 940], [543, 940], [543, 940], [543, 940], [543, 940], [543, 940], [544, 940], [544, 940], [544, 940], [544, 940], [544, 940], [572, 943], [572, 943], [572, 943], [572, 943], [572, 943], [572, 943], [572, 943], [572, 943], [572, 943], [572, 943], [572, 943], [572, 943], [572, 943], [572, 943], [572, 943], [572, 943], [572, 943], [572, 943], [572, 943], [572, 943], [562, 902], [562, 902], [562, 902], [562, 902], [562, 902], [562, 902], [562, 902], [562, 902], [562, 902], [562, 902], [562, 902], [562, 902], [562, 902], [562, 902], [562, 902], [562, 902], [562, 902], [562, 902], [562, 902], [562, 902], [562, 902], [562, 902], [562, 902], [562, 902], [562, 902], [562, 902], [562, 902], [561, 902], [561, 902], [561, 903], [561, 903], [561, 903], [561, 903], [560, 903], [560, 903], [560, 903], [560, 903], [560, 903], [560, 903], [559, 903], [559, 903], [559, 903], [559, 903], [547, 902], [547, 902], [547, 902], [547, 902], [547, 902]], "altura": 0, "etiqueta": [556, 924], "detalle": "Área verde del plano."},
+    {"id": "jardin-12", "nombre": "Seto del estacionamiento", "tipo": "jardin", "corto": "", "poligono": [[532, 876], [532, 876], [532, 876], [532, 876], [532, 876], [532, 876], [532, 876], [532, 876], [532, 876], [532, 876], [532, 876], [532, 876], [532, 876], [532, 876], [532, 876], [532, 876], [531, 876], [412, 862], [412, 862], [412, 862], [412, 862], [412, 862], [412, 862], [412, 862], [412, 862], [412, 862], [412, 862], [412, 862], [412, 862], [412, 862], [412, 862], [412, 862], [412, 862], [412, 862], [412, 867], [412, 867], [412, 867], [412, 867], [412, 867], [412, 867], [412, 867], [412, 867], [412, 867], [412, 867], [412, 867], [412, 867], [412, 867], [412, 867], [412, 867], [412, 867], [412, 867], [531, 881], [531, 881], [531, 881], [531, 881], [531, 881], [531, 881], [531, 881], [531, 881], [531, 881], [531, 881], [531, 881], [531, 881], [531, 881], [531, 881], [531, 881], [531, 881], [531, 881]], "altura": 0, "etiqueta": [472, 872], "detalle": "Área verde del plano."},
+    {"id": "acceso-gobierno", "nombre": "Acceso junto a Gobierno", "tipo": "acceso", "corto": "Acceso", "poligono": [[554, 877], [560, 876], [555, 851], [549, 852]], "altura": 0, "etiqueta": [554, 864], "detalle": "La vía llega al lindero de la avenida en este punto. El plano no rotula los accesos."},
+    {"id": "acceso-posgrado", "nombre": "Acceso junto a Posgrado", "tipo": "acceso", "corto": "Acceso", "poligono": [[416, 108], [423, 107], [419, 83], [413, 85]], "altura": 0, "etiqueta": [418, 96], "detalle": "La salida del estacionamiento llega aquí al lindero. El plano no rotula los accesos."}
   ]
 };
