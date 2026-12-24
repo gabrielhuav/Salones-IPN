@@ -27,6 +27,18 @@ const cola = cajas.filter(k => (k.ok = k.b[2] <= 0.25 || contraEdificio(k))), su
 while (cola.length) { const a = cola.pop(); for (const k of sueltas) if (toca(a.b, k.b)) { sueltas.delete(k); cola.push(k); } }
 assert.equal(sueltas.size, 0, `piezas flotando: ${[...sueltas].slice(0, 5).map(k => k.n + ' ' + k.b.map(v => v.toFixed(1))).join(' | ')}`);
 
+// Anexos observados: ni sobre edificios, construcciones menores, canchas o andadores, ni atravesados por un árbol, un auto o una luminaria.
+const muestras = a => a.flatMap((q, i) => { const b = a[(i + 1) % a.length], n = Math.ceil(Math.hypot(b[0] - q[0], b[1] - q[1])); return Array.from({length: n}, (_, k) => [q[0] + (b[0] - q[0]) * k / n, q[1] + (b[1] - q[1]) * k / n]); });
+const seCruzan = (a, b) => muestras(a).some(p => dentro(p, b)) || muestras(b).some(p => dentro(p, a));
+const ocupado = [...huellas.map(q => ['edificio', q.exterior]), ...piezas.filter(k => /^(Construcciones_menores_techo|Cubierta_|cancha_|pista_|estacionamiento_|plaza_andador_techado|plaza_terraza)/.test(k.nombre) && k.losas).flatMap(k => k.losas.map(l => [k.nombre, l.p]))];
+for (const a of m.entorno.detallesZonas.anexosObservados) {
+  for (const p of a.poligono) assert(dentro(p, predio), `${a.id}: fuera del predio`);
+  for (const [n, q] of ocupado) assert(!seCruzan(a.poligono, q), `${a.id}: se encima con ${n}`);
+  for (const c of m.caminos) for (let i = 1; i < c.puntos.length; i++) for (const p of muestras([c.puntos[i - 1], c.puntos[i]])) assert(!dentro(p, a.poligono) && distancia(p, a.poligono) > (c.tipo === 'servicio' ? 2.5 : 1.2), `${a.id}: lo cruza ${c.osm}`);
+  const sueltos = [...m.entorno.arbolesObservados, ...m.entorno.vida.autos, ...(a.tipo === 'cubierta' ? [] : m.entorno.vida.personas), ...[...m.entorno.mobiliario.luminarias, ...m.entorno.mobiliario.bancas, ...m.entorno.mobiliario.botes].map(p => [p.x, p.z])];
+  for (const p of sueltos) assert(!dentro(p, a.poligono), `${a.id}: algo atravesado en ${p.slice(0, 2)}`);
+}
+
 const deportivas = piezas.filter(k => /^(cancha_|pista_)/.test(k.nombre) && k.losas).flatMap(k => k.losas.map(l => l.p));
 for (const p of m.entorno.arbolesObservados) { assert(dentro(p, predio) && !macizo(p), `árbol mal puesto en ${p}`); for (const a of deportivas) assert(!dentro(p, a) && distancia(p, a) >= p[2] * 0.98, `copa sobre cancha en ${p}`); }
 for (const [x, z] of m.entorno.vida.autos) assert(dentro([x, z], predio) && !macizo([x, z]), `auto mal puesto en ${x},${z}`);

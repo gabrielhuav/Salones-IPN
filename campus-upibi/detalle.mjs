@@ -50,6 +50,8 @@ export function detallar(maqueta) {
     return piezas.get(nombre);
   };
   const enPredio = p => dentroDe(p, predio);
+  // El andador de OSM al sur de Talleres cruzaba el anexo terracota: rodea su lado oriente, donde la imagen aérea muestra la banqueta.
+  for (const c of maqueta.caminos) if (c.osm === 'way/424229307') { const i = c.puntos.findIndex(([x, z]) => Math.abs(x - 35.46) < 0.02 && Math.abs(z + 44.51) < 0.02); if (i > 0) c.puntos.splice(i, 1, [42.6, -47.4], [33.4, -31.8]); }
 
   // ---------------------------------------------------------------- identificación, niveles y patios
   for (const [n, [corto, nombre]] of Object.entries(NOMBRES)) { const e = porId.get(idDe(n)); e.nombre = nombre; e.corto = corto; }

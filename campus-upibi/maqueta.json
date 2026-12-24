@@ -1012,8 +1012,12 @@
      -49.72
     ],
     [
-     35.46,
-     -44.51
+     42.6,
+     -47.4
+    ],
+    [
+     33.4,
+     -31.8
     ],
     [
      21.11,
@@ -2316,7 +2320,7 @@
    [
     -108.5,
     -47.5,
-    3.6
+    2.2
    ],
    [
     -47.5,
@@ -2779,9 +2783,9 @@
     3
    ],
    [
-    -0.5,
+    2.5,
     -50.5,
-    2.2
+    3
    ],
    [
     -39.5,
@@ -11105,23 +11109,23 @@
      "alto": 3.5,
      "azotea": "#ecebe5",
      "zona": "Z24",
-     "nota": "Cubierta ligera blanca junto a los edificios principales.",
+     "nota": "Cubierta ligera blanca junto a los edificios principales. Recolocada el 24-dic-2026 sobre su contorno en la imagen aérea.",
      "poligono": [
       [
-       75.94,
-       -71.79
+       77.4,
+       -76.6
       ],
       [
-       87.97,
-       -61.24
+       89.5,
+       -67.6
       ],
       [
-       80.06,
-       -52.21
+       82.7,
+       -57.4
       ],
       [
-       68.03,
-       -62.76
+       70.2,
+       -67
       ]
      ]
     },
@@ -11131,23 +11135,23 @@
      "alto": 3.5,
      "azotea": "#e6e5df",
      "zona": "Z22",
-     "nota": "Cubierta blanca rectangular al noroeste de la unidad.",
+     "nota": "Cubierta blanca rectangular al noroeste de la unidad. Recolocada el 24-dic-2026 sobre su contorno en la imagen aérea.",
      "poligono": [
       [
-       -92.22,
-       -60.35
+       -101.4,
+       -55.3
       ],
       [
-       -77.19,
-       -47.17
+       -89,
+       -45.8
       ],
       [
-       -83.78,
-       -39.65
+       -93.8,
+       -39
       ],
       [
-       -98.81,
-       -52.83
+       -106,
+       -49.6
       ]
      ]
     },
@@ -11157,23 +11161,35 @@
      "pisos": 1,
      "azotea": "#b86b54",
      "zona": "Z23",
-     "nota": "Construcción baja terracota junto al costado sur del núcleo de aulas.",
+     "nota": "Construcción baja terracota al sur de Talleres, en escuadra. Recolocada el 24-dic-2026 sobre su contorno en la imagen aérea.",
      "poligono": [
       [
-       9.83,
-       -58.47
+       14.8,
+       -57.7
       ],
       [
-       35.4,
-       -36.05
+       29.3,
+       -46.3
       ],
       [
-       26.17,
-       -25.53
+       33.6,
+       -52.4
       ],
       [
-       0.6,
-       -47.95
+       39,
+       -48.4
+      ],
+      [
+       32,
+       -34.6
+      ],
+      [
+       25.2,
+       -40.6
+      ],
+      [
+       11.6,
+       -53.2
       ]
      ]
     }
@@ -11231,9 +11247,9 @@
      "giro": 2.2329
     },
     {
-     "x": 35.84,
-     "z": -46.66,
-     "giro": 2.6373
+     "x": 14.25,
+     "z": -37.51,
+     "giro": 2.8967
     },
     {
      "x": -8,
@@ -11369,6 +11385,11 @@
      "x": 87.33,
      "z": -32.96,
      "giro": -1.6487
+    },
+    {
+     "x": -91.24,
+     "z": -59.41,
+     "giro": 0.7304
     },
     {
      "x": -74.14,
@@ -11538,6 +11559,11 @@
      "giro": 2.4251
     },
     {
+     "x": 20.92,
+     "z": -35.57,
+     "giro": 2.8967
+    },
+    {
      "x": -14.94,
      "z": -35.25,
      "giro": -2.6544
@@ -11688,6 +11714,11 @@
      "x": 102.79,
      "z": -57.35,
      "giro": 2.19
+    },
+    {
+     "x": 19.37,
+     "z": -35.18,
+     "giro": 2.8967
     },
     {
      "x": 120.17,
@@ -12776,6 +12807,12 @@
      -45.24,
      1.1146,
      26
+    ],
+    [
+     24.27,
+     -38.44,
+     4.7412,
+     45
     ],
     [
      9.69,
