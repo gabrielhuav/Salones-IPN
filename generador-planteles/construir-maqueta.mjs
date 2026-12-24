@@ -86,6 +86,8 @@ export async function construir(slug) {
   // Observaciones de la imagen aérea (muestreo-aereo.js) y revisión por 50 zonas (detalles-zonas.json).
   const aerea = await fs.readFile(path.join(carpeta, 'referencia-aerea.json'), 'utf8').then(JSON.parse, () => null);
   const detalles = await fs.readFile(path.join(carpeta, 'detalles-zonas.json'), 'utf8').then(JSON.parse, () => null);
+  // Cuerpos y piezas propias del plantel (arquitectura.js). Sin este archivo la maqueta se arma con el prisma genérico.
+  const arquitectura = await fs.readFile(path.join(carpeta, 'arquitectura.json'), 'utf8').then(JSON.parse, () => null);
   const croquis = await inventarioCroquis(slug);
   const delCroquis = new Map(croquis.elementos.map(e => [e.id, e]));
 
@@ -109,6 +111,9 @@ export async function construir(slug) {
     }
   }
 
+  // Huellas y superficies medidas sobre el plano oficial y colocadas en grados, con id «plano/…» (campus-<slug>/huellas-plano.json). Opcional.
+  const delPlano = await fs.readFile(path.join(carpeta, 'huellas-plano.json'), 'utf8').then(JSON.parse, () => null);
+  if (delPlano) osm.elementos.push(...delPlano.elementos);
   const porOsm = new Map(osm.elementos.map(e => [e.osm, e]));
   const edificios = [];
   const superficies = [];
@@ -147,6 +152,7 @@ export async function construir(slug) {
       ...(e.nota ? {nota: e.nota} : {}),
       ...(e.incluye ? {incluye: e.incluye} : {}),
       ...(e.recorteLat ? {recorteLat: e.recorteLat} : {}),
+      ...(e.fachada ? {fachada: e.fachada} : {}),
       poligonos,
     });
   }
@@ -236,7 +242,8 @@ export async function construir(slug) {
     const c = ajuste.aplicar(centroCroquis(el.poligono));
     extras.push({p: c, ancho: /vehic|port[oó]n|salida/i.test(el.id + ' ' + (el.nombre || '')) ? 7 : 3.5, tipo: /vehic|port[oó]n|salida/i.test(el.id + ' ' + (el.nombre || '')) ? 'servicio' : 'peatonal', delCroquis: el.id});
   }
-  const barda = plantel.sinBarda || plantel.poligono ? null : calcularBarda(predio, caminosCompletos, {extras});
+  const barda = plantel.sinBarda || (plantel.poligono && !plantel.conBarda) ? null : calcularBarda(predio, caminosCompletos, {extras});
+  if (barda && corr.barda) Object.assign(barda, corr.barda);
   const cajonesOsm = calcularCajones(superficies, edificios);
   const anexosZonas = detalles?.anexosObservados ?? [];
   const superficiesExtra = detalles?.superficiesExtra ?? [];
@@ -258,12 +265,14 @@ export async function construir(slug) {
   for (const e of edificios) if (aerea?.azoteas[e.id]) e.azotea = aerea.azoteas[e.id];
   const ilustrativos = aerea ? [] : arbolesIlustrativos({predio, superficies, edificios, caminos, arbolesOsm: arboles, accesos: barda?.accesos ?? []});
   const entorno = {
-    nota: aerea ? 'Derivado de la geometría de OSM con reglas fijas y de observaciones de imagen aérea (arbolado, pasto, pavimento, tono de azotea y revisión por 50 zonas), sin visita: la barda, las líneas de juego y los cajones son aproximaciones.'
+    nota: aerea?.notaEntorno ? aerea.notaEntorno : aerea ? 'Derivado de la geometría de OSM con reglas fijas y de observaciones de imagen aérea (arbolado, pasto, pavimento, tono de azotea y revisión por 50 zonas), sin visita: la barda, las líneas de juego y los cajones son aproximaciones.'
       : 'Derivado de la geometría de OSM con reglas fijas, sin imagen aérea ni visita: la barda, los árboles ilustrativos, las líneas de juego y los cajones son aproximaciones.',
     barda,
     arbolesIlustrativos: ilustrativos,
     ...(aerea ? {arbolesObservados: observados, sueloObservado: {pasto: aerea.pasto, pavimento: aerea.pavimento}} : {}),
     ...(detalles ? {detallesZonas: detalles} : {}),
+    ...(aerea?.fuenteCopas ? {fuenteCopas: aerea.fuenteCopas} : {}),
+    ...(arquitectura ? {arquitectura} : {}),
     canchas: calcularCanchas(superficiesParaCanchas),
     cajones: cajonesOsm,
   };
@@ -271,7 +280,8 @@ export async function construir(slug) {
   entorno.entradas = calcularEntradas(edificios, caminos);
   entorno.mobiliario = mobiliario({predio, edificios, superficies, caminos, entradas: entorno.entradas, barda});
   entorno.casetas = casetas(barda, predio, edificios, superficies);
-  entorno.azoteas = azoteas(edificios);
+  // Una cubierta con forma propia o un entrepiso distinto no llevan tinacos ni cubo ilustrativos.
+  entorno.azoteas = azoteas(edificios.filter(e => !e.fachada?.cubierta && !e.fachada?.entrepiso && !e.fachada?.abierto));
   entorno.guarniciones = guarniciones(superficies, caminos, predio);
   entorno.vida = vida({entorno, caminos, edificios});
   entorno.banquetas = {ancho: 1.8, nota: 'Banqueta de concreto de 1.8 m alrededor de cada construcción: supuesto, como en los planteles de la UAM.'};
@@ -287,6 +297,14 @@ export async function construir(slug) {
     entorno.asta = {punto: puntoEntre(a, b), alto: 15, fuente: corr.asta.fuente};
   }
 
+  // Un edificio descrito en arquitectura.json ya trae sus accesos y su azotea: no recibe la puerta, los tinacos ni el cubo ilustrativos.
+  if (arquitectura) {
+    const propios = new Set(Object.keys(arquitectura.edificios ?? {}));
+    for (const id of propios) if (!edificios.some(e => e.id === id)) throw new Error(`${slug}: arquitectura.json describe ${id}, que no está en la maqueta`);
+    entorno.entradas = entorno.entradas.filter(x => !propios.has(x.id));
+    entorno.azoteas = entorno.azoteas.filter(x => !propios.has(x.id));
+  }
+
   const maqueta = {
     version: 2,
     unidad: {nombre: plantel.nombre, titulo: croquis.titulo, slug, glb: plantel.glb, acento: ACENTO_IPN, origen, plano},
@@ -295,7 +313,7 @@ export async function construir(slug) {
       osm: {base: osm.baseOsm, licencia: osm.licencia},
       croquis: croquis.fuente,
       nota: 'Huellas, superficies y caminos derivados de OpenStreetMap (ODbL). Nombres e IDs del croquis del plantel. Alturas de un entrepiso estimado de 3.4 m. Sin levantamiento de campo.',
-      ...(aerea ? {aerea: aerea.fuente} : {}),
+      ...(aerea ? {aerea: aerea.fuente, ...(aerea.resumen ? {aereaResumen: aerea.resumen} : {})} : {}),
       ...(plantel.nota ? {predio: plantel.nota} : {}),
     },
     predio,

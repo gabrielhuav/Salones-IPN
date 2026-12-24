@@ -1,6 +1,7 @@
 // Escena Three.js de un plantel a partir de campus-<slug>/maqueta.json.
 // Convención de ESCOM: suelo X/Z en metros, altura Y; +X al este (derecha del plano) y −Z al norte (arriba del plano).
 import * as THREE from 'three';
+import {crearArquitectura} from 'arquitectura';
 
 export const COLORES = {
   // Suelo sin pavimentar del predio con el mismo tono que ESCOM (`Predio_aproximado`, #b1be94); lo pavimentado va encima.
@@ -260,7 +261,130 @@ function contornoInterior(anillo, d) {
   return [...a, a[0]];
 }
 
+import {marco} from 'arquitectura';
+
+/** Cubierta con forma sobre el rectángulo de la huella: dosaguas, cuatroaguas, boveda, dientes o lamina (un agua). c: {tipo, alto, vuelo, n, eje}. */
+function cubiertaConForma(anillo, y0, c) {
+  let m = marco(anillo);
+  if (c.eje === 'v') m = {...m, L: m.W, W: m.L, P: (u, v) => marco(anillo).P(v, u)};
+  const v = c.vuelo ?? 0.5, L = m.L / 2 + v, W = m.W / 2 + v, h = c.alto ?? 1.8, pos = [];
+  const p = (a, b, y) => { const [x, z] = m.P(a, b); return [x, y0 + y, z]; };
+  const cara = (...q) => { for (let i = 2; i < q.length; i++) pos.push(...q[0], ...q[i - 1], ...q[i]); };
+  const perfil = q => { for (let i = 1; i < q.length; i++) cara(p(-L, q[i - 1][0], q[i - 1][1]), p(L, q[i - 1][0], q[i - 1][1]), p(L, q[i][0], q[i][1]), p(-L, q[i][0], q[i][1])); for (const s of [-1, 1]) cara(...q.map(([b, y]) => p(s * L, b, y)), ...(c.abierta ? [] : [p(s * L, W, 0), p(s * L, -W, 0)])); };
+  if (c.tipo === 'cuatroaguas') {
+    const t = Math.max(0, L - W);
+    cara(p(-L, -W, 0), p(L, -W, 0), p(t, 0, h), p(-t, 0, h)); cara(p(L, W, 0), p(-L, W, 0), p(-t, 0, h), p(t, 0, h));
+    cara(p(L, -W, 0), p(L, W, 0), p(t, 0, h)); cara(p(-L, W, 0), p(-L, -W, 0), p(-t, 0, h));
+  } else if (c.tipo === 'boveda') perfil(Array.from({length: 13}, (_, i) => [-W + 2 * W * i / 12, h * Math.sin(Math.PI * i / 12)]));
+  else if (c.tipo === 'dientes') {
+    const n = c.n ?? Math.max(2, Math.round(m.L / 6)), d = 2 * L / n;
+    for (let i = 0; i < n; i++) { const a = -L + d * i, b = a + d; cara(p(a, -W, h), p(b, -W, 0.1), p(b, W, 0.1), p(a, W, h)); cara(p(a, -W, 0), p(a, W, 0), p(a, W, h), p(a, -W, h)); for (const s of [-1, 1]) cara(p(a, s * W, 0), p(b, s * W, 0), p(a, s * W, h)); }
+  } else if (c.tipo === 'lamina') perfil([[-W, 0.15], [W, h]]);
+  else perfil([[-W, 0], [0, h], [W, 0]]);
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.computeVertexNormals();
+  return g;
+}
+
+/**
+ * Cuerpo con fachada propia sobre cualquier huella (correspondencia.json → edificios[].fachada). Cada lado se elige por su orientación.
+ * f: {muro, marco, antepecho, banda, zocalo, remate, lados: {n, s, e, o}, pb, modulo, entrepiso, cubierta, abierto, fuente}
+ * Tratamientos: ventanas, cinta, reticula, corredor, vidrio, parteluces, ciego. `pb` cambia sólo la planta baja.
+ */
+function cuerpoConFachada(e, alturaPiso) {
+  const f = e.fachada, g = new THREE.Group(), id = e.id, ep = f.entrepiso ?? alturaPiso, alto = e.pisos * ep;
+  g.name = `Edificio_${id}`;
+  g.userData = {id, nombre: e.nombre, pisos: e.pisos, ...(f.fuente ? {fuente: f.fuente} : {})};
+  const muroColor = f.muro ?? COLORES.muro, marcoColor = f.marco ?? '#d9d3c6', techo = tonoAzotea(e.azotea), DOBLE = {extra: {side: THREE.DoubleSide}};
+  if (f.abierto) {
+    // Techumbre sobre apoyos, sin muros (kioscos, canchas techadas, sombras).
+    const col = [];
+    for (const p of e.poligonos) { const m = marco(p.exterior), sep = f.abierto.cada ?? 5, nu = Math.max(1, Math.round(m.L / sep)), nv = f.abierto.lados === 'largos' ? 1 : Math.max(1, Math.round(m.W / sep)), s = f.abierto.seccion ?? 0.35;
+      for (let i = 0; i <= nu; i++) for (let j = 0; j <= nv; j++) { if (i && i < nu && j && j < nv) continue; const [x, z] = m.P((i / nu - 0.5) * (m.L - s), (j / nv - 0.5) * (m.W - s)); col.push({x, z, ancho: s, fondo: s, base: 0, alto, giro: m.giro}); }
+      g.add(malla(cubiertaConForma(p.exterior, alto, {tipo: 'boveda', ...f.cubierta, abierta: true}), f.cubierta?.color ?? techo, `Cubierta_forma_${id}`, DOBLE)); }
+    g.add(malla(cajas(col), f.abierto.color ?? '#9a9d9f', `Apoyos_${id}`));
+    if (f.piso) g.add(losa(e.poligonos, 0.16, f.piso, `plaza_piso_${id}`));
+    return g;
+  }
+  g.add(prisma(e.poligonos, 0, alto, techo, muroColor, `Volumen_${id}`, true));
+  const L = {vidrio: [], marco: [], ante: [], banda: [], col: [], perfil: [], puerta: [], losas: [], lama: [], junta: []};
+  const superficie = e.poligonos.reduce((s, p) => s + Math.abs(areaAnillo(p.exterior)), 0);
+  for (const p of e.poligonos) for (const anillo of [p.exterior, ...(p.interiores ?? [])]) for (let i = 0; i < anillo.length; i++) {
+    const a = anillo[i], b = anillo[(i + 1) % anillo.length], l = Math.hypot(b[0] - a[0], b[1] - a[1]);
+    if (l < 1.2) continue;
+    const ux = (b[0] - a[0]) / l, uz = (b[1] - a[1]) / l, giro = Math.atan2(uz, ux);
+    let nx = uz, nz = -ux;
+    const q = [(a[0] + b[0]) / 2 + nx * 0.2, (a[1] + b[1]) / 2 + nz * 0.2];
+    if (dentro(q, p.exterior) && !(p.interiores ?? []).some(h => dentro(q, h))) { nx = -nx; nz = -nz; }
+    const lado = Math.abs(nx) > Math.abs(nz) ? (nx > 0 ? 'e' : 'o') : (nz > 0 ? 's' : 'n');
+    let s = f.lados?.[lado] ?? f.lados?.todos ?? 'ventanas';
+    if (typeof s === 'string') s = {t: s};
+    // Caja pegada al paño: t a lo largo, sale metros hacia fuera.
+    const caja = (lista, t, largo, sale, grueso, y0, y1) => { if (largo > 0.03 && y1 > y0) lista.push({x: a[0] + ux * t + nx * (sale - grueso / 2), z: a[1] + uz * t + nz * (sale - grueso / 2), ancho: largo, fondo: grueso, base: y0, alto: y1 - y0, giro}); };
+    const mod = s.modulo ?? f.modulo ?? 3.3, n = Math.max(1, Math.round(l / mod)), w = l / n, medio = l / 2;
+    const corre = (lista, sale, grueso, y0, y1) => caja(lista, medio, l + (grueso > 0.5 ? 0 : 0.02), sale, grueso, y0, y1);
+    for (let k = 0; k < e.pisos; k++) {
+      const y = k * ep, yt = y + ep, t = k === 0 && (s.pb ?? f.pb) ? (s.pb ?? f.pb) : s.t;
+      if (k) corre(L.banda, 0.12, 0.24, y - 0.2, y + 0.16);
+      if (t === 'ciego' || l < 2.2) { if (k === 0 && l > 6 && s.junta !== false) for (let j = 1; j < Math.round(l / 6); j++) caja(L.junta, j * l / Math.round(l / 6), 0.06, 0.03, 0.06, 0.6, alto); continue; }
+      if (t === 'vidrio') {
+        caja(L.vidrio, medio, l - 0.3, 0.05, 0.1, y + 0.12, yt - 0.35);
+        const c = Math.max(2, Math.round(l / 1.5)); for (let j = 0; j <= c; j++) caja(L.perfil, 0.15 + (l - 0.3) * j / c, 0.08, 0.1, 0.2, y + 0.12, yt - 0.35);
+        for (const h of [0.95, 2.25]) caja(L.perfil, medio, l - 0.3, 0.1, 0.18, y + h, y + h + 0.07);
+        continue;
+      }
+      if (t === 'cinta' || t === 'parteluces') {
+        const y0 = y + (t === 'cinta' ? 1.0 : 0.7), y1 = yt - 0.55;
+        caja(L.vidrio, medio, l - 0.5, 0.05, 0.1, y0, y1);
+        if (t === 'cinta') { const c = Math.max(2, Math.round(l / 1.3)); for (let j = 0; j <= c; j++) caja(L.perfil, 0.25 + (l - 0.5) * j / c, j % 4 ? 0.06 : 0.2, 0.1, 0.18, y0, y1); caja(L.perfil, medio, l - 0.5, 0.1, 0.16, y0 + (y1 - y0) * 0.62, y0 + (y1 - y0) * 0.62 + 0.06); }
+        else { for (let h = y0 + 0.1; h < y1; h += 0.42) caja(L.lama, medio, l - 0.3, 0.32, 0.5, h, h + 0.07); for (let j = 0; j <= n; j++) caja(L.marco, Math.min(l - 0.12, Math.max(0.12, j * w)), 0.24, 0.3, 0.62, y, yt); }
+        corre(L.ante, 0.08, 0.2, y0 - 0.12, y0); corre(L.ante, 0.08, 0.2, y1, y1 + 0.12);
+        continue;
+      }
+      if (t === 'corredor') {
+        const v = s.vuelo ?? 1.7;
+        for (let j = 0; j < n; j++) { const c = (j + 0.5) * w; if (j % 2) caja(L.puerta, c - w * 0.28, 1, 0.04, 0.1, y + (k ? 0.16 : 0.1), y + 2.25); caja(L.vidrio, j % 2 ? c + w * 0.16 : c, j % 2 ? w * 0.5 : w - 0.5, 0.05, 0.1, y + 1.15, y + 2.45); }
+        caja(L.losas, medio, l, v, v, yt - 0.28, yt - 0.02);
+        for (let j = 0; j <= n; j++) caja(L.col, Math.min(l - 0.16, Math.max(0.16, j * w)), 0.3, v - 0.05, 0.32, y, yt - 0.28);
+        if (k) { const r = v - 0.02; for (const h of [0.42, 0.74, 1.06]) caja(L.perfil, medio, l, r, 0.07, y + h, y + h + 0.06); const c = Math.round(l / 1.6); for (let j = 0; j <= c; j++) caja(L.perfil, Math.min(l - 0.04, Math.max(0.04, l * j / c)), 0.06, r, 0.06, y, y + 1.06); }
+        continue;
+      }
+      if (t === 'reticula') {
+        for (let j = 0; j < n; j++) { const c = (j + 0.5) * w; caja(L.ante, c, w - 0.3, 0.1, 0.2, y + (k ? 0.16 : 0), y + 1.0); caja(L.vidrio, c, w - 0.3, 0.05, 0.1, y + 1.0, yt - 0.5); for (const d of [-0.17, 0.17]) caja(L.perfil, c + w * d, 0.07, 0.1, 0.16, y + 1.0, yt - 0.5); caja(L.perfil, c, w - 0.3, 0.1, 0.16, y + 2.15, y + 2.21); }
+        for (let j = 0; j <= n; j++) caja(L.marco, Math.min(l - 0.17, Math.max(0.17, j * w)), 0.34, 0.24, 0.5, y, yt);
+        corre(L.marco, 0.2, 0.42, yt - 0.5, yt - 0.06);
+        continue;
+      }
+      for (let j = 0; j < n; j++) {
+        const c = (j + 0.5) * w, an = Math.min(w - 0.7, s.vano ?? 2.4), y0 = y + (superficie < 60 ? 1.1 : 1.0), y1 = Math.min(yt - 0.6, y0 + (s.altoVano ?? 1.5));
+        if (an < 0.5) continue;
+        if (k === 0 && s.puertas?.includes(j)) { caja(L.puerta, c, 1.8, 0.05, 0.1, 0.05, 2.4); caja(L.marco, c, 2.1, 0.12, 0.2, 2.4, 2.52); continue; }
+        caja(L.vidrio, c, an, 0.05, 0.1, y0, y1);
+        for (const d of [-0.5, 0, 0.5]) caja(L.perfil, c + an * d, 0.07, 0.09, 0.15, y0, y1);
+        caja(L.marco, c, an + 0.24, 0.13, 0.26, y0 - 0.12, y0); caja(L.marco, c, an + 0.24, 0.1, 0.2, y1, y1 + 0.1);
+      }
+    }
+  }
+  const poner = (l, color, nombre, op) => { if (l.length) g.add(malla(cajas(l), color, nombre, op)); };
+  poner(L.vidrio, f.vidrio ?? COLORES.ventana, `Ventanas_${id}`, {sombra: false, extra: {roughness: 0.35}});
+  poner(L.ante, f.antepecho ?? muroColor, `Antepecho_${id}`); poner(L.marco, marcoColor, `Marco_concreto_${id}`);
+  poner(L.banda, f.banda ?? COLORES.banda, `Losas_${id}`); poner(L.losas, f.losa ?? '#dcd7cb', `Losa_corredor_${id}`);
+  poner(L.col, f.columna ?? marcoColor, `Columnas_${id}`); poner(L.perfil, f.perfil ?? '#c9cdcf', `Canceleria_perfil_${id}`, {sombra: false});
+  poner(L.puerta, f.puerta ?? COLORES.puerta, `Puertas_${id}`); poner(L.lama, f.lama ?? '#4a4d50', `Parteluz_lama_${id}`); poner(L.junta, '#c9c2b4', `Junta_${id}`, {sombra: false});
+  g.add(malla(franjas(e.poligonos, [[0, f.altoZocalo ?? 0.5]], 0.14), f.zocalo ?? COLORES.zocalo, `Zocalo_${id}`, {extra: {side: THREE.DoubleSide}}));
+  if (f.cubierta) for (const p of e.poligonos) {
+    if (f.cubierta.tipo === 'escalonada') { const n = f.cubierta.n ?? 3, d = f.cubierta.paso ?? 2.6, h = (f.cubierta.alto ?? 2.4) / n; for (let k = 1; k <= n; k++) g.add(prisma([{exterior: contornoInterior(p.exterior, d * k).slice(0, -1)}], alto + h * (k - 1), h, f.cubierta.color ?? techo, f.cubierta.canto ?? muroColor, `Cubierta_escalon_${id}_${k}`, true)); }
+    else g.add(malla(cubiertaConForma(p.exterior, alto, f.cubierta), f.cubierta.color ?? techo, `Cubierta_forma_${id}`, DOBLE));
+  }
+  if (!f.cubierta || f.cubierta.tipo === 'escalonada') {
+    const bordes = e.poligonos.map(p => contornoInterior(p.exterior, 0.13));
+    g.add(malla(muro(bordes, 0.26, alto, f.altoPretil ?? 0.7), f.pretil ?? muroColor, `Pretil_${id}`), malla(muro(bordes, 0.4, alto + (f.altoPretil ?? 0.7), f.remate ? 0.28 : 0.07), f.remate ?? COLORES.albardilla, `Albardilla_${id}`));
+  }
+  return g;
+}
+
 function edificio(e, alturaPiso) {
+  if (e.fachada) return cuerpoConFachada(e, alturaPiso);
   const grupo = new THREE.Group();
   grupo.name = `Edificio_${e.id}`;
   grupo.userData = {id: e.id, nombre: e.nombre, pisos: e.pisos};
@@ -349,10 +473,10 @@ function geometriaCopa() {
 }
 
 /** Arbolado observado en la imagen aérea: puntos [x, z, radio]. Mallas indexadas y con normales compartidas, porque son cientos por plantel. */
-function arboladoObservado(puntos) {
+function arboladoObservado(puntos, fuente) {
   const grupo = new THREE.Group();
   grupo.name = 'Vegetacion_observada';
-  grupo.userData = {nota: 'Copas estimadas en Esri World Imagery; no son un inventario de árboles.'};
+  grupo.userData = {nota: fuente ? `Copas estimadas (${fuente}); no son un inventario de árboles.` : 'Copas estimadas en Esri World Imagery; no son un inventario de árboles.'};
   const base = new THREE.IcosahedronGeometry(1, 1).getAttribute('position'), verts = [], caras = [], indice = new Map();
   for (let i = 0; i < base.count; i++) {
     const v = [base.getX(i), base.getY(i), base.getZ(i)], k = v.map(n => n.toFixed(3)).join();
@@ -360,9 +484,10 @@ function arboladoObservado(puntos) {
     caras.push(indice.get(k));
   }
   const tonos = COLORES.follaje.map(() => ({p: [], n: [], i: []})), T = {p: [], n: [], i: []};
-  for (const [x, z, r] of puntos) {
+  for (const [x, z, r, altura] of puntos) {
     const azar = azarDe(semillaDe([x, z])), C = tonos[Math.floor(azar() * tonos.length)];
-    const tronco = 1.6 + r * 0.55 + azar() * 0.8, alto = r * (0.78 + azar() * 0.3), cy = tronco + alto * 0.7, b0 = C.p.length / 3, giro = azar() * 6.28, c = Math.cos(giro), s = Math.sin(giro);
+    // Con altura medida (cuarto valor de la copa) el árbol llega a esa altura; sin ella se estima con el radio, como antes.
+    const a1 = azar(), a2 = azar(), alto = altura ? Math.min(altura * 0.42, r * 1.55) : r * (0.78 + a2 * 0.3), tronco = altura ? Math.max(1.2, altura - alto * 1.7) : 1.6 + r * 0.55 + a1 * 0.8, cy = tronco + alto * 0.7, b0 = C.p.length / 3, giro = azar() * 6.28, c = Math.cos(giro), s = Math.sin(giro);
     for (const [vx, vy, vz] of verts) {
       const bulto = 0.84 + azar() * 0.3, px = (vx * c - vz * s) * bulto, pz = (vx * s + vz * c) * bulto, py = vy * bulto * (vy < 0 ? 0.62 : 1);
       C.p.push(x + px * r, cy + py * alto, z + pz * r);
@@ -552,7 +677,7 @@ function entornoTres(maqueta, mundo) {
   if (ent.banquetas) {
     const g = new THREE.Group(); g.name = 'Banquetas'; g.userData = {nota: ent.banquetas.nota};
     for (const e of maqueta.edificios) {
-      if (e.tipo === 'cubierta') continue;
+      if (e.tipo === 'cubierta' || ent.arquitectura?.edificios?.[e.id]?.sinBanqueta) continue;
       const pol = e.poligonos.map(p => ({exterior: ensanchar(p.exterior, ent.banquetas.ancho), interiores: [p.exterior]}));
       g.add(prisma(pol, 0, 0.15, COLORES.banqueta, COLORES.guarnicion, `Banqueta_${e.id}`));
     }
@@ -911,6 +1036,8 @@ function entornoTres(maqueta, mundo) {
 
 const CAPAS = {jardin: 0.06, estacionamiento: 0.08, plaza: 0.1, cancha: 0.14, pista: 0.12, alberca: 0.16};
 
+const ARQUITECTURA = crearArquitectura({COLORES, cajas, cajasColor, cilindros, malla, muro, losa, prisma, cintas, material, tonoAzotea, dentro});
+
 /** Construye el mundo del plantel. Devuelve el grupo exportable y datos para el visor. */
 export function construirMundo(maqueta) {
   const mundo = new THREE.Group();
@@ -946,7 +1073,8 @@ export function construirMundo(maqueta) {
 
   const edificios = new THREE.Group();
   edificios.name = 'Edificios';
-  for (const e of maqueta.edificios) edificios.add(edificio(e, maqueta.alturaPiso));
+  const arq = maqueta.entorno?.arquitectura;
+  for (const e of maqueta.edificios) edificios.add((arq && ARQUITECTURA.edificio(e, arq)) || edificio(e, maqueta.alturaPiso));
   mundo.add(edificios);
   mundo.add(arboles(maqueta.arboles, 'Vegetacion', COLORES.copa));
 
@@ -956,7 +1084,7 @@ export function construirMundo(maqueta) {
   for (const [lista, y, color, nombre] of [[ent.sueloObservado?.pavimento, 0.022, COLORES.pavimentoObservado, 'Pavimento_observado'], [ent.sueloObservado?.pasto, 0.042, COLORES.jardin, 'Pasto_observado']]) {
     if (lista?.length) superficies.add(losa(lista, y, color, nombre));
   }
-  if (ent.arbolesObservados?.length) mundo.add(arboladoObservado(ent.arbolesObservados));
+  if (ent.arbolesObservados?.length) mundo.add(arboladoObservado(ent.arbolesObservados, ent.fuenteCopas));
   if (ent.arbolesIlustrativos?.length) {
     const g = arboles(ent.arbolesIlustrativos, 'Vegetacion_ilustrativa', COLORES.copaIlustrativa);
     g.userData = {nota: 'Árboles ilustrativos repartidos en los jardines de OSM; no son un inventario.'};
@@ -987,7 +1115,7 @@ export function construirMundo(maqueta) {
     const b = ent.barda, g = new THREE.Group();
     g.name = 'Barda_perimetral';
     g.userData = {nota: b.supuesto, accesos: b.accesos};
-    const m = new THREE.Mesh(muro(b.tramos, b.grueso, 0, b.alto), material(COLORES.barda));
+    const reja = b.reja, m = new THREE.Mesh(muro(b.tramos, b.grueso, 0, reja ? reja.murete ?? 0.6 : b.alto), material(reja?.colorMurete ?? COLORES.barda));
     m.name = 'Barda'; m.castShadow = true; m.receiveShadow = true;
     // Pilastras cada 4 m a lo largo de cada tramo.
     const pil = [];
@@ -1001,11 +1129,18 @@ export function construirMundo(maqueta) {
       const [x, z] = t[t.length - 1]; pil.push({x, z, ancho: 0.42, fondo: 0.42, alto: b.alto + 0.15, giro: 0});
     }
     const p = new THREE.Mesh(cajas(pil), material(COLORES.pilastra)); p.name = 'Pilastras'; p.castShadow = true;
+    if (reja) {
+      // Reja: murete bajo, barrotes cada 40 cm y dos largueros.
+      const y0 = reja.murete ?? 0.6, bar = [];
+      for (const t of b.tramos) for (let i = 1; i < t.length; i++) { const [ax, az] = t[i - 1], [bx, bz] = t[i], l = Math.hypot(bx - ax, bz - az), n = Math.floor(l / 0.4), giro = Math.atan2(bz - az, bx - ax); for (let k = 0; k <= n; k++) bar.push({x: ax + (bx - ax) * k / (n || 1), z: az + (bz - az) * k / (n || 1), ancho: 0.05, fondo: 0.05, base: y0, alto: b.alto - y0, giro}); }
+      g.add(malla(cajas(bar), reja.color, 'Reja_barrotes'), malla(muro(b.tramos, 0.07, y0 + 0.15, 0.07), reja.color, 'Reja_larguero_bajo'), malla(muro(b.tramos, 0.07, b.alto - 0.2, 0.07), reja.color, 'Reja_larguero_alto'));
+    }
     g.add(m, p);
     mundo.add(g);
   }
 
   entornoTres(maqueta, mundo);
+  if (arq) mundo.add(ARQUITECTURA.conjunto(arq));
 
   const alturaMaxima = Math.max(...maqueta.edificios.map(e => (e.tipo === 'cubierta' ? 4 : e.pisos * maqueta.alturaPiso)));
   mundo.add(marca(maqueta, alturaMaxima + 4));

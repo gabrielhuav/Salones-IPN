@@ -2,7 +2,7 @@
 // La cuadrícula de 5 × 10 sobre el recuadro deja zonas fuera del predio cuando el terreno es irregular;
 // aquí se corta el polígono en mitades sucesivas, siempre a lo largo de su lado mayor.
 // Sirve en unidades del croquis (mapa.js) y en metros (maqueta.json). Sin dependencias.
-import {area, centroide} from './geometria.mjs';
+import {area, centroide} from '../generador-planteles/geometria.mjs';
 
 /** Parte del anillo con coordenada `eje` menor o igual que `corte` (lado = 1) o mayor o igual (lado = −1). */
 function semiplano(anillo, eje, corte, lado) {

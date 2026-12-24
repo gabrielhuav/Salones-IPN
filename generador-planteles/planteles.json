@@ -56,5 +56,14 @@
     "adicionales": [
       "way/167558032"
     ]
+  },
+  "eseo": {
+    "nombre": "ESEO",
+    "glb": "ESEO_IPN.glb",
+    "centro": [19.45336, -99.17070],
+    "radioGrados": 0.0012,
+    "areas": [
+      "way/80790569"
+    ]
   }
 }
