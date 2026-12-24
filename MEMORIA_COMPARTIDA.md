@@ -198,3 +198,11 @@ Petición de Gabriel: sumar las demás escuelas de la Unidad Adolfo López Mateo
 - **Analogías:** los edificios 6 a 9 y el resto del Z siguen a los 1 a 5 y Z de ESIME, de la misma planta. Falta confirmar sus niveles en campo.
 - **Límite por decidir:** el polígono de trabajo de ESIME Zacatenco cruza la mitad sur del edificio de la ESIT (unos 3 970 m²). ESIME no dibuja ese edificio, así que no está repetido.
 - **Alcance:** no entran todavía a la app ni a la portada del sitio. Al fusionar sí aparecerían en `mapas/modelos/`. Los siete planteles anteriores no cambian. No aplica a Salones UAM.
+
+## Escuelas de la zona de Ticomán · 24 de diciembre de 2026
+
+Petición de Gabriel: hacer las escuelas del IPN que faltan y revisar cada una en 50 zonas con el detalle de Salones UAM. Se agregan **ESIA Ticomán, EST, ENMyH y ENBA** al croquis web y al visor de maquetas.
+
+- **Fuentes:** Overture Maps `2026-12-16.0` (OSM y Microsoft), Google Open Buildings v3 para contrastar y el croquis oficial de cada escuela. No se guarda ninguna imagen.
+- **Zonas:** 50 de igual área por predio, todas adentro, con tabla de fuente, contraste, cambio y pendiente en `REVISION_50_ZONAS_2026-12-24.md`.
+- **Pendiente:** el muestreo aéreo del arbolado y las azoteas, y el alta de las cuatro escuelas en el enum `Unidad` de la app. Salones UAM no cambia.

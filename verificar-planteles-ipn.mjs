@@ -72,6 +72,32 @@ assert(!/<script[^>]+src=/.test(visor) && !visor.includes('data-solo-servido'), 
 const incrustados = JSON.parse(visor.match(/window\.PLANTELES_EMBEBIDOS=(.*?);<\/script>/s)[1]);
 assert.deepEqual(incrustados.planteles, planteles, 'Visor autónomo: planteles al día (node generador-planteles/construir-visor.mjs)');
 
+/** Planteles de Overture: 50 zonas que cubren el predio, árboles fuera de canchas, piezas apoyadas y huellas con fuente. */
+async function revisarOverture(slug, maqueta, arboles) {
+  const {zonas} = await leerJson(`campus-${slug}/zonas.json`);
+  const area = a => Math.abs(a.reduce((s, [x1, z1], i) => { const [x2, z2] = a[(i + 1) % a.length]; return s + x1 * z2 - x2 * z1; }, 0)) / 2;
+  assert.equal(zonas.length, 50, `${slug}: 50 zonas`);
+  const total = maqueta.predio.reduce((s, a) => s + area(a), 0), cubierto = zonas.reduce((s, z) => s + z.areaM2, 0);
+  assert(Math.abs(total - cubierto) < total * 0.01 && zonas.every(z => z.areaM2 > 0), `${slug}: las zonas cubren el predio`);
+  const detalles = maqueta.entorno.detallesZonas;
+  const canchas = [...maqueta.superficies.filter(s => ['cancha', 'pista'].includes(s.tipo)).flatMap(s => s.poligonos.map(p => p.exterior)), ...detalles.superficiesExtra.filter(s => s.tipo === 'cancha').map(s => s.poligono)];
+  for (const p of arboles) assert(!canchas.some(c => puntoEnAnillo(p, c)), `${slug}: árbol sobre una cancha en ${p}`);
+  for (const e of maqueta.edificios) assert(e.osm.length || (e.fuenteHuella && e.aproximado), `${slug}: ${e.id} sin fuente de huella`);
+  // Banquetas por fuera: dentro del predio, sin pisar canchas ni otras construcciones.
+  for (const b of maqueta.entorno.banquetas.tramos ?? []) for (const t of b.tramos) for (const [, q] of t) {
+    assert(maqueta.predio.some(a => puntoEnAnillo(q, a)), `${slug}: banqueta de ${b.edificio} fuera del predio en ${q}`);
+    assert(!canchas.some(c => puntoEnAnillo(q, c)), `${slug}: banqueta de ${b.edificio} sobre una cancha en ${q}`);
+    assert(!maqueta.edificios.some(e => e.poligonos.some(p => puntoEnAnillo(q, p.exterior))), `${slug}: banqueta de ${b.edificio} dentro de una construcción en ${q}`);
+  }
+  // Nada flota: cada pieza toca el suelo, una azotea u otra pieza de su grupo.
+  const techos = new Set([0, ...maqueta.edificios.map(e => e.pisos * maqueta.alturaPiso)].map(y => y.toFixed(2)));
+  for (const p of detalles.piezas ?? []) {
+    const base = p.base ?? 0;
+    const apoyo = techos.has(base.toFixed(2)) || p.adosada || detalles.piezas.some(q => q !== p && q.grupo === p.grupo && (q.base ?? 0) <= base + 0.01 && (q.base ?? 0) + q.alto >= base - 0.02);
+    assert(apoyo, `${slug}: pieza flotante en ${p.grupo}`);
+  }
+}
+
 const resumen = [];
 for (const [slug, plantel] of Object.entries(planteles)) {
   const dir = `campus-${slug}/`;
@@ -104,12 +130,15 @@ for (const [slug, plantel] of Object.entries(planteles)) {
     const {verificarTraza} = await import(new URL(plantel.propio.replace('construir.mjs', 'verificar-traza.mjs'), raiz));
     verificarTraza(maqueta, assert);
   } else {
-  const aerea = await leerJson(dir + 'referencia-aerea.json');
-  const obs = maqueta.entorno.arbolesObservados;
-  // Un predio sin copas observadas (UPIIZ, en zona semiárida) no lleva árboles.
-  assert(obs && (obs.length || !aerea.copas.length) && obs.length <= aerea.copas.length, `${slug}: arbolado observado`);
-  assert.deepEqual(maqueta.entorno.sueloObservado, {pasto: aerea.pasto, pavimento: aerea.pavimento}, `${slug}: suelo observado al día (construir-maqueta.mjs)`);
-  for (const e of maqueta.edificios) assert.equal(e.azotea, aerea.azoteas[e.id], `${slug}: tono de azotea de ${e.id}`);
+  // Los planteles de Overture todavía no tienen muestreo aéreo: su arbolado sale de OSM y del croquis, y se revisa igual.
+  const aerea = plantel.overture ? null : await leerJson(dir + 'referencia-aerea.json');
+  const obs = aerea ? maqueta.entorno.arbolesObservados : [...maqueta.arboles, ...(maqueta.entorno.arbolesCroquis ?? []), ...maqueta.entorno.arbolesIlustrativos];
+  if (aerea) {
+    // Un predio sin copas observadas (UPIIZ, en zona semiárida) no lleva árboles.
+    assert(obs && (obs.length || !aerea.copas.length) && obs.length <= aerea.copas.length, `${slug}: arbolado observado`);
+    assert.deepEqual(maqueta.entorno.sueloObservado, {pasto: aerea.pasto, pavimento: aerea.pavimento}, `${slug}: suelo observado al día (construir-maqueta.mjs)`);
+    for (const e of maqueta.edificios) assert.equal(e.azotea, aerea.azoteas[e.id], `${slug}: tono de azotea de ${e.id}`);
+  } else await revisarOverture(slug, maqueta, obs);
   for (const p of obs) {
     assert(maqueta.predio.some(a => puntoEnAnillo(p, a)), `${slug}: árbol fuera del predio en ${p}`);
     assert(!maqueta.edificios.some(e => e.poligonos.some(q => puntoEnAnillo(p, q.exterior) && !q.interiores.some(h => puntoEnAnillo(p, h)))), `${slug}: árbol dentro de una construcción en ${p}`);

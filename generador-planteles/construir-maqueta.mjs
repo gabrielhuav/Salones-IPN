@@ -7,7 +7,7 @@ import path from 'node:path';
 import vm from 'node:vm';
 import {fileURLToPath, pathToFileURL} from 'node:url';
 import {proyeccion, anillosDe, area, centroide, puntoEnAnillo, recortarZ, recortarPolilinea} from './geometria.mjs';
-import {barda as calcularBarda, superficieEntre, entradas as calcularEntradas, mobiliario, casetas, azoteas, guarniciones, vida, puntoEntre, distAnillo, testeros, arbolesIlustrativos, arbolesObservados, canchas as calcularCanchas, cajones as calcularCajones} from './entorno.mjs';
+import {barda as calcularBarda, superficieEntre, entradas as calcularEntradas, mobiliario, casetas, azoteas, guarniciones, vida, banquetas as banquetasExteriores, puntoEntre, distAnillo, testeros, arbolesIlustrativos, arbolesObservados, canchas as calcularCanchas, cajones as calcularCajones} from './entorno.mjs';
 
 const aqui = path.dirname(fileURLToPath(import.meta.url));
 const raiz = path.resolve(aqui, '..');
@@ -31,7 +31,7 @@ function clasificar(t) {
   if (['garden', 'park'].includes(t.leisure) || ['grass', 'meadow', 'village_green', 'recreation_ground', 'forest'].includes(t.landuse) ||
       ['grassland', 'scrub', 'wood'].includes(t.natural)) return {grupo: 'superficie', tipo: 'jardin'};
   if (['parking', 'bicycle_parking', 'motorcycle_parking'].includes(t.amenity)) return {grupo: 'superficie', tipo: 'estacionamiento'};
-  if (t['area:highway'] || (t.highway && t.area === 'yes')) return {grupo: 'superficie', tipo: 'plaza'};
+  if (t['area:highway'] || (t.highway && t.area === 'yes') || t.place === 'square') return {grupo: 'superficie', tipo: 'plaza'};
   if (['footway', 'pedestrian', 'path', 'steps', 'living_street'].includes(t.highway)) return {grupo: 'camino', tipo: 'peatonal'};
   if (t.highway === 'service') return {grupo: 'camino', tipo: 'servicio'};
   if (t.natural === 'tree_row') return {grupo: 'arboles'};
@@ -112,7 +112,7 @@ export async function construir(slug, {soloBase = false} = {}) {
     if (!delCroquis.has(e.id) && !e.fueraDelCroquis) throw new Error(`${slug}: el croquis no tiene el id ${e.id}`);
     for (const id of e.osm ?? []) {
       // Una huella sólo puede repartirse entre varios IDs si cada parte declara su recorte.
-      if (asignados.has(id) && !(e.recorteLat && asignados.get(id).recorteLat)) throw new Error(`${slug}: ${id} está asignado dos veces`);
+      if (asignados.has(id) && !(e.recorteLat && asignados.get(id).recorteLat) && !(e.vertices && asignados.get(id).vertices)) throw new Error(`${slug}: ${id} está asignado dos veces`);
       asignados.set(id, e);
     }
   }
@@ -125,13 +125,16 @@ export async function construir(slug, {soloBase = false} = {}) {
   const caminosCompletos = [];
 
   for (const e of corr.edificios ?? []) {
-    const poligonos = [];
+    // Sin huella en OSM: polígono en metros locales tomado de otra fuente, que se declara en fuenteHuella.
+    const poligonos = e.poligono ? [{exterior: e.poligono, interiores: []}] : [];
     const niveles = [];
     // Construcción que OSM no traza: huella aproximada en metros del modelo, con su fuente en `nota` (p. ej. la lámina del plantel).
     if (e.poligono) poligonos.push({exterior: e.poligono.map(p => p.map(redondear)), interiores: []});
     for (const id of e.osm ?? []) {
       const fuente = porOsm.get(id);
       if (!fuente) throw new Error(`${slug}: ${id} no está en osm.json`);
+      // Con polígono propio, OSM sólo aporta la identidad y los niveles: la huella ya viene recortada.
+      if (e.poligono) { niveles.push(nivelesOsm(fuente.etiquetas)); continue; }
       let partes = poligonosDe(fuente, aModelo) ?? [];
       if (e.recorteLat) {
         // [latitud sur, latitud norte] → franja de z en metros (z crece hacia el sur).
@@ -139,10 +142,13 @@ export async function construir(slug, {soloBase = false} = {}) {
         const zMin = pr.aModelo([latNorte, origen[1]])[1], zMax = pr.aModelo([latSur, origen[1]])[1];
         partes = partes.map(p => ({exterior: recortarZ(p.exterior, zMin, zMax), interiores: []})).filter(p => p.exterior.length >= 3);
       }
+      // Vértices del anillo que forman esta parte, cuando una huella reúne cuerpos de distinta altura.
+      if (e.vertices) partes = [{exterior: e.vertices.map(i => partes[0].exterior[i]), interiores: []}];
       poligonos.push(...partes);
       niveles.push(nivelesOsm(fuente.etiquetas));
     }
     if (!poligonos.length) throw new Error(`${slug}: ${e.id} quedó sin huella`);
+    for (const patio of e.patios ?? []) poligonos.find(p => puntoEnAnillo(patio[0], p.exterior))?.interiores.push(patio);
     const pisosOsm = niveles.find(n => n);
     const pisos = e.pisos ?? pisosOsm ?? 2;
     edificios.push({
@@ -152,6 +158,9 @@ export async function construir(slug, {soloBase = false} = {}) {
       tipo: e.tipo ?? 'edificio',
       identificado: true,
       osm: e.osm ?? [],
+      ...(e.fuenteHuella ? {fuenteHuella: e.fuenteHuella} : {}),
+      ...(e.aproximado ? {aproximado: true} : {}),
+      ...(e.estilo ? {estilo: e.estilo} : {}),
       pisos,
       pisosFuente: e.pisosFuente ?? (pisosOsm ? `building:levels=${pisosOsm} en OSM` : 'Estimado; sin dato de niveles'),
       ...(e.nota ? {nota: e.nota} : {}),
@@ -259,11 +268,13 @@ export async function construir(slug, {soloBase = false} = {}) {
   extras.push(...(propio?.accesos ?? []));
   const barda = plantel.sinBarda || (plantel.poligono && !plantel.conBarda) ? null : calcularBarda(predio, caminosCompletos, {extras});
   // Cajones propios del plantel, y huellas de sus piezas propias: ahí no van árboles, mobiliario ni autos.
-  const cajonesOsm = detalles?.cajones ?? calcularCajones(superficies, edificios);
   const bloqueos = (detalles?.bloqueos ?? []).map(exterior => ({tipo: 'cubierta', poligonos: [{exterior, interiores: []}]}));
   const ocupado = [...edificios, ...bloqueos];
   const anexosZonas = detalles?.anexosObservados ?? [];
   const superficiesExtra = detalles?.superficiesExtra ?? [];
+  // Estacionamientos del croquis que declaran cajones: se rayan igual que los de OSM.
+  const estacionamientosExtra = superficiesExtra.filter(s => s.tipo === 'estacionamiento' && s.cajones).map(s => ({tipo: s.tipo, osm: `zona/${s.id}`, poligonos: [{exterior: s.poligono, interiores: []}]}));
+  const cajonesOsm = detalles?.cajones ?? calcularCajones([...superficies, ...estacionamientosExtra], edificios);
   const superficiesParaCanchas = [
     ...superficies,
     ...superficiesExtra.filter(s => s.tipo === 'cancha').map(s => ({tipo: 'cancha', osm: `zona/${s.id}`, deporte: s.deporte ?? null, cesped: s.cesped, poligonos: [{exterior: s.poligono, interiores: []}]})),
@@ -280,10 +291,15 @@ export async function construir(slug, {soloBase = false} = {}) {
     anexos: [...anexosZonas, ...(propio?.huellas ?? []), ...bloqueos],
     copasLibres: detalles?.copasLibres,
   }) : [];
+  // Árboles dibujados en el croquis oficial: mismas reglas de separación que las copas observadas.
+  const arbolesCroquis = detalles?.arbolesCroquis ? arbolesObservados(detalles.arbolesCroquis, {
+    predio, superficies: superficiesParaCanchas, edificios, caminos, arbolesOsm: arboles, accesos: barda?.accesos ?? [],
+    plazas: cajonesOsm.flatMap(c => c.plazas), claros: detalles.claros ?? [], anexos: anexosZonas,
+  }) : [];
   for (const e of edificios) if (aerea?.azoteas[e.id]) e.azotea = aerea.azoteas[e.id];
   // Sin imagen aérea, un tono anotado a ojo en correspondencia.json evita que todas las azoteas salgan iguales.
   if (!aerea) for (const c of corr.edificios ?? []) if (c.azotea) edificios.find(e => e.id === c.id).azotea = c.azotea;
-  const ilustrativos = aerea ? [] : arbolesIlustrativos({predio, superficies, edificios, caminos, arbolesOsm: arboles, accesos: barda?.accesos ?? []});
+  const ilustrativos = aerea ? [] : arbolesIlustrativos({predio, superficies: [...superficiesParaCanchas, ...superficiesExtra.filter(s => s.arbolado).map(s => ({tipo: 'jardin', poligonos: [{exterior: s.poligono, interiores: []}]}))], edificios, caminos, arbolesOsm: [...arboles, ...arbolesCroquis], accesos: barda?.accesos ?? []});
   const entorno = {
     nota: aerea?.notaEntorno ? aerea.notaEntorno : aerea ? 'Derivado de la geometría de OSM con reglas fijas y de observaciones de imagen aérea (arbolado, pasto, pavimento, tono de azotea y revisión por 50 zonas), sin visita: la barda, las líneas de juego y los cajones son aproximaciones.'
       : 'Derivado de la geometría de OSM con reglas fijas, sin imagen aérea ni visita: la barda, los árboles ilustrativos, las líneas de juego y los cajones son aproximaciones.',
@@ -293,6 +309,7 @@ export async function construir(slug, {soloBase = false} = {}) {
     ...(detalles ? {detallesZonas: Object.fromEntries(Object.entries(detalles).filter(([k]) => !['bloqueos', 'cajones'].includes(k)))} : {}),
     ...(aerea?.fuenteCopas ? {fuenteCopas: aerea.fuenteCopas} : {}),
     ...(arquitectura ? {arquitectura} : {}),
+    ...(arbolesCroquis.length ? {arbolesCroquis} : {}),
     canchas: calcularCanchas(superficiesParaCanchas),
     cajones: cajonesOsm,
   };
@@ -327,6 +344,9 @@ export async function construir(slug, {soloBase = false} = {}) {
     const {materiales, zonas, nota} = propio;
     entorno.detallePropio = {nota, materiales, zonas};
   }
+
+  // Opción por plantel (planteles.json): sin ella, la banqueta conserva el trazo anterior.
+  if (plantel.opciones?.banquetaExterior) entorno.banquetas.tramos = banquetasExteriores({edificios, predio, superficies: superficiesParaCanchas, caminos, autos: entorno.vida.autos, accesos: barda?.accesos ?? [], ancho: 1.8});
   // Datos del croquis que describen el aspecto (correspondencia.json): testeros de ladrillo con número y asta bandera.
   for (const f of corr.fachadas ?? []) for (const id of f.ids) {
     const e = edificios.find(x => x.id === id);
@@ -367,9 +387,10 @@ export async function construir(slug, {soloBase = false} = {}) {
   const maqueta = {
     version: 2,
     unidad: {nombre: plantel.nombre, titulo: croquis.titulo, slug, glb: plantel.glb, acento: ACENTO_IPN, origen, plano},
+    ...(plantel.opciones ? {opciones: plantel.opciones} : {}),
     alturaPiso: ALTURA_PISO,
     fuentes: {
-      osm: {base: osm.baseOsm, licencia: osm.licencia},
+      osm: {base: osm.baseOsm, licencia: osm.licencia, ...(osm.distribucion ? {distribucion: osm.fuente} : {})},
       croquis: croquis.fuente,
       nota: osm.elementos.some(e => e.osm.startsWith('plano/')) ? 'Construcciones de la planta de conjunto oficial del plantel; caminos de alrededor de OpenStreetMap (ODbL). Alturas de un entrepiso estimado de 3.4 m. Sin levantamiento de campo.' : 'Huellas, superficies y caminos derivados de OpenStreetMap (ODbL). Nombres e IDs del croquis del plantel. Alturas de un entrepiso estimado de 3.4 m. Sin levantamiento de campo.',
       ...(aerea ? {aerea: aerea.fuente, ...(aerea.resumen ? {aereaResumen: aerea.resumen} : {})} : {}),
@@ -432,7 +453,7 @@ export async function construir(slug, {soloBase = false} = {}) {
   await fs.writeFile(path.join(carpeta, 'georreferencia.json'), JSON.stringify(georreferencia, null, 2) + '\n', 'utf8');
   const identificados = edificios.filter(e => e.identificado).length;
   console.log(`${slug}: ${edificios.length} construcciones (${identificados} del croquis), ${superficies.length} superficies, ` +
-    `${caminos.length} tramos, ${arboles.length} árboles OSM + ${ilustrativos.length} ilustrativos + ${observados.length} observados, ${barda?.accesos.length ?? 0} accesos, ` +
+    `${caminos.length} tramos, ${arboles.length} árboles OSM + ${ilustrativos.length} ilustrativos + ${observados.length} observados + ${arbolesCroquis.length} del croquis, ${barda?.accesos.length ?? 0} accesos, ` +
     `${entorno.cajones.reduce((n, c) => n + c.plazas.length, 0)} cajones · PNG ${ancho}×${alto} (${plano.pxPorMetro} px/m)`);
   return maqueta;
 }

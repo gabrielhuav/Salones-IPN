@@ -241,5 +241,41 @@
       [19.502324, -99.133619],
       [19.502539, -99.134875]
     ]
+  },
+  "esia-ticoman": {
+    "nombre": "ESIA Ticomán",
+    "glb": "ESIA_Ticoman_IPN.glb",
+    "areas": [
+      "way/80789896"
+    ],
+    "overture": {"version": "2026-12-16.0", "caja": [-99.142, 19.5, -99.124, 19.5185]},
+    "opciones": {"banquetaExterior": true, "pretilDentro": true}
+  },
+  "est": {
+    "nombre": "EST",
+    "glb": "EST_IPN.glb",
+    "areas": [
+      "way/363527077"
+    ],
+    "overture": {"version": "2026-12-16.0", "caja": [-99.142, 19.5, -99.124, 19.5185]},
+    "opciones": {"banquetaExterior": true, "pretilDentro": true}
+  },
+  "enmyh": {
+    "nombre": "ENMyH",
+    "glb": "ENMyH_IPN.glb",
+    "areas": [
+      "way/167955336"
+    ],
+    "overture": {"version": "2026-12-16.0", "caja": [-99.142, 19.5, -99.124, 19.5185]},
+    "opciones": {"banquetaExterior": true, "pretilDentro": true}
+  },
+  "enba": {
+    "nombre": "ENBA",
+    "glb": "ENBA_IPN.glb",
+    "areas": [
+      "way/374514601"
+    ],
+    "overture": {"version": "2026-12-16.0", "caja": [-99.142, 19.5, -99.124, 19.5185]},
+    "opciones": {"banquetaExterior": true, "pretilDentro": true}
   }
 }

@@ -493,3 +493,44 @@ export function testeros(e) {
   }
   return lista;
 }
+
+/**
+ * Banquetas por fuera de cada construcción (opción banquetaExterior de planteles.json). Cada muestra del contorno avanza hacia
+ * fuera hasta el ancho pedido o hasta topar con el lindero, otra construcción, una cancha, la vialidad o un auto.
+ * Devuelve por construcción tramos de parejas [punto al pie del muro, punto exterior].
+ */
+export function banquetas({edificios, predio, superficies, caminos, autos = [], accesos = [], ancho = 1.8}) {
+  const anillos = edificios.map(e => e.poligonos.map(p => p.exterior)), canchas = superficies.filter(s => ['cancha', 'pista'].includes(s.tipo)).flatMap(s => s.poligonos.map(p => p.exterior));
+  const viales = caminos.filter(c => c.tipo === 'servicio').map(c => c.puntos);
+  const enAuto = p => autos.some(([x, z, giro]) => { const dx = p[0] - x, dz = p[1] - z, c = Math.cos(giro), s = Math.sin(giro), u = dx * c - dz * s, v = dx * s + dz * c; return Math.max(Math.abs(u), Math.abs(v)) < 2.6 && Math.min(Math.abs(u), Math.abs(v)) < 1.2; });
+  const libre = (p, i) => predio.some(a => puntoEnAnillo(p, a) && distAnillo(p, a) > 0.35) && !dentroDeAlguno(p, anillos[i])
+    && !anillos.some((l, k) => k !== i && l.some(a => puntoEnAnillo(p, a) || distAnillo(p, a) < 0.05))
+    && !canchas.some(a => puntoEnAnillo(p, a) || distAnillo(p, a) < 0.3) && !viales.some(l => distPolilinea(p, l) < 2.7)
+    && !accesos.some(a => Math.hypot(p[0] - a.x, p[1] - a.z) < a.ancho / 2 + 0.3) && !enAuto(p);
+  return edificios.map((e, i) => {
+    if (e.tipo === 'cubierta') return null;
+    const tramos = [];
+    for (const a of anillos[i]) {
+      const n = a.length, normales = a.map((p, k) => normalHaciaFuera(p, a[(k + 1) % n], a)), muestras = [];
+      for (let k = 0; k < n; k++) {
+        const p = a[k], q = a[(k + 1) % n], largo = Math.hypot(q[0] - p[0], q[1] - p[1]), previa = normales[(k - 1 + n) % n], propia = normales[k];
+        // Esquina a inglete: la banqueta conserva su ancho en los dos lados.
+        const bx = previa[0] + propia[0], bz = previa[1] + propia[1], m = Math.hypot(bx, bz) || 1, coseno = Math.max(0.5, (bx * propia[0] + bz * propia[1]) / m);
+        muestras.push([p, [bx / m, bz / m], ancho / coseno]);
+        const pasos = Math.max(1, Math.round(largo / 1.2));
+        for (let j = 1; j < pasos; j++) muestras.push([[p[0] + (q[0] - p[0]) * j / pasos, p[1] + (q[1] - p[1]) * j / pasos], propia, ancho]);
+      }
+      const parejas = muestras.map(([p, u, tope]) => {
+        let d = 0;
+        for (let t = 0.1; t <= tope + 1e-6; t += 0.1) { if (!libre([p[0] + u[0] * t, p[1] + u[1] * t], i)) break; d = t; }
+        if (d > tope - 0.11 && libre([p[0] + u[0] * tope, p[1] + u[1] * tope], i)) d = tope;
+        return d >= 0.5 ? [p.map(r2), [r2(p[0] + u[0] * d), r2(p[1] + u[1] * d)]] : null;
+      });
+      // Se recorre el anillo desde un hueco para no partir un tramo en dos.
+      const hueco = parejas.indexOf(null), orden = hueco < 0 ? [...parejas, parejas[0]] : [...parejas.slice(hueco), ...parejas.slice(0, hueco)];
+      let actual = [];
+      for (const m of [...orden, null]) if (m) actual.push(m); else { if (actual.length > 1) tramos.push(actual); actual = []; }
+    }
+    return tramos.length ? {edificio: e.id, tramos} : null;
+  }).filter(Boolean);
+}

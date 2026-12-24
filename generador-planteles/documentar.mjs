@@ -41,12 +41,12 @@ async function documentar(slug) {
     `- **Alturas.** Entrepiso estimado de ${maqueta.alturaPiso} m, el mismo que ESCOM. Cada construcción indica de dónde sale su número de niveles.`,
     `- **Georreferencia.** Proyección local equirectangular con origen en ${origen[0]}, ${origen[1]}. ${conPlano ? conPlano.ajuste.resumen : 'El plano y el GLB coinciden con OSM por construcción, por lo que no hay residuos internos que informar.'} La exactitud absoluta depende del trazado de OSM y no se contrastó con imagen ni con medidas de campo.`,
     ] : [
-    propio.intro ?? (planteles[slug].sinApp ? `La app Android todavía no incluye ${nombre}. Los archivos ya cumplen el contrato para agregarlo a las vistas Mapa, 2D y 3D. No tiene red peatonal ni galería de reconocimiento. El plano y el modelo se generan con [generador-planteles](../generador-planteles/README.md) y conservan los identificadores del [croquis web](index.html).` :
+    propio.intro ?? (planteles[slug].sinApp || planteles[slug].overture ? `La app Android todavía no incluye ${nombre}. Los archivos ya cumplen el contrato para agregarlo a las vistas Mapa, 2D y 3D. No tiene red peatonal ni galería de reconocimiento. El plano y el modelo se generan con [generador-planteles](../generador-planteles/README.md) y conservan los identificadores del [croquis web](index.html).` :
     `La app muestra ${nombre} en las vistas Mapa, 2D y 3D. Este plantel no tiene red peatonal ni galería de reconocimiento, así que no ofrece rutas ni cámara. El plano y el modelo se generan con [generador-planteles](../generador-planteles/README.md) y conservan los identificadores del [croquis web](index.html).`),
     '',
     '## Fuentes y precisión',
     '',
-    propio.geometria ? `- **Geometría.** ${propio.geometria}` : `- **Geometría.** Huellas, superficies, caminos y árboles de OpenStreetMap, extracto con base del ${fecha}. Datos bajo ODbL 1.0, © colaboradores de OpenStreetMap. [Extracto](osm.json) · [Licencia](https://www.openstreetmap.org/copyright).`,
+    propio.geometria ? `- **Geometría.** ${propio.geometria}` : maqueta.fuentes.osm.distribucion ? `- **Geometría.** Huellas, superficies, caminos y árboles de ${maqueta.fuentes.osm.distribucion}, que redistribuye OpenStreetMap y añade construcciones detectadas por Microsoft y Google. ${maqueta.fuentes.osm.licencia}. [Extracto](osm.json).` : `- **Geometría.** Huellas, superficies, caminos y árboles de OpenStreetMap, extracto con base del ${fecha}. Datos bajo ODbL 1.0, © colaboradores de OpenStreetMap. [Extracto](osm.json) · [Licencia](https://www.openstreetmap.org/copyright).`,
     `- **Identificación.** ${corr.fuente}`,
     ...(maqueta.fuentes.aereaResumen ? [`- **Vegetación y suelo.** ${maqueta.fuentes.aereaResumen} [Datos derivados](referencia-aerea.json).`] : maqueta.fuentes.aerea ? [`- **Imagen aérea.** ${maqueta.fuentes.aerea}. De ahí salen ${maqueta.entorno.arbolesObservados.length} árboles, las manchas de pasto y pavimento y el tono de ${maqueta.edificios.filter(e => e.azotea).length} azoteas. Son estimaciones; la imagen no se guarda. [Datos derivados](referencia-aerea.json).`] : []),
     `- **Alturas.** Entrepiso estimado de ${maqueta.alturaPiso} m, el mismo que ESCOM. Cada construcción indica de dónde sale su número de niveles.`,
@@ -73,7 +73,7 @@ async function documentar(slug) {
     lineas.push('| ID del croquis | Nombre | OSM | Niveles | Origen de los niveles |', '| --- | --- | --- | ---: | --- |');
     for (const e of identificados) {
       const extra = [e.incluye ? `Incluye ${e.incluye.join(', ')}.` : '', e.nota ?? ''].filter(Boolean).join(' ');
-      lineas.push(`| \`${e.id}\` | ${celda(e.nombre)} | ${e.osm.map(enlaceOsm).join(' ') || 'No trazado; huella aproximada'} | ${e.pisos} | ${celda(e.pisosFuente)}${extra ? ' ' + celda(extra) : ''} |`);
+      lineas.push(`| \`${e.id}\` | ${celda(e.nombre)}${e.aproximado ? ' (aproximado)' : ''} | ${e.osm.map(enlaceOsm).join(' ') || (e.fuenteHuella ? celda(e.fuenteHuella) : 'No trazado; huella aproximada')} | ${e.pisos} | ${celda(e.pisosFuente)}${extra ? (planteles[slug].overture ? '. ' : ' ') + celda(extra) : ''} |`);
     }
   } else {
     lineas.push('Ninguna. Ver la sección siguiente.');
