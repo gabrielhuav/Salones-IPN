@@ -1,7 +1,7 @@
 // referencia-zona-2.js · Vegetación observada a mano en la franja central de ESCOM, x de −50 a 50 m (z de −185 a 170).
 // Fuente: Esri World Imagery z19 (Esri, Maxar, Earthstar Geographics) en muestreo-aereo.html, consulta del 17 dic 2026, con rejilla
 // del modelo y window.enModelo(). Sólo datos derivados en metros del modelo (x ≈ este, z ≈ sur); lectura ±3–5 m. No es un inventario.
-// Sólo afecta la vista del visor: nada de esto entra al GLB ni al plano 2D.
+// Se hornea junto con referencia-aerea.js al exportar ESCOM_IPN.glb y plano_2d.png (coincide con GitHub Pages).
 
 /** Hileras de árboles: [x0, z0, x1, z1, separación, radio de copa]. */
 export const HILERAS = [];

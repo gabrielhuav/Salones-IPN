@@ -4,7 +4,7 @@ Se revisaron **400 zonas** (50 por cada una de las 8 escuelas) usando **Esri Wor
 
 | Plantel | Cuadrícula | Zonas con ajuste | Detalles incorporados | GLB con marca | Registro completo |
 | --- | --- | ---: | --- | --- | --- |
-| ESCOM · IPN | `5x10` | 23/50 | equipos y paneles LAB (capa vista), 3 zonas vegetación | 1.81 MB (sin cambio) | [REVISION_50_ZONAS_2026-12-23.md](../campus-escom/REVISION_50_ZONAS_2026-12-23.md) |
+| ESCOM · IPN | `5x10` | 23/50 | azoteas, equipos/paneles LAB, arbolado, setos, autos y personas (web y GLB/PNG) | 4.02 MB | [REVISION_50_ZONAS_2026-12-23.md](../campus-escom/REVISION_50_ZONAS_2026-12-23.md) |
 | ESIME Azcapotzalco | `5x10` | 21/50 | 2 anexos, 1 sup., 3 eq., 0 hitos, 2 setos, 2 claros | 2.36 MB | [REVISION_50_ZONAS_2026-12-23.md](../campus-esime-azcapotzalco/REVISION_50_ZONAS_2026-12-23.md) |
 | ESIME Culhuacán | `5x10` | 16/50 | 8 anexos, 1 sup., 0 eq., 0 hitos, 2 setos, 2 claros | 3.94 MB | [REVISION_50_ZONAS_2026-12-23.md](../campus-esime-culhuacan/REVISION_50_ZONAS_2026-12-23.md) |
 | ESIME Ticomán | `5x10` | 13/50 | 1 anexos, 2 sup., 0 eq., 6 hitos, 0 setos, 5 claros | 3.22 MB | [REVISION_50_ZONAS_2026-12-23.md](../campus-esime-ticoman/REVISION_50_ZONAS_2026-12-23.md) |
@@ -15,7 +15,7 @@ Se revisaron **400 zonas** (50 por cada una de las 8 escuelas) usando **Esri Wor
 
 ## Mejoras destacadas
 
-- **ESCOM (`campus-escom/`):** arreglo fotovoltaico de 6 filas sobre `LAB` (nuevo tipo `panel` en `fachadas-vista.js`), equipos/registros/domos en `1`, `2`, `3`, `4`, `5`, `GOB` y `AUD`, más hileras, claros y setos en `referencia-zona-1/2/3.js` (sólo capa de vista; exportaciones GLB/PNG/rutas idénticas).
+- **ESCOM (`campus-escom/`):** arreglo fotovoltaico de 6 filas sobre `LAB` (nuevo tipo `panel` en `fachadas-vista.js`, al oriente de los lucernarios), equipos/registros/domos/cubo en `1`, `2`, `3`, `4`, `5`, `GOB` y `AUD`, más hileras, claros y setos en `referencia-zona-1/2/3.js` (todos estrictamente dentro de `data.site`). Desde la unificación del 23 dic 2026, estos detalles, las azoteas observadas, el arbolado, los autos y las personas se hornean también en `ESCOM_IPN.glb` / `_sin_marca.glb` (`4.02 MB` / `3.90 MB`) y en `plano_2d.png` / `_sin_marca.png` para coincidir con GitHub Pages.
 - **ESIME Azcapotzalco:** tono de azotea recuperado de `edificio-6` (`#b77960`), nave norte no trazada en OSM, cubierta oriente, explanada oriente, equipos sobre `edificio-2`, setos y claros.
 - **ESIME Culhuacán:** tono de azotea recuperado de `edificio-10` (`#9f8572`), 8 cubiertas/naves blancas no trazadas en OSM (3 poniente, 3 centrales, 2 suroriente), explanada sur, setos y claros.
 - **ESIME Ticomán:** **6 aeronaves** exhibidas en plataforma y jardines (`Aviones_exhibicion`, con franja guinda IPN), cancha exterior suroeste, plataforma central y nave blanca arqueada oriente.

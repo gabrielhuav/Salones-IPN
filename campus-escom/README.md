@@ -11,9 +11,9 @@ El [registro de 100 zonas](CONTRASTE_MAPS_100_ZONAS.md) relaciona las aulas y se
 | Archivo | Uso |
 |---|---|
 | `campus_editado.json` | Estado editable, geometría, niveles, posiciones y bandera `showCopyright` |
-| `ESCOM_IPN.glb` | Maqueta 3D exportada; marca azul integrada en `Marca_copyright_modelo` |
-| `ESCOM_IPN_sin_marca.glb` | Mismo campus sin el grupo de copyright |
-| `plano_2d.png` | Vista superior transparente con marca, 1220×1420 |
+| `ESCOM_IPN.glb` | Maqueta 3D exportada (~4.02 MB); incluye azoteas observadas, equipos/paneles solares de `LAB`, arbolado/setos, autos, personas y marca azul integrada en `Marca_copyright_modelo` |
+| `ESCOM_IPN_sin_marca.glb` | Mismo campus (~3.90 MB) sin el grupo de copyright |
+| `plano_2d.png` | Vista superior transparente con marca, 1220×1420 (incluye las capas observadas y vida del campus) |
 | `plano_2d_sin_marca.png` | Mismo encuadre y resolución, sin marca |
 | `georreferencia.json` | Tres esquinas lat/lon y metadatos de calibración |
 | `rutas.json` | Red peatonal PB: 173 nodos, 233 tramos, 19 destinos |

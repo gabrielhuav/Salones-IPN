@@ -1,4 +1,4 @@
-// fachadas-vista.js · Remates y equipos de azotea para la vista (sólo vista: cuelga de `scene`, no entra al GLB ni al plano).
+// fachadas-vista.js · Remates y equipos de azotea (en ESCOM se hornean al exportar GLB y se dibujan en el plano 2D).
 // Copiado de Salones UAM (campus/fachadas-vista.js, rama feature/azc-realismo) y adaptado a ESCOM:
 //  · Las huellas de ESCOM son polígonos girados (campusYaw ≈ −25,8°), no rectángulos: los bordes se recorren arista por arista y
 //    las piezas llevan su propio giro.
@@ -23,8 +23,8 @@ const OBSERVADO = {
   LAB: {
     giro: YAW_ESCOM,
     piezas: [
-      // Z33: arreglo fotovoltaico de 6 filas inclinadas al sur en la azotea de Laboratorios
-      ['fila', 'panel', -22.5, 22.0, -27.5, 36.5, 6, 15.0, 1.5, 0, YAW_ESCOM],
+      // Z33: arreglo fotovoltaico de 6 filas inclinadas al sur en la mitad oriente de Laboratorios (despejado de lucernarios)
+      ['fila', 'panel', -14.5, 22.5, -22.2, 38.7, 6, 10.0, 1.5, 0, YAW_ESCOM],
       // Z28: equipos y ducto central visibles en el eje de Laboratorios
       ['ducto', -11.5, 5.5, 2.2, 16.0, 0, YAW_ESCOM],
       ['aire', -16.5, 13.0, 2.4, 2.0, 0, YAW_ESCOM],
@@ -36,9 +36,9 @@ const OBSERVADO = {
     giro: YAW_ESCOM,
     piezas: [
       // Z22: registro claro y unidad de equipo en el extremo sur de Edificio 1
-      ['registro', -41.5, -31.5, 2.4, 1.8, 0, YAW_ESCOM],
-      ['aire', -46.5, -16.5, 3.0, 2.2, 0, YAW_ESCOM],
-      ['domo', -33.0, -52.0, 1.8, 1.8, 0, YAW_ESCOM],
+      ['registro', -40.5, -30.5, 2.4, 1.8, 0, YAW_ESCOM],
+      ['aire', -45.0, -15.5, 3.0, 2.2, 0, YAW_ESCOM],
+      ['domo', -31.0, -51.0, 1.8, 1.8, 0, YAW_ESCOM],
     ],
   },
   '2': {
@@ -78,7 +78,7 @@ const OBSERVADO = {
     giro: YAW_ESCOM,
     piezas: [
       // Z13/Z18/Z19: cubo de escalera/cuarto, equipo y tragaluz en Gobierno
-      ['cubo', 2.0, -58.5, 3.4, 2.6, 2.4, YAW_ESCOM],
+      ['cubo', 1.5, -59.0, 3.4, 2.6, 2.4, YAW_ESCOM],
       ['registro', 38.5, -62.5, 2.6, 2.0, 0, YAW_ESCOM],
       ['aire', 18.0, -78.0, 2.8, 2.0, 0, YAW_ESCOM],
     ],

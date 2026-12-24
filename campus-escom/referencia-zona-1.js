@@ -1,11 +1,11 @@
 // referencia-zona-1.js · Vegetación observada a mano en la franja poniente de ESCOM, x de −150 a −50 m (z de −185 a 170).
 // Fuente: Esri World Imagery z19 (Esri, Maxar, Earthstar Geographics) en muestreo-aereo.html, consulta del 17 dic 2026, con rejilla
 // del modelo y window.enModelo(). Sólo datos derivados en metros del modelo (x ≈ este, z ≈ sur); lectura ±3–5 m. No es un inventario.
-// Sólo afecta la vista del visor: nada de esto entra al GLB ni al plano 2D.
+// Se hornea junto con referencia-aerea.js al exportar ESCOM_IPN.glb y plano_2d.png (coincide con GitHub Pages).
 
 /** Hileras de árboles: [x0, z0, x1, z1, separación, radio de copa]. */
 export const HILERAS = [
-  [-130.3, 65.7, -88.3, 81.3, 7, 3.2],   // Z36/Z37: árboles bajos y arbustos junto al andador sur, entre CAF y el edificio 5
+  [-124.0, 66.5, -88.3, 81.3, 7, 3.2],   // Z36/Z37: árboles bajos y arbustos junto al andador sur, entre CAF y el edificio 5
   [-116.0, 96.0, -86.0, 114.0, 9, 3.8],  // Z41/Z42: linde sur entre cafetería y acceso sur de Edificio 5 (revisión 50 zonas)
 ];
 /** Árboles sueltos que se plantan tal cual: [x, z, radio de copa]. */
@@ -19,6 +19,6 @@ export const CLAROS = [
 ];
 /** Setos bajos: [x0, z0, x1, z1, ancho, alto]. */
 export const SETOS = [
-  [-139, 64.9, -130, 28.5, 1.6, 1.4],     // Z31/Z36: línea oscura de arbustos sobre la cerca al poniente de la cancha, desde CAF hacia el norte
-  [-74.0, -102.0, -64.0, -84.0, 1.4, 1.2], // Z12: seto junto al borde poniente del área verde norte (revisión 50 zonas)
+  [-125.0, 64.5, -109.5, 28.5, 1.6, 1.4], // Z31/Z36: línea oscura de arbustos dentro de la barda poniente, desde CAF hacia el norte
+  [-53.0, -101.0, -60.5, -84.0, 1.4, 1.2], // Z12: seto dentro del borde poniente del área verde norte (revisión 50 zonas)
 ];
