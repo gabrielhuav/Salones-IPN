@@ -1,0 +1,2095 @@
+{
+ "plantel": "encb-santo-tomas",
+ "unidades": "croquis, sin escala métrica",
+ "superficiePorZona": 11316.5,
+ "fueraDelPredio": [],
+ "zonas": [
+  {
+   "id": "Z01",
+   "predio": 1,
+   "poligono": [
+    [
+     882.8,
+     267.4
+    ],
+    [
+     1089,
+     266
+    ],
+    [
+     1094,
+     274
+    ],
+    [
+     1063.4,
+     323.4
+    ],
+    [
+     882.8,
+     323.4
+    ]
+   ],
+   "edificado": 0.13,
+   "sinDibujar": 0.85,
+   "elementos": [
+    {
+     "id": "edificio-37",
+     "parte": 0.13
+    },
+    {
+     "id": "edificio-38",
+     "parte": 0.03
+    }
+   ],
+   "pendientes": []
+  },
+  {
+   "id": "Z02",
+   "predio": 1,
+   "poligono": [
+    [
+     442.1,
+     473.1
+    ],
+    [
+     590.2,
+     321.8
+    ],
+    [
+     590.2,
+     473.1
+    ]
+   ],
+   "edificado": 0.54,
+   "sinDibujar": 0.32,
+   "elementos": [
+    {
+     "id": "edificio-32",
+     "parte": 0.47
+    },
+    {
+     "id": "edificio-23",
+     "parte": 0.04
+    },
+    {
+     "id": "edificio-32-2",
+     "parte": 0.03
+    },
+    {
+     "id": "sombrillas-1",
+     "parte": 0.14
+    }
+   ],
+   "pendientes": [
+    "niveles de «32»",
+    "niveles de «Cuerpo oriente del edificio 32»"
+   ]
+  },
+  {
+   "id": "Z03",
+   "predio": 1,
+   "poligono": [
+    [
+     590.2,
+     321.8
+    ],
+    [
+     642,
+     269
+    ],
+    [
+     694.8,
+     268.6
+    ],
+    [
+     694.8,
+     389.2
+    ],
+    [
+     590.2,
+     389.2
+    ]
+   ],
+   "edificado": 0.22,
+   "sinDibujar": 0.76,
+   "elementos": [
+    {
+     "id": "puerta-4",
+     "parte": 0.01
+    },
+    {
+     "id": "edificio-32",
+     "parte": 0.08
+    },
+    {
+     "id": "edificio-33",
+     "parte": 0.05
+    },
+    {
+     "id": "edificio-34",
+     "parte": 0.05
+    },
+    {
+     "id": "edificio-35",
+     "parte": 0.04
+    }
+   ],
+   "pendientes": [
+    "niveles de «32»"
+   ]
+  },
+  {
+   "id": "Z04",
+   "predio": 1,
+   "poligono": [
+    [
+     694.8,
+     268.6
+    ],
+    [
+     787.5,
+     268
+    ],
+    [
+     787.5,
+     389.2
+    ],
+    [
+     694.8,
+     389.2
+    ]
+   ],
+   "edificado": 0.2,
+   "sinDibujar": 0.74,
+   "elementos": [
+    {
+     "id": "edificio-36",
+     "parte": 0.1
+    },
+    {
+     "id": "edificio-37",
+     "parte": 0.1
+    },
+    {
+     "id": "estacionamiento-4",
+     "parte": 0.05
+    }
+   ],
+   "pendientes": []
+  },
+  {
+   "id": "Z05",
+   "predio": 1,
+   "poligono": [
+    [
+     787.5,
+     268
+    ],
+    [
+     882.8,
+     267.4
+    ],
+    [
+     882.8,
+     385.3
+    ],
+    [
+     787.5,
+     385.3
+    ]
+   ],
+   "edificado": 0.84,
+   "sinDibujar": 0.16,
+   "elementos": [
+    {
+     "id": "edificio-37",
+     "parte": 0.84
+    }
+   ],
+   "pendientes": []
+  },
+  {
+   "id": "Z06",
+   "predio": 1,
+   "poligono": [
+    [
+     945.3,
+     502.8
+    ],
+    [
+     882.8,
+     502.8
+    ],
+    [
+     882.8,
+     323.4
+    ],
+    [
+     945.3,
+     323.4
+    ]
+   ],
+   "edificado": 0.4,
+   "sinDibujar": 0.45,
+   "elementos": [
+    {
+     "id": "edificio-37",
+     "parte": 0.4
+    },
+    {
+     "id": "sombrillas-2",
+     "parte": 0.15
+    }
+   ],
+   "pendientes": []
+  },
+  {
+   "id": "Z07",
+   "predio": 1,
+   "poligono": [
+    [
+     1063.4,
+     323.4
+    ],
+    [
+     952.2,
+     502.8
+    ],
+    [
+     945.3,
+     502.8
+    ],
+    [
+     945.3,
+     323.4
+    ]
+   ],
+   "edificado": 0,
+   "sinDibujar": 0.92,
+   "elementos": [
+    {
+     "id": "puerta-7",
+     "parte": 0.01
+    },
+    {
+     "id": "estacionamiento-5",
+     "parte": 0.07
+    }
+   ],
+   "pendientes": []
+  },
+  {
+   "id": "Z08",
+   "predio": 1,
+   "poligono": [
+    [
+     380.7,
+     535.8
+    ],
+    [
+     442.1,
+     473.1
+    ],
+    [
+     590.2,
+     473.1
+    ],
+    [
+     590.2,
+     535.8
+    ]
+   ],
+   "edificado": 0.2,
+   "sinDibujar": 0.72,
+   "elementos": [
+    {
+     "id": "edificio-24",
+     "parte": 0.11
+    },
+    {
+     "id": "edificio-22",
+     "parte": 0.05
+    },
+    {
+     "id": "edificio-21",
+     "parte": 0.05
+    },
+    {
+     "id": "edificio-25",
+     "parte": 0.05
+    },
+    {
+     "id": "sombrillas-1",
+     "parte": 0.03
+    }
+   ],
+   "pendientes": []
+  },
+  {
+   "id": "Z09",
+   "predio": 1,
+   "poligono": [
+    [
+     688.9,
+     502.8
+    ],
+    [
+     590.2,
+     502.8
+    ],
+    [
+     590.2,
+     389.2
+    ],
+    [
+     688.9,
+     389.2
+    ]
+   ],
+   "edificado": 0.63,
+   "sinDibujar": 0.37,
+   "elementos": [
+    {
+     "id": "edificio-26",
+     "parte": 0.24
+    },
+    {
+     "id": "edificio-27",
+     "parte": 0.21
+    },
+    {
+     "id": "edificio-32-2",
+     "parte": 0.18
+    }
+   ],
+   "pendientes": [
+    "uso de «Edificio 27»",
+    "niveles de «26»",
+    "niveles de «27»",
+    "niveles de «Cuerpo oriente del edificio 32»"
+   ]
+  },
+  {
+   "id": "Z10",
+   "predio": 1,
+   "poligono": [
+    [
+     787.5,
+     389.2
+    ],
+    [
+     787.5,
+     502.8
+    ],
+    [
+     688.9,
+     502.8
+    ],
+    [
+     688.9,
+     389.2
+    ]
+   ],
+   "edificado": 0.54,
+   "sinDibujar": 0.45,
+   "elementos": [
+    {
+     "id": "edificio-27",
+     "parte": 0.3
+    },
+    {
+     "id": "edificio-28",
+     "parte": 0.19
+    },
+    {
+     "id": "edificio-37",
+     "parte": 0.04
+    }
+   ],
+   "pendientes": [
+    "uso de «Edificio 27»",
+    "uso de «Edificio 28»",
+    "niveles de «27»",
+    "niveles de «28»"
+   ]
+  },
+  {
+   "id": "Z11",
+   "predio": 1,
+   "poligono": [
+    [
+     882.8,
+     385.3
+    ],
+    [
+     882.8,
+     502.8
+    ],
+    [
+     787.5,
+     502.8
+    ],
+    [
+     787.5,
+     385.3
+    ]
+   ],
+   "edificado": 0.7,
+   "sinDibujar": 0.27,
+   "elementos": [
+    {
+     "id": "edificio-37",
+     "parte": 0.41
+    },
+    {
+     "id": "edificio-29",
+     "parte": 0.2
+    },
+    {
+     "id": "edificio-28",
+     "parte": 0.09
+    },
+    {
+     "id": "sombrillas-2",
+     "parte": 0.03
+    }
+   ],
+   "pendientes": [
+    "uso de «Edificio 28»",
+    "niveles de «29»",
+    "niveles de «28»"
+   ]
+  },
+  {
+   "id": "Z12",
+   "predio": 1,
+   "poligono": [
+    [
+     295.2,
+     624.5
+    ],
+    [
+     341,
+     576
+    ],
+    [
+     358,
+     559
+    ],
+    [
+     380.7,
+     535.8
+    ],
+    [
+     463.9,
+     535.8
+    ],
+    [
+     463.9,
+     624.5
+    ]
+   ],
+   "edificado": 0.01,
+   "sinDibujar": 0.94,
+   "elementos": [
+    {
+     "id": "puerta-3",
+     "parte": 0.01
+    },
+    {
+     "id": "edificio-20",
+     "parte": 0.01
+    },
+    {
+     "id": "estacionamiento-3",
+     "parte": 0.04
+    }
+   ],
+   "pendientes": []
+  },
+  {
+   "id": "Z13",
+   "predio": 1,
+   "poligono": [
+    [
+     463.9,
+     535.8
+    ],
+    [
+     590.2,
+     535.8
+    ],
+    [
+     590.2,
+     624.5
+    ],
+    [
+     463.9,
+     624.5
+    ]
+   ],
+   "edificado": 0.19,
+   "sinDibujar": 0.64,
+   "elementos": [
+    {
+     "id": "edificio-13-1",
+     "parte": 0.05
+    },
+    {
+     "id": "edificio-13-3",
+     "parte": 0.05
+    },
+    {
+     "id": "edificio-13-2",
+     "parte": 0.04
+    },
+    {
+     "id": "edificio-13-4",
+     "parte": 0.04
+    },
+    {
+     "id": "edificio-25",
+     "parte": 0.15
+    },
+    {
+     "id": "estacionamiento-3",
+     "parte": 0.03
+    }
+   ],
+   "pendientes": []
+  },
+  {
+   "id": "Z14",
+   "predio": 1,
+   "poligono": [
+    [
+     669.2,
+     644.9
+    ],
+    [
+     590.2,
+     644.9
+    ],
+    [
+     590.2,
+     502.8
+    ],
+    [
+     669.2,
+     502.8
+    ]
+   ],
+   "edificado": 0.62,
+   "sinDibujar": 0.38,
+   "elementos": [
+    {
+     "id": "edificio-12",
+     "parte": 0.35
+    },
+    {
+     "id": "edificio-26",
+     "parte": 0.18
+    },
+    {
+     "id": "edificio-27",
+     "parte": 0.09
+    }
+   ],
+   "pendientes": [
+    "uso de «Edificio 27»",
+    "niveles de «12»",
+    "niveles de «26»",
+    "niveles de «27»"
+   ]
+  },
+  {
+   "id": "Z15",
+   "predio": 1,
+   "poligono": [
+    [
+     748.1,
+     644.9
+    ],
+    [
+     669.2,
+     644.9
+    ],
+    [
+     669.2,
+     502.8
+    ],
+    [
+     748.1,
+     502.8
+    ]
+   ],
+   "edificado": 0.7,
+   "sinDibujar": 0.29,
+   "elementos": [
+    {
+     "id": "edificio-9",
+     "parte": 0.32
+    },
+    {
+     "id": "edificio-27",
+     "parte": 0.31
+    },
+    {
+     "id": "edificio-12",
+     "parte": 0.08
+    }
+   ],
+   "pendientes": [
+    "uso de «Edificio 27»",
+    "niveles de «9»",
+    "niveles de «27»",
+    "niveles de «12»"
+   ]
+  },
+  {
+   "id": "Z16",
+   "predio": 1,
+   "poligono": [
+    [
+     827,
+     644.9
+    ],
+    [
+     748.1,
+     644.9
+    ],
+    [
+     748.1,
+     502.8
+    ],
+    [
+     827,
+     502.8
+    ]
+   ],
+   "edificado": 0.46,
+   "sinDibujar": 0.53,
+   "elementos": [
+    {
+     "id": "edificio-28",
+     "parte": 0.24
+    },
+    {
+     "id": "edificio-11",
+     "parte": 0.13
+    },
+    {
+     "id": "edificio-30",
+     "parte": 0.06
+    },
+    {
+     "id": "edificio-31",
+     "parte": 0.03
+    },
+    {
+     "id": "puente-peatonal",
+     "parte": 0.01
+    }
+   ],
+   "pendientes": [
+    "uso de «Edificio 28»",
+    "niveles de «28»",
+    "niveles de «11»"
+   ]
+  },
+  {
+   "id": "Z17",
+   "predio": 1,
+   "poligono": [
+    [
+     952.2,
+     502.8
+    ],
+    [
+     923,
+     550
+    ],
+    [
+     864,
+     635
+    ],
+    [
+     858.2,
+     644.9
+    ],
+    [
+     827,
+     644.9
+    ],
+    [
+     827,
+     502.8
+    ]
+   ],
+   "edificado": 0.33,
+   "sinDibujar": 0.48,
+   "elementos": [
+    {
+     "id": "edificio-29",
+     "parte": 0.16
+    },
+    {
+     "id": "edificio-11",
+     "parte": 0.14
+    },
+    {
+     "id": "edificio-39",
+     "parte": 0.04
+    },
+    {
+     "id": "puente-peatonal",
+     "parte": 0.18
+    }
+   ],
+   "pendientes": [
+    "niveles de «29»",
+    "niveles de «11»"
+   ]
+  },
+  {
+   "id": "Z18",
+   "predio": 1,
+   "poligono": [
+    [
+     151.1,
+     777.2
+    ],
+    [
+     295.2,
+     624.5
+    ],
+    [
+     296.6,
+     624.5
+    ],
+    [
+     296.6,
+     777.2
+    ]
+   ],
+   "edificado": 0.38,
+   "sinDibujar": 0.62,
+   "elementos": [
+    {
+     "id": "edificio-19",
+     "parte": 0.38
+    }
+   ],
+   "pendientes": [
+    "niveles de «19»"
+   ]
+  },
+  {
+   "id": "Z19",
+   "predio": 1,
+   "poligono": [
+    [
+     296.6,
+     624.5
+    ],
+    [
+     370,
+     624.5
+    ],
+    [
+     370,
+     777.2
+    ],
+    [
+     296.6,
+     777.2
+    ]
+   ],
+   "edificado": 0.52,
+   "sinDibujar": 0.48,
+   "elementos": [
+    {
+     "id": "edificio-15",
+     "parte": 0.44
+    },
+    {
+     "id": "edificio-19",
+     "parte": 0.08
+    }
+   ],
+   "pendientes": [
+    "niveles de «15»",
+    "niveles de «19»"
+   ]
+  },
+  {
+   "id": "Z20",
+   "predio": 1,
+   "poligono": [
+    [
+     370,
+     624.5
+    ],
+    [
+     443.4,
+     624.5
+    ],
+    [
+     443.4,
+     777.2
+    ],
+    [
+     370,
+     777.2
+    ]
+   ],
+   "edificado": 0.39,
+   "sinDibujar": 0.61,
+   "elementos": [
+    {
+     "id": "edificio-15",
+     "parte": 0.21
+    },
+    {
+     "id": "edificio-14",
+     "parte": 0.17
+    }
+   ],
+   "pendientes": [
+    "niveles de «15»",
+    "niveles de «14»"
+   ]
+  },
+  {
+   "id": "Z21",
+   "predio": 1,
+   "poligono": [
+    [
+     590.2,
+     700.8
+    ],
+    [
+     590.2,
+     777.2
+    ],
+    [
+     443.4,
+     777.2
+    ],
+    [
+     443.4,
+     700.8
+    ]
+   ],
+   "edificado": 0.58,
+   "sinDibujar": 0.42,
+   "elementos": [
+    {
+     "id": "edificio-4",
+     "parte": 0.29
+    },
+    {
+     "id": "edificio-5",
+     "parte": 0.16
+    },
+    {
+     "id": "edificio-6",
+     "parte": 0.13
+    }
+   ],
+   "pendientes": []
+  },
+  {
+   "id": "Z22",
+   "predio": 1,
+   "poligono": [
+    [
+     443.4,
+     624.5
+    ],
+    [
+     590.2,
+     624.5
+    ],
+    [
+     590.2,
+     700.8
+    ],
+    [
+     443.4,
+     700.8
+    ]
+   ],
+   "edificado": 0.31,
+   "sinDibujar": 0.69,
+   "elementos": [
+    {
+     "id": "edificio-14",
+     "parte": 0.08
+    },
+    {
+     "id": "edificio-4",
+     "parte": 0.07
+    },
+    {
+     "id": "edificio-6",
+     "parte": 0.05
+    },
+    {
+     "id": "edificio-13-1",
+     "parte": 0.03
+    },
+    {
+     "id": "edificio-13-2",
+     "parte": 0.03
+    },
+    {
+     "id": "edificio-13-3",
+     "parte": 0.03
+    },
+    {
+     "id": "edificio-13-4",
+     "parte": 0.03
+    }
+   ],
+   "pendientes": [
+    "niveles de «14»"
+   ]
+  },
+  {
+   "id": "Z23",
+   "predio": 1,
+   "poligono": [
+    [
+     710.5,
+     738
+    ],
+    [
+     590.2,
+     738
+    ],
+    [
+     590.2,
+     644.9
+    ],
+    [
+     710.5,
+     644.9
+    ]
+   ],
+   "edificado": 0.34,
+   "sinDibujar": 0.24,
+   "elementos": [
+    {
+     "id": "edificio-9",
+     "parte": 0.22
+    },
+    {
+     "id": "edificio-6",
+     "parte": 0.12
+    },
+    {
+     "id": "edificio-8",
+     "parte": 0.41
+    }
+   ],
+   "pendientes": [
+    "niveles de «9»"
+   ]
+  },
+  {
+   "id": "Z24",
+   "predio": 1,
+   "poligono": [
+    [
+     858.2,
+     644.9
+    ],
+    [
+     803.4,
+     738
+    ],
+    [
+     710.5,
+     738
+    ],
+    [
+     710.5,
+     644.9
+    ]
+   ],
+   "edificado": 0.55,
+   "sinDibujar": 0.45,
+   "elementos": [
+    {
+     "id": "edificio-9",
+     "parte": 0.24
+    },
+    {
+     "id": "edificio-10",
+     "parte": 0.23
+    },
+    {
+     "id": "edificio-11",
+     "parte": 0.07
+    }
+   ],
+   "pendientes": [
+    "niveles de «9»",
+    "niveles de «10»",
+    "niveles de «11»"
+   ]
+  },
+  {
+   "id": "Z25",
+   "predio": 1,
+   "poligono": [
+    [
+     183.4,
+     777.2
+    ],
+    [
+     299.7,
+     777.2
+    ],
+    [
+     299.7,
+     873.6
+    ],
+    [
+     183.4,
+     873.6
+    ]
+   ],
+   "edificado": 0.4,
+   "sinDibujar": 0.6,
+   "elementos": [
+    {
+     "id": "edificio-19",
+     "parte": 0.4
+    }
+   ],
+   "pendientes": [
+    "niveles de «19»"
+   ]
+  },
+  {
+   "id": "Z26",
+   "predio": 1,
+   "poligono": [
+    [
+     299.7,
+     777.2
+    ],
+    [
+     415.9,
+     777.2
+    ],
+    [
+     415.9,
+     873.6
+    ],
+    [
+     299.7,
+     873.6
+    ]
+   ],
+   "edificado": 0.59,
+   "sinDibujar": 0.41,
+   "elementos": [
+    {
+     "id": "edificio-15",
+     "parte": 0.51
+    },
+    {
+     "id": "edificio-7",
+     "parte": 0.08
+    }
+   ],
+   "pendientes": [
+    "niveles de «15»",
+    "niveles de «7»"
+   ]
+  },
+  {
+   "id": "Z27",
+   "predio": 1,
+   "poligono": [
+    [
+     415.9,
+     777.2
+    ],
+    [
+     590.2,
+     777.2
+    ],
+    [
+     590.2,
+     841.4
+    ],
+    [
+     415.9,
+     841.4
+    ]
+   ],
+   "edificado": 0.71,
+   "sinDibujar": 0.29,
+   "elementos": [
+    {
+     "id": "edificio-1",
+     "parte": 0.51
+    },
+    {
+     "id": "edificio-7",
+     "parte": 0.16
+    },
+    {
+     "id": "edificio-4",
+     "parte": 0.03
+    },
+    {
+     "id": "edificio-6",
+     "parte": 0.01
+    }
+   ],
+   "pendientes": [
+    "niveles de «1»",
+    "niveles de «7»"
+   ]
+  },
+  {
+   "id": "Z28",
+   "predio": 1,
+   "poligono": [
+    [
+     803.4,
+     738
+    ],
+    [
+     769.8,
+     795.1
+    ],
+    [
+     590.2,
+     795.1
+    ],
+    [
+     590.2,
+     738
+    ]
+   ],
+   "edificado": 0.47,
+   "sinDibujar": 0.23,
+   "elementos": [
+    {
+     "id": "edificio-9",
+     "parte": 0.3
+    },
+    {
+     "id": "edificio-6",
+     "parte": 0.09
+    },
+    {
+     "id": "cuerpo-1-9",
+     "parte": 0.07
+    },
+    {
+     "id": "edificio-1",
+     "parte": 0.02
+    },
+    {
+     "id": "edificio-8",
+     "parte": 0.3
+    }
+   ],
+   "pendientes": [
+    "uso de «Cuerpo entre Gobierno y Química»",
+    "niveles de «9»",
+    "niveles de «Cuerpo entre Gobierno y Química»",
+    "niveles de «1»"
+   ]
+  },
+  {
+   "id": "Z29",
+   "predio": 1,
+   "poligono": [
+    [
+     20,
+     916
+    ],
+    [
+     34.4,
+     900.7
+    ],
+    [
+     183.4,
+     900.7
+    ],
+    [
+     183.4,
+     970
+    ],
+    [
+     20,
+     970
+    ]
+   ],
+   "edificado": 0.51,
+   "sinDibujar": 0.49,
+   "elementos": [
+    {
+     "id": "edificio-16",
+     "parte": 0.51
+    }
+   ],
+   "pendientes": [
+    "niveles de «16»"
+   ]
+  },
+  {
+   "id": "Z30",
+   "predio": 1,
+   "poligono": [
+    [
+     34.4,
+     900.7
+    ],
+    [
+     151.1,
+     777.2
+    ],
+    [
+     183.4,
+     777.2
+    ],
+    [
+     183.4,
+     900.7
+    ]
+   ],
+   "edificado": 0.25,
+   "sinDibujar": 0.75,
+   "elementos": [
+    {
+     "id": "edificio-18",
+     "parte": 0.16
+    },
+    {
+     "id": "edificio-17",
+     "parte": 0.08
+    },
+    {
+     "id": "edificio-16",
+     "parte": 0.01
+    }
+   ],
+   "pendientes": [
+    "niveles de «18»",
+    "niveles de «16»"
+   ]
+  },
+  {
+   "id": "Z31",
+   "predio": 1,
+   "poligono": [
+    [
+     299.7,
+     873.6
+    ],
+    [
+     299.7,
+     970
+    ],
+    [
+     183.4,
+     970
+    ],
+    [
+     183.4,
+     873.6
+    ]
+   ],
+   "edificado": 0.06,
+   "sinDibujar": 0.86,
+   "elementos": [
+    {
+     "id": "puerta-2",
+     "parte": 0.01
+    },
+    {
+     "id": "edificio-16",
+     "parte": 0.06
+    },
+    {
+     "id": "estacionamiento-1",
+     "parte": 0.06
+    }
+   ],
+   "pendientes": [
+    "niveles de «16»"
+   ]
+  },
+  {
+   "id": "Z32",
+   "predio": 1,
+   "poligono": [
+    [
+     415.9,
+     873.6
+    ],
+    [
+     415.9,
+     970
+    ],
+    [
+     299.7,
+     970
+    ],
+    [
+     299.7,
+     873.6
+    ]
+   ],
+   "edificado": 0.23,
+   "sinDibujar": 0.77,
+   "elementos": [
+    {
+     "id": "edificio-15",
+     "parte": 0.23
+    }
+   ],
+   "pendientes": [
+    "niveles de «15»"
+   ]
+  },
+  {
+   "id": "Z33",
+   "predio": 1,
+   "poligono": [
+    [
+     503.1,
+     970
+    ],
+    [
+     415.9,
+     970
+    ],
+    [
+     415.9,
+     841.4
+    ],
+    [
+     503.1,
+     841.4
+    ]
+   ],
+   "edificado": 0,
+   "sinDibujar": 0.93,
+   "elementos": [
+    {
+     "id": "puerta-1",
+     "parte": 0.01
+    },
+    {
+     "id": "estacionamiento-2",
+     "parte": 0.06
+    }
+   ],
+   "pendientes": []
+  },
+  {
+   "id": "Z34",
+   "predio": 1,
+   "poligono": [
+    [
+     590.2,
+     841.4
+    ],
+    [
+     590.2,
+     970
+    ],
+    [
+     503.1,
+     970
+    ],
+    [
+     503.1,
+     841.4
+    ]
+   ],
+   "edificado": 0.08,
+   "sinDibujar": 0.9,
+   "elementos": [
+    {
+     "id": "entrada-principal",
+     "parte": 0.03
+    },
+    {
+     "id": "edificio-2",
+     "parte": 0.08
+    }
+   ],
+   "pendientes": []
+  },
+  {
+   "id": "Z35",
+   "predio": 1,
+   "poligono": [
+    [
+     654.3,
+     970
+    ],
+    [
+     590.2,
+     970
+    ],
+    [
+     590.2,
+     795.1
+    ],
+    [
+     654.3,
+     795.1
+    ]
+   ],
+   "edificado": 0.27,
+   "sinDibujar": 0.73,
+   "elementos": [
+    {
+     "id": "cuerpo-1-9",
+     "parte": 0.13
+    },
+    {
+     "id": "edificio-3",
+     "parte": 0.07
+    },
+    {
+     "id": "edificio-1",
+     "parte": 0.07
+    }
+   ],
+   "pendientes": [
+    "uso de «Cuerpo entre Gobierno y Química»",
+    "niveles de «Cuerpo entre Gobierno y Química»",
+    "niveles de «1»"
+   ]
+  },
+  {
+   "id": "Z36",
+   "predio": 1,
+   "poligono": [
+    [
+     769.8,
+     795.1
+    ],
+    [
+     667,
+     970
+    ],
+    [
+     654.3,
+     970
+    ],
+    [
+     654.3,
+     795.1
+    ]
+   ],
+   "edificado": 0.27,
+   "sinDibujar": 0.73,
+   "elementos": [
+    {
+     "id": "edificio-9",
+     "parte": 0.18
+    },
+    {
+     "id": "cuerpo-1-9",
+     "parte": 0.09
+    }
+   ],
+   "pendientes": [
+    "uso de «Cuerpo entre Gobierno y Química»",
+    "niveles de «9»",
+    "niveles de «Cuerpo entre Gobierno y Química»"
+   ]
+  },
+  {
+   "id": "Z37",
+   "predio": 2,
+   "poligono": [
+    [
+     1325,
+     20
+    ],
+    [
+     1400.8,
+     20
+    ],
+    [
+     1400.8,
+     166.4
+    ],
+    [
+     1321.5,
+     166.4
+    ],
+    [
+     1321.5,
+     26
+    ]
+   ],
+   "edificado": 0.53,
+   "sinDibujar": 0.47,
+   "elementos": [
+    {
+     "id": "edificio-52",
+     "parte": 0.53
+    }
+   ],
+   "pendientes": [
+    "niveles de «52»"
+   ]
+  },
+  {
+   "id": "Z38",
+   "predio": 2,
+   "poligono": [
+    [
+     1400.8,
+     20
+    ],
+    [
+     1480,
+     20
+    ],
+    [
+     1480,
+     166.4
+    ],
+    [
+     1400.8,
+     166.4
+    ]
+   ],
+   "edificado": 0.53,
+   "sinDibujar": 0.35,
+   "elementos": [
+    {
+     "id": "edificio-52",
+     "parte": 0.53
+    },
+    {
+     "id": "estacionamiento-6",
+     "parte": 0.06
+    },
+    {
+     "id": "sombrillas-4",
+     "parte": 0.09
+    }
+   ],
+   "pendientes": [
+    "niveles de «52»"
+   ]
+  },
+  {
+   "id": "Z39",
+   "predio": 2,
+   "poligono": [
+    [
+     1204.9,
+     224.8
+    ],
+    [
+     1321.5,
+     26
+    ],
+    [
+     1321.5,
+     224.8
+    ]
+   ],
+   "edificado": 0.28,
+   "sinDibujar": 0.66,
+   "elementos": [
+    {
+     "id": "edificio-50",
+     "parte": 0.24
+    },
+    {
+     "id": "edificio-51",
+     "parte": 0.02
+    },
+    {
+     "id": "edificio-52",
+     "parte": 0.02
+    },
+    {
+     "id": "estacionamiento-7",
+     "parte": 0.06
+    }
+   ],
+   "pendientes": [
+    "niveles de «50»",
+    "niveles de «52»"
+   ]
+  },
+  {
+   "id": "Z40",
+   "predio": 2,
+   "poligono": [
+    [
+     1480,
+     166.4
+    ],
+    [
+     1480,
+     198
+    ],
+    [
+     1427,
+     198
+    ],
+    [
+     1427,
+     260.4
+    ],
+    [
+     1321.5,
+     260.4
+    ],
+    [
+     1321.5,
+     166.4
+    ]
+   ],
+   "edificado": 0.53,
+   "sinDibujar": 0.4,
+   "elementos": [
+    {
+     "id": "edificio-50",
+     "parte": 0.53
+    },
+    {
+     "id": "sombrillas-4",
+     "parte": 0.07
+    }
+   ],
+   "pendientes": [
+    "niveles de «50»"
+   ]
+  },
+  {
+   "id": "Z41",
+   "predio": 2,
+   "poligono": [
+    [
+     1241.8,
+     370.4
+    ],
+    [
+     1119.5,
+     370.4
+    ],
+    [
+     1204.9,
+     224.8
+    ],
+    [
+     1241.8,
+     224.8
+    ]
+   ],
+   "edificado": 0.14,
+   "sinDibujar": 0.84,
+   "elementos": [
+    {
+     "id": "puerta-5",
+     "parte": 0.02
+    },
+    {
+     "id": "edificio-49",
+     "parte": 0.14
+    }
+   ],
+   "pendientes": [
+    "niveles de «49»"
+   ]
+  },
+  {
+   "id": "Z42",
+   "predio": 2,
+   "poligono": [
+    [
+     1321.5,
+     370.4
+    ],
+    [
+     1241.8,
+     370.4
+    ],
+    [
+     1241.8,
+     224.8
+    ],
+    [
+     1321.5,
+     224.8
+    ]
+   ],
+   "edificado": 0.15,
+   "sinDibujar": 0.83,
+   "elementos": [
+    {
+     "id": "edificio-50",
+     "parte": 0.15
+    },
+    {
+     "id": "estacionamiento-8",
+     "parte": 0.02
+    }
+   ],
+   "pendientes": [
+    "niveles de «50»"
+   ]
+  },
+  {
+   "id": "Z43",
+   "predio": 2,
+   "poligono": [
+    [
+     1427,
+     260.4
+    ],
+    [
+     1427,
+     370.4
+    ],
+    [
+     1321.5,
+     370.4
+    ],
+    [
+     1321.5,
+     260.4
+    ]
+   ],
+   "edificado": 0,
+   "sinDibujar": 0.96,
+   "elementos": [
+    {
+     "id": "estacionamiento-8",
+     "parte": 0.04
+    }
+   ],
+   "pendientes": []
+  },
+  {
+   "id": "Z44",
+   "predio": 2,
+   "poligono": [
+    [
+     1119.6,
+     469.7
+    ],
+    [
+     1119.6,
+     370.4
+    ],
+    [
+     1236.4,
+     370.4
+    ],
+    [
+     1236.4,
+     469.7
+    ]
+   ],
+   "edificado": 0.66,
+   "sinDibujar": 0.33,
+   "elementos": [
+    {
+     "id": "edificio-48",
+     "parte": 0.37
+    },
+    {
+     "id": "edificio-40",
+     "parte": 0.24
+    },
+    {
+     "id": "edificio-47",
+     "parte": 0.03
+    },
+    {
+     "id": "edificio-45",
+     "parte": 0.02
+    }
+   ],
+   "pendientes": [
+    "niveles de «48»",
+    "niveles de «40»"
+   ]
+  },
+  {
+   "id": "Z45",
+   "predio": 2,
+   "poligono": [
+    [
+     1236.4,
+     469.7
+    ],
+    [
+     1236.4,
+     370.4
+    ],
+    [
+     1353.2,
+     370.4
+    ],
+    [
+     1353.2,
+     469.7
+    ]
+   ],
+   "edificado": 0.44,
+   "sinDibujar": 0.56,
+   "elementos": [
+    {
+     "id": "edificio-48",
+     "parte": 0.19
+    },
+    {
+     "id": "edificio-41",
+     "parte": 0.17
+    },
+    {
+     "id": "edificio-44",
+     "parte": 0.05
+    },
+    {
+     "id": "edificio-40",
+     "parte": 0.04
+    }
+   ],
+   "pendientes": [
+    "niveles de «48»",
+    "niveles de «41»",
+    "niveles de «40»"
+   ]
+  },
+  {
+   "id": "Z46",
+   "predio": 2,
+   "poligono": [
+    [
+     1119.6,
+     569
+    ],
+    [
+     1003,
+     569
+    ],
+    [
+     1119.5,
+     370.4
+    ],
+    [
+     1119.6,
+     370.4
+    ]
+   ],
+   "edificado": 0.26,
+   "sinDibujar": 0.68,
+   "elementos": [
+    {
+     "id": "puerta-6",
+     "parte": 0.01
+    },
+    {
+     "id": "edificio-40",
+     "parte": 0.22
+    },
+    {
+     "id": "edificio-46",
+     "parte": 0.05
+    },
+    {
+     "id": "puente-peatonal",
+     "parte": 0.06
+    }
+   ],
+   "pendientes": [
+    "niveles de «40»"
+   ]
+  },
+  {
+   "id": "Z47",
+   "predio": 2,
+   "poligono": [
+    [
+     1236.4,
+     569
+    ],
+    [
+     1119.6,
+     569
+    ],
+    [
+     1119.6,
+     469.7
+    ],
+    [
+     1236.4,
+     469.7
+    ]
+   ],
+   "edificado": 0.57,
+   "sinDibujar": 0.43,
+   "elementos": [
+    {
+     "id": "edificio-40",
+     "parte": 0.57
+    }
+   ],
+   "pendientes": [
+    "niveles de «40»"
+   ]
+  },
+  {
+   "id": "Z48",
+   "predio": 2,
+   "poligono": [
+    [
+     1353.2,
+     569
+    ],
+    [
+     1236.4,
+     569
+    ],
+    [
+     1236.4,
+     469.7
+    ],
+    [
+     1353.2,
+     469.7
+    ]
+   ],
+   "edificado": 0.48,
+   "sinDibujar": 0.36,
+   "elementos": [
+    {
+     "id": "edificio-41",
+     "parte": 0.39
+    },
+    {
+     "id": "edificio-40",
+     "parte": 0.09
+    },
+    {
+     "id": "sombrillas-3",
+     "parte": 0.17
+    }
+   ],
+   "pendientes": [
+    "niveles de «41»",
+    "niveles de «40»"
+   ]
+  },
+  {
+   "id": "Z49",
+   "predio": 2,
+   "poligono": [
+    [
+     1427,
+     370.4
+    ],
+    [
+     1427,
+     395
+    ],
+    [
+     1476,
+     395
+    ],
+    [
+     1476,
+     474.6
+    ],
+    [
+     1353.2,
+     474.6
+    ],
+    [
+     1353.2,
+     370.4
+    ]
+   ],
+   "edificado": 0.46,
+   "sinDibujar": 0.54,
+   "elementos": [
+    {
+     "id": "edificio-41",
+     "parte": 0.26
+    },
+    {
+     "id": "edificio-44",
+     "parte": 0.19
+    },
+    {
+     "id": "edificio-43-1",
+     "parte": 0.02
+    }
+   ],
+   "pendientes": [
+    "niveles de «41»"
+   ]
+  },
+  {
+   "id": "Z50",
+   "predio": 2,
+   "poligono": [
+    [
+     1476,
+     474.6
+    ],
+    [
+     1476,
+     569
+    ],
+    [
+     1353.2,
+     569
+    ],
+    [
+     1353.2,
+     474.6
+    ]
+   ],
+   "edificado": 0.52,
+   "sinDibujar": 0.48,
+   "elementos": [
+    {
+     "id": "edificio-41",
+     "parte": 0.45
+    },
+    {
+     "id": "edificio-43-2",
+     "parte": 0.03
+    },
+    {
+     "id": "edificio-42-1",
+     "parte": 0.02
+    },
+    {
+     "id": "edificio-42-2",
+     "parte": 0.02
+    }
+   ],
+   "pendientes": [
+    "niveles de «41»"
+   ]
+  }
+ ]
+}
