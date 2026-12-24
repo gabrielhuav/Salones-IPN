@@ -41,3 +41,13 @@ La precisión de cada plano es la del trazado de OSM, sin contraste con imagen n
 ## Referencia aérea
 
 Con el servidor abierto, `/generador-planteles/muestreo-aereo.html?plantel=<slug>` consulta Esri World Imagery z19 en el navegador, corrige el desfase entre OSM y la imagen y calcula el tono de las azoteas, las copas de los árboles y las manchas de pasto y pavimento. `guardar()` en la consola escribe `campus-<slug>/referencia-aerea.json`; la imagen no se guarda. Después: `construir-maqueta.mjs`, exportar desde el visor, `documentar.mjs`, `construir-visor.mjs`, `sitio-web/construir.mjs` y los verificadores. Con esa referencia la maqueta sustituye los árboles ilustrativos por los observados. `calibrar()` muestra los colores medidos con los que se fijaron los umbrales.
+
+## Detalle propio de un plantel (opcional)
+
+Si existe `campus-<slug>/detalle-50-zonas.mjs`, `construir-maqueta.mjs` llama a su función `aplicar(maqueta)` antes de guardar. Sin ese archivo, la salida del plantel no cambia. El módulo puede agregar:
+
+- `edificio.cuerpo`: lista de volúmenes `{poligono, base, alto, azotea?, color?}` que sustituye al volumen genérico y sus ventanas.
+- `entorno.zonas50`: zonas con nombre, condición (documentado, observado, derivado o ilustrativo), fuente y piezas. El formato está en el comentario de `zonas50()` en `escena.js`.
+- `superficie.color`: tono propio de una superficie de OSM.
+
+El primer plantel que lo usa es [UPIITA](../campus-upiita/DETALLE_50_ZONAS.md).
