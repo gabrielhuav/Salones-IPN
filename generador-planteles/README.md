@@ -77,3 +77,7 @@ Si existe `campus-<slug>/detalle-50-zonas.mjs`, `construir-maqueta.mjs` llama a 
 - `superficie.color`: tono propio de una superficie de OSM.
 
 El primer plantel que lo usa es [UPIITA](../campus-upiita/DETALLE_50_ZONAS.md).
+
+## Detalle por piezas (opcional)
+
+Si existe `campus-<slug>/detalle-50-zonas.json`, `construir-maqueta.mjs` lo copia a `maqueta.detalleFino` y [detalle-fino.js](detalle-fino.js) lo dibuja. Un plantel sin ese archivo sale igual que antes. El archivo trae los materiales, los `claros` donde se retiran troncos, los `autos` y los `grupos` de piezas; cada grupo declara su clase (observado, analogía o ilustrativo), su fuente y sus zonas. Las construcciones de `cuerpoPropio` conservan su nodo `Edificio_<id>` y su huella, pero su volumen y fachada salen del detalle. El formato de las piezas está al inicio de `detalle-fino.js`. Primer uso: ESIME Zacatenco.

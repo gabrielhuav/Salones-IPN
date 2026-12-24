@@ -89,6 +89,8 @@ export async function construir(slug) {
   const detalles = await fs.readFile(path.join(carpeta, 'detalles-zonas.json'), 'utf8').then(JSON.parse, () => null);
   // Detalle propio del plantel (opcional): lo genera campus-<slug>/detalle/construir-detalle.mjs y lo dibuja escena.js.
   const propio = await fs.readFile(path.join(carpeta, 'detalle-propio.json'), 'utf8').then(JSON.parse, () => null);
+  // Detalle arquitectónico por piezas (opcional; lo dibuja detalle-fino.js).
+  const fino = await fs.readFile(path.join(carpeta, 'detalle-50-zonas.json'), 'utf8').then(JSON.parse, () => null);
   const croquis = await inventarioCroquis(slug);
   const delCroquis = new Map(croquis.elementos.map(e => [e.id, e]));
 
@@ -260,7 +262,7 @@ export async function construir(slug) {
     arbolesOsm: arboles,
     accesos: barda?.accesos ?? [],
     plazas: cajonesOsm.flatMap(c => c.plazas),
-    claros: [...(detalles?.claros ?? []), ...(propio?.claros ?? [])],
+    claros: [...(detalles?.claros ?? []), ...(propio?.claros ?? []), ...(fino?.claros ?? [])],
     anexos: [...anexosZonas, ...(propio?.huellas ?? [])],
   }) : [];
   for (const e of edificios) if (aerea?.azoteas[e.id]) e.azotea = aerea.azoteas[e.id];
@@ -317,6 +319,15 @@ export async function construir(slug) {
     entorno.asta = {punto: puntoEntre(a, b), alto: 15, fuente: corr.asta.fuente};
   }
 
+  // Con cuerpo propio, las entradas, testeros y equipos genéricos sobran; las banquetas y el mobiliario se conservan.
+  if (fino) {
+    const propio = new Set(fino.cuerpoPropio);
+    entorno.entradas = entorno.entradas.filter(e => !propio.has(e.id));
+    entorno.azoteas = entorno.azoteas.filter(e => !propio.has(e.id));
+    if (entorno.fachadas) entorno.fachadas = entorno.fachadas.filter(e => !propio.has(e.id));
+    entorno.vida.autos.push(...(fino.autos ?? []));
+  }
+
   const maqueta = {
     version: 2,
     unidad: {nombre: plantel.nombre, titulo: croquis.titulo, slug, glb: plantel.glb, acento: ACENTO_IPN, origen, plano},
@@ -335,6 +346,7 @@ export async function construir(slug) {
     arboles,
     entorno,
     excluidos: [...excluidos].map(([osmId, motivo]) => ({osm: osmId, motivo})),
+    ...(fino ? {detalleFino: {nota: fino.nota, cuerpoPropio: fino.cuerpoPropio, materiales: fino.materiales, grupos: fino.grupos}} : {}),
   };
 
   // Arquitectura propia del plantel, si tiene campus-<slug>/arquitectura.mjs. Recibe la maqueta terminada y puede completarla.

@@ -1,6 +1,7 @@
 // Escena Three.js de un plantel a partir de campus-<slug>/maqueta.json.
 // Convención de ESCOM: suelo X/Z en metros, altura Y; +X al este (derecha del plano) y −Z al norte (arriba del plano).
 import * as THREE from 'three';
+import {construirDetalleFino} from 'detalle-fino';
 
 export const COLORES = {
   // Suelo sin pavimentar del predio con el mismo tono que ESCOM (`Predio_aproximado`, #b1be94); lo pavimentado va encima.
@@ -260,11 +261,12 @@ function contornoInterior(anillo, d) {
   return [...a, a[0]];
 }
 
-function edificio(e, alturaPiso) {
+function edificio(e, alturaPiso, cuerpoPropio = false) {
   const grupo = new THREE.Group();
   grupo.name = `Edificio_${e.id}`;
   grupo.userData = {id: e.id, nombre: e.nombre, pisos: e.pisos};
   if (e.modeloPropio) return grupo; // lo llena detallePropio()
+  if (cuerpoPropio) return grupo; // lo dibuja detalle-fino.js
   if (e.tipo === 'cubierta') {
     grupo.add(prisma(e.poligonos, 3.2, 0.3, COLORES.cubiertaLigera, COLORES.banda, `Cubierta_${e.id}`));
     return grupo;
@@ -1339,7 +1341,7 @@ export function construirMundo(maqueta) {
 
   const edificios = new THREE.Group();
   edificios.name = 'Edificios';
-  for (const e of maqueta.edificios) edificios.add(edificio(e, maqueta.alturaPiso));
+  for (const e of maqueta.edificios) edificios.add(edificio(e, maqueta.alturaPiso, maqueta.detalleFino?.cuerpoPropio.includes(e.id)));
   mundo.add(edificios);
   const arboladoPropio = Boolean(maqueta.entorno?.detallePropio?.arbolado);
   if (!arboladoPropio) mundo.add(arboles(maqueta.arboles, 'Vegetacion', COLORES.copa));
@@ -1405,6 +1407,7 @@ export function construirMundo(maqueta) {
 
   piezasDeDetalle(ent.piezas, mundo);
   detallePropioUpiicsa(maqueta, mundo);
+  construirDetalleFino(maqueta, mundo);
 
   const alturaMaxima = Math.max(...maqueta.edificios.map(e => (e.tipo === 'cubierta' ? 4 : e.pisos * maqueta.alturaPiso)));
   mundo.add(marca(maqueta, alturaMaxima + 4));

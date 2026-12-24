@@ -4,6 +4,8 @@ Abre [el mapa](index.html) para localizar los cinco edificios de aulas, las cuat
 
 La [revisión de 100 zonas](CONTRASTE_MAPS_100_ZONAS.md) identifica los destinos que nombran las fichas de Maps, las fachadas verificadas en fotos y los servicios que se pueden ubicar por piso. La revisión añadió los cuatro pasos centrales entre pabellones y dos paños de jardín en el extremo oriental de los patios centrales.
 
+La [revisión de detalle por 50 zonas](DETALLE_50_ZONAS_2026-12-24.md) da a cada edificio de la maqueta 3D su propio volumen y fachada a partir de las fotos, el croquis y la tesis del IPN: barras de cuatro niveles con pórticos, anexos bajos, núcleos de escalera, andadores techados, naves de Pesados con techo de dientes de sierra y jardines. Su autor es [detalle-50-zonas.mjs](detalle-50-zonas.mjs), que distingue lo observado, lo que va por analogía y lo ilustrativo.
+
 ## Evidencia de ubicación
 
 | Elementos | Cómo se ubicaron |
@@ -23,7 +25,7 @@ La [revisión de 100 zonas](CONTRASTE_MAPS_100_ZONAS.md) identifica los destinos
 
 ## Alcance
 
-La planta se dibujó con el norte aproximadamente arriba. Conserva el orden de los edificios y las proporciones generales que permiten distinguir pabellones, edificio longitudinal y naves. Las coordenadas y alturas están expresadas en unidades gráficas. Los edificios 1 a 5 y Z comparten altura en la maqueta por su planta baja y tres pisos. Las alturas de las naves y de la UDI son ilustrativas.
+La planta se dibujó con el norte aproximadamente arriba. Conserva el orden de los edificios y las proporciones generales que permiten distinguir pabellones, edificio longitudinal y naves. Las coordenadas y alturas están expresadas en unidades gráficas. Los edificios 1 a 5 y Z comparten altura en el croquis y en la maqueta por su planta baja y tres pisos. Las alturas de las naves, los anexos y la UDI son estimadas.
 
 El dibujo cubre el sector de ESIME que identifica su croquis. Quedan pendientes de levantamiento los contornos exactos, accesos, subdivisiones interiores y anexos de cada edificio. Los andadores sirven para orientarse visualmente. La navegación por rutas y GPS queda fuera del alcance del croquis.
 

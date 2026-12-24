@@ -127,3 +127,7 @@ Petición de Gabriel: que cada plantel del IPN tenga el nivel de detalle de los 
 - UPIITA estrena `campus-upiita/detalle-50-zonas.mjs`: fachada propia por edificio, pasillos, escaleras, azoteas, patios, accesos y estacionamiento. El registro por zona, con lo observado y lo ilustrativo, está en [DETALLE_50_ZONAS.md](campus-upiita/DETALLE_50_ZONAS.md).
 - El generador sólo llama a ese archivo si existe, así que los demás planteles salen igual.
 - **Alcance en Salones UAM:** ninguno. La app de Android del IPN toma la maqueta nueva desde los archivos del repositorio.
+
+## Detalle por piezas en ESIME Zacatenco · 24 de diciembre de 2026
+
+Petición de Gabriel: que los planteles del IPN tengan el detalle de los de la UAM. ESIME Zacatenco estrena `generador-planteles/detalle-fino.js`, que dibuja piezas parametrizadas desde `campus-esime-zacatenco/detalle-50-zonas.json`. Los demás planteles generados no cambian. Registro, fuentes y pendientes en [DETALLE_50_ZONAS_2026-12-24.md](campus-esime-zacatenco/DETALLE_50_ZONAS_2026-12-24.md). La georreferencia, el encuadre y los identificadores se conservan; se agregan `pesados-1` y `udi`. **Alcance en Salones UAM:** ninguno; el formato es reutilizable si se quiere detallar una maqueta generada desde OSM.
