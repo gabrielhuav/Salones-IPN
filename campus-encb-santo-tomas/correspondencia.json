@@ -1,0 +1,1524 @@
+{
+ "fuente": "Plano oficial ENCB Santo Tomás, ajustado a las huellas de OpenStreetMap. Los números son los del plano.",
+ "edificios": [
+  {
+   "id": "edificio-7",
+   "pisos": 3,
+   "pisosFuente": "Aproximado: se iguala con los edificios 4 y 6, donde la leyenda cita un segundo piso.",
+   "osm": [
+    "plano/edificio-7"
+   ],
+   "nota": "Huella de OpenStreetMap (ODbL 1.0). OSM traza 7, 1 y el cuerpo siguiente en una sola huella; el corte sale del plano.",
+   "fachada": {
+    "muro": "#ece8de",
+    "banda": "#d8d3c7",
+    "lados": {
+     "n": "cinta",
+     "s": "cinta",
+     "e": "ciego",
+     "o": "ciego"
+    },
+    "remate": "#7a2f41",
+    "fuente": "Fachada aproximada: no hallé foto exterior."
+   }
+  },
+  {
+   "id": "edificio-1",
+   "pisos": 3,
+   "pisosFuente": "Aproximado: se iguala con los edificios 4 y 6, donde la leyenda cita un segundo piso.",
+   "osm": [
+    "plano/edificio-1"
+   ],
+   "nota": "Huella de OpenStreetMap (ODbL 1.0). El corte con sus vecinos sale del plano.",
+   "fachada": {
+    "muro": "#ece8de",
+    "banda": "#d8d3c7",
+    "lados": {
+     "n": {
+      "t": "reticula",
+      "pb": "vidrio"
+     },
+     "s": {
+      "t": "reticula",
+      "pb": "vidrio"
+     },
+     "e": "ciego",
+     "o": "ciego"
+    },
+    "remate": "#7a2f41",
+    "fuente": "Fachada aproximada: no hallé foto exterior.",
+    "marco": "#dcd7cb"
+   }
+  },
+  {
+   "id": "cuerpo-1-9",
+   "pisos": 3,
+   "pisosFuente": "Aproximado: se iguala con los edificios 4 y 6, donde la leyenda cita un segundo piso.",
+   "osm": [
+    "plano/cuerpo-1-9"
+   ],
+   "nota": "Huella de OpenStreetMap (ODbL 1.0). El corte sale del plano.",
+   "fachada": {
+    "muro": "#ece8de",
+    "banda": "#d8d3c7",
+    "lados": {
+     "n": "cinta",
+     "s": "cinta",
+     "e": "ciego",
+     "o": "ciego"
+    },
+    "remate": "#7a2f41",
+    "fuente": "Fachada aproximada: no hallé foto exterior."
+   }
+  },
+  {
+   "id": "edificio-4",
+   "pisos": 3,
+   "pisosFuente": "Al menos tres niveles: la leyenda cita un segundo piso.",
+   "osm": [
+    "plano/edificio-4"
+   ],
+   "nota": "Huella de OpenStreetMap (ODbL 1.0). OSM llama Edificio Común al conjunto 4, 6 y 14.",
+   "fachada": {
+    "muro": "#ece8de",
+    "banda": "#d8d3c7",
+    "lados": {
+     "n": "ciego",
+     "s": "ciego",
+     "e": "cinta",
+     "o": "cinta"
+    },
+    "remate": "#b9b2a4",
+    "fuente": "Fachada aproximada: no hallé foto exterior."
+   }
+  },
+  {
+   "id": "edificio-6",
+   "pisos": 3,
+   "pisosFuente": "Al menos tres niveles: la leyenda cita un segundo piso.",
+   "osm": [
+    "plano/edificio-6"
+   ],
+   "nota": "Huella de OpenStreetMap (ODbL 1.0). OSM llama Edificio Común al conjunto 4, 6 y 14.",
+   "fachada": {
+    "muro": "#ece8de",
+    "banda": "#d8d3c7",
+    "lados": {
+     "n": "ciego",
+     "s": "ciego",
+     "e": "cinta",
+     "o": "cinta"
+    },
+    "remate": "#b9b2a4",
+    "fuente": "Fachada aproximada: no hallé foto exterior."
+   }
+  },
+  {
+   "id": "edificio-14",
+   "pisos": 2,
+   "pisosFuente": "Aproximado: ninguna fuente consultada da sus niveles.",
+   "osm": [
+    "plano/edificio-14"
+   ],
+   "nota": "Huella de OpenStreetMap (ODbL 1.0). OSM llama Edificio Común al conjunto 4, 6 y 14.",
+   "fachada": {
+    "muro": "#ece8de",
+    "banda": "#d8d3c7",
+    "lados": {
+     "n": "cinta",
+     "s": "cinta",
+     "e": "ciego",
+     "o": "ciego"
+    },
+    "remate": "#b9b2a4",
+    "fuente": "Fachada aproximada: no hallé foto exterior."
+   }
+  },
+  {
+   "id": "muro-escalada",
+   "pisos": 3,
+   "pisosFuente": "Aproximado: altura supuesta para un muro de escalada.",
+   "osm": [
+    "way/1312945095"
+   ],
+   "fueraDelCroquis": true,
+   "nombre": "Muro de escalada",
+   "corto": "",
+   "nota": "Huella de OpenStreetMap (ODbL 1.0).",
+   "fachada": {
+    "muro": "#9a8f7e",
+    "entrepiso": 3.0,
+    "lados": {
+     "todos": "ciego"
+    },
+    "fuente": "OSM lo llama Muro de Escalada. Forma aproximada."
+   }
+  },
+  {
+   "id": "edificio-9",
+   "pisos": 3,
+   "pisosFuente": "Aproximado: el plano cita sótano, sin decir cuántos pisos.",
+   "osm": [
+    "way/1275412328"
+   ],
+   "nota": "Huella de OpenStreetMap (ODbL 1.0). El sótano no se dibuja.",
+   "fachada": {
+    "muro": "#ece8de",
+    "banda": "#d8d3c7",
+    "lados": {
+     "n": "ciego",
+     "s": "ciego",
+     "e": "cinta",
+     "o": "cinta"
+    },
+    "remate": "#7a2f41",
+    "fuente": "Fachada aproximada: no hallé foto exterior."
+   }
+  },
+  {
+   "id": "edificio-15",
+   "pisos": 3,
+   "pisosFuente": "Aproximado: ninguna fuente consultada da sus niveles.",
+   "osm": [
+    "way/1275412327"
+   ],
+   "nota": "Huella de OpenStreetMap (ODbL 1.0). OSM lo llama Histología.",
+   "fachada": {
+    "muro": "#ece8de",
+    "banda": "#d8d3c7",
+    "lados": {
+     "n": "ciego",
+     "s": "ciego",
+     "e": "reticula",
+     "o": "reticula"
+    },
+    "remate": "#7a2f41",
+    "fuente": "Fachada aproximada: no hallé foto exterior.",
+    "marco": "#d6d0c4"
+   }
+  },
+  {
+   "id": "edificio-12",
+   "pisos": 2,
+   "pisosFuente": "Aproximado: ninguna fuente consultada da sus niveles.",
+   "osm": [
+    "way/1275412331",
+    "way/1275412332"
+   ],
+   "nota": "Huella de OpenStreetMap (ODbL 1.0). El plano oficial y OSM difieren aquí unos metros; manda la huella de OSM.",
+   "fachada": {
+    "muro": "#ece8de",
+    "banda": "#d8d3c7",
+    "lados": {
+     "n": "cinta",
+     "s": "cinta",
+     "e": "ciego",
+     "o": "ciego"
+    },
+    "remate": "#b9b2a4",
+    "fuente": "Fachada aproximada: no hallé foto exterior."
+   }
+  },
+  {
+   "id": "edificio-13-1",
+   "pisos": 1,
+   "pisosFuente": "Estimado por su tamaño.",
+   "osm": [
+    "plano/edificio-13-1"
+   ],
+   "nota": "Medida sobre el plano oficial, ya ajustado a las huellas de OSM. El plano dibuja cuatro naves en peine al norte del edificio 12; se recortan donde OSM ya pone el 12.",
+   "fachada": {
+    "muro": "#d8d3c7",
+    "entrepiso": 3.0,
+    "lados": {
+     "e": "ventanas",
+     "o": "ventanas",
+     "n": "ciego",
+     "s": "ciego"
+    },
+    "fuente": "Fachada aproximada: no hallé foto exterior.",
+    "cubierta": {
+     "tipo": "dosaguas",
+     "alto": 0.7,
+     "vuelo": 0.2,
+     "color": "#c9ccca"
+    }
+   }
+  },
+  {
+   "id": "edificio-13-2",
+   "pisos": 1,
+   "pisosFuente": "Estimado por su tamaño.",
+   "osm": [
+    "plano/edificio-13-2"
+   ],
+   "nota": "Medida sobre el plano oficial, ya ajustado a las huellas de OSM. El plano dibuja cuatro naves en peine al norte del edificio 12; se recortan donde OSM ya pone el 12.",
+   "fachada": {
+    "muro": "#d8d3c7",
+    "entrepiso": 3.0,
+    "lados": {
+     "e": "ventanas",
+     "o": "ventanas",
+     "n": "ciego",
+     "s": "ciego"
+    },
+    "fuente": "Fachada aproximada: no hallé foto exterior.",
+    "cubierta": {
+     "tipo": "dosaguas",
+     "alto": 0.7,
+     "vuelo": 0.2,
+     "color": "#c9ccca"
+    }
+   }
+  },
+  {
+   "id": "edificio-13-3",
+   "pisos": 1,
+   "pisosFuente": "Estimado por su tamaño.",
+   "osm": [
+    "plano/edificio-13-3"
+   ],
+   "nota": "Medida sobre el plano oficial, ya ajustado a las huellas de OSM. El plano dibuja cuatro naves en peine al norte del edificio 12; se recortan donde OSM ya pone el 12.",
+   "fachada": {
+    "muro": "#d8d3c7",
+    "entrepiso": 3.0,
+    "lados": {
+     "e": "ventanas",
+     "o": "ventanas",
+     "n": "ciego",
+     "s": "ciego"
+    },
+    "fuente": "Fachada aproximada: no hallé foto exterior.",
+    "cubierta": {
+     "tipo": "dosaguas",
+     "alto": 0.7,
+     "vuelo": 0.2,
+     "color": "#c9ccca"
+    }
+   }
+  },
+  {
+   "id": "edificio-13-4",
+   "pisos": 1,
+   "pisosFuente": "Estimado por su tamaño.",
+   "osm": [
+    "plano/edificio-13-4"
+   ],
+   "nota": "Medida sobre el plano oficial, ya ajustado a las huellas de OSM. El plano dibuja cuatro naves en peine al norte del edificio 12; se recortan donde OSM ya pone el 12.",
+   "fachada": {
+    "muro": "#d8d3c7",
+    "entrepiso": 3.0,
+    "lados": {
+     "e": "ventanas",
+     "o": "ventanas",
+     "n": "ciego",
+     "s": "ciego"
+    },
+    "fuente": "Fachada aproximada: no hallé foto exterior.",
+    "cubierta": {
+     "tipo": "dosaguas",
+     "alto": 0.7,
+     "vuelo": 0.2,
+     "color": "#c9ccca"
+    }
+   }
+  },
+  {
+   "id": "edificio-5",
+   "pisos": 1,
+   "pisosFuente": "Estimado por su tamaño.",
+   "osm": [
+    "way/1275412320"
+   ],
+   "nota": "Huella de OpenStreetMap (ODbL 1.0). OSM lo llama Olga's food.",
+   "fachada": {
+    "muro": "#d8d3c7",
+    "entrepiso": 3.0,
+    "lados": {
+     "todos": "vidrio"
+    },
+    "fuente": "Fachada aproximada: no hallé foto exterior.",
+    "remate": "#7a2f41"
+   }
+  },
+  {
+   "id": "escalera-caracol",
+   "pisos": 3,
+   "pisosFuente": "Aproximado: se iguala con el edificio 4.",
+   "osm": [
+    "way/1509647314"
+   ],
+   "fueraDelCroquis": true,
+   "nombre": "Escalera de caracol del edificio 4",
+   "corto": "",
+   "nota": "Huella de OpenStreetMap (ODbL 1.0).",
+   "fachada": {
+    "muro": "#cbc6ba",
+    "lados": {
+     "todos": "parteluces"
+    },
+    "lama": "#e4e0d6",
+    "fuente": "La leyenda del plano cita la escalera de caracol del edificio 4; OSM traza un cuerpo circular en ese lugar."
+   }
+  },
+  {
+   "id": "cuerpo-circular",
+   "pisos": 3,
+   "pisosFuente": "Aproximado: se iguala con el edificio 6.",
+   "osm": [
+    "way/1565696515"
+   ],
+   "fueraDelCroquis": true,
+   "nombre": "Cuerpo circular junto al edificio 6",
+   "corto": "",
+   "nota": "Huella de OpenStreetMap (ODbL 1.0). Uso por confirmar.",
+   "fachada": {
+    "muro": "#cbc6ba",
+    "lados": {
+     "todos": "parteluces"
+    },
+    "lama": "#e4e0d6",
+    "fuente": "Cuerpo circular de OSM entre los edificios 1 y 6. Forma aproximada."
+   }
+  },
+  {
+   "id": "edificio-26",
+   "pisos": 2,
+   "pisosFuente": "Aproximado: ninguna fuente consultada da sus niveles.",
+   "osm": [
+    "plano/edificio-26"
+   ],
+   "nota": "Huella de OpenStreetMap (ODbL 1.0). OSM traza 26 y 27 juntos; el corte sale del plano.",
+   "fachada": {
+    "muro": "#ece8de",
+    "banda": "#d8d3c7",
+    "lados": {
+     "n": "cinta",
+     "s": "cinta",
+     "e": "ciego",
+     "o": "ciego"
+    },
+    "remate": "#b9b2a4",
+    "fuente": "Fachada aproximada: no hallé foto exterior."
+   }
+  },
+  {
+   "id": "edificio-27",
+   "pisos": 2,
+   "pisosFuente": "Aproximado: ninguna fuente consultada da sus niveles.",
+   "osm": [
+    "plano/edificio-27"
+   ],
+   "nota": "Huella de OpenStreetMap (ODbL 1.0). OSM traza 26 y 27 juntos; el corte sale del plano. OSM lo llama Laboratorio Nacional de Vacunología y Virus Tropicales.",
+   "fachada": {
+    "muro": "#ece8de",
+    "banda": "#d8d3c7",
+    "lados": {
+     "n": {
+      "t": "cinta",
+      "pb": "vidrio"
+     },
+     "s": {
+      "t": "cinta",
+      "pb": "vidrio"
+     },
+     "e": "ciego",
+     "o": "ciego"
+    },
+    "remate": "#b9b2a4",
+    "fuente": "Fachada aproximada: no hallé foto exterior."
+   }
+  },
+  {
+   "id": "edificio-28",
+   "pisos": 2,
+   "pisosFuente": "Aproximado: ninguna fuente consultada da sus niveles.",
+   "osm": [
+    "plano/edificio-28"
+   ],
+   "nota": "Huella de OpenStreetMap (ODbL 1.0). OSM traza 28 y 29 juntos; el corte sale del plano.",
+   "fachada": {
+    "muro": "#ece8de",
+    "banda": "#d8d3c7",
+    "lados": {
+     "n": "cinta",
+     "s": "cinta",
+     "e": "ciego",
+     "o": "ciego"
+    },
+    "remate": "#b9b2a4",
+    "fuente": "Fachada aproximada: no hallé foto exterior."
+   }
+  },
+  {
+   "id": "edificio-29",
+   "pisos": 2,
+   "pisosFuente": "Aproximado: ninguna fuente consultada da sus niveles.",
+   "osm": [
+    "plano/edificio-29"
+   ],
+   "nota": "Huella de OpenStreetMap (ODbL 1.0). OSM traza 28 y 29 juntos y los llama Bioterio; el corte sale del plano.",
+   "fachada": {
+    "muro": "#ece8de",
+    "banda": "#d8d3c7",
+    "lados": {
+     "n": "cinta",
+     "s": "cinta",
+     "e": "cinta",
+     "o": "ciego"
+    },
+    "remate": "#b9b2a4",
+    "fuente": "Fachada aproximada: no hallé foto exterior."
+   }
+  },
+  {
+   "id": "gimnasio",
+   "pisos": 1,
+   "pisosFuente": "Estimado por su tamaño.",
+   "osm": [
+    "way/1452444931"
+   ],
+   "fueraDelCroquis": true,
+   "nombre": "Gimnasio de la ENCB",
+   "corto": "Gym",
+   "nota": "Huella de OpenStreetMap (ODbL 1.0). No aparece en el plano oficial; sale de OSM (Gym ENCB).",
+   "fachada": {
+    "muro": "#e2ddd2",
+    "entrepiso": 4.2,
+    "lados": {
+     "n": "cinta",
+     "todos": "ciego"
+    },
+    "fuente": "Fachada aproximada: no hallé foto exterior.",
+    "cubierta": {
+     "tipo": "lamina",
+     "alto": 0.8,
+     "vuelo": 0.2,
+     "color": "#aeb7ba"
+    }
+   }
+  },
+  {
+   "id": "anexo-gimnasio",
+   "pisos": 1,
+   "pisosFuente": "Estimado por su tamaño.",
+   "osm": [
+    "way/1452444932"
+   ],
+   "fueraDelCroquis": true,
+   "nombre": "Anexo del gimnasio",
+   "corto": "",
+   "nota": "Huella de OpenStreetMap (ODbL 1.0). No aparece en el plano oficial; uso por confirmar.",
+   "fachada": {
+    "muro": "#d8d3c7",
+    "entrepiso": 3.0,
+    "lados": {
+     "todos": "ciego"
+    },
+    "fuente": "Fachada aproximada: no hallé foto exterior."
+   }
+  },
+  {
+   "id": "edificio-32",
+   "pisos": 2,
+   "pisosFuente": "Aproximado: ninguna fuente consultada da sus niveles.",
+   "osm": [
+    "way/1189226507"
+   ],
+   "incluye": [
+    "edificio-32-2"
+   ],
+   "nota": "Huella de OpenStreetMap (ODbL 1.0). OSM lo llama Flecha y lo traza en una sola huella con su cuerpo triangular.",
+   "fachada": {
+    "muro": "#ece8de",
+    "banda": "#d8d3c7",
+    "lados": {
+     "n": "cinta",
+     "s": "cinta",
+     "e": "cinta",
+     "o": "cinta"
+    },
+    "remate": "#b9b2a4",
+    "fuente": "Fachada aproximada: no hallé foto exterior."
+   }
+  },
+  {
+   "id": "edificio-37",
+   "pisos": 2,
+   "pisosFuente": "Planta baja y primer piso en la leyenda.",
+   "osm": [
+    "way/371516734"
+   ],
+   "nota": "Huella de OpenStreetMap (ODbL 1.0).",
+   "fachada": {
+    "muro": "#ece8de",
+    "banda": "#d8d3c7",
+    "lados": {
+     "n": {
+      "t": "cinta",
+      "pb": "vidrio"
+     },
+     "s": {
+      "t": "cinta",
+      "pb": "vidrio"
+     },
+     "e": {
+      "t": "cinta",
+      "pb": "vidrio"
+     },
+     "o": {
+      "t": "cinta",
+      "pb": "vidrio"
+     }
+    },
+    "remate": "#7a2f41",
+    "fuente": "Fachada aproximada: no hallé foto exterior."
+   }
+  },
+  {
+   "id": "cobertizo-37",
+   "pisos": 1,
+   "pisosFuente": "Cubierta ligera.",
+   "osm": [
+    "way/1452444934"
+   ],
+   "fueraDelCroquis": true,
+   "nombre": "Paso cubierto de la Biblioteca",
+   "corto": "",
+   "nota": "Huella de OpenStreetMap (ODbL 1.0).",
+   "fachada": {
+    "entrepiso": 3.2,
+    "abierto": {
+     "cada": 4,
+     "seccion": 0.18,
+     "color": "#8d9296"
+    },
+    "cubierta": {
+     "tipo": "lamina",
+     "alto": 0.6,
+     "vuelo": 0.3,
+     "color": "#b9bfc0"
+    },
+    "fuente": "OSM lo marca como cobertizo (building=shelter). Forma aproximada."
+   }
+  },
+  {
+   "id": "edificio-36",
+   "pisos": 1,
+   "pisosFuente": "Estimado por su tamaño.",
+   "osm": [
+    "way/1312945096"
+   ],
+   "nota": "Huella de OpenStreetMap (ODbL 1.0). Se reconoce por su lugar en el plano.",
+   "fachada": {
+    "muro": "#d8d3c7",
+    "entrepiso": 4.4,
+    "lados": {
+     "s": "ventanas",
+     "todos": "ciego"
+    },
+    "fuente": "Fachada aproximada: no hallé foto exterior.",
+    "cubierta": {
+     "tipo": "lamina",
+     "alto": 1.0,
+     "vuelo": 0.2,
+     "color": "#a9adac"
+    }
+   }
+  },
+  {
+   "id": "cobertizo-36",
+   "pisos": 1,
+   "pisosFuente": "Cubierta ligera.",
+   "osm": [
+    "way/1410142043"
+   ],
+   "fueraDelCroquis": true,
+   "nombre": "Cobertizo entre Calderas y Biblioteca",
+   "corto": "",
+   "nota": "Huella de OpenStreetMap (ODbL 1.0). Sale de OSM; uso por confirmar.",
+   "fachada": {
+    "entrepiso": 4,
+    "abierto": {
+     "cada": 4,
+     "seccion": 0.18,
+     "color": "#8d9296"
+    },
+    "cubierta": {
+     "tipo": "lamina",
+     "alto": 0.6,
+     "vuelo": 0.3,
+     "color": "#b9bfc0"
+    },
+    "fuente": "OSM lo marca como cobertizo (building=shelter). Forma aproximada."
+   }
+  },
+  {
+   "id": "edificio-20",
+   "pisos": 1,
+   "pisosFuente": "Estimado por su tamaño.",
+   "osm": [
+    "plano/edificio-20"
+   ],
+   "nota": "Medida sobre el plano oficial, ya ajustado a las huellas de OSM. El ajuste la dejaba sobre el lindero; se corrió 11 m hacia adentro.",
+   "fachada": {
+    "muro": "#d8d3c7",
+    "entrepiso": 3.0,
+    "lados": {
+     "todos": "ciego"
+    },
+    "fuente": "Fachada aproximada: no hallé foto exterior."
+   }
+  },
+  {
+   "id": "edificio-21",
+   "pisos": 1,
+   "pisosFuente": "Estimado por su tamaño.",
+   "osm": [
+    "plano/edificio-21"
+   ],
+   "nota": "Medida sobre el plano oficial, ya ajustado a las huellas de OSM. El ajuste la dejaba sobre el lindero; se corrió 7 m hacia adentro.",
+   "fachada": {
+    "muro": "#d8d3c7",
+    "entrepiso": 3.0,
+    "lados": {
+     "todos": "ciego"
+    },
+    "fuente": "Fachada aproximada: no hallé foto exterior."
+   }
+  },
+  {
+   "id": "edificio-22",
+   "pisos": 1,
+   "pisosFuente": "Estimado por su tamaño.",
+   "osm": [
+    "plano/edificio-22"
+   ],
+   "nota": "Medida sobre el plano oficial, ya ajustado a las huellas de OSM. El ajuste la dejaba sobre el lindero; se corrió 7 m hacia adentro.",
+   "fachada": {
+    "muro": "#d8d3c7",
+    "entrepiso": 3.0,
+    "lados": {
+     "todos": "ciego"
+    },
+    "fuente": "Fachada aproximada: no hallé foto exterior."
+   }
+  },
+  {
+   "id": "edificio-23",
+   "pisos": 1,
+   "pisosFuente": "Estimado por su tamaño.",
+   "osm": [
+    "plano/edificio-23"
+   ],
+   "nota": "Medida sobre el plano oficial, ya ajustado a las huellas de OSM. El ajuste la dejaba sobre el lindero; se corrió 7 m hacia adentro.",
+   "fachada": {
+    "muro": "#d8d3c7",
+    "entrepiso": 3.0,
+    "lados": {
+     "todos": "ciego"
+    },
+    "fuente": "Fachada aproximada: no hallé foto exterior."
+   }
+  },
+  {
+   "id": "edificio-34",
+   "pisos": 1,
+   "pisosFuente": "Estimado por su tamaño.",
+   "osm": [
+    "plano/edificio-34"
+   ],
+   "nota": "Medida sobre el plano oficial, ya ajustado a las huellas de OSM. El ajuste la dejaba sobre el lindero; se corrió 6 m hacia adentro.",
+   "fachada": {
+    "muro": "#d8d3c7",
+    "entrepiso": 3.0,
+    "lados": {
+     "todos": "ciego"
+    },
+    "fuente": "Fachada aproximada: no hallé foto exterior."
+   }
+  },
+  {
+   "id": "edificio-35",
+   "pisos": 1,
+   "pisosFuente": "Estimado por su tamaño.",
+   "osm": [
+    "plano/edificio-35"
+   ],
+   "nota": "Medida sobre el plano oficial, ya ajustado a las huellas de OSM. El ajuste la dejaba sobre el lindero; se corrió 6 m hacia adentro.",
+   "fachada": {
+    "muro": "#d8d3c7",
+    "entrepiso": 3.0,
+    "lados": {
+     "todos": "ciego"
+    },
+    "fuente": "Fachada aproximada: no hallé foto exterior."
+   }
+  },
+  {
+   "id": "edificio-33",
+   "pisos": 1,
+   "pisosFuente": "Estimado por su tamaño.",
+   "osm": [
+    "plano/edificio-33"
+   ],
+   "nota": "Huella de Google Open Buildings vía Overture Maps (ODbL 1.0).",
+   "fachada": {
+    "muro": "#d8d3c7",
+    "entrepiso": 3.0,
+    "lados": {
+     "todos": "ciego"
+    },
+    "fuente": "Fachada aproximada: no hallé foto exterior."
+   }
+  },
+  {
+   "id": "edificio-24",
+   "pisos": 1,
+   "pisosFuente": "Estimado por su tamaño.",
+   "osm": [
+    "plano/edificio-24"
+   ],
+   "nota": "Medida sobre el plano oficial, ya ajustado a las huellas de OSM. Se corrió 6 m para acompañar a la cisterna que traza OSM.",
+   "fachada": {
+    "muro": "#d8d3c7",
+    "entrepiso": 3.0,
+    "lados": {
+     "todos": "ciego"
+    },
+    "fuente": "Fachada aproximada: no hallé foto exterior."
+   }
+  },
+  {
+   "id": "edificio-25",
+   "pisos": 1,
+   "pisosFuente": "Tanque a nivel de piso; altura estimada.",
+   "osm": [
+    "way/1275412309"
+   ],
+   "nota": "Huella de OpenStreetMap (ODbL 1.0).",
+   "fachada": {
+    "muro": "#cbc6ba",
+    "entrepiso": 1.4,
+    "lados": {
+     "todos": "ciego"
+    },
+    "fuente": "Tanque circular en el plano oficial y en OSM."
+   }
+  },
+  {
+   "id": "edificio-30",
+   "pisos": 1,
+   "pisosFuente": "Estimado por su tamaño.",
+   "osm": [
+    "plano/edificio-30"
+   ],
+   "nota": "Medida sobre el plano oficial, ya ajustado a las huellas de OSM.",
+   "fachada": {
+    "muro": "#d8d3c7",
+    "entrepiso": 3.0,
+    "lados": {
+     "e": "ventanas",
+     "o": "ventanas",
+     "todos": "ciego"
+    },
+    "fuente": "Fachada aproximada: no hallé foto exterior."
+   }
+  },
+  {
+   "id": "edificio-31",
+   "pisos": 1,
+   "pisosFuente": "Estimado por su tamaño.",
+   "osm": [
+    "plano/edificio-31"
+   ],
+   "nota": "Medida sobre el plano oficial, ya ajustado a las huellas de OSM.",
+   "fachada": {
+    "muro": "#d8d3c7",
+    "entrepiso": 2.4,
+    "lados": {
+     "todos": "ciego"
+    },
+    "fuente": "Fachada aproximada: no hallé foto exterior."
+   }
+  },
+  {
+   "id": "edificio-39",
+   "pisos": 1,
+   "pisosFuente": "Estimado por su tamaño.",
+   "osm": [
+    "plano/edificio-39"
+   ],
+   "nota": "Medida sobre el plano oficial, ya ajustado a las huellas de OSM.",
+   "fachada": {
+    "muro": "#d8d3c7",
+    "entrepiso": 3.0,
+    "lados": {
+     "todos": "ciego"
+    },
+    "fuente": "Fachada aproximada: no hallé foto exterior."
+   }
+  },
+  {
+   "id": "edificio-10",
+   "pisos": 1,
+   "pisosFuente": "Aproximado: ninguna fuente consultada da sus niveles.",
+   "osm": [
+    "way/1312945097"
+   ],
+   "nota": "Huella de OpenStreetMap (ODbL 1.0).",
+   "fachada": {
+    "muro": "#ece8de",
+    "banda": "#d8d3c7",
+    "lados": {
+     "n": "cinta",
+     "s": "cinta",
+     "e": "cinta",
+     "o": "cinta"
+    },
+    "remate": "#b9b2a4",
+    "fuente": "Fachada aproximada: no hallé foto exterior."
+   }
+  },
+  {
+   "id": "edificio-11",
+   "pisos": 2,
+   "pisosFuente": "Aproximado: ninguna fuente consultada da sus niveles.",
+   "osm": [
+    "way/371516733"
+   ],
+   "nota": "Huella de OpenStreetMap (ODbL 1.0). El plano oficial y OSM difieren aquí unos metros; manda la huella de OSM.",
+   "fachada": {
+    "muro": "#ece8de",
+    "banda": "#d8d3c7",
+    "lados": {
+     "n": "cinta",
+     "s": "cinta",
+     "e": "cinta",
+     "o": "cinta"
+    },
+    "remate": "#b9b2a4",
+    "fuente": "Fachada aproximada: no hallé foto exterior."
+   }
+  },
+  {
+   "id": "edificio-19",
+   "pisos": 2,
+   "pisosFuente": "Aproximado: ninguna fuente consultada da sus niveles.",
+   "osm": [
+    "way/1189226506"
+   ],
+   "nota": "Huella de OpenStreetMap (ODbL 1.0). OSM lo llama Enfermería.",
+   "fachada": {
+    "muro": "#ece8de",
+    "banda": "#d8d3c7",
+    "lados": {
+     "n": "cinta",
+     "s": "cinta",
+     "e": "cinta",
+     "o": "cinta"
+    },
+    "remate": "#b9b2a4",
+    "fuente": "Fachada aproximada: no hallé foto exterior."
+   }
+  },
+  {
+   "id": "edificio-18",
+   "pisos": 1,
+   "pisosFuente": "Estimado por su tamaño.",
+   "osm": [
+    "way/1312945094"
+   ],
+   "nota": "Huella de OpenStreetMap (ODbL 1.0). El plano oficial y OSM difieren aquí unos metros; manda la huella de OSM.",
+   "fachada": {
+    "muro": "#d8d3c7",
+    "entrepiso": 3.0,
+    "lados": {
+     "todos": "ventanas"
+    },
+    "fuente": "Fachada aproximada: no hallé foto exterior."
+   }
+  },
+  {
+   "id": "edificio-16",
+   "pisos": 1,
+   "pisosFuente": "Aproximado: ninguna fuente consultada da sus niveles.",
+   "osm": [
+    "way/1189235720"
+   ],
+   "nota": "Huella de OpenStreetMap (ODbL 1.0).",
+   "fachada": {
+    "muro": "#ece8de",
+    "banda": "#d8d3c7",
+    "lados": {
+     "n": "cinta",
+     "s": "cinta",
+     "e": "cinta",
+     "o": "cinta"
+    },
+    "remate": "#b9b2a4",
+    "fuente": "Fachada aproximada: no hallé foto exterior."
+   }
+  },
+  {
+   "id": "edificio-17",
+   "pisos": 1,
+   "pisosFuente": "Estimado por su tamaño.",
+   "osm": [
+    "plano/edificio-17"
+   ],
+   "nota": "Medida sobre el plano oficial, ya ajustado a las huellas de OSM. El ajuste la dejaba sobre el lindero; se corrió 5 m hacia adentro.",
+   "fachada": {
+    "muro": "#d8d3c7",
+    "entrepiso": 3.0,
+    "lados": {
+     "todos": "ciego"
+    },
+    "fuente": "Fachada aproximada: no hallé foto exterior."
+   }
+  },
+  {
+   "id": "mini-muro",
+   "pisos": 1,
+   "pisosFuente": "Estimado por su tamaño.",
+   "osm": [
+    "plano/mini-muro"
+   ],
+   "fueraDelCroquis": true,
+   "nombre": "Mini muro de escalada",
+   "corto": "",
+   "nota": "Huella de OpenStreetMap (ODbL 1.0).",
+   "fachada": {
+    "muro": "#9a8f7e",
+    "entrepiso": 3.6,
+    "lados": {
+     "todos": "ciego"
+    },
+    "fuente": "OSM lo llama Mini muro de Escalada. Forma aproximada."
+   }
+  },
+  {
+   "id": "edificio-2",
+   "pisos": 1,
+   "pisosFuente": "Estimado por su tamaño.",
+   "osm": [
+    "plano/edificio-2"
+   ],
+   "nota": "Medida sobre el plano oficial, ya ajustado a las huellas de OSM.",
+   "fachada": {
+    "muro": "#d8d3c7",
+    "entrepiso": 3.0,
+    "lados": {
+     "todos": "ventanas"
+    },
+    "fuente": "Fachada aproximada: no hallé foto exterior.",
+    "remate": "#7a2f41"
+   }
+  },
+  {
+   "id": "edificio-3",
+   "pisos": 1,
+   "pisosFuente": "Estimado por su tamaño.",
+   "osm": [
+    "plano/edificio-3"
+   ],
+   "nota": "Medida sobre el plano oficial, ya ajustado a las huellas de OSM.",
+   "fachada": {
+    "muro": "#d8d3c7",
+    "entrepiso": 3.0,
+    "lados": {
+     "todos": "ventanas"
+    },
+    "fuente": "Fachada aproximada: no hallé foto exterior.",
+    "remate": "#7a2f41"
+   }
+  },
+  {
+   "id": "edificio-40",
+   "pisos": 2,
+   "pisosFuente": "Aproximado: ninguna fuente consultada da sus niveles.",
+   "osm": [
+    "way/371516749"
+   ],
+   "nota": "Huella de OpenStreetMap (ODbL 1.0).",
+   "fachada": {
+    "muro": "#ece8de",
+    "banda": "#d8d3c7",
+    "lados": {
+     "n": "cinta",
+     "s": "cinta",
+     "e": "cinta",
+     "o": "cinta"
+    },
+    "remate": "#7a2f41",
+    "fuente": "Fachada aproximada: no hallé foto exterior."
+   }
+  },
+  {
+   "id": "edificio-41",
+   "pisos": 2,
+   "pisosFuente": "Aproximado: ninguna fuente consultada da sus niveles.",
+   "osm": [
+    "way/371516747"
+   ],
+   "nota": "Huella de OpenStreetMap (ODbL 1.0).",
+   "fachada": {
+    "muro": "#ece8de",
+    "banda": "#d8d3c7",
+    "lados": {
+     "n": "cinta",
+     "s": "cinta",
+     "e": "cinta",
+     "o": "cinta"
+    },
+    "remate": "#7a2f41",
+    "fuente": "Fachada aproximada: no hallé foto exterior."
+   }
+  },
+  {
+   "id": "edificio-50",
+   "pisos": 2,
+   "pisosFuente": "Aproximado: ninguna fuente consultada da sus niveles.",
+   "osm": [
+    "way/1565696516",
+    "way/1189226512"
+   ],
+   "nota": "Huella de OpenStreetMap (ODbL 1.0).",
+   "fachada": {
+    "muro": "#ece8de",
+    "banda": "#d8d3c7",
+    "lados": {
+     "n": {
+      "t": "cinta",
+      "pb": "vidrio"
+     },
+     "s": {
+      "t": "cinta",
+      "pb": "vidrio"
+     },
+     "e": {
+      "t": "cinta",
+      "pb": "vidrio"
+     },
+     "o": {
+      "t": "cinta",
+      "pb": "vidrio"
+     }
+    },
+    "remate": "#b9b2a4",
+    "fuente": "Fachada aproximada: no hallé foto exterior."
+   }
+  },
+  {
+   "id": "edificio-52",
+   "pisos": 2,
+   "pisosFuente": "Aproximado: ninguna fuente consultada da sus niveles.",
+   "osm": [
+    "way/371516737"
+   ],
+   "nota": "Huella de OpenStreetMap (ODbL 1.0). El plano oficial y OSM difieren aquí unos metros; manda la huella de OSM.",
+   "fachada": {
+    "muro": "#ece8de",
+    "banda": "#d8d3c7",
+    "lados": {
+     "n": "cinta",
+     "s": "cinta",
+     "e": "cinta",
+     "o": "cinta"
+    },
+    "remate": "#7a2f41",
+    "fuente": "Fachada aproximada: no hallé foto exterior."
+   }
+  },
+  {
+   "id": "cobertizo-52-1",
+   "pisos": 1,
+   "pisosFuente": "Cubierta ligera.",
+   "osm": [
+    "way/1410142040"
+   ],
+   "fueraDelCroquis": true,
+   "nombre": "Cobertizo 1 de Bioquímica",
+   "corto": "",
+   "nota": "Huella de OpenStreetMap (ODbL 1.0). Sale de OSM; uso por confirmar.",
+   "fachada": {
+    "entrepiso": 3.2,
+    "abierto": {
+     "cada": 4,
+     "seccion": 0.18,
+     "color": "#8d9296"
+    },
+    "cubierta": {
+     "tipo": "lamina",
+     "alto": 0.6,
+     "vuelo": 0.3,
+     "color": "#b9bfc0"
+    },
+    "fuente": "OSM lo marca como cobertizo (building=shelter). Forma aproximada."
+   }
+  },
+  {
+   "id": "cobertizo-52-2",
+   "pisos": 1,
+   "pisosFuente": "Cubierta ligera.",
+   "osm": [
+    "way/1410142041"
+   ],
+   "fueraDelCroquis": true,
+   "nombre": "Cobertizo 2 de Bioquímica",
+   "corto": "",
+   "nota": "Huella de OpenStreetMap (ODbL 1.0). Sale de OSM; uso por confirmar.",
+   "fachada": {
+    "entrepiso": 3.2,
+    "abierto": {
+     "cada": 4,
+     "seccion": 0.18,
+     "color": "#8d9296"
+    },
+    "cubierta": {
+     "tipo": "lamina",
+     "alto": 0.6,
+     "vuelo": 0.3,
+     "color": "#b9bfc0"
+    },
+    "fuente": "OSM lo marca como cobertizo (building=shelter). Forma aproximada."
+   }
+  },
+  {
+   "id": "edificio-48",
+   "pisos": 1,
+   "pisosFuente": "Aproximado: ninguna fuente consultada da sus niveles.",
+   "osm": [
+    "way/371516742"
+   ],
+   "nota": "Huella de OpenStreetMap (ODbL 1.0).",
+   "fachada": {
+    "muro": "#ece8de",
+    "banda": "#d8d3c7",
+    "lados": {
+     "n": "cinta",
+     "s": "cinta",
+     "e": "cinta",
+     "o": "cinta"
+    },
+    "remate": "#b9b2a4",
+    "fuente": "Fachada aproximada: no hallé foto exterior."
+   }
+  },
+  {
+   "id": "edificio-49",
+   "pisos": 1,
+   "pisosFuente": "Aproximado: ninguna fuente consultada da sus niveles.",
+   "osm": [
+    "way/1312945101"
+   ],
+   "nota": "Huella de OpenStreetMap (ODbL 1.0).",
+   "fachada": {
+    "muro": "#ece8de",
+    "banda": "#d8d3c7",
+    "lados": {
+     "n": "cinta",
+     "s": "cinta",
+     "e": "cinta",
+     "o": "cinta"
+    },
+    "remate": "#b9b2a4",
+    "fuente": "Fachada aproximada: no hallé foto exterior."
+   }
+  },
+  {
+   "id": "edificio-44",
+   "pisos": 1,
+   "pisosFuente": "Estimado por su tamaño.",
+   "osm": [
+    "way/1312945100"
+   ],
+   "nota": "Huella de OpenStreetMap (ODbL 1.0). OSM lo llama Botánica.",
+   "fachada": {
+    "muro": "#dfe8e3",
+    "entrepiso": 3.2,
+    "vidrio": "#b9d3cb",
+    "marco": "#e8ebe8",
+    "lados": {
+     "todos": "vidrio"
+    },
+    "cubierta": {
+     "tipo": "dientes",
+     "alto": 1.2,
+     "vuelo": 0.1,
+     "color": "#d3e2dc"
+    },
+    "fuente": "Invernadero en el plano oficial. Forma aproximada."
+   }
+  },
+  {
+   "id": "edificio-42-1",
+   "pisos": 1,
+   "pisosFuente": "Cubierta ligera.",
+   "osm": [
+    "way/1312945102"
+   ],
+   "incluye": [
+    "edificio-42-2"
+   ],
+   "nota": "Huella de OpenStreetMap (ODbL 1.0). El plano pone aquí dos invernaderos chicos; OSM traza un solo cobertizo, Rincón Brujo. Falta confirmar qué queda en sitio.",
+   "fachada": {
+    "entrepiso": 3.2,
+    "abierto": {
+     "cada": 4,
+     "seccion": 0.18,
+     "color": "#8d9296"
+    },
+    "cubierta": {
+     "tipo": "lamina",
+     "alto": 0.6,
+     "vuelo": 0.3,
+     "color": "#b9bfc0"
+    },
+    "fuente": "OSM lo marca como cobertizo (building=shelter). Forma aproximada."
+   }
+  },
+  {
+   "id": "edificio-43-1",
+   "pisos": 1,
+   "pisosFuente": "Estimado por su tamaño.",
+   "osm": [
+    "plano/edificio-43-1"
+   ],
+   "nota": "Medida sobre el plano oficial, ya ajustado a las huellas de OSM.",
+   "fachada": {
+    "muro": "#dfe8e3",
+    "entrepiso": 3.2,
+    "vidrio": "#b9d3cb",
+    "marco": "#e8ebe8",
+    "lados": {
+     "todos": "vidrio"
+    },
+    "cubierta": {
+     "tipo": "boveda",
+     "alto": 1.2,
+     "vuelo": 0.1,
+     "color": "#d3e2dc"
+    },
+    "fuente": "Invernadero en el plano oficial. Forma aproximada."
+   }
+  },
+  {
+   "id": "edificio-43-2",
+   "pisos": 1,
+   "pisosFuente": "Estimado por su tamaño.",
+   "osm": [
+    "plano/edificio-43-2"
+   ],
+   "nota": "Medida sobre el plano oficial, ya ajustado a las huellas de OSM.",
+   "fachada": {
+    "muro": "#dfe8e3",
+    "entrepiso": 3.2,
+    "vidrio": "#b9d3cb",
+    "marco": "#e8ebe8",
+    "lados": {
+     "todos": "vidrio"
+    },
+    "cubierta": {
+     "tipo": "boveda",
+     "alto": 1.2,
+     "vuelo": 0.1,
+     "color": "#d3e2dc"
+    },
+    "fuente": "Invernadero en el plano oficial. Forma aproximada."
+   }
+  },
+  {
+   "id": "edificio-45",
+   "pisos": 1,
+   "pisosFuente": "Estimado por su tamaño.",
+   "osm": [
+    "plano/edificio-45"
+   ],
+   "nota": "Medida sobre el plano oficial, ya ajustado a las huellas de OSM.",
+   "fachada": {
+    "muro": "#dfe8e3",
+    "entrepiso": 3.2,
+    "vidrio": "#b9d3cb",
+    "marco": "#e8ebe8",
+    "lados": {
+     "todos": "vidrio"
+    },
+    "cubierta": {
+     "tipo": "boveda",
+     "alto": 1.2,
+     "vuelo": 0.1,
+     "color": "#d3e2dc"
+    },
+    "fuente": "Invernadero en el plano oficial. Forma aproximada."
+   }
+  },
+  {
+   "id": "edificio-46",
+   "pisos": 1,
+   "pisosFuente": "Estimado por su tamaño.",
+   "osm": [
+    "plano/edificio-46"
+   ],
+   "nota": "Medida sobre el plano oficial, ya ajustado a las huellas de OSM.",
+   "fachada": {
+    "muro": "#dfe8e3",
+    "entrepiso": 3.2,
+    "vidrio": "#b9d3cb",
+    "marco": "#e8ebe8",
+    "lados": {
+     "todos": "vidrio"
+    },
+    "cubierta": {
+     "tipo": "boveda",
+     "alto": 1.2,
+     "vuelo": 0.1,
+     "color": "#d3e2dc"
+    },
+    "fuente": "Invernadero en el plano oficial. Forma aproximada."
+   }
+  },
+  {
+   "id": "edificio-47",
+   "pisos": 1,
+   "pisosFuente": "Estimado por su tamaño.",
+   "osm": [
+    "plano/edificio-47"
+   ],
+   "nota": "Medida sobre el plano oficial, ya ajustado a las huellas de OSM.",
+   "fachada": {
+    "muro": "#d8d3c7",
+    "entrepiso": 2.8,
+    "lados": {
+     "todos": "ciego"
+    },
+    "fuente": "Fachada aproximada: no hallé foto exterior."
+   }
+  },
+  {
+   "id": "edificio-51",
+   "pisos": 1,
+   "pisosFuente": "Estimado por su tamaño.",
+   "osm": [
+    "plano/edificio-51"
+   ],
+   "nota": "Medida sobre el plano oficial, ya ajustado a las huellas de OSM. Se corrió 7 m con el edificio 50, que en OSM está más al norte.",
+   "fachada": {
+    "muro": "#d8d3c7",
+    "entrepiso": 3.0,
+    "lados": {
+     "todos": "ciego"
+    },
+    "fuente": "Fachada aproximada: no hallé foto exterior."
+   }
+  }
+ ],
+ "excluir": [
+  {
+   "osm": "relation/17508554",
+   "motivo": "Repartida en los edificios 4, 6 y 14 con el plano oficial."
+  },
+  {
+   "osm": "way/1564978950",
+   "motivo": "Repartida en los edificios 7, 1 y el cuerpo 1-9 con el plano oficial."
+  },
+  {
+   "osm": "way/1189226508",
+   "motivo": "Repartida en los edificios 26 y 27 con el plano oficial."
+  },
+  {
+   "osm": "way/1276179906",
+   "motivo": "Repartida en los edificios 28 y 29 con el plano oficial."
+  },
+  {
+   "osm": "overture/bd516fcb-dde8-415b-ad07-375a4291e991",
+   "motivo": "Es el Incinerador (plano/edificio-33)."
+  },
+  {
+   "osm": "overture/0ca4f5eb-2321-499d-a48a-f64369bbdecc",
+   "motivo": "Franja sobre el lindero donde el plano dibuja 21, 22 y 23 por separado."
+  },
+  {
+   "osm": "way/1509647306",
+   "motivo": "Aula de Montañismo: OSM la traza dentro del edificio 15; se señala con su muro."
+  },
+  {
+   "osm": "way/1509647307",
+   "motivo": "Recortada contra el edificio 15 en plano/mini-muro."
+  },
+  {
+   "osm": "way/1509647315",
+   "motivo": "Sombrilla del patio 8, dibujada como pieza."
+  },
+  {
+   "osm": "way/1509647316",
+   "motivo": "Sombrilla del patio 8, dibujada como pieza."
+  },
+  {
+   "osm": "way/1509647317",
+   "motivo": "Sombrilla del patio 8, dibujada como pieza."
+  },
+  {
+   "osm": "way/1509647318",
+   "motivo": "Sombrilla del patio 8, dibujada como pieza."
+  },
+  {
+   "osm": "way/1509647319",
+   "motivo": "Sombrilla del patio 8, dibujada como pieza."
+  },
+  {
+   "osm": "way/1509647320",
+   "motivo": "Sombrilla del patio 8, dibujada como pieza."
+  },
+  {
+   "osm": "way/1509647321",
+   "motivo": "Sombrilla del patio 8, dibujada como pieza."
+  },
+  {
+   "osm": "way/1509647322",
+   "motivo": "Sombrilla del patio 8, dibujada como pieza."
+  },
+  {
+   "osm": "way/1509647323",
+   "motivo": "Sombrilla del patio 8, dibujada como pieza."
+  },
+  {
+   "osm": "way/1189246434",
+   "motivo": "Es el puente peatonal; va elevado como pieza propia."
+  },
+  {
+   "osm": "way/1189246436",
+   "motivo": "Es el puente peatonal; va elevado como pieza propia."
+  },
+  {
+   "osm": "way/1189246437",
+   "motivo": "Es el puente peatonal; va elevado como pieza propia."
+  }
+ ],
+ "omitidos": [
+  {
+   "id": "edificio-32-2",
+   "motivo": "Va en la misma huella de OSM que el edificio 32."
+  },
+  {
+   "id": "edificio-42-2",
+   "motivo": "Va en el cobertizo que OSM traza ahí."
+  }
+ ],
+ "barda": {
+  "alto": 2.6,
+  "reja": {
+   "color": "#4c5a50",
+   "murete": 0.7
+  },
+  "abiertas": [
+   [
+    33.2,
+    12,
+    55.7,
+    25
+   ]
+  ],
+  "supuesto": "Reja sobre murete, aproximada: sigue el contorno de OSM, se abre donde un camino lo cruza y no pasa sobre Plan de Ayala, bajo el puente peatonal."
+ }
+}

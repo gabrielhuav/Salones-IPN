@@ -42,23 +42,23 @@ La última columna es la parte del encuadre que cambia frente a la versión ante
 | `U23` | Aulas, patio central | `Z19` | Patio angosto con dos copas grandes | Patio interior abierto con pasto y tres árboles | Ancho del patio | 16 % / 26 % |
 | `U24` | Aulas, claustro oriente | `Z19` | Patio interior alargado y franja clara en el testero | Patio interior, escalera exterior, puertas y equipos | Escalera: interpretación | 19 % / 32 % |
 | `U25` | Bosque entre Aulas y Planta Piloto | `Z18` | Cubierta clara de 11 × 5 m entre los árboles | Cubierta con postes y piso; árboles que no la atraviesan | Altura de la cubierta | 10 % / 17 % |
-| `U26` | Planta Piloto | `Z18` | Nave central elevada a dos aguas y lucernario | Nave con lucernario, nervaduras, ventanas altas, portones y pilastras | Fachadas: no hay foto | 27 % / 32 % |
+| `U26` | Planta Piloto | `Z18` | Nave central elevada a dos aguas y lucernario | Nave con lucernario, nervaduras, ventanas altas, portones y pilastras | Fachadas: no hay foto | 27 % / 33 % |
 | `U27` | Jardín y acceso sur | `Z48` | Vialidad asfaltada y árboles en fila | Vialidad, guarniciones y árboles | Tipo de portón | 17 % / 23 % |
 | `U28` | Vialidad de la Planta Piloto | `Z17` | Pavimento rojizo, cajones y casetas | Adoquín, cajones, autos y dos casetas | Tipo de adoquín | 27 % / 40 % |
-| `U29` | Aulas provisionales | `Z18` | Azotea roja; la lámina oficial marca un nivel | Un nivel, corredor techado, puertas y ventanas | Ritmo de puertas | 16 % / 32 % |
-| `U30` | Talleres y CAE | `Z18` | Tres franjas claras de luz en la cubierta | Franjas de luz, pilastras, portones, ventanas y extractores | Fachadas: sólo lámina | 19 % / 29 % |
-| `U31` | Anexos de Talleres | `Z23` | Volúmenes rojos bajos al sur | Anexo rojo agregado; el anexo previo se conserva donde estaba | Dos anexos siguen sin trazar por no mover el previo | 16 % / 17 % |
-| `U32` | Plaza y cubiertas junto a Aulas | `Z19` | Cubierta blanca, terraza rojiza y tres sombrillas | Cubierta, terraza con pérgola, sombrillas y faroles | Pérgola | 15 % / 12 % |
+| `U29` | Aulas provisionales | `Z18` | Azotea roja; la lámina oficial marca un nivel | Un nivel, corredor techado, puertas y ventanas | Ritmo de puertas | 18 % / 32 % |
+| `U30` | Talleres y CAE | `Z18` | Tres franjas claras de luz en la cubierta | Franjas de luz, pilastras, portones, ventanas y extractores | Fachadas: sólo lámina | 20 % / 31 % |
+| `U31` | Anexos de Talleres | `Z23` | Volúmenes rojos bajos al sur | Anexo rojo agregado y anexo en escuadra puesto donde se ve; el andador lo rodea | Altura y fachadas | 41 % / 46 % |
+| `U32` | Plaza y cubiertas junto a Aulas | `Z19` | Cubierta blanca, terraza rojiza y tres sombrillas | Cubierta, terraza con pérgola, sombrillas, faroles y cubierta blanca del campo puesta donde se ve | Pérgola | 18 % / 21 % |
 | `U33` | Campo de futbol, portería norte | `Z24` | Portería orientada a 46° | Portería con red, líneas y campo girado a su posición | Líneas de cal | 34 % / 45 % |
 | `U34` | Campo de futbol, centro | `Z29` | Pasto seco con desgaste | Campo con la orientación observada | Ancho del campo | 22 % / 6 % |
 | `U35` | Campo de futbol, portería sur | `Z30` | Portería a 46° | Portería con red y líneas | Líneas de cal | 5 % / 8 % |
 | `U36` | Vestidores del oriente | `Z25` | Tres cuerpos rojos y una terraza clara | Dos construcciones, terraza y árboles | Uso y fachadas | 19 % / 15 % |
 | `U37` | Esquina suroriente | `Z35` | Dos techos metálicos | Dos construcciones con techo claro | Uso y fachadas | 5 % / 9 % |
-| `U38` | Lindero poniente del campo | `Z23` | Muro interior largo con pasto seco | Muro interior con pilastras y pasto seco | Alto del muro | 32 % / 18 % |
-| `U39` | CIIEMAD, explanada | `Z22` | Explanada de concreto y techo blanco | Explanada, edificio bajo blanco y faroles | La cubierta previa se conserva fuera de su sitio | 25 % / 58 % |
-| `U40` | CIIEMAD, palapas | `Z22` | Cuatro techos redondos rojizos | Cuatro palapas con piso y postes | Material del techo | 25 % / 42 % |
+| `U38` | Lindero poniente del campo | `Z23` | Muro interior largo con pasto seco | Muro interior con pilastras y pasto seco | Alto del muro | 37 % / 20 % |
+| `U39` | CIIEMAD, explanada | `Z22` | Explanada de concreto y techo blanco | Explanada, edificio bajo blanco, faroles y cubierta blanca puesta donde se ve | Altura de las cubiertas | 30 % / 66 % |
+| `U40` | CIIEMAD, palapas | `Z22` | Cuatro techos redondos rojizos | Cuatro palapas con piso y postes | Material del techo | 25 % / 43 % |
 | `U41` | CIIEMAD, edificio | `Z22` | Azotea roja y franja de equipos | Bandas, aletas, ventana corrida, acceso y equipos | Fachada sin foto; parece más alto de lo modelado | 25 % / 11 % |
-| `U42` | CIIEMAD, jardín | `Z22` | Pasto, árboles y setos | Setos, andador y jardinera redonda | Alto de los setos | 7 % / 7 % |
+| `U42` | CIIEMAD, jardín | `Z22` | Pasto, árboles y setos | Setos, andador y jardinera redonda | Alto de los setos | 9 % / 7 % |
 | `U43` | CIIEMAD, estacionamiento | `Z27` | Asfalto, isleta, cajones azules | Asfalto, isleta arbolada, cajones, autos y lugares accesibles | Número de cajones | 44 % / 51 % |
 | `U44` | CIIEMAD, sur | `Z27` | Tres techos: rojo, gris y blanco | Tres construcciones menores y muro | Uso y fachadas | 33 % / 16 % |
 | `U45` | Terreno poniente | `Z31` | Matorral ralo y árboles sólo junto al muro | Suelo de matorral; fuera las copas falsas | Matas individuales | 82 % / 58 % |
@@ -68,14 +68,17 @@ La última columna es la parte del encuadre que cambia frente a la versión ante
 | `U49` | Canchas de basquetbol | `Z39` | Tres canchas azules con borde rojizo y áreas verdes | Tres canchas con líneas, áreas, tableros, aros y jardineras | Medidas de las líneas | 56 % / 39 % |
 | `U50` | Frontenis y voleibol | `Z34` | Tres canchas con muro y sombra; dos de voleibol | Tres canchas con muro divisorio y dos de voleibol con red | Alto del muro | 32 % / 24 % |
 
-## Construcciones que no coinciden con la imagen y no se movieron
+## Anexos recolocados
 
-| Elemento | Dónde está | Dónde se ve | Veredicto |
-| --- | --- | --- | --- |
-| `anexo-terracota-centro` | centro (18, −42) | centro (27, −50) | Corrido unos 10 m al suroeste; en la imagen son dos cuerpos |
-| `cubierta-blanca-ne` | centro (78, −62) | centro (80, −67) | Corrida unos 5 m |
-| `cubierta-blanca-no` | centro (−88, −50) | centro (−98, −47) | Corrida unos 10 m |
-| CIIEMAD | huella de OSM | azotea unos 8 m al noroeste | Efecto de altura en la imagen: el edificio puede tener más de tres niveles |
+Gabriel autorizó moverlos el 24 de diciembre. Centros en metros de la maqueta.
+
+| Elemento | Antes | Ahora | Se movió | Nota |
+| --- | --- | --- | ---: | --- |
+| `anexo-terracota-centro` | (18, −42) | (26, −46) | 9.5 m | Pasa de rectángulo a escuadra, como se ve; el andador que lo cruzaba lo rodea por el oriente |
+| `cubierta-blanca-ne` | (78, −62) | (80, −67) | 5.5 m | Girada 5° para seguir su contorno |
+| `cubierta-blanca-no` | (−88, −50) | (−97, −47) | 9.8 m | Más chica que antes: unos 16 × 8 m |
+
+El CIIEMAD no se movió: su azotea se ve unos 8 m al noroeste de la huella de OSM, un efecto de altura en la imagen. El edificio puede tener más de tres niveles.
 
 ## Por decidir
 

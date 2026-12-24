@@ -819,7 +819,7 @@
    "celdaPrevia": "Z18",
    "cambioVisible": {
     "cenitalPct": 27,
-    "pisoPct": 32
+    "pisoPct": 33
    }
   },
   {
@@ -917,7 +917,7 @@
    "aproximado": "Ritmo de puertas",
    "celdaPrevia": "Z18",
    "cambioVisible": {
-    "cenitalPct": 16,
+    "cenitalPct": 18,
     "pisoPct": 32
    }
   },
@@ -950,8 +950,8 @@
    "aproximado": "Fachadas: sólo lámina",
    "celdaPrevia": "Z18",
    "cambioVisible": {
-    "cenitalPct": 19,
-    "pisoPct": 29
+    "cenitalPct": 20,
+    "pisoPct": 31
    }
   },
   {
@@ -979,12 +979,12 @@
     ]
    },
    "observado": "Volúmenes rojos bajos al sur",
-   "cambios": "Anexo rojo agregado; el anexo previo se conserva donde estaba",
-   "aproximado": "Dos anexos siguen sin trazar por no mover el previo",
+   "cambios": "Anexo rojo agregado y anexo en escuadra puesto donde se ve; el andador lo rodea",
+   "aproximado": "Altura y fachadas",
    "celdaPrevia": "Z23",
    "cambioVisible": {
-    "cenitalPct": 16,
-    "pisoPct": 17
+    "cenitalPct": 41,
+    "pisoPct": 46
    }
   },
   {
@@ -1012,12 +1012,12 @@
     ]
    },
    "observado": "Cubierta blanca, terraza rojiza y tres sombrillas",
-   "cambios": "Cubierta, terraza con pérgola, sombrillas y faroles",
+   "cambios": "Cubierta, terraza con pérgola, sombrillas, faroles y cubierta blanca del campo puesta donde se ve",
    "aproximado": "Pérgola",
    "celdaPrevia": "Z19",
    "cambioVisible": {
-    "cenitalPct": 15,
-    "pisoPct": 12
+    "cenitalPct": 18,
+    "pisoPct": 21
    }
   },
   {
@@ -1214,8 +1214,8 @@
    "aproximado": "Alto del muro",
    "celdaPrevia": "Z23",
    "cambioVisible": {
-    "cenitalPct": 32,
-    "pisoPct": 18
+    "cenitalPct": 37,
+    "pisoPct": 20
    }
   },
   {
@@ -1243,12 +1243,12 @@
     ]
    },
    "observado": "Explanada de concreto y techo blanco",
-   "cambios": "Explanada, edificio bajo blanco y faroles",
-   "aproximado": "La cubierta previa se conserva fuera de su sitio",
+   "cambios": "Explanada, edificio bajo blanco, faroles y cubierta blanca puesta donde se ve",
+   "aproximado": "Altura de las cubiertas",
    "celdaPrevia": "Z22",
    "cambioVisible": {
-    "cenitalPct": 25,
-    "pisoPct": 58
+    "cenitalPct": 30,
+    "pisoPct": 66
    }
   },
   {
@@ -1281,7 +1281,7 @@
    "celdaPrevia": "Z22",
    "cambioVisible": {
     "cenitalPct": 25,
-    "pisoPct": 42
+    "pisoPct": 43
    }
   },
   {
@@ -1346,7 +1346,7 @@
    "aproximado": "Alto de los setos",
    "celdaPrevia": "Z22",
    "cambioVisible": {
-    "cenitalPct": 7,
+    "cenitalPct": 9,
     "pisoPct": 7
    }
   },

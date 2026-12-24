@@ -14,7 +14,7 @@ La [revisión de detalle por 50 zonas](DETALLE_50_ZONAS_2026-12-24.md) da a cada
 | Secciones Z-1 a Z-4 | El croquis rotula cada sección a lo largo de un mismo cuerpo perpendicular a los pabellones. Z-1 queda hacia el edificio 1 y Z-4 hacia el 5. Los separadores en el dibujo ayudan a seleccionar la sección. |
 | Pesados 1, 2 y 3 | El croquis identifica tres sectores en una franja al oriente de Z. La figura 2.3 del trabajo sobre Pesados 1 confirma la relación entre Z-1, la primera nave y la DAE. |
 | Jardines y andadores | Las figuras 2.2 y 2.4 muestran paños de césped entre los pabellones. Las figuras 2.7 a 2.9 y su texto documentan el corredor entre Z y los laboratorios. Se representa sólo una parte de la superficie peatonal. |
-| UDI, aulas modulares, LaNTA, Posgrado y DAE | Sus rótulos figuran en el croquis de ESIME. La UDI se sitúa junto al extremo de Z-4. Aulas modulares, LaNTA, Posgrado y DAE llevan símbolos de ubicación aproximada. |
+| UDI, aulas modulares, LaNTA, Posgrado y DAE | Sus rótulos figuran en el croquis de ESIME. La UDI se sitúa al sur del edificio Z, entre el edificio 1 y Pesados 1, donde la rotula el croquis institucional. Aulas modulares, LaNTA, Posgrado y DAE llevan símbolos de ubicación aproximada. |
 
 ## Fuentes
 

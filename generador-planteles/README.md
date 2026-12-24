@@ -2,6 +2,8 @@
 
 Produce los mapas que la app Android muestra en las vistas Mapa, 2D y 3D para los planteles con croquis web: ESIA Tecamachalco, ESIME Azcapotzalco, Culhuacán, Ticomán y Zacatenco, UPIBI, UPIICSA y UPIITA. ESCOM no usa este generador: tiene su propio editor en [campus-escom](../campus-escom/README.md).
 
+Produce los mapas que la app Android muestra en las vistas Mapa, 2D y 3D para los trece planteles con croquis web: ESIME Azcapotzalco, Culhuacán, Ticomán y Zacatenco, UPIBI, UPIICSA, UPIITA y las seis escuelas del Casco de Santo Tomás. ESCOM no usa este generador: tiene su propio editor en [campus-escom](../campus-escom/README.md).
+
 El resultado sigue el contrato de ESCOM: `georreferencia.json` con tres esquinas del plano, `plano_2d.png` y `plano_2d_sin_marca.png` con cámara ortográfica fija y fondo transparente, y un GLB con y sin el grupo `Marca_copyright_modelo`. Los volúmenes se nombran `Edificio_<id>` con el ID del croquis web. Ningún plantel generado tiene red peatonal ni galería de reconocimiento.
 
 ## Cómo se construye un plantel
@@ -16,6 +18,9 @@ El resultado sigue el contrato de ESCOM: `georreferencia.json` con tres esquinas
 | 5. Documentar | `node generador-planteles/documentar.mjs <slug>` | `campus-<slug>/MAPA_MOVIL.md`. |
 | 6. Visor autónomo | `node generador-planteles/construir-visor.mjs` | `Visor_planteles_autonomo.html` con Three.js y las siete maquetas incrustadas. |
 | 7. Verificar | `node verificar-planteles-ipn.mjs` | Contrato de georreferencia, PNG y GLB de todos los planteles, y visor autónomo al día. |
+
+| 6. Visor autónomo | `node generador-planteles/construir-visor.mjs` | `Visor_planteles_autonomo.html` con Three.js y las trece maquetas incrustadas. |
+| 7. Verificar | `node verificar-planteles-ipn.mjs` | Contrato de georreferencia, PNG y GLB de los trece planteles, y visor autónomo al día. |
 
 Los scripts de los pasos 1, 3 y 5 aceptan `todos` en lugar de un slug. El servidor escucha en `http://127.0.0.1:8796/` y sólo escribe los cuatro archivos exportados de un plantel registrado en [planteles.json](planteles.json). La versión servida carga Three.js desde `campus-escom/vendor/`.
 
@@ -48,6 +53,15 @@ El visor muestra además un aviso fijo de copyright (`#aviso`) en todos los plan
 ## Si Overpass no responde
 
 `python3 generador-planteles/descargar_overture.py <slug>` escribe el mismo `osm.json` desde Overture Maps, que redistribuye OpenStreetMap con sus identificadores y suma huellas de Google Open Buildings y Microsoft ML Buildings (ODbL 1.0). El plantel necesita `"centro": [lat, lon]` en [planteles.json](planteles.json). Esas huellas adicionales llevan el identificador `overture/…` y se revisan en `correspondencia.json`.
+
+
+## Sin navegador
+
+`exportar-nodo.mjs <slug>` exporta los GLB y los PNG desde la terminal, y dibuja las capturas de `campus-<slug>/vistas.json`. Necesita `gl` y `@napi-rs/canvas` fuera del repositorio (ver el encabezado del archivo).
+
+## 50 zonas
+
+`node generador-planteles/zonas.mjs <slug>` reparte el predio en 50 zonas de la misma superficie, todas dentro del contorno, y escribe `zonas-50.json` y `ZONAS_50.md` con lo que hay en cada una y su fuente. Con `--comprobar` sólo valida el reparto.
 
 ## Integrar en la app
 
@@ -115,3 +129,51 @@ Un plantel sin huellas de OSM puede tener su propio `construir.mjs`. Se registra
 - `arquitectura.grupos`: piezas sueltas con su nota, su fuente y su `certeza` (documentado, foto o ilustrativo).
 
 El primero es [CICS Milpa Alta](../campus-cics-milpa-alta/README.md), con posiciones aproximadas.
+
+## Planteles sin Overpass ni imagen aérea
+
+ENCB Zacatenco, ESIA Zacatenco, ESIT, UPIEM, ESIQIE y ESFM se hicieron el 24 de diciembre de 2026 en una sesión sin acceso a Overpass ni a Esri. Cambian estos pasos:
+
+| Paso | Comando | Resultado |
+| --- | --- | --- |
+| 1. Extraer | `node generador-planteles/extraer-osm-respaldo.mjs <slug> <paquete> <celda> …` | `osm.json` con los respaldos de OSM de Politécnico Open World y, si el plantel tiene `planoConjunto`, con las construcciones de su plano oficial (`plano-conjunto.json`). |
+| 2. Descargar | `node generador-planteles/descargar-fuentes-abiertas.mjs <carpeta> <oeste,sur,este,norte>` | Overture Maps y altura de dosel de Meta/WRI en una carpeta de trabajo. Necesita `hyparquet` y `geotiff`, que el repositorio no instala. |
+| 3. Completar | `node generador-planteles/aplicar-fuentes-abiertas.mjs <carpeta> <slug> …` | Añade a `osm.json` lo que falte, sin borrar nada, y escribe `referencia-aerea.json` con los árboles medidos. |
+| 4. Croquis web | `node generador-planteles/croquis-desde-osm.mjs <slug>` | `mapa.js` e `index.html` a partir de la sección `croquis` de `correspondencia.json`. |
+| 5. Revisar | `node generador-planteles/revisar-zonas.mjs <slug>` | `zonas-50.json` y la revisión: 50 zonas de la misma superficie, todas dentro del predio. Requiere `maqueta.json`. |
+| 6. Detallar | `node campus-<slug>/detalle-50-zonas.mjs` | `detalle-50-zonas.json`. Después se repiten `construir-maqueta.mjs` y el paso 5. |
+
+Los identificadores `overture/…` son huellas detectadas por computadora (Google Open Buildings o Microsoft ML Buildings) y pueden variar 1 o 2 m. Los tonos de azotea se anotan en `correspondencia.json`. Estos planteles aún no están en la app ni en la portada del sitio.
+
+### Detalle por piezas
+
+[detalle-fino.js](detalle-fino.js) dibuja `detalle-50-zonas.json` y es el mismo archivo que usa el detalle de ESIME Zacatenco. [piezas-fachada.mjs](piezas-fachada.mjs) reúne las fachadas, cubiertas y equipos con que se escribe. Cada grupo declara su fuente y su clase: `observado`, `analogia` o `ilustrativo`. Un plantel sin ese archivo se dibuja como antes.
+
+## Planteles desde Overture Maps y el croquis oficial
+
+ESIA Ticomán, EST, ENMyH y ENBA siguen esta ruta, útil cuando Overpass no está disponible o cuando OSM dibuja poco. Sus entradas de [planteles.json](planteles.json) llevan `overture` con la versión y la caja del recorte.
+
+| Paso | Comando o archivo | Resultado |
+| --- | --- | --- |
+| 1. Descargar | `python3 generador-planteles/descargar-overture.py <slug>` (pyarrow y shapely) | `osm.json` con el mismo formato que Overpass, sólo del recorte de la escuela. |
+| 2. Digitalizar | `campus-<slug>/croquis.json` | Edificios, superficies, objetos y árboles del croquis oficial, cada uno con su fuente, y los puntos de control contra las huellas. |
+| 3. Convertir | `node generador-planteles/croquis-detalles.mjs <slug>` | `correspondencia.json`, `detalles-zonas.json` y `mapa.js`. |
+| 4. Construir, exportar y documentar | Los pasos 3 a 6 de la primera tabla | Los mismos archivos que en los demás planteles. |
+| 5. Revisar | `python3 generador-planteles/revisar-zonas.py <slug>` | `zonas.json`, la tabla de 50 zonas y su plano. |
+
+Lo que no viene de un trazado de OSM se marca `aproximado` y lleva ≈ en el visor. Datos © colaboradores de OpenStreetMap, Overture Maps Foundation y Microsoft (ODbL 1.0) y Google Open Buildings (CC BY 4.0).
+
+## Opciones por plantel
+
+`opciones`, en la entrada de un plantel de [planteles.json](planteles.json), activa dos correcciones de la maqueta. Sin ella, la maqueta y sus exportaciones quedan como estaban.
+
+| Opción | Sin ella | Con ella |
+| --- | --- | --- |
+| `banquetaExterior` | La banqueta de 1.8 m se traza hacia dentro y queda escondida en el edificio. | Rodea el edificio por fuera y se angosta o se corta ante el lindero, otra construcción, una cancha, la vialidad o un auto. |
+| `pretilDentro` | El pretil vuela unos 30 cm sobre la fachada y desde el suelo se ve el cielo por la rendija. | Queda al paño del muro y con la cara de abajo cerrada. |
+
+Para activarlas en otro plantel: agrega `"opciones": {"banquetaExterior": true, "pretilDentro": true}` a su entrada, ejecuta `construir-maqueta.mjs`, exporta los cuatro archivos, reconstruye el visor y el sitio y pasa los verificadores. ESIA Ticomán, EST, ENMyH y ENBA ya las usan.
+
+## Casco de Santo Tomás
+
+ESCA, ENCB, ESM, ESEO, ESE y CICS toman su `osm.json` de Overture Maps, con `python3 generador-planteles/descargar_overture.py <slug>`. Su `correspondencia.json`, `huellas-plano.json`, `arquitectura.json` y `mapa.js` salen del script de cada escuela en [casco-santo-tomas](../casco-santo-tomas); no se editan a mano. Ahí mismo, `zonas.mjs` divide el predio en 50 partes de igual superficie. El estado de cada escuela está en [SANTO_TOMAS.md](../contexto-compartido/campus/SANTO_TOMAS.md).

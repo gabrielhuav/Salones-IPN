@@ -1,0 +1,16 @@
+[
+ {"nombre": "general", "camara": [-60, 270, 400], "objetivo": [-10, 0, 10], "fov": 58},
+ {"nombre": "planta", "planta": [-392, -282, 392, 282], "tamano": [1960, 1410]},
+ {"nombre": "zonas", "planta": [-392, -282, 392, 282], "tamano": [1960, 1410], "zonas": true},
+ {"nombre": "norponiente", "camara": [-255, 75, -95], "objetivo": [-165, 0, -185]},
+ {"nombre": "biblioteca", "camara": [-150, 28, -175], "objetivo": [-192, 3, -220]},
+ {"nombre": "cafeteria", "camara": [-160, 24, -72], "objetivo": [-200, 2, -112]},
+ {"nombre": "polifuncional", "camara": [-80, 40, -5], "objetivo": [-158, 4, -48]},
+ {"nombre": "acceso", "camara": [-20, 42, 60], "objetivo": [-80, 2, -45]},
+ {"nombre": "naves", "camara": [60, 55, 45], "objetivo": [95, 2, -90]},
+ {"nombre": "oriente", "camara": [330, 80, 20], "objetivo": [200, 0, -115]},
+ {"nombre": "norte", "camara": [250, 70, -265], "objetivo": [110, 0, -165]},
+ {"nombre": "canchas", "camara": [-85, 45, 190], "objetivo": [-140, 0, 110]},
+ {"nombre": "sur", "camara": [-190, 110, 330], "objetivo": [-230, 0, 130]},
+ {"nombre": "canal", "camara": [-10, 40, 10], "objetivo": [-38, 0, -120]}
+]

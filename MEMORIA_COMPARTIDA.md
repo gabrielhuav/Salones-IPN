@@ -189,3 +189,38 @@ Petición de Gabriel: mapas de las escuelas del IPN que faltaban, con el detalle
 - **Generador:** se tomaron sin cambios los archivos de la rama de ESIA Tecamachalco (PR 16) que admiten huellas de Overture y `arquitectura.json`. `documentar.mjs` acepta además `documento` en `correspondencia.json`, para textos propios del plantel; sin esa clave escribe lo mismo que antes.
 - **Verificador:** un plantel puede tener cero árboles cuando su referencia declara la lista de copas vacía.
 - **Alcance en Salones UAM:** ninguno. La app Android de Salones IPN todavía no incluye este plantel.
+
+## Escuelas de Zacatenco · 24 de diciembre de 2026
+
+Petición de Gabriel: sumar las demás escuelas de la Unidad Adolfo López Mateos con 50 zonas cada una. Rama `detalle/zacatenco-escuelas`.
+
+- **Mapas nuevos:** ENCB Zacatenco, ESIA Zacatenco, ESIQIE, ESFM, ESIT y UPIEM, con maqueta, GLB, PNG, croquis web, revisión por 50 zonas y detalle por piezas. Fuentes: OpenStreetMap (respaldos de Politécnico Open World y Overture Maps), planos y fotos oficiales del IPN, y altura de dosel de Meta/WRI.
+- **Analogías:** los edificios 6 a 9 y el resto del Z siguen a los 1 a 5 y Z de ESIME, de la misma planta. Falta confirmar sus niveles en campo.
+- **Límite por decidir:** el polígono de trabajo de ESIME Zacatenco cruza la mitad sur del edificio de la ESIT (unos 3 970 m²). ESIME no dibuja ese edificio, así que no está repetido.
+- **Alcance:** no entran todavía a la app ni a la portada del sitio. Al fusionar sí aparecerían en `mapas/modelos/`. Los siete planteles anteriores no cambian. No aplica a Salones UAM.
+
+## Escuelas de la zona de Ticomán · 24 de diciembre de 2026
+
+Petición de Gabriel: hacer las escuelas del IPN que faltan y revisar cada una en 50 zonas con el detalle de Salones UAM. Se agregan **ESIA Ticomán, EST, ENMyH y ENBA** al croquis web y al visor de maquetas.
+
+- **Fuentes:** Overture Maps `2026-12-16.0` (OSM y Microsoft), Google Open Buildings v3 para contrastar y el croquis oficial de cada escuela. No se guarda ninguna imagen.
+- **Zonas:** 50 de igual área por predio, todas adentro, con tabla de fuente, contraste, cambio y pendiente en `REVISION_50_ZONAS_2026-12-24.md`.
+- **Pendiente:** el muestreo aéreo del arbolado y las azoteas, y el alta de las cuatro escuelas en el enum `Unidad` de la app. Salones UAM no cambia.
+
+## UPIIG Guanajuato: plantel nuevo por 50 zonas · 24 de diciembre de 2026
+
+Petición de Gabriel: hacer las escuelas del IPN que faltan con el detalle de los mapas de la UAM, en 50 zonas. Rama `detalle/upiig`, desde `main` `fcbbbf8`. Fuentes y límites en [campus-upiig/FUENTES.md](campus-upiig/FUENTES.md).
+
+- **Plantel nuevo:** croquis web, plano 2D, GLB, visor 3D y sede en la app con Mapa, 2D y 3D, sin rutas. 34 construcciones; tres edificios con nombre (Biblioteca, Cafetería y Polifuncional) y el resto sin identificar, con una pista de su uso.
+- **50 zonas dentro del predio:** `zonas.mjs` reparte el contorno, no su recuadro, en 50 zonas de igual superficie y anota qué hay en cada una y con qué fuente. Sirve para cualquier plantel generado.
+- **Alturas abiertas:** Google Open Buildings 2.5D Temporal da alturas y volúmenes que faltan en las huellas; aquí apareció la biblioteca triangular.
+- **Generador:** usa `arquitectura.js` y `descargar_overture.py` del PR 16 sin cambios. `exportar-nodo.mjs` exporta sin navegador.
+- **Alcance en Salones UAM:** `zonas.mjs` y la capa de alturas sirven para sus planteles generados.
+
+## Publicación de todas las escuelas superiores del IPN · 24 de diciembre de 2026
+
+- **Integrado:** escuelas de Zacatenco, Ticomán y Santo Tomás, UPIIG y los ajustes de ESCOM (puentes 1 y 2), Culhuacán, Ticomán, Zacatenco (UDI y límite con ESIT) y UPIBI (tres anexos).
+- **`fachada` en `correspondencia.json`:** si es texto (`paneles`, `modulo`) la dibuja `edificioDetallado` (CICS Milpa Alta); si es objeto, `cuerpoConFachada` (Santo Tomás).
+- **`opciones`:** `banquetaExterior` y `pretilDentro` quedan activas también en los cuatro ESIME, UPIBI, UPIICSA y UPIITA, con GLB y planos exportados de nuevo.
+- **App Android:** incluye ESCOM, ESIA Tecamachalco, los cuatro ESIME, UPIBI, UPIICSA, UPIITA y UPIIG. Las demás escuelas sólo están en la web.
+- **Alcance en Salones UAM:** ninguno.

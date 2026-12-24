@@ -1,0 +1,2482 @@
+{
+ "plantel": "ese",
+ "unidades": "metros desde el origen de maqueta.json; x al este y z al sur",
+ "superficiePredio": 21577,
+ "superficiePorZona": 431.5,
+ "metodo": "Bisección sucesiva del predio en partes de igual superficie. Ninguna zona sale del lindero.",
+ "zonas": [
+  {
+   "id": "Z01",
+   "area": 431.5,
+   "poligono": [
+    [
+     -8.6,
+     -111.25
+    ],
+    [
+     -40.1,
+     -114.83
+    ],
+    [
+     -42.3,
+     -99.86
+    ],
+    [
+     -8.6,
+     -99.86
+    ]
+   ],
+   "centro": [
+    -25.66,
+    -106.43
+   ],
+   "edificado": 0.52,
+   "arboles": 0,
+   "autos": 2,
+   "hay": [
+    "Edificio J, Posgrado (SEPI)",
+    "Jardín de Posgrado",
+    "Estacionamiento de Posgrado",
+    "barda"
+   ],
+   "hecho": [
+    "volumen de 3 niveles con ventana corrida",
+    "césped",
+    "piso y cajones",
+    "reja"
+   ],
+   "fuentes": [
+    "OSM",
+    "Fotos",
+    "Documentos",
+    "Plano"
+   ],
+   "falta": []
+  },
+  {
+   "id": "Z02",
+   "area": 431.5,
+   "poligono": [
+    [
+     -42.3,
+     -99.86
+    ],
+    [
+     -45.55,
+     -77.76
+    ],
+    [
+     -45.9,
+     -75.55
+    ],
+    [
+     -26.34,
+     -75.55
+    ],
+    [
+     -26.34,
+     -99.86
+    ]
+   ],
+   "centro": [
+    -35.25,
+    -87.3
+   ],
+   "edificado": 0.53,
+   "arboles": 0,
+   "autos": 0,
+   "hay": [
+    "Edificio J, Posgrado (SEPI)",
+    "Jardín de Posgrado",
+    "barda"
+   ],
+   "hecho": [
+    "volumen de 3 niveles con ventana corrida",
+    "césped",
+    "reja"
+   ],
+   "fuentes": [
+    "OSM",
+    "Fotos",
+    "Documentos",
+    "Plano"
+   ],
+   "falta": []
+  },
+  {
+   "id": "Z03",
+   "area": 431.5,
+   "poligono": [
+    [
+     -26.34,
+     -75.55
+    ],
+    [
+     -8.6,
+     -75.55
+    ],
+    [
+     -8.6,
+     -99.86
+    ],
+    [
+     -26.34,
+     -99.86
+    ]
+   ],
+   "centro": [
+    -17.47,
+    -87.71
+   ],
+   "edificado": 0.29,
+   "arboles": 1,
+   "autos": 0,
+   "hay": [
+    "Edificio J, Posgrado (SEPI)",
+    "Estacionamiento de Posgrado",
+    "Rampa de Posgrado",
+    "1 árbol"
+   ],
+   "hecho": [
+    "volumen de 3 niveles con ventana corrida",
+    "piso y cajones",
+    "copas con altura medida"
+   ],
+   "fuentes": [
+    "OSM",
+    "Fotos",
+    "Documentos",
+    "Plano",
+    "Meta/WRI"
+   ],
+   "falta": [
+    "lugar exacto de rampa de posgrado"
+   ]
+  },
+  {
+   "id": "Z04",
+   "area": 431.5,
+   "poligono": [
+    [
+     3.06,
+     -109.92
+    ],
+    [
+     -8.6,
+     -111.25
+    ],
+    [
+     -8.6,
+     -73.56
+    ],
+    [
+     3.06,
+     -73.56
+    ]
+   ],
+   "centro": [
+    -2.8,
+    -92.07
+   ],
+   "edificado": 0.2,
+   "arboles": 0,
+   "autos": 4,
+   "hay": [
+    "Módulo 1 junto a Posgrado",
+    "Módulo 2 junto a Posgrado",
+    "Estacionamiento de Posgrado",
+    "Camellón de los módulos de Posgrado",
+    "barda"
+   ],
+   "hecho": [
+    "volumen de 1 nivel con ventanas",
+    "piso y cajones",
+    "césped",
+    "reja"
+   ],
+   "fuentes": [
+    "Microsoft",
+    "Plano",
+    "Fotos",
+    "OSM"
+   ],
+   "falta": [
+    "niveles de «Módulo 1 junto a Posgrado»",
+    "fachada de «Módulo 1 junto a Posgrado»",
+    "uso de «Módulo 1 junto a Posgrado»",
+    "niveles de «Módulo 2 junto a Posgrado»",
+    "fachada de «Módulo 2 junto a Posgrado»",
+    "uso de «Módulo 2 junto a Posgrado»"
+   ]
+  },
+  {
+   "id": "Z05",
+   "area": 431.5,
+   "poligono": [
+    [
+     27.83,
+     -89.96
+    ],
+    [
+     24.56,
+     -107.48
+    ],
+    [
+     3.06,
+     -109.92
+    ],
+    [
+     3.06,
+     -89.96
+    ]
+   ],
+   "centro": [
+    14.38,
+    -99.11
+   ],
+   "edificado": 0.02,
+   "arboles": 1,
+   "autos": 2,
+   "hay": [
+    "Caseta de Posgrado",
+    "Estacionamiento de Posgrado",
+    "Camellón de los módulos de Posgrado",
+    "1 árbol",
+    "barda"
+   ],
+   "hecho": [
+    "volumen de 1 nivel con ventanas",
+    "piso y cajones",
+    "césped",
+    "copas con altura medida",
+    "reja"
+   ],
+   "fuentes": [
+    "Plano",
+    "Fotos",
+    "Meta/WRI",
+    "OSM"
+   ],
+   "falta": [
+    "niveles de «Caseta de Posgrado»",
+    "fachada de «Caseta de Posgrado»",
+    "uso de «Caseta de Posgrado»"
+   ]
+  },
+  {
+   "id": "Z06",
+   "area": 431.5,
+   "poligono": [
+    [
+     -8.6,
+     -59.3
+    ],
+    [
+     -8.6,
+     -75.55
+    ],
+    [
+     -35.15,
+     -75.55
+    ],
+    [
+     -35.15,
+     -59.3
+    ]
+   ],
+   "centro": [
+    -21.87,
+    -67.42
+   ],
+   "edificado": 0.92,
+   "arboles": 0,
+   "autos": 0,
+   "hay": [
+    "Edificio I, Canchas Deportivas",
+    "Cancha"
+   ],
+   "hecho": [
+    "techumbre sobre apoyos",
+    "cancha con sus líneas"
+   ],
+   "fuentes": [
+    "Google",
+    "Plano",
+    "OSM"
+   ],
+   "falta": [
+    "fachada de «Edificio I, Canchas Deportivas»"
+   ]
+  },
+  {
+   "id": "Z07",
+   "area": 431.5,
+   "poligono": [
+    [
+     30.89,
+     -73.56
+    ],
+    [
+     27.83,
+     -89.96
+    ],
+    [
+     3.06,
+     -89.96
+    ],
+    [
+     3.06,
+     -73.56
+    ]
+   ],
+   "centro": [
+    16.22,
+    -81.6
+   ],
+   "edificado": 0.38,
+   "arboles": 4,
+   "autos": 0,
+   "hay": [
+    "Módulo 4 junto a Posgrado",
+    "Módulo 3 junto a Posgrado",
+    "Módulo 5 junto a Posgrado",
+    "Módulo 6 junto a Posgrado",
+    "Camellón de los módulos de Posgrado",
+    "4 árboles",
+    "barda"
+   ],
+   "hecho": [
+    "volumen de 1 nivel con ventanas",
+    "césped",
+    "copas con altura medida",
+    "reja"
+   ],
+   "fuentes": [
+    "Microsoft",
+    "Plano",
+    "Fotos",
+    "Meta/WRI",
+    "OSM"
+   ],
+   "falta": [
+    "niveles de «Módulo 4 junto a Posgrado»",
+    "fachada de «Módulo 4 junto a Posgrado»",
+    "uso de «Módulo 4 junto a Posgrado»",
+    "niveles de «Módulo 3 junto a Posgrado»",
+    "fachada de «Módulo 3 junto a Posgrado»",
+    "uso de «Módulo 3 junto a Posgrado»",
+    "niveles de «Módulo 5 junto a Posgrado»",
+    "fachada de «Módulo 5 junto a Posgrado»",
+    "uso de «Módulo 5 junto a Posgrado»",
+    "niveles de «Módulo 6 junto a Posgrado»",
+    "fachada de «Módulo 6 junto a Posgrado»",
+    "uso de «Módulo 6 junto a Posgrado»"
+   ]
+  },
+  {
+   "id": "Z08",
+   "area": 431.5,
+   "poligono": [
+    [
+     -45.9,
+     -75.55
+    ],
+    [
+     -50.96,
+     -43.05
+    ],
+    [
+     -35.15,
+     -43.05
+    ],
+    [
+     -35.15,
+     -75.55
+    ]
+   ],
+   "centro": [
+    -41.87,
+    -58.26
+   ],
+   "edificado": 0.27,
+   "arboles": 6,
+   "autos": 0,
+   "hay": [
+    "Edificio I, Canchas Deportivas",
+    "Jardín detrás de la Biblioteca",
+    "Cancha",
+    "6 árboles",
+    "barda"
+   ],
+   "hecho": [
+    "techumbre sobre apoyos",
+    "césped",
+    "cancha con sus líneas",
+    "copas con altura medida",
+    "reja"
+   ],
+   "fuentes": [
+    "Google",
+    "Plano",
+    "OSM",
+    "Meta/WRI"
+   ],
+   "falta": [
+    "fachada de «Edificio I, Canchas Deportivas»"
+   ]
+  },
+  {
+   "id": "Z09",
+   "area": 431.5,
+   "poligono": [
+    [
+     -35.15,
+     -43.05
+    ],
+    [
+     -8.6,
+     -43.05
+    ],
+    [
+     -8.6,
+     -59.3
+    ],
+    [
+     -35.15,
+     -59.3
+    ]
+   ],
+   "centro": [
+    -21.87,
+    -51.17
+   ],
+   "edificado": 0.74,
+   "arboles": 3,
+   "autos": 0,
+   "hay": [
+    "Edificio I, Canchas Deportivas",
+    "Cancha",
+    "3 árboles"
+   ],
+   "hecho": [
+    "techumbre sobre apoyos",
+    "cancha con sus líneas",
+    "copas con altura medida"
+   ],
+   "fuentes": [
+    "Google",
+    "Plano",
+    "OSM",
+    "Meta/WRI"
+   ],
+   "falta": [
+    "fachada de «Edificio I, Canchas Deportivas»"
+   ]
+  },
+  {
+   "id": "Z10",
+   "area": 431.5,
+   "poligono": [
+    [
+     5.55,
+     -73.56
+    ],
+    [
+     -8.6,
+     -73.56
+    ],
+    [
+     -8.6,
+     -43.05
+    ],
+    [
+     5.55,
+     -43.05
+    ]
+   ],
+   "centro": [
+    -1.52,
+    -58.3
+   ],
+   "edificado": 0.46,
+   "arboles": 5,
+   "autos": 0,
+   "hay": [
+    "Edificio I, Canchas Deportivas",
+    "Edificio D, Servicio Médico y Aulas",
+    "Jardín grande de la avenida",
+    "5 árboles"
+   ],
+   "hecho": [
+    "techumbre sobre apoyos",
+    "volumen de 3 niveles con ventana corrida",
+    "césped",
+    "copas con altura medida"
+   ],
+   "fuentes": [
+    "Google",
+    "Plano",
+    "OSM",
+    "Fotos",
+    "Meta/WRI"
+   ],
+   "falta": [
+    "fachada de «Edificio I, Canchas Deportivas»"
+   ]
+  },
+  {
+   "id": "Z11",
+   "area": 431.5,
+   "poligono": [
+    [
+     19.69,
+     -73.56
+    ],
+    [
+     5.55,
+     -73.56
+    ],
+    [
+     5.55,
+     -43.05
+    ],
+    [
+     19.69,
+     -43.05
+    ]
+   ],
+   "centro": [
+    12.62,
+    -58.3
+   ],
+   "edificado": 0.58,
+   "arboles": 6,
+   "autos": 0,
+   "hay": [
+    "Edificio D, Servicio Médico y Aulas",
+    "Jardín grande de la avenida",
+    "6 árboles"
+   ],
+   "hecho": [
+    "volumen de 3 niveles con ventana corrida",
+    "césped",
+    "copas con altura medida"
+   ],
+   "fuentes": [
+    "OSM",
+    "Fotos",
+    "Plano",
+    "Meta/WRI"
+   ],
+   "falta": []
+  },
+  {
+   "id": "Z12",
+   "area": 431.5,
+   "poligono": [
+    [
+     36.86,
+     -43.05
+    ],
+    [
+     32.22,
+     -66.4
+    ],
+    [
+     30.89,
+     -73.56
+    ],
+    [
+     19.69,
+     -73.56
+    ],
+    [
+     19.69,
+     -43.05
+    ]
+   ],
+   "centro": [
+    26.87,
+    -57.22
+   ],
+   "edificado": 0.5,
+   "arboles": 7,
+   "autos": 0,
+   "hay": [
+    "Edificio D, Servicio Médico y Aulas",
+    "Jardín grande de la avenida",
+    "7 árboles",
+    "barda"
+   ],
+   "hecho": [
+    "volumen de 3 niveles con ventana corrida",
+    "césped",
+    "copas con altura medida",
+    "reja"
+   ],
+   "fuentes": [
+    "OSM",
+    "Fotos",
+    "Plano",
+    "Meta/WRI"
+   ],
+   "falta": []
+  },
+  {
+   "id": "Z13",
+   "area": 431.5,
+   "poligono": [
+    [
+     -38.94,
+     -43.05
+    ],
+    [
+     -50.96,
+     -43.05
+    ],
+    [
+     -55.65,
+     -13.01
+    ],
+    [
+     -38.94,
+     -13.01
+    ]
+   ],
+   "centro": [
+    -46.19,
+    -27.21
+   ],
+   "edificado": 0,
+   "arboles": 11,
+   "autos": 0,
+   "hay": [
+    "Jardín detrás de la Biblioteca",
+    "11 árboles",
+    "barda"
+   ],
+   "hecho": [
+    "césped",
+    "copas con altura medida",
+    "reja"
+   ],
+   "fuentes": [
+    "Plano",
+    "Meta/WRI",
+    "OSM"
+   ],
+   "falta": []
+  },
+  {
+   "id": "Z14",
+   "area": 431.5,
+   "poligono": [
+    [
+     -10.21,
+     -43.05
+    ],
+    [
+     -38.94,
+     -43.05
+    ],
+    [
+     -38.94,
+     -28.03
+    ],
+    [
+     -10.21,
+     -28.03
+    ]
+   ],
+   "centro": [
+    -24.58,
+    -35.54
+   ],
+   "edificado": 0.34,
+   "arboles": 6,
+   "autos": 0,
+   "hay": [
+    "Edificio C, Biblioteca",
+    "Construcción sin identificar",
+    "Jardín detrás de la Biblioteca",
+    "Jardín frente a la Biblioteca",
+    "6 árboles"
+   ],
+   "hecho": [
+    "volumen de 2 niveles con ventana corrida",
+    "volumen de 1 nivel",
+    "césped",
+    "copas con altura medida"
+   ],
+   "fuentes": [
+    "OSM",
+    "Fotos",
+    "Overture",
+    "Plano",
+    "Meta/WRI"
+   ],
+   "falta": [
+    "uso de la construcción sin identificar"
+   ]
+  },
+  {
+   "id": "Z15",
+   "area": 431.5,
+   "poligono": [
+    [
+     12.4,
+     -43.05
+    ],
+    [
+     -10.21,
+     -43.05
+    ],
+    [
+     -10.21,
+     -23.96
+    ],
+    [
+     12.4,
+     -23.96
+    ]
+   ],
+   "centro": [
+    1.1,
+    -33.51
+   ],
+   "edificado": 0.14,
+   "arboles": 6,
+   "autos": 0,
+   "hay": [
+    "Edificio B, Aulas",
+    "Jardín frente a la Biblioteca",
+    "Jardín entre B y C",
+    "Jardín grande de la avenida",
+    "Andador techado",
+    "6 árboles"
+   ],
+   "hecho": [
+    "volumen de 2 niveles con pasillos abiertos con barandal y retícula de marcos",
+    "césped",
+    "copas con altura medida"
+   ],
+   "fuentes": [
+    "OSM",
+    "Fotos",
+    "Plano",
+    "Meta/WRI"
+   ],
+   "falta": [
+    "lugar exacto de andador techado"
+   ]
+  },
+  {
+   "id": "Z16",
+   "area": 431.5,
+   "poligono": [
+    [
+     40.15,
+     -26.51
+    ],
+    [
+     36.86,
+     -43.05
+    ],
+    [
+     12.4,
+     -43.05
+    ],
+    [
+     12.4,
+     -26.51
+    ]
+   ],
+   "centro": [
+    25.47,
+    -34.61
+   ],
+   "edificado": 0.1,
+   "arboles": 6,
+   "autos": 0,
+   "hay": [
+    "Edificio B, Aulas",
+    "Jardín grande de la avenida",
+    "6 árboles",
+    "barda"
+   ],
+   "hecho": [
+    "volumen de 2 niveles con pasillos abiertos con barandal y retícula de marcos",
+    "césped",
+    "copas con altura medida",
+    "reja"
+   ],
+   "fuentes": [
+    "OSM",
+    "Fotos",
+    "Plano",
+    "Meta/WRI"
+   ],
+   "falta": []
+  },
+  {
+   "id": "Z17",
+   "area": 431.5,
+   "poligono": [
+    [
+     -38.94,
+     -28.03
+    ],
+    [
+     -38.94,
+     -13.01
+    ],
+    [
+     -10.21,
+     -13.01
+    ],
+    [
+     -10.21,
+     -28.03
+    ]
+   ],
+   "centro": [
+    -24.58,
+    -20.52
+   ],
+   "edificado": 0.65,
+   "arboles": 5,
+   "autos": 0,
+   "hay": [
+    "Edificio C, Biblioteca",
+    "Jardín detrás de la Biblioteca",
+    "Jardín frente a la Biblioteca",
+    "5 árboles"
+   ],
+   "hecho": [
+    "volumen de 2 niveles con ventana corrida",
+    "césped",
+    "copas con altura medida"
+   ],
+   "fuentes": [
+    "OSM",
+    "Fotos",
+    "Plano",
+    "Meta/WRI"
+   ],
+   "falta": []
+  },
+  {
+   "id": "Z18",
+   "area": 431.5,
+   "poligono": [
+    [
+     -10.21,
+     -23.96
+    ],
+    [
+     -10.21,
+     -4.88
+    ],
+    [
+     12.4,
+     -4.88
+    ],
+    [
+     12.4,
+     -23.96
+    ]
+   ],
+   "centro": [
+    1.1,
+    -14.42
+   ],
+   "edificado": 0.46,
+   "arboles": 6,
+   "autos": 0,
+   "hay": [
+    "Edificio B, Aulas",
+    "Jardín entre B y C",
+    "Andador techado",
+    "6 árboles"
+   ],
+   "hecho": [
+    "volumen de 2 niveles con pasillos abiertos con barandal y retícula de marcos",
+    "césped",
+    "copas con altura medida"
+   ],
+   "fuentes": [
+    "OSM",
+    "Fotos",
+    "Plano",
+    "Meta/WRI"
+   ],
+   "falta": [
+    "lugar exacto de andador techado"
+   ]
+  },
+  {
+   "id": "Z19",
+   "area": 431.5,
+   "poligono": [
+    [
+     43.08,
+     -11.74
+    ],
+    [
+     40.15,
+     -26.51
+    ],
+    [
+     12.4,
+     -26.51
+    ],
+    [
+     12.4,
+     -11.74
+    ]
+   ],
+   "centro": [
+    27.02,
+    -19
+   ],
+   "edificado": 0.42,
+   "arboles": 5,
+   "autos": 0,
+   "hay": [
+    "Edificio B, Aulas",
+    "Jardín grande de la avenida",
+    "5 árboles",
+    "barda"
+   ],
+   "hecho": [
+    "volumen de 2 niveles con pasillos abiertos con barandal y retícula de marcos",
+    "césped",
+    "copas con altura medida",
+    "reja"
+   ],
+   "fuentes": [
+    "OSM",
+    "Fotos",
+    "Plano",
+    "Meta/WRI"
+   ],
+   "falta": []
+  },
+  {
+   "id": "Z20",
+   "area": 431.5,
+   "poligono": [
+    [
+     -55.65,
+     -13.01
+    ],
+    [
+     -59.9,
+     14.21
+    ],
+    [
+     -41.92,
+     14.21
+    ],
+    [
+     -41.92,
+     -13.01
+    ]
+   ],
+   "centro": [
+    -49.89,
+    1.21
+   ],
+   "edificado": 0,
+   "arboles": 7,
+   "autos": 0,
+   "hay": [
+    "Jardín detrás de la Biblioteca",
+    "7 árboles",
+    "barda"
+   ],
+   "hecho": [
+    "césped",
+    "copas con altura medida",
+    "reja"
+   ],
+   "fuentes": [
+    "Plano",
+    "Meta/WRI",
+    "OSM"
+   ],
+   "falta": []
+  },
+  {
+   "id": "Z21",
+   "area": 431.5,
+   "poligono": [
+    [
+     -41.92,
+     14.21
+    ],
+    [
+     -26.06,
+     14.21
+    ],
+    [
+     -26.06,
+     -13.01
+    ],
+    [
+     -41.92,
+     -13.01
+    ]
+   ],
+   "centro": [
+    -33.99,
+    0.6
+   ],
+   "edificado": 0.59,
+   "arboles": 6,
+   "autos": 0,
+   "hay": [
+    "Edificio C, Biblioteca",
+    "Jardín detrás de la Biblioteca",
+    "6 árboles"
+   ],
+   "hecho": [
+    "volumen de 2 niveles con ventana corrida",
+    "césped",
+    "copas con altura medida"
+   ],
+   "fuentes": [
+    "OSM",
+    "Fotos",
+    "Plano",
+    "Meta/WRI"
+   ],
+   "falta": []
+  },
+  {
+   "id": "Z22",
+   "area": 431.5,
+   "poligono": [
+    [
+     -26.06,
+     14.21
+    ],
+    [
+     -10.21,
+     14.21
+    ],
+    [
+     -10.21,
+     -13.01
+    ],
+    [
+     -26.06,
+     -13.01
+    ]
+   ],
+   "centro": [
+    -18.14,
+    0.6
+   ],
+   "edificado": 0.61,
+   "arboles": 2,
+   "autos": 0,
+   "hay": [
+    "Edificio C, Biblioteca",
+    "Jardín frente a la Biblioteca",
+    "Jardín entre B y C",
+    "2 árboles"
+   ],
+   "hecho": [
+    "volumen de 2 niveles con ventana corrida",
+    "césped",
+    "copas con altura medida"
+   ],
+   "fuentes": [
+    "OSM",
+    "Fotos",
+    "Plano",
+    "Meta/WRI"
+   ],
+   "falta": []
+  },
+  {
+   "id": "Z23",
+   "area": 431.5,
+   "poligono": [
+    [
+     -10.21,
+     -4.88
+    ],
+    [
+     -10.21,
+     14.21
+    ],
+    [
+     12.4,
+     14.21
+    ],
+    [
+     12.4,
+     -4.88
+    ]
+   ],
+   "centro": [
+    1.1,
+    4.67
+   ],
+   "edificado": 0.58,
+   "arboles": 5,
+   "autos": 0,
+   "hay": [
+    "Edificio B, Aulas",
+    "Jardín entre B y C",
+    "Andador techado",
+    "5 árboles"
+   ],
+   "hecho": [
+    "volumen de 2 niveles con pasillos abiertos con barandal y retícula de marcos",
+    "césped",
+    "copas con altura medida"
+   ],
+   "fuentes": [
+    "OSM",
+    "Fotos",
+    "Plano",
+    "Meta/WRI"
+   ],
+   "falta": [
+    "lugar exacto de andador techado"
+   ]
+  },
+  {
+   "id": "Z24",
+   "area": 431.5,
+   "poligono": [
+    [
+     29.03,
+     -11.74
+    ],
+    [
+     12.4,
+     -11.74
+    ],
+    [
+     12.4,
+     14.21
+    ],
+    [
+     29.03,
+     14.21
+    ]
+   ],
+   "centro": [
+    20.72,
+    1.23
+   ],
+   "edificado": 0.57,
+   "arboles": 6,
+   "autos": 0,
+   "hay": [
+    "Edificio B, Aulas",
+    "Jardín grande de la avenida",
+    "6 árboles"
+   ],
+   "hecho": [
+    "volumen de 2 niveles con pasillos abiertos con barandal y retícula de marcos",
+    "césped",
+    "copas con altura medida"
+   ],
+   "fuentes": [
+    "OSM",
+    "Fotos",
+    "Plano",
+    "Meta/WRI"
+   ],
+   "falta": []
+  },
+  {
+   "id": "Z25",
+   "area": 431.5,
+   "poligono": [
+    [
+     48.24,
+     14.21
+    ],
+    [
+     43.08,
+     -11.74
+    ],
+    [
+     29.03,
+     -11.74
+    ],
+    [
+     29.03,
+     14.21
+    ]
+   ],
+   "centro": [
+    37.41,
+    1.9
+   ],
+   "edificado": 0,
+   "arboles": 11,
+   "autos": 0,
+   "hay": [
+    "Jardín grande de la avenida",
+    "11 árboles",
+    "barda"
+   ],
+   "hecho": [
+    "césped",
+    "copas con altura medida",
+    "reja"
+   ],
+   "fuentes": [
+    "Plano",
+    "Meta/WRI",
+    "OSM"
+   ],
+   "falta": []
+  },
+  {
+   "id": "Z26",
+   "area": 431.5,
+   "poligono": [
+    [
+     -32.15,
+     14.21
+    ],
+    [
+     -59.9,
+     14.21
+    ],
+    [
+     -61.3,
+     23.21
+    ],
+    [
+     -61.91,
+     29.17
+    ],
+    [
+     -32.15,
+     29.17
+    ]
+   ],
+   "centro": [
+    -46.58,
+    21.78
+   ],
+   "edificado": 0.23,
+   "arboles": 9,
+   "autos": 0,
+   "hay": [
+    "Edificio C, Biblioteca",
+    "Jardín detrás de la Biblioteca",
+    "9 árboles",
+    "barda"
+   ],
+   "hecho": [
+    "volumen de 2 niveles con ventana corrida",
+    "césped",
+    "copas con altura medida",
+    "reja"
+   ],
+   "fuentes": [
+    "OSM",
+    "Fotos",
+    "Plano",
+    "Meta/WRI"
+   ],
+   "falta": []
+  },
+  {
+   "id": "Z27",
+   "area": 431.5,
+   "poligono": [
+    [
+     -1.79,
+     28.42
+    ],
+    [
+     -1.79,
+     14.21
+    ],
+    [
+     -32.15,
+     14.21
+    ],
+    [
+     -32.15,
+     28.42
+    ]
+   ],
+   "centro": [
+    -16.97,
+    21.32
+   ],
+   "edificado": 0.46,
+   "arboles": 5,
+   "autos": 0,
+   "hay": [
+    "Edificio C, Biblioteca",
+    "Edificio B, Aulas",
+    "Jardín lateral de la Biblioteca",
+    "Jardín entre B y C",
+    "Andador techado",
+    "5 árboles"
+   ],
+   "hecho": [
+    "volumen de 2 niveles con ventana corrida",
+    "volumen de 2 niveles con pasillos abiertos con barandal y retícula de marcos",
+    "césped",
+    "copas con altura medida"
+   ],
+   "fuentes": [
+    "OSM",
+    "Fotos",
+    "Plano",
+    "Meta/WRI"
+   ],
+   "falta": [
+    "lugar exacto de andador techado"
+   ]
+  },
+  {
+   "id": "Z28",
+   "area": 431.5,
+   "poligono": [
+    [
+     25.57,
+     14.21
+    ],
+    [
+     -1.79,
+     14.21
+    ],
+    [
+     -1.79,
+     29.98
+    ],
+    [
+     25.57,
+     29.98
+    ]
+   ],
+   "centro": [
+    11.89,
+    22.09
+   ],
+   "edificado": 0.77,
+   "arboles": 2,
+   "autos": 0,
+   "hay": [
+    "Edificio B, Aulas",
+    "Jardín grande de la avenida",
+    "2 árboles"
+   ],
+   "hecho": [
+    "volumen de 2 niveles con pasillos abiertos con barandal y retícula de marcos",
+    "césped",
+    "copas con altura medida"
+   ],
+   "fuentes": [
+    "OSM",
+    "Fotos",
+    "Plano",
+    "Meta/WRI"
+   ],
+   "falta": []
+  },
+  {
+   "id": "Z29",
+   "area": 431.5,
+   "poligono": [
+    [
+     -1.79,
+     29.98
+    ],
+    [
+     -1.79,
+     45.75
+    ],
+    [
+     25.57,
+     45.75
+    ],
+    [
+     25.57,
+     29.98
+    ]
+   ],
+   "centro": [
+    11.89,
+    37.86
+   ],
+   "edificado": 0.69,
+   "arboles": 4,
+   "autos": 0,
+   "hay": [
+    "Edificio B, Aulas",
+    "Jardín grande de la avenida",
+    "4 árboles"
+   ],
+   "hecho": [
+    "volumen de 2 niveles con pasillos abiertos con barandal y retícula de marcos",
+    "césped",
+    "copas con altura medida"
+   ],
+   "fuentes": [
+    "OSM",
+    "Fotos",
+    "Plano",
+    "Meta/WRI"
+   ],
+   "falta": []
+  },
+  {
+   "id": "Z30",
+   "area": 431.5,
+   "poligono": [
+    [
+     51.75,
+     31.88
+    ],
+    [
+     48.24,
+     14.21
+    ],
+    [
+     25.57,
+     14.21
+    ],
+    [
+     25.57,
+     31.88
+    ]
+   ],
+   "centro": [
+    37.8,
+    23.26
+   ],
+   "edificado": 0.07,
+   "arboles": 12,
+   "autos": 0,
+   "hay": [
+    "Edificio H, Auditorio Central",
+    "Jardín grande de la avenida",
+    "12 árboles",
+    "barda"
+   ],
+   "hecho": [
+    "volumen de 2 niveles de muros ciegos",
+    "césped",
+    "copas con altura medida",
+    "reja"
+   ],
+   "fuentes": [
+    "OSM",
+    "Plano",
+    "Fotos",
+    "Meta/WRI"
+   ],
+   "falta": [
+    "niveles de «Edificio H, Auditorio Central»",
+    "fachada de «Edificio H, Auditorio Central»"
+   ]
+  },
+  {
+   "id": "Z31",
+   "area": 431.5,
+   "poligono": [
+    [
+     -61.91,
+     29.17
+    ],
+    [
+     -64.74,
+     56.85
+    ],
+    [
+     -47.74,
+     56.85
+    ],
+    [
+     -47.74,
+     29.17
+    ]
+   ],
+   "centro": [
+    -55.56,
+    43.43
+   ],
+   "edificado": 0.14,
+   "arboles": 10,
+   "autos": 0,
+   "hay": [
+    "Edificio E, Almacenes",
+    "Jardín detrás de la Biblioteca",
+    "10 árboles",
+    "barda"
+   ],
+   "hecho": [
+    "volumen de 1 nivel con ventanas",
+    "césped",
+    "copas con altura medida",
+    "reja"
+   ],
+   "fuentes": [
+    "OSM",
+    "Fotos",
+    "Plano",
+    "Meta/WRI"
+   ],
+   "falta": [
+    "niveles de «Edificio E, Almacenes»",
+    "fachada de «Edificio E, Almacenes»"
+   ]
+  },
+  {
+   "id": "Z32",
+   "area": 431.5,
+   "poligono": [
+    [
+     -47.74,
+     56.85
+    ],
+    [
+     -32.15,
+     56.85
+    ],
+    [
+     -32.15,
+     29.17
+    ],
+    [
+     -47.74,
+     29.17
+    ]
+   ],
+   "centro": [
+    -39.95,
+    43.01
+   ],
+   "edificado": 0.16,
+   "arboles": 12,
+   "autos": 0,
+   "hay": [
+    "Edificio C, Biblioteca",
+    "Jardín detrás de la Biblioteca",
+    "Estacionamiento principal",
+    "12 árboles"
+   ],
+   "hecho": [
+    "volumen de 2 niveles con ventana corrida",
+    "césped",
+    "piso y cajones",
+    "copas con altura medida"
+   ],
+   "fuentes": [
+    "OSM",
+    "Fotos",
+    "Plano",
+    "Meta/WRI"
+   ],
+   "falta": []
+  },
+  {
+   "id": "Z33",
+   "area": 431.5,
+   "poligono": [
+    [
+     -16.97,
+     28.42
+    ],
+    [
+     -32.15,
+     28.42
+    ],
+    [
+     -32.15,
+     56.85
+    ],
+    [
+     -16.97,
+     56.85
+    ]
+   ],
+   "centro": [
+    -24.56,
+    42.64
+   ],
+   "edificado": 0.26,
+   "arboles": 6,
+   "autos": 0,
+   "hay": [
+    "Edificio C, Biblioteca",
+    "Estacionamiento principal",
+    "Jardín lateral de la Biblioteca",
+    "6 árboles"
+   ],
+   "hecho": [
+    "volumen de 2 niveles con ventana corrida",
+    "piso y cajones",
+    "césped",
+    "copas con altura medida"
+   ],
+   "fuentes": [
+    "OSM",
+    "Fotos",
+    "Plano",
+    "Meta/WRI"
+   ],
+   "falta": []
+  },
+  {
+   "id": "Z34",
+   "area": 431.5,
+   "poligono": [
+    [
+     -1.79,
+     56.85
+    ],
+    [
+     -1.79,
+     28.42
+    ],
+    [
+     -16.97,
+     28.42
+    ],
+    [
+     -16.97,
+     56.85
+    ]
+   ],
+   "centro": [
+    -9.38,
+    42.64
+   ],
+   "edificado": 0.13,
+   "arboles": 9,
+   "autos": 0,
+   "hay": [
+    "Edificio B, Aulas",
+    "Jardín entre B y C",
+    "Estacionamiento principal",
+    "Andador techado",
+    "9 árboles"
+   ],
+   "hecho": [
+    "volumen de 2 niveles con pasillos abiertos con barandal y retícula de marcos",
+    "césped",
+    "piso y cajones",
+    "copas con altura medida"
+   ],
+   "fuentes": [
+    "OSM",
+    "Fotos",
+    "Plano",
+    "Meta/WRI"
+   ],
+   "falta": [
+    "lugar exacto de andador techado"
+   ]
+  },
+  {
+   "id": "Z35",
+   "area": 431.5,
+   "poligono": [
+    [
+     -1.79,
+     45.75
+    ],
+    [
+     -1.79,
+     61.52
+    ],
+    [
+     25.57,
+     61.52
+    ],
+    [
+     25.57,
+     45.75
+    ]
+   ],
+   "centro": [
+    11.89,
+    53.63
+   ],
+   "edificado": 0.51,
+   "arboles": 4,
+   "autos": 0,
+   "hay": [
+    "Edificio B, Aulas",
+    "Edificio A, Gobierno",
+    "Jardín grande de la avenida",
+    "4 árboles"
+   ],
+   "hecho": [
+    "volumen de 2 niveles con pasillos abiertos con barandal y retícula de marcos",
+    "volumen de 3 niveles con parteluces y ventana corrida",
+    "césped",
+    "copas con altura medida"
+   ],
+   "fuentes": [
+    "OSM",
+    "Fotos",
+    "Plano",
+    "Meta/WRI"
+   ],
+   "falta": []
+  },
+  {
+   "id": "Z36",
+   "area": 431.5,
+   "poligono": [
+    [
+     40.13,
+     31.88
+    ],
+    [
+     25.57,
+     31.88
+    ],
+    [
+     25.57,
+     61.52
+    ],
+    [
+     40.13,
+     61.52
+    ]
+   ],
+   "centro": [
+    32.85,
+    46.7
+   ],
+   "edificado": 0.39,
+   "arboles": 7,
+   "autos": 0,
+   "hay": [
+    "Edificio A, Gobierno",
+    "Edificio H, Auditorio Central",
+    "Jardín grande de la avenida",
+    "7 árboles"
+   ],
+   "hecho": [
+    "volumen de 3 niveles con parteluces y ventana corrida",
+    "volumen de 2 niveles de muros ciegos",
+    "césped",
+    "copas con altura medida"
+   ],
+   "fuentes": [
+    "OSM",
+    "Fotos",
+    "Plano",
+    "Meta/WRI"
+   ],
+   "falta": [
+    "niveles de «Edificio H, Auditorio Central»",
+    "fachada de «Edificio H, Auditorio Central»"
+   ]
+  },
+  {
+   "id": "Z37",
+   "area": 431.5,
+   "poligono": [
+    [
+     57.64,
+     61.52
+    ],
+    [
+     51.75,
+     31.88
+    ],
+    [
+     40.13,
+     31.88
+    ],
+    [
+     40.13,
+     61.52
+    ]
+   ],
+   "centro": [
+    47.51,
+    47.7
+   ],
+   "edificado": 0.57,
+   "arboles": 3,
+   "autos": 0,
+   "hay": [
+    "Edificio H, Auditorio Central",
+    "Edificio A, Gobierno",
+    "Jardín del Auditorio",
+    "3 árboles",
+    "barda"
+   ],
+   "hecho": [
+    "volumen de 2 niveles de muros ciegos",
+    "volumen de 3 niveles con parteluces y ventana corrida",
+    "césped",
+    "copas con altura medida",
+    "reja"
+   ],
+   "fuentes": [
+    "OSM",
+    "Plano",
+    "Fotos",
+    "Meta/WRI"
+   ],
+   "falta": [
+    "niveles de «Edificio H, Auditorio Central»",
+    "fachada de «Edificio H, Auditorio Central»"
+   ]
+  },
+  {
+   "id": "Z38",
+   "area": 431.5,
+   "poligono": [
+    [
+     -68.23,
+     90.89
+    ],
+    [
+     -48.39,
+     94.37
+    ],
+    [
+     -48.39,
+     69.72
+    ],
+    [
+     -66.06,
+     69.72
+    ]
+   ],
+   "centro": [
+    -57.56,
+    81.43
+   ],
+   "edificado": 0.55,
+   "arboles": 2,
+   "autos": 0,
+   "hay": [
+    "Edificio F, Cafetería",
+    "Edificio E, Almacenes",
+    "2 árboles",
+    "barda"
+   ],
+   "hecho": [
+    "volumen de 1 nivel con cancel de vidrio",
+    "volumen de 1 nivel con ventanas",
+    "copas con altura medida",
+    "reja"
+   ],
+   "fuentes": [
+    "OSM",
+    "Fotos",
+    "Meta/WRI"
+   ],
+   "falta": [
+    "niveles de «Edificio F, Cafetería»",
+    "fachada de «Edificio F, Cafetería»",
+    "niveles de «Edificio E, Almacenes»",
+    "fachada de «Edificio E, Almacenes»"
+   ]
+  },
+  {
+   "id": "Z39",
+   "area": 431.5,
+   "poligono": [
+    [
+     -31.86,
+     69.72
+    ],
+    [
+     -31.86,
+     56.85
+    ],
+    [
+     -64.74,
+     56.85
+    ],
+    [
+     -66.06,
+     69.72
+    ]
+   ],
+   "centro": [
+    -48.63,
+    63.33
+   ],
+   "edificado": 0.36,
+   "arboles": 3,
+   "autos": 4,
+   "hay": [
+    "Edificio E, Almacenes",
+    "Estacionamiento principal",
+    "3 árboles",
+    "barda"
+   ],
+   "hecho": [
+    "volumen de 1 nivel con ventanas",
+    "piso y cajones",
+    "copas con altura medida",
+    "reja"
+   ],
+   "fuentes": [
+    "OSM",
+    "Fotos",
+    "Plano",
+    "Meta/WRI"
+   ],
+   "falta": [
+    "niveles de «Edificio E, Almacenes»",
+    "fachada de «Edificio E, Almacenes»"
+   ]
+  },
+  {
+   "id": "Z40",
+   "area": 431.5,
+   "poligono": [
+    [
+     -48.39,
+     94.37
+    ],
+    [
+     -31.86,
+     97.27
+    ],
+    [
+     -31.86,
+     69.72
+    ],
+    [
+     -48.39,
+     69.72
+    ]
+   ],
+   "centro": [
+    -39.97,
+    82.78
+   ],
+   "edificado": 0.14,
+   "arboles": 0,
+   "autos": 2,
+   "hay": [
+    "Módulo 1 junto a la Cafetería",
+    "Módulo 2 junto a la Cafetería",
+    "Módulo 4 junto a la Cafetería",
+    "Estacionamiento principal",
+    "barda"
+   ],
+   "hecho": [
+    "volumen de 1 nivel con ventanas",
+    "piso y cajones",
+    "reja"
+   ],
+   "fuentes": [
+    "Microsoft",
+    "Plano",
+    "Fotos",
+    "OSM"
+   ],
+   "falta": [
+    "niveles de «Módulo 1 junto a la Cafetería»",
+    "fachada de «Módulo 1 junto a la Cafetería»",
+    "uso de «Módulo 1 junto a la Cafetería»",
+    "niveles de «Módulo 2 junto a la Cafetería»",
+    "fachada de «Módulo 2 junto a la Cafetería»",
+    "uso de «Módulo 2 junto a la Cafetería»",
+    "niveles de «Módulo 4 junto a la Cafetería»",
+    "fachada de «Módulo 4 junto a la Cafetería»",
+    "uso de «Módulo 4 junto a la Cafetería»"
+   ]
+  },
+  {
+   "id": "Z41",
+   "area": 431.5,
+   "poligono": [
+    [
+     -1.79,
+     71.2
+    ],
+    [
+     -1.79,
+     56.85
+    ],
+    [
+     -31.86,
+     56.85
+    ],
+    [
+     -31.86,
+     71.2
+    ]
+   ],
+   "centro": [
+    -16.83,
+    64.03
+   ],
+   "edificado": 0,
+   "arboles": 0,
+   "autos": 7,
+   "hay": [
+    "Estacionamiento principal"
+   ],
+   "hecho": [
+    "piso y cajones"
+   ],
+   "fuentes": [
+    "Plano"
+   ],
+   "falta": []
+  },
+  {
+   "id": "Z42",
+   "area": 431.5,
+   "poligono": [
+    [
+     -1.79,
+     85.56
+    ],
+    [
+     -1.79,
+     71.2
+    ],
+    [
+     -31.86,
+     71.2
+    ],
+    [
+     -31.86,
+     85.56
+    ]
+   ],
+   "centro": [
+    -16.83,
+    78.38
+   ],
+   "edificado": 0,
+   "arboles": 0,
+   "autos": 9,
+   "hay": [
+    "Estacionamiento principal"
+   ],
+   "hecho": [
+    "piso y cajones"
+   ],
+   "fuentes": [
+    "Plano"
+   ],
+   "falta": []
+  },
+  {
+   "id": "Z43",
+   "area": 431.5,
+   "poligono": [
+    [
+     27.88,
+     76.06
+    ],
+    [
+     27.88,
+     61.52
+    ],
+    [
+     -1.79,
+     61.52
+    ],
+    [
+     -1.79,
+     76.06
+    ]
+   ],
+   "centro": [
+    13.04,
+    68.79
+   ],
+   "edificado": 0.32,
+   "arboles": 0,
+   "autos": 2,
+   "hay": [
+    "Edificio A, Gobierno",
+    "Estacionamiento principal",
+    "Jardín de Gobierno, parte alta"
+   ],
+   "hecho": [
+    "volumen de 3 niveles con parteluces y ventana corrida",
+    "piso y cajones",
+    "césped"
+   ],
+   "fuentes": [
+    "OSM",
+    "Fotos",
+    "Plano"
+   ],
+   "falta": []
+  },
+  {
+   "id": "Z44",
+   "area": 431.5,
+   "poligono": [
+    [
+     44.08,
+     61.52
+    ],
+    [
+     27.88,
+     61.52
+    ],
+    [
+     27.88,
+     88.15
+    ],
+    [
+     44.08,
+     88.15
+    ]
+   ],
+   "centro": [
+    35.98,
+    74.83
+   ],
+   "edificado": 0.29,
+   "arboles": 6,
+   "autos": 0,
+   "hay": [
+    "Edificio A, Gobierno",
+    "Jardín de Gobierno, parte alta",
+    "Jardín de Gobierno, parte baja",
+    "6 árboles"
+   ],
+   "hecho": [
+    "volumen de 3 niveles con parteluces y ventana corrida",
+    "césped",
+    "copas con altura medida"
+   ],
+   "fuentes": [
+    "OSM",
+    "Fotos",
+    "Plano",
+    "Meta/WRI"
+   ],
+   "falta": []
+  },
+  {
+   "id": "Z45",
+   "area": 431.5,
+   "poligono": [
+    [
+     62.93,
+     88.15
+    ],
+    [
+     57.64,
+     61.52
+    ],
+    [
+     44.08,
+     61.52
+    ],
+    [
+     44.08,
+     88.15
+    ]
+   ],
+   "centro": [
+    52.25,
+    75.56
+   ],
+   "edificado": 0.1,
+   "arboles": 9,
+   "autos": 0,
+   "hay": [
+    "Edificio A, Gobierno",
+    "Jardín de Gobierno, parte baja",
+    "9 árboles",
+    "barda"
+   ],
+   "hecho": [
+    "volumen de 3 niveles con parteluces y ventana corrida",
+    "césped",
+    "copas con altura medida",
+    "reja"
+   ],
+   "fuentes": [
+    "OSM",
+    "Fotos",
+    "Plano",
+    "Meta/WRI"
+   ],
+   "falta": []
+  },
+  {
+   "id": "Z46",
+   "area": 431.5,
+   "poligono": [
+    [
+     -31.86,
+     97.27
+    ],
+    [
+     -1.79,
+     102.55
+    ],
+    [
+     -1.79,
+     85.56
+    ],
+    [
+     -31.86,
+     85.56
+    ]
+   ],
+   "centro": [
+    -15.91,
+    92.81
+   ],
+   "edificado": 0.18,
+   "arboles": 0,
+   "autos": 8,
+   "hay": [
+    "Módulo 4 junto a la Cafetería",
+    "Módulo 3 junto a la Cafetería",
+    "Módulo 5 junto a la Cafetería",
+    "Estacionamiento principal",
+    "barda"
+   ],
+   "hecho": [
+    "volumen de 1 nivel con ventanas",
+    "piso y cajones",
+    "reja"
+   ],
+   "fuentes": [
+    "Microsoft",
+    "Plano",
+    "Fotos",
+    "OSM"
+   ],
+   "falta": [
+    "niveles de «Módulo 4 junto a la Cafetería»",
+    "fachada de «Módulo 4 junto a la Cafetería»",
+    "uso de «Módulo 4 junto a la Cafetería»",
+    "niveles de «Módulo 3 junto a la Cafetería»",
+    "fachada de «Módulo 3 junto a la Cafetería»",
+    "uso de «Módulo 3 junto a la Cafetería»",
+    "niveles de «Módulo 5 junto a la Cafetería»",
+    "fachada de «Módulo 5 junto a la Cafetería»",
+    "uso de «Módulo 5 junto a la Cafetería»"
+   ]
+  },
+  {
+   "id": "Z47",
+   "area": 431.5,
+   "poligono": [
+    [
+     27.88,
+     90.6
+    ],
+    [
+     27.88,
+     76.06
+    ],
+    [
+     -1.79,
+     76.06
+    ],
+    [
+     -1.79,
+     90.6
+    ]
+   ],
+   "centro": [
+    13.04,
+    83.33
+   ],
+   "edificado": 0,
+   "arboles": 2,
+   "autos": 8,
+   "hay": [
+    "Estacionamiento principal",
+    "Vía de entrada junto a Gobierno",
+    "Jardín de Gobierno, parte alta",
+    "2 árboles"
+   ],
+   "hecho": [
+    "piso y cajones",
+    "piso",
+    "césped",
+    "copas con altura medida"
+   ],
+   "fuentes": [
+    "Plano",
+    "Meta/WRI"
+   ],
+   "falta": []
+  },
+  {
+   "id": "Z48",
+   "area": 431.5,
+   "poligono": [
+    [
+     -1.79,
+     102.55
+    ],
+    [
+     27.88,
+     107.75
+    ],
+    [
+     27.88,
+     90.6
+    ],
+    [
+     -1.79,
+     90.6
+    ]
+   ],
+   "centro": [
+    13.93,
+    97.95
+   ],
+   "edificado": 0.13,
+   "arboles": 0,
+   "autos": 4,
+   "hay": [
+    "Edificio G, Salón de Usos Múltiples",
+    "Estacionamiento principal",
+    "Vía de entrada junto a Gobierno",
+    "Estacionamiento junto al Edificio G",
+    "barda"
+   ],
+   "hecho": [
+    "volumen de 1 nivel con ventana corrida",
+    "piso y cajones",
+    "piso",
+    "reja"
+   ],
+   "fuentes": [
+    "Microsoft",
+    "Fotos",
+    "Plano",
+    "OSM"
+   ],
+   "falta": [
+    "niveles de «Edificio G, Salón de Usos Múltiples»",
+    "fachada de «Edificio G, Salón de Usos Múltiples»"
+   ]
+  },
+  {
+   "id": "Z49",
+   "area": 431.5,
+   "poligono": [
+    [
+     27.88,
+     107.75
+    ],
+    [
+     48.07,
+     111.29
+    ],
+    [
+     48.07,
+     88.15
+    ],
+    [
+     27.88,
+     88.15
+    ]
+   ],
+   "centro": [
+    38.25,
+    98.86
+   ],
+   "edificado": 0,
+   "arboles": 7,
+   "autos": 6,
+   "hay": [
+    "Vía de entrada junto a Gobierno",
+    "Seto del estacionamiento",
+    "Estacionamiento junto al Edificio G",
+    "7 árboles",
+    "barda"
+   ],
+   "hecho": [
+    "piso",
+    "césped",
+    "piso y cajones",
+    "copas con altura medida",
+    "reja"
+   ],
+   "fuentes": [
+    "Plano",
+    "Meta/WRI",
+    "OSM"
+   ],
+   "falta": []
+  },
+  {
+   "id": "Z50",
+   "area": 431.5,
+   "poligono": [
+    [
+     48.07,
+     111.29
+    ],
+    [
+     68.23,
+     114.83
+    ],
+    [
+     62.93,
+     88.15
+    ],
+    [
+     48.07,
+     88.15
+    ]
+   ],
+   "centro": [
+    57.06,
+    101.21
+   ],
+   "edificado": 0.02,
+   "arboles": 6,
+   "autos": 4,
+   "hay": [
+    "Caseta de Gobierno",
+    "Vía de entrada junto a Gobierno",
+    "Seto del estacionamiento",
+    "Estacionamiento junto al Edificio G",
+    "Jardín de la esquina",
+    "6 árboles",
+    "barda"
+   ],
+   "hecho": [
+    "volumen de 1 nivel con ventanas",
+    "piso",
+    "césped",
+    "piso y cajones",
+    "copas con altura medida",
+    "reja"
+   ],
+   "fuentes": [
+    "Plano",
+    "Fotos",
+    "Meta/WRI",
+    "OSM"
+   ],
+   "falta": [
+    "niveles de «Caseta de Gobierno»",
+    "fachada de «Caseta de Gobierno»",
+    "uso de «Caseta de Gobierno»"
+   ]
+  }
+ ]
+}

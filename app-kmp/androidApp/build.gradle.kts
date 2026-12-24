@@ -107,6 +107,7 @@ val copiarCampus = tasks.register<CopiarCampus>("copiarCampus") {
         "campus-upibi" to "UPIBI_IPN.glb",
         "campus-upiicsa" to "UPIICSA_IPN.glb",
         "campus-upiita" to "UPIITA_IPN.glb",
+        "campus-upiig" to "UPIIG_IPN.glb",
     ).forEach { (carpeta, glb) ->
         // Con y sin marca de agua: la segunda la usa el modo desarrollador.
         val sinMarca = glb.removeSuffix(".glb") + "_sin_marca.glb"

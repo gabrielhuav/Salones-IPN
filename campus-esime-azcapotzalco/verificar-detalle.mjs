@@ -76,7 +76,7 @@ for (const e of maqueta.edificios) {
 
 // ── Aviso fijo ──
 const visor = await fs.readFile(new URL('../generador-planteles/index.html', aqui), 'utf8');
-assert.match(visor, /<div id="aviso">copyright @gabrielhuav<\/div>/, 'El visor lleva el aviso fijo sobre la vista');
+assert.match(visor, /<p id="aviso">.*copyright @gabrielhuav<\/span><\/p>/, 'El visor lleva el aviso fijo sobre la vista');
 assert.doesNotMatch(visor.match(/#aviso\{[^}]*\}/)?.[0] ?? 'display:none', /display:none|visibility:hidden|opacity:0[;}]/, 'El aviso no se oculta');
 
 let tri = 0; for (const n of j.nodes) if (n.mesh !== undefined) for (const p of j.meshes[n.mesh].primitives) tri += j.accessors[p.indices ?? p.attributes.POSITION].count / 3;

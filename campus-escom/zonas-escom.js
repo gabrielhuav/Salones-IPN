@@ -83,7 +83,7 @@ const CAMBIOS = {
   '25': ['Juntas, traslapes, tinacos, extractores, tubería, reflectores y pretil con remate en las dos azoteas.', 'ilustrativa', 'Color y registros de Esri z19 (17 y 23 dic 2026)'],
   '26': ['Corredores abiertos con salones 2001–2207, puertas, avisos, escalera, barandal y andador al pie.', 'documentada', 'Planos ESCOM 2022 y foto pública de Flickr 2014'],
   '27': ['Ventana corrida con cancelería, paneles con juntas, bajadas, aire acondicionado, seto y boca del paso peatonal.', 'documentada', 'Plan de regreso 2020, p. 28; red peatonal del proyecto'],
-  '28': ['Puentes sobre pilas, con trabes, barandal, juntas y luz; se añade la liga que faltaba hasta el Edificio 1.', 'documentada', 'Planos ESCOM 2022 y foto pública de Flickr 2014; liga ilustrativa'],
+  '28': ['Puentes sobre pilas, con trabes, barandal, juntas y luz; los puentes 1 y 2 llegan al corredor del Edificio 1.', 'documentada', 'Planos ESCOM 2022 y foto pública de Flickr 2014; llegada al Edificio 1 confirmada por Gabriel, medida aproximada'],
   '29': ['Portada con testero de paneles, corredores a los costados, tapete de acceso y mástiles al frente.', 'documentada', 'Foto pública de Flickr 2005 y planos ESCOM 2022'],
   '30': ['Corredor con murete y zócalo de piedra, laboratorios rotulados según plano, columnas y paso interior abierto.', 'documentada', 'Planos ESCOM 2022; paso 3–LAB–4 confirmado por Gabriel (21 oct 2026)'],
   '31': ['Corredor con laboratorios rotulados, paso interior abierto hacia el Edificio 4 y andador al pie.', 'documentada', 'Planos ESCOM 2022; paso 3–LAB–4 confirmado por Gabriel (21 oct 2026)'],

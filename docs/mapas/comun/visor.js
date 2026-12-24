@@ -13,14 +13,33 @@
     ['ESIME Culhuacán', '../esime-culhuacan/', 'esime-culhuacan'],
     ['ESIME Ticomán', '../esime-ticoman/', 'esime-ticoman'],
     ['ESIME Zacatenco', '../esime-zacatenco/', 'esime-zacatenco'],
+    ['ESIA Ticomán', '../esia-ticoman/', 'esia-ticoman'],
+    ['EST', '../est/', 'est'],
+    ['ENMyH', '../enmyh/', 'enmyh'],
+    ['ENBA', '../enba/', 'enba'],
     ['UPIBI', '../upibi/', 'upibi'],
     ['UPIICSA', '../upiicsa/', 'upiicsa'],
     ['UPIITA', '../upiita/', 'upiita'],
+    ['UPIIG Guanajuato', '../upiig/', 'upiig'],
     ['UPIIT Tlaxcala (3D)', '../upiit/', ''],
     ['UPIIH', '../upiih/', ''],
     ['UPIIP Palenque (3D)', '../upiip/', ''],
     ['UPIIZ', '../upiiz/', 'upiiz'],
+    ['ENCB Santo Tomás', '../encb-santo-tomas/', 'encb-santo-tomas'],
+    ['ESCA Santo Tomás', '../esca-santo-tomas/', 'esca-santo-tomas'],
+    ['ESE', '../ese/', 'ese'],
+    ['ESEO', '../eseo/', 'eseo'],
+    ['ESM', '../esm/', 'esm'],
+    ['CICS Santo Tomás', '../cics-santo-tomas/', 'cics-santo-tomas'],
+    ['ENCB Zacatenco', '../encb-zacatenco/', 'encb-zacatenco'],
+    ['ESFM', '../esfm/', 'esfm'],
+    ['ESIA Zacatenco', '../esia-zacatenco/', 'esia-zacatenco'],
+    ['ESIQIE', '../esiqie/', 'esiqie'],
+    ['ESIT', '../esit/', 'esit'],
+    ['UPIEM', '../upiem/', 'upiem'],
   ];
+  // Un plantel que todavía no está en la lista publicada se añade a sí mismo, con su modelo 3D si ya lo tiene.
+  if (mapa.slug && !PLANTELES_IPN.some(([nombre]) => nombre === mapa.nombre)) PLANTELES_IPN.push([mapa.nombre, 'index.html', mapa.slug]);
   const MODELOS_3D = '../modelos/';
   const principal = document.getElementById('visor');
   principal.innerHTML = `

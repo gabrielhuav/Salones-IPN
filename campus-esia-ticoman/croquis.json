@@ -1,0 +1,338 @@
+{
+ "titulo": "Escuela Superior de Ingeniería y Arquitectura, Unidad Ticomán · Ciencias de la Tierra",
+ "url": "https://www.esiatic.ipn.mx/conocenos/instalaciones.html",
+ "consulta": "2026-12-24",
+ "descripcion": "Localiza los edificios numerados en el croquis oficial, el museo, las canchas y los accesos de la unidad, en avenida Ticomán 600.",
+ "fuente": "Croquis de Instalaciones de la ESIA Ticomán y sus planos por nivel (sitio oficial del IPN, consulta del 24 de diciembre de 2026) y OpenStreetMap vía Overture Maps.",
+ "fuenteCorta": "croquis oficial de la ESIA Ticomán",
+ "identificacion": "El croquis oficial numera 1 Laboratorios, 2 Aulas, 3 Gobierno, 4 Posgrado y M Museo; OSM usa los mismos nombres en las huellas. La cafetería se identifica por el símbolo de alimentos del croquis y la etiqueta comercial de OSM. Los niveles salen de los planos por planta de la escuela.",
+ "controles": [
+  [789, 405, -17.2, 25.8],
+  [943, 390, -75.8, 5],
+  [1092, 405, -128, -28],
+  [1073, 522, -93.3, -104.5],
+  [920, 543, -28, -91],
+  [961, 503, -52.5, -70.5],
+  [565, 378, 57.6, 79],
+  [690, 400, 18, 55],
+  [268, 307, 172.8, 191.8],
+  [1205, 414, -172.8, -38.8],
+  [584, 420, 73, 38],
+  [822, 513, 4, -60]
+ ],
+ "edificios": [
+  {
+   "id": "laboratorios",
+   "nombre": "1 · Laboratorios",
+   "corto": "Laboratorios",
+   "osm": [
+    "way/335487037"
+   ],
+   "pisos": 4,
+   "pisosFuente": "Planos oficiales de planta baja y pisos 1 a 3; building:levels=4 en OSM",
+   "estilo": {
+    "bandaAlto": 0.32,
+    "muro": "#f1f0ec",
+    "banda": "#1f4a94",
+    "bandaSuperior": "#1f4a94",
+    "pretil": "#f1f0ec",
+    "ventana": "#3b4550"
+   },
+   "detalle": "Edificio 1 del croquis oficial.",
+   "nota": "Foto oficial de la fachada en la página Instalaciones: muro blanco con franjas azules."
+  },
+  {
+   "id": "aulas",
+   "nombre": "2 · Aulas",
+   "corto": "Aulas",
+   "osm": [
+    "way/335487038"
+   ],
+   "pisos": 4,
+   "pisosFuente": "Planos oficiales de planta baja y pisos 1 a 3; building:levels=4 en OSM",
+   "estilo": {
+    "bandaAlto": 0.32,
+    "muro": "#f1f0ec",
+    "banda": "#1f4a94",
+    "bandaSuperior": "#1f4a94",
+    "pretil": "#f1f0ec",
+    "ventana": "#3b4550"
+   },
+   "detalle": "Edificio 2 del croquis oficial. El programa de protección civil 2026 sitúa salones 101 a 109, 201 a 209 y 301 a 309.",
+   "nota": "Foto oficial de la fachada en la página Instalaciones: muro blanco con franjas azules y emblema sobre el acceso."
+  },
+  {
+   "id": "gobierno",
+   "nombre": "3 · Gobierno y Biblioteca Daniel Gutiérrez Gutiérrez",
+   "corto": "Gobierno",
+   "osm": [
+    "way/335487036"
+   ],
+   "pisos": 3,
+   "pisosFuente": "Planos oficiales de planta baja y pisos 1 y 2; building:levels=3 en OSM",
+   "estilo": {
+    "muro": "#dedcd6",
+    "banda": "#cfccc4",
+    "pretil": "#dedcd6",
+    "ventana": "#40566b",
+    "cristal": {
+     "color": "#2f6fa8",
+     "marco": "#e8e8e6",
+     "tramos": [
+      [16, 24]
+     ]
+    }
+   },
+   "detalle": "Edificio 3 del croquis oficial. La página de instalaciones ubica aquí la biblioteca.",
+   "nota": "Foto oficial de la fachada en la página Instalaciones: precolados claros y muro cortina curvo azul; el muro curvo sigue los vértices curvos de la huella de OSM."
+  },
+  {
+   "id": "posgrado",
+   "nombre": "4 · Posgrado",
+   "corto": "Posgrado",
+   "osm": [
+    "way/1164918669"
+   ],
+   "pisos": 1,
+   "pisosFuente": "La escuela sólo publica plano de planta baja",
+   "estilo": {
+    "muro": "#f1f0ec",
+    "bandaSuperior": "#1f4a94",
+    "pretil": "#f1f0ec"
+   },
+   "detalle": "Edificio 4 del croquis oficial."
+  },
+  {
+   "id": "museo",
+   "nombre": "M · Museo de Geología y Paleontología, UPIS",
+   "corto": "Museo",
+   "osm": [
+    "way/1164918673"
+   ],
+   "pisos": 1,
+   "pisosFuente": "La escuela sólo publica plano de planta baja",
+   "detalle": "Letra M del croquis oficial.",
+   "nota": "La foto oficial muestra un mural en un muro más alto que un nivel; falta saber en qué fachada está."
+  },
+  {
+   "id": "cafeteria",
+   "nombre": "Cafetería",
+   "corto": "Cafetería",
+   "osm": [
+    "way/335487044"
+   ],
+   "pisos": 1,
+   "pisosFuente": "Estimado; construcción de menos de 150 m²",
+   "detalle": "El croquis oficial marca aquí el símbolo de alimentos.",
+   "aproximado": true
+  },
+  {
+   "id": "caseta-norte",
+   "nombre": "Caseta del acceso vehicular norte",
+   "corto": "Caseta N",
+   "osm": [
+    "overture/da6718ac-0eb4-4f5b-ae07-cc83c852ea43"
+   ],
+   "pisos": 1,
+   "pisosFuente": "Estimado",
+   "fuenteHuella": "Google Open Buildings v3",
+   "aproximado": true,
+   "detalle": "El croquis oficial dibuja una caseta en este acceso."
+  },
+  {
+   "id": "caseta-sur",
+   "nombre": "Caseta del acceso vehicular sur",
+   "corto": "Caseta S",
+   "osm": [
+    "overture/ca33f681-4aef-4aff-a1c4-fdebc853eb6a"
+   ],
+   "pisos": 1,
+   "pisosFuente": "Estimado",
+   "fuenteHuella": "Google Open Buildings v3",
+   "aproximado": true,
+   "detalle": "El croquis oficial dibuja una caseta en este acceso."
+  }
+ ],
+ "excluir": [
+  {
+   "osm": "overture/a4c43f14-9785-4847-b5ac-2ad4d3c4a1de",
+   "motivo": "Se encima con la subestación eléctrica de OSM."
+  },
+  {
+   "osm": "overture/cd6b40da-2c12-423b-b7a9-815e3d75e1e4",
+   "motivo": "Detección automática sin correspondencia en el croquis oficial ni en OSM; queda por confirmar en sitio."
+  },
+  {
+   "osm": "overture/05e88b16-4545-45d4-bb80-ff7b369e76c6",
+   "motivo": "Detección automática sin correspondencia en el croquis oficial ni en OSM; queda por confirmar en sitio."
+  },
+  {
+   "osm": "overture/b8dee061-0795-4dbb-a9c7-9a861888a4c2",
+   "motivo": "Detección automática sin correspondencia en el croquis oficial ni en OSM; queda por confirmar en sitio."
+  },
+  {
+   "osm": "overture/8ce20284-0dc3-4d3a-af72-a106f5a63068",
+   "motivo": "Detección automática sin correspondencia en el croquis oficial ni en OSM; queda por confirmar en sitio."
+  },
+  {
+   "osm": "overture/bd491b6b-9b45-4e61-a3bc-e6b4ea1692d8",
+   "motivo": "Está sobre los cajones del estacionamiento: probable vehículo."
+  },
+  {
+   "osm": "overture/b3437ae7-bc5c-4834-b248-b3359d7abfa4",
+   "motivo": "Está sobre los cajones del estacionamiento: probable vehículo."
+  },
+  {
+   "osm": "overture/fe39ba45-e94b-4275-8f9c-68b8d90739b4",
+   "motivo": "Detección automática sin correspondencia en el croquis oficial ni en OSM; queda por confirmar en sitio."
+  }
+ ],
+ "pendientes": [
+  {
+   "id": "mural-museo",
+   "en": [-25, -97],
+   "motivo": "Falta la fachada exacta del mural del museo."
+  },
+  {
+   "id": "arcos-verdes",
+   "motivo": "La página muestra un andador con arcos de follaje; falta ubicar el tramo."
+  },
+  {
+   "id": "fachada-posgrado",
+   "en": [-87, -107],
+   "motivo": "No hay foto de la fachada completa de Posgrado; sus colores son los de los demás edificios."
+  }
+ ],
+ "accesos": [
+  {
+   "id": "acceso-vehicular-sur",
+   "nombre": "Acceso vehicular sur",
+   "en": [75.8, 36.3],
+   "vehicular": true
+  },
+  {
+   "id": "acceso-vehicular-norte",
+   "nombre": "Acceso vehicular norte",
+   "en": [13.5, -63.8],
+   "vehicular": true
+  },
+  {
+   "id": "acceso-peatonal-principal",
+   "nombre": "Acceso peatonal principal",
+   "en": [44.5, -14]
+  },
+  {
+   "id": "acceso-peatonal-tip",
+   "nombre": "Acceso peatonal de la esquina de avenida IPN",
+   "en": [159.5, 170.5]
+  }
+ ],
+ "superficies": [
+  {
+   "id": "andador-acceso",
+   "nombre": "Andador del acceso peatonal",
+   "tipo": "plaza",
+   "y": 0.105,
+   "m": [
+    [45.6, -11.6],
+    [43, -16],
+    [27.5, -8],
+    [27.5, -3]
+   ]
+  }
+ ],
+ "objetos": [
+  {
+   "id": "torre-de-agua",
+   "tipo": "torreAgua",
+   "en": [-0.3, -41],
+   "fuente": "OSM way/1034620559 (man_made=water_tower); forma según foto oficial, altura estimada"
+  },
+  {
+   "id": "portico-acceso",
+   "tipo": "muroCurvo",
+   "m": [
+    [40.7, -17.8],
+    [37.4, -17.5],
+    [34.4, -15.7],
+    [32.6, -12.7]
+   ],
+   "fuente": "Dos muros curvos en el acceso peatonal del croquis oficial; tamaño estimado"
+  },
+  {
+   "id": "portico-acceso-b",
+   "tipo": "muroCurvo",
+   "m": [
+    [47.8, -5.8],
+    [45.5, -3.2],
+    [42.2, -1.9],
+    [38.8, -2.3]
+   ],
+   "fuente": "Dos muros curvos en el acceso peatonal del croquis oficial; tamaño estimado"
+  },
+  {
+   "id": "subestacion",
+   "tipo": "plataforma",
+   "alto": 2.6,
+   "color": "#c9c7c0",
+   "m": [
+    [-103.4, -6.0],
+    [-99.4, -3.7],
+    [-93.2, -13.6],
+    [-97.2, -16.2]
+   ],
+   "fuente": "OSM way/1176705431 (power=substation); altura estimada"
+  },
+  {
+   "id": "techumbre-motos",
+   "tipo": "cobertizo",
+   "alto": 2.5,
+   "m": [
+    [-141.1, -52.3],
+    [-142.8, -49.5],
+    [-129.4, -41.5],
+    [-127.7, -44.4]
+   ],
+   "fuente": "OSM way/335488359 (bicycle_parking); techumbre según foto oficial, posición por confirmar"
+  },
+  {
+   "id": "mesas-cafeteria",
+   "tipo": "mesa",
+   "repetirM": [
+    [-37.5, -76],
+    [-33, -79.5],
+    [-41, -81.5]
+   ],
+   "giro": 0.55,
+   "fuente": "Símbolo de mesas del croquis oficial, posición aproximada"
+  },
+  {
+   "id": "mesas-gobierno",
+   "tipo": "mesa",
+   "repetirM": [
+    [-38, -7.5],
+    [-33.5, -5.2]
+   ],
+   "giro": 0.55,
+   "fuente": "Símbolo de mesas del croquis oficial, posición aproximada"
+  }
+ ],
+ "rotulos": [
+  {
+   "edificio": "aulas",
+   "arista": [2, 3],
+   "texto": "IPN\nESIA",
+   "color": "#1f4a94",
+   "ancho": 3.6,
+   "bajada": 10.2,
+   "separacion": 0.42,
+   "placa": {
+    "ancho": 1.6,
+    "alto": 1.9,
+    "color": "#f4f4f2"
+   },
+   "fuente": "Foto oficial del encabezado de Instalaciones: emblema sobre la primera franja azul, arriba del acceso. Se dibuja una placa con el texto, no el emblema; sitio exacto por confirmar"
+  }
+ ],
+ "giroBancas": 0.55
+}

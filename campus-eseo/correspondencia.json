@@ -1,0 +1,426 @@
+{
+ "fuente": "Planta de conjunto oficial de la ESEO (División de Infraestructura Física del IPN, marzo de 2019, eseo.ipn.mx), ajustada a las huellas de OpenStreetMap. Las claves son las del plano.",
+ "edificios": [
+  {
+   "id": "050",
+   "pisos": 4,
+   "pisosFuente": "Planta baja, primer, segundo y tercer piso en la Memoria 2023 de la ESEO.",
+   "osm": [
+    "plano/050"
+   ],
+   "incluye": [
+    "090"
+   ],
+   "nota": "Huella de OpenStreetMap (ODbL 1.0). OSM traza el cuerpo en dos tramos; el plano oficial lo muestra continuo y aquí se unen. La Sala de Audiovisual está en el segundo piso, según la Memoria 2022.",
+   "fachada": {
+    "muro": "#efece6",
+    "banda": "#d8d2c8",
+    "lados": {
+     "e": "cinta",
+     "o": "cinta",
+     "s": "cinta",
+     "n": "ciego"
+    },
+    "pb": "ventanas",
+    "remate": "#c9c1b6",
+    "zocalo": "#d9a3b6",
+    "altoZocalo": 0.9,
+    "fuente": "Fotografías de eseo.ipn.mx (Conócenos, Instalaciones). El pasillo interior tiene muros claros y franja rosa. Fachada aproximada: no hallé foto exterior."
+   }
+  },
+  {
+   "id": "060",
+   "pisos": 4,
+   "pisosFuente": "Estimado: con cuatro niveles las huellas suman cerca de los 8 570 m² construidos del plano oficial.",
+   "osm": [
+    "plano/060"
+   ],
+   "nota": "Huella de OpenStreetMap (ODbL 1.0).",
+   "fachada": {
+    "muro": "#efece6",
+    "banda": "#d8d2c8",
+    "lados": {
+     "n": "cinta",
+     "s": {
+      "t": "cinta",
+      "pb": "vidrio"
+     },
+     "o": "ciego",
+     "e": "ciego"
+    },
+    "pb": "ventanas",
+    "remate": "#c9c1b6",
+    "perfil": "#3a3d40",
+    "zocalo": "#d9a3b6",
+    "altoZocalo": 0.6,
+    "fuente": "Fotografías de eseo.ipn.mx (Conócenos, Instalaciones). Cancelería oscura y puertas de vidrio en la planta baja. Fachada aproximada: no hallé foto exterior."
+   }
+  },
+  {
+   "id": "070",
+   "pisos": 2,
+   "pisosFuente": "Aproximado: un solo recinto, dibujado con la altura de dos pisos. El programa le da 250 lugares.",
+   "osm": [
+    "plano/070"
+   ],
+   "nota": "Medida sobre el plano oficial, ya ajustado a las huellas de OSM. OSM traza ahí un rectángulo de 28 × 10 m.",
+   "fachada": {
+    "muro": "#e9e5dd",
+    "lados": {
+     "todos": "ciego",
+     "s": {
+      "t": "ciego",
+      "pb": "vidrio"
+     }
+    },
+    "cubierta": {
+     "tipo": "escalonada",
+     "n": 2,
+     "paso": 2.4,
+     "alto": 1.2
+    },
+    "remate": "#c9c1b6",
+    "fuente": "Planta en abanico del plano oficial. Fachada aproximada: no hallé foto exterior."
+   }
+  },
+  {
+   "id": "080",
+   "pisos": 1,
+   "pisosFuente": "Un nivel visible en la foto institucional.",
+   "osm": [
+    "plano/080"
+   ],
+   "nota": "Medida sobre el plano oficial, ya ajustado a las huellas de OSM. Es el anexo acristalado; el resto de la Biblioteca ocupa el extremo norte del Edificio de Aulas.",
+   "fachada": {
+    "lados": {
+     "todos": "vidrio"
+    },
+    "perfil": "#2c2e31",
+    "muro": "#7d8c90",
+    "cubierta": {
+     "tipo": "lamina",
+     "alto": 0.9,
+     "vuelo": 0.4,
+     "color": "#c9d2d3"
+    },
+    "zocalo": "#d8d5cd",
+    "fuente": "Fotografías de eseo.ipn.mx (Conócenos, Instalaciones). Sala con estructura metálica negra, muros de vidrio y techo de lámina translúcida."
+   }
+  },
+  {
+   "id": "040",
+   "pisos": 1,
+   "pisosFuente": "Aproximado: local angosto adosado.",
+   "osm": [
+    "plano/040"
+   ],
+   "nota": "Medida sobre el plano oficial, ya ajustado a las huellas de OSM.",
+   "fachada": {
+    "muro": "#efece6",
+    "fuente": "Fachada aproximada: no hallé foto exterior."
+   }
+  },
+  {
+   "id": "cuerpo-poniente-040",
+   "pisos": 1,
+   "pisosFuente": "Aproximado: sin dato.",
+   "osm": [
+    "plano/cuerpo-poniente-040"
+   ],
+   "nota": "Medida sobre el plano oficial, ya ajustado a las huellas de OSM.",
+   "fachada": {
+    "muro": "#e6e2da",
+    "fuente": "Fachada aproximada: no hallé foto exterior."
+   }
+  },
+  {
+   "id": "014",
+   "pisos": 1,
+   "pisosFuente": "Un nivel visible en la foto institucional.",
+   "osm": [
+    "way/1189245999"
+   ],
+   "nota": "Huella de OpenStreetMap (ODbL 1.0).",
+   "fachada": {
+    "muro": "#d9a3b6",
+    "lados": {
+     "o": "vidrio",
+     "todos": "ventanas"
+    },
+    "perfil": "#2c2e31",
+    "cubierta": {
+     "tipo": "lamina",
+     "alto": 0.8,
+     "vuelo": 0.7,
+     "color": "#7f5a56"
+    },
+    "fuente": "Fotografías de eseo.ipn.mx (Conócenos, Instalaciones). Muros rosas, ventanas oscuras y techo inclinado."
+   }
+  },
+  {
+   "id": "002",
+   "pisos": 1,
+   "pisosFuente": "Un nivel visible en la foto institucional.",
+   "osm": [
+    "plano/002"
+   ],
+   "nota": "Medida sobre el plano oficial, ya ajustado a las huellas de OSM. OSM traza una huella que rebasa el lindero; se usa la del plano.",
+   "fachada": {
+    "muro": "#e4e1da",
+    "marco": "#8f6456",
+    "antepecho": "#dedbd4",
+    "vidrio": "#e6e9ea",
+    "lados": {
+     "todos": "reticula"
+    },
+    "modulo": 2.4,
+    "cubierta": {
+     "tipo": "cuatroaguas",
+     "alto": 1.7,
+     "vuelo": 0.7,
+     "color": "#a0766a"
+    },
+    "fuente": "Fotografías de eseo.ipn.mx (Conócenos, Instalaciones). Pilares de ladrillo, antepecho claro, cortinas blancas y techo de teja."
+   }
+  },
+  {
+   "id": "017",
+   "pisos": 2,
+   "pisosFuente": "Dos niveles visibles en la foto de la cancha de voleibol.",
+   "osm": [
+    "plano/017"
+   ],
+   "nota": "Medida sobre el plano oficial, ya ajustado a las huellas de OSM. Microsoft detecta ahí una huella menor.",
+   "fachada": {
+    "muro": "#d5d3ce",
+    "marco": "#c6c5c0",
+    "antepecho": "#8f6456",
+    "vidrio": "#2f363b",
+    "perfil": "#55595c",
+    "lados": {
+     "todos": "reticula",
+     "e": "ciego"
+    },
+    "modulo": 3.4,
+    "remate": "#a9a7a1",
+    "fuente": "Fotografías de eseo.ipn.mx (Conócenos, Instalaciones). Marcos de concreto, antepechos de ladrillo y ventanas oscuras."
+   }
+  },
+  {
+   "id": "025",
+   "pisos": 1,
+   "pisosFuente": "Un nivel visible en la foto institucional.",
+   "osm": [
+    "plano/025"
+   ],
+   "nota": "Medida sobre el plano oficial, ya ajustado a las huellas de OSM.",
+   "fachada": {
+    "muro": "#4b4f52",
+    "lados": {
+     "o": "vidrio",
+     "todos": "ciego"
+    },
+    "perfil": "#e08a2c",
+    "zocalo": "#8f6456",
+    "altoZocalo": 0.7,
+    "cubierta": {
+     "tipo": "lamina",
+     "alto": 0.5,
+     "vuelo": 0.5,
+     "color": "#aeb3b5",
+     "eje": "u"
+    },
+    "fuente": "Fotografías de eseo.ipn.mx (Conócenos, Instalaciones). Cancel oscuro con postes naranja, zócalo de ladrillo y techo de lámina."
+   }
+  },
+  {
+   "id": "046",
+   "pisos": 1,
+   "pisosFuente": "Un nivel visible en la foto institucional.",
+   "osm": [
+    "plano/046"
+   ],
+   "nota": "Medida sobre el plano oficial, ya ajustado a las huellas de OSM.",
+   "fachada": {
+    "muro": "#e8e8e6",
+    "lados": {
+     "todos": "ciego",
+     "e": "parteluces"
+    },
+    "fuente": "Fotografías de eseo.ipn.mx (Conócenos, Instalaciones). Caseta blanca con rejillas."
+   }
+  },
+  {
+   "id": "036",
+   "pisos": 1,
+   "pisosFuente": "Un nivel visible en la foto institucional.",
+   "osm": [
+    "plano/036"
+   ],
+   "nota": "Medida sobre el plano oficial, ya ajustado a las huellas de OSM.",
+   "fachada": {
+    "muro": "#d9a3b6",
+    "entrepiso": 2.7,
+    "perfil": "#2c2e31",
+    "remate": "#2c2e31",
+    "lados": {
+     "todos": {
+      "t": "ventanas",
+      "vano": 1.9,
+      "altoVano": 1.0
+     }
+    },
+    "fuente": "Fotografías de eseo.ipn.mx (Conócenos, Instalaciones). Caseta rosa con ventanas y cancelería negra."
+   }
+  },
+  {
+   "id": "024",
+   "pisos": 1,
+   "pisosFuente": "Un nivel visible en la foto institucional.",
+   "osm": [
+    "plano/024"
+   ],
+   "nota": "Medida sobre el plano oficial, ya ajustado a las huellas de OSM.",
+   "fachada": {
+    "muro": "#d9a3b6",
+    "entrepiso": 2.8,
+    "perfil": "#2c2e31",
+    "lados": {
+     "todos": {
+      "t": "ventanas",
+      "vano": 3.4,
+      "altoVano": 1.2
+     }
+    },
+    "cubierta": {
+     "tipo": "cuatroaguas",
+     "alto": 0.6,
+     "vuelo": 0.4,
+     "color": "#3b3d40"
+    },
+    "fuente": "Fotografías de eseo.ipn.mx (Conócenos, Instalaciones). Módulo de ladrillo pintado de rosa con ventanas corridas."
+   }
+  },
+  {
+   "id": "000",
+   "pisos": 1,
+   "pisosFuente": "Un nivel visible en la foto institucional.",
+   "osm": [
+    "plano/000"
+   ],
+   "tipo": "edificio",
+   "nota": "Huella de Google Open Buildings vía Overture Maps (ODbL 1.0). Octágono del plano oficial.",
+   "fachada": {
+    "entrepiso": 2.6,
+    "abierto": {
+     "cada": 3.4,
+     "seccion": 0.5,
+     "color": "#8f6456"
+    },
+    "cubierta": {
+     "tipo": "cuatroaguas",
+     "alto": 1.7,
+     "vuelo": 0.9,
+     "color": "#a0766a"
+    },
+    "piso": "#b5694f",
+    "fuente": "Fotografías de eseo.ipn.mx (Conócenos, Instalaciones). Pilares de ladrillo y techo de teja."
+   }
+  },
+  {
+   "id": "techumbre-estacionamiento",
+   "pisos": 1,
+   "pisosFuente": "Cubierta ligera.",
+   "osm": [
+    "plano/techumbre-estacionamiento"
+   ],
+   "fueraDelCroquis": true,
+   "nombre": "Techumbre del estacionamiento delantero",
+   "nota": "Huella de Microsoft ML Buildings vía Overture Maps (ODbL 1.0).",
+   "fachada": {
+    "entrepiso": 3.0,
+    "abierto": {
+     "cada": 5,
+     "seccion": 0.16,
+     "color": "#8f9599",
+     "lados": "largos"
+    },
+    "cubierta": {
+     "tipo": "boveda",
+     "alto": 1.1,
+     "vuelo": 0.2,
+     "color": "#e3eaec"
+    },
+    "fuente": "Fotografías de eseo.ipn.mx (Conócenos, Instalaciones). Cubierta curva y translúcida sobre armaduras metálicas."
+   }
+  }
+ ],
+ "excluir": [
+  {
+   "osm": "way/1189226498",
+   "motivo": "Repartida en plano/050."
+  },
+  {
+   "osm": "way/371516755",
+   "motivo": "Repartida en plano/050."
+  },
+  {
+   "osm": "way/371516750",
+   "motivo": "Recortada en plano/060 para no encimarse con el Edificio de Aulas."
+  },
+  {
+   "osm": "way/1189246000",
+   "motivo": "Se dibuja con la planta en abanico del plano oficial (plano/070)."
+  },
+  {
+   "osm": "way/1189245998",
+   "motivo": "Rebasa el lindero de la escuela; se dibuja plano/002."
+  },
+  {
+   "osm": "overture/cbe15fee-9793-4697-ba0e-395c3a4e892c",
+   "motivo": "Coincide con el Gimnasio, que se dibuja con la planta del plano oficial."
+  },
+  {
+   "osm": "overture/ea8af8a0-d145-41c5-a0d1-671711adb8ac",
+   "motivo": "Es el Kiosco, dibujado con su octágono (plano/000)."
+  },
+  {
+   "osm": "overture/c6939b15-0ad7-4b26-923c-05eba9cf0f03",
+   "motivo": "Recortada al predio en plano/techumbre-estacionamiento."
+  },
+  {
+   "osm": "overture/af3033d8-8935-4f26-82c2-762feef49666",
+   "motivo": "Coincide con el anexo de la Biblioteca que dibuja el plano oficial."
+  },
+  {
+   "osm": "overture/23394ef0-4da3-4934-8e79-26e455a02ca7",
+   "motivo": "Detección sobre la cancha de voleibol; la foto institucional la muestra descubierta."
+  },
+  {
+   "osm": "overture/cd0027ce-a732-45be-a9a4-cd7c3295dffd",
+   "motivo": "Detección sobre la banqueta de Prolongación de Carpio, en su mayor parte fuera del predio."
+  },
+  {
+   "osm": "overture/c6109b9e-f8b0-4e6f-af19-02f5596abdc3",
+   "motivo": "Detección de 14 m² sobre el estacionamiento delantero, donde el plano no dibuja construcción."
+  },
+  {
+   "osm": "way/1189235723",
+   "motivo": "La cancha rebasa el lindero; se dibuja recortada en plano/035."
+  }
+ ],
+ "omitidos": [
+  {
+   "id": "090",
+   "motivo": "Está en el segundo piso del Edificio de Aulas (Memoria 2022)."
+  }
+ ],
+ "barda": {
+  "alto": 2.6,
+  "reja": {
+   "color": "#8a2432",
+   "murete": 0.5
+  },
+  "supuesto": "Reja guinda sobre murete, como en la foto de la caseta y en la Memoria 2024 (rejas perimetrales). Sigue el contorno de OSM; el alto es estimado."
+ }
+}

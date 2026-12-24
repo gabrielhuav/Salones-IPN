@@ -1,0 +1,393 @@
+{
+ "fuente": "Lámina oficial de la ESCA Santo Tomás (escasto.ipn.mx, Conócenos, Instalaciones). Las letras son las de la lámina; las huellas son de OpenStreetMap.",
+ "edificios": [
+  {
+   "id": "edificio-a",
+   "pisos": 3,
+   "pisosFuente": "Planta baja y dos pisos. Directorio de instalaciones de la ESCA Santo Tomás.",
+   "osm": [
+    "way/1189226522"
+   ],
+   "nota": "Huella de OpenStreetMap (ODbL 1.0).",
+   "fachada": {
+    "muro": "#d9d4c9",
+    "lama": "#4b4a4c",
+    "banda": "#4b4a4c",
+    "marco": "#4b4a4c",
+    "lados": {
+     "e": "parteluces",
+     "o": "cinta",
+     "n": "ciego",
+     "s": "ciego"
+    },
+    "remate": "#3f3e40",
+    "fuente": "Lámina en perspectiva de escasto.ipn.mx (Conócenos, Instalaciones). Fachada oscura de parteluces horizontales."
+   }
+  },
+  {
+   "id": "edificio-b",
+   "pisos": 3,
+   "pisosFuente": "Planta baja y dos pisos. Directorio de instalaciones de la ESCA Santo Tomás.",
+   "osm": [
+    "way/1189226520"
+   ],
+   "nota": "Huella de OpenStreetMap (ODbL 1.0).",
+   "fachada": {
+    "muro": "#efece5",
+    "banda": "#efece5",
+    "columna": "#7a2f41",
+    "lados": {
+     "e": "corredor",
+     "o": "reticula",
+     "n": "ciego",
+     "s": "ciego"
+    },
+    "remate": "#7a2f41",
+    "fuente": "Lámina en perspectiva de escasto.ipn.mx (Conócenos, Instalaciones). Pasillos abiertos con barandal blanco y columnas guinda. El lado del pasillo es una suposición."
+   }
+  },
+  {
+   "id": "edificio-c",
+   "pisos": 3,
+   "pisosFuente": "Planta baja y dos pisos. Directorio de instalaciones de la ESCA Santo Tomás.",
+   "osm": [
+    "way/1189226523",
+    "way/1189226521"
+   ],
+   "nota": "Huella de OpenStreetMap (ODbL 1.0). OSM la traza en dos huellas: el frente recto y la curva que se une con A y B.",
+   "fachada": {
+    "muro": "#cbc6ba",
+    "banda": "#dcd8cd",
+    "lados": {
+     "s": {
+      "t": "cinta",
+      "pb": "vidrio"
+     },
+     "todos": "cinta",
+     "o": "ciego"
+    },
+    "remate": "#aaa598",
+    "fuente": "Lámina en perspectiva de escasto.ipn.mx (Conócenos, Instalaciones). Frente largo que remata en curva al oriente."
+   }
+  },
+  {
+   "id": "edificio-d",
+   "pisos": 4,
+   "pisosFuente": "Planta baja y tres pisos. Directorio de instalaciones de la ESCA Santo Tomás.",
+   "osm": [
+    "way/1189226525"
+   ],
+   "nota": "Huella de OpenStreetMap (ODbL 1.0).",
+   "fachada": {
+    "muro": "#efece5",
+    "banda": "#d8d3c8",
+    "lados": {
+     "e": "cinta",
+     "o": "cinta",
+     "n": "ciego",
+     "s": "ciego"
+    },
+    "remate": "#7a2f41",
+    "fuente": "Lámina en perspectiva de escasto.ipn.mx (Conócenos, Instalaciones). Ventanas corridas entre franjas claras."
+   }
+  },
+  {
+   "id": "edificio-e",
+   "pisos": 4,
+   "pisosFuente": "Planta baja y tres pisos. Directorio de instalaciones de la ESCA Santo Tomás.",
+   "osm": [
+    "way/578595674"
+   ],
+   "nota": "Huella de OpenStreetMap (ODbL 1.0).",
+   "fachada": {
+    "muro": "#efece5",
+    "banda": "#d8d3c8",
+    "lados": {
+     "s": {
+      "t": "cinta",
+      "pb": "vidrio"
+     },
+     "n": "cinta",
+     "e": "ciego",
+     "o": "ciego"
+    },
+    "remate": "#7a2f41",
+    "fuente": "Lámina en perspectiva de escasto.ipn.mx (Conócenos, Instalaciones). Cubo de escalera saliente al frente."
+   }
+  },
+  {
+   "id": "edificio-f",
+   "pisos": 3,
+   "pisosFuente": "Planta baja y dos pisos. Directorio de instalaciones de la ESCA Santo Tomás.",
+   "osm": [
+    "way/1189226517"
+   ],
+   "nota": "Huella de OpenStreetMap (ODbL 1.0).",
+   "fachada": {
+    "muro": "#e4dfd4",
+    "banda": "#d3cdc1",
+    "lados": {
+     "e": "cinta",
+     "o": "cinta",
+     "n": "ciego",
+     "s": "ciego"
+    },
+    "remate": "#bbb3a5",
+    "fuente": "Lámina en perspectiva de escasto.ipn.mx (Conócenos, Instalaciones). Muros claros y ventanas corridas."
+   }
+  },
+  {
+   "id": "edificio-g",
+   "pisos": 4,
+   "pisosFuente": "Planta baja y tres pisos. Directorio de instalaciones de la ESCA Santo Tomás.",
+   "osm": [
+    "way/1189226524"
+   ],
+   "nota": "Huella de OpenStreetMap (ODbL 1.0).",
+   "fachada": {
+    "muro": "#e4dfd4",
+    "banda": "#7a2f41",
+    "lados": {
+     "e": {
+      "t": "cinta",
+      "pb": "vidrio"
+     },
+     "o": "cinta",
+     "n": "ciego",
+     "s": "ciego"
+    },
+    "remate": "#7a2f41",
+    "fuente": "Fachada aproximada: no hallé foto exterior."
+   }
+  },
+  {
+   "id": "edificio-h",
+   "pisos": 4,
+   "pisosFuente": "Planta baja y tres pisos. Directorio de instalaciones de la ESCA Santo Tomás.",
+   "osm": [
+    "way/371516739"
+   ],
+   "nota": "Huella de OpenStreetMap (ODbL 1.0).",
+   "fachada": {
+    "muro": "#e9e5dc",
+    "banda": "#d8d3c8",
+    "marco": "#7a2f41",
+    "lados": {
+     "e": {
+      "t": "cinta",
+      "pb": "vidrio"
+     },
+     "n": "cinta",
+     "s": "cinta",
+     "o": "ciego"
+    },
+    "remate": "#cfc8ba",
+    "fuente": "Lámina en perspectiva de escasto.ipn.mx (Conócenos, Instalaciones). Fachada clara con pórtico guinda."
+   }
+  },
+  {
+   "id": "auditorio",
+   "pisos": 2,
+   "pisosFuente": "Altura dibujada en la lámina; por confirmar.",
+   "osm": [
+    "way/1189226519"
+   ],
+   "nota": "Huella de OpenStreetMap (ODbL 1.0).",
+   "fachada": {
+    "muro": "#dcd7cc",
+    "lados": {
+     "todos": "ciego",
+     "s": {
+      "t": "ciego",
+      "pb": "vidrio"
+     }
+    },
+    "cubierta": {
+     "tipo": "escalonada",
+     "n": 2,
+     "paso": 3.0,
+     "alto": 2.2
+    },
+    "remate": "#b7afa1",
+    "fuente": "Lámina en perspectiva de escasto.ipn.mx (Conócenos, Instalaciones). Vestíbulo acristalado hacia el Edificio C. La cubierta es aproximada."
+   }
+  },
+  {
+   "id": "biblioteca",
+   "pisos": 1,
+   "pisosFuente": "Un nivel dibujado en la lámina.",
+   "osm": [
+    "way/1189226518"
+   ],
+   "nota": "Huella de OpenStreetMap (ODbL 1.0).",
+   "fachada": {
+    "muro": "#efece5",
+    "entrepiso": 4.4,
+    "lados": {
+     "n": "ventanas",
+     "s": "vidrio",
+     "e": "vidrio",
+     "o": "ventanas"
+    },
+    "remate": "#7a2f41",
+    "fuente": "Un nivel en la lámina. Fachada aproximada: no hallé foto exterior."
+   }
+  },
+  {
+   "id": "cuerpo-patio",
+   "pisos": 1,
+   "pisosFuente": "Un nivel dibujado en la lámina.",
+   "osm": [
+    "plano/cuerpo-patio"
+   ],
+   "nota": "Huella de Microsoft ML Buildings vía Overture Maps (ODbL 1.0).",
+   "fachada": {
+    "muro": "#cbc6ba",
+    "lados": {
+     "todos": "ventanas"
+    },
+    "fuente": "Fachada aproximada: no hallé foto exterior."
+   }
+  },
+  {
+   "id": "cuerpo-b-a",
+   "pisos": 1,
+   "pisosFuente": "Altura dibujada en la lámina; por confirmar.",
+   "osm": [
+    "plano/cuerpo-b-a"
+   ],
+   "nota": "Huella de Microsoft ML Buildings vía Overture Maps (ODbL 1.0).",
+   "fachada": {
+    "muro": "#cbc6ba",
+    "lados": {
+     "todos": "ventanas"
+    },
+    "fuente": "Fachada aproximada: no hallé foto exterior."
+   }
+  },
+  {
+   "id": "cuerpo-d",
+   "pisos": 1,
+   "pisosFuente": "Un nivel dibujado en la lámina.",
+   "osm": [
+    "plano/cuerpo-d"
+   ],
+   "nota": "La lámina oficial está en perspectiva y sin escala: su orden entre los edificios es el de la lámina y la medida es aproximada.",
+   "fachada": {
+    "muro": "#cbc6ba",
+    "lados": {
+     "todos": "cinta",
+     "e": "ciego"
+    },
+    "fuente": "Fachada aproximada: no hallé foto exterior."
+   }
+  },
+  {
+   "id": "caseta-1",
+   "pisos": 1,
+   "pisosFuente": "Un nivel dibujado en la lámina.",
+   "osm": [
+    "plano/caseta-1"
+   ],
+   "nota": "La lámina oficial está en perspectiva y sin escala: su orden entre los edificios es el de la lámina y la medida es aproximada. Se pone junto al acceso que traza OSM.",
+   "fachada": {
+    "muro": "#efece5",
+    "entrepiso": 2.7,
+    "lados": {
+     "todos": {
+      "t": "ventanas",
+      "vano": 1.8
+     }
+    },
+    "remate": "#7a2f41",
+    "fuente": "Fachada aproximada: no hallé foto exterior."
+   }
+  },
+  {
+   "id": "caseta-2",
+   "pisos": 1,
+   "pisosFuente": "Un nivel dibujado en la lámina.",
+   "osm": [
+    "plano/caseta-2"
+   ],
+   "nota": "La lámina oficial está en perspectiva y sin escala: su orden entre los edificios es el de la lámina y la medida es aproximada. Se pone junto al acceso que traza OSM.",
+   "fachada": {
+    "muro": "#efece5",
+    "entrepiso": 2.7,
+    "lados": {
+     "todos": {
+      "t": "ventanas",
+      "vano": 1.8
+     }
+    },
+    "remate": "#7a2f41",
+    "fuente": "Fachada aproximada: no hallé foto exterior."
+   }
+  },
+  {
+   "id": "caseta-3",
+   "pisos": 1,
+   "pisosFuente": "Un nivel dibujado en la lámina.",
+   "osm": [
+    "plano/caseta-3"
+   ],
+   "nota": "La lámina oficial está en perspectiva y sin escala: su orden entre los edificios es el de la lámina y la medida es aproximada. Se pone junto al acceso que traza OSM.",
+   "fachada": {
+    "muro": "#efece5",
+    "entrepiso": 2.7,
+    "lados": {
+     "todos": {
+      "t": "ventanas",
+      "vano": 1.8
+     }
+    },
+    "remate": "#7a2f41",
+    "fuente": "Fachada aproximada: no hallé foto exterior."
+   }
+  },
+  {
+   "id": "caseta-4",
+   "pisos": 1,
+   "pisosFuente": "Un nivel dibujado en la lámina.",
+   "osm": [
+    "plano/caseta-4"
+   ],
+   "nota": "La lámina oficial está en perspectiva y sin escala: su orden entre los edificios es el de la lámina y la medida es aproximada. Se pone junto al acceso que traza OSM.",
+   "fachada": {
+    "muro": "#efece5",
+    "entrepiso": 2.7,
+    "lados": {
+     "todos": {
+      "t": "ventanas",
+      "vano": 1.8
+     }
+    },
+    "remate": "#7a2f41",
+    "fuente": "Fachada aproximada: no hallé foto exterior."
+   }
+  }
+ ],
+ "excluir": [
+  {
+   "osm": "overture/68b0c261-942f-41d8-bcb7-a9be8e41ef3f",
+   "motivo": "Es el cuerpo bajo del patio D y B (plano/cuerpo-patio)."
+  },
+  {
+   "osm": "overture/bec84c3b-64e0-4ae6-b2b2-1d136d661eed",
+   "motivo": "Es el cuerpo entre A y B (plano/cuerpo-b-a)."
+  },
+  {
+   "osm": "way/1189235721",
+   "motivo": "Dibujada con su piso en plano/cancha."
+  }
+ ],
+ "omitidos": [],
+ "barda": {
+  "alto": 2.6,
+  "reja": {
+   "color": "#6d2b3a",
+   "murete": 0.6
+  },
+  "supuesto": "Reja sobre murete, aproximada: sigue el contorno de OSM y se abre donde un camino de OSM lo cruza."
+ }
+}

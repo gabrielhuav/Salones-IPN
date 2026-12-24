@@ -1,0 +1,912 @@
+{
+ "titulo": "Escuela Superior de Turismo",
+ "url": "https://www.est.ipn.mx/conocenos/instalaciones.html",
+ "consulta": "2026-12-24",
+ "descripcion": "Localiza los 15 lugares numerados del plano oficial 2024: edificios, plaza cívica, canchas, estacionamientos y servicios, en Miguel Bernard 39.",
+ "fuente": "Plano oficial EST 2024 y fotos de la página Instalaciones (sitio oficial del IPN, consulta del 24 de diciembre de 2026) y OpenStreetMap vía Overture Maps.",
+ "fuenteCorta": "plano oficial EST 2024",
+ "identificacion": "El plano oficial 2024 numera 15 lugares. Sus edificios 1, 2, 3 y 6 y el campo 12 coinciden en forma y posición con huellas de OSM; el 4 coincide con huellas de Google y Microsoft. Los lugares 5, 7, 11, 13, 14 y 15 sólo están en el plano y se colocan por su ajuste a las huellas.",
+ "controles": [
+  [693, 327, -28, -40],
+  [693, 588, 45.3, 6.2],
+  [657, 588, 37.5, 18.7],
+  [588, 327, -46, -12.7],
+  [588, 588, 28.4, 34.1],
+  [455, 460, -32.3, 50.9],
+  [552, 460, -16.3, 24],
+  [552, 555, 10.9, 40.2],
+  [455, 555, -5, 67],
+  [701, 414, 9.6, -27.8],
+  [701, 588, 52.8, -3.3],
+  [738, 588, 58.8, -13.9],
+  [770, 408, 8.5, -58.6],
+  [770, 635, 73.9, -18.7],
+  [1122, 635, 122.7, -100.2],
+  [1122, 408, 56.8, -142.4],
+  [830, 261, -31.2, -84.3],
+  [890, 261, -21.8, -99],
+  [890, 304, -7.8, -89.7],
+  [830, 304, -17.4, -75],
+  [388, 146, -133.4, 24.6],
+  [355, 212, -126.6, 36.3],
+  [458, 258, -104.8, 21.3],
+  [268, 628, -29.1, 130.2],
+  [122, 622, -52.8, 168],
+  [104, 660, -38.6, 181.6],
+  [1337, 293, 39.2, -181.6],
+  [1337, 329, 55.4, -167.1],
+  [1123, 664, 133.4, -96.4],
+  [420.0, 332.0, -89.7, 43.1],
+  [382.0, 406.0, -74.5, 64.9],
+  [344.0, 480.0, -59.4, 86.6],
+  [306.0, 554.0, -44.2, 108.4],
+  [654.6, 207.4, -74.9, -37.4],
+  [825.2, 228.8, -46.4, -73.4],
+  [995.8, 250.2, -17.8, -109.5],
+  [1166.4, 271.6, 10.7, -145.5],
+  [307.8, 660.8, -3.5, 126.4],
+  [511.6, 661.6, 31.6, 71.2],
+  [715.4, 662.4, 66.7, 16.1],
+  [919.2, 663.2, 100.4, -39.9]
+ ],
+ "edificios": [
+  {
+   "id": "gobierno",
+   "nombre": "1 · Edificio de Gobierno y Cultura",
+   "corto": "Gobierno",
+   "osm": [
+    "way/421576246"
+   ],
+   "pisos": 2,
+   "pisosFuente": "Plano oficial 2024: planta baja y primer piso",
+   "patiosPx": [
+    [
+     [494, 501],
+     [512, 501],
+     [512, 539],
+     [494, 539]
+    ]
+   ],
+   "estilo": {
+    "muro": "#e6e2da",
+    "banda": "#6d1f36",
+    "pretil": "#6d1f36",
+    "remate": "#5a182c",
+    "pisosDeColor": {
+     "1": "#6d1f36"
+    },
+    "columnas": {
+     "color": "#eceae4",
+     "cada": 6.4,
+     "ancho": 0.45,
+     "saliente": 0.3,
+     "pisos": 1
+    }
+   },
+   "detalle": "Número 1 del plano: oficinas, gestión escolar y auditorio Lic. Ramón Gándara Armendariz.",
+   "nota": "Foto oficial: primer piso guinda sobre planta baja con columnas. El patio interior viene del plano."
+  },
+  {
+   "id": "edificio-a",
+   "nombre": "2 · Edificio de Aulas y Laboratorios A",
+   "corto": "A",
+   "osm": [
+    "way/419133760"
+   ],
+   "pisos": 4,
+   "pisosFuente": "Plano oficial 2024: planta baja y pisos 1 a 3; building:levels=4 en OSM",
+   "estilo": {
+    "muro": "#d8d6d0",
+    "banda": "#8f9296",
+    "bandaSuperior": "#a7a9ab",
+    "pretil": "#d8d6d0"
+   },
+   "detalle": "Número 2 del plano: biblioteca, laboratorios, idiomas, informática y academias."
+  },
+  {
+   "id": "edificio-b",
+   "nombre": "3 · Edificio de Aulas y Laboratorios B",
+   "corto": "B",
+   "osm": [
+    "way/1079343737"
+   ],
+   "pisos": 4,
+   "pisosFuente": "Página Instalaciones: planta baja, primer, segundo y tercer piso",
+   "estilo": {
+    "muro": "#d8d6d0",
+    "banda": "#8f9296",
+    "bandaSuperior": "#a7a9ab",
+    "pretil": "#d8d6d0"
+   },
+   "detalle": "Número 3 del plano: Centro Gastronómico, auditorio, 14 salones y CITIG."
+  },
+  {
+   "id": "bicentenario",
+   "nombre": "4 · Salones Bicentenario",
+   "corto": "Bicentenario",
+   "osm": [
+    "overture/f72805ea-dc7a-491f-8b9f-fd050b46464b"
+   ],
+   "m": [
+    [48.88, 27.28],
+    [32.02, 56.26],
+    [38.28, 59.95],
+    [56.27, 31.64]
+   ],
+   "pisos": 1,
+   "pisosFuente": "Estimado",
+   "fuenteHuella": "Google Open Buildings v3",
+   "aproximado": true,
+   "detalle": "Número 4 del plano.",
+   "nota": "La huella detectada rebasa el lindero de OSM; se recortó a la barda."
+  },
+  {
+   "id": "bicentenario-poniente",
+   "nombre": "4 · Salones Bicentenario, ala poniente",
+   "corto": "",
+   "m": [
+    [32.92, 56.79],
+    [22.85, 50.85],
+    [18.52, 58.28],
+    [28.59, 64.22]
+   ],
+   "pisos": 1,
+   "pisosFuente": "Estimado",
+   "fuenteHuella": "Google Open Buildings v3 (confianza 0.86)",
+   "detalle": "Ala del número 4 del plano."
+  },
+  {
+   "id": "bicentenario-oriente",
+   "nombre": "4 · Salones Bicentenario, ala oriente",
+   "corto": "",
+   "osm": [
+    "overture/d7d5d98a-3f6c-4d28-83d7-c49c37f1f036"
+   ],
+   "pisos": 1,
+   "pisosFuente": "Estimado",
+   "fuenteHuella": "Microsoft ML Buildings (vía Overture)",
+   "aproximado": true,
+   "detalle": "Ala del número 4 del plano."
+  },
+  {
+   "id": "almacen",
+   "nombre": "5 · Almacén y mantenimiento",
+   "corto": "Almacén",
+   "px": [
+    [1200, 306],
+    [1293, 306],
+    [1293, 328],
+    [1200, 328]
+   ],
+   "pisos": 1,
+   "pisosFuente": "Estimado",
+   "fuenteHuella": "Plano oficial 2024",
+   "detalle": "Número 5 del plano."
+  },
+  {
+   "id": "deportes",
+   "nombre": "6 · Coordinación de Actividades Deportivas",
+   "corto": "Deportes",
+   "osm": [
+    "way/421576247"
+   ],
+   "pisos": 1,
+   "pisosFuente": "Estimado; el plano sólo da una planta",
+   "detalle": "Número 6 del plano: vestidores y gimnasio."
+  },
+  {
+   "id": "cafeteria",
+   "nombre": "7 · Cafetería",
+   "corto": "Cafetería",
+   "px": [
+    [566, 332],
+    [583, 332],
+    [583, 394],
+    [566, 394]
+   ],
+   "pisos": 1,
+   "pisosFuente": "Estimado",
+   "fuenteHuella": "Plano oficial 2024",
+   "detalle": "Número 7 del plano."
+  },
+  {
+   "id": "subestacion-1",
+   "nombre": "13 · Subestación eléctrica 1",
+   "corto": "",
+   "px": [
+    [450, 268],
+    [458, 260],
+    [466, 266],
+    [458, 276]
+   ],
+   "pisos": 1,
+   "pisosFuente": "Estimado",
+   "fuenteHuella": "Plano oficial 2024",
+   "detalle": "Número 13 del plano."
+  },
+  {
+   "id": "subestacion-2",
+   "nombre": "14 · Subestación eléctrica 2",
+   "corto": "",
+   "m": [
+    [36.3, -26.3],
+    [39.1, -31.2],
+    [46.0, -28.1],
+    [43.2, -23.3]
+   ],
+   "pisos": 1,
+   "pisosFuente": "Estimado",
+   "fuenteHuella": "Plano oficial 2024",
+   "detalle": "Número 14 del plano.",
+   "nota": "Recorrida 6 m para no encimarse con la huella del Edificio B."
+  }
+ ],
+ "excluir": [
+  {
+   "osm": "overture/eff98917-d695-40ea-b6ec-587e364aabd8",
+   "motivo": "Coincide con la plaza cívica del plano oficial 2024, que es un espacio abierto: detección errónea o techumbre posterior por confirmar."
+  },
+  {
+   "osm": "overture/0d582528-d8f3-4dbf-9c24-1b50f0e1a6db",
+   "motivo": "Está dentro de la plaza cívica del plano oficial; sin confirmar."
+  },
+  {
+   "osm": "overture/9bd2ad12-bc8a-4212-ac7d-69b082acc510",
+   "motivo": "Se encima con el ala poniente de los Salones Bicentenario."
+  },
+  {
+   "osm": "overture/0869d365-c6c6-432c-9d29-2685ab50e8c8",
+   "motivo": "Está sobre el lindero; el plano oficial no dibuja ninguna construcción de la escuela ahí."
+  },
+  {
+   "osm": "overture/d0bc8f65-0e17-45e3-a033-a7515024a595",
+   "motivo": "Detección automática sin correspondencia en el croquis oficial ni en OSM; queda por confirmar en sitio."
+  },
+  {
+   "osm": "overture/2993d1a4-81ea-4f5d-bd26-2df4add2394b",
+   "motivo": "Detección automática sin correspondencia en el croquis oficial ni en OSM; queda por confirmar en sitio."
+  },
+  {
+   "osm": "overture/cfd6f001-d7af-4aa8-a671-c35268908fde",
+   "motivo": "Detección automática sin correspondencia en el croquis oficial ni en OSM; queda por confirmar en sitio."
+  }
+ ],
+ "pendientes": [
+  {
+   "id": "construcciones-sur",
+   "en": [60, 10],
+   "motivo": "Tres construcciones pequeñas junto a los Salones Bicentenario aparecen en el plano sin número: falta su uso."
+  },
+  {
+   "id": "techumbre-plaza",
+   "en": [-60, 30],
+   "motivo": "Google detecta una cubierta de unos 1 500 m² sobre la plaza cívica que el plano 2024 no dibuja: confirmar si hay techumbre."
+  },
+  {
+   "id": "fachadas-a-b",
+   "en": [34, -26],
+   "motivo": "Sólo hay foto parcial del Edificio A (gris con franjas); el color del B se supone igual."
+  }
+ ],
+ "accesos": [
+  {
+   "id": "acceso-alumnos",
+   "nombre": "Acceso al estacionamiento de alumnos (Miguel Bernard)",
+   "en": [-130, 30.5],
+   "vehicular": true
+  },
+  {
+   "id": "acceso-personal",
+   "nombre": "Acceso al estacionamiento de personal",
+   "en": [-46, 177],
+   "vehicular": true
+  }
+ ],
+ "superficies": [
+  {
+   "id": "pavimento-nucleo",
+   "tipo": "pavimento",
+   "y": 0.03,
+   "color": "#d3d1cb",
+   "px": [
+    [445, 286],
+    [694, 286],
+    [830, 304],
+    [900, 290],
+    [1166, 290],
+    [1190, 303],
+    [1190, 330],
+    [1166, 390],
+    [1122, 405],
+    [768, 405],
+    [768, 660],
+    [442, 662],
+    [442, 560],
+    [442, 300]
+   ]
+  },
+  {
+   "id": "plaza-civica",
+   "nombre": "10 · Plaza cívica",
+   "tipo": "plaza",
+   "color": "#c7b3a5",
+   "px": [
+    [459, 312],
+    [560, 312],
+    [560, 456],
+    [459, 456]
+   ]
+  },
+  {
+   "id": "plaza-kiosco",
+   "nombre": "Plazoleta del kiosco",
+   "tipo": "plaza",
+   "color": "#bfd3da",
+   "px": [
+    [444, 605],
+    [489, 605],
+    [489, 658],
+    [444, 658]
+   ]
+  },
+  {
+   "id": "punto-reunion-plaza",
+   "nombre": "Punto de reunión",
+   "tipo": "plaza",
+   "y": 0.115,
+   "color": "#3f9d5a",
+   "px": [
+    [497, 374],
+    [530, 374],
+    [530, 406],
+    [497, 406]
+   ]
+  },
+  {
+   "id": "estacionamiento-a",
+   "nombre": "9 · Estacionamiento A, alumnos",
+   "tipo": "estacionamiento",
+   "cajones": true,
+   "px": [
+    [523, 212],
+    [560, 206],
+    [688, 221],
+    [688, 276],
+    [523, 276]
+   ]
+  },
+  {
+   "id": "vialidad-a",
+   "tipo": "estacionamiento",
+   "y": 0.07,
+   "px": [
+    [386, 158],
+    [484, 189],
+    [560, 204],
+    [523, 214],
+    [523, 250],
+    [496, 218],
+    [378, 178]
+   ]
+  },
+  {
+   "id": "estacionamiento-b",
+   "nombre": "8 · Estacionamiento B, personal",
+   "tipo": "estacionamiento",
+   "cajones": true,
+   "px": [
+    [352, 492],
+    [368, 474],
+    [441, 474],
+    [441, 628],
+    [352, 628]
+   ]
+  },
+  {
+   "id": "vialidad-b",
+   "tipo": "estacionamiento",
+   "y": 0.07,
+   "px": [
+    [128, 632],
+    [352, 630],
+    [441, 630],
+    [441, 660],
+    [118, 654]
+   ]
+  },
+  {
+   "id": "camellon-b",
+   "tipo": "plaza",
+   "y": 0.12,
+   "color": "#9dbb7c",
+   "px": [
+    [392, 499],
+    [400, 499],
+    [400, 634],
+    [392, 634]
+   ]
+  },
+  {
+   "id": "deportivo-base",
+   "nombre": "11 · Canchas deportivas",
+   "tipo": "plaza",
+   "color": "#3f7fc0",
+   "rect": 31.4,
+   "px": [
+    [902, 291],
+    [1166, 291],
+    [1166, 381],
+    [902, 381]
+   ]
+  },
+  {
+   "id": "basquetbol-1",
+   "nombre": "Cancha de basquetbol 1",
+   "tipo": "cancha",
+   "rect": 31.4,
+   "deporte": "basketball",
+   "cesped": false,
+   "color": "#4f93d6",
+   "px": [
+    [906, 293],
+    [951, 293],
+    [951, 376],
+    [906, 376]
+   ]
+  },
+  {
+   "id": "basquetbol-2",
+   "nombre": "Cancha de basquetbol 2",
+   "tipo": "cancha",
+   "rect": 31.4,
+   "deporte": "basketball",
+   "cesped": false,
+   "color": "#4f93d6",
+   "px": [
+    [961, 293],
+    [1006, 293],
+    [1006, 376],
+    [961, 376]
+   ]
+  },
+  {
+   "id": "basquetbol-3",
+   "nombre": "Cancha de basquetbol 3",
+   "tipo": "cancha",
+   "rect": 31.4,
+   "deporte": "basketball",
+   "cesped": false,
+   "color": "#4f93d6",
+   "px": [
+    [1021, 293],
+    [1066, 293],
+    [1066, 376],
+    [1021, 376]
+   ]
+  },
+  {
+   "id": "red-1",
+   "nombre": "Cancha con red",
+   "tipo": "cancha",
+   "rect": 31.4,
+   "deporte": "volleyball",
+   "cesped": false,
+   "color": "#4f93d6",
+   "px": [
+    [1090, 304],
+    [1153, 304],
+    [1153, 356],
+    [1090, 356]
+   ]
+  },
+  {
+   "id": "terreno-1",
+   "tipo": "plaza",
+   "y": 0.05,
+   "color": "#c9bb95",
+   "px": [
+    [694, 220],
+    [818, 238],
+    [694, 248]
+   ]
+  },
+  {
+   "id": "terreno-2",
+   "tipo": "plaza",
+   "y": 0.05,
+   "color": "#c9bb95",
+   "px": [
+    [694, 262],
+    [760, 252],
+    [818, 252],
+    [818, 281],
+    [694, 281]
+   ]
+  },
+  {
+   "id": "terreno-3",
+   "tipo": "plaza",
+   "y": 0.05,
+   "color": "#c9bb95",
+   "px": [
+    [501, 236],
+    [516, 246],
+    [516, 305],
+    [501, 305]
+   ]
+  },
+  {
+   "id": "paso-a-1",
+   "tipo": "plaza",
+   "color": "#e9dfb0",
+   "px": [
+    [629, 368],
+    [650, 368],
+    [650, 392],
+    [629, 392]
+   ]
+  },
+  {
+   "id": "paso-a-2",
+   "tipo": "plaza",
+   "color": "#e9dfb0",
+   "px": [
+    [629, 525],
+    [650, 525],
+    [650, 550],
+    [629, 550]
+   ]
+  },
+  {
+   "id": "jardin-plaza",
+   "tipo": "jardin",
+   "px": [
+    [443, 309],
+    [456, 309],
+    [456, 350],
+    [436, 352],
+    [436, 427],
+    [442, 458],
+    [366, 458],
+    [440, 312]
+   ],
+   "nombre": "Jardín poniente de la plaza"
+  },
+  {
+   "id": "jardin-acceso",
+   "tipo": "jardin",
+   "px": [
+    [372, 191],
+    [475, 238],
+    [475, 258],
+    [360, 208]
+   ]
+  },
+  {
+   "id": "jardin-1",
+   "tipo": "jardin",
+   "px": [
+    [527, 288],
+    [594, 288],
+    [594, 306],
+    [527, 306]
+   ]
+  },
+  {
+   "id": "jardin-2",
+   "tipo": "jardin",
+   "px": [
+    [615, 288],
+    [692, 288],
+    [692, 306],
+    [615, 306]
+   ]
+  },
+  {
+   "id": "jardin-3",
+   "tipo": "jardin",
+   "px": [
+    [765, 288],
+    [819, 288],
+    [819, 308],
+    [765, 308]
+   ]
+  },
+  {
+   "id": "jardin-4",
+   "tipo": "jardin",
+   "px": [
+    [716, 329],
+    [811, 329],
+    [811, 370],
+    [716, 370]
+   ]
+  },
+  {
+   "id": "jardin-5",
+   "tipo": "jardin",
+   "px": [
+    [850, 329],
+    [897, 329],
+    [897, 370],
+    [850, 370]
+   ]
+  },
+  {
+   "id": "jardin-6",
+   "tipo": "jardin",
+   "px": [
+    [562, 396],
+    [584, 396],
+    [584, 464],
+    [562, 464]
+   ]
+  },
+  {
+   "id": "jardin-7",
+   "tipo": "jardin",
+   "px": [
+    [557, 486],
+    [575, 486],
+    [575, 560],
+    [557, 560]
+   ]
+  },
+  {
+   "id": "jardin-8",
+   "tipo": "jardin",
+   "px": [
+    [451, 561],
+    [575, 561],
+    [575, 586],
+    [451, 586]
+   ]
+  },
+  {
+   "id": "jardin-9",
+   "tipo": "jardin",
+   "px": [
+    [702, 381],
+    [738, 381],
+    [738, 411],
+    [702, 411]
+   ]
+  },
+  {
+   "id": "jardin-10",
+   "tipo": "jardin",
+   "px": [
+    [632, 327],
+    [647, 327],
+    [647, 360],
+    [632, 360]
+   ]
+  },
+  {
+   "id": "jardin-11",
+   "tipo": "jardin",
+   "px": [
+    [632, 394],
+    [647, 394],
+    [647, 425],
+    [632, 425]
+   ]
+  },
+  {
+   "id": "jardin-12",
+   "tipo": "jardin",
+   "px": [
+    [632, 492],
+    [647, 492],
+    [647, 524],
+    [632, 524]
+   ]
+  },
+  {
+   "id": "jardin-13",
+   "tipo": "jardin",
+   "px": [
+    [632, 556],
+    [647, 556],
+    [647, 588],
+    [632, 588]
+   ]
+  },
+  {
+   "id": "jardin-fuente",
+   "tipo": "jardin",
+   "px": [
+    [537, 609],
+    [653, 609],
+    [653, 634],
+    [537, 634]
+   ],
+   "nombre": "Jardín de los Salones Bicentenario"
+  },
+  {
+   "id": "jardin-14",
+   "tipo": "jardin",
+   "px": [
+    [491, 609],
+    [504, 609],
+    [504, 664],
+    [491, 664]
+   ]
+  },
+  {
+   "id": "jardin-triangular",
+   "tipo": "jardin",
+   "px": [
+    [343, 527],
+    [343, 627],
+    [276, 627]
+   ]
+  },
+  {
+   "id": "jardin-canchas",
+   "tipo": "jardin",
+   "px": [
+    [893, 262],
+    [1160, 290],
+    [893, 289]
+   ]
+  }
+ ],
+ "objetos": [
+  {
+   "id": "kiosco",
+   "tipo": "kiosco",
+   "pxEn": [465, 616],
+   "lado": 6.5,
+   "giro": 0.55,
+   "color": "#2f9d93",
+   "fuente": "Número 15 del plano oficial 2024; altura estimada"
+  },
+  {
+   "id": "plataforma-plaza",
+   "tipo": "plataforma",
+   "alto": 0.6,
+   "px": [
+    [438, 353],
+    [456, 353],
+    [456, 425],
+    [438, 425]
+   ],
+   "fuente": "Rectángulo gris del plano oficial junto a la plaza, sin rótulo; altura estimada"
+  },
+  {
+   "id": "fuente",
+   "tipo": "fuente",
+   "pxEn": [599, 621],
+   "fuente": "Símbolo circular azul en el jardín del plano oficial; interpretado como fuente"
+  },
+  {
+   "id": "mesas",
+   "tipo": "mesa",
+   "repetirPx": [
+    [757, 581],
+    [757, 598],
+    [757, 615],
+    [757, 632],
+    [734, 615],
+    [734, 632]
+   ],
+   "giro": 0.55,
+   "fuente": "Cuadros punteados del plano oficial, interpretados como mesas; la foto «Área común» muestra una mesa junto al campo"
+  },
+  {
+   "id": "malla-campo-sur",
+   "tipo": "malla",
+   "alto": 4,
+   "px": [
+    [767, 640],
+    [767, 402]
+   ],
+   "fuente": "Foto oficial «Área común»: malla blanca junto al campo; altura estimada"
+  },
+  {
+   "id": "malla-campo-norte",
+   "tipo": "malla",
+   "alto": 4,
+   "px": [
+    [772, 404],
+    [1120, 404]
+   ],
+   "fuente": "Foto oficial «Área común»: malla blanca junto al campo; lado por confirmar"
+  }
+ ],
+ "rotulos": [
+  {
+   "edificio": "gobierno",
+   "arista": [0, 1],
+   "texto": "INSTITUTO\nPOLITÉCNICO\nNACIONAL",
+   "color": "#f1efe9",
+   "ancho": 5.4,
+   "bajada": 1.7,
+   "t": 0.25,
+   "separacion": 0.42,
+   "placa": {
+    "ancho": 9.6,
+    "alto": 3.4,
+    "color": "#6d1f36"
+   },
+   "fuente": "Foto oficial del acceso principal: letras blancas sobre un paño guinda sin ventanas, a la izquierda de la fachada que da a la plaza; medida estimada"
+  }
+ ],
+ "arbolesPx": [
+  [462, 296],
+  [433, 330],
+  [428, 358],
+  [432, 375],
+  [418, 390],
+  [395, 400],
+  [393, 420],
+  [432, 408],
+  [422, 424],
+  [441, 420],
+  [378, 440],
+  [402, 448],
+  [420, 450],
+  [438, 443],
+  [390, 210],
+  [413, 222],
+  [443, 232],
+  [466, 242],
+  [507, 257],
+  [507, 273],
+  [507, 296],
+  [540, 296, 1.4],
+  [553, 296, 1.4],
+  [567, 296, 1.4],
+  [582, 296, 1.4],
+  [630, 295, 1.4],
+  [650, 295, 1.4],
+  [665, 295, 1.4],
+  [680, 295, 1.4],
+  [775, 298, 1.4],
+  [790, 296, 1.4],
+  [803, 298, 1.4],
+  [738, 348, 4],
+  [771, 346, 3.4],
+  [795, 355, 2.6],
+  [864, 350, 2.4],
+  [883, 342, 2.4],
+  [882, 355, 2.4],
+  [568, 416, 1.8],
+  [573, 441, 1.8],
+  [565, 510, 1.8],
+  [565, 536, 1.8],
+  [565, 572],
+  [540, 572],
+  [517, 572],
+  [487, 572],
+  [464, 572],
+  [638, 345, 1.6],
+  [638, 408, 1.6],
+  [638, 508, 1.6],
+  [638, 572, 1.6],
+  [718, 394, 2],
+  [899, 394, 3.6],
+  [949, 394, 3.6],
+  [992, 394, 3.6],
+  [1061, 394, 3.6],
+  [1099, 394, 3.6],
+  [921, 273, 3],
+  [975, 276, 3],
+  [335, 552],
+  [320, 572],
+  [330, 576],
+  [313, 592],
+  [332, 592],
+  [308, 613],
+  [335, 620],
+  [396, 507, 1.6],
+  [396, 535, 1.6],
+  [396, 565, 1.6],
+  [396, 607, 1.6],
+  [396, 623, 1.6],
+  [497, 617, 1.6],
+  [497, 632, 1.6],
+  [497, 650, 1.6]
+ ]
+}

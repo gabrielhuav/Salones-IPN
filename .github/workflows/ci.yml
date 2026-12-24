@@ -76,7 +76,7 @@ jobs:
               "esime-azcapotzalco": "ESIME_Azcapotzalco_IPN",
               "esime-culhuacan": "ESIME_Culhuacan_IPN", "esime-ticoman": "ESIME_Ticoman_IPN",
               "esime-zacatenco": "ESIME_Zacatenco_IPN", "upibi": "UPIBI_IPN",
-              "upiicsa": "UPIICSA_IPN", "upiita": "UPIITA_IPN",
+              "upiicsa": "UPIICSA_IPN", "upiita": "UPIITA_IPN", "upiig": "UPIIG_IPN",
           }
           esperado = {}
           for slug, glb in planteles.items():

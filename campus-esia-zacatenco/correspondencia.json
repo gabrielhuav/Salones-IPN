@@ -1,0 +1,906 @@
+{
+ "fuente": "Plano oficial de instalaciones de la ESIA Zacatenco, colocado sobre las huellas con una semejanza ajustada a cinco edificios (error medio de unos 5 m). Las huellas son de OpenStreetMap y, donde OSM no traza nada, de Microsoft ML Buildings. De Google Maps no queda ningún nombre ni medida.",
+ "urlFuente": "https://www.esiaz.ipn.mx/conocenos/instalaciones.html",
+ "edificios": [
+  {
+   "id": "edificio-principal",
+   "nombre": "Edificio principal · 10, 11 y 12",
+   "corto": "10 · 11 · 12",
+   "osm": [
+    "way/420417792"
+   ],
+   "detalle": "Cuerpo alargado de aulas, oficinas y academias, casi paralelo a la avenida Juan de Dios Bátiz. El plano oficial numera sus tramos: 12 al poniente, 11 al centro y 10 al oriente. Seis torres de servicio salen al norte.",
+   "nota": "Nombre del plano oficial de instalaciones de la ESIA. El plano no marca dónde termina cada tramo; por eso se conserva una sola huella.",
+   "azotea": "#9c5a4c"
+  },
+  {
+   "id": "biblioteca",
+   "nombre": "Biblioteca",
+   "corto": "Biblioteca",
+   "osm": [
+    "way/421576240"
+   ],
+   "detalle": "Edificio casi cuadrado al poniente del edificio principal, junto a la avenida Luis Enrique Erro.",
+   "nota": "Nombre del plano oficial de instalaciones de la ESIA. ",
+   "azotea": "#a48c80"
+  },
+  {
+   "id": "laboratorio-costas",
+   "nombre": "Laboratorio de Puertos y Costas",
+   "corto": "Lab. Costas",
+   "osm": [
+    "way/421576241"
+   ],
+   "pisos": 2,
+   "pisosFuente": "Altura de nave estimada: el plano no la da.",
+   "detalle": "Nave al norte del edificio principal, la más cercana a la avenida Luis Enrique Erro.",
+   "nota": "Nombre del plano oficial de instalaciones de la ESIA. Antes aparecía como «Ingeniería Marítima», un rótulo de Google Maps; el plano dice «Lab Costas» y la sección de posgrado, «Laboratorio de Puertos y Costas».",
+   "azotea": "#9c5a4c"
+  },
+  {
+   "id": "laboratorio-hidraulica",
+   "nombre": "Laboratorio de Hidráulica",
+   "corto": "Lab. Hidráulica",
+   "osm": [
+    "way/421576242"
+   ],
+   "pisos": 2,
+   "pisosFuente": "Altura de nave estimada: el plano no la da.",
+   "detalle": "Nave contigua al estacionamiento norte. La memoria 2023 de la escuela menciona el canal Rehbock de este laboratorio.",
+   "nota": "Nombre del plano oficial de instalaciones de la ESIA. ",
+   "azotea": "#c4ab98"
+  },
+  {
+   "id": "laboratorios-pesados",
+   "nombre": "Laboratorios Pesados",
+   "corto": "Lab. Pesados",
+   "osm": [
+    "overture/4d1e282a",
+    "overture/f02b45b8"
+   ],
+   "pisos": 2,
+   "pisosFuente": "Altura de nave estimada: el plano no la da.",
+   "detalle": "Nave larga entre los laboratorios del norte y el edificio principal. La sección de posgrado ubica aquí Geotecnia y Estructuras.",
+   "nota": "Nombre del plano oficial de instalaciones de la ESIA. Huella detectada por computadora en una imagen satelital (Microsoft ML Buildings): el borde puede variar 1 o 2 m.",
+   "azotea": "#9c5a4c"
+  },
+  {
+   "id": "edificio-gobierno",
+   "nombre": "Edificio de Gobierno",
+   "corto": "Gobierno",
+   "osm": [
+    "overture/bb2640c9"
+   ],
+   "pisos": 2,
+   "pisosFuente": "Estimado; el plano y la memoria de la escuela lo nombran sin dar niveles.",
+   "detalle": "Al norte del tramo 11, junto al estacionamiento norte.",
+   "nota": "Nombre del plano oficial de instalaciones de la ESIA. Huella detectada por computadora en una imagen satelital (Microsoft ML Buildings): el borde puede variar 1 o 2 m. El plano lo dibuja unos metros más largo hacia el oriente.",
+   "azotea": "#a48c80"
+  },
+  {
+   "id": "posgrado",
+   "nombre": "Sección de Estudios de Posgrado e Investigación",
+   "corto": "SEPI",
+   "osm": [
+    "way/421576243"
+   ],
+   "detalle": "Edificio en V del extremo norte, con un patio en abanico y un andador circular al frente.",
+   "nota": "Nombre del plano oficial de instalaciones de la ESIA. ",
+   "azotea": "#9c5a4c"
+  },
+  {
+   "id": "gestion-escolar",
+   "nombre": "Gestión Escolar",
+   "corto": "Gestión Escolar",
+   "osm": [
+    "way/421576239"
+   ],
+   "detalle": "Edificio al sur del extremo oriente del cuerpo principal.",
+   "nota": "Nombre del plano oficial de instalaciones de la ESIA. El plano marca además una cancha en su esquina.",
+   "azotea": "#9c5a4c"
+  },
+  {
+   "id": "mantenimiento-almacen",
+   "nombre": "Mantenimiento y Almacén",
+   "corto": "Mto. · Almacén",
+   "osm": [
+    "way/421576238"
+   ],
+   "pisos": 1,
+   "pisosFuente": "Volumen bajo estimado.",
+   "detalle": "Construcción alargada al oriente del edificio principal.",
+   "nota": "Nombre del plano oficial de instalaciones de la ESIA. ",
+   "azotea": "#b5aa9c"
+  },
+  {
+   "id": "cae",
+   "nombre": "C.A.E.",
+   "corto": "CAE",
+   "osm": [
+    "way/424472084"
+   ],
+   "pisos": 1,
+   "pisosFuente": "Volumen bajo estimado.",
+   "detalle": "En la punta suroriente del predio, junto a la avenida Miguel Bernard.",
+   "nota": "Nombre del plano oficial de instalaciones de la ESIA. El plano sólo da las siglas.",
+   "azotea": "#b5aa9c"
+  },
+  {
+   "id": "cafeteria-central",
+   "nombre": "Cafetería frente al edificio 11",
+   "corto": "Cafetería",
+   "osm": [
+    "overture/b98a7161"
+   ],
+   "pisos": 1,
+   "pisosFuente": "Volumen bajo estimado.",
+   "detalle": "Construcción pequeña entre los Laboratorios Pesados y Gobierno.",
+   "nota": "Nombre del plano oficial de instalaciones de la ESIA. Es la clave 14 del plano; la memoria 2015 menciona cafeterías frente a los edificios 10 y 11. Huella detectada por computadora en una imagen satelital (Microsoft ML Buildings): el borde puede variar 1 o 2 m.",
+   "azotea": "#c9c1b2"
+  },
+  {
+   "id": "cafeteria-oriente",
+   "nombre": "Cafetería frente al edificio 10",
+   "corto": "Cafetería",
+   "osm": [
+    "way/424472085"
+   ],
+   "pisos": 1,
+   "pisosFuente": "Volumen bajo estimado.",
+   "detalle": "Construcción pequeña junto al extremo oriente del edificio principal.",
+   "nota": "Nombre del plano oficial de instalaciones de la ESIA. Es la clave 14 del plano y OSM también la etiqueta como cafetería.",
+   "azotea": "#c9c1b2"
+  }
+ ],
+ "excluir": [
+  {
+   "osm": "way/424472082",
+   "motivo": "Estacionamiento poniente de OSM: se dibuja por islas entre sus pasillos."
+  },
+  {
+   "osm": "way/424472083",
+   "motivo": "Estacionamiento central de OSM: se dibuja por islas entre sus pasillos."
+  },
+  {
+   "osm": "overture/f070427b",
+   "motivo": "Se encima con el extremo poniente de Laboratorios Pesados."
+  }
+ ],
+ "omitidos": [
+  {
+   "id": "tramos-10-11-12",
+   "motivo": "Falta el punto exacto donde termina cada tramo del edificio principal.",
+   "punto": [
+    19.5047596,
+    -99.1365143
+   ]
+  },
+  {
+   "id": "construcciones-sin-nombre",
+   "motivo": "Quedan construcciones pequeñas que sólo trae la detección automática; hay que ver en campo qué son.",
+   "punto": [
+    19.5046485,
+    -99.1354143
+   ]
+  }
+ ],
+ "superficiesDelCroquis": {
+  "nota": "Superficies colocadas entre las huellas y los caminos de OSM; las canchas, según el plano oficial. Bordes aproximados.",
+  "lista": [
+   {
+    "id": "jardin-norte",
+    "nombre": "Área verde norte",
+    "tipo": "jardin",
+    "poligono": [
+     [
+      19.5049077,
+      -99.1387536
+     ],
+     [
+      19.5052225,
+      -99.138675
+     ],
+     [
+      19.5056188,
+      -99.1384864
+     ],
+     [
+      19.5059891,
+      -99.1381329
+     ],
+     [
+      19.5062964,
+      -99.1377793
+     ],
+     [
+      19.506789,
+      -99.1371271
+     ],
+     [
+      19.5059298,
+      -99.1362982
+     ],
+     [
+      19.5057373,
+      -99.1361214
+     ],
+     [
+      19.5056484,
+      -99.1361607
+     ],
+     [
+      19.5053892,
+      -99.136255
+     ],
+     [
+      19.505441,
+      -99.1365732
+     ],
+     [
+      19.5055743,
+      -99.1366125
+     ],
+     [
+      19.5056928,
+      -99.1370957
+     ],
+     [
+      19.5057224,
+      -99.1372411
+     ],
+     [
+      19.5057299,
+      -99.1379286
+     ],
+     [
+      19.5053706,
+      -99.138015
+     ],
+     [
+      19.5050373,
+      -99.1381446
+     ],
+     [
+      19.5050114,
+      -99.1383214
+     ]
+    ],
+    "nota": "Suelo libre entre las avenidas y los laboratorios según los caminos y huellas de OSM. Verde y bordes aproximados."
+   },
+   {
+    "id": "jardin-poniente",
+    "nombre": "Área verde poniente",
+    "tipo": "jardin",
+    "poligono": [
+     [
+      19.5044819,
+      -99.1388243
+     ],
+     [
+      19.5048633,
+      -99.1387614
+     ],
+     [
+      19.5048411,
+      -99.1383607
+     ],
+     [
+      19.5048263,
+      -99.1386946
+     ],
+     [
+      19.5045263,
+      -99.13873
+     ],
+     [
+      19.5044559,
+      -99.1384118
+     ],
+     [
+      19.5047781,
+      -99.1383529
+     ],
+     [
+      19.5048485,
+      -99.1382036
+     ],
+     [
+      19.5045893,
+      -99.1382114
+     ],
+     [
+      19.5045374,
+      -99.1378107
+     ],
+     [
+      19.5043078,
+      -99.1378264
+     ]
+    ],
+    "nota": "Suelo libre alrededor de la biblioteca según las huellas de OSM. Verde y bordes aproximados."
+   },
+   {
+    "id": "jardin-frente",
+    "nombre": "Área verde entre estacionamientos",
+    "tipo": "jardin",
+    "poligono": [
+     [
+      19.5043597,
+      -99.1370171
+     ],
+     [
+      19.5044115,
+      -99.1369268
+     ],
+     [
+      19.5046189,
+      -99.1368993
+     ],
+     [
+      19.5045967,
+      -99.1367304
+     ],
+     [
+      19.5043671,
+      -99.13675
+     ],
+     [
+      19.50433,
+      -99.1367893
+     ],
+     [
+      19.5041671,
+      -99.1368207
+     ],
+     [
+      19.5041967,
+      -99.1370643
+     ]
+    ],
+    "nota": "Franja entre los dos estacionamientos del frente. Verde y bordes aproximados."
+   },
+   {
+    "id": "jardin-oriente",
+    "nombre": "Área verde oriente",
+    "tipo": "jardin",
+    "poligono": [
+     [
+      19.504256,
+      -99.1351589
+     ],
+     [
+      19.5042263,
+      -99.134825
+     ],
+     [
+      19.5043523,
+      -99.1347857
+     ],
+     [
+      19.50433,
+      -99.1346993
+     ],
+     [
+      19.5036634,
+      -99.1341493
+     ],
+     [
+      19.5037449,
+      -99.1346914
+     ],
+     [
+      19.5038412,
+      -99.1352179
+     ]
+    ],
+    "nota": "Suelo libre entre Gestión Escolar y la avenida Miguel Bernard. Verde y bordes aproximados."
+   },
+   {
+    "id": "explanada-posgrado",
+    "nombre": "Explanada de posgrado",
+    "tipo": "plaza",
+    "poligono": [
+     [
+      19.5063039,
+      -99.1373943
+     ],
+     [
+      19.506415,
+      -99.1372529
+     ],
+     [
+      19.5064038,
+      -99.1370761
+     ],
+     [
+      19.5062964,
+      -99.1369857
+     ],
+     [
+      19.5062113,
+      -99.1370564
+     ],
+     [
+      19.5060483,
+      -99.1370643
+     ],
+     [
+      19.5059706,
+      -99.1371546
+     ],
+     [
+      19.5059706,
+      -99.1372332
+     ],
+     [
+      19.506078,
+      -99.1373314
+     ],
+     [
+      19.5061742,
+      -99.1373354
+     ]
+    ],
+    "nota": "Patio en abanico que delimitan el edificio de posgrado y el andador circular de OSM."
+   },
+   {
+    "id": "explanada-principal",
+    "nombre": "Explanada del acceso oriente",
+    "tipo": "plaza",
+    "poligono": [
+     [
+      19.5044485,
+      -99.1359643
+     ],
+     [
+      19.5043523,
+      -99.1353043
+     ],
+     [
+      19.504293,
+      -99.1354771
+     ],
+     [
+      19.5039819,
+      -99.1355243
+     ],
+     [
+      19.5038782,
+      -99.1355714
+     ],
+     [
+      19.5039449,
+      -99.1359446
+     ],
+     [
+      19.5042486,
+      -99.1360271
+     ]
+    ],
+    "nota": "Espacio pavimentado entre el edificio principal, Gestión Escolar y la avenida Juan de Dios Bátiz. Bordes aproximados."
+   },
+   {
+    "id": "estacionamiento-poniente-1",
+    "nombre": "Estacionamiento poniente, isla 1",
+    "tipo": "estacionamiento",
+    "poligono": [
+     [
+      19.5044904,
+      -99.1377439
+     ],
+     [
+      19.5044879,
+      -99.1376274
+     ],
+     [
+      19.5043031,
+      -99.1376764
+     ],
+     [
+      19.5043197,
+      -99.1377596
+     ]
+    ],
+    "nota": "Isla entre pasillos de servicio de OSM; los cajones son ilustrativos.",
+    "isla": true
+   },
+   {
+    "id": "estacionamiento-poniente-2",
+    "nombre": "Estacionamiento poniente, isla 2",
+    "tipo": "estacionamiento",
+    "poligono": [
+     [
+      19.5044844,
+      -99.1375753
+     ],
+     [
+      19.5044727,
+      -99.1374882
+     ],
+     [
+      19.5042707,
+      -99.1375355
+     ],
+     [
+      19.5042921,
+      -99.1376263
+     ]
+    ],
+    "nota": "Isla entre pasillos de servicio de OSM; los cajones son ilustrativos.",
+    "isla": true
+   },
+   {
+    "id": "estacionamiento-poniente-3",
+    "nombre": "Estacionamiento poniente, isla 3",
+    "tipo": "estacionamiento",
+    "poligono": [
+     [
+      19.5044657,
+      -99.1374372
+     ],
+     [
+      19.5044541,
+      -99.1373537
+     ],
+     [
+      19.5042407,
+      -99.1373951
+     ],
+     [
+      19.5042596,
+      -99.1374854
+     ]
+    ],
+    "nota": "Isla entre pasillos de servicio de OSM; los cajones son ilustrativos.",
+    "isla": true
+   },
+   {
+    "id": "estacionamiento-poniente-4",
+    "nombre": "Estacionamiento poniente, isla 4",
+    "tipo": "estacionamiento",
+    "poligono": [
+     [
+      19.5044464,
+      -99.1373029
+     ],
+     [
+      19.5044324,
+      -99.1372189
+     ],
+     [
+      19.5042172,
+      -99.1372511
+     ],
+     [
+      19.5042315,
+      -99.1373446
+     ]
+    ],
+    "nota": "Isla entre pasillos de servicio de OSM; los cajones son ilustrativos.",
+    "isla": true
+   },
+   {
+    "id": "estacionamiento-poniente-5",
+    "nombre": "Estacionamiento poniente, isla 5",
+    "tipo": "estacionamiento",
+    "poligono": [
+     [
+      19.5044128,
+      -99.1371699
+     ],
+     [
+      19.5043697,
+      -99.137093
+     ],
+     [
+      19.5041985,
+      -99.137128
+     ],
+     [
+      19.5042095,
+      -99.1372003
+     ]
+    ],
+    "nota": "Isla entre pasillos de servicio de OSM; los cajones son ilustrativos.",
+    "isla": true
+   },
+   {
+    "id": "estacionamiento-central-1",
+    "nombre": "Estacionamiento central, isla 1",
+    "tipo": "estacionamiento",
+    "poligono": [
+     [
+      19.5043021,
+      -99.1367251
+     ],
+     [
+      19.5043021,
+      -99.1366172
+     ],
+     [
+      19.504126,
+      -99.1366594
+     ],
+     [
+      19.5041482,
+      -99.136759
+     ]
+    ],
+    "nota": "Isla entre pasillos de servicio de OSM; los cajones son ilustrativos.",
+    "isla": true
+   },
+   {
+    "id": "estacionamiento-central-2",
+    "nombre": "Estacionamiento central, isla 2",
+    "tipo": "estacionamiento",
+    "poligono": [
+     [
+      19.5042993,
+      -99.1365651
+     ],
+     [
+      19.5042908,
+      -99.1365001
+     ],
+     [
+      19.5040998,
+      -99.1365281
+     ],
+     [
+      19.5041155,
+      -99.1366091
+     ]
+    ],
+    "nota": "Isla entre pasillos de servicio de OSM; los cajones son ilustrativos.",
+    "isla": true
+   },
+   {
+    "id": "estacionamiento-central-3",
+    "nombre": "Estacionamiento central, isla 3",
+    "tipo": "estacionamiento",
+    "poligono": [
+     [
+      19.5042833,
+      -99.1364492
+     ],
+     [
+      19.5042693,
+      -99.1363652
+     ],
+     [
+      19.5040677,
+      -99.1363841
+     ],
+     [
+      19.5040892,
+      -99.1364778
+     ]
+    ],
+    "nota": "Isla entre pasillos de servicio de OSM; los cajones son ilustrativos.",
+    "isla": true
+   },
+   {
+    "id": "estacionamiento-central-4",
+    "nombre": "Estacionamiento central, isla 4",
+    "tipo": "estacionamiento",
+    "poligono": [
+     [
+      19.5042616,
+      -99.1363143
+     ],
+     [
+      19.5042503,
+      -99.1362329
+     ],
+     [
+      19.5040528,
+      -99.1362614
+     ],
+     [
+      19.5040593,
+      -99.1363332
+     ]
+    ],
+    "nota": "Isla entre pasillos de servicio de OSM; los cajones son ilustrativos.",
+    "isla": true
+   },
+   {
+    "id": "estacionamiento-central-5",
+    "nombre": "Estacionamiento central, isla 5",
+    "tipo": "estacionamiento",
+    "poligono": [
+     [
+      19.504238,
+      -99.1361827
+     ],
+     [
+      19.5042062,
+      -99.1360866
+     ],
+     [
+      19.5040319,
+      -99.1361085
+     ],
+     [
+      19.5040467,
+      -99.1362104
+     ]
+    ],
+    "nota": "Isla entre pasillos de servicio de OSM; los cajones son ilustrativos.",
+    "isla": true
+   },
+   {
+    "id": "estacionamiento-norte-1",
+    "nombre": "Estacionamiento norte, isla 1",
+    "tipo": "estacionamiento",
+    "poligono": [
+     [
+      19.5053689,
+      -99.1365506
+     ],
+     [
+      19.5052541,
+      -99.1358536
+     ],
+     [
+      19.5051515,
+      -99.1358589
+     ],
+     [
+      19.5052785,
+      -99.1365765
+     ]
+    ],
+    "nota": "Isla entre pasillos de servicio de OSM; los cajones son ilustrativos.",
+    "isla": true
+   },
+   {
+    "id": "estacionamiento-norte-2",
+    "nombre": "Estacionamiento norte, isla 2",
+    "tipo": "estacionamiento",
+    "poligono": [
+     [
+      19.5052297,
+      -99.1365794
+     ],
+     [
+      19.5051037,
+      -99.1358678
+     ],
+     [
+      19.5050422,
+      -99.135888
+     ],
+     [
+      19.50514,
+      -99.1365693
+     ]
+    ],
+    "nota": "Isla entre pasillos de servicio de OSM; los cajones son ilustrativos.",
+    "isla": true
+   },
+   {
+    "id": "cancha-norte-1",
+    "nombre": "Cancha de básquetbol 1",
+    "tipo": "cancha",
+    "deporte": "basketball",
+    "poligono": [
+     [
+      19.5059855,
+      -99.1367867
+     ],
+     [
+      19.5059335,
+      -99.1366374
+     ],
+     [
+      19.5057196,
+      -99.1367212
+     ],
+     [
+      19.5057716,
+      -99.1368705
+     ]
+    ],
+    "nota": "Cancha del plano oficial de la ESIA (clave 93), colocada con una semejanza ajustada a cinco edificios; error de unos 5 m."
+   },
+   {
+    "id": "cancha-norte-2",
+    "nombre": "Cancha de básquetbol 2",
+    "tipo": "cancha",
+    "deporte": "basketball",
+    "poligono": [
+     [
+      19.5059236,
+      -99.136609
+     ],
+     [
+      19.5058716,
+      -99.1364597
+     ],
+     [
+      19.5056576,
+      -99.1365435
+     ],
+     [
+      19.5057096,
+      -99.1366928
+     ]
+    ],
+    "nota": "Cancha del plano oficial de la ESIA (clave 93), colocada con una semejanza ajustada a cinco edificios; error de unos 5 m."
+   },
+   {
+    "id": "cancha-oriente",
+    "nombre": "Cancha junto a Gestión Escolar",
+    "tipo": "cancha",
+    "deporte": "futsal",
+    "poligono": [
+     [
+      19.5042328,
+      -99.1351489
+     ],
+     [
+      19.5041859,
+      -99.1348743
+     ],
+     [
+      19.5038231,
+      -99.1349439
+     ],
+     [
+      19.50387,
+      -99.1352186
+     ]
+    ],
+    "nota": "Cancha del plano oficial de la ESIA (clave 93), colocada con una semejanza ajustada a cinco edificios; error de unos 5 m."
+   }
+  ]
+ },
+ "croquis": {
+  "descripcion": "El edificio principal corre casi paralelo a la avenida Juan de Dios Bátiz. Los laboratorios quedan al norte y posgrado en el extremo, hacia Miguel Bernard. Norte arriba.",
+  "fuente": "https://www.esiaz.ipn.mx/conocenos/instalaciones.html",
+  "andadores": [
+   {
+    "id": "andador-posgrado",
+    "nombre": "Andador de posgrado",
+    "osm": [
+     "way/952805311"
+    ],
+    "detalle": "Tramo que une los laboratorios con el patio de posgrado."
+   }
+  ],
+  "referencias": [
+   {
+    "id": "edificio-12",
+    "nombre": "Edificio 12",
+    "corto": "12",
+    "punto": [
+     19.5049077,
+     -99.1376143
+    ],
+    "detalle": "Tramo del edificio principal según el plano oficial; el punto es aproximado."
+   },
+   {
+    "id": "edificio-11",
+    "nombre": "Edificio 11",
+    "corto": "11",
+    "punto": [
+     19.5047152,
+     -99.1365929
+    ],
+    "detalle": "Tramo del edificio principal según el plano oficial; el punto es aproximado."
+   },
+   {
+    "id": "edificio-10",
+    "nombre": "Edificio 10",
+    "corto": "10",
+    "punto": [
+     19.5045374,
+     -99.1356696
+    ],
+    "detalle": "Tramo del edificio principal según el plano oficial; el punto es aproximado."
+   }
+  ]
+ },
+ "notaAzoteas": "Tonos anotados a ojo en una revisión visual del 2026-12-24; no se muestreó ninguna imagen."
+}
