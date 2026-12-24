@@ -264,11 +264,11 @@ function edificio(e, alturaPiso) {
   const grupo = new THREE.Group();
   grupo.name = `Edificio_${e.id}`;
   grupo.userData = {id: e.id, nombre: e.nombre, pisos: e.pisos};
-  if (e.propio) return grupo; // su cuerpo llega en entorno.arquitectura (piezasPropias)
   if (e.tipo === 'cubierta') {
     grupo.add(prisma(e.poligonos, 3.2, 0.3, COLORES.cubiertaLigera, COLORES.banda, `Cubierta_${e.id}`));
     return grupo;
   }
+  if (e.propio) return grupo; // su cuerpo llega en entorno.arquitectura (piezasPropias)
   const alto = e.pisos * alturaPiso;
   grupo.add(prisma(e.poligonos, 0, alto, tonoAzotea(e.azotea), COLORES.muro, `Volumen_${e.id}`, true));
   const ventanas = [], cantos = [];
@@ -1087,10 +1087,10 @@ export function construirMundo(maqueta) {
   }
 
   entornoTres(maqueta, mundo);
-  piezasPropias(maqueta, mundo);
 
   const alturaMaxima = Math.max(...maqueta.edificios.map(e => (e.tipo === 'cubierta' ? 4 : e.pisos * maqueta.alturaPiso)));
   mundo.add(marca(maqueta, alturaMaxima + 4));
+  piezasPropias(maqueta, mundo);
   return mundo;
 }
 
