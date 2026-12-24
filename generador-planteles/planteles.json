@@ -13,21 +13,24 @@
     "areas": [
       "way/290432521",
       "way/353892326"
-    ]
+    ],
+    "opciones": {"banquetaExterior": true, "pretilDentro": true}
   },
   "esime-culhuacan": {
     "nombre": "ESIME Culhuacán",
     "glb": "ESIME_Culhuacan_IPN.glb",
     "areas": [
       "way/27826613"
-    ]
+    ],
+    "opciones": {"banquetaExterior": true, "pretilDentro": true}
   },
   "esime-ticoman": {
     "nombre": "ESIME Ticomán",
     "glb": "ESIME_Ticoman_IPN.glb",
     "areas": [
       "way/80790140"
-    ]
+    ],
+    "opciones": {"banquetaExterior": true, "pretilDentro": true}
   },
   "esime-zacatenco": {
     "nombre": "ESIME Zacatenco",
@@ -36,24 +39,30 @@
     "poligono": [
       [19.49715, -99.13578],
       [19.5004, -99.1354],
-      [19.5005, -99.133],
+      [19.5004753, -99.1335933],
+      [19.5005, -99.1334281],
+      [19.5000091, -99.1335336],
+      [19.4998551, -99.1327277],
       [19.4996, -99.13262],
       [19.4968, -99.13255]
-    ]
+    ],
+    "opciones": {"banquetaExterior": true, "pretilDentro": true}
   },
   "upibi": {
     "nombre": "UPIBI",
     "glb": "UPIBI_IPN.glb",
     "areas": [
       "way/418851027"
-    ]
+    ],
+    "opciones": {"banquetaExterior": true, "pretilDentro": true}
   },
   "upiicsa": {
     "nombre": "UPIICSA",
     "glb": "UPIICSA_IPN.glb",
     "areas": [
       "way/361182838"
-    ]
+    ],
+    "opciones": {"banquetaExterior": true, "pretilDentro": true}
   },
   "upiita": {
     "nombre": "UPIITA",
@@ -63,7 +72,8 @@
     ],
     "adicionales": [
       "way/167558032"
-    ]
+    ],
+    "opciones": {"banquetaExterior": true, "pretilDentro": true}
   },
   "esca-tepepan": {
     "nombre": "ESCA Tepepan",

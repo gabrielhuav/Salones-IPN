@@ -20,6 +20,7 @@
     ['UPIBI', '../upibi/', 'upibi'],
     ['UPIICSA', '../upiicsa/', 'upiicsa'],
     ['UPIITA', '../upiita/', 'upiita'],
+    ['UPIIG Guanajuato', '../upiig/', 'upiig'],
     ['UPIIT Tlaxcala (3D)', '../upiit/', ''],
     ['UPIIH', '../upiih/', ''],
     ['UPIIP Palenque (3D)', '../upiip/', ''],

@@ -216,3 +216,11 @@ Petición de Gabriel: hacer las escuelas del IPN que faltan con el detalle de lo
 - **Alturas abiertas:** Google Open Buildings 2.5D Temporal da alturas y volúmenes que faltan en las huellas; aquí apareció la biblioteca triangular.
 - **Generador:** usa `arquitectura.js` y `descargar_overture.py` del PR 16 sin cambios. `exportar-nodo.mjs` exporta sin navegador.
 - **Alcance en Salones UAM:** `zonas.mjs` y la capa de alturas sirven para sus planteles generados.
+
+## Publicación de todas las escuelas superiores del IPN · 24 de diciembre de 2026
+
+- **Integrado:** escuelas de Zacatenco, Ticomán y Santo Tomás, UPIIG y los ajustes de ESCOM (puentes 1 y 2), Culhuacán, Ticomán, Zacatenco (UDI y límite con ESIT) y UPIBI (tres anexos).
+- **`fachada` en `correspondencia.json`:** si es texto (`paneles`, `modulo`) la dibuja `edificioDetallado` (CICS Milpa Alta); si es objeto, `cuerpoConFachada` (Santo Tomás).
+- **`opciones`:** `banquetaExterior` y `pretilDentro` quedan activas también en los cuatro ESIME, UPIBI, UPIICSA y UPIITA, con GLB y planos exportados de nuevo.
+- **App Android:** incluye ESCOM, ESIA Tecamachalco, los cuatro ESIME, UPIBI, UPIICSA, UPIITA y UPIIG. Las demás escuelas sólo están en la web.
+- **Alcance en Salones UAM:** ninguno.

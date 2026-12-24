@@ -84,6 +84,7 @@ export async function construir(slug, {soloBase = false} = {}) {
   if (plantel.propio) throw new Error(`${slug} tiene generador propio: node ${plantel.propio}`);
   const carpeta = path.join(raiz, `campus-${slug}`);
   const osm = JSON.parse(await fs.readFile(path.join(carpeta, 'osm.json'), 'utf8'));
+  const deRespaldo = osm.fuente.includes('Politécnico Open World'); // escuelas de Zacatenco (extraer-osm-respaldo.mjs)
   const corr = JSON.parse(await fs.readFile(path.join(carpeta, 'correspondencia.json'), 'utf8').catch(() => '{}'));
   // Observaciones de la imagen aérea (muestreo-aereo.js) y revisión por 50 zonas (detalles-zonas.json).
   const aerea = await fs.readFile(path.join(carpeta, 'referencia-aerea.json'), 'utf8').then(JSON.parse, () => null);
@@ -129,10 +130,9 @@ export async function construir(slug, {soloBase = false} = {}) {
 
   for (const e of corr.edificios ?? []) {
     // Sin huella en OSM: polígono en metros locales tomado de otra fuente, que se declara en fuenteHuella.
-    const poligonos = e.poligono ? [{exterior: e.poligono, interiores: []}] : [];
+    const poligonos = e.poligono ? [{exterior: e.poligono.map(p => p.map(redondear)), interiores: []}] : [];
     const niveles = [];
     // Construcción que OSM no traza: huella aproximada en metros del modelo, con su fuente en `nota` (p. ej. la lámina del plantel).
-    if (e.poligono) poligonos.push({exterior: e.poligono.map(p => p.map(redondear)), interiores: []});
     for (const id of e.osm ?? []) {
       const fuente = porOsm.get(id);
       if (!fuente) throw new Error(`${slug}: ${id} no está en osm.json`);
@@ -222,7 +222,7 @@ export async function construir(slug, {soloBase = false} = {}) {
     const pisosOsm = nivelesOsm(t);
     // Sin dato de niveles: dos pisos estimados, o uno si la construcción mide menos de 150 m².
     // Las huellas detectadas por computadora (Overture) no dicen qué son: se dibujan bajas.
-    const detectada = elemento.osm.startsWith('overture/');
+    const detectada = deRespaldo && elemento.osm.startsWith('overture/');
     const pisosEstimados = detectada || enPredio.reduce((s, p) => s + area(p.exterior), 0) < 150 ? 1 : 2;
     edificios.push({
       id: `osm-${elemento.osm.replace('/', '-')}`,
@@ -416,7 +416,7 @@ export async function construir(slug, {soloBase = false} = {}) {
     fuentes: {
       osm: {base: osm.baseOsm, licencia: osm.licencia, ...(osm.distribucion ? {distribucion: osm.fuente} : {})},
       croquis: croquis.fuente,
-      nota: osm.elementos.some(e => e.osm.startsWith('plano/')) ? 'Construcciones de la planta de conjunto oficial del plantel; caminos de alrededor de OpenStreetMap (ODbL). Alturas de un entrepiso estimado de 3.4 m. Sin levantamiento de campo.' : 'Huellas, superficies y caminos derivados de OpenStreetMap (ODbL). Nombres e IDs del croquis del plantel. Alturas de un entrepiso estimado de 3.4 m. Sin levantamiento de campo.',
+      nota: deRespaldo && osm.elementos.some(e => e.osm.startsWith('plano/')) ? 'Construcciones de la planta de conjunto oficial del plantel; caminos de alrededor de OpenStreetMap (ODbL). Alturas de un entrepiso estimado de 3.4 m. Sin levantamiento de campo.' : 'Huellas, superficies y caminos derivados de OpenStreetMap (ODbL). Nombres e IDs del croquis del plantel. Alturas de un entrepiso estimado de 3.4 m. Sin levantamiento de campo.',
       ...(aerea ? {aerea: aerea.fuente, ...(aerea.resumen ? {aereaResumen: aerea.resumen} : {})} : {}),
       ...(plantel.nota ? {predio: plantel.nota} : {}),
     },
