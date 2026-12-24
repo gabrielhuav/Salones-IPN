@@ -243,7 +243,26 @@ export async function construir(slug) {
     extras.push({p: c, ancho: /vehic|port[oó]n|salida/i.test(el.id + ' ' + (el.nombre || '')) ? 7 : 3.5, tipo: /vehic|port[oó]n|salida/i.test(el.id + ' ' + (el.nombre || '')) ? 'servicio' : 'peatonal', delCroquis: el.id});
   }
   const barda = plantel.sinBarda || (plantel.poligono && !plantel.conBarda) ? null : calcularBarda(predio, caminosCompletos, {extras});
-  if (barda && corr.barda) Object.assign(barda, corr.barda);
+  if (barda && corr.barda) {
+    const {abiertas, ...cambios} = corr.barda;
+    Object.assign(barda, cambios);
+    // abiertas: rectángulos [x0, z0, x1, z1] sin barda, como el paso de un puente entre dos manzanas del mismo predio.
+    if (abiertas) barda.tramos = barda.tramos.flatMap(t => {
+      const libre = q => !abiertas.some(([x0, z0, x1, z1]) => q[0] > x0 && q[0] < x1 && q[1] > z0 && q[1] < z1);
+      const sale = []; let actual = null;
+      for (let i = 1; i < t.length; i++) {
+        const [a, b] = [t[i - 1], t[i]], n = Math.max(1, Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / 0.5));
+        for (let k = 0; k < n; k++) {   // pasos de medio metro; sólo se guardan los vértices y los puntos de corte
+          const p = [k, k + 1].map(j => [a[0] + (b[0] - a[0]) * j / n, a[1] + (b[1] - a[1]) * j / n].map(v => Math.round(v * 100) / 100));
+          if (!libre(p[0]) || !libre(p[1])) { actual = null; continue; }
+          if (!actual) sale.push(actual = [p[0]]);
+          if (actual.lado === i) actual.pop();
+          actual.push(p[1]); actual.lado = i;
+        }
+      }
+      return sale.map(s => [...s]);
+    });
+  }
   const cajonesOsm = calcularCajones(superficies, edificios);
   const anexosZonas = detalles?.anexosObservados ?? [];
   const superficiesExtra = detalles?.superficiesExtra ?? [];
