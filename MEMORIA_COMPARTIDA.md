@@ -103,3 +103,12 @@ Petición de Gabriel: que los ocho planteles coincidan entre la app Android y Gi
 - **Correcciones detectadas en la validación visual:** se reubicaron dentro del polígono `data.site` dos setos poniente y un extremo de hilera (`referencia-zona-1.js`) y un árbol sureste (`referencia-zona-3.js`) que quedaban fuera de la barda perimetral; además se ajustaron las coordenadas de `OBSERVADO` en `fachadas-vista.js` (`LAB` 6 paneles solares al oriente de los lucernarios, `1` y `GOB`) para que ninguna pieza se omita silenciosamente.
 - **Evidencia:** `ESCOM_IPN.glb` **4.02 MB** (`4 015 308` bytes; sin marca `3.90 MB`), BBox global exacto `[-150, 155] × [-185, 170]`, `extensionsUsed: ['KHR_materials_unlit']`. Todos los verificadores y los 41 assets en APK/AAB comprobados byte a byte.
 - **Alcance en Salones UAM:** la unificación aplica a ESCOM en Salones IPN. En Salones UAM, la capa de vista de Azcapotzalco sigue siendo sólo web salvo que en su repositorio decidan adoptar el mismo horneado de `InstancedMesh` y tonos `AZOTEAS`.
+
+## ESIME Azcapotzalco al detalle de las unidades UAM · 24 de diciembre de 2026
+
+Petición de Gabriel: que cada campus del IPN tenga el detalle de los de la UAM, con mejoras muy visibles y revisión en 50 zonas. Rama `detalle/esime-azcapotzalco`. Registro por zona en [campus-esime-azcapotzalco/REVISION_50_ZONAS_2026-12-24.md](campus-esime-azcapotzalco/REVISION_50_ZONAS_2026-12-24.md).
+
+- **Qué cambió.** Volúmenes, cubiertas y fachadas propias en los edificios 1 a 6, 8 y 10; once construcciones que OSM no traza; reja, accesos, andadores, patios y cancha cubierta. El GLB pasa de 49,028 a 117,821 triángulos (Lerma tiene 117,843). IDs, huellas, georreferencia y encuadre sin cambios.
+- **Regla de fuentes.** Google Maps y Street View sólo se consultaron a la vista. Las posiciones salen de OSM, de los datos ya derivados de Esri y de relaciones entre huellas.
+- **Código común.** `construir-maqueta.mjs` y `escena.js` aceptan un detalle por plantel opcional; el visor muestra un aviso fijo de copyright en todos.
+- **Alcance en Salones UAM.** Los datos son de este plantel. La comprobación de piezas flotantes de `verificar-detalle.mjs` puede servir en Salones UAM si allí se decide usarla.
