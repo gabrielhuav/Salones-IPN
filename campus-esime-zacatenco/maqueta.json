@@ -2247,7 +2247,90 @@
  "arboles": [],
  "entorno": {
   "nota": "Derivado de la geometría de OSM con reglas fijas y de observaciones de imagen aérea (arbolado, pasto, pavimento, tono de azotea y revisión por 50 zonas), sin visita: la barda, las líneas de juego y los cajones son aproximaciones.",
-  "barda": null,
+  "barda": {
+   "alto": 2.35,
+   "grueso": 0.28,
+   "tramos": [
+    [
+     [
+      152.28,
+      -130.49
+     ],
+     [
+      162.12,
+      -105.75
+     ]
+    ],
+    [
+     [
+      162.12,
+      -105.75
+     ],
+     [
+      162.87,
+      -74.28
+     ]
+    ],
+    [
+     [
+      163.08,
+      -65.29
+     ],
+     [
+      163.49,
+      -47.81
+     ]
+    ],
+    [
+     [
+      164.81,
+      8.13
+     ],
+     [
+      167.61,
+      127.02
+     ]
+    ],
+    [
+     [
+      167.82,
+      136.01
+     ],
+     [
+      168.14,
+      149.5
+     ]
+    ],
+    [
+     [
+      168.26,
+      154.49
+     ],
+     [
+      168.43,
+      161.98
+     ]
+    ],
+    [
+     [
+      168.94,
+      183.46
+     ],
+     [
+      169.47,
+      205.94
+     ]
+    ]
+   ],
+   "accesos": [],
+   "reja": {
+    "murete": 0.48,
+    "colorMurete": "#c6beb0",
+    "color": "#741d3c",
+    "paneles": true
+   },
+   "supuesto": "Frentes aproximados de Zacatenco. Se interrumpen en caminos, edificios y accesos cartografiados. Medidas ilustrativas, sin comprobación de campo."
+  },
   "arbolesIlustrativos": [],
   "arbolesObservados": [
    [
@@ -13617,14 +13700,14 @@
      0
     ],
     [
-     87.485,
-     150.718,
+     88.65,
+     144.323,
      0.23,
      0
     ],
     [
-     86.393,
-     155.601,
+     85.945,
+     158.061,
      0.28,
      1
     ],
@@ -79580,28 +79663,67 @@
        0,
        1,
        0,
-       11,
-       2.8
+       5,
+       2.88
       ]
      ],
      [
       "c",
       "verdeMalla",
       61.11,
-      39.14,
+      30.89,
       2.1,
       0.06,
-      28,
+      11.5,
       0.06
      ],
      [
       "c",
       "malla",
       61.11,
-      39.14,
+      30.89,
       0.05,
       0.02,
-      28,
+      11.5,
+      2.05
+     ],
+     [
+      "t",
+      "verdeMalla",
+      61.11,
+      45.64,
+      0,
+      0.05,
+      0.05,
+      2.2,
+      6,
+      [
+       1,
+       0,
+       1,
+       0,
+       4,
+       2.5
+      ]
+     ],
+     [
+      "c",
+      "verdeMalla",
+      61.11,
+      49.39,
+      2.1,
+      0.06,
+      7.5,
+      0.06
+     ],
+     [
+      "c",
+      "malla",
+      61.11,
+      49.39,
+      0.05,
+      0.02,
+      7.5,
       2.05
      ],
      [
@@ -79636,7 +79758,7 @@
       "c",
       "remate",
       61.21,
-      38.74,
+      34.14,
       1.7,
       0.05,
       2.6,
@@ -79646,7 +79768,7 @@
       "r",
       "TALLER PESADOS 1\nINGENIERIA EN\nSISTEMAS AUTOMOTRICES",
       61.27,
-      38.74,
+      34.14,
       1.75,
       2.5,
       1.6,

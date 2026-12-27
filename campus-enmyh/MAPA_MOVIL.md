@@ -1,13 +1,16 @@
 # ENMyH · mapa móvil
 
-El plano y el modelo de ENMyH cumplen el contrato de la app, que todavía no lista este plantel. Este plantel no tiene red peatonal ni galería de reconocimiento, así que no ofrece rutas ni cámara. El plano y el modelo se generan con [generador-planteles](../generador-planteles/README.md) y conservan los identificadores del [croquis web](index.html).
+La app muestra ENMyH en las vistas Mapa, 2D y 3D, sin rutas ni cámara en este mapa. El plano y el modelo se generan con [generador-planteles](../generador-planteles/README.md) y conservan los identificadores del [croquis web](index.html).
 
 ## Fuentes y precisión
 
 - **Geometría.** Huellas, superficies, caminos y árboles de Overture Maps 2026-12-16.0 (S3 público de la Overture Maps Foundation), que redistribuye OpenStreetMap y añade construcciones detectadas por Microsoft y Google. ODbL 1.0 · © colaboradores de OpenStreetMap, Overture Maps Foundation · Microsoft ML Buildings (ODbL) · Google Open Buildings (CC BY 4.0) · https://docs.overturemaps.org/attribution/. [Extracto](osm.json).
 - **Identificación.** El plano oficial da una clave a cada edificio. OSM nombra Gobierno, Posgrado, Biblioteca, Gimnasio, Laboratorios y Aulas, Farmacia y las aulas provisionales, en la misma disposición. El plano separa en la huella de Gobierno el cuerpo 04 (Gobierno) y el 70 (laboratorios), y llama «60, edificio de aulas» al que la escuela y OSM llaman hoy Posgrado.
+- **Imagen aérea.** Esri World Imagery (Esri, Vantor, Earthstar Geographics, GIS User Community), z19, consulta del 2026-12-27. Se estiman 159 árboles, las manchas de pasto y pavimento y el tono de 17 azoteas. Son estimaciones. La imagen no se guarda. [Datos derivados](referencia-aerea.json).
 - **Alturas.** Entrepiso estimado de 3.4 m, el mismo que ESCOM. Cada construcción indica de dónde sale su número de niveles.
-- **Georreferencia.** Proyección local equirectangular con origen en 19.5126283, -99.1379275. El plano y el GLB coinciden con OSM por construcción, por lo que no hay residuos internos que informar. La exactitud absoluta depende del trazado de OSM y no se contrastó con imagen ni con medidas de campo.
+- **Georreferencia.** Proyección local equirectangular con origen en 19.5126283, -99.1379275. El plano y el GLB comparten el mismo encuadre. El contraste aéreo permite estimar acabados y vegetación. La precisión de las huellas depende de la cartografía de origen y falta comprobarla en campo.
+
+[Revisión por zonas y pendientes de campo](../generador-planteles/REVISION_50_ZONAS_2026-12-27.md)
 
 ## Archivos
 

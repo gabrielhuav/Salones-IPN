@@ -8,22 +8,28 @@ La [revisión de 100 zonas](CONTRASTE_MAPS_100_ZONAS.md) permite buscar un aula,
 
 | Clave | Lugar | Cómo reconocerlo |
 | --- | --- | --- |
-| 1 | Gobierno | Planta casi cuadrada junto al estacionamiento. La biblioteca, Gestión Escolar, el consultorio médico y el auditorio están en planta baja. |
-| 2 | Laboratorios de Ciencia Básica | Edificio octagonal a la izquierda del conjunto de aulas. |
-| 3 | Aulas 1 a 26 | Dos alas paralelas en el centro del croquis. |
-| 4 | Planta Piloto | Cuerpo alargado entre el Edificio 3 y las canchas. Alberga los laboratorios avanzados. |
+| 1 | Gobierno | Junto al estacionamiento norte. La biblioteca, Gestión Escolar, el consultorio médico y el auditorio están en planta baja. |
+| 2 | Laboratorios de Ciencia Básica | Edificio alargado entre Gobierno y Aulas, con un patio en el extremo oriente. |
+| 3 | Aulas 1 a 26 | Dos cuerpos con patios, paralelos a Laboratorios. |
+| 4 | Planta Piloto | Nave al suroeste de Aulas. Alberga los laboratorios avanzados. |
 | 5 | Aulas provisionales 27 a 32 | La clave pública agrupa los módulos de infraestructura 61 y 62. |
 | 6 | Talleres y CAE | El plano de Talleres identifica al centro el CAE Carlos Casas Campillo. |
-| A | Acceso vehicular | Flecha de aproximación en el extremo superior derecho. |
-| B | Campo deportivo | Superficie a la derecha de las canchas. |
-| C | Canchas | Sector deportivo próximo a la Planta Piloto. |
-| D | Estacionamiento | Sector rotulado a la derecha de Gobierno. |
+| A | Acceso vehicular | Entrada norte por avenida Acueducto. |
+| B | Campo deportivo | Campo de futbol al norte de las canchas. |
+| C | Canchas | Basquetbol, frontenis y voleibol al este de la pista. |
+| D | Estacionamiento | Al oeste de Gobierno y Laboratorios. |
 
 ## Fuente y alcance
 
-El Instituto Politécnico Nacional publica el plano y la relación de usos de los edificios en *Un recorrido por nuestra Unidad*. Las letras A–D proceden de la leyenda impresa de la lámina. Consulta del 4 de diciembre de 2026. [Instalaciones de UPIBI](https://www.upibi.ipn.mx/conocenos/instalaciones.html) · [Plano de ubicación de UPIBI](https://upibi.ipn.mx/assets/files/upibi/assets/uploads/mapaubicacion_600x600_transformed_1.jpeg).
+El [directorio de instalaciones de UPIBI](https://www.upibi.ipn.mx/conocenos/instalaciones.html) y el [plano de ubicación](https://upibi.ipn.mx/assets/files/upibi/assets/uploads/mapaubicacion_600x600_transformed_1.jpeg) identifican los edificios 1 a 6. En la lámina consultada el 27 de diciembre de 2026, Laboratorios y Aulas se extienden en paralelo. Las letras A–D son referencias propias del croquis web.
 
-El dibujo usa un marco local de 600 × 270 unidades, con origen arriba a la izquierda. Se trazaron a mano los volúmenes numerados y las referencias exteriores de la lámina principal. Las huellas son aproximadas, en particular la unión de las dos alas del Edificio 3 y la extensión de los espacios B–D. Los planos por planta documentan dos niveles en Gobierno, Laboratorios, Aulas y Planta Piloto. Las alturas del visor son esquemáticas. Las dimensiones reales, la posición de las puertas y la operación actual del acceso vehicular requieren verificación en sitio.
+El [croquis](mapa.js) usa los contornos exteriores de la [maqueta](maqueta.json), con el norte arriba. Cada metro de la maqueta equivale a 0.4 unidades del marco de 600 × 270. El origen de la maqueta cae en (300, 135) del croquis. Las huellas y el predio proceden de [OpenStreetMap](osm.json), © colaboradores de OpenStreetMap, [ODbL 1.0](https://www.openstreetmap.org/copyright). La [revisión por zonas](REVISION_50_ZONAS_DETALLE_2026-12-24.md) documenta los exteriores y el uso de Esri World Imagery.
+
+El croquis reúne los cinco cuerpos de Laboratorios y los dos de Aulas en un polígono por edificio. La maqueta conserva los once identificadores de OSM asociados a los seis edificios y los patios interiores. El CIIEMAD aparece como referencia de fondo. Las alturas del relieve son esquemáticas. Falta confirmar en sitio los niveles de Talleres, los accesos y el reparto de las aulas provisionales entre los módulos 61 y 62.
+
+## Comprobación
+
+Después de regenerar la maqueta con `node generador-planteles/construir-maqueta.mjs upibi`, ejecutar `node campus-upibi/verificar-detalle.mjs`. Comprueba los diez destinos, la correspondencia de las alas y sus rótulos, el predio, el arbolado y el detalle de las 50 zonas.
 
 ## Mapa móvil
 

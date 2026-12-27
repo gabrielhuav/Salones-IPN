@@ -17,7 +17,8 @@ Consulta: 24 de diciembre de 2026. Lo que no sale de una fuente está marcado co
 
 - **Contornos.** Trazo propio, medido a ojo sobre Esri World Imagery (Esri, Maxar, Earthstar Geographics), nivel 18, unos 0.57 m por píxel. La fecha de captura no se indica. Error de trazo estimado: 1 a 3 m, más el desplazamiento de la propia imagen. **No se guarda ninguna imagen.**
 - **Vegetación y tierra.** Clasificación por color de la misma imagen. La mancha arbolada es observada; el lugar y tamaño de cada copa son aproximados.
-- **OpenStreetMap** no tenía edificios del campus el 24 dic 2026. Sólo se usó para contrastar la carretera 199: coincide con la imagen a unos 4 m. © colaboradores de OpenStreetMap, ODbL.
+- **Revisión del 27 de diciembre de 2026.** En [Esri World Imagery](https://server.arcgisonline.com/arcgis/rest/services/World_Imagery/MapServer) al nivel 18 se distinguen paños de diferente tono en la cancha de usos múltiples (Z03) y una franja transversal en la explanada sur (Z46–Z49). Se modela el tono aproximado dentro de cada losa. La imagen no permite atribuir las variaciones a una demarcación deportiva o a cajones. El nivel 19 carecía de imagen utilizable en esta consulta.
+- **OpenStreetMap** no tenía edificios del campus en las consultas del 24 y 27 dic 2026. Sólo se usó para contrastar la carretera 199: coincide con la imagen a unos 4 m. © colaboradores de OpenStreetMap, ODbL.
 - **Google Maps** se consultó únicamente como referencia visual. No se calcó ni se copió nada de ahí.
 
 ### Predio

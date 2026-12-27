@@ -2,10 +2,10 @@
 window.MAPA_IPN = {
  "nombre": "CICS Milpa Alta",
  "titulo": "Centro Interdisciplinario de Ciencias de la Salud, Unidad Milpa Alta",
- "descripcion": "Ubica los cinco edificios y las áreas exteriores del CICS Unidad Milpa Alta. Posiciones, medidas y rumbo aproximados: no hay plano público del plantel. Los nombres de los cinco edificios sí tienen fuente; qué volumen es cuál está por confirmar.",
- "fuente": "https://sic.cultura.gob.mx/ficha.php?table=universidad&table_id=3581",
- "atribucion": "Ver el Manual de Organización del CICS",
- "urlAtribucion": "https://www.cicsma.ipn.mx/conocenos/manual-de-organizaci%C3%B3n.pdf",
+ "descripcion": "Croquis ilustrativo con medidas y rumbo aproximados. La ubicación de edificios y canchas difiere de la imagen aérea. Los nombres tienen fuente, pero falta identificar cada edificio en el terreno. No lo uses para trazar rutas.",
+ "fuente": "https://www.cicsma.ipn.mx/conocenos/manual-de-organizaci%C3%B3n.pdf",
+ "atribucion": "Vía de servicio © colaboradores de OpenStreetMap",
+ "urlAtribucion": "https://www.openstreetmap.org/copyright",
  "ancho": 800,
  "alto": 640,
  "contorno": [
@@ -59,6 +59,21 @@ window.MAPA_IPN = {
    "altura": 0,
    "etiqueta": [374,476],
    "detalle": "Calle de concreto vista en fotos oficiales. Trazo aproximado."
+  },
+  {
+   "id": "servicio-oeste",
+   "nombre": "Vía de servicio poniente",
+   "tipo": "andador",
+   "corto": "",
+   "poligono": [
+    [5.8,281.5],
+    [136.8,287.3],
+    [137.2,277.3],
+    [6.2,271.5]
+   ],
+   "altura": 0,
+   "etiqueta": [71.5,279.4],
+   "detalle": "Tramo de la vía 861038641 de OpenStreetMap. Se representa hasta el talud del esquema. No se conoce si está abierta al público."
   },
   {
    "id": "circuito-biologico",

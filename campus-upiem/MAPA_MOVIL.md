@@ -1,16 +1,19 @@
 # UPIEM · mapa móvil
 
-Los archivos cumplen el contrato de la app para las vistas Mapa, 2D y 3D, pero UPIEM todavía no está integrado en la app Android ni en el sitio web. Este plantel no tiene red peatonal ni galería de reconocimiento, así que no ofrece rutas ni cámara. El plano y el modelo se generan con [generador-planteles](../generador-planteles/README.md) y conservan los identificadores del [croquis web](index.html).
+La app muestra UPIEM en las vistas Mapa, 2D y 3D, sin rutas ni cámara en este mapa. El plano y el modelo se generan con [generador-planteles](../generador-planteles/README.md) y conservan los identificadores del [croquis web](index.html).
 
 ## Fuentes y precisión
 
 - **Geometría.** OpenStreetMap, por los respaldos de Politécnico Open World (construcciones al 2026-12-05; caminos al 2026-12-04) y la planta de conjunto oficial de la UPIEM (RFI 09-17519-8); completado con Overture Maps 2026-12-16.0 (OpenStreetMap). Las superficies con identificador «croquis/…» se colocaron a mano entre las huellas y son aproximadas. Datos de OSM, Google Open Buildings y Microsoft ML Buildings bajo ODbL 1.0, © colaboradores de OpenStreetMap. [Extracto](osm.json) · [Lectura de la planta oficial](plano-conjunto.json) · [Licencia](https://www.openstreetmap.org/copyright).
 - **Identificación.** Planta de conjunto oficial de la UPIEM (RFI 09-17519-8): números, usos y huellas. OSM no traza ninguna de estas construcciones en el respaldo.
-- **Arbolado.** Las 13 copas candidatas y su altura salen de los mapas de altura de dosel de 1 m de Meta y World Resources Institute (CC BY 4.0), con imagen del 10 de abril de 2020. Marcan masas arboladas reales; cada tronco es una estimación. No se muestreó Esri World Imagery: los tonos de azotea son aproximados. La maqueta dibuja 8. [Datos derivados](referencia-aerea.json).
+- **Vegetación y suelo.** Las 13 copas candidatas y su altura salen de los mapas de altura de dosel de 1 m de Meta y World Resources Institute (CC BY 4.0), con imagen del 10 de abril de 2020. Las manchas de pasto y pavimento se estiman con Esri. Esri World Imagery (Esri, Vantor, Earthstar Geographics, GIS User Community), z19, consulta del 2026-12-27. Se midió el tono de 14 azoteas. Las demás conservan el acabado anterior. Las sombras y las copas limitan la lectura. [Datos derivados](referencia-aerea.json).
 - **Detalle.** Detalle fino de la UPIEM por 50 zonas. Planta, números y usos de la planta de conjunto oficial; las fachadas son ilustrativas porque no se encontró ninguna foto de la escuela. Sin levantamiento de campo. [Piezas y fuente de cada una](detalle-50-zonas.json).
 - **Alturas.** Entrepiso estimado de 3.4 m, el mismo que ESCOM. Cada construcción indica de dónde sale su número de niveles.
-- **Georreferencia.** Proyección local equirectangular con origen en 19.498102, -99.1429442. La planta oficial no trae coordenadas: se colocó respecto a los caminos de OSM y se comprobó contra huellas de Microsoft y Google, que coinciden sin mover nada. Queda una incertidumbre de unos 2 m en la posición y unos 0.2 m en las medidas. La exactitud absoluta depende del trazado de OSM y no se contrastó con imagen ni con medidas de campo.
+- **Georreferencia.** Proyección local equirectangular con origen en 19.498102, -99.1429442. La planta oficial no trae coordenadas: se colocó respecto a los caminos de OSM y se comprobó contra huellas de Microsoft y Google, que coinciden sin mover nada. Queda una incertidumbre de unos 2 m en la posición y unos 0.2 m en las medidas. El contraste aéreo permite estimar acabados y vegetación. La precisión de las huellas depende de la cartografía de origen y falta comprobarla en campo.
+- **Cerramiento.** 11 tramos de reja con murete. [Trazos, vanos y límites de la estimación](../campus-zacatenco/FUENTES.md).
 - **Predio.** Lindero de la planta de conjunto oficial de la UPIEM (6 526.56 m²), colocado respecto a los caminos de OSM y comprobado contra huellas de Microsoft y Google; unos 2 m de incertidumbre.
+
+[Revisión por zonas y pendientes de campo](../generador-planteles/REVISION_50_ZONAS_2026-12-27.md)
 
 ## Archivos
 

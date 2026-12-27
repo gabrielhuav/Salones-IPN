@@ -1,6 +1,6 @@
 # UPIIH · mapa móvil
 
-Los archivos siguen el contrato de los demás planteles, pero UPIIH todavía no está en la app. Integrarla requiere agregar el plantel al selector, copiar los recursos y ampliar la comprobación de los ocho planteles en `.github/workflows/ci.yml`.
+Android incluye la UPIIH en el selector de 32 planteles. Gradle copia el GLB con marca, las dos variantes del plano y la georreferencia. El modelo y los dos planos se exportaron desde el visor en Chrome con WebGL.
 
 | Archivo | Contenido |
 | --- | --- |

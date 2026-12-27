@@ -28,7 +28,9 @@ function consultaDe(plantel) {
   if (plantel.areas) {
     const zonas = plantel.areas.map(a => `way(${a.split('/')[1]});`).join('');
     return `[out:json][timeout:120];(${zonas})->.zonas;.zonas out geom;.zonas map_to_area->.a;(` +
-      FILTROS.map(f => `${f}(area.a);`).join('') + adicionalesDe(plantel) + ');out geom;';
+      FILTROS.map(f => `${f}(area.a);`).join('') +
+      (plantel.avenidas ? 'way["highway"]["name"~"Luis Enrique Erro|Juan de Dios Bátiz"](area.a);' : '') +
+      adicionalesDe(plantel) + ');out geom;';
   }
   const poly = plantel.poligono.map(([lat, lon]) => `${lat} ${lon}`).join(' ');
   return `[out:json][timeout:120];(` + FILTROS.map(f => `${f}(poly:"${poly}");`).join('') + adicionalesDe(plantel) + ');out geom;';

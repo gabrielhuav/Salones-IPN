@@ -16,7 +16,7 @@ Escuela Superior de Economía del IPN, en Plan de Agua Prieta, Casco de Santo To
 ## Qué es aproximado
 
 - **Contorno norte.** OSM no incluye Posgrado en el predio; ese tramo sale del plano.
-- **Techumbre de las canchas.** Se deduce de una huella de Google y de la letra I del plano; falta confirmarla.
+- **Techumbre de las canchas.** El contraste del 27 de diciembre mostró las canchas abiertas. Se retiró la cubierta supuesta.
 - **Fachadas** de Almacenes, Cafetería, Usos Múltiples, Auditorio y módulos: no hallé foto exterior.
 - **Árboles.** Marcan masas reales; cada tronco es una estimación. Autos y personas son decorativos.
 

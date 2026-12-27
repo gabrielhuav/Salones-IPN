@@ -7,7 +7,10 @@ import {proyeccion} from './geometria.mjs';
 const slug = new URLSearchParams(location.search).get('plantel') || 'upiita';
 const m = await fetch(`../campus-${slug}/maqueta.json`, {cache: 'no-store'}).then(r => r.json());
 const {plano: E, origen} = m.unidad, pr = proyeccion(origen);
-const Z = 19, N = 2 ** Z, T = 256, MPP = 156543.03392 * Math.cos(origen[0] * Math.PI / 180) / N;
+// Para predios grandes y para zonas sin cobertura a z19.
+const Z = Number(new URLSearchParams(location.search).get('z') || 19);
+if (![17, 18, 19].includes(Z)) throw new Error('Usa z=17, 18 o 19');
+const N = 2 ** Z, T = 256, MPP = 156543.03392 * Math.cos(origen[0] * Math.PI / 180) / N;
 const tesela = ([lat, lon]) => [(lon + 180) / 360 * N, (1 - Math.log(Math.tan(lat * Math.PI / 180) + 1 / Math.cos(lat * Math.PI / 180)) / Math.PI) / 2 * N];
 const [ax, ay] = tesela(pr.aGrados([E.xMin - 12, E.zMin - 12])), [bx, by] = tesela(pr.aGrados([E.xMax + 12, E.zMax + 12]));
 const x0 = Math.floor(ax), x1 = Math.floor(bx), y0 = Math.floor(ay), y1 = Math.floor(by), W = (x1 - x0 + 1) * T, H = (y1 - y0 + 1) * T;
@@ -81,7 +84,7 @@ function calcular(d = mejor.d) {
     const ext = anillos.filter(a => ar(a) > 45).map(a => ({exterior: a, interiores: []})), hue = anillos.filter(a => ar(a) < -45);
     for (const h of hue) { const c = ext.filter(p => dentro(...h[0], p.exterior)).sort((p, q) => ar(p.exterior) - ar(q.exterior))[0]; if (c) c.interiores.push(h); } return ext; };
   const cuenta = [0, 0, 0, 0, 0, 0, 0, 0]; for (const c of clase) cuenta[c]++;
-  const r = window.resultado = {fuente: `Esri World Imagery (Esri, Maxar, Earthstar Geographics), z19, consulta del ${new Date().toISOString().slice(0, 10)}`,
+  const r = window.resultado = {fuente: `Esri World Imagery (Esri, Vantor, Earthstar Geographics, GIS User Community), z${Z}, consulta del ${new Date().toISOString().slice(0, 10)}`,
     nota: 'Estimaciones visuales derivadas de la imagen con muestreo-aereo.js; no son un levantamiento ni un inventario. La imagen no se guarda.',
     desfaseOsmImagen: d, azoteas, sinTono, copas, pasto: agrupar(manchas(pasto)), pavimento: agrupar(manchas(pav))};
   const suelo = cuenta[copa] + cuenta[pasto] + cuenta[pav] + cuenta[tierra] + cuenta[sombra];

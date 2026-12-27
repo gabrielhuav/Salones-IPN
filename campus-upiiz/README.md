@@ -2,7 +2,7 @@
 
 Plano 2D, maqueta 3D y croquis web de la Unidad Profesional Interdisciplinaria de Ingeniería, Campus Zacatecas, del IPN. Calle Circuito del Gato 202, Ciudad Administrativa, 98160 Zacatecas, Zac.
 
-**Las 50 zonas se compararon con satélite a 10 m por píxel, no con imagen aérea.** Las fachadas y varias alturas son aproximadas. [FUENTES.md](FUENTES.md) separa lo que tiene fuente de lo que se supuso.
+La app Android incluye el mapa de UPIIZ. Al contraste inicial con Sentinel a 10 m por píxel se sumó el [muestreo del 27 de diciembre](referencia-aerea.json) con once tonos de Esri. Las fachadas y varias alturas son aproximadas. [FUENTES.md](FUENTES.md) separa lo que tiene fuente de lo que se supuso.
 
 | Archivo | Contenido |
 | --- | --- |
@@ -29,7 +29,5 @@ Los GLB y los PNG se exportan como explica [el generador](../generador-planteles
 
 ## Qué falta
 
-- Contrastar las 50 zonas con imagen aérea de alta resolución.
 - Ver el croquis oficial y las fotografías del IPN para nombres, puertas y fachadas.
 - Confirmar en visita niveles, desniveles y las 12 construcciones sin nombre.
-- Añadir el plantel a la app Android.

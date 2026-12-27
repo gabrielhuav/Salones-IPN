@@ -48,3 +48,7 @@ Los edificios se elevan en unidades visuales. Las láminas distinguen tres nivel
 La app Android muestra UPIITA en las vistas Mapa, 2D y 3D con las mismas huellas de OpenStreetMap de la tabla anterior. [Fuentes, identificación y pendientes del mapa móvil](MAPA_MOVIL.md)
 
 El detalle de fachadas, pasillos, azoteas, patios y accesos se registra zona por zona, con su fuente y lo que es ilustrativo. [Detalle por 50 zonas](DETALLE_50_ZONAS.md)
+
+## Taller Baja SAE · 27 de diciembre de 2026
+
+La zona 08 ya modelaba el taller. Se mantiene el identificador `osm-way-1429062168` para la [nave Baja SAE](https://www.openstreetmap.org/way/1429062168) y se vincula a la Asociación SAE-Minibaja de los anexos 05 y 06 de la guía de 2022. El contorno se trasladó al croquis con una rotación y escala ajustadas a sus 17 vértices de predio (diferencia máxima de una unidad por eje tras redondear). El techo y los colores siguen siendo estimaciones.

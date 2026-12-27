@@ -66,4 +66,4 @@ Se ajustó sobre 10 huellas (afín). El error medio es de 8.82 m y el máximo de
 
 - La lámina no permite medir: ninguna huella de edificio con letra sale de ella.
 - Cada nivel mide 3.4 m por supuesto, salvo casetas y techumbres; ninguna altura se midió.
-- La maqueta es plana. No se consultó Esri World Imagery, porque la red de esta sesión no lo permite, y no hubo visita.
+- La maqueta es plana. El 27 de diciembre se contrastaron acabados y suelo con [Esri World Imagery](referencia-aerea.json) a z19, conservando el dosel de Meta y WRI. [Resultados por zona](../generador-planteles/CONTRASTE_POR_ZONA.md). Falta verificación de campo.

@@ -23,12 +23,14 @@ export const EDIFICIOS = [
   {id: 'gobierno', nombre: 'Edificio de Gobierno', corto: 'G', osm: 'way/324526718', precision: 'dato', niveles: 2, entrepiso: 4.2, pretil: 0.9,
     nivelesFuente: 'Planta baja y primer nivel en la página de instalaciones de la UPIIT. Los metros son supuestos.',
     uso: 'Es la huella mayor. Se identifica con el Edificio de Gobierno por su tamaño y por la dirección; ninguna fuente lo rotula sobre un plano.',
+    // Límite aproximado de la cubierta clara que se distingue dentro de la azotea.
+    cubiertaClara: [[-73,0],[-66,-11],[-58,-15],[-49,-16],[-38,-26],[-21,-10],[-30,-1],[-32,8],[-34,15],[-42,25],[-49,24],[-60,20],[-69,12]],
     contorno: [[-84.9, 3.9], [-78.6, 13.0], [-71.1, 19.2], [-63.0, 24.2], [-52.1, 27.0], [-42.7, 30.0], [-35.1, 33.0], [-29.7, 34.6], [-19.2, 21.4], [-20.3, 19.0], [-17.5, 12.0], [-6.8, 3.8], [-14.3, -8.6], [-8.1, -19.0], [-13.8, -25.2], [-30.4, -40.6], [-40.3, -31.5], [-40.0, -28.4], [-48.4, -27.7], [-56.0, -25.7], [-67.8, -21.0], [-74.9, -14.5], [-71.5, -3.8]]},
   {id: 'norte', nombre: 'Edificio norte', corto: 'N', osm: 'way/324526719', precision: 'dato', niveles: 1, entrepiso: 4.6, pretil: 0.7,
     nivelesFuente: 'Sin dato: un nivel supuesto.', uso: 'Uso por confirmar.',
     contorno: [[-63.4, -52.0], [-50.4, -30.0], [-23.1, -47.7], [-35.8, -68.6]]},
-  {id: 'oriente', nombre: 'Construcción oriente', corto: 'O', osm: 'Google Open Buildings 76F38QF8+CV9V', precision: 'dato', ligera: true, niveles: 1, entrepiso: 3.2, pretil: 0,
-    nivelesFuente: 'Sin dato: un nivel supuesto.', uso: 'Sólo la detecta Google Open Buildings (confianza 0.78). Podría ser la zona de aulas provisionales; falta confirmarlo.',
+  {id: 'oriente', nombre: 'Plataforma oriente', corto: 'O', osm: 'Google Open Buildings 76F38QF8+CV9V', precision: 'aproximado', plataforma: true, niveles: 1, entrepiso: 0.12, pretil: 0,
+    nivelesFuente: 'Plataforma abierta a ras de suelo, espesor supuesto.', uso: 'La huella de Google Open Buildings (confianza 0.78) coincide con las gradas curvas visibles en Esri. Posible ágora.',
     contorno: [[42.5, -16.3], [51.4, -16.8], [51.5, -14.7], [61.5, -15.2], [61.4, -17.2], [67.6, -17.5], [66.5, -40.8], [46.5, -39.9], [47.0, -29.4], [41.9, -29.2]]},
   {id: 'menor-noreste', nombre: 'Construcción menor del lindero norte', corto: '', osm: 'Google Open Buildings 76F38QF8+HJ8J', precision: 'dato', ligera: true, niveles: 1, entrepiso: 2.8, pretil: 0,
     nivelesFuente: 'Sin dato: un nivel supuesto.', uso: 'Volumen de 20 m² que sólo detecta Google Open Buildings (confianza 0.70). Uso por confirmar.',
@@ -38,13 +40,14 @@ export const EDIFICIOS = [
 /** Lo que las fuentes nombran sin decir dónde está. Su lugar es una propuesta. */
 export const SUPERFICIES = [
   {id: 'patio-poniente', nombre: 'Patio poniente', precision: 'aproximado', y: 0.09,
-    nota: 'Microsoft ML Buildings dibuja aquí una mancha clara de 3 074 m² y la toma por construcción; ni OSM ni Google la confirman. Se interpreta como pavimento.',
-    contorno: [[-136, -9.5], [-93, -32.5], [-90.6, -29.8], [-81.8, -8.1], [-89, -5], [-86.4, 2], [-70.2, 41.7], [-79.5, 46], [-82.7, 50.3], [-88.8, 59.8], [-120, 18.5]]},
+    nota: 'Esri muestra piso claro con dos franjas junto a Justo Sierra. La detección de Microsoft se interpreta como pavimento, con continuidad hasta la esquina sur.',
+    franjas: [[[-114, 18], [-105, 12.5], [-79, 54], [-88, 59.5]], [[-103, 11.6], [-100.6, 10.1], [-74.6, 51.6], [-77, 53.1]]],
+    contorno: [[-136, -9.5], [-93, -32.5], [-90.6, -29.8], [-81.8, -8.1], [-89, -5], [-86.4, 2], [-66, 45], [-66, 58], [-55.5, 80.5], [-74, 89], [-83, 73], [-88.8, 59.8], [-120, 18.5]]},
   {id: 'explanada', nombre: 'Explanada frontal', precision: 'aproximado', y: 0.1,
     nota: 'La nombran la página de instalaciones y la memoria 2023. Se coloca entre el edificio y el bulevar; su borde es supuesto.',
     contorno: [[-66, 23], [-29, 33], [-20, 21], [6, 35], [5, 42], [-55, 80.5], [-66, 58]]},
   {id: 'patio-maniobras', nombre: 'Patio de maniobras', precision: 'aproximado', y: 0.09,
-    nota: 'La página de instalaciones lo sitúa en la zona de aulas. Aquí va junto a la construcción oriente, que es una suposición.',
+    nota: 'La página de instalaciones lo sitúa en la zona de aulas. Aquí va entre Gobierno y el ágora, que es una suposición.',
     contorno: [[-5, -7], [-12.5, -9], [-6.5, -19], [-9, -27], [10, -41], [22.5, -21.5], [40, -34], [40, -14], [9, 3]]},
   {id: 'estacionamiento', nombre: 'Estacionamiento', precision: 'aproximado', y: 0.08, asfalto: true,
     nota: 'La memoria 2023 lo menciona con cajones para personas con discapacidad. Se coloca al final del acceso vehicular de OSM; tamaño y cajones supuestos.',
@@ -60,8 +63,8 @@ export const LUMINARIAS = [[-60, 52], [-44, 66], [-14, 50], [-100, -20], [-108, 
 
 export const DOMO = {id: 'domo', nombre: 'Domo', precision: 'aproximado', centro: [-44, -1], radio: 7.5,
   nota: 'La página de instalaciones y la memoria 2023 lo sitúan en la planta baja del Edificio de Gobierno. Lugar, forma y tamaño supuestos.'};
-export const AGORA = {id: 'agora', nombre: 'Ágora', precision: 'aproximado', centro: [-72, 70], radio: 8.5,
-  nota: 'La página de instalaciones muestra un ágora al aire libre, sin decir dónde está. Lugar y forma supuestos.'};
+export const AGORA = {id: 'agora', nombre: 'Ágora', precision: 'aproximado', centro: [56.8, -28], radio: 9.4,
+  nota: 'La UPIIT menciona un ágora al aire libre. Ubicación aproximada por las gradas semicirculares que se ven en Esri hacia Tepeticpac.'};
 export const CASETA = {id: 'caseta', nombre: 'Entrada principal y caseta', precision: 'aproximado', centro: [-22.5, 56.5], giro: -0.569,
   nota: 'La memoria 2024 habla de una caseta de vigilancia en la entrada principal. El lugar sobre el bulevar es supuesto.'};
 /** Puerta del Edificio de Gobierno, hacia la explanada. Supuesta. */

@@ -214,6 +214,9 @@
    "pisos": 4,
    "pisosFuente": "Estimado en cuatro niveles por la sombra en la imagen aérea del 24 de febrero de 2025 y la fotografía de Commons de 2016; por confirmar.",
    "nota": "Código 04 del mapa general. OSM lo llama XHUPC-FM.",
+   "incluye": [
+    "edificio-01"
+   ],
    "poligonos": [
     {
      "exterior": [

@@ -1,6 +1,6 @@
 # UPIIP Palenque · mapa móvil
 
-Archivos con el mismo contrato que los demás planteles, listos para la app. Este plantel todavía no está dado de alta en la app: aquí no hay red peatonal, así que no ofrece rutas.
+La app incluye el plano y la maqueta con marca. Este plantel carece de red peatonal y no ofrece rutas.
 
 | Archivo | Contenido |
 | --- | --- |

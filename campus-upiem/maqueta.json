@@ -26,8 +26,8 @@
   },
   "croquis": "https://upiem.ipn.mx/conocenos/instalaciones.html",
   "nota": "Construcciones de la planta de conjunto oficial del plantel; caminos de alrededor de OpenStreetMap (ODbL). Alturas de un entrepiso estimado de 3.4 m. Sin levantamiento de campo.",
-  "aerea": "Altura de dosel de 1 m de Meta y World Resources Institute (High Resolution Canopy Height Maps, imagen del 10 de abril de 2020, CC BY 4.0)",
-  "aereaResumen": "Las 13 copas candidatas y su altura salen de los mapas de altura de dosel de 1 m de Meta y World Resources Institute (CC BY 4.0), con imagen del 10 de abril de 2020. Marcan masas arboladas reales; cada tronco es una estimación. No se muestreó Esri World Imagery: los tonos de azotea son aproximados.",
+  "aerea": "Altura de dosel de 1 m de Meta y World Resources Institute (High Resolution Canopy Height Maps, imagen del 10 de abril de 2020, CC BY 4.0) y Esri World Imagery (Esri, Vantor, Earthstar Geographics, GIS User Community), z19, consulta del 2026-12-27",
+  "aereaResumen": "Las 13 copas candidatas y su altura salen de los mapas de altura de dosel de 1 m de Meta y World Resources Institute (CC BY 4.0), con imagen del 10 de abril de 2020. Las manchas de pasto y pavimento se estiman con Esri. Esri World Imagery (Esri, Vantor, Earthstar Geographics, GIS User Community), z19, consulta del 2026-12-27. Se midió el tono de 14 azoteas. Las demás conservan el acabado anterior. Las sombras y las copas limitan la lectura.",
   "predio": "Lindero de la planta de conjunto oficial de la UPIEM (6 526.56 m²), colocado respecto a los caminos de OSM y comprobado contra huellas de Microsoft y Google; unos 2 m de incertidumbre."
  },
  "predio": [
@@ -109,7 +109,7 @@
      "interiores": []
     }
    ],
-   "azotea": "#ddd8ce"
+   "azotea": "#f1e3d0"
   },
   {
    "id": "edificio-14",
@@ -297,7 +297,7 @@
      "interiores": []
     }
    ],
-   "azotea": "#ddd8ce"
+   "azotea": "#f4e8d5"
   },
   {
    "id": "edificio-60",
@@ -333,7 +333,7 @@
      "interiores": []
     }
    ],
-   "azotea": "#ddd8ce"
+   "azotea": "#faf4e3"
   },
   {
    "id": "edificio-61",
@@ -369,7 +369,7 @@
      "interiores": []
     }
    ],
-   "azotea": "#ddd8ce"
+   "azotea": "#f5efdc"
   },
   {
    "id": "edificio-62",
@@ -405,7 +405,7 @@
      "interiores": []
     }
    ],
-   "azotea": "#ddd8ce"
+   "azotea": "#f4edda"
   },
   {
    "id": "edificio-63",
@@ -441,7 +441,7 @@
      "interiores": []
     }
    ],
-   "azotea": "#ddd8ce"
+   "azotea": "#fdfdf1"
   },
   {
    "id": "edificio-64",
@@ -477,7 +477,7 @@
      "interiores": []
     }
    ],
-   "azotea": "#ddd8ce"
+   "azotea": "#fdfbee"
   },
   {
    "id": "edificio-65",
@@ -513,7 +513,7 @@
      "interiores": []
     }
    ],
-   "azotea": "#ddd8ce"
+   "azotea": "#fdfcf0"
   },
   {
    "id": "edificio-66",
@@ -549,7 +549,7 @@
      "interiores": []
     }
    ],
-   "azotea": "#ddd8ce"
+   "azotea": "#fdfcf1"
   },
   {
    "id": "edificio-67",
@@ -585,7 +585,7 @@
      "interiores": []
     }
    ],
-   "azotea": "#ddd8ce"
+   "azotea": "#fdfcee"
   },
   {
    "id": "edificio-68",
@@ -621,7 +621,7 @@
      "interiores": []
     }
    ],
-   "azotea": "#ddd8ce"
+   "azotea": "#d5b7a6"
   },
   {
    "id": "edificio-70",
@@ -657,7 +657,7 @@
      "interiores": []
     }
    ],
-   "azotea": "#ddd8ce"
+   "azotea": "#f8f7ec"
   },
   {
    "id": "edificio-71",
@@ -693,7 +693,7 @@
      "interiores": []
     }
    ],
-   "azotea": "#ddd8ce"
+   "azotea": "#e3e3d6"
   },
   {
    "id": "sanitarios-oriente",
@@ -730,7 +730,7 @@
      "interiores": []
     }
    ],
-   "azotea": "#ddd8ce"
+   "azotea": "#fcfaeb"
   }
  ],
  "superficies": [
@@ -1189,7 +1189,130 @@
  ],
  "entorno": {
   "nota": "Derivado de OpenStreetMap, de los planos oficiales del IPN y de la altura de dosel de Meta/WRI, sin visita: las líneas de juego, los cajones y las superficies añadidas a mano son aproximaciones.",
-  "barda": null,
+  "barda": {
+   "alto": 2.35,
+   "grueso": 0.28,
+   "tramos": [
+    [
+     [
+      26.62,
+      -47.95
+     ],
+     [
+      42.01,
+      -40.83
+     ]
+    ],
+    [
+     [
+      42.01,
+      -40.83
+     ],
+     [
+      34.2,
+      -25.3
+     ]
+    ],
+    [
+     [
+      32.19,
+      -21.3
+     ],
+     [
+      31.3,
+      -19.53
+     ]
+    ],
+    [
+     [
+      31.3,
+      -19.53
+     ],
+     [
+      40.27,
+      -14.62
+     ]
+    ],
+    [
+     [
+      40.1,
+      -2.9
+     ],
+     [
+      34.95,
+      6.69
+     ]
+    ],
+    [
+     [
+      20.33,
+      34.38
+     ],
+     [
+      12.23,
+      49.82
+     ]
+    ],
+    [
+     [
+      8.53,
+      56.87
+     ],
+     [
+      5.98,
+      61.72
+     ]
+    ],
+    [
+     [
+      -19.97,
+      50.11
+     ],
+     [
+      -22.65,
+      48.8
+     ]
+    ],
+    [
+     [
+      -30.25,
+      45.07
+     ],
+     [
+      -34.27,
+      43.1
+     ]
+    ],
+    [
+     [
+      -37.42,
+      17.52
+     ],
+     [
+      -41.31,
+      15.72
+     ]
+    ],
+    [
+     [
+      -41.31,
+      15.72
+     ],
+     [
+      -5.06,
+      -62.62
+     ]
+    ]
+   ],
+   "accesos": [],
+   "reja": {
+    "murete": 0.48,
+    "colorMurete": "#c6beb0",
+    "color": "#741d3c",
+    "paneles": true
+   },
+   "supuesto": "Frentes aproximados de Zacatenco. Se interrumpen en caminos, edificios y accesos cartografiados. Medidas ilustrativas, sin comprobación de campo."
+  },
   "arbolesIlustrativos": [],
   "arbolesObservados": [
    [
@@ -1243,7 +1366,281 @@
   ],
   "sueloObservado": {
    "pasto": [],
-   "pavimento": []
+   "pavimento": [
+    {
+     "exterior": [
+      [
+       -7,
+       -55
+      ],
+      [
+       -2,
+       -55
+      ],
+      [
+       16,
+       -46
+      ],
+      [
+       18,
+       -46
+      ],
+      [
+       19,
+       -51
+      ],
+      [
+       21,
+       -51
+      ],
+      [
+       38,
+       -42
+      ],
+      [
+       41,
+       -42
+      ],
+      [
+       42,
+       -40
+      ],
+      [
+       31,
+       -19
+      ],
+      [
+       39,
+       -16
+      ],
+      [
+       39,
+       -12
+      ],
+      [
+       41,
+       -12
+      ],
+      [
+       42,
+       -14
+      ],
+      [
+       43,
+       -10
+      ],
+      [
+       35,
+       8
+      ],
+      [
+       33,
+       9
+      ],
+      [
+       9,
+       56
+      ],
+      [
+       5,
+       56
+      ],
+      [
+       -1,
+       60
+      ],
+      [
+       -3,
+       59
+      ],
+      [
+       -3,
+       54
+      ],
+      [
+       -8,
+       52
+      ],
+      [
+       -7,
+       50
+      ],
+      [
+       -19,
+       44
+      ],
+      [
+       -22,
+       40
+      ],
+      [
+       -17,
+       35
+      ],
+      [
+       -15,
+       35
+      ],
+      [
+       -16,
+       32
+      ],
+      [
+       -20,
+       30
+      ],
+      [
+       -22,
+       38
+      ],
+      [
+       -33,
+       39
+      ],
+      [
+       -35,
+       37
+      ],
+      [
+       -35,
+       26
+      ],
+      [
+       -38,
+       24
+      ],
+      [
+       -35,
+       18
+      ],
+      [
+       -37,
+       18
+      ],
+      [
+       -36,
+       14
+      ],
+      [
+       -38,
+       7
+      ],
+      [
+       -35,
+       2
+      ],
+      [
+       -29,
+       0
+      ],
+      [
+       -30,
+       -6
+      ],
+      [
+       -23,
+       -25
+      ],
+      [
+       -19,
+       -25
+      ],
+      [
+       -18,
+       -23
+      ],
+      [
+       -9,
+       -19
+      ],
+      [
+       -6,
+       -20
+      ],
+      [
+       -8,
+       -23
+      ],
+      [
+       -17,
+       -27
+      ],
+      [
+       -18,
+       -33
+      ],
+      [
+       -11,
+       -33
+      ],
+      [
+       -7,
+       -30
+      ],
+      [
+       -2,
+       -29
+      ],
+      [
+       -2,
+       -33
+      ],
+      [
+       -8,
+       -34
+      ],
+      [
+       -10,
+       -36
+      ],
+      [
+       -10,
+       -39
+      ],
+      [
+       -14,
+       -41
+      ],
+      [
+       -12,
+       -43
+      ],
+      [
+       -12,
+       -46
+      ],
+      [
+       -6,
+       -46
+      ],
+      [
+       11,
+       -37
+      ],
+      [
+       15,
+       -38
+      ],
+      [
+       7,
+       -44
+      ],
+      [
+       -1,
+       -46
+      ],
+      [
+       -2,
+       -48
+      ],
+      [
+       -8,
+       -50
+      ]
+     ],
+     "interiores": []
+    }
+   ]
   },
   "detallesZonas": {
    "fuente": "Revisión por 50 zonas del 2026-12-24 sobre la planta de conjunto oficial; sin imagen aérea.",

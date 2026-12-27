@@ -1,14 +1,16 @@
 # ESIME Azcapotzalco · mapa móvil
 
-La app muestra ESIME Azcapotzalco en las vistas Mapa, 2D y 3D. Este plantel no tiene red peatonal ni galería de reconocimiento, así que no ofrece rutas ni cámara. El plano y el modelo se generan con [generador-planteles](../generador-planteles/README.md) y conservan los identificadores del [croquis web](index.html).
+La app muestra ESIME Azcapotzalco en las vistas Mapa, 2D y 3D, sin rutas ni cámara en este mapa. El plano y el modelo se generan con [generador-planteles](../generador-planteles/README.md) y conservan los identificadores del [croquis web](index.html).
 
 ## Fuentes y precisión
 
 - **Geometría.** Huellas, superficies, caminos y árboles de OpenStreetMap, extracto con base del 2026-12-16. Datos bajo ODbL 1.0, © colaboradores de OpenStreetMap. [Extracto](osm.json) · [Licencia](https://www.openstreetmap.org/copyright).
 - **Identificación.** OSM nombra los edificios con la misma numeración del croquis (1 a 6, 8 y 10). Las posiciones relativas coinciden: 4 y 10 contiguos, 5 y 6 junto a ellos, el 1 en un extremo y Posgrado en su propio predio.
-- **Imagen aérea.** Esri World Imagery (Esri, Maxar, Earthstar Geographics), z19, consulta del 2026-12-23. De ahí salen 281 árboles, las manchas de pasto y pavimento y el tono de 10 azoteas. Son estimaciones; la imagen no se guarda. [Datos derivados](referencia-aerea.json).
+- **Imagen aérea.** Esri World Imagery (Esri, Maxar, Earthstar Geographics), z19, consulta del 2026-12-23. Se estiman 281 árboles, las manchas de pasto y pavimento y el tono de 10 azoteas. Son estimaciones. La imagen no se guarda. [Datos derivados](referencia-aerea.json).
 - **Alturas.** Entrepiso estimado de 3.4 m, el mismo que ESCOM. Cada construcción indica de dónde sale su número de niveles.
-- **Georreferencia.** Proyección local equirectangular con origen en 19.489207, -99.1742378. El plano y el GLB coinciden con OSM por construcción, por lo que no hay residuos internos que informar. La exactitud absoluta depende del trazado de OSM y no se contrastó con imagen ni con medidas de campo.
+- **Georreferencia.** Proyección local equirectangular con origen en 19.489207, -99.1742378. El plano y el GLB comparten el mismo encuadre. El contraste aéreo permite estimar acabados y vegetación. La precisión de las huellas depende de la cartografía de origen y falta comprobarla en campo.
+
+[Revisión por zonas y pendientes de campo](../generador-planteles/REVISION_50_ZONAS_2026-12-27.md)
 
 ## Archivos
 
@@ -38,9 +40,9 @@ Encuadre: x de -175 a 175 m y z de -185 a 185 m respecto del origen.
 
 ## Construcciones sin identificar
 
-La maqueta dibuja 2 construcciones de OSM sin asignarles un ID del croquis. Su nombre, si lo tiene, es el de OSM.
+La maqueta dibuja 2 construcciones sin asignarles un ID del croquis. La primera columna indica la procedencia de cada huella.
 
-| OSM | Nombre | Niveles |
+| Huella | Nombre | Niveles |
 | --- | --- | ---: |
 | [way/352202060](https://www.openstreetmap.org/way/352202060) | Laboratorios (nombre en OSM) | 1 (building:levels=1 en OSM) |
 | [way/353889874](https://www.openstreetmap.org/way/353889874) | Construcción sin identificar | 2 (building:levels=2 en OSM) |

@@ -27,7 +27,7 @@ Se ajustó sobre 7 huellas (afín). El error medio es de 0.77 m y el máximo de 
 | Edificio F, Cafetería | 1 | Aproximado: sin dato de niveles. | [way/1189226501](https://www.openstreetmap.org/way/1189226501). Huella de OpenStreetMap (ODbL 1.0). |
 | Edificio H, Auditorio Central | 2 | Aproximado: un solo recinto, dibujado con la altura de dos pisos. | [way/1189226514](https://www.openstreetmap.org/way/1189226514). Huella de OpenStreetMap (ODbL 1.0). El plano oficial lo dibuja en abanico; se usa la huella de OSM. |
 | Edificio G, Salón de Usos Múltiples | 1 | Aproximado: sin dato de niveles. | `plano/edificio-g`. Huella de Microsoft ML Buildings vía Overture Maps (ODbL 1.0). Recortada al predio. |
-| Edificio I, Canchas Deportivas | 1 | Cubierta ligera. | `plano/edificio-i`. Huella de Google Open Buildings vía Overture Maps (ODbL 1.0). Falta confirmar la techumbre en sitio. |
+| Edificio I, Canchas Deportivas | 1 | Canchas a nivel de suelo. | `plano/edificio-i`. Huella de Google Open Buildings vía Overture Maps (ODbL 1.0). Falta confirmar la techumbre en sitio. |
 | Módulo 1 junto a la Cafetería | 1 | Estimado por su tamaño. | `plano/modulo-f1`. Medida sobre el plano oficial, ya ajustado a las huellas de OSM. Microsoft y Google detectan parte de estos módulos. |
 | Módulo 2 junto a la Cafetería | 1 | Estimado por su tamaño. | `plano/modulo-f2`. Medida sobre el plano oficial, ya ajustado a las huellas de OSM. Microsoft y Google detectan parte de estos módulos. |
 | Módulo 3 junto a la Cafetería | 1 | Estimado por su tamaño. | `plano/modulo-f3`. Medida sobre el plano oficial, ya ajustado a las huellas de OSM. Microsoft y Google detectan parte de estos módulos. |
@@ -46,8 +46,8 @@ Se ajustó sobre 7 huellas (afín). El error medio es de 0.77 m y el máximo de 
 
 - `overture/1b3c2c73-3a12-4ff6-886b-f7c30b98c1d0`: Recortada al predio en plano/edificio-g.
 - `overture/10756414-a92e-4fb8-a73d-1d124eba1ac0`: Recortada al predio en plano/edificio-i.
-- `overture/6ffd8415-f359-4f44-915b-0df3571851b3`: Detección pegada a la techumbre de las canchas, sin apoyo en el plano.
-- `way/1189235719`: La cancha se dibuja bajo la techumbre del Edificio I (plano/cancha-1 y plano/cancha-2).
+- `overture/6ffd8415-f359-4f44-915b-0df3571851b3`: Detección pegada a las canchas, sin apoyo en el plano.
+- `way/1189235719`: Se dibujan las dos canchas del Edificio I (plano/cancha-1 y plano/cancha-2).
 - `overture/4c60cc08-d9cc-4c8c-b05f-54fbaa8e6f27`: Se encima con una construcción ya dibujada; se conserva la de la lista de edificios.
 - `overture/b92e900b-bea1-4c5d-9995-84d7c7bf5d13`: Se encima con una construcción ya dibujada; se conserva la de la lista de edificios.
 
@@ -62,7 +62,7 @@ Se ajustó sobre 7 huellas (afín). El error medio es de 0.77 m y el máximo de 
 - **Edificio F, Cafetería:** Fachada aproximada: no hallé foto exterior.
 - **Edificio H, Auditorio Central:** Auditorio unido al Edificio A. Fachada aproximada: no hallé foto exterior.
 - **Edificio G, Salón de Usos Múltiples:** Fachada aproximada: no hallé foto exterior.
-- **Edificio I, Canchas Deportivas:** Google detecta una construcción del tamaño exacto de las canchas, y el plano oficial les da letra de edificio. Se dibuja como techumbre; forma y altura aproximadas.
+- **Edificio I, Canchas Deportivas:** Google detecta una construcción del tamaño exacto de las canchas, y el plano oficial les da letra de edificio. El 27 de diciembre de 2026 se distinguieron el piso azul y las líneas de las canchas en [Esri World Imagery](https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer) a z19. Se mantienen el ID y las dos superficies del plano. [El ajuste](detalle.mjs) quita la bóveda hipotética de la primera reconstrucción. La fecha de la toma no permite descartar una cubierta posterior.
 - **Módulo 1 junto a la Cafetería:** Módulo suelto del plano oficial. Fachada aproximada: no hallé foto exterior.
 - **Módulo 2 junto a la Cafetería:** Módulo suelto del plano oficial. Fachada aproximada: no hallé foto exterior.
 - **Módulo 3 junto a la Cafetería:** Módulo suelto del plano oficial. Fachada aproximada: no hallé foto exterior.
@@ -81,4 +81,4 @@ Se ajustó sobre 7 huellas (afín). El error medio es de 0.77 m y el máximo de 
 
 - No hay dato publicado de niveles para los edificios E, F, G y H.
 - Cada nivel mide 3.4 m por supuesto, salvo casetas y techumbres; ninguna altura se midió.
-- La maqueta es plana. No se consultó Esri World Imagery, porque la red de esta sesión no lo permite, y no hubo visita.
+- La maqueta es plana. El 27 de diciembre se contrastaron acabados y suelo con [Esri World Imagery](referencia-aerea.json) a z19, conservando el dosel de Meta y WRI. [Resultados por zona](../generador-planteles/CONTRASTE_POR_ZONA.md). Falta verificación de campo.

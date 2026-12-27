@@ -70,6 +70,11 @@ window.MAPA_IPN = {
       etiqueta: [642,171], detalle: 'Edificio de manufactura y robótica industrial. La guía identifica también laboratorios de cálculo y simulación en el primer piso.'
     },
     {
+      id: 'osm-way-1429062168', nombre: 'Taller Baja SAE', corto: 'SAE', tipo: 'edificio', altura: 10,
+      poligono: [[698,526],[667,526],[667,510],[699,510]],
+      etiqueta: [683,518], detalle: 'Asociación SAE-Minibaja en los anexos 05 y 06 de la guía de 2022. Volumen aproximado.'
+    },
+    {
       id: 'cafeteria', nombre: 'Cafetería', corto: '8', tipo: 'edificio', altura: 10,
       poligono: [[642,564],[642,589],[686,590],[686,565]],
       etiqueta: [663,577], detalle: 'OpenStreetMap sitúa aquí la Cafetería Garden Zen. El IPN identifica una cafetería con el número 8 en el plano general. La correspondencia exacta de la huella queda por verificar.'

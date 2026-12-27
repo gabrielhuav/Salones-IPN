@@ -1,7 +1,8 @@
 // Construye la maqueta del CICS Unidad Milpa Alta: maqueta.json, georreferencia.json, correspondencia.json, mapa.js y REVISION_50_ZONAS.md.
 // Uso: node campus-cics-milpa-alta/construir.mjs
 //
-// No hay huellas de OpenStreetMap ni imagen aérea para este plantel (ver README.md, «Cuando se abran los dominios»).
+// OSM aporta el camino de servicio y el contorno. Esri permite revisar las cubiertas y el bosque
+// pero no identificar cada edificio. Las posiciones del conjunto arquitectónico siguen siendo esquemáticas.
 // Los edificios y módulos salen de traza.json, el sustento de fuentes.json y las 50 zonas de zonas.json.
 // Convención del repositorio: x al este, z al sur, metros. El rumbo real está por confirmar.
 import fs from 'node:fs/promises';
@@ -12,6 +13,9 @@ const aqui = new URL('./', import.meta.url);
 const leer = async f => JSON.parse(await fs.readFile(new URL(f, aqui), 'utf8'));
 const escribir = (f, t) => fs.writeFile(new URL(f, aqui), t, 'utf8');
 const [T, F, Z, planteles] = await Promise.all([leer('traza.json'), leer('fuentes.json'), leer('zonas.json'), leer('../generador-planteles/planteles.json')]);
+const [osm, aerea] = await Promise.all([leer('osm.json'), leer('referencia-aerea.json')]);
+const pr = proyeccion(T.origen);
+const contornoOsm = osm.contornos.find(k => k.osm === 'way/673034514').puntos.map(pr.aModelo);
 const plantel = planteles['cics-milpa-alta'];
 const A = 3.4, r2 = v => Math.round(v * 100) / 100;
 const Y1 = T.niveles.terraza, Y2 = T.niveles.plataforma;
@@ -107,7 +111,7 @@ for (const e of T.edificios) { const h = huella({...e, largo: e.largo + 3.6, anc
 for (const [x, z] of [[-36, -4.3], [20, -4.3], [-36, -41.7], [20, -41.7]]) rampa(x - 2.2, z + (z > -20 ? -1.2 : 1.2), x, 1.6, Y2, Y2 + 0.15);
 
 // ── Edificios ───────────────────────────────────────────────────────────────────────────────────────────────────────
-const AZOTEA = '#a9604f';
+const AZOTEA = aerea.azoteas.comun; // Mediana de las cinco cubiertas, sin atribuir sus nombres.
 const niveles = 'Estimado: las fotos oficiales muestran planta baja sobre columnas y cuatro niveles de ventanas, sin decir en qué edificio.';
 const edificios = [
   ...T.edificios.map(e => ({id: e.id, nombre: e.nombre, corto: `${e.nombre} (aprox.)`, tipo: 'edificio', identificado: true, osm: [], pisos: e.pisos, pisosFuente: niveles, base: r2(Y2 + 0.15), azotea: AZOTEA,
@@ -209,7 +213,16 @@ const superficies = [
   sup('jardin', 'prado-de-prefabricadas', rect(100, 88, 186, 146)), sup('jardin', 'area-de-recreacion', rect(126, 36, 184, 66)), sup('jardin', 'prado-de-canchas', rect(126, -96, 184, 34)), sup('plaza', 'plaza-de-canchas', rect(166, -52, 184, 28)),
 ];
 const CIRC = [[-152, 78], [-152, -96], [-146, -112], [-130, -119], [160, -119], [178, -112], [190, -96], [190, 62], [184, 74], [172, 78]];
+// Tramo observado entre el límite de trabajo y el pie del talud ilustrativo.
+// El resto queda fuera del encuadre o bajo la plataforma del esquema.
+const vialidad = osm.elementos.find(e => e.osm === 'way/861038641');
+const [[xa, za], [xb, zb]] = vialidad.puntos.map(pr.aModelo);
+const tramoOeste = [-HX + 3, PX0 - q - 2.5].map(x => {
+  if (x < xa || x > xb) throw new Error('Revisar el recorte de la vía de servicio de OSM');
+  return [x, r2(za + (zb - za) * (x - xa) / (xb - xa))];
+});
 const caminos = [
+  {tipo: 'servicio', osm: vialidad.osm, puntos: tramoOeste},
   {tipo: 'servicio', osm: 'trazo/calle-interior', puntos: [[-198, 78], [172, 78]]}, {tipo: 'servicio', osm: 'trazo/circuito-biologico', puntos: CIRC}, {tipo: 'servicio', osm: 'trazo/entrada-estacionamiento', puntos: [[-8, 78], [-8, 92]]},
   {tipo: 'peatonal', osm: 'trazo/andador-escalinata', puntos: [[-8, 74.5], [-8, TZ1 + 3.6]]}, {tipo: 'peatonal', osm: 'trazo/andador-frente', puntos: [[-118, 72.8], [108, 72.8]]}, {tipo: 'peatonal', osm: 'trazo/andador-canchas', puntos: [[120, -12], [130, -12], [130, 70]]},
   {tipo: 'peatonal', osm: 'trazo/andador-prefabricadas', puntos: [[120, 81.5], [120, 115], [172, 115]]}, {tipo: 'peatonal', osm: 'trazo/andador-jardin', puntos: [[-108, 81.5], [-108, 108]]}, {tipo: 'peatonal', osm: 'trazo/andador-norte', puntos: [[-8, -105], [-8, -116]]},
@@ -299,11 +312,20 @@ for (const [x, z] of [[-112, -90], [-80, -90], [-60, -80], [-44, -84], [-28, -78
 const cortas = (p, a, b) => { const l2 = (b[0] - a[0]) ** 2 + (b[1] - a[1]) ** 2, t = Math.max(0, Math.min(1, ((p[0] - a[0]) * (b[0] - a[0]) + (p[1] - a[1]) * (b[1] - a[1])) / l2)); return Math.hypot(p[0] - a[0] - t * (b[0] - a[0]), p[1] - a[1] - t * (b[1] - a[1])); };
 const lineas = caminos.flatMap(c => c.puntos.slice(1).map((p, i) => [c.puntos[i], p, c.tipo === 'servicio' ? 3 : 1.6])).concat([[[-198, -150], [198, -150], 3]]);
 const vedadas = [[PX0 - q, PZ0 - q, PX1 + q, 72], ...[[-62, 86, 78, 126], [-144, 88, -72, 148], [100, 86, 188, 148], [124, -98, 186, 68], [-188, 64, -160, 82], [164, -146, 180, -130]]];
-const libre = (x, z, r) => Math.abs(x) + r < HX - 0.5 && Math.abs(z) + r < HZ - 0.5 && !vedadas.some(([a, b, c, d]) => x > a - r && x < c + r && z > b - r && z < d + r) && lineas.every(([a, b, w]) => cortas([x, z], a, b) > w + r) && !coniferas.some(k => Math.hypot(k[0] - x, k[1] - z) < k[2] + r + 0.6);
-for (let i = 0; i < 9000 && coniferas.length < 640; i++) { const x = (azar() * 2 - 1) * HX, z = (azar() * 2 - 1) * HZ, r = 1.9 + azar() * 1.5; if (libre(x, z, r)) coniferas.push([x, z, r, 9 + azar() * 9, 0]); }
+// El muestreo ya separa entre sí las copas por el 92 % de la suma de sus radios.
+const libre = (x, z, r) => Math.abs(x) + r < HX - 0.5 && Math.abs(z) + r < HZ - 0.5 && !vedadas.some(([a, b, c, d]) => x > a - r && x < c + r && z > b - r && z < d + r) && lineas.every(([a, b, w]) => cortas([x, z], a, b) > w + r) && !coniferas.some(k => Math.hypot(k[0] - x, k[1] - z) < (k[2] + r) * 0.92);
+// Las copas exteriores proceden del mosaico, conservando libres las zonas de la maqueta.
+// No tomar como vegetación las sombras de las cubiertas reconocibles en la imagen.
+const bosque = [];
+for (const [x, z, r] of aerea.copas) {
+  if (!libre(x, z, r) || !puntoEnAnillo([x, z], contornoOsm)) continue;
+  if (aerea.cubiertas.some(({limites: [a, b, c, d]}) => x > a - r && x < c + r && z > b - r && z < d + r)) continue;
+  bosque.push([x, z, r]);
+  coniferas.push([x, z, r, 9 + azar() * 9, 0]);
+}
 // Pinos sueltos junto a las canchas: siempre a más de 3 m de la malla.
 for (const [x, z] of [[128, -66], [136, -72], [146, -64], [156, -72], [166, -64], [176, -72], [128, -84], [140, -88], [152, -82], [164, -88], [178, -84], [180, 44], [132, 56], [180, 60], [104, 92], [112, 142], [182, 92], [182, 142], [146, 141], [106, 126]]) coniferas.push([x, z, 2.2, 11 + azar() * 4, 0]);
-const veg = grupo('Arbolado', 'documentado', 'memoria-2022', 'Pinos (Pinus montezumae, P. greggii y P. pseudostrobus) citados en la plantación del predio, y cipreses y frutales vistos en fotos. Cada árbol es ilustrativo: no hay conteo ni imagen aérea.');
+const veg = grupo('Arbolado', 'documentado', 'memoria-2022', `Pinos, cipreses y frutales. ${bosque.length} copas exteriores estimadas con Esri z18. Hileras, jardinería, especies y alturas individuales ilustrativas.`);
 const TONO = ['#4d7747', '#5b8650', '#426a41'];
 coniferas.forEach((k, i) => { pieza(veg, `Follaje_conifera_${i % 3}`, TONO[i % 3], 'coniferas', [k]); const h = Math.min(1.8, k[3] * 0.13) + 0.8; pieza(veg, 'Tronco', '#76583b', 'cilindros', [[k[0], k[1], 0.2, k[4], h]]); if (k[2] < 1.85) pieza(veg, 'Tronco_encalado', '#efeee8', 'cilindros', [[k[0], k[1], 0.23, k[4], Math.min(0.9, h)]]); });
 frondosas.forEach((k, i) => { pieza(veg, `Follaje_frondosa_${i % 2}`, i % 2 ? '#6f9a4e' : '#5f8d4c', 'frondosas', [k]); pieza(veg, 'Tronco', '#76583b', 'cilindros', [[k[0], k[1], 0.16, k[3], 2.2]]); });
@@ -311,14 +333,14 @@ frondosas.forEach((k, i) => { pieza(veg, `Follaje_frondosa_${i % 2}`, i % 2 ? '#
 // ── maqueta.json ────────────────────────────────────────────────────────────────────────────────────────────────────
 const predio = [rect(-HX, -HZ, HX, HZ)];
 const MARGEN = 15, plano = {xMin: -HX - MARGEN, xMax: HX + MARGEN, zMin: -HZ - MARGEN, zMax: HZ + MARGEN, pxPorMetro: 4};
-const cajonesE = calcularCajones(superficies, edificios), pr = proyeccion(T.origen);
-const entorno = {nota: `${T.aviso} Autos, personas, bancas y árboles son ilustrativos.`, barda: null, canchas: calcularCanchas(superficies), cajones: cajonesE};
+const cajonesE = calcularCajones(superficies, edificios);
+const entorno = {nota: `${T.aviso} Autos, personas, bancas y jardinería son ilustrativos.`, barda: null, canchas: calcularCanchas(superficies), cajones: cajonesE};
 entorno.vida = calcularVida({entorno, caminos: caminos.filter(c => c.tipo === 'peatonal'), edificios});
 const maqueta = {
   version: 2,
   unidad: {nombre: plantel.nombre, titulo: 'Centro Interdisciplinario de Ciencias de la Salud, Unidad Milpa Alta', slug: 'cics-milpa-alta', glb: plantel.glb, acento: '#741d3c', origen: T.origen, plano, aviso: T.aviso},
   alturaPiso: A,
-  fuentes: {traza: 'traza.json', documentos: 'fuentes.json', croquis: F.fuentes.sic.url, nota: `${T.aviso} Sin huellas de OpenStreetMap ni imagen aérea; alturas con un entrepiso estimado de 3.4 m.`, predio: T.poligonoDeTrabajo.nota},
+  fuentes: {traza: 'traza.json', documentos: 'fuentes.json', croquis: F.fuentes.sic.url, nota: `${T.aviso} Entrepiso estimado de 3.4 m.`, predio: T.poligonoDeTrabajo.nota, vialidad: osm.licencia, bosqueYAzoteas: aerea.fuente},
   predio, edificios, superficies, caminos, arboles: [], entorno,
   arquitectura: {nota: 'certeza: «documentado» existe según una fuente, «foto» se ve en fotos oficiales, «ilustrativo» es un supuesto. En los tres casos la posición y las medidas son aproximadas.', grupos: [...grupos.values()]},
   excluidos: [],
@@ -346,6 +368,7 @@ const elementos = [
   el('plataforma', 'Plataforma de los edificios', 'jardin', '', rect(PX0, PZ0, PX1, PZ1), 0, 'Los edificios se dibujan sobre una plataforma con muro de piedra, como en las fotos oficiales. Medidas estimadas.'),
   el('terraza', 'Terraza de adoquín', 'andador', '', rect(PX0, PZ1, PX1, TZ1), 0, 'Terraza con jardineras redondas y barandal blanco, vista en fotos oficiales. Medidas estimadas.'),
   andador('calle-interior', 'Calle interior', [[-198, 78], [172, 78]], 6, 'Calle de concreto vista en fotos oficiales. Trazo aproximado.'),
+  andador('servicio-oeste', 'Vía de servicio poniente', tramoOeste, 5, 'Tramo de la vía 861038641 de OpenStreetMap. Se representa hasta el talud del esquema. No se conoce si está abierta al público.'),
   andador('circuito-biologico', 'Circuito biológico', CIRC, 5, 'El comité ambiental lo usa para senderismo y para identificar flora y fauna. Trazo aproximado.'),
   el('explanada', 'Explanada principal', 'andador', '', rect(...EX), 0, 'Las memorias de 2018 y 2019 citan actividades aquí. Forma y medidas estimadas.'),
   ...edificios.map(e => el(e.id, e.nombre, 'edificio', e.pisos > 1 ? e.nombre : '', e.poligonos[0].exterior, e.pisos > 1 ? 30 : 7, e.nota + cita(e))),
@@ -361,25 +384,38 @@ const elementos = [
   el('jardin-de-acceso', 'Jardín de acceso con las letras CICS', 'jardin', '', rect(12, 50, 50, 69), 0, 'Letras de seto recortado vistas en fotos oficiales. Posición aproximada.'),
   el('torre-telefonia', 'Torre de telefonía', 'referencia', '', rect(167.5, -142.5, 176.5, -133.5), 30, 'Radio base celular instalada en octubre y noviembre de 2025. Posición y altura aproximadas.'),
 ];
-const mapa = {nombre: plantel.nombre, titulo: maqueta.unidad.titulo, descripcion: `Ubica los cinco edificios y las áreas exteriores del CICS Unidad Milpa Alta. ${T.aviso}`, fuente: F.fuentes.sic.url, atribucion: 'Ver el Manual de Organización del CICS', urlAtribucion: F.fuentes.manual.url, ancho: HX * 4, alto: HZ * 4, contorno: rect(-HX, -HZ, HX, HZ).map(px), elementos};
+const mapa = {nombre: plantel.nombre, titulo: maqueta.unidad.titulo, descripcion: T.aviso, fuente: F.fuentes.manual.url, atribucion: 'Vía de servicio © colaboradores de OpenStreetMap', urlAtribucion: 'https://www.openstreetmap.org/copyright', ancho: HX * 4, alto: HZ * 4, contorno: rect(-HX, -HZ, HX, HZ).map(px), elementos};
 await escribir('mapa.js', `// Generado por construir.mjs. Posiciones aproximadas: ver README.md.\nwindow.MAPA_IPN = ${JSON.stringify(mapa, null, 1).replace(/\[\s+(-?[\d.]+),\s+(-?[\d.]+)\s+\]/g, '[$1,$2]')};\n`);
 
 // ── Registro de las 50 zonas ────────────────────────────────────────────────────────────────────────────────────────
 const W = 2 * HX / 10, H = 2 * HZ / 5;
-if (Z.zonas.length !== 50) throw new Error(`Zonas: ${Z.zonas.length}`);
+if (Z.zonas.length !== 50 || aerea.verdePorZona.length !== 50) throw new Error('Faltan zonas del croquis o del contraste aéreo');
 const limites = i => { const c = i % 10, f = Math.floor(i / 10); return [-HX + c * W, -HZ + f * H, -HX + (c + 1) * W, -HZ + (f + 1) * H]; };
 const enZona = ([a, b, c, d], [x, z]) => x >= a && x < c && z >= b && z < d;
 const filas = Z.zonas.map((k, i) => {
   const lim = limites(i), arb = [...coniferas, ...frondosas].filter(p => enZona(lim, p)).length, ed = edificios.filter(e => e.poligonos[0].exterior.some(p => enZona(lim, p)) || puntoEnAnillo([(lim[0] + lim[2]) / 2, (lim[1] + lim[3]) / 2], e.poligonos[0].exterior)).map(e => e.nombre);
   for (const f of k.fuentes) if (!F.fuentes[f]) throw new Error(`Zona ${i + 1}: fuente ${f}`);
-  return {zona: `Z${String(i + 1).padStart(2, '0')}`, limites: lim, ...k, arboles: arb, construcciones: ed};
+  const [x, z, x1, z1] = lim;
+  let dentroOsm = 0;
+  for (let u = x + .5; u < x1; u++) for (let v = z + .5; v < z1; v++) {
+    if (puntoEnAnillo([u, v], contornoOsm)) dentroOsm++;
+  }
+  const techos = aerea.cubiertas.filter(({limites: [a, b, c, d]}) => a < x1 && c > x && b < z1 && d > z).map(q => q.sector);
+  return {zona: `Z${String(i + 1).padStart(2, '0')}`, limites: lim, ...k, arboles: arb, construcciones: ed,
+    dentro: Math.round(100 * dentroOsm / (W * H)), verde: aerea.verdePorZona[i], copas: bosque.filter(p => enZona(lim, p)).length, techos};
 });
 const tabla = t => String(t).replaceAll('|', '\\|');
 await escribir('REVISION_50_ZONAS_2026-12-24.md', [
   '# CICS Milpa Alta · 50 zonas', '', T.aviso, '',
   `El polígono de trabajo se divide en 10 columnas por 5 filas. Cada zona mide ${W} × ${H} m y las 50 quedan dentro del polígono. Z01 está en la esquina superior izquierda y Z50 en la inferior derecha. x crece a la derecha y z hacia abajo.`, '',
-  '**Sustento:** «Documento» quiere decir que una fuente cita el elemento. «Foto», que se ve en fotos oficiales. «Supuesto», que no tiene fuente. En los tres casos la posición es aproximada.', '',
-  '| Zona | x, z (m) | Qué hay | Sustento y fuente | Qué se hizo | Árboles | Pendiente |', '| --- | --- | --- | --- | --- | ---: | --- |',
+  '## Contraste con Esri y OpenStreetMap del 27 de diciembre de 2026', '',
+  'Cada fila compara la misma celda del esquema con la imagen de Esri z18 y el contorno 673034514. Los porcentajes se estiman sobre una cuadrícula de 1 m. Verde indica predominio del canal verde en la imagen, no superficie de bosque medida. Las cubiertas se nombran por posición y no por edificio. Ver [método y límites](MAPA_MOVIL.md).', '',
+  `Se incorporaron ${bosque.length} copas exteriores. En Z21 y Z22 se añadió el tramo de servicio de OSM. El tono común de azotea pasa a \`${AZOTEA}\`.`, '',
+  '| Zona | Dentro de OSM | Verde en Esri | Copas integradas | Cubiertas de referencia que tocan la zona |', '| --- | ---: | ---: | ---: | --- |',
+  ...filas.map(k => `| ${k.zona} | ${k.dentro} % | ${k.verde} % | ${k.copas} | ${k.techos.join(', ') || '—'} |`), '',
+  '## Elementos del esquema ilustrativo', '',
+  '«Documento» indica que una fuente cita el elemento. «Foto» indica que se ve en fotos oficiales. «Supuesto» indica que no tiene fuente. En los tres casos la posición es aproximada.', '',
+  '| Zona | x, z (m) | Representación | Sustento y fuente | Qué se hizo | Árboles | Pendiente |', '| --- | --- | --- | --- | --- | ---: | --- |',
   ...filas.map(k => `| ${k.zona} | ${k.limites[0]} a ${k.limites[2]}, ${k.limites[1]} a ${k.limites[3]} | ${tabla(k.hay)} | ${k.sustento}${k.fuentes.length ? ': ' + k.fuentes.map(f => `[${F.fuentes[f].titulo}](${F.fuentes[f].url})`).join('; ') : ''} | ${tabla(k.hecho)} | ${k.arboles} | ${tabla(k.pendiente)} |`),
   '', `Resumen: ${['Documento', 'Foto', 'Supuesto'].map(s => `${filas.filter(k => k.sustento === s).length} zonas con sustento «${s}»`).join(', ')}.`, '', 'Este archivo se genera con `node campus-cics-milpa-alta/construir.mjs` a partir de `zonas.json`.', ''].join('\n'));
 

@@ -235,7 +235,7 @@
      "vuelo": 0.4,
      "color": "#dfe3e4"
     },
-    "fuente": "Google detecta una construcción del tamaño exacto de las canchas, y el plano oficial les da letra de edificio. Se dibuja como techumbre; forma y altura aproximadas."
+    "fuente": "Google detecta una construcción del tamaño exacto de las canchas, y el plano oficial les da letra de edificio. Hipótesis inicial de techumbre descartada por el contraste aéreo. detalle.mjs conserva sólo las canchas."
    }
   },
   {
@@ -681,7 +681,7 @@
   },
   {
    "osm": "way/1189235719",
-   "motivo": "La cancha se dibuja bajo la techumbre del Edificio I (plano/cancha-1 y plano/cancha-2)."
+   "motivo": "Se dibujan las dos canchas del Edificio I (plano/cancha-1 y plano/cancha-2)."
   },
   {
    "osm": "overture/4c60cc08-d9cc-4c8c-b05f-54fbaa8e6f27",

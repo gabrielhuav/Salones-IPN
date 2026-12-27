@@ -3,7 +3,7 @@
 window.MAPA_IPN = {
   nombre: "UPIICSA",
   titulo: "Unidad Profesional Interdisciplinaria de Ingeniería y Ciencias Sociales y Administrativas",
-  descripcion: "En la UPIICSA, la Plaza Techada permite ubicar Sociales, Ingeniería y Básicas. Canela queda a la izquierda del plano, avenida Té abajo y Resina a la derecha.",
+  descripcion: "En la UPIICSA, la Plaza Techada permite ubicar Sociales, Ingeniería y Básicas. El croquis está girado. El norte queda hacia Canela, a la izquierda. En el mapa móvil el norte está arriba.",
   fuente: "https://www.sites.upiicsa.ipn.mx/uteycv/mapa_interactivo/",
   atribucion: "Ver el croquis de instalaciones de Posgrado",
   urlAtribucion: "https://www.sepi.upiicsa.ipn.mx/conocenos/instalaciones.html",
@@ -94,7 +94,7 @@ window.MAPA_IPN = {
     {
       id: "puerta-canela", nombre: "Puerta de acceso de Canela", tipo: "acceso", corto: "Canela",
       poligono: [[61,361],[78,361],[78,405],[61,405]], altura: 0, etiqueta: [70,383],
-      detalle: "El croquis de la SEPI señala esta puerta en el lindero de Canela, al poniente de Culturales. El horario y las condiciones de ingreso requieren confirmación del plantel."
+      detalle: "El croquis de la SEPI señala esta puerta en el lindero de Canela, al norte de Culturales. El horario y las condiciones de ingreso requieren confirmación del plantel."
     },
     {
       id: "campo-deportivo", nombre: "Campo deportivo ovalado", tipo: "referencia", corto: "Campo",
@@ -103,7 +103,7 @@ window.MAPA_IPN = {
         [786,293],[752,293],[719,289],[691,280],[666,266],[649,248],[640,225],
         [640,198],[647,176],[661,156],[682,137],[710,123]],
       altura: 0, etiqueta: [771,205],
-      detalle: "El óvalo ocupa el sector de Resina y Azafrán. La SEPI lo rotula «campo de béisbol» y el mapa de la UTEyCV dibuja una cancha de fútbol en él."
+      detalle: "El óvalo de Resina y Azafrán contiene el campo de futbol americano según la lámina actual de la SEPI y OpenStreetMap."
     },
     {
       id: "jardin-ingenieria", nombre: "Jardín entre Ingeniería y la Plaza Techada", tipo: "jardin", corto: "Jardín",

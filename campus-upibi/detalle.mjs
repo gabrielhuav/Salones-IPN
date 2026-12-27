@@ -2,6 +2,7 @@
 // Lo llama generador-planteles/construir-maqueta.mjs; lo dibuja piezasDeDetalle() de generador-planteles/escena.js.
 // Metros de la maqueta: +X este, +Z sur. No mueve huellas ni cambia IDs. Cada pieza lleva en su nota qué se observó y qué es aproximado;
 // las 50 zonas y sus fuentes están en zonas-50.json y REVISION_50_ZONAS_DETALLE_2026-12-24.md.
+import {readFile} from 'node:fs/promises';
 
 const r2 = v => Math.round(v * 100) / 100;
 const dentroDe = ([x, z], a) => { let s = false; for (let i = 0, j = a.length - 1; i < a.length; j = i++) { const [xi, zi] = a[i], [xj, zj] = a[j]; if ((zi > z) !== (zj > z) && x < (xj - xi) * (z - zi) / (zj - zi) + xi) s = !s; } return s; };
@@ -9,20 +10,8 @@ const areaDe = a => a.reduce((s, [x, z], i) => { const [u, v] = a[(i + 1) % a.le
 const mezcla = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
 const largoDe = (a, b) => Math.hypot(b[0] - a[0], b[1] - a[1]);
 
-// Identificación con la lámina oficial «Mapa de ubicación» de UPIBI: es una lectura de la planta, no un cambio de ID.
-const NOMBRES = {
-  298: ['1', 'Edificio 1 · Gobierno y biblioteca (lámina oficial de UPIBI)'],
-  302: ['2', 'Edificio 2 · Laboratorios, ala poniente (lámina oficial de UPIBI)'],
-  303: ['2', 'Edificio 2 · Laboratorios, núcleo (lámina oficial de UPIBI)'],
-  304: ['2', 'Edificio 2 · Laboratorios, cuerpo central (lámina oficial de UPIBI)'],
-  305: ['2', 'Edificio 2 · Laboratorios, enlace (lámina oficial de UPIBI)'],
-  306: ['2', 'Edificio 2 · Laboratorios, claustro oriente (lámina oficial de UPIBI)'],
-  314: ['3', 'Edificio 3 · Aulas 1 a 26, ala poniente y patio (lámina oficial de UPIBI)'],
-  315: ['3', 'Edificio 3 · Aulas 1 a 26, claustro oriente (lámina oficial de UPIBI)'],
-  299: ['4', 'Edificio 4 · Planta Piloto (lámina oficial de UPIBI)'],
-  301: ['5', 'Edificio 5 · Aulas provisionales 27 a 32 (lámina oficial de UPIBI)'],
-  300: ['6', 'Edificio 6 · Talleres y CAE (lámina oficial de UPIBI)'],
-};
+// Los vínculos se aplican después de construir las huellas para conservar los IDs y las piezas de cada ala.
+const {vinculos} = JSON.parse(await readFile(new URL('correspondencia.json', import.meta.url), 'utf8'));
 const idDe = n => `osm-way-424229${n}`;
 const CIIEMAD = 'osm-way-419133106';
 
@@ -54,7 +43,17 @@ export function detallar(maqueta) {
   for (const c of maqueta.caminos) if (c.osm === 'way/424229307') { const i = c.puntos.findIndex(([x, z]) => Math.abs(x - 35.46) < 0.02 && Math.abs(z + 44.51) < 0.02); if (i > 0) c.puntos.splice(i, 1, [42.6, -47.4], [33.4, -31.8]); }
 
   // ---------------------------------------------------------------- identificación, niveles y patios
-  for (const [n, [corto, nombre]] of Object.entries(NOMBRES)) { const e = porId.get(idDe(n)); e.nombre = nombre; e.corto = corto; }
+  for (const {id, nombre, osm, rotuloEn = osm[0], partes} of vinculos) {
+    const corto = String(Number(id.slice(-2)));
+    for (const [i, huella] of osm.entries()) {
+      const e = porId.get(`osm-${huella.replace('/', '-')}`);
+      if (!e || e.incluye) throw new Error(`UPIBI: huella ausente o repetida para ${id}: ${huella}`);
+      e.nombre = `Edificio ${corto} · ${nombre}${partes ? ', ' + partes[i] : ''} (lámina oficial de UPIBI)`;
+      e.corto = corto;
+      e.incluye = [id];
+      if (huella === rotuloEn) e.rotuloCroquis = true;
+    }
+  }
   for (const [n, a] of Object.entries(PATIOS)) { const q = porId.get(idDe(n)).poligonos[0]; q.interiores = [areaDe(a) * areaDe(q.exterior) > 0 ? [...a].reverse() : a]; } // sentido contrario al exterior: así ExtrudeGeometry orienta bien los muros del patio
   Object.assign(porId.get(idDe(301)), {pisos: 1, pisosFuente: 'Un nivel en la lámina oficial de UPIBI (aulas provisionales)'});
   for (const n of [298, 299, 302, 303, 304, 305, 306, 314, 315]) porId.get(idDe(n)).pisosFuente = 'Dos niveles en los planos por planta que publica UPIBI';

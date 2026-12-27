@@ -96,9 +96,8 @@ abstract class CopiarCampus : DefaultTask() {
 }
 
 val copiarCampus = tasks.register<CopiarCampus>("copiarCampus") {
-    // Los 32 planteles de nivel superior del IPN (ESCOM sale de su editor; el resto, de generador-planteles/ o su generador).
-    // No se copia modelo_sin_marca.glb: Campus3D.android.kt oculta Copyright_integrado_* por capa en modelo.glb,
-    // lo que ahorra ~188 MB y mantiene el AAB por debajo del límite base de 200 MB de Google Play.
+    // Los 32 planteles de nivel superior del IPN y el plano general de Zacatenco.
+    // No se copia modelo_sin_marca.glb: Campus3D.android.kt oculta Copyright_integrado_* por capa en modelo.glb.
     listOf(
         "campus-escom" to "ESCOM_IPN.glb",
         "campus-cics-milpa-alta" to "CICS_Milpa_Alta_IPN.glb",
@@ -132,6 +131,7 @@ val copiarCampus = tasks.register<CopiarCampus>("copiarCampus") {
         "campus-upiita" to "UPIITA_IPN.glb",
         "campus-upiiz" to "UPIIZ_IPN.glb",
         "campus-upiem" to "UPIEM_IPN.glb",
+        "campus-zacatenco" to "Zacatenco_IPN.glb",
     ).forEach { (carpeta, glb) ->
         archivos.from(
             listOf(glb, "plano_2d.png", "plano_2d_sin_marca.png", "georreferencia.json", "rutas.json")

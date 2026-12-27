@@ -1,27 +1,49 @@
 <!doctype html>
 <html lang="es-MX">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Salones IPN</title>
-    <style>
-      :root { color-scheme: light dark; }
-      body { font: 1rem/1.65 system-ui, sans-serif; margin: 0; }
-      main { max-width: 42rem; margin: auto; padding: 2.5rem 1.25rem 3rem; }
-      h1 { line-height: 1.25; }
-      ul { padding-left: 1.2rem; }
-      footer { margin-top: 2.5rem; font-size: .9rem; color: #741d3c; font-weight: 600; }
-    </style>
-  </head>
-  <body>
-    <main>
-      <h1>Salones IPN</h1>
-      <p>App de orientación para planteles del Instituto Politécnico Nacional.</p>
-      <ul>
-        <li><a href="mapas/">Mapas de los planteles</a></li>
-        <li><a href="privacidad.html">Política de privacidad</a></li>
-      </ul>
-      <footer>copyright @gabrielhuav</footer>
-    </main>
-  </body>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Salones IPN · Mapas de los 32 planteles y rutas de ESCOM</title>
+  <meta name="description" content="Explora los 32 planteles de nivel superior del IPN en 2D y 3D y consulta las rutas peatonales de ESCOM.">
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<main>
+  <p class="etiqueta">Instituto Politécnico Nacional</p>
+  <h1>Salones IPN</h1>
+  <p>Encuentra edificios, laboratorios y servicios en los 32 planteles de nivel superior del IPN. Puedes consultar los mapas en el navegador sin instalar la app.</p>
+
+  <nav aria-label="Consultar disponibilidad en tiendas" class="descargas">
+    <a href="https://apps.apple.com/mx/iphone/search?term=Salones%20IPN">
+      <img src="tiendas/app-store.svg" alt="Buscar Salones IPN en el App Store" width="299" height="100">
+      Buscar en App Store
+    </a>
+    <a href="https://play.google.com/store/apps/details?id=ovh.gabrielhuav.salonesipn">
+      <img src="tiendas/google-play.svg" alt="Consultar Salones IPN en Google Play Store" width="337" height="100">
+      Consultar disponibilidad en Google Play
+    </a>
+  </nav>
+
+  <div class="caja">
+    <h2><a href="mapas/">Abrir los mapas en el navegador</a></h2>
+    <p>Elige un plantel y gira la maqueta 3D para orientarte. En el <a href="mapas/zacatenco/">plano general de Zacatenco</a> puedes ubicar la Dirección General, el CENAC y la DAE.</p>
+    <p>Los planos son aproximados. <a href="https://github.com/gabrielhuav/Salones-IPN/blob/main/generador-planteles/REVISION_50_ZONAS_2026-12-27.md">Consulta la revisión por zonas de cada plantel</a>.</p>
+  </div>
+
+  <h2>En tu teléfono</h2>
+  <p>En Android, cambia de plantel en <b>Tema</b> y elige <b>Mapa</b>, <b>2D</b> o <b>3D</b>. Los planos y las maquetas vienen incluidos en la app.</p>
+  <p>En <a href="mapas/escom/">ESCOM</a>, abre <b>Ruta</b> y prueba el recorrido del acceso principal al Edificio 5. Los trayectos de planta baja son aproximados y están pendientes de verificación en campo.</p>
+
+  <h2>Ayuda y privacidad</h2>
+  <p>Para reportar un error, escribe a <a href="mailto:gabrielhuav@gmail.com">gabrielhuav@gmail.com</a>. Indica el plantel, el modelo del dispositivo y la pantalla donde ocurrió.</p>
+  <ul>
+    <li><a href="privacidad.html">Política de privacidad para Android</a></li>
+    <li><a href="https://github.com/gabrielhuav/Salones-IPN">Código fuente y documentación</a></li>
+  </ul>
+  <footer>
+    <p>Proyecto de Gabriel Hurtado Avilés. Salones IPN es una aplicación independiente del Instituto Politécnico Nacional. Datos derivados de © <a href="https://www.openstreetmap.org/copyright">colaboradores de OpenStreetMap</a> (ODbL).</p>
+    <p>copyright @gabrielhuav</p>
+  </footer>
+</main>
+</body>
 </html>

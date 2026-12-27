@@ -7,6 +7,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import {createRequire, registerHooks} from 'node:module';
 import {fileURLToPath, pathToFileURL} from 'node:url';
+import {leerGlb, verificarPlanos} from './verificar-exportaciones.mjs';
 
 const aqui = path.dirname(fileURLToPath(import.meta.url)), escom = path.resolve(aqui, '../campus-escom');
 const [slug, orden, carpeta, nombres] = process.argv.slice(2);
@@ -67,10 +68,15 @@ function escenaBase(mundo) {
 
 async function exportar() {
   const mundo = construirMundo(maqueta), marca = mundo.getObjectByName('Marca_copyright_modelo'), W = (xMax - xMin) * pxPorMetro, H = (zMax - zMin) * pxPorMetro;
+  // Algunos entornos de canvas producen PNG transparentes al copiar la textura
+  // al GLB. Validar los bytes finales de las cuatro salidas antes de sustituir nada.
+  const salidas = new Map();
   for (const [conMarca, sufijo] of [[true, ''], [false, '_sin_marca']]) {
     marca.visible = conMarca;
     const glb = Buffer.from(await new GLTFExporter().parseAsync(mundo, {binary: true, onlyVisible: true}));
-    const nombre = maqueta.unidad.glb.replace(/\.glb$/, sufijo + '.glb'); await fs.writeFile(path.join(campus, nombre), glb);
+    const nombre = maqueta.unidad.glb.replace(/\.glb$/, sufijo + '.glb');
+    leerGlb(glb, nombre);
+    salidas.set(nombre, glb);
     const {s} = escenaBase(mundo), f = 2, {r, gl} = crearRenderer(W * f, H * f);
     r.toneMappingExposure = 1.15; r.setClearColor(0, 0);
     const cam = new THREE.OrthographicCamera(xMin, xMax, -zMin, -zMax, 1, 2500); cam.position.set(0, 1000, 0); cam.up.set(0, 0, -1); cam.lookAt(0, 0, 0); r.render(s, cam);
@@ -80,9 +86,13 @@ async function exportar() {
       x.font = `600 ${cuerpo}px sans-serif`; const a = x.measureText(t).width + 12;
       x.fillStyle = 'rgba(255,255,255,.88)'; x.fillRect(W - a - 6, H - alto - 6, a, alto); x.fillStyle = maqueta.unidad.acento; x.textBaseline = 'middle'; x.fillText(t, W - a, H - alto / 2 - 6);
     }
-    await fs.writeFile(path.join(campus, `plano_2d${sufijo}.png`), c.toBuffer('image/png'));
-    console.log(nombre, (glb.length / 1e6).toFixed(2), 'MB ·', `plano_2d${sufijo}.png`, W, '×', H);
+    salidas.set(`plano_2d${sufijo}.png`, c.toBuffer('image/png'));
     gl.getExtension('STACKGL_destroy_context')?.destroy();
+  }
+  verificarPlanos(slug, {ancho: W, alto: H}, salidas.get('plano_2d.png'), salidas.get('plano_2d_sin_marca.png'));
+  for (const [nombre, bytes] of salidas) {
+    await fs.writeFile(path.join(campus, nombre), bytes);
+    console.log(nombre, (bytes.length / 1e6).toFixed(2), 'MB');
   }
 }
 

@@ -12,7 +12,7 @@ Petición de Gabriel (23 dic): que cada campus del IPN tenga un detalle comparab
 | --- | --- | --- | --- | --- | --- |
 | 01 | Cancha norte poniente | Z02 | Trazo completo de básquetbol, dos tableros con celosía, malla perimetral, banca y luminarias; sin árboles sobre la cancha. | ilustrativa | Huella y color del modelo base (OSM/Esri) |
 | 02 | Cancha norte oriente | Z08 | Cancha de voleibol con red, zona de ataque, malla, gradas, bebedero y luminarias; sin árboles sobre la cancha. | ilustrativa | Huella y color del modelo base (OSM/Esri) |
-| 03 | Punta norte y barda | Z03 | Plazoleta de remate con jardinera y bancas, reja de barrotes hacia la avenida, magueyes, señal y botes. | documentada | Plan de regreso 2020, pp. 26–28 (reja); mobiliario ilustrativo |
+| 03 | Punta norte y barda | Z03 | Plazoleta de remate con jardinera y bancas, reja de barrotes y postes guinda sobre murete claro hacia la avenida (continuación ilustrativa en el resto del perímetro), magueyes, señal y botes. | documentada | Plan de regreso 2020, pp. 26–28 (reja); mobiliario ilustrativo |
 | 04 | Jardín norte | Z08 | Setos, huellas de piedra, topiarios, magueyes, flores, bancas y luminarias bajo el arbolado observado. | ilustrativa | Repertorio del Plan de regreso 2020; copas de Esri z19 (17 dic 2026) |
 | 05 | Acceso vehicular y reja a la avenida | Z20 | Portón corredizo, pilares, caseta negra de vigilancia, pluma, reductor de velocidad y reja; antes era un bloque azul en un muro. | documentada | Plan de regreso 2020, pp. 26–28; medidas ilustrativas |
 | 06 | Área de estudio norte | Z13 | Piso con despiece, palapas con costillas y fleco, contactos en mesas, setos, señal, botes y luminarias. | documentada | Comunicado IPN 066/2022 y croquis ICPC 2026; mobiliario ilustrativo |
@@ -69,11 +69,15 @@ Petición de Gabriel (23 dic): que cada campus del IPN tenga un detalle comparab
 - Se abren en planta baja los pasos que la red ya reconocía (`PEDESTRIAN_PASSAGES`): bajo el Edificio 2, el interior de Laboratorios y la junta Laboratorios–5.
 - **Árboles sobre canchas:** había troncos y copas sobre la multicancha y las dos canchas azules, también en el GLB y el plano 2D. Ahora se apartan o se reduce la copa: cero troncos y cero copas dentro de las tres canchas, comprobado con los vértices de cada malla. La misma regla saca troncos y copas de los edificios.
 
+## Ajustes del 27 de diciembre de 2026
+
+- Z08 y Z07. Los ejes de los andadores 9 y 13 seguían el trazo anterior a la revisión de la red. Cortaban unos 17,8 m del Edificio 1 y 6,4 m de la barra de café. Ahora siguen los desvíos exteriores ya guardados en `rutas.json` (n81–n86 y n109–n113). Se comprueba el eje de cada tramo. El ancho dibujado de 2,4 m es ilustrativo y puede quedar oculto al pie de las fachadas.
+- Z48 y Z49. El pavimento de EST_E tenía unos 443 m² al otro lado de la barda. Se recorta al lado interior, con 45 cm de margen respecto al eje. Las rayas se redistribuyen entre los extremos útiles del pavimento en la fila poniente de EST_E y en Gobierno (Z10). Se mantienen los identificadores de los dos estacionamientos.
+- `verificar-campus-escom.mjs` comprueba los ejes, la posición del pavimento y las rayas y la presencia de los 50 grupos de detalle en ambas exportaciones. No cambian las huellas de edificios, el predio, el encuadre ni la red de rutas.
+
 ## Pendiente de Gabriel o de campo
 
 - Los puentes 1 y 2 llegan ya al Edificio 1, en P1 y P2: lo confirmó Gabriel el 24 dic 2026. El 2 se alargó 10,7 m sobre su mismo eje; el 1 dobla en su punta con un ramal de 6,8 m (`ramalDe` en `bridges`). El trazo y la medida exacta son aproximados. Sustituye al tramo ilustrativo anterior.
 - La huella guardada del puente 3 termina unos 2,8 m antes del Edificio 2. Sin cambio: falta que Gabriel lo confirme.
-- El andador guardado del lado norte entra al Edificio 1 sin que haya un paso documentado; la red peatonal no lo usa. Sin cambio.
-- El estacionamiento oriente guardado rebasa la barda entre 2 y 5 m por el sureste. Sin cambio.
 - Color de azotea de 1–4 y Laboratorios: el Plan 2020 (p. 25) las muestra rojizas; se conserva el tono de Esri del 17 dic.
 - Orientación de las canchas azules, contenido actual de rótulos, acabado exterior del Edificio 5 y mobiliario: por verificar en sitio.

@@ -1,13 +1,16 @@
 # ESIA Ticomán · mapa móvil
 
-El plano y el modelo de ESIA Ticomán cumplen el contrato de la app, que todavía no lista este plantel. Este plantel no tiene red peatonal ni galería de reconocimiento, así que no ofrece rutas ni cámara. El plano y el modelo se generan con [generador-planteles](../generador-planteles/README.md) y conservan los identificadores del [croquis web](index.html).
+La app muestra ESIA Ticomán en las vistas Mapa, 2D y 3D, sin rutas ni cámara en este mapa. El plano y el modelo se generan con [generador-planteles](../generador-planteles/README.md) y conservan los identificadores del [croquis web](index.html).
 
 ## Fuentes y precisión
 
 - **Geometría.** Huellas, superficies, caminos y árboles de Overture Maps 2026-12-16.0 (S3 público de la Overture Maps Foundation), que redistribuye OpenStreetMap y añade construcciones detectadas por Microsoft y Google. ODbL 1.0 · © colaboradores de OpenStreetMap, Overture Maps Foundation · Microsoft ML Buildings (ODbL) · Google Open Buildings (CC BY 4.0) · https://docs.overturemaps.org/attribution/. [Extracto](osm.json).
 - **Identificación.** El croquis oficial numera 1 Laboratorios, 2 Aulas, 3 Gobierno, 4 Posgrado y M Museo; OSM usa los mismos nombres en las huellas. La cafetería se identifica por el símbolo de alimentos del croquis y la etiqueta comercial de OSM. Los niveles salen de los planos por planta de la escuela.
+- **Imagen aérea.** Esri World Imagery (Esri, Vantor, Earthstar Geographics, GIS User Community), z19, consulta del 2026-12-27. Se estiman 226 árboles, las manchas de pasto y pavimento y el tono de 11 azoteas. Son estimaciones. La imagen no se guarda. [Datos derivados](referencia-aerea.json).
 - **Alturas.** Entrepiso estimado de 3.4 m, el mismo que ESCOM. Cada construcción indica de dónde sale su número de niveles.
-- **Georreferencia.** Proyección local equirectangular con origen en 19.5076396, -99.1315823. El plano y el GLB coinciden con OSM por construcción, por lo que no hay residuos internos que informar. La exactitud absoluta depende del trazado de OSM y no se contrastó con imagen ni con medidas de campo.
+- **Georreferencia.** Proyección local equirectangular con origen en 19.5076396, -99.1315823. El plano y el GLB comparten el mismo encuadre. El contraste aéreo permite estimar acabados y vegetación. La precisión de las huellas depende de la cartografía de origen y falta comprobarla en campo.
+
+[Revisión por zonas y pendientes de campo](../generador-planteles/REVISION_50_ZONAS_2026-12-27.md)
 
 ## Archivos
 
@@ -36,9 +39,9 @@ Encuadre: x de -185 a 185 m y z de -205 a 205 m respecto del origen.
 
 ## Construcciones sin identificar
 
-La maqueta dibuja 8 construcciones de OSM o Microsoft sin asignarles un ID del croquis. Su nombre, si lo tiene, es el de OSM.
+La maqueta dibuja 8 construcciones sin asignarles un ID del croquis. La primera columna indica la procedencia de cada huella.
 
-| OSM | Nombre | Niveles |
+| Huella | Nombre | Niveles |
 | --- | --- | ---: |
 | [way/1164918672](https://www.openstreetmap.org/way/1164918672) | Construcción sin identificar | 1 (building:levels=1 en OSM) |
 | [way/1164918674](https://www.openstreetmap.org/way/1164918674) | Construcción sin identificar | 2 (Estimado; sin dato de niveles) |

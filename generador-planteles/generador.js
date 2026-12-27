@@ -27,7 +27,8 @@ lienzo.prepend(renderer.domElement);
 
 const escena = new THREE.Scene();
 // Niebla, cielo y acabados son sólo de la vista (como en ESCOM): no entran al GLB ni al plano 2D. Autos y personas van en el GLB, como en la UAM.
-escena.fog = new THREE.Fog('#edf1ed', 1400, 2600);
+const nieblaVista = new THREE.Fog('#edf1ed', 1400, 2600);
+escena.fog = nieblaVista;
 const hemi = new THREE.HemisphereLight('#ffffff', '#8b8f7a', 1.25);
 escena.add(hemi);
 const sol = new THREE.DirectionalLight('#fff4e0', 2.1);
@@ -49,8 +50,11 @@ controles.enableDamping = true;
 controles.maxPolarAngle = THREE.MathUtils.degToRad(80);
 
 let maqueta = null, mundo = null, rotulos = [];
+let rotulosIntegrados, planoGeneral = false;
 const planteles = EMBEBIDOS ? EMBEBIDOS.planteles : await fetch('planteles.json').then(r => r.json());
 for (const [slug, p] of Object.entries(planteles)) $('plantel').add(new Option(p.nombre, slug));
+// Pages añade al final los planteles que tienen un visor 3D independiente.
+if ($('otrosVisores')) $('plantel').append($('otrosVisores').content);
 const pedido = new URLSearchParams(location.search).get('plantel');
 if (pedido && planteles[pedido]) $('plantel').value = pedido;
 if (EMBEBIDOS && $('exportar')) $('exportar').textContent = 'Descargar GLB y PNG';
@@ -91,8 +95,14 @@ async function cargar(slug) {
   acabado.aplicar(mundo);
   const {xMin, xMax, zMin, zMax} = maqueta.unidad.plano;
   const lado = Math.max(xMax - xMin, zMax - zMin);
-  Object.assign(sol.shadow.camera, {left: -lado, right: lado, top: lado, bottom: -lado, near: 1, far: 1600});
+  planoGeneral = slug === 'zacatenco';
+  // El plano general mide casi dos kilómetros. La niebla de las escuelas lo taparía por completo.
+  escena.fog = planoGeneral ? null : nieblaVista;
+  efectos.onCambio = planoGeneral ? () => sol.position.setLength(lado) : null;
+  efectos.setHora(efectos.getHora());
+  Object.assign(sol.shadow.camera, {left: -lado, right: lado, top: lado, bottom: -lado, near: 1, far: planoGeneral ? lado * 2 : 1600});
   sol.shadow.camera.updateProjectionMatrix();
+  rotulosIntegrados = mundo.getObjectByName('Rotulos_plano_general');
   rotulos = calcularRotulos(maqueta);
   $('rotulos').replaceChildren(...rotulos.map(r => {
     const d = document.createElement('div');
@@ -104,15 +114,17 @@ async function cargar(slug) {
   mundo.getObjectByName('Marca_copyright_modelo').visible = PUBLICADO || ($('conMarca')?.checked ?? true);
   ver3d();
   history.replaceState(null, '', `?plantel=${slug}`);
-  const ident = maqueta.edificios.filter(e => e.identificado).length;
+  if ($('croquis')) $('croquis').href = `../${slug}/`;
+  const ident = maqueta.edificios.filter(e => e.identificado || e.incluye?.length).length;
   const aviso = maqueta.entorno?.detallesZonas?.aviso ?? maqueta.unidad.aviso ?? planteles[slug]?.aviso;
   estado(`${maqueta.unidad.nombre}: ${maqueta.edificios.length} construcciones, ${ident} identificadas en el croquis.\nPNG ${(xMax - xMin) * maqueta.unidad.plano.pxPorMetro}×${(zMax - zMin) * maqueta.unidad.plano.pxPorMetro}.` + (aviso ? `\n${aviso}` : ''));
 }
 
 function actualizarRotulos() {
   const osm = $('conOsm').checked, croquis = $('conRotulos').checked;
+  if (rotulosIntegrados) rotulosIntegrados.visible = croquis;
   for (const r of rotulos) {
-    const texto = [croquis && r.identificado ? (r.texto || r.nombre) : '', osm ? r.osm : ''].filter(Boolean).join(' · ');
+    const texto = [croquis && !rotulosIntegrados && r.identificado ? (r.texto || r.nombre) : '', osm ? r.osm : ''].filter(Boolean).join(' · ');
     r.elemento.textContent = texto;
     r.elemento.hidden = !texto;
     r.elemento.classList.toggle('osm', !r.identificado);
@@ -126,6 +138,7 @@ function ajustar() {
   perspectiva.aspect = w / h;
   perspectiva.updateProjectionMatrix();
   if (maqueta) encuadrarOrtografica(w / h);
+  if (planoGeneral && camara === perspectiva) ver3d();
 }
 
 function encuadrarOrtografica(aspecto) {
@@ -148,9 +161,24 @@ function ver3d() {
   controles.enabled = true;
   const cx = (xMin + xMax) / 2, cz = (zMin + zMax) / 2;
   controles.target.set(cx, 0, cz);
-  // En una ventana más alta que ancha (teléfono) la cámara se aleja lo necesario para que el plantel quepa.
-  const lejos = perspectiva.aspect >= 1 ? 1 : Math.max(1, (xMax - xMin) / lado * 1.55 / perspectiva.aspect);
-  camara.position.set(cx - lado * 0.36 * lejos, lado * 0.77 * lejos, cz + lado * 0.93 * lejos);
+  if (planoGeneral) {
+    // Mirar al norte desde el sur. El borde más cercano determina la distancia
+    // necesaria para que quepan tanto el ancho como el alto proyectado del plano.
+    const angulo = THREE.MathUtils.degToRad(25);
+    const horizontal = Math.sin(angulo), vertical = Math.cos(angulo);
+    const semialto = (zMax - zMin) / 2;
+    const radio = Math.max(semialto * vertical, (xMax - xMin) / (2 * camara.aspect));
+    const distancia = semialto * horizontal + radio * 1.07 / Math.tan(THREE.MathUtils.degToRad(camara.fov / 2));
+    camara.position.set(cx, distancia * vertical, cz + distancia * horizontal);
+    controles.maxDistance = distancia * 1.5;
+    camara.far = controles.maxDistance + lado;
+  } else {
+    const lejos = perspectiva.aspect >= 1 ? 1 : Math.max(1, (xMax - xMin) / lado * 1.55 / perspectiva.aspect);
+    camara.position.set(cx - lado * 0.36 * lejos, lado * 0.77 * lejos, cz + lado * 0.93 * lejos);
+    controles.maxDistance = Infinity;
+    camara.far = 4000;
+  }
+  camara.updateProjectionMatrix();
   controles.update();
   $('vista3d').setAttribute('aria-pressed', 'true');
   $('planta').setAttribute('aria-pressed', 'false');
@@ -171,6 +199,7 @@ function dibujar() {
   efectos.render();
   const w = lienzo.clientWidth, h = lienzo.clientHeight;
   for (const r of rotulos) {
+    if (r.elemento.hidden) continue;
     v.copy(r.posicion).project(camara);
     r.elemento.style.left = `${(v.x + 1) / 2 * w}px`;
     r.elemento.style.top = `${(1 - v.y) / 2 * h}px`;
@@ -184,6 +213,7 @@ async function planoPng(conMarca) {
   const w = (xMax - xMin) * pxPorMetro, h = (zMax - zMin) * pxPorMetro;
   // El plano conserva los colores planos y la luz de referencia: sin cielo, niebla ni acabados.
   const salirPlano = efectos.modoPlano(), niebla = escena.fog;
+  if (planoGeneral) sol.position.setLength(Math.max(xMax - xMin, zMax - zMin));
   acabado.activar(false); escena.fog = null;
   try {
   const r = new THREE.WebGLRenderer({antialias: true, alpha: true, preserveDrawingBuffer: true});
@@ -263,7 +293,10 @@ async function exportar() {
   boton.disabled = true;
   const marca = mundo.getObjectByName('Marca_copyright_modelo');
   const visible = marca.visible;
+  const etiquetas = rotulosIntegrados;
+  const mostrarEtiquetas = etiquetas?.visible;
   try {
+    if (etiquetas) etiquetas.visible = true;
     estado('Exportando con marca…');
     marca.visible = true;
     const r1 = await guardar(await glb(), 'glb');
@@ -277,11 +310,16 @@ async function exportar() {
     estado(`Error: ${e.message}`);
   } finally {
     marca.visible = visible;
+    if (etiquetas) etiquetas.visible = mostrarEtiquetas;
     boton.disabled = false;
   }
 }
 
-$('plantel').onchange = () => cargar($('plantel').value).catch(e => estado(e.message));
+$('plantel').onchange = () => {
+  const elegido = $('plantel').value;
+  if (PUBLICADO && elegido.startsWith('../')) location.href = elegido;
+  else cargar(elegido).catch(e => estado(e.message));
+};
 $('vista3d').onclick = ver3d;
 $('planta').onclick = verPlanta;
 if ($('conMarca')) $('conMarca').onchange = () => { mundo.getObjectByName('Marca_copyright_modelo').visible = PUBLICADO || $('conMarca').checked; };

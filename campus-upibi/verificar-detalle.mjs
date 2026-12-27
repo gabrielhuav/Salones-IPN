@@ -2,12 +2,44 @@
 // zonas-50.json completo y dentro del predio. Uso: node campus-upibi/verificar-detalle.mjs
 import fs from 'node:fs/promises';
 import assert from 'node:assert/strict';
+import vm from 'node:vm';
 const leer = async f => JSON.parse(await fs.readFile(new URL(f, import.meta.url), 'utf8'));
 const m = await leer('maqueta.json'), {zonas} = await leer('zonas-50.json'), piezas = m.entorno.piezas, predio = m.predio[0];
 const dentro = ([x, z], a) => { let s = false; for (let i = 0, j = a.length - 1; i < a.length; j = i++) { const [xi, zi] = a[i], [xj, zj] = a[j]; if ((zi > z) !== (zj > z) && x < (xj - xi) * (z - zi) / (zj - zi) + xi) s = !s; } return s; };
 const distancia = (p, a) => a.reduce((d, q, i) => { const b = a[(i + 1) % a.length], l = (b[0] - q[0]) ** 2 + (b[1] - q[1]) ** 2, t = l ? Math.max(0, Math.min(1, ((p[0] - q[0]) * (b[0] - q[0]) + (p[1] - q[1]) * (b[1] - q[1])) / l)) : 0; return Math.min(d, Math.hypot(p[0] - q[0] - t * (b[0] - q[0]), p[1] - q[1] - t * (b[1] - q[1]))); }, Infinity);
 const huellas = m.edificios.flatMap(e => e.poligonos.map(q => ({...q, alto: e.pisos * m.alturaPiso})));
 const macizo = p => huellas.some(q => dentro(p, q.exterior) && !q.interiores.some(h => dentro(p, h)));
+
+// Las huellas mantienen sus IDs. La planta reúne las alas de Laboratorios y Aulas y el visor rotula una por grupo.
+const ctx = {window: {}};
+vm.runInNewContext(await fs.readFile(new URL('mapa.js', import.meta.url), 'utf8'), ctx);
+const {contorno, elementos} = ctx.window.MAPA_IPN;
+const proyectar = ([x, z]) => [300 + 0.4 * x, 135 + 0.4 * z];
+const cubiertaPor = (p, poligono) => dentro(p, poligono) || distancia(p, poligono) < 1e-6;
+const {vinculos} = await leer('correspondencia.json');
+assert.equal(vinculos.length, 6);
+assert.equal(m.edificios.filter(e => e.incluye).length, 11);
+assert.equal(m.edificios.filter(e => e.rotuloCroquis).length, 6);
+assert.equal(new Set(elementos.map(e => e.id)).size, 10);
+assert.deepEqual(Array.from(contorno, p => [...p]), predio.map(proyectar));
+for (const {id, etiqueta, poligono} of elementos) {
+  assert(dentro(etiqueta, poligono), `${id}: rótulo fuera del polígono`);
+  assert(poligono.every(p => cubiertaPor(p, contorno)), `${id}: fuera del croquis`);
+}
+for (const {id, nombre, osm, rotuloEn = osm[0], partes} of vinculos) {
+  const lugar = elementos.find(e => e.id === id);
+  assert(lugar?.nombre.endsWith(nombre), `${id}: revisar nombre en el croquis`);
+  if (osm.length > 1) assert.equal(partes?.length, osm.length, `${id}: falta nombrar un cuerpo`);
+  const alas = m.edificios.filter(e => e.incluye?.includes(id));
+  assert.deepEqual(alas.map(e => e.id).sort(), osm.map(ref => 'osm-' + ref.replace('/', '-')).sort(), id);
+  assert.deepEqual(alas.filter(e => e.rotuloCroquis).flatMap(e => e.osm), [rotuloEn], `${id}: rótulo único`);
+  for (const e of alas) {
+    assert.equal(e.corto, lugar.corto);
+    const anillo = e.poligonos[0].exterior.map(proyectar);
+    assert(anillo.every(p => cubiertaPor(p, lugar.poligono)), `${id}: falta parte de ${e.id} en el croquis`);
+    if (e.rotuloCroquis) assert(dentro(lugar.etiqueta, anillo), `${id}: comprobar ala rotulada`);
+  }
+}
 
 // Envolvente [x0, x1, y0, y1, z0, z1] de cada elemento.
 const cajas = [];
@@ -44,4 +76,4 @@ for (const p of m.entorno.arbolesObservados) { assert(dentro(p, predio) && !maci
 for (const [x, z] of m.entorno.vida.autos) assert(dentro([x, z], predio) && !macizo([x, z]), `auto mal puesto en ${x},${z}`);
 assert.equal(zonas.length, 50); assert.equal(new Set(zonas.map(z => z.id)).size, 50);
 for (const z of zonas) assert(dentro(z.centro, predio) && z.observado && z.cambios && z.aproximado, `${z.id}: zona completa y dentro del predio`);
-console.log(`ok: ${piezas.length} mallas y ${cajas.length} elementos dentro del predio y apoyados; ${m.entorno.arbolesObservados.length} árboles fuera de canchas y construcciones; 50 zonas.`);
+console.log(`ok: 6 edificios en 11 huellas, 10 destinos, 50 zonas, ${piezas.length} mallas y ${cajas.length} elementos dentro del predio y apoyados, ${m.entorno.arbolesObservados.length} árboles fuera de canchas y construcciones.`);

@@ -104,7 +104,8 @@ actual fun Mapa(centro: Ubicacion, marcador: Ubicacion?, proveedor: Int, centrar
     }
     val p = PROVEEDORES[proveedor]
     var tamano by remember { mutableStateOf(IntSize.Zero) }
-    var zoom by remember(centrar) { mutableStateOf(ZOOM.toFloat()) }
+    val inicial = zoomInicial(sede, centro)
+    var zoom by remember(centrar, inicial) { mutableStateOf(inicial) }
     var desplazamiento by remember(centro, centrar) { mutableStateOf(Offset.Zero) } // del centro del mapa respecto al de la pantalla
     val teselas = remember(proveedor) { mutableStateMapOf<Triple<Int, Int, Int>, ImageBitmap>() }
     val pedidas = remember(proveedor) { mutableSetOf<Triple<Int, Int, Int>>() }

@@ -1,6 +1,7 @@
 // Regenera los derivados de la UPIIT: contexto.json, zonas.json, georreferencia.json, la tabla de revisión y Visor_UPIIT_autonomo.html.
 // Uso: node campus-upiit/construir.mjs     El GLB y los PNG salen de exportar-nodo.mjs.
 import fs from 'node:fs/promises';
+import {fileURLToPath} from 'node:url';
 import * as T from './trazo.mjs';
 import {area, centroide, dentro, distancia, entre, proyeccion} from './geometria.mjs';
 import {construirZonas} from './dividir-zonas.mjs';
@@ -52,7 +53,7 @@ export function contexto(osm, veg) {
 }
 
 const num = n => n.toLocaleString('es-MX');
-const DE = {gobierno: 'OSM; IPN', norte: 'OSM', oriente: 'Google', 'menor-noreste': 'Google', 'patio-poniente': 'Microsoft', explanada: 'IPN', 'patio-maniobras': 'IPN', estacionamiento: 'IPN', 'acceso-vehicular': 'OSM', caseta: 'IPN', agora: 'IPN', domo: 'IPN'};
+const DE = {gobierno: 'OSM; IPN; Esri', norte: 'OSM', oriente: 'Google; Esri', 'menor-noreste': 'Google', 'patio-poniente': 'Microsoft; Esri', explanada: 'IPN', 'patio-maniobras': 'IPN', estacionamiento: 'IPN', 'acceso-vehicular': 'OSM', caseta: 'IPN', agora: 'IPN; Esri', domo: 'IPN'};
 /** Clase de una zona: 'huella' si tiene un edificio o el acceso trazado en una base abierta; 'nombrada' si sólo hay espacios que una fuente nombra; 'sin-dato' si nada más se conoce el lindero. */
 // Una pieza cuenta para la clase si ocupa al menos 20 m² de la zona: una esquina de 4 m² no la vuelve «con huella».
 export const MINIMO_M2 = 20;
@@ -82,7 +83,7 @@ export async function derivados() {
   return {vegetacion, contexto: contexto(osm, vegetacion), zonas: {nota: '50 zonas de igual superficie dentro del predio. m2 son metros cuadrados en planta dentro de la zona. aPie es la cámara a nivel de piso.', zonas}, geo: georreferencia(osm)};
 }
 
-if (import.meta.url === new URL(process.argv[1], 'file://').href) {
+if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const {geo, ...datos} = await derivados(), lista = (n, l) => `  "${n}": [\n${l.map(x => '    ' + JSON.stringify(x)).join(',\n')}\n  ]`;
   await escribir('zonas.json', `{\n  "nota": ${JSON.stringify(datos.zonas.nota)},\n${lista('zonas', datos.zonas.zonas)}\n}\n`);
   await escribir('contexto.json', `{\n  "nota": ${JSON.stringify(datos.contexto.nota)},\n${['calles', 'camellones', 'verdes', 'estacionamientos', 'cruces', 'semaforos', 'rejas', 'fuentes', 'vecinos', 'copas'].map(k => lista(k, datos.contexto[k])).join(',\n')}\n}\n`);

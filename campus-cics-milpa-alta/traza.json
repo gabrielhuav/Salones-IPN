@@ -1,5 +1,5 @@
 {
-  "aviso": "Posiciones, medidas y rumbo aproximados: no hay plano público del plantel. Los nombres de los cinco edificios sí tienen fuente; qué volumen es cuál está por confirmar.",
+  "aviso": "Croquis ilustrativo con medidas y rumbo aproximados. La ubicación de edificios y canchas difiere de la imagen aérea. Los nombres tienen fuente, pero falta identificar cada edificio en el terreno. No lo uses para trazar rutas.",
   "origen": [19.0791722, -98.9584185],
   "origenNota": "Centro del polígono de trabajo. El punto de la ficha 3581 del SIC (19.079262, -98.959274) queda en x = -90, z = -10.",
   "poligonoDeTrabajo": {

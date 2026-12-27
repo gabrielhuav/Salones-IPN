@@ -37,6 +37,7 @@ try {
   assert.match(pagina, /^<!doctype html><html lang="es" data-copyright="fijo">/, 'ESCOM: falta la marca de copia publicada');
   assert.ok(pagina.includes('<div id="watermark">copyright @gabrielhuav</div>'), 'ESCOM: falta el aviso de esquina');
   assert.ok(pagina.includes('<a href="../"'), 'ESCOM: falta el enlace de regreso');
+  assert.ok(pagina.includes('<a href="../zacatenco/">Ver todo Zacatenco</a>'), 'ESCOM: falta el acceso al plano general');
   assert.ok(app.includes("function copyrightLocked(){return document.documentElement.dataset.copyright==='fijo'||!(location.protocol==='file:'||['localhost','127.0.0.1','[::1]'].includes(location.hostname));}"), 'ESCOM: falta copyrightLocked');
   assert.ok(app.includes('function copyrightEnabled(){return copyrightLocked()||data.showCopyright!==false;}'), 'ESCOM: los datos guardados podrían apagar el aviso');
   assert.ok(app.includes("if(copyrightLocked())$('copyrightToggle')?.closest('label')?.remove();else $('copyrightToggle').onchange="), 'ESCOM: la casilla no se retira al publicar');
@@ -73,21 +74,55 @@ try {
     assert.deepEqual((await fs.readdir(path.join(salida, slug))).sort(), ARCHIVOS_ESPERADOS[tipo], `${slug}: archivos inesperados`);
   }
 
-  // Portada · enlaza todos los planteles y cada enlace existe.
+  // La portada enlaza una vez cada croquis o visor y, desde la misma tarjeta, su modelo.
   const portada = await leer(salida, 'index.html');
-  const enlaces = [...portada.matchAll(/href="([^"]+)"/g)].map(m => m[1]).filter(h => !/^(https?:|mailto:|\.\.\/|comun\/)/.test(h));
-  assert.deepEqual([...new Set(enlaces)].sort(), [...PLANTELES.map(p => p.slug + '/'), 'modelos/'].sort(), 'La portada debe enlazar todos los planteles y los modelos 3D');
-  for (const enlace of enlaces) await fs.access(path.join(salida, enlace, 'index.html'));
+  const enlaces = [...portada.matchAll(/href="([^"]+)"/g)].map(m => m[1]).filter(h => !/^(https?:|mailto:|\.\.\/)/.test(h));
+  const croquis = PLANTELES.filter(p => p.tipo === 'svg');
+  const propios = PLANTELES.filter(p => p.tipo !== 'svg');
+  const esperados = [...PLANTELES.map(p => p.slug + '/'), 'modelos/', ...croquis.map(p => 'modelos/?plantel=' + p.slug)];
+  assert.deepEqual(enlaces.sort(), esperados.sort(), 'La portada debe enlazar cada mapa y sus modelos 3D');
+  for (const enlace of enlaces) await fs.access(path.join(salida, enlace.split('?')[0], 'index.html'));
+  assert.equal(PLANTELES.filter(p => p.slug !== 'zacatenco').length, 32, 'Deben estar las 32 escuelas');
+  assert.ok(enlaces.includes('zacatenco/'), 'Falta el plano general de Zacatenco');
+  assert.ok(portada.includes('href="../"') && portada.includes('href="../privacidad.html"') && portada.includes('href="../estilo.css"'), 'Mapas: faltan portada, privacidad o estilos');
+  for (const {slug} of croquis) {
+    const tarjeta = portada.split(`href="${slug}/"`)[1].split('</li>')[0];
+    assert.ok(tarjeta.includes(`href="modelos/?plantel=${slug}"`), `${slug}: enlace al modelo equivocado`);
+  }
   assert.ok(portada.includes('copyright @gabrielhuav'), 'La portada muestra el aviso');
 
-  // Cambio de plantel desde cualquier mapa: selector en ESCOM y en el visor de los croquis, con rutas publicadas.
-  assert.ok(pagina.includes('id="cambiarPlantel"') && PLANTELES.filter(p => p.tipo === 'svg').every(p => pagina.includes(`value="../${p.slug}/"`)), 'ESCOM: falta el selector de planteles');
+  // Los cuatro visores propios deben permitir cambiar a cualquier mapa, incluido Zacatenco.
+  for (const {slug} of propios) {
+    const html = await leer(salida, slug, 'index.html');
+    const selector = html.match(/<select id="cambiarPlantel"[^>]*>(.*?)<\/select>/s)?.[1];
+    assert.ok(selector?.includes(`value="../${slug}/" selected`), `${slug}: el selector debe indicar el plantel actual`);
+    const opciones = [...selector.matchAll(/value="\.\.\/([^"]+)\/"/g)].map(m => m[1]);
+    assert.deepEqual(opciones.sort(), PLANTELES.map(p => p.slug).sort(), `${slug}: selector incompleto`);
+  }
   assert.ok(visorComun.includes('id="cambiarPlantel"') && PLANTELES.every(p => visorComun.includes(`'../${p.slug}/'`)), 'Croquis: falta el selector de planteles');
+
+  // Los destinos del plano general deben coincidir con los siete croquis enlazados y el visor propio de ESCOM.
+  const plano = JSON.parse((await leer(salida, 'zacatenco', 'mapa.js')).split('window.MAPA_IPN = ')[1].trim().replace(/;$/, ''));
+  const escuelas = PLANTELES.filter(p => plano.elementos.some(e => e.id === p.slug));
+  const escuelasConCroquis = escuelas.filter(p => p.tipo === 'svg').map(p => p.slug).sort();
+  assert.equal(escuelasConCroquis.length, 7, 'Zacatenco: faltan escuelas con croquis en el plano general');
+  assert.deepEqual(escuelas.filter(p => p.tipo !== 'svg').map(p => p.slug), ['escom'], 'Zacatenco: falta ESCOM');
+  const lista = visorComun.match(/const croquisZacatenco = \[([^\]]+)\]/)?.[1] ?? '';
+  assert.deepEqual([...lista.matchAll(/'([^']+)'/g)].map(m => m[1]).sort(), escuelasConCroquis, 'Zacatenco: accesos de los croquis');
+  assert.ok(visorComun.includes('Ver todo Zacatenco') && visorComun.includes('Ver solo '), 'Zacatenco: faltan los enlaces directos de ida y vuelta');
+  assert.ok(plano.fondo.some(e => e.tipo === 'reja') && estilos.includes('.fondo .reja') && visorComun.includes('leyenda-rejas'), 'Zacatenco: faltan las rejas o su leyenda');
+
   // Modelos 3D de los croquis: aviso fijo, sin exportar ni casilla de marca.
   const modelos = await leer(salida, 'modelos', 'index.html');
+  assert.ok(modelos.includes('href="?plantel=zacatenco">Ver todo Zacatenco</a>'), 'Modelos: falta el acceso a Zacatenco');
+  const visibles = modelos.match(/#croquis:is\(([^)]+)\) \+ #todoZacatenco/)?.[1] ?? '';
+  assert.deepEqual([...visibles.matchAll(/href="\.\.\/([^"]+)\/"/g)].map(m => m[1]).sort(), escuelasConCroquis, 'Modelos: acceso a Zacatenco desde sus escuelas');
   assert.match(modelos, /<html lang="es" data-copyright="fijo">/, 'Modelos: falta la marca de copia publicada');
   assert.ok(!modelos.includes('id="exportar"') && !modelos.includes('id="conMarca"'), 'Modelos: no se publica la exportación ni la casilla de marca');
   assert.ok(modelos.includes("const PUBLICADO = document.documentElement.dataset.copyright === 'fijo';"), 'Modelos: falta el bloqueo de exportación');
+  assert.ok(propios.every(p => modelos.includes(`value="../${p.slug}/"`)) && modelos.includes('id="croquis"'), 'Modelos: faltan los visores propios o el regreso al croquis');
+  const incrustados = JSON.parse(modelos.match(/window\.PLANTELES_EMBEBIDOS=(.*?);<\/script>/s)[1]);
+  assert.deepEqual(Object.keys(incrustados.maquetas).sort(), croquis.map(p => p.slug).sort(), 'Modelos: el catálogo y los modelos incluidos no coinciden');
   assert.deepEqual(await fs.readdir(path.join(salida, 'modelos')), ARCHIVOS_ESPERADOS.modelos, 'modelos: archivos inesperados');
 
   // Todo el sitio · sin variantes sin marca, modelos sueltos ni carpetas que Jekyll ignoraría.
@@ -108,8 +143,18 @@ try {
   await fs.access(path.join(raiz, 'docs', 'privacidad.html'));
   const raizSitio = await leer(raiz, 'docs', 'index.html');
   assert.ok(raizSitio.includes('href="mapas/"') && raizSitio.includes('href="privacidad.html"'), 'docs/index.html debe enlazar mapas/ y privacidad.html');
+  assert.ok(raizSitio.includes('href="mapas/zacatenco/"') && raizSitio.includes('href="estilo.css"'), 'Inicio: faltan el plano general o los estilos');
+  await fs.access(path.join(raiz, 'docs', 'estilo.css'));
+  const tiendas = ['https://play.google.com/store/apps/details?id=ovh.gabrielhuav.salonesipn', 'https://apps.apple.com/mx/iphone/search?term=Salones%20IPN'];
+  for (const url of tiendas) {
+    for (const html of [raizSitio, portada]) assert.ok(html.includes(`href="${url}"`), `Falta el enlace de Salones IPN a ${url}`);
+  }
+  for (const archivo of ['google-play.svg', 'app-store.svg']) {
+    assert.ok(raizSitio.includes(`src="tiendas/${archivo}"`), `Falta el distintivo ${archivo}`);
+    assert.match(await leer(raiz, 'docs', 'tiendas', archivo), /<svg\b/);
+  }
 
-  console.log(`Sitio de mapas correcto: ${PLANTELES.length} planteles, ${todos.length} archivos, aviso de copyright fijo.`);
+  console.log(`Sitio correcto: ${PLANTELES.length} mapas, ${todos.length} archivos de mapas, aviso de copyright fijo y enlaces a ambas tiendas.`);
 } finally {
   await fs.rm(salida, {recursive: true, force: true});
 }

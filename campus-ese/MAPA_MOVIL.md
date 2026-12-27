@@ -1,15 +1,17 @@
 # ESE · mapa móvil
 
-La app muestra ESE en las vistas Mapa, 2D y 3D. Este plantel no tiene red peatonal ni galería de reconocimiento, así que no ofrece rutas ni cámara. El plano y el modelo se generan con [generador-planteles](../generador-planteles/README.md) y conservan los identificadores del [croquis web](index.html).
+La app muestra ESE en las vistas Mapa, 2D y 3D, sin rutas ni cámara en este mapa. El plano y el modelo se generan con [generador-planteles](../generador-planteles/README.md) y conservan los identificadores del [croquis web](index.html).
 
 ## Fuentes y precisión
 
 - **Geometría.** Huellas, superficies, caminos y árboles de OpenStreetMap, extracto con base del 2026-12-05. Datos bajo ODbL 1.0, © colaboradores de OpenStreetMap. [Extracto](osm.json) · [Licencia](https://www.openstreetmap.org/copyright).
 - **Identificación.** Plano oficial 2025 de la ESE (ese.ipn.mx, Conócenos, Instalaciones), ajustado a las huellas de OpenStreetMap. Las letras son las del plano.
-- **Vegetación y suelo.** Sin Esri World Imagery en este plantel. Las 247 copas candidatas y su altura salen de los mapas de altura de dosel de 1 m de Meta y World Resources Institute (CC BY 4.0). Marcan masas arboladas reales; cada tronco es una estimación. Los tonos de azotea son aproximados. [Datos derivados](referencia-aerea.json).
+- **Vegetación y suelo.** Las 247 copas candidatas y su altura salen de los mapas de altura de dosel de 1 m de Meta y World Resources Institute (CC BY 4.0). Las manchas de pasto y pavimento se estiman con Esri. Esri World Imagery (Esri, Vantor, Earthstar Geographics, GIS User Community), z19, consulta del 2026-12-27. Se midió el tono de 10 azoteas. Las demás conservan el acabado anterior. Las sombras y las copas limitan la lectura. [Datos derivados](referencia-aerea.json).
 - **Alturas.** Entrepiso estimado de 3.4 m, el mismo que ESCOM. Cada construcción indica de dónde sale su número de niveles.
-- **Georreferencia.** Proyección local equirectangular con origen en 19.4550575, -99.167638. El plano y el GLB coinciden con OSM por construcción, por lo que no hay residuos internos que informar. La exactitud absoluta depende del trazado de OSM y no se contrastó con imagen ni con medidas de campo.
+- **Georreferencia.** Proyección local equirectangular con origen en 19.4550575, -99.167638. El plano y el GLB comparten el mismo encuadre. El contraste aéreo permite estimar acabados y vegetación. La precisión de las huellas depende de la cartografía de origen y falta comprobarla en campo.
 - **Predio.** El contorno sigue el de OpenStreetMap y suma, al norte, la parte de Posgrado y sus módulos según el plano oficial. Ese tramo es aproximado.
+
+[Revisión por zonas y pendientes de campo](../generador-planteles/REVISION_50_ZONAS_2026-12-27.md)
 
 ## Archivos
 
@@ -37,7 +39,7 @@ Encuadre: x de -85 a 85 m y z de -130 a 130 m respecto del origen.
 | `edificio-f` | Edificio F, Cafetería | [way/1189226501](https://www.openstreetmap.org/way/1189226501) | 1 | Aproximado: sin dato de niveles. Huella de OpenStreetMap (ODbL 1.0). |
 | `edificio-g` | Edificio G, Salón de Usos Múltiples | `plano/edificio-g` | 1 | Aproximado: sin dato de niveles. Huella de Microsoft ML Buildings vía Overture Maps (ODbL 1.0). Recortada al predio. |
 | `edificio-h` | Edificio H, Auditorio Central | [way/1189226514](https://www.openstreetmap.org/way/1189226514) | 2 | Aproximado: un solo recinto, dibujado con la altura de dos pisos. Huella de OpenStreetMap (ODbL 1.0). El plano oficial lo dibuja en abanico; se usa la huella de OSM. |
-| `edificio-i` | Edificio I, Canchas Deportivas | `plano/edificio-i` | 1 | Cubierta ligera. Huella de Google Open Buildings vía Overture Maps (ODbL 1.0). Falta confirmar la techumbre en sitio. |
+| `edificio-i` | Edificio I, Canchas Deportivas | `plano/edificio-i` | 1 | Canchas a nivel de suelo. Canchas abiertas según la imagen aérea consultada. Falta confirmar si hay una techumbre posterior. |
 | `edificio-j` | Edificio J, Posgrado (SEPI) | [way/578595665](https://www.openstreetmap.org/way/578595665) | 3 | Directorio de la SEPI ESE: planta baja, primer y segundo piso. Huella de OpenStreetMap (ODbL 1.0). |
 | `modulo-f1` | Módulo 1 junto a la Cafetería | `plano/modulo-f1` | 1 | Estimado por su tamaño. Medida sobre el plano oficial, ya ajustado a las huellas de OSM. Microsoft y Google detectan parte de estos módulos. |
 | `modulo-f2` | Módulo 2 junto a la Cafetería | `plano/modulo-f2` | 1 | Estimado por su tamaño. Medida sobre el plano oficial, ya ajustado a las huellas de OSM. Microsoft y Google detectan parte de estos módulos. |
@@ -53,9 +55,9 @@ Encuadre: x de -85 a 85 m y z de -130 a 130 m respecto del origen.
 
 ## Construcciones sin identificar
 
-La maqueta dibuja 1 construcciones de OSM sin asignarles un ID del croquis. Su nombre, si lo tiene, es el de OSM.
+La maqueta dibuja 1 construcciones sin asignarles un ID del croquis. La primera columna indica la procedencia de cada huella.
 
-| OSM | Nombre | Niveles |
+| Huella | Nombre | Niveles |
 | --- | --- | ---: |
 | `overture/0618b095-7fca-4718-88ae-179ab6a59482` | Construcción sin identificar | 1 (Estimado; construcción de menos de 150 m²) |
 

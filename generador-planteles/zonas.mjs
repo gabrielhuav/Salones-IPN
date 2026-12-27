@@ -155,7 +155,7 @@ function tabla(maqueta, zonas, medidas) {
   const celda = t => String(t).replaceAll('|', '\\|');
   return [`# ${maqueta.unidad.nombre} · 50 zonas`, '',
     `El predio (${medidas.superficie} m²) se reparte en 50 zonas de unos ${medidas.porZona} m², todas dentro del contorno, numeradas de norte a sur y de poniente a oriente. Se genera con \`node generador-planteles/zonas.mjs ${maqueta.unidad.slug}\`.`, '',
-    '**Fuentes.** Huella abierta: Google Open Buildings o Microsoft ML Buildings. Huella: trazo de OSM o huella abierta. Satélite: Sentinel-2. Dosel: altura de copas. Una construcción menor mide 100 m² o menos.', '',
+    maqueta.unidad.slug === 'zacatenco' ? '**Fuentes.** Las huellas abiertas y las vías son de OpenStreetMap. La planta de UPIEM aporta los elementos plano/. Las copas se estiman con Esri World Imagery. Ver [fuentes](FUENTES.md).' : '**Fuentes.** Huella abierta: Google Open Buildings o Microsoft ML Buildings. Huella: trazo de OSM o huella abierta. Satélite: Sentinel-2. Dosel: altura de copas. Una construcción menor mide 100 m² o menos.', '',
     'Todas las alturas son aproximadas y nada se midió en campo. «Área abierta» significa que las fuentes no trazan nada ahí, no que el lugar esté vacío.', '',
     '| Zona | Qué hay | Fuente | Exacto o aproximado |', '| --- | --- | --- | --- |',
     ...zonas.map(z => { const d = describir(z); return `| \`${z.id}\` | ${celda(d.que)} | ${celda(d.fuente)} | ${d.firme} |`; }), '',

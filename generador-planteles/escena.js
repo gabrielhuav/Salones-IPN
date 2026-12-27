@@ -635,18 +635,15 @@ function arboles(puntos, nombre, colorCopa) {
   return grupo;
 }
 
-/**
- * Segmentos [[x1, z1, x2, z2]] como cintas planas de `ancho` metros a la altura y. Con `arriba` las caras miran al cielo; sin él
- * conservan el sentido de los planteles anteriores, donde el material de doble cara invierte la normal y las rayas salen oscuras.
- */
-function rayas(segmentos, ancho, y, arriba = false) {
+/** Cintas horizontales con la cara frontal hacia +Y, igual que la normal y la cámara del plano. */
+function rayas(segmentos, ancho, y) {
   const pos = [], h = ancho / 2;
   for (const [x1, z1, x2, z2] of segmentos) {
     const l = Math.hypot(x2 - x1, z2 - z1);
     if (l < 0.01) continue;
     const nx = -(z2 - z1) / l * h, nz = (x2 - x1) / l * h;
     const [p1, p2, p3, p4] = [[x1 + nx, y, z1 + nz], [x2 + nx, y, z2 + nz], [x2 - nx, y, z2 - nz], [x1 - nx, y, z1 - nz]];
-    if (arriba) pos.push(...p1, ...p2, ...p3, ...p1, ...p3, ...p4); else pos.push(...p1, ...p3, ...p2, ...p1, ...p4, ...p3);
+    pos.push(...p1, ...p2, ...p3, ...p1, ...p3, ...p4);
   }
   const g = new THREE.BufferGeometry();
   g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
@@ -753,7 +750,7 @@ function marca(maqueta, altura) {
   textura.colorSpace = THREE.SRGBColorSpace;
   const mat = new THREE.MeshBasicMaterial({map: textura, transparent: true, opacity: 0.84, toneMapped: false, side: THREE.DoubleSide, depthWrite: false});
   // En un predio chico no caben cinco paneles del tamaño normal: se usan más angostos y juntos.
-  let paneles = panelesMarca(maqueta.predio);
+  let paneles = panelesMarca(maqueta.predio, maqueta.entorno.rotulosPlano ? {anchoMaximo:140, separacion:90} : undefined);
   if (paneles.length < 5) paneles = panelesMarca(maqueta.predio, {anchoMaximo: 56, separacion: 14});
   for (const [i, p] of paneles.entries()) {
     const m = new THREE.Mesh(new THREE.PlaneGeometry(p.ancho, p.ancho / 8), mat);
@@ -902,7 +899,7 @@ function entornoTres(maqueta, mundo) {
         d = (6 - ((l - d) % 6)) % 6;
       }
     }
-    if (tramos.length) g.add(malla(rayas(tramos, 0.12, 0.125, ent.detallesZonas?.rayasClaras), COLORES.ejeVial, 'Eje_vial', {sombra: false, extra: {side: THREE.DoubleSide}}));
+    if (tramos.length) g.add(malla(rayas(tramos, 0.12, 0.125), COLORES.ejeVial, 'Eje_vial', {sombra: false, extra: {side: THREE.DoubleSide}}));
     mundo.add(g);
   }
 
@@ -1577,6 +1574,52 @@ const CAPAS = {jardin: 0.06, estacionamiento: 0.08, plaza: 0.1, cancha: 0.14, pi
 
 const ARQUITECTURA = crearArquitectura({COLORES, cajas, cajasColor, cilindros, malla, muro, losa, prisma, cintas, material, tonoAzotea, dentro});
 
+// Un paño recortado por alfa permite repetir miles de barrotes sin exportar una caja por barrote.
+function panelesReja(b) {
+  const lienzo = document.createElement('canvas');
+  lienzo.width = lienzo.height = 256;
+  const ctx = lienzo.getContext('2d');
+  ctx.fillStyle = '#fff';
+  for (let x = 0; x < 256; x += 32) ctx.fillRect(x + 11, 0, 9, 256);
+  const map = new THREE.CanvasTexture(lienzo);
+  map.wrapS = THREE.RepeatWrapping;
+  const pos = [], uv = [], y = b.reja.murete;
+  for (const [[x,z],[u,v]] of b.tramos) {
+    const veces = Math.max(1, Math.round(Math.hypot(u-x,v-z)/1.6));
+    pos.push(x,y,z, u,y,v, u,b.alto,v, x,y,z, u,b.alto,v, x,b.alto,z);
+    uv.push(0,0, veces,0, veces,1, 0,0, veces,1, 0,1);
+  }
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  geo.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
+  geo.computeVertexNormals();
+  return malla(geo, b.reja.color, 'Reja_barrotes', {extra:{map, alphaTest:0.4, side:THREE.DoubleSide}});
+}
+
+function rotulosPlanoGeneral(mundo, lista) {
+  const grupo = new THREE.Group();
+  grupo.name = 'Rotulos_plano_general';
+  for (const {x,z,texto,id,giro=0} of lista) {
+    const canvas = document.createElement('canvas');
+    canvas.width = 512; canvas.height = 128;
+    const ctx = canvas.getContext('2d');
+    ctx.fillStyle = giro ? '#3b4755' : '#741d3c';
+    ctx.fillRect(0,0,512,128);
+    ctx.fillStyle = '#fff';
+    ctx.font = 'bold 88px Arial';
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText(texto,256,68,476);
+    const map = new THREE.CanvasTexture(canvas);
+    map.colorSpace = THREE.SRGBColorSpace;
+    const ancho = giro ? 150 : Math.min(92, 20 + 11 * texto.length);
+    const geometria = new THREE.PlaneGeometry(ancho,21).rotateX(-Math.PI/2).rotateY(-giro).translate(x,25,z);
+    const placa = new THREE.Mesh(geometria,new THREE.MeshBasicMaterial({map,toneMapped:false,side:THREE.DoubleSide}));
+    placa.name = 'Rotulo_' + id;
+    grupo.add(placa);
+  }
+  mundo.add(grupo);
+}
+
 /** Construye el mundo del plantel. Devuelve el grupo exportable y datos para el visor. */
 export function construirMundo(maqueta) {
   const mundo = new THREE.Group();
@@ -1600,10 +1643,10 @@ export function construirMundo(maqueta) {
 
   const caminos = new THREE.Group();
   caminos.name = 'Caminos';
-  for (const [tipo, ancho, y] of [['servicio', 5, 0.11], ['peatonal', 2.4, 0.13]]) {
+  for (const [tipo, ancho, y] of [['avenida', 9, 0.105], ['servicio', 5, 0.11], ['peatonal', 2.4, 0.13]]) {
     const tramos = maqueta.caminos.filter(c => c.tipo === tipo).map(c => c.puntos);
     if (!tramos.length) continue;
-    const m = new THREE.Mesh(cintas(tramos, ancho, y), material(COLORES[tipo], {side: THREE.DoubleSide}));
+    const m = new THREE.Mesh(cintas(tramos, ancho, y), material(tipo === 'avenida' ? '#81878d' : COLORES[tipo], {side: THREE.DoubleSide}));
     m.name = `Caminos_${tipo}`;
     m.receiveShadow = true;
     caminos.add(m);
@@ -1639,14 +1682,14 @@ export function construirMundo(maqueta) {
     const r = cancha(c, (capas[sup?.tipo] ?? 0.14) + 0.012);
     todas.seg.push(...r.seg); todas.pzs.push(...r.pzs); todas.tableros.push(...r.tableros);
   }
-  if (todas.seg.length) { const m = new THREE.Mesh(rayas(todas.seg, 0.1, 0.155, ent.detallesZonas?.rayasClaras || !!maqueta.arquitectura), material(COLORES.linea, {side: THREE.DoubleSide})); m.name = 'Lineas_cancha'; deportes.add(m); }
+  if (todas.seg.length) { const m = new THREE.Mesh(rayas(todas.seg, 0.1, 0.155), material(COLORES.linea, {side: THREE.DoubleSide})); m.name = 'Lineas_cancha'; deportes.add(m); }
   if (todas.pzs.length) { const m = new THREE.Mesh(cajas(todas.pzs), material(COLORES.poste, {roughness: 0.5, metalness: 0.3})); m.name = 'Porterias_y_postes'; m.castShadow = true; deportes.add(m); }
   if (todas.tableros.length) { const m = new THREE.Mesh(cajas(todas.tableros), material(COLORES.tablero)); m.name = 'Tableros_y_redes'; m.castShadow = true; deportes.add(m); }
   mundo.add(deportes);
   if (ent.cajones?.length) {
     const g = new THREE.Group();
     g.name = 'Cajones_estacionamiento';
-    const m = new THREE.Mesh(rayas(ent.cajones.flatMap(c => c.rayas), 0.12, 0.093, ent.detallesZonas?.rayasClaras || !!maqueta.arquitectura), material(COLORES.raya, {side: THREE.DoubleSide}));
+    const m = new THREE.Mesh(rayas(ent.cajones.flatMap(c => c.rayas), 0.12, 0.093), material(COLORES.raya, {side: THREE.DoubleSide}));
     m.name = 'Rayas_cajon';
     m.userData = {plazas: ent.cajones.flatMap(c => c.plazas)};
     g.add(m);
@@ -1669,8 +1712,11 @@ export function construirMundo(maqueta) {
       }
       const [x, z] = t[t.length - 1]; pil.push({x, z, ancho: 0.42, fondo: 0.42, alto: b.alto + 0.15, giro: 0});
     }
-    const p = new THREE.Mesh(cajas(pil), material(COLORES.pilastra)); p.name = 'Pilastras'; p.castShadow = true;
-    if (reja) {
+    const p = new THREE.Mesh(cajas(pil), material(reja?.paneles ? reja.color : COLORES.pilastra)); p.name = 'Pilastras'; p.castShadow = true;
+    if (reja?.paneles) {
+      g.add(panelesReja(b), malla(muro(b.tramos, 0.08, reja.murete + 0.15, 0.08), reja.color, 'Reja_larguero_bajo'),
+        malla(muro(b.tramos, 0.08, b.alto - 0.2, 0.08), reja.color, 'Reja_larguero_alto'));
+    } else if (reja) {
       // Reja: murete bajo, barrotes cada 40 cm y dos largueros.
       const y0 = reja.murete ?? 0.6, bar = [];
       for (const t of b.tramos) for (let i = 1; i < t.length; i++) { const [ax, az] = t[i - 1], [bx, bz] = t[i], l = Math.hypot(bx - ax, bz - az), n = Math.floor(l / 0.4), giro = Math.atan2(bz - az, bx - ax); for (let k = 0; k <= n; k++) bar.push({x: ax + (bx - ax) * k / (n || 1), z: az + (bz - az) * k / (n || 1), ancho: 0.05, fondo: 0.05, base: y0, alto: b.alto - y0, giro}); }
@@ -1693,7 +1739,8 @@ export function construirMundo(maqueta) {
   if (maqueta.arquitectura) mundo.add(gruposDePiezas(maqueta));
 
   const alturaMaxima = Math.max(...maqueta.edificios.map(e => (e.base ?? 0) + (e.tipo === 'cubierta' ? 4 : e.pisos * maqueta.alturaPiso)));
-  mundo.add(marca(maqueta, alturaMaxima + 4));
+  if (ent.rotulosPlano) rotulosPlanoGeneral(mundo, ent.rotulosPlano);
+  mundo.add(marca(maqueta, Math.max(alturaMaxima, ent.rotulosPlano ? 25 : 0) + 4));
   piezasPropias(maqueta, mundo);
   return mundo;
 }
@@ -1709,7 +1756,7 @@ export function rotulos(maqueta) {
       a += f; cx += (x1 + x2) * f; cz += (z1 + z2) * f;
     }
     const centro = Math.abs(a) > 1e-6 ? [cx / (3 * a), cz / (3 * a)] : anillo[0];
-    return {id: e.id, texto: (e.corto || '') + (e.corto && e.aproximado ? ' ≈' : ''), nombre: e.nombre + (e.aproximado ? ' ≈' : ''), osm: e.osm.join(' '), identificado: e.identificado,
+    return {id: e.id, texto: (e.corto || '') + (e.corto && e.aproximado ? ' ≈' : ''), nombre: e.nombre + (e.aproximado ? ' ≈' : ''), osm: e.osm.join(' '), identificado: e.identificado || !!e.rotuloCroquis,
       posicion: new THREE.Vector3(centro[0], (e.base ?? 0) + (e.tipo === 'cubierta' ? 4 : e.pisos * maqueta.alturaPiso + 1), centro[1])};
   });
 }

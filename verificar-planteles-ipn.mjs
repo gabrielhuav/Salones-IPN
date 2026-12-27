@@ -1,9 +1,11 @@
-// Comprueba los mapas móviles de los planteles generados con generador-planteles/.
+// Comprueba los mapas móviles del generador y las exportaciones de los visores propios.
 // Uso: node verificar-planteles-ipn.mjs
 import fs from 'node:fs/promises';
 import vm from 'node:vm';
 import assert from 'node:assert/strict';
-import {inflateSync} from 'node:zlib';
+import {distAnillo} from './generador-planteles/entorno.mjs';
+import {comprobar} from './generador-planteles/zonas.mjs';
+import {leerGlb, verificarPlanos} from './generador-planteles/verificar-exportaciones.mjs';
 import {proyeccion, puntoEnAnillo} from './generador-planteles/geometria.mjs';
 
 const raiz = new URL('./', import.meta.url);
@@ -11,48 +13,16 @@ const leer = ruta => fs.readFile(new URL(ruta, raiz));
 const leerJson = async ruta => JSON.parse((await leer(ruta)).toString('utf8'));
 const planteles = await leerJson('generador-planteles/planteles.json');
 
-/** Tamaño, tipo de color y alfa de las cuatro esquinas de un PNG RGBA de 8 bits. */
-function inspeccionarPng(bytes) {
-  assert.deepEqual([...bytes.subarray(0, 8)], [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a], 'Firma PNG');
-  let i = 8, ancho, alto, profundidad, color, entrelazado;
-  const datos = [];
-  while (i < bytes.length) {
-    const largo = bytes.readUInt32BE(i), tipo = bytes.toString('latin1', i + 4, i + 8), cuerpo = bytes.subarray(i + 8, i + 8 + largo);
-    if (tipo === 'IHDR') { ancho = cuerpo.readUInt32BE(0); alto = cuerpo.readUInt32BE(4); profundidad = cuerpo[8]; color = cuerpo[9]; entrelazado = cuerpo[12]; }
-    if (tipo === 'IDAT') datos.push(cuerpo);
-    i += 12 + largo;
-  }
-  assert.equal(profundidad, 8, 'PNG de 8 bits');
-  assert.equal(color, 6, 'PNG RGBA');
-  assert.equal(entrelazado, 0, 'PNG sin entrelazar');
-  // Se deshacen los filtros por fila para leer el alfa de las esquinas.
-  const crudo = inflateSync(Buffer.concat(datos)), fila = ancho * 4, px = Buffer.alloc(fila * alto);
-  for (let y = 0; y < alto; y++) {
-    const filtro = crudo[y * (fila + 1)], origen = crudo.subarray(y * (fila + 1) + 1, (y + 1) * (fila + 1));
-    for (let x = 0; x < fila; x++) {
-      const a = x >= 4 ? px[y * fila + x - 4] : 0, b = y ? px[(y - 1) * fila + x] : 0, c = x >= 4 && y ? px[(y - 1) * fila + x - 4] : 0;
-      const p = a + b - c, pa = Math.abs(p - a), pb = Math.abs(p - b), pc = Math.abs(p - c);
-      const pred = [0, a, b, (a + b) >> 1, pa <= pb && pa <= pc ? a : pb <= pc ? b : c][filtro];
-      px[y * fila + x] = (origen[x] + pred) & 255;
-    }
-  }
-  const alfa = (x, y) => px[y * fila + x * 4 + 3];
-  return {ancho, alto, esquinaTransparente: alfa(0, 0) === 0 && alfa(ancho - 1, 0) === 0 && alfa(0, alto - 1) === 0};
-}
-
-/** JSON de un GLB, comprobando cabecera, trozos y que no dependa de archivos externos. */
-function leerGlb(bytes) {
-  assert.equal(bytes.toString('latin1', 0, 4), 'glTF', 'Firma GLB');
-  assert.equal(bytes.readUInt32LE(4), 2, 'glTF 2.0');
-  assert.equal(bytes.readUInt32LE(8), bytes.length, 'Longitud declarada del GLB');
-  const largoJson = bytes.readUInt32LE(12);
-  assert.equal(bytes.toString('latin1', 16, 20), 'JSON');
-  const json = JSON.parse(bytes.toString('utf8', 20, 20 + largoJson));
-  const binario = 20 + largoJson;
-  assert.equal(bytes.toString('latin1', binario + 4, binario + 8), 'BIN\0', 'Trozo binario');
-  assert(json.buffers.length === 1 && !json.buffers[0].uri, 'Un solo búfer incrustado');
-  assert((json.images ?? []).every(img => img.bufferView !== undefined && !img.uri), 'Imágenes incrustadas');
-  return json;
+let texturas = 0;
+async function revisarExportaciones(slug, nombre, geo) {
+  const dir = `campus-${slug}/`;
+  const nombreSin = nombre.replace(/\.glb$/, '_sin_marca.glb');
+  const glb = leerGlb(await leer(dir + nombre), nombre);
+  const glbSin = leerGlb(await leer(dir + nombreSin), nombreSin);
+  assert.equal(glb.images.length, (glbSin.images?.length ?? 0) + 1, `${slug}: sólo se quita la textura de copyright`);
+  texturas += glb.images.length + (glbSin.images?.length ?? 0);
+  verificarPlanos(slug, geo, await leer(dir + 'plano_2d.png'), await leer(dir + 'plano_2d_sin_marca.png'));
+  return {glb, glbSin};
 }
 
 function limitesDePosiciones(gltf) {
@@ -130,19 +100,20 @@ for (const [slug, plantel] of Object.entries(planteles)) {
     const {verificarTraza} = await import(new URL(plantel.propio.replace('construir.mjs', 'verificar-traza.mjs'), raiz));
     verificarTraza(maqueta, assert);
   } else {
-  // Los planteles de Overture todavía no tienen muestreo aéreo: su arbolado sale de OSM y del croquis, y se revisa igual.
-  const aerea = plantel.overture ? null : await leerJson(dir + 'referencia-aerea.json');
-  const obs = aerea ? maqueta.entorno.arbolesObservados : [...maqueta.arboles, ...(maqueta.entorno.arbolesCroquis ?? []), ...maqueta.entorno.arbolesIlustrativos];
-  if (aerea) {
+    const aerea = await leerJson(dir + 'referencia-aerea.json');
+    const obs = maqueta.entorno.arbolesObservados;
+    if (plantel.overture) {
+      assert(!maqueta.entorno.arbolesCroquis?.length && !maqueta.entorno.arbolesIlustrativos?.length, slug + ': árboles duplicados');
+      await revisarOverture(slug, maqueta, [...maqueta.arboles, ...obs]);
+    }
     // Un predio sin copas observadas (UPIIZ, en zona semiárida) no lleva árboles.
     assert(obs && (obs.length || !aerea.copas.length) && obs.length <= aerea.copas.length, `${slug}: arbolado observado`);
     assert.deepEqual(maqueta.entorno.sueloObservado, {pasto: aerea.pasto, pavimento: aerea.pavimento}, `${slug}: suelo observado al día (construir-maqueta.mjs)`);
     for (const e of maqueta.edificios) assert.equal(e.azotea, aerea.azoteas[e.id], `${slug}: tono de azotea de ${e.id}`);
-  } else await revisarOverture(slug, maqueta, obs);
-  for (const p of obs) {
-    assert(maqueta.predio.some(a => puntoEnAnillo(p, a)), `${slug}: árbol fuera del predio en ${p}`);
-    assert(!maqueta.edificios.some(e => e.poligonos.some(q => puntoEnAnillo(p, q.exterior) && !q.interiores.some(h => puntoEnAnillo(p, h)))), `${slug}: árbol dentro de una construcción en ${p}`);
-  }
+    for (const p of obs) {
+      assert(maqueta.predio.some(a => puntoEnAnillo(p, a)), `${slug}: árbol fuera del predio en ${p}`);
+      assert(!maqueta.edificios.some(e => e.poligonos.some(q => puntoEnAnillo(p, q.exterior) && !q.interiores.some(h => puntoEnAnillo(p, h)))), `${slug}: árbol dentro de una construcción en ${p}`);
+    }
   }
 
   // Georreferencia: mismo contrato que ESCOM y esquinas reproducibles desde el origen y el encuadre.
@@ -158,23 +129,32 @@ for (const [slug, plantel] of Object.entries(planteles)) {
   assert(Math.abs(vuelta[0] - xMax) < 1e-6 && Math.abs(vuelta[1] - zMax) < 1e-6, `${slug}: transformación inversa`);
   assert(geo.superiorIzquierda[0] > geo.inferiorIzquierda[0], `${slug}: el norte queda arriba del plano`);
 
-  // PNG con y sin marca: mismo encuadre, RGBA transparente fuera del predio.
-  const conMarca = inspeccionarPng(await leer(dir + 'plano_2d.png'));
-  const sinMarca = inspeccionarPng(await leer(dir + 'plano_2d_sin_marca.png'));
-  for (const png of [conMarca, sinMarca]) {
-    assert.equal(png.ancho, geo.ancho, `${slug}: ancho del PNG`);
-    assert.equal(png.alto, geo.alto, `${slug}: alto del PNG`);
-    assert(png.esquinaTransparente, `${slug}: esquinas transparentes`);
-  }
-
-  // GLB con y sin marca: autónomos, con los edificios de la maqueta y la marca sólo en la primera variante.
-  const glb = leerGlb(await leer(dir + plantel.glb));
-  const glbSin = leerGlb(await leer(dir + plantel.glb.replace(/\.glb$/, '_sin_marca.glb')));
+  // Las dos variantes deben conservar los edificios, las texturas y el encuadre.
+  const {glb, glbSin} = await revisarExportaciones(slug, plantel.glb, geo);
   const nombres = g => new Set(g.nodes.map(n => n.name));
   const n1 = nombres(glb), n2 = nombres(glbSin);
   for (const id of ids) {
     assert(n1.has(`Edificio_${id}`), `${slug}: Edificio_${id} en el GLB`);
     assert(n2.has(`Edificio_${id}`), `${slug}: Edificio_${id} en el GLB sin marca`);
+  }
+  if (plantel.rejasZacatenco) {
+    const b = maqueta.entorno.barda;
+    assert(b.tramos.length && b.reja.paneles && b.reja.murete < b.alto, slug + ': reja sobre murete');
+    for (const n of [n1,n2]) for (const pieza of ['Reja_barrotes','Reja_larguero_bajo','Reja_larguero_alto']) assert(n.has(pieza), slug + ': ' + pieza);
+    for (const {x,z,ancho} of b.accesos) assert(b.tramos.every(t => distAnillo([x,z],t) > ancho/2), slug + ': vano libre');
+    if (slug === 'zacatenco') {
+      comprobar(maqueta, (await leerJson(dir + 'zonas-50.json')).zonas);
+      for (const id of ['escom','esime-zacatenco','esia-zacatenco','esfm','esit','encb-zacatenco','esiqie','upiem',
+                        'direccion-general','cenac','secretaria-academica','dae','cic','cidetec','planetario','estadio']) {
+        assert(delCroquis.has(id), 'Falta en el conjunto de Zacatenco ' + id);
+      }
+      assert(maqueta.caminos.some(c => c.tipo === 'avenida') && n1.has('Rotulos_plano_general'), 'Avenidas y rótulos del conjunto');
+      const encb = await leerJson('campus-encb-zacatenco/maqueta.json');
+      for (const {x,z,ancho} of encb.entorno.barda.accesos) {
+        const p = pr.aModelo(proyeccion(encb.unidad.origen).aGrados([x,z]));
+        assert(b.tramos.every(t => distAnillo(p,t) > ancho/2), 'Zacatenco · acceso compartido de ENCB');
+      }
+    }
   }
   const marcas = [...n1].filter(n => n?.startsWith('Copyright_integrado_'));
   assert(n1.has('Marca_copyright_modelo') && marcas.length >= 5, `${slug}: marca integrada`);
@@ -188,5 +168,11 @@ for (const [slug, plantel] of Object.entries(planteles)) {
   resumen.push({plantel: slug, construcciones: ids.length, identificadas: maqueta.edificios.filter(e => e.identificado).length,
     png: `${geo.ancho}×${geo.alto}`, marcas: marcas.length, alturaMaxima: Number(lim.max[1].toFixed(1))});
 }
+// Las cuatro maquetas con visor propio también se empaquetan en la app.
+const propios = {escom: 'ESCOM_IPN.glb', upiih: 'UPIIH_IPN.glb', upiip: 'UPIIP_Palenque_IPN.glb', upiit: 'UPIIT_Tlaxcala_IPN.glb'};
+for (const [slug, nombre] of Object.entries(propios)) {
+  await revisarExportaciones(slug, nombre, await leerJson(`campus-${slug}/georreferencia.json`));
+}
 console.table(resumen);
+console.log(`ok: ${texturas} texturas y marcas 2D en ${resumen.length + Object.keys(propios).length} mapas, ambas variantes comprobadas.`);
 console.log(`ok: ${resumen.length} planteles cumplen el contrato de georreferencia, PNG y GLB, y el visor autónomo está al día.`);

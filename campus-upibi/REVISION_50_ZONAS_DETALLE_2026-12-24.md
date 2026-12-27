@@ -80,8 +80,17 @@ Gabriel autorizó moverlos el 24 de diciembre. Centros en metros de la maqueta.
 
 El CIIEMAD no se movió: su azotea se ve unos 8 m al noroeste de la huella de OSM, un efecto de altura en la imagen. El edificio puede tener más de tres niveles.
 
-## Por decidir
+## Seguimiento del 27 de diciembre de 2026
 
-- Asignar los IDs `edificio-01` a `edificio-06` a las huellas. La lámina oficial los ubica con claridad, pero cambiarían los IDs de la maqueta y del clasificador.
-- El croquis dibuja el Edificio 2 octagonal y la lámina oficial lo muestra alargado.
-- Los patios interiores de los edificios 2 y 3 se abrieron en la azotea sin tocar el contorno exterior.
+El [directorio oficial](https://www.upibi.ipn.mx/conocenos/instalaciones.html) y la [lámina de ubicación](https://upibi.ipn.mx/assets/files/upibi/assets/uploads/mapaubicacion_600x600_transformed_1.jpeg) permiten vincular los seis edificios del croquis a once huellas. En [correspondencia.json](correspondencia.json), `vinculos` asocia cada número con las vías que lo forman. [detalle.mjs](detalle.mjs) añade `incluye` a cada cuerpo y activa `rotuloCroquis` en uno por edificio. Así se conservan los IDs `osm-way-*` de la maqueta y los nodos del GLB. El CIIEMAD queda fuera de esa numeración.
+
+| Zonas | ID del croquis | Vías de OSM | Vía que lleva el rótulo |
+| --- | --- | --- | --- |
+| U07–U09 | `edificio-01` | 424229298 | 424229298 |
+| U15–U17 | `edificio-02` | 424229302 a 424229306 | 424229304 |
+| U22–U24 | `edificio-03` | 424229314 y 424229315 | 424229314 |
+| U26 | `edificio-04` | 424229299 | 424229299 |
+| U29 | `edificio-05` | 424229301 | 424229301 |
+| U30 | `edificio-06` | 424229300 | 424229300 |
+
+El croquis sustituye el octágono anterior de Laboratorios por la silueta alargada paralela a Aulas. Los contornos de los seis edificios y las referencias A–D siguen la planta de la maqueta. La maqueta conserva los patios interiores de los edificios 2 y 3, las huellas exteriores, el encuadre y la georreferencia. Quedan por confirmar en sitio las puertas, los niveles de Talleres y la distribución de las aulas provisionales.

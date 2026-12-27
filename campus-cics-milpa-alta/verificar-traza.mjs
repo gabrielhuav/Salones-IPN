@@ -1,6 +1,7 @@
 // Revisión de la traza aproximada del CICS Milpa Alta. La llama verificar-planteles-ipn.mjs.
 // Comprueba lo que Gabriel pide en todas las maquetas: nada flota, ningún árbol sobre canchas, calles ni edificios, y todo dentro del polígono.
-import {puntoEnAnillo} from '../generador-planteles/geometria.mjs';
+import {readFileSync} from 'node:fs';
+import {proyeccion, puntoEnAnillo} from '../generador-planteles/geometria.mjs';
 
 export function verificarTraza(maqueta, assert) {
   const s = maqueta.unidad.slug, piezas = maqueta.arquitectura.grupos.flatMap(g => g.piezas.map(p => ({...p, grupo: g.nombre})));
@@ -19,6 +20,27 @@ export function verificarTraza(maqueta, assert) {
   assert.equal(troncos.length, arboles.length, `${s}: un tronco por árbol`);
   const vedadas = maqueta.superficies.filter(k => ['cancha', 'estacionamiento'].includes(k.tipo)).map(k => [k.osm, k.poligonos[0].exterior]);
   const dist = ([x, z], [a, b], [c, d]) => { const l = (c - a) ** 2 + (d - b) ** 2, t = Math.max(0, Math.min(1, ((x - a) * (c - a) + (z - b) * (d - b)) / l)); return Math.hypot(x - a - t * (c - a), z - b - t * (d - b)); };
+  // El muestreo no identifica edificios. Sólo se contrasta el tono común, el bosque y el tramo de OSM.
+  const leer = f => JSON.parse(readFileSync(new URL(f, import.meta.url), 'utf8'));
+  const aerea = leer('referencia-aerea.json'), osm = leer('osm.json'), pr = proyeccion(maqueta.unidad.origen);
+  assert.equal(aerea.verdePorZona.length, 50, `${s}: contraste aéreo de las 50 zonas`);
+  assert.equal(aerea.cubiertas.length, 5, `${s}: cinco cubiertas de referencia`);
+  assert.deepEqual(aerea.desfaseOsmImagen, [0, 0], `${s}: no alinear con huellas hipotéticas`);
+  for (const e of maqueta.edificios.filter(e => e.fachada.tipo === 'paneles')) {
+    assert.equal(e.azotea, aerea.azoteas.comun, `${s}: tono de ${e.id}`);
+  }
+  const contorno = osm.contornos.find(k => k.osm === 'way/673034514').puntos.map(pr.aModelo);
+  const via = osm.elementos.find(k => k.osm === 'way/861038641'), eje = via.puntos.map(pr.aModelo);
+  const tramo = maqueta.caminos.find(k => k.osm === via.osm);
+  assert(tramo?.puntos.length === 2 && tramo.puntos.every(p => dist(p, ...eje) < .01), `${s}: vía de servicio poniente`);
+  const candidatas = new Set(aerea.copas.map(p => p.join()));
+  const observadas = conif.filter(p => candidatas.has(p.slice(0, 3).join()));
+  assert(observadas.length >= 200, `${s}: faltan copas de referencia`);
+  for (const p of observadas) {
+    assert(puntoEnAnillo(p, contorno), `${s}: copa fuera del contorno de OSM`);
+    const [x, z, r] = p;
+    assert(!aerea.cubiertas.some(({limites: [a, b, c, d]}) => x > a - r && x < c + r && z > b - r && z < d + r), `${s}: copa sobre una cubierta de referencia`);
+  }
   const borde = (p, anillo) => Math.min(...anillo.map((a, i) => dist(p, a, anillo[(i + 1) % anillo.length])));
   for (const [x, z, r, y] of arboles) {
     const q = [x, z], en = `en ${x}, ${z}`;

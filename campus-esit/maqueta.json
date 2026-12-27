@@ -26,8 +26,8 @@
   },
   "croquis": "https://www.esit.ipn.mx/conocenos/instalaciones.html",
   "nota": "Construcciones de la planta de conjunto oficial del plantel; caminos de alrededor de OpenStreetMap (ODbL). Alturas de un entrepiso estimado de 3.4 m. Sin levantamiento de campo.",
-  "aerea": "Altura de dosel de 1 m de Meta y World Resources Institute (High Resolution Canopy Height Maps, imagen del 10 de abril de 2020, CC BY 4.0)",
-  "aereaResumen": "Las 63 copas candidatas y su altura salen de los mapas de altura de dosel de 1 m de Meta y World Resources Institute (CC BY 4.0), con imagen del 10 de abril de 2020. Marcan masas arboladas reales; cada tronco es una estimación. No se muestreó Esri World Imagery: los tonos de azotea son aproximados.",
+  "aerea": "Altura de dosel de 1 m de Meta y World Resources Institute (High Resolution Canopy Height Maps, imagen del 10 de abril de 2020, CC BY 4.0) y Esri World Imagery (Esri, Vantor, Earthstar Geographics, GIS User Community), z19, consulta del 2026-12-27",
+  "aereaResumen": "Las 63 copas candidatas y su altura salen de los mapas de altura de dosel de 1 m de Meta y World Resources Institute (CC BY 4.0), con imagen del 10 de abril de 2020. Las manchas de pasto y pavimento se estiman con Esri. Esri World Imagery (Esri, Vantor, Earthstar Geographics, GIS User Community), z19, consulta del 2026-12-27. Se midió el tono de 13 azoteas. Las demás conservan el acabado anterior. Las sombras y las copas limitan la lectura.",
   "predio": "ESIT no tiene contorno propio en el respaldo de OSM. El polígono encierra el edificio y las aulas externas del croquis oficial; no es un lindero."
  },
  "predio": [
@@ -85,7 +85,7 @@
      "interiores": []
     }
    ],
-   "azotea": "#a8584c"
+   "azotea": "#bb5f4c"
   },
   {
    "id": "area-corte",
@@ -121,7 +121,7 @@
      "interiores": []
     }
    ],
-   "azotea": "#a8584c"
+   "azotea": "#b65a44"
   },
   {
    "id": "aula-e01",
@@ -1165,7 +1165,7 @@
      "interiores": []
     }
    ],
-   "azotea": "#a8584c"
+   "azotea": "#b85e4b"
   },
   {
    "id": "banos-exteriores",
@@ -1201,7 +1201,7 @@
      "interiores": []
     }
    ],
-   "azotea": "#a8584c"
+   "azotea": "#8c694e"
   },
   {
    "id": "biblioteca",
@@ -1237,7 +1237,7 @@
      "interiores": []
     }
    ],
-   "azotea": "#a8584c"
+   "azotea": "#b56251"
   },
   {
    "id": "bodega-norte",
@@ -1382,7 +1382,7 @@
      "interiores": []
     }
    ],
-   "azotea": "#a48c80"
+   "azotea": "#cb745b"
   },
   {
    "id": "laboratorio-acabados",
@@ -1426,7 +1426,7 @@
      "interiores": []
     }
    ],
-   "azotea": "#a8584c"
+   "azotea": "#bd5e4d"
   },
   {
    "id": "servicios-estudiantiles",
@@ -1498,7 +1498,7 @@
      "interiores": []
     }
    ],
-   "azotea": "#a8584c"
+   "azotea": "#bf624f"
   },
   {
    "id": "taller-confeccion",
@@ -1534,7 +1534,7 @@
      "interiores": []
     }
    ],
-   "azotea": "#a8584c"
+   "azotea": "#bf5f4e"
   },
   {
    "id": "taller-hilatura",
@@ -1578,7 +1578,7 @@
      "interiores": []
     }
    ],
-   "azotea": "#a8584c"
+   "azotea": "#be5f4d"
   },
   {
    "id": "taller-hilatura-lana",
@@ -1614,7 +1614,7 @@
      "interiores": []
     }
    ],
-   "azotea": "#a8584c"
+   "azotea": "#be5d4d"
   },
   {
    "id": "taller-tejido-punto",
@@ -1650,7 +1650,7 @@
      "interiores": []
     }
    ],
-   "azotea": "#a8584c"
+   "azotea": "#a45545"
   },
   {
    "id": "vestibulo",
@@ -1694,7 +1694,7 @@
      "interiores": []
     }
    ],
-   "azotea": "#a8584c"
+   "azotea": "#573b2c"
   }
  ],
  "superficies": [
@@ -1900,7 +1900,40 @@
  "arboles": [],
  "entorno": {
   "nota": "Derivado de OpenStreetMap, de los planos oficiales del IPN y de la altura de dosel de Meta/WRI, sin visita: las líneas de juego, los cajones y las superficies añadidas a mano son aproximaciones.",
-  "barda": null,
+  "barda": {
+   "alto": 2.35,
+   "grueso": 0.28,
+   "tramos": [
+    [
+     [
+      -51.63,
+      37.28
+     ],
+     [
+      -30.66,
+      -66.17
+     ]
+    ],
+    [
+     [
+      -32.96,
+      53.26
+     ],
+     [
+      -53.51,
+      49.09
+     ]
+    ]
+   ],
+   "accesos": [],
+   "reja": {
+    "murete": 0.48,
+    "colorMurete": "#c6beb0",
+    "color": "#741d3c",
+    "paneles": true
+   },
+   "supuesto": "Frentes aproximados de Zacatenco. Se interrumpen en caminos, edificios y accesos cartografiados. Medidas ilustrativas, sin comprobación de campo."
+  },
   "arbolesIlustrativos": [],
   "arbolesObservados": [
    [
@@ -2151,8 +2184,420 @@
    ]
   ],
   "sueloObservado": {
-   "pasto": [],
-   "pavimento": []
+   "pasto": [
+    {
+     "exterior": [
+      [
+       42,
+       -48
+      ],
+      [
+       44,
+       -48
+      ],
+      [
+       42,
+       -35
+      ],
+      [
+       45,
+       -33
+      ],
+      [
+       45,
+       -29
+      ],
+      [
+       41,
+       -24
+      ],
+      [
+       41,
+       -20
+      ],
+      [
+       36,
+       -19
+      ],
+      [
+       34,
+       -21
+      ],
+      [
+       37,
+       -27
+      ],
+      [
+       36,
+       -31
+      ],
+      [
+       38,
+       -32
+      ],
+      [
+       38,
+       -39
+      ],
+      [
+       36,
+       -43
+      ],
+      [
+       41,
+       -43
+      ]
+     ],
+     "interiores": []
+    },
+    {
+     "exterior": [
+      [
+       33,
+       -10
+      ],
+      [
+       38,
+       -9
+      ],
+      [
+       39,
+       5
+      ],
+      [
+       37,
+       13
+      ],
+      [
+       33,
+       17
+      ],
+      [
+       32,
+       26
+      ],
+      [
+       31,
+       28
+      ],
+      [
+       29,
+       28
+      ],
+      [
+       28,
+       24
+      ],
+      [
+       30,
+       21
+      ],
+      [
+       31,
+       12
+      ],
+      [
+       29,
+       1
+      ],
+      [
+       31,
+       -9
+      ]
+     ],
+     "interiores": []
+    }
+   ],
+   "pavimento": [
+    {
+     "exterior": [
+      [
+       5,
+       -59
+      ],
+      [
+       21,
+       -56
+      ],
+      [
+       20,
+       -47
+      ],
+      [
+       15,
+       -45
+      ],
+      [
+       11,
+       -42
+      ],
+      [
+       6,
+       -42
+      ],
+      [
+       3,
+       -45
+      ],
+      [
+       4,
+       -51
+      ],
+      [
+       6,
+       -53
+      ]
+     ],
+     "interiores": []
+    },
+    {
+     "exterior": [
+      [
+       49,
+       -50
+      ],
+      [
+       54,
+       -49
+      ],
+      [
+       54,
+       -47
+      ],
+      [
+       50,
+       -27
+      ],
+      [
+       48,
+       -28
+      ],
+      [
+       46,
+       -29
+      ],
+      [
+       46,
+       -32
+      ],
+      [
+       42,
+       -37
+      ],
+      [
+       44,
+       -44
+      ],
+      [
+       49,
+       -46
+      ]
+     ],
+     "interiores": []
+    },
+    {
+     "exterior": [
+      [
+       34,
+       -35
+      ],
+      [
+       37,
+       -33
+      ],
+      [
+       37,
+       -31
+      ],
+      [
+       36,
+       -25
+      ],
+      [
+       34,
+       -24
+      ],
+      [
+       34,
+       -20
+      ],
+      [
+       32,
+       -20
+      ],
+      [
+       32,
+       -18
+      ],
+      [
+       39,
+       -18
+      ],
+      [
+       43,
+       -23
+      ],
+      [
+       45,
+       -23
+      ],
+      [
+       48,
+       -21
+      ],
+      [
+       48,
+       -17
+      ],
+      [
+       41,
+       16
+      ],
+      [
+       37,
+       16
+      ],
+      [
+       37,
+       11
+      ],
+      [
+       39,
+       9
+      ],
+      [
+       39,
+       -8
+      ],
+      [
+       37,
+       -10
+      ],
+      [
+       31,
+       -10
+      ],
+      [
+       31,
+       -5
+      ],
+      [
+       29,
+       -4
+      ],
+      [
+       29,
+       4
+      ],
+      [
+       31,
+       9
+      ],
+      [
+       29,
+       23
+      ],
+      [
+       28,
+       28
+      ],
+      [
+       31,
+       28
+      ],
+      [
+       34,
+       24
+      ],
+      [
+       37,
+       23
+      ],
+      [
+       37,
+       21
+      ],
+      [
+       40,
+       23
+      ],
+      [
+       38,
+       29
+      ],
+      [
+       34,
+       33
+      ],
+      [
+       34,
+       36
+      ],
+      [
+       27,
+       36
+      ],
+      [
+       26,
+       40
+      ],
+      [
+       21,
+       43
+      ],
+      [
+       20,
+       49
+      ],
+      [
+       17,
+       50
+      ],
+      [
+       27,
+       -3
+      ],
+      [
+       30,
+       -6
+      ],
+      [
+       29,
+       -11
+      ]
+     ],
+     "interiores": []
+    },
+    {
+     "exterior": [
+      [
+       31,
+       40
+      ],
+      [
+       36,
+       41
+      ],
+      [
+       33,
+       54
+      ],
+      [
+       28,
+       53
+      ],
+      [
+       29,
+       43
+      ],
+      [
+       31,
+       42
+      ]
+     ],
+     "interiores": []
+    }
+   ]
   },
   "detallesZonas": {
    "fuente": "Revisión por 50 zonas del 2026-12-24 sobre el croquis oficial y OSM; sin imagen aérea.",

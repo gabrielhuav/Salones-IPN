@@ -29,6 +29,12 @@ for (const p of piezas) { assert(PRECISION.has(p.precision), `${p.id}: falta la 
 for (const e of ELEMENTOS) for (const p of e.p) assert(fuera(p) < ({caseta: 3, 'acceso-vehicular': 5}[e.id] ?? 0.3), `${e.id}: ${fuera(p).toFixed(2)} m fuera del predio`);
 for (const [i, a] of T.EDIFICIOS.entries()) for (const b of T.EDIFICIOS.slice(i + 1)) assert(!a.contorno.some(p => dentro(p, b.contorno)) && !b.contorno.some(p => dentro(p, a.contorno)), `${a.id} y ${b.id} se enciman`);
 assert(dentro(T.DOMO.centro, T.EDIFICIOS[0].contorno) && T.EDIFICIOS[0].contorno.every((a, i, c) => aLinea(T.DOMO.centro, a, c[(i + 1) % c.length]) > T.DOMO.radio + 1), 'El domo cabe en la azotea');
+const base = T.EDIFICIOS.find(e => e.id === 'oriente');
+assert(base.plataforma && ELEMENTOS.find(e => e.id === 'agora').p.every(p => dentro(p, base.contorno)), 'Las gradas se apoyan en la huella oriente');
+const gobierno = T.EDIFICIOS.find(e => e.id === 'gobierno');
+assert(gobierno.cubiertaClara.every(p => dentro(p, gobierno.contorno)), 'Cubierta dentro de Gobierno');
+const patio = T.SUPERFICIES.find(s => s.id === 'patio-poniente');
+assert(patio.franjas.flat().every(p => dentro(p, patio.contorno)), 'Franjas de piso dentro del patio');
 // Cajones: sobre el estacionamiento, sin tocar edificios ni la calle interior.
 const est = T.SUPERFICIES.find(s => s.id === 'estacionamiento').contorno, calle = banda(T.CALLE.puntos, T.CALLE.ancho);
 for (const f of T.CAJONES) { const l = distancia(f.a, f.b), u = [(f.b[0] - f.a[0]) / l, (f.b[1] - f.a[1]) / l], w = [-u[1] * f.lado, u[0] * f.lado]; for (let i = 0; i < Math.floor(l / 2.5); i++) for (const d of [0.6, 2.4, 4.2]) { const p = [f.a[0] + u[0] * 2.5 * (i + 0.5) + w[0] * d, f.a[1] + u[1] * 2.5 * (i + 0.5) + w[1] * d]; assert(dentro(p, est), `Cajón fuera del estacionamiento en ${p}`); assert(!dentro(p, calle), `Cajón sobre la calle en ${p}`); assert(!T.EDIFICIOS.some(e => dentro(p, e.contorno)), `Cajón dentro de un edificio en ${p}`); } }
@@ -58,6 +64,7 @@ for (const [f, marca] of [['UPIIT_Tlaxcala_IPN.glb', true], ['UPIIT_Tlaxcala_IPN
   const b = await leer(f); assert.equal(b.toString('latin1', 0, 4), 'glTF'); assert.equal(b.readUInt32LE(8), b.length); assert(b.length < 9e6, `${f}: menos de 9 MB`);
   const g = JSON.parse(b.toString('utf8', 20, 20 + b.readUInt32LE(12))), n = new Set(g.nodes.map(q => q.name)); assert(g.buffers.length === 1 && !g.buffers[0].uri && !g.extensionsRequired?.length, `${f}: autónomo`);
   for (const e of T.EDIFICIOS) { assert(n.has(`Edificio_${e.id}`), `${f}: Edificio_${e.id}`); assert.equal(g.nodes.find(q => q.name === `Fachada_${e.id}`)?.extras?.precision, 'aproximado', `${f}: fachada de ${e.id} marcada`); }
+  assert(n.has('Agora') && ![...n].some(q => q?.startsWith('cubierta_oriente')), 'Ágora al aire libre');
   assert.equal(n.has('Marca_copyright_modelo'), marca, `${f}: marca`); assert(!n.has('Ilustrativo') && !n.has('Contexto'), `${f}: sin ilustrativos`);
   // Nada bajo el suelo ni por encima de lo previsto.
   const pos = g.nodes.filter(q => q.mesh !== undefined && !/copyright/i.test(q.name)).flatMap(q => g.meshes[q.mesh].primitives.map(p => g.accessors[p.attributes.POSITION])); assert(Math.min(...pos.map(a => a.min[1])) > -0.8 && Math.max(...pos.map(a => a.max[1])) < 16, `${f}: alturas razonables`);

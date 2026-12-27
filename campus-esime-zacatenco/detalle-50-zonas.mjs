@@ -369,11 +369,17 @@ const p1 = abierta(via('168083468')), M1 = marcoDe([38.29, 100.96], [87.0, 109.8
 grupo('pesados-1-nave', {marco: M1, edificio: 'pesados-1', clase: 'observado', fuente: [F.P1, F.T('figs. 2.7 a 2.9'), F.CR, F.OSM], que: 'Nave de Pesados 1 con nueve dientes de sierra, muros de tabique, marcos de acero, bajadas de agua y ceja roja'}, nave({u0: 0, u1: P1.u, v0: 0, v1: P1.v, dientes: 9}));
 grupo('pesados-1-patio', {marco: M1, clase: 'observado', fuente: [F.P1, 'el lado oriente se dedujo de la sombra y del estacionamiento del croquis'], que: 'Patio de talleres: cobertizo, portón, malla ciclónica verde y letrero de Sistemas Automotrices'}, [
   ['c', 'muro', P1.u + 1.6, P1.v * 0.55, 0, 3, 16, 2.7], ['c', 'losaTecho', P1.u + 1.9, P1.v * 0.55, 2.75, 4, 17, 0.12], ['c', 'puerta', P1.u + 3.13, P1.v * 0.55 + 4, 0.05, 0.08, 3.2, 2.5], ['c', 'verdeMalla', P1.u + 3.7, P1.v * 0.55 - 8.2, 0, 0.1, 0.1, 2.75, [1, 0, 1, 0, 4, 5.46]], ['c', 'verdeMalla', P1.u + 3.7, P1.v * 0.55, 2.62, 0.1, 16.6, 0.12],
-  ['t', 'verdeMalla', P1.u + 12, P1.v * 0.55 - 14, 0, 0.05, 0.05, 2.2, 6, [1, 0, 1, 0, 11, 2.8]], ['c', 'verdeMalla', P1.u + 12, P1.v * 0.55, 2.1, 0.06, 28, 0.06], ['c', 'malla', P1.u + 12, P1.v * 0.55, 0.05, 0.02, 28, 2.05], ['c', 'verdeMalla', P1.u + 12, P1.v * 0.55 + 2, 2.6, 0.12, 9, 0.12], ['c', 'verdeMalla', P1.u + 12, P1.v * 0.55 - 2.5, 0, 0.12, 0.12, 2.7, [1, 0, 1, 0, 2, 9]],
-  ['c', 'remate', P1.u + 12.1, P1.v * 0.55 - 0.4, 1.7, 0.05, 2.6, 1.7], ['r', 'TALLER PESADOS 1\nINGENIERIA EN\nSISTEMAS AUTOMOTRICES', P1.u + 12.16, P1.v * 0.55 - 0.4, 1.75, 2.5, 1.6, 0, '#1d6b45', '#eceae2'],
+  // Dos paños laterales. Quedan libres los 9 m del portón entre −2.5 y +6.5.
+  ...[[-14, -2.5, 4], [6.5, 14, 3]].flatMap(([desde, hasta, n]) => [
+    ['t', 'verdeMalla', P1.u + 12, P1.v * 0.55 + desde, 0, 0.05, 0.05, 2.2, 6, [1, 0, 1, 0, n + 1, (hasta - desde) / n]],
+    ['c', 'verdeMalla', P1.u + 12, P1.v * 0.55 + (desde + hasta) / 2, 2.1, 0.06, hasta - desde, 0.06],
+    ['c', 'malla', P1.u + 12, P1.v * 0.55 + (desde + hasta) / 2, 0.05, 0.02, hasta - desde, 2.05],
+  ]),
+  ['c', 'verdeMalla', P1.u + 12, P1.v * 0.55 + 2, 2.6, 0.12, 9, 0.12], ['c', 'verdeMalla', P1.u + 12, P1.v * 0.55 - 2.5, 0, 0.12, 0.12, 2.7, [1, 0, 1, 0, 2, 9]],
+  ['c', 'remate', P1.u + 12.1, P1.v * 0.55 - 5, 1.7, 0.05, 2.6, 1.7], ['r', 'TALLER PESADOS 1\nINGENIERIA EN\nSISTEMAS AUTOMOTRICES', P1.u + 12.16, P1.v * 0.55 - 5, 1.75, 2.5, 1.6, 0, '#1d6b45', '#eceae2'],
   ['s', 'asfalto', [[P1.u + 0.2, P1.v * 0.55 - 14], [P1.u + 11.6, P1.v * 0.55 - 14], [P1.u + 11.6, P1.v * 0.55 + 14], [P1.u + 0.2, P1.v * 0.55 + 14]], 0.1, 0],
 ]);
-[[8, -9], [8.2, 1], [8, 6], [8.3, 11]].forEach(([u, v], i) => { const [x, z] = aMundo(M1, P1.u + u, P1.v * 0.55 + v); autos.push([x, z, M1[2] + 0.05 * i, [0, 0, 1, 5][i]]); });
+[[8, -9], [8.2, -5.5], [8, 8.5], [8.3, 11]].forEach(([u, v], i) => { const [x, z] = aMundo(M1, P1.u + u, P1.v * 0.55 + v); autos.push([x, z, M1[2] + 0.05 * i, [0, 0, 1, 5][i]]); });
 grupo('pesados-1-accesos', {marco: M1, edificio: 'pesados-1', clase: 'ilustrativo', fuente: [F.CR, 'posición de puertas supuesta'], que: 'Portones y puertas de la nave con rótulo del edificio'}, [
   ['c', 'puerta', P1.u * 0.3, -0.1, 0.05, 4.4, 0.12, 3.6], ['c', 'puerta', P1.u * 0.7, P1.v + 0.1, 0.05, 4.4, 0.12, 3.6], ['c', 'puerta', -0.12, P1.v * 0.3, 0.1, 0.1, 1.8, 2.3, [1, 0, 1, 0, 2, P1.v * 0.4]], ['r', 'LABORATORIOS PESADOS 1', P1.u * 0.5, -0.22, 4.1, 12, 0.9, -Math.PI / 2, '#e4e5e2'], ['r', 'LABORATORIOS PESADOS 1', -0.3, P1.v * 0.5, 3.9, 12, 0.9, Math.PI, '#e4e5e2'],
 ]);

@@ -1,24 +1,24 @@
 {
- "fuente": "Altura de dosel de 1 m de Meta y World Resources Institute (High Resolution Canopy Height Maps, CC BY 4.0) y plano oficial del IPN",
- "resumen": "Sin Esri World Imagery en este plantel. Las 93 copas candidatas y su altura salen de los mapas de altura de dosel de 1 m de Meta y World Resources Institute (CC BY 4.0). Marcan masas arboladas reales; cada tronco es una estimación. Los tonos de azotea son aproximados.",
+ "fuente": "Altura de dosel de 1 m de Meta y World Resources Institute (High Resolution Canopy Height Maps, CC BY 4.0) y plano oficial del IPN y Esri World Imagery (Esri, Vantor, Earthstar Geographics, GIS User Community), z19, consulta del 2026-12-27",
+ "resumen": "Las 93 copas candidatas y su altura salen de los mapas de altura de dosel de 1 m de Meta y World Resources Institute (CC BY 4.0). Las manchas de pasto y pavimento se estiman con Esri. Esri World Imagery (Esri, Vantor, Earthstar Geographics, GIS User Community), z19, consulta del 2026-12-27. Se midió el tono de 7 azoteas. Las demás conservan el acabado anterior. Las sombras y las copas limitan la lectura.",
  "fuenteCopas": "altura de dosel de Meta/WRI, 1 m",
  "notaEntorno": "Derivado de huellas de OSM y Overture, del plano oficial del IPN, de fotografías institucionales y de la altura de dosel de Meta/WRI, sin visita: la barda, las líneas de juego, los cajones y las fachadas sin foto son aproximaciones.",
  "azoteas": {
-  "050": "#c4bcb0",
-  "060": "#c4bcb0",
-  "070": "#bdb6aa",
+  "050": "#bf937d",
+  "060": "#d38971",
+  "070": "#8f7e66",
   "080": "#bdb6aa",
   "040": "#b9b2a6",
   "cuerpo-poniente-040": "#b9b2a6",
-  "014": "#bdb6aa",
-  "002": "#bdb6aa",
-  "017": "#b3ada2",
+  "014": "#a7836d",
+  "002": "#926947",
+  "017": "#716e61",
   "025": "#bdb6aa",
   "046": "#c9c6bf",
   "036": "#bdb6aa",
   "024": "#bdb6aa",
   "000": "#bdb6aa",
-  "techumbre-estacionamiento": "#bdb6aa",
+  "techumbre-estacionamiento": "#f5e4d0",
   "osm-overture-6b2a3606-6fc2-476c-8df9-f6bb4fa19c19": "#c3bdb1",
   "osm-overture-cf6e4c9a-9ae7-4add-8558-7dd9acb4cdc6": "#c3bdb1"
  },
@@ -582,6 +582,216 @@
    3.3
   ]
  ],
- "pasto": [],
- "pavimento": []
+ "pasto": [
+  {
+   "exterior": [
+    [51, -53],
+    [67, -51],
+    [65, -39],
+    [57, -46],
+    [53, -47],
+    [51, -50],
+    [48, -44],
+    [48, -42],
+    [45, -42],
+    [42, -37],
+    [37, -36],
+    [33, -40],
+    [33, -48],
+    [36, -50],
+    [43, -50],
+    [46, -47]
+   ],
+   "interiores": []
+  },
+  {
+   "exterior": [
+    [52, -30],
+    [59, -29],
+    [59, -26],
+    [57, -28],
+    [56, -23],
+    [56, -21],
+    [54, -20],
+    [51, -21],
+    [50, -29]
+   ],
+   "interiores": []
+  },
+  {
+   "exterior": [
+    [-28, -8],
+    [-23, -7],
+    [-24, -2],
+    [-27, 1],
+    [-32, 0],
+    [-32, -3],
+    [-28, -6]
+   ],
+   "interiores": []
+  },
+  {
+   "exterior": [
+    [-44, 17],
+    [-40, 17],
+    [-40, 19],
+    [-42, 20],
+    [-42, 24],
+    [-44, 25],
+    [-43, 32],
+    [-44, 34],
+    [-47, 34],
+    [-47, 37],
+    [-49, 38],
+    [-51, 27],
+    [-46, 27],
+    [-46, 18]
+   ],
+   "interiores": []
+  },
+  {
+   "exterior": [
+    [31, 36],
+    [36, 36],
+    [39, 38],
+    [42, 37],
+    [43, 44],
+    [35, 45],
+    [31, 39]
+   ],
+   "interiores": []
+  }
+ ],
+ "pavimento": [
+  {
+   "exterior": [
+    [6, -50],
+    [8, -50],
+    [8, -43],
+    [4, -39],
+    [1, -39],
+    [-1, -40],
+    [-1, -42]
+   ],
+   "interiores": []
+  },
+  {
+   "exterior": [
+    [50, -49],
+    [58, -45],
+    [60, -42],
+    [64, -41],
+    [64, -31],
+    [60, -28],
+    [55, -30],
+    [50, -29],
+    [44, -34],
+    [44, -36],
+    [47, -37],
+    [47, -39],
+    [44, -38],
+    [44, -40],
+    [48, -42]
+   ],
+   "interiores": []
+  },
+  {
+   "exterior": [
+    [7, -26],
+    [13, -26],
+    [11, -6],
+    [8, -5],
+    [4, -4],
+    [3, -7],
+    [5, -13],
+    [5, -22]
+   ],
+   "interiores": []
+  },
+  {
+   "exterior": [
+    [39, -19],
+    [42, -19],
+    [43, -17],
+    [53, -12],
+    [51, -4],
+    [41, -4],
+    [34, -4],
+    [32, -5],
+    [30, -10],
+    [27, -10],
+    [27, -16]
+   ],
+   "interiores": []
+  },
+  {
+   "exterior": [
+    [-40, 14],
+    [-33, 14],
+    [-31, 16],
+    [-26, 31],
+    [-10, 31],
+    [-8, 30],
+    [-8, 28],
+    [-1, 27],
+    [2, 36],
+    [4, 36],
+    [5, 38],
+    [8, 38],
+    [11, 34],
+    [18, 34],
+    [23, 32],
+    [25, 35],
+    [24, 38],
+    [28, 41],
+    [25, 41],
+    [22, 48],
+    [15, 50],
+    [9, 47],
+    [7, 45],
+    [2, 45],
+    [1, 47],
+    [-1, 47],
+    [-1, 49],
+    [-4, 48],
+    [-4, 46],
+    [-13, 47],
+    [-15, 45],
+    [-15, 41],
+    [-20, 42],
+    [-25, 38],
+    [-30, 39],
+    [-31, 37],
+    [-35, 37],
+    [-35, 39],
+    [-33, 39],
+    [-33, 42],
+    [-31, 43],
+    [-32, 48],
+    [-43, 46],
+    [-44, 39],
+    [-48, 40],
+    [-48, 37],
+    [-46, 34],
+    [-44, 35],
+    [-42, 31],
+    [-44, 25],
+    [-41, 23]
+   ],
+   "interiores": []
+  }
+ ],
+ "contraste": {
+  "fuente": "Esri World Imagery (Esri, Vantor, Earthstar Geographics, GIS User Community), z19, consulta del 2026-12-27",
+  "desfaseOsmImagen": [0.5, -0.5],
+  "tonos": [
+   "002",
+   "014",
+   "017",
+   "050",
+   "060",
+   "070",
+   "techumbre-estacionamiento"
+  ]
+ }
 }

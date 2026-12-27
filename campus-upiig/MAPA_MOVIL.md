@@ -1,14 +1,16 @@
 # UPIIG Guanajuato · mapa móvil
 
-La app muestra UPIIG Guanajuato en las vistas Mapa, 2D y 3D. Este plantel no tiene red peatonal ni galería de reconocimiento, así que no ofrece rutas ni cámara. El plano y el modelo se generan con [generador-planteles](../generador-planteles/README.md) y conservan los identificadores del [croquis web](index.html).
+La app muestra UPIIG Guanajuato en las vistas Mapa, 2D y 3D, sin rutas ni cámara en este mapa. El plano y el modelo se generan con [generador-planteles](../generador-planteles/README.md) y conservan los identificadores del [croquis web](index.html).
 
 ## Fuentes y precisión
 
 - **Geometría.** Huellas, superficies, caminos y árboles de OpenStreetMap, extracto con base del 2026-12-05. Datos bajo ODbL 1.0, © colaboradores de OpenStreetMap. [Extracto](osm.json) · [Licencia](https://www.openstreetmap.org/copyright).
 - **Identificación.** OpenStreetMap sólo traza aquí el contorno, las calles y el dren: las huellas son de Microsoft ML Buildings y Google Open Buildings vía Overture Maps, y la de la biblioteca sale de la capa de alturas. Los nombres se asignaron por forma en planta y altura, contrastadas con la descripción de Arkin y las memorias del IPN (FUENTES.md), más los puntos con nombre de Overture Maps. No hay plano oficial de por medio.
-- **Vegetación y suelo.** Sin Esri World Imagery en este plantel. Las 973 copas candidatas y su altura salen de la altura de dosel de 1 m de Meta y World Resources Institute (CC BY 4.0): marcan hileras y masas reales, pero cada tronco es una estimación. Las manchas verdes salen del índice de vegetación de Sentinel-2 a 10 m, promedio de 47 fechas de 2026. Los tonos de azotea se clasifican en cuatro familias (rojiza, rosada, gris y blanca) con esa misma fuente. [Datos derivados](referencia-aerea.json).
+- **Vegetación y suelo.** Las 973 copas candidatas y su altura salen de la altura de dosel de 1 m de Meta y World Resources Institute (CC BY 4.0): marcan hileras y masas reales, pero cada tronco es una estimación. El pasto procede del promedio de 47 fechas de Sentinel-2 de 2026 y el pavimento de Esri. Esri World Imagery (Esri, Vantor, Earthstar Geographics, GIS User Community), z19, consulta del 2026-12-27. Se midió el tono de 25 azoteas. Las demás conservan el acabado anterior. Las sombras y las copas limitan la lectura. [Datos derivados](referencia-aerea.json).
 - **Alturas.** Entrepiso estimado de 3.4 m, el mismo que ESCOM. Cada construcción indica de dónde sale su número de niveles.
-- **Georreferencia.** Proyección local equirectangular con origen en 21.01414, -101.5026236. El plano y el GLB coinciden con OSM por construcción, por lo que no hay residuos internos que informar. La exactitud absoluta depende del trazado de OSM y no se contrastó con imagen ni con medidas de campo.
+- **Georreferencia.** Proyección local equirectangular con origen en 21.01414, -101.5026236. El plano y el GLB comparten el mismo encuadre. El contraste aéreo permite estimar acabados y vegetación. La precisión de las huellas depende de la cartografía de origen y falta comprobarla en campo.
+
+[Revisión por zonas y pendientes de campo](../generador-planteles/REVISION_50_ZONAS_2026-12-27.md)
 
 ## Archivos
 
@@ -36,9 +38,9 @@ Encuadre: x de -395 a 395 m y z de -285 a 285 m respecto del origen.
 
 ## Construcciones sin identificar
 
-La maqueta dibuja 27 construcciones de OSM sin asignarles un ID del croquis. Su nombre, si lo tiene, es el de OSM.
+La maqueta dibuja 27 construcciones sin asignarles un ID del croquis. La primera columna indica la procedencia de cada huella.
 
-| OSM | Nombre | Niveles |
+| Huella | Nombre | Niveles |
 | --- | --- | ---: |
 | `derivado/frente-a` | Construcción sin identificar | 2 (Estimado; sin dato de niveles) |
 | `derivado/frente-b` | Construcción sin identificar | 1 (Estimado; construcción de menos de 150 m²) |

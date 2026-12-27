@@ -17,11 +17,20 @@ select{max-width:100%;width:100%;padding:.45rem;border:1px solid #a49a9b;backgro
 .lugar:hover polygon,.lugar.activo polygon{stroke:#751a3d;stroke-width:2.5}.lugar.activo polygon:last-child{fill:#e5b2bf}
 .etiquetas{pointer-events:none;fill:#35282e;stroke:#fff;stroke-width:.2em;paint-order:stroke;font-weight:650}
 :focus-visible{outline:3px solid #295b86;outline-offset:2px}
-.planteles{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));padding:0;border-top:1px solid #d1cec4}
-.planteles a{display:block;padding:1rem 0;font-weight:600}
-.pie{margin-top:2.5rem;color:#741d3c;font-size:.9rem;font-weight:650}
-@media(max-width:740px){.mesa{grid-template-columns:1fr}aside{border-left:0;border-top:1px solid #d1cec4}svg{height:50vh;min-height:20rem}}
+/* En el plano general los destinos resaltan sobre las huellas sin nombre. */
+.fondo polygon{fill:var(--color,#e1dfd8);stroke:var(--borde,#cec9be);stroke-width:.65;vector-effect:non-scaling-stroke}
+.fondo .edificio{fill:#d8d2cb;stroke:#b1aaa1}
+.fondo .reja{fill:#741d3c;stroke:#741d3c;stroke-width:1.3;stroke-linejoin:round}
+.leyenda-rejas{font-size:.9rem;display:flex;align-items:center;gap:.5rem}
+.leyenda-rejas::before{content:"";width:1.6rem;border-top:3px solid #741d3c}
+#soloPlantel:not([hidden]){display:inline-block;margin-top:.7rem;font-weight:650}
+#soloPlantel:not([hidden])+h2{margin-top:.7rem}
+.calle{--color:#fff;--borde:#c8c5bd}.cancha{--color:#a8c8be;--borde:#7b9b91}
+.general .lugar.edificio{--color:#efb88d;--borde:#80394a}
+.general.ampliado{touch-action:none;user-select:none;cursor:grab}
+.general.ampliado:active{cursor:grabbing}
+@media(max-width:740px){.mesa{grid-template-columns:minmax(0,1fr)}aside{border-left:0;border-top:1px solid #d1cec4}svg{height:50vh;min-height:20rem}}
 /* Aviso fijo de autoría sobre el croquis, en guinda IPN. */
 .marca-copyright{position:absolute;right:.6rem;bottom:.5rem;margin:0;padding:.1rem .45rem;border-radius:.2rem;background:#fffdf8e6;color:#741d3c;font-size:.82rem;font-weight:650;pointer-events:none}
 /* Encabezado: regreso, cambio de plantel y modelo 3D en una fila. */
-.navegacion{display:flex;flex-wrap:wrap;gap:.4rem 1.2rem;align-items:center}.navegacion label{display:flex;gap:.4rem;align-items:center;margin:0;font-weight:500;color:#43403e}.navegacion select{width:auto;padding:.2rem .35rem}
+.navegacion{display:flex;flex-wrap:wrap;gap:.4rem 1.2rem;align-items:center}.navegacion label{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center;margin:0;font-weight:500;color:#43403e}.navegacion select{width:auto;padding:.2rem .35rem}

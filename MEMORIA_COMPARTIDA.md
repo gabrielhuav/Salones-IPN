@@ -19,7 +19,7 @@ Esta memoria registra las decisiones de funcionalidad y diseño que las dos apps
 | App | Alcance de la separación |
 | --- | --- |
 | Salones UAM | Cinco unidades UAM. Rutas de Azcapotzalco y modelo, datos y galerías que utiliza la app UAM. Se mantiene la identidad de producción `ovh.gabrielhuav.salones`. |
-| Salones IPN | Ocho planteles en la app móvil: ESCOM con rutas y cámara de desarrollo; ESIME Azcapotzalco, Culhuacán, Ticomán y Zacatenco, UPIBI, UPIICSA y UPIITA con Mapa, 2D y 3D. ESCOM y siete croquis del IPN en la web. Identificador propio `ovh.gabrielhuav.salonesipn`. |
+| Salones IPN | 32 escuelas y un plano general de Zacatenco en Android y en la web. ESCOM conserva las rutas y la cámara de desarrollo. Identificador propio `ovh.gabrielhuav.salonesipn`. |
 
 Cada app compila sus recursos locales. Compartir la memoria y la lógica de navegación no introduce una dependencia en tiempo de ejecución entre los repositorios.
 
@@ -232,3 +232,11 @@ Petición de Gabriel: incorporar en la app móvil los 22 planteles que faltaban 
 - **App Android (`app-kmp`):** `Unidad` (`Tema.kt`), `copiarCampus` (`androidApp/build.gradle.kts`), `SedesTest.kt` y `.github/workflows/ci.yml` incluyen ahora los **32 planteles** (sólo ESCOM mantiene rutas y reconocimiento).
 - **Optimización de tamaño para Google Play:** se dejó de empaquetar `modelo_sin_marca.glb` en `app-kmp` (**−188 MB** sin comprimir) porque `Campus3D.android.kt` abre únicamente `modelo.glb` y oculta `Copyright_integrado_*` con `setLayerMask` en modo desarrollador. Los **129 assets** resultantes (`modelo.glb`, `plano_2d.png`, `plano_2d_sin_marca.png`, `georreferencia.json` × 32 + `escom/rutas.json`) mantienen intactas todas las funciones.
 - **Alcance en Salones UAM:** la misma eliminación de `modelo_sin_marca.glb` del empaquetado de `CopiarCampus` aplica si su `Campus3D.android.kt` ya oculta la marca por capa en Filament.
+
+## Revisión de los 32 planteles y mapa general de Zacatenco · 27 de diciembre de 2026
+
+- [Registro y pendientes por plantel](generador-planteles/REVISION_50_ZONAS_2026-12-27.md). Los pendientes históricos de alta de escuelas, muestreo de Ticomán y recorte de ESIT se sustituyen por ese registro.
+- [Zacatenco](campus-zacatenco/FUENTES.md) se puede consultar completo o por escuela. En el conjunto se distinguen la Dirección General, el CENAC, la Secretaría Académica y la DAE. Los ocho modelos de escuela conservan su escala y su calibración. Los tramos de reja guinda se interrumpen en los pasos identificados. La apertura y las medidas requieren visita.
+- El verificador de mapas comprueba las texturas de ambas variantes y las marcas interiores de los planos. El exportador Node comprueba los archivos antes de escribir. Para la publicación se exportó con Chrome y WebGL.
+- La app incluye 133 archivos de campus. Sólo ESCOM aporta rutas. La portada y el catálogo de GitHub Pages siguen la estructura de Salones UAM. El enlace de Apple abre una búsqueda hasta disponer de una ficha verificable.
+- **Alcance en Salones UAM.** Se usó como referencia de portada, navegación y presentación. Los cambios de catálogo, modelo, comprobaciones y Android se limitan a IPN.
