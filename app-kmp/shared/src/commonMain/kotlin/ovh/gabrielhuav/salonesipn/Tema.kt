@@ -28,8 +28,8 @@ private val GUINDA_IPN = Color(0xFF741D3C)
 /**
  * Planteles con mapa móvil. Cada entrada enlaza su color, centro y carpeta de assets canónicos.
  * El radio sirve como indicación aproximada si el mapa no tiene un perímetro para comprobar.
- * Los planteles tras ESCOM salen de generador-planteles/: su centro es el origen de su maqueta.json
- * y su radio, la distancia a la esquina más lejana de su predio en OSM.
+ * En los mapas generados el centro es el origen de maqueta.json y el radio se estima
+ * con la distancia al vértice más lejano del predio. El GPS no elige la sede.
  */
 enum class Unidad(
     val nombre: String, val color: Color, val carpeta: String?, val centro: Ubicacion, val radio: Double,
@@ -65,9 +65,14 @@ enum class Unidad(
     UPIIP("UPIIP Palenque", GUINDA_IPN, "upiip", Ubicacion(17.534842, -91.994000), 300.0),
     UPIIT("UPIIT Tlaxcala", GUINDA_IPN, "upiit", Ubicacion(19.323255, -98.233514), 160.0),
     UPIITA("UPIITA", GUINDA_IPN, "upiita", Ubicacion(19.511165, -99.126100), 190.0),
-    UPIIZ("UPIIZ Zacatecas", GUINDA_IPN, "upiiz", Ubicacion(22.783141, -102.616030), 460.0);
+    UPIIZ("UPIIZ Zacatecas", GUINDA_IPN, "upiiz", Ubicacion(22.783141, -102.616030), 460.0),
+    ZACATENCO("Zacatenco · Plano general", GUINDA_IPN, "zacatenco", Ubicacion(19.5019038, -99.1402073), 1100.0);
 
-    val titulo: String get() = "${if (nombre.startsWith("CICS")) "el" else "la"} $nombre (IPN)"
+    val titulo: String get() = when {
+        this == ZACATENCO -> "la Unidad Zacatenco (IPN)"
+        nombre.startsWith("CICS") -> "el $nombre (IPN)"
+        else -> "la $nombre (IPN)"
+    }
 }
 
 /**

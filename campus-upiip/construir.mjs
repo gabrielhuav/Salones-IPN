@@ -1,6 +1,7 @@
 // Regenera los derivados de la UPIIP: zonas.json, georreferencia.json, Visor_UPIIP_autonomo.html y la tabla de revisión.
 // Uso: node campus-upiip/construir.mjs     El GLB y los PNG salen del navegador: ver «Regenerar» en README.md.
 import fs from 'node:fs/promises';
+import {fileURLToPath} from 'node:url';
 import {PLANO, ORIGEN, NOMBRE} from './trazo.mjs';
 import {proyeccion} from './geometria.mjs';
 import {construirZonas} from './dividir-zonas.mjs';
@@ -41,7 +42,7 @@ export async function visorAutonomo(zonas) {
   return salida;
 }
 
-if (import.meta.url === new URL(process.argv[1], 'file://').href) {
+if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const zonas = await construirZonas();
   await escribir('zonas.json', '{\n  "nota": "50 zonas de igual superficie dentro del límite aproximado del predio. m2 son metros cuadrados en planta dentro de la zona.",\n  "zonas": [\n' + zonas.map(z => '    ' + JSON.stringify(z)).join(',\n') + '\n  ]\n}\n');
   await escribir('georreferencia.json', JSON.stringify(georreferencia(), null, 2) + '\n');

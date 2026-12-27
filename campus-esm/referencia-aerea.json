@@ -1,21 +1,21 @@
 {
- "fuente": "Altura de dosel de 1 m de Meta y World Resources Institute (High Resolution Canopy Height Maps, CC BY 4.0) y plano oficial del IPN",
- "resumen": "Sin Esri World Imagery en este plantel. Las 367 copas candidatas y su altura salen de los mapas de altura de dosel de 1 m de Meta y World Resources Institute (CC BY 4.0). Marcan masas arboladas reales; cada tronco es una estimación. Los tonos de azotea son aproximados.",
+ "fuente": "Altura de dosel de 1 m de Meta y World Resources Institute (High Resolution Canopy Height Maps, CC BY 4.0) y plano oficial del IPN y Esri World Imagery (Esri, Vantor, Earthstar Geographics, GIS User Community), z19, consulta del 2026-12-27",
+ "resumen": "Las 367 copas candidatas y su altura salen de los mapas de altura de dosel de 1 m de Meta y World Resources Institute (CC BY 4.0). Las manchas de pasto y pavimento se estiman con Esri. Esri World Imagery (Esri, Vantor, Earthstar Geographics, GIS User Community), z19, consulta del 2026-12-27. Se midió el tono de 22 azoteas. Las demás conservan el acabado anterior. Las sombras y las copas limitan la lectura.",
  "fuenteCopas": "altura de dosel de Meta/WRI, 1 m",
  "notaEntorno": "Derivado de huellas de OSM y Overture, del plano oficial del IPN, de fotografías institucionales y de la altura de dosel de Meta/WRI, sin visita: la barda, las líneas de juego, los cajones y las fachadas sin foto son aproximaciones.",
  "azoteas": {
-  "070": "#c2bbaf",
-  "004": "#c6bfb3",
-  "071": "#bfb8ac",
-  "060": "#c2bbaf",
-  "011": "#c9c2b6",
-  "008": "#cbc4b8",
-  "046": "#bbb4a8",
-  "022": "#bdb6aa",
-  "009": "#c2bdb2",
-  "062": "#bdb6aa",
-  "073": "#bfb9ad",
-  "020": "#b7b0a4",
+  "070": "#c77d63",
+  "004": "#c78068",
+  "071": "#ba927f",
+  "060": "#b9765c",
+  "011": "#be785f",
+  "008": "#9f5d47",
+  "046": "#ad8e7a",
+  "022": "#ab6c53",
+  "009": "#90674d",
+  "062": "#a97a60",
+  "073": "#956a4b",
+  "020": "#d7d0b9",
   "025": "#bdb6aa",
   "014": "#c2bbaf",
   "048": "#bdb6aa",
@@ -23,19 +23,19 @@
   "caseta-entrada": "#bdb6aa",
   "061-1": "#bdb6aa",
   "061-2": "#bdb6aa",
-  "061-3": "#bdb6aa",
-  "061-4": "#bdb6aa",
-  "061-5": "#bdb6aa",
+  "061-3": "#cbbfa8",
+  "061-4": "#daceb8",
+  "061-5": "#e7dec8",
   "061-6": "#bdb6aa",
   "061-7": "#bdb6aa",
-  "072-1": "#bdb6aa",
-  "072-2": "#bdb6aa",
+  "072-1": "#f8f0dd",
+  "072-2": "#f6efdd",
   "072-3": "#bdb6aa",
-  "072-4": "#bdb6aa",
-  "072-5": "#bdb6aa",
+  "072-4": "#f2ebd9",
+  "072-5": "#e9e1cf",
   "072-6": "#bdb6aa",
-  "072-7": "#bdb6aa",
-  "072-8": "#bdb6aa",
+  "072-7": "#ece5d2",
+  "072-8": "#c2bfae",
   "072-9": "#bdb6aa",
   "osm-overture-0aaeb799-f2d2-4164-80d0-2ac8462e6550": "#c3bdb1",
   "osm-overture-0bb647ba-8b8a-442c-9bd6-a2f3da87154f": "#c3bdb1",
@@ -44,7 +44,7 @@
   "osm-overture-7897b491-613c-4a9a-adb3-1125beedfd53": "#c3bdb1",
   "osm-overture-ae135603-1eda-45a2-bf97-93f0b34d8302": "#c3bdb1",
   "osm-overture-e46cc522-db0f-4259-8a20-3440960911a0": "#c3bdb1",
-  "osm-overture-e8c3e49a-f544-45c7-9c26-abd9d1190bea": "#c3bdb1",
+  "osm-overture-e8c3e49a-f544-45c7-9c26-abd9d1190bea": "#bfae93",
   "osm-overture-f8b6780d-a26e-47cb-ae45-f8c64fad8907": "#c3bdb1"
  },
  "copas": [
@@ -2251,6 +2251,444 @@
    3.3
   ]
  ],
- "pasto": [],
- "pavimento": []
+ "pasto": [
+  {
+   "exterior": [
+    [104, -66],
+    [112, -65],
+    [110, -49],
+    [105, -49],
+    [107, -55],
+    [107, -59],
+    [105, -59],
+    [101, -54],
+    [99, -54],
+    [97, -57],
+    [97, -60],
+    [99, -62],
+    [101, -61]
+   ],
+   "interiores": []
+  },
+  {
+   "exterior": [
+    [-58, -53],
+    [-52, -52],
+    [-52, -46],
+    [-65, -42],
+    [-69, -38],
+    [-68, -34],
+    [-68, -32],
+    [-71, -31],
+    [-71, -37],
+    [-67, -50],
+    [-59, -51]
+   ],
+   "interiores": []
+  },
+  {
+   "exterior": [
+    [57, -37],
+    [58, -35],
+    [63, -35],
+    [64, -31],
+    [61, -29],
+    [56, -29],
+    [55, -34],
+    [57, -35]
+   ],
+   "interiores": []
+  },
+  {
+   "exterior": [
+    [95, -27],
+    [100, -27],
+    [100, -24],
+    [96, -25],
+    [96, -16],
+    [102, -15],
+    [102, -10],
+    [95, -11],
+    [93, -15],
+    [93, -26]
+   ],
+   "interiores": []
+  },
+  {
+   "exterior": [
+    [20, 17],
+    [23, 17],
+    [23, 19],
+    [26, 19],
+    [24, 17],
+    [31, 17],
+    [31, 23],
+    [28, 24],
+    [27, 26],
+    [25, 26],
+    [25, 24],
+    [16, 24],
+    [15, 20]
+   ],
+   "interiores": []
+  },
+  {
+   "exterior": [
+    [31, 30],
+    [41, 31],
+    [48, 35],
+    [48, 43],
+    [45, 50],
+    [43, 65],
+    [46, 63],
+    [52, 63],
+    [54, 66],
+    [52, 65],
+    [48, 67],
+    [48, 69],
+    [43, 73],
+    [41, 73],
+    [41, 70],
+    [40, 67],
+    [38, 67],
+    [37, 69],
+    [35, 65],
+    [27, 64],
+    [28, 60],
+    [26, 59],
+    [26, 55],
+    [33, 48],
+    [31, 43],
+    [26, 42],
+    [23, 43],
+    [23, 45],
+    [21, 43],
+    [24, 42],
+    [24, 37]
+   ],
+   "interiores": []
+  },
+  {
+   "exterior": [
+    [73, 34],
+    [76, 34],
+    [78, 36],
+    [78, 43],
+    [76, 43],
+    [72, 42],
+    [71, 40],
+    [71, 35]
+   ],
+   "interiores": []
+  },
+  {
+   "exterior": [
+    [90, 36],
+    [97, 36],
+    [99, 44],
+    [98, 45],
+    [95, 46],
+    [91, 43]
+   ],
+   "interiores": []
+  },
+  {
+   "exterior": [
+    [-24, 53],
+    [-16, 54],
+    [-16, 58],
+    [-19, 60],
+    [-26, 61],
+    [-27, 57]
+   ],
+   "interiores": []
+  },
+  {
+   "exterior": [
+    [15, 83],
+    [22, 84],
+    [22, 89],
+    [20, 89],
+    [13, 88],
+    [13, 84]
+   ],
+   "interiores": []
+  },
+  {
+   "exterior": [
+    [88, 85],
+    [94, 85],
+    [94, 89],
+    [86, 89],
+    [87, 95],
+    [93, 97],
+    [93, 101],
+    [92, 104],
+    [82, 102],
+    [83, 91],
+    [88, 87]
+   ],
+   "interiores": []
+  }
+ ],
+ "pavimento": [
+  {
+   "exterior": [
+    [103, -77],
+    [110, -76],
+    [112, -74],
+    [112, -68],
+    [105, -68]
+   ],
+   "interiores": []
+  },
+  {
+   "exterior": [
+    [86, -49],
+    [87, -46],
+    [93, -47],
+    [95, -45],
+    [95, -40],
+    [88, -39]
+   ],
+   "interiores": []
+  },
+  {
+   "exterior": [
+    [-60, -44],
+    [-57, -44],
+    [-57, -37],
+    [-59, -37],
+    [-60, -35],
+    [-60, -23],
+    [-67, -23],
+    [-68, -15],
+    [-71, -10],
+    [-79, -13],
+    [-84, -13],
+    [-84, -22],
+    [-73, -22],
+    [-72, -30],
+    [-68, -32],
+    [-68, -39]
+   ],
+   "interiores": []
+  },
+  {
+   "exterior": [
+    [83, -36],
+    [93, -35],
+    [94, -32],
+    [92, -31],
+    [92, -29],
+    [88, -28],
+    [87, -23],
+    [81, -23],
+    [80, -25],
+    [74, -25],
+    [74, -32],
+    [76, -32],
+    [74, -33],
+    [74, -35],
+    [81, -35],
+    [81, -31],
+    [83, -31]
+   ],
+   "interiores": []
+  },
+  {
+   "exterior": [
+    [62, -29],
+    [68, -29],
+    [69, -24],
+    [67, -23],
+    [66, -19],
+    [63, -18],
+    [60, -21],
+    [60, -28]
+   ],
+   "interiores": []
+  },
+  {
+   "exterior": [
+    [20, 1],
+    [23, 3],
+    [26, 2],
+    [26, 11],
+    [24, 12],
+    [21, 9],
+    [15, 10],
+    [8, 9],
+    [9, 4],
+    [6, 2]
+   ],
+   "interiores": []
+  },
+  {
+   "exterior": [
+    [18, 24],
+    [25, 24],
+    [26, 27],
+    [30, 28],
+    [32, 28],
+    [33, 25],
+    [39, 25],
+    [40, 31],
+    [34, 30],
+    [31, 30],
+    [23, 38],
+    [22, 36],
+    [20, 36],
+    [21, 33],
+    [17, 30]
+   ],
+   "interiores": []
+  },
+  {
+   "exterior": [
+    [-64, 36],
+    [-57, 36],
+    [-57, 40],
+    [-55, 42],
+    [-53, 41],
+    [-52, 44],
+    [-49, 44],
+    [-49, 46],
+    [-51, 46],
+    [-53, 48],
+    [-58, 48],
+    [-60, 44],
+    [-65, 44]
+   ],
+   "interiores": []
+  },
+  {
+   "exterior": [
+    [15, 42],
+    [20, 42],
+    [22, 46],
+    [24, 43],
+    [31, 43],
+    [31, 45],
+    [33, 46],
+    [33, 48],
+    [27, 53],
+    [26, 59],
+    [27, 65],
+    [31, 64],
+    [36, 66],
+    [38, 78],
+    [35, 81],
+    [28, 81],
+    [28, 74],
+    [26, 73],
+    [25, 82],
+    [18, 82],
+    [18, 72],
+    [10, 72],
+    [10, 69],
+    [8, 68],
+    [-2, 67],
+    [-1, 60],
+    [-4, 59],
+    [-8, 59],
+    [-10, 64],
+    [-17, 63],
+    [-18, 65],
+    [-23, 65],
+    [-23, 61],
+    [-16, 59],
+    [-14, 50],
+    [-12, 50],
+    [-11, 54],
+    [-8, 53],
+    [-8, 56],
+    [-6, 56],
+    [-5, 53],
+    [-2, 52],
+    [0, 53],
+    [1, 59],
+    [3, 57],
+    [6, 58],
+    [6, 55],
+    [9, 55],
+    [8, 53],
+    [13, 53]
+   ],
+   "interiores": []
+  },
+  {
+   "exterior": [
+    [-41, 43],
+    [-39, 43],
+    [-36, 48],
+    [-29, 47],
+    [-27, 48],
+    [-27, 50],
+    [-23, 51],
+    [-26, 57],
+    [-30, 57],
+    [-34, 56],
+    [-35, 50],
+    [-41, 53],
+    [-47, 51],
+    [-47, 46]
+   ],
+   "interiores": []
+  },
+  {
+   "exterior": [
+    [50, 66],
+    [57, 66],
+    [63, 70],
+    [63, 74],
+    [59, 76],
+    [49, 74],
+    [48, 70],
+    [50, 68],
+    [48, 67]
+   ],
+   "interiores": []
+  },
+  {
+   "exterior": [
+    [90, 89],
+    [94, 89],
+    [93, 97],
+    [91, 96],
+    [87, 95],
+    [86, 93],
+    [86, 90]
+   ],
+   "interiores": []
+  }
+ ],
+ "contraste": {
+  "fuente": "Esri World Imagery (Esri, Vantor, Earthstar Geographics, GIS User Community), z19, consulta del 2026-12-27",
+  "desfaseOsmImagen": [1.5, -0.5],
+  "tonos": [
+   "004",
+   "008",
+   "009",
+   "011",
+   "020",
+   "022",
+   "046",
+   "060",
+   "061-3",
+   "061-4",
+   "061-5",
+   "062",
+   "070",
+   "071",
+   "072-1",
+   "072-2",
+   "072-4",
+   "072-5",
+   "072-7",
+   "072-8",
+   "073",
+   "osm-overture-e8c3e49a-f544-45c7-9c26-abd9d1190bea"
+  ]
+ }
 }

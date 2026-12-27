@@ -2,6 +2,18 @@
   "consulta": "2026-12-24",
   "nota": "Las páginas y los documentos se leyeron; las fotos sólo se miraron y no se guarda ninguna. No se copió ni se midió nada de Google Maps.",
   "fuentes": {
+    "osm": {
+      "titulo": "OpenStreetMap, contorno del CICS y vías de servicio",
+      "url": "https://www.openstreetmap.org/way/673034514",
+      "consulta": "2026-12-27",
+      "aporta": "Contorno de referencia 673034514 y vías 673035268, 784927879 y 861038641. No contiene huellas de edificios. En la maqueta sólo entra el tramo poniente de la 861038641. © colaboradores de OpenStreetMap, ODbL 1.0."
+    },
+    "esri": {
+      "titulo": "Esri World Imagery, z18",
+      "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer",
+      "consulta": "2026-12-27",
+      "aporta": "Esri, Vantor, Earthstar Geographics y GIS User Community. Revisión de 50 zonas, copas del bosque y tono común de cinco cubiertas. Fecha de adquisición desconocida. Sin descarga permanente de imágenes."
+    },
     "sic": {
       "titulo": "Sistema de Información Cultural, ficha 3581",
       "url": "https://sic.cultura.gob.mx/ficha.php?table=universidad&table_id=3581",

@@ -291,31 +291,25 @@ export function createEscomArchitecture({data,world,X,Z,box,material,meshPoly,li
  }
  // Barda perimetral sobre el contorno del predio (`site`), revisión por zonas del 17 dic 2026 a pedido de Gabriel. Deja vanos
  // en los accesos que caen sobre el borde (Gobierno, vehicular, 9 m; cafetería, 3,6 m) y donde un andador llega al borde (3,6 m).
- // Muro de 2,4 m con albardilla y pilastras cada 6 m; la altura y el acabado son supuestos, no medidos.
+ // La reja está documentada en el frente. Se extiende como referencia visual de Zacatenco.
  function perimeterWall(){
-  const site=data.site,n=site.length,openings=[];
+  const site=data.site,n=site.length;
   const near=(q,a,b)=>{const ax=X(a[0]),az=Z(a[1]),dx=X(b[0])-ax,dz=Z(b[1])-az,L=Math.hypot(dx,dz),t=((X(q[0])-ax)*dx+(Z(q[1])-az)*dz)/(L*L),d=Math.abs((X(q[0])-ax)*dz-(Z(q[1])-az)*dx)/L;return {t:t*L,d,L};};
   const candidates=[...data.gates.map(g=>({point:g.point,width:g.id==='GOBIERNO'?9:3.6})),...data.walkways.flatMap(w=>[w[0],w[w.length-1]]).map(point=>({point,width:3.6}))];
-  const g=new THREE.Group();g.name='Barda_perimetral';world.add(g);
+  const reja=taller.zona('03','Barda_perimetral',world,{
+   evidencia:'ilustrativa',fuente:'Plan integral de regreso 2020, pp. 26–28, frente a la avenida. El tono guinda, las medidas y la continuidad perimetral son aproximados.'
+  });
   for(let i=0;i<n;i++){
    const a=site[i],b=site[(i+1)%n],L=near(a,a,b).L,cuts=[];
    for(const c of candidates){const r=near(c.point,a,b);if(r.d<6&&r.t>-1&&r.t<L+1)cuts.push([Math.max(0,r.t-c.width/2),Math.min(L,r.t+c.width/2)]);}
    cuts.sort((p,q)=>p[0]-q[0]);
    const runs=[];let from=-.125;for(const [c0,c1]of cuts){if(c0>from)runs.push([from,c0]);from=Math.max(from,c1);}if(L+.125>from)runs.push([from,L+.125]);
-   const {frame}=facadeFrame(g,'Tramo_de_barda_'+i,a,b);
    for(const [r0,r1]of runs){
-    const w=r1-r0;if(w<.3)continue;
-    // Hacia la avenida (lado norte y los primeros 40 m del oriente) hay reja de barrotes, no muro (Plan 2020, pp. 26–28).
-    if(i===0||(i===1&&r1<16)){exteriores.reja([X(a[0]),Z(a[1])],[X(b[0]),Z(b[1])],Math.max(0,r0),r1);continue;}
-    if(i===1&&r0<40&&r1>46){exteriores.reja([X(a[0]),Z(a[1])],[X(b[0]),Z(b[1])],r0,40);muro(frame,40,r1);continue;}
-    muro(frame,r0,r1);
-   }
-   function muro(frame,r0,r1){const w=r1-r0;
-    box(frame,'Muro_de_barda',(r0+r1)/2,1.2,0,w,2.4,.25,'#cfc8b8');
-    box(frame,'Albardilla_de_barda',(r0+r1)/2,2.45,0,w,.1,.35,'#b9b3a4');
-    for(let t=r0;t<=r1+.01;t+=Math.max(1,w/Math.max(1,Math.round(w/6))))box(frame,'Pilastra_de_barda',Math.min(Math.max(t,r0+.2),r1-.2),1.25,0,.4,2.5,.4,'#c3bcab');
+    if(r1-r0<.3)continue;
+    exteriores.reja(reja,[X(a[0]),Z(a[1])],[X(b[0]),Z(b[1])],r0,r1);
    }
   }
+  const g=reja.cerrar();g.name='Barda_perimetral';
   g.userData.vanos=candidates.length;
  }
  return {renderBuilding,environment,taller};

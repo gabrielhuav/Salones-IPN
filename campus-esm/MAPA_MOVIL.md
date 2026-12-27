@@ -1,14 +1,16 @@
 # ESM · mapa móvil
 
-La app muestra ESM en las vistas Mapa, 2D y 3D. Este plantel no tiene red peatonal ni galería de reconocimiento, así que no ofrece rutas ni cámara. El plano y el modelo se generan con [generador-planteles](../generador-planteles/README.md) y conservan los identificadores del [croquis web](index.html).
+La app muestra ESM en las vistas Mapa, 2D y 3D, sin rutas ni cámara en este mapa. El plano y el modelo se generan con [generador-planteles](../generador-planteles/README.md) y conservan los identificadores del [croquis web](index.html).
 
 ## Fuentes y precisión
 
 - **Geometría.** Huellas, superficies, caminos y árboles de OpenStreetMap, extracto con base del 2026-12-05. Datos bajo ODbL 1.0, © colaboradores de OpenStreetMap. [Extracto](osm.json) · [Licencia](https://www.openstreetmap.org/copyright).
 - **Identificación.** Mapa y croquis oficiales de la ESM (esm.ipn.mx, Conócenos, Instalaciones), ajustados a las huellas de OpenStreetMap. Los números son los del plano.
-- **Vegetación y suelo.** Sin Esri World Imagery en este plantel. Las 367 copas candidatas y su altura salen de los mapas de altura de dosel de 1 m de Meta y World Resources Institute (CC BY 4.0). Marcan masas arboladas reales; cada tronco es una estimación. Los tonos de azotea son aproximados. [Datos derivados](referencia-aerea.json).
+- **Vegetación y suelo.** Las 367 copas candidatas y su altura salen de los mapas de altura de dosel de 1 m de Meta y World Resources Institute (CC BY 4.0). Las manchas de pasto y pavimento se estiman con Esri. Esri World Imagery (Esri, Vantor, Earthstar Geographics, GIS User Community), z19, consulta del 2026-12-27. Se midió el tono de 22 azoteas. Las demás conservan el acabado anterior. Las sombras y las copas limitan la lectura. [Datos derivados](referencia-aerea.json).
 - **Alturas.** Entrepiso estimado de 3.4 m, el mismo que ESCOM. Cada construcción indica de dónde sale su número de niveles.
-- **Georreferencia.** Proyección local equirectangular con origen en 19.4514786, -99.1676553. El plano y el GLB coinciden con OSM por construcción, por lo que no hay residuos internos que informar. La exactitud absoluta depende del trazado de OSM y no se contrastó con imagen ni con medidas de campo.
+- **Georreferencia.** Proyección local equirectangular con origen en 19.4514786, -99.1676553. El plano y el GLB comparten el mismo encuadre. El contraste aéreo permite estimar acabados y vegetación. La precisión de las huellas depende de la cartografía de origen y falta comprobarla en campo.
+
+[Revisión por zonas y pendientes de campo](../generador-planteles/REVISION_50_ZONAS_2026-12-27.md)
 
 ## Archivos
 
@@ -62,9 +64,9 @@ Encuadre: x de -125 a 125 m y z de -120 a 120 m respecto del origen.
 
 ## Construcciones sin identificar
 
-La maqueta dibuja 9 construcciones de OSM sin asignarles un ID del croquis. Su nombre, si lo tiene, es el de OSM.
+La maqueta dibuja 9 construcciones sin asignarles un ID del croquis. La primera columna indica la procedencia de cada huella.
 
-| OSM | Nombre | Niveles |
+| Huella | Nombre | Niveles |
 | --- | --- | ---: |
 | `overture/0aaeb799-f2d2-4164-80d0-2ac8462e6550` | Construcción sin identificar | 1 (Estimado; construcción de menos de 150 m²) |
 | `overture/0bb647ba-8b8a-442c-9bd6-a2f3da87154f` | Construcción sin identificar | 1 (Estimado; construcción de menos de 150 m²) |
@@ -78,7 +80,6 @@ La maqueta dibuja 9 construcciones de OSM sin asignarles un ID del croquis. Su n
 
 ## Pendientes de campo
 
-- `009-anexos`: Va en la misma huella de OSM que el Bioterio.
 - `cuerpo-maestros`: OSM ya incluye en la huella del Bioterio un cuerpo saliente en ese lugar; no se dibuja aparte.
 - Confirmar niveles, accesos y la identificación de las construcciones sin nombre.
 - Una red peatonal requiere trazar y validar caminos como en ESCOM antes de ofrecer rutas.

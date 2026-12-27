@@ -122,7 +122,12 @@ export async function componer() {
     zonas.push({id, nombre: NOMBRES_ZONAS[n][0], trabajo: NOMBRES_ZONAS[n][1], limites: caja, elementos: dentro.map(o => o.id), cuenta, certeza: mejor === peor ? mejor : `${mejor}–${peor}`, fuentes: [...new Set(dentro.flatMap(o => o.fuentes))].sort()});
   }
 
-  const fuera = L.FUERA.map(f => { const p = control.osm.sinCroquis.find(q => q.id === f.id); return {...f, grados: p.grados, modelo: osmSuelto.get(f.id)}; });
+  const {huellas: osm} = JSON.parse(await fs.readFile(path.join(aqui, 'contraste-osm.json'), 'utf8'));
+  const fuera = L.FUERA.map(f => {
+    const p = control.osm.sinCroquis.find(q => q.id === f.id);
+    const huella = osm.find(o => o.way === f.way).grados.map(g => pr.aModelo(g).map(r2));
+    return {...f, grados: p.grados, modelo: osmSuelto.get(f.id), huella};
+  });
   const maqueta = {
     version: 1,
     unidad: {nombre: 'UPIIH', titulo: 'Unidad Profesional Interdisciplinaria de Ingeniería Campus Hidalgo', slug: 'upiih', glb: 'UPIIH_IPN.glb', acento: '#741d3c', origen: control.origen, plano,
@@ -193,6 +198,7 @@ ${[...m.edificios, ...m.superficies, ...m.lineas, ...m.isletas].map(e => `| ${e.
 
 ## Ajuste
 
+- F4 y F5 se usaron para el detalle y el contraste del 27 de diciembre. El [registro de fuentes](FUENTES.md) conserva el ajuste local de lectura y las diferencias de época. El encuadre y la calibración del plano se mantienen.
 - Croquis a metros: ${m.ajuste.croquis.controles.length} centros de OSM, error medio cuadrático de ${m.ajuste.croquis.rmsMetros} m. Por edificio: ${m.ajuste.croquis.controles.map(c => `${c.id}, ${c.error} m`).join('; ')}.
 - Foto aérea a croquis: ${m.ajuste.foto.controles} puntos, error medio cuadrático de ${m.ajuste.foto.rmsMetros} m.
 

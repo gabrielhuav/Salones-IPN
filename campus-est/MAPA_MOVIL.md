@@ -1,13 +1,16 @@
 # EST · mapa móvil
 
-El plano y el modelo de EST cumplen el contrato de la app, que todavía no lista este plantel. Este plantel no tiene red peatonal ni galería de reconocimiento, así que no ofrece rutas ni cámara. El plano y el modelo se generan con [generador-planteles](../generador-planteles/README.md) y conservan los identificadores del [croquis web](index.html).
+La app muestra EST en las vistas Mapa, 2D y 3D, sin rutas ni cámara en este mapa. El plano y el modelo se generan con [generador-planteles](../generador-planteles/README.md) y conservan los identificadores del [croquis web](index.html).
 
 ## Fuentes y precisión
 
 - **Geometría.** Huellas, superficies, caminos y árboles de Overture Maps 2026-12-16.0 (S3 público de la Overture Maps Foundation), que redistribuye OpenStreetMap y añade construcciones detectadas por Microsoft y Google. ODbL 1.0 · © colaboradores de OpenStreetMap, Overture Maps Foundation · Microsoft ML Buildings (ODbL) · Google Open Buildings (CC BY 4.0) · https://docs.overturemaps.org/attribution/. [Extracto](osm.json).
 - **Identificación.** El plano oficial 2024 numera 15 lugares. Sus edificios 1, 2, 3 y 6 y el campo 12 coinciden en forma y posición con huellas de OSM; el 4 coincide con huellas de Google y Microsoft. Los lugares 5, 7, 11, 13, 14 y 15 sólo están en el plano y se colocan por su ajuste a las huellas.
+- **Imagen aérea.** Esri World Imagery (Esri, Vantor, Earthstar Geographics, GIS User Community), z19, consulta del 2026-12-27. Se estiman 181 árboles, las manchas de pasto y pavimento y el tono de 5 azoteas. Son estimaciones. La imagen no se guarda. [Datos derivados](referencia-aerea.json).
 - **Alturas.** Entrepiso estimado de 3.4 m, el mismo que ESCOM. Cada construcción indica de dónde sale su número de niveles.
-- **Georreferencia.** Proyección local equirectangular con origen en 19.5145476, -99.140873. El plano y el GLB coinciden con OSM por construcción, por lo que no hay residuos internos que informar. La exactitud absoluta depende del trazado de OSM y no se contrastó con imagen ni con medidas de campo.
+- **Georreferencia.** Proyección local equirectangular con origen en 19.5145476, -99.140873. El plano y el GLB comparten el mismo encuadre. El contraste aéreo permite estimar acabados y vegetación. La precisión de las huellas depende de la cartografía de origen y falta comprobarla en campo.
+
+[Revisión por zonas y pendientes de campo](../generador-planteles/REVISION_50_ZONAS_2026-12-27.md)
 
 ## Archivos
 
@@ -39,9 +42,9 @@ Encuadre: x de -150 a 150 m y z de -195 a 195 m respecto del origen.
 
 ## Construcciones sin identificar
 
-La maqueta dibuja 4 construcciones de OSM o Microsoft sin asignarles un ID del croquis. Su nombre, si lo tiene, es el de OSM.
+La maqueta dibuja 4 construcciones sin asignarles un ID del croquis. La primera columna indica la procedencia de cada huella.
 
-| OSM | Nombre | Niveles |
+| Huella | Nombre | Niveles |
 | --- | --- | ---: |
 | `overture/535c703e-fd1f-43f0-ac72-d31757965137` | Construcción sin identificar | 1 (Estimado; construcción de menos de 150 m²) |
 | `overture/a143d572-6cbd-4f7b-9b3b-bbbd0eb56907` | Construcción sin identificar | 1 (Estimado; construcción de menos de 150 m²) |

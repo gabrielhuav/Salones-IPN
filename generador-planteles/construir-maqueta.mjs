@@ -78,7 +78,7 @@ function ajusteCroquis(croquis, edificios) {
   return {rms, aplicar};
 }
 
-export async function construir(slug, {soloBase = false} = {}) {
+export async function construir(slug, {soloBase = false, inventario} = {}) {
   const plantel = planteles[slug];
   if (!plantel) throw new Error(`Plantel desconocido: ${slug}`);
   if (plantel.propio) throw new Error(`${slug} tiene generador propio: node ${plantel.propio}`);
@@ -95,7 +95,7 @@ export async function construir(slug, {soloBase = false} = {}) {
   const fino = soloBase ? null : await fs.readFile(path.join(carpeta, 'detalle-50-zonas.json'), 'utf8').then(JSON.parse, () => null);
   // Cuerpos y piezas propias del plantel (arquitectura.js). Sin este archivo la maqueta se arma con el prisma genérico.
   const arquitectura = await fs.readFile(path.join(carpeta, 'arquitectura.json'), 'utf8').then(JSON.parse, () => null);
-  const croquis = await inventarioCroquis(slug);
+  const croquis = inventario ?? await inventarioCroquis(slug);
   const delCroquis = new Map(croquis.elementos.map(e => [e.id, e]));
 
   // Origen: centro del recuadro de los contornos, en grados.
@@ -184,7 +184,8 @@ export async function construir(slug, {soloBase = false} = {}) {
       if (elemento.etiquetas.natural === 'tree' && dentro(p)) arboles.push(p);
       continue;
     }
-    const clase = clasificar(elemento.etiquetas);
+    const clase = plantel.avenidas && ['primary', 'secondary', 'tertiary', 'tertiary_link'].includes(elemento.etiquetas.highway)
+      ? {grupo: 'camino', tipo: 'avenida'} : clasificar(elemento.etiquetas);
     if (!clase) continue;
     const t = elemento.etiquetas;
     if (clase.grupo === 'camino' || clase.grupo === 'arboles') {
@@ -316,7 +317,7 @@ export async function construir(slug, {soloBase = false} = {}) {
     copasLibres: detalles?.copasLibres,
   }) : [];
   // Árboles dibujados en el croquis oficial: mismas reglas de separación que las copas observadas.
-  const arbolesCroquis = detalles?.arbolesCroquis ? arbolesObservados(detalles.arbolesCroquis, {
+  const arbolesCroquis = !aerea && detalles?.arbolesCroquis ? arbolesObservados(detalles.arbolesCroquis, {
     predio, superficies: superficiesParaCanchas, edificios, caminos, arbolesOsm: arboles, accesos: barda?.accesos ?? [],
     plazas: cajonesOsm.flatMap(c => c.plazas), claros: detalles.claros ?? [], anexos: anexosZonas,
   }) : [];
@@ -430,6 +431,10 @@ export async function construir(slug, {soloBase = false} = {}) {
     ...(fino ? {detalleFino: {nota: fino.nota, cuerpoPropio: fino.cuerpoPropio, materiales: fino.materiales, grupos: fino.grupos}} : {}),
   };
   if (soloBase) return maqueta;
+  if (plantel.rejasZacatenco) {
+    const {colocarRejas} = await import('../campus-zacatenco/rejas.mjs');
+    colocarRejas(maqueta);
+  }
 
   // Arquitectura propia del plantel, si tiene campus-<slug>/arquitectura.mjs. Recibe la maqueta terminada y puede completarla.
   const propia = path.join(carpeta, 'arquitectura.mjs');
@@ -475,7 +480,7 @@ export async function construir(slug, {soloBase = false} = {}) {
   if (arq) texto = texto.replace(renglon, () => `{"nota": ${JSON.stringify(arq.nota)},\n"materiales": ${JSON.stringify(arq.materiales)},\n"grupos": [\n${arq.grupos.map(g => JSON.stringify(g)).join(',\n')}\n]}`);
   await fs.writeFile(path.join(carpeta, 'maqueta.json'), texto + '\n', 'utf8');
   await fs.writeFile(path.join(carpeta, 'georreferencia.json'), JSON.stringify(georreferencia, null, 2) + '\n', 'utf8');
-  const identificados = edificios.filter(e => e.identificado).length;
+  const identificados = edificios.filter(e => e.identificado || e.incluye?.length).length;
   console.log(`${slug}: ${edificios.length} construcciones (${identificados} del croquis), ${superficies.length} superficies, ` +
     `${caminos.length} tramos, ${arboles.length} árboles OSM + ${ilustrativos.length} ilustrativos + ${observados.length} observados + ${arbolesCroquis.length} del croquis, ${barda?.accesos.length ?? 0} accesos, ` +
     `${entorno.cajones.reduce((n, c) => n + c.plazas.length, 0)} cajones · PNG ${ancho}×${alto} (${plano.pxPorMetro} px/m)`);

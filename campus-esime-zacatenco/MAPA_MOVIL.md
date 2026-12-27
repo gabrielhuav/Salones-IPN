@@ -1,15 +1,19 @@
 # ESIME Zacatenco · mapa móvil
 
-La app muestra ESIME Zacatenco en las vistas Mapa, 2D y 3D. Este plantel no tiene red peatonal ni galería de reconocimiento, así que no ofrece rutas ni cámara. El plano y el modelo se generan con [generador-planteles](../generador-planteles/README.md) y conservan los identificadores del [croquis web](index.html).
+La app muestra ESIME Zacatenco en las vistas Mapa, 2D y 3D, sin rutas ni cámara en este mapa. El plano y el modelo se generan con [generador-planteles](../generador-planteles/README.md) y conservan los identificadores del [croquis web](index.html).
 
 ## Fuentes y precisión
 
 - **Geometría.** Huellas, superficies, caminos y árboles de OpenStreetMap, extracto con base del 2026-12-16. Datos bajo ODbL 1.0, © colaboradores de OpenStreetMap. [Extracto](osm.json) · [Licencia](https://www.openstreetmap.org/copyright).
 - **Identificación.** Nombres de OSM (Edificio 1 a 5, Edificio Z, Laboratorios Pesados, DAE) contrastados con el croquis de ESIME y la evidencia de README.md.
-- **Imagen aérea.** Esri World Imagery (Esri, Maxar, Earthstar Geographics), z19, consulta del 2026-12-23. De ahí salen 744 árboles, las manchas de pasto y pavimento y el tono de 14 azoteas. Son estimaciones; la imagen no se guarda. [Datos derivados](referencia-aerea.json).
+- **Imagen aérea.** Esri World Imagery (Esri, Maxar, Earthstar Geographics), z19, consulta del 2026-12-23. Se estiman 744 árboles, las manchas de pasto y pavimento y el tono de 14 azoteas. Son estimaciones. La imagen no se guarda. [Datos derivados](referencia-aerea.json).
+- **Detalle.** Detalle fino de ESIME Zacatenco por 50 zonas. Planta de OSM; fachadas y partes según fotos, croquis y tesis del IPN. Cada grupo indica si es observado, por analogía o ilustrativo. Sin levantamiento de campo. [Piezas y fuente de cada una](detalle-50-zonas.json).
 - **Alturas.** Entrepiso estimado de 3.4 m, el mismo que ESCOM. Cada construcción indica de dónde sale su número de niveles.
-- **Georreferencia.** Proyección local equirectangular con origen en 19.49865, -99.134165. El plano y el GLB coinciden con OSM por construcción, por lo que no hay residuos internos que informar. La exactitud absoluta depende del trazado de OSM y no se contrastó con imagen ni con medidas de campo.
+- **Georreferencia.** Proyección local equirectangular con origen en 19.49865, -99.134165. El plano y el GLB comparten el mismo encuadre. El contraste aéreo permite estimar acabados y vegetación. La precisión de las huellas depende de la cartografía de origen y falta comprobarla en campo.
+- **Cerramiento.** 7 tramos de reja con murete. [Trazos, vanos y límites de la estimación](../campus-zacatenco/FUENTES.md).
 - **Predio.** ESIME Zacatenco no tiene contorno propio en OSM: forma parte de la Unidad Profesional Adolfo López Mateos. El polígono encierra los edificios 1 a 5, el Z, los Laboratorios Pesados y sus patios.
+
+[Revisión por zonas y pendientes de campo](../generador-planteles/REVISION_50_ZONAS_2026-12-27.md)
 
 ## Archivos
 

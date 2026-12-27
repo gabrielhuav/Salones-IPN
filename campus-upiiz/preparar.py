@@ -40,9 +40,8 @@ ident = [
 escribir('correspondencia.json', {
     'fuente': 'Los ocho edificios con nombre salen de OpenStreetMap y coinciden en número y uso con el Manual de Organización de la UPIIZ: dos de aulas, dos de laboratorios ligeros, dos de laboratorios pesados, Gobierno y cafetería. El croquis oficial del IPN no se ha podido consultar. Las huellas pequeñas de Google y Microsoft quedan sin identificar.',
     'documento': {
-        'intro': 'La web muestra UPIIZ Zacatecas en planta, relieve y 3D. La app Android todavía no lo incluye. El plano y el modelo se generan con [generador-planteles](../generador-planteles/README.md) y conservan los identificadores del [croquis web](index.html).',
         'geometria': 'Predio, ocho edificios con nombre, canchas, estacionamiento y caminos de OpenStreetMap, con base del 2026-12-05. Once huellas menores de Google Open Buildings y una de Microsoft ML Buildings, detectadas por computadora. Todo se leyó de Overture Maps 2026-12-16.0, bajo ODbL 1.0, © colaboradores de OpenStreetMap. [Extracto](osm.json) · [Fuentes](FUENTES.md) · [Licencia](https://www.openstreetmap.org/copyright).',
-        'exactitud': 'La exactitud absoluta depende del trazado de OSM. Se comparó con Sentinel-2 a 10 m por píxel y los techos caen en su lugar; no se contrastó con imagen aérea de alta resolución ni con medidas de campo.',
+        'exactitud': 'La exactitud absoluta depende del trazado de OSM. Se comparó con Sentinel-2 a 10 m por píxel y se estimaron los acabados con Esri World Imagery. Faltan medidas de campo.',
         'sinIdentificar': 'La maqueta dibuja 12 construcciones que no están en OpenStreetMap. Las detectó un algoritmo de Google (11) o de Microsoft (1) sobre imagen satelital, así que alguna puede no existir. No llevan nombre.'},
     'edificios': [{'id': a, 'nombre': b, 'corto': c, 'osm': [W(d)], 'pisos': n, 'pisosFuente': f} for a, b, c, d, n, f, _ in ident],
     'excluir': [{'osm': W(911219816), 'motivo': 'Es la bahía de ascenso frente al acceso peatonal. Corre a menos de 5 m del lindero y termina fuera de él: no se dibuja, porque la barda supuesta y las casetas quedarían en un lugar que OSM no registra.'}],
@@ -159,11 +158,14 @@ escribir('arquitectura.json', {'nota': 'Cuerpos y piezas propias de la UPIIZ. ce
 # ---------------------------------------------------------------- techos
 def tono(r):     # reflectancia → sRGB, aclarada para igualar el rango de los demás planteles
     g = [min(.94, v / 1e4 * 1.9) for v in r]; return '#' + ''.join(f'{round(255 * (12.92 * v if v < .0031308 else 1.055 * v ** (1 / 2.4) - .055)):02x}' for v in g)
-escribir('referencia-aerea.json', {
+referencia = {
     'fuente': 'Copernicus Sentinel-2 L2A (datos modificados de Copernicus Sentinel, 2026) y altura de dosel de Meta y World Resources Institute (CC BY 4.0)',
     'resumen': 'Sin Esri World Imagery en este plantel. El suelo, la vegetación y el tono de los ocho techos con nombre salen de Copernicus Sentinel-2 a 10 m por píxel, en una fecha húmeda y una seca de 2026. El mapa de altura de dosel de Meta y World Resources Institute (CC BY 4.0) no muestra árboles de 3 m o más en el predio, así que la maqueta no dibuja ninguno. Las construcciones sin identificar llevan un tono neutro por falta de dato.',
     'notaEntorno': 'Derivado de huellas de OSM y de Sentinel-2 a 10 m por píxel, sin visita: la barda, las líneas de juego, los cajones y las fachadas son aproximaciones. Cada pieza de arquitectura.json declara su certeza.',
-    'azoteas': {**{ID[k]: tono(v) for k, v in sat['reflectanciaTechos'].items()}, **{'osm-' + k.replace('/', '-'): '#cfcac0' for k in E if k.startswith('overture/')}}, 'copas': [], 'pasto': [], 'pavimento': []})
+    'azoteas': {**{ID[k]: tono(v) for k, v in sat['reflectanciaTechos'].items()}, **{'osm-' + k.replace('/', '-'): '#cfcac0' for k in E if k.startswith('overture/')}}, 'copas': [], 'pasto': [], 'pavimento': []}
+# Conservar el muestreo de mayor resolución y su procedencia al reconstruir el croquis.
+if not (AQUI / 'referencia-aerea.json').exists() or not leer('referencia-aerea.json').get('contraste'):
+    escribir('referencia-aerea.json', referencia)
 
 # ---------------------------------------------------------------- croquis web
 x0, z0, x1, z1 = min(p[0] for p in PREDIO), min(p[1] for p in PREDIO), max(p[0] for p in PREDIO), max(p[1] for p in PREDIO)

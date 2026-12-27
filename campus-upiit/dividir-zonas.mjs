@@ -29,9 +29,9 @@ const circulo = ([x, z], r) => Array.from({length: 32}, (_, i) => [x + r * Math.
 export const cajaGirada = ([x, z], a, b, g) => [[-a, -b], [a, -b], [a, b], [-a, b]].map(([u, v]) => [x + u * Math.cos(g) - v * Math.sin(g), z + u * Math.sin(g) + v * Math.cos(g)]);
 /** Piezas del trazo con su contorno. Las de arriba tapan a las de abajo al medir. */
 export const ELEMENTOS = [
-  ...T.EDIFICIOS.map(e => ({...e, tipo: 'edificio', p: e.contorno})),
-  {...T.CASETA, tipo: 'menor', p: cajaGirada(T.CASETA.centro, 5, 2.2, T.CASETA.giro)},
   {...T.AGORA, tipo: 'plaza', p: circulo(T.AGORA.centro, T.AGORA.radio)},
+  ...T.EDIFICIOS.map(e => ({...e, tipo: e.plataforma ? 'plaza' : 'edificio', p: e.contorno})),
+  {...T.CASETA, tipo: 'menor', p: cajaGirada(T.CASETA.centro, 5, 2.2, T.CASETA.giro)},
   {...T.CALLE, tipo: 'camino', p: banda(T.CALLE.puntos, T.CALLE.ancho)},
   ...T.SUPERFICIES.map(e => ({...e, tipo: 'superficie', p: e.contorno})),
 ];

@@ -1,14 +1,16 @@
 # ESIME Ticomán · mapa móvil
 
-La app muestra ESIME Ticomán en las vistas Mapa, 2D y 3D. Este plantel no tiene red peatonal ni galería de reconocimiento, así que no ofrece rutas ni cámara. El plano y el modelo se generan con [generador-planteles](../generador-planteles/README.md) y conservan los identificadores del [croquis web](index.html).
+La app muestra ESIME Ticomán en las vistas Mapa, 2D y 3D, sin rutas ni cámara en este mapa. El plano y el modelo se generan con [generador-planteles](../generador-planteles/README.md) y conservan los identificadores del [croquis web](index.html).
 
 ## Fuentes y precisión
 
 - **Geometría.** Huellas, superficies, caminos y árboles de OpenStreetMap, extracto con base del 2026-12-16. Datos bajo ODbL 1.0, © colaboradores de OpenStreetMap. [Extracto](osm.json) · [Licencia](https://www.openstreetmap.org/copyright).
 - **Identificación.** El plano del directorio que hoy publica el IPN (planouesimetic.jpg, consulta del 2026-12-24) sustituyó a la lámina anterior, y desde el 2026-12-24 también es la base del croquis web. Rotula cada edificio y, girado con el sur arriba, coincide con las huellas de OSM: el ajuste afín de ocho edificios, dos canchas y dos aviones deja entre 0.6 y 8 m de residuo (entre 0.6 y 4 m en los edificios). Con eso se identifican todas las construcciones. Corrección: el id `posgrado` estaba en la planta en cruz, que es la Biblioteca; Posgrado es el Edificio D. Se conservan los ids que siguen existiendo en el plano. Las construcciones que OSM no traza llevan huella aproximada de la lámina.
-- **Imagen aérea.** Esri World Imagery (Esri, Maxar, Earthstar Geographics), z19, consulta del 2026-12-23. De ahí salen 314 árboles, las manchas de pasto y pavimento y el tono de 8 azoteas. Son estimaciones; la imagen no se guarda. [Datos derivados](referencia-aerea.json).
+- **Imagen aérea.** Esri World Imagery (Esri, Maxar, Earthstar Geographics), z19, consulta del 2026-12-23. Se estiman 314 árboles, las manchas de pasto y pavimento y el tono de 12 azoteas. De estas últimas, 4 se recuperaron con Esri World Imagery (Esri, Vantor, Earthstar Geographics, GIS User Community), z19, consulta del 2026-12-27. Son estimaciones. La imagen no se guarda. [Datos derivados](referencia-aerea.json).
 - **Alturas.** Entrepiso estimado de 3.4 m, el mismo que ESCOM. Cada construcción indica de dónde sale su número de niveles.
-- **Georreferencia.** Proyección local equirectangular con origen en 19.5094432, -99.1337172. El plano y el GLB coinciden con OSM por construcción, por lo que no hay residuos internos que informar. La exactitud absoluta depende del trazado de OSM y no se contrastó con imagen ni con medidas de campo.
+- **Georreferencia.** Proyección local equirectangular con origen en 19.5094432, -99.1337172. El plano y el GLB comparten el mismo encuadre. El contraste aéreo permite estimar acabados y vegetación. La precisión de las huellas depende de la cartografía de origen y falta comprobarla en campo.
+
+[Revisión por zonas y pendientes de campo](../generador-planteles/REVISION_50_ZONAS_2026-12-27.md)
 
 ## Archivos
 

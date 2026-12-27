@@ -6,7 +6,7 @@ Para verlo, abre [Visor_UPIIH_autonomo.html](Visor_UPIIH_autonomo.html). No nece
 
 ## Qué contiene
 
-- Quince construcciones: los ocho edificios del croquis, el arcotecho, la velaria, tres grupos de casetas, el taller de ISISA y la vigilancia.
+- Veintinueve construcciones y cubiertas. A las catorce cubiertas situadas en Esri se suman los ocho edificios del croquis, el arcotecho, la velaria, tres grupos de casetas, el taller de ISISA y la vigilancia.
 - Plazas, andadores, jardineras de tezontle, estacionamiento, dos canchas, muros, rejas y mallas.
 - Matorral, autos y personas ilustrativos, que se pueden ocultar.
 - Vista 3D y planta, ficha por zona y por edificio, hora del día y color por certeza.
@@ -16,8 +16,8 @@ Para verlo, abre [Visor_UPIIH_autonomo.html](Visor_UPIIH_autonomo.html). No nece
 | Letra | Significado | Elementos |
 | --- | --- | ---: |
 | A | Documentado en el croquis y las fotos del IPN | 35 |
-| B | Posición documentada, con medidas o detalle estimados | 24 |
-| C | Existe, pero su posición o tamaño están estimados | 16 |
+| B | Posición documentada, con medidas o detalle estimados | 25 |
+| C | Existe, pero su posición o tamaño están estimados | 30 |
 | D | Ilustrativo, sin fuente propia | Matorral, autos y personas |
 
 Las construcciones C llevan un contorno ámbar punteado en el modelo y el signo ≈ en su nombre. El detalle está en la [revisión de las 50 zonas](REVISION_50_ZONAS.md) y en las [fuentes](FUENTES.md).
@@ -39,4 +39,4 @@ node campus-upiih/construir-visor.mjs
 
 `exportar-nodo.mjs capturas <carpeta>` dibuja las vistas de [vistas.json](vistas.json).
 
-UPIIH no usa `generador-planteles/` porque ese proceso parte de huellas de OpenStreetMap y de imagen de Esri, que no se pudieron consultar. Si se obtienen, conviene contrastar este modelo con ellas.
+El croquis ajustado sigue siendo la base de este visor propio. El contraste del 27 de diciembre con Esri y las [huellas de OSM](contraste-osm.json) se documenta en [FUENTES.md](FUENTES.md). Se conserva la calibración original.

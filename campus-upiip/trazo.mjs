@@ -93,8 +93,12 @@ export const SUPERFICIES = [
   {id: 'plaza-acceso', nombre: 'Plaza de acceso', tipo: 'concreto', precision: 'medido', contorno: [[210.2, 7.6], [216, 6.6], [222.4, 3], [227.4, 4.4], [226.6, 14], [227.6, 25], [227.8, 36.8], [218, 36.8], [216.4, 26], [212.4, 17]]},
   {id: 'glorieta-sur', nombre: 'Encuentro de andadores al sureste', tipo: 'concreto', precision: 'medido', contorno: [[212.4, 112.4], [219.4, 109.4], [225, 112.6], [221.8, 118], [217.6, 126], [212.6, 123]]},
   {id: 'explanada-sur', nombre: 'Explanada de concreto sur', tipo: 'concreto', precision: 'medido', contorno: [[32.3, 127], [151.6, 155.6], [142.7, 173.4], [100.3, 166.7], [40.1, 153.3]],
-    nota: 'El comunicado de 2023 anuncia un estacionamiento; esta losa podría serlo. No se ven cajones pintados.'},
-  {id: 'cancha-usos-multiples', nombre: 'Cancha de usos múltiples', tipo: 'cancha-concreto', precision: 'medido', contorno: [[-130, -186.4], [-88, -170.4], [-101.4, -137.6], [-141.6, -158.4]], nota: 'No se distinguen las líneas de juego, así que no se dibujan.'},
+    // Paños aproximados [u inicial, u final, v inicial, v final, acabado] sobre las cuatro esquinas exteriores.
+    tonos: [[0.56, 0.58, 0.03, 0.96, 'junta'], [0.60, 0.97, 0.63, 0.95, 'concretoClaro']],
+    nota: 'La franja transversal se distingue por el tono de la losa. El estacionamiento anunciado en 2023 sigue sin localizarse. No se ven cajones pintados.'},
+  {id: 'cancha-usos-multiples', nombre: 'Cancha de usos múltiples', tipo: 'cancha-concreto', precision: 'medido', contorno: [[-130, -186.4], [-88, -170.4], [-101.4, -137.6], [-141.6, -158.4]],
+    tonos: [[0.25, 0.45, 0.04, 0.85, 'concreto'], [0.51, 0.73, 0.03, 0.70, 'concretoClaro']],
+    nota: 'Cambios de tono sobre el concreto, de extensión aproximada. No se distinguen líneas de juego.'},
   {id: 'andador-canchas', nombre: 'Andador entre futbol 7 y softbol', tipo: 'concreto', precision: 'medido', contorno: [[-178, -178], [-169.6, -165.4], [-196.4, -127.4], [-200.8, -128.6], [-190.6, -150]]},
 ];
 export const FUTBOL7 = {id: 'futbol-7', nombre: 'Cancha de futbol 7', contorno: [[-207, -189], [-178.4, -177], [-200, -131], [-226, -143.6]], precision: 'medido'};

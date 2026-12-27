@@ -10,6 +10,9 @@ const MAT = {
   tezontle: ['#99665b', 'piedra'], guarnicion: ['#dcdad2', 'concreto'], amarillo: ['#e2b23c', 'pintura'], raya: ['#f1f0ea', 'pintura'],
   blanco: ['#eeece6', 'concreto'], panel: ['#e4e2db', 'concreto'], junta: ['#b9b6ad', 'pintura'], juntaPiso: ['#8f918d', 'pintura'], interior: ['#d6d1c4', 'concreto'], piso: ['#bdb9ae', 'concreto'],
   vidrio: ['#33424d', 'vidrio', {roughness: 0.3}], hueco: ['#2b2f33', 'pintura'], puerta: ['#b5723c', 'pintura'], cancel: ['#43494e', 'metal'],
+  // Tonos aproximados de las zonas despejadas de las cubiertas en F4.
+  azoteaAulas: ['#9a7e6e', 'terracota'], azoteaClara: ['#9d897b', 'terracota'],
+  azoteaLab: ['#946248', 'terracota'], azoteaCafe: ['#887465', 'terracota'],
   guinda: ['#8b3a45', 'terracota'], gris: ['#9b9c98', 'concreto'], claro: ['#d9d6cd', 'concreto'], lamina: ['#e6e8e8', 'pintura', {roughness: 0.55, metalness: 0.1}],
   laminaInt: ['#a9aaa7', 'pintura', {roughness: 0.6}], membrana: ['#f7f6f1', 'pintura', {roughness: 0.7}], block: ['#a8a59c', 'concreto'], azulPorton: ['#2359b8', 'pintura'], persiana: ['#6d7072', 'metal'],
   acero: ['#8a9095', 'metal'], celda: ['#22364f', 'pintura', {roughness: 0.25, metalness: 0.4}], lampara: ['#f3f2ea', 'pintura'], malla: ['#3d8b55', 'pintura'], reja: ['#f2f1ec', 'pintura'],
@@ -200,7 +203,7 @@ function cuerpoLaboratorio(L, anillo, H, {ciegos = [], y = [[1.5, 2.35], [5.0, 6
 function pesados(L, e) {
   const an = e.poligonos[0].exterior, H = e.alto, [x0, x1, z0, z1] = caja2(an), [px0, px1, pz0, pz1] = caja2(e.portico);
   cuerpoLaboratorio(L, an, H, {ciegos: [1, 2]});
-  cubierta(L, an, H, 'gris');
+  cubierta(L, an, H, e.techo);
   // Pórtico de esquina: pilar, dos trabes altas, celosía de trabes y cancel de vidrio retrasado (fig. 3.8).
   L.losa('concreto', e.portico, 0.16);
   L.bloque('blanco', px1 - 1.7, px1, pz0, pz0 + 1.7, 0, H + 0.75);
@@ -306,7 +309,23 @@ function vigilancia(L, e) {
   for (const x of [x0 - 0.5, x1 + 0.5]) L.cilindro('blanco', x, z1 + 2, 0.12, 0, H, 8);
 }
 
-const CONSTRUIR = {aulas, pesados, ligeros, cafeteria, arcotecho, velaria, casetas, taller, vigilancia};
+// Sólo se ven láminas en planta. Dejar abiertos los lados evita atribuirles puertas o usos.
+function cubiertaLigera(L, e) {
+  const [x0, x1, z0, z1] = caja2(e.poligonos[0].exterior), h = e.alto;
+  const nx = Math.ceil((x1 - x0) / 7), nz = Math.ceil((z1 - z0) / 7);
+  for (let j = 0; j <= nz; j++) {
+    const z = z0 + .35 + (z1 - z0 - .7) * j / nz;
+    L.bloque('acero', x0, x1, z - .09, z + .09, h - .33, h - .12);
+    for (let i = 0; i <= nx; i++) {
+      const x = x0 + .35 + (x1 - x0 - .7) * i / nx;
+      L.bloque('acero', x - .09, x + .09, z - .09, z + .09, 0, h - .33);
+    }
+  }
+  L.bloque('laminaInt', x0, x1, z0, z1, h - .12, h, e.techo);
+  for (let z = z0 + .8; z < z1; z += 1.25) L.bloque('laminaInt', x0, x1, z - .035, z + .035, h, h + .04);
+}
+
+const CONSTRUIR = {aulas, pesados, ligeros, cafeteria, arcotecho, velaria, casetas, taller, vigilancia, cubierta: cubiertaLigera};
 
 /** Contorno ámbar punteado: marca en el propio mapa lo que está aproximado (certeza C). */
 function contornoAproximado(L, anillo, margen = 0.9) {
@@ -401,6 +420,10 @@ function mata(L, mat, x, z, r, azar) {
 function vegetacion(m) {
   const T = new Lote('Vegetacion_por_foto', 'C', {nota: 'Tipo de planta visto en las fotos; posición estimada.'}), M = new Lote('Matorral_ilustrativo', 'D', {nota: 'Reparto por regla: no es un inventario.'}), azar = azarDe(4711);
   for (const [x, z] of m.plantas.cipres) { T.cilindro('tronco', x, z, 0.1, 0, 0.8, 5); const h = 3.4 + azar() * 1.8; T.cilindro('hojaOscura', x, z, 0.5, 0.5, h * 0.55, 7, 0.55); T.cilindro('hojaOscura', x, z, 0.55, 0.5 + h * 0.55, h * 0.45, 7, 0.02); }
+  for (const [x, z] of m.plantas.jovenes) {
+    T.cilindro('tronco', x, z, .07, 0, 1.5, 6);
+    copa(T, azar() < .5 ? 'hoja' : 'hojaOscura', x, 1.9, z, .86, 1.1, azar);
+  }
   for (const [x, z] of m.plantas.arbolito) { const h = 1.5 + azar() * 0.9; T.cilindro('tronco', x, z, 0.06, 0, h, 5); copa(T, 'hoja', x, h + 0.35, z, 0.6 + azar() * 0.3, 0.6 + azar() * 0.3, azar); copa(T, 'hojaOscura', x + 0.25, h + 0.8, z - 0.15, 0.45, 0.5, azar); T.cilindro('franja', x, z, 0.5, 0.1, 0.12, 6); }
   for (const [x, z] of m.plantas.yuca) { const h = 1.5 + azar() * 1.1; T.cilindro('tronco', x, z, 0.2, 0, h, 7, 0.15); copa(T, 'hojaOscura', x, h + 0.35, z, 0.6, 0.65, azar); }
   for (const [x, z] of m.plantas.agave) maguey(T, x, z, 0.9, azar);

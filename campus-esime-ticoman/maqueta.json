@@ -225,7 +225,8 @@
      ],
      "interiores": []
     }
-   ]
+   ],
+   "azotea": "#a37c5e"
   },
   {
    "id": "edificio-a",
@@ -497,7 +498,8 @@
      ],
      "interiores": []
     }
-   ]
+   ],
+   "azotea": "#825640"
   },
   {
    "id": "edificio-h",
@@ -569,7 +571,8 @@
      ],
      "interiores": []
     }
-   ]
+   ],
+   "azotea": "#c5836a"
   },
   {
    "id": "laboratorios-ligeros",
@@ -755,7 +758,8 @@
      ],
      "interiores": []
     }
-   ]
+   ],
+   "azotea": "#faf8e7"
   }
  ],
  "superficies": [

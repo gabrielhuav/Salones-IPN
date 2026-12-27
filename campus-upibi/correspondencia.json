@@ -1,30 +1,45 @@
 {
-  "fuente": "La lámina oficial «Mapa de ubicación» de UPIBI permite reconocer los seis edificios en las huellas de OSM, y detalle.mjs les pone ese nombre. Los IDs del croquis siguen sin asignar porque cambiaría los IDs de la maqueta: queda pendiente del visto bueno del autor. CIIEMAD conserva su nombre de OSM.",
+  "fuente": "El [directorio de UPIBI](https://www.upibi.ipn.mx/conocenos/instalaciones.html) y su [plano de ubicación](https://upibi.ipn.mx/assets/files/upibi/assets/uploads/mapaubicacion_600x600_transformed_1.jpeg) permiten identificar seis edificios en once huellas de OSM. Laboratorios ocupa cinco cuerpos y Aulas, dos. Cada cuerpo conserva su ID de OSM y recibe el ID del croquis en `incluye`. El visor muestra un número por edificio. El CIIEMAD conserva su nombre de OSM y queda fuera de la numeración de UPIBI.",
+  "documento": {
+    "exactitud": "La [revisión por zonas](REVISION_50_ZONAS_DETALLE_2026-12-24.md) contrasta las formas con la imagen aérea. Falta medir la exactitud absoluta en campo.",
+    "sinIdentificar": "El CIIEMAD aparece en el predio con su nombre de OSM. No tiene número en el plano de UPIBI."
+  },
   "edificios": [],
-  "omitidos": [
+  "vinculos": [
     {
       "id": "edificio-01",
-      "motivo": "Coincide con way/424229298 según la lámina oficial de UPIBI; falta autorizar la asignación del ID."
+      "nombre": "Gobierno y biblioteca",
+      "osm": ["way/424229298"]
     },
     {
       "id": "edificio-02",
-      "motivo": "Coincide con way/424229302 a 424229306 según la lámina oficial de UPIBI; falta autorizar la asignación del ID. El croquis lo dibuja octagonal y la lámina lo muestra alargado."
+      "nombre": "Laboratorios de Ciencia Básica",
+      "osm": ["way/424229302", "way/424229303", "way/424229304", "way/424229305", "way/424229306"],
+      "rotuloEn": "way/424229304",
+      "partes": ["ala poniente", "núcleo", "cuerpo central", "enlace", "claustro oriente"]
     },
     {
       "id": "edificio-03",
-      "motivo": "Coincide con way/424229314 y 424229315 según la lámina oficial de UPIBI; falta autorizar la asignación del ID."
+      "nombre": "Aulas 1 a 26",
+      "osm": ["way/424229314", "way/424229315"],
+      "rotuloEn": "way/424229314",
+      "partes": ["ala poniente y patio", "claustro oriente"]
     },
     {
       "id": "edificio-04",
-      "motivo": "Coincide con way/424229299 según la lámina oficial de UPIBI; falta autorizar la asignación del ID."
+      "nombre": "Planta Piloto",
+      "osm": ["way/424229299"]
     },
     {
       "id": "edificio-05",
-      "motivo": "Coincide con way/424229301 según la lámina oficial de UPIBI; falta autorizar la asignación del ID."
+      "nombre": "Aulas provisionales 27 a 32",
+      "osm": ["way/424229301"]
     },
     {
       "id": "edificio-06",
-      "motivo": "Coincide con way/424229300 según la lámina oficial de UPIBI; falta autorizar la asignación del ID."
+      "nombre": "Talleres y CAE",
+      "osm": ["way/424229300"]
     }
-  ]
+  ],
+  "omitidos": []
 }

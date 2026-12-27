@@ -1,9 +1,8 @@
 {
  "fuente": "Los ocho edificios con nombre salen de OpenStreetMap y coinciden en número y uso con el Manual de Organización de la UPIIZ: dos de aulas, dos de laboratorios ligeros, dos de laboratorios pesados, Gobierno y cafetería. El croquis oficial del IPN no se ha podido consultar. Las huellas pequeñas de Google y Microsoft quedan sin identificar.",
  "documento": {
-  "intro": "La web muestra UPIIZ Zacatecas en planta, relieve y 3D. La app Android todavía no lo incluye. El plano y el modelo se generan con [generador-planteles](../generador-planteles/README.md) y conservan los identificadores del [croquis web](index.html).",
   "geometria": "Predio, ocho edificios con nombre, canchas, estacionamiento y caminos de OpenStreetMap, con base del 2026-12-05. Once huellas menores de Google Open Buildings y una de Microsoft ML Buildings, detectadas por computadora. Todo se leyó de Overture Maps 2026-12-16.0, bajo ODbL 1.0, © colaboradores de OpenStreetMap. [Extracto](osm.json) · [Fuentes](FUENTES.md) · [Licencia](https://www.openstreetmap.org/copyright).",
-  "exactitud": "La exactitud absoluta depende del trazado de OSM. Se comparó con Sentinel-2 a 10 m por píxel y los techos caen en su lugar; no se contrastó con imagen aérea de alta resolución ni con medidas de campo.",
+  "exactitud": "La exactitud absoluta depende del trazado de OSM. Se comparó con Sentinel-2 a 10 m por píxel y se estimaron los acabados con Esri World Imagery. Faltan medidas de campo.",
   "sinIdentificar": "La maqueta dibuja 12 construcciones que no están en OpenStreetMap. Las detectó un algoritmo de Google (11) o de Microsoft (1) sobre imagen satelital, así que alguna puede no existir. No llevan nombre."
  },
  "edificios": [

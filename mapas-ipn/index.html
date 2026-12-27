@@ -1,69 +1,178 @@
 <!doctype html>
-<html lang="es">
+<html lang="es-MX">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Salones IPN · Mapas de planteles</title>
-  <link rel="stylesheet" href="visor.css">
+  <title>Mapas del IPN · Salones IPN</title>
+  <meta name="description" content="Explora los 32 planteles de nivel superior del IPN y el plano general de Zacatenco en 2D y 3D.">
+  <link rel="stylesheet" href="../docs/estilo.css">
 </head>
-<body><main>
-  <header><p>Salones IPN</p><h1>Mapas de planteles</h1></header>
-  <nav aria-label="Elegir un plantel">
-    <h2>Escuela Superior de Ingeniería Mecánica y Eléctrica</h2>
-    <ul class="planteles">
-      <li><a href="../campus-esime-azcapotzalco/index.html">ESIME Azcapotzalco</a></li>
-      <li><a href="../campus-esime-culhuacan/index.html">ESIME Culhuacán</a></li>
-      <li><a href="../campus-esime-ticoman/index.html">ESIME Ticomán</a></li>
-      <li><a href="../campus-esime-zacatenco/index.html">ESIME Zacatenco</a></li>
-    </ul>
-    <h2>Escuelas de Zacatenco</h2>
-    <ul class="planteles">
-      <li><a href="../campus-encb-zacatenco/index.html">ENCB Zacatenco</a></li>
-      <li><a href="../campus-esfm/index.html">ESFM</a></li>
-      <li><a href="../campus-esia-zacatenco/index.html">ESIA Zacatenco</a></li>
-      <li><a href="../campus-esiqie/index.html">ESIQIE</a></li>
-      <li><a href="../campus-esit/index.html">ESIT</a></li>
-      <li><a href="../campus-upiem/index.html">UPIEM</a></li>
-    </ul>
-    <h2>Escuelas de la zona de Ticomán</h2>
-    <ul class="planteles">
-      <li><a href="../campus-esia-ticoman/index.html">ESIA Ticomán</a></li>
-      <li><a href="../campus-est/index.html">EST</a></li>
-      <li><a href="../campus-enmyh/index.html">ENMyH</a></li>
-      <li><a href="../campus-enba/index.html">ENBA</a></li>
-    </ul>
-    <h2>Otras escuelas y unidades</h2>
-    <ul class="planteles">
-      <li><a href="../campus-esca-tepepan/index.html">ESCA Tepepan</a></li>
-      <li><a href="../campus-esia-tecamachalco/index.html">ESIA Tecamachalco</a></li>
-      <li><a href="../campus-escom/Visor_ESCOM_autonomo.html">ESCOM</a></li>
-      <li><a href="../campus-cics-milpa-alta/index.html">CICS Milpa Alta</a></li>
-      <li><a href="../campus-upibi/index.html">UPIBI</a></li>
-      <li><a href="../campus-upiicsa/index.html">UPIICSA</a></li>
-      <li><a href="../campus-upiita/index.html">UPIITA</a></li>
-      <li><a href="../campus-upiig/index.html">UPIIG Guanajuato</a></li>
-      <li><a href="../campus-upiit/Visor_UPIIT_autonomo.html">UPIIT Tlaxcala</a></li>
-      <li><a href="../campus-upiih/Visor_UPIIH_autonomo.html">UPIIH · Campus Hidalgo, mapa 3D</a></li>
-      <li><a href="../campus-upiip/Visor_UPIIP_autonomo.html">UPIIP Palenque</a></li>
-      <li><a href="../campus-upiiz/index.html">UPIIZ Zacatecas</a></li>
-    </ul>
-    <h2>Casco de Santo Tomás</h2>
-    <ul class="planteles">
-      <li><a href="../campus-encb-santo-tomas/index.html">ENCB Santo Tomás</a></li>
-      <li><a href="../campus-esca-santo-tomas/index.html">ESCA Santo Tomás</a></li>
-      <li><a href="../campus-ese/index.html">ESE</a></li>
-      <li><a href="../campus-eseo/index.html">ESEO</a></li>
-      <li><a href="../campus-esm/index.html">ESM</a></li>
-      <li><a href="../campus-cics-santo-tomas/index.html">CICS Santo Tomás</a></li>
-    </ul>
-    <h2>Modelos 3D</h2>
-    <ul class="planteles">
-      <li><a href="../campus-escom/Visor_ESCOM_autonomo.html">ESCOM · maqueta 3D</a></li>
-      <li><a href="../campus-upiit/Visor_UPIIT_autonomo.html">UPIIT Tlaxcala · maqueta 3D por zonas</a></li>
-      <li><a href="../campus-upiip/Visor_UPIIP_autonomo.html">UPIIP Palenque · maqueta 3D por zonas</a></li>
-      <li><a href="../generador-planteles/Visor_planteles_autonomo.html">Los demás planteles · maquetas 3D</a></li>
+<body>
+<main class="mapas">
+  <p class="etiqueta"><a href="../docs/index.html">Salones IPN</a></p>
+  <h1>Mapas de los 32 planteles</h1>
+  <p class="suave">Elige una escuela o consulta el plano general de Zacatenco. Abre la maqueta 3D para girarla o selecciona un lugar en el croquis. ESCOM también muestra los caminos de planta baja.</p>
+  <nav aria-label="Elegir un mapa">
+    <div id="buscador" hidden>
+      <input type="search" id="buscar" aria-label="Buscar por plantel o lugar" placeholder="Buscar por plantel o lugar" aria-controls="mapas">
+      <output for="buscar" class="suave"></output>
+    </div>
+    <ul class="unidades" id="mapas">
+      <li>
+        <a href="../campus-zacatenco/index.html"><strong>Zacatenco · Plano general</strong><span>Zona Escolar, Dirección General, CENAC, DAE y ESCOM.</span></a>
+        <a class="modelo" href="../generador-planteles/Visor_planteles_autonomo.html?plantel=zacatenco" aria-label="Ver Zacatenco · Plano general en 3D">3D</a>
+      </li>
+      <li style="--color:var(--escom)">
+        <a href="../campus-escom/Visor_ESCOM_autonomo.html"><strong>ESCOM</strong><span>Laboratorios, explanada y caminos de planta baja.</span></a>
+      </li>
+      <li>
+        <a href="../campus-cics-milpa-alta/index.html"><strong>CICS Milpa Alta</strong><span>Clínicas, laboratorios y bioterio. Trazo aproximado.</span></a>
+        <a class="modelo" href="../generador-planteles/Visor_planteles_autonomo.html?plantel=cics-milpa-alta" aria-label="Ver CICS Milpa Alta en 3D">3D</a>
+      </li>
+      <li>
+        <a href="../campus-cics-santo-tomas/index.html"><strong>CICS Santo Tomás</strong><span>Psicología, Optometría y Odontología.</span></a>
+        <a class="modelo" href="../generador-planteles/Visor_planteles_autonomo.html?plantel=cics-santo-tomas" aria-label="Ver CICS Santo Tomás en 3D">3D</a>
+      </li>
+      <li>
+        <a href="../campus-enba/index.html"><strong>ENBA</strong><span>Aulas y Biblioteca Francisco Orozco Muñoz.</span></a>
+        <a class="modelo" href="../generador-planteles/Visor_planteles_autonomo.html?plantel=enba" aria-label="Ver ENBA en 3D">3D</a>
+      </li>
+      <li>
+        <a href="../campus-encb-santo-tomas/index.html"><strong>ENCB Santo Tomás</strong><span>Gobierno, Gestión Escolar y Química Orgánica.</span></a>
+        <a class="modelo" href="../generador-planteles/Visor_planteles_autonomo.html?plantel=encb-santo-tomas" aria-label="Ver ENCB Santo Tomás en 3D">3D</a>
+      </li>
+      <li>
+        <a href="../campus-encb-zacatenco/index.html"><strong>ENCB Zacatenco</strong><span>Ingeniería Bioquímica, plantas piloto y Farmacia.</span></a>
+        <a class="modelo" href="../generador-planteles/Visor_planteles_autonomo.html?plantel=encb-zacatenco" aria-label="Ver ENCB Zacatenco en 3D">3D</a>
+      </li>
+      <li>
+        <a href="../campus-enmyh/index.html"><strong>ENMyH</strong><span>Posgrado, clínicas y sala deportiva.</span></a>
+        <a class="modelo" href="../generador-planteles/Visor_planteles_autonomo.html?plantel=enmyh" aria-label="Ver ENMyH en 3D">3D</a>
+      </li>
+      <li>
+        <a href="../campus-esca-santo-tomas/index.html"><strong>ESCA Santo Tomás</strong><span>Posgrado, biblioteca y Auditorio Armando Cuspinera.</span></a>
+        <a class="modelo" href="../generador-planteles/Visor_planteles_autonomo.html?plantel=esca-santo-tomas" aria-label="Ver ESCA Santo Tomás en 3D">3D</a>
+      </li>
+      <li>
+        <a href="../campus-esca-tepepan/index.html"><strong>ESCA Tepepan</strong><span>Edificios A, B y C, cafetería y gimnasio.</span></a>
+        <a class="modelo" href="../generador-planteles/Visor_planteles_autonomo.html?plantel=esca-tepepan" aria-label="Ver ESCA Tepepan en 3D">3D</a>
+      </li>
+      <li>
+        <a href="../campus-ese/index.html"><strong>ESE</strong><span>Biblioteca, servicio médico y salón de usos múltiples.</span></a>
+        <a class="modelo" href="../generador-planteles/Visor_planteles_autonomo.html?plantel=ese" aria-label="Ver ESE en 3D">3D</a>
+      </li>
+      <li>
+        <a href="../campus-eseo/index.html"><strong>ESEO</strong><span>Auditorio, cuadrilátero y sala audiovisual.</span></a>
+        <a class="modelo" href="../generador-planteles/Visor_planteles_autonomo.html?plantel=eseo" aria-label="Ver ESEO en 3D">3D</a>
+      </li>
+      <li>
+        <a href="../campus-esfm/index.html"><strong>ESFM</strong><span>Edificio 9, biblioteca y laboratorios.</span></a>
+        <a class="modelo" href="../generador-planteles/Visor_planteles_autonomo.html?plantel=esfm" aria-label="Ver ESFM en 3D">3D</a>
+      </li>
+      <li>
+        <a href="../campus-esia-tecamachalco/index.html"><strong>ESIA Tecamachalco</strong><span>Aulas, biblioteca y Campus Virtual.</span></a>
+        <a class="modelo" href="../generador-planteles/Visor_planteles_autonomo.html?plantel=esia-tecamachalco" aria-label="Ver ESIA Tecamachalco en 3D">3D</a>
+      </li>
+      <li>
+        <a href="../campus-esia-ticoman/index.html"><strong>ESIA Ticomán</strong><span>Museo de Geología y Paleontología y laboratorios.</span></a>
+        <a class="modelo" href="../generador-planteles/Visor_planteles_autonomo.html?plantel=esia-ticoman" aria-label="Ver ESIA Ticomán en 3D">3D</a>
+      </li>
+      <li>
+        <a href="../campus-esia-zacatenco/index.html"><strong>ESIA Zacatenco</strong><span>Edificios 10 a 12 y laboratorios de hidráulica y puertos.</span></a>
+        <a class="modelo" href="../generador-planteles/Visor_planteles_autonomo.html?plantel=esia-zacatenco" aria-label="Ver ESIA Zacatenco en 3D">3D</a>
+      </li>
+      <li>
+        <a href="../campus-esime-azcapotzalco/index.html"><strong>ESIME Azcapotzalco</strong><span>Talleres, biblioteca y Aula Siglo XXI.</span></a>
+        <a class="modelo" href="../generador-planteles/Visor_planteles_autonomo.html?plantel=esime-azcapotzalco" aria-label="Ver ESIME Azcapotzalco en 3D">3D</a>
+      </li>
+      <li>
+        <a href="../campus-esime-culhuacan/index.html"><strong>ESIME Culhuacán</strong><span>Posgrado, Informática y comedor.</span></a>
+        <a class="modelo" href="../generador-planteles/Visor_planteles_autonomo.html?plantel=esime-culhuacan" aria-label="Ver ESIME Culhuacán en 3D">3D</a>
+      </li>
+      <li>
+        <a href="../campus-esime-ticoman/index.html"><strong>ESIME Ticomán</strong><span>Hangar, laboratorios y aviones en exhibición.</span></a>
+        <a class="modelo" href="../generador-planteles/Visor_planteles_autonomo.html?plantel=esime-ticoman" aria-label="Ver ESIME Ticomán en 3D">3D</a>
+      </li>
+      <li>
+        <a href="../campus-esime-zacatenco/index.html"><strong>ESIME Zacatenco</strong><span>Edificios 1 a 5, Edificio Z y Laboratorios Pesados.</span></a>
+        <a class="modelo" href="../generador-planteles/Visor_planteles_autonomo.html?plantel=esime-zacatenco" aria-label="Ver ESIME Zacatenco en 3D">3D</a>
+      </li>
+      <li>
+        <a href="../campus-esiqie/index.html"><strong>ESIQIE</strong><span>Edificios 6 a 8, biblioteca y cafeterías.</span></a>
+        <a class="modelo" href="../generador-planteles/Visor_planteles_autonomo.html?plantel=esiqie" aria-label="Ver ESIQIE en 3D">3D</a>
+      </li>
+      <li>
+        <a href="../campus-esit/index.html"><strong>ESIT</strong><span>Talleres de hilatura, tejido de calada y tejido de punto.</span></a>
+        <a class="modelo" href="../generador-planteles/Visor_planteles_autonomo.html?plantel=esit" aria-label="Ver ESIT en 3D">3D</a>
+      </li>
+      <li>
+        <a href="../campus-esm/index.html"><strong>ESM</strong><span>Laboratorios, posgrado y Auditorio Mariano Vázquez Rodríguez.</span></a>
+        <a class="modelo" href="../generador-planteles/Visor_planteles_autonomo.html?plantel=esm" aria-label="Ver ESM en 3D">3D</a>
+      </li>
+      <li>
+        <a href="../campus-est/index.html"><strong>EST</strong><span>Gobierno y Cultura, laboratorios y salones Bicentenario.</span></a>
+        <a class="modelo" href="../generador-planteles/Visor_planteles_autonomo.html?plantel=est" aria-label="Ver EST en 3D">3D</a>
+      </li>
+      <li>
+        <a href="../campus-upibi/index.html"><strong>UPIBI</strong><span>Planta Piloto, laboratorios, talleres y canchas.</span></a>
+        <a class="modelo" href="../generador-planteles/Visor_planteles_autonomo.html?plantel=upibi" aria-label="Ver UPIBI en 3D">3D</a>
+      </li>
+      <li>
+        <a href="../campus-upiem/index.html"><strong>UPIEM</strong><span>Aulas, Gobierno y cafetería.</span></a>
+        <a class="modelo" href="../generador-planteles/Visor_planteles_autonomo.html?plantel=upiem" aria-label="Ver UPIEM en 3D">3D</a>
+      </li>
+      <li>
+        <a href="../campus-upiicsa/index.html"><strong>UPIICSA</strong><span>Actividades Culturales, Formación Básica y Graduados.</span></a>
+        <a class="modelo" href="../generador-planteles/Visor_planteles_autonomo.html?plantel=upiicsa" aria-label="Ver UPIICSA en 3D">3D</a>
+      </li>
+      <li>
+        <a href="../campus-upiig/index.html"><strong>UPIIG Guanajuato</strong><span>Biblioteca Bicentenario, cafetería y Edificio Polifuncional.</span></a>
+        <a class="modelo" href="../generador-planteles/Visor_planteles_autonomo.html?plantel=upiig" aria-label="Ver UPIIG Guanajuato en 3D">3D</a>
+      </li>
+      <li>
+        <a href="../campus-upiih/Visor_UPIIH_autonomo.html"><strong>UPIIH Hidalgo</strong><span>Edificios 1 a 8, arcotecho y canchas del conjunto con el CECyT 16.</span></a>
+      </li>
+      <li>
+        <a href="../campus-upiip/Visor_UPIIP_autonomo.html"><strong>UPIIP Palenque</strong><span>Conjuntos norte y sur, andadores y campo de softbol.</span></a>
+      </li>
+      <li>
+        <a href="../campus-upiit/Visor_UPIIT_autonomo.html"><strong>UPIIT Tlaxcala</strong><span>Sede de Guillermo Valle, ágora y patios.</span></a>
+      </li>
+      <li>
+        <a href="../campus-upiita/index.html"><strong>UPIITA</strong><span>Aulas 1 a 4, Laboratorios Pesados y cafetería.</span></a>
+        <a class="modelo" href="../generador-planteles/Visor_planteles_autonomo.html?plantel=upiita" aria-label="Ver UPIITA en 3D">3D</a>
+      </li>
+      <li>
+        <a href="../campus-upiiz/index.html"><strong>UPIIZ Zacatecas</strong><span>Aulas, auditorio y laboratorios ligeros y pesados.</span></a>
+        <a class="modelo" href="../generador-planteles/Visor_planteles_autonomo.html?plantel=upiiz" aria-label="Ver UPIIZ Zacatecas en 3D">3D</a>
+      </li>
     </ul>
   </nav>
-  <p class="pie">copyright @gabrielhuav · Croquis propios a partir de las fuentes de cada plantel.</p>
-</main></body>
+  <h2>Qué cambió en los mapas</h2>
+  <p><a href="https://github.com/gabrielhuav/Salones-IPN/blob/main/generador-planteles/REVISION_50_ZONAS_2026-12-27.md">Revisión de 50 zonas por plantel</a> · <a href="../generador-planteles/Visor_planteles_autonomo.html">Explorar las maquetas 3D</a></p>
+  <footer>
+    <p><a href="../docs/index.html">Salones IPN</a> · <a href="https://play.google.com/store/apps/details?id=ovh.gabrielhuav.salonesipn">Google Play</a> · <a href="https://apps.apple.com/mx/iphone/search?term=Salones%20IPN">Buscar en App Store</a> · <a href="../docs/privacidad.html">Privacidad de Android</a> · <a href="https://github.com/gabrielhuav/Salones-IPN">Código fuente</a></p>
+    <p>Proyecto independiente del IPN. Los croquis, las alturas y los caminos son aproximados. Datos derivados de © <a href="https://www.openstreetmap.org/copyright">colaboradores de OpenStreetMap</a> (ODbL).</p>
+    <p>copyright @gabrielhuav</p>
+  </footer>
+</main>
+<script>
+  const buscar = document.getElementById('buscar');
+  const mapas = document.querySelectorAll('#mapas li');
+  const normalizar = texto => texto.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '');
+  function filtrar() {
+    const palabras = normalizar(buscar.value.trim()).split(/\s+/);
+    let visibles = 0;
+    for (const mapa of mapas) {
+      const texto = normalizar(mapa.textContent);
+      mapa.hidden = !palabras.every(palabra => texto.includes(palabra));
+      if (!mapa.hidden) visibles++;
+    }
+    document.querySelector('output').textContent = visibles === 1 ? '1 mapa' : visibles + ' mapas';
+  }
+  buscar.addEventListener('input', filtrar);
+  window.addEventListener('pageshow', filtrar);
+  document.getElementById('buscador').hidden = false;
+</script>
+</body>
 </html>

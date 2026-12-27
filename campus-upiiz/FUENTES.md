@@ -108,4 +108,4 @@ Unas 14.8 hectáreas en el ejido La Escondida, Ciudad Gobierno (MO-A, MO-25). Li
 ## Lo que no se usó
 
 - **Google Maps:** sólo se abrió para ubicar la zona. No se tomaron de ahí contornos, medidas ni nombres. Google Open Buildings es otra cosa: un conjunto de datos abierto, con licencia propia.
-- **Esri World Imagery y el sitio de la unidad:** la red de esta sesión no los permite.
+- **Seguimiento del 27 de diciembre.** Se recuperaron once tonos con Esri World Imagery z19. Se conserva el registro de Sentinel y Meta/WRI. [Contraste por zona](../generador-planteles/CONTRASTE_POR_ZONA.md).

@@ -5,7 +5,7 @@
 import {BASE_ROUTES} from 'route-data';
 import {normalFuera} from 'detalle-edificios';
 
-const NEGRO = '#2b2f31', CONCRETO = '#c9c6bb', CLARO = '#dedbd0', MADERA = '#94673f', BLANCO = '#f2f0e8', AMARILLO = '#d9a92e', AZUL = '#1f5f86', GUINDA = '#7a1f3d', OCRE = '#dbbc68', ROJO = '#b04a3c', OXIDO = '#7d3f33', TIERRA = '#7b6549';
+const NEGRO = '#2b2f31', CONCRETO = '#c9c6bb', CLARO = '#dedbd0', MADERA = '#94673f', BLANCO = '#f2f0e8', AMARILLO = '#d9a92e', AZUL = '#1f5f86', GUINDA = '#7a1f3d', OCRE = '#dbbc68', ROJO = '#b04a3c', GUINDA_REJA = '#741d3c', TIERRA = '#7b6549';
 const VERDES = ['#3f6b3b', '#4c7a43', '#5d8a4c', '#376138'], FLOR = ['#c2417c', '#e0b13a', '#efe9dc', '#b8433d'];
 const ILUSTRATIVO = 'Posición y diseño ilustrativos';
 
@@ -118,14 +118,22 @@ export function crearDetalleExteriores({taller, data, world, X, Z}) {
   }
 
   // ───── Reja, barda y punta norte ─────
-  /** Reja de barrotes marrón rojizo sobre murete; se dibuja en el tramo r0–r1 de la arista a–b del predio. */
-  function reja(a, b, r0, r1) {
-    const L = Math.hypot(b[0] - a[0], b[1] - a[1]), g = -Math.atan2(b[1] - a[1], b[0] - a[0]);
-    const partir = (d0, d1) => { const xm = a[0] + (b[0] - a[0]) * (d0 + d1) / 2 / L, zm = a[1] + (b[1] - a[1]) * (d0 + d1) / 2 / L, z = xm < 30 ? zona('03', 'Punta_norte_y_barda', 'documentada', FUENTE_REJA) : xm < 104 ? zona('04', 'Jardin_norte', 'documentada', FUENTE_JARDIN) : zona('05', 'Acceso_vehicular_y_reja', 'documentada', FUENTE_REJA); z.marco(a[0], 0, a[1], g);
-      const m = (d0 + d1) / 2, w = d1 - d0; z.caja('Murete_de_reja', m, .42, 0, w, .7, .24, 'concreto', '#c4bdae'); z.caja('Remate_de_murete', m, .8, 0, w, .07, .32, 'concreto', '#dcd6c8'); for (const y of [1.05, 2.55]) z.caja('Solera_de_reja', m, y, 0, w, .06, .05, 'metal', OXIDO, null, true); z.caja('Pilastra_de_reja', d0 + .2, 1.45, 0, .4, 2.8, .4, 'concreto', '#cfc8b8'); z.caja('Capuchon_de_pilastra', d0 + .2, 2.9, 0, .5, .1, .5, 'concreto', '#dcd6c8');
-      for (let x = d0 + .5; x < d1 - .05; x += .19) z.caja('Barrote', x, 1.82, 0, .035, 1.96, .035, 'metal', OXIDO, null, true); z.marco(); };
-    const n = Math.max(1, Math.round((r1 - r0) / 6)); for (let i = 0; i < n; i++) partir(r0 + (r1 - r0) * i / n, r0 + (r1 - r0) * (i + 1) / n);
-    const z = abiertas['04'] || abiertas['05'] || abiertas['03']; if (z) { z.marco(a[0], 0, a[1], g); z.caja('Pilastra_de_reja', r1 - .2, 1.45, 0, .4, 2.8, .4, 'concreto', '#cfc8b8'); z.marco(); }
+  // Cada vano interrumpe la base, los dos largueros y los barrotes.
+  function reja(z, a, b, r0, r1) {
+    const largo = r1 - r0, m = (r0 + r1) / 2;
+    const n = Math.max(1, Math.round(largo / 3)), panel = (largo - .14) / n;
+    const barras = Math.max(0, Math.round(panel / .19) - 1);
+    z.marco(a[0], 0, a[1], -Math.atan2(b[1] - a[1], b[0] - a[0]));
+    z.caja('Murete_de_reja', m, .42, 0, largo, .7, .24, 'concreto', '#cfc8b8');
+    z.caja('Remate_de_murete', m, .8, 0, largo, .07, .32, 'concreto', '#dedbd0');
+    for (const y of [1.05, 2.55]) z.caja('Solera_de_reja', m, y, 0, largo, .07, .06, 'metal', GUINDA_REJA);
+    for (let i = 0; i <= n; i++) {
+      const x = r0 + .07 + i * panel;
+      z.caja('Poste_de_reja', x, 1.85, 0, .14, 2.06, .14, 'metal', GUINDA_REJA);
+      if (i < n) for (let k = 1; k <= barras; k++)
+        z.caja('Barrote', x + panel * k / (barras + 1), 1.81, 0, .04, 1.96, .04, 'metal', GUINDA_REJA);
+    }
+    z.marco();
   }
   const FUENTE_REJA = 'Plan integral de regreso 2020, pp. 26–28 (reja de barrotes marrón rojizo hacia la avenida, guarnición amarilla); largo del tramo, murete y caseta ilustrativos', FUENTE_JARDIN = 'Arbolado observado en Esri z19 (17 dic 2026); setos, magueyes y mobiliario ilustrativos, del repertorio visible en el Plan 2020 y en Flickr';
   function puntaNorte() {
@@ -144,7 +152,7 @@ export function crearDetalleExteriores({taller, data, world, X, Z}) {
   function accesoVehicular() {
     const z = zona('05', 'Acceso_vehicular_y_reja', 'documentada', FUENTE_REJA), a = m(data.site[1]), b = m(data.site[2]), L = Math.hypot(b[0] - a[0], b[1] - a[1]), g = -Math.atan2(b[1] - a[1], b[0] - a[0]), t = 10.1; // vano de 9 m centrado en el nodo GOBIERNO
     z.marco(a[0], 0, a[1], g); for (const s of [-1, 1]) { z.caja('Pilar_de_acceso', t + s * 4.75, 1.8, 0, .6, 3.6, .6, 'concreto', '#cfc8b8'); z.caja('Capuchon_de_pilar', t + s * 4.75, 3.66, 0, .76, .14, .76, 'concreto', '#dcd6c8'); z.bola('Farol_de_pilar', t + s * 4.75, 3.94, 0, .2, .2, .2, 'pintura', '#f6f1dc'); }
-    z.caja('Riel_de_porton', t, .13, .35, 13, .06, .12, 'metal', '#5d6466'); for (let x = t + 1.4; x < t + 5.6; x += .19) z.caja('Barrote_de_porton_corredizo', x, 1.3, .35, .04, 2.2, .04, 'metal', OXIDO, null, true); for (const y of [.3, 1.3, 2.4]) z.caja('Marco_de_porton_corredizo', t + 3.5, y, .35, 4.3, .08, .06, 'metal', OXIDO, null, true);
+    z.caja('Riel_de_porton', t, .13, .35, 13, .06, .12, 'metal', '#5d6466'); for (let x = t + 1.4; x < t + 5.6; x += .19) z.caja('Barrote_de_porton_corredizo', x, 1.3, .35, .04, 2.2, .04, 'metal', GUINDA_REJA, null, true); for (const y of [.3, 1.3, 2.4]) z.caja('Marco_de_porton_corredizo', t + 3.5, y, .35, 4.3, .08, .06, 'metal', GUINDA_REJA, null, true);
     z.caja('Losa_de_acceso_vehicular', t, .16, 4.4, 9, .16, 8.4, 'asfalto', '#777c78'); for (const s of [-1, 1]) z.caja('Guarnicion_amarilla', t + s * 4.6, .24, 4.4, .22, .3, 8.4, 'pintura', AMARILLO); for (let k = 0; k < 8; k++) z.losa('Tope_reductor', t - 3.9 + k * 1.12, .3, 6.9, .56, .5, 'pintura', k % 2 ? AMARILLO : '#2b2f31');
     // Pluma y caseta al costado del carril, dentro del predio.
     z.caja('Isleta_de_caseta', t - 6.6, .26, 4, 2.9, .2, 3.8, 'concreto', AMARILLO); z.caja('Muro_de_caseta', t - 6.6, .92, 4, 2.2, 1.1, 2.6, 'pintura', NEGRO); z.caja('Ventanas_de_caseta', t - 6.6, 1.98, 4, 2.14, 1, 2.54, 'vidrio', '#5b7078'); for (const x of [-1.05, 1.05]) for (const q of [-1.25, 1.25]) z.caja('Marco_de_caseta', t - 6.6 + x, 1.6, 4 + q, .1, 2.5, .1, 'pintura', NEGRO); z.caja('Techo_de_caseta', t - 6.6, 2.82, 4, 2.9, .2, 3.3, 'concreto', '#eceae1', null, true); z.lamina('Fondo_vigilancia', t - 6.6, 2.55, 5.33, 1.7, .26, 'pintura', AZUL); z.texto('Rotulo_vigilancia', 'VIGILANCIA', t - 6.6, 2.55, 5.34, .15, 'pintura', BLANCO);

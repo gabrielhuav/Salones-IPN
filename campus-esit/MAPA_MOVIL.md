@@ -1,16 +1,19 @@
 # ESIT · mapa móvil
 
-Los archivos cumplen el contrato de la app para las vistas Mapa, 2D y 3D, pero ESIT todavía no está integrado en la app Android ni en el sitio web. Este plantel no tiene red peatonal ni galería de reconocimiento, así que no ofrece rutas ni cámara. El plano y el modelo se generan con [generador-planteles](../generador-planteles/README.md) y conservan los identificadores del [croquis web](index.html).
+La app muestra ESIT en las vistas Mapa, 2D y 3D, sin rutas ni cámara en este mapa. El plano y el modelo se generan con [generador-planteles](../generador-planteles/README.md) y conservan los identificadores del [croquis web](index.html).
 
 ## Fuentes y precisión
 
 - **Geometría.** OpenStreetMap, por los respaldos de Politécnico Open World (construcciones al 2026-12-05; caminos al 2026-12-04) y el croquis oficial de aulas y laboratorios de la ESIT (periodo 2026-2); completado con Overture Maps 2026-12-16.0 (OpenStreetMap). Las superficies con identificador «croquis/…» se colocaron a mano entre las huellas y son aproximadas. Datos de OSM, Google Open Buildings y Microsoft ML Buildings bajo ODbL 1.0, © colaboradores de OpenStreetMap. [Extracto](osm.json) · [Lectura de la planta oficial](plano-conjunto.json) · [Licencia](https://www.openstreetmap.org/copyright).
 - **Identificación.** Croquis oficial «Ubicación de aulas de clase y laboratorios» de la ESIT (periodo 2026-2): nombres, muros y número de pisos. El contorno del edificio es la huella way/293806675 de OSM, que allí se llama sólo «Laboratorios».
-- **Arbolado.** Las 63 copas candidatas y su altura salen de los mapas de altura de dosel de 1 m de Meta y World Resources Institute (CC BY 4.0), con imagen del 10 de abril de 2020. Marcan masas arboladas reales; cada tronco es una estimación. No se muestreó Esri World Imagery: los tonos de azotea son aproximados. La maqueta dibuja 41. [Datos derivados](referencia-aerea.json).
+- **Vegetación y suelo.** Las 63 copas candidatas y su altura salen de los mapas de altura de dosel de 1 m de Meta y World Resources Institute (CC BY 4.0), con imagen del 10 de abril de 2020. Las manchas de pasto y pavimento se estiman con Esri. Esri World Imagery (Esri, Vantor, Earthstar Geographics, GIS User Community), z19, consulta del 2026-12-27. Se midió el tono de 13 azoteas. Las demás conservan el acabado anterior. Las sombras y las copas limitan la lectura. [Datos derivados](referencia-aerea.json).
 - **Detalle.** Detalle fino de la ESIT por 50 zonas. Contorno de OpenStreetMap, muros del croquis oficial y fachadas según el recorrido 360 oficial. Cada grupo indica si es observado o ilustrativo. Sin levantamiento de campo. [Piezas y fuente de cada una](detalle-50-zonas.json).
 - **Alturas.** Entrepiso estimado de 3.4 m, el mismo que ESCOM. Cada construcción indica de dónde sale su número de niveles.
-- **Georreferencia.** Proyección local equirectangular con origen en 19.5004492, -99.133019. El contorno del edificio es el de OSM (way/293806675). El croquis oficial no trae escala: las divisiones interiores se ajustaron a esa huella y las aulas externas E-01 a E-28 pueden estar corridas unos metros. Las huellas de Google y Microsoft confirman las hileras de aulas al poniente, entre 2 y 6 m de donde se dibujan, pero juntan varias en una y no sirven para corregirlas una por una. La exactitud absoluta depende del trazado de OSM y no se contrastó con imagen ni con medidas de campo.
+- **Georreferencia.** Proyección local equirectangular con origen en 19.5004492, -99.133019. El contorno del edificio es el de OSM (way/293806675). El croquis oficial no trae escala: las divisiones interiores se ajustaron a esa huella y las aulas externas E-01 a E-28 pueden estar corridas unos metros. Las huellas de Google y Microsoft confirman las hileras de aulas al poniente, entre 2 y 6 m de donde se dibujan, pero juntan varias en una y no sirven para corregirlas una por una. El contraste aéreo permite estimar acabados y vegetación. La precisión de las huellas depende de la cartografía de origen y falta comprobarla en campo.
+- **Cerramiento.** 2 tramos de reja con murete. [Trazos, vanos y límites de la estimación](../campus-zacatenco/FUENTES.md).
 - **Predio.** ESIT no tiene contorno propio en el respaldo de OSM. El polígono encierra el edificio y las aulas externas del croquis oficial; no es un lindero.
+
+[Revisión por zonas y pendientes de campo](../generador-planteles/REVISION_50_ZONAS_2026-12-27.md)
 
 ## Archivos
 
@@ -82,6 +85,5 @@ Ninguna: la maqueta sólo dibuja las construcciones identificadas.
 
 - `cubiertas-poniente`: El croquis marca otras dos cubiertas pequeñas en el lado poniente, sin nombre ni medida.
 - `escalera-exterior-norte`: El croquis dibuja una escalera exterior en el extremo norte del edificio principal; falta su altura y forma.
-- `limite-con-esime`: El polígono de trabajo de ESIME Zacatenco cruza la mitad sur de este edificio. ESIME no lo dibuja, así que no hay edificio repetido, pero conviene recortar allá esa esquina.
 - Confirmar niveles, accesos y la identificación de las construcciones sin nombre.
 - Una red peatonal requiere trazar y validar caminos como en ESCOM antes de ofrecer rutas.

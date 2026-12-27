@@ -13,7 +13,7 @@ const puerto = Number(process.env.PORT || 8793);
 const base = '/Salones-IPN';
 const raiz = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', 'docs');
 const tipos = {'.html': 'text/html; charset=utf-8', '.json': 'application/json', '.css': 'text/css; charset=utf-8',
-  '.js': 'text/javascript; charset=utf-8', '.png': 'image/png', '.jpg': 'image/jpeg', '.md': 'text/markdown; charset=utf-8'};
+  '.js': 'text/javascript; charset=utf-8', '.png': 'image/png', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml', '.md': 'text/markdown; charset=utf-8'};
 
 http.createServer(async (req, res) => {
   try {

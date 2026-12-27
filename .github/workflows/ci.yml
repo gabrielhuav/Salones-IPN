@@ -10,7 +10,7 @@ permissions:
 
 jobs:
   mapas:
-    name: Contrato cartográfico de ESCOM
+    name: Contrato cartográfico de los mapas del IPN
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -20,6 +20,11 @@ jobs:
           package-manager-cache: false
       - run: node verificar-campus-escom.mjs
       - run: node verificar-campus-upiih.mjs
+      - run: node verificar-planteles-ipn.mjs
+      - run: node generador-planteles/contraste-zonas.mjs --comprobar
+      - run: node campus-upibi/verificar-detalle.mjs
+      - run: node campus-upiip/verificar.mjs
+      - run: node campus-upiit/verificar.mjs
 
   sitio:
     name: Sitio de mapas en GitHub Pages
@@ -70,7 +75,7 @@ jobs:
           salida = Path("androidApp/build/outputs/apk/debug")
           meta = json.loads((salida / "output-metadata.json").read_text())
           assert meta["applicationId"] == "ovh.gabrielhuav.salonesipn"
-          # Los 32 planteles de nivel superior del IPN (sólo ESCOM incluye rutas.json).
+          # Los 32 planteles y el plano general de Zacatenco (sólo ESCOM incluye rutas.json).
           # No se empaqueta modelo_sin_marca.glb: Campus3D.android.kt oculta Copyright_integrado_* por capa en modelo.glb.
           planteles = {
               "escom": "ESCOM_IPN",
@@ -105,6 +110,7 @@ jobs:
               "upiit": "UPIIT_Tlaxcala_IPN",
               "upiita": "UPIITA_IPN",
               "upiiz": "UPIIZ_IPN",
+              "zacatenco": "Zacatenco_IPN",
           }
           esperado = {}
           for slug, glb in planteles.items():
@@ -117,6 +123,7 @@ jobs:
                   base + "georreferencia.json": origen / "georreferencia.json",
               })
           esperado["assets/campus/escom/rutas.json"] = Path("../campus-escom/rutas.json")
+          assert len(esperado) == 133
           with ZipFile(salida / "androidApp-debug.apk") as apk:
               empaquetados = {n for n in apk.namelist()
                              if n.startswith("assets/campus/") and not n.endswith("/")}

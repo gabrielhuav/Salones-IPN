@@ -186,13 +186,22 @@ function fachadaLigera(L, F, e) {
 function edificio(e) {
   const g = conDatos(nuevo(`Edificio_${e.id}`), e, {niveles: e.niveles, nivelesFuente: e.nivelesFuente, alturaSupuesta: +(e.niveles * e.entrepiso + e.pretil).toFixed(1), uso: e.uso, huella: e.osm});
   const H = e.niveles * e.entrepiso, a = e.contorno, F = new Lote(), T = new Lote();
+  if (e.plataforma) {
+    const base = nuevo(`Fachada_${e.id}`);
+    base.userData = {precision: 'aproximado', nota: e.uso};
+    F.prisma('concreto', a, 0, H);
+    g.add(F.a(base, `plataforma_${e.id}`));
+    return g;
+  }
   a.forEach((_, i) => (e.ligera ? fachadaLigera : fachada)(F, lado(a, i), e, i));
   if (e.ligera) {
     T.prisma('laminaCosta', ensanchar(a, 0.45), H - 0.12, H + 0.12, {tapa: 'lamina', sinBase: false});
     const b = ensanchar(a, 0.4), xs = b.map(p => p[0]);
     for (let x = Math.min(...xs) + 0.5; x < Math.max(...xs); x += 0.9) for (const [s, t] of tramos(b, 0, x)) T.barra('laminaCosta', [x, H + 0.13, s], [x, H + 0.13, t], 0.07);
   } else {
-    T.prisma('azotea', ensanchar(a, -0.3), H - 0.25, H, {sinLados: true}); juntas(T, 'azoteaJunta', ensanchar(a, -0.5), 6, H + 0.005);
+    T.prisma(e.cubiertaClara ? 'acero' : 'azotea', ensanchar(a, -0.3), H - 0.25, H, {sinLados: true});
+    if (e.cubiertaClara) T.prisma('remate', e.cubiertaClara, H, H + 0.3);
+    else juntas(T, 'azoteaJunta', ensanchar(a, -0.5), 6, H + 0.005);
     a.forEach((_, i) => { const m = lado(a, i); caja(T, 'pretil', m, 0, m.l, H, H + e.pretil, -0.28, 0.02); caja(T, 'remate', m, -0.04, m.l + 0.04, H + e.pretil, H + e.pretil + 0.1, -0.34, 0.08); });
   }
   const fachadas = nuevo(`Fachada_${e.id}`); fachadas.userData = {precision: 'aproximado', nota: 'Fachada y altura supuestas: no se revisaron fotos.'};
@@ -244,6 +253,7 @@ function obraExterior() {
   for (const s of SUPERFICIES) {
     const L = new Lote(), k = s.asfalto ? 'asfalto' : s.id === 'explanada' ? 'explanada' : 'concreto';
     L.prisma('guarnicion', s.contorno, 0, s.y, {tapa: k}); if (!s.asfalto) juntas(L, 'junta', s.contorno, s.id === 'explanada' ? 3 : 5, s.y);
+    for (const franja of s.franjas ?? []) L.prisma('raya', franja, s.y, s.y + 0.02);
     if (s.asfalto) for (const f of CAJONES) {
       const l = distancia(f.a, f.b), n = Math.floor(l / 2.5), u = [(f.b[0] - f.a[0]) / l, (f.b[1] - f.a[1]) / l], w = [-u[1] * f.lado, u[0] * f.lado], P = (i, d) => [f.a[0] + u[0] * 2.5 * i + w[0] * d, f.a[1] + u[1] * 2.5 * i + w[1] * d];
       for (let i = 0; i <= n; i++) L.prisma('raya', banda([P(i, 0), P(i, 4.8)], 0.1), s.y, s.y + 0.012, {sinLados: true});
@@ -264,11 +274,11 @@ function obraExterior() {
   return g;
 }
 function agora() {
-  const L = new Lote(), g = conDatos(nuevo('Agora'), AGORA), [cx, cz] = AGORA.centro, R = AGORA.radio, r0 = R - 4.5, a0 = 0.35, a1 = a0 + Math.PI, N = 28;
-  L.prisma('gradaClara', Array.from({length: 48}, (_, i) => [cx + R * Math.cos(i / 24 * Math.PI), cz + R * Math.sin(i / 24 * Math.PI)]), 0, 0.1);
-  // Tres gradas en medio círculo, abiertas hacia el edificio.
-  for (let k = 0; k < 3; k++) for (let i = 0; i < N; i++) {
-    const [s, t] = [mezcla(a0, a1, i / N), mezcla(a0, a1, (i + 1) / N)], [r, q] = [r0 + 1.5 * k, r0 + 1.5 * (k + 1)], P = (rr, an, yy) => [cx + rr * Math.cos(an), yy, cz + rr * Math.sin(an)], h = 0.1 + 0.42 * (k + 1);
+  const L = new Lote(), g = conDatos(nuevo('Agora'), AGORA), [cx, cz] = AGORA.centro, R = AGORA.radio, r0 = R - 6.3, a0 = -0.25, a1 = a0 + Math.PI, N = 28;
+  L.prisma('gradaClara', Array.from({length: 48}, (_, i) => [cx + R * Math.cos(i / 24 * Math.PI), cz + R * Math.sin(i / 24 * Math.PI)]), 0, 0.16);
+  // La forma y la orientación siguen la vista aérea. Número de gradas y medidas aproximados.
+  for (let k = 0; k < 7; k++) for (let i = 0; i < N; i++) {
+    const [s, t] = [mezcla(a0, a1, i / N), mezcla(a0, a1, (i + 1) / N)], [r, q] = [r0 + 0.9 * k, r0 + 0.9 * (k + 1)], P = (rr, an, yy) => [cx + rr * Math.cos(an), yy, cz + rr * Math.sin(an)], h = 0.16 + 0.3 * (k + 1);
     L.hexa(k % 2 ? 'gradaClara' : 'grada', [P(r, s, 0), P(q, s, 0), P(q, t, 0), P(r, t, 0)], [P(r, s, h), P(q, s, h), P(q, t, h), P(r, t, h)]);
   }
   return L.a(g, 'agora');

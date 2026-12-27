@@ -1,0 +1,27 @@
+# Zacatenco · Unidad Profesional Adolfo López Mateos
+
+El [plano general](index.html) abarca la Zona Escolar, la zona de gobierno, los espacios culturales y deportivos, ENCB, UPIEM y el sector de ESCOM. Se puede abrir una escuela por separado. El conjunto tiene 49 lugares seleccionables y usa cuerpos simplificados para que las referencias se lean a la escala de la unidad. Los ocho mapas de escuela conservan fachadas, escalas e identificadores propios.
+
+## Fuentes y alcance · consulta del 27 de diciembre de 2026
+
+- El [diagnóstico de infraestructura del IPN, pp. 9 y 10](https://www.ipn.mx/assets/files/coplaneval/docs/dpo/diagnostico_de_infraestructura.pdf#page=9) aporta la numeración y posición relativa de las dependencias. Se cruzó con los nombres de OSM y las fuentes escolares. La [correspondencia](correspondencia.json) conserva la distinción entre una huella reconocida y una posición inferida (≈). Las huellas sin correspondencia se dibujan como fondo. No se calcaron planos comerciales.
+- La zona de gobierno junto a Luis Enrique Erro incluye la Dirección General y el Edificio Inteligente del CENAC. El CIC y el CIDETEC son edificios distintos, más cerca de ESCOM. Ver el [directorio del IPN](https://www.ipn.mx/directorio-funcionarios.html).
+- En la Secretaría Académica se ubican la [Dirección de Educación Superior](https://www.ipn.mx/des/) y la [Dirección de Educación Media Superior](https://www.ipn.mx/dems/dems-inicio.html). La [Dirección de Administración Escolar](https://www.ipn.mx/dae/conocenos/directorio.html) está en Av. Instituto Politécnico Nacional 1936. Para trámites de cambio de plantel hay que revisar la convocatoria vigente. La vista no asigna una ventanilla ni supone en cuál se atendió una solicitud pasada.
+- Los [datos de OpenStreetMap](osm.json) se extrajeron usando [way/81453020](https://www.openstreetmap.org/way/81453020), también para los ejes de Juan de Dios Bátiz y Luis Enrique Erro. Los [cierres y puntos de barrera](cerramientos.json) incluyen la consulta de Overpass. © [colaboradores de OpenStreetMap](https://www.openstreetmap.org/copyright), ODbL 1.0. Las 18 huellas adicionales de UPIEM proceden de su [planta de conjunto](../campus-upiem/plano-conjunto.json).
+- La [referencia aérea](referencia-aerea.json) usa [Esri World Imagery](https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer) a z17 (Esri, Vantor, Earthstar Geographics y GIS User Community). Se conservaron tonos y copas grandes para la escala de un píxel por metro. El arbolado, los niveles y las fachadas son estimaciones. No se distribuyen las imágenes de referencia.
+
+## Rejas, andadores y accesos
+
+En la [vista de calle junto al Planetario](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=19.4964,-99.14052&heading=85&pitch=0&fov=85) se aprecia un murete claro, postes guinda y barrotes verticales con dos largueros. Se consultó el aspecto de la reja en la toma de junio de 2021. También se revisó la [fotografía del acceso de Wilfrido Massieu](https://oncenoticias.digital/agenda-ipn/gaceta-politecnica-celebra-60-anos/279793/). El acabado se dibuja en el generador. Las dimensiones de 0.48 m para el murete y 2.35 m de alto total son ilustrativas.
+
+[rejas.mjs](rejas.mjs) proyecta los frentes seleccionados en cada mapa. En ESIME, ESIT, ESFM y ESIQIE se dejan abiertas las divisiones interiores de trabajo. Se usan el frente de la explanada de ESIA, los siete vanos de ENCB, la planta de UPIEM y el perímetro de ESCOM con su transformación afín original. El conjunto omite tramos cerca de los pasos, las construcciones y otras cercas. Hay sectores donde sólo se conoce el lindero. La continuidad de la reja, los anchos y la apertura diaria necesitan revisión en campo.
+
+Los caminos dan contexto a las escuelas y oficinas en el plano común. Los pasos por avenidas, las rampas y las entradas de servicio requieren validación presencial antes de ofrecer indicaciones de navegación entre escuelas. Sólo ESCOM tiene red de rutas en la app.
+
+## Regeneración desde la raíz
+
+1. Actualizar las maquetas escolares afectadas, incluida ENCB si cambian sus pasos. Ver el [generador](../generador-planteles/README.md).
+2. Ejecutar `node campus-zacatenco/construir-croquis.mjs`. Genera las huellas complementarias y la correspondencia, construye la maqueta y escribe el croquis desde las mismas coordenadas.
+3. Ejecutar `node generador-planteles/zonas.mjs zacatenco` y `node generador-planteles/contraste-zonas.mjs`. Consultar las [50 zonas](ZONAS_50.md) y los [límites de exportación](MAPA_MOVIL.md).
+4. Con `node generador-planteles/servidor.mjs`, exportar en Chrome con WebGL las dos variantes de GLB y PNG del conjunto y de las escuelas que cambiaron. Ejecutar `node generador-planteles/documentar.mjs todos`, `node generador-planteles/construir-visor.mjs` y `node verificar-planteles-ipn.mjs`.
+5. Regenerar y verificar el sitio con `node sitio-web/construir.mjs` y `node sitio-web/verificar.mjs`.

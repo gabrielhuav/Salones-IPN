@@ -29,7 +29,7 @@ OSM agrega los dos cuerpos poniente bajo «Edificio 1» y los dos oriente bajo �
 - Recorrido de campo para accesos abiertos, rampas, pendientes, ancho libre y puntos exactos de puertas; por ahora la red marca toda accesibilidad como no confirmada.
 - No hay interiores navegables, rutas por piso ni representación física del sótano de Edificio 5/estacionamiento subterráneo; su existencia está documentada pero no hay cotas fiables en las fuentes revisadas.
 - Revisar cambios posteriores a 2022 en servicios/aulas y la operación actual de la barra de café. Rótulo de acceso, mobiliario, asta, puentes, escaleras, colores y detalles son interpretaciones.
-- Integración en móvil por Claude. Ninguna app se modificó ni se instaló como parte de esta entrega.
+- La integración en Android ya usa las exportaciones de esta carpeta. Las pruebas de campo quedan pendientes.
 
 ## Revisión por zonas · 28 de noviembre de 2026
 
@@ -86,8 +86,11 @@ No se modificaron los JSON de referencia, el inventario de 10 edificios, sus hue
 [Registro por zona](REVISION_DETALLE_50_ZONAS_2026-12-24.md). Fuentes consultadas además de los siete planos de 2022 y del croquis ICPC 2026:
 
 - Plan integral de regreso 2020, pp. 22–31: andador techado, cafetería, accesos, reja, estacionamiento, escaleras y multicancha.
+- Reja perimetral de Zacatenco (27 dic 2026). El Plan 2020, pp. 26–28, documenta los barrotes hacia la avenida. La referencia visual general es el acceso de Luis Enrique Erro junto al Planetario (Street View, junio de 2021). Se conserva el trazo del predio y los vanos del modelo. El murete claro, la separación de los postes, los dos largueros, el tono guinda y la continuidad por el resto del perímetro son ilustrativos.
 - Memoria gráfica del IPN 2023, p. 49: multicancha verde con líneas blancas, ocres y rojas. Comunicado IPN 066/2022: Edificio 5 de tres plantas y áreas de estudio con contactos. Comunicado IPN 194/2019: Auditorio.
 - Fotografías públicas de Flickr con licencia CC BY-NC-SA (maph65, 2014; c0d1g0, 2005; Vicfredboy y kahuazama, 2011): **sólo consulta**, no se copiaron ni se usan como textura.
 - Copas y cancha de concreto derivadas de Esri World Imagery z19 (17 dic 2026), ya registradas en `referencia-aerea.js` y `referencia-zona-1.js`.
 
 No se tomó ningún dato de Google Maps. Las fotos de alumnos del corpus de reconocimiento no se usaron ni se reproducen.
+
+En la [revisión del 27 de diciembre](REVISION_DETALLE_50_ZONAS_2026-12-24.md#ajustes-del-27-de-diciembre-de-2026) se usaron los ejes de la red PB existente para los andadores del norte y de la barra de café, y el límite `site` del modelo para recortar el estacionamiento oriente. El margen de la barda y la separación de cajones son estimaciones gráficas.

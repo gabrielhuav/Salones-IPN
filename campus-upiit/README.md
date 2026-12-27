@@ -11,8 +11,8 @@ La UPIIT construye otra sede en Contla y dejará ésta al mudarse. Falta decidir
 
 | Clase | Qué significa | En el mapa |
 | --- | --- | --- |
-| Dato | Contorno de una base abierta | Predio, cuatro construcciones, acceso vehicular y árboles |
-| Aproximado (≈) | Una fuente lo nombra, pero no dice dónde está o cómo es | Explanada, patios, estacionamiento, domo, ágora, caseta y lindero |
+| Dato | Contorno de una base abierta | Predio, tres edificaciones, acceso vehicular y árboles |
+| Aproximado (≈) | Una fuente lo nombra, pero no dice dónde está o cómo es | Explanada, patios, estacionamiento, domo, ágora y plataforma oriente, caseta y lindero |
 | Ilustrativo | No sale de ninguna fuente | Autos, personas, bancas y luminarias; se pueden ocultar |
 
 **Todas las fachadas y alturas son supuestas.** El visor las pinta en naranja con «Colores por precisión».

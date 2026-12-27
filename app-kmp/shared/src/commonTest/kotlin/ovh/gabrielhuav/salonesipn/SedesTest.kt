@@ -42,6 +42,7 @@ class SedesTest {
                 "upiit",
                 "upiita",
                 "upiiz",
+                "zacatenco",
             ),
             Unidad.entries.map { it.carpeta },
         )
@@ -65,10 +66,27 @@ class SedesTest {
             }
             assertTrue(enSuCiudad, "${u.name} fuera de su ciudad")
         }
-        // Los planteles vecinos no se confunden: cada centro queda fuera del radio de los demás.
+        // Los centros vecinos están separados por más del menor de sus radios.
         for (a in Unidad.entries) for (b in Unidad.entries) if (a != b) {
             assertTrue(distanciaMetros(a.centro, b.centro) > minOf(a.radio, b.radio), "${a.name} y ${b.name}")
         }
+    }
+
+    @Test
+    fun zacatencoSoloSeUsaAlElegirElPlanoGeneral() {
+        val conjunto = Unidad.ZACATENCO
+        assertEquals("Zacatenco · Plano general", conjunto.nombre)
+        assertEquals("Estás en la ESCOM (IPN).", describir(Unidad.ESCOM.centro))
+        for (escuela in listOf(
+            Unidad.ESCOM, Unidad.ENCB_ZACATENCO, Unidad.ESIA_ZACATENCO, Unidad.ESIME_ZACATENCO,
+            Unidad.ESFM, Unidad.ESIQIE, Unidad.ESIT, Unidad.UPIEM,
+        )) {
+            assertEquals("Estás en ${escuela.titulo}.", describir(escuela.centro, escuela))
+            assertEquals("Estás en la Unidad Zacatenco (IPN).", describir(escuela.centro, conjunto))
+            assertEquals(17f, zoomInicial(escuela, escuela.centro))
+            assertEquals(17f, zoomInicial(conjunto, escuela.centro))
+        }
+        assertEquals(14.5f, zoomInicial(conjunto, conjunto.centro))
     }
 
     @Test

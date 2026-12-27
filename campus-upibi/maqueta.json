@@ -182,6 +182,10 @@
     }
    ],
    "azotea": "#b56d5b",
+   "incluye": [
+    "edificio-01"
+   ],
+   "rotuloCroquis": true,
    "fachadaPropia": true,
    "muro": "#d3cbbb"
   },
@@ -220,6 +224,10 @@
     }
    ],
    "azotea": "#b26956",
+   "incluye": [
+    "edificio-04"
+   ],
+   "rotuloCroquis": true,
    "fachadaPropia": true,
    "muro": "#f1ede4"
   },
@@ -258,6 +266,10 @@
     }
    ],
    "azotea": "#ac634e",
+   "incluye": [
+    "edificio-06"
+   ],
+   "rotuloCroquis": true,
    "fachadaPropia": true,
    "muro": "#f1ede4"
   },
@@ -296,12 +308,16 @@
     }
    ],
    "azotea": "#ba624c",
+   "incluye": [
+    "edificio-05"
+   ],
+   "rotuloCroquis": true,
    "fachadaPropia": true,
    "muro": "#e2d7c3"
   },
   {
    "id": "osm-way-424229302",
-   "nombre": "Edificio 2 · Laboratorios, ala poniente (lámina oficial de UPIBI)",
+   "nombre": "Edificio 2 · Laboratorios de Ciencia Básica, ala poniente (lámina oficial de UPIBI)",
    "corto": "2",
    "tipo": "edificio",
    "identificado": false,
@@ -334,12 +350,15 @@
     }
    ],
    "azotea": "#b9604a",
+   "incluye": [
+    "edificio-02"
+   ],
    "fachadaPropia": true,
    "muro": "#e2d7c3"
   },
   {
    "id": "osm-way-424229303",
-   "nombre": "Edificio 2 · Laboratorios, núcleo (lámina oficial de UPIBI)",
+   "nombre": "Edificio 2 · Laboratorios de Ciencia Básica, núcleo (lámina oficial de UPIBI)",
    "corto": "2",
    "tipo": "edificio",
    "identificado": false,
@@ -376,12 +395,15 @@
     }
    ],
    "azotea": "#ba634e",
+   "incluye": [
+    "edificio-02"
+   ],
    "fachadaPropia": true,
    "muro": "#e2d7c3"
   },
   {
    "id": "osm-way-424229304",
-   "nombre": "Edificio 2 · Laboratorios, cuerpo central (lámina oficial de UPIBI)",
+   "nombre": "Edificio 2 · Laboratorios de Ciencia Básica, cuerpo central (lámina oficial de UPIBI)",
    "corto": "2",
    "tipo": "edificio",
    "identificado": false,
@@ -414,12 +436,16 @@
     }
    ],
    "azotea": "#b8624e",
+   "incluye": [
+    "edificio-02"
+   ],
+   "rotuloCroquis": true,
    "fachadaPropia": true,
    "muro": "#e2d7c3"
   },
   {
    "id": "osm-way-424229305",
-   "nombre": "Edificio 2 · Laboratorios, enlace (lámina oficial de UPIBI)",
+   "nombre": "Edificio 2 · Laboratorios de Ciencia Básica, enlace (lámina oficial de UPIBI)",
    "corto": "2",
    "tipo": "edificio",
    "identificado": false,
@@ -464,12 +490,15 @@
     }
    ],
    "azotea": "#b76450",
+   "incluye": [
+    "edificio-02"
+   ],
    "fachadaPropia": true,
    "muro": "#e2d7c3"
   },
   {
    "id": "osm-way-424229306",
-   "nombre": "Edificio 2 · Laboratorios, claustro oriente (lámina oficial de UPIBI)",
+   "nombre": "Edificio 2 · Laboratorios de Ciencia Básica, claustro oriente (lámina oficial de UPIBI)",
    "corto": "2",
    "tipo": "edificio",
    "identificado": false,
@@ -561,6 +590,9 @@
     }
    ],
    "azotea": "#b7634e",
+   "incluye": [
+    "edificio-02"
+   ],
    "fachadaPropia": true,
    "muro": "#e2d7c3"
   },
@@ -666,6 +698,10 @@
     }
    ],
    "azotea": "#b5604c",
+   "incluye": [
+    "edificio-03"
+   ],
+   "rotuloCroquis": true,
    "fachadaPropia": true,
    "muro": "#e2d7c3"
   },
@@ -759,6 +795,9 @@
     }
    ],
    "azotea": "#b8634f",
+   "incluye": [
+    "edificio-03"
+   ],
    "fachadaPropia": true,
    "muro": "#e2d7c3"
   }

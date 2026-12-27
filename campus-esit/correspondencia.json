@@ -566,14 +566,6 @@
     19.5007842,
     -99.1327215
    ]
-  },
-  {
-   "id": "limite-con-esime",
-   "motivo": "El polígono de trabajo de ESIME Zacatenco cruza la mitad sur de este edificio. ESIME no lo dibuja, así que no hay edificio repetido, pero conviene recortar allá esa esquina.",
-   "punto": [
-    19.5002016,
-    -99.1330303
-   ]
   }
  ],
  "superficiesDelCroquis": {

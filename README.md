@@ -1,6 +1,6 @@
 # Salones IPN
 
-App para orientarse en planteles del IPN. ESCOM tiene mapa georreferenciado, plano 2D, modelo 3D y rutas peatonales en planta baja. Los otros 31 planteles de nivel superior del IPN tienen mapa, plano 2D y modelo 3D. La app puede mostrar tu ubicación por GPS y guardar tus preferencias de visualización.
+App para orientarse en planteles del IPN. ESCOM tiene mapa georreferenciado, plano 2D, modelo 3D y rutas peatonales en planta baja. Los otros 31 planteles de nivel superior del IPN tienen mapa, plano 2D y modelo 3D. Puedes elegir el [plano general de Zacatenco](campus-zacatenco/FUENTES.md) o abrir una de sus ocho escuelas por separado. La app puede mostrar tu ubicación por GPS y guardar tus preferencias de visualización.
 
 ## Qué incluye
 
@@ -8,13 +8,13 @@ App para orientarse en planteles del IPN. ESCOM tiene mapa georreferenciado, pla
 | --- | --- |
 | Android para Google Play | **ESCOM** con plano 2D, modelo 3D y rutas. **31 planteles adicionales** (todas las escuelas de nivel superior del IPN en Zacatenco, Santo Tomás, Ticomán, Azcapotzalco, Culhuacán, Tepepan, Tecamachalco, Milpa Alta, Guanajuato, Hidalgo, Palenque, Tlaxcala y Zacatecas) con plano 2D y modelo 3D. GPS y mapas de OpenStreetMap, OSM Humanitario, CyclOSM y OpenTopoMap. |
 | Android de desarrollo | Interfaz de ESCOM y reconocimiento experimental con cámara y las galerías **Actual**, **Maestro confirmado** y **Combinado experimental**. |
-| Visores web | Los **32 planteles de nivel superior del IPN** publicados en `docs/mapas/` (ESCOM en 3D, croquis SVG y visor 3D de modelos). |
+| Visores web | Los **32 planteles de nivel superior del IPN** y el conjunto de Zacatenco publicados en `docs/mapas/` (ESCOM en 3D, croquis SVG y visor 3D de modelos). |
 
 Abre el [selector de mapas del IPN](mapas-ipn/index.html) desde una copia local. Para ESCOM también puedes abrir el [visor autónomo de ESCOM](campus-escom/Visor_ESCOM_autonomo.html). La documentación de cada plantel indica el alcance de su croquis y las fuentes consultadas. [Mapa, fuentes y red de ESCOM](campus-escom/README.md)
 
 Los mapas web están publicados en [gabrielhuav.github.io/Salones-IPN/mapas](https://gabrielhuav.github.io/Salones-IPN/mapas/) con el aviso «copyright @gabrielhuav» fijo. La copia publicada vive en `docs/mapas/` y se genera con [sitio-web](sitio-web/README.md).
 
-Los mapas móviles de los otros trece planteles se generan con huellas de OpenStreetMap y los identificadores de cada croquis. Cada plantel registra su identificación y sus pendientes en `MAPA_MOVIL.md`, por ejemplo el de [ESIME Zacatenco](campus-esime-zacatenco/MAPA_MOVIL.md). Para ver sus maquetas 3D en el navegador abre el [visor autónomo de los trece planteles](generador-planteles/Visor_planteles_autonomo.html). [Generador de mapas móviles](generador-planteles/README.md)
+Los mapas móviles de 28 escuelas y del conjunto se generan con cartografía abierta y planos escolares y los identificadores de cada croquis. Cada plantel registra su identificación y sus pendientes en `MAPA_MOVIL.md`, por ejemplo el de [ESIME Zacatenco](campus-esime-zacatenco/MAPA_MOVIL.md). Para ver sus maquetas 3D en el navegador abre el [visor autónomo de las 29 maquetas](generador-planteles/Visor_planteles_autonomo.html). [Generador de mapas móviles](generador-planteles/README.md)
 
 ## Probar la app Android
 

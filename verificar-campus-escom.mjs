@@ -12,6 +12,21 @@ assert.equal(data.unit.slug,'escom');assert.equal(data.buildings.length,10);asse
 assert.equal(data.buildings.find(b=>b.id==='CAF').name,'Cafetería');assert(!/[ÃÂ]/.test(JSON.stringify(data)),'Texto UTF-8 sin caracteres mal decodificados');
 for(const id of ['1','2','3','4','5','LAB'])assert.equal(data.buildings.find(b=>b.id===id).floors,3,'PB/P1/P2 del plano oficial '+id);
 assert.equal(data.buildings.find(b=>b.id==='GOB').floors,2);
+// Andadores exteriores junto al Edificio 1 y la barra de café. Estos ejes
+// deben rodear las fachadas incluso si la red de rutas ya las evita.
+const aModelo=([x,z])=>({x:(x-895)*data.metersPerPixel,z:(z-390)*data.metersPerPixel});
+for(const i of [9,13]){
+ const eje=data.walkways[i].map(aModelo);
+ for(const b of obstacles(data))for(let j=1;j<eje.length;j++)
+  assert(!cutsClosedBody(eje[j-1],eje[j],b,data),'Andador '+i+' atraviesa '+b.id);
+}
+const predio=data.site.map(aModelo);
+for(const {id,polygon} of data.parkingPolygons){
+ const suelo=polygon.map(aModelo);
+ assert(suelo.every(p=>pointInside(p,predio,true)),id+' rebasa la barda');
+ for(const raya of data.parkingStalls[id])
+  assert(raya.map(aModelo).every(p=>pointInside(p,suelo,true)),id+' tiene rayas fuera del pavimento');
+}
 assert.deepEqual(routeIssues(net,data,geo),[],'Red completa/conexa, sin atravesar edificios ni cruces sin nodos');
 const bad=structuredClone(net);bad.nodos[1].id=bad.nodos[0].id;assert(routeIssues(bad,data,geo).some(e=>e.includes('repetido')));
 const broken=structuredClone(net);broken.aristas[0].a='no_existe';assert(routeIssues(broken,data,geo).some(e=>e.includes('inexistente')));
@@ -60,6 +75,12 @@ for(const g of [marked,plain]){
  for(const b of data.buildings)assert(g.nodes.some(n=>n.name==='Edificio_'+b.id),'Falta edificio en GLB '+b.id);
  assert(!g.nodes.some(n=>n.name==='Editor_red_peatonal_no_exportar'),'La capa de rutas no se hornea en la maqueta');
  assert(g.nodes.some(n=>n.name==='Puente_entre_edificios_P1'));assert(g.nodes.some(n=>n.name==='Lucernario_Laboratorios'));
+ const reja=g.nodes.find(n=>n.name==='Barda_perimetral'),piezas=reja?.extras?.piezas;
+ assert(piezas?.Barrote>piezas?.Poste_de_reja&&piezas.Poste_de_reja>0,'Barrotes y postes de la reja de Zacatenco');
+ assert(piezas.Murete_de_reja>0&&piezas.Solera_de_reja===2*piezas.Murete_de_reja,'Dos largueros por tramo de murete');
+ assert(reja.children.some(i=>g.meshes[g.nodes[i].mesh].primitives.some(p=>g.materials[p.material].name==='metal_741d3c')),'Herrería guinda de la reja');
+ const zonas=new Set(g.nodes.map(n=>n.name?.match(/^Zona50_(\d+)_/)?.[1]).filter(Boolean));
+ for(let i=1;i<=50;i++)assert(zonas.has(String(i).padStart(2,'0')),'Falta detalle de la zona '+i+' en GLB');
 }
 assert(marked.nodes.some(n=>n.name==='Marca_copyright_modelo'));assert(!plain.nodes.some(n=>n.name==='Marca_copyright_modelo'));
 const marks=marked.nodes.filter(n=>n.name?.startsWith('Copyright_integrado_'));assert(marks.length>=12,'Repetición suficiente en este predio');assert.equal(marked.nodes.length-plain.nodes.length,marks.length+1);

@@ -73,6 +73,10 @@ val PROVEEDORES = listOf(
 /** Acercamiento del mapa: en 17 se distinguen los edificios del campus. */
 const val ZOOM = 17
 
+/** El plano de conjunto mide más de 1,5 km de ancho. «Ubicarme» conserva la escala de edificio. */
+fun zoomInicial(sede: Unidad, centro: Ubicacion): Float =
+    if (sede == Unidad.ZACATENCO && centro == sede.centro) 14.5f else ZOOM.toFloat()
+
 /**
  * Posición del lugar en teselas (cuadros de 256 px) con la proyección de todos los mapas web.
  * La parte entera dice qué tesela; la fracción, en qué parte de ella cae el punto.

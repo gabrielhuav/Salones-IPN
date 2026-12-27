@@ -33,6 +33,7 @@
     "opciones": {"banquetaExterior": true, "pretilDentro": true}
   },
   "esime-zacatenco": {
+    "rejasZacatenco": true,
     "nombre": "ESIME Zacatenco",
     "glb": "ESIME_Zacatenco_IPN.glb",
     "nota": "ESIME Zacatenco no tiene contorno propio en OSM: forma parte de la Unidad Profesional Adolfo López Mateos. El polígono encierra los edificios 1 a 5, el Z, los Laboratorios Pesados y sus patios.",
@@ -78,7 +79,6 @@
   "esca-tepepan": {
     "nombre": "ESCA Tepepan",
     "glb": "ESCA_Tepepan_IPN.glb",
-    "sinApp": true,
     "areas": [
       "way/452332417"
     ]
@@ -87,14 +87,14 @@
     "nombre": "CICS Milpa Alta",
     "glb": "CICS_Milpa_Alta_IPN.glb",
     "propio": "campus-cics-milpa-alta/construir.mjs",
-    "nota": "Traza aproximada con generador propio, sin huellas de OSM ni imagen aérea. El contorno en OSM es way/673034514 y falta descargarlo.",
+    "nota": "Traza esquemática. El contraste con OSM y Esri z18 sólo permite situar parte del entorno. La ubicación de los cinco edificios sigue siendo aproximada.",
     "areas": [
       "way/673034514"
     ]
   },
   "upiiz": {
     "nombre": "UPIIZ Zacatecas",
-    "aviso": "Aproximado: suelo y techos vistos en Sentinel-2 a 10 m por píxel; fachadas, barda, cajones, naves y cafetería supuestos. Las 12 construcciones sin nombre las detectaron Google y Microsoft por computadora y falta confirmarlas.",
+    "aviso": "Aproximado: suelo y techos contrastados con Sentinel-2 y Esri World Imagery; fachadas, barda, cajones, naves y cafetería supuestos. Las 12 construcciones sin nombre las detectaron Google y Microsoft por computadora y falta confirmarlas.",
     "glb": "UPIIZ_IPN.glb",
     "centro": [22.7831409, -102.6160297],
     "radioGrados": 0.006,
@@ -103,6 +103,7 @@
     ]
   },
   "encb-zacatenco": {
+    "rejasZacatenco": true,
     "nombre": "ENCB Zacatenco",
     "glb": "ENCB_Zacatenco_IPN.glb",
     "nota": "Contorno de la ENCB en OpenStreetMap (relation/18000987, 82 650 m²), que también traza bardas y puertas.",
@@ -154,6 +155,7 @@
     "conBarda": true
   },
   "esia-zacatenco": {
+    "rejasZacatenco": true,
     "nombre": "ESIA Zacatenco",
     "glb": "ESIA_Zacatenco_IPN.glb",
     "nota": "ESIA no tiene contorno propio en el respaldo de OSM. El polígono ocupa la manzana entre las avenidas Luis Enrique Erro, Juan de Dios Bátiz y Miguel Bernard.",
@@ -180,6 +182,7 @@
     ]
   },
   "upiem": {
+    "rejasZacatenco": true,
     "nombre": "UPIEM",
     "glb": "UPIEM_IPN.glb",
     "nota": "Lindero de la planta de conjunto oficial de la UPIEM (6 526.56 m²), colocado respecto a los caminos de OSM y comprobado contra huellas de Microsoft y Google; unos 2 m de incertidumbre.",
@@ -198,6 +201,7 @@
     ]
   },
   "esit": {
+    "rejasZacatenco": true,
     "nombre": "ESIT",
     "glb": "ESIT_IPN.glb",
     "nota": "ESIT no tiene contorno propio en el respaldo de OSM. El polígono encierra el edificio y las aulas externas del croquis oficial; no es un lindero.",
@@ -210,6 +214,7 @@
     ]
   },
   "esiqie": {
+    "rejasZacatenco": true,
     "nombre": "ESIQIE",
     "glb": "ESIQIE_IPN.glb",
     "nota": "ESIQIE no tiene contorno propio en OSM. El polígono de trabajo va del límite norte de ESIME Zacatenco al andador entre los edificios 8 y 9, rodea el predio de la ESIT e incluye la biblioteca y los laboratorios pesados.",
@@ -232,6 +237,7 @@
     ]
   },
   "esfm": {
+    "rejasZacatenco": true,
     "nombre": "ESFM",
     "glb": "ESFM_IPN.glb",
     "nota": "ESFM no tiene contorno propio en OSM. El polígono de trabajo va del andador entre los edificios 8 y 9 a la avenida Juan de Dios Bátiz, sin la biblioteca de la ESIQIE.",
@@ -377,5 +383,16 @@
     "areas": [
       "way/704571934"
     ]
+  },
+  "zacatenco": {
+    "rejasZacatenco": true,
+    "nombre": "Zacatenco · Plano general",
+    "glb": "Zacatenco_IPN.glb",
+    "areas": ["way/81453020"],
+    "avenidas": true,
+    "sinBarda": true,
+    "opciones": {"pretilDentro": true},
+    "nota": "Unidad Profesional Adolfo López Mateos, según el contorno de OpenStreetMap. Incluye la Zona Escolar, el área central, las instalaciones deportivas y culturales y el sector de ESCOM.",
+    "aviso": "Vista de conjunto. Los números remiten al diagnóstico de infraestructura del IPN. Abre cada escuela para ver el detalle. Alturas y accesos aproximados."
   }
 }

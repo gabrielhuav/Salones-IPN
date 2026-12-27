@@ -1,14 +1,16 @@
 # ESCA Tepepan · mapa móvil
 
-La app Android todavía no incluye ESCA Tepepan. Los archivos ya cumplen el contrato para agregarlo a las vistas Mapa, 2D y 3D. No tiene red peatonal ni galería de reconocimiento. El plano y el modelo se generan con [generador-planteles](../generador-planteles/README.md) y conservan los identificadores del [croquis web](index.html).
+La app muestra ESCA Tepepan en las vistas Mapa, 2D y 3D, sin rutas ni cámara en este mapa. El plano y el modelo se generan con [generador-planteles](../generador-planteles/README.md) y conservan los identificadores del [croquis web](index.html).
 
 ## Fuentes y precisión
 
 - **Geometría.** Huellas, superficies, caminos y árboles de OpenStreetMap, extracto con base del 2026-12-24. Datos bajo ODbL 1.0, © colaboradores de OpenStreetMap. [Extracto](osm.json) · [Licencia](https://www.openstreetmap.org/copyright).
 - **Identificación.** Croquis oficial de la escuela (https://www.escatep.ipn.mx/conocenos/instalaciones.html) y croquis por niveles de su Sección de Posgrado (https://www.sepi.escatep.ipn.mx/conocenos/instalaciones.html), consultados el 24 de diciembre de 2026. Cada huella de OSM se identificó por su forma y su lugar en el conjunto; las seis construcciones con nombre y los tres andadores del croquis tienen una huella clara. No se tomó geometría de los croquis.
-- **Imagen aérea.** Esri World Imagery (Esri, Maxar, Earthstar Geographics), z19, consulta del 2026-12-24. De ahí salen 347 árboles, las manchas de pasto y pavimento y el tono de 6 azoteas. Son estimaciones; la imagen no se guarda. [Datos derivados](referencia-aerea.json).
+- **Imagen aérea.** Esri World Imagery (Esri, Maxar, Earthstar Geographics), z19, consulta del 2026-12-24. Se estiman 347 árboles, las manchas de pasto y pavimento y el tono de 6 azoteas. Son estimaciones. La imagen no se guarda. [Datos derivados](referencia-aerea.json).
 - **Alturas.** Entrepiso estimado de 3.4 m, el mismo que ESCOM. Cada construcción indica de dónde sale su número de niveles.
-- **Georreferencia.** Proyección local equirectangular con origen en 19.2842271, -99.1488641. El plano y el GLB coinciden con OSM por construcción, por lo que no hay residuos internos que informar. La exactitud absoluta depende del trazado de OSM y no se contrastó con imagen ni con medidas de campo.
+- **Georreferencia.** Proyección local equirectangular con origen en 19.2842271, -99.1488641. El plano y el GLB comparten el mismo encuadre. El contraste aéreo permite estimar acabados y vegetación. La precisión de las huellas depende de la cartografía de origen y falta comprobarla en campo.
+
+[Revisión por zonas y pendientes de campo](../generador-planteles/REVISION_50_ZONAS_2026-12-27.md)
 
 ## Archivos
 

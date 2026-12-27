@@ -6,7 +6,7 @@ El [contraste de 100 zonas](CONTRASTE_MAPS_100_ZONAS.md) ubica espacios por edif
 
 ## Cómo orientarse
 
-El plano conserva el encuadre del croquis de la Sección de Estudios de Posgrado e Investigación (SEPI). La flecha del norte apunta hacia arriba. Azafrán queda arriba, Resina a la derecha, avenida Té abajo y Canela a la izquierda. Básicas, Ingeniería y Sociales se distinguen por sus barras escalonadas alrededor de la Plaza Techada. Gobierno se distingue por su planta cuadrada girada junto al asta bandera. En Canela, el trazado llega a Culturales y enlaza con el andador del asta.
+El plano conserva el encuadre del croquis de la Sección de Estudios de Posgrado e Investigación (SEPI). El norte geográfico apunta hacia Canela, a la izquierda. El mapa móvil sí está orientado al norte. Azafrán queda arriba, Resina a la derecha, avenida Té abajo y Canela a la izquierda. Básicas, Ingeniería y Sociales se distinguen por sus barras escalonadas alrededor de la Plaza Techada. Gobierno se distingue por su planta cuadrada girada junto al asta bandera. En Canela, el trazado llega a Culturales y enlaza con el andador del asta.
 
 | Clave del croquis histórico | Edificio en el visor | Cómo reconocerlo |
 | --- | --- | --- |
@@ -28,7 +28,7 @@ El plano conserva el encuadre del croquis de la Sección de Estudios de Posgrado
 
 La lámina de la SEPI muestra el asta entre Culturales y Gobierno y marca un itinerario desde Canela. Los tramos dibujados simplifican la llegada hasta esa explanada. Se trazaron los perímetros a mano. Las alturas del relieve distinguen volúmenes de manera ilustrativa. La escala métrica, las puertas interiores, la apertura actual de la entrada y las condiciones de accesibilidad requieren comprobación en sitio.
 
-Las fuentes difieren sobre la disciplina del campo ovalado. En la lámina de la SEPI figura como campo de béisbol, mientras que la UTEyCV representa un campo de fútbol. El visor conserva el óvalo común a ambas fuentes. El directorio ampliado de la Unidad de Informática también enumera un Edificio de los Espejos, cuya huella queda pendiente de identificación en la planta utilizada. Fuentes consultadas el 4 de diciembre de 2026. [Directorio ampliado de la UDI](https://www.sites.upiicsa.ipn.mx/udi/INICIO/mapa_interactivo_upiicsa/).
+La [revisión por zonas](REVISION_50_ZONAS_2026-12-24.md) contrasta la lámina actual de la SEPI y OSM. Ambos identifican el óvalo como campo de futbol americano. El directorio ampliado de la Unidad de Informática también enumera un Edificio de los Espejos, cuya huella queda pendiente de identificación en la planta utilizada. Fuentes consultadas el 4 de diciembre de 2026. [Directorio ampliado de la UDI](https://www.sites.upiicsa.ipn.mx/udi/INICIO/mapa_interactivo_upiicsa/).
 
 ## Mapa móvil
 

@@ -3,7 +3,7 @@
 import fs from 'node:fs/promises';
 import assert from 'node:assert/strict';
 import {inflateSync} from 'node:zlib';
-import {proyeccion, puntoEnAnillo} from './generador-planteles/geometria.mjs';
+import {area as areaAnillo, proyeccion, puntoEnAnillo} from './generador-planteles/geometria.mjs';
 import {ajustarCroquis, rectificarFoto} from './campus-upiih/georreferenciar.mjs';
 import {componer} from './campus-upiih/construir-maqueta.mjs';
 import {armarVisor} from './campus-upiih/construir-visor.mjs';
@@ -46,9 +46,31 @@ assert(!/[ÃÂ]/.test(JSON.stringify(maqueta)), 'Texto UTF-8');
 
 // Geometría dentro del encuadre, y cada construcción en su sitio.
 const dentro = ([x, z]) => x >= xMin && x <= xMax && z >= zMin && z <= zMax;
+const {huellas} = await json('contraste-osm.json');
+const contorno = id => huellas.find(h => h.id === id).grados.map(g => pr.aModelo(g));
+const predio = contorno('campus');
+cerca(areaAnillo(predio) / 1e4, 60.91, .02, 'Superficie aproximada del contorno OSM en ha');
+for (const objeto of [...control.osm.puntos, ...control.osm.sinCroquis]) {
+  const huella = huellas.find(h => h.id === objeto.id);
+  assert.equal(huella.way, objeto.way);
+  if (objeto.id !== 'campus') assert(puntoEnAnillo(pr.aModelo(objeto.grados), contorno(objeto.id)), objeto.id + ' fuera de la huella de OSM');
+}
+const cafeteria = maqueta.fuera.find(o => o.id === 'cafeteria-upiih');
+assert(cafeteria.huella.length >= 3 && cafeteria.huella.every(p => !dentro(p)), 'La cafetería UPIIH está fuera del encuadre');
+const losa = maqueta.superficies.find(s => s.id === 'losa-deportiva');
+for (const cancha of maqueta.superficies.filter(s => s.tipo === 'cancha')) {
+  assert(cancha.poligono.every(p => puntoEnAnillo(p, losa.poligono)), 'Cancha fuera de la losa');
+}
 for (const e of maqueta.edificios) {
   assert(Number.isInteger(e.pisos) && e.pisos >= 1 && e.alto > 2, `${e.id}: niveles y altura`);
   assert(e.poligonos.every(p => p.exterior.length >= 3 && p.exterior.every(dentro)), `${e.id}: huella dentro del plano`);
+  for (const {exterior} of e.poligonos) {
+    assert(exterior.every(p => puntoEnAnillo(p, predio)), e.id + ' fuera del contorno de OSM');
+    assert(!maqueta.luminarias.some(l => puntoEnAnillo(l.p, exterior)), e.id + ' contiene una luminaria');
+    for (const otro of maqueta.edificios) if (otro !== e) {
+      assert(!otro.poligonos.some(q => q.exterior.some(p => puntoEnAnillo(p, exterior))), e.id + ' se solapa con ' + otro.id);
+    }
+  }
 }
 for (const s of maqueta.superficies) assert(s.poligono.length >= 3 && s.poligono.every(dentro), `${s.id}: superficie dentro del plano`);
 const enEdificio = p => maqueta.edificios.some(e => e.tipo !== 'arcotecho' && e.tipo !== 'velaria' && e.poligonos.some(q => puntoEnAnillo(p, q.exterior)));

@@ -76,7 +76,7 @@ let resalte = null;
 // ── Rótulos ──
 const capa = $('rotulos'), rotulos = [];
 function rotulo(html, x, y, z, clase, tipo, cerca = Infinity) { const d = document.createElement('div'); d.className = `rotulo ${clase}`; d.innerHTML = html; capa.append(d); const r = {d, p: new THREE.Vector3(x, y, z), tipo, cerca}; rotulos.push(r); return r; }
-for (const e of EDIFICIOS) { const [x, z] = centroide(e.contorno); rotulo(e.nombre, x, alturaRotulo(e), z + (e.id === 'gobierno' ? 14 : 0), e.id === 'gobierno' ? '' : 'dudoso', 'nombre', e.corto ? Infinity : 170); }
+for (const e of EDIFICIOS) if (!e.plataforma) { const [x, z] = centroide(e.contorno); rotulo(e.nombre, x, alturaRotulo(e), z + (e.id === 'gobierno' ? 14 : 0), e.id === 'gobierno' ? '' : 'dudoso', 'nombre', e.corto ? Infinity : 170); }
 const LUGAR = {'patio-poniente': [-104, 8], explanada: [-36, 56], 'patio-maniobras': [10, -20], estacionamiento: [40, 6]};
 for (const s of SUPERFICIES) rotulo(`${s.nombre} ≈`, LUGAR[s.id][0], 2, LUGAR[s.id][1], 'dudoso', 'nombre');
 rotulo('Domo ≈', DOMO.centro[0], 14, DOMO.centro[1], 'dudoso', 'nombre', 260);
@@ -109,7 +109,7 @@ const VISTAS = {
   general: ['Predio completo', [78, 118, 176], [-28, 0, 4]], planta: ['Planta', [-22, 275, 5], [-22, 0, 4]],
   gobierno: ['Edificio de Gobierno', [-92, 34, 84], [-46, 4, 2]], entrada: ['Puerta principal', [-46, 5, 62], [-39, 4, 28]],
   domo: ['Domo', [-22, 27, 26], [-44, 8, -2]], explanada: ['Explanada', [6, 24, 92], [-36, 1, 48]],
-  agora: ['Ágora', [-96, 14, 98], [-70, 1, 68]], norte: ['Edificio norte', [-104, 30, -34], [-44, 2, -48]],
+  agora: ['Ágora', [38, 13, -28], [AGORA.centro[0], 1, AGORA.centro[1]]], norte: ['Edificio norte', [-104, 30, -34], [-44, 2, -48]],
   aulas: ['Zona oriente', [8, 34, 26], [50, 1, -26]], acceso: ['Acceso vehicular', [118, 18, 14], [60, 1, -10]],
 };
 let vistaActual = 'general', aPie = false;

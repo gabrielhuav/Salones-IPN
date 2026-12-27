@@ -1,0 +1,37 @@
+{
+  "descripcion": "Zacatenco · Plano general · proyección local equirectangular desde el origen; geometría de OpenStreetMap, sin levantamiento.",
+  "plano": "plano_2d.png",
+  "ancho": 1860,
+  "alto": 1670,
+  "metrosPorUnidad": 1,
+  "superiorIzquierda": [
+    19.5094047326,
+    -99.1490700867
+  ],
+  "superiorDerecha": [
+    19.5094047326,
+    -99.1313445133
+  ],
+  "inferiorIzquierda": [
+    19.4944028674,
+    -99.1490700867
+  ],
+  "calibracion": {
+    "metodo": "x = (lon − lon0)·k·cos(lat0), z = −(lat − lat0)·k, con k = π·6378137/180. Las huellas se proyectan desde OSM con la misma fórmula, así que el plano y el GLB coinciden con OSM por construcción.",
+    "origen": [
+      19.5019038,
+      -99.1402073
+    ],
+    "encuadre": {
+      "xMin": -930,
+      "xMax": 930,
+      "zMin": -835,
+      "zMax": 835,
+      "pxPorMetro": 1
+    },
+    "baseOsm": "2026-12-27T23:15:18Z",
+    "independiente": false,
+    "incertidumbreAbsolutaMetros": null,
+    "advertencia": "La exactitud depende del trazado de OSM, que no se contrastó con imagen ni con medidas de campo. No hereda la incertidumbre de ESCOM."
+  }
+}

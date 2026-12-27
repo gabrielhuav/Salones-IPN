@@ -1,0 +1,395 @@
+{
+  "fuente": "Diagnóstico de infraestructura del IPN, pp. 9 y 10, directorio institucional y mapas de las ocho escuelas. Las ubicaciones aproximadas se señalan con ≈. Ver [fuentes y límites](FUENTES.md).",
+  "edificios": [
+    {
+      "id": "direccion-general",
+      "osm": [
+        "way/364043377"
+      ],
+      "corto": "Dir. General",
+      "nombre": "Dirección General del IPN",
+      "numero": 1,
+      "nota": "En la zona de gobierno, al norte de la Secretaría Académica."
+    },
+    {
+      "id": "secretaria-academica",
+      "osm": [
+        "way/94058803"
+      ],
+      "corto": "DES · DEMS",
+      "nombre": "Secretaría Académica · DES y DEMS",
+      "numero": 2,
+      "aproximado": true,
+      "nota": "Av. Luis Enrique Erro. Dirección de Educación Superior en el primer piso y Dirección de Educación Media Superior en planta baja. La DAE está en otro edificio."
+    },
+    {
+      "id": "innovacion",
+      "osm": [
+        "way/94058805"
+      ],
+      "corto": "SIIS",
+      "nombre": "Secretaría de Innovación e Integración Social",
+      "numero": 3,
+      "nota": "Edificio al sur de la Secretaría Académica, próximo a Juan de Dios Bátiz."
+    },
+    {
+      "id": "gestion",
+      "osm": [
+        "way/94058806"
+      ],
+      "corto": "Gestión",
+      "nombre": "Gestión Estratégica",
+      "numero": 4,
+      "aproximado": true,
+      "nota": "Denominación del diagnóstico del IPN. Ubicación aproximada en la zona de gobierno."
+    },
+    {
+      "id": "administracion",
+      "osm": [
+        "way/94058802"
+      ],
+      "corto": "Admón.",
+      "nombre": "Secretaría de Administración",
+      "numero": 5,
+      "aproximado": true,
+      "nota": "Al norte de la Dirección General. Ubicación aproximada."
+    },
+    {
+      "id": "cenac",
+      "osm": [
+        "way/94058801"
+      ],
+      "corto": "CENAC",
+      "nombre": "Centro Nacional de Cálculo · Edificio Inteligente",
+      "numero": 6,
+      "nota": "Coordinación General del CENAC y Dirección de Cómputo y Comunicaciones. Al poniente de la Secretaría Académica."
+    },
+    {
+      "id": "poi",
+      "osm": [
+        "way/94058804"
+      ],
+      "corto": "POI",
+      "nombre": "Patronato de Obras e Instalaciones",
+      "numero": 7,
+      "aproximado": true,
+      "nota": "Al norte del Edificio Inteligente, según el plano de conjunto. Confirma la oficina antes de acudir."
+    },
+    {
+      "id": "dae",
+      "osm": [
+        "way/293807729"
+      ],
+      "corto": "DAE",
+      "nombre": "Dirección de Administración Escolar",
+      "numero": 9,
+      "nota": "Av. Instituto Politécnico Nacional 1936, al oriente de ESIME. Para cambio de plantel consulta la convocatoria de la DAE. La DES está en la Secretaría Académica."
+    },
+    {
+      "id": "deportes",
+      "osm": [
+        "way/293807734"
+      ],
+      "corto": "Deportes",
+      "nombre": "Dirección de Actividades Deportivas",
+      "numero": 10,
+      "nota": "Al sur de la Alberca Olímpica."
+    },
+    {
+      "id": "cocendi",
+      "osm": [
+        "way/423031206"
+      ],
+      "corto": "COCENDI",
+      "nombre": "Coordinación de Centros de Desarrollo Infantil",
+      "numero": 12
+    },
+    {
+      "id": "esime-zacatenco",
+      "osm": [
+        "way/293805619"
+      ],
+      "corto": "ESIME",
+      "nombre": "ESIME Zacatenco · Edificio 1",
+      "numero": 13
+    },
+    {
+      "id": "esia-zacatenco",
+      "osm": [
+        "way/420417792"
+      ],
+      "corto": "ESIA",
+      "nombre": "ESIA Zacatenco · Edificios 10, 11 y 12",
+      "numero": 14
+    },
+    {
+      "id": "esit",
+      "osm": [
+        "way/293806675"
+      ],
+      "corto": "ESIT",
+      "nombre": "Escuela Superior de Ingeniería Textil",
+      "numero": 15
+    },
+    {
+      "id": "esiqie",
+      "osm": [
+        "way/293804731"
+      ],
+      "corto": "ESIQIE",
+      "nombre": "ESIQIE · Edificio 7",
+      "numero": 16
+    },
+    {
+      "id": "esfm",
+      "osm": [
+        "way/293804733"
+      ],
+      "corto": "ESFM",
+      "nombre": "Escuela Superior de Física y Matemáticas · Edificio 9",
+      "numero": 17
+    },
+    {
+      "id": "escom",
+      "osm": [
+        "way/753788859"
+      ],
+      "corto": "ESCOM",
+      "nombre": "Escuela Superior de Cómputo · Gobierno",
+      "numero": 18
+    },
+    {
+      "id": "encb-zacatenco",
+      "osm": [
+        "way/1312941995"
+      ],
+      "corto": "ENCB",
+      "nombre": "ENCB Zacatenco · Edificio 15",
+      "numero": 19
+    },
+    {
+      "id": "upiem",
+      "osm": [
+        "plano/edificio-04"
+      ],
+      "corto": "UPIEM",
+      "nombre": "UPIEM · Gobierno",
+      "numero": 20,
+      "aproximado": true,
+      "nota": "Posición estimada a partir de la planta de conjunto del IPN."
+    },
+    {
+      "id": "cidetec",
+      "osm": [
+        "way/293808589"
+      ],
+      "corto": "CIDETEC",
+      "nombre": "Centro de Innovación y Desarrollo Tecnológico en Cómputo",
+      "numero": 21
+    },
+    {
+      "id": "cic",
+      "osm": [
+        "way/293808590"
+      ],
+      "corto": "CIC",
+      "nombre": "Centro de Investigación en Computación",
+      "numero": 22
+    },
+    {
+      "id": "cnmn",
+      "osm": [
+        "way/293808382"
+      ],
+      "corto": "CNMN",
+      "nombre": "Centro de Nanociencias y Micro y Nanotecnologías",
+      "numero": 23
+    },
+    {
+      "id": "cenlex",
+      "osm": [
+        "way/293807821"
+      ],
+      "corto": "CENLEX",
+      "nombre": "Centro de Lenguas Extranjeras Zacatenco",
+      "numero": 24
+    },
+    {
+      "id": "biblioteca-nacional",
+      "osm": [
+        "way/293807730"
+      ],
+      "corto": "BNCT",
+      "nombre": "Biblioteca Nacional de Ciencia y Tecnología Víctor Bravo Ahuja",
+      "numero": 25
+    },
+    {
+      "id": "centro-cultural",
+      "osm": [
+        "way/293807088"
+      ],
+      "corto": "El Queso",
+      "nombre": "Centro Cultural Jaime Torres Bodet · El Queso",
+      "numero": 26
+    },
+    {
+      "id": "cae-esia",
+      "osm": [
+        "way/424472084"
+      ],
+      "corto": "CAE",
+      "nombre": "Centro de Apoyo a Estudiantes José Gómez Tagle Martínez",
+      "numero": 28
+    },
+    {
+      "id": "planetario",
+      "osm": [
+        "way/293807823"
+      ],
+      "corto": "Planetario",
+      "nombre": "Planetario Luis Enrique Erro",
+      "numero": 32
+    },
+    {
+      "id": "servicio-medico",
+      "osm": [
+        "way/293808122"
+      ],
+      "corto": "Médico",
+      "nombre": "Servicio Médico Central Zacatenco",
+      "numero": 36
+    },
+    {
+      "id": "burros",
+      "osm": [
+        "way/293808191"
+      ],
+      "corto": "Burros",
+      "nombre": "Burros Blancos · instalaciones",
+      "numero": 46
+    },
+    {
+      "id": "cheyennes",
+      "osm": [
+        "way/293808112"
+      ],
+      "corto": "Cheyennes",
+      "nombre": "Gimnasio de los Cheyennes",
+      "numero": 47
+    },
+    {
+      "id": "ciclopista",
+      "osm": [
+        "way/293808377"
+      ],
+      "corto": "Ciclopista",
+      "nombre": "Ciclopista · edificio",
+      "numero": 48
+    },
+    {
+      "id": "dojo",
+      "osm": [
+        "way/1355849196"
+      ],
+      "corto": "Dojo",
+      "nombre": "Dojo Zacatenco",
+      "numero": 49
+    },
+    {
+      "id": "gimnasio",
+      "osm": [
+        "way/293807737"
+      ],
+      "corto": "Gimnasio",
+      "nombre": "Gimnasio Central",
+      "numero": 52
+    },
+    {
+      "id": "atletismo",
+      "osm": [
+        "way/421189792"
+      ],
+      "corto": "Atletismo",
+      "nombre": "Gimnasio de Atletismo",
+      "numero": 53
+    },
+    {
+      "id": "tecnopoli",
+      "osm": [
+        "way/293808383"
+      ],
+      "corto": "Tecnópoli",
+      "nombre": "Tecnópoli"
+    },
+    {
+      "id": "laboratorios",
+      "osm": [
+        "way/293804734"
+      ],
+      "corto": "Pesados",
+      "nombre": "ESIME · Laboratorios Pesados"
+    },
+    {
+      "id": "edificio-z",
+      "osm": [
+        "way/293805608"
+      ],
+      "corto": "Z",
+      "nombre": "Edificio Z · ESIME y ESIQIE"
+    },
+    {
+      "id": "edificio-2",
+      "osm": [
+        "way/293804631"
+      ],
+      "corto": "2",
+      "nombre": "ESIME · Edificio 2"
+    },
+    {
+      "id": "edificio-3",
+      "osm": [
+        "way/293804632"
+      ],
+      "corto": "3",
+      "nombre": "ESIME · Edificio 3"
+    },
+    {
+      "id": "edificio-4",
+      "osm": [
+        "way/293804633"
+      ],
+      "corto": "4",
+      "nombre": "ESIME · Edificio 4"
+    },
+    {
+      "id": "edificio-5",
+      "osm": [
+        "way/293804634"
+      ],
+      "corto": "5",
+      "nombre": "ESIME · Edificio 5"
+    },
+    {
+      "id": "edificio-6",
+      "osm": [
+        "way/293804730"
+      ],
+      "corto": "6",
+      "nombre": "ESIQIE · Edificio 6"
+    },
+    {
+      "id": "edificio-8",
+      "osm": [
+        "way/293804732"
+      ],
+      "corto": "8",
+      "nombre": "ESIQIE · Edificio 8"
+    }
+  ],
+  "excluir": [
+    {
+      "osm": "way/1361614228",
+      "motivo": "Parada del transporte público sobre el lindero."
+    }
+  ]
+}

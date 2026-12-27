@@ -1,20 +1,20 @@
 {
- "fuente": "Altura de dosel de 1 m de Meta y World Resources Institute (High Resolution Canopy Height Maps, CC BY 4.0) y plano oficial del IPN",
- "resumen": "Sin Esri World Imagery en este plantel. Las 46 copas candidatas y su altura salen de los mapas de altura de dosel de 1 m de Meta y World Resources Institute (CC BY 4.0). Marcan masas arboladas reales; cada tronco es una estimación. Los tonos de azotea son aproximados.",
+ "fuente": "Altura de dosel de 1 m de Meta y World Resources Institute (High Resolution Canopy Height Maps, CC BY 4.0) y plano oficial del IPN y Esri World Imagery (Esri, Vantor, Earthstar Geographics, GIS User Community), z19, consulta del 2026-12-27",
+ "resumen": "Las 46 copas candidatas y su altura salen de los mapas de altura de dosel de 1 m de Meta y World Resources Institute (CC BY 4.0). Las manchas de pasto y pavimento se estiman con Esri. Esri World Imagery (Esri, Vantor, Earthstar Geographics, GIS User Community), z19, consulta del 2026-12-27. Se midió el tono de 11 azoteas. Las demás conservan el acabado anterior. Las sombras y las copas limitan la lectura.",
  "fuenteCopas": "altura de dosel de Meta/WRI, 1 m",
  "notaEntorno": "Derivado de huellas de OSM y Overture, del plano oficial del IPN, de fotografías institucionales y de la altura de dosel de Meta/WRI, sin visita: la barda, las líneas de juego, los cajones y las fachadas sin foto son aproximaciones.",
  "azoteas": {
-  "edificio-d": "#c4bdb1",
-  "edificio-a": "#c4bdb1",
-  "edificio-b": "#c4bdb1",
-  "edificio-c": "#c9c2b6",
-  "edificio-e": "#c4bdb1",
-  "edificio-f": "#c4bdb1",
-  "edificio-g": "#c4bdb1",
-  "edificio-h": "#c9c2b6",
-  "edificio-i": "#c4bdb1",
-  "edificio-j": "#c4bdb1",
-  "edificio-k": "#bfb8ac",
+  "edificio-d": "#c3755d",
+  "edificio-a": "#9d644c",
+  "edificio-b": "#c57f65",
+  "edificio-c": "#ae907b",
+  "edificio-e": "#be715a",
+  "edificio-f": "#834c3f",
+  "edificio-g": "#b0725d",
+  "edificio-h": "#c3755e",
+  "edificio-i": "#9f7a66",
+  "edificio-j": "#7e7c6d",
+  "edificio-k": "#8d7966",
   "cuerpo-f-g": "#bfb8ac",
   "portico-acceso": "#8d5a66",
   "caseta-gallos": "#bdb6aa",
@@ -298,6 +298,225 @@
    3.3
   ]
  ],
- "pasto": [],
- "pavimento": []
+ "pasto": [
+  {
+   "exterior": [
+    [17, -18],
+    [19, -18],
+    [19, -6],
+    [15, -2],
+    [9, -3],
+    [9, -7],
+    [7, -7],
+    [6, -10],
+    [16, -9]
+   ],
+   "interiores": []
+  },
+  {
+   "exterior": [
+    [-22, -13],
+    [-19, -13],
+    [-18, -10],
+    [-14, -7],
+    [-14, 3],
+    [-10, 6],
+    [-10, 11],
+    [-26, 13],
+    [-27, 16],
+    [-25, 16],
+    [-25, 18],
+    [-20, 18],
+    [-20, 16],
+    [-17, 15],
+    [-16, 12],
+    [-12, 12],
+    [-12, 14],
+    [-10, 14],
+    [-10, 21],
+    [-11, 24],
+    [-16, 27],
+    [-22, 28],
+    [-26, 25],
+    [-26, 23],
+    [-28, 25],
+    [-29, 22],
+    [-38, 25],
+    [-43, 21],
+    [-47, 21],
+    [-47, 16],
+    [-43, 15],
+    [-43, 6],
+    [-46, 0],
+    [-45, -5],
+    [-42, -7],
+    [-42, -9],
+    [-25, -10]
+   ],
+   "interiores": []
+  },
+  {
+   "exterior": [
+    [-8, 42],
+    [-1, 43],
+    [-1, 49],
+    [-4, 49],
+    [-10, 49],
+    [-10, 43]
+   ],
+   "interiores": []
+  },
+  {
+   "exterior": [
+    [-38, 44],
+    [-34, 44],
+    [-29, 48],
+    [-25, 47],
+    [-23, 49],
+    [-26, 49],
+    [-36, 49],
+    [-42, 47]
+   ],
+   "interiores": []
+  }
+ ],
+ "pavimento": [
+  {
+   "exterior": [
+    [38, -90],
+    [59, -88],
+    [58, -57],
+    [53, -54],
+    [46, -52],
+    [46, -57],
+    [48, -59],
+    [48, -65],
+    [46, -69],
+    [47, -79],
+    [44, -85],
+    [38, -86]
+   ],
+   "interiores": []
+  },
+  {
+   "exterior": [
+    [-29, -17],
+    [-22, -15],
+    [-24, -11],
+    [-38, -10],
+    [-42, -8],
+    [-45, -5],
+    [-46, -15],
+    [-32, -15]
+   ],
+   "interiores": []
+  },
+  {
+   "exterior": [
+    [24, -16],
+    [26, -16],
+    [28, -13],
+    [28, -7],
+    [25, -7],
+    [20, -8],
+    [20, -12],
+    [23, -13]
+   ],
+   "interiores": []
+  },
+  {
+   "exterior": [
+    [-47, -5],
+    [-46, 1],
+    [-44, 2],
+    [-43, 15],
+    [-48, 16],
+    [-50, 16],
+    [-51, 13],
+    [-51, 5],
+    [-50, 2],
+    [-48, 2],
+    [-49, -3]
+   ],
+   "interiores": []
+  },
+  {
+   "exterior": [
+    [-48, 40],
+    [-43, 40],
+    [-41, 46],
+    [-44, 47],
+    [-48, 47],
+    [-51, 44]
+   ],
+   "interiores": []
+  },
+  {
+   "exterior": [
+    [-17, 41],
+    [-10, 42],
+    [-10, 51],
+    [-13, 53],
+    [-13, 57],
+    [-15, 57],
+    [-22, 56],
+    [-22, 51]
+   ],
+   "interiores": []
+  },
+  {
+   "exterior": [
+    [7, 43],
+    [10, 43],
+    [11, 47],
+    [16, 44],
+    [31, 45],
+    [31, 52],
+    [26, 52],
+    [25, 54],
+    [24, 72],
+    [22, 75],
+    [22, 79],
+    [24, 79],
+    [24, 86],
+    [12, 87],
+    [7, 86],
+    [4, 83],
+    [-25, 81],
+    [-38, 79],
+    [-40, 77],
+    [-40, 72],
+    [-38, 71],
+    [9, 76],
+    [14, 74],
+    [14, 71],
+    [12, 70],
+    [12, 62],
+    [17, 54],
+    [15, 54],
+    [15, 52],
+    [11, 54],
+    [11, 52],
+    [7, 50]
+   ],
+   "interiores": []
+  }
+ ],
+ "contraste": {
+  "fuente": "Esri World Imagery (Esri, Vantor, Earthstar Geographics, GIS User Community), z19, consulta del 2026-12-27",
+  "desfaseOsmImagen": [-0.5, 0],
+  "tonos": [
+   "edificio-a",
+   "edificio-b",
+   "edificio-c",
+   "edificio-d",
+   "edificio-e",
+   "edificio-f",
+   "edificio-g",
+   "edificio-h",
+   "edificio-i",
+   "edificio-j",
+   "edificio-k"
+  ]
+ }
 }

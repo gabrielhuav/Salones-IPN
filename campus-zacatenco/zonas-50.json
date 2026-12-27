@@ -1,0 +1,4878 @@
+{
+ "plantel": "zacatenco",
+ "superficie": 1712521,
+ "porZona": 34250,
+ "zonas": [
+  {
+   "id": "Z01",
+   "superficie": 34250,
+   "centro": [
+    -32.53,
+    -700.36
+   ],
+   "poligonos": [
+    [
+     [
+      -176.88,
+      -660.23
+     ],
+     [
+      -135.28,
+      -734.65
+     ],
+     [
+      67.37,
+      -819.09
+     ],
+     [
+      96.43,
+      -788.27
+     ],
+     [
+      -2.05,
+      -578.26
+     ]
+    ]
+   ],
+   "edificios": [
+    {
+     "id": "administracion",
+     "nombre": "Secretaría de Administración",
+     "identificado": true,
+     "osm": [
+      "way/94058802"
+     ],
+     "pisos": 2,
+     "pisosFuente": "Estimado; sin dato de niveles"
+    },
+    {
+     "id": "gestion",
+     "nombre": "Gestión Estratégica",
+     "identificado": true,
+     "osm": [
+      "way/94058806"
+     ],
+     "pisos": 2,
+     "pisosFuente": "Estimado; sin dato de niveles"
+    }
+   ],
+   "superficies": [
+    {
+     "tipo": "estacionamiento",
+     "osm": "way/421576253"
+    }
+   ],
+   "piezas": [],
+   "caminos": 15,
+   "arboles": 50,
+   "fuenteArboles": "Esri World Imagery (estimado)"
+  },
+  {
+   "id": "Z02",
+   "superficie": 34250,
+   "centro": [
+    114.23,
+    -634.02
+   ],
+   "poligonos": [
+    [
+     [
+      96.43,
+      -788.27
+     ],
+     [
+      224.2,
+      -652.77
+     ],
+     [
+      154.78,
+      -504.72
+     ],
+     [
+      -2.05,
+      -578.26
+     ]
+    ]
+   ],
+   "edificios": [
+    {
+     "id": "administracion",
+     "nombre": "Secretaría de Administración",
+     "identificado": true,
+     "osm": [
+      "way/94058802"
+     ],
+     "pisos": 2,
+     "pisosFuente": "Estimado; sin dato de niveles"
+    },
+    {
+     "id": "direccion-general",
+     "nombre": "Dirección General del IPN",
+     "identificado": true,
+     "osm": [
+      "way/364043377"
+     ],
+     "pisos": 3,
+     "pisosFuente": "building:levels=3 en OSM"
+    }
+   ],
+   "superficies": [
+    {
+     "tipo": "estacionamiento",
+     "osm": "way/421576252"
+    },
+    {
+     "tipo": "estacionamiento",
+     "osm": "way/421576253"
+    }
+   ],
+   "piezas": [],
+   "caminos": 13,
+   "arboles": 57,
+   "fuenteArboles": "Esri World Imagery (estimado)"
+  },
+  {
+   "id": "Z03",
+   "superficie": 34250,
+   "centro": [
+    304.1,
+    -495.06
+   ],
+   "poligonos": [
+    [
+     [
+      224.2,
+      -652.77
+     ],
+     [
+      290.28,
+      -582.68
+     ],
+     [
+      324.29,
+      -548.96
+     ],
+     [
+      531.7,
+      -327.99
+     ],
+     [
+      154.78,
+      -504.72
+     ]
+    ]
+   ],
+   "edificios": [
+    {
+     "id": "osm-way-421576243",
+     "nombre": "Construcción sin identificar",
+     "identificado": false,
+     "osm": [
+      "way/421576243"
+     ],
+     "pisos": 3,
+     "pisosFuente": "building:levels=3 en OSM"
+    }
+   ],
+   "superficies": [
+    {
+     "tipo": "estacionamiento",
+     "osm": "way/421576252"
+    }
+   ],
+   "piezas": [],
+   "caminos": 20,
+   "arboles": 39,
+   "fuenteArboles": "Esri World Imagery (estimado)"
+  },
+  {
+   "id": "Z04",
+   "superficie": 34250,
+   "centro": [
+    -157.14,
+    -531.3
+   ],
+   "poligonos": [
+    [
+     [
+      -281.23,
+      -473.53
+     ],
+     [
+      -176.88,
+      -660.23
+     ],
+     [
+      -38.41,
+      -595.3
+     ],
+     [
+      -128.98,
+      -402.14
+     ]
+    ]
+   ],
+   "edificios": [
+    {
+     "id": "cenac",
+     "nombre": "Centro Nacional de Cálculo · Edificio Inteligente",
+     "identificado": true,
+     "osm": [
+      "way/94058801"
+     ],
+     "pisos": 2,
+     "pisosFuente": "Estimado; sin dato de niveles"
+    },
+    {
+     "id": "poi",
+     "nombre": "Patronato de Obras e Instalaciones",
+     "identificado": true,
+     "osm": [
+      "way/94058804"
+     ],
+     "pisos": 2,
+     "pisosFuente": "Estimado; sin dato de niveles"
+    }
+   ],
+   "superficies": [
+    {
+     "tipo": "estacionamiento",
+     "osm": "way/421576255"
+    }
+   ],
+   "piezas": [],
+   "caminos": 6,
+   "arboles": 73,
+   "fuenteArboles": "Esri World Imagery (estimado)"
+  },
+  {
+   "id": "Z05",
+   "superficie": 34250,
+   "centro": [
+    -11.01,
+    -464.65
+   ],
+   "poligonos": [
+    [
+     [
+      -38.41,
+      -595.3
+     ],
+     [
+      106.95,
+      -527.15
+     ],
+     [
+      16.38,
+      -333.99
+     ],
+     [
+      -128.98,
+      -402.14
+     ]
+    ]
+   ],
+   "edificios": [
+    {
+     "id": "direccion-general",
+     "nombre": "Dirección General del IPN",
+     "identificado": true,
+     "osm": [
+      "way/364043377"
+     ],
+     "pisos": 3,
+     "pisosFuente": "building:levels=3 en OSM"
+    },
+    {
+     "id": "secretaria-academica",
+     "nombre": "Secretaría Académica · DES y DEMS",
+     "identificado": true,
+     "osm": [
+      "way/94058803"
+     ],
+     "pisos": 2,
+     "pisosFuente": "Estimado; sin dato de niveles"
+    }
+   ],
+   "superficies": [],
+   "piezas": [],
+   "caminos": 4,
+   "arboles": 71,
+   "fuenteArboles": "Esri World Imagery (estimado)"
+  },
+  {
+   "id": "Z06",
+   "superficie": 34250,
+   "centro": [
+    134.35,
+    -396.49
+   ],
+   "poligonos": [
+    [
+     [
+      106.95,
+      -527.15
+     ],
+     [
+      252.31,
+      -458.99
+     ],
+     [
+      161.74,
+      -265.83
+     ],
+     [
+      16.38,
+      -333.99
+     ]
+    ]
+   ],
+   "edificios": [
+    {
+     "id": "esia-zacatenco",
+     "nombre": "ESIA Zacatenco · Edificios 10, 11 y 12",
+     "identificado": true,
+     "osm": [
+      "way/420417792"
+     ],
+     "pisos": 4,
+     "pisosFuente": "building:levels=4 en OSM"
+    },
+    {
+     "id": "innovacion",
+     "nombre": "Secretaría de Innovación e Integración Social",
+     "identificado": true,
+     "osm": [
+      "way/94058805"
+     ],
+     "pisos": 2,
+     "pisosFuente": "Estimado; sin dato de niveles"
+    },
+    {
+     "id": "osm-way-421576240",
+     "nombre": "Construcción sin identificar",
+     "identificado": false,
+     "osm": [
+      "way/421576240"
+     ],
+     "pisos": 2,
+     "pisosFuente": "Estimado; sin dato de niveles"
+    }
+   ],
+   "superficies": [
+    {
+     "tipo": "estacionamiento",
+     "osm": "way/421576252"
+    }
+   ],
+   "piezas": [],
+   "caminos": 14,
+   "arboles": 52,
+   "fuenteArboles": "Esri World Imagery (estimado)"
+  },
+  {
+   "id": "Z07",
+   "superficie": 34250,
+   "centro": [
+    279.71,
+    -328.33
+   ],
+   "poligonos": [
+    [
+     [
+      252.31,
+      -458.99
+     ],
+     [
+      397.67,
+      -390.83
+     ],
+     [
+      307.1,
+      -197.68
+     ],
+     [
+      161.74,
+      -265.83
+     ]
+    ]
+   ],
+   "edificios": [
+    {
+     "id": "esia-zacatenco",
+     "nombre": "ESIA Zacatenco · Edificios 10, 11 y 12",
+     "identificado": true,
+     "osm": [
+      "way/420417792"
+     ],
+     "pisos": 4,
+     "pisosFuente": "building:levels=4 en OSM"
+    },
+    {
+     "id": "osm-way-421576240",
+     "nombre": "Construcción sin identificar",
+     "identificado": false,
+     "osm": [
+      "way/421576240"
+     ],
+     "pisos": 2,
+     "pisosFuente": "Estimado; sin dato de niveles"
+    },
+    {
+     "id": "osm-way-421576241",
+     "nombre": "Construcción sin identificar",
+     "identificado": false,
+     "osm": [
+      "way/421576241"
+     ],
+     "pisos": 2,
+     "pisosFuente": "Estimado; sin dato de niveles"
+    },
+    {
+     "id": "osm-way-421576242",
+     "nombre": "Construcción sin identificar",
+     "identificado": false,
+     "osm": [
+      "way/421576242"
+     ],
+     "pisos": 2,
+     "pisosFuente": "Estimado; sin dato de niveles"
+    }
+   ],
+   "superficies": [
+    {
+     "tipo": "jardin",
+     "osm": "way/80026629"
+    },
+    {
+     "tipo": "estacionamiento",
+     "osm": "way/424472082"
+    }
+   ],
+   "piezas": [],
+   "caminos": 19,
+   "arboles": 35,
+   "fuenteArboles": "Esri World Imagery (estimado)"
+  },
+  {
+   "id": "Z08",
+   "superficie": 34250,
+   "centro": [
+    425.03,
+    -260.09
+   ],
+   "poligonos": [
+    [
+     [
+      397.67,
+      -390.83
+     ],
+     [
+      531.7,
+      -327.99
+     ],
+     [
+      541.03,
+      -318.05
+     ],
+     [
+      452.6,
+      -129.46
+     ],
+     [
+      307.1,
+      -197.68
+     ]
+    ]
+   ],
+   "edificios": [
+    {
+     "id": "esia-zacatenco",
+     "nombre": "ESIA Zacatenco · Edificios 10, 11 y 12",
+     "identificado": true,
+     "osm": [
+      "way/420417792"
+     ],
+     "pisos": 4,
+     "pisosFuente": "building:levels=4 en OSM"
+    },
+    {
+     "id": "osm-way-421576238",
+     "nombre": "Construcción sin identificar",
+     "identificado": false,
+     "osm": [
+      "way/421576238"
+     ],
+     "pisos": 2,
+     "pisosFuente": "Estimado; sin dato de niveles"
+    },
+    {
+     "id": "osm-way-421576239",
+     "nombre": "Construcción sin identificar",
+     "identificado": false,
+     "osm": [
+      "way/421576239"
+     ],
+     "pisos": 2,
+     "pisosFuente": "Estimado; sin dato de niveles"
+    },
+    {
+     "id": "osm-way-424472085",
+     "nombre": "Construcción sin identificar",
+     "identificado": false,
+     "osm": [
+      "way/424472085"
+     ],
+     "pisos": 2,
+     "pisosFuente": "Estimado; sin dato de niveles"
+    }
+   ],
+   "superficies": [
+    {
+     "tipo": "jardin",
+     "osm": "way/80026629"
+    },
+    {
+     "tipo": "cancha",
+     "osm": "way/293808117"
+    },
+    {
+     "tipo": "estacionamiento",
+     "osm": "way/424472083"
+    }
+   ],
+   "piezas": [],
+   "caminos": 17,
+   "arboles": 35,
+   "fuenteArboles": "Esri World Imagery (estimado)"
+  },
+  {
+   "id": "Z09",
+   "superficie": 34250,
+   "centro": [
+    573.88,
+    -166.96
+   ],
+   "poligonos": [
+    [
+     [
+      541.03,
+      -318.05
+     ],
+     [
+      668.78,
+      -181.95
+     ],
+     [
+      691.11,
+      -156.66
+     ],
+     [
+      637.66,
+      -42.68
+     ],
+     [
+      452.6,
+      -129.46
+     ]
+    ]
+   ],
+   "edificios": [
+    {
+     "id": "cae-esia",
+     "nombre": "Centro de Apoyo a Estudiantes José Gómez Tagle Martínez",
+     "identificado": true,
+     "osm": [
+      "way/424472084"
+     ],
+     "pisos": 2,
+     "pisosFuente": "Estimado; sin dato de niveles"
+    },
+    {
+     "id": "esfm",
+     "nombre": "Escuela Superior de Física y Matemáticas · Edificio 9",
+     "identificado": true,
+     "osm": [
+      "way/293804733"
+     ],
+     "pisos": 2,
+     "pisosFuente": "Estimado; sin dato de niveles"
+    },
+    {
+     "id": "osm-way-421576238",
+     "nombre": "Construcción sin identificar",
+     "identificado": false,
+     "osm": [
+      "way/421576238"
+     ],
+     "pisos": 2,
+     "pisosFuente": "Estimado; sin dato de niveles"
+    },
+    {
+     "id": "osm-way-421576239",
+     "nombre": "Construcción sin identificar",
+     "identificado": false,
+     "osm": [
+      "way/421576239"
+     ],
+     "pisos": 2,
+     "pisosFuente": "Estimado; sin dato de niveles"
+    }
+   ],
+   "superficies": [
+    {
+     "tipo": "jardin",
+     "osm": "way/80026629"
+    }
+   ],
+   "piezas": [],
+   "caminos": 18,
+   "arboles": 60,
+   "fuenteArboles": "Esri World Imagery (estimado)"
+  },
+  {
+   "id": "Z10",
+   "superficie": 34250,
+   "centro": [
+    787.64,
+    -45.54
+   ],
+   "poligonos": [
+    [
+     [
+      691.11,
+      -156.66
+     ],
+     [
+      713.84,
+      -130.92
+     ],
+     [
+      811.05,
+      -109.36
+     ],
+     [
+      908.44,
+      -94.02
+     ],
+     [
+      913.08,
+      -70.94
+     ],
+     [
+      895.07,
+      8.56
+     ],
+     [
+      886.55,
+      74.02
+     ],
+     [
+      637.66,
+      -42.68
+     ]
+    ]
+   ],
+   "edificios": [
+    {
+     "id": "esfm",
+     "nombre": "Escuela Superior de Física y Matemáticas · Edificio 9",
+     "identificado": true,
+     "osm": [
+      "way/293804733"
+     ],
+     "pisos": 2,
+     "pisosFuente": "Estimado; sin dato de niveles"
+    },
+    {
+     "id": "osm-way-293805764",
+     "nombre": "Laboratorios (nombre en OSM)",
+     "identificado": false,
+     "osm": [
+      "way/293805764"
+     ],
+     "pisos": 2,
+     "pisosFuente": "Estimado; sin dato de niveles"
+    },
+    {
+     "id": "osm-way-293805765",
+     "nombre": "Biblioteca de ESIQIE (nombre en OSM)",
+     "identificado": false,
+     "osm": [
+      "way/293805765"
+     ],
+     "pisos": 2,
+     "pisosFuente": "Estimado; sin dato de niveles"
+    },
+    {
+     "id": "osm-way-293805766",
+     "nombre": "Biblioteca ESFM (nombre en OSM)",
+     "identificado": false,
+     "osm": [
+      "way/293805766"
+     ],
+     "pisos": 2,
+     "pisosFuente": "Estimado; sin dato de niveles"
+    },
+    {
+     "id": "osm-way-293807084",
+     "nombre": "Laboratorios ESFM (nombre en OSM)",
+     "identificado": false,
+     "osm": [
+      "way/293807084"
+     ],
+     "pisos": 2,
+     "pisosFuente": "Estimado; sin dato de niveles"
+    },
+    {
+     "id": "osm-way-293884334",
+     "nombre": "Cafetería 9 (nombre en OSM)",
+     "identificado": false,
+     "osm": [
+      "way/293884334"
+     ],
+     "pisos": 2,
+     "pisosFuente": "Estimado; sin dato de niveles"
+    },
+    {
+     "id": "osm-way-526032467",
+     "nombre": "Construcción sin identificar",
+     "identificado": false,
+     "osm": [
+      "way/526032467"
+     ],
+     "pisos": 1,
+     "pisosFuente": "Estimado; construcción de menos de 150 m²"
+    },
+    {
+     "id": "osm-way-526032468",
+     "nombre": "Construcción sin identificar",
+     "identificado": false,
+     "osm": [
+      "way/526032468"
+     ],
+     "pisos": 2,
+     "pisosFuente": "Estimado; sin dato de niveles"
+    }
+   ],
+   "superficies": [],
+   "piezas": [],
+   "caminos": 16,
+   "arboles": 78,
+   "fuenteArboles": "Esri World Imagery (estimado)"
+  },
+  {
+   "id": "Z11",
+   "superficie": 34250,
+   "centro": [
+    -218.9,
+    -357.77
+   ],
+   "poligonos": [
+    [
+     [
+      -351.21,
+      -333.8
+     ],
+     [
+      -349.52,
+      -337.01
+     ],
+     [
+      -346.07,
+      -343.6
+     ],
+     [
+      -340.43,
+      -355.33
+     ],
+     [
+      -337.08,
+      -359.75
+     ],
+     [
+      -335.51,
+      -365.53
+     ],
+     [
+      -338.43,
+      -371.19
+     ],
+     [
+      -281.23,
+      -473.53
+     ],
+     [
+      -86.38,
+      -382.17
+     ],
+     [
+      -152.7,
+      -240.72
+     ]
+    ]
+   ],
+   "edificios": [
+    {
+     "id": "cenac",
+     "nombre": "Centro Nacional de Cálculo · Edificio Inteligente",
+     "identificado": true,
+     "osm": [
+      "way/94058801"
+     ],
+     "pisos": 2,
+     "pisosFuente": "Estimado; sin dato de niveles"
+    },
+    {
+     "id": "osm-way-1541972844",
+     "nombre": "Establo Burros IPN (nombre en OSM)",
+     "identificado": false,
+     "osm": [
+      "way/1541972844"
+     ],
+     "pisos": 1,
+     "pisosFuente": "building:levels=1 en OSM"
+    }
+   ],
+   "superficies": [
+    {
+     "tipo": "pista",
+     "osm": "way/952803463"
+    }
+   ],
+   "piezas": [],
+   "caminos": 7,
+   "arboles": 72,
+   "fuenteArboles": "Esri World Imagery (estimado)"
+  },
+  {
+   "id": "Z12",
+   "superficie": 34250,
+   "centro": [
+    -20.29,
+    -264.91
+   ],
+   "poligonos": [
+    [
+     [
+      -86.38,
+      -382.17
+     ],
+     [
+      112.13,
+      -289.1
+     ],
+     [
+      45.8,
+      -147.65
+     ],
+     [
+      -152.7,
+      -240.72
+     ]
+    ]
+   ],
+   "edificios": [
+    {
+     "id": "innovacion",
+     "nombre": "Secretaría de Innovación e Integración Social",
+     "identificado": true,
+     "osm": [
+      "way/94058805"
+     ],
+     "pisos": 2,
+     "pisosFuente": "Estimado; sin dato de niveles"
+    },
+    {
+     "id": "osm-way-1541972844",
+     "nombre": "Establo Burros IPN (nombre en OSM)",
+     "identificado": false,
+     "osm": [
+      "way/1541972844"
+     ],
+     "pisos": 1,
+     "pisosFuente": "building:levels=1 en OSM"
+    }
+   ],
+   "superficies": [
+    {
+     "tipo": "pista",
+     "osm": "way/952803463"
+    }
+   ],
+   "piezas": [],
+   "caminos": 7,
+   "arboles": 93,
+   "fuenteArboles": "Esri World Imagery (estimado)"
+  },
+  {
+   "id": "Z13",
+   "superficie": 34250,
+   "centro": [
+    178.22,
+    -171.83
+   ],
+   "poligonos": [
+    [
+     [
+      112.13,
+      -289.1
+     ],
+     [
+      310.63,
+      -196.02
+     ],
+     [
+      244.31,
+      -54.57
+     ],
+     [
+      45.8,
+      -147.65
+     ]
+    ]
+   ],
+   "edificios": [
+    {
+     "id": "osm-way-359873611",
+     "nombre": "Construcción sin identificar",
+     "identificado": false,
+     "osm": [
+      "way/359873611"
+     ],
+     "pisos": 2,
+     "pisosFuente": "building:levels=2 en OSM"
+    },
+    {
+     "id": "osm-way-421576237",
+     "nombre": "Construcción sin identificar",
+     "identificado": false,
+     "osm": [
+      "way/421576237"
+     ],
+     "pisos": 2,
+     "pisosFuente": "Estimado; sin dato de niveles"
+    }
+   ],
+   "superficies": [
+    {
+     "tipo": "pista",
+     "osm": "relation/5357073"
+    },
+    {
+     "tipo": "jardin",
+     "osm": "way/80026629"
+    },
+    {
+     "tipo": "cancha",
+     "osm": "way/293808120"
+    }
+   ],
+   "piezas": [],
+   "caminos": 7,
+   "arboles": 44,
+   "fuenteArboles": "Esri World Imagery (estimado)"
+  },
+  {
+   "id": "Z14",
+   "superficie": 34250,
+   "centro": [
+    376.72,
+    -78.76
+   ],
+   "poligonos": [
+    [
+     [
+      310.63,
+      -196.02
+     ],
+     [
+      509.13,
+      -102.95
+     ],
+     [
+      442.81,
+      38.5
+     ],
+     [
+      244.31,
+      -54.57
+     ]
+    ]
+   ],
+   "edificios": [
+    {
+     "id": "osm-way-359873611",
+     "nombre": "Construcción sin identificar",
+     "identificado": false,
+     "osm": [
+      "way/359873611"
+     ],
+     "pisos": 2,
+     "pisosFuente": "building:levels=2 en OSM"
+    }
+   ],
+   "superficies": [
+    {
+     "tipo": "jardin",
+     "osm": "way/80026629"
+    },
+    {
+     "tipo": "cancha",
+     "osm": "way/293808114"
+    },
+    {
+     "tipo": "cancha",
+     "osm": "way/293808116"
+    },
+    {
+     "tipo": "cancha",
+     "osm": "way/293808117"
+    },
+    {
+     "tipo": "cancha",
+     "osm": "way/293808118"
+    }
+   ],
+   "piezas": [],
+   "caminos": 10,
+   "arboles": 35,
+   "fuenteArboles": "Esri World Imagery (estimado)"
+  },
+  {
+   "id": "Z15",
+   "superficie": 34250,
+   "centro": [
+    575.22,
+    14.31
+   ],
+   "poligonos": [
+    [
+     [
+      509.13,
+      -102.95
+     ],
+     [
+      707.63,
+      -9.87
+     ],
+     [
+      641.31,
+      131.57
+     ],
+     [
+      442.81,
+      38.5
+     ]
+    ]
+   ],
+   "edificios": [
+    {
+     "id": "edificio-6",
+     "nombre": "ESIQIE · Edificio 6",
+     "identificado": true,
+     "osm": [
+      "way/293804730"
+     ],
+     "pisos": 2,
+     "pisosFuente": "Estimado; sin dato de niveles"
+    },
+    {
+     "id": "edificio-8",
+     "nombre": "ESIQIE · Edificio 8",
+     "identificado": true,
+     "osm": [
+      "way/293804732"
+     ],
+     "pisos": 2,
+     "pisosFuente": "Estimado; sin dato de niveles"
+    },
+    {
+     "id": "esiqie",
+     "nombre": "ESIQIE · Edificio 7",
+     "identificado": true,
+     "osm": [
+      "way/293804731"
+     ],
+     "pisos": 2,
+     "pisosFuente": "Estimado; sin dato de niveles"
+    },
+    {
+     "id": "osm-way-293884330",
+     "nombre": "Cafetería 7 (nombre en OSM)",
+     "identificado": false,
+     "osm": [
+      "way/293884330"
+     ],
+     "pisos": 2,
+     "pisosFuente": "Estimado; sin dato de niveles"
+    },
+    {
+     "id": "osm-way-293884332",
+     "nombre": "Cafetería 8 (nombre en OSM)",
+     "identificado": false,
+     "osm": [
+      "way/293884332"
+     ],
+     "pisos": 2,
+     "pisosFuente": "Estimado; sin dato de niveles"
+    }
+   ],
+   "superficies": [],
+   "piezas": [],
+   "caminos": 32,
+   "arboles": 52,
+   "fuenteArboles": "Esri World Imagery (estimado)"
+  },
+  {
+   "id": "Z16",
+   "superficie": 34250,
+   "centro": [
+    772.97,
+    109.77
+   ],
+   "poligonos": [
+    [
+     [
+      707.63,
+      -9.87
+     ],
+     [
+      886.55,
+      74.02
+     ],
+     [
+      884.65,
+      88.63
+     ],
+     [
+      869.45,
+      174.48
+     ],
+     [
+      860.72,
+      225.14
+     ],
+     [
+      854.54,
+      231.55
+     ],
+     [
+      641.31,
+      131.57
+     ]
+    ]
+   ],
+   "edificios": [
+    {
+     "id": "edificio-6",
+     "nombre": "ESIQIE · Edificio 6",
+     "identificado": true,
+     "osm": [
+      "way/293804730"
+     ],
+     "pisos": 2,
+     "pisosFuente": "Estimado; sin dato de niveles"
+    },
+    {
+     "id": "edificio-z",
+     "nombre": "Edificio Z · ESIME y ESIQIE",
+     "identificado": true,
+     "osm": [
+      "way/293805608"
+     ],
+     "pisos": 2,
+     "pisosFuente": "Estimado; sin dato de niveles"
+    },
+    {
+     "id": "esit",
+     "nombre": "Escuela Superior de Ingeniería Textil",
+     "identificado": true,
+     "osm": [
+      "way/293806675"
+     ],
+     "pisos": 2,
+     "pisosFuente": "Estimado; sin dato de niveles"
+    },
+    {
+     "id": "osm-way-293805764",
+     "nombre": "Laboratorios (nombre en OSM)",
+     "identificado": false,
+     "osm": [
+      "way/293805764"
+     ],
+     "pisos": 2,
+     "pisosFuente": "Estimado; sin dato de niveles"
+    },
+    {
+     "id": "osm-way-526032465",
+     "nombre": "Construcción sin identificar",
+     "identificado": false,
+     "osm": [
+      "way/526032465"
+     ],
+     "pisos": 2,
+     "pisosFuente": "Estimado; sin dato de niveles"
+    },
+    {
+     "id": "osm-way-526032466",
+     "nombre": "Construcción sin identificar",
+     "identificado": false,
+     "osm": [
+      "way/526032466"
+     ],
+     "pisos": 2,
+     "pisosFuente": "Estimado; sin dato de niveles"
+    },
+    {
+     "id": "osm-way-526032468",
+     "nombre": "Construcción sin identificar",
+     "identificado": false,
+     "osm": [
+      "way/526032468"
+     ],
+     "pisos": 2,
+     "pisosFuente": "Estimado; sin dato de niveles"
+    },
+    {
+     "id": "osm-way-526837148",
+     "nombre": "Construcción sin identificar",
+     "identificado": false,
+     "osm": [
+      "way/526837148"
+     ],
+     "pisos": 1,
+     "pisosFuente": "Estimado; construcción de menos de 150 m²"
+    },
+    {
+     "id": "osm-way-536755942",
+     "nombre": "Construcción sin identificar",
+     "identificado": false,
+     "osm": [
+      "way/536755942"
+     ],
+     "pisos": 2,
+     "pisosFuente": "Estimado; sin dato de niveles"
+    },
+    {
+     "id": "osm-way-537368352",
+     "nombre": "Construcción sin identificar",
+     "identificado": false,
+     "osm": [
+      "way/537368352"
+     ],
+     "pisos": 2,
+     "pisosFuente": "Estimado; sin dato de niveles"
+    },
+    {
+     "id": "osm-way-537368353",
+     "nombre": "Construcción sin identificar",
+     "identificado": false,
+     "osm": [
+      "way/537368353"
+     ],
+     "pisos": 2,
+     "pisosFuente": "Estimado; sin dato de niveles"
+    }
+   ],
+   "superficies": [],
+   "piezas": [],
+   "caminos": 18,
+   "arboles": 42,
+   "fuenteArboles": "Esri World Imagery (estimado)"
+  },
+  {
+   "id": "Z17",
+   "superficie": 34250,
+   "centro": [
+    -630.69,
+    -357.16
+   ],
+   "poligonos": [
+    [
+     [
+      -773.06,
+      -350.42
+     ],
+     [
+      -711.54,
+      -480
+     ],
+     [
+      -681.71,
+      -474.37
+     ],
+     [
+      -664.21,
+      -468.68
+     ],
+     [
+      -669.14,
+      -462.24
+     ],
+     [
+      -668.5,
+      -459.09
+     ],
+     [
+      -665.09,
+      -442.36
+     ],
+     [
+      -609.85,
+      -417.46
+     ],
+     [
+      -607.38,
+      -416.35
+     ],
+     [
+      -578.73,
+      -401.7
+     ],
+     [
+      -541.63,
+      -382.77
+     ],
+     [
+      -533.36,
+      -377.73
+     ],
+     [
+      -484.48,
+      -356.86
+     ],
+     [
+      -538.96,
+      -240.66
+     ]
+    ]
+   ],
+   "edificios": [
+    {
+     "id": "escom",
+     "nombre": "Escuela Superior de Cómputo · Gobierno",
+     "identificado": true,
+     "osm": [
+      "way/753788859"
+     ],
+     "pisos": 2,
+     "pisosFuente": "Estimado; sin dato de niveles"
+    },
+    {
+     "id": "osm-way-293808593",
+     "nombre": "Laboratorios (nombre en OSM)",
+     "identificado": false,
+     "osm": [
+      "way/293808593"
+     ],
+     "pisos": 3,
+     "pisosFuente": "building:levels=3 en OSM"
+    },
+    {
+     "id": "osm-way-293808596",
+     "nombre": "Edificio 1 (nombre en OSM)",
+     "identificado": false,
+     "osm": [
+      "way/293808596"
+     ],
+     "pisos": 3,
+     "pisosFuente": "building:levels=3 en OSM"
+    },
+    {
+     "id": "osm-way-293808598",
+     "nombre": "Edificio 2 (nombre en OSM)",
+     "identificado": false,
+     "osm": [
+      "way/293808598"
+     ],
+     "pisos": 3,
+     "pisosFuente": "building:levels=3 en OSM"
+    },
+    {
+     "id": "osm-way-1036889952",
+     "nombre": "Barra de Café Gestión Escolar (nombre en OSM)",
+     "identificado": false,
+     "osm": [
+      "way/1036889952"
+     ],
+     "pisos": 1,
+     "pisosFuente": "Estimado; construcción de menos de 150 m²"
+    },
+    {
+     "id": "osm-way-1088051110",
+     "nombre": "Auditorio Escom (nombre en OSM)",
+     "identificado": false,
+     "osm": [
+      "way/1088051110"
+     ],
+     "pisos": 2,
+     "pisosFuente": "Estimado; sin dato de niveles"
+    }
+   ],
+   "superficies": [
+    {
+     "tipo": "cancha",
+     "osm": "way/293808669"
+    },
+    {
+     "tipo": "estacionamiento",
+     "osm": "way/1034905043"
+    },
+    {
+     "tipo": "estacionamiento",
+     "osm": "way/1063749087"
+    },
+    {
+     "tipo": "cancha",
+     "osm": "way/1233467054"
+    },
+    {
+     "tipo": "estacionamiento",
+     "osm": "way/1301458236"
+    },
+    {
+     "tipo": "estacionamiento",
+     "osm": "way/1301458237"
+    },
+    {
+     "tipo": "jardin",
+     "osm": "way/1301461437"
+    }
+   ],
+   "piezas": [],
+   "caminos": 28,
+   "arboles": 36,
+   "fuenteArboles": "Esri World Imagery (estimado)"
+  },
+  {
+   "id": "Z18",
+   "superficie": 34250,
+   "centro": [
+    -399.03,
+    -258.97
+   ],
+   "poligonos": [
+    [
+     [
+      -484.48,
+      -356.86
+     ],
+     [
+      -475.51,
+      -353.03
+     ],
+     [
+      -355.22,
+      -326.2
+     ],
+     [
+      -351.21,
+      -333.8
+     ],
+     [
+      -263.77,
+      -292.8
+     ],
+     [
+      -333.4,
+      -144.28
+     ],
+     [
+      -538.96,
+      -240.66
+     ]
+    ]
+   ],
+   "edificios": [
+    {
+     "id": "osm-way-424472061",
+     "nombre": "Construcción sin identificar",
+     "identificado": false,
+     "osm": [
+      "way/424472061"
+     ],
+     "pisos": 2,
+     "pisosFuente": "Estimado; sin dato de niveles"
+    },
+    {
+     "id": "osm-way-424472062",
+     "nombre": "Construcción sin identificar",
+     "identificado": false,
+     "osm": [
+      "way/424472062"
+     ],
+     "pisos": 1,
+     "pisosFuente": "Estimado; construcción de menos de 150 m²"
+    },
+    {
+     "id": "osm-way-424472063",
+     "nombre": "Establo de Burros (nombre en OSM)",
+     "identificado": false,
+     "osm": [
+      "way/424472063"
+     ],
+     "pisos": 1,
+     "pisosFuente": "Estimado; construcción de menos de 150 m²"
+    }
+   ],
+   "superficies": [
+    {
+     "tipo": "cancha",
+     "osm": "way/293808669"
+    },
+    {
+     "tipo": "cancha",
+     "osm": "way/293808670"
+    },
+    {
+     "tipo": "pista",
+     "osm": "way/952803463"
+    }
+   ],
+   "piezas": [],
+   "caminos": 2,
+   "arboles": 18,
+   "fuenteArboles": "Esri World Imagery (estimado)"
+  },
+  {
+   "id": "Z19",
+   "superficie": 34250,
+   "centro": [
+    -204.06,
+    -174.22
+   ],
+   "poligonos": [
+    [
+     [
+      -263.77,
+      -292.8
+     ],
+     [
+      -74.72,
+      -204.16
+     ],
+     [
+      -144.36,
+      -55.64
+     ],
+     [
+      -333.4,
+      -144.28
+     ]
+    ]
+   ],
+   "edificios": [
+    {
+     "id": "osm-way-1541972844",
+     "nombre": "Establo Burros IPN (nombre en OSM)",
+     "identificado": false,
+     "osm": [
+      "way/1541972844"
+     ],
+     "pisos": 1,
+     "pisosFuente": "building:levels=1 en OSM"
+    }
+   ],
+   "superficies": [
+    {
+     "tipo": "pista",
+     "osm": "way/952803463"
+    },
+    {
+     "tipo": "cancha",
+     "osm": "way/1541838606"
+    }
+   ],
+   "piezas": [],
+   "caminos": 0,
+   "arboles": 4,
+   "fuenteArboles": "Esri World Imagery (estimado)"
+  },
+  {
+   "id": "Z20",
+   "superficie": 34250,
+   "centro": [
+    -15.01,
+    -85.58
+   ],
+   "poligonos": [
+    [
+     [
+      -74.72,
+      -204.16
+     ],
+     [
+      114.33,
+      -115.52
+     ],
+     [
+      44.69,
+      33
+     ],
+     [
+      -144.36,
+      -55.64
+     ]
+    ]
+   ],
+   "edificios": [
+    {
+     "id": "burros",
+     "nombre": "Burros Blancos · instalaciones",
+     "identificado": true,
+     "osm": [
+      "way/293808191"
+     ],
+     "pisos": 2,
+     "pisosFuente": "Estimado; sin dato de niveles"
+    },
+    {
+     "id": "osm-way-1541972845",
+     "nombre": "Construcción sin identificar",
+     "identificado": false,
+     "osm": [
+      "way/1541972845"
+     ],
+     "pisos": 1,
+     "pisosFuente": "Estimado; construcción de menos de 150 m²"
+    },
+    {
+     "id": "osm-way-1541972846",
+     "nombre": "Construcción sin identificar",
+     "identificado": false,
+     "osm": [
+      "way/1541972846"
+     ],
+     "pisos": 1,
+     "pisosFuente": "Estimado; construcción de menos de 150 m²"
+    }
+   ],
+   "superficies": [
+    {
+     "tipo": "cancha",
+     "osm": "way/293808190"
+    }
+   ],
+   "piezas": [],
+   "caminos": 5,
+   "arboles": 24,
+   "fuenteArboles": "Esri World Imagery (estimado)"
+  },
+  {
+   "id": "Z21",
+   "superficie": 34250,
+   "centro": [
+    174.03,
+    3.06
+   ],
+   "poligonos": [
+    [
+     [
+      114.33,
+      -115.52
+     ],
+     [
+      303.38,
+      -26.88
+     ],
+     [
+      233.74,
+      121.64
+     ],
+     [
+      44.69,
+      33
+     ]
+    ]
+   ],
+   "edificios": [
+    {
+     "id": "osm-way-359873611",
+     "nombre": "Construcción sin identificar",
+     "identificado": false,
+     "osm": [
+      "way/359873611"
+     ],
+     "pisos": 2,
+     "pisosFuente": "building:levels=2 en OSM"
+    },
+    {
+     "id": "osm-way-359873612",
+     "nombre": "Construcción sin identificar",
+     "identificado": false,
+     "osm": [
+      "way/359873612"
+     ],
+     "pisos": 2,
+     "pisosFuente": "building:levels=2 en OSM"
+    }
+   ],
+   "superficies": [
+    {
+     "tipo": "pista",
+     "osm": "relation/5357073"
+    },
+    {
+     "tipo": "jardin",
+     "osm": "way/80026629"
+    },
+    {
+     "tipo": "cancha",
+     "osm": "way/293808118"
+    },
+    {
+     "tipo": "cancha",
+     "osm": "way/621732228"
+    }
+   ],
+   "piezas": [],
+   "caminos": 7,
+   "arboles": 14,
+   "fuenteArboles": "Esri World Imagery (estimado)"
+  },
+  {
+   "id": "Z22",
+   "superficie": 34250,
+   "centro": [
+    363.08,
+    91.7
+   ],
+   "poligonos": [
+    [
+     [
+      303.38,
+      -26.88
+     ],
+     [
+      492.43,
+      61.76
+     ],
+     [
+      422.79,
+      210.29
+     ],
+     [
+      233.74,
+      121.64
+     ]
+    ]
+   ],
+   "edificios": [
+    {
+     "id": "cheyennes",
+     "nombre": "Gimnasio de los Cheyennes",
+     "identificado": true,
+     "osm": [
+      "way/293808112"
+     ],
+     "pisos": 1,
+     "pisosFuente": "building:levels=1 en OSM"
+    }
+   ],
+   "superficies": [
+    {
+     "tipo": "jardin",
+     "osm": "way/80026629"
+    },
+    {
+     "tipo": "cancha",
+     "osm": "way/293808113"
+    },
+    {
+     "tipo": "cancha",
+     "osm": "way/293808114"
+    },
+    {
+     "tipo": "cancha",
+     "osm": "way/293808115"
+    },
+    {
+     "tipo": "cancha",
+     "osm": "way/293808118"
+    },
+    {
+     "tipo": "cancha",
+     "osm": "way/293808119"
+    }
+   ],
+   "piezas": [],
+   "caminos": 18,
+   "arboles": 49,
+   "fuenteArboles": "Esri World Imagery (estimado)"
+  },
+  {
+   "id": "Z23",
+   "superficie": 34250,
+   "centro": [
+    552.13,
+    180.35
+   ],
+   "poligonos": [
+    [
+     [
+      492.43,
+      61.76
+     ],
+     [
+      681.47,
+      150.41
+     ],
+     [
+      611.83,
+      298.93
+     ],
+     [
+      422.79,
+      210.29
+     ]
+    ]
+   ],
+   "edificios": [
+    {
+     "id": "edificio-4",
+     "nombre": "ESIME · Edificio 4",
+     "identificado": true,
+     "osm": [
+      "way/293804633"
+     ],
+     "pisos": 3,
+     "pisosFuente": "building:levels=3 en OSM"
+    },
+    {
+     "id": "edificio-5",
+     "nombre": "ESIME · Edificio 5",
+     "identificado": true,
+     "osm": [
+      "way/293804634"
+     ],
+     "pisos": 3,
+     "pisosFuente": "building:levels=3 en OSM"
+    },
+    {
+     "id": "edificio-6",
+     "nombre": "ESIQIE · Edificio 6",
+     "identificado": true,
+     "osm": [
+      "way/293804730"
+     ],
+     "pisos": 2,
+     "pisosFuente": "Estimado; sin dato de niveles"
+    },
+    {
+     "id": "osm-way-293884326",
+     "nombre": "Cafetería 4 (nombre en OSM)",
+     "identificado": false,
+     "osm": [
+      "way/293884326"
+     ],
+     "pisos": 2,
+     "pisosFuente": "Estimado; sin dato de niveles"
+    },
+    {
+     "id": "osm-way-293884328",
+     "nombre": "Cafetería 6 (nombre en OSM)",
+     "identificado": false,
+     "osm": [
+      "way/293884328"
+     ],
+     "pisos": 2,
+     "pisosFuente": "Estimado; sin dato de niveles"
+    }
+   ],
+   "superficies": [],
+   "piezas": [],
+   "caminos": 28,
+   "arboles": 39,
+   "fuenteArboles": "Esri World Imagery (estimado)"
+  },
+  {
+   "id": "Z24",
+   "superficie": 34250,
+   "centro": [
+    740.19,
+    272.82
+   ],
+   "poligonos": [
+    [
+     [
+      681.47,
+      150.41
+     ],
+     [
+      854.54,
+      231.55
+     ],
+     [
+      841.58,
+      244.98
+     ],
+     [
+      830.89,
+      297.33
+     ],
+     [
+      838.77,
+      320.56
+     ],
+     [
+      826.63,
+      399.64
+     ],
+     [
+      611.83,
+      298.93
+     ]
+    ]
+   ],
+   "edificios": [
+    {
+     "id": "edificio-4",
+     "nombre": "ESIME · Edificio 4",
+     "identificado": true,
+     "osm": [
+      "way/293804633"
+     ],
+     "pisos": 3,
+     "pisosFuente": "building:levels=3 en OSM"
+    },
+    {
+     "id": "edificio-z",
+     "nombre": "Edificio Z · ESIME y ESIQIE",
+     "identificado": true,
+     "osm": [
+      "way/293805608"
+     ],
+     "pisos": 2,
+     "pisosFuente": "Estimado; sin dato de niveles"
+    },
+    {
+     "id": "esit",
+     "nombre": "Escuela Superior de Ingeniería Textil",
+     "identificado": true,
+     "osm": [
+      "way/293806675"
+     ],
+     "pisos": 2,
+     "pisosFuente": "Estimado; sin dato de niveles"
+    },
+    {
+     "id": "laboratorios",
+     "nombre": "ESIME · Laboratorios Pesados",
+     "identificado": true,
+     "osm": [
+      "way/293804734"
+     ],
+     "pisos": 2,
+     "pisosFuente": "Estimado; sin dato de niveles"
+    },
+    {
+     "id": "osm-way-168083467",
+     "nombre": "Construcción sin identificar",
+     "identificado": false,
+     "osm": [
+      "way/168083467"
+     ],
+     "pisos": 2,
+     "pisosFuente": "Estimado; sin dato de niveles"
+    },
+    {
+     "id": "osm-way-293884326",
+     "nombre": "Cafetería 4 (nombre en OSM)",
+     "identificado": false,
+     "osm": [
+      "way/293884326"
+     ],
+     "pisos": 2,
+     "pisosFuente": "Estimado; sin dato de niveles"
+    },
+    {
+     "id": "osm-way-526837148",
+     "nombre": "Construcción sin identificar",
+     "identificado": false,
+     "osm": [
+      "way/526837148"
+     ],
+     "pisos": 1,
+     "pisosFuente": "Estimado; construcción de menos de 150 m²"
+    }
+   ],
+   "superficies": [],
+   "piezas": [],
+   "caminos": 14,
+   "arboles": 50,
+   "fuenteArboles": "Esri World Imagery (estimado)"
+  },
+  {
+   "id": "Z25",
+   "superficie": 34250,
+   "centro": [
+    -720.02,
+    -230.35
+   ],
+   "poligonos": [
+    [
+     [
+      -846.94,
+      -194.79
+     ],
+     [
+      -773.06,
+      -350.42
+     ],
+     [
+      -593.42,
+      -266.2
+     ],
+     [
+      -666.56,
+      -110.21
+     ]
+    ]
+   ],
+   "edificios": [
+    {
+     "id": "cic",
+     "nombre": "Centro de Investigación en Computación",
+     "identificado": true,
+     "osm": [
+      "way/293808590"
+     ],
+     "pisos": 2,
+     "pisosFuente": "Estimado; sin dato de niveles"
+    },
+    {
+     "id": "cidetec",
+     "nombre": "Centro de Innovación y Desarrollo Tecnológico en Cómputo",
+     "identificado": true,
+     "osm": [
+      "way/293808589"
+     ],
+     "pisos": 3,
+     "pisosFuente": "building:levels=3 en OSM"
+    },
+    {
+     "id": "osm-way-293808593",
+     "nombre": "Laboratorios (nombre en OSM)",
+     "identificado": false,
+     "osm": [
+      "way/293808593"
+     ],
+     "pisos": 3,
+     "pisosFuente": "building:levels=3 en OSM"
+    },
+    {
+     "id": "osm-way-293808596",
+     "nombre": "Edificio 1 (nombre en OSM)",
+     "identificado": false,
+     "osm": [
+      "way/293808596"
+     ],
+     "pisos": 3,
+     "pisosFuente": "building:levels=3 en OSM"
+    },
+    {
+     "id": "osm-way-293808598",
+     "nombre": "Edificio 2 (nombre en OSM)",
+     "identificado": false,
+     "osm": [
+      "way/293808598"
+     ],
+     "pisos": 3,
+     "pisosFuente": "building:levels=3 en OSM"
+    },
+    {
+     "id": "osm-way-753788860",
+     "nombre": "Construcción sin identificar",
+     "identificado": false,
+     "osm": [
+      "way/753788860"
+     ],
+     "pisos": 2,
+     "pisosFuente": "Estimado; sin dato de niveles"
+    },
+    {
+     "id": "osm-way-1046691114",
+     "nombre": "Edificio 3 (nombre en OSM)",
+     "identificado": false,
+     "osm": [
+      "way/1046691114"
+     ],
+     "pisos": 2,
+     "pisosFuente": "building:levels=2 en OSM"
+    },
+    {
+     "id": "osm-way-1088051103",
+     "nombre": "Edificio 4 (nombre en OSM)",
+     "identificado": false,
+     "osm": [
+      "way/1088051103"
+     ],
+     "pisos": 2,
+     "pisosFuente": "building:levels=2 en OSM"
+    }
+   ],
+   "superficies": [
+    {
+     "tipo": "cancha",
+     "osm": "way/293808594"
+    },
+    {
+     "tipo": "estacionamiento",
+     "osm": "way/1034905043"
+    },
+    {
+     "tipo": "estacionamiento",
+     "osm": "way/1034905044"
+    },
+    {
+     "tipo": "jardin",
+     "osm": "way/1301461438"
+    }
+   ],
+   "piezas": [],
+   "caminos": 26,
+   "arboles": 21,
+   "fuenteArboles": "Esri World Imagery (estimado)"
+  },
+  {
+   "id": "Z26",
+   "superficie": 34250,
+   "centro": [
+    -539.99,
+    -146
+   ],
+   "poligonos": [
+    [
+     [
+      -593.42,
+      -266.2
+     ],
+     [
+      -413.42,
+      -181.8
+     ],
+     [
+      -486.56,
+      -25.81
+     ],
+     [
+      -666.56,
+      -110.21
+     ]
+    ]
+   ],
+   "edificios": [],
+   "superficies": [
+    {
+     "tipo": "estacionamiento",
+     "osm": "way/424472060"
+    },
+    {
+     "tipo": "cancha",
+     "osm": "way/552987135"
+    },
+    {
+     "tipo": "pista",
+     "osm": "way/952803463"
+    },
+    {
+     "tipo": "estacionamiento",
+     "osm": "way/1034905044"
+    }
+   ],
+   "piezas": [],
+   "caminos": 13,
+   "arboles": 50,
+   "fuenteArboles": "Esri World Imagery (estimado)"
+  },
+  {
+   "id": "Z27",
+   "superficie": 34250,
+   "centro": [
+    -359.98,
+    -61.6
+   ],
+   "poligonos": [
+    [
+     [
+      -413.42,
+      -181.8
+     ],
+     [
+      -233.41,
+      -97.39
+     ],
+     [
+      -306.55,
+      58.59
+     ],
+     [
+      -486.56,
+      -25.81
+     ]
+    ]
+   ],
+   "edificios": [],
+   "superficies": [
+    {
+     "tipo": "pista",
+     "osm": "way/952803463"
+    },
+    {
+     "tipo": "cancha",
+     "osm": "way/1541838606"
+    }
+   ],
+   "piezas": [],
+   "caminos": 2,
+   "arboles": 0,
+   "fuenteArboles": "Esri World Imagery (estimado)"
+  },
+  {
+   "id": "Z28",
+   "superficie": 34250,
+   "centro": [
+    -179.98,
+    22.8
+   ],
+   "poligonos": [
+    [
+     [
+      -233.41,
+      -97.39
+     ],
+     [
+      -53.41,
+      -12.99
+     ],
+     [
+      -126.55,
+      142.99
+     ],
+     [
+      -306.55,
+      58.59
+     ]
+    ]
+   ],
+   "edificios": [],
+   "superficies": [
+    {
+     "tipo": "cancha",
+     "osm": "way/293808186"
+    },
+    {
+     "tipo": "cancha",
+     "osm": "way/293808190"
+    },
+    {
+     "tipo": "pista",
+     "osm": "way/952803463"
+    }
+   ],
+   "piezas": [],
+   "caminos": 1,
+   "arboles": 6,
+   "fuenteArboles": "Esri World Imagery (estimado)"
+  },
+  {
+   "id": "Z29",
+   "superficie": 34250,
+   "centro": [
+    0.03,
+    107.2
+   ],
+   "poligonos": [
+    [
+     [
+      -53.41,
+      -12.99
+     ],
+     [
+      126.6,
+      71.41
+     ],
+     [
+      53.46,
+      227.39
+     ],
+     [
+      -126.55,
+      142.99
+     ]
+    ]
+   ],
+   "edificios": [
+    {
+     "id": "atletismo",
+     "nombre": "Gimnasio de Atletismo",
+     "identificado": true,
+     "osm": [
+      "way/421189792"
+     ],
+     "pisos": 2,
+     "pisosFuente": "Estimado; sin dato de niveles"
+    },
+    {
+     "id": "ciclopista",
+     "nombre": "Ciclopista · edificio",
+     "identificado": true,
+     "osm": [
+      "way/293808377"
+     ],
+     "pisos": 2,
+     "pisosFuente": "Estimado; sin dato de niveles"
+    },
+    {
+     "id": "osm-way-359873612",
+     "nombre": "Construcción sin identificar",
+     "identificado": false,
+     "osm": [
+      "way/359873612"
+     ],
+     "pisos": 2,
+     "pisosFuente": "building:levels=2 en OSM"
+    }
+   ],
+   "superficies": [
+    {
+     "tipo": "pista",
+     "osm": "relation/5357073"
+    },
+    {
+     "tipo": "jardin",
+     "osm": "way/80026629"
+    },
+    {
+     "tipo": "cancha",
+     "osm": "way/168087244"
+    },
+    {
+     "tipo": "cancha",
+     "osm": "way/293808187"
+    },
+    {
+     "tipo": "cancha",
+     "osm": "way/293808188"
+    },
+    {
+     "tipo": "cancha",
+     "osm": "way/293808189"
+    },
+    {
+     "tipo": "estacionamiento",
+     "osm": "way/424472088"
+    }
+   ],
+   "piezas": [],
+   "caminos": 7,
+   "arboles": 41,
+   "fuenteArboles": "Esri World Imagery (estimado)"
+  },
+  {
+   "id": "Z30",
+   "superficie": 34250,
+   "centro": [
+    180.03,
+    191.6
+   ],
+   "poligonos": [
+    [
+     [
+      126.6,
+      71.41
+     ],
+     [
+      306.6,
+      155.81
+     ],
+     [
+      233.47,
+      311.79
+     ],
+     [
+      53.46,
+      227.39
+     ]
+    ]
+   ],
+   "edificios": [
+    {
+     "id": "dojo",
+     "nombre": "Dojo Zacatenco",
+     "identificado": true,
+     "osm": [
+      "way/1355849196"
+     ],
+     "pisos": 2,
+     "pisosFuente": "Estimado; sin dato de niveles"
+    },
+    {
+     "id": "osm-way-421576236",
+     "nombre": "Construcción sin identificar",
+     "identificado": false,
+     "osm": [
+      "way/421576236"
+     ],
+     "pisos": 2,
+     "pisosFuente": "Estimado; sin dato de niveles"
+    }
+   ],
+   "superficies": [
+    {
+     "tipo": "pista",
+     "osm": "relation/5357073"
+    },
+    {
+     "tipo": "jardin",
+     "osm": "way/80026629"
+    },
+    {
+     "tipo": "cancha",
+     "osm": "way/168087244"
+    },
+    {
+     "tipo": "alberca",
+     "osm": "way/293807733"
+    },
+    {
+     "tipo": "cancha",
+     "osm": "way/293808110"
+    },
+    {
+     "tipo": "estacionamiento",
+     "osm": "way/424472088"
+    },
+    {
+     "tipo": "jardin",
+     "osm": "way/1361579682"
+    },
+    {
+     "tipo": "jardin",
+     "osm": "way/1361579683"
+    }
+   ],
+   "piezas": [],
+   "caminos": 11,
+   "arboles": 10,
+   "fuenteArboles": "Esri World Imagery (estimado)"
+  },
+  {
+   "id": "Z31",
+   "superficie": 34250,
+   "centro": [
+    360.04,
+    276
+   ],
+   "poligonos": [
+    [
+     [
+      306.6,
+      155.81
+     ],
+     [
+      486.61,
+      240.21
+     ],
+     [
+      413.47,
+      396.19
+     ],
+     [
+      233.47,
+      311.79
+     ]
+    ]
+   ],
+   "edificios": [
+    {
+     "id": "osm-way-421576236",
+     "nombre": "Construcción sin identificar",
+     "identificado": false,
+     "osm": [
+      "way/421576236"
+     ],
+     "pisos": 2,
+     "pisosFuente": "Estimado; sin dato de niveles"
+    }
+   ],
+   "superficies": [
+    {
+     "tipo": "jardin",
+     "osm": "way/80026629"
+    },
+    {
+     "tipo": "alberca",
+     "osm": "way/293807733"
+    },
+    {
+     "tipo": "cancha",
+     "osm": "way/293808108"
+    },
+    {
+     "tipo": "cancha",
+     "osm": "way/293808109"
+    },
+    {
+     "tipo": "cancha",
+     "osm": "way/293808110"
+    },
+    {
+     "tipo": "cancha",
+     "osm": "way/293808113"
+    },
+    {
+     "tipo": "estacionamiento",
+     "osm": "way/421589672"
+    },
+    {
+     "tipo": "cancha",
+     "osm": "way/1361579684"
+    },
+    {
+     "tipo": "cancha",
+     "osm": "way/1361579685"
+    },
+    {
+     "tipo": "cancha",
+     "osm": "way/1361579686"
+    },
+    {
+     "tipo": "estacionamiento",
+     "osm": "way/1543104396"
+    }
+   ],
+   "piezas": [],
+   "caminos": 24,
+   "arboles": 44,
+   "fuenteArboles": "Esri World Imagery (estimado)"
+  },
+  {
+   "id": "Z32",
+   "superficie": 34250,
+   "centro": [
+    540.04,
+    360.4
+   ],
+   "poligonos": [
+    [
+     [
+      486.61,
+      240.21
+     ],
+     [
+      666.61,
+      324.61
+     ],
+     [
+      593.48,
+      480.59
+     ],
+     [
+      413.47,
+      396.19
+     ]
+    ]
+   ],
+   "edificios": [
+    {
+     "id": "edificio-2",
+     "nombre": "ESIME · Edificio 2",
+     "identificado": true,
+     "osm": [
+      "way/293804631"
+     ],
+     "pisos": 3,
+     "pisosFuente": "building:levels=3 en OSM"
+    },
+    {
+     "id": "edificio-3",
+     "nombre": "ESIME · Edificio 3",
+     "identificado": true,
+     "osm": [
+      "way/293804632"
+     ],
+     "pisos": 3,
+     "pisosFuente": "building:levels=3 en OSM"
+    },
+    {
+     "id": "edificio-4",
+     "nombre": "ESIME · Edificio 4",
+     "identificado": true,
+     "osm": [
+      "way/293804633"
+     ],
+     "pisos": 3,
+     "pisosFuente": "building:levels=3 en OSM"
+    },
+    {
+     "id": "edificio-z",
+     "nombre": "Edificio Z · ESIME y ESIQIE",
+     "identificado": true,
+     "osm": [
+      "way/293805608"
+     ],
+     "pisos": 2,
+     "pisosFuente": "Estimado; sin dato de niveles"
+    },
+    {
+     "id": "osm-way-293884321",
+     "nombre": "Cafetería 2 (nombre en OSM)",
+     "identificado": false,
+     "osm": [
+      "way/293884321"
+     ],
+     "pisos": 2,
+     "pisosFuente": "Estimado; sin dato de niveles"
+    },
+    {
+     "id": "osm-way-293884324",
+     "nombre": "Cafetería 3 (nombre en OSM)",
+     "identificado": false,
+     "osm": [
+      "way/293884324"
+     ],
+     "pisos": 2,
+     "pisosFuente": "Estimado; sin dato de niveles"
+    },
+    {
+     "id": "osm-way-293884326",
+     "nombre": "Cafetería 4 (nombre en OSM)",
+     "identificado": false,
+     "osm": [
+      "way/293884326"
+     ],
+     "pisos": 2,
+     "pisosFuente": "Estimado; sin dato de niveles"
+    }
+   ],
+   "superficies": [
+    {
+     "tipo": "estacionamiento",
+     "osm": "way/421589672"
+    },
+    {
+     "tipo": "estacionamiento",
+     "osm": "way/1543104396"
+    }
+   ],
+   "piezas": [],
+   "caminos": 23,
+   "arboles": 39,
+   "fuenteArboles": "Esri World Imagery (estimado)"
+  },
+  {
+   "id": "Z33",
+   "superficie": 34250,
+   "centro": [
+    719.05,
+    447.91
+   ],
+   "poligonos": [
+    [
+     [
+      666.61,
+      324.61
+     ],
+     [
+      826.63,
+      399.64
+     ],
+     [
+      826.39,
+      401.2
+     ],
+     [
+      811.75,
+      475.78
+     ],
+     [
+      796.27,
+      563.73
+     ],
+     [
+      792.49,
+      573.91
+     ],
+     [
+      593.48,
+      480.59
+     ]
+    ]
+   ],
+   "edificios": [
+    {
+     "id": "dae",
+     "nombre": "Dirección de Administración Escolar",
+     "identificado": true,
+     "osm": [
+      "way/293807729"
+     ],
+     "pisos": 2,
+     "pisosFuente": "Estimado; sin dato de niveles"
+    },
+    {
+     "id": "edificio-z",
+     "nombre": "Edificio Z · ESIME y ESIQIE",
+     "identificado": true,
+     "osm": [
+      "way/293805608"
+     ],
+     "pisos": 2,
+     "pisosFuente": "Estimado; sin dato de niveles"
+    },
+    {
+     "id": "laboratorios",
+     "nombre": "ESIME · Laboratorios Pesados",
+     "identificado": true,
+     "osm": [
+      "way/293804734"
+     ],
+     "pisos": 2,
+     "pisosFuente": "Estimado; sin dato de niveles"
+    },
+    {
+     "id": "osm-way-168083468",
+     "nombre": "Laboratorios ISISA (nombre en OSM)",
+     "identificado": false,
+     "osm": [
+      "way/168083468"
+     ],
+     "pisos": 2,
+     "pisosFuente": "Estimado; sin dato de niveles"
+    }
+   ],
+   "superficies": [],
+   "piezas": [],
+   "caminos": 18,
+   "arboles": 50,
+   "fuenteArboles": "Esri World Imagery (estimado)"
+  },
+  {
+   "id": "Z34",
+   "superficie": 34250,
+   "centro": [
+    -777.16,
+    -78.75
+   ],
+   "poligonos": [
+    [
+     [
+      -727.31,
+      24.5
+     ],
+     [
+      -790.56,
+      -2.73
+     ],
+     [
+      -905.01,
+      -52
+     ],
+     [
+      -905.55,
+      -52.23
+     ],
+     [
+      -910.01,
+      -54.16
+     ],
+     [
+      -913.08,
+      -55.47
+     ],
+     [
+      -846.94,
+      -194.79
+     ],
+     [
+      -641.59,
+      -98.51
+     ],
+     [
+      -705.44,
+      37.67
+     ],
+     [
+      -720.15,
+      28.82
+     ]
+    ]
+   ],
+   "edificios": [
+    {
+     "id": "cic",
+     "nombre": "Centro de Investigación en Computación",
+     "identificado": true,
+     "osm": [
+      "way/293808590"
+     ],
+     "pisos": 2,
+     "pisosFuente": "Estimado; sin dato de niveles"
+    },
+    {
+     "id": "cidetec",
+     "nombre": "Centro de Innovación y Desarrollo Tecnológico en Cómputo",
+     "identificado": true,
+     "osm": [
+      "way/293808589"
+     ],
+     "pisos": 3,
+     "pisosFuente": "building:levels=3 en OSM"
+    },
+    {
+     "id": "cocendi",
+     "nombre": "Coordinación de Centros de Desarrollo Infantil",
+     "identificado": true,
+     "osm": [
+      "way/423031206"
+     ],
+     "pisos": 2,
+     "pisosFuente": "Estimado; sin dato de niveles"
+    },
+    {
+     "id": "osm-way-423031207",
+     "nombre": "Construcción sin identificar",
+     "identificado": false,
+     "osm": [
+      "way/423031207"
+     ],
+     "pisos": 2,
+     "pisosFuente": "Estimado; sin dato de niveles"
+    },
+    {
+     "id": "osm-way-423031208",
+     "nombre": "Construcción sin identificar",
+     "identificado": false,
+     "osm": [
+      "way/423031208"
+     ],
+     "pisos": 2,
+     "pisosFuente": "Estimado; sin dato de niveles"
+    },
+    {
+     "id": "osm-way-423031209",
+     "nombre": "Construcción sin identificar",
+     "identificado": false,
+     "osm": [
+      "way/423031209"
+     ],
+     "pisos": 2,
+     "pisosFuente": "Estimado; sin dato de niveles"
+    },
+    {
+     "id": "osm-way-423031210",
+     "nombre": "Construcción sin identificar",
+     "identificado": false,
+     "osm": [
+      "way/423031210"
+     ],
+     "pisos": 2,
+     "pisosFuente": "Estimado; sin dato de niveles"
+    },
+    {
+     "id": "osm-way-423031211",
+     "nombre": "Construcción sin identificar",
+     "identificado": false,
+     "osm": [
+      "way/423031211"
+     ],
+     "pisos": 2,
+     "pisosFuente": "Estimado; sin dato de niveles"
+    },
+    {
+     "id": "osm-way-423031212",
+     "nombre": "Construcción sin identificar",
+     "identificado": false,
+     "osm": [
+      "way/423031212"
+     ],
+     "pisos": 2,
+     "pisosFuente": "Estimado; sin dato de niveles"
+    },
+    {
+     "id": "osm-way-423031213",
+     "nombre": "Construcción sin identificar",
+     "identificado": false,
+     "osm": [
+      "way/423031213"
+     ],
+     "pisos": 2,
+     "pisosFuente": "Estimado; sin dato de niveles"
+    },
+    {
+     "id": "osm-way-423031214",
+     "nombre": "Construcción sin identificar",
+     "identificado": false,
+     "osm": [
+      "way/423031214"
+     ],
+     "pisos": 2,
+     "pisosFuente": "Estimado; sin dato de niveles"
+    },
+    {
+     "id": "osm-way-423031215",
+     "nombre": "Construcción sin identificar",
+     "identificado": false,
+     "osm": [
+      "way/423031215"
+     ],
+     "pisos": 2,
+     "pisosFuente": "Estimado; sin dato de niveles"
+    }
+   ],
+   "superficies": [
+    {
+     "tipo": "cancha",
+     "osm": "way/552988355"
+    },
+    {
+     "tipo": "estacionamiento",
+     "osm": "way/1034905044"
+    }
+   ],
+   "piezas": [],
+   "caminos": 9,
+   "arboles": 33,
+   "fuenteArboles": "Esri World Imagery (estimado)"
+  },
+  {
+   "id": "Z35",
+   "superficie": 34250,
+   "centro": [
+    -578.45,
+    21.38
+   ],
+   "poligonos": [
+    [
+     [
+      -641.59,
+      -98.51
+     ],
+     [
+      -451.34,
+      -9.3
+     ],
+     [
+      -524.82,
+      147.42
+     ],
+     [
+      -603.92,
+      110.33
+     ],
+     [
+      -598.92,
+      99.66
+     ],
+     [
+      -590.2,
+      90.69
+     ],
+     [
+      -595.56,
+      87.09
+     ],
+     [
+      -601.5,
+      98.22
+     ],
+     [
+      -653.53,
+      68.88
+     ],
+     [
+      -671.31,
+      58.2
+     ],
+     [
+      -705.44,
+      37.67
+     ]
+    ]
+   ],
+   "edificios": [
+    {
+     "id": "osm-way-293808588",
+     "nombre": "Bioquímica (nombre en OSM)",
+     "identificado": false,
+     "osm": [
+      "way/293808588"
+     ],
+     "pisos": 2,
+     "pisosFuente": "building:levels=2 en OSM"
+    },
+    {
+     "id": "osm-way-1541838613",
+     "nombre": "Construcción sin identificar",
+     "identificado": false,
+     "osm": [
+      "way/1541838613"
+     ],
+     "pisos": 2,
+     "pisosFuente": "Estimado; sin dato de niveles"
+    },
+    {
+     "id": "osm-way-1541838614",
+     "nombre": "Construcción sin identificar",
+     "identificado": false,
+     "osm": [
+      "way/1541838614"
+     ],
+     "pisos": 2,
+     "pisosFuente": "Estimado; sin dato de niveles"
+    }
+   ],
+   "superficies": [
+    {
+     "tipo": "pista",
+     "osm": "way/952803463"
+    },
+    {
+     "tipo": "cancha",
+     "osm": "way/1541838612"
+    },
+    {
+     "tipo": "jardin",
+     "osm": "way/1541838623"
+    },
+    {
+     "tipo": "jardin",
+     "osm": "way/1541972842"
+    }
+   ],
+   "piezas": [],
+   "caminos": 21,
+   "arboles": 41,
+   "fuenteArboles": "Esri World Imagery (estimado)"
+  },
+  {
+   "id": "Z36",
+   "superficie": 34250,
+   "centro": [
+    -398.5,
+    111.06
+   ],
+   "poligonos": [
+    [
+     [
+      -451.34,
+      -9.3
+     ],
+     [
+      -272.18,
+      74.7
+     ],
+     [
+      -345.67,
+      231.42
+     ],
+     [
+      -524.82,
+      147.42
+     ]
+    ]
+   ],
+   "edificios": [
+    {
+     "id": "osm-way-293808588",
+     "nombre": "Bioquímica (nombre en OSM)",
+     "identificado": false,
+     "osm": [
+      "way/293808588"
+     ],
+     "pisos": 2,
+     "pisosFuente": "building:levels=2 en OSM"
+    },
+    {
+     "id": "osm-way-1390572463",
+     "nombre": "Construcción sin identificar",
+     "identificado": false,
+     "osm": [
+      "way/1390572463"
+     ],
+     "pisos": 1,
+     "pisosFuente": "Estimado; construcción de menos de 150 m²"
+    },
+    {
+     "id": "osm-way-1390572464",
+     "nombre": "Construcción sin identificar",
+     "identificado": false,
+     "osm": [
+      "way/1390572464"
+     ],
+     "pisos": 1,
+     "pisosFuente": "Estimado; construcción de menos de 150 m²"
+    },
+    {
+     "id": "osm-way-1390572465",
+     "nombre": "Construcción sin identificar",
+     "identificado": false,
+     "osm": [
+      "way/1390572465"
+     ],
+     "pisos": 1,
+     "pisosFuente": "Estimado; construcción de menos de 150 m²"
+    },
+    {
+     "id": "osm-way-1390572466",
+     "nombre": "Construcción sin identificar",
+     "identificado": false,
+     "osm": [
+      "way/1390572466"
+     ],
+     "pisos": 1,
+     "pisosFuente": "Estimado; construcción de menos de 150 m²"
+    },
+    {
+     "id": "osm-way-1390572467",
+     "nombre": "Construcción sin identificar",
+     "identificado": false,
+     "osm": [
+      "way/1390572467"
+     ],
+     "pisos": 1,
+     "pisosFuente": "Estimado; construcción de menos de 150 m²"
+    },
+    {
+     "id": "osm-way-1390572468",
+     "nombre": "Construcción sin identificar",
+     "identificado": false,
+     "osm": [
+      "way/1390572468"
+     ],
+     "pisos": 1,
+     "pisosFuente": "Estimado; construcción de menos de 150 m²"
+    },
+    {
+     "id": "osm-way-1390572469",
+     "nombre": "Construcción sin identificar",
+     "identificado": false,
+     "osm": [
+      "way/1390572469"
+     ],
+     "pisos": 1,
+     "pisosFuente": "Estimado; construcción de menos de 150 m²"
+    },
+    {
+     "id": "osm-way-1390572470",
+     "nombre": "Construcción sin identificar",
+     "identificado": false,
+     "osm": [
+      "way/1390572470"
+     ],
+     "pisos": 1,
+     "pisosFuente": "Estimado; construcción de menos de 150 m²"
+    },
+    {
+     "id": "osm-way-1390572471",
+     "nombre": "Construcción sin identificar",
+     "identificado": false,
+     "osm": [
+      "way/1390572471"
+     ],
+     "pisos": 1,
+     "pisosFuente": "Estimado; construcción de menos de 150 m²"
+    },
+    {
+     "id": "osm-way-1390572472",
+     "nombre": "Construcción sin identificar",
+     "identificado": false,
+     "osm": [
+      "way/1390572472"
+     ],
+     "pisos": 1,
+     "pisosFuente": "Estimado; construcción de menos de 150 m²"
+    },
+    {
+     "id": "osm-way-1390572473",
+     "nombre": "Construcción sin identificar",
+     "identificado": false,
+     "osm": [
+      "way/1390572473"
+     ],
+     "pisos": 2,
+     "pisosFuente": "Estimado; sin dato de niveles"
+    }
+   ],
+   "superficies": [
+    {
+     "tipo": "pista",
+     "osm": "way/952803463"
+    },
+    {
+     "tipo": "jardin",
+     "osm": "way/1541838623"
+    }
+   ],
+   "piezas": [],
+   "caminos": 13,
+   "arboles": 15,
+   "fuenteArboles": "Esri World Imagery (estimado)"
+  },
+  {
+   "id": "Z37",
+   "superficie": 34250,
+   "centro": [
+    -219.35,
+    195.06
+   ],
+   "poligonos": [
+    [
+     [
+      -272.18,
+      74.7
+     ],
+     [
+      -93.03,
+      158.71
+     ],
+     [
+      -166.51,
+      315.42
+     ],
+     [
+      -345.67,
+      231.42
+     ]
+    ]
+   ],
+   "edificios": [],
+   "superficies": [
+    {
+     "tipo": "cancha",
+     "osm": "way/293808186"
+    },
+    {
+     "tipo": "cancha",
+     "osm": "way/293808187"
+    },
+    {
+     "tipo": "pista",
+     "osm": "way/952803463"
+    },
+    {
+     "tipo": "estacionamiento",
+     "osm": "way/1541972849"
+    }
+   ],
+   "piezas": [],
+   "caminos": 4,
+   "arboles": 4,
+   "fuenteArboles": "Esri World Imagery (estimado)"
+  },
+  {
+   "id": "Z38",
+   "superficie": 34250,
+   "centro": [
+    -40.19,
+    279.07
+   ],
+   "poligonos": [
+    [
+     [
+      -93.03,
+      158.71
+     ],
+     [
+      86.13,
+      242.71
+     ],
+     [
+      12.65,
+      399.43
+     ],
+     [
+      -166.51,
+      315.42
+     ]
+    ]
+   ],
+   "edificios": [
+    {
+     "id": "cnmn",
+     "nombre": "Centro de Nanociencias y Micro y Nanotecnologías",
+     "identificado": true,
+     "osm": [
+      "way/293808382"
+     ],
+     "pisos": 2,
+     "pisosFuente": "Estimado; sin dato de niveles"
+    }
+   ],
+   "superficies": [
+    {
+     "tipo": "jardin",
+     "osm": "way/80026629"
+    },
+    {
+     "tipo": "cancha",
+     "osm": "way/168087244"
+    },
+    {
+     "tipo": "cancha",
+     "osm": "way/293808187"
+    },
+    {
+     "tipo": "cancha",
+     "osm": "way/293808188"
+    },
+    {
+     "tipo": "cancha",
+     "osm": "way/293808378"
+    },
+    {
+     "tipo": "cancha",
+     "osm": "way/293808379"
+    },
+    {
+     "tipo": "cancha",
+     "osm": "way/293808380"
+    },
+    {
+     "tipo": "estacionamiento",
+     "osm": "way/1541972847"
+    }
+   ],
+   "piezas": [],
+   "caminos": 11,
+   "arboles": 20,
+   "fuenteArboles": "Esri World Imagery (estimado)"
+  },
+  {
+   "id": "Z39",
+   "superficie": 34250,
+   "centro": [
+    138.97,
+    363.07
+   ],
+   "poligonos": [
+    [
+     [
+      86.13,
+      242.71
+     ],
+     [
+      265.29,
+      326.71
+     ],
+     [
+      191.81,
+      483.43
+     ],
+     [
+      12.65,
+      399.43
+     ]
+    ]
+   ],
+   "edificios": [
+    {
+     "id": "deportes",
+     "nombre": "Dirección de Actividades Deportivas",
+     "identificado": true,
+     "osm": [
+      "way/293807734"
+     ],
+     "pisos": 2,
+     "pisosFuente": "Estimado; sin dato de niveles"
+    },
+    {
+     "id": "gimnasio",
+     "nombre": "Gimnasio Central",
+     "identificado": true,
+     "osm": [
+      "way/293807737"
+     ],
+     "pisos": 3,
+     "pisosFuente": "building:levels=3 en OSM"
+    },
+    {
+     "id": "servicio-medico",
+     "nombre": "Servicio Médico Central Zacatenco",
+     "identificado": true,
+     "osm": [
+      "way/293808122"
+     ],
+     "pisos": 2,
+     "pisosFuente": "Estimado; sin dato de niveles"
+    }
+   ],
+   "superficies": [
+    {
+     "tipo": "jardin",
+     "osm": "way/80026629"
+    },
+    {
+     "tipo": "cancha",
+     "osm": "way/168087244"
+    },
+    {
+     "tipo": "cancha",
+     "osm": "way/293808110"
+    },
+    {
+     "tipo": "jardin",
+     "osm": "way/550808442"
+    }
+   ],
+   "piezas": [],
+   "caminos": 13,
+   "arboles": 34,
+   "fuenteArboles": "Esri World Imagery (estimado)"
+  },
+  {
+   "id": "Z40",
+   "superficie": 34250,
+   "centro": [
+    318.13,
+    447.08
+   ],
+   "poligonos": [
+    [
+     [
+      265.29,
+      326.71
+     ],
+     [
+      444.45,
+      410.72
+     ],
+     [
+      370.97,
+      567.44
+     ],
+     [
+      191.81,
+      483.43
+     ]
+    ]
+   ],
+   "edificios": [
+    {
+     "id": "deportes",
+     "nombre": "Dirección de Actividades Deportivas",
+     "identificado": true,
+     "osm": [
+      "way/293807734"
+     ],
+     "pisos": 2,
+     "pisosFuente": "Estimado; sin dato de niveles"
+    }
+   ],
+   "superficies": [
+    {
+     "tipo": "jardin",
+     "osm": "way/80026629"
+    },
+    {
+     "tipo": "cancha",
+     "osm": "way/293808106"
+    },
+    {
+     "tipo": "cancha",
+     "osm": "way/293808107"
+    },
+    {
+     "tipo": "cancha",
+     "osm": "way/293808108"
+    },
+    {
+     "tipo": "cancha",
+     "osm": "way/293808110"
+    },
+    {
+     "tipo": "cancha",
+     "osm": "way/293808121"
+    },
+    {
+     "tipo": "jardin",
+     "osm": "way/550808442"
+    }
+   ],
+   "piezas": [],
+   "caminos": 21,
+   "arboles": 42,
+   "fuenteArboles": "Esri World Imagery (estimado)"
+  },
+  {
+   "id": "Z41",
+   "superficie": 34250,
+   "centro": [
+    497.29,
+    531.08
+   ],
+   "poligonos": [
+    [
+     [
+      444.45,
+      410.72
+     ],
+     [
+      623.61,
+      494.72
+     ],
+     [
+      550.13,
+      651.44
+     ],
+     [
+      370.97,
+      567.44
+     ]
+    ]
+   ],
+   "edificios": [
+    {
+     "id": "centro-cultural",
+     "nombre": "Centro Cultural Jaime Torres Bodet · El Queso",
+     "identificado": true,
+     "osm": [
+      "way/293807088"
+     ],
+     "pisos": 2,
+     "pisosFuente": "Estimado; sin dato de niveles"
+    },
+    {
+     "id": "esime-zacatenco",
+     "nombre": "ESIME Zacatenco · Edificio 1",
+     "identificado": true,
+     "osm": [
+      "way/293805619"
+     ],
+     "pisos": 4,
+     "pisosFuente": "building:levels=4 en OSM"
+    },
+    {
+     "id": "osm-way-293808679",
+     "nombre": "Auditorio Ing. Alejo Peralta (nombre en OSM)",
+     "identificado": false,
+     "osm": [
+      "way/293808679"
+     ],
+     "pisos": 2,
+     "pisosFuente": "Estimado; sin dato de niveles"
+    },
+    {
+     "id": "osm-way-293884317",
+     "nombre": "La Isla (nombre en OSM)",
+     "identificado": false,
+     "osm": [
+      "way/293884317"
+     ],
+     "pisos": 2,
+     "pisosFuente": "Estimado; sin dato de niveles"
+    }
+   ],
+   "superficies": [
+    {
+     "tipo": "plaza",
+     "osm": "way/293807732"
+    }
+   ],
+   "piezas": [],
+   "caminos": 26,
+   "arboles": 50,
+   "fuenteArboles": "Esri World Imagery (estimado)"
+  },
+  {
+   "id": "Z42",
+   "superficie": 34250,
+   "centro": [
+    675.57,
+    617.74
+   ],
+   "poligonos": [
+    [
+     [
+      623.61,
+      494.72
+     ],
+     [
+      792.49,
+      573.91
+     ],
+     [
+      787.84,
+      586.4
+     ],
+     [
+      772.77,
+      608.77
+     ],
+     [
+      750.4,
+      731.91
+     ],
+     [
+      754.71,
+      747.37
+     ],
+     [
+      550.13,
+      651.44
+     ]
+    ]
+   ],
+   "edificios": [
+    {
+     "id": "biblioteca-nacional",
+     "nombre": "Biblioteca Nacional de Ciencia y Tecnología Víctor Bravo Ahuja",
+     "identificado": true,
+     "osm": [
+      "way/293807730"
+     ],
+     "pisos": 2,
+     "pisosFuente": "Estimado; sin dato de niveles"
+    },
+    {
+     "id": "dae",
+     "nombre": "Dirección de Administración Escolar",
+     "identificado": true,
+     "osm": [
+      "way/293807729"
+     ],
+     "pisos": 2,
+     "pisosFuente": "Estimado; sin dato de niveles"
+    },
+    {
+     "id": "osm-way-168083468",
+     "nombre": "Laboratorios ISISA (nombre en OSM)",
+     "identificado": false,
+     "osm": [
+      "way/168083468"
+     ],
+     "pisos": 2,
+     "pisosFuente": "Estimado; sin dato de niveles"
+    },
+    {
+     "id": "osm-way-293807735",
+     "nombre": "Librería del IPN (nombre en OSM)",
+     "identificado": false,
+     "osm": [
+      "way/293807735"
+     ],
+     "pisos": 1,
+     "pisosFuente": "Estimado; construcción de menos de 150 m²"
+    },
+    {
+     "id": "osm-way-293884317",
+     "nombre": "La Isla (nombre en OSM)",
+     "identificado": false,
+     "osm": [
+      "way/293884317"
+     ],
+     "pisos": 2,
+     "pisosFuente": "Estimado; sin dato de niveles"
+    },
+    {
+     "id": "osm-way-526095270",
+     "nombre": "Construcción sin identificar",
+     "identificado": false,
+     "osm": [
+      "way/526095270"
+     ],
+     "pisos": 2,
+     "pisosFuente": "Estimado; sin dato de niveles"
+    }
+   ],
+   "superficies": [
+    {
+     "tipo": "plaza",
+     "osm": "way/293807732"
+    },
+    {
+     "tipo": "estacionamiento",
+     "osm": "way/421589671"
+    }
+   ],
+   "piezas": [],
+   "caminos": 19,
+   "arboles": 29,
+   "fuenteArboles": "Esri World Imagery (estimado)"
+  },
+  {
+   "id": "Z43",
+   "superficie": 34250,
+   "centro": [
+    -577.02,
+    241.21
+   ],
+   "poligonos": [
+    [
+     [
+      -549.77,
+      371.81
+     ],
+     [
+      -695.97,
+      303.26
+     ],
+     [
+      -647.07,
+      202.77
+     ],
+     [
+      -623.18,
+      152.6
+     ],
+     [
+      -606.47,
+      115.76
+     ],
+     [
+      -603.92,
+      110.33
+     ],
+     [
+      -459.02,
+      178.27
+     ]
+    ]
+   ],
+   "edificios": [
+    {
+     "id": "encb-zacatenco",
+     "nombre": "ENCB Zacatenco · Edificio 15",
+     "identificado": true,
+     "osm": [
+      "way/1312941995"
+     ],
+     "pisos": 3,
+     "pisosFuente": "building:levels=3 en OSM"
+    },
+    {
+     "id": "osm-way-293808385",
+     "nombre": "Farmacia (nombre en OSM)",
+     "identificado": false,
+     "osm": [
+      "way/293808385"
+     ],
+     "pisos": 3,
+     "pisosFuente": "building:levels=3 en OSM"
+    },
+    {
+     "id": "osm-way-293808386",
+     "nombre": "Construcción sin identificar",
+     "identificado": false,
+     "osm": [
+      "way/293808386"
+     ],
+     "pisos": 3,
+     "pisosFuente": "building:levels=3 en OSM"
+    },
+    {
+     "id": "osm-way-424472077",
+     "nombre": "Construcción sin identificar",
+     "identificado": false,
+     "osm": [
+      "way/424472077"
+     ],
+     "pisos": 2,
+     "pisosFuente": "Estimado; sin dato de niveles"
+    },
+    {
+     "id": "osm-way-424472081",
+     "nombre": "Construcción sin identificar",
+     "identificado": false,
+     "osm": [
+      "way/424472081"
+     ],
+     "pisos": 2,
+     "pisosFuente": "Estimado; sin dato de niveles"
+    },
+    {
+     "id": "osm-way-1312942028",
+     "nombre": "Construcción sin identificar",
+     "identificado": false,
+     "osm": [
+      "way/1312942028"
+     ],
+     "pisos": 1,
+     "pisosFuente": "Estimado; construcción de menos de 150 m²"
+    },
+    {
+     "id": "osm-way-1312942029",
+     "nombre": "Construcción sin identificar",
+     "identificado": false,
+     "osm": [
+      "way/1312942029"
+     ],
+     "pisos": 1,
+     "pisosFuente": "Estimado; construcción de menos de 150 m²"
+    },
+    {
+     "id": "osm-way-1312942030",
+     "nombre": "Construcción sin identificar",
+     "identificado": false,
+     "osm": [
+      "way/1312942030"
+     ],
+     "pisos": 1,
+     "pisosFuente": "Estimado; construcción de menos de 150 m²"
+    },
+    {
+     "id": "osm-way-1312942032",
+     "nombre": "Construcción sin identificar",
+     "identificado": false,
+     "osm": [
+      "way/1312942032"
+     ],
+     "pisos": 1,
+     "pisosFuente": "Estimado; construcción de menos de 150 m²"
+    },
+    {
+     "id": "osm-way-1312942033",
+     "nombre": "Construcción sin identificar",
+     "identificado": false,
+     "osm": [
+      "way/1312942033"
+     ],
+     "pisos": 1,
+     "pisosFuente": "Estimado; construcción de menos de 150 m²"
+    },
+    {
+     "id": "osm-way-1312942034",
+     "nombre": "Construcción sin identificar",
+     "identificado": false,
+     "osm": [
+      "way/1312942034"
+     ],
+     "pisos": 1,
+     "pisosFuente": "Estimado; construcción de menos de 150 m²"
+    },
+    {
+     "id": "osm-way-1312942035",
+     "nombre": "Construcción sin identificar",
+     "identificado": false,
+     "osm": [
+      "way/1312942035"
+     ],
+     "pisos": 1,
+     "pisosFuente": "Estimado; construcción de menos de 150 m²"
+    },
+    {
+     "id": "osm-way-1312942036",
+     "nombre": "Construcción sin identificar",
+     "identificado": false,
+     "osm": [
+      "way/1312942036"
+     ],
+     "pisos": 1,
+     "pisosFuente": "Estimado; construcción de menos de 150 m²"
+    },
+    {
+     "id": "osm-way-1312942037",
+     "nombre": "Construcción sin identificar",
+     "identificado": false,
+     "osm": [
+      "way/1312942037"
+     ],
+     "pisos": 1,
+     "pisosFuente": "Estimado; construcción de menos de 150 m²"
+    },
+    {
+     "id": "osm-way-1312942038",
+     "nombre": "Construcción sin identificar",
+     "identificado": false,
+     "osm": [
+      "way/1312942038"
+     ],
+     "pisos": 1,
+     "pisosFuente": "Estimado; construcción de menos de 150 m²"
+    },
+    {
+     "id": "osm-way-1312942039",
+     "nombre": "Construcción sin identificar",
+     "identificado": false,
+     "osm": [
+      "way/1312942039"
+     ],
+     "pisos": 1,
+     "pisosFuente": "Estimado; construcción de menos de 150 m²"
+    },
+    {
+     "id": "osm-way-1312942040",
+     "nombre": "Construcción sin identificar",
+     "identificado": false,
+     "osm": [
+      "way/1312942040"
+     ],
+     "pisos": 1,
+     "pisosFuente": "Estimado; construcción de menos de 150 m²"
+    },
+    {
+     "id": "osm-way-1312942041",
+     "nombre": "Construcción sin identificar",
+     "identificado": false,
+     "osm": [
+      "way/1312942041"
+     ],
+     "pisos": 1,
+     "pisosFuente": "Estimado; construcción de menos de 150 m²"
+    },
+    {
+     "id": "osm-way-1312942042",
+     "nombre": "Construcción sin identificar",
+     "identificado": false,
+     "osm": [
+      "way/1312942042"
+     ],
+     "pisos": 1,
+     "pisosFuente": "Estimado; construcción de menos de 150 m²"
+    },
+    {
+     "id": "osm-way-1312942043",
+     "nombre": "Construcción sin identificar",
+     "identificado": false,
+     "osm": [
+      "way/1312942043"
+     ],
+     "pisos": 1,
+     "pisosFuente": "Estimado; construcción de menos de 150 m²"
+    },
+    {
+     "id": "osm-way-1312942044",
+     "nombre": "Construcción sin identificar",
+     "identificado": false,
+     "osm": [
+      "way/1312942044"
+     ],
+     "pisos": 1,
+     "pisosFuente": "Estimado; construcción de menos de 150 m²"
+    },
+    {
+     "id": "osm-way-1312942045",
+     "nombre": "Construcción sin identificar",
+     "identificado": false,
+     "osm": [
+      "way/1312942045"
+     ],
+     "pisos": 1,
+     "pisosFuente": "Estimado; construcción de menos de 150 m²"
+    },
+    {
+     "id": "osm-way-1390572471",
+     "nombre": "Construcción sin identificar",
+     "identificado": false,
+     "osm": [
+      "way/1390572471"
+     ],
+     "pisos": 1,
+     "pisosFuente": "Estimado; construcción de menos de 150 m²"
+    },
+    {
+     "id": "osm-way-1390572474",
+     "nombre": "Construcción sin identificar",
+     "identificado": false,
+     "osm": [
+      "way/1390572474"
+     ],
+     "pisos": 2,
+     "pisosFuente": "Estimado; sin dato de niveles"
+    }
+   ],
+   "superficies": [
+    {
+     "tipo": "estacionamiento",
+     "osm": "way/1312941997"
+    },
+    {
+     "tipo": "jardin",
+     "osm": "way/1312942011"
+    },
+    {
+     "tipo": "jardin",
+     "osm": "way/1541838620"
+    },
+    {
+     "tipo": "jardin",
+     "osm": "way/1541838623"
+    },
+    {
+     "tipo": "jardin",
+     "osm": "way/1541838627"
+    }
+   ],
+   "piezas": [],
+   "caminos": 35,
+   "arboles": 13,
+   "fuenteArboles": "Esri World Imagery (estimado)"
+  },
+  {
+   "id": "Z44",
+   "superficie": 34250,
+   "centro": [
+    -431.86,
+    309.05
+   ],
+   "poligonos": [
+    [
+     [
+      -404.7,
+      439.83
+     ],
+     [
+      -549.77,
+      371.81
+     ],
+     [
+      -459.02,
+      178.27
+     ],
+     [
+      -313.95,
+      246.29
+     ]
+    ]
+   ],
+   "edificios": [
+    {
+     "id": "encb-zacatenco",
+     "nombre": "ENCB Zacatenco · Edificio 15",
+     "identificado": true,
+     "osm": [
+      "way/1312941995"
+     ],
+     "pisos": 3,
+     "pisosFuente": "building:levels=3 en OSM"
+    },
+    {
+     "id": "osm-way-293808386",
+     "nombre": "Construcción sin identificar",
+     "identificado": false,
+     "osm": [
+      "way/293808386"
+     ],
+     "pisos": 3,
+     "pisosFuente": "building:levels=3 en OSM"
+    },
+    {
+     "id": "osm-way-424472064",
+     "nombre": "Construcción sin identificar",
+     "identificado": false,
+     "osm": [
+      "way/424472064"
+     ],
+     "pisos": 2,
+     "pisosFuente": "Estimado; sin dato de niveles"
+    },
+    {
+     "id": "osm-way-1312942031",
+     "nombre": "Construcción sin identificar",
+     "identificado": false,
+     "osm": [
+      "way/1312942031"
+     ],
+     "pisos": 1,
+     "pisosFuente": "Estimado; construcción de menos de 150 m²"
+    },
+    {
+     "id": "osm-way-1312942032",
+     "nombre": "Construcción sin identificar",
+     "identificado": false,
+     "osm": [
+      "way/1312942032"
+     ],
+     "pisos": 1,
+     "pisosFuente": "Estimado; construcción de menos de 150 m²"
+    }
+   ],
+   "superficies": [
+    {
+     "tipo": "estacionamiento",
+     "osm": "way/424472071"
+    },
+    {
+     "tipo": "jardin",
+     "osm": "way/1312942011"
+    },
+    {
+     "tipo": "jardin",
+     "osm": "way/1312942012"
+    }
+   ],
+   "piezas": [],
+   "caminos": 40,
+   "arboles": 14,
+   "fuenteArboles": "Esri World Imagery (estimado)"
+  },
+  {
+   "id": "Z45",
+   "superficie": 34250,
+   "centro": [
+    -286.79,
+    377.07
+   ],
+   "poligonos": [
+    [
+     [
+      -259.62,
+      507.86
+     ],
+     [
+      -404.7,
+      439.83
+     ],
+     [
+      -313.95,
+      246.29
+     ],
+     [
+      -168.88,
+      314.31
+     ]
+    ]
+   ],
+   "edificios": [
+    {
+     "id": "tecnopoli",
+     "nombre": "Tecnópoli",
+     "identificado": true,
+     "osm": [
+      "way/293808383"
+     ],
+     "pisos": 3,
+     "pisosFuente": "building:levels=3 en OSM"
+    },
+    {
+     "id": "upiem",
+     "nombre": "UPIEM · Gobierno",
+     "identificado": true,
+     "osm": [
+      "plano/edificio-04"
+     ],
+     "pisos": 2,
+     "pisosFuente": "Estimado; sin dato de niveles"
+    },
+    {
+     "id": "osm-plano-edificio-14",
+     "nombre": "Construcción sin identificar",
+     "identificado": false,
+     "osm": [
+      "plano/edificio-14"
+     ],
+     "pisos": 1,
+     "pisosFuente": "Estimado; construcción de menos de 150 m²"
+    },
+    {
+     "id": "osm-plano-edificio-36",
+     "nombre": "Construcción sin identificar",
+     "identificado": false,
+     "osm": [
+      "plano/edificio-36"
+     ],
+     "pisos": 1,
+     "pisosFuente": "Estimado; construcción de menos de 150 m²"
+    },
+    {
+     "id": "osm-plano-edificio-48",
+     "nombre": "Construcción sin identificar",
+     "identificado": false,
+     "osm": [
+      "plano/edificio-48"
+     ],
+     "pisos": 1,
+     "pisosFuente": "Estimado; construcción de menos de 150 m²"
+    },
+    {
+     "id": "osm-plano-edificio-49",
+     "nombre": "Construcción sin identificar",
+     "identificado": false,
+     "osm": [
+      "plano/edificio-49"
+     ],
+     "pisos": 1,
+     "pisosFuente": "Estimado; construcción de menos de 150 m²"
+    },
+    {
+     "id": "osm-plano-edificio-50",
+     "nombre": "Construcción sin identificar",
+     "identificado": false,
+     "osm": [
+      "plano/edificio-50"
+     ],
+     "pisos": 2,
+     "pisosFuente": "Estimado; sin dato de niveles"
+    },
+    {
+     "id": "osm-plano-edificio-60",
+     "nombre": "Construcción sin identificar",
+     "identificado": false,
+     "osm": [
+      "plano/edificio-60"
+     ],
+     "pisos": 2,
+     "pisosFuente": "Estimado; sin dato de niveles"
+    },
+    {
+     "id": "osm-plano-edificio-61",
+     "nombre": "Construcción sin identificar",
+     "identificado": false,
+     "osm": [
+      "plano/edificio-61"
+     ],
+     "pisos": 2,
+     "pisosFuente": "Estimado; sin dato de niveles"
+    },
+    {
+     "id": "osm-plano-edificio-62",
+     "nombre": "Construcción sin identificar",
+     "identificado": false,
+     "osm": [
+      "plano/edificio-62"
+     ],
+     "pisos": 2,
+     "pisosFuente": "Estimado; sin dato de niveles"
+    },
+    {
+     "id": "osm-plano-edificio-63",
+     "nombre": "Construcción sin identificar",
+     "identificado": false,
+     "osm": [
+      "plano/edificio-63"
+     ],
+     "pisos": 2,
+     "pisosFuente": "Estimado; sin dato de niveles"
+    },
+    {
+     "id": "osm-plano-edificio-64",
+     "nombre": "Construcción sin identificar",
+     "identificado": false,
+     "osm": [
+      "plano/edificio-64"
+     ],
+     "pisos": 2,
+     "pisosFuente": "Estimado; sin dato de niveles"
+    },
+    {
+     "id": "osm-plano-edificio-65",
+     "nombre": "Construcción sin identificar",
+     "identificado": false,
+     "osm": [
+      "plano/edificio-65"
+     ],
+     "pisos": 2,
+     "pisosFuente": "Estimado; sin dato de niveles"
+    },
+    {
+     "id": "osm-plano-edificio-66",
+     "nombre": "Construcción sin identificar",
+     "identificado": false,
+     "osm": [
+      "plano/edificio-66"
+     ],
+     "pisos": 2,
+     "pisosFuente": "Estimado; sin dato de niveles"
+    },
+    {
+     "id": "osm-plano-edificio-67",
+     "nombre": "Construcción sin identificar",
+     "identificado": false,
+     "osm": [
+      "plano/edificio-67"
+     ],
+     "pisos": 1,
+     "pisosFuente": "Estimado; construcción de menos de 150 m²"
+    },
+    {
+     "id": "osm-plano-edificio-68",
+     "nombre": "Construcción sin identificar",
+     "identificado": false,
+     "osm": [
+      "plano/edificio-68"
+     ],
+     "pisos": 1,
+     "pisosFuente": "Estimado; construcción de menos de 150 m²"
+    },
+    {
+     "id": "osm-plano-edificio-70",
+     "nombre": "Construcción sin identificar",
+     "identificado": false,
+     "osm": [
+      "plano/edificio-70"
+     ],
+     "pisos": 2,
+     "pisosFuente": "Estimado; sin dato de niveles"
+    },
+    {
+     "id": "osm-plano-edificio-71",
+     "nombre": "Construcción sin identificar",
+     "identificado": false,
+     "osm": [
+      "plano/edificio-71"
+     ],
+     "pisos": 2,
+     "pisosFuente": "Estimado; sin dato de niveles"
+    },
+    {
+     "id": "osm-plano-sanitarios-oriente",
+     "nombre": "Construcción sin identificar",
+     "identificado": false,
+     "osm": [
+      "plano/sanitarios-oriente"
+     ],
+     "pisos": 1,
+     "pisosFuente": "Estimado; construcción de menos de 150 m²"
+    },
+    {
+     "id": "osm-way-293808384",
+     "nombre": "Coordinación del Sistema Institucional de Información (nombre en OSM)",
+     "identificado": false,
+     "osm": [
+      "way/293808384"
+     ],
+     "pisos": 2,
+     "pisosFuente": "Estimado; sin dato de niveles"
+    }
+   ],
+   "superficies": [
+    {
+     "tipo": "estacionamiento",
+     "osm": "way/1541972849"
+    }
+   ],
+   "piezas": [],
+   "caminos": 5,
+   "arboles": 15,
+   "fuenteArboles": "Esri World Imagery (estimado)"
+  },
+  {
+   "id": "Z46",
+   "superficie": 34250,
+   "centro": [
+    -141.71,
+    445.1
+   ],
+   "poligonos": [
+    [
+     [
+      -114.55,
+      575.88
+     ],
+     [
+      -259.62,
+      507.86
+     ],
+     [
+      -168.88,
+      314.31
+     ],
+     [
+      -23.8,
+      382.34
+     ]
+    ]
+   ],
+   "edificios": [
+    {
+     "id": "cnmn",
+     "nombre": "Centro de Nanociencias y Micro y Nanotecnologías",
+     "identificado": true,
+     "osm": [
+      "way/293808382"
+     ],
+     "pisos": 2,
+     "pisosFuente": "Estimado; sin dato de niveles"
+    },
+    {
+     "id": "tecnopoli",
+     "nombre": "Tecnópoli",
+     "identificado": true,
+     "osm": [
+      "way/293808383"
+     ],
+     "pisos": 3,
+     "pisosFuente": "building:levels=3 en OSM"
+    },
+    {
+     "id": "osm-way-293808384",
+     "nombre": "Coordinación del Sistema Institucional de Información (nombre en OSM)",
+     "identificado": false,
+     "osm": [
+      "way/293808384"
+     ],
+     "pisos": 2,
+     "pisosFuente": "Estimado; sin dato de niveles"
+    }
+   ],
+   "superficies": [
+    {
+     "tipo": "cancha",
+     "osm": "way/293808381"
+    },
+    {
+     "tipo": "estacionamiento",
+     "osm": "way/1541972849"
+    }
+   ],
+   "piezas": [],
+   "caminos": 11,
+   "arboles": 22,
+   "fuenteArboles": "Esri World Imagery (estimado)"
+  },
+  {
+   "id": "Z47",
+   "superficie": 34250,
+   "centro": [
+    3.88,
+    512.49
+   ],
+   "poligonos": [
+    [
+     [
+      34.27,
+      638.75
+     ],
+     [
+      -22.93,
+      617.16
+     ],
+     [
+      -48.94,
+      606.64
+     ],
+     [
+      -114.55,
+      575.88
+     ],
+     [
+      -23.8,
+      382.34
+     ],
+     [
+      122.36,
+      450.87
+     ]
+    ]
+   ],
+   "edificios": [
+    {
+     "id": "gimnasio",
+     "nombre": "Gimnasio Central",
+     "identificado": true,
+     "osm": [
+      "way/293807737"
+     ],
+     "pisos": 3,
+     "pisosFuente": "building:levels=3 en OSM"
+    },
+    {
+     "id": "planetario",
+     "nombre": "Planetario Luis Enrique Erro",
+     "identificado": true,
+     "osm": [
+      "way/293807823"
+     ],
+     "pisos": 1,
+     "pisosFuente": "building:levels=1 en OSM"
+    },
+    {
+     "id": "osm-way-293807822",
+     "nombre": "Edificio Constelaciones (nombre en OSM)",
+     "identificado": false,
+     "osm": [
+      "way/293807822"
+     ],
+     "pisos": 3,
+     "pisosFuente": "building:levels=3 en OSM"
+    },
+    {
+     "id": "osm-way-526180015",
+     "nombre": "Construcción sin identificar",
+     "identificado": false,
+     "osm": [
+      "way/526180015"
+     ],
+     "pisos": 1,
+     "pisosFuente": "Estimado; construcción de menos de 150 m²"
+    },
+    {
+     "id": "osm-way-526180016",
+     "nombre": "Construcción sin identificar",
+     "identificado": false,
+     "osm": [
+      "way/526180016"
+     ],
+     "pisos": 1,
+     "pisosFuente": "Estimado; construcción de menos de 150 m²"
+    },
+    {
+     "id": "osm-way-526180018",
+     "nombre": "Construcción sin identificar",
+     "identificado": false,
+     "osm": [
+      "way/526180018"
+     ],
+     "pisos": 1,
+     "pisosFuente": "Estimado; construcción de menos de 150 m²"
+    },
+    {
+     "id": "osm-way-526180019",
+     "nombre": "Construcción sin identificar",
+     "identificado": false,
+     "osm": [
+      "way/526180019"
+     ],
+     "pisos": 1,
+     "pisosFuente": "Estimado; construcción de menos de 150 m²"
+    },
+    {
+     "id": "osm-way-526180020",
+     "nombre": "Construcción sin identificar",
+     "identificado": false,
+     "osm": [
+      "way/526180020"
+     ],
+     "pisos": 1,
+     "pisosFuente": "Estimado; construcción de menos de 150 m²"
+    },
+    {
+     "id": "osm-way-526180021",
+     "nombre": "Construcción sin identificar",
+     "identificado": false,
+     "osm": [
+      "way/526180021"
+     ],
+     "pisos": 1,
+     "pisosFuente": "Estimado; construcción de menos de 150 m²"
+    }
+   ],
+   "superficies": [
+    {
+     "tipo": "jardin",
+     "osm": "way/80026629"
+    }
+   ],
+   "piezas": [],
+   "caminos": 12,
+   "arboles": 67,
+   "fuenteArboles": "Esri World Imagery (estimado)"
+  },
+  {
+   "id": "Z48",
+   "superficie": 34250,
+   "centro": [
+    157.15,
+    576.43
+   ],
+   "poligonos": [
+    [
+     [
+      202.12,
+      689.21
+     ],
+     [
+      109.84,
+      667.28
+     ],
+     [
+      34.27,
+      638.75
+     ],
+     [
+      122.36,
+      450.87
+     ],
+     [
+      279.35,
+      524.48
+     ]
+    ]
+   ],
+   "edificios": [
+    {
+     "id": "cenlex",
+     "nombre": "Centro de Lenguas Extranjeras Zacatenco",
+     "identificado": true,
+     "osm": [
+      "way/293807821"
+     ],
+     "pisos": 4,
+     "pisosFuente": "building:levels=4 en OSM"
+    },
+    {
+     "id": "gimnasio",
+     "nombre": "Gimnasio Central",
+     "identificado": true,
+     "osm": [
+      "way/293807737"
+     ],
+     "pisos": 3,
+     "pisosFuente": "building:levels=3 en OSM"
+    },
+    {
+     "id": "servicio-medico",
+     "nombre": "Servicio Médico Central Zacatenco",
+     "identificado": true,
+     "osm": [
+      "way/293808122"
+     ],
+     "pisos": 2,
+     "pisosFuente": "Estimado; sin dato de niveles"
+    },
+    {
+     "id": "osm-way-293807822",
+     "nombre": "Edificio Constelaciones (nombre en OSM)",
+     "identificado": false,
+     "osm": [
+      "way/293807822"
+     ],
+     "pisos": 3,
+     "pisosFuente": "building:levels=3 en OSM"
+    },
+    {
+     "id": "osm-way-526180015",
+     "nombre": "Construcción sin identificar",
+     "identificado": false,
+     "osm": [
+      "way/526180015"
+     ],
+     "pisos": 1,
+     "pisosFuente": "Estimado; construcción de menos de 150 m²"
+    },
+    {
+     "id": "osm-way-526180017",
+     "nombre": "Construcción sin identificar",
+     "identificado": false,
+     "osm": [
+      "way/526180017"
+     ],
+     "pisos": 1,
+     "pisosFuente": "Estimado; construcción de menos de 150 m²"
+    },
+    {
+     "id": "osm-way-526180018",
+     "nombre": "Construcción sin identificar",
+     "identificado": false,
+     "osm": [
+      "way/526180018"
+     ],
+     "pisos": 1,
+     "pisosFuente": "Estimado; construcción de menos de 150 m²"
+    }
+   ],
+   "superficies": [
+    {
+     "tipo": "jardin",
+     "osm": "way/80026629"
+    },
+    {
+     "tipo": "cancha",
+     "osm": "way/293808105"
+    },
+    {
+     "tipo": "cancha",
+     "osm": "way/293808121"
+    },
+    {
+     "tipo": "jardin",
+     "osm": "way/526180014"
+    },
+    {
+     "tipo": "jardin",
+     "osm": "way/550808442"
+    }
+   ],
+   "piezas": [],
+   "caminos": 13,
+   "arboles": 41,
+   "fuenteArboles": "Esri World Imagery (estimado)"
+  },
+  {
+   "id": "Z49",
+   "superficie": 34250,
+   "centro": [
+    338.05,
+    640.36
+   ],
+   "poligonos": [
+    [
+     [
+      420.45,
+      731.92
+     ],
+     [
+      409.23,
+      729.71
+     ],
+     [
+      395.35,
+      733.58
+     ],
+     [
+      383.35,
+      731.8
+     ],
+     [
+      374.51,
+      730.17
+     ],
+     [
+      202.12,
+      689.21
+     ],
+     [
+      279.35,
+      524.48
+     ],
+     [
+      474.76,
+      616.1
+     ]
+    ]
+   ],
+   "edificios": [
+    {
+     "id": "centro-cultural",
+     "nombre": "Centro Cultural Jaime Torres Bodet · El Queso",
+     "identificado": true,
+     "osm": [
+      "way/293807088"
+     ],
+     "pisos": 2,
+     "pisosFuente": "Estimado; sin dato de niveles"
+    }
+   ],
+   "superficies": [
+    {
+     "tipo": "jardin",
+     "osm": "way/80026629"
+    },
+    {
+     "tipo": "cancha",
+     "osm": "way/293808121"
+    },
+    {
+     "tipo": "estacionamiento",
+     "osm": "way/421589671"
+    },
+    {
+     "tipo": "jardin",
+     "osm": "way/526180014"
+    }
+   ],
+   "piezas": [],
+   "caminos": 7,
+   "arboles": 81,
+   "fuenteArboles": "Esri World Imagery (estimado)"
+  },
+  {
+   "id": "Z50",
+   "superficie": 34250,
+   "centro": [
+    584.27,
+    727.92
+   ],
+   "poligonos": [
+    [
+     [
+      754.71,
+      747.37
+     ],
+     [
+      760.1,
+      766.67
+     ],
+     [
+      741.2,
+      805.55
+     ],
+     [
+      726.74,
+      819.09
+     ],
+     [
+      683.98,
+      809.54
+     ],
+     [
+      675.55,
+      807.65
+     ],
+     [
+      616.35,
+      795.13
+     ],
+     [
+      588.15,
+      786.71
+     ],
+     [
+      547.29,
+      776.84
+     ],
+     [
+      539.29,
+      774.91
+     ],
+     [
+      531.06,
+      772.9
+     ],
+     [
+      484.71,
+      762.18
+     ],
+     [
+      471.17,
+      751.12
+     ],
+     [
+      459.09,
+      740.74
+     ],
+     [
+      423.04,
+      732.43
+     ],
+     [
+      420.45,
+      731.92
+     ],
+     [
+      474.76,
+      616.1
+     ]
+    ]
+   ],
+   "edificios": [
+    {
+     "id": "centro-cultural",
+     "nombre": "Centro Cultural Jaime Torres Bodet · El Queso",
+     "identificado": true,
+     "osm": [
+      "way/293807088"
+     ],
+     "pisos": 2,
+     "pisosFuente": "Estimado; sin dato de niveles"
+    },
+    {
+     "id": "osm-way-293808679",
+     "nombre": "Auditorio Ing. Alejo Peralta (nombre en OSM)",
+     "identificado": false,
+     "osm": [
+      "way/293808679"
+     ],
+     "pisos": 2,
+     "pisosFuente": "Estimado; sin dato de niveles"
+    }
+   ],
+   "superficies": [
+    {
+     "tipo": "plaza",
+     "osm": "way/293807732"
+    },
+    {
+     "tipo": "estacionamiento",
+     "osm": "way/421589671"
+    }
+   ],
+   "piezas": [],
+   "caminos": 39,
+   "arboles": 59,
+   "fuenteArboles": "Esri World Imagery (estimado)"
+  }
+ ]
+}

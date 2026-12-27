@@ -1,14 +1,16 @@
 # UPIIZ Zacatecas · mapa móvil
 
-La web muestra UPIIZ Zacatecas en planta, relieve y 3D. La app Android todavía no lo incluye. El plano y el modelo se generan con [generador-planteles](../generador-planteles/README.md) y conservan los identificadores del [croquis web](index.html).
+La app muestra UPIIZ Zacatecas en las vistas Mapa, 2D y 3D, sin rutas ni cámara en este mapa. El plano y el modelo se generan con [generador-planteles](../generador-planteles/README.md) y conservan los identificadores del [croquis web](index.html).
 
 ## Fuentes y precisión
 
 - **Geometría.** Predio, ocho edificios con nombre, canchas, estacionamiento y caminos de OpenStreetMap, con base del 2026-12-05. Once huellas menores de Google Open Buildings y una de Microsoft ML Buildings, detectadas por computadora. Todo se leyó de Overture Maps 2026-12-16.0, bajo ODbL 1.0, © colaboradores de OpenStreetMap. [Extracto](osm.json) · [Fuentes](FUENTES.md) · [Licencia](https://www.openstreetmap.org/copyright).
 - **Identificación.** Los ocho edificios con nombre salen de OpenStreetMap y coinciden en número y uso con el Manual de Organización de la UPIIZ: dos de aulas, dos de laboratorios ligeros, dos de laboratorios pesados, Gobierno y cafetería. El croquis oficial del IPN no se ha podido consultar. Las huellas pequeñas de Google y Microsoft quedan sin identificar.
-- **Vegetación y suelo.** Sin Esri World Imagery en este plantel. El suelo, la vegetación y el tono de los ocho techos con nombre salen de Copernicus Sentinel-2 a 10 m por píxel, en una fecha húmeda y una seca de 2026. El mapa de altura de dosel de Meta y World Resources Institute (CC BY 4.0) no muestra árboles de 3 m o más en el predio, así que la maqueta no dibuja ninguno. Las construcciones sin identificar llevan un tono neutro por falta de dato. [Datos derivados](referencia-aerea.json).
+- **Vegetación y suelo.** En esta zona semiárida se mantienen las copas del mapa de altura de Meta/WRI (ninguna de 3 m o más). El verde detectado en la imagen no basta para distinguir matorral de arbolado. Se conserva la base de Sentinel-2 para los tonos sin muestra. Las manchas de pasto y pavimento se estiman con Esri. Esri World Imagery (Esri, Vantor, Earthstar Geographics, GIS User Community), z19, consulta del 2026-12-27. Se midió el tono de 11 azoteas. Las demás conservan el acabado anterior. Las sombras y las copas limitan la lectura. [Datos derivados](referencia-aerea.json).
 - **Alturas.** Entrepiso estimado de 3.4 m, el mismo que ESCOM. Cada construcción indica de dónde sale su número de niveles.
-- **Georreferencia.** Proyección local equirectangular con origen en 22.7831409, -102.6160297. El plano y el GLB coinciden con OSM por construcción, por lo que no hay residuos internos que informar. La exactitud absoluta depende del trazado de OSM. Se comparó con Sentinel-2 a 10 m por píxel y los techos caen en su lugar; no se contrastó con imagen aérea de alta resolución ni con medidas de campo.
+- **Georreferencia.** Proyección local equirectangular con origen en 22.7831409, -102.6160297. El plano y el GLB comparten el mismo encuadre. La exactitud absoluta depende del trazado de OSM. Se comparó con Sentinel-2 a 10 m por píxel y se estimaron los acabados con Esri World Imagery. Faltan medidas de campo.
+
+[Revisión por zonas y pendientes de campo](../generador-planteles/REVISION_50_ZONAS_2026-12-27.md)
 
 ## Archivos
 

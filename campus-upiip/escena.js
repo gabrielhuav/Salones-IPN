@@ -425,6 +425,12 @@ function obraExterior() {
   for (const s of SUPERFICIES) {
     const L = new Lote(), h = nuevo(`Superficie_${s.id}`), y = s.tipo === 'cancha-concreto' ? 0.16 : 0.14;
     L.prisma('losa', s.contorno, 0, y);
+    // Cambios de tono vistos en la imagen aérea. Sin desniveles, cajones ni líneas deportivas inferidos.
+    for (const [u0, u1, v0, v1, tono] of s.tonos ?? []) {
+      const esquinas = [s.contorno[0], s.contorno[1], s.contorno[2], s.contorno.at(-1)];
+      const p = (u, v) => bilineal(esquinas, u, v);
+      L.prisma(tono, [p(u0, v0), p(u1, v0), p(u1, v1), p(u0, v1)], y, y + 0.006, {sinLados: true});
+    }
     // Juntas de colado cada 5 m, recortadas al contorno.
     const xs = s.contorno.map(p => p[0]), zs = s.contorno.map(p => p[1]);
     for (const [eje, v, otro] of [[0, xs, 1], [1, zs, 0]]) for (let c = Math.ceil(Math.min(...v) / 5) * 5; c < Math.max(...v); c += 5) {

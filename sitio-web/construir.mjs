@@ -8,8 +8,8 @@
 //
 //   mapas/index.html          portada, hecha de mapas-ipn/index.html con enlaces «<slug>/»
 //   mapas/escom/index.html    Visor_ESCOM_autonomo.html con el aviso fijo, sin casilla y con «volver»
-//   mapas/upiit/index.html    Visor_UPIIT_autonomo.html con enlace de regreso (su aviso ya es fijo)
-//   mapas/upiip/index.html    Visor_UPIIP_autonomo.html con enlace de regreso (su aviso ya es fijo)
+//   mapas/upiih/, upiit/ y upiip/  Visores propios con regreso y selector de plantel
+//   mapas/modelos/            Maquetas 3D de los croquis
 //   mapas/<plantel>/          index.html + mapa.js de cada croquis SVG
 //   mapas/comun/              visor.js y visor.css de los croquis SVG
 import fs from 'node:fs/promises';
@@ -20,50 +20,22 @@ const aqui = path.dirname(fileURLToPath(import.meta.url));
 export const raiz = path.resolve(aqui, '..');
 export const SALIDA_PREDETERMINADA = path.join(raiz, 'docs', 'mapas');
 
-// ESCOM es la maqueta 3D; los demás son croquis SVG o, los de tipo «visor», traen su propio visor 3D autónomo. ESCOM no pide JSON por fetch fuera de
-// http: (en Pages usa los datos incrustados), así que su carpeta sólo lleva index.html.
+// Cada maqueta del generador cuenta también con un croquis SVG.
+const generados = JSON.parse(await fs.readFile(path.join(raiz, 'generador-planteles', 'planteles.json'), 'utf8'));
+const zacatenco = JSON.parse(await fs.readFile(path.join(raiz, 'campus-zacatenco', 'correspondencia.json'), 'utf8'));
 export const PLANTELES = [
-  {slug: 'escom', carpeta: 'campus-escom', tipo: '3d'},
-  {slug: 'esca-tepepan', carpeta: 'campus-esca-tepepan', tipo: 'svg', nombre: 'ESCA Tepepan'},
-  {slug: 'cics-milpa-alta', carpeta: 'campus-cics-milpa-alta', tipo: 'svg', nombre: 'CICS Milpa Alta'},
-  {slug: 'esia-tecamachalco', carpeta: 'campus-esia-tecamachalco', tipo: 'svg'},
-  {slug: 'esime-azcapotzalco', carpeta: 'campus-esime-azcapotzalco', tipo: 'svg'},
-  {slug: 'esime-culhuacan', carpeta: 'campus-esime-culhuacan', tipo: 'svg'},
-  {slug: 'esime-ticoman', carpeta: 'campus-esime-ticoman', tipo: 'svg'},
-  {slug: 'esime-zacatenco', carpeta: 'campus-esime-zacatenco', tipo: 'svg'},
-  {slug: 'esia-ticoman', carpeta: 'campus-esia-ticoman', tipo: 'svg'},
-  {slug: 'est', carpeta: 'campus-est', tipo: 'svg'},
-  {slug: 'enmyh', carpeta: 'campus-enmyh', tipo: 'svg'},
-  {slug: 'enba', carpeta: 'campus-enba', tipo: 'svg'},
-  {slug: 'upibi', carpeta: 'campus-upibi', tipo: 'svg'},
-  {slug: 'upiicsa', carpeta: 'campus-upiicsa', tipo: 'svg'},
-  {slug: 'upiita', carpeta: 'campus-upiita', tipo: 'svg'},
-  {slug: 'upiig', carpeta: 'campus-upiig', tipo: 'svg'},
-  {slug: 'upiit', carpeta: 'campus-upiit', tipo: 'visor', archivo: 'Visor_UPIIT_autonomo.html'},
-  {slug: 'upiih', carpeta: 'campus-upiih', tipo: 'visor', archivo: 'Visor_UPIIH_autonomo.html'},
-  {slug: 'upiip', carpeta: 'campus-upiip', tipo: 'visor', archivo: 'Visor_UPIIP_autonomo.html'},
-  {slug: 'upiiz', carpeta: 'campus-upiiz', tipo: 'svg'},
-  {slug: 'encb-santo-tomas', carpeta: 'campus-encb-santo-tomas', tipo: 'svg'},
-  {slug: 'esca-santo-tomas', carpeta: 'campus-esca-santo-tomas', tipo: 'svg'},
-  {slug: 'ese', carpeta: 'campus-ese', tipo: 'svg'},
-  {slug: 'eseo', carpeta: 'campus-eseo', tipo: 'svg'},
-  {slug: 'esm', carpeta: 'campus-esm', tipo: 'svg'},
-  {slug: 'cics-santo-tomas', carpeta: 'campus-cics-santo-tomas', tipo: 'svg'},
-  {slug: 'encb-zacatenco', carpeta: 'campus-encb-zacatenco', tipo: 'svg'},
-  {slug: 'esfm', carpeta: 'campus-esfm', tipo: 'svg'},
-  {slug: 'esia-zacatenco', carpeta: 'campus-esia-zacatenco', tipo: 'svg'},
-  {slug: 'esiqie', carpeta: 'campus-esiqie', tipo: 'svg'},
-  {slug: 'esit', carpeta: 'campus-esit', tipo: 'svg'},
-  {slug: 'upiem', carpeta: 'campus-upiem', tipo: 'svg'},
-];
+  {slug: 'escom', nombre: 'ESCOM', tipo: '3d', archivo: 'Visor_ESCOM_autonomo.html'},
+  {slug: 'upiih', nombre: 'UPIIH Hidalgo', tipo: 'visor', archivo: 'Visor_UPIIH_autonomo.html'},
+  {slug: 'upiip', nombre: 'UPIIP Palenque', tipo: 'visor', archivo: 'Visor_UPIIP_autonomo.html'},
+  {slug: 'upiit', nombre: 'UPIIT Tlaxcala', tipo: 'visor', archivo: 'Visor_UPIIT_autonomo.html'},
+  ...Object.entries(generados).map(([slug, {nombre}]) => ({slug, nombre, tipo: 'svg', archivo: 'index.html'})),
+].map(p => ({...p, carpeta: 'campus-' + p.slug})).sort((a, b) => a.slug.localeCompare(b.slug, 'es'));
 export const ARCHIVOS_ESPERADOS = {'3d': ['index.html'], svg: ['index.html', 'mapa.js'], visor: ['index.html'], modelos: ['index.html']};
 
 // Rutas de la copia local que llevan a otro mapa → rutas del sitio publicado (selectores, portada y enlaces 3D).
 const RUTAS_PUBLICADAS = [
-  ['../campus-escom/Visor_ESCOM_autonomo.html', '../escom/'],
   ['../generador-planteles/Visor_planteles_autonomo.html', '../modelos/'],
-  ...PLANTELES.filter(p => p.tipo === 'visor').map(p => [`../${p.carpeta}/${p.archivo}`, `../${p.slug}/`]),
-  ...PLANTELES.filter(p => p.tipo === 'svg').map(p => [`../campus-${p.slug}/index.html`, `../${p.slug}/`]),
+  ...PLANTELES.map(p => [`../${p.carpeta}/${p.archivo}`, `../${p.slug}/`]),
 ];
 /** Cambia todas las rutas locales a otros mapas; exige que aparezca al menos una. */
 function publicarRutas(texto, que, {desdeLaPortada = false} = {}) {
@@ -79,6 +51,16 @@ function publicarRutas(texto, que, {desdeLaPortada = false} = {}) {
 
 const CASILLA = /<label class="toggle"><input id="copyrightToggle"[^>]*>[^<]*<\/label>/g;
 const VOLVER = '<a href="../" style="display:inline-block;margin-bottom:14px;font-size:12px">← Planteles del IPN</a>';
+
+function opciones(planteles, activo) {
+  return planteles.map(({slug, nombre}) =>
+    `<option value="../${slug}/"${slug === activo ? ' selected' : ''}>${nombre}</option>`).join('');
+}
+
+function selector(activo) {
+  return '<select id="cambiarPlantel" aria-label="Cambiar de plantel" onchange="location.href=this.value" style="width:100%;padding:6px;margin-bottom:8px">' +
+    opciones(PLANTELES, activo) + '</select>';
+}
 
 function unaVez(texto, patron, reemplazo, que) {
   const veces = typeof patron === 'string' ? texto.split(patron).length - 1 : (texto.match(patron) || []).length;
@@ -96,34 +78,41 @@ export function publicarVisor(html) {
   html = unaVez(lf(html), '<html lang="es">', '<html lang="es" data-copyright="fijo">', 'la etiqueta <html>');
   html = unaVez(html, CASILLA, '', 'la casilla del copyright');
   html = unaVez(html, '<aside>', '<aside>' + VOLVER, 'el panel lateral');
+  // En teléfonos el panel de 235 px dejaría muy poco espacio al modelo. «Ampliar vista» oculta el panel.
+  html = unaVez(html, '</style>', `
+    @media(max-width:760px){
+      #hud{bottom:2rem;padding:6px 9px;font-size:10px}
+      #watermark{right:10px;bottom:6px}
+      #status{left:10px;right:10rem;font-size:11px}
+    }
+    @media(max-width:560px){
+      aside{inset:56% 0 0;width:100%;border-top:1px solid #dce2db}
+      .actions{grid-template-columns:repeat(2,minmax(0,1fr))}
+      #viewport{inset:0}
+      aside:not([hidden]) + #viewport{bottom:44%}
+    }
+  </style>`, 'los estilos de ESCOM');
   if (!html.includes('<div id="watermark">copyright @gabrielhuav</div>')) throw Error('Falta el aviso de copyright.');
   if (!html.includes('function copyrightLocked()')) throw Error('El visor no trae el bloqueo del aviso: reconstruye el visor autónomo.');
-  // Planteles que el selector de ESCOM aún no trae: se agregan al publicar, para no regenerar su visor.
-  const modelos = '<option value="../generador-planteles/Visor_planteles_autonomo.html">';
-  const faltan = PLANTELES.filter(p => p.nombre && !html.includes(`value="../${p.carpeta}/index.html"`));
-  if (faltan.length) html = unaVez(html, modelos, faltan.map(p => `<option value="../${p.carpeta}/index.html">${p.nombre}</option>`).join('') + modelos, 'los modelos 3D del selector de ESCOM');
-  // Los planteles con `nombre` se agregan aquí al selector de ESCOM, sin tocar su maqueta.
-  for (const p of PLANTELES.filter(k => k.nombre && !html.includes(`../campus-${k.slug}/index.html`))) {
-    const primera = '<option value="" selected>ESCOM</option>';
-    html = unaVez(html, primera, `${primera}<option value="../campus-${p.slug}/index.html">${p.nombre}</option>`, 'la primera opción del selector de ESCOM');
-  }
-  return publicarRutas(html, 'el selector de ESCOM');
+  html = unaVez(html, /<select id="cambiarPlantel"[^>]*>.*?<\/select>/gs, selector('escom') +
+    '<a href="../zacatenco/">Ver todo Zacatenco</a>', 'el selector de ESCOM');
+  // El sitio no publica referencias.html. La ficha de fuentes enlaza los mismos planos.
+  return html.replaceAll('href="./referencias.html"', 'href="https://github.com/gabrielhuav/Salones-IPN/blob/main/campus-escom/FUENTES.md"');
 }
 
 /** Visor 3D autónomo propio de un plantel: copia publicada con aviso fijo, sin exportación ni casilla de marca (si las trae) y con regreso a la portada. */
 export function publicarVisorPropio(html, slug) {
   html = unaVez(lf(html), '<html lang="es">', '<html lang="es" data-copyright="fijo">', `la etiqueta <html> de ${slug}`);
   html = html.replace(/<label class="capa"><input id="conMarca"[^>]*>[^<]*<\/label>/g, '').replace('<button id="exportar">Exportar GLB y PNG</button>', '');
-  html = unaVez(html, '<aside>', '<aside>' + VOLVER, `el panel de ${slug}`);
+  html = unaVez(html, '<aside>', '<aside>' + VOLVER + selector(slug), `el panel de ${slug}`);
   if (!html.includes('copyright @gabrielhuav</div>')) throw Error(`Falta el aviso de copyright en ${slug}.`);
   return html;
 }
 
 /** Portada: mapas-ipn/index.html con enlaces a las carpetas publicadas. */
 export function publicarPortada(html) {
-  html = unaVez(lf(html), 'href="visor.css"', 'href="comun/visor.css"', 'la hoja de estilos de la portada');
-  html = publicarRutas(html, 'la portada', {desdeLaPortada: true});
-  return unaVez(html, '<header><p>Salones IPN</p>', '<header><p><a href="../">Salones IPN</a></p>', 'el encabezado de la portada');
+  html = lf(html).replaceAll('href="../docs/index.html"', 'href="../"').replaceAll('href="../docs/', 'href="../');
+  return publicarRutas(html, 'la portada', {desdeLaPortada: true});
 }
 
 /** Croquis SVG: misma página, con el visor común en ../comun/. */
@@ -140,7 +129,15 @@ export function publicarModelos(html) {
   html = unaVez(html, '<label><input id="conMarca" type="checkbox" checked>Marca en la maqueta</label>', '', 'la casilla de la marca');
   html = unaVez(html, '<button id="exportar">Exportar GLB y PNG</button>', '', 'el botón de exportar');
   html = unaVez(html, '<h1>Generador de maquetas</h1>', '<h1>Maquetas 3D de los planteles</h1>', 'el título de los modelos');
-  html = unaVez(html, '<aside>', '<aside><a href="../" style="display:inline-block;margin-bottom:10px;font-size:13px">← Planteles del IPN</a> · <a href="../escom/" style="font-size:13px">ESCOM 3D</a>', 'el panel de los modelos');
+  const propios = opciones(PLANTELES.filter(p => p.tipo !== 'svg'));
+  // El visor ya actualiza el enlace al croquis al cargar cada maqueta.
+  const escuelas = zacatenco.edificios.filter(({id}) => generados[id]).map(({id}) => `[href="../${id}/"]`);
+  html = unaVez(html, '</style>', `#todoZacatenco{display:none}
+    #croquis:is(${escuelas.join(',')}) + #todoZacatenco{display:block;margin-bottom:.7rem;color:#741d3c;font-weight:650}
+  </style>`, 'los estilos de los modelos');
+  html = unaVez(html, '<aside>', '<aside>' + VOLVER + ' · <a id="croquis">Ver croquis</a>' +
+    '<a id="todoZacatenco" href="?plantel=zacatenco">Ver todo Zacatenco</a>' +
+    `<template id="otrosVisores"><optgroup label="Otros visores 3D">${propios}</optgroup></template>`, 'el panel de los modelos');
   return html.replace('<p style="font-size:.8rem;color:#6b665f">', () => '<p style="font-size:.8rem;color:#741d3c;font-weight:650">copyright @gabrielhuav</p><p style="font-size:.8rem;color:#6b665f">');
 }
 
@@ -154,7 +151,7 @@ export async function construir(salida = SALIDA_PREDETERMINADA) {
     const destino = path.join(salida, slug);
     await fs.mkdir(destino);
     if (tipo === '3d') {
-      await escribir(path.join(destino, 'index.html'), publicarVisor(await leer(raiz, carpeta, 'Visor_ESCOM_autonomo.html')));
+      await escribir(path.join(destino, 'index.html'), publicarVisor(await leer(raiz, carpeta, archivo)));
     } else if (tipo === 'visor') {
       await escribir(path.join(destino, 'index.html'), publicarVisorPropio(await leer(raiz, carpeta, archivo), slug));
     } else {

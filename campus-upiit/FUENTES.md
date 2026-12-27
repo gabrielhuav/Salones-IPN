@@ -1,6 +1,6 @@
 # UPIIT · Fuentes y alcance
 
-Consultas del 23 y 24 de diciembre de 2026.
+Consultas del 23, 24 y 27 de diciembre de 2026.
 
 ## Dos sedes
 
@@ -25,9 +25,10 @@ Las fuentes no coinciden en dos datos: el auditorio tiene 170 lugares en unas y 
 | Sigla | Qué aporta | Fuente | Licencia |
 | --- | --- | --- | --- |
 | OSM | Contorno, Edificio de Gobierno, edificio norte, acceso vehicular, calles, cruces, rejas y fuente vecina | OpenStreetMap: [contorno](https://www.openstreetmap.org/way/96166907), [Gobierno](https://www.openstreetmap.org/way/324526718), [norte](https://www.openstreetmap.org/way/324526719), [acceso](https://www.openstreetmap.org/way/324526720) | ODbL 1.0, © colaboradores de OpenStreetMap |
-| Google | Construcción oriente (confianza 0.78) y construcción menor (0.70) | Google Open Buildings. Es un conjunto abierto de huellas, distinto de Google Maps | ODbL 1.0 en Overture |
+| Google | Huella oriente (confianza 0.78) y construcción menor (0.70) | Google Open Buildings. Es un conjunto abierto de huellas, distinto de Google Maps | ODbL 1.0 en Overture |
 | Microsoft | Mancha clara del patio poniente | Microsoft ML Buildings | ODbL 1.0 |
 | Meta | Punto de la escuela, dentro de la huella mayor (confianza 0.93) | Meta, en Overture | [CDLA Permissive 2.0](https://cdla.dev/permissive-2-0/) |
+| Esri | Franjas del patio, cubierta clara de Gobierno y gradas semicirculares al oriente | [World Imagery](https://server.arcgisonline.com/arcgis/rest/services/World_Imagery/MapServer), nivel 19 sobre el encuadre del plano | Observación visual el 27 de diciembre, sin incluir teselas ni suponer una fecha de captura |
 | Meta/WRI | Copas de árbol y su altura | [High Resolution Canopy Height Maps](https://registry.opendata.aws/dataforgood-fb-forests/), 1 m, imagen del 3 de febrero de 2019 | CC BY 4.0 |
 | IPN | Nombres de los espacios | [Instalaciones](https://upiit.ipn.mx/conocenos/instalaciones.html) y memorias [2022](https://www.ipn.mx/assets/files/secgeneral/docs/memorias/m2022/02-ns/upiittlax.pdf), [2023](https://ipn.mx/assets/files/secgeneral/docs/memorias/m2023/ns/upiit-tlax.pdf) y [2024](https://www.ipn.mx/assets/files/secgeneral/docs/memorias/m2024/ns/upiitxe.pdf) | Se citan los datos; no se reproduce ninguna foto |
 
@@ -36,9 +37,9 @@ Las cuatro primeras se leyeron en [Overture Maps](https://docs.overturemaps.org/
 ## Decisiones que conviene revisar
 
 - **Límite oriente.** El contorno de OSM incluye el parque de la fuente, al otro lado de la calle Tepeticpac. El mapa se corta 4 m antes del eje de esa calle.
-- **Edificio de Gobierno.** Se asigna a la huella mayor por su tamaño. El punto de la escuela en Overture cae ahí, pero ninguna fuente rotula el edificio. OSM trazó esa huella en 2017.
-- **Construcción oriente.** Puede ser la zona de aulas provisionales de 2022, pero ninguna fuente lo dice.
-- **Patio poniente.** Microsoft lo toma por construcción y las otras dos bases no. Se dibuja como pavimento.
+- **Edificio de Gobierno.** Se asigna a la huella mayor por su tamaño. El punto de la escuela en Overture cae ahí, pero ninguna fuente rotula el edificio. OSM trazó esa huella en 2017. La imagen de Esri permite separar una cubierta central clara de su borde gris, sin determinar alturas.
+- **Plataforma oriente.** El semicírculo escalonado de la vista aérea coincide con la detección de Google. Se conserva la huella y se representa el ágora exterior que nombra el IPN. El uso, la ubicación exacta y el número de gradas están por confirmar.
+- **Patio poniente.** Se distinguen dos franjas claras junto a Justo Sierra y pavimento continuo hacia la esquina del bulevar. Se conserva la interpretación como patio, con bordes aproximados.
 - **Lugares propuestos.** Explanada, patio de maniobras, estacionamiento, ágora, caseta, puerta y domo existen según el IPN, pero su posición es una propuesta.
 - **Aulas de 2024.** La memoria menciona más aulas provisionales. No aparecen en las bases abiertas y no se dibujaron.
 - **Canchas.** Ninguna fuente registra una. En 2023 se jugó un torneo en el patio de maniobras.
@@ -47,7 +48,7 @@ Las cuatro primeras se leyeron en [Overture Maps](https://docs.overturemaps.org/
 
 | Fuente | Qué resolvería |
 | --- | --- |
-| Imagen aérea de Esri | Patios, estacionamiento, cajones, domo, ágora, aulas de 2024, árboles actuales y cobertura del suelo |
+| Ortofoto reciente con fecha | Estado de las aulas de 2024 y los árboles, patios, estacionamiento, cajones, domo y cobertura actual del suelo |
 | Fotos de upiit.ipn.mx | Fachadas, materiales, niveles y puerta principal |
 | Visita o plano de la escuela | Nombres, alturas y accesos |
 

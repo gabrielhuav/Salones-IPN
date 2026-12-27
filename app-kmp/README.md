@@ -1,6 +1,8 @@
 # Salones IPN en Kotlin Multiplatform
 
-Esta implementación comparte la pantalla de búsqueda, las rutas, las preferencias y el tema entre Android e iOS. En Android, ESCOM cuenta con GPS, mapa, plano 2D, vista 3D de Filament, rutas peatonales y reconocimiento experimental de edificios con cámara. Los otros 31 planteles de nivel superior del IPN tienen GPS, mapa, plano 2D y vista 3D; se eligen en **Tema ▾**. En iOS se conserva la pantalla multiplataforma de partida. El mapa y el visor 3D de iOS siguen en desarrollo.
+Esta implementación comparte la pantalla de búsqueda, las rutas, las preferencias y el tema entre Android e iOS. En Android, **Tema ▾** permite elegir entre 32 planteles y **Zacatenco · Plano general**. Los 33 mapas cuentan con GPS, mapa, plano 2D y vista 3D de Filament. ESCOM también incluye rutas peatonales y reconocimiento experimental de edificios con cámara en depuración. El mapa y el visor 3D de iOS siguen en desarrollo.
+
+El plano general muestra la Unidad Profesional Adolfo López Mateos. Pulsa **IPN** para centrar el conjunto o **Ubicarme** para acercarte a tu posición. El GPS conserva el mapa elegido, aunque estés dentro de una escuela que tenga plano propio. El aviso de ubicación del conjunto usa un radio aproximado de 1 100 m desde el centro.
 
 ## Compilar en Android
 
@@ -12,7 +14,7 @@ Abre `app-kmp/` en Android Studio y selecciona el módulo `androidApp`. Desde es
 
 El APK queda en `androidApp/build/outputs/apk/debug/androidApp-debug.apk`. La compilación inicial usa el identificador `ovh.gabrielhuav.salonesipn` y la versión `0.2.0` (2). Para instalar una variante de prueba junto a Salones IPN, añade `-PsalonesPrueba=true`. Esa variante se llama **Salones IPN Prueba** y usa `ovh.gabrielhuav.salonesipn.prueba`.
 
-Gradle toma el modelo GLB con marca, los dos planos PNG, la georreferencia y la red peatonal de [`campus-escom/`](../campus-escom/README.md), y los mismos archivos (sin `rutas.json`) de los otros 31 planteles (`campus-*/`). No se empaqueta `modelo_sin_marca.glb` porque `Campus3D.android.kt` oculta las piezas `Copyright_integrado_*` por capa en modo desarrollador. Sus visores web se abren desde el [selector de mapas del IPN](../mapas-ipn/index.html).
+Gradle copia 133 archivos desde `campus-*/`. Cada mapa aporta el GLB con marca, los dos planos PNG y la georreferencia. [ESCOM](../campus-escom/README.md) añade la red peatonal `rutas.json`. No se empaqueta `modelo_sin_marca.glb` porque `Campus3D.android.kt` oculta las piezas `Copyright_integrado_*` por capa en modo desarrollador. Sus visores web se abren desde el [selector de mapas del IPN](../mapas-ipn/index.html).
 
 ## Probar el reconocimiento en ESCOM
 

@@ -23,7 +23,7 @@ La guía de estudiantes ubica el consultorio. El programa de 2022 relaciona bibl
 
 ## 02 · Laboratorios de Ciencia Básica (infraestructura 70)
 
-El octágono del croquis corresponde al edificio 70. Los planos y el inventario distinguen la planta de docencia y los espacios de planta alta. Las fotos del informe de mantenimiento muestran bancos y mesas en este edificio, sin numerar el local de cada imagen. [Plantas, pp. 6–7][lab] · [Relación de espacios y niveles, pp. 25–26][aulas22] · [Fotografías del edificio 70, p. 3][fotoslab]
+El edificio 70 se extiende en paralelo a Aulas, entre éste y Gobierno. Los planos y el inventario distinguen la planta de docencia y los espacios de planta alta. Las fotos del informe de mantenimiento muestran bancos y mesas en este edificio, sin numerar el local de cada imagen. [Lámina de ubicación][lam] · [Plantas, pp. 6–7][lab] · [Relación de espacios y niveles, pp. 25–26][aulas22] · [Fotografías del edificio 70, p. 3][fotoslab]
 
 | Zona | Recinto o sector | Ancla | Observación |
 | --- | --- | --- | --- |
@@ -38,7 +38,7 @@ El octágono del croquis corresponde al edificio 70. Los planos y el inventario 
 | 017 | Química 1 | 70 · PA | La fuente conserva el numeral 1 en el nombre del laboratorio. |
 | 018 | Instrumentación Química | 70 · PA | El inventario registra la instrumentación química por separado del área de Instrumentación y Control. |
 | 019 | Química General y Orgánica | 70 · PA | Ambas materias aparecen en la denominación de un mismo laboratorio. |
-| 020 | Fisicoquímica | 70 · PA | La relación de espacios lo ubica en la planta superior del octágono. |
+| 020 | Fisicoquímica | 70 · PA | La relación de espacios lo ubica en la planta superior de Laboratorios. |
 | 021 | Instrumentación y Control | 70 · PA | El inventario da a este laboratorio una entrada propia. |
 | 022 | Bioinstrumentación | 70 · PA | La disciplina aparece con nombre propio dentro del nivel superior. |
 | 023 | Física y Electrónica | 70 · PA | El registro usa la denominación conjunta para este espacio. |
@@ -143,17 +143,17 @@ El plano de Talleres indica el CAE al centro. La Dirección de Apoyos a Estudian
 
 ## Exteriores y servicios sobre el plano de conjunto
 
-Las letras A–D pertenecen a la lámina pública de instalaciones. El programa de 2022 usa su propia numeración para el mural y la cafetería. La panorámica del IPN muestra mobiliario de estancia en el patio, con el estacionamiento al extremo derecho de la foto. [Plano general con letras][lam] · [Identificación del mural y la cafetería, p. 18][invent] · [Panorámica del campus, diapositiva 5][patio]
+En la [lámina pública][lam] consultada el 27 de diciembre de 2026 figuran los números de los edificios. Las letras A–D son referencias del croquis web. La [revisión de exteriores](REVISION_50_ZONAS_DETALLE_2026-12-24.md) permite ubicarlas por zona en la maqueta. El programa de 2022 usa su propia numeración para el mural y la cafetería. [Identificación del mural y la cafetería, p. 18][invent] · [Panorámica del campus, diapositiva 5][patio]
 
 | Zona | Recinto o sector | Ancla | Observación |
 | --- | --- | --- | --- |
-| 094 | Aproximación vehicular | Lámina general · A | La flecha marca el extremo superior derecho de la aproximación por la avenida. |
-| 095 | Campo deportivo | Lámina general · B | La letra B se sitúa junto a la superficie de juego a la derecha de las canchas. |
-| 096 | Sector de canchas | Lámina general · C | Las canchas quedan entre el campo y la Planta Piloto. |
-| 097 | Estacionamiento principal | Lámina general · D | El estacionamiento rotulado ocupa la franja a la derecha de Gobierno. |
+| 094 | Aproximación vehicular | Croquis A · U01 | Entrada por avenida Acueducto, en el extremo norte del estacionamiento. |
+| 095 | Campo deportivo | Croquis B · U33–U35 | Campo de futbol al norte de las canchas. |
+| 096 | Sector de canchas | Croquis C · U49–U50 | Conjunto de canchas de basquetbol, frontenis y voleibol al este de la pista. |
+| 097 | Estacionamiento principal | Croquis D · U02–U05 | Franja al oeste de Gobierno y Laboratorios. |
 | 098 | Área del mural | Inventario 2022 · referencia 9 | La clave identifica el mural y el área que se destinaba a usos temporales múltiples. |
 | 099 | Cafetería del plano general | Inventario 2022 · referencia 10 | La clave identifica un recinto de alimentación. La equivalencia con «Cafetería 2» del edificio de aulas queda por verificar. |
-| 100 | Patio con mesas y bancas | Panorámica del campus · diapositiva 5 | Mesas, bancas y sombrillas distinguen el sector de estancia del estacionamiento visible en la misma foto. Falta situarlo con precisión en la lámina 01–06. |
+| 100 | Patio con mesas y bancas | Panorámica del campus · diapositiva 5 y U18 | La imagen aérea y la panorámica sitúan el patio entre Laboratorios y Aulas. Se distinguen nueve sombrillas claras. |
 
 [inst]: https://www.upibi.ipn.mx/conocenos/instalaciones.html
 [lam]: https://upibi.ipn.mx/assets/files/upibi/assets/uploads/mapaubicacion_600x600_transformed_1.jpeg

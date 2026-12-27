@@ -1,8 +1,6 @@
 # Generador de mapas móviles de planteles
 
-Produce los mapas que la app Android muestra en las vistas Mapa, 2D y 3D para los planteles con croquis web: ESIA Tecamachalco, ESIME Azcapotzalco, Culhuacán, Ticomán y Zacatenco, UPIBI, UPIICSA y UPIITA. ESCOM no usa este generador: tiene su propio editor en [campus-escom](../campus-escom/README.md).
-
-Produce los mapas que la app Android muestra en las vistas Mapa, 2D y 3D para los trece planteles con croquis web: ESIME Azcapotzalco, Culhuacán, Ticomán y Zacatenco, UPIBI, UPIICSA, UPIITA y las seis escuelas del Casco de Santo Tomás. ESCOM no usa este generador: tiene su propio editor en [campus-escom](../campus-escom/README.md).
+Genera las vistas Mapa, 2D y 3D de 28 escuelas y el [plano general de Zacatenco](../campus-zacatenco/FUENTES.md). ESCOM, UPIIH, UPIIP y UPIIT tienen visores propios. La app y el sitio reúnen los 33 mapas.
 
 El resultado sigue el contrato de ESCOM: `georreferencia.json` con tres esquinas del plano, `plano_2d.png` y `plano_2d_sin_marca.png` con cámara ortográfica fija y fondo transparente, y un GLB con y sin el grupo `Marca_copyright_modelo`. Los volúmenes se nombran `Edificio_<id>` con el ID del croquis web. Ningún plantel generado tiene red peatonal ni galería de reconocimiento.
 
@@ -16,11 +14,11 @@ El resultado sigue el contrato de ESCOM: `georreferencia.json` con tres esquinas
 | 3b. Detalle propio (opcional) | `campus-<slug>/detalle.mjs` con `detallar(maqueta)` | Añade `entorno.piezas` (cajas, cilindros, tubos, esferas, losas y caras) que dibuja `piezasDeDetalle()` de `escena.js`. Con `fachadaPropia` un edificio conserva su volumen y toma la fachada de esas piezas. Hoy lo usa UPIBI. |
 | 4. Exportar | `node generador-planteles/servidor.mjs` y el botón **Exportar GLB y PNG** | Las dos variantes del GLB y del PNG. |
 | 5. Documentar | `node generador-planteles/documentar.mjs <slug>` | `campus-<slug>/MAPA_MOVIL.md`. |
-| 6. Visor autónomo | `node generador-planteles/construir-visor.mjs` | `Visor_planteles_autonomo.html` con Three.js y las siete maquetas incrustadas. |
+| 6. Visor autónomo | `node generador-planteles/construir-visor.mjs` | `Visor_planteles_autonomo.html` con Three.js y las 29 maquetas incrustadas. |
 | 7. Verificar | `node verificar-planteles-ipn.mjs` | Contrato de georreferencia, PNG y GLB de todos los planteles, y visor autónomo al día. |
 
-| 6. Visor autónomo | `node generador-planteles/construir-visor.mjs` | `Visor_planteles_autonomo.html` con Three.js y las trece maquetas incrustadas. |
-| 7. Verificar | `node verificar-planteles-ipn.mjs` | Contrato de georreferencia, PNG y GLB de los trece planteles, y visor autónomo al día. |
+
+Para Zacatenco usa primero `node campus-zacatenco/construir-croquis.mjs` y `node generador-planteles/zonas.mjs zacatenco`. Exporta con Chrome y WebGL en `http://127.0.0.1:8796/generador-planteles/index.html?plantel=zacatenco` mediante el botón o `await generador.exportar()`. Comprueba siempre los archivos escritos. El verificador decodifica cada textura, rechaza imágenes vacías y comprueba la marca interior de los PNG. El exportador Node también comprueba el contenido antes de guardar.
 
 Los scripts de los pasos 1, 3 y 5 aceptan `todos` en lugar de un slug. El servidor escucha en `http://127.0.0.1:8796/` y sólo escribe los cuatro archivos exportados de un plantel registrado en [planteles.json](planteles.json). La versión servida carga Three.js desde `campus-escom/vendor/`.
 
@@ -40,7 +38,7 @@ Abre el [visor autónomo](Visor_planteles_autonomo.html) desde una copia local y
 
 Si existe `campus-<slug>/detalle-propio.mjs`, `construir-maqueta.mjs` llama a su función `detallar(maqueta)` al final. Ese archivo añade primitivas agrupadas por material en `entorno.detallePropio` y marca con `modeloPropio` los edificios que ya no usan la fachada genérica; `detallePropio()` las dibuja en `escena.js`. Los planteles sin ese archivo no cambian. Ejemplo: [UPIICSA](../campus-upiicsa/detalle-propio.mjs).
 
-## Detalle propio de un plantel
+## Ajuste del entorno
 
 Un plantel puede tener `campus-<slug>/detalle-maqueta.mjs`. Si existe, `construir-maqueta.mjs` llama a su función `ajustar()` después de calcular el entorno común; ahí se completan caminos, superficies, anexos y mobiliario, y el resultado queda en `maqueta.json`. La geometría correspondiente vive en un módulo de esta carpeta que `escena.js` llama sólo si la maqueta trae su clave. ESIME Azcapotzalco lo usa con `detalle-esime-azcapotzalco.js` y la clave `entorno.detalleEsimeAzcapotzalco`. Los demás planteles no cambian. El módulo se registra también en el `importmap` de `index.html`, porque el visor autónomo lo incrusta.
 
@@ -82,7 +80,7 @@ En `correspondencia.json`, un edificio acepta además:
 
 ## Referencia aérea
 
-Con el servidor abierto, `/generador-planteles/muestreo-aereo.html?plantel=<slug>` consulta Esri World Imagery z19 en el navegador, corrige el desfase entre OSM y la imagen y calcula el tono de las azoteas, las copas de los árboles y las manchas de pasto y pavimento. `guardar()` en la consola escribe `campus-<slug>/referencia-aerea.json`; la imagen no se guarda. Después: `construir-maqueta.mjs`, exportar desde el visor, `documentar.mjs`, `construir-visor.mjs`, `sitio-web/construir.mjs` y los verificadores. Con esa referencia la maqueta sustituye los árboles ilustrativos por los observados. `calibrar()` muestra los colores medidos con los que se fijaron los umbrales.
+Con el servidor abierto, `/generador-planteles/muestreo-aereo.html?plantel=<slug>` consulta Esri World Imagery de z17 a z19 en el navegador, corrige el desfase entre OSM y la imagen y calcula el tono de las azoteas, las copas de los árboles y las manchas de pasto y pavimento. `guardar()` en la consola escribe `campus-<slug>/referencia-aerea.json`; la imagen no se guarda. Después: `construir-maqueta.mjs`, exportar desde el visor, `documentar.mjs`, `construir-visor.mjs`, `sitio-web/construir.mjs` y los verificadores. Con esa referencia la maqueta sustituye los árboles ilustrativos por los observados. `calibrar()` muestra los colores medidos con los que se fijaron los umbrales.
 
 ## Detalle propio de un plantel
 
@@ -117,9 +115,8 @@ Si existe `campus-<slug>/detalle-50-zonas.json`, `construir-maqueta.mjs` lo copi
 - `piezas`: mallas de un color hechas con cajas, cilindros, prismas, planos y triángulos en metros del modelo. Con `edificio` entran en `Edificio_<id>`.
 - `volumenPropio` en `correspondencia.json`: el edificio no recibe el volumen genérico, porque sus piezas lo dibujan.
 - `bloqueos`: contornos donde no van árboles, mobiliario ni autos. `cajones`: cajones trazados para el plantel.
-- `copasLibres`, `rayasClaras` y `sinEquiposDeAzotea`: copas que no entran en edificios ni canchas, rayas claras y azoteas sin tinacos ilustrativos.
+- `copasLibres` y `sinEquiposDeAzotea`: copas que no entran en edificios ni canchas, rayas claras y azoteas sin tinacos ilustrativos.
 - `aviso`: texto que el visor 3D muestra al elegir el plantel.
-- `sinApp` en `planteles.json`: el plantel tiene croquis y maqueta web, pero la app todavía no lo incluye.
 
 ## Planteles con generador propio
 
@@ -143,7 +140,7 @@ ENCB Zacatenco, ESIA Zacatenco, ESIT, UPIEM, ESIQIE y ESFM se hicieron el 24 de 
 | 5. Revisar | `node generador-planteles/revisar-zonas.mjs <slug>` | `zonas-50.json` y la revisión: 50 zonas de la misma superficie, todas dentro del predio. Requiere `maqueta.json`. |
 | 6. Detallar | `node campus-<slug>/detalle-50-zonas.mjs` | `detalle-50-zonas.json`. Después se repiten `construir-maqueta.mjs` y el paso 5. |
 
-Los identificadores `overture/…` son huellas detectadas por computadora (Google Open Buildings o Microsoft ML Buildings) y pueden variar 1 o 2 m. Los tonos de azotea se anotan en `correspondencia.json`. Estos planteles aún no están en la app ni en la portada del sitio.
+Los identificadores `overture/…` son huellas detectadas por computadora (Google Open Buildings o Microsoft ML Buildings) y pueden variar 1 o 2 m. Los tonos de azotea se anotan en `correspondencia.json`. El muestreo aéreo complementa los tonos de los planos.
 
 ### Detalle por piezas
 

@@ -1,14 +1,16 @@
 # ENCB Santo Tomás · mapa móvil
 
-La app muestra ENCB Santo Tomás en las vistas Mapa, 2D y 3D. Este plantel no tiene red peatonal ni galería de reconocimiento, así que no ofrece rutas ni cámara. El plano y el modelo se generan con [generador-planteles](../generador-planteles/README.md) y conservan los identificadores del [croquis web](index.html).
+La app muestra ENCB Santo Tomás en las vistas Mapa, 2D y 3D, sin rutas ni cámara en este mapa. El plano y el modelo se generan con [generador-planteles](../generador-planteles/README.md) y conservan los identificadores del [croquis web](index.html).
 
 ## Fuentes y precisión
 
 - **Geometría.** Huellas, superficies, caminos y árboles de OpenStreetMap, extracto con base del 2026-12-05. Datos bajo ODbL 1.0, © colaboradores de OpenStreetMap. [Extracto](osm.json) · [Licencia](https://www.openstreetmap.org/copyright).
 - **Identificación.** Plano oficial ENCB Santo Tomás, ajustado a las huellas de OpenStreetMap. Los números son los del plano.
-- **Vegetación y suelo.** Sin Esri World Imagery en este plantel. Las 725 copas candidatas y su altura salen de los mapas de altura de dosel de 1 m de Meta y World Resources Institute (CC BY 4.0). Marcan masas arboladas reales; cada tronco es una estimación. Los tonos de azotea son aproximados. [Datos derivados](referencia-aerea.json).
+- **Vegetación y suelo.** Las 725 copas candidatas y su altura salen de los mapas de altura de dosel de 1 m de Meta y World Resources Institute (CC BY 4.0). Las manchas de pasto y pavimento se estiman con Esri. Esri World Imagery (Esri, Vantor, Earthstar Geographics, GIS User Community), z19, consulta del 2026-12-27. Se midió el tono de 27 azoteas. Las demás conservan el acabado anterior. Las sombras y las copas limitan la lectura. [Datos derivados](referencia-aerea.json).
 - **Alturas.** Entrepiso estimado de 3.4 m, el mismo que ESCOM. Cada construcción indica de dónde sale su número de niveles.
-- **Georreferencia.** Proyección local equirectangular con origen en 19.454104, -99.17109. El plano y el GLB coinciden con OSM por construcción, por lo que no hay residuos internos que informar. La exactitud absoluta depende del trazado de OSM y no se contrastó con imagen ni con medidas de campo.
+- **Georreferencia.** Proyección local equirectangular con origen en 19.454104, -99.17109. El plano y el GLB comparten el mismo encuadre. El contraste aéreo permite estimar acabados y vegetación. La precisión de las huellas depende de la cartografía de origen y falta comprobarla en campo.
+
+[Revisión por zonas y pendientes de campo](../generador-planteles/REVISION_50_ZONAS_2026-12-27.md)
 
 ## Archivos
 
@@ -94,9 +96,9 @@ Encuadre: x de -250 a 250 m y z de -135 a 135 m respecto del origen.
 
 ## Construcciones sin identificar
 
-La maqueta dibuja 7 construcciones de OSM sin asignarles un ID del croquis. Su nombre, si lo tiene, es el de OSM.
+La maqueta dibuja 7 construcciones sin asignarles un ID del croquis. La primera columna indica la procedencia de cada huella.
 
-| OSM | Nombre | Niveles |
+| Huella | Nombre | Niveles |
 | --- | --- | ---: |
 | `overture/9fcb5743-e2c6-41a8-a509-e54f2a8a78e9` | Construcción sin identificar | 1 (Estimado; construcción de menos de 150 m²) |
 | `overture/10a838e7-c10a-4ea1-af4d-392fcd104af9` | Construcción sin identificar | 1 (Estimado; construcción de menos de 150 m²) |
@@ -108,7 +110,5 @@ La maqueta dibuja 7 construcciones de OSM sin asignarles un ID del croquis. Su n
 
 ## Pendientes de campo
 
-- `edificio-32-2`: Va en la misma huella de OSM que el edificio 32.
-- `edificio-42-2`: Va en el cobertizo que OSM traza ahí.
 - Confirmar niveles, accesos y la identificación de las construcciones sin nombre.
 - Una red peatonal requiere trazar y validar caminos como en ESCOM antes de ofrecer rutas.
