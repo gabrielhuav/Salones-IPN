@@ -93,7 +93,8 @@ export function colocarRejas(m) {
     for (const t of tramos) impedir(t, 6);
     agregar(perimetroEscom, true);
     // Costados de la zona de gobierno por Bátiz y Luis Enrique Erro, al interior de las vialidades.
-    agregar([[-344,-344],[247,-237],[299,-528]],true);
+    // Costados norte de Bátiz y poniente de Erro, evitando ambas calzadas y el crucero.
+    agregar([[-327,-373],[-231,-352],[13,-316],[80,-304],[94,-383],[108,-415],[128,-446],[168,-477],[267,-567]],true);
   }
   for (const [s,listas] of Object.entries(frentes)) if (general || s === slug) {
     for (const indices of listas) agregar(indices.map(i=>aModelo(sedes[s].poligono[i])),true);

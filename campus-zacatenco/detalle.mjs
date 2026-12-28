@@ -1,8 +1,12 @@
 import {centroide} from '../generador-planteles/geometria.mjs';
+import {trazados} from './enlaces.mjs';
+import {ajustarAlturas} from './alturas.mjs';
 
 // En el mapa de 1 px por metro se prioriza la lectura de las escuelas, oficinas y vías.
 // Las fachadas de detalle y el mobiliario se consultan en el mapa de cada escuela.
 export function detallar(m) {
+  ajustarAlturas(m);
+  m.caminos.push(...trazados(m.unidad.origen).enlaces);
   const ent = m.entorno;
   delete ent.mobiliario;
   delete ent.guarniciones;

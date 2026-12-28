@@ -4,6 +4,7 @@ import http from 'node:http';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
+import {zonasVisor} from './zonas-visor.mjs';
 
 const puerto = Number(process.env.PORT || 8796);
 const aqui = path.dirname(fileURLToPath(import.meta.url));
@@ -44,6 +45,15 @@ http.createServer(async (req, res) => {
       return;
     }
     if (req.method !== 'GET') { res.writeHead(405); res.end(); return; }
+    if (url.pathname === '/generador-planteles/zonas-visor.json') {
+      const slug = url.searchParams.get('plantel');
+      if (!Object.hasOwn(planteles, slug)) { res.writeHead(404); res.end('Plantel no registrado'); return; }
+      const archivo = path.join(raiz, 'campus-' + slug, 'maqueta.json');
+      const catalogo = await zonasVisor(JSON.parse(await fs.readFile(archivo, 'utf8')));
+      res.writeHead(200, {'Content-Type': tipos['.json'], 'Cache-Control': 'no-store'});
+      res.end(JSON.stringify(catalogo));
+      return;
+    }
     if (url.pathname === '/') { res.writeHead(302, {Location: '/generador-planteles/index.html'}); res.end(); return; }
     const relativa = decodeURIComponent(url.pathname);
     const ruta = path.resolve(raiz, '.' + relativa);

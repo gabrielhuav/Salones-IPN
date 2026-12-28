@@ -6,7 +6,7 @@
   <title>Generador de maquetas · Salones IPN</title>
   <!-- Abierto como archivo, Chrome bloquea los módulos y los JSON: se usa el visor autónomo, que lo incrusta todo. -->
   <script data-solo-servido>if (location.protocol === 'file:') location.replace('Visor_planteles_autonomo.html' + location.search);</script>
-  <script type="importmap">{"imports":{"three":"../campus-escom/vendor/three.module.js","orbit":"../campus-escom/vendor/OrbitControls.js","exporter":"../campus-escom/vendor/GLTFExporter.js","escena":"./escena.js","detalle-fino":"./detalle-fino.js","efectos":"../campus-escom/efectos.js","efectos-solar":"../campus-escom/efectos-solar.js","acabado-planteles":"./acabado-planteles.js","sky":"../campus-escom/vendor/Sky.js","post-composer":"../campus-escom/vendor/EffectComposer.js","post-pass":"../campus-escom/vendor/Pass.js","post-shader":"../campus-escom/vendor/ShaderPass.js","post-mask":"../campus-escom/vendor/MaskPass.js","post-render":"../campus-escom/vendor/RenderPass.js","post-gtao":"../campus-escom/vendor/GTAOPass.js","post-bloom":"../campus-escom/vendor/UnrealBloomPass.js","post-output":"../campus-escom/vendor/OutputPass.js","post-smaa":"../campus-escom/vendor/SMAAPass.js","shader-copy":"../campus-escom/vendor/CopyShader.js","shader-gtao":"../campus-escom/vendor/GTAOShader.js","shader-poisson":"../campus-escom/vendor/PoissonDenoiseShader.js","shader-luminosity":"../campus-escom/vendor/LuminosityHighPassShader.js","shader-output":"../campus-escom/vendor/OutputShader.js","shader-smaa":"../campus-escom/vendor/SMAAShader.js","simplex-noise":"../campus-escom/vendor/SimplexNoise.js","detalle-esime-azcapotzalco":"./detalle-esime-azcapotzalco.js","detalle-arquitectonico":"./detalle-arquitectonico.js","arquitectura":"./arquitectura.js"}}</script>
+  <script type="importmap">{"imports":{"three":"../campus-escom/vendor/three.module.js","orbit":"../campus-escom/vendor/OrbitControls.js","exporter":"../campus-escom/vendor/GLTFExporter.js","escena":"./escena.js","detalle-fino":"./detalle-fino.js","efectos":"../campus-escom/efectos.js","efectos-solar":"../campus-escom/efectos-solar.js","acabado-planteles":"./acabado-planteles.js","sky":"../campus-escom/vendor/Sky.js","post-composer":"../campus-escom/vendor/EffectComposer.js","post-pass":"../campus-escom/vendor/Pass.js","post-shader":"../campus-escom/vendor/ShaderPass.js","post-mask":"../campus-escom/vendor/MaskPass.js","post-render":"../campus-escom/vendor/RenderPass.js","post-gtao":"../campus-escom/vendor/GTAOPass.js","post-bloom":"../campus-escom/vendor/UnrealBloomPass.js","post-output":"../campus-escom/vendor/OutputPass.js","post-smaa":"../campus-escom/vendor/SMAAPass.js","shader-copy":"../campus-escom/vendor/CopyShader.js","shader-gtao":"../campus-escom/vendor/GTAOShader.js","shader-poisson":"../campus-escom/vendor/PoissonDenoiseShader.js","shader-luminosity":"../campus-escom/vendor/LuminosityHighPassShader.js","shader-output":"../campus-escom/vendor/OutputShader.js","shader-smaa":"../campus-escom/vendor/SMAAShader.js","simplex-noise":"../campus-escom/vendor/SimplexNoise.js","detalle-esime-azcapotzalco":"./detalle-esime-azcapotzalco.js","detalle-arquitectonico":"./detalle-arquitectonico.js","arquitectura":"./arquitectura.js","control-zonas":"./control-zonas.js"}}</script>
   <style>
     :root{font:15px/1.45 "Segoe UI",Arial,sans-serif;color:#262326;background:#edf1ed}
     body{margin:0;display:grid;grid-template-columns:19rem 1fr;height:100vh}
@@ -23,6 +23,8 @@
     #rotulos{position:absolute;inset:0;pointer-events:none}
     .rotulo{position:absolute;transform:translate(-50%,-100%);background:#fffdf8e6;border:1px solid #c9c3b8;border-radius:4px;padding:0 .3rem;font-size:.75rem;white-space:nowrap}
     .rotulo.osm{color:#7a4d00;border-color:#d7b36a}
+    #lienzo{min-width:0;min-height:0}
+    #lienzo.mostrarZonas canvas{cursor:crosshair}
     /* Aviso y atribución sobre la vista, a la vista en cualquier cámara y tamaño. */
     #aviso{position:absolute;z-index:3;right:.5rem;bottom:.5rem;left:.5rem;margin:0;display:flex;flex-wrap:wrap;gap:.2rem .5rem;justify-content:flex-end;pointer-events:none;font-size:.82rem;font-weight:650;color:#741d3c}
     #aviso span{padding:.05rem .4rem;border-radius:3px;background:#fffdf8e6}
@@ -37,6 +39,16 @@
   <select id="plantel" aria-label="Plantel"></select>
   <button id="vista3d" aria-pressed="true">Vista 3D</button>
   <button id="planta" aria-pressed="false">Planta (encuadre del PNG)</button>
+  <div id="panelRuta" hidden></div>
+  <section id="panelZonas" hidden>
+    <label for="zona">Explorar por zonas</label>
+    <div class="elegirZona">
+      <button id="zonaAnterior" aria-label="Zona anterior">‹</button>
+      <select id="zona"></select>
+      <button id="zonaSiguiente" aria-label="Zona siguiente">›</button>
+    </div>
+    <div id="fichaZona" aria-live="polite"></div>
+  </section>
   <label><input id="conMarca" type="checkbox" checked>Marca en la maqueta</label>
   <label><input id="conRotulos" type="checkbox" checked>Rótulos del croquis</label>
   <label><input id="conOsm" type="checkbox">IDs de OSM</label>
@@ -44,7 +56,10 @@
   <p id="estado"></p>
   <p style="font-size:.8rem;color:#6b665f">Geometría © colaboradores de OpenStreetMap (ODbL). Nombres según el croquis de cada plantel. En ESIA Ticomán, EST, ENMyH y ENBA: OpenStreetMap vía Overture Maps Foundation, Microsoft ML Buildings (ODbL) y Google Open Buildings (CC BY 4.0). El signo ≈ marca una huella o posición aproximada.</p>
 </aside>
-<main id="lienzo"><div id="rotulos"></div><p id="aviso"><span class="fuentes">© colaboradores de OpenStreetMap · Overture Maps · Microsoft · Google</span><span>copyright @gabrielhuav</span></p></main>
+<main id="lienzo"><div id="rotulos"></div><svg id="capaZonas" aria-hidden="true"></svg><p id="aviso"><span class="fuentes">© colaboradores de OpenStreetMap · Overture Maps · Microsoft · Google</span><span>copyright @gabrielhuav</span></p></main>
+<script data-ruta src="../campus-zacatenco/rutas.js"></script>
+<script data-ruta src="../mapas-ipn/ruta-peatonal.js"></script>
+<script data-ruta src="ruta-conjunto.js"></script>
 <script type="module" src="generador.js"></script>
 </body>
 </html>

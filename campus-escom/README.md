@@ -8,15 +8,19 @@ El [registro de 100 zonas](CONTRASTE_MAPS_100_ZONAS.md) relaciona las aulas y se
 
 ## Detalle por 50 zonas (24 de diciembre)
 
-[Qué cambió en cada zona, con qué evidencia y de qué fuente](REVISION_DETALLE_50_ZONAS_2026-12-24.md). El visor las recorre en «Recorrido de 50 zonas». El detalle está en `taller-zonas.js`, `detalle-edificios.js`, `detalle-exteriores.js` y `zonas-escom.js`.
+[Qué cambió en cada zona, con qué evidencia y de qué fuente](REVISION_DETALLE_50_ZONAS_2026-12-24.md). El detalle está en `taller-zonas.js`, `detalle-edificios.js`, `detalle-exteriores.js` y `zonas-escom.js`.
+
+En **Recorrido de 50 zonas** elige **Ver las 50 zonas** y pulsa un sector, o usa la lista y las flechas. El visor encuadra la zona y muestra su fuente. **Ver detalle** recupera el encuadre original de la revisión, a nivel del suelo o de la azotea. **Volver al sector** recupera el contorno y **Ver todo** vuelve al campus.
+
+Los contornos aproximados se calculan por proximidad a los 50 centros documentados, dentro del predio. Cada sector puede incluir partes de varios edificios. `node build.mjs` regenera `sectores-escom.js`, comprueba que los 50 sectores cubren el predio e incluye el [control de zonas](../generador-planteles/control-zonas.js) en el visor autónomo. La capa SVG sólo aparece en el visor y queda fuera de los modelos, planos y rutas.
 
 ## Archivos compartidos con la app
 
 | Archivo | Uso |
 |---|---|
 | `campus_editado.json` | Estado editable, geometría, niveles, posiciones y bandera `showCopyright` |
-| `ESCOM_IPN.glb` | Maqueta 3D exportada (~17,3 MB) con el detalle de las 50 zonas, reja guinda de Zacatenco, azoteas observadas, equipos/paneles solares de `LAB`, arbolado/setos, autos, personas y marca azul integrada en `Marca_copyright_modelo` |
-| `ESCOM_IPN_sin_marca.glb` | Mismo campus (~17,1 MB) sin el grupo de copyright |
+| `ESCOM_IPN.glb` | Maqueta 3D exportada (~16,3 MB) con el detalle de las 50 zonas, reja guinda de Zacatenco, azoteas observadas, equipos/paneles solares de `LAB`, arbolado/setos, autos, personas y marca azul integrada en `Marca_copyright_modelo` |
+| `ESCOM_IPN_sin_marca.glb` | Mismo campus (~16,2 MB) sin el grupo de copyright |
 | `plano_2d.png` | Vista superior transparente con marca, 1220×1420 (incluye las capas observadas y vida del campus) |
 | `plano_2d_sin_marca.png` | Mismo encuadre y resolución, sin marca |
 | `georreferencia.json` | Tres esquinas lat/lon y metadatos de calibración |
@@ -42,6 +46,10 @@ Ocho esquinas OSM/imagen Esri: RMS interno **0,816 m**, máximo en `georreferenc
 La red es un **borrador de circulación PB**, no una red de evacuación ni una certificación accesible. `accesible=false` hasta revisión de campo. Los accesos Principal y Gobierno se contrastaron con imagen/OSM y fotos; la apertura actual del acceso de cafetería está pendiente. Biblioteca, Gestión y Servicios de Salud comparten el acceso exterior de Gobierno, no una ruta interior simulada.
 
 ## Comprobación y regeneración
+
+El [recorrido general de Zacatenco](../campus-zacatenco/RUTAS.md) enlaza con el destino `ACCESO_PRINCIPAL` de ESCOM en el sector 17. En los costados donde la banqueta y los andadores se acercan al lindero se omite la reja ilustrativa. Estas interrupciones no identifican portones ni acreditan su apertura.
+
+Si se actualiza el extracto peatonal de Zacatenco, ejecutar `node campus-escom/build.mjs` desde la raíz. El proceso recalcula [los recortes de la reja](recortes-reja.js) y reconstruye el visor autónomo. Si los recortes cambian, volver a exportar las dos variantes del GLB y del PNG con **Guardar cambios**, comprobarlas con `node verificar-campus-escom.mjs` y seguir la [regeneración del conjunto](../campus-zacatenco/FUENTES.md) y [su red](../campus-zacatenco/RUTAS.md).
 
 `node ../verificar-campus-escom.mjs` verifica contrato, niveles, exportaciones, georreferencia, calibración, grafo y casos inválidos. `node generar-rutas.mjs` calcula la red inicial sin guardar; `--write` reemplaza `rutas.json`, por lo que sólo debe usarse para regenerar la base, no sobre ediciones del usuario. Las desviaciones alrededor de edificios se calculan en el generador; revisar recorridos reales antes de uso en navegación.
 

@@ -15,6 +15,10 @@ http.createServer(async(req,res)=>{try{
   await fs.writeFile(path.join(root,name),Buffer.concat(chunks));res.end(JSON.stringify({saved:name}));return;
  }
  const rel=decodeURIComponent(new URL(req.url,'http://localhost').pathname);const p=path.resolve(root,'.'+(rel==='/'?'/index.html':rel));
+ if(rel==='/generador-planteles/control-zonas.js'){
+  const modulo=await fs.readFile(new URL('../generador-planteles/control-zonas.js',import.meta.url));
+  res.setHeader('Content-Type','text/javascript');res.end(modulo);return;
+ }
  if(!p.startsWith(root+path.sep)){res.writeHead(403);res.end();return;}
  const bytes=await fs.readFile(p);res.setHeader('Content-Type',types[path.extname(p)]||'application/octet-stream');res.end(bytes);
 }catch(e){res.writeHead(404);res.end(String(e.message));}}).listen(port,'127.0.0.1',()=>console.log(`Visor ESCOM: http://127.0.0.1:${port}`));

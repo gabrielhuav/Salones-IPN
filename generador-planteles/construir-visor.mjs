@@ -5,6 +5,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
+import {zonasVisor} from './zonas-visor.mjs';
 
 const aqui = path.dirname(fileURLToPath(import.meta.url));
 const raiz = path.resolve(aqui, '..');
@@ -13,11 +14,12 @@ const modulo = texto => 'data:text/javascript;base64,' + Buffer.from(texto).toSt
 
 export const VISOR_AUTONOMO = path.join(aqui, 'Visor_planteles_autonomo.html');
 
-export async function construirVisor() {
+export async function construirVisor({escribir = true} = {}) {
   const planteles = JSON.parse(await leer('planteles.json'));
-  const maquetas = {};
+  const maquetas = {}, zonas = {};
   for (const slug of Object.keys(planteles)) {
     maquetas[slug] = JSON.parse(await fs.readFile(path.join(raiz, `campus-${slug}`, 'maqueta.json'), 'utf8'));
+    zonas[slug] = await zonasVisor(maquetas[slug]);
   }
   const exportador = (await leer('../campus-escom/vendor/GLTFExporter.js')).replace("'./TextureUtils.js'", "'texture-utils'");
   if (exportador.includes("'./TextureUtils.js'")) throw new Error('GLTFExporter conserva una importación relativa');
@@ -36,9 +38,14 @@ export async function construirVisor() {
   const texturas = {};
   for (const n of ['asfalto', 'concreto', 'pasto']) texturas[n] = 'data:image/jpeg;base64,' + (await fs.readFile(path.resolve(aqui, '../campus-escom/texturas', n + '.jpg'))).toString('base64');
   // «<» se escapa para que ningún texto de las maquetas cierre la etiqueta script.
-  const datos = JSON.stringify({planteles, maquetas}).replaceAll('<', '\\u003c');
+  const datos = JSON.stringify({planteles, maquetas, zonas}).replaceAll('<', '\\u003c');
   const generador = await leer('generador.js');
-  const html = (await leer('index.html'))
+  let plantilla = await leer('index.html');
+  for (const [, ruta] of plantilla.matchAll(/<script data-ruta src="([^"]+)"><\/script>/g)) {
+    const fuente = (await leer(ruta)).replace(/<\/script/gi, '<\\/script');
+    plantilla = plantilla.replace(`<script data-ruta src="${ruta}"></script>`, () => `<script>${fuente}</script>`);
+  }
+  const html = plantilla
     .replace(/\s*<!--[^>]*visor autónomo[^>]*-->\s*<script data-solo-servido>[\s\S]*?<\/script>/, () => '')
     .replace(/<script type="importmap">[\s\S]*?<\/script>/, () => `<script type="importmap">${JSON.stringify({imports})}</script>`)
     .replace('<script type="module" src="generador.js"></script>',
@@ -47,10 +54,14 @@ export async function construirVisor() {
   for (const [prueba, mensaje] of [
     [html.includes('data-solo-servido'), 'el redireccionamiento sigue en el visor autónomo'],
     [html.includes('src="generador.js"'), 'el visor autónomo aún carga generador.js'],
+    [html.includes('<script data-ruta'), 'faltan datos o controles de la ruta'],
     [!html.includes('window.PLANTELES_EMBEBIDOS='), 'faltan los datos incrustados'],
   ]) if (prueba) throw new Error(`construir-visor: ${mensaje}`);
-  await fs.writeFile(VISOR_AUTONOMO, html, 'utf8');
-  console.log(`Visor autónomo: ${path.relative(raiz, VISOR_AUTONOMO)} (${(html.length / 1e6).toFixed(1)} MB, ${Object.keys(maquetas).length} planteles)`);
+  if (escribir) {
+    await fs.writeFile(VISOR_AUTONOMO, html, 'utf8');
+    console.log(`Visor autónomo: ${path.relative(raiz, VISOR_AUTONOMO)} (${(html.length / 1e6).toFixed(1)} MB, ${Object.keys(maquetas).length} planteles)`);
+  }
+  return html;
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) await construirVisor();

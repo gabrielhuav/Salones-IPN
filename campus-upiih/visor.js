@@ -3,7 +3,8 @@
 import * as THREE from 'three';
 import {OrbitControls} from 'orbit';
 import {GLTFExporter} from 'exporter';
-import {construirMundo, materiales, rotulos as calcularRotulos, rejillaZonas, COLOR_CERTEZA, COLOR_ENTORNO} from 'modelo';
+import {construirMundo, materiales, rotulos as calcularRotulos, COLOR_CERTEZA, COLOR_ENTORNO} from 'modelo';
+import {crearRecorrido} from 'zonas-propias';
 import {createEfectos} from 'efectos';
 import {crearAcabado} from 'acabado-planteles';
 
@@ -41,10 +42,7 @@ const efectos = createEfectos({renderer, scene: escena, getCamera: () => camara,
 const mundo = construirMundo(maqueta);
 escena.add(mundo);
 for (const m of materiales()) acabado.vestir(m, m.userData.clase);
-const rejilla = rejillaZonas(maqueta); rejilla.visible = false; escena.add(rejilla);
 const marca = mundo.getObjectByName('Marca_copyright_modelo');
-const resalte = new THREE.Mesh(new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({color: '#741d3c', transparent: true, opacity: 0.16, depthWrite: false}));
-resalte.visible = false; escena.add(resalte);
 
 // ── Certeza: cambia el material de cada malla por el color de su letra y lo devuelve al quitar la casilla ──
 const originales = new Map(), planos = Object.fromEntries(Object.entries(COLOR_CERTEZA).map(([k, c]) => [k, new THREE.MeshStandardMaterial({color: c, roughness: 0.95, side: THREE.DoubleSide})]));
@@ -52,17 +50,16 @@ function verCerteza(si) {
   mundo.traverse(o => { if (!o.isMesh || !o.userData.certeza) return; if (si && !originales.has(o)) { originales.set(o, o.material); o.material = planos[o.userData.certeza]; } else if (!si && originales.has(o)) { o.material = originales.get(o); originales.delete(o); } });
 }
 
-// ── Rótulos de edificios y de zonas ──
+// ── Rótulos de edificios ──
 const cajaRotulos = $('rotulos');
 const etiqueta = (texto, clase, posicion, titulo) => { const d = document.createElement('div'); d.className = 'rotulo ' + clase; d.textContent = texto; if (titulo) d.title = titulo; cajaRotulos.append(d); return {elemento: d, posicion}; };
 const deEdificios = calcularRotulos(maqueta).map(r => etiqueta(r.texto, r.certeza, r.posicion, r.nombre));
-const deZonas = maqueta.zonas.map(z => etiqueta(z.id, 'zona', new THREE.Vector3((z.limites[0] + z.limites[2]) / 2, 1, (z.limites[1] + z.limites[3]) / 2), z.nombre));
 
 // ── Fichas ──
 const porId = new Map([...maqueta.edificios, ...maqueta.superficies, ...maqueta.lineas, ...maqueta.isletas].map(e => [e.id, e]));
 const nodo = (tipo, texto, clase) => { const n = document.createElement(tipo); if (texto) n.textContent = texto; if (clase) n.className = clase; return n; };
 const chip = letra => { const n = nodo('span', `${letra} · ${maqueta.certezas[letra]}`, 'chip'); n.style.background = COLOR_CERTEZA[letra]; if (letra === 'D' || letra === 'C') n.style.color = '#2b2620'; return n; };
-function ficha(...hijos) { $('ficha').replaceChildren(...hijos); }
+function ficha(...hijos) { $('fichaZona').replaceChildren(...hijos); }
 function fichaGeneral() { ficha(nodo('h3', 'Todo el conjunto'), nodo('p', `${maqueta.edificios.length} construcciones en 50 zonas. Error interno del croquis: ${maqueta.ajuste.croquis.rmsMetros} m.`), nodo('p', 'Elige una zona o toca un edificio para ver su fuente y su certeza.')); }
 function fichaElemento(e) { const p = nodo('p'); p.append(chip(e.certeza)); ficha(nodo('h3', e.nombre), p, nodo('p', e.pisos ? `${e.pisos} ${e.pisos === 1 ? 'nivel' : 'niveles'}, ${e.alto} m de alto. ${e.evidencia}` : e.evidencia), nodo('p', 'Fuente: ' + e.fuentes.join(', '), 'nota')); }
 function fichaZona(z) {
@@ -71,7 +68,6 @@ function fichaZona(z) {
   if (!z.elementos.length) lista.append(nodo('li', 'Suelo natural (D)'));
   ficha(nodo('h3', `${z.id} · ${z.nombre}`), nodo('p', z.trabajo), lista, nodo('p', `Certeza ${z.certeza}. Fuente: ${z.fuentes.join(', ') || 'ninguna'}.`, 'nota'));
 }
-for (const z of maqueta.zonas) $('zona').add(new Option(`${z.id} · ${z.nombre}`, z.id));
 $('leyenda').append(...Object.entries({A: 'Documentado: croquis y foto oficiales', B: 'Parcial: alguna medida es estimada', C: 'Aproximado: posición o tamaño estimados', D: 'Ilustrativo: sin fuente propia'}).map(([k, t]) => { const li = nodo('li'), i = nodo('i'); i.style.background = COLOR_CERTEZA[k]; li.append(i, `${k} · ${t}`); return li; }));
 $('fuentes').append(...Object.entries(maqueta.fuentes).map(([k, f]) => { const p = nodo('p', `${k}: `), a = nodo('a', f.titulo); a.href = f.url; a.rel = 'noopener'; a.target = '_blank'; p.append(a); return p; }));
 
@@ -84,12 +80,15 @@ function encuadrar(aspecto) {
 function modo(tresD) { camara = tresD ? perspectiva : ortografica; controles.object = perspectiva; controles.enabled = tresD; if (!tresD) encuadrar(lienzo.clientWidth / lienzo.clientHeight); $('vista3d').setAttribute('aria-pressed', String(tresD)); $('planta').setAttribute('aria-pressed', String(!tresD)); }
 function mirar(posicion, objetivo) { modo(true); perspectiva.position.set(...posicion); controles.target.set(...objetivo); controles.update(); }
 const verTodo = () => mirar([centro[0] + 8, 130, centro[1] + 215], [centro[0], 0, centro[1] - 5]);
-function irAZona(id) {
-  const z = maqueta.zonas.find(q => q.id === id); resalte.visible = !!z;
-  if (!z) { verTodo(); fichaGeneral(); return; }
-  const [x0, z0, x1, z1] = z.limites, cx = (x0 + x1) / 2, cz = (z0 + z1) / 2;
-  resalte.scale.set(x1 - x0, 1, z1 - z0); resalte.position.set(cx, 0.3, cz); mirar([cx + 14, 34, cz + 58], [cx, 2, cz]); fichaZona(z);
-}
+const recorrido = crearRecorrido({
+  camara:perspectiva, controles, mirar, verTodo,
+  metodo:'Retícula de 10 columnas y 5 filas sobre el conjunto construido. Cada zona mide 38 × 54 m.',
+  zonas:maqueta.zonas.map(z => {
+    const [x0,z0,x1,z1] = z.limites;
+    return {...z, contorno:[[x0,z0],[x1,z0],[x1,z1],[x0,z1]], centro:[(x0+x1)/2,(z0+z1)/2]};
+  }),
+  informarZona:z => z ? fichaZona(z) : fichaGeneral()
+});
 function ajustar() {
   const w = lienzo.clientWidth, h = lienzo.clientHeight; if (!w || !h) return;
   renderer.setSize(w, h); efectos.resize(w, h, renderer.getPixelRatio()); perspectiva.aspect = w / h; perspectiva.updateProjectionMatrix(); encuadrar(w / h);
@@ -99,6 +98,7 @@ function ajustar() {
 const rayo = new THREE.Raycaster(); let bajo = null;
 renderer.domElement.addEventListener('pointerdown', e => { bajo = [e.clientX, e.clientY]; });
 renderer.domElement.addEventListener('pointerup', e => {
+  if ($('zona').value === 'todas') return;
   if (!bajo || Math.hypot(e.clientX - bajo[0], e.clientY - bajo[1]) > 5) return;
   const r = renderer.domElement.getBoundingClientRect(); rayo.setFromCamera(new THREE.Vector2((e.clientX - r.left) / r.width * 2 - 1, 1 - (e.clientY - r.top) / r.height * 2), camara);
   for (const {object} of rayo.intersectObject(mundo, true)) {
@@ -113,7 +113,7 @@ function colocar(lista, ver) {
   const w = lienzo.clientWidth, h = lienzo.clientHeight;
   for (const r of lista) { r.elemento.hidden = !ver; if (!ver) continue; v.copy(r.posicion).project(camara); const fuera = v.z >= 1 || Math.abs(v.x) > 1.05 || Math.abs(v.y) > 1.05; r.elemento.style.visibility = fuera ? 'hidden' : 'visible'; r.elemento.style.left = `${(v.x + 1) / 2 * w}px`; r.elemento.style.top = `${(1 - v.y) / 2 * h}px`; }
 }
-function cuadro() { if (controles.enabled) controles.update(); efectos.render(); colocar(deEdificios, $('conRotulos').checked); colocar(deZonas, $('conZonas').checked); }
+function cuadro() { if (controles.enabled) controles.update(); efectos.render(); colocar(deEdificios, $('conRotulos').checked); recorrido.dibujar(camara); }
 function dibujar() { requestAnimationFrame(dibujar); cuadro(); }
 
 // ── Exportación: mismo contrato que los demás planteles ──
@@ -137,24 +137,22 @@ async function guardar(blob, nombre) {
 }
 async function exportar() {
   if (PUBLICADO) return;
-  const boton = $('exportar'), antes = [marca.visible, $('conCerteza').checked, rejilla.visible, resalte.visible], ocultos = ['Autos_ilustrativos', 'Personas_ilustrativas', 'Matorral_ilustrativo'].map(n => mundo.getObjectByName(n)), visibles = ocultos.map(o => o.visible);
-  boton.disabled = true; boton.textContent = 'Exportando…'; verCerteza(false); rejilla.visible = resalte.visible = false; ocultos.forEach(o => { o.visible = true; });
+  const boton = $('exportar'), antes = [marca.visible, $('conCerteza').checked], ocultos = ['Autos_ilustrativos', 'Personas_ilustrativas', 'Matorral_ilustrativo'].map(n => mundo.getObjectByName(n)), visibles = ocultos.map(o => o.visible);
+  boton.disabled = true; boton.textContent = 'Exportando…'; verCerteza(false); ocultos.forEach(o => { o.visible = true; });
   try {
     for (const [con, suf] of [[true, ''], [false, '_sin_marca']]) { marca.visible = con; await guardar(new Blob([await new GLTFExporter().parseAsync(mundo, {binary: true, onlyVisible: true})], {type: 'model/gltf-binary'}), maqueta.unidad.glb.replace(/\.glb$/, suf + '.glb')); await guardar(await planoPng(con), `plano_2d${suf}.png`); }
     ficha(nodo('h3', 'Exportación lista'), nodo('p', 'Se guardaron dos GLB y dos planos PNG, con y sin marca.'));
   } catch (e) { ficha(nodo('h3', 'No se pudo exportar'), nodo('p', e.message)); } finally {
-    [marca.visible, , rejilla.visible, resalte.visible] = antes; verCerteza(antes[1]); ocultos.forEach((o, i) => { o.visible = visibles[i]; }); boton.disabled = false; boton.textContent = 'Exportar GLB y PNG';
+    marca.visible = antes[0]; verCerteza(antes[1]); ocultos.forEach((o, i) => { o.visible = visibles[i]; }); boton.disabled = false; boton.textContent = 'Exportar GLB y PNG';
   }
 }
 
 $('vista3d').onclick = () => modo(true); $('planta').onclick = () => modo(false);
-$('zona').onchange = () => irAZona($('zona').value);
-$('conZonas').onchange = () => { rejilla.visible = $('conZonas').checked; };
 $('conCerteza').onchange = () => verCerteza($('conCerteza').checked);
 $('conVida').onchange = () => { for (const n of ['Autos_ilustrativos', 'Personas_ilustrativas']) mundo.getObjectByName(n).visible = $('conVida').checked; };
 $('conMatorral').onchange = () => { mundo.getObjectByName('Matorral_ilustrativo').visible = $('conMatorral').checked; };
 $('hora').oninput = () => { const h = Number($('hora').value); efectos.setHora(h); $('horaTexto').textContent = `${Math.floor(h)}:${String(Math.round(h % 1 * 60)).padStart(2, '0')}`; };
 if (PUBLICADO) { $('exportar')?.remove(); $('conMarca')?.closest('label')?.remove(); } else { $('exportar').onclick = exportar; $('conMarca').onchange = () => { marca.visible = $('conMarca').checked; }; }
 addEventListener('resize', ajustar);
-ajustar(); verTodo(); fichaGeneral(); dibujar();
-window.visorUpiih = {exportar, irAZona, modo, cuadro, maqueta, mundo};
+ajustar(); verTodo(); recorrido.iniciar(); dibujar();
+window.visorUpiih = {exportar, irAZona:recorrido.elegir, modo, cuadro, maqueta, mundo};

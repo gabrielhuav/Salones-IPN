@@ -7,6 +7,8 @@ La UPIIT construye otra sede en Contla y dejará ésta al mudarse. Falta decidir
 - **Abrir:** [Visor_UPIIT_autonomo.html](Visor_UPIIT_autonomo.html) con doble clic, sin servidor.
 - **Revisión:** [tabla de las 50 zonas](REVISION_50_ZONAS.md) · [fuentes y dudas](FUENTES.md) · [comparación con la UAM](COMPARACION_UAM.md) · [archivos para la app](MAPA_MOVIL.md).
 
+En **Explorar por zonas**, elige **Ver las 50 zonas** y toca un sector o usa las flechas. [Abrir Z20](Visor_UPIIT_autonomo.html?zona=Z20). **Ver a pie** cambia la cámara de la zona seleccionada. El visor usa los límites de `zonas.json` sobre la maqueta de Guillermo Valle.
+
 ## Qué tan seguro es
 
 | Clase | Qué significa | En el mapa |

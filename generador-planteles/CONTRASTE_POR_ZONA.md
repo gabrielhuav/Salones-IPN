@@ -1152,17 +1152,17 @@ Cada fila conserva la numeración del registro original. Se cuentan los centros 
 | --- | --- | ---: | ---: |
 | Z01 | gestion | 50 | 193 |
 | Z02 | administracion, direccion-general | 57 | 179 |
-| Z03 | osm-way-421576243 | 39 | 368 |
+| Z03 | osm-way-421576243 | 39 | 395 |
 | Z04 | cenac, poi | 73 | 195 |
 | Z05 | secretaria-academica | 71 | 0 |
-| Z06 | innovacion, osm-way-421576240 | 52 | 237 |
-| Z07 | esia-zacatenco, osm-way-421576241, osm-way-421576242 | 35 | 232 |
+| Z06 | innovacion, osm-way-421576240 | 52 | 421 |
+| Z07 | esia-zacatenco, osm-way-421576241, osm-way-421576242 | 35 | 84 |
 | Z08 | osm-way-424472085 | 35 | 82 |
 | Z09 | esfm, osm-way-421576239 | 60 | 293 |
 | Z10 | osm-way-293805765, osm-way-293805766, osm-way-293807084, osm-way-293884334, osm-way-526032467, osm-way-526032468 | 78 | 131 |
-| Z11 | — | 72 | 359 |
-| Z12 | — | 93 | 205 |
-| Z13 | — | 44 | 90 |
+| Z11 | — | 72 | 351 |
+| Z12 | — | 93 | 180 |
+| Z13 | — | 44 | 0 |
 | Z14 | — | 35 | 17 |
 | Z15 | edificio-8, esiqie, osm-way-293884330, osm-way-293884332 | 52 | 75 |
 | Z16 | esit, osm-way-293805764, osm-way-526032465, osm-way-526032466, osm-way-536755942, osm-way-537368352 | 42 | 70 |

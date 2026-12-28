@@ -8,6 +8,7 @@ import {GLTFExporter} from 'exporter';
 import {construirMundo, rotulos as calcularRotulos} from 'escena';
 import {createEfectos} from 'efectos';
 import {crearAcabado} from 'acabado-planteles';
+import {crearControlZonas} from 'control-zonas';
 
 const EMBEBIDOS = window.PLANTELES_EMBEBIDOS ?? null;
 // Copia publicada (sitio-web/construir.mjs): sin exportación y con la marca siempre visible.
@@ -61,6 +62,33 @@ if (EMBEBIDOS && $('exportar')) $('exportar').textContent = 'Descargar GLB y PNG
 
 function estado(texto) { $('estado').textContent = texto; }
 
+function actualizarURL(slug, zona) {
+  const url = new URL(location.href);
+  if (url.searchParams.get('plantel') !== slug) {
+    url.searchParams.delete('origen');
+    url.searchParams.delete('destino');
+  }
+  url.searchParams.set('plantel', slug);
+  if (zona) url.searchParams.set('zona', zona);
+  else url.searchParams.delete('zona');
+  if (url.href !== location.href) {
+    try { history.replaceState(null, '', url); }
+    catch (error) { if (location.protocol !== 'file:') throw error; }
+  }
+}
+
+const zonas = crearControlZonas({lienzo, enfocar, ver3d, cambiarURL: id => {
+  actualizarURL(maqueta.unidad.slug, id);
+  vistaPendiente = true;
+}});
+
+async function leerZonas(slug) {
+  if (EMBEBIDOS) return EMBEBIDOS.zonas[slug];
+  const r = await fetch('zonas-visor.json?plantel=' + encodeURIComponent(slug), {cache: 'no-store'});
+  if (!r.ok) throw new Error('No se pudieron cargar las zonas de ' + slug);
+  return r.json();
+}
+
 async function leerMaqueta(slug) {
   if (EMBEBIDOS) {
     if (!EMBEBIDOS.maquetas[slug]) throw new Error(`El visor no incluye ${slug}`);
@@ -73,12 +101,17 @@ async function leerMaqueta(slug) {
 
 // Si se cambia de plantel antes de que termine una carga, gana la última elección.
 let ultimaCarga = 0;
+let enfoque = null, vistaPendiente = true;
 
 async function cargar(slug) {
   const esta = ++ultimaCarga;
   estado('Cargando…');
-  const nueva = await leerMaqueta(slug);
+  const [nueva, catalogo] = await Promise.all([leerMaqueta(slug), leerZonas(slug).catch(e => {
+    console.warn(e);
+    return null;
+  })]);
   if (esta !== ultimaCarga) return;
+  $('plantel').value = slug;
   maqueta = nueva;
   if (mundo) escena.remove(mundo);
   mundo = construirMundo(maqueta);
@@ -113,11 +146,15 @@ async function cargar(slug) {
   actualizarRotulos();
   mundo.getObjectByName('Marca_copyright_modelo').visible = PUBLICADO || ($('conMarca')?.checked ?? true);
   ver3d();
-  history.replaceState(null, '', `?plantel=${slug}`);
+  const zona = esta === 1 ? new URLSearchParams(location.search).get('zona') : '';
+  actualizarURL(slug, zona);
+  zonas.cargar(catalogo, maqueta, zona);
   if ($('croquis')) $('croquis').href = `../${slug}/`;
   const ident = maqueta.edificios.filter(e => e.identificado || e.incluye?.length).length;
   const aviso = maqueta.entorno?.detallesZonas?.aviso ?? maqueta.unidad.aviso ?? planteles[slug]?.aviso;
   estado(`${maqueta.unidad.nombre}: ${maqueta.edificios.length} construcciones, ${ident} identificadas en el croquis.\nPNG ${(xMax - xMin) * maqueta.unidad.plano.pxPorMetro}×${(zMax - zMin) * maqueta.unidad.plano.pxPorMetro}.` + (aviso ? `\n${aviso}` : ''));
+  if (!catalogo) $('estado').textContent += '\nZonas no disponibles. Abre el visor autónomo o usa servidor.mjs.';
+  window.dispatchEvent(new CustomEvent('plantelcargado', {detail: {slug}}));
 }
 
 function actualizarRotulos() {
@@ -138,7 +175,9 @@ function ajustar() {
   perspectiva.aspect = w / h;
   perspectiva.updateProjectionMatrix();
   if (maqueta) encuadrarOrtografica(w / h);
-  if (planoGeneral && camara === perspectiva) ver3d();
+  if (enfoque && camara === perspectiva) enfocar(enfoque);
+  else if (planoGeneral && camara === perspectiva) ver3d();
+  vistaPendiente = true;
 }
 
 function encuadrarOrtografica(aspecto) {
@@ -154,6 +193,8 @@ function encuadrarOrtografica(aspecto) {
 }
 
 function ver3d() {
+  enfoque = null;
+  vistaPendiente = true;
   const {xMin, xMax, zMin, zMax} = maqueta.unidad.plano;
   const lado = Math.max(xMax - xMin, zMax - zMin);
   camara = perspectiva;
@@ -184,7 +225,27 @@ function ver3d() {
   $('planta').setAttribute('aria-pressed', 'false');
 }
 
+// Enfocar en metros del modelo. El ancho tiene en cuenta el formato vertical del móvil.
+function enfocar(puntos) {
+  if (!puntos?.length) return;
+  ver3d();
+  enfoque = puntos;
+  const xs = puntos.map(p => p[0]), zs = puntos.map(p => p[1]);
+  const x0 = Math.min(...xs), x1 = Math.max(...xs), z0 = Math.min(...zs), z1 = Math.max(...zs);
+  const x = (x0 + x1) / 2, z = (z0 + z1) / 2;
+  const angulo = THREE.MathUtils.degToRad(18), vertical = Math.cos(angulo), horizontal = Math.sin(angulo);
+  const radio = Math.max((x1 - x0) / camara.aspect, (z1 - z0) * vertical) / 2;
+  const distancia = Math.max(45, (z1 - z0) * horizontal / 2 + (radio * 1.16 + 6) / Math.tan(THREE.MathUtils.degToRad(camara.fov / 2)));
+  controles.maxDistance = Math.max(controles.maxDistance, distancia * 1.4);
+  camara.far = Math.max(camara.far, distancia * 2);
+  camara.position.set(x, distancia * vertical, z + distancia * horizontal);
+  controles.target.set(x, 0, z);
+  camara.updateProjectionMatrix();
+  controles.update();
+}
+
 function verPlanta() {
+  vistaPendiente = true;
   camara = ortografica;
   controles.enabled = false;
   encuadrarOrtografica(lienzo.clientWidth / lienzo.clientHeight);
@@ -193,10 +254,16 @@ function verPlanta() {
 }
 
 const v = new THREE.Vector3();
+controles.addEventListener('change', () => { vistaPendiente = true; });
 function dibujar() {
   requestAnimationFrame(dibujar);
   if (controles.enabled) controles.update();
   efectos.render();
+  if (vistaPendiente) {
+    vistaPendiente = false;
+    zonas.dibujar(camara);
+    window.dispatchEvent(new CustomEvent('vistacambiada', {detail: {camara}}));
+  }
   const w = lienzo.clientWidth, h = lienzo.clientHeight;
   for (const r of rotulos) {
     if (r.elemento.hidden) continue;
@@ -320,15 +387,20 @@ $('plantel').onchange = () => {
   if (PUBLICADO && elegido.startsWith('../')) location.href = elegido;
   else cargar(elegido).catch(e => estado(e.message));
 };
-$('vista3d').onclick = ver3d;
+$('vista3d').onclick = () => enfoque ? enfocar(enfoque) : ver3d();
 $('planta').onclick = verPlanta;
 if ($('conMarca')) $('conMarca').onchange = () => { mundo.getObjectByName('Marca_copyright_modelo').visible = PUBLICADO || $('conMarca').checked; };
 $('conRotulos').onchange = actualizarRotulos;
 $('conOsm').onchange = actualizarRotulos;
 if ($('exportar')) $('exportar').onclick = exportar;
 addEventListener('resize', ajustar);
+window.generador = {
+  exportar, cargar, verPlanta, ver3d, enfocar, seleccionarZona: zonas.seleccionar,
+  get maqueta() { return maqueta; }, get plantel() { return maqueta?.unidad.slug; },
+  get camara() { return camara; }, get mundo() { return mundo; }, get zonas() { return zonas.datos; },
+  escena, lienzo, controles,
+};
 ajustar();
 await cargar($('plantel').value).catch(e => estado(e.message));
 ajustar();
 dibujar();
-window.generador = {exportar, cargar, verPlanta, ver3d, get maqueta() { return maqueta; }};
