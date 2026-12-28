@@ -10,6 +10,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
+import {runInNewContext} from 'node:vm';
 import {ARCHIVOS_ESPERADOS, PLANTELES, construir, lf, raiz, SALIDA_PREDETERMINADA} from './construir.mjs';
 
 const leer = async (...partes) => lf(await fs.readFile(path.join(...partes), 'utf8'));
@@ -59,10 +60,16 @@ try {
     const html = await leer(salida, slug, 'index.html');
     assert.ok(html.includes('href="../comun/visor.css"') && html.includes('src="../comun/visor.js"'), `${slug}: rutas al visor común`);
     assert.ok(!html.includes('mapas-ipn'), `${slug}: quedan rutas a mapas-ipn`);
-    assert.deepEqual((await fs.readdir(path.join(salida, slug))).sort(), ARCHIVOS_ESPERADOS[tipo], `${slug}: archivos inesperados`);
+    const archivos = [...ARCHIVOS_ESPERADOS[tipo]];
+    if (slug === 'zacatenco') {
+      archivos.push('rutas.js');
+      assert.match(html, /src="rutas\.js"[\s\S]+src="\.\.\/comun\/ruta-peatonal\.js"[\s\S]+src="\.\.\/comun\/visor\.js"/);
+      for (const id of ['origen', 'destino', 'trazar', 'invertir', 'limpiar', 'avisoRuta']) assert.ok(html.includes(`id="${id}"`));
+    } else assert.doesNotMatch(html, /src="(?:rutas|\.\.\/comun\/ruta-peatonal)\.js"/);
+    assert.deepEqual((await fs.readdir(path.join(salida, slug))).sort(), archivos, `${slug}: archivos inesperados`);
   }
   assert.deepEqual((await fs.readdir(path.join(salida, 'escom'))).sort(), ARCHIVOS_ESPERADOS['3d'], 'escom: archivos inesperados');
-  assert.deepEqual((await fs.readdir(path.join(salida, 'comun'))).sort(), ['visor.css', 'visor.js'], 'comun: archivos inesperados');
+  assert.deepEqual((await fs.readdir(path.join(salida, 'comun'))).sort(), ['ruta-peatonal.js', 'visor.css', 'visor.js'], 'comun: archivos inesperados');
 
   // Visores 3D propios de un plantel · aviso fijo, regreso, sin exportación ni casilla de marca, y un solo archivo.
   for (const {slug, tipo} of PLANTELES.filter(p => p.tipo === 'visor')) {
@@ -71,6 +78,13 @@ try {
     assert.ok(html.includes('copyright @gabrielhuav</div>') && html.includes('<a href="../"'), `${slug}: falta el aviso o el regreso`);
     assert.ok(!html.includes('id="exportar"') && !html.includes('id="conMarca"'), `${slug}: no se publica la exportación ni la casilla de marca`);
     assert.doesNotMatch(html, /<script[^>]+src=/, `${slug}: no debe cargar archivos externos`);
+    const {imports} = JSON.parse(html.match(/<script type="importmap">(.*?)<\/script>/s)[1]);
+    for (const modulo of ['control-zonas','zonas-propias']) {
+      assert.ok(imports[modulo]?.startsWith('data:text/javascript;base64,'), `${slug}: falta incrustar ${modulo}`);
+    }
+    for (const id of ['zona','zonaAnterior','zonaSiguiente','capaZonas','fichaZona','tour']) {
+      assert.ok(html.includes(`id="${id}"`), `${slug}: falta ${id}`);
+    }
     assert.deepEqual((await fs.readdir(path.join(salida, slug))).sort(), ARCHIVOS_ESPERADOS[tipo], `${slug}: archivos inesperados`);
   }
 
@@ -112,8 +126,51 @@ try {
   assert.ok(visorComun.includes('Ver todo Zacatenco') && visorComun.includes('Ver solo '), 'Zacatenco: faltan los enlaces directos de ida y vuelta');
   assert.ok(plano.fondo.some(e => e.tipo === 'reja') && estilos.includes('.fondo .reja') && visorComun.includes('leyenda-rejas'), 'Zacatenco: faltan las rejas o su leyenda');
 
+  // Ejecutar los mismos scripts que carga el croquis, sin navegador ni archivos externos.
+  const ventana = {};
+  runInNewContext(await leer(salida, 'zacatenco', 'rutas.js'), {window:ventana});
+  runInNewContext(await leer(salida, 'comun', 'ruta-peatonal.js'), {window:ventana});
+  const red = JSON.parse(await leer(raiz, 'campus-zacatenco', 'rutas.json'));
+  assert.deepEqual(JSON.parse(JSON.stringify(ventana.RUTAS_IPN)), red, 'Zacatenco: la red web difiere de la app');
+  const marco = JSON.parse(await leer(raiz, 'campus-zacatenco', 'georreferencia.json')).calibracion.encuadre;
+  assert.equal(red.unidad, 'zacatenco');
+  for (const eje of ['xMin','zMin']) assert.equal(red.plano[eje], marco[eje], 'Zacatenco: origen de la red desplazado');
+  for (const d of red.destinos) assert.ok(plano.elementos.some(e => e.id === d.id), 'Zacatenco: falta ' + d.id);
+  const {rutaPeatonal} = ventana;
+  // La arista directa es más larga que el rodeo. Un tramo se recorre al revés.
+  const prueba = {
+    nodos:[{id:0},{id:1},{id:2}],
+    destinos:[{id:'a', nodo:0},{id:'b', nodo:2}],
+    aristas:[{de:0,a:2,metros:9}, {de:1,a:0,metros:2,cruce:'Prueba'}, {de:1,a:2,metros:3}]
+  };
+  const corta = rutaPeatonal(prueba, 'a', 'b');
+  assert.equal(corta.metros, 5);
+  assert.equal(corta.aristas[0].cruce, 'Prueba');
+  assert.equal(corta.aristas[0].de, 0);
+  assert.equal(prueba.aristas[1].de, 1, 'El cálculo no puede alterar la red original');
+  for (const {slug} of escuelas) {
+    const ruta = rutaPeatonal(red, slug, 'direccion-general');
+    assert.ok(ruta?.metros > 0, 'Zacatenco: falta el recorrido a Dirección General desde ' + slug);
+    assert.equal(ruta.nodos[0].id, red.destinos.find(d => d.id === slug).nodo);
+    assert.equal(ruta.nodos.at(-1).id, red.destinos.find(d => d.id === 'direccion-general').nodo);
+    assert.equal(ruta.aristas.length + 1, ruta.nodos.length);
+    assert.equal(ruta.metros, ruta.aristas.reduce((s,t) => s + t.metros, 0));
+    ruta.aristas.forEach((t,i) => {
+      assert.equal(t.de, ruta.nodos[i].id);
+      assert.equal(t.a, ruta.nodos[i+1].id);
+      assert.ok(red.aristas.some(e => e.metros === t.metros && e.cruce === t.cruce &&
+        ((e.de === t.de && e.a === t.a) || (e.de === t.a && e.a === t.de))), 'Zacatenco: tramo ajeno a la red');
+    });
+  }
+  assert.equal(rutaPeatonal({...red, aristas:[]}, 'escom', 'direccion-general'), null);
+  assert.equal(rutaPeatonal(red, 'escom', 'escom'), null);
+  assert.equal(rutaPeatonal(red, 'escom', 'inexistente'), null);
+
   // Modelos 3D de los croquis: aviso fijo, sin exportar ni casilla de marca.
   const modelos = await leer(salida, 'modelos', 'index.html');
+  const incrustada = modelos.match(/<script>window\.RUTAS_IPN = (.*?);\s*<\/script>/s);
+  assert.ok(incrustada, 'Falta la red peatonal del visor 3D');
+  assert.deepEqual(JSON.parse(incrustada[1]), red, 'La red del visor 3D no coincide con la de Android');
   assert.ok(modelos.includes('href="?plantel=zacatenco">Ver todo Zacatenco</a>'), 'Modelos: falta el acceso a Zacatenco');
   const visibles = modelos.match(/#croquis:is\(([^)]+)\) \+ #todoZacatenco/)?.[1] ?? '';
   assert.deepEqual([...visibles.matchAll(/href="\.\.\/([^"]+)\/"/g)].map(m => m[1]).sort(), escuelasConCroquis, 'Modelos: acceso a Zacatenco desde sus escuelas');
@@ -123,6 +180,11 @@ try {
   assert.ok(propios.every(p => modelos.includes(`value="../${p.slug}/"`)) && modelos.includes('id="croquis"'), 'Modelos: faltan los visores propios o el regreso al croquis');
   const incrustados = JSON.parse(modelos.match(/window\.PLANTELES_EMBEBIDOS=(.*?);<\/script>/s)[1]);
   assert.deepEqual(Object.keys(incrustados.maquetas).sort(), croquis.map(p => p.slug).sort(), 'Modelos: el catálogo y los modelos incluidos no coinciden');
+  const general = incrustados.maquetas.zacatenco;
+  for (const e of general.edificios.filter(e => e.identificado)) {
+    const lugar = plano.elementos.find(p => p.id === e.id);
+    assert.equal(lugar?.altura, e.pisos * general.alturaPiso, 'Zacatenco: distinta altura en el croquis y la maqueta de ' + e.id);
+  }
   assert.deepEqual(await fs.readdir(path.join(salida, 'modelos')), ARCHIVOS_ESPERADOS.modelos, 'modelos: archivos inesperados');
 
   // Todo el sitio · sin variantes sin marca, modelos sueltos ni carpetas que Jekyll ignoraría.

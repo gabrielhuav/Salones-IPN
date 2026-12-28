@@ -11,7 +11,8 @@
 //   mapas/upiih/, upiit/ y upiip/  Visores propios con regreso y selector de plantel
 //   mapas/modelos/            Maquetas 3D de los croquis
 //   mapas/<plantel>/          index.html + mapa.js de cada croquis SVG
-//   mapas/comun/              visor.js y visor.css de los croquis SVG
+//   mapas/zacatenco/rutas.js  Red peatonal del plano general
+//   mapas/comun/              visor.js, visor.css y ruta-peatonal.js de los croquis SVG
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -118,6 +119,7 @@ export function publicarPortada(html) {
 /** Croquis SVG: misma página, con el visor común en ../comun/. */
 export function publicarCroquis(html) {
   html = unaVez(lf(html), '../mapas-ipn/visor.css', '../comun/visor.css', 'la hoja de estilos del croquis');
+  html = html.replace('../mapas-ipn/ruta-peatonal.js', '../comun/ruta-peatonal.js');
   return unaVez(html, '../mapas-ipn/visor.js', '../comun/visor.js', 'el visor del croquis');
 }
 
@@ -147,6 +149,7 @@ export async function construir(salida = SALIDA_PREDETERMINADA) {
   await escribir(path.join(salida, 'index.html'), publicarPortada(await leer(raiz, 'mapas-ipn', 'index.html')));
   await escribir(path.join(salida, 'comun', 'visor.css'), await leer(raiz, 'mapas-ipn', 'visor.css'));
   await escribir(path.join(salida, 'comun', 'visor.js'), publicarVisorComun(await leer(raiz, 'mapas-ipn', 'visor.js')));
+  await escribir(path.join(salida, 'comun', 'ruta-peatonal.js'), await leer(raiz, 'mapas-ipn', 'ruta-peatonal.js'));
   for (const {slug, carpeta, tipo, archivo} of PLANTELES) {
     const destino = path.join(salida, slug);
     await fs.mkdir(destino);
@@ -157,6 +160,7 @@ export async function construir(salida = SALIDA_PREDETERMINADA) {
     } else {
       await escribir(path.join(destino, 'index.html'), publicarCroquis(await leer(raiz, carpeta, 'index.html')));
       await escribir(path.join(destino, 'mapa.js'), await leer(raiz, carpeta, 'mapa.js'));
+      if (slug === 'zacatenco') await escribir(path.join(destino, 'rutas.js'), await leer(raiz, carpeta, 'rutas.js'));
     }
   }
   await fs.mkdir(path.join(salida, 'modelos'));

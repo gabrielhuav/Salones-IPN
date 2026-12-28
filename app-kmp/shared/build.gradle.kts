@@ -1,10 +1,23 @@
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
+import org.gradle.api.tasks.testing.Test
 
 plugins {
     alias(libs.plugins.kotlin.multiplatform)
     alias(libs.plugins.android.kmp.library)
     alias(libs.plugins.compose.multiplatform)
     alias(libs.plugins.kotlin.compose)
+}
+
+// Al editar una red canónica se vuelven a ejecutar las pruebas aunque no cambie el código.
+tasks.withType<Test>().configureEach {
+    val zonas = rootProject.file("../generador-planteles/zonas-moviles.json")
+    inputs.file(zonas).withPropertyName("zonasMoviles")
+    systemProperty("zonas.moviles", zonas.absolutePath)
+    for (sede in listOf("escom", "zacatenco")) {
+        val red = rootProject.file("../campus-$sede/rutas.json")
+        inputs.file(red).withPropertyName("rutas_$sede")
+        systemProperty("rutas.$sede", red.absolutePath)
+    }
 }
 
 kotlin {
@@ -36,6 +49,7 @@ kotlin {
 
     sourceSets {
         commonMain.dependencies {
+            implementation(libs.kotlinx.serialization.json)
             implementation(libs.compose.runtime)
             implementation(libs.compose.foundation)
             implementation(libs.compose.ui)

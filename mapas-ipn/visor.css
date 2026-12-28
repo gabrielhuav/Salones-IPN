@@ -34,3 +34,32 @@ select{max-width:100%;width:100%;padding:.45rem;border:1px solid #a49a9b;backgro
 .marca-copyright{position:absolute;right:.6rem;bottom:.5rem;margin:0;padding:.1rem .45rem;border-radius:.2rem;background:#fffdf8e6;color:#741d3c;font-size:.82rem;font-weight:650;pointer-events:none}
 /* Encabezado: regreso, cambio de plantel y modelo 3D en una fila. */
 .navegacion{display:flex;flex-wrap:wrap;gap:.4rem 1.2rem;align-items:center}.navegacion label{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center;margin:0;font-weight:500;color:#43403e}.navegacion select{width:auto;padding:.2rem .35rem}
+/* La ruta de Zacatenco se proyecta con el croquis. Se conserva el grosor al acercar el mapa. */
+.trayecto polyline{fill:none;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.trayecto .halo{stroke:white;stroke-width:8}
+.trayecto .camino{stroke:#065d9d;stroke-width:4.5}
+.trayecto .cruce{stroke:#c94b02;stroke-width:6}
+.trayecto .pin path{fill:#065d9d;stroke:white;stroke-width:2}
+.trayecto .fin path{fill:#741d3c}
+.trayecto .pin text{font-size:14px;fill:#fff;font-weight:700}
+#ruta{border:1px solid #d1cec4;border-bottom:none;background:#fff;padding:.8rem 1rem}
+.extremos{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto auto;align-items:end;gap:.6rem}
+.extremos label{margin:0;font-size:.92rem}
+.extremos b{display:inline-block;width:1.4em;text-align:center;background:#065d9d;color:white;border-radius:50%;line-height:1.4}
+.extremos label:last-of-type b,#trazar{background:#741d3c;color:white;border-color:#741d3c}
+.extremos select,.extremos button{height:2.6rem;font-size:1rem;margin-top:.25rem}
+#invertir{font-size:1.3rem;line-height:1}
+#resultadoRuta{color:#065d9d;font-weight:650}
+#resultadoRuta:not(:empty){display:block;margin-top:.5rem}
+#resultadoRuta span{color:#963a03;margin-left:1em;display:inline-block}
+#resultadoRuta small{display:block;color:#514d48;font-weight:400;font-size:.9rem}
+#resultadoRuta span::before{content:"";display:inline-block;width:1.3em;margin-right:.4em;vertical-align:middle;border-top:4px solid #c94b02}
+#avisoRuta{font-size:.9rem;color:#514d48;margin:.4rem 0 0}
+#usarLugar:not([hidden]){display:flex;flex-wrap:wrap;gap:.3rem;margin:-.8rem 0 1rem;font-size:.9rem}
+@media(max-width:740px){
+  .extremos{grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:.35rem}
+  .extremos label{grid-column:1/3}
+  #invertir{grid-area:1/3/3/4;align-self:center}
+  #limpiar{grid-column:2/4}
+  #resultadoRuta span{display:block;margin:0}
+}

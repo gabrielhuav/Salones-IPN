@@ -2,7 +2,7 @@
 
 Genera las vistas Mapa, 2D y 3D de 28 escuelas y el [plano general de Zacatenco](../campus-zacatenco/FUENTES.md). ESCOM, UPIIH, UPIIP y UPIIT tienen visores propios. La app y el sitio reúnen los 33 mapas.
 
-El resultado sigue el contrato de ESCOM: `georreferencia.json` con tres esquinas del plano, `plano_2d.png` y `plano_2d_sin_marca.png` con cámara ortográfica fija y fondo transparente, y un GLB con y sin el grupo `Marca_copyright_modelo`. Los volúmenes se nombran `Edificio_<id>` con el ID del croquis web. Ningún plantel generado tiene red peatonal ni galería de reconocimiento.
+El resultado sigue el contrato de ESCOM con `georreferencia.json` y tres esquinas del plano, `plano_2d.png` y `plano_2d_sin_marca.png` con cámara ortográfica fija y fondo transparente, y un GLB con y sin el grupo `Marca_copyright_modelo`. Los volúmenes se nombran `Edificio_<id>` con el ID del croquis web. El plano general de Zacatenco ofrece rutas exteriores aproximadas. Las escuelas del generador carecen de red peatonal propia y de galería de reconocimiento.
 
 ## Cómo se construye un plantel
 
@@ -18,7 +18,7 @@ El resultado sigue el contrato de ESCOM: `georreferencia.json` con tres esquinas
 | 7. Verificar | `node verificar-planteles-ipn.mjs` | Contrato de georreferencia, PNG y GLB de todos los planteles, y visor autónomo al día. |
 
 
-Para Zacatenco usa primero `node campus-zacatenco/construir-croquis.mjs` y `node generador-planteles/zonas.mjs zacatenco`. Exporta con Chrome y WebGL en `http://127.0.0.1:8796/generador-planteles/index.html?plantel=zacatenco` mediante el botón o `await generador.exportar()`. Comprueba siempre los archivos escritos. El verificador decodifica cada textura, rechaza imágenes vacías y comprueba la marca interior de los PNG. El exportador Node también comprueba el contenido antes de guardar.
+Para Zacatenco usa primero `node campus-zacatenco/construir-croquis.mjs`, `node campus-zacatenco/generar-rutas.mjs` y `node generador-planteles/zonas.mjs zacatenco`. Exporta con Chrome y WebGL en `http://127.0.0.1:8796/generador-planteles/index.html?plantel=zacatenco` mediante el botón o `await generador.exportar()`. Comprueba siempre los archivos escritos. El verificador decodifica cada textura, rechaza imágenes vacías y comprueba la marca interior de los PNG. El exportador Node también comprueba el contenido antes de guardar.
 
 Los scripts de los pasos 1, 3 y 5 aceptan `todos` en lugar de un slug. El servidor escucha en `http://127.0.0.1:8796/` y sólo escribe los cuatro archivos exportados de un plantel registrado en [planteles.json](planteles.json). La versión servida carga Three.js desde `campus-escom/vendor/`.
 
@@ -61,9 +61,26 @@ El visor muestra además un aviso fijo de copyright (`#aviso`) en todos los plan
 
 `node generador-planteles/zonas.mjs <slug>` reparte el predio en 50 zonas de la misma superficie, todas dentro del contorno, y escribe `zonas-50.json` y `ZONAS_50.md` con lo que hay en cada una y su fuente. Con `--comprobar` sólo valida el reparto.
 
+### Exploración en el visor 3D
+
+Las [rutas del conjunto](../campus-zacatenco/RUTAS.md) determinan los rótulos de los sectores con llegadas. Al cambiar los destinos vuelve a generar el índice móvil y el autónomo para actualizar ambos selectores.
+
+En **Explorar por zonas**, **Ver las 50 zonas** muestra los números sobre el modelo. Pulsa una zona o elige su número para acercarte. Las flechas recorren la lista y **Ver todo** vuelve a la vista inicial. Los enlaces admiten `?plantel=zacatenco&zona=todas` y `?plantel=esia-zacatenco&zona=Z34`. El número corresponde al mapa abierto. El plano general y cada escuela tienen su propio reparto.
+
+[zonas-visor.mjs](zonas-visor.mjs) cruza la geometría vigente con las fichas de revisión. Cada ficha muestra los identificadores de las construcciones que tocan la zona. Una construcción puede ocupar varias zonas. La superficie se refiere al modelo y las copas estimadas sólo se cuentan cuando existen puntos de arbolado observado.
+
+- Se usan los polígonos guardados o, en seis escuelas de Zacatenco, las diez franjas y sus cortes transversales. En CICS Milpa Alta se usa el rectángulo ilustrativo de su registro.
+- UPIICSA reparte el predio por cercanía a los centros de revisión. En UPIBI, UPIITA y ESIME Culhuacán se estiman límites con el mismo método a partir de los puntos de revisión, el centro de cada ficha o las piezas del grupo.
+- En ESIME Zacatenco, al excluir la ESIT, Z05 perdió su superficie. Z04 y Z05 se reparten el último tramo de la primera fila dentro del límite actual. El resto de la retícula conserva su orden.
+- En ESIME Azcapotzalco y ESIME Ticomán varias celdas históricas quedaban fuera. Las zonas de consulta V01 a V50 tienen igual superficie e indican las celdas Z que tocan. El edificio G de ESIME Ticomán y el CAE de UPIITA se muestran en el modelo fuera del contorno utilizado para las zonas.
+
+El [control de zonas](control-zonas.js) proyecta los polígonos en una capa SVG separada de la escena que se exporta. El servidor local prepara las fichas en `zonas-visor.json?plantel=<slug>`. El autónomo incorpora las fichas y los scripts de rutas durante la construcción. Después de cambiar un registro, reconstruye el visor y pasa `node generador-planteles/verificar-zonas-visor.mjs --autonomo`. Sin ese argumento se comprueban las 1,450 zonas contra las maquetas y los registros de origen.
+
 ## Integrar en la app
 
 Gradle copia los archivos de cada `campus-<slug>/` a `assets/campus/<slug>/` (ver `app-kmp/androidApp/build.gradle.kts`). El enum `Unidad` de `Tema.kt` registra nombre, color, carpeta, centro y radio. El centro es el origen de `maqueta.json`; el radio, la distancia a la esquina más lejana del predio.
+
+`node generador-planteles/zonas-moviles.mjs` genera [zonas-moviles.json](zonas-moviles.json). El índice reúne 50 sectores de cada uno de los 33 mapas en metros del GLB, con su ID, nombre, punto de etiqueta y polígonos. Para las 29 maquetas comunes reutiliza el mismo catálogo del visor. Para ESCOM utiliza [los sectores del visor](../campus-escom/sectores-escom.js), para UPIIH los límites de cada ficha de la maqueta y para UPIIP y UPIIT los contornos guardados en sus registros. Se comprueba con `node generador-planteles/zonas-moviles.mjs --comprobar`.
 
 ## Límites
 

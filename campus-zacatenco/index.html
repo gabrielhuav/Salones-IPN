@@ -6,9 +6,28 @@
   <title>Zacatenco · Plano general · IPN</title>
   <link rel="stylesheet" href="../mapas-ipn/visor.css">
   <script defer src="mapa.js"></script>
+  <script defer src="rutas.js"></script>
+  <script defer src="../mapas-ipn/ruta-peatonal.js"></script>
   <script defer src="../mapas-ipn/visor.js"></script>
 </head>
 <body>
   <main id="visor"></main>
+  <template id="rutaZacatenco">
+    <form id="ruta" aria-label="Ruta peatonal" aria-describedby="avisoRuta">
+      <div class="extremos">
+        <label><b>A</b> Origen<select id="origen" required></select></label>
+        <button id="invertir" type="button" aria-label="Intercambiar origen y destino" title="Intercambiar origen y destino">⇄</button>
+        <label><b>B</b> Destino<select id="destino" required></select></label>
+        <button id="trazar" type="submit">Trazar ruta</button>
+        <button id="limpiar" type="button" disabled>Limpiar</button>
+      </div>
+      <output id="resultadoRuta" for="origen destino"></output>
+      <p id="avisoRuta">Ruta peatonal orientativa. Confirma los accesos y cruces en el lugar.</p>
+    </form>
+    <div id="usarLugar" hidden>
+      <button id="desdeAqui">Desde aquí</button>
+      <button id="hastaAqui">Hasta aquí</button>
+    </div>
+  </template>
 </body>
 </html>

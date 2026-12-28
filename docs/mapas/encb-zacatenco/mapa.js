@@ -1126,11 +1126,11 @@ window.MAPA_IPN = {
   },
   {
    "id": "acceso-principal",
-   "nombre": "Entrada peatonal principal",
-   "corto": "Entrada",
+   "nombre": "Aproximación a la entrada principal por Massieu",
+   "corto": "Massieu",
    "tipo": "acceso",
    "altura": 0,
-   "detalle": "Avenida Wilfrido Massieu 399.",
+   "detalle": "Avenida Wilfrido Massieu 399. Esta referencia está en la banqueta de aproximación. El acceso peatonal está junto al pórtico curvo, unos 17 m al norte.",
    "poligono": [
     [103.8, 351.7],
     [108.8, 351.7],

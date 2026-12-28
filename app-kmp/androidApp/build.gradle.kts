@@ -76,12 +76,16 @@ abstract class CopiarCampus : DefaultTask() {
     @get:InputFiles
     abstract val archivos: ConfigurableFileCollection
 
+    @get:InputFile
+    abstract val zonas: RegularFileProperty
+
     @get:OutputDirectory
     abstract val destino: DirectoryProperty
 
     @TaskAction
     fun copiar() {
         val raiz = destino.get().asFile.resolve("campus")
+        zonas.get().asFile.copyTo(destino.get().file("zonas-moviles.json").asFile, overwrite = true)
         raiz.deleteRecursively()
         archivos.forEach { f ->
             val carpeta = f.parentFile.name.removePrefix("campus-")
@@ -96,6 +100,7 @@ abstract class CopiarCampus : DefaultTask() {
 }
 
 val copiarCampus = tasks.register<CopiarCampus>("copiarCampus") {
+    zonas.set(rootProject.file("../generador-planteles/zonas-moviles.json"))
     // Los 32 planteles de nivel superior del IPN y el plano general de Zacatenco.
     // No se copia modelo_sin_marca.glb: Campus3D.android.kt oculta Copyright_integrado_* por capa en modelo.glb.
     listOf(
@@ -133,12 +138,11 @@ val copiarCampus = tasks.register<CopiarCampus>("copiarCampus") {
         "campus-upiem" to "UPIEM_IPN.glb",
         "campus-zacatenco" to "Zacatenco_IPN.glb",
     ).forEach { (carpeta, glb) ->
-        archivos.from(
-            listOf(glb, "plano_2d.png", "plano_2d_sin_marca.png", "georreferencia.json", "rutas.json")
-                .map { rootProject.file("../$carpeta/$it") }
-                // Sólo ESCOM tiene red peatonal; los demás archivos son obligatorios y su falta rompe la compilación.
-                .filter { it.name != "rutas.json" || it.exists() },
-        )
+        val recursos = buildList {
+            addAll(listOf(glb, "plano_2d.png", "plano_2d_sin_marca.png", "georreferencia.json"))
+            if (carpeta == "campus-escom" || carpeta == "campus-zacatenco") add("rutas.json")
+        }
+        archivos.from(recursos.map { rootProject.file("../$carpeta/$it") })
     }
 }
 

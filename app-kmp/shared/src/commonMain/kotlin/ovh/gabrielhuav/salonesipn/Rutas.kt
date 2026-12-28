@@ -4,14 +4,22 @@ import kotlin.math.PI
 import kotlin.math.abs
 import kotlin.math.ceil
 import kotlin.math.cos
+import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.contentOrNull
+import kotlinx.serialization.json.double
+import kotlinx.serialization.json.doubleOrNull
+import kotlinx.serialization.json.intOrNull
+import kotlinx.serialization.json.jsonArray
+import kotlinx.serialization.json.jsonObject
+import kotlinx.serialization.json.jsonPrimitive
 
 /**
- * Prototipo 3: rutas dentro del campus (por ahora ESCOM).
- * La red de caminos sale de `campus/rutas.json` (la dibuja Codex en el visor web; mismo archivo en Flutter):
- * nodos con su latitud y longitud, aristas con sus metros y un nodo por destino (edificios y accesos).
+ * Cada mapa con rutas.json aporta su propia red. Los puntos geográficos se dibujan en Mapa y 2D,
+ * y los pares X/Z en el sistema de coordenadas del GLB correspondiente.
  */
 data class Nodo(val id: String, val lugar: Ubicacion, val tipo: String, val x: Double? = null, val z: Double? = null)
-data class Arista(val de: String, val a: String, val metros: Double, val tipo: String = "exterior")
+data class Arista(val de: String, val a: String, val metros: Double, val tipo: String = "exterior", val cruce: String? = null)
 data class Destino(
     val id: String,
     val nombre: String,
@@ -19,6 +27,7 @@ data class Destino(
     val edificio: String? = null,
     val nivel: Int? = null,
     val referencia: String? = null,
+    val distanciaFachada: Int? = null,
 )
 
 /**
@@ -31,6 +40,7 @@ data class Ruta(
     val enModelo: List<Pair<Double, Double>> = emptyList(),
     val inicioAcceso: String? = null,
     val incluyeEscaleras: Boolean = false,
+    val cruces: List<String> = emptyList(),
 ) {
     /** A 1.2 m/s, el paso de una persona caminando. Al menos un minuto. */
     val minutos: Int get() = maxOf(1, ceil(metros / 1.2 / 60).toInt())
@@ -72,12 +82,17 @@ class Red(
         }
         val total = distancia[hasta] ?: return null
         val camino = generateSequence(hasta) { previo[it]?.nodo }.toList().reversed()
+        val tramos = camino.drop(1).map { previo.getValue(it).arista }
         val enCamino = camino.map { nodos.getValue(it) }
         val enModelo = enCamino.mapNotNull { it.enModelo() }
         return Ruta(
             enCamino.map { it.lugar }, total,
             if (enModelo.size == enCamino.size) enModelo else emptyList(),
-            incluyeEscaleras = camino.any { previo[it]?.arista?.tipo == "escalera" },
+            incluyeEscaleras = tramos.any { it.tipo == "escalera" },
+            // Los dos sentidos de una avenida pueden ocupar varios tramos consecutivos.
+            cruces = tramos.mapIndexedNotNull { i, tramo ->
+                tramo.cruce?.takeUnless { it == tramos.getOrNull(i - 1)?.cruce }
+            },
         )
     }
 
@@ -192,36 +207,33 @@ private fun estaDentro(punto: Ubicacion, poligono: List<Ubicacion>): Boolean {
     return dentro
 }
 
-/** Lee rutas.json. Cada objeto de la red es plano (sin objetos dentro), así que basta con buscar sus claves. */
+/** Lee sólo las propiedades de rutas.json que usa el visor, aunque se añadan metadatos de campo. */
 fun leerRed(json: String): Red {
-    fun lista(clave: String, requerida: Boolean = true): List<String> {
-        val inicio = json.indexOf("\"$clave\"")
-        if (inicio < 0 && !requerida) return emptyList()
-        require(inicio >= 0) { "Falta $clave en rutas.json" }
-        val abre = json.indexOf('[', inicio)
-        var nivel = 0
-        var cierra = abre
-        for (i in abre until json.length) {
-            if (json[i] == '[') nivel++
-            if (json[i] == ']' && --nivel == 0) { cierra = i; break }
+    val datos = Json.parseToJsonElement(json).jsonObject
+    fun JsonObject.texto(clave: String) = this[clave]?.jsonPrimitive?.contentOrNull
+    fun JsonObject.campo(clave: String) = texto(clave) ?: error("Falta $clave en rutas.json")
+    fun JsonObject.numero(clave: String) = getValue(clave).jsonPrimitive.double
+    fun JsonObject.punto() = Ubicacion(numero("lat"), numero("lon"))
+    val nodos = datos.getValue("nodos").jsonArray.map { nodo ->
+        with(nodo.jsonObject) {
+            Nodo(campo("id"), punto(), campo("tipo"), get("x")?.jsonPrimitive?.doubleOrNull, get("z")?.jsonPrimitive?.doubleOrNull)
         }
-        return Regex("\\{[^{}]*\\}").findAll(json.substring(abre, cierra)).map { it.value }.toList()
-    }
-    fun textoOpcional(o: String, k: String) = Regex("\"$k\"\\s*:\\s*\"([^\"]*)\"").find(o)?.groupValues?.get(1)
-    fun texto(o: String, k: String) = textoOpcional(o, k) ?: error("Falta $k en $o")
-    fun numero(o: String, k: String) = Regex("\"$k\"\\s*:\\s*(-?[\\d.]+)").find(o)?.groupValues?.get(1)?.toDouble() ?: error("Falta $k en $o")
-    fun opcional(o: String, k: String) = Regex("\"$k\"\\s*:\\s*(-?[\\d.]+)").find(o)?.groupValues?.get(1)?.toDouble()
-    val nodos = lista("nodos").map {
-        Nodo(texto(it, "id"), Ubicacion(numero(it, "lat"), numero(it, "lon")), texto(it, "tipo"), opcional(it, "x"), opcional(it, "z"))
     }
     return Red(
         nodos.associateBy { it.id },
-        lista("aristas").map { Arista(texto(it, "de"), texto(it, "a"), numero(it, "metros"), textoOpcional(it, "tipo") ?: "exterior") },
-        lista("destinos").map {
-            Destino(texto(it, "id"), texto(it, "nombre"), texto(it, "nodo"),
-                textoOpcional(it, "edificio"), opcional(it, "nivel")?.toInt(), textoOpcional(it, "referencia"))
+        datos.getValue("aristas").jsonArray.map { arista ->
+            with(arista.jsonObject) {
+                Arista(campo("de"), campo("a"), numero("metros"), texto("tipo") ?: "exterior", texto("cruce"))
+            }
         },
-        lista("perimetro", requerida = false).map { Ubicacion(numero(it, "lat"), numero(it, "lon")) }
+        datos.getValue("destinos").jsonArray.map { destino ->
+            with(destino.jsonObject) {
+                Destino(campo("id"), campo("nombre"), campo("nodo"),
+                    texto("edificio"), get("nivel")?.jsonPrimitive?.intOrNull, texto("referencia"),
+                    get("distanciaFachada")?.jsonPrimitive?.intOrNull)
+            }
+        },
+        datos["perimetro"]?.jsonArray.orEmpty().map { it.jsonObject.punto() }
             .also { require(it.isEmpty() || it.size >= 3) { "Perímetro incompleto en rutas.json" } },
     )
 }

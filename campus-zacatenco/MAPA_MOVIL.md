@@ -1,6 +1,6 @@
 # Zacatenco · Plano general · mapa móvil
 
-La app muestra Zacatenco · Plano general en las vistas Mapa, 2D y 3D, sin rutas ni cámara en este mapa. El plano y el modelo se generan con [generador-planteles](../generador-planteles/README.md) y conservan los identificadores del [croquis web](index.html).
+La app muestra Zacatenco · Plano general en las vistas Mapa, 2D y 3D, con [rutas a pie entre los 49 destinos](RUTAS.md). El plano y el modelo se generan con [generador-planteles](../generador-planteles/README.md) y conservan los identificadores del [croquis web](index.html).
 
 ## Fuentes y precisión
 
@@ -34,7 +34,7 @@ Encuadre: x de -930 a 930 m y z de -835 a 835 m respecto del origen.
 | `atletismo` | Gimnasio de Atletismo | [way/421189792](https://www.openstreetmap.org/way/421189792) | 2 | Estimado; sin dato de niveles |
 | `biblioteca-nacional` | Biblioteca Nacional de Ciencia y Tecnología Víctor Bravo Ahuja | [way/293807730](https://www.openstreetmap.org/way/293807730) | 2 | Estimado; sin dato de niveles |
 | `burros` | Burros Blancos · instalaciones | [way/293808191](https://www.openstreetmap.org/way/293808191) | 2 | Estimado; sin dato de niveles |
-| `cae-esia` | Centro de Apoyo a Estudiantes José Gómez Tagle Martínez | [way/424472084](https://www.openstreetmap.org/way/424472084) | 2 | Estimado; sin dato de niveles |
+| `cae-esia` | Centro de Apoyo a Estudiantes José Gómez Tagle Martínez | [way/424472084](https://www.openstreetmap.org/way/424472084) | 1 | ESIA · Volumen bajo estimado. |
 | `cenac` | Centro Nacional de Cálculo · Edificio Inteligente | [way/94058801](https://www.openstreetmap.org/way/94058801) | 2 | Estimado; sin dato de niveles. Coordinación General del CENAC y Dirección de Cómputo y Comunicaciones. Al poniente de la Secretaría Académica. |
 | `cenlex` | Centro de Lenguas Extranjeras Zacatenco | [way/293807821](https://www.openstreetmap.org/way/293807821) | 4 | building:levels=4 en OSM |
 | `centro-cultural` | Centro Cultural Jaime Torres Bodet · El Queso | [way/293807088](https://www.openstreetmap.org/way/293807088) | 2 | Estimado; sin dato de niveles |
@@ -48,19 +48,19 @@ Encuadre: x de -930 a 930 m y z de -835 a 835 m respecto del origen.
 | `deportes` | Dirección de Actividades Deportivas | [way/293807734](https://www.openstreetmap.org/way/293807734) | 2 | Estimado; sin dato de niveles. Al sur de la Alberca Olímpica. |
 | `direccion-general` | Dirección General del IPN | [way/364043377](https://www.openstreetmap.org/way/364043377) | 3 | building:levels=3 en OSM. En la zona de gobierno, al norte de la Secretaría Académica. |
 | `dojo` | Dojo Zacatenco | [way/1355849196](https://www.openstreetmap.org/way/1355849196) | 2 | Estimado; sin dato de niveles |
-| `edificio-2` | ESIME · Edificio 2 | [way/293804631](https://www.openstreetmap.org/way/293804631) | 3 | building:levels=3 en OSM |
-| `edificio-3` | ESIME · Edificio 3 | [way/293804632](https://www.openstreetmap.org/way/293804632) | 3 | building:levels=3 en OSM |
-| `edificio-4` | ESIME · Edificio 4 | [way/293804633](https://www.openstreetmap.org/way/293804633) | 3 | building:levels=3 en OSM |
-| `edificio-5` | ESIME · Edificio 5 | [way/293804634](https://www.openstreetmap.org/way/293804634) | 3 | building:levels=3 en OSM |
-| `edificio-6` | ESIQIE · Edificio 6 | [way/293804730](https://www.openstreetmap.org/way/293804730) | 2 | Estimado; sin dato de niveles |
-| `edificio-8` | ESIQIE · Edificio 8 | [way/293804732](https://www.openstreetmap.org/way/293804732) | 2 | Estimado; sin dato de niveles |
-| `edificio-z` | Edificio Z · ESIME y ESIQIE | [way/293805608](https://www.openstreetmap.org/way/293805608) | 2 | Estimado; sin dato de niveles |
+| `edificio-2` | ESIME · Edificio 2 | [way/293804631](https://www.openstreetmap.org/way/293804631) | 4 | ESIME · Directorio del IPN: planta baja y tres pisos (OSM decía 3). |
+| `edificio-3` | ESIME · Edificio 3 | [way/293804632](https://www.openstreetmap.org/way/293804632) | 4 | ESIME · Directorio del IPN: planta baja y tres pisos (OSM decía 3). |
+| `edificio-4` | ESIME · Edificio 4 | [way/293804633](https://www.openstreetmap.org/way/293804633) | 4 | ESIME · Directorio del IPN: planta baja y tres pisos (OSM decía 3). |
+| `edificio-5` | ESIME · Edificio 5 | [way/293804634](https://www.openstreetmap.org/way/293804634) | 4 | ESIME · Directorio del IPN: planta baja y tres pisos (OSM decía 3). |
+| `edificio-6` | ESIQIE · Edificio 6 | [way/293804730](https://www.openstreetmap.org/way/293804730) | 4 | ESIQIE · Analogía con los edificios 2 a 5 de ESIME Zacatenco, de la misma planta: planta baja y tres pisos. OSM no da niveles. |
+| `edificio-8` | ESIQIE · Edificio 8 | [way/293804732](https://www.openstreetmap.org/way/293804732) | 4 | ESIQIE · Analogía con los edificios 2 a 5 de ESIME Zacatenco, de la misma planta: planta baja y tres pisos. OSM no da niveles. |
+| `edificio-z` | Edificio Z · ESIME y ESIQIE | [way/293805608](https://www.openstreetmap.org/way/293805608) | 4 | ESIME · Directorio del IPN: planta baja y tres pisos; tesis IPN 14076, p. 39. ESIQIE · Analogía con los edificios 2 a 5 de ESIME Zacatenco, de la misma planta: planta baja y tres pisos. OSM no da niveles. |
 | `encb-zacatenco` | ENCB Zacatenco · Edificio 15 | [way/1312941995](https://www.openstreetmap.org/way/1312941995) | 3 | building:levels=3 en OSM |
 | `escom` | Escuela Superior de Cómputo · Gobierno | [way/753788859](https://www.openstreetmap.org/way/753788859) | 2 | Estimado; sin dato de niveles |
-| `esfm` | Escuela Superior de Física y Matemáticas · Edificio 9 | [way/293804733](https://www.openstreetmap.org/way/293804733) | 2 | Estimado; sin dato de niveles |
+| `esfm` | Escuela Superior de Física y Matemáticas · Edificio 9 | [way/293804733](https://www.openstreetmap.org/way/293804733) | 4 | ESFM · Analogía con los edificios 2 a 5 de ESIME Zacatenco, de la misma planta: planta baja y tres pisos. OSM no da niveles. |
 | `esia-zacatenco` | ESIA Zacatenco · Edificios 10, 11 y 12 | [way/420417792](https://www.openstreetmap.org/way/420417792) | 4 | building:levels=4 en OSM |
 | `esime-zacatenco` | ESIME Zacatenco · Edificio 1 | [way/293805619](https://www.openstreetmap.org/way/293805619) | 4 | building:levels=4 en OSM |
-| `esiqie` | ESIQIE · Edificio 7 | [way/293804731](https://www.openstreetmap.org/way/293804731) | 2 | Estimado; sin dato de niveles |
+| `esiqie` | ESIQIE · Edificio 7 | [way/293804731](https://www.openstreetmap.org/way/293804731) | 4 | ESIQIE · Analogía con los edificios 2 a 5 de ESIME Zacatenco, de la misma planta: planta baja y tres pisos. OSM no da niveles. |
 | `esit` | Escuela Superior de Ingeniería Textil | [way/293806675](https://www.openstreetmap.org/way/293806675) | 2 | Estimado; sin dato de niveles |
 | `gestion` | Gestión Estratégica (aproximado) | [way/94058806](https://www.openstreetmap.org/way/94058806) | 2 | Estimado; sin dato de niveles. Denominación del diagnóstico del IPN. Ubicación aproximada en la zona de gobierno. |
 | `gimnasio` | Gimnasio Central | [way/293807737](https://www.openstreetmap.org/way/293807737) | 3 | building:levels=3 en OSM |
@@ -71,7 +71,7 @@ Encuadre: x de -930 a 930 m y z de -835 a 835 m respecto del origen.
 | `secretaria-academica` | Secretaría Académica · DES y DEMS (aproximado) | [way/94058803](https://www.openstreetmap.org/way/94058803) | 2 | Estimado; sin dato de niveles. Av. Luis Enrique Erro. Dirección de Educación Superior en el primer piso y Dirección de Educación Media Superior en planta baja. La DAE está en otro edificio. |
 | `servicio-medico` | Servicio Médico Central Zacatenco | [way/293808122](https://www.openstreetmap.org/way/293808122) | 2 | Estimado; sin dato de niveles |
 | `tecnopoli` | Tecnópoli | [way/293808383](https://www.openstreetmap.org/way/293808383) | 3 | building:levels=3 en OSM |
-| `upiem` | UPIEM · Gobierno (aproximado) | `plano/edificio-04` | 2 | Estimado; sin dato de niveles. Posición estimada a partir de la planta de conjunto del IPN. |
+| `upiem` | UPIEM · Gobierno (aproximado) | `plano/edificio-04` | 1 | UPIEM · La planta de conjunto no da niveles; se supone uno. El diagnóstico ambiental de la UPIEM habla de cubiertas de lámina de aluminio. Posición estimada a partir de la planta de conjunto del IPN. |
 
 ## Construcciones sin identificar
 
@@ -206,4 +206,4 @@ La maqueta dibuja 123 construcciones sin asignarles un ID del croquis. La primer
 ## Pendientes de campo
 
 - Confirmar niveles, accesos y la identificación de las construcciones sin nombre.
-- Una red peatonal requiere trazar y validar caminos como en ESCOM antes de ofrecer rutas.
+- Confirmar los horarios de los accesos, los cruces, las rampas y los [enlaces estimados](RUTAS.md).

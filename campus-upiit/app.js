@@ -1,6 +1,7 @@
 // Visor de la UPIIT Tlaxcala, a partir de campus-upiip/app.js. Servido por servidor.mjs lee los JSON; Visor_UPIIT_autonomo.html los trae incrustados.
 // El aviso de copyright es fijo: el visor no ofrece quitarlo.
 import * as THREE from 'three';
+import {crearRecorrido} from 'zonas-propias';
 import {OrbitControls} from 'orbit';
 import {GLTFExporter} from 'exporter';
 import {ORIGEN, PLANO, EDIFICIOS, SUPERFICIES, DOMO, AGORA, CASETA, CALLE} from 'trazo';
@@ -62,17 +63,6 @@ for (const [clave, [t, escala]] of Object.entries(conTextura)) {
 function vestir(si) { for (const [clave, tex] of Object.entries(mapas)) { const m = material(clave); m.map = si ? tex : null; m.color.copy(m.userData.plano); if (si) m.color.multiplyScalar(1.22); m.needsUpdate = true; } }
 vestir(true);
 
-// ── Zonas ──
-const gZonas = new THREE.Group(); gZonas.visible = false; escena.add(gZonas);
-const linea = (a, color, y, grosor) => {
-  const f = new THREE.Shape(a.map(([x, z]) => new THREE.Vector2(x, -z))), c = centroide(a);
-  f.holes.push(new THREE.Path(a.map(([x, z]) => { const l = Math.hypot(c[0] - x, c[1] - z), k = grosor / l; return new THREE.Vector2(x + (c[0] - x) * k, -(z + (c[1] - z) * k)); })));
-  const g = new THREE.ShapeGeometry(f); g.rotateX(-Math.PI / 2); g.translate(0, y, 0);
-  const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({color, transparent: true, opacity: 0.9, depthTest: false, side: THREE.DoubleSide, toneMapped: false})); m.renderOrder = 8; return m;
-};
-for (const z of ZONAS) gZonas.add(linea(z.contorno, '#741d3c', 0.4, 0.7));
-let resalte = null;
-
 // ── Rótulos ──
 const capa = $('rotulos'), rotulos = [];
 function rotulo(html, x, y, z, clase, tipo, cerca = Infinity) { const d = document.createElement('div'); d.className = `rotulo ${clase}`; d.innerHTML = html; capa.append(d); const r = {d, p: new THREE.Vector3(x, y, z), tipo, cerca}; rotulos.push(r); return r; }
@@ -84,17 +74,15 @@ rotulo('Ágora ≈', AGORA.centro[0], 3.5, AGORA.centro[1], 'dudoso', 'nombre');
 rotulo('Entrada principal ≈', CASETA.centro[0], 6, CASETA.centro[1], 'dudoso', 'nombre');
 rotulo(CALLE.nombre, CALLE.puntos[0][0], 4, CALLE.puntos[0][1], '', 'nombre');
 for (const [t, x, z] of [['Bulevar Guillermo Valle', 45, 34], ['Calle Justo Sierra', -124, 44], ['Calle Tepeticpac', 84, -36]]) rotulo(t, x, 1, z, 'calle', 'nombre', 420);
-for (const z of ZONAS) rotulo(z.id.slice(1), z.centro[0], 1.5, z.centro[1], 'z', 'zona').zona = z.id;
 
 // ── Ficha ──
 const PALABRA = {huella: 'Con huella', nombrada: 'Lugar aproximado', 'sin-dato': 'Sin dato'};
 const etiqueta = c => `<span class="etq ${c}">${PALABRA[c]}</span>`;
 function ficha(z) {
-  if (!z) { const n = c => ZONAS.filter(q => q.clase === c).length; $('ficha').innerHTML = `<h3>Predio completo</h3><p>Unos 20 400 m² entre el bulevar Guillermo Valle, la calle Justo Sierra y la calle Tepeticpac.</p><p>${n('huella')} zonas tienen una huella real, ${n('nombrada')} sólo espacios de lugar aproximado y ${n('sin-dato')} no tienen dato.</p><p class="nota">Las fachadas y las alturas son supuestas. Elige una zona para ver qué hay y qué falta.</p>`; return; }
+  if (!z) { const n = c => ZONAS.filter(q => q.clase === c).length; $('fichaZona').innerHTML = `<h3>Predio completo</h3><p>Unos 20 400 m² entre el bulevar Guillermo Valle, la calle Justo Sierra y la calle Tepeticpac.</p><p>${n('huella')} zonas tienen una huella real, ${n('nombrada')} sólo espacios de lugar aproximado y ${n('sin-dato')} no tienen dato.</p><p class="nota">Las fachadas y las alturas son supuestas. Elige una zona para ver qué hay y qué falta.</p>`; return; }
   const m2 = v => `${v.toLocaleString('es-MX')} m²`, li = (a, b) => `<li><span>${a}</span><span>${b}</span></li>`;
-  $('ficha').innerHTML = `<h3>${z.id} · ${z.nombre}</h3><p>${etiqueta(z.clase)}</p><p>${z.descripcion}</p><ul>${z.elementos.map(e => li(e.nombre + (e.precision === 'aproximado' ? ' ≈' : ''), m2(e.m2))).join('')}${z.sinCobertura_m2 > 20 ? li('Suelo sin confirmar', m2(z.sinCobertura_m2)) : ''}${z.copas ? li('Copas de árbol', z.copas) : ''}</ul><p class="nota">Falta: ${z.falta}</p>`;
+  $('fichaZona').innerHTML = `<h3>${z.id} · ${z.nombre}</h3><p>${etiqueta(z.clase)}</p><p>${z.descripcion}</p><ul>${z.elementos.map(e => li(e.nombre + (e.precision === 'aproximado' ? ' ≈' : ''), m2(e.m2))).join('')}${z.sinCobertura_m2 > 20 ? li('Suelo sin confirmar', m2(z.sinCobertura_m2)) : ''}${z.copas ? li('Copas de árbol', z.copas) : ''}</ul><p class="nota">Falta: ${z.falta}</p>`;
 }
-for (const z of ZONAS) $('zona').add(new Option(`${z.id} · ${z.nombre}`, z.id));
 
 // ── Cámara ──
 let vuelo = null;
@@ -115,36 +103,31 @@ const VISTAS = {
 let vistaActual = 'general', aPie = false;
 function irVista(k, ms) { alPiso(false); vistaActual = k; const [, p, m] = VISTAS[k]; volar(p, m, ms); marcarVista(); }
 function marcarVista() { for (const b of $('vistas').children) b.setAttribute('aria-pressed', String(b.dataset.v === vistaActual)); }
-for (const [k, [nombre]] of Object.entries(VISTAS)) { const b = document.createElement('button'); b.textContent = nombre; b.dataset.v = k; b.onclick = () => { elegir('', false); irVista(k); }; $('vistas').append(b); }
+for (const [k, [nombre]] of Object.entries(VISTAS)) { const b = document.createElement('button'); b.textContent = nombre; b.dataset.v = k; b.onclick = () => { parar(); elegir('', false); irVista(k); }; $('vistas').append(b); }
 
-function elegir(id, mover = true, ms) {
-  const z = ZONAS.find(q => q.id === id) ?? null;
-  $('zona').value = z ? z.id : '';
-  if (resalte) { escena.remove(resalte); resalte.geometry.dispose(); resalte = null; }
-  if (z) { resalte = linea(z.contorno, '#e8a92c', 0.6, 2.2); escena.add(resalte); }
-  for (const r of rotulos) if (r.zona) r.d.classList.toggle('activa', r.zona === z?.id);
-  ficha(z);
-  if (!mover) return;
-  if (!z) { irVista('general', ms); return; }
-  vistaActual = ''; marcarVista();
-  alPiso(aPie); if (aPie) { volar([z.aPie.ojo[0], 1.7, z.aPie.ojo[1]], z.aPie.mira, ms); return; }
-  const [x, y] = z.centro, alto = z.construido_m2 > 300 ? 1 : 0.92;
-  volar([x + 22 * alto, 40 * alto, y + 42 * alto], [x, 2, y + 2], ms);
-}
-$('pie').onclick = () => { aPie = !aPie; $('pie').setAttribute('aria-pressed', String(aPie)); if ($('zona').value) elegir($('zona').value); else if (aPie) elegir('Z19'); };
+const recorrido = crearRecorrido({
+  zonas:ZONAS, camara, controles, informarZona:ficha,
+  metodo:'Diez franjas del predio de Guillermo Valle, con cinco zonas de unos 409 m² por franja.',
+  verTodo:ms => irVista('general', ms),
+  mirar(posicion, objetivo, zona, ms) {
+    vistaActual = '';
+    marcarVista();
+    alPiso(!!zona && aPie);
+    if (zona && aPie) {
+      const {ojo,mira} = zona.aPie;
+      return volar([ojo[0],1.7,ojo[1]], mira, ms);
+    }
+    volar(posicion, objetivo, ms);
+  }
+});
+const {elegir, parar} = recorrido;
+$('pie').onclick = () => { aPie = !aPie; $('pie').setAttribute('aria-pressed', String(aPie)); const id = $('zona').value; if (id && id !== 'todas') elegir(id); else if (aPie) elegir('Z19'); };
 // ── Buscador: zonas y lugares con nombre. ──
 const DESTINOS = new Map([...ZONAS.map(z => [`${z.id} · ${z.nombre}`, z.id]), ...[...EDIFICIOS, ...SUPERFICIES, DOMO, AGORA, CASETA, CALLE].map(e => [e.nombre + (e.precision === 'dato' ? '' : ' ≈'), [...ZONAS].map(z => [z.elementos.find(q => q.id === e.id)?.m2 ?? 0, z.id]).sort((a, b) => b[0] - a[0])[0][1]])]);
 for (const n of DESTINOS.keys()) $('destinos').append(new Option('', n));
 const llano = t => t.normalize('NFD').replace(/[\u0300-\u036f≈]/g, '').toLowerCase().trim();
 function buscar() { const q = llano($('buscar').value); if (!q) { $('hallado').textContent = ''; return; } const n = [...DESTINOS.keys()].find(k => llano(k) === q) ?? [...DESTINOS.keys()].find(k => llano(k).includes(q)); $('hallado').textContent = n ? '' : 'No hay un lugar con ese nombre en el mapa.'; if (n) { parar(); elegir(DESTINOS.get(n)); } }
 $('buscar').onchange = buscar;
-const paso = d => { const i = ZONAS.findIndex(z => z.id === $('zona').value); elegir(ZONAS[(i + d + ZONAS.length + (i < 0 && d < 0 ? 1 : 0)) % ZONAS.length].id); };
-let recorrido = 0;
-function parar() { clearInterval(recorrido); recorrido = 0; $('tour').setAttribute('aria-pressed', 'false'); $('tour').textContent = 'Recorrer las 50 zonas'; }
-$('antes').onclick = () => { parar(); paso(-1); };
-$('despues').onclick = () => { parar(); paso(1); };
-$('zona').onchange = () => { parar(); elegir($('zona').value); };
-$('tour').onclick = () => { if (recorrido) { parar(); return; } $('tour').setAttribute('aria-pressed', 'true'); $('tour').textContent = 'Detener el recorrido'; paso(1); recorrido = setInterval(() => (($('zona').value === 'Z50') ? parar() : paso(1)), 4200); };
 controles.addEventListener('start', () => { vuelo = null; parar(); vistaActual = ''; marcarVista(); });
 
 // ── Capas ──
@@ -159,21 +142,62 @@ function pintarPrecision(si) {
   $('leyenda').hidden = !si;
   $('leyenda').innerHTML = [['dato', 'Contorno de una base abierta'], ['aproximado', 'Lugar, fachada o altura supuestos'], ['ilustrativo', 'Ilustrativo: no sale de una fuente']].map(([k, t]) => `<div><i style="background:${COLOR_PRECISION[k]}"></i>${t}</div>`).join('');
 }
-$('cZonas').onchange = () => { gZonas.visible = $('cZonas').checked; };
 $('cPrecision').onchange = () => pintarPrecision($('cPrecision').checked);
 $('cContexto').onchange = () => { contexto.visible = $('cContexto').checked; };
 $('cIlustrativo').onchange = () => { ilustrativo.visible = $('cIlustrativo').checked; };
 function ponerHora(h) { $('hora').value = h; efectos.setHora(+h); $('horaTxt').textContent = formatoHora(+h); encender(efectos.estado?.noche ?? 0); }
 $('dia').onclick = () => ponerHora(11);
 $('noche').onclick = () => ponerHora(20.5);
-$('foto').onclick = () => { cuadro(); renderer.domElement.toBlob(async b => { const i = await createImageBitmap(b), c = document.createElement('canvas'), x = c.getContext('2d'); c.width = i.width; c.height = i.height; x.drawImage(i, 0, 0); const k = c.width / lienzo.clientWidth, t = 'copyright @gabrielhuav'; x.font = `700 ${16 * k}px "Segoe UI",Arial,sans-serif`; const a = x.measureText(t).width + 16 * k; x.fillStyle = 'rgba(255,253,248,.92)'; x.fillRect(c.width - a - 10 * k, c.height - 38 * k, a, 28 * k); x.fillStyle = '#741d3c'; x.textBaseline = 'middle'; x.fillText(t, c.width - a - 2 * k, c.height - 24 * k); const e = document.createElement('a'); e.download = 'UPIIT_vista.png'; e.href = c.toDataURL('image/png'); e.click(); }); };
+// La captura incluye la selección del visor. El plano exportable conserva sus capas propias.
+$('foto').onclick = () => {
+  cuadro();
+  const c = document.createElement('canvas'), x = c.getContext('2d');
+  c.width = renderer.domElement.width;
+  c.height = renderer.domElement.height;
+  x.drawImage(renderer.domElement, 0, 0);
+  x.scale(c.width / lienzo.clientWidth, c.height / lienzo.clientHeight);
+  x.lineJoin = 'round';
+  x.textAlign = 'center';
+  x.textBaseline = 'middle';
+  for (const g of $('capaZonas').children) {
+    const forma = g.querySelector('path'), numero = g.querySelector('text');
+    const dibujo = new Path2D(forma.getAttribute('d')), estilo = getComputedStyle(forma);
+    x.fillStyle = estilo.fill;
+    x.globalAlpha = Number(estilo.fillOpacity);
+    x.fill(dibujo, 'evenodd');
+    x.globalAlpha = 1;
+    x.strokeStyle = estilo.stroke;
+    x.lineWidth = parseFloat(estilo.strokeWidth);
+    x.stroke(dibujo);
+    const letra = getComputedStyle(numero);
+    if (letra.display === 'none') continue;
+    x.font = letra.font;
+    x.fillStyle = letra.fill;
+    x.strokeStyle = letra.stroke;
+    x.lineWidth = parseFloat(letra.strokeWidth);
+    const sx = +numero.getAttribute('x'), sy = +numero.getAttribute('y');
+    x.strokeText(numero.textContent, sx, sy);
+    x.fillText(numero.textContent, sx, sy);
+  }
+  x.font = '700 16px "Segoe UI",Arial,sans-serif';
+  x.textAlign = 'left';
+  const t = 'copyright @gabrielhuav', a = x.measureText(t).width + 16;
+  x.fillStyle = 'rgba(255,253,248,.92)';
+  x.fillRect(lienzo.clientWidth - a - 10, lienzo.clientHeight - 38, a, 28);
+  x.fillStyle = '#741d3c';
+  x.fillText(t, lienzo.clientWidth - a - 2, lienzo.clientHeight - 24);
+  const e = document.createElement('a');
+  e.download = 'UPIIT_vista.png';
+  e.href = c.toDataURL('image/png');
+  e.click();
+};
 $('hora').oninput = () => ponerHora($('hora').value);
 
 // ── Cuadro a cuadro ──
 const v = new THREE.Vector3();
 function acomodarRotulos() {
-  const w = lienzo.clientWidth, h = lienzo.clientHeight, conNombres = $('cRotulos').checked, conZonas = $('cZonas').checked, ocupado = [];
-  const orden = rotulos.map(r => { v.copy(r.p); r.dist = v.distanceTo(camara.position); v.project(camara); r.sx = (v.x + 1) / 2 * w; r.sy = (1 - v.y) / 2 * h; r.ve = v.z < 1 && (r.tipo === 'zona' ? conZonas || r.d.classList.contains('activa') : conNombres && r.dist < r.cerca); return r; }).sort((a, b) => a.dist - b.dist);
+  const w = lienzo.clientWidth, h = lienzo.clientHeight, conNombres = $('cRotulos').checked, ocupado = [];
+  const orden = rotulos.map(r => { v.copy(r.p); r.dist = v.distanceTo(camara.position); v.project(camara); r.sx = (v.x + 1) / 2 * w; r.sy = (1 - v.y) / 2 * h; r.ve = v.z < 1 && conNombres && r.dist < r.cerca; return r; }).sort((a, b) => a.dist - b.dist);
   for (const r of orden) {
     if (r.ve) { r.w ||= r.d.offsetWidth; r.h ||= r.d.offsetHeight; const c = [r.sx - r.w / 2, r.sy - r.h, r.sx + r.w / 2, r.sy]; if (r.tipo === 'nombre' && ocupado.some(o => c[0] < o[2] && c[2] > o[0] && c[1] < o[3] && c[3] > o[1])) r.ve = false; else if (r.tipo === 'nombre') ocupado.push(c); }
     r.d.style.visibility = r.ve ? 'visible' : 'hidden';
@@ -187,7 +211,7 @@ function ajustar() {
 }
 function cuadro() {
   if (vuelo) { const t = Math.min(1, (performance.now() - vuelo.t0) / vuelo.ms), k = t < 0.5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2; camara.position.lerpVectors(vuelo.p0, vuelo.p1, k); controles.target.lerpVectors(vuelo.m0, vuelo.m1, k); if (t >= 1) vuelo = null; }
-  controles.update(); efectos.render(); acomodarRotulos();
+  controles.update(); efectos.render(); acomodarRotulos(); recorrido.dibujar();
 }
 let animando = true;
 (function bucle() { requestAnimationFrame(bucle); if (animando) cuadro(); })();
@@ -196,8 +220,8 @@ addEventListener('resize', ajustar);
 // ── Exportación: GLB y plano 2D, con y sin marca. Colores planos, sin cielo, contexto ni elementos ilustrativos. ──
 async function planoPng(conMarca) {
   const {xMin, xMax, zMin, zMax, pxPorMetro} = PLANO, w = (xMax - xMin) * pxPorMetro, h = (zMax - zMin) * pxPorMetro;
-  const salir = efectos.modoPlano(), niebla = escena.fog, vis = [ilustrativo.visible, contexto.visible, gZonas.visible];
-  escena.fog = null; ilustrativo.visible = contexto.visible = gZonas.visible = false; vestir(false);
+  const salir = efectos.modoPlano(), niebla = escena.fog, vis = [ilustrativo.visible, contexto.visible];
+  escena.fog = null; ilustrativo.visible = contexto.visible = false; vestir(false);
   const marca = mundo.getObjectByName('Marca_copyright_modelo'); marca.visible = conMarca;
   try {
     const r = new THREE.WebGLRenderer({antialias: true, alpha: true, preserveDrawingBuffer: true});
@@ -209,7 +233,7 @@ async function planoPng(conMarca) {
     if (conMarca) { x.font = '600 20px "Segoe UI",Arial,sans-serif'; const t = 'copyright @gabrielhuav', a = x.measureText(t).width + 16; x.fillStyle = 'rgba(255,255,255,.88)'; x.fillRect(w - a - 8, h - 38, a, 30); x.fillStyle = '#741d3c'; x.textBaseline = 'middle'; x.fillText(t, w - a, h - 23); }
     r.dispose(); r.forceContextLoss();
     return await new Promise(ok => c.toBlob(ok, 'image/png'));
-  } finally { salir(); escena.fog = niebla; [ilustrativo.visible, contexto.visible, gZonas.visible] = vis; marca.visible = true; vestir(true); }
+  } finally { salir(); escena.fog = niebla; [ilustrativo.visible, contexto.visible] = vis; marca.visible = true; vestir(true); }
 }
 /** Une vértices iguales y descarta las UV sin textura: el GLB pesa cerca de la tercera parte. */
 function aligerar(g, conUv) {
@@ -229,5 +253,5 @@ async function glb(conMarca) {
   try { return new Blob([await new GLTFExporter().parseAsync(mundo, {binary: true, onlyVisible: true})], {type: 'model/gltf-binary'}); } finally { for (const [o, g] of cambios) o.geometry = g; marca.visible = true; vestir(true); encender(efectos.estado?.noche ?? 0); }
 }
 
-ajustar(); elegir('', false); ponerHora(11); irVista('general', 0);
+ajustar(); ponerHora(11); irVista('general', 0); recorrido.iniciar();
 window.upiit = {THREE, camara, controles, elegir, irVista, volar, ponerHora, planoPng, glb, mundo, cuadro, VISTAS, ZONAS, PLANO, DESTINOS, encender, pausar: si => { animando = !si; }, info: () => renderer.info.render, listo: true};

@@ -13,7 +13,9 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.StrokeJoin
+import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.nativeCanvas
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.unit.dp
 import android.view.TextureView
@@ -75,23 +77,67 @@ private class Visor(val modelo: ModelViewer, val camara: Manipulator, val arriba
      */
     private val vista = DoubleArray(16)
     private val proyeccion = DoubleArray(16)
-    fun proyectar(puntos: List<Pair<Double, Double>>, ancho: Int, alto: Int): List<Offset> {
-        val caja = modelo.asset?.boundingBox ?: return emptyList()
-        val c = caja.center
+    fun proyector(ancho: Int, alto: Int): ProyeccionSuelo? {
+        val caja = modelo.asset?.boundingBox ?: return null
         val escala = 1.0 / maxOf(caja.halfExtent[0], caja.halfExtent[1], caja.halfExtent[2])
         modelo.camera.getViewMatrix(vista)
         modelo.camera.getProjectionMatrix(proyeccion)
-        return puntos.mapNotNull { (x, z) ->
-            val m = doubleArrayOf((x - c[0]) * escala, (0.0 - c[1]) * escala + 0.004, (z - c[2]) * escala - 4.0, 1.0)
-            val v = multiplicar(vista, m)
-            val p = multiplicar(proyeccion, v)
-            if (p[3] <= 1e-6) null
-            else Offset(((p[0] / p[3] + 1) / 2 * ancho).toFloat(), ((1 - p[1] / p[3]) / 2 * alto).toFloat())
+        // Filament usa matrices por columnas. Compartir la transformación entre ruta y polígonos.
+        val matriz = DoubleArray(16) { i ->
+            (0..3).sumOf { k -> proyeccion[k * 4 + i % 4] * vista[(i / 4) * 4 + k] }
         }
+        return ProyeccionSuelo(matriz, caja.center, escala, ancho, alto)
     }
+}
 
-    /** Matriz 4×4 de Filament (por columnas) por vector. */
-    private fun multiplicar(m: DoubleArray, v: DoubleArray) = DoubleArray(4) { f -> (0..3).sumOf { k -> m[k * 4 + f] * v[k] } }
+private class ProyeccionSuelo(
+    private val m: DoubleArray, private val centro: FloatArray, private val escala: Double,
+    private val ancho: Int, private val alto: Int,
+) {
+    fun proyectar(p: Pair<Double, Double>): Offset? {
+        val x = (p.first - centro[0]) * escala
+        val y = -centro[1] * escala + 0.004
+        val z = (p.second - centro[2]) * escala - 4.0
+        fun componente(i: Int) = m[i] * x + m[i + 4] * y + m[i + 8] * z + m[i + 12]
+        val w = componente(3)
+        if (w <= 1e-6) return null
+        return Offset(((componente(0) / w + 1) * ancho / 2).toFloat(), ((1 - componente(1) / w) * alto / 2).toFloat())
+    }
+}
+
+/** Primero los sectores, después los rótulos. La ruta se pinta al final para conservar su contraste. */
+private fun DrawScope.dibujarZonas(zonas: List<Zona3D>, plano: ProyeccionSuelo, letra: android.graphics.Paint) {
+    val individual = zonas.size == 1
+    val relleno = Color(0xFFFFCB5A).copy(alpha = if (individual) 0.30f else 0.09f)
+    val borde = Stroke((if (individual) 2.5.dp else 1.dp).toPx(), join = StrokeJoin.Round)
+    for (zona in zonas) for (anillo in zona.poligonos) {
+        val puntos = anillo.mapNotNull(plano::proyectar)
+        if (puntos.size < 3 || puntos.size != anillo.size) continue
+        val contorno = Path().apply {
+            moveTo(puntos.first().x, puntos.first().y)
+            for (i in 1 until puntos.size) lineTo(puntos[i].x, puntos[i].y)
+            close()
+        }
+        drawPath(contorno, relleno)
+        drawPath(contorno, Color(0xFF581939), style = borde)
+    }
+    letra.textSize = (if (individual) 16.dp else 10.dp).toPx()
+    letra.strokeWidth = 3.dp.toPx()
+    val ocupados = mutableListOf<Offset>()
+    for (zona in zonas) {
+        val p = plano.proyectar(zona.centro) ?: continue
+        if (p.x !in 0f..size.width || p.y !in 0f..size.height) continue
+        if (ocupados.any { kotlin.math.abs(it.x - p.x) < 18.dp.toPx() && kotlin.math.abs(it.y - p.y) < 13.dp.toPx() }) continue
+        ocupados.add(p)
+        val id = if (individual) zona.id else zona.id.takeLast(2)
+        val base = p.y - (letra.ascent() + letra.descent()) / 2
+        letra.style = android.graphics.Paint.Style.STROKE
+        letra.color = android.graphics.Color.WHITE
+        drawContext.canvas.nativeCanvas.drawText(id, p.x, base, letra)
+        letra.style = android.graphics.Paint.Style.FILL
+        letra.color = 0xFF431128.toInt()
+        drawContext.canvas.nativeCanvas.drawText(id, p.x, base, letra)
+    }
 }
 
 /**
@@ -102,14 +148,13 @@ private class Visor(val modelo: ModelViewer, val camara: Manipulator, val arriba
  * hacía fallar a Filament (asyncCancelLoad). Oculto, no se dibuja; visible, solo un momento después de tocarlo.
  */
 @Composable
-actual fun Campus3D(sede: Unidad, visible: Boolean, inclinada: Boolean, noche: Boolean, conMarca: Boolean, ruta: Ruta?, modifier: Modifier) {
+actual fun Campus3D(sede: Unidad, visible: Boolean, inclinada: Boolean, noche: Boolean, conMarca: Boolean, ruta: Ruta?, zonas: List<Zona3D>, modifier: Modifier) {
     val visor = remember { arrayOfNulls<Visor>(1) }
-    // Prototipo 4: la ruta en píxeles, recalculada en cada cuadro que se dibuja (encima del 3D, sin ocultarse tras edificios).
-    var trazo by remember { mutableStateOf<List<Offset>>(emptyList()) }
+    var proyeccion by remember { mutableStateOf<ProyeccionSuelo?>(null) }
     val tamano = remember { IntArray(2) }
     val enModelo = ruta?.enModelo.orEmpty()
-    val enModeloActual = rememberUpdatedState(enModelo) // el ciclo de dibujo es de antes y debe ver la ruta nueva
-    LaunchedEffect(ruta) { visor[0]?.avisarCambio() }
+    val conCapa by rememberUpdatedState(enModelo.size >= 2 || zonas.isNotEmpty())
+    LaunchedEffect(ruta, zonas) { visor[0]?.avisarCambio() }
     val color = MaterialTheme.colorScheme.primary
     Box(modifier) {
     AndroidView(
@@ -156,8 +201,19 @@ actual fun Campus3D(sede: Unidad, visible: Boolean, inclinada: Boolean, noche: B
             visor[0]?.avisarCambio()
         },
     )
-    if (visible && enModelo.size >= 2 && trazo.size >= 2) {
+    if (visible && conCapa) {
+        val letra = remember {
+            android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG).apply {
+                textAlign = android.graphics.Paint.Align.CENTER
+                isFakeBoldText = true
+                strokeJoin = android.graphics.Paint.Join.ROUND
+            }
+        }
         Canvas(Modifier.fillMaxSize()) {
+            val plano = proyeccion ?: return@Canvas
+            if (zonas.isNotEmpty()) dibujarZonas(zonas, plano, letra)
+            val trazo = enModelo.mapNotNull(plano::proyectar)
+            if (trazo.size < 2) return@Canvas
             val camino = Path().apply { moveTo(trazo[0].x, trazo[0].y); trazo.drop(1).forEach { lineTo(it.x, it.y) } }
             drawPath(camino, Color.White, style = Stroke(width = 9.dp.toPx(), cap = StrokeCap.Round, join = StrokeJoin.Round))
             drawPath(camino, color, style = Stroke(width = 5.dp.toPx(), cap = StrokeCap.Round, join = StrokeJoin.Round))
@@ -214,8 +270,7 @@ actual fun Campus3D(sede: Unidad, visible: Boolean, inclinada: Boolean, noche: B
                 if (System.nanoTime() < v.dibujarHasta) {
                     v.noBajarDelSuelo()
                     v.modelo.render(tiempo)
-                    val puntos = enModeloActual.value
-                    trazo = if (puntos.size >= 2) v.proyectar(puntos, tamano[0], tamano[1]) else emptyList()
+                    proyeccion = if (conCapa) v.proyector(tamano[0], tamano[1]) else null
                 }
             }
         }

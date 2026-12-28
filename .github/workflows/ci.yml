@@ -21,6 +21,10 @@ jobs:
       - run: node verificar-campus-escom.mjs
       - run: node verificar-campus-upiih.mjs
       - run: node verificar-planteles-ipn.mjs
+      - run: node campus-zacatenco/generar-rutas.mjs --comprobar
+      - run: node campus-zacatenco/verificar-rutas.mjs
+      - run: node generador-planteles/verificar-zonas-visor.mjs --autonomo
+      - run: node generador-planteles/zonas-moviles.mjs --comprobar
       - run: node generador-planteles/contraste-zonas.mjs --comprobar
       - run: node campus-upibi/verificar-detalle.mjs
       - run: node campus-upiip/verificar.mjs
@@ -75,7 +79,7 @@ jobs:
           salida = Path("androidApp/build/outputs/apk/debug")
           meta = json.loads((salida / "output-metadata.json").read_text())
           assert meta["applicationId"] == "ovh.gabrielhuav.salonesipn"
-          # Los 32 planteles y el plano general de Zacatenco (sólo ESCOM incluye rutas.json).
+          # Los 32 planteles y el plano general de Zacatenco, con dos redes peatonales.
           # No se empaqueta modelo_sin_marca.glb: Campus3D.android.kt oculta Copyright_integrado_* por capa en modelo.glb.
           planteles = {
               "escom": "ESCOM_IPN",
@@ -122,9 +126,15 @@ jobs:
                   base + "plano_2d_sin_marca.png": origen / "plano_2d_sin_marca.png",
                   base + "georreferencia.json": origen / "georreferencia.json",
               })
-          esperado["assets/campus/escom/rutas.json"] = Path("../campus-escom/rutas.json")
-          assert len(esperado) == 133
+          for slug in ("escom", "zacatenco"):
+              esperado[f"assets/campus/{slug}/rutas.json"] = Path(f"../campus-{slug}/rutas.json")
+          assert len(esperado) == 134
           with ZipFile(salida / "androidApp-debug.apk") as apk:
+              zonas = Path("../generador-planteles/zonas-moviles.json").read_bytes()
+              assert apk.read("assets/zonas-moviles.json") == zonas
+              catalogo = json.loads(zonas)
+              assert catalogo.keys() == planteles.keys()
+              assert all(len(fichas) == 50 for fichas in catalogo.values())
               empaquetados = {n for n in apk.namelist()
                              if n.startswith("assets/campus/") and not n.endswith("/")}
               assert empaquetados == esperado.keys()

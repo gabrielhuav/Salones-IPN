@@ -19,7 +19,7 @@ Esta memoria registra las decisiones de funcionalidad y diseño que las dos apps
 | App | Alcance de la separación |
 | --- | --- |
 | Salones UAM | Cinco unidades UAM. Rutas de Azcapotzalco y modelo, datos y galerías que utiliza la app UAM. Se mantiene la identidad de producción `ovh.gabrielhuav.salones`. |
-| Salones IPN | 32 escuelas y un plano general de Zacatenco en Android y en la web. ESCOM conserva las rutas y la cámara de desarrollo. Identificador propio `ovh.gabrielhuav.salonesipn`. |
+| Salones IPN | 32 escuelas y un plano general de Zacatenco en Android y en la web. Los 33 mapas tienen sectores en 3D. Zacatenco ofrece rutas exteriores y ESCOM conserva la red de planta baja y la cámara de desarrollo. Identificador propio `ovh.gabrielhuav.salonesipn`. |
 
 Cada app compila sus recursos locales. Compartir la memoria y la lógica de navegación no introduce una dependencia en tiempo de ejecución entre los repositorios.
 
@@ -240,3 +240,9 @@ Petición de Gabriel: incorporar en la app móvil los 22 planteles que faltaban 
 - El verificador de mapas comprueba las texturas de ambas variantes y las marcas interiores de los planos. El exportador Node comprueba los archivos antes de escribir. Para la publicación se exportó con Chrome y WebGL.
 - La app incluye 133 archivos de campus. Sólo ESCOM aporta rutas. La portada y el catálogo de GitHub Pages siguen la estructura de Salones UAM. El enlace de Apple abre una búsqueda hasta disponer de una ficha verificable.
 - **Alcance en Salones UAM.** Se usó como referencia de portada, navegación y presentación. Los cambios de catálogo, modelo, comprobaciones y Android se limitan a IPN.
+
+## Andadores de Zacatenco y consulta de sectores en 3D · 27 de diciembre de 2026
+
+- **Salones IPN.** La [red peatonal de Zacatenco](campus-zacatenco/RUTAS.md) comunica 49 destinos, incluidas las ocho escuelas. La web, el visor 3D autónomo y Android leen la misma red. El acceso principal de ESCOM coincide con su red local. Se conservan los 19 destinos de planta baja. La ruta general se elige a mano entre puntos exteriores y no da por abierto un portón.
+- En Mapa, 2D y 3D de Android se conserva el trayecto. La vista general se puede cerrar para volver a la escuela de origen. La compilación incluye 134 archivos de campus y un [índice común de 1 650 sectores](generador-planteles/zonas-moviles.json). El selector de zonas en 3D usa los mismos polígonos que los visores web. Los sectores son referencias de orientación, con límites aproximados cuando se deducen del registro.
+- **Salones UAM.** Se mantiene la búsqueda por identificadores, el cambio de vista y el cálculo local de rutas. No se modificaron los datos, la aplicación ni el sitio de UAM. Los cruces, las referencias de llegada y la división por sectores de este cambio se limitan al IPN.

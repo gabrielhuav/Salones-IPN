@@ -4,6 +4,8 @@ Mapa de la Unidad Profesional Interdisciplinaria de Ingeniería Campus Hidalgo (
 
 Para verlo, abre [Visor_UPIIH_autonomo.html](Visor_UPIIH_autonomo.html). No necesita servidor.
 
+En **Explorar por zonas**, elige **Ver las 50 zonas** y toca un sector o usa las flechas. La rejilla de 10 × 5 cubre el conjunto construido. [Abrir Z01](Visor_UPIIH_autonomo.html?zona=Z01). La capa es sólo del visor y conserva las fichas de fuentes y certeza.
+
 ## Qué contiene
 
 - Veintinueve construcciones y cubiertas. A las catorce cubiertas situadas en Esri se suman los ocho edificios del croquis, el arcotecho, la velaria, tres grupos de casetas, el taller de ISISA y la vigilancia.

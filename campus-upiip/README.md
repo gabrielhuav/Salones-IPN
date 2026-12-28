@@ -7,6 +7,8 @@ Maqueta de la Unidad Profesional Interdisciplinaria de Ingeniería, campus Palen
 
 El visor recorre las 50 zonas, separa por color lo medido de lo aproximado y permite ocultar lo ilustrativo. El aviso de copyright es fijo.
 
+En **Explorar por zonas**, elige **Ver las 50 zonas** y toca un sector o usa las flechas. [Abrir Z03](Visor_UPIIP_autonomo.html?zona=Z03). Los límites de cada zona proceden de `zonas.json` y se muestran sólo en el visor.
+
 ## Archivos
 
 | Archivo | Contenido |

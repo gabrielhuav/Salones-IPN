@@ -16,12 +16,12 @@ En la [vista de calle junto al Planetario](https://www.google.com/maps/@?api=1&m
 
 [rejas.mjs](rejas.mjs) proyecta los frentes seleccionados en cada mapa. En ESIME, ESIT, ESFM y ESIQIE se dejan abiertas las divisiones interiores de trabajo. Se usan el frente de la explanada de ESIA, los siete vanos de ENCB, la planta de UPIEM y el perímetro de ESCOM con su transformación afín original. El conjunto omite tramos cerca de los pasos, las construcciones y otras cercas. Hay sectores donde sólo se conoce el lindero. La continuidad de la reja, los anchos y la apertura diaria necesitan revisión en campo.
 
-Los caminos dan contexto a las escuelas y oficinas en el plano común. Los pasos por avenidas, las rampas y las entradas de servicio requieren validación presencial antes de ofrecer indicaciones de navegación entre escuelas. Sólo ESCOM tiene red de rutas en la app.
+La [red peatonal del conjunto](RUTAS.md) comunica las ocho escuelas con las oficinas y los espacios de servicio. Las rutas llegan a referencias exteriores. Se usaron pasos y accesos cartografiados y enlaces aproximados. La accesibilidad y los horarios requieren verificación presencial. Los [niveles de edificios compartidos](alturas.mjs) se cotejan por huella con el inventario de cada escuela.
 
 ## Regeneración desde la raíz
 
 1. Actualizar las maquetas escolares afectadas, incluida ENCB si cambian sus pasos. Ver el [generador](../generador-planteles/README.md).
 2. Ejecutar `node campus-zacatenco/construir-croquis.mjs`. Genera las huellas complementarias y la correspondencia, construye la maqueta y escribe el croquis desde las mismas coordenadas.
-3. Ejecutar `node generador-planteles/zonas.mjs zacatenco` y `node generador-planteles/contraste-zonas.mjs`. Consultar las [50 zonas](ZONAS_50.md) y los [límites de exportación](MAPA_MOVIL.md).
+3. Ejecutar `node campus-zacatenco/generar-rutas.mjs` y actualizar los sectores con `node generador-planteles/zonas.mjs zacatenco`, `node generador-planteles/contraste-zonas.mjs` y `node generador-planteles/zonas-moviles.mjs`. Validar con `node campus-zacatenco/verificar-rutas.mjs`. Consultar las [50 zonas](ZONAS_50.md) y los [límites de exportación](MAPA_MOVIL.md).
 4. Con `node generador-planteles/servidor.mjs`, exportar en Chrome con WebGL las dos variantes de GLB y PNG del conjunto y de las escuelas que cambiaron. Ejecutar `node generador-planteles/documentar.mjs todos`, `node generador-planteles/construir-visor.mjs` y `node verificar-planteles-ipn.mjs`.
 5. Regenerar y verificar el sitio con `node sitio-web/construir.mjs` y `node sitio-web/verificar.mjs`.

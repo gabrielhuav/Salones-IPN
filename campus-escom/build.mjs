@@ -1,7 +1,27 @@
 import fs from 'node:fs/promises';
 import {ORIGINAL} from './model-data.js';
+import {ZONAS_ESCOM} from './zonas-escom.js';
+import {area,centroide,puntoEnAnillo} from '../generador-planteles/geometria.mjs';
+import {porCentros,TOTAL} from '../generador-planteles/zonas.mjs';
+import {recortesReja} from './recortar-reja.mjs';
 const uri=s=>'data:text/javascript;base64,'+Buffer.from(s).toString('base64');
 const read=p=>fs.readFile(new URL(p,import.meta.url),'utf8');
+// Sólo para el visor. Las fichas conservan sus centros y sus cámaras de detalle.
+const anillo=ORIGINAL.site.map(([u,v])=>[(u-895)*ORIGINAL.metersPerPixel,(v-390)*ORIGINAL.metersPerPixel]);
+const recortes=recortesReja(anillo,JSON.parse(await read('./georreferencia.json')));
+const reja='// Generado por build.mjs. Intervalos desde el inicio de cada lado de site, en metros del modelo.\nexport const RECORTES='+JSON.stringify(recortes)+';\n';
+await fs.writeFile(new URL('./recortes-reja.js',import.meta.url),reja);
+const sectores=porCentros([anillo],ZONAS_ESCOM);
+const superficies=sectores.map(z=>z.poligonos.reduce((s,p)=>s+area(p),0));
+if(sectores.length!==TOTAL || new Set(sectores.map(z=>z.id)).size!==TOTAL ||
+   sectores.some((z,i)=>!superficies[i] || !z.poligonos.some(p=>puntoEnAnillo(z.centro,p))) ||
+   Math.abs(superficies.reduce((a,b)=>a+b,0)-area(anillo))>1e-5) throw Error('Sectores de ESCOM incompletos');
+const contornos=Object.fromEntries(sectores.map(({id,poligonos},i)=>[id,{
+  rotulo:centroide(poligonos[0]).map(n=>+n.toFixed(4)),
+  area:Math.round(superficies[i]),poligonos:poligonos.map(p=>p.map(q=>q.map(n=>+n.toFixed(4)))),
+}]));
+const capa='// Generado por build.mjs a partir de zonas-escom.js y el predio. Sólo para la vista.\nexport const SECTORES='+JSON.stringify(contornos)+';\n';
+await fs.writeFile(new URL('./sectores-escom.js',import.meta.url),capa);
 await fs.writeFile(new URL('./route-data.js',import.meta.url),'export const ROUTE_GEO='+await read('./georreferencia.json')+';\nexport const BASE_ROUTES='+await read('./rutas.json')+';\n');
 const imports={'route-space':uri(await read('./route-space.js')),'route-editor':uri(await read('./route-editor.js')),'route-data':uri(await read('./route-data.js')),'copyright-layout':uri(await read('./copyright-layout.js')),'escom-architecture':uri(await read('./architecture.js')),three:uri(await read('./vendor/three.module.js')),orbit:uri(await read('./vendor/OrbitControls.js')),exporter:uri((await read('./vendor/GLTFExporter.js')).replace(/'\.\/(?:\.\.\/utils\/)?TextureUtils\.js'/,"'texture-utils'")),'texture-utils':uri(await read('./vendor/TextureUtils.js')),'model-data':uri(await read('./model-data.js'))};
 // Capa de vista (cielo, acabados, lotes, arbolado, autos, remates y personas): módulos propios y add-ons de three r160 con nombres
@@ -10,6 +30,9 @@ const VISTA={'efectos':'./efectos.js','efectos-solar':'./efectos-solar.js','lote
 // Las referencias por zona (referencia-zona-*.js) entran si existen; referencia-aerea.js las importa con nombre plano.
 for(const f of await fs.readdir(new URL('./',import.meta.url)))if(/^referencia-zona-\d+\.js$/.test(f))VISTA[f.slice(0,-3)]='./'+f;
 for(const [name,file] of Object.entries(VISTA))imports[name]=uri(await read(file));
+imports['sectores-escom']=uri(capa);
+imports['reja-escom']=uri((await read('./reja-escom.js')).replace("'./recortes-reja.js'","'"+uri(reja)+"'"));
+imports['control-zonas']=uri(await read('../generador-planteles/control-zonas.js'));
 // Sin servidor el navegador bloquea las texturas locales: se incrustan como data: URI (acabado-vista.js las busca en TEXTURAS_EMBEBIDAS).
 const texturas={};for(const f of await fs.readdir(new URL('./texturas/',import.meta.url)))if(f.endsWith('.jpg'))texturas[f.slice(0,-4)]='data:image/jpeg;base64,'+(await fs.readFile(new URL('./texturas/'+f,import.meta.url))).toString('base64');
 let html=await read('./index.html');html=html.replace(/<script type="importmap">[\s\S]*?<\/script>/,`<script>window.TEXTURAS_EMBEBIDAS=${JSON.stringify(texturas)};</script><script type="importmap">${JSON.stringify({imports})}</script>`).replace('<script type="module" src="./app.js"></script>',`<script type="module">${await read('./app.js')}</script>`);

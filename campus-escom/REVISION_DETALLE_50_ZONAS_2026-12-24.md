@@ -71,6 +71,8 @@ Petición de Gabriel (23 dic): que cada campus del IPN tenga un detalle comparab
 
 ## Ajustes del 27 de diciembre de 2026
 
+- Z03, Z05, Z42, Z44, Z45, Z47 y Z48. La [reja perimetral](FUENTES.md#banquetas-y-reja-del-conjunto-de-zacatenco) deja libres los andadores de Zacatenco. Se comprobaron ambos GLB con secciones del murete a 0,50 m y de la herrería a 1,05 y 2,55 m. Ninguno de los seis cruces anteriores persiste. Los recortes son ilustrativos. Se conservan los accesos y los sectores del visor.
+
 - Z08 y Z07. Los ejes de los andadores 9 y 13 seguían el trazo anterior a la revisión de la red. Cortaban unos 17,8 m del Edificio 1 y 6,4 m de la barra de café. Ahora siguen los desvíos exteriores ya guardados en `rutas.json` (n81–n86 y n109–n113). Se comprueba el eje de cada tramo. El ancho dibujado de 2,4 m es ilustrativo y puede quedar oculto al pie de las fachadas.
 - Z48 y Z49. El pavimento de EST_E tenía unos 443 m² al otro lado de la barda. Se recorta al lado interior, con 45 cm de margen respecto al eje. Las rayas se redistribuyen entre los extremos útiles del pavimento en la fila poniente de EST_E y en Gobierno (Z10). Se mantienen los identificadores de los dos estacionamientos.
 - `verificar-campus-escom.mjs` comprueba los ejes, la posición del pavimento y las rayas y la presencia de los 50 grupos de detalle en ambas exportaciones. No cambian las huellas de edificios, el predio, el encuadre ni la red de rutas.

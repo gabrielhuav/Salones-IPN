@@ -11,6 +11,8 @@ import {crearLotes,CAPA_PIEZAS} from 'lotes-vista';
 import {crearAcabado} from 'acabado-vista';
 import {crearVida} from 'vida-vista';
 import {ZONAS_ESCOM} from 'zonas-escom';
+import {SECTORES} from 'sectores-escom';
+import {crearControlZonas} from 'control-zonas';
 import {AZOTEAS,ARBOLADO,HILERAS,ARBOLES,CLAROS,SETOS} from 'referencia-aerea';
 let escomArchitecture,focusBounds=null;
 
@@ -206,7 +208,7 @@ function generate(){
 // Las piezas agrupadas en lotes viven en otra capa: el rayo de selección debe seguir encontrándolas.
 const raycaster=new THREE.Raycaster(),pointer=new THREE.Vector2();raycaster.layers.enable(CAPA_PIEZAS);let down;
 renderer.domElement.addEventListener('pointerdown',e=>down=[e.clientX,e.clientY]);
-renderer.domElement.addEventListener('pointerup',e=>{if(editMode||$('editRoutes').checked)return;if(!down||Math.hypot(e.clientX-down[0],e.clientY-down[1])>4)return;const r=renderer.domElement.getBoundingClientRect();pointer.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);raycaster.setFromCamera(pointer,camera);const hits=raycaster.intersectObjects([...buildingGroups.values()],true);if(hits.length){let o=hits[0].object;while(o.parent&&o.userData.id===undefined)o=o.parent;selectBuilding(o.userData.id);}});
+renderer.domElement.addEventListener('pointerup',e=>{if(editMode||$('editRoutes').checked||$('zona').value==='todas')return;if(!down||Math.hypot(e.clientX-down[0],e.clientY-down[1])>4)return;const r=renderer.domElement.getBoundingClientRect();pointer.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);raycaster.setFromCamera(pointer,camera);const hits=raycaster.intersectObjects([...buildingGroups.values()],true);if(hits.length){let o=hits[0].object;while(o.parent&&o.userData.id===undefined)o=o.parent;selectBuilding(o.userData.id);}});
 let highlight;
 function selectBuilding(id){selected=id||'';$('building').value=selected;if(highlight){scene.remove(highlight);highlight.geometry.dispose();highlight.material.dispose();highlight=null;}
  const b=data.buildings.find(b=>b.id===selected);$('editor').hidden=!b;
@@ -222,7 +224,7 @@ $('apply').onclick=()=>{const b=data.buildings.find(b=>b.id===selected);if(!b)re
 function resize(){
  const w=mount.clientWidth,h=mount.clientHeight;renderer.setSize(w,h);efectos.resize(w,h,renderer.getPixelRatio());perspective.aspect=w/h;perspective.updateProjectionMatrix();
  const span=Math.max((UNIT.plan.xMax-UNIT.plan.xMin)/2,(UNIT.plan.zMax-UNIT.plan.zMin)/2*w/h)*1.1;ortho.left=-span;ortho.right=span;ortho.top=span*h/w;ortho.bottom=-span*h/w;ortho.updateProjectionMatrix();
- if(!topMode&&!zonaActiva){
+ if(!topMode&&!enDetalle){
   // Ajustar las ocho esquinas, para el predio completo y las cámaras de detalle.
   const inverse=perspective.quaternion.clone().invert(),tv=Math.tan(THREE.MathUtils.degToRad(perspective.fov/2)),th=tv*perspective.aspect,p=focusBounds?{xMin:focusBounds[0],xMax:focusBounds[1],zMin:focusBounds[2],zMax:focusBounds[3]}:UNIT.plan;let distance=0;
   for(const x of [p.xMin,p.xMax])for(const y of [0,focusBounds?.[4]||40])for(const z of [p.zMin,p.zMax]){const v=new THREE.Vector3(x,y,z).sub(controls.target).applyQuaternion(inverse);distance=Math.max(distance,Math.abs(v.x)/th+v.z,Math.abs(v.y)/tv+v.z);}
@@ -240,20 +242,59 @@ function campusNorth(geo){
  if(Math.abs(det)<1e-18)return null;
  const x=-bx/det,z=ax/det,length=Math.hypot(x,z);return {x:x/length,z:z/length};
 }
-// Recorrido de 50 zonas (zonas-escom.js): los mismos encuadres a nivel de piso con que se revisó cada zona.
-let zonaActiva='';
-function verZona(id){
- const z=ZONAS_ESCOM.find(z=>z.id===id);if(!z){view('maps');return;}
- zonaActiva=id;topMode=focusMode=false;focusBounds=null;camera=perspective;controls.object=camera;controls.enableRotate=true;controls.autoRotate=false;controls.minDistance=2;controls.maxPolarAngle=1.63;
- perspective.fov=58;perspective.near=.2;camera.zoom=1;camera.up.set(0,1,0);camera.position.set(...z.ojo);controls.target.set(...z.mira);resize();controls.update();
- $('zona').value=id;$('zonaTexto').textContent=z.cambio+' Fuente: '+z.fuente+'.';for(const b of ['approved','permanent','modules','nature','sign','maps','top','spin'])$(b).classList.remove('active');
+// El SVG se proyecta sobre el suelo y no forma parte de la escena exportable.
+let enDetalle=false;
+function modoDetalle(activo){
+ enDetalle=activo;
+ mount.classList.toggle('detalleZona',activo);
+ $('detalleZona').textContent=activo?'Volver al sector':'Ver detalle';
+ controls.minDistance=activo?2:30;
+ controls.maxPolarAngle=activo?1.63:THREE.MathUtils.degToRad(78);
+ perspective.fov=activo?58:42;
+ perspective.near=activo ? .2 : 1;
 }
-for(const z of ZONAS_ESCOM){const o=document.createElement('option');o.value=z.id;o.textContent=z.id+' · '+z.titulo;$('zona').append(o);}
-$('zona').onchange=e=>verZona(e.target.value);
-const saltarZona=d=>{const i=ZONAS_ESCOM.findIndex(z=>z.id===zonaActiva);verZona(ZONAS_ESCOM[(i+d+ZONAS_ESCOM.length+(i<0&&d<0?1:0))%ZONAS_ESCOM.length].id);};
-$('zonaAnterior').onclick=()=>saltarZona(-1);$('zonaSiguiente').onclick=()=>saltarZona(1);
+function enfocarZona(puntos){
+ const xs=puntos.map(p=>p[0]),zs=puntos.map(p=>p[1]);
+ const x0=Math.min(...xs),x1=Math.max(...xs),z0=Math.min(...zs),z1=Math.max(...zs);
+ topMode=focusMode=false;
+ focusBounds=[x0,x1,z0,z1,16];
+ camera=perspective;camera.zoom=1;camera.up.set(0,1,0);
+ controls.object=camera;controls.enableRotate=true;controls.autoRotate=false;
+ controls.target.set((x0+x1)/2,0,(z0+z1)/2);
+ camera.position.copy(controls.target).add(new THREE.Vector3(0,100,32));
+ camera.lookAt(controls.target);
+ for(const id of ['approved','permanent','modules','nature','sign','maps','top','spin'])$(id).classList.remove('active');
+ resize();
+}
+const zonas=crearControlZonas({
+ lienzo:renderer.domElement,enfocar:enfocarZona,ver3d:()=>view('maps'),
+ informarZona(z,ficha){
+  modoDetalle(false);
+  $('detalleZona').hidden=!z;
+  if(!z)return;
+  const agregar=(tipo,contenido)=>ficha.append(Object.assign(document.createElement(tipo),{textContent:contenido}));
+  agregar('strong',z.id+' · '+z.titulo);
+  agregar('p',z.cambio);
+  agregar('small','Evidencia '+z.evidencia+' · '+z.fuente);
+  agregar('small','Sector aproximado · '+z.area.toLocaleString('es-MX')+' m²');
+ }
+});
+zonas.cargar({
+ metodo:'Límites aproximados según la distancia a los 50 puntos de la revisión de ESCOM.',
+ // Los centros de la explanada y el asta casi coinciden. Centrar los números en cada polígono.
+ zonas:ZONAS_ESCOM.map(z=>({...z,...SECTORES[z.id],centro:SECTORES[z.id].rotulo})),
+});
+$('detalleZona').onclick=()=>{
+ const z=ZONAS_ESCOM.find(z=>z.id===$('zona').value);
+ if(!z)return;
+ if(enDetalle){zonas.seleccionar(z.id);return;}
+ modoDetalle(true);
+ controls.autoRotate=false;$('spin').classList.remove('active');
+ camera.zoom=1;camera.position.set(...z.ojo);controls.target.set(...z.mira);
+ resize();controls.update();
+};
 function view(mode){
- if(zonaActiva){zonaActiva='';$('zona').value='';$('zonaTexto').textContent='';controls.minDistance=30;controls.maxPolarAngle=THREE.MathUtils.degToRad(78);perspective.fov=42;perspective.near=1;}
+ if($('zona').value)zonas.seleccionar('');
  topMode=mode==='top';focusMode=['approved','permanent','modules','nature','sign'].includes(mode);focusBounds=focusMode?data.cameras[mode==='approved'?'academic':mode]:null;
 
  camera=topMode?ortho:perspective;controls.object=camera;controls.enableRotate=!topMode;controls.target.set(focusBounds?(focusBounds[0]+focusBounds[1])/2:0,0,focusBounds?(focusBounds[2]+focusBounds[3])/2:0);camera.zoom=1;camera.up.set(0,1,0);const north=campusNorth(georeference)||{x:0,z:-1};
@@ -315,6 +356,7 @@ function showObjectFields(){
 function chooseEditable(id){editSelected=id||'';const e=editables.get(id);if(e&&$('editFilter').value!=='all'&&$('editFilter').value!==e.kind)$('editFilter').value='all';refreshEditor();}
 function resetDraw(){drawStart=null;if(drawPreview){scene.remove(drawPreview);drawPreview.geometry.dispose();drawPreview.material.dispose();drawPreview=null;}}
 function setEditing(value){
+ if(value&&$('zona').value)view('maps');
  editMode=value;resetDraw();controls.autoRotate=false;$('spin').classList.remove('active');controls.enabled=true;$('sceneEditor').hidden=!value;$('toggleEdit').textContent=value?'Cerrar modo edición':'Activar modo edición';$('toggleEdit').setAttribute('aria-expanded',String(value));mount.classList.toggle('editing',value);refreshEditor();
  if(value)message('Selecciona y arrastra un elemento. Los cambios se conservan con Guardar cambios.');
 }
@@ -492,7 +534,7 @@ function renderViewport(){
  if(lotes.actualizar()||sol!==firmaSol){renderer.shadowMap.needsUpdate=true;firmaSol=sol;}
  efectos.render();
 }
-const v=new THREE.Vector3();function animate(){requestAnimationFrame(animate);controls.update();renderViewport();const w=mount.clientWidth,h=mount.clientHeight;routeEditor?.paint(camera,w,h);for(const l of labels){v.copy(l.p).project(camera);l.el.style.display=v.z<1&&v.z>-1&&Math.abs(v.x)<1.1&&Math.abs(v.y)<1.1?'':'none';l.el.style.left=((v.x+1)*w/2)+'px';l.el.style.top=((-v.y+1)*h/2)+'px';}
+const v=new THREE.Vector3();function animate(){requestAnimationFrame(animate);controls.update();renderViewport();const w=mount.clientWidth,h=mount.clientHeight;if(!enDetalle)zonas.dibujar(camera);routeEditor?.paint(camera,w,h);for(const l of labels){v.copy(l.p).project(camera);l.el.style.display=v.z<1&&v.z>-1&&Math.abs(v.x)<1.1&&Math.abs(v.y)<1.1?'':'none';l.el.style.left=((v.x+1)*w/2)+'px';l.el.style.top=((-v.y+1)*h/2)+'px';}
  // Escala local en el plano del suelo: varía con cámara y perspectiva.
  const origin=controls.target.clone();origin.y=0;const a=origin.clone().project(camera);let px=0,meters=50;
  for(const m of [50,20,10,5,2,1]){meters=m;const b=origin.clone().add(new THREE.Vector3(m,0,0)).project(camera),c=origin.clone().add(new THREE.Vector3(0,0,m)).project(camera);px=Math.max(Math.hypot((b.x-a.x)*w/2,(b.y-a.y)*h/2),Math.hypot((c.x-a.x)*w/2,(c.y-a.y)*h/2));if(px<130)break;}

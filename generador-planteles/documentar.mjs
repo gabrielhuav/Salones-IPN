@@ -29,7 +29,7 @@ async function documentar(slug) {
   const lineas = [
     `# ${nombre} · mapa móvil`,
     '',
-    `La app muestra ${nombre} en las vistas Mapa, 2D y 3D, sin rutas ni cámara en este mapa. El plano y el modelo se generan con [generador-planteles](../generador-planteles/README.md) y conservan los identificadores del [croquis web](index.html).`,
+    `La app muestra ${nombre} en las vistas Mapa, 2D y 3D, ${slug==='zacatenco' ? 'con [rutas a pie entre los 49 destinos](RUTAS.md)' : 'sin rutas ni cámara en este mapa'}. El plano y el modelo se generan con [generador-planteles](../generador-planteles/README.md) y conservan los identificadores del [croquis web](index.html).`,
     '',
     '## Fuentes y precisión',
     '',
@@ -83,7 +83,7 @@ async function documentar(slug) {
   lineas.push('', '## Pendientes de campo', '');
   for (const o of pendientes) lineas.push(`- \`${o.id}\`: ${o.motivo}`);
   lineas.push('- Confirmar niveles, accesos y la identificación de las construcciones sin nombre.',
-    '- Una red peatonal requiere trazar y validar caminos como en ESCOM antes de ofrecer rutas.', '');
+    slug==='zacatenco' ? '- Confirmar los horarios de los accesos, los cruces, las rampas y los [enlaces estimados](RUTAS.md).' : '- Una red peatonal requiere trazar y validar caminos como en ESCOM antes de ofrecer rutas.', '');
   await fs.writeFile(path.join(dir, 'MAPA_MOVIL.md'), lineas.join('\n'), 'utf8');
   console.log(`${slug}: MAPA_MOVIL.md (${identificados.length} identificadas, ${sinIdentificar.length} sin identificar, ${pendientes.length} pendientes)`);
 }

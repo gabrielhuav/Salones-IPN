@@ -22,7 +22,22 @@ function recortar(anillo, eje, c, signo) {
   return salida;
 }
 const suma = anillos => anillos.reduce((s, a) => s + area(a), 0);
-const cortar = (anillos, eje, c, signo) => anillos.map(a => recortar(a, eje, c, signo)).filter(a => a.length > 2 && area(a) > 1e-6);
+export const cortar = (anillos, eje, c, signo) => anillos.map(a => recortar(a, eje, c, signo)).filter(a => a.length > 2 && area(a) > 1e-6);
+
+/** Voronoi en metros del modelo. Conserva las fichas y recorta cada región al predio. */
+export function porCentros(predio, fichas) {
+  return fichas.map(f => {
+    const [x, z] = f.centro;
+    let poligonos = predio;
+    for (const otra of fichas) {
+      if (otra === f) continue;
+      const [u, v] = otra.centro, dx = u - x, dz = v - z;
+      if (Math.hypot(dx, dz) < 1e-6) throw new Error(`Centros repetidos en ${f.id} y ${otra.id}`);
+      poligonos = cortar(poligonos, [dx, dz], ((x + u) * dx + (z + v) * dz) / 2, 1);
+    }
+    return {...f, poligonos};
+  });
+}
 
 /** Reparte los anillos en franjas perpendiculares al eje cuya superficie es proporcional a cada peso. */
 function franjas(anillos, eje, pesos) {
@@ -63,7 +78,7 @@ export function dividir(predio, total = TOTAL) {
 }
 
 /** ¿Se tocan dos polígonos? Vértices contenidos o aristas que se cruzan. */
-function tocan(a, b) {
+export function tocan(a, b) {
   if (a.some(p => puntoEnAnillo(p, b)) || b.some(p => puntoEnAnillo(p, a))) return true;
   return cruzan(cerrada(a), cerrada(b));
 }

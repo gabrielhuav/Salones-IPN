@@ -86,7 +86,7 @@ No se modificaron los JSON de referencia, el inventario de 10 edificios, sus hue
 [Registro por zona](REVISION_DETALLE_50_ZONAS_2026-12-24.md). Fuentes consultadas además de los siete planos de 2022 y del croquis ICPC 2026:
 
 - Plan integral de regreso 2020, pp. 22–31: andador techado, cafetería, accesos, reja, estacionamiento, escaleras y multicancha.
-- Reja perimetral de Zacatenco (27 dic 2026). El Plan 2020, pp. 26–28, documenta los barrotes hacia la avenida. La referencia visual general es el acceso de Luis Enrique Erro junto al Planetario (Street View, junio de 2021). Se conserva el trazo del predio y los vanos del modelo. El murete claro, la separación de los postes, los dos largueros, el tono guinda y la continuidad por el resto del perímetro son ilustrativos.
+- Reja perimetral de Zacatenco (27 dic 2026). El Plan 2020, pp. 26–28, documenta los barrotes hacia la avenida. La referencia visual general es el acceso de Luis Enrique Erro junto al Planetario (Street View, junio de 2021). Se conservan el trazo del predio y los accesos del modelo. El murete claro, la separación de los postes, los dos largueros, el tono guinda y la continuidad por el resto del perímetro son ilustrativos.
 - Memoria gráfica del IPN 2023, p. 49: multicancha verde con líneas blancas, ocres y rojas. Comunicado IPN 066/2022: Edificio 5 de tres plantas y áreas de estudio con contactos. Comunicado IPN 194/2019: Auditorio.
 - Fotografías públicas de Flickr con licencia CC BY-NC-SA (maph65, 2014; c0d1g0, 2005; Vicfredboy y kahuazama, 2011): **sólo consulta**, no se copiaron ni se usan como textura.
 - Copas y cancha de concreto derivadas de Esri World Imagery z19 (17 dic 2026), ya registradas en `referencia-aerea.js` y `referencia-zona-1.js`.
@@ -94,3 +94,11 @@ No se modificaron los JSON de referencia, el inventario de 10 edificios, sus hue
 No se tomó ningún dato de Google Maps. Las fotos de alumnos del corpus de reconocimiento no se usaron ni se reproducen.
 
 En la [revisión del 27 de diciembre](REVISION_DETALLE_50_ZONAS_2026-12-24.md#ajustes-del-27-de-diciembre-de-2026) se usaron los ejes de la red PB existente para los andadores del norte y de la barra de café, y el límite `site` del modelo para recortar el estacionamiento oriente. El margen de la barda y la separación de cajones son estimaciones gráficas.
+
+## Banquetas y reja del conjunto de Zacatenco
+
+El [extracto peatonal del 27 de diciembre de 2026](../campus-zacatenco/red-osm.json) procede de © [colaboradores de OpenStreetMap](https://www.openstreetmap.org/copyright), ODbL 1.0. La reja ilustrativa anterior cortaba seis veces las vías 1046692220, 1063749090, 1076926094, 1094546099 y 1263587807. Dos de ellas siguen casi en paralelo el borde del predio.
+
+[recortar-reja.mjs](recortar-reja.mjs) proyecta el lindero mediante la transformación afín de ESCOM. Examina intervalos de hasta medio metro y omite los que se acercan a los caminos peatonales del extracto. Aplica el margen de 2,15 m del [plano general](../campus-zacatenco/rejas.mjs) y 2 cm por redondeo. [reja-escom.js](reja-escom.js) combina estos recortes con los vanos existentes. El resultado conserva ocho tramos de reja. La distancia mínima entre sus ejes y la red general es de 2,17 m en el modelo.
+
+Los recortes dejan espacio para los trazados aproximados. No se midieron anchos libres ni se añadieron portones o destinos. La red interior mantiene los 19 destinos, entre ellos el acceso principal del sector 17.

@@ -52,6 +52,7 @@ class MainActivity : ComponentActivity() {
         setContent {
             App(
                 ubicacion, mensaje, onUbicar = { pedirUbicacion() }, redes = redes,
+                cargarZonas = { assets.open("zonas-moviles.json").bufferedReader().use { it.readText() } },
                 onReconocer = reconocimiento.abrir, reconocido = reconocimiento.resultado,
             )
         }

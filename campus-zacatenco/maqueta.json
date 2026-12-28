@@ -584,8 +584,8 @@
    "osm": [
     "way/424472084"
    ],
-   "pisos": 2,
-   "pisosFuente": "Estimado; sin dato de niveles",
+   "pisos": 1,
+   "pisosFuente": "ESIA · Volumen bajo estimado.",
    "poligonos": [
     {
      "exterior": [
@@ -1309,8 +1309,8 @@
    "osm": [
     "way/293804631"
    ],
-   "pisos": 3,
-   "pisosFuente": "building:levels=3 en OSM",
+   "pisos": 4,
+   "pisosFuente": "ESIME · Directorio del IPN: planta baja y tres pisos (OSM decía 3).",
    "poligonos": [
     {
      "exterior": [
@@ -1409,8 +1409,8 @@
    "osm": [
     "way/293804632"
    ],
-   "pisos": 3,
-   "pisosFuente": "building:levels=3 en OSM",
+   "pisos": 4,
+   "pisosFuente": "ESIME · Directorio del IPN: planta baja y tres pisos (OSM decía 3).",
    "poligonos": [
     {
      "exterior": [
@@ -1505,8 +1505,8 @@
    "osm": [
     "way/293804633"
    ],
-   "pisos": 3,
-   "pisosFuente": "building:levels=3 en OSM",
+   "pisos": 4,
+   "pisosFuente": "ESIME · Directorio del IPN: planta baja y tres pisos (OSM decía 3).",
    "poligonos": [
     {
      "exterior": [
@@ -1605,8 +1605,8 @@
    "osm": [
     "way/293804634"
    ],
-   "pisos": 3,
-   "pisosFuente": "building:levels=3 en OSM",
+   "pisos": 4,
+   "pisosFuente": "ESIME · Directorio del IPN: planta baja y tres pisos (OSM decía 3).",
    "poligonos": [
     {
      "exterior": [
@@ -1705,8 +1705,8 @@
    "osm": [
     "way/293804730"
    ],
-   "pisos": 2,
-   "pisosFuente": "Estimado; sin dato de niveles",
+   "pisos": 4,
+   "pisosFuente": "ESIQIE · Analogía con los edificios 2 a 5 de ESIME Zacatenco, de la misma planta: planta baja y tres pisos. OSM no da niveles.",
    "poligonos": [
     {
      "exterior": [
@@ -1797,8 +1797,8 @@
    "osm": [
     "way/293804732"
    ],
-   "pisos": 2,
-   "pisosFuente": "Estimado; sin dato de niveles",
+   "pisos": 4,
+   "pisosFuente": "ESIQIE · Analogía con los edificios 2 a 5 de ESIME Zacatenco, de la misma planta: planta baja y tres pisos. OSM no da niveles.",
    "poligonos": [
     {
      "exterior": [
@@ -1889,8 +1889,8 @@
    "osm": [
     "way/293805608"
    ],
-   "pisos": 2,
-   "pisosFuente": "Estimado; sin dato de niveles",
+   "pisos": 4,
+   "pisosFuente": "ESIME · Directorio del IPN: planta baja y tres pisos; tesis IPN 14076, p. 39. ESIQIE · Analogía con los edificios 2 a 5 de ESIME Zacatenco, de la misma planta: planta baja y tres pisos. OSM no da niveles.",
    "poligonos": [
     {
      "exterior": [
@@ -2249,8 +2249,8 @@
    "osm": [
     "way/293804733"
    ],
-   "pisos": 2,
-   "pisosFuente": "Estimado; sin dato de niveles",
+   "pisos": 4,
+   "pisosFuente": "ESFM · Analogía con los edificios 2 a 5 de ESIME Zacatenco, de la misma planta: planta baja y tres pisos. OSM no da niveles.",
    "poligonos": [
     {
      "exterior": [
@@ -2569,8 +2569,8 @@
    "osm": [
     "way/293804731"
    ],
-   "pisos": 2,
-   "pisosFuente": "Estimado; sin dato de niveles",
+   "pisos": 4,
+   "pisosFuente": "ESIQIE · Analogía con los edificios 2 a 5 de ESIME Zacatenco, de la misma planta: planta baja y tres pisos. OSM no da niveles.",
    "poligonos": [
     {
      "exterior": [
@@ -3188,8 +3188,8 @@
     "plano/edificio-04"
    ],
    "aproximado": true,
-   "pisos": 2,
-   "pisosFuente": "Estimado; sin dato de niveles",
+   "pisos": 1,
+   "pisosFuente": "UPIEM · La planta de conjunto no da niveles; se supone uno. El diagnóstico ambiental de la UPIEM habla de cubiertas de lámina de aluminio.",
    "nota": "Posición estimada a partir de la planta de conjunto del IPN.",
    "poligonos": [
     {
@@ -25170,6 +25170,300 @@
      315.88
     ]
    ]
+  },
+  {
+   "osm": "enlace/batiz-sur",
+   "tipo": "peatonal",
+   "puntos": [
+    [
+     -327.18,
+     -309.99
+    ],
+    [
+     -312,
+     -317
+    ],
+    [
+     -201,
+     -297
+    ],
+    [
+     -31,
+     -267
+    ],
+    [
+     35,
+     -255
+    ],
+    [
+     88.54,
+     -243.95
+    ]
+   ]
+  },
+  {
+   "osm": "enlace/batiz-norte",
+   "tipo": "peatonal",
+   "puntos": [
+    [
+     96.91,
+     -291.27
+    ],
+    [
+     69,
+     -296
+    ],
+    [
+     12,
+     -306
+    ],
+    [
+     -105,
+     -327
+    ],
+    [
+     -226,
+     -348
+    ],
+    [
+     -231.13,
+     -351.78
+    ],
+    [
+     -226,
+     -370
+    ],
+    [
+     -211,
+     -411
+    ],
+    [
+     -205,
+     -423
+    ]
+   ]
+  },
+  {
+   "osm": "enlace/innovacion",
+   "tipo": "peatonal",
+   "puntos": [
+    [
+     12,
+     -306
+    ],
+    [
+     13.46,
+     -316.46
+    ],
+    [
+     18,
+     -330
+    ]
+   ]
+  },
+  {
+   "osm": "enlace/erro-poniente",
+   "tipo": "peatonal",
+   "puntos": [
+    [
+     96.91,
+     -291.27
+    ],
+    [
+     88,
+     -299
+    ],
+    [
+     103,
+     -380
+    ],
+    [
+     113,
+     -409
+    ],
+    [
+     129,
+     -438
+    ],
+    [
+     162,
+     -468
+    ],
+    [
+     168.32,
+     -477.35
+    ],
+    [
+     158.66,
+     -491.25
+    ]
+   ]
+  },
+  {
+   "osm": "enlace/secretaria-academica",
+   "tipo": "peatonal",
+   "puntos": [
+    [
+     43.8,
+     -487.8
+    ],
+    [
+     44,
+     -475
+    ]
+   ]
+  },
+  {
+   "osm": "enlace/gestion",
+   "tipo": "peatonal",
+   "puntos": [
+    [
+     8.58,
+     -611.29
+    ],
+    [
+     -7,
+     -600
+    ],
+    [
+     -53,
+     -604
+    ],
+    [
+     -65,
+     -630
+    ],
+    [
+     -56.36,
+     -644.71
+    ]
+   ]
+  },
+  {
+   "osm": "enlace/batiz-esia",
+   "tipo": "peatonal",
+   "puntos": [
+    [
+     141.15,
+     -282.58
+    ],
+    [
+     185,
+     -273
+    ],
+    [
+     254,
+     -258
+    ],
+    [
+     324,
+     -244
+    ],
+    [
+     429,
+     -226
+    ],
+    [
+     525,
+     -207
+    ],
+    [
+     580,
+     -196
+    ]
+   ]
+  },
+  {
+   "osm": "enlace/esia",
+   "tipo": "peatonal",
+   "puntos": [
+    [
+     254,
+     -258
+    ],
+    [
+     255.34,
+     -261.6
+    ],
+    [
+     252,
+     -270
+    ],
+    [
+     228,
+     -276
+    ],
+    [
+     207,
+     -282
+    ],
+    [
+     191.26,
+     -303.22
+    ]
+   ]
+  },
+  {
+   "osm": "enlace/esia-principal",
+   "tipo": "peatonal",
+   "puntos": [
+    [
+     324,
+     -244
+    ],
+    [
+     324.13,
+     -247.85
+    ],
+    [
+     329.99,
+     -275.07
+    ]
+   ]
+  },
+  {
+   "osm": "enlace/encb-norte",
+   "tipo": "peatonal",
+   "puntos": [
+    [
+     -485.11,
+     -15.2
+    ],
+    [
+     -492.22,
+     -10.05
+    ]
+   ]
+  },
+  {
+   "osm": "enlace/upiem",
+   "tipo": "peatonal",
+   "puntos": [
+    [
+     -338.51,
+     448.34
+    ],
+    [
+     -342,
+     455
+    ],
+    [
+     -326,
+     465
+    ],
+    [
+     -323.16,
+     464.51
+    ],
+    [
+     -316.59,
+     450.33
+    ],
+    [
+     -309.25,
+     450.79
+    ]
+   ]
   }
  ],
  "arboles": [
@@ -26974,102 +27268,102 @@
     ],
     [
      [
-      -339.57,
-      -343.2
+      -327,
+      -373
      ],
      [
-      -33.75,
-      -287.83
+      -236.36,
+      -353.17
      ]
     ],
     [
      [
-      -22.44,
-      -285.78
+      -226.06,
+      -351.27
      ],
      [
-      89.66,
-      -265.49
+      8.06,
+      -316.73
      ]
     ],
     [
      [
-      104.9,
-      -262.73
+      18.38,
+      -315.04
      ],
      [
-      122.11,
-      -259.61
+      80,
+      -304
      ]
     ],
     [
      [
-      132.44,
-      -257.74
+      80,
+      -304
      ],
      [
-      134.41,
-      -257.39
+      94,
+      -383
      ]
     ],
     [
      [
-      138.83,
-      -256.58
+      94,
+      -383
      ],
      [
-      247,
-      -237
+      107.8,
+      -414.54
      ]
     ],
     [
      [
-      247,
-      -237
+      119.62,
+      -433.01
      ],
      [
-      249.11,
-      -248.8
+      128,
+      -446
      ]
     ],
     [
      [
-      257.72,
-      -296.97
+      128,
+      -446
      ],
      [
-      261.67,
-      -319.09
+      164.08,
+      -473.96
      ]
     ],
     [
      [
-      263.95,
-      -331.87
+      177.97,
+      -486.07
      ],
      [
-      272.39,
-      -379.06
+      224.52,
+      -528.38
      ]
     ],
     [
      [
-      279.32,
-      -417.89
+      229.32,
+      -532.75
      ],
      [
-      292.41,
-      -491.13
+      237.45,
+      -540.13
      ]
     ],
     [
      [
-      295.22,
-      -506.86
+      244.1,
+      -546.18
      ],
      [
-      299,
-      -528
+      267,
+      -567
      ]
     ],
     [
