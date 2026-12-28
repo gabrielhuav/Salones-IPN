@@ -53928,6 +53928,13 @@
     ],
     "tipo": "vehicular",
     "hojas": "abatible",
+    "columnas": [
+     true,
+     false
+    ],
+    "lados": [
+     1
+    ],
     "caseta": {
      "x": 24.21,
      "z": 79.15,
@@ -53974,7 +53981,14 @@
      0.5901
     ],
     "tipo": "vehicular",
-    "hojas": "abatible",
+    "hojas": "corrediza",
+    "columnas": [
+     false,
+     true
+    ],
+    "lados": [
+     -1
+    ],
     "caseta": {
      "x": -185.26,
      "z": -49.4,

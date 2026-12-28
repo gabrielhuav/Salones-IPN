@@ -9123,7 +9123,7 @@
      0.7177
     ],
     "tipo": "vehicular",
-    "hojas": "abatible",
+    "hojas": "corrediza",
     "caseta": null,
     "pluma": {
      "x": 79.62,
@@ -9197,7 +9197,7 @@
      0.9826
     ],
     "tipo": "peatonal",
-    "hojas": "abatible",
+    "hojas": "corrediza",
     "caseta": {
      "x": -74.7,
      "z": -15.67,
@@ -9234,7 +9234,7 @@
      0.7646
     ],
     "tipo": "vehicular",
-    "hojas": "abatible",
+    "hojas": "corrediza",
     "caseta": {
      "x": -136.15,
      "z": 10.85,

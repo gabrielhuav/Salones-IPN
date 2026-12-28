@@ -3,11 +3,10 @@ import {RECORTES} from './recortes-reja.js';
 // Donde la banqueta de OSM corre sobre el lindero (lado de Gobierno y esquina de la cafetería) la reja va remetida hacia el predio, para
 // que el frente no quede sin reja y el paso siga libre: [lado de site, [avance desde su inicio, metros hacia dentro] …]. Retiro aproximado.
 const REMETIDOS = [
-  [1, [15.6, 3.2], [18.8, 3.2]],
   [1, [24.4, 3.2], [29.8, 3.2]],
   [1, [35.4, 3.2], [138.4, 3.2], [139.1, 0]],
   [3, [3, 3.4], [58.2, 3.4]],
-  [3, [62.8, 3.4], [84.6, 3.4]],
+  [3, [68.2, 3.4], [84.6, 3.4]],
 ];
 
 // Ejes de los tramos dibujados, en X/Z del modelo. El visor y la comprobación

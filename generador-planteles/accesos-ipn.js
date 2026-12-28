@@ -253,7 +253,7 @@ export function dibujarPuertas(puertas, nota = 'Puertas abiertas en los pasos de
   for (const p of puertas) {
     const gp = new THREE.Group(); gp.name = `Puerta_${p.id}`; gp.userData = {tipo: p.tipo, certeza: p.certeza, ...(p.fuente ? {fuente: p.fuente} : {})};
     const [ax, az] = p.a, [bx, bz] = p.b, l = Math.hypot(bx - ax, bz - az) || 1, ux = (bx - ax) / l, uz = (bz - az) / l, [nx, nz] = p.dentro;
-    if (p.columnas !== false) for (const [x, z] of [p.a, p.b]) columnas.push([x, z, Math.atan2(uz, ux)]);
+    if (p.columnas !== false) for (const [i, [x, z]] of [p.a, p.b].entries()) if (p.columnas?.[i] ?? true) columnas.push([x, z, Math.atan2(uz, ux)]);
     if (p.hojas) {
       const w = Math.min((l - 0.5) / 2, 4), W = ANCHOS.reduce((m, k) => (Math.abs(k - w) < Math.abs(m - w) ? k : m)), geo = guardar('hoja ' + W, () => hoja(W));
       for (const [x, z, s] of [[ax, az, 1], [bx, bz, -1]]) {

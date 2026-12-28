@@ -10,5 +10,6 @@
  "cics-santo-tomas": {"casetaPropia":[[46.3,-89],[-58.7,76.7]]},
  "encb-santo-tomas": {"ocupado":[[66.9,-66.2]]},
  "esca-santo-tomas": {"casetaPropia":[[-81.7,79.6],[5,90.6]]},
- "cics-milpa-alta": {"ocupado":[[-181.3,-14.5]]}
+ "cics-milpa-alta": {"ocupado":[[-181.3,-14.5]]},
+ "upiita": {"ocupado":[[-161.9,-74.7]]}
 }

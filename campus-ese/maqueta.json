@@ -16396,7 +16396,14 @@
      0.1942
     ],
     "tipo": "vehicular",
-    "hojas": "abatible",
+    "hojas": "corrediza",
+    "columnas": [
+     false,
+     true
+    ],
+    "lados": [
+     -1
+    ],
     "caseta": null,
     "pluma": {
      "x": 59.27,

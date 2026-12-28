@@ -87,7 +87,7 @@ Gradle copia los archivos de cada `campus-<slug>/` a `assets/campus/<slug>/` (ve
 Las 32 escuelas y el conjunto usan la reja de la foto «Rejas remodeladas» del IPN (28 de diciembre de 2026): postes guinda, murete blanco y las siglas IPN pintadas sobre los postes. Las medidas se estimaron en la foto.
 
 - `accesos-ipn.js` dibuja reja, puertas, casetas, plumas, vigilantes, trolebús y Metro. Lo comparten el visor de planteles, ESCOM, UPIIH, UPIIP y UPIIT. Las piezas se repiten como nodos de una misma malla para que el GLB pese poco.
-- `puertas-ipn.mjs` pone una puerta abierta en cada vano por donde ya pasaba un camino. No abre pasos nuevos ni mueve edificios. Casetas, plumas y vigilantes sólo entran donde caben. Una puerta es `documentada` si su acceso tiene fuente; si no, `aproximada`.
+- `puertas-ipn.mjs` pone una puerta abierta en cada vano por donde ya pasaba un camino. No abre pasos nuevos ni mueve edificios. Las columnas y las hojas quedan fuera del paso de los caminos: si no caben, el vano se deja abierto sin hojas. Casetas, plumas y vigilantes sólo entran donde caben. Una puerta es `documentada` si su acceso tiene fuente; si no, `aproximada`.
 - `revisar-puertas.mjs` comprueba que ninguna pieza atraviese otra. Con `--ajustar` anota los choques en `puertas-obstaculos.json`; después se repite `construir-maqueta.mjs`.
 
 Las puertas abiertas no indican horarios y los vigilantes son figuras ilustrativas.

@@ -23842,6 +23842,13 @@
     ],
     "tipo": "vehicular",
     "hojas": "abatible",
+    "columnas": [
+     false,
+     true
+    ],
+    "lados": [
+     -1
+    ],
     "caseta": null,
     "pluma": {
      "x": -112.34,
@@ -23879,6 +23886,13 @@
     ],
     "tipo": "peatonal",
     "hojas": "abatible",
+    "columnas": [
+     true,
+     false
+    ],
+    "lados": [
+     1
+    ],
     "caseta": {
      "x": -82.65,
      "z": 160.3,

@@ -20163,7 +20163,7 @@
      -0.4461
     ],
     "tipo": "vehicular",
-    "hojas": "abatible",
+    "hojas": "corrediza",
     "caseta": {
      "x": 36.18,
      "z": -15.42,
@@ -20210,7 +20210,7 @@
      -0.4455
     ],
     "tipo": "vehicular",
-    "hojas": "abatible",
+    "hojas": "corrediza",
     "caseta": {
      "x": 43.32,
      "z": -29.76,

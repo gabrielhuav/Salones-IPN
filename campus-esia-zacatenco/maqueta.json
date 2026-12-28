@@ -17893,7 +17893,7 @@
      -0.9829
     ],
     "tipo": "peatonal",
-    "hojas": "abatible",
+    "hojas": "corrediza",
     "caseta": {
      "x": 44.54,
      "z": 134.65,
@@ -17930,7 +17930,7 @@
      -0.988
     ],
     "tipo": "peatonal",
-    "hojas": "abatible",
+    "hojas": "corrediza",
     "caseta": {
      "x": -73.34,
      "z": 107.79,
@@ -17967,7 +17967,7 @@
      -0.9816
     ],
     "tipo": "peatonal",
-    "hojas": "abatible",
+    "hojas": "corrediza",
     "caseta": {
      "x": -142.48,
      "z": 99.33,

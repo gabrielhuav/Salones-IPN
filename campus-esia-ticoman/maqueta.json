@@ -24084,7 +24084,14 @@
      0.4897
     ],
     "tipo": "vehicular",
-    "hojas": "abatible",
+    "hojas": null,
+    "columnas": [
+     true,
+     false
+    ],
+    "lados": [
+     1
+    ],
     "caseta": {
      "x": -143.19,
      "z": -93.51,

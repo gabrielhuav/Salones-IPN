@@ -37476,7 +37476,7 @@
      0.4558
     ],
     "tipo": "vehicular",
-    "hojas": "corrediza",
+    "hojas": null,
     "caseta": {
      "x": 109.24,
      "z": 102.1,
@@ -37518,7 +37518,7 @@
      0.4563
     ],
     "tipo": "vehicular",
-    "hojas": "corrediza",
+    "hojas": null,
     "caseta": {
      "x": 115.71,
      "z": 126.55,
@@ -37602,7 +37602,7 @@
      0.4912
     ],
     "tipo": "peatonal",
-    "hojas": "abatible",
+    "hojas": "corrediza",
     "caseta": {
      "x": 151.41,
      "z": 180.69,
@@ -37639,7 +37639,7 @@
      -0.9953
     ],
     "tipo": "peatonal",
-    "hojas": "abatible",
+    "hojas": "corrediza",
     "caseta": {
      "x": 13.7,
      "z": 228.69,

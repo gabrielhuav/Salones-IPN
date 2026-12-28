@@ -48,9 +48,17 @@ export function colocarPuertas(m, {recintos = m.predio, propias = [], soloVehicu
     && !muros.some(h => puntoEnAnillo(p, h) || distAnillo(p, h) < r + 0.3) && !canchas.some(h => puntoEnAnillo(p, h) || distAnillo(p, h) < r)
     && !autos.some(a => dist(a, p) < r + 2.5) && !arboles.some(a => dist(a, p) < r + 0.5) && !cortos.some(a => dist(a, p) < r + 0.8)
     && !rejas.some(t => distLinea(p, t) < r + reja) && (!caminos || !m.caminos.some(c => distLinea(p, c.puntos) < r + (c.tipo === 'avenida' ? 4.7 : c.tipo === 'servicio' ? 2.6 : 1.25)));
+  // ¿El punto queda en el paso de un camino? Ni columnas ni hojas pueden plantarse ahí.
+  const enPaso = (p, k = 0) => m.caminos.some(c => distLinea(p, c.puntos) < (c.tipo === 'avenida' ? 4.5 : c.tipo === 'servicio' ? 2.5 : 1.2) * 0.8 + k);
   for (const acceso of b.cruces ?? b.accesos ?? []) {
     const v = vano(acceso, puntas, linderos); if (!v) continue;
-    let {a, b: q} = v; const ancho = dist(a, q), clave = [a, q].map(p => p.map(n => n.toFixed(1)).join()).sort().join(); if (ancho < 1.6 || vistas.has(clave)) continue; vistas.add(clave);
+    let {a, b: q} = v;
+    // Vano sin reja a los lados: se prueba otro ancho hasta que las columnas libren todos los caminos.
+    if (!v.enReja && (enPaso(a, 0.25) || enPaso(q, 0.25))) for (const f of [1.25, 1.5, 0.85, 1.8, 2.2]) {
+      const [c, n] = [[(a[0] + q[0]) / 2, (a[1] + q[1]) / 2], [(q[0] - a[0]) / 2 * f, (q[1] - a[1]) / 2 * f]], [d, e] = [[c[0] - n[0], c[1] - n[1]], [c[0] + n[0], c[1] + n[1]]];
+      if (!enPaso(d, 0.25) && !enPaso(e, 0.25)) { a = d; q = e; break; }
+    }
+    const firmes = [!enPaso(a), !enPaso(q)], ancho = dist(a, q), clave = [a, q].map(p => p.map(n => n.toFixed(1)).join()).sort().join(); if (ancho < 1.6 || vistas.has(clave)) continue; vistas.add(clave);
     const c = [(a[0] + q[0]) / 2, (a[1] + q[1]) / 2], u = [(q[0] - a[0]) / ancho, (q[1] - a[1]) / ancho];
     if (puertas.some(p => dist(p.centro, c) < 3)) continue;
     // Hacia dentro: el lado que queda en más recintos; si empata, el de más construcciones cerca.
@@ -60,7 +68,7 @@ export function colocarPuertas(m, {recintos = m.predio, propias = [], soloVehicu
     const giroFuera = Math.atan2(n[0], -n[1]);                 // frente hacia la calle: (−sen, cos) = −n
     const servicio = acceso.tipo === 'servicio', largoHoja = Math.min((ancho - 0.5) / 2, 4);
     // Hojas abatibles si su barrido queda libre; si no, corredizas; si tampoco, se dejan sólo las columnas.
-    const cabe = f => [0.5, 0.75, 1].every(k => [-1, 1].every(s => libre(f(s, k), 0.12, {caminos: false, reja: -1})));
+    const lados = [-1, 1].filter((s, i) => firmes[i]), cabe = f => lados.length && [0.1, 0.3, 0.5, 0.75, 1].every(k => lados.every(s => !enPaso(f(s, k)) && !ocupado.some(o => dist(o, f(s, k)) < 0.35) && (k < 0.5 || libre(f(s, k), 0.12, {caminos: false, reja: -1}))));
     const hojas = propia?.hojas !== undefined ? propia.hojas : cabe((s, k) => P(s * (w - 0.17 * k * largoHoja), 0.27 + k * largoHoja)) ? 'abatible' : cabe((s, k) => P(s * (w + k * largoHoja), 0.45)) ? 'corrediza' : null;
     // Caseta: la que ya tenía el plantel junto a este acceso o, si cabe, una compacta a un lado por dentro.
     let caseta = null, pluma = null;
@@ -80,7 +88,7 @@ export function colocarPuertas(m, {recintos = m.predio, propias = [], soloVehicu
     const vigilantes = [], mirar = (p, g) => vigilantes.push([r2(p[0]), r2(p[1]), r4(g)]);
     for (const [s, t, g] of [[w - 0.62, -0.75, 0.25], [-(w - 0.62), -0.75, -0.25], [w - 0.7, 1.1, 0.25], [-(w - 0.7), 1.1, -0.25]]) { const p = P(s, t); if (!vigilantes.length && libre(p, 0.25, {caminos: false})) mirar(p, giroFuera + g); }
     if (caseta && (servicio || !vigilantes.length)) { const f = [-Math.sin(caseta.giro), Math.cos(caseta.giro)], l = [Math.cos(caseta.giro), Math.sin(caseta.giro)], h = caseta.lado / 2 + 0.75; for (const [i, j] of [[0.4, h], [h, 0], [-h, 0], [0.4, -h]]) { const p = [caseta.x + l[0] * i + f[0] * j, caseta.z + l[1] * i + f[1] * j]; if (vigilantes.length < 2 && !vigilantes.some(x => dist(x, p) < 0.8) && libre(p, 0.25, {caminos: false})) { mirar(p, giroFuera); break; } } }
-    puertas.push({id: `P${String(puertas.length + 1).padStart(2, '0')}`, centro: c.map(r2), a: a.map(r2), b: q.map(r2), dentro: n.map(r4), tipo: servicio ? 'vehicular' : 'peatonal', hojas, ...(propia?.columnas === false ? {columnas: false} : {}),
+    puertas.push({id: `P${String(puertas.length + 1).padStart(2, '0')}`, centro: c.map(r2), a: a.map(r2), b: q.map(r2), dentro: n.map(r4), tipo: servicio ? 'vehicular' : 'peatonal', hojas, ...(propia?.columnas === false || !lados.length ? {columnas: false} : lados.length < 2 ? {columnas: firmes, lados: lados.map(s => -s)} : {}),
       caseta, pluma, vigilantes, certeza: acceso.fuente ? 'documentada' : 'aproximada', fuente: acceso.fuente ?? 'Vano donde un camino de OSM o del croquis cruza la reja. Hojas, caseta y vigilantes ilustrativos.'});
   }
   // Casetas previas lejos de cualquier vano: se conservan con el mismo aspecto.

@@ -16233,6 +16233,13 @@
     ],
     "tipo": "vehicular",
     "hojas": "abatible",
+    "columnas": [
+     false,
+     true
+    ],
+    "lados": [
+     -1
+    ],
     "caseta": {
      "x": -323.11,
      "z": 20.47,

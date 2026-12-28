@@ -80559,7 +80559,7 @@
      -0.5078
     ],
     "tipo": "peatonal",
-    "hojas": "abatible",
+    "hojas": "corrediza",
     "caseta": {
      "x": 45.94,
      "z": 285.31,
@@ -80596,7 +80596,7 @@
      0.2022
     ],
     "tipo": "vehicular",
-    "hojas": "abatible",
+    "hojas": "corrediza",
     "caseta": {
      "x": -165.95,
      "z": 33.84,

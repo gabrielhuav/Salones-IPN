@@ -2662,7 +2662,7 @@
      -0.4732
     ],
     "tipo": "peatonal",
-    "hojas": "abatible",
+    "hojas": "corrediza",
     "caseta": null,
     "pluma": null,
     "vigilantes": [
@@ -2694,7 +2694,7 @@
      -0.4645
     ],
     "tipo": "peatonal",
-    "hojas": "corrediza",
+    "hojas": null,
     "caseta": null,
     "pluma": null,
     "vigilantes": [
@@ -2726,7 +2726,7 @@
      -0.4645
     ],
     "tipo": "peatonal",
-    "hojas": "abatible",
+    "hojas": null,
     "caseta": null,
     "pluma": null,
     "vigilantes": [

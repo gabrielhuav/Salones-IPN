@@ -17634,7 +17634,7 @@
      -0.5358
     ],
     "tipo": "vehicular",
-    "hojas": "abatible",
+    "hojas": "corrediza",
     "caseta": {
      "x": 6.93,
      "z": 103.51,
@@ -17729,6 +17729,13 @@
     ],
     "tipo": "peatonal",
     "hojas": "abatible",
+    "columnas": [
+     true,
+     false
+    ],
+    "lados": [
+     1
+    ],
     "caseta": {
      "x": -35.86,
      "z": 182.39,
