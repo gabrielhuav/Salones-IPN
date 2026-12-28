@@ -451,7 +451,7 @@
    ],
    "piezas": [],
    "caminos": 22,
-   "arboles": 35,
+   "arboles": 30,
    "fuenteArboles": "Esri World Imagery (estimado)"
   },
   {
@@ -543,7 +543,7 @@
    ],
    "piezas": [],
    "caminos": 18,
-   "arboles": 35,
+   "arboles": 29,
    "fuenteArboles": "Esri World Imagery (estimado)"
   },
   {
@@ -627,7 +627,7 @@
    ],
    "piezas": [],
    "caminos": 19,
-   "arboles": 60,
+   "arboles": 56,
    "fuenteArboles": "Esri World Imagery (estimado)"
   },
   {
@@ -842,7 +842,7 @@
    ],
    "piezas": [],
    "caminos": 9,
-   "arboles": 72,
+   "arboles": 66,
    "fuenteArboles": "Esri World Imagery (estimado)"
   },
   {
@@ -902,7 +902,7 @@
    ],
    "piezas": [],
    "caminos": 11,
-   "arboles": 93,
+   "arboles": 91,
    "fuenteArboles": "Esri World Imagery (estimado)"
   },
   {
@@ -970,7 +970,7 @@
    ],
    "piezas": [],
    "caminos": 7,
-   "arboles": 44,
+   "arboles": 36,
    "fuenteArboles": "Esri World Imagery (estimado)"
   },
   {
@@ -1036,7 +1036,7 @@
    ],
    "piezas": [],
    "caminos": 10,
-   "arboles": 35,
+   "arboles": 28,
    "fuenteArboles": "Esri World Imagery (estimado)"
   },
   {
@@ -1121,7 +1121,7 @@
    "superficies": [],
    "piezas": [],
    "caminos": 32,
-   "arboles": 52,
+   "arboles": 47,
    "fuenteArboles": "Esri World Imagery (estimado)"
   },
   {
@@ -1798,7 +1798,7 @@
    ],
    "piezas": [],
    "caminos": 18,
-   "arboles": 49,
+   "arboles": 41,
    "fuenteArboles": "Esri World Imagery (estimado)"
   },
   {
@@ -1883,7 +1883,7 @@
    "superficies": [],
    "piezas": [],
    "caminos": 28,
-   "arboles": 39,
+   "arboles": 38,
    "fuenteArboles": "Esri World Imagery (estimado)"
   },
   {
@@ -2545,7 +2545,7 @@
    ],
    "piezas": [],
    "caminos": 24,
-   "arboles": 44,
+   "arboles": 38,
    "fuenteArboles": "Esri World Imagery (estimado)"
   },
   {
@@ -3493,7 +3493,7 @@
    ],
    "piezas": [],
    "caminos": 21,
-   "arboles": 42,
+   "arboles": 33,
    "fuenteArboles": "Esri World Imagery (estimado)"
   },
   {
@@ -4755,7 +4755,7 @@
    ],
    "piezas": [],
    "caminos": 7,
-   "arboles": 81,
+   "arboles": 69,
    "fuenteArboles": "Esri World Imagery (estimado)"
   },
   {
@@ -4871,7 +4871,7 @@
    ],
    "piezas": [],
    "caminos": 39,
-   "arboles": 59,
+   "arboles": 58,
    "fuenteArboles": "Esri World Imagery (estimado)"
   }
  ]

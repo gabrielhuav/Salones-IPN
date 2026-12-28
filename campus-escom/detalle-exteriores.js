@@ -118,23 +118,7 @@ export function crearDetalleExteriores({taller, data, world, X, Z}) {
   }
 
   // ───── Reja, barda y punta norte ─────
-  // Cada vano interrumpe la base, los dos largueros y los barrotes.
-  function reja(z, a, b, r0, r1) {
-    const largo = r1 - r0, m = (r0 + r1) / 2;
-    const n = Math.max(1, Math.round(largo / 3)), panel = (largo - .14) / n;
-    const barras = Math.max(0, Math.round(panel / .19) - 1);
-    z.marco(a[0], 0, a[1], -Math.atan2(b[1] - a[1], b[0] - a[0]));
-    z.caja('Murete_de_reja', m, .42, 0, largo, .7, .24, 'concreto', '#cfc8b8');
-    z.caja('Remate_de_murete', m, .8, 0, largo, .07, .32, 'concreto', '#dedbd0');
-    for (const y of [1.05, 2.55]) z.caja('Solera_de_reja', m, y, 0, largo, .07, .06, 'metal', GUINDA_REJA);
-    for (let i = 0; i <= n; i++) {
-      const x = r0 + .07 + i * panel;
-      z.caja('Poste_de_reja', x, 1.85, 0, .14, 2.06, .14, 'metal', GUINDA_REJA);
-      if (i < n) for (let k = 1; k <= barras; k++)
-        z.caja('Barrote', x + panel * k / (barras + 1), 1.81, 0, .04, 1.96, .04, 'metal', GUINDA_REJA);
-    }
-    z.marco();
-  }
+  // La reja con las siglas se dibuja en generador-planteles/accesos-ipn.js.
   const FUENTE_REJA = 'Plan integral de regreso 2020, pp. 26–28 (reja de barrotes marrón rojizo hacia la avenida, guarnición amarilla); largo del tramo, murete y caseta ilustrativos', FUENTE_JARDIN = 'Arbolado observado en Esri z19 (17 dic 2026); setos, magueyes y mobiliario ilustrativos, del repertorio visible en el Plan 2020 y en Flickr';
   function puntaNorte() {
     const z = zona('03', 'Punta_norte_y_barda', 'documentada', FUENTE_REJA); z.marco(-6.4, 0, -156.6, 0); z.cilindro('Plazoleta_de_remate', 0, .24, 0, 3.4, 3.4, .14, 'concreto', '#c9b9a0', 28); for (let k = 0; k < 12; k++) z.losa('Junta_de_plazoleta', Math.cos(k * .5236) * 2.4, .322, Math.sin(k * .5236) * 2.4, 2, .05, 'concreto', '#a3977f', -k * .5236); z.cilindro('Brocal_de_jardinera', 0, .5, 0, 1.05, 1.1, .46, 'concreto', CLARO, 20); z.cilindro('Tierra_de_jardinera', 0, .72, 0, .92, .92, .04, 'terracota', TIERRA, 18); for (let k = 0; k < 7; k++) { const a = k * .9; z.bola('Arbusto', Math.cos(a) * .55 * (k ? 1 : 0), .95, Math.sin(a) * .55 * (k ? 1 : 0), .36, .34, .36, 'follaje', VERDES[k % 4], k); } z.marco();
@@ -157,7 +141,7 @@ export function crearDetalleExteriores({taller, data, world, X, Z}) {
     // Pluma y caseta al costado del carril, dentro del predio.
     z.caja('Isleta_de_caseta', t - 6.6, .26, 4, 2.9, .2, 3.8, 'concreto', AMARILLO); z.caja('Muro_de_caseta', t - 6.6, .92, 4, 2.2, 1.1, 2.6, 'pintura', NEGRO); z.caja('Ventanas_de_caseta', t - 6.6, 1.98, 4, 2.14, 1, 2.54, 'vidrio', '#5b7078'); for (const x of [-1.05, 1.05]) for (const q of [-1.25, 1.25]) z.caja('Marco_de_caseta', t - 6.6 + x, 1.6, 4 + q, .1, 2.5, .1, 'pintura', NEGRO); z.caja('Techo_de_caseta', t - 6.6, 2.82, 4, 2.9, .2, 3.3, 'concreto', '#eceae1', null, true); z.lamina('Fondo_vigilancia', t - 6.6, 2.55, 5.33, 1.7, .26, 'pintura', AZUL); z.texto('Rotulo_vigilancia', 'VIGILANCIA', t - 6.6, 2.55, 5.34, .15, 'pintura', BLANCO);
     z.caja('Motor_de_pluma', t - 4.95, .75, 3, .34, 1, .34, 'pintura', AMARILLO); for (let k = 0; k < 9; k++) z.caja('Pluma_de_acceso', t - 4.6 + k * .5 * .93, 1.35 + k * .5 * .36, 3, .5, .1, .06, 'pintura', k % 2 ? ROJO : BLANCO, [0, 0, .37], true);
-    z.marco(); letrero(131.4, -56.6, yaw + .3, ['ESTACIONAMIENTO', '10 KM/H'], {color: '#2b5f3c'})(z); for (const [x, q] of [[133, -73.4], [124.4, -62.4]]) reflector(x, q)(z); for (const [x, q, s] of [[137.4, -76.4, 1.1], [134.6, -78.2, 1], [131, -79.6, 1.2], [127.4, -81.6, 1]]) maguey(x, q, s, .12)(z); seto(z, [139.6, -78.4], [118, -92.6], {y: .1}); for (const [x, q] of [[136, -80.4], [128.6, -84.4], [121.4, -88.6]]) flores(x, q, 1, .12)(z);
+    z.marco(); letrero(129.73, -54.12, yaw + .3, ['ESTACIONAMIENTO', '10 KM/H'], {color: '#2b5f3c'})(z); for (const [x, q] of [[133, -73.4], [124.4, -62.4]]) reflector(x, q)(z); for (const [x, q, s] of [[137.4, -76.4, 1.1], [134.6, -78.2, 1], [131, -79.6, 1.2], [127.4, -81.6, 1]]) maguey(x, q, s, .12)(z); seto(z, [139.6, -78.4], [118, -92.6], {y: .1}); for (const [x, q] of [[136, -80.4], [128.6, -84.4], [121.4, -88.6]]) flores(x, q, 1, .12)(z);
     vaneta(z, 121.4, -57.6, yaw + 1.2); vaneta(z, 119.2, -44.4, yaw + 1.57);
   }
   function vaneta(z, x, q, giro) { if (!libre(x, q, 1.9, {auto: true})) return; z.marco(x, .14, q, giro); z.caja('Vaneta_institucional', 0, 1.05, -.2, 1.85, 1.35, 4.2, 'pintura', '#eceeec', null, true); z.caja('Cofre_de_vaneta', 0, .8, 2.1, 1.82, .75, .8, 'pintura', '#e2e5e2', null, true); z.caja('Parabrisas', 0, 1.38, 1.9, 1.66, .6, .12, 'vidrio', '#2d3b42', [-.45, 0, 0], true); for (const s of [-1, 1]) { for (const e of [-.9, .5]) z.caja('Ventana_de_vaneta', s * .93, 1.35, e, .02, .5, 1.1, 'vidrio', '#2d3b42', null, true); z.caja('Franja_guinda', s * .935, .86, -.1, .02, .16, 4, 'pintura', GUINDA, null, true); for (const e of [-1.5, 1.6]) z.cilindro('Llanta_de_vaneta', s * .82, .32, e, .33, .33, .22, 'pintura', '#202325', 12, [0, 0, Math.PI / 2]); } z.marco(); }
@@ -353,5 +337,5 @@ export function crearDetalleExteriores({taller, data, world, X, Z}) {
     pavimentos();
   }
   const cerrar = () => { for (const z of Object.values(abiertas)) z.cerrar(); return omitidas; };
-  return {construir, reja, cerrar, omitidas};
+  return {construir, cerrar, omitidas};
 }

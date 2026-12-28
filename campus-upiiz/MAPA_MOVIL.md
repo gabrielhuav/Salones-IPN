@@ -9,6 +9,7 @@ La app muestra UPIIZ Zacatecas en las vistas Mapa, 2D y 3D, sin rutas ni cámara
 - **Vegetación y suelo.** En esta zona semiárida se mantienen las copas del mapa de altura de Meta/WRI (ninguna de 3 m o más). El verde detectado en la imagen no basta para distinguir matorral de arbolado. Se conserva la base de Sentinel-2 para los tonos sin muestra. Las manchas de pasto y pavimento se estiman con Esri. Esri World Imagery (Esri, Vantor, Earthstar Geographics, GIS User Community), z19, consulta del 2026-12-27. Se midió el tono de 11 azoteas. Las demás conservan el acabado anterior. Las sombras y las copas limitan la lectura. [Datos derivados](referencia-aerea.json).
 - **Alturas.** Entrepiso estimado de 3.4 m, el mismo que ESCOM. Cada construcción indica de dónde sale su número de niveles.
 - **Georreferencia.** Proyección local equirectangular con origen en 22.7831409, -102.6160297. El plano y el GLB comparten el mismo encuadre. La exactitud absoluta depende del trazado de OSM. Se comparó con Sentinel-2 a 10 m por píxel y se estimaron los acabados con Esri World Imagery. Faltan medidas de campo.
+- **Puertas.** 3 accesos con reja abierta, 3 casetas y 5 vigilantes ilustrativos; su lugar es aproximado. [Criterio](../generador-planteles/README.md#rejas-puertas-y-vigilancia).
 
 [Revisión por zonas y pendientes de campo](../generador-planteles/REVISION_50_ZONAS_2026-12-27.md)
 

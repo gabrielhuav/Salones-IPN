@@ -11,6 +11,10 @@ const anillo=ORIGINAL.site.map(([u,v])=>[(u-895)*ORIGINAL.metersPerPixel,(v-390)
 const recortes=recortesReja(anillo,JSON.parse(await read('./georreferencia.json')));
 const reja='// Generado por build.mjs. Intervalos desde el inicio de cada lado de site, en metros del modelo.\nexport const RECORTES='+JSON.stringify(recortes)+';\n';
 await fs.writeFile(new URL('./recortes-reja.js',import.meta.url),reja);
+// Se importa después de escribir los recortes: las puertas ocupan los vanos que dejan.
+const {accesosEscom}=await import('./generar-accesos.mjs'),{puertas,transporte}=await accesosEscom();
+const accesos='// Generado por build.mjs con generar-accesos.mjs. Puertas y Línea 8 del Trolebús, en X/Z del modelo.\nexport const PUERTAS='+JSON.stringify(puertas)+';\nexport const TRANSPORTE='+JSON.stringify(transporte)+';\n';
+await fs.writeFile(new URL('./accesos-escom.js',import.meta.url),accesos);
 const sectores=porCentros([anillo],ZONAS_ESCOM);
 const superficies=sectores.map(z=>z.poligonos.reduce((s,p)=>s+area(p),0));
 if(sectores.length!==TOTAL || new Set(sectores.map(z=>z.id)).size!==TOTAL ||
@@ -32,6 +36,8 @@ for(const f of await fs.readdir(new URL('./',import.meta.url)))if(/^referencia-z
 for(const [name,file] of Object.entries(VISTA))imports[name]=uri(await read(file));
 imports['sectores-escom']=uri(capa);
 imports['reja-escom']=uri((await read('./reja-escom.js')).replace("'./recortes-reja.js'","'"+uri(reja)+"'"));
+imports['accesos-escom']=uri(accesos);
+imports['accesos-ipn']=uri(await read('../generador-planteles/accesos-ipn.js'));
 imports['control-zonas']=uri(await read('../generador-planteles/control-zonas.js'));
 // Sin servidor el navegador bloquea las texturas locales: se incrustan como data: URI (acabado-vista.js las busca en TEXTURAS_EMBEBIDAS).
 const texturas={};for(const f of await fs.readdir(new URL('./texturas/',import.meta.url)))if(f.endsWith('.jpg'))texturas[f.slice(0,-4)]='data:image/jpeg;base64,'+(await fs.readFile(new URL('./texturas/'+f,import.meta.url))).toString('base64');

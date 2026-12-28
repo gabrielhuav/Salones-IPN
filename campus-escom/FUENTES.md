@@ -97,6 +97,8 @@ En la [revisión del 27 de diciembre](REVISION_DETALLE_50_ZONAS_2026-12-24.md#aj
 
 ## Banquetas y reja del conjunto de Zacatenco
 
+Actualización del 28 de diciembre de 2026: la reja sigue la foto «Rejas remodeladas» del IPN que envió Gabriel. El tramo de Gobierno y el de la cafetería se añadieron remetidos unos 3 m, con vanos donde cruzan los caminos de OSM. El letrero del estacionamiento se movió 3 m para dejar libre uno de ellos. Lo que sigue describe la revisión del 27 de diciembre.
+
 El [extracto peatonal del 27 de diciembre de 2026](../campus-zacatenco/red-osm.json) procede de © [colaboradores de OpenStreetMap](https://www.openstreetmap.org/copyright), ODbL 1.0. La reja ilustrativa anterior cortaba seis veces las vías 1046692220, 1063749090, 1076926094, 1094546099 y 1263587807. Dos de ellas siguen casi en paralelo el borde del predio.
 
 [recortar-reja.mjs](recortar-reja.mjs) proyecta el lindero mediante la transformación afín de ESCOM. Examina intervalos de hasta medio metro y omite los que se acercan a los caminos peatonales del extracto. Aplica el margen de 2,15 m del [plano general](../campus-zacatenco/rejas.mjs) y 2 cm por redondeo. [reja-escom.js](reja-escom.js) combina estos recortes con los vanos existentes. El resultado conserva ocho tramos de reja. La distancia mínima entre sus ejes y la red general es de 2,17 m en el modelo.

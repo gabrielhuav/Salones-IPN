@@ -19,7 +19,7 @@ Los contornos aproximados se calculan por proximidad a los 50 centros documentad
 | Archivo | Uso |
 |---|---|
 | `campus_editado.json` | Estado editable, geometría, niveles, posiciones y bandera `showCopyright` |
-| `ESCOM_IPN.glb` | Maqueta 3D exportada (~16,3 MB) con el detalle de las 50 zonas, reja guinda de Zacatenco, azoteas observadas, equipos/paneles solares de `LAB`, arbolado/setos, autos, personas y marca azul integrada en `Marca_copyright_modelo` |
+| `ESCOM_IPN.glb` | Maqueta 3D exportada (~14,2 MB) con el detalle de las 50 zonas, reja guinda con las siglas IPN, puertas con vigilantes, trolebús, azoteas observadas, equipos/paneles solares de `LAB`, arbolado/setos, autos, personas y marca azul integrada en `Marca_copyright_modelo` |
 | `ESCOM_IPN_sin_marca.glb` | Mismo campus (~16,2 MB) sin el grupo de copyright |
 | `plano_2d.png` | Vista superior transparente con marca, 1220×1420 (incluye las capas observadas y vida del campus) |
 | `plano_2d_sin_marca.png` | Mismo encuadre y resolución, sin marca |
@@ -47,7 +47,7 @@ La red es un **borrador de circulación PB**, no una red de evacuación ni una c
 
 ## Comprobación y regeneración
 
-El [recorrido general de Zacatenco](../campus-zacatenco/RUTAS.md) enlaza con el destino `ACCESO_PRINCIPAL` de ESCOM en el sector 17. En los costados donde la banqueta y los andadores se acercan al lindero se omite la reja ilustrativa. Estas interrupciones no identifican portones ni acreditan su apertura.
+El [recorrido general de Zacatenco](../campus-zacatenco/RUTAS.md) enlaza con el destino `ACCESO_PRINCIPAL` de ESCOM en el sector 17. En los costados donde la banqueta y los andadores se acercan al lindero se abre la reja. En el lado de Gobierno y en la esquina de la cafetería, donde la banqueta corre sobre el lindero, la reja va remetida unos 3 m. Los vanos llevan puerta y vigilante ilustrativos: no acreditan horarios ni aperturas. `generar-accesos.mjs` los calcula junto con la [Línea 8 del Trolebús](../campus-zacatenco/TROLEBUS.md) y `build.mjs` los guarda en `accesos-escom.js`.
 
 Si se actualiza el extracto peatonal de Zacatenco, ejecutar `node campus-escom/build.mjs` desde la raíz. El proceso recalcula [los recortes de la reja](recortes-reja.js) y reconstruye el visor autónomo. Si los recortes cambian, volver a exportar las dos variantes del GLB y del PNG con **Guardar cambios**, comprobarlas con `node verificar-campus-escom.mjs` y seguir la [regeneración del conjunto](../campus-zacatenco/FUENTES.md) y [su red](../campus-zacatenco/RUTAS.md).
 

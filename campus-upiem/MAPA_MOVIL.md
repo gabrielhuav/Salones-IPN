@@ -11,6 +11,8 @@ La app muestra UPIEM en las vistas Mapa, 2D y 3D, sin rutas ni cámara en este m
 - **Alturas.** Entrepiso estimado de 3.4 m, el mismo que ESCOM. Cada construcción indica de dónde sale su número de niveles.
 - **Georreferencia.** Proyección local equirectangular con origen en 19.498102, -99.1429442. La planta oficial no trae coordenadas: se colocó respecto a los caminos de OSM y se comprobó contra huellas de Microsoft y Google, que coinciden sin mover nada. Queda una incertidumbre de unos 2 m en la posición y unos 0.2 m en las medidas. El contraste aéreo permite estimar acabados y vegetación. La precisión de las huellas depende de la cartografía de origen y falta comprobarla en campo.
 - **Cerramiento.** 11 tramos de reja con murete. [Trazos, vanos y límites de la estimación](../campus-zacatenco/FUENTES.md).
+- **Puertas.** 9 accesos con reja abierta, 4 casetas y 12 vigilantes ilustrativos; su lugar es aproximado. [Criterio](../generador-planteles/README.md#rejas-puertas-y-vigilancia).
+- **Transporte.** Trolebús Línea 8. [Fuentes y límites](../campus-zacatenco/TROLEBUS.md).
 - **Predio.** Lindero de la planta de conjunto oficial de la UPIEM (6 526.56 m²), colocado respecto a los caminos de OSM y comprobado contra huellas de Microsoft y Google; unos 2 m de incertidumbre.
 
 [Revisión por zonas y pendientes de campo](../generador-planteles/REVISION_50_ZONAS_2026-12-27.md)

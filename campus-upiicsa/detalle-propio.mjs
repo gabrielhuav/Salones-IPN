@@ -24,7 +24,7 @@ const MATERIALES = {
   Rayas_blancas: {color: '#f2efe4'}, Rayas_amarillas: {color: '#e2b73a'}, Marca_punto_reunion: {color: '#1d7a45'}, Marca_punto_blanco: {color: '#f5f5ef'},
   Cesped_a: {color: '#86ad69'}, Cesped_b: {color: '#7aa25e'}, Cancha_verde: {color: '#4d8a5d'}, Cancha_palida: {color: '#a9c3a0'}, Cancha_basquet: {color: '#9c8270'}, Cancha_llave: {color: '#6d6a68'}, Cancha_tenis: {color: '#5d8f79'},
   Tableros_cancha: {color: '#e9e9e3'}, Malla: {color: '#9aa3a3', extra: {opacity: 0.22}}, Postes: {color: '#8f9796', extra: {roughness: 0.5, metalness: 0.4}},
-  Lamina: {color: '#aeb4b3', extra: {roughness: 0.5, metalness: 0.35}}, Equipos: {color: '#d5d7d3'}, Tinacos: {color: '#2a2b2d'}, Porton: {color: '#4a5256', extra: {roughness: 0.45, metalness: 0.5}},
+  Lamina: {color: '#aeb4b3', extra: {roughness: 0.5, metalness: 0.35}}, Equipos: {color: '#d5d7d3'}, Tinacos: {color: '#2a2b2d'},
 };
 
 /** Recolector de primitivas: una malla por grupo y material. Las listas se guardan como texto compacto («a b c;a b c»). */
@@ -562,21 +562,6 @@ export function detallar(maqueta) {
     const [px, pz] = l.Q(l.largo * 0.47, 0.34);
     T.carteles.push({nombre: 'Letras_acceso_principal', x: r2(px), y: 1.95, z: r2(pz), giroY: r3(Math.atan2(l.nx, l.nz)), ancho: 14.5, alto: 1.9, color: '#8a6a2c', lineas: [['INSTITUTO POLITECNICO NACIONAL', 62], ['UNIDAD PROFESIONAL INTERDISCIPLINARIA', 40], ['DE INGENIERIA Y CIENCIAS SOCIALES Y ADMINISTRATIVAS', 40], ['1972', 52]]});
     for (const [s, w, h] of [[l.largo * 0.47 - 9.2, 0.9, 1.5], [l.largo * 0.47 + 9.4, 1.1, 1.3]]) { l.caja(A, 'Placa_dorada', s - w / 2, s + w / 2, 0.3, 0.38, 1.35, h); l.caja(A, 'Placa_dorada', s - w / 2 - 0.18, s + w / 2 + 0.18, 0.3, 0.36, 1.35 + h * 0.3, h * 0.4); } }
-
-  /* Portones en los accesos de la barda [C: símbolo de reja en cada acceso]; diseño de la reja aproximado */
-  const PT = T.grupo('portones', null, 'Posición según OSM y el croquis; diseño de la reja aproximado.');
-  for (const c of ent.barda.accesos) {
-    const an = maqueta.predio[c.contorno]; let mejor = null;
-    an.forEach((p, i) => { const q = an[(i + 1) % an.length], l = Math.hypot(q[0] - p[0], q[1] - p[1]), t = Math.max(0, Math.min(1, ((c.x - p[0]) * (q[0] - p[0]) + (c.z - p[1]) * (q[1] - p[1])) / l / l)), d = Math.hypot(p[0] + (q[0] - p[0]) * t - c.x, p[1] + (q[1] - p[1]) * t - c.z) - l * 0.001; if (!mejor || d < mejor.d) mejor = {d, g: Math.atan2(q[1] - p[1], q[0] - p[0])}; });
-    const g = mejor.g, ux = Math.cos(g), uz = Math.sin(g), w = c.ancho / 2; let nx = -uz, nz = ux; if (!enPredio([c.x + nx * 3, c.z + nz * 3])) { nx = -nx; nz = -nz; }
-    for (const s of [-1, 1]) {
-      const hx = c.x + ux * s * (w + 0.25), hz = c.z + uz * s * (w + 0.25); PT.caja('Concreto', hx, hz, 0.55, 0.55, 0, 3.1, g); PT.caja('Losa_cubierta', hx, hz, 0.75, 0.75, 3.1, 0.16, g);
-      // Hoja abierta hacia dentro.
-      const a = 0.18, dx = nx * Math.cos(a) - ux * s * Math.sin(a), dz = nz * Math.cos(a) - uz * s * Math.sin(a), ho = w * 0.95, gg = Math.atan2(dz, dx);
-      for (const y of [0.15, 1.2, 2.25]) PT.caja('Porton', hx + dx * (ho / 2 + 0.3), hz + dz * (ho / 2 + 0.3), ho, 0.06, y, 0.08, gg);
-      for (let k = 0; k <= Math.round(ho / 0.3); k++) { const t = 0.3 + ho * k / Math.round(ho / 0.3); PT.caja('Porton', hx + dx * t, hz + dz * t, 0.045, 0.045, 0.15, 2.25, gg); }
-    }
-  }
 
   /* Estacionamientos: asfalto [O], camellones con árboles y flechas [C, F] */
   const P = T.grupo('estacionamientos', null, 'Asfalto según OSM; camellones y puntos de reunión según el croquis; flechas amarillas según foto de Posgrado, posición aproximada.');

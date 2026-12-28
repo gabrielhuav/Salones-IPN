@@ -467,16 +467,6 @@ function plaza(L, id, [x, z], giro, radio, cruces) {
   }
 }
 
-/** Reja guinda sobre base de concreto (M23). */
-function reja(L, pts) {
-  for (let i = 1; i < pts.length; i++) {
-    const F = L.cara(pts[i - 1], pts[i], [0, 0]), G = F.largo; if (G < 0.5) continue;
-    F.caja('concreto', 0, G, 0, 0.45, -0.12, 0.12); for (const y of [0.65, 2.55]) F.caja('guinda', 0, G, y, y + 0.07, -0.03, 0.03);
-    for (let t = 0.12; t < G; t += 0.36) F.lamina('guinda', t - 0.06, t + 0.06, 0.45, 2.8, 0);
-    const n = Math.max(1, Math.round(G / 7)); for (let k = 0; k <= n; k++) { const t = G * k / n; F.caja('guinda', t - 0.08, t + 0.08, 0, 2.95, -0.08, 0.08); }
-  }
-}
-
 function canchaBasquet(L, c) {
   L.grupo('cancha-basquetbol', {nota: 'M23: superficie verde azulada con líneas blancas y luminarias instaladas en 2023, junto a la cola del 727. Huella de OSM. Áreas y posición de los postes, supuestas.'});
   const co = Math.cos(c.angulo), si = Math.sin(c.angulo), P = (u, v) => [c.centro[0] + u * co - v * si, c.centro[1] + u * si + v * co], l = c.largo / 2, w = c.ancho / 2;
@@ -607,8 +597,7 @@ export function arquitectura(maqueta) {
   const cb = maqueta.entorno.canchas.find(c => c.osm === 'way/1176705425'), cf = maqueta.entorno.canchas.find(c => c.osm === 'way/1088053651');
   canchaBasquet(L, cb); canchaFutbol(L, cf);
 
-  // Lindero: reja guinda hacia Calzada Ticomán (M23) y barda en lo demás; rodea al Edificio G, que OSM deja fuera del contorno.
-  L.grupo('reja-calzada', {nota: 'M23: reja guinda de barrotes con base. Se dibuja en todo el frente de Calzada Ticomán; su largo exacto no se comprobó.'});
+  // Lindero: reja guinda hacia Calzada Ticomán (M23); la aproximada de lo demás rodea al Edificio G, que OSM deja fuera del contorno.
   const norte = [39.45, -179.71], fin = [155.26, 8.94], barda = maqueta.entorno.barda, igual = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]) < 0.05, resto = [], rejas = [];
   for (const t of barda.tramos) {
     const i = t.findIndex(p => igual(p, norte)), j = t.findIndex(p => igual(p, fin));
@@ -617,9 +606,9 @@ export function arquitectura(maqueta) {
     else resto.push(t);
   }
   if (rejas.length !== 2) throw new Error('El lindero de OSM cambió: revisa el frente de Calzada Ticomán en arquitectura.mjs');
-  for (const r of rejas) reja(L, r);
+  L.grupo('suelo-edificio-g', {nota: 'Suelo del Edificio G, fuera del contorno de OSM.'});
   L.losa('losaConcreto', [fin, [161.6, 23.6], [137.0, 64.9], [120.36, 60.72]], 0.02); // suelo del Edificio G, fuera del contorno de OSM
-  barda.tramos = resto; barda.supuesto += ' En el frente de Calzada Ticomán va una reja (arquitectura.mjs) y la barda rodea al Edificio G.';
+  barda.tramos = [...rejas, ...resto]; barda.supuesto += ' El frente de Calzada Ticomán lleva reja según la memoria 2023; el lindero rodea al Edificio G.';
   L.grupo('acceso', {nota: 'LAM: pórtico de acceso peatonal al inicio del andador. Forma y colores, supuestos; sin letrero porque no se vio.'});
   const pa = [96.6, -68.8], dir = Math.atan2(47.29, -30.61), ux = Math.cos(dir), uz = Math.sin(dir), A = L.cara([pa[0] - uz * 4.6, pa[1] + ux * 4.6], [pa[0] + uz * 4.6, pa[1] - ux * 4.6], [pa[0] + ux * 9, pa[1] + uz * 9]), ga = A.largo;
   for (const [a, b] of [[0, 1.9], [ga - 1.9, ga]]) { A.caja('precolado', a, b, 0, 3.4, -1.6, 1.6); A.caja('guinda', a - 0.05, b + 0.05, 2.8, 3.1, -1.65, 1.65); A.ventanal(a + 0.3, b - 0.3, 1.1, 2.2, {d: 1.6, paso: 0.7}); }

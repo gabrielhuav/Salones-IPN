@@ -1,6 +1,8 @@
 import * as THREE from 'three';
 import {crearTaller} from 'taller-zonas';
 import {tramosReja} from 'reja-escom';
+import {PUERTAS,TRANSPORTE} from 'accesos-escom';
+import {dibujarReja,dibujarPuertas,dibujarTrolebus} from 'accesos-ipn';
 import {crearDetalleEdificios} from 'detalle-edificios';
 import {crearDetalleExteriores,ladosDePuente} from 'detalle-exteriores';
 
@@ -215,14 +217,10 @@ export function createEscomArchitecture({data,world,X,Z,box,material,meshPoly,li
    rule(Array.from({length:29},(_,k)=>{const t=k*Math.PI/28;return [.50+.41*Math.cos(t),v(.05+.21*Math.sin(t))];}),ochre);
   }
  }
- // Nodo del acceso en el modelo. El portón, la caseta y la pluma se dibujan en detalle-exteriores.js (zonas 05 y 17); la puerta de la
- // cafetería sigue «por verificar» en los datos: sólo se marca con dos postes y un dintel abiertos.
+ // Nodo del acceso en el modelo. El portón, la caseta y la pluma documentados están en detalle-exteriores.js (zonas 05 y 17); las demás
+ // puertas y los vigilantes salen de accesos-escom.js.
  function accesoAbierto(gate,x,z){
   const g=new THREE.Group();g.name='Acceso_'+gate.id;g.position.set(x,0,z);world.add(g);
-  if(gate.id!=='CAFETERIA')return;
-  g.rotation.y=data.campusYaw+Math.PI/2;
-  for(const s of [-1,1])box(g,'Jamba_acceso',0,1.3,s*1.5,.2,2.6,.2,'#52666a');
-  box(g,'Travesano_superior_acceso',0,2.62,0,.2,.16,3.2,'#52666a');
  }
  function pointInsideRaw(x,z,p){let inside=false;for(let i=0,j=p.length-1;i<p.length;j=i++)if((p[i][1]>z)!=(p[j][1]>z)&&x<(p[j][0]-p[i][0])*(z-p[i][1])/(p[j][1]-p[i][1])+p[i][0])inside=!inside;return inside;}
  function plazaPaving(plaza){
@@ -292,13 +290,10 @@ export function createEscomArchitecture({data,world,X,Z,box,material,meshPoly,li
  }
  // El trazado excluye los accesos propios y el espacio de los andadores de Zacatenco.
  function perimeterWall(){
-  const reja=taller.zona('03','Barda_perimetral',world,{
-   evidencia:'ilustrativa',fuente:'Plan integral de regreso 2020, pp. 26–28. Pasos de OpenStreetMap en Zacatenco. Medidas y continuidad aproximadas.'
-  });
-  for(const [a,b] of tramosReja(data)){
-   exteriores.reja(reja,a,b,0,Math.hypot(b[0]-a[0],b[1]-a[1]));
-  }
-  reja.cerrar().name='Barda_perimetral';
+  const sitio=data.site.map(p=>[X(p[0]),Z(p[1])]),reja=dibujarReja(tramosReja(data),{recintos:[sitio]});
+  reja.name='Barda_perimetral';reja.userData={evidencia:'ilustrativa',fuente:'Foto «Rejas remodeladas» del IPN (dic 2026). Pasos de OpenStreetMap en Zacatenco. Medidas y continuidad aproximadas.'};
+  world.add(reja,dibujarPuertas(PUERTAS));
+  if(TRANSPORTE)world.add(dibujarTrolebus(TRANSPORTE));
  }
  return {renderBuilding,environment,taller};
 }

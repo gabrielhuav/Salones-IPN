@@ -1083,8 +1083,8 @@
  "entorno": {
   "nota": "Derivado de OpenStreetMap, de los planos oficiales del IPN y de la altura de dosel de Meta/WRI, sin visita: las líneas de juego, los cajones y las superficies añadidas a mano son aproximaciones.",
   "barda": {
-   "alto": 2.35,
-   "grueso": 0.28,
+   "alto": 3,
+   "grueso": 0.3,
    "tramos": [
     [
      [
@@ -1179,10 +1179,11 @@
    ],
    "accesos": [],
    "reja": {
-    "murete": 0.48,
-    "colorMurete": "#c6beb0",
-    "color": "#741d3c",
-    "paneles": true
+    "estilo": "ipn",
+    "murete": 0.55,
+    "color": "#75242b",
+    "colorMurete": "#e8e6df",
+    "fuente": "Foto «Rejas remodeladas» del IPN enviada por Gabriel el 28 de diciembre de 2026; medidas estimadas en la foto."
    },
    "supuesto": "Frentes aproximados de Zacatenco. Se interrumpen en caminos, edificios y accesos cartografiados. Medidas ilustrativas, sin comprobación de campo."
   },
@@ -2811,12 +2812,6 @@
    [
     130.19,
     88.19,
-    2.1,
-    4
-   ],
-   [
-    -169.7,
-    -28.2,
     2.1,
     4
    ],
@@ -6563,7 +6558,6 @@
     }
    ]
   },
-  "casetas": [],
   "azoteas": [],
   "guarniciones": {
    "estacionamientos": [
@@ -7874,6 +7868,234 @@
   "banquetas": {
    "ancho": 1.8,
    "nota": "Banqueta de concreto de 1.8 m alrededor de cada construcción: supuesto, como en los planteles de la UAM."
+  },
+  "puertas": [
+   {
+    "id": "P01",
+    "centro": [
+     65.76,
+     -53.37
+    ],
+    "a": [
+     61.35,
+     -54.29
+    ],
+    "b": [
+     70.16,
+     -52.46
+    ],
+    "dentro": [
+     -0.2034,
+     0.9791
+    ],
+    "tipo": "vehicular",
+    "hojas": "abatible",
+    "caseta": {
+     "x": 71.75,
+     "z": -44.88,
+     "giro": -2.9368,
+     "lado": 2.2
+    },
+    "pluma": {
+     "x": 68.7,
+     "z": -47.66,
+     "giro": -2.9368,
+     "largo": 6
+    },
+    "vigilantes": [
+     [
+      69.71,
+      -53.32,
+      -2.6868
+     ],
+     [
+      71.73,
+      -46.77,
+      -2.9368
+     ]
+    ],
+    "certeza": "aproximada",
+    "fuente": "Vano donde un camino de OSM o del croquis cruza la reja. Hojas, caseta y vigilantes ilustrativos."
+   },
+   {
+    "id": "P02",
+    "centro": [
+     -89.13,
+     -80.53
+    ],
+    "a": [
+     -91.59,
+     -80.94
+    ],
+    "b": [
+     -86.68,
+     -80.13
+    ],
+    "dentro": [
+     -0.1628,
+     0.9867
+    ],
+    "tipo": "peatonal",
+    "hojas": "corrediza",
+    "caseta": {
+     "x": -85.93,
+     "z": -73.01,
+     "giro": -2.9781,
+     "lado": 1.8
+    },
+    "pluma": null,
+    "vigilantes": [
+     [
+      -87.17,
+      -80.97,
+      -2.7281
+     ]
+    ],
+    "certeza": "aproximada",
+    "fuente": "Vano donde un camino de OSM o del croquis cruza la reja. Hojas, caseta y vigilantes ilustrativos."
+   },
+   {
+    "id": "P03",
+    "centro": [
+     36.75,
+     -59.3
+    ],
+    "a": [
+     34.63,
+     -59.66
+    ],
+    "b": [
+     38.87,
+     -58.94
+    ],
+    "dentro": [
+     -0.1676,
+     0.9859
+    ],
+    "tipo": "peatonal",
+    "hojas": "abatible",
+    "caseta": {
+     "x": 31.27,
+     "z": -51.2,
+     "giro": -2.9732,
+     "lado": 1.8
+    },
+    "pluma": null,
+    "vigilantes": [
+     [
+      38.38,
+      -59.78,
+      -2.7232
+     ]
+    ],
+    "certeza": "aproximada",
+    "fuente": "Vano donde un camino de OSM o del croquis cruza la reja. Hojas, caseta y vigilantes ilustrativos."
+   },
+   {
+    "id": "P04",
+    "centro": [
+     170.58,
+     -29.88
+    ],
+    "a": [
+     170.9,
+     -32.01
+    ],
+    "b": [
+     170.26,
+     -27.75
+    ],
+    "dentro": [
+     -0.9885,
+     -0.1511
+    ],
+    "tipo": "peatonal",
+    "hojas": "abatible",
+    "caseta": {
+     "x": 166.71,
+     "z": -26.38,
+     "giro": -1.4191,
+     "lado": 1.8
+    },
+    "pluma": null,
+    "vigilantes": [
+     [
+      171.09,
+      -28.25,
+      -1.1691
+     ]
+    ],
+    "certeza": "aproximada",
+    "fuente": "Vano donde un camino de OSM o del croquis cruza la reja. Hojas, caseta y vigilantes ilustrativos."
+   }
+  ],
+  "transporte": {
+   "nombre": "Trolebús Línea 8 · Circuito Politécnico",
+   "tramos": [
+    [
+     [
+      -181,
+      31.98
+     ],
+     [
+      -179.68,
+      25.53
+     ],
+     [
+      -177.66,
+      15.67
+     ],
+     [
+      -174.72,
+      -0.65
+     ],
+     [
+      -171.17,
+      -20.26
+     ],
+     [
+      -163.76,
+      -69.46
+     ],
+     [
+      -156.81,
+      -80.6
+     ],
+     [
+      -148.71,
+      -88.7
+     ],
+     [
+      -145.45,
+      -95.33
+     ],
+     [
+      -144.64,
+      -101
+     ]
+    ]
+   ],
+   "paradas": [],
+   "unidades": [],
+   "postes": [
+    [
+     -173.78,
+     19.17,
+     1.7725
+    ],
+    [
+     -161.23,
+     -56.02,
+     1.7202
+    ],
+    [
+     -144.45,
+     -87.16,
+     2.0279
+    ]
+   ],
+   "nota": "Circuito oficial de la Línea 8 sobre calles de OpenStreetMap. Paradas con el número de OSM, corridas a la banqueta si caían en el carril. Unidades, parabuses, postes y cables ilustrativos.",
+   "fuente": "Servicio de Transportes Eléctricos de la Ciudad de México, Línea 8; posiciones de OpenStreetMap, ODbL 1.0. Ver campus-zacatenco/TROLEBUS.md."
   }
  },
  "excluidos": [],

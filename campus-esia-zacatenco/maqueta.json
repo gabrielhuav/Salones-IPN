@@ -2545,8 +2545,8 @@
  "entorno": {
   "nota": "Derivado de OpenStreetMap, de los planos oficiales del IPN y de la altura de dosel de Meta/WRI, sin visita: las líneas de juego, los cajones y las superficies añadidas a mano son aproximaciones.",
   "barda": {
-   "alto": 2.35,
-   "grueso": 0.28,
+   "alto": 3,
+   "grueso": 0.3,
    "tramos": [
     [
      [
@@ -2741,10 +2741,11 @@
    ],
    "accesos": [],
    "reja": {
-    "murete": 0.48,
-    "colorMurete": "#c6beb0",
-    "color": "#741d3c",
-    "paneles": true
+    "estilo": "ipn",
+    "murete": 0.55,
+    "color": "#75242b",
+    "colorMurete": "#e8e6df",
+    "fuente": "Foto «Rejas remodeladas» del IPN enviada por Gabriel el 28 de diciembre de 2026; medidas estimadas en la foto."
    },
    "supuesto": "Frentes aproximados de Zacatenco. Se interrumpen en caminos, edificios y accesos cartografiados. Medidas ilustrativas, sin comprobación de campo."
   },
@@ -15318,7 +15319,6 @@
     }
    ]
   },
-  "casetas": [],
   "azoteas": [
    {
     "id": "osm-overture-0679e9ac",
@@ -17835,6 +17835,511 @@
   "banquetas": {
    "ancho": 1.8,
    "nota": "Banqueta de concreto de 1.8 m alrededor de cada construcción: supuesto, como en los planteles de la UAM."
+  },
+  "puertas": [
+   {
+    "id": "P01",
+    "centro": [
+     39.21,
+     -60.64
+    ],
+    "a": [
+     35.75,
+     -64.51
+    ],
+    "b": [
+     42.67,
+     -56.76
+    ],
+    "dentro": [
+     -0.7459,
+     0.666
+    ],
+    "tipo": "peatonal",
+    "hojas": "abatible",
+    "caseta": {
+     "x": 41.47,
+     "z": -53.14,
+     "giro": -2.2997,
+     "lado": 1.8
+    },
+    "pluma": null,
+    "vigilantes": [
+     [
+      42.82,
+      -57.72,
+      -2.0497
+     ]
+    ],
+    "certeza": "documentada",
+    "fuente": "OpenStreetMap · barrera node/8229982463"
+   },
+   {
+    "id": "P02",
+    "centro": [
+     36.92,
+     136.57
+    ],
+    "a": [
+     42.06,
+     137.54
+    ],
+    "b": [
+     31.77,
+     135.61
+    ],
+    "dentro": [
+     0.1843,
+     -0.9829
+    ],
+    "tipo": "peatonal",
+    "hojas": "abatible",
+    "caseta": {
+     "x": 44.54,
+     "z": 134.65,
+     "giro": 0.1854,
+     "lado": 1.8
+    },
+    "pluma": null,
+    "vigilantes": [
+     [
+      32.24,
+      136.46,
+      0.4354
+     ]
+    ],
+    "certeza": "documentada",
+    "fuente": "OpenStreetMap · barrera node/8239455538"
+   },
+   {
+    "id": "P03",
+    "centro": [
+     -67.9,
+     117.65
+    ],
+    "a": [
+     -62.96,
+     118.42
+    ],
+    "b": [
+     -72.84,
+     116.88
+    ],
+    "dentro": [
+     0.1543,
+     -0.988
+    ],
+    "tipo": "peatonal",
+    "hojas": "abatible",
+    "caseta": {
+     "x": -73.34,
+     "z": 107.79,
+     "giro": 0.1549,
+     "lado": 1.8
+    },
+    "pluma": null,
+    "vigilantes": [
+     [
+      -72.34,
+      117.72,
+      0.4049
+     ]
+    ],
+    "certeza": "documentada",
+    "fuente": "OpenStreetMap · barrera node/8219238640"
+   },
+   {
+    "id": "P04",
+    "centro": [
+     -135.36,
+     104.08
+    ],
+    "a": [
+     -130.45,
+     105.04
+    ],
+    "b": [
+     -140.27,
+     103.12
+    ],
+    "dentro": [
+     0.191,
+     -0.9816
+    ],
+    "tipo": "peatonal",
+    "hojas": "abatible",
+    "caseta": {
+     "x": -142.48,
+     "z": 99.33,
+     "giro": 0.1922,
+     "lado": 1.8
+    },
+    "pluma": null,
+    "vigilantes": [
+     [
+      -139.8,
+      103.98,
+      0.4422
+     ]
+    ],
+    "certeza": "documentada",
+    "fuente": "OpenStreetMap · barrera node/8219238641"
+   },
+   {
+    "id": "P05",
+    "centro": [
+     93.58,
+     -5.03
+    ],
+    "a": [
+     92.07,
+     -6.56
+    ],
+    "b": [
+     95.09,
+     -3.5
+    ],
+    "dentro": [
+     -0.7127,
+     0.7015
+    ],
+    "tipo": "peatonal",
+    "hojas": "abatible",
+    "caseta": {
+     "x": 94.07,
+     "z": 0.17,
+     "giro": -2.3483,
+     "lado": 1.8
+    },
+    "pluma": null,
+    "vigilantes": [
+     [
+      95.19,
+      -4.47,
+      -2.0983
+     ]
+    ],
+    "certeza": "aproximada",
+    "fuente": "Vano donde un camino de OSM o del croquis cruza la reja. Hojas, caseta y vigilantes ilustrativos."
+   },
+   {
+    "id": "P06",
+    "centro": [
+     100.95,
+     2.45
+    ],
+    "a": [
+     99.44,
+     0.92
+    ],
+    "b": [
+     102.46,
+     3.98
+    ],
+    "dentro": [
+     -0.7127,
+     0.7015
+    ],
+    "tipo": "peatonal",
+    "hojas": "abatible",
+    "caseta": {
+     "x": 101.44,
+     "z": 7.65,
+     "giro": -2.3483,
+     "lado": 1.8
+    },
+    "pluma": null,
+    "vigilantes": [
+     [
+      102.56,
+      3.01,
+      -2.0983
+     ]
+    ],
+    "certeza": "aproximada",
+    "fuente": "Vano donde un camino de OSM o del croquis cruza la reja. Hojas, caseta y vigilantes ilustrativos."
+   }
+  ],
+  "transporte": {
+   "nombre": "Trolebús Línea 8 · Circuito Politécnico",
+   "tramos": [
+    [
+     [
+      127.2,
+      191
+     ],
+     [
+      129.9,
+      172.08
+     ],
+     [
+      127.95,
+      167.87
+     ],
+     [
+      123.48,
+      162.8
+     ],
+     [
+      108.44,
+      160.04
+     ],
+     [
+      76.4,
+      154.18
+     ],
+     [
+      42.64,
+      147.99
+     ],
+     [
+      35.57,
+      146.69
+     ],
+     [
+      30.3,
+      145.67
+     ],
+     [
+      -35.49,
+      134.35
+     ],
+     [
+      -52.6,
+      131.08
+     ],
+     [
+      -69.46,
+      127.86
+     ],
+     [
+      -74.01,
+      126.79
+     ],
+     [
+      -98.94,
+      122.69
+     ],
+     [
+      -135.37,
+      113.87
+     ],
+     [
+      -151.3,
+      110.87
+     ],
+     [
+      -181.65,
+      104.82
+     ],
+     [
+      -208,
+      99.55
+     ],
+     [
+      -252.21,
+      91.52
+     ],
+     [
+      -261,
+      90.33
+     ]
+    ],
+    [
+     [
+      -261,
+      118.58
+     ],
+     [
+      -257.44,
+      119.26
+     ],
+     [
+      -97.59,
+      149.5
+     ],
+     [
+      -80.39,
+      153.6
+     ],
+     [
+      -70.43,
+      155.85
+     ],
+     [
+      -62.96,
+      157.15
+     ],
+     [
+      26.41,
+      172.77
+     ],
+     [
+      69.3,
+      180.73
+     ],
+     [
+      75.1,
+      181.81
+     ],
+     [
+      83.29,
+      190.2
+     ],
+     [
+      83.52,
+      191
+     ]
+    ]
+   ],
+   "paradas": [
+    {
+     "ref": "7",
+     "nombre": "Edif. 10 ESIA",
+     "osm": "node/5096507501",
+     "x": 81.96,
+     "z": 146.05,
+     "giro": 0.1811
+    },
+    {
+     "ref": "8",
+     "nombre": "Edif. 11 ESIA",
+     "osm": "node/5096507502",
+     "x": -51.17,
+     "z": 123.6,
+     "giro": 0.189
+    },
+    {
+     "ref": "9",
+     "nombre": "Biblioteca ESIA, Luis Enrique Erro",
+     "osm": "node/5096507503",
+     "x": -180.69,
+     "z": 100.01,
+     "giro": 0.1972
+    },
+    {
+     "ref": "28",
+     "nombre": "Edif. 11 ESIA",
+     "osm": "node/5096570213",
+     "x": -63.8,
+     "z": 161.98,
+     "giro": -2.9686
+    },
+    {
+     "ref": "29",
+     "nombre": "Manuel de Anda y Barredo",
+     "osm": "node/5096570214",
+     "x": 68.4,
+     "z": 185.54,
+     "giro": -2.9576
+    }
+   ],
+   "unidades": [
+    [
+     -181.65,
+     104.82,
+     -2.9444
+    ]
+   ],
+   "postes": [
+    [
+     133.64,
+     177.78,
+     1.7126
+    ],
+    [
+     103.15,
+     154.5,
+     0.1811
+    ],
+    [
+     65.78,
+     147.65,
+     0.1813
+    ],
+    [
+     28.36,
+     140.77,
+     0.1704
+    ],
+    [
+     -9.09,
+     134.33,
+     0.1704
+    ],
+    [
+     -46.42,
+     127.68,
+     0.189
+    ],
+    [
+     -83.87,
+     120.61,
+     0.1633
+    ],
+    [
+     -120.69,
+     112.79,
+     0.2374
+    ],
+    [
+     -158.04,
+     104.94,
+     0.197
+    ],
+    [
+     -195.31,
+     97.5,
+     0.1972
+    ],
+    [
+     -232.73,
+     90.48,
+     0.1798
+    ],
+    [
+     -248.08,
+     125.61,
+     -2.9546
+    ],
+    [
+     -210.74,
+     132.67,
+     -2.9546
+    ],
+    [
+     -173.41,
+     139.74,
+     -2.9546
+    ],
+    [
+     -136.07,
+     146.8,
+     -2.9546
+    ],
+    [
+     -98.73,
+     153.87,
+     -2.9546
+    ],
+    [
+     -24.12,
+     168.51,
+     -2.9686
+    ],
+    [
+     13.31,
+     175.05,
+     -2.9686
+    ],
+    [
+     50.65,
+     181.84,
+     -2.9581
+    ]
+   ],
+   "nota": "Circuito oficial de la Línea 8 sobre calles de OpenStreetMap. Paradas con el número de OSM, corridas a la banqueta si caían en el carril. Unidades, parabuses, postes y cables ilustrativos.",
+   "fuente": "Servicio de Transportes Eléctricos de la Ciudad de México, Línea 8; posiciones de OpenStreetMap, ODbL 1.0. Ver campus-zacatenco/TROLEBUS.md."
   }
  },
  "excluidos": [

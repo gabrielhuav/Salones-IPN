@@ -1755,8 +1755,8 @@
  "entorno": {
   "nota": "Derivado de la geometría de OSM con reglas fijas y de observaciones de imagen aérea (arbolado, pasto, pavimento, tono de azotea y revisión por 50 zonas), sin visita: la barda, las líneas de juego y los cajones son aproximaciones.",
   "barda": {
-   "alto": 2.4,
-   "grueso": 0.25,
+   "alto": 3,
+   "grueso": 0.3,
    "tramos": [
     [
      [
@@ -1980,7 +1980,14 @@
      "contorno": 0
     }
    ],
-   "supuesto": "Aproximación: sigue el contorno del predio de OSM, con 2.4 m de alto estimados. Se abre donde un camino de OSM cruza el contorno o llega a menos de 3 m. Sin imagen aérea ni visita."
+   "supuesto": "Aproximación: sigue el contorno del predio de OSM, con altura estimada. Se abre donde un camino de OSM cruza el contorno o llega a menos de 3 m. Sin imagen aérea ni visita.",
+   "reja": {
+    "estilo": "ipn",
+    "murete": 0.55,
+    "color": "#75242b",
+    "colorMurete": "#e8e6df",
+    "fuente": "Foto «Rejas remodeladas» del IPN enviada por Gabriel el 28 de diciembre de 2026; medidas estimadas en la foto."
+   }
   },
   "arbolesIlustrativos": [],
   "arbolesObservados": [
@@ -14119,18 +14126,6 @@
     }
    ]
   },
-  "casetas": [
-   {
-    "x": -154.73,
-    "z": -14.94,
-    "giro": -1.4946,
-    "pluma": {
-     "x": -155.91,
-     "z": -12.52,
-     "largo": 6.2
-    }
-   }
-  ],
   "azoteas": [],
   "guarniciones": {
    "estacionamientos": [
@@ -37423,7 +37418,293 @@
      }
     }
    ]
-  }
+  },
+  "puertas": [
+   {
+    "id": "P01",
+    "centro": [
+     -158.65,
+     -9.52
+    ],
+    "a": [
+     -158.38,
+     -13.01
+    ],
+    "b": [
+     -158.92,
+     -6.03
+    ],
+    "dentro": [
+     0.997,
+     0.0771
+    ],
+    "tipo": "vehicular",
+    "hojas": "abatible",
+    "caseta": null,
+    "pluma": {
+     "x": -154.45,
+     "z": -6.14,
+     "giro": -1.4936,
+     "largo": 5.8
+    },
+    "vigilantes": [
+     [
+      -159.62,
+      -6.71,
+      1.898
+     ]
+    ],
+    "certeza": "aproximada",
+    "fuente": "Vano donde un camino de OSM o del croquis cruza la reja. Hojas, caseta y vigilantes ilustrativos."
+   },
+   {
+    "id": "P02",
+    "centro": [
+     118.21,
+     111.92
+    ],
+    "a": [
+     115.14,
+     105.93
+    ],
+    "b": [
+     121.27,
+     117.9
+    ],
+    "dentro": [
+     -0.8901,
+     0.4558
+    ],
+    "tipo": "vehicular",
+    "hojas": "corrediza",
+    "caseta": {
+     "x": 109.24,
+     "z": 102.1,
+     "giro": -2.0441,
+     "lado": 2.2
+    },
+    "pluma": null,
+    "vigilantes": [
+     [
+      121.65,
+      117.01,
+      -1.7941
+     ],
+     [
+      110.7,
+      100.9,
+      -2.0441
+     ]
+    ],
+    "certeza": "aproximada",
+    "fuente": "Vano donde un camino de OSM o del croquis cruza la reja. Hojas, caseta y vigilantes ilustrativos."
+   },
+   {
+    "id": "P03",
+    "centro": [
+     127.92,
+     130.85
+    ],
+    "a": [
+     126.32,
+     127.74
+    ],
+    "b": [
+     129.51,
+     133.96
+    ],
+    "dentro": [
+     -0.8898,
+     0.4563
+    ],
+    "tipo": "vehicular",
+    "hojas": "corrediza",
+    "caseta": {
+     "x": 115.71,
+     "z": 126.55,
+     "giro": -2.0447,
+     "lado": 1.8
+    },
+    "pluma": {
+     "x": 122.57,
+     "z": 130.17,
+     "giro": 1.0969,
+     "largo": 5.79
+    },
+    "vigilantes": [
+     [
+      129.89,
+      133.07,
+      -1.7947
+     ],
+     [
+      116.46,
+      128.02,
+      -2.0447
+     ]
+    ],
+    "certeza": "aproximada",
+    "fuente": "Vano donde un camino de OSM o del croquis cruza la reja. Hojas, caseta y vigilantes ilustrativos."
+   },
+   {
+    "id": "P04",
+    "centro": [
+     140.19,
+     154.57
+    ],
+    "a": [
+     138.5,
+     151.51
+    ],
+    "b": [
+     141.88,
+     157.63
+    ],
+    "dentro": [
+     -0.8754,
+     0.4835
+    ],
+    "tipo": "vehicular",
+    "hojas": null,
+    "caseta": null,
+    "pluma": {
+     "x": 137.77,
+     "z": 159.39,
+     "giro": -2.0754,
+     "largo": 5.79
+    },
+    "vigilantes": [
+     [
+      142.24,
+      156.72,
+      -1.8254
+     ]
+    ],
+    "certeza": "aproximada",
+    "fuente": "Vano donde un camino de OSM o del croquis cruza la reja. Hojas, caseta y vigilantes ilustrativos."
+   },
+   {
+    "id": "P05",
+    "centro": [
+     152.49,
+     175.89
+    ],
+    "a": [
+     151.63,
+     174.36
+    ],
+    "b": [
+     153.35,
+     177.41
+    ],
+    "dentro": [
+     -0.871,
+     0.4912
+    ],
+    "tipo": "peatonal",
+    "hojas": "abatible",
+    "caseta": {
+     "x": 151.41,
+     "z": 180.69,
+     "giro": -2.0843,
+     "lado": 1.8
+    },
+    "pluma": null,
+    "vigilantes": [
+     [
+      153.7,
+      176.5,
+      -1.8343
+     ]
+    ],
+    "certeza": "aproximada",
+    "fuente": "Vano donde un camino de OSM o del croquis cruza la reja. Hojas, caseta y vigilantes ilustrativos."
+   },
+   {
+    "id": "P06",
+    "centro": [
+     20,
+     232.62
+    ],
+    "a": [
+     24.73,
+     233.08
+    ],
+    "b": [
+     15.27,
+     232.16
+    ],
+    "dentro": [
+     0.0968,
+     -0.9953
+    ],
+    "tipo": "peatonal",
+    "hojas": "abatible",
+    "caseta": {
+     "x": 13.7,
+     "z": 228.69,
+     "giro": 0.0969,
+     "lado": 1.8
+    },
+    "pluma": null,
+    "vigilantes": [
+     [
+      15.81,
+      232.97,
+      0.3469
+     ]
+    ],
+    "certeza": "aproximada",
+    "fuente": "Vano donde un camino de OSM o del croquis cruza la reja. Hojas, caseta y vigilantes ilustrativos."
+   },
+   {
+    "id": "P07",
+    "centro": [
+     -115.82,
+     219.15
+    ],
+    "a": [
+     -112.33,
+     219.42
+    ],
+    "b": [
+     -119.31,
+     218.89
+    ],
+    "dentro": [
+     0.0757,
+     -0.9971
+    ],
+    "tipo": "vehicular",
+    "hojas": "corrediza",
+    "caseta": {
+     "x": -122.14,
+     "z": 215.17,
+     "giro": 0.0758,
+     "lado": 2.2
+    },
+    "pluma": {
+     "x": -118.52,
+     "z": 214.49,
+     "giro": 0.0758,
+     "largo": 5.8
+    },
+    "vigilantes": [
+     [
+      -118.75,
+      219.68,
+      0.3258
+     ],
+     [
+      -121.88,
+      217.04,
+      0.0758
+     ]
+    ],
+    "certeza": "aproximada",
+    "fuente": "Vano donde un camino de OSM o del croquis cruza la reja. Hojas, caseta y vigilantes ilustrativos."
+   }
+  ]
  },
  "excluidos": [
   {

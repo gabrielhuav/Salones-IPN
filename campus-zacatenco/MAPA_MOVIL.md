@@ -6,10 +6,12 @@ La app muestra Zacatenco · Plano general en las vistas Mapa, 2D y 3D, con [ruta
 
 - **Geometría.** Huellas, superficies, caminos y árboles de OpenStreetMap, extracto con base del 2026-12-27. Datos bajo ODbL 1.0, © colaboradores de OpenStreetMap. [Extracto](osm.json) · [Licencia](https://www.openstreetmap.org/copyright).
 - **Identificación.** Diagnóstico de infraestructura del IPN, pp. 9 y 10, directorio institucional y mapas de las ocho escuelas. Las ubicaciones aproximadas se señalan con ≈. Ver [fuentes y límites](FUENTES.md).
-- **Imagen aérea.** Esri World Imagery (Esri, Vantor, Earthstar Geographics, GIS User Community), z17, consulta del 2026-12-27. Se estiman 1963 árboles, las manchas de pasto y pavimento y el tono de 128 azoteas. Son estimaciones. La imagen no se guarda. [Datos derivados](referencia-aerea.json).
+- **Imagen aérea.** Esri World Imagery (Esri, Vantor, Earthstar Geographics, GIS User Community), z17, consulta del 2026-12-27. Se estiman 1883 árboles, las manchas de pasto y pavimento y el tono de 128 azoteas. Son estimaciones. La imagen no se guarda. [Datos derivados](referencia-aerea.json).
 - **Alturas.** Entrepiso estimado de 3.4 m, el mismo que ESCOM. Cada construcción indica de dónde sale su número de niveles.
 - **Georreferencia.** Proyección local equirectangular con origen en 19.5019038, -99.1402073. El plano y el GLB comparten el mismo encuadre. El contraste aéreo permite estimar acabados y vegetación. La precisión de las huellas depende de la cartografía de origen y falta comprobarla en campo.
 - **Cerramiento.** 170 tramos de reja con murete. [Trazos, vanos y límites de la estimación](../campus-zacatenco/FUENTES.md).
+- **Puertas.** 106 accesos con reja abierta, 43 casetas y 149 vigilantes ilustrativos; 18 accesos tienen fuente y el resto es aproximado. [Criterio](../generador-planteles/README.md#rejas-puertas-y-vigilancia).
+- **Transporte.** Trolebús Línea 8 y Metro Politécnico. [Fuentes y límites](../campus-zacatenco/TROLEBUS.md).
 - **Predio.** Unidad Profesional Adolfo López Mateos, según el contorno de OpenStreetMap. Incluye la Zona Escolar, el área central, las instalaciones deportivas y culturales y el sector de ESCOM.
 
 [Revisión por zonas y pendientes de campo](../generador-planteles/REVISION_50_ZONAS_2026-12-27.md)
@@ -20,11 +22,11 @@ La app muestra Zacatenco · Plano general en las vistas Mapa, 2D y 3D, con [ruta
 | --- | --- |
 | [maqueta.json](maqueta.json) | Predio, construcciones, superficies y caminos en metros locales (x al este, z al sur). |
 | [correspondencia.json](correspondencia.json) | Qué huella de OSM corresponde a cada ID del croquis. |
-| [georreferencia.json](georreferencia.json) | Esquinas de `plano_2d.png` (1860 × 1670 px, 1 px/m). |
+| [georreferencia.json](georreferencia.json) | Esquinas de `plano_2d.png` (1955 × 1670 px, 1 px/m). |
 | `Zacatenco_IPN.glb` y `Zacatenco_IPN_sin_marca.glb` | Modelo 3D con y sin marca. |
 | `plano_2d.png` y `plano_2d_sin_marca.png` | Plano 2D con y sin marca. |
 
-Encuadre: x de -930 a 930 m y z de -835 a 835 m respecto del origen.
+Encuadre: x de -1025 a 930 m y z de -835 a 835 m respecto del origen.
 
 ## Construcciones identificadas
 

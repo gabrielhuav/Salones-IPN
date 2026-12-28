@@ -1,6 +1,7 @@
 // Escena Three.js de la UPIIP Palenque a partir de trazo.mjs y vegetacion.json.
 // `mundo` es lo que se exporta (GLB y plano); `ilustrativo` y `contexto` sólo se ven en el visor.
 import * as THREE from 'three';
+import {dibujarReja, dibujarPuertas} from 'accesos-ipn';
 import {PREDIO, EDIFICIOS, MENORES, VAGON, PATIO_REJA, SUPERFICIES, FUTBOL7, SOFTBOL, ANDADORES, ACCESO, CONTEXTO} from 'trazo';
 import {area, banda, bilineal, centroide, dentro, distancia, ensanchar, enPolilinea, entre, huellas, largo, mezcla, recortar, suavizar} from 'geometria';
 
@@ -522,15 +523,14 @@ function acceso() {
   B('terracota', cx - 0.65, cx + 0.65, 4.4, 6.2, cz - a, cz + a);
   B('concretoClaro', cx - 5, cx - 0.9, 0, 0.15, cz - 3.4, cz + 1.8);
   B('concretoClaro', cx - 4.4, cx - 1.2, 0.15, 2.9, cz - 2.9, cz + 1.2); B('vidrio', cx - 4.45, cx - 1.15, 1.1, 2.2, cz - 2.5, cz + 0.8); B('canto', cx - 4.9, cx - 0.7, 2.9, 3.15, cz - 3.4, cz + 1.7);
-  for (const [z0, z1] of [[cz - a + 0.8, cz - 1.2], [cz - 0.4, cz + a - 0.8]]) { for (const y of [0.25, 1.1, 2]) L.barra('reja', [cx, y, z0], [cx, y, z1], 0.09); for (let z = z0; z <= z1; z += 0.28) L.barra('reja', [cx, 0.15, z], [cx, 2.05, z], 0.05); }
   B('losa', cx - 1, cx + 14, 0, 0.12, cz - a - 1, cz + a + 1);
-  // Reja de picos rojos sobre la carretera, con postes de concreto.
-  const zocalo = [];
-  for (const [z0, z1] of [[ne[1], cz - a], [cz + a, se[1]]]) {
-    const n = Math.round((z1 - z0) / 3), P = z => lado(z);
-    for (let i = 0; i <= n; i++) { const z = mezcla(z0, z1, i / n), x = P(z); B('concreto', x - 0.14, x + 0.14, 0, 2.2, z - 0.14, z + 0.14); if (i === n) break; const w = mezcla(z0, z1, (i + 1) / n), x2 = P(w); zocalo.push([x, z, x2, w]); for (const y of [0.55, 1.75]) L.barra('reja', [x, y, z], [x2, y, w], 0.06); for (let k = 1; k < 13; k++) { const t = k / 13, xx = mezcla(x, x2, t), zz = mezcla(z, w, t); L.barra('reja', [xx, 0.35, zz], [xx, 2.05, zz], 0.045); } }
-  }
-  for (const [x, z, x2, w] of zocalo) L.barra('concreto', [x, 0.17, z], [x2, 0.17, w], 0.34);
+  // Reja guinda con siglas sobre la carretera y dos portones abiertos, cada uno con su hoja recogida hacia afuera del pórtico.
+  g.add(dibujarReja([[[lado(ne[1]), ne[1]], [lado(cz - a), cz - a - 0.15]], [[lado(cz + a), cz + a + 0.15], [lado(se[1]), se[1]]]], {recintos: [PREDIO]}));
+  const puerta = (id, z0, z1, lados, resto) => ({id, a: [cx, z0], b: [cx, z1], dentro: [-1, 0], tipo: 'vehicular', certeza: 'aproximada', columnas: false, hojas: 'corrediza', retiro: 0.62, lados, caseta: null, ...resto});
+  g.add(dibujarPuertas([
+    puerta('Salida', cz - a + 0.8, cz - 1.2, [1], {vigilantes: [[cx + 0.2, cz - 2, -Math.PI / 2]], pluma: {x: cx - 5.4, z: cz - 3.9, giro: -Math.PI / 2, largo: 5}}),
+    puerta('Entrada', cz - 0.4, cz + a - 0.8, [-1], {vigilantes: [[cx - 2.4, cz + 2.4, 0]], pluma: {x: cx - 5.4, z: cz + 2.3, giro: Math.PI / 2, largo: 6}}),
+  ]));
   // Malla ciclónica del noreste.
   const p0 = entre(no, ne, 0.7), nm = 28;
   L.quad('malla', [p0[0], 0, p0[1]], [ne[0], 0, ne[1]], [ne[0], 2.1, ne[1]], [p0[0], 2.1, p0[1]]);
@@ -538,7 +538,6 @@ function acceso() {
   L.a(g, 'acceso');
   g.add(rotuloPlano(['INSTITUTO POLITÉCNICO NACIONAL', 'UPIIP PALENQUE'], 17.5, 1.7, [cx + 0.68, 5.3, cz], Math.PI / 2, {nombre: 'Letrero_acceso'}));
   g.add(rotuloPlano(['UPIIP PALENQUE'], 9, 1.3, [cx - 0.68, 5.3, cz], -Math.PI / 2, {nombre: 'Letrero_acceso_interior'}));
-  g.add(rotuloPlano(['INSTITUTO POLITÉCNICO NACIONAL'], 34, 1.4, [lado(58) + 0.2, 1.2, 58], Math.PI / 2 + 0.056, {nombre: 'Letras_reja'}));
   g.userData = {id: 'acceso', nombre: 'Acceso principal', precision: ACCESO.precision};
   return g;
 }

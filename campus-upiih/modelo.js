@@ -2,6 +2,7 @@
 // Suelo X/Z en metros, altura Y; +X al este y −Z al norte, como en los demás planteles.
 // Cada malla lleva userData.certeza (A, B, C o D) para que el visor pueda colorearla; los nodos «Edificio_<id>» conservan los IDs.
 import * as THREE from 'three';
+import {dibujarReja, dibujarPuertas} from 'accesos-ipn';
 
 // Color, clase de acabado de la vista (acabado-planteles.js) y propiedades del material.
 const MAT = {
@@ -15,7 +16,7 @@ const MAT = {
   azoteaLab: ['#946248', 'terracota'], azoteaCafe: ['#887465', 'terracota'],
   guinda: ['#8b3a45', 'terracota'], gris: ['#9b9c98', 'concreto'], claro: ['#d9d6cd', 'concreto'], lamina: ['#e6e8e8', 'pintura', {roughness: 0.55, metalness: 0.1}],
   laminaInt: ['#a9aaa7', 'pintura', {roughness: 0.6}], membrana: ['#f7f6f1', 'pintura', {roughness: 0.7}], block: ['#a8a59c', 'concreto'], azulPorton: ['#2359b8', 'pintura'], persiana: ['#6d7072', 'metal'],
-  acero: ['#8a9095', 'metal'], celda: ['#22364f', 'pintura', {roughness: 0.25, metalness: 0.4}], lampara: ['#f3f2ea', 'pintura'], malla: ['#3d8b55', 'pintura'], reja: ['#f2f1ec', 'pintura'],
+  acero: ['#8a9095', 'metal'], celda: ['#22364f', 'pintura', {roughness: 0.25, metalness: 0.4}], lampara: ['#f3f2ea', 'pintura'], malla: ['#3d8b55', 'pintura'],
   cancha: ['#9fb4ae', 'pintura'], linea: ['#f6f4ec', 'pintura'], tronco: ['#76583b', 'follaje'], hoja: ['#5f8350', 'copa'], hojaOscura: ['#476a43', 'copa'], seca: ['#8a8a5a', 'copa'], maguey: ['#7f9c8c', 'copa'],
   verdeSenal: ['#0c8a4b', 'pintura'], aviso: ['#f0a020', 'pintura'], tinaco: ['#2a2b2d', 'pintura'], llanta: ['#1b1c1e', 'pintura'], bus: ['#e8b13a', 'pintura'], letra: ['#fbfbf8', 'pintura'],
 };
@@ -386,17 +387,18 @@ function lineal(l) {
     return L.grupo();
   }
   if (l.tipo === 'barda') { L.muro('blanco', p, l.grueso, 0, l.alto); return L.grupo(); }
+  if (l.tipo === 'reja' || l.tipo === 'porton') {
+    // La calle queda al oriente: el recinto auxiliar sólo dice hacia dónde es «dentro».
+    const [x, z] = p[0], [, w] = p.at(-1), dentro = [[x - 60, z - 200], [x, z - 200], [x, w + 200], [x - 60, w + 200]];
+    const g = l.tipo === 'reja' ? dibujarReja([p], {recintos: [dentro]}) : dibujarPuertas(l.puertas, l.evidencia);
+    g.name = `Lineal_${l.id}`; g.userData = {certeza: l.certeza, nombre: l.nombre, fuentes: l.fuentes};
+    g.traverse(o => { if (o.isMesh) o.userData.certeza = l.certeza; }); return g;
+  }
   for (let i = 1; i < p.length; i++) {
     const [ax, az] = p[i - 1], [bx, bz] = p[i], d = Math.hypot(bx - ax, bz - az), g = Math.atan2(bz - az, bx - ax), P = t => [ax + (bx - ax) * t, az + (bz - az) * t];
     if (l.tipo === 'malla') {
       const n = Math.max(1, Math.round(d / 3)); L.quad('malla', [ax, 0.08, az], [bx, 0.08, bz], [bx, l.alto - 0.1, bz], [ax, l.alto - 0.1, az]);
       for (let k = 0; k <= n; k++) L.cilindro('acero', ...P(k / n), 0.05, 0, l.alto, 5);
-    } else { // reja o portón de barrotes blancos; la reja va sobre rodapié de concreto
-      const base = l.tipo === 'reja' ? 0.7 : 0.12, n = Math.round(d / 0.32);
-      if (l.tipo === 'reja') L.muro('concreto', [[ax, az], [bx, bz]], 0.25, 0, base);
-      for (const h of [base + 0.15, l.alto - 0.3]) L.muro('reja', [[ax, az], [bx, bz]], 0.05, h, 0.07);
-      for (let k = 0; k <= n; k++) { const [x, z] = P(k / n); L.quad('reja', [x - Math.cos(g) * 0.06, base, z - Math.sin(g) * 0.06], [x + Math.cos(g) * 0.06, base, z + Math.sin(g) * 0.06], [x + Math.cos(g) * 0.06, l.alto, z + Math.sin(g) * 0.06], [x - Math.cos(g) * 0.06, l.alto, z - Math.sin(g) * 0.06]); }
-      for (let k = 0; k <= Math.round(d / 4); k++) { const [x, z] = P(k / Math.max(1, Math.round(d / 4))); L.caja('reja', x, z, 0.18, 0.18, 0, l.alto + 0.1, g); }
     }
   }
   return L.grupo();

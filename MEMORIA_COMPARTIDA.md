@@ -246,3 +246,13 @@ Petición de Gabriel: incorporar en la app móvil los 22 planteles que faltaban 
 - **Salones IPN.** La [red peatonal de Zacatenco](campus-zacatenco/RUTAS.md) comunica 49 destinos, incluidas las ocho escuelas. La web, el visor 3D autónomo y Android leen la misma red. El acceso principal de ESCOM coincide con su red local. Se conservan los 19 destinos de planta baja. La ruta general se elige a mano entre puntos exteriores y no da por abierto un portón.
 - En Mapa, 2D y 3D de Android se conserva el trayecto. La vista general se puede cerrar para volver a la escuela de origen. La compilación incluye 134 archivos de campus y un [índice común de 1 650 sectores](generador-planteles/zonas-moviles.json). El selector de zonas en 3D usa los mismos polígonos que los visores web. Los sectores son referencias de orientación, con límites aproximados cuando se deducen del registro.
 - **Salones UAM.** Se mantiene la búsqueda por identificadores, el cambio de vista y el cálculo local de rutas. No se modificaron los datos, la aplicación ni el sitio de UAM. Los cruces, las referencias de llegada y la división por sectores de este cambio se limitan al IPN.
+
+## Rejas con siglas, puertas, trolebús y Metro · 28 de diciembre de 2026
+
+Petición de Gabriel: que las rejas de todas las escuelas del IPN se vean como en su foto, sumar las puertas con vigilantes, cambiar Metrobús por trolebús en su ruta oficial y poner la entrada al Metro Politécnico.
+
+- **Rejas.** Los 33 mapas usan la reja guinda con murete blanco y las siglas IPN. CICS Milpa Alta no tenía; lleva una aproximada en su frente poniente. [Criterio](generador-planteles/README.md#rejas-puertas-y-vigilancia).
+- **Puertas y vigilancia.** Cada vano por donde pasa un camino tiene puerta abierta y vigilancia ilustrativa. No se movió ningún edificio ni se cerró una ruta.
+- **Transporte.** [Trolebús Línea 8 y Metro Politécnico](campus-zacatenco/TROLEBUS.md) en el conjunto, y el tramo que corresponde en ENCB, ESIA, ESIQIE, ESFM, UPIEM y ESCOM. Falta cotejar la página oficial del STE, que no se pudo abrir.
+- **Peso.** Los 33 GLB con marca pasan de 217.9 a 208.8 MB. El conjunto de Zacatenco queda en 16.1 MB, con más dibujos (794 → 1753); falta medirlo en un teléfono.
+- **Alcance en Salones UAM:** ninguno.

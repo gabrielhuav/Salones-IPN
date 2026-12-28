@@ -34,7 +34,7 @@ for (const [x, z, r] of ent.arbolesObservados) {
 assert.equal(copas, 0, 'copas dentro de edificios o canchas');
 const esquinas = ([x, z, giro], l, w) => [[1, 1], [1, -1], [-1, 1], [-1, -1], [0, 0]].map(([a, b]) => [x + a * l * Math.cos(giro) - b * w * Math.sin(giro), z + a * l * Math.sin(giro) + b * w * Math.cos(giro)]);
 for (const a of ent.vida.autos) for (const p of esquinas(a, 2.15, 0.89)) { assert(!libres.some(q => puntoEnAnillo(p, q)), `auto en ${a}`); assert(puntoEnAnillo(p, predio), `auto fuera del predio en ${a}`); }
-for (const [n, lista] of [['luminaria', ent.mobiliario.luminarias], ['banca', ent.mobiliario.bancas], ['bote', ent.mobiliario.botes], ['caseta', ent.casetas]]) for (const p of lista) assert(!libres.some(q => puntoEnAnillo([p.x, p.z], q)), `${n} en ${p.x}, ${p.z}`);
+for (const [n, lista] of [['luminaria', ent.mobiliario.luminarias], ['banca', ent.mobiliario.bancas], ['bote', ent.mobiliario.botes], ['caseta', ent.puertas.map(p => p.caseta).filter(Boolean)]]) for (const p of lista) assert(!libres.some(q => puntoEnAnillo([p.x, p.z], q)), `${n} en ${p.x}, ${p.z}`);
 for (const [x, z] of ent.arbolesObservados) assert(!ent.vida.autos.some(a => Math.hypot(a[0] - x, a[1] - z) < 1.4), `árbol sobre un auto en ${x}, ${z}`);
 
 // 3. Nada flotando: cada figura toca el suelo o toca otra que llega al suelo (cajas envolventes con 12 cm de tolerancia)

@@ -10,6 +10,7 @@ La app muestra UPIITA en las vistas Mapa, 2D y 3D, sin rutas ni cámara en este 
 - **Vegetación ilustrativa.** Se añaden 44 árboles de ambientación, separados del recuento observado.
 - **Alturas.** Entrepiso estimado de 3.4 m, el mismo que ESCOM. Cada construcción indica de dónde sale su número de niveles.
 - **Georreferencia.** Proyección local equirectangular con origen en 19.5111646, -99.1261004. El plano y el GLB comparten el mismo encuadre. El contraste aéreo permite estimar acabados y vegetación. La precisión de las huellas depende de la cartografía de origen y falta comprobarla en campo.
+- **Puertas.** 4 accesos con reja abierta, 2 casetas y 5 vigilantes ilustrativos; 1 accesos tienen fuente y el resto es aproximado. [Criterio](../generador-planteles/README.md#rejas-puertas-y-vigilancia).
 
 [Revisión por zonas y pendientes de campo](../generador-planteles/REVISION_50_ZONAS_2026-12-27.md)
 

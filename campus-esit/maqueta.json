@@ -1901,8 +1901,8 @@
  "entorno": {
   "nota": "Derivado de OpenStreetMap, de los planos oficiales del IPN y de la altura de dosel de Meta/WRI, sin visita: las líneas de juego, los cajones y las superficies añadidas a mano son aproximaciones.",
   "barda": {
-   "alto": 2.35,
-   "grueso": 0.28,
+   "alto": 3,
+   "grueso": 0.3,
    "tramos": [
     [
      [
@@ -1927,10 +1927,11 @@
    ],
    "accesos": [],
    "reja": {
-    "murete": 0.48,
-    "colorMurete": "#c6beb0",
-    "color": "#741d3c",
-    "paneles": true
+    "estilo": "ipn",
+    "murete": 0.55,
+    "color": "#75242b",
+    "colorMurete": "#e8e6df",
+    "fuente": "Foto «Rejas remodeladas» del IPN enviada por Gabriel el 28 de diciembre de 2026; medidas estimadas en la foto."
    },
    "supuesto": "Frentes aproximados de Zacatenco. Se interrumpen en caminos, edificios y accesos cartografiados. Medidas ilustrativas, sin comprobación de campo."
   },
@@ -2736,7 +2737,6 @@
     }
    ]
   },
-  "casetas": [],
   "azoteas": [],
   "guarniciones": {
    "estacionamientos": [],
@@ -2919,7 +2919,83 @@
   "banquetas": {
    "ancho": 1.8,
    "nota": "Banqueta de concreto de 1.8 m alrededor de cada construcción: supuesto, como en los planteles de la UAM."
-  }
+  },
+  "puertas": [
+   {
+    "id": "P01",
+    "centro": [
+     21.05,
+     64.21
+    ],
+    "a": [
+     23.16,
+     64.64
+    ],
+    "b": [
+     18.94,
+     63.78
+    ],
+    "dentro": [
+     0.1988,
+     -0.98
+    ],
+    "tipo": "peatonal",
+    "hojas": "corrediza",
+    "caseta": {
+     "x": 26.66,
+     "z": 61.98,
+     "giro": 0.2001,
+     "lado": 1.8
+    },
+    "pluma": null,
+    "vigilantes": [
+     [
+      19.4,
+      64.64,
+      0.4501
+     ]
+    ],
+    "certeza": "aproximada",
+    "fuente": "Vano donde un camino de OSM o del croquis cruza la reja. Hojas, caseta y vigilantes ilustrativos."
+   },
+   {
+    "id": "P02",
+    "centro": [
+     26.62,
+     65.34
+    ],
+    "a": [
+     28.73,
+     65.77
+    ],
+    "b": [
+     24.51,
+     64.91
+    ],
+    "dentro": [
+     0.1988,
+     -0.98
+    ],
+    "tipo": "peatonal",
+    "hojas": "abatible",
+    "caseta": {
+     "x": 31.25,
+     "z": 62.91,
+     "giro": 0.2001,
+     "lado": 1.8
+    },
+    "pluma": null,
+    "vigilantes": [
+     [
+      24.97,
+      65.77,
+      0.4501
+     ]
+    ],
+    "certeza": "aproximada",
+    "fuente": "Vano donde un camino de OSM o del croquis cruza la reja. Hojas, caseta y vigilantes ilustrativos."
+   }
+  ]
  },
  "excluidos": [
   {

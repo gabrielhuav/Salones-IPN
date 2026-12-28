@@ -321,32 +321,6 @@ function anexo(L, a, h) {
   }
 }
 
-/** Reja de barrotes sobre murete, entre dos puntos. Los barrotes son prismas de tres caras: ligeros y visibles por todos lados. */
-function reja(L, a, b, alto = 2.35) {
-  const l = Math.hypot(b[0] - a[0], b[1] - a[1]); if (l < 0.3) return;
-  const V = [(b[0] - a[0]) / l, (b[1] - a[1]) / l], F = {p: (u, v) => [a[0] + V[0] * u - V[1] * v, a[1] + V[1] * u + V[0] * v]};
-  L.caja('Barda_murete', C.murete, F, 0, l, -0.15, 0.15, 0, 0.45);
-  for (const y of [0.55, alto - 0.35]) L.caja('Reja_travesanos', C.reja, F, 0, l, -0.03, 0.03, y, y + 0.06);
-  const n = Math.max(1, Math.round(l / 0.32)), d = L.de('Reja_barrotes', C.reja), r = 0.045;
-  for (let k = 0; k < n; k++) {
-    const u = (k + 0.5) * l / n, pts = [[-r, 0.03], [r, 0.03], [0, 0.03 + r * 1.6]].map(([x, z]) => F.p(u + x, z)), c = F.p(u, 0.05), b0 = d.p.length / 3;
-    for (const [x, z] of pts) { const m = Math.hypot(x - c[0], z - c[1]) || 1; d.p.push(x, 0.42, z, x, alto, z); d.n.push((x - c[0]) / m, 0, (z - c[1]) / m, (x - c[0]) / m, 0, (z - c[1]) / m); }
-    for (let j = 0; j < 3; j++) { const p = b0 + j * 2, q = b0 + (j + 1) % 3 * 2; d.i.push(p, q, p + 1, p + 1, q, q + 1); }
-  }
-  const np = Math.max(1, Math.round(l / 3)); for (let k = 0; k <= np; k++) { const u = Math.min(l - 0.06, Math.max(0.06, k * l / np)); L.caja('Reja_postes', C.guinda, F, u - 0.06, u + 0.06, -0.06, 0.06, 0, alto + 0.12); }
-}
-
-/** Parte una polilínea en tramos según una función de tipo evaluada en el punto medio de trozos de ~2 m. */
-function trocear(tramo, tipoDe) {
-  const salida = [];
-  for (let i = 1; i < tramo.length; i++) {
-    const a = tramo[i - 1], b = tramo[i], l = Math.hypot(b[0] - a[0], b[1] - a[1]), n = Math.max(1, Math.round(l / 2));
-    let ini = 0, t0 = null; const P = k => [a[0] + (b[0] - a[0]) * k / n, a[1] + (b[1] - a[1]) * k / n];
-    for (let k = 0; k <= n; k++) { const t = k < n ? tipoDe(P(k + 0.5)) : null; if (t !== t0) { if (t0 && k > ini) salida.push({tipo: t0, a: P(ini), b: P(k)}); ini = k; t0 = t; } }
-  }
-  return salida;
-}
-
 function texto(lineas, {ancho = 1024, alto = 256, fondo = null, color = '#7a2b2d', peso = 'bold', colores = null} = {}) {
   const c = document.createElement('canvas'); c.width = ancho; c.height = alto;
   const g = c.getContext('2d'); if (fondo) { g.fillStyle = fondo; g.fillRect(0, 0, ancho, alto); }
@@ -452,43 +426,28 @@ export function detallarEsimeAzcapotzalco(mundo, maqueta, {material}) {
     }
   });
 
-  // 4. Perímetro: reja roja y muro de ladrillo donde Street View los muestra; el resto conserva la barda aproximada.
+  // 4. Perímetro: la reja, las puertas y la vigilancia salen de accesos-ipn.js; aquí, el muro de ladrillo que muestra Street View.
   const b = maqueta.entorno.barda, gb = mundo.getObjectByName('Barda_perimetral');
   if (b && gb) {
-    const [P1] = maqueta.predio, zs = D.perimetro.zLadrillo, B = new Lote(), xs = P1.map(p => p[0]), cx = (Math.min(...xs) + Math.max(...xs)) / 2, zMax = Math.max(...P1.map(p => p[1]));
-    const enP1 = ([x]) => x < 70 && b.accesos.length, tipoDe = ([x, z]) => {
-      const principal = P1.some((p, i) => { const q = P1[(i + 1) % P1.length], l2 = (q[0] - p[0]) ** 2 + (q[1] - p[1]) ** 2, t = Math.max(0, Math.min(1, ((x - p[0]) * (q[0] - p[0]) + (z - p[1]) * (q[1] - p[1])) / l2)); return Math.hypot(x - p[0] - (q[0] - p[0]) * t, z - p[1] - (q[1] - p[1]) * t) < 0.3; });
-      if (!principal) return x < 110 && z < D.perimetro.zPosgrado && z > -153 ? 'reja' : 'barda';   // predio de posgrado: sólo el frente de Granjas
-      if (z > 100 && x < 32.5) return 'barda';                                                       // lindero sur
-      return x < cx && z > zs[0] && z < zs[1] ? 'ladrillo' : 'reja';
-    };
-    const resto = [];
-    for (const t of b.tramos) for (const s of trocear(t, tipoDe)) {
-      if (s.tipo === 'reja') reja(B, s.a, s.b); else {
-        const l = Math.hypot(s.b[0] - s.a[0], s.b[1] - s.a[1]), V = [(s.b[0] - s.a[0]) / l, (s.b[1] - s.a[1]) / l], F = {p: (u, v) => [s.a[0] + V[0] * u - V[1] * v, s.a[1] + V[1] * u + V[0] * v]};
-        const lad = s.tipo === 'ladrillo', al = lad ? 2.2 : b.alto;
-        B.caja(lad ? 'Barda_ladrillo' : 'Barda', lad ? C.crema : '#d8d2c4', F, 0, l, -0.13, 0.13, 0, al); B.caja('Barda_albardilla', lad ? '#a89b7c' : '#c9c2b2', F, 0, l, -0.19, 0.19, al, al + 0.1);
-        const n = Math.max(1, Math.round(l / 4)); for (let k = 0; k <= n; k++) { const u = Math.min(l - 0.2, Math.max(0.2, k * l / n)); B.caja('Pilastras', lad ? '#5a5a55' : '#c9c2b2', F, u - 0.2, u + 0.2, -0.21, 0.21, 0, al + 0.06); }
-        resto.push(s);
-      }
+    const [P1] = maqueta.predio, B = new Lote();
+    for (const t of b.muros ?? []) for (let i = 1; i < t.length; i++) {
+      const [a, q] = [t[i - 1], t[i]], l = Math.hypot(q[0] - a[0], q[1] - a[1]); if (l < 0.3) continue;
+      const V = [(q[0] - a[0]) / l, (q[1] - a[1]) / l], F = {p: (u, v) => [a[0] + V[0] * u - V[1] * v, a[1] + V[1] * u + V[0] * v]}, al = 2.2;
+      B.caja('Barda_ladrillo', C.crema, F, 0, l, -0.13, 0.13, 0, al); B.caja('Barda_albardilla', '#a89b7c', F, 0, l, -0.19, 0.19, al, al + 0.1);
+      const n = Math.max(1, Math.round(l / 4)); for (let k = 0; k <= n; k++) { const u = Math.min(l - 0.2, Math.max(0.2, k * l / n)); B.caja('Pilastras', '#5a5a55', F, u - 0.2, u + 0.2, -0.21, 0.21, 0, al + 0.06); }
     }
-    gb.clear(); B.volcar(gb, material);
-    gb.userData = {nota: 'Reja roja sobre murete y muro de ladrillo según Street View; lindero sur y predio de posgrado con barda aproximada.', fuente: D.perimetro.fuente, accesos: b.accesos};
-    // Portones: dos hojas abiertas hacia dentro en los accesos vehiculares; pilares en el peatonal.
+    B.volcar(gb, material);
+    gb.userData = {...gb.userData, nota: 'Reja institucional en el lindero y muro de ladrillo en el frente poniente según Street View.', fuente: D.perimetro.fuente};
+    // Acceso principal: escalones, muro blanco abierto al centro, torniquetes y jardinera.
     const G = new Lote();
-    for (const a of b.accesos) {
+    for (const a of b.accesos.filter(q => q.tipo !== 'servicio')) {
       const anillo = maqueta.predio[a.contorno]; let mejor = null;
       for (let i = 0; i < anillo.length; i++) { const p = anillo[i], q = anillo[(i + 1) % anillo.length], l = Math.hypot(q[0] - p[0], q[1] - p[1]), t = ((a.x - p[0]) * (q[0] - p[0]) + (a.z - p[1]) * (q[1] - p[1])) / l / l; if (t < -0.01 || t > 1.01) continue; const d = Math.hypot(a.x - p[0] - (q[0] - p[0]) * t, a.z - p[1] - (q[1] - p[1]) * t); if (!mejor || d < mejor.d) mejor = {d, V: [(q[0] - p[0]) / l, (q[1] - p[1]) / l]}; }
       const V = mejor.V; let N = [-V[1], V[0]];
       const c = [a.x + N[0] * 3, a.z + N[1] * 3]; let si = false; for (let i = 0, j = anillo.length - 1; i < anillo.length; j = i++) { const [xi, zi] = anillo[i], [xj, zj] = anillo[j]; if ((zi > c[1]) !== (zj > c[1]) && c[0] < (xj - xi) * (c[1] - zi) / (zj - zi) + xi) si = !si; }
       if (!si) N = N.map(q => -q);
       const F = {p: (u, v) => [a.x + V[0] * u + N[0] * v, a.z + V[1] * u + N[1] * v]}, w = a.ancho / 2;
-      for (const s of [-1, 1]) G.caja('Pilares_acceso', a.tipo === 'servicio' ? C.guinda : C.blanco, F, s * w - 0.2, s * w + 0.2, -0.2, 0.2, 0, 2.8);
-      if (a.tipo === 'servicio') for (const s of [-1, 1]) {
-        const u = s * (w - 0.12); G.caja('Porton_marco', C.guinda, F, u - 0.05, u + 0.05, 0.2, w * 0.95, 0.12, 0.24); G.caja('Porton_marco', C.guinda, F, u - 0.05, u + 0.05, 0.2, w * 0.95, 2.2, 2.32);
-        for (let v = 0.25; v < w * 0.95; v += 0.22) G.caja('Porton_barrotes', C.reja, F, u - 0.025, u + 0.025, v, v + 0.05, 0.2, 2.25);
-      } else {
-        // Acceso principal: escalones, muro blanco abierto al centro, torniquetes y jardinera.
+      {
         for (let k = 0; k < 3; k++) G.caja('Escalones_acceso_principal', C.concretoClaro, F, -w + 0.3, w - 0.3, 1.2 + k * 0.4, 9.2, 0.1 + k * 0.0 + k * 0.12, 0.1 + (k + 1) * 0.12);
         const y = 0.46;
         for (const s of [-1, 1]) { const u0 = s < 0 ? -9 : 2.6, u1 = s < 0 ? -2.6 : 9; G.caja('Muro_acceso_principal', C.blanco, F, u0, u1, 7.6, 7.95, 0, 3.4); }
@@ -498,12 +457,6 @@ export function detallarEsimeAzcapotzalco(mundo, maqueta, {material}) {
         for (let k = 0; k < 9; k++) { const [x, z] = F.p(4.5 + k * 0.48, 6 + (k % 3) * 0.45); G.cilindro('Cactus', '#4f7a4b', x, z, 0.13, 0.11, 0.62, 1.7 + (k * 5 % 4) * 0.35, 7); }
         gx.add(rotulo('Rotulo_acceso_principal', texto(['ESIME AZCAPOTZALCO'], {ancho: 1024, alto: 128, color: C.guinda}), 5.6, 0.7, F.p(-5.8, 7.55), 2.5, N.map(q => -q)));
       }
-    }
-    // Letras blancas pintadas sobre la reja.
-    for (const t of D.letrasReja) {
-      let mejor = null; for (const tr of b.tramos) for (let i = 1; i < tr.length; i++) { const p = tr[i - 1], q = tr[i], l = Math.hypot(q[0] - p[0], q[1] - p[1]); if (l < 1) continue; const s = Math.max(0, Math.min(1, ((t.punto[0] - p[0]) * (q[0] - p[0]) + (t.punto[1] - p[1]) * (q[1] - p[1])) / l / l)), d = Math.hypot(t.punto[0] - p[0] - (q[0] - p[0]) * s, t.punto[1] - p[1] - (q[1] - p[1]) * s); if (!mejor || d < mejor.d) mejor = {d, V: [(q[0] - p[0]) / l, (q[1] - p[1]) / l], c: [p[0] + (q[0] - p[0]) * s, p[1] + (q[1] - p[1]) * s]}; }
-      let n = [-mejor.V[1], mejor.V[0]]; const cz = [cx, 0]; if ((cz[0] - mejor.c[0]) * n[0] + (cz[1] - mejor.c[1]) * n[1] > 0) n = n.map(q => -q);
-      const an = t.texto.length * 1.25; gx.add(rotulo('Letras_reja_' + t.texto, texto([t.texto], {ancho: t.texto.length * 128, alto: 144, color: '#f4f2ec'}), an, 1.45, [mejor.c[0] + n[0] * 0.12, mejor.c[1] + n[1] * 0.12], 1.35, n));
     }
     // Letrero grande sobre Granjas.
     { const {punto: [x, z], largo: l} = D.letrero, a = P1[2], q = P1[3], d = Math.hypot(q[0] - a[0], q[1] - a[1]), V = [(q[0] - a[0]) / d, (q[1] - a[1]) / d], n = [-V[1], V[0]], F = {p: (u, v) => [x + V[0] * u + n[0] * v, z + V[1] * u + n[1] * v]};

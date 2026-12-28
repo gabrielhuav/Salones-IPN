@@ -2,6 +2,7 @@
 // `mundo` es lo que se exporta (GLB y plano); `ilustrativo` y `contexto` sólo se ven en el visor.
 // Las utilerías Lote, marco, caja y rotuloPlano vienen de campus-upiip/escena.js.
 import * as THREE from 'three';
+import {dibujarReja, dibujarPuertas} from 'accesos-ipn';
 import {PREDIO, EDIFICIOS, SUPERFICIES, CALLE, CAJONES, DOMO, AGORA, CASETA, PUERTA, LUMINARIAS} from 'trazo';
 import {banda, centroide, dentro, distancia, ensanchar, enPolilinea, entre, largo, mezcla} from 'geometria';
 
@@ -289,20 +290,20 @@ function enLindero(p) {
   PREDIO.forEach((a, i) => { const b = PREDIO[(i + 1) % PREDIO.length], l = distancia(a, b), t = Math.max(0, Math.min(1, ((p[0] - a[0]) * (b[0] - a[0]) + (p[1] - a[1]) * (b[1] - a[1])) / l / l)), q = entre(a, b, t), d = distancia(p, q); if (!r || d < r.d) r = {d, s: d0 + t * l, q}; d0 += l; });
   return r;
 }
+/** Reja guinda con siglas sobre el lindero, abierta en la entrada principal y en el acceso vehicular. */
 function barda() {
-  const L = new Lote(), g = nuevo('Lindero'); g.userData = {id: 'lindero', nombre: 'Lindero', precision: 'aproximado', nota: 'Sigue el contorno de OSM. El tipo de barda es supuesto.'};
-  const vanos = [[enLindero(CASETA.centro).s, 4.4], [enLindero(CALLE.puntos[0]).s, 4.2]], libre = s => !vanos.some(([c, w]) => Math.abs(s - c) < w); let d0 = 0;
-  PREDIO.forEach((a, i) => {
-    const b = PREDIO[(i + 1) % PREDIO.length], l = distancia(a, b), n = reparto(l, 2.5), P = t => entre(a, b, t);
-    for (let k = 0; k < n; k++) {
-      const [s, t] = [k / n, (k + 1) / n]; if (!libre(d0 + (s + t) / 2 * l)) continue;
-      const [p, q] = [P(s), P(t)]; L.prisma('barda', banda([p, q], 0.22), 0, 0.55); L.prisma('barda', banda([p, entre(p, q, 0.1)], 0.3), 0, 2.2);
-      for (const y of [0.75, 2.05]) L.barra('reja', [p[0], y, p[1]], [q[0], y, q[1]], 0.06);
-      for (let j = 1; j < 12; j++) { const r = entre(p, q, j / 12); L.barra('reja', [r[0], 0.55, r[1]], [r[0], 2.12, r[1]], 0.035); }
-    }
-    d0 += l;
-  });
-  return L.a(g, 'lindero');
+  const g = nuevo('Lindero'); g.userData = {id: 'lindero', nombre: 'Lindero', precision: 'aproximado', nota: 'Sigue el contorno de OSM. Reja según la foto del IPN de 2026; su continuidad en este predio es supuesta.'};
+  const total = PREDIO.reduce((t, a, i) => t + distancia(a, PREDIO[(i + 1) % PREDIO.length]), 0), auto = enLindero(CALLE.puntos[0]).s;
+  const punto = s => { let d = ((s % total) + total) % total; for (let i = 0; ; i++) { const a = PREDIO[i], b = PREDIO[(i + 1) % PREDIO.length], l = distancia(a, b); if (d <= l) return entre(a, b, d / l); d -= l; } };
+  const cortes = [[enLindero(CASETA.centro).s, 4.95], [auto, 4]].sort((p, q) => p[0] - q[0]), esquinas = []; { let d = 0; PREDIO.forEach((a, i) => { esquinas.push([d, a]); d += distancia(a, PREDIO[(i + 1) % PREDIO.length]); }); }
+  const tramos = cortes.map(([s, w], i) => { const s0 = s + w, [t, v] = cortes[(i + 1) % cortes.length], s1 = t - v + (i === cortes.length - 1 ? total : 0); return [punto(s0), ...[0, total].flatMap(k => esquinas.map(([d, p]) => [d + k, p])).filter(([d]) => d > s0 + 0.05 && d < s1 - 0.05).sort((p, q) => p[0] - q[0]).map(q => q[1]), punto(s1)]; });
+  g.add(dibujarReja(tramos, {recintos: [PREDIO]}));
+  // Acceso vehicular de OSM: hojas abatibles, caseta compacta, pluma y vigilante; todo ilustrativo.
+  const a = punto(auto - 4), b = punto(auto + 4), c = entre(a, b, 0.5), k = centroide(PREDIO), m = Math.hypot(k[0] - c[0], k[1] - c[1]), l = distancia(a, b), u = [(b[0] - a[0]) / l, (b[1] - a[1]) / l];
+  let n = [-u[1], u[0]]; if (n[0] * (k[0] - c[0]) + n[1] * (k[1] - c[1]) < 0) n = n.map(v => -v);
+  const P = (s, t) => [c[0] + u[0] * s + n[0] * t, c[1] + u[1] * s + n[1] * t], fuera = Math.atan2(n[0], -n[1]), [x, z] = P(-6, 3), [px, pz] = P(-3.4, 5);
+  g.add(dibujarPuertas([{id: 'Vehicular', a, b, dentro: n, tipo: 'vehicular', certeza: 'aproximada', hojas: 'abatible', caseta: {x, z, giro: fuera, lado: 1.8}, pluma: {x: px, z: pz, giro: Math.atan2(u[1], u[0]), largo: 6}, vigilantes: [[...P(3.3, -0.8), fuera + 0.2]]}]));
+  return g;
 }
 function caseta() {
   const L = new Lote(), g = conDatos(nuevo('Caseta'), CASETA), {centro: [cx, cz], giro} = CASETA, c = Math.cos(giro), s = Math.sin(giro);
@@ -310,7 +311,9 @@ function caseta() {
   B('gradaClara', -5, 5, 0, 0.13, -2.2, 2.2); B('muroClaro', 1.4, 4.6, 0.13, 2.7, -1.5, 1.4); B('vidrio', 1.35, 4.65, 1.1, 2.1, -1.2, 1.1); B('puerta', 1.33, 1.42, 0.13, 2.25, -0.5, 0.45);
   for (const u of [-4.7, 0.6]) for (const v of [-1.7, 1.5]) B('columna', u, u + 0.28, 0, 3.1, v, v + 0.28);
   B('muroClaro', -5.1, 5.1, 3.1, 3.4, -2.3, 2.2); B('guinda', -5.15, 5.15, 3.0, 3.55, 2.2, 2.32);
-  for (const [u0, u1] of [[-4.4, -1.9], [-1.8, 0.6]]) { for (const y of [0.3, 1.2, 2.1]) L.barra('reja', P(u0, y, 1.6), P(u1, y, 1.6), 0.07); for (let u = u0; u <= u1; u += 0.2) L.barra('reja', P(u, 0.2, 1.6), P(u, 2.15, 1.6), 0.04); }
+  // Puerta peatonal abierta entre las columnas del pórtico, con un vigilante en el paso y otro ante la caseta.
+  const plano = (u, v) => { const [x, , z] = P(u, 0, v); return [x, z]; };
+  g.add(dibujarPuertas([{id: 'Principal', a: plano(-4.42, 1.6), b: plano(0.6, 1.6), dentro: [s, -c], tipo: 'peatonal', certeza: 'aproximada', columnas: false, hojas: 'abatible', caseta: null, vigilantes: [[...plano(-3.7, 2.7), giro + 0.2], [...plano(2.6, 2.9), giro]]}]));
   L.a(g, 'caseta'); g.add(rotuloPlano(['IPN · UPIIT'], 5, 0.44, P(0, 3.275, 2.34), -giro, {nombre: 'Letrero_caseta'}));
   return g;
 }

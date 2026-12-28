@@ -662,10 +662,8 @@ export function aplicar(maqueta) {
     // Fila en cordón junto a la barda, sin tapar accesos ni árboles observados.
     const troncos = ent.arbolesObservados.map(p => [...aEjes(p), p[2]]);
     for (let u = -92; u < 33; u += 6) if (![-99.3, -69.9, -19.2].some(a => Math.abs(a - u) < 7.5) && !troncos.some(t => Math.hypot(t[0] - u, t[1] - 64.4) < 3.4) && !(u > 39)) cajon(u, 64.6, false, {largo: 5.4, ancho: 2.1});
-    // Portones, plumas y caseta de la salida.
-    for (const [uP, ancho] of [[-99.3, 7], [-19.2, 7]]) { for (const s of [-1, 1]) { z50.caja('muro_claro', uP + s * (ancho / 2 + 0.35) - 0.35, uP + s * (ancho / 2 + 0.35) + 0.35, 65.8, 66.6, 0, 3.0); z50.caja('guinda', uP + s * (ancho / 2 + 0.35) - 0.4, uP + s * (ancho / 2 + 0.35) + 0.4, 65.75, 66.65, 3.0, 3.2); }
-      for (let u = uP + ancho / 2 + 0.4; u < uP + ancho / 2 + 5.8; u += 0.28) z50.caja('guinda', u - 0.02, u + 0.02, 65.5, 65.56, 0.25, 2.3); for (const y of [0.2, 1.2, 2.3]) z50.caja('guinda', uP + ancho / 2 + 0.4, uP + ancho / 2 + 5.8, 65.46, 65.6, y, y + 0.08);
-      z50.caja('lamina_oscura', uP - ancho / 2 + 0.3, uP - ancho / 2 + 0.65, 64.4, 64.75, 0, 1.05); z50.caja('rojo', uP - ancho / 2 + 0.6, uP + ancho / 2 - 0.4, 64.54, 64.62, 0.92, 1.0); for (const [a, b] of reparte(uP - ancho / 2 + 1, uP + ancho / 2 - 0.5, 1).filter((_, i) => i % 2)) z50.caja('marco', a, b, 64.53, 64.63, 0.915, 1.005);
+    // Topes y caseta de la salida. Los portones y las plumas son los comunes (puertas-ipn.mjs).
+    for (const [uP] of [[-99.3], [-19.2]]) {
       for (const v of [62.9, 63.3]) z50.caja('amarillo', uP - 2.3, uP + 2.3, v - 0.12, v + 0.12, 0.11, 0.18); }
     z50.rotulo('SALIDA', -103.15, 66.62, 2.4, 0.66, 0.24, 0); z50.caja('muro_claro', -94.2, -91.8, 53.8, 56.2, 0, 2.6); z50.caja('guinda', -94.6, -91.4, 53.4, 56.6, 2.6, 2.78); frente(z50, 0, 56.2).placa('vidrio_claro', -93.9, -92.1, 0.03, 1.0, 2.1); frente(z50, 3, -94.2).placa('vidrio_claro', 54.2, 55.8, 0.03, 1.0, 2.1);
     // Paso a UPIBI: reja y marco en el borde poniente.
@@ -687,7 +685,7 @@ export function aplicar(maqueta) {
     } return salida; });
   b.tramos = corte(b.tramos, 75.7, 82.7);
   const falso = b.accesos.findIndex(a => Math.abs(aEjes([a.x, a.z])[0] + 69.9) < 1); if (falso >= 0) { const a = b.accesos[falso], [u, v] = aEjes([a.x, a.z]); b.tramos.push([aMundo(u - a.ancho / 2 - 0.2, v), aMundo(u + a.ancho / 2 + 0.2, v)]); b.accesos.splice(falso, 1); }
-  { const [x, z] = aMundo(79.35, 66.2); b.accesos.push({x, z, ancho: 7.5, tipo: 'peatonal', contorno: 0, osm: 'way/1429060882'}); }
+  { const [x, z] = aMundo(79.35, 66.2); b.accesos.push({x, z, ancho: 7.5, tipo: 'peatonal', contorno: 0, osm: 'way/1429060882', fuente: 'OpenStreetMap way/1429060882 y guía de la UPIITA'}); b.propias = [{x, z, hojas: null, columnas: false, caseta: null, radio: 8}]; }
   // Cajones y autos: los de las zonas 39, 40, 49 y 50 sustituyen al reparto automático.
   ent.cajones = [{osm: 'way/1429060788 y way/766172729', nota: 'Cajones alineados a los pasillos de OSM; no son un conteo.', rayas: rayas.map(r => r.map(r2)), plazas}];
   let s = 20261224; const azar = () => (s = (s * 1664525 + 1013904223) >>> 0) / 4294967296;

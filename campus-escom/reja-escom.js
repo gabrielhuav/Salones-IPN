@@ -1,5 +1,15 @@
 import {RECORTES} from './recortes-reja.js';
 
+// Donde la banqueta de OSM corre sobre el lindero (lado de Gobierno y esquina de la cafetería) la reja va remetida hacia el predio, para
+// que el frente no quede sin reja y el paso siga libre: [lado de site, [avance desde su inicio, metros hacia dentro] …]. Retiro aproximado.
+const REMETIDOS = [
+  [1, [15.6, 3.2], [18.8, 3.2]],
+  [1, [24.4, 3.2], [29.8, 3.2]],
+  [1, [35.4, 3.2], [138.4, 3.2], [139.1, 0]],
+  [3, [3, 3.4], [58.2, 3.4]],
+  [3, [62.8, 3.4], [84.6, 3.4]],
+];
+
 // Ejes de los tramos dibujados, en X/Z del modelo. El visor y la comprobación
 // de rutas de Zacatenco consumen exactamente la misma geometría.
 export function tramosReja(data) {
@@ -28,6 +38,12 @@ export function tramosReja(data) {
       desde = Math.max(desde,fin);
     }
     if (largo+.125-desde>=1.5) tramos.push([punto(desde),punto(largo+.125)]);
+  }
+  for (const [i,...puntos] of REMETIDOS) {
+    const a = sitio[i], b = sitio[(i+1)%sitio.length], largo = Math.hypot(b[0]-a[0],b[1]-a[1]);
+    const u = [(b[0]-a[0])/largo, (b[1]-a[1])/largo];
+    const linea = puntos.map(([t,r]) => [a[0]+u[0]*t-u[1]*r, a[1]+u[1]*t+u[0]*r]);
+    for (let k=1;k<linea.length;k++) tramos.push([linea[k-1],linea[k]]);
   }
   return tramos;
 }

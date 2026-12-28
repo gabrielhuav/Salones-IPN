@@ -11,6 +11,7 @@ La app muestra ESIT en las vistas Mapa, 2D y 3D, sin rutas ni cámara en este ma
 - **Alturas.** Entrepiso estimado de 3.4 m, el mismo que ESCOM. Cada construcción indica de dónde sale su número de niveles.
 - **Georreferencia.** Proyección local equirectangular con origen en 19.5004492, -99.133019. El contorno del edificio es el de OSM (way/293806675). El croquis oficial no trae escala: las divisiones interiores se ajustaron a esa huella y las aulas externas E-01 a E-28 pueden estar corridas unos metros. Las huellas de Google y Microsoft confirman las hileras de aulas al poniente, entre 2 y 6 m de donde se dibujan, pero juntan varias en una y no sirven para corregirlas una por una. El contraste aéreo permite estimar acabados y vegetación. La precisión de las huellas depende de la cartografía de origen y falta comprobarla en campo.
 - **Cerramiento.** 2 tramos de reja con murete. [Trazos, vanos y límites de la estimación](../campus-zacatenco/FUENTES.md).
+- **Puertas.** 2 accesos con reja abierta, 2 casetas y 2 vigilantes ilustrativos; su lugar es aproximado. [Criterio](../generador-planteles/README.md#rejas-puertas-y-vigilancia).
 - **Predio.** ESIT no tiene contorno propio en el respaldo de OSM. El polígono encierra el edificio y las aulas externas del croquis oficial; no es un lindero.
 
 [Revisión por zonas y pendientes de campo](../generador-planteles/REVISION_50_ZONAS_2026-12-27.md)
