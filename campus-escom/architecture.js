@@ -110,10 +110,6 @@ export function createEscomArchitecture({data,world,X,Z,box,material,meshPoly,li
   if(!detalle.aulas(b,g))for(const [i,p]of b.polygons.entries()){volume(g,p,.25,h,'#c9c8bd',b.id+'_cuerpo_'+i);volume(g,p,h+.25,.18,roofColor?roofColor(b):b.roof,b.id+'_cubierta');}
   if(b.id==='LAB'){
    publicFront(b,g,b.polygons[0],h);
-   const cfg=data.skylight;for(let i=0;i<8;i++){
-    const t=(i+.5)/8,a=cfg.a,b=cfg.b,x=X(a[0]+(b[0]-a[0])*t),z=Z(a[1]+(b[1]-a[1])*t);
-    const m=box(g,'Lucernario_Laboratorios',x,h+.6,z,12,.55,1.35,'#8aa9a7');m.rotation.y=data.campusYaw;
-   }
   }
   if(b.id==='5'){
    // Dos núcleos de circulación documentados en extremos del plano de 2022.
@@ -132,9 +128,17 @@ export function createEscomArchitecture({data,world,X,Z,box,material,meshPoly,li
    for(const x of [-3.7,3.7])box(g,'Poste_rotulo',x,1.4,0,.12,2.8,.12,'#707c7e');
   }
  }
+ /** Sombrilla redonda de gajos azul marino y blancos. */
+ function sombrilla(g){
+  for(const [nombre,color,gajos]of [['Sombrilla_gajos_azules','#2b3557',[0,1,2,4,5,6]],['Sombrilla_gajos_blancos','#eceae3',[3,7]]]){
+   const pos=[];for(const k of gajos){const a=k*Math.PI/4,b=a+Math.PI/4;pos.push(0,.34,0,1.75*Math.cos(b),-.28,1.75*Math.sin(b),1.75*Math.cos(a),-.28,1.75*Math.sin(a));}
+   const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));geo.computeVertexNormals();
+   const m=new THREE.Mesh(geo,material(color));m.name=nombre;m.position.y=2.65;m.castShadow=true;g.add(m);
+  }
+ }
  function studyArea(area){
   const south=area.id==='1088051109';
-  const p=area.polygon,xs=p.map(q=>X(q[0])),zs=p.map(q=>Z(q[1]));meshPoly(world,p,.28,south?'#81936a':'#c5b8a0','Área_de_estudio');
+  const p=area.polygon,xs=p.map(q=>X(q[0])),zs=p.map(q=>Z(q[1]));meshPoly(world,p,.28,south?'#a3a79a':'#7f985d','Área_de_estudio');
   for(let x=Math.min(...xs)+3;x<Math.max(...xs)-2;x+=5.5)for(let z=Math.min(...zs)+3;z<Math.max(...zs)-2;z+=5.5){
    if(!pointInsideRaw(x+895,z+390,p))continue;
    // Ninguna mesa sobre un andador (tres del área sur lo tapaban).
@@ -149,14 +153,13 @@ export function createEscomArchitecture({data,world,X,Z,box,material,meshPoly,li
      seat.name='Asiento_curvo_de_concreto';seat.rotation.x=-Math.PI/2;seat.position.y=.48;seat.receiveShadow=true;g.add(seat);
      box(g,'Base_del_asiento_curvo',x,.23,0,.25,.48,.36,'#c6cac1');
     }
-    const shade=new THREE.Mesh(new THREE.ConeGeometry(1.7,.55,4),material('#346c83'));
-    shade.position.y=2.65;shade.rotation.y=Math.PI/4;shade.name='Sombrilla_azul_de_estudio';g.add(shade);
+    sombrilla(g);
     box(g,'Mástil',0,1.4,0,.07,2.8,.07,'#737d77');
     continue;
    }
    box(g,'Mesa',0,.8,0,1.6,.12,1.4,'#cbcbc0');box(g,'Pie',0,.4,0,.15,.8,.15,'#687a76');
    for(const dx of [-1.2,1.2]){box(g,'Banca',dx,.48,0,.5,.15,1.7,'#b9bbb0');for(const dz of [-.6,.6])box(g,'Apoyo_de_banca',dx,.2,dz,.36,.4,.12,'#9fa294');}
-   const roof=new THREE.Mesh(new THREE.ConeGeometry(1.7,.55,8),material('#858c7c'));roof.position.y=2.65;roof.name='Sombrilla_palapa';g.add(roof);box(g,'Mástil',0,1.4,0,.07,2.8,.07,'#737d77');
+   sombrilla(g);box(g,'Mástil',0,1.4,0,.07,2.8,.07,'#737d77');
   }
  }
  function paintCourt(points,color,width=.095){
@@ -195,7 +198,7 @@ export function createEscomArchitecture({data,world,X,Z,box,material,meshPoly,li
   for(const [i,p]of data.explicitTrees.entries())tree(...p,.85,false,0,JARDINERAS[i]);
   for(const area of data.studyAreas)studyArea(area);
   for(const [i,p]of data.courts.entries()){
-   meshPoly(world,p,.3,i<2?'#5b99ad':'#647f69','Cancha_'+i);
+   meshPoly(world,p,.3,['#3d4a61','#8795ab','#7d8676'][i],'Cancha_'+i);
    const pts=p.map(q=>[X(q[0]),Z(q[1])]);
    if(i===2){paintCourt([...pts,pts[0]],'#ede7d0',.13);courtMarkings(p);}
    else{
@@ -208,7 +211,7 @@ export function createEscomArchitecture({data,world,X,Z,box,material,meshPoly,li
    const poly=p.polygon,sp=data.parkingStalls[p.id]||[],xs=poly.map(q=>X(q[0])),zs=poly.map(q=>Z(q[1])),cx=(Math.min(...xs)+Math.max(...xs))/2,cz=(Math.min(...zs)+Math.max(...zs))/2,g=new THREE.Group();g.position.set(cx,0,cz);g.name='Estacionamiento_'+p.id;world.add(g);
    const m=meshPoly(g,p.polygon,.23,'#858c83',p.id);m.geometry.translate(-cx,cz,0);
    // ShapeGeometry lies in local XY before -PI/2 rotation; translation above preserves world X/Z.
-   for(const [a,b]of sp)line(g,[[X(a[0])-cx,Z(a[1])-cz],[X(b[0])-cx,Z(b[1])-cz]],'#ded1a1',.08,.27);
+   for(const [a,b]of sp)line(g,[[X(a[0])-cx,Z(a[1])-cz],[X(b[0])-cx,Z(b[1])-cz]],'#d8b440',.08,.27);
    registerEditable('parking_'+p.id,p.name,'parking',g,{width:Math.max(...xs)-Math.min(...xs),depth:Math.max(...zs)-Math.min(...zs)});
    label(p.name,cx,1,cz,'place');
   }

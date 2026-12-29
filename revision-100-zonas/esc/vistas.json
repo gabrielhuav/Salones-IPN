@@ -1,0 +1,14 @@
+{
+  "consulta": "2026-12-29",
+  "satelite": {"imagen": "Airbus, 2026, en Google Maps", "alto_m": 127, "vistas": {"S1": [19.50588, -99.14673], "S2": [19.505242, -99.146627], "S3": [19.505496, -99.1457], "S4": [19.504703, -99.146865], "S5": [19.504413, -99.1458], "S6": [19.503905, -99.1474], "S7": [19.503653, -99.1465]}},
+  "calle": {
+    "C1": {"punto": [19.5054185, -99.1448542], "rumbo": 235, "fecha": "2025-01", "tipo": "Street View"},
+    "C2": {"punto": [19.5054103, -99.1452791], "rumbo": 225, "fecha": "2025-01", "tipo": "Street View"},
+    "C3": {"punto": [19.5057167, -99.1457411], "rumbo": 215, "fecha": "2025-01", "tipo": "Street View"},
+    "C4": {"punto": [19.5061492, -99.1463093], "rumbo": 205, "fecha": "2025-01", "tipo": "Street View"},
+    "C5": {"punto": [19.5063175, -99.146901], "rumbo": 190, "fecha": "2025-01", "tipo": "Street View"},
+    "E1": {"punto": [19.5046493, -99.146323], "rumbo": 300, "fecha": "2025-09", "tipo": "esfera de un usuario en la explanada"},
+    "E2": {"punto": [19.5046539, -99.1468518], "rumbo": 205, "fecha": "2019-11", "tipo": "esfera de un usuario en el patio"}
+  },
+  "sin_cobertura": [[19.50348, -99.1469], [19.5041, -99.14745]]
+}

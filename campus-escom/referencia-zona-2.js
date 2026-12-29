@@ -7,12 +7,18 @@
 export const HILERAS = [];
 /** Árboles sueltos que se plantan tal cual: [x, z, radio de copa]. */
 export const ARBOLES = [
-  [26.7, 92.8, 4.5],                     // Z43: árbol aislado en el terreno de tierra al sureste, junto a la calle oriente
-  [14.9, 113.9, 4.0],                    // Z43/Z48: árbol aislado en la esquina sureste del terreno de tierra
+  // Revisión de 100 zonas (29 dic 2026): árboles pequeños y sueltos del jardín norte y copas grandes de las isletas del estacionamiento.
+  // Posición aproximada, elegida sobre el jardín y las isletas de OSM; no se midió en ninguna imagen.
+  [24.0, -128.5, 2.3], [35.0, -118.5, 2.5], [46.5, -112.0, 2.5], [92.0, -31.0, 3.6], [98.0, -40.5, 3.2], [77.0, -10.5, 4.6], [85.5, -3.0, 4.2], [64.0, 26.0, 4.8], [73.5, 20.0, 4.4], [49.5, 47.5, 3.2], [62.0, 53.5, 4.6],
+
   [-12.0, 128.0, 3.6],                   // Z48: copa junto al talud sur del estacionamiento (revisión 50 zonas)
 ];
 /** Rectángulos sin árboles automáticos: [x0, z0, x1, z1]. */
 export const CLAROS = [
+  // Revisión de 100 zonas: el jardín norte es pasto abierto y el terreno sureste, tierra con orillas de pasto.
+  [[-3, -119], [16, -152], [74, -109], [58, -91], [49, -89]],
+  [[8, 74], [57, 97], [33, 144], [-6, 140], [-2, 104]],
+
   [-5, 66, 30, 104],                     // Z38/Z43: terreno de tierra desnuda al sur del edificio 4: en la imagen no hay copas salvo los dos árboles de arriba
   [-28, -42, 8, -12],                    // Z23: adoquín despejado de la explanada central entre GOB y LAB (revisión 50 zonas)
 ];

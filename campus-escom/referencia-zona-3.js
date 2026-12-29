@@ -10,7 +10,6 @@ export const HILERAS = [
 ];
 /** Árboles sueltos que se plantan tal cual: [x, z, radio de copa]. */
 export const ARBOLES = [
-  [31.0, 132.0, 3.8],                    // Z49: copa aislada dentro de la esquina sureste junto a la barda (revisión 50 zonas)
 ];
 /** Rectángulos sin árboles automáticos: [x0, z0, x1, z1]. */
 export const CLAROS = [

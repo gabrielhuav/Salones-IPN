@@ -1,0 +1,131 @@
+zona,satelite,vista_satelite,street_view,vista_calle,observado,cambio
+ESC-001,visible,S1,parcial,C5,"Dos canchas de básquetbol, una al norte azul oscuro y naranja, otra al sur celeste y café. El eje largo va de poniente a oriente.",Canchas giradas y repintadas.
+ESC-002,parcial,S1,visible,C5,"Puestos de comida sobre la banqueta, fuera de la reja, y árboles dentro.",Pendiente: los puestos no se dibujan.
+ESC-003,parcial,S1,parcial,C5,Suelo de tierra y pasto con árboles sueltos.,
+ESC-004,visible,S1,sin cobertura,,"Dos canchas de básquetbol, una al norte azul oscuro y naranja, otra al sur celeste y café. El eje largo va de poniente a oriente.",Canchas giradas y repintadas.
+ESC-005,visible,S1,sin cobertura,,Suelo de tierra y pasto con árboles sueltos.,
+ESC-006,visible,S1,sin cobertura,,"Sombrillas azul oscuro con gajos blancos, sobre pasto.",Palapas cambiadas por sombrillas y piso por pasto.
+ESC-007,visible,S1,visible,C4,Terreno adoquinado entre la avenida y la reja. La reja real pasa por el lado de la escuela.,Se dibujó el adoquín. Pendiente: la reja sigue en el límite del predio.
+ESC-008,visible,S1,visible,C4,Terreno adoquinado entre la avenida y la reja. La reja real pasa por el lado de la escuela.,Se dibujó el adoquín. Pendiente: la reja sigue en el límite del predio.
+ESC-009,visible,S1,parcial,C4,"Pasto abierto con pocos árboles pequeños, no un bosque.",Se quitó el bosque y quedaron árboles sueltos.
+ESC-010,visible,S1,sin cobertura,,Andador ancho de concreto entre las sombrillas y Gobierno.,"Andador ensanchado, medida aproximada."
+ESC-011,visible,S1,parcial,C4,"Pasto abierto con pocos árboles pequeños, no un bosque.",Se quitó el bosque y quedaron árboles sueltos.
+ESC-012,visible,S2,parcial,C4,Azotea gris violácea del Auditorio con banqueta al norte.,Color de azotea y banqueta de OSM.
+ESC-013,parcial,S2,sin cobertura,,Arbolado denso. Las copas tapan los andadores.,
+ESC-014,visible,S2,sin cobertura,,"Sombrillas azul oscuro con gajos blancos, sobre pasto.",Palapas cambiadas por sombrillas y piso por pasto.
+ESC-015,parcial,S2,sin cobertura,,Cubierta rojiza entre árboles donde está la barra de café.,Color de cubierta.
+ESC-016,parcial,S2,sin cobertura,,Arbolado denso. Las copas tapan los andadores.,
+ESC-017,parcial,S2,sin cobertura,,Arbolado denso. Las copas tapan los andadores.,
+ESC-018,parcial,S2,sin cobertura,,Arbolado denso. Las copas tapan los andadores.,
+ESC-019,parcial,S2,sin cobertura,,Andador ancho de concreto entre las sombrillas y Gobierno.,"Andador ensanchado, medida aproximada."
+ESC-020,visible,S2,sin cobertura,,Azotea gris parda de Gobierno.,Color de azotea.
+ESC-021,visible,S2,visible,E2,Patio con cuenco redondo claro al norte y arbustos al sur. La esfera de 2019 muestra el cuenco de concreto y un elevador acristalado.,Cuenco en lugar de la jardinera central. Pendiente: ubicar el elevador.
+ESC-022,visible,S2,parcial,E1,Azotea roja con equipos cerca del extremo sur.,Color de azotea y equipos reubicados.
+ESC-023,visible,S2,parcial,E1,Azotea roja con equipos cerca del extremo sur.,Color de azotea y equipos reubicados.
+ESC-024a,visible,S2,visible,E1,Frente de Gobierno con dos rampas azules a los lados del pórtico.,Rampas y color de azotea.
+ESC-024b,visible,S2,visible,E1,Frente de Gobierno con dos rampas azules a los lados del pórtico.,Rampas y color de azotea.
+ESC-024c,visible,S2,visible,E1,"Adoquín rojizo y gris, alcorques cuadrados con cipreses altos y punto de reunión pintado.",Explanada rehecha.
+ESC-024d,visible,S2,visible,E1,"Adoquín rojizo y gris, alcorques cuadrados con cipreses altos y punto de reunión pintado.",Explanada rehecha.
+ESC-025a,parcial,S4,visible,E1,Ficus y jardín con seto junto al Edificio 1.,Explanada rehecha.
+ESC-025b,visible,S4,visible,E1,"Adoquín rojizo y gris, alcorques cuadrados con cipreses altos y punto de reunión pintado.",Explanada rehecha.
+ESC-025c,parcial,S4,parcial,E1,Ficus y jardín con seto junto al Edificio 1.,Explanada rehecha.
+ESC-025d,visible,S4,visible,E1,"Plataforma con mástiles, asta y letras.",Explanada rehecha.
+ESC-026,parcial,S3,parcial,C4,Arbolado denso junto a la avenida. Entre los árboles hay un paso peatonal con caseta que OSM también traza.,Paso y caseta añadidos en 032.
+ESC-027,parcial,S3,parcial,C3,Arbolado denso junto a la avenida. Entre los árboles hay un paso peatonal con caseta que OSM también traza.,Paso y caseta añadidos en 032.
+ESC-028,visible,S3,sin cobertura,,Estacionamiento norte pequeño con cajones y dos camionetas.,Pendiente: el real parece ocupar sólo la mitad poniente.
+ESC-029,visible,S2,parcial,C4,Esquina nororiente de Gobierno y banqueta hacia el estacionamiento norte.,Banqueta de OSM.
+ESC-030,visible,S3,sin cobertura,,Estacionamiento norte pequeño con cajones y dos camionetas.,Pendiente: el real parece ocupar sólo la mitad poniente.
+ESC-031,visible,S2,sin cobertura,,Jardín con setos y árboles entre Gobierno y el acceso.,
+ESC-032,parcial,S3,parcial,C3,Arbolado denso junto a la avenida. Entre los árboles hay un paso peatonal con caseta que OSM también traza.,Paso y caseta añadidos en 032.
+ESC-033,parcial,S3,parcial,C3,Arbolado denso junto a la avenida. Entre los árboles hay un paso peatonal con caseta que OSM también traza.,Paso y caseta añadidos en 032.
+ESC-034a,parcial,S3,parcial,C2,"Acceso vehicular con reja guinda, murete blanco, portón de barrotes y paso peatonal a un lado.",Sin cambio: el modelo ya coincide.
+ESC-034b,visible,S3,visible,C2,"Acceso vehicular con reja guinda, murete blanco, portón de barrotes y paso peatonal a un lado.",Sin cambio: el modelo ya coincide.
+ESC-034c,parcial,S3,sin cobertura,,"Acceso vehicular con reja guinda, murete blanco, portón de barrotes y paso peatonal a un lado.",Sin cambio: el modelo ya coincide.
+ESC-034d,visible,S3,visible,C2,"Acceso vehicular con reja guinda, murete blanco, portón de barrotes y paso peatonal a un lado.",Sin cambio: el modelo ya coincide.
+ESC-035,parcial,S3,sin cobertura,,Arbolado denso junto a la avenida. Entre los árboles hay un paso peatonal con caseta que OSM también traza.,Paso y caseta añadidos en 032.
+ESC-036,visible,S3,parcial,C2,Llegada del acceso vehicular y arbolado del lindero.,
+ESC-037,parcial,S3,sin cobertura,,Llegada del acceso vehicular y arbolado del lindero.,
+ESC-038,visible,S2,sin cobertura,,Azotea gris parda de Gobierno.,Color de azotea.
+ESC-039a,parcial,S2,sin cobertura,,Jardín con setos y árboles entre Gobierno y el acceso.,
+ESC-039b,visible,S2,sin cobertura,,Techumbre blanca larga junto al paso peatonal.,"Techumbre añadida unos metros al norte, en 031, para dejar libre la ruta. Pendiente: confirmar su uso."
+ESC-039c,parcial,S2,sin cobertura,,Jardín con setos y árboles entre Gobierno y el acceso.,
+ESC-039d,visible,S2,sin cobertura,,Techumbre blanca larga junto al paso peatonal.,"Techumbre añadida unos metros al norte, en 031, para dejar libre la ruta. Pendiente: confirmar su uso."
+ESC-040a,parcial,S2,sin cobertura,,Jardín con setos y árboles entre Gobierno y el acceso.,
+ESC-040b,visible,S2,sin cobertura,,Techumbre blanca larga junto al paso peatonal.,"Techumbre añadida unos metros al norte, en 031, para dejar libre la ruta. Pendiente: confirmar su uso."
+ESC-040c,visible,S4,sin cobertura,,Azotea roja del extremo norte del Edificio 2.,Color de azotea.
+ESC-040d,visible,S4,sin cobertura,,Azotea roja del extremo norte del Edificio 2.,Color de azotea.
+ESC-041a,visible,S4,visible,E1,"Adoquín rojizo y gris, alcorques cuadrados con cipreses altos y punto de reunión pintado.",Explanada rehecha.
+ESC-041b,visible,S4,visible,E1,"Adoquín rojizo y gris, alcorques cuadrados con cipreses altos y punto de reunión pintado.",Explanada rehecha.
+ESC-041c,visible,S4,visible,E1,"Adoquín rojizo y gris, alcorques cuadrados con cipreses altos y punto de reunión pintado.",Explanada rehecha.
+ESC-041d,parcial,S4,visible,E1,"Adoquín rojizo y gris, alcorques cuadrados con cipreses altos y punto de reunión pintado.",Explanada rehecha.
+ESC-042,visible,S4,parcial,E1,Azotea roja y fachada de bandas claras con galerías.,Color de azotea.
+ESC-043,visible,S4,parcial,E1,Azotea roja y fachada de bandas claras con galerías.,Color de azotea.
+ESC-044a,visible,S2,sin cobertura,,Firme azul de cajones accesibles al oriente de la techumbre.,Pendiente: es más grande que en el modelo.
+ESC-044b,visible,S3,sin cobertura,,Isletas de pasto con cajones amarillos en ángulo.,"Isletas, cajones y carriles según las vías de OSM."
+ESC-044c,visible,S2,sin cobertura,,Firme azul de cajones accesibles al oriente de la techumbre.,Pendiente: es más grande que en el modelo.
+ESC-044d,visible,S3,sin cobertura,,Isletas de pasto con cajones amarillos en ángulo.,"Isletas, cajones y carriles según las vías de OSM."
+ESC-045,visible,S5,sin cobertura,,Isletas de pasto con cajones amarillos en ángulo.,"Isletas, cajones y carriles según las vías de OSM."
+ESC-046,parcial,S5,sin cobertura,,Franja arbolada al oriente del estacionamiento.,Franja movida fuera del carril de OSM.
+ESC-047,visible,S5,sin cobertura,,Isletas de pasto con cajones amarillos en ángulo.,"Isletas, cajones y carriles según las vías de OSM."
+ESC-048,visible,S5,sin cobertura,,Isletas de pasto con cajones amarillos en ángulo.,"Isletas, cajones y carriles según las vías de OSM."
+ESC-049,parcial,S5,sin cobertura,,Franja arbolada al oriente del estacionamiento.,Franja movida fuera del carril de OSM.
+ESC-050,parcial,S5,sin cobertura,,Franja arbolada al oriente del estacionamiento.,Franja movida fuera del carril de OSM.
+ESC-051,parcial,S4,sin cobertura,,Arbolado denso. Las copas tapan los andadores.,
+ESC-052,parcial,S4,sin cobertura,,Arbolado denso. Las copas tapan los andadores.,
+ESC-053,parcial,S4,sin cobertura,,Arbolado denso. Las copas tapan los andadores.,
+ESC-054,parcial,S4,sin cobertura,,Arbolado denso. Las copas tapan los andadores.,
+ESC-055,parcial,S4,sin cobertura,,Arbolado denso. Las copas tapan los andadores.,
+ESC-056,parcial,S4,sin cobertura,,Arbolado denso. Las copas tapan los andadores.,
+ESC-057,visible,S4,sin cobertura,,Azotea roja con equipos cerca del extremo sur.,Color de azotea y equipos reubicados.
+ESC-058a,parcial,S4,parcial,E1,Adoquín entre la plataforma y Laboratorios. Fachada de paneles con hueco central y sin letras.,Fachada corregida.
+ESC-058b,parcial,S4,visible,E1,Adoquín entre la plataforma y Laboratorios. Fachada de paneles con hueco central y sin letras.,Fachada corregida.
+ESC-058c,visible,S4,sin cobertura,,Azotea roja con ductos hacia el centro.,Color de azotea.
+ESC-058d,visible,S4,sin cobertura,,Azotea roja con ductos hacia el centro.,Color de azotea.
+ESC-059,visible,S4,sin cobertura,,Azotea roja con ductos hacia el centro.,Color de azotea.
+ESC-060,visible,S4,sin cobertura,,Azotea roja con equipos cerca del extremo sur.,Color de azotea y equipos reubicados.
+ESC-061,visible,S4,sin cobertura,,Un solo arreglo solar de ocho filas en la mitad sur de Laboratorios.,Se unieron los paneles y se quitaron los lucernarios.
+ESC-062,visible,S4,sin cobertura,,Un solo arreglo solar de ocho filas en la mitad sur de Laboratorios.,Se unieron los paneles y se quitaron los lucernarios.
+ESC-063,parcial,S6,sin cobertura,,Jardín poniente y una techumbre larga pegada al lindero.,Pendiente: no se sabe si la techumbre es de ESCOM.
+ESC-064,parcial,S4,sin cobertura,,Jardín poniente y una techumbre larga pegada al lindero.,Pendiente: no se sabe si la techumbre es de ESCOM.
+ESC-065,dudosa,S6,sin cobertura,,"Casa de techo rojizo con jardín propio, separada de la cancha por un muro blanco. La cafetería del modelo queda unos metros más al poniente.",Pendiente: Gabriel confirma si esa casa es la cafetería.
+ESC-066,dudosa,S6,sin cobertura,,"Casa de techo rojizo con jardín propio, separada de la cancha por un muro blanco. La cafetería del modelo queda unos metros más al poniente.",Pendiente: Gabriel confirma si esa casa es la cafetería.
+ESC-067a,dudosa,S6,sin cobertura,,"Casa de techo rojizo con jardín propio, separada de la cancha por un muro blanco. La cafetería del modelo queda unos metros más al poniente.",Pendiente: Gabriel confirma si esa casa es la cafetería.
+ESC-067b,dudosa,S6,sin cobertura,,"Casa de techo rojizo con jardín propio, separada de la cancha por un muro blanco. La cafetería del modelo queda unos metros más al poniente.",Pendiente: Gabriel confirma si esa casa es la cafetería.
+ESC-067c,dudosa,S6,sin cobertura,,"Casa de techo rojizo con jardín propio, separada de la cancha por un muro blanco. La cafetería del modelo queda unos metros más al poniente.",Pendiente: Gabriel confirma si esa casa es la cafetería.
+ESC-067d,dudosa,S6,sin cobertura,,"Casa de techo rojizo con jardín propio, separada de la cancha por un muro blanco. La cafetería del modelo queda unos metros más al poniente.",Pendiente: Gabriel confirma si esa casa es la cafetería.
+ESC-068a,visible,S6,sin cobertura,,Andador adoquinado y pasto junto a la calle del sur.,
+ESC-068b,visible,S6,sin cobertura,,Andador adoquinado y pasto junto a la calle del sur.,
+ESC-068c,visible,S6,sin cobertura,,Andador adoquinado y pasto junto a la calle del sur.,
+ESC-068d,visible,S6,sin cobertura,,Andador adoquinado y pasto junto a la calle del sur.,
+ESC-069,visible,S6,sin cobertura,,Multicancha gris verdosa con líneas blancas gastadas.,Colores de la cancha.
+ESC-070,visible,S6,sin cobertura,,"Azotea parda del Edificio 5, menos roja que las otras.",Color de azotea.
+ESC-071,visible,S6,sin cobertura,,"Azotea parda del Edificio 5, menos roja que las otras.",Color de azotea.
+ESC-072,visible,S6,sin cobertura,,Multicancha gris verdosa con líneas blancas gastadas.,Colores de la cancha.
+ESC-073,visible,S6,sin cobertura,,Andador adoquinado y pasto junto a la calle del sur.,
+ESC-074,visible,S6,sin cobertura,,"Azotea parda del Edificio 5, menos roja que las otras.",Color de azotea.
+ESC-075,visible,S6,sin cobertura,,Andador adoquinado y pasto junto a la calle del sur.,
+ESC-076,parcial,S4,parcial,E1,"Patio oriente en sombra, con árboles.",
+ESC-077,visible,S4,sin cobertura,,Azotea roja con equipos cerca del extremo sur.,Color de azotea y equipos reubicados.
+ESC-078,visible,S4,sin cobertura,,Azotea roja con equipos cerca del extremo sur.,Color de azotea y equipos reubicados.
+ESC-079,parcial,S4,sin cobertura,,"Patio oriente en sombra, con árboles.",
+ESC-080,visible,S4,sin cobertura,,Azotea roja con equipos cerca del extremo sur.,Color de azotea y equipos reubicados.
+ESC-081,visible,S6,sin cobertura,,Azotea roja con equipos cerca del extremo sur.,Color de azotea y equipos reubicados.
+ESC-082,visible,S5,sin cobertura,,Isletas de pasto con cajones amarillos en ángulo.,"Isletas, cajones y carriles según las vías de OSM."
+ESC-083,parcial,S5,sin cobertura,,Franja arbolada al oriente del estacionamiento.,Franja movida fuera del carril de OSM.
+ESC-084,parcial,S5,sin cobertura,,Franja arbolada al oriente del estacionamiento.,Franja movida fuera del carril de OSM.
+ESC-085,visible,S5,sin cobertura,,Isletas de pasto con cajones amarillos en ángulo.,"Isletas, cajones y carriles según las vías de OSM."
+ESC-086,visible,S5,sin cobertura,,Cierre sur del estacionamiento.,Isletas y cajones.
+ESC-087,visible,S5,sin cobertura,,Cierre sur del estacionamiento.,Isletas y cajones.
+ESC-088,visible,S6,sin cobertura,,Azotea roja con equipos cerca del extremo sur.,Color de azotea y equipos reubicados.
+ESC-089,visible,S6,sin cobertura,,Área de estudio sur con catorce sombrillas y andador por su orilla poniente.,"Andador movido a la orilla, con su ruta, y sombrillas nuevas."
+ESC-090,visible,S7,sin cobertura,,Área de estudio sur con catorce sombrillas y andador por su orilla poniente.,"Andador movido a la orilla, con su ruta, y sombrillas nuevas."
+ESC-091,visible,S7,sin cobertura,,Área de estudio sur con catorce sombrillas y andador por su orilla poniente.,"Andador movido a la orilla, con su ruta, y sombrillas nuevas."
+ESC-092,visible,S7,sin cobertura,,"Azotea parda del Edificio 5, menos roja que las otras.",Color de azotea.
+ESC-093,visible,S7,sin cobertura,,Área de estudio sur con catorce sombrillas y andador por su orilla poniente.,"Andador movido a la orilla, con su ruta, y sombrillas nuevas."
+ESC-094,visible,S7,sin cobertura,,"Terreno de tierra con orillas de pasto, sin jardinería.",Se quitó el jardín inventado.
+ESC-095,visible,S7,sin cobertura,,"Terreno de tierra con orillas de pasto, sin jardinería.",Se quitó el jardín inventado.
+ESC-096,visible,S7,sin cobertura,,"Terreno de tierra con orillas de pasto, sin jardinería.",Se quitó el jardín inventado.
+ESC-097,visible,S7,sin cobertura,,"Terreno de tierra con orillas de pasto, sin jardinería.",Se quitó el jardín inventado.
+ESC-098,visible,S7,sin cobertura,,"Terreno de tierra con orillas de pasto, sin jardinería.",Se quitó el jardín inventado.
+ESC-099,visible,S7,sin cobertura,,"Terreno de tierra con orillas de pasto, sin jardinería.",Se quitó el jardín inventado.
+ESC-100,visible,S7,sin cobertura,,"Terreno de tierra con orillas de pasto, sin jardinería.",Se quitó el jardín inventado.

@@ -42,6 +42,20 @@ Satélite y Street View se anotan por separado. No se da por vista una zona que 
 6. Actualizar `FUENTES.md`, el registro de zonas, `MEMORIA_COMPARTIDA.md` y esta guía.
 7. Reconstruir el sitio y pasar las comprobaciones.
 
+## Malla, registro y atlas
+
+Todo está en `revision-100-zonas/`.
+
+- `escuelas.json` guarda la carpeta de cada escuela y sus lugares importantes.
+- `node revision-100-zonas/malla.mjs ESC` escribe `esc/malla.json`. Los cortes siguen el giro de los edificios.
+- `esc/vistas.json` lista las vistas abiertas, con su centro y su fecha. Siete vistas de satélite de 127 m de alto cubren ESCOM.
+- `esc/registro.csv` se escribe a mano, una fila por zona. Si no hubo vista de calle se anota `sin cobertura`.
+- `node revision-100-zonas/registro.mjs ESC` arma `esc/index.html` y `esc/resumen.json`. Con `--comprobar` revisa que todo coincida.
+
+`malla.mjs` lee hoy el formato de ESCOM (`campus_editado.json`). Para otra escuela hay que añadir la lectura de su `maqueta.json` en la función `campus`.
+
+Para comparar, conviene recortar el plano con la malla al mismo encuadre que la vista de satélite y poner las dos imágenes una junto a otra. La cobertura de Street View se prueba con la dirección `https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=LAT,LON&heading=GRADOS`. Si no hay foto, la página lo dice. Dentro de los planteles suele haber sólo esferas de usuarios, y su posición puede estar corrida.
+
 ## Exportar y ver ESCOM sin navegador
 
 `campus-escom/exportar-nodo.mjs` ejecuta el visor en Node. Necesita una carpeta con los paquetes npm `gl` y `@napi-rs/canvas`, fuera del repositorio, y `xvfb-run` en Linux sin pantalla.
@@ -63,6 +77,7 @@ node verificar-planteles-ipn.mjs
 node campus-zacatenco/verificar-rutas.mjs
 node generador-planteles/zonas-moviles.mjs --comprobar
 node generador-planteles/contraste-zonas.mjs --comprobar
+node revision-100-zonas/registro.mjs ESC --comprobar
 node sitio-web/construir.mjs
 node sitio-web/verificar.mjs
 ```
@@ -73,4 +88,12 @@ La lista completa está en [ci.yml](../.github/workflows/ci.yml).
 
 | Escuela | Estado | Registro |
 |---|---|---|
-| ESCOM | Explanada rehecha. Falta el recorrido por zonas. | [Fuentes](../campus-escom/FUENTES.md#explanada-29-de-diciembre-de-2026) |
+| ESCOM | 130 zonas revisadas. Satélite: 85 visibles, 39 parciales y 6 dudosas. Street View y esferas: 18 visibles, 19 parciales y 93 sin cobertura. 19 zonas con pendientes. | [Atlas](../revision-100-zonas/esc/index.html) · [Fuentes](../campus-escom/FUENTES.md#revisión-de-100-zonas-29-de-diciembre-de-2026) |
+
+### Pendientes de ESCOM
+
+- El puente del Edificio 1 a Laboratorios se ve unos 10 m más al sur, en la unión con el Edificio 3.
+- La cafetería puede ser la casa de techo rojizo junto a la multicancha.
+- La reja de la avenida pasa por dentro, detrás de un terreno adoquinado. El modelo la dibuja en el límite del predio.
+- Falta situar el elevador del patio, confirmar la techumbre del acceso y el tamaño del estacionamiento norte.
+- Falta confirmar el número de las letras de la explanada.

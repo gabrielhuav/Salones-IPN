@@ -25,7 +25,7 @@ export function marcoExplanada(data, X, Z) {
 /** Adoquín trabado, rojizo con piezas grises y junta clara. Devuelve una malla en coordenadas del modelo. */
 export function adoquinado(poligono) {
   const [p0, p1, , p3] = poligono, w = Math.hypot(p1[0] - p0[0], p1[1] - p0[1]), h = Math.hypot(p3[0] - p0[0], p3[1] - p0[1]), nx = Math.round(w / .64), nz = Math.round(h / .34), dx = w / nx, dz = h / nz, pos = [], col = [], idx = [];
-  const tonos = ['#8d7168', '#997b71', '#84706a', '#a2877d', '#7b7675', '#8c8683', '#927469', '#a89388', '#6f6c6d'].map(c => new THREE.Color(c)), junta = new THREE.Color('#aca49b');
+  const tonos = ['#7d625a', '#8a6b61', '#75635d', '#937568', '#6b6766', '#7c7774', '#82665c', '#97827a', '#5f5d5f', '#716d6b'].map(c => new THREE.Color(c)), junta = new THREE.Color('#aca49b');
   const cara = (x0, z0, x1, z1, y, c) => { const k = pos.length / 3; pos.push(x0, y, z0, x0, y, z1, x1, y, z1, x1, y, z0); for (let i = 0; i < 4; i++) col.push(c.r, c.g, c.b); idx.push(k, k + 1, k + 2, k, k + 2, k + 3); };
   cara(0, 0, w, h, ADOQUIN - .012, junta);
   for (let j = 0; j < nz; j++) for (let i = 0; i <= nx; i++) { const a = Math.max(0, i - (j % 2) * .5), b = Math.min(nx, i + 1 - (j % 2) * .5); if (b <= a) continue; const r = Math.abs(Math.sin(i * 12.9898 + j * 78.233) * 43758.5453) % 1; cara(a * dx + .014, j * dz + .013, b * dx - .014, (j + 1) * dz - .013, ADOQUIN, tonos[Math.floor(r * tonos.length)]); }
@@ -76,6 +76,8 @@ export function construirExplanada({zona, data, X, Z, seto, aRuta}) {
   const H = 1.38, U = H / 6, paso = 5.15, G = 1.15 * U, total = (LETRAS.length - 1) * paso * U + 4 * U; en(s, 10.2, d1 - 1.15, Math.PI);
   s.caja('Riel_de_letras', 0, tope + .05, 0, total + .3, .1, .5, 'metal', '#2a3a57');
   LETRAS.forEach(([c, color], i) => { if (c === ' ') return; const x0 = -total / 2 + i * paso * U; for (const t of TRAZOS[c].split('/')) { const q = t.split(' ').map(k => [x0 + +k[0] * U, tope + .1 + G / 2 + +k[1] * (H - G) / 6]); for (let j = 1; j < q.length; j++) { const [ax, ay] = q[j - 1], [bx, by] = q[j], l = Math.hypot(bx - ax, by - ay); s.caja('Letra_en_volumen', (ax + bx) / 2, (ay + by) / 2, 0, l + G * .92, G, .34, 'pintura', color, [0, 0, Math.atan2(by - ay, bx - ax)], true); } } });
+  // Rampas azules frente a Gobierno, a los dos lados del pórtico (esfera de septiembre de 2025).
+  for (const a of [-1.6, 27.4]) { en(s, a, 34.9); s.losa('Rampa_accesible', 0, ADOQUIN + .012, 0, 3.6, 2.2, 'pintura', '#2f7fc4'); s.losa('Borde_de_rampa', 0, ADOQUIN + .014, -1.02, 3.6, .1, 'pintura', BLANCO); s.losa('Simbolo_de_rampa', 0, ADOQUIN + .016, .1, .5, .9, 'pintura', BLANCO); }
   const {a, d, lado: l} = REUNION, y = ADOQUIN + .006; en(s, a, d); s.losa('Borde_del_punto_de_reunion', 0, y, 0, l + .4, l + .4, 'pintura', BLANCO); s.losa('Punto_de_reunion', 0, y + .004, 0, l, l, 'pintura', '#2f7a62');
   s.poligono('Centro_del_punto_de_reunion', Array.from({length: 18}, (_, k) => [.5 * Math.cos(k * Math.PI / 9), .5 * Math.sin(k * Math.PI / 9)]), y + .008, 'pintura', BLANCO); for (const [x, q, w1, d2] of [[1.25, 0, .85, .24], [-1.25, 0, .85, .24], [0, 1.25, .24, .85], [0, -1.25, .24, .85]]) s.losa('Flecha_del_punto_de_reunion', x, y + .008, q, w1, d2, 'pintura', BLANCO);
   s.marco();

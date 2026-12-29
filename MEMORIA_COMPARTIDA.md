@@ -263,6 +263,7 @@ Petición de Gabriel: revisar cada escuela del IPN en 100 zonas, con más zonas 
 
 - **Método.** Está en la [guía para IAs](README%20for%20IAS/README.md), que se actualiza con cada escuela.
 - **Explanada de ESCOM.** Plataforma, asta, letras, piso, árboles y fachada de Laboratorios según fotos de 2019 a 2026. [Fuentes y límites](campus-escom/FUENTES.md#explanada-29-de-diciembre-de-2026).
+- **Zonas de ESCOM.** [130 zonas](revision-100-zonas/esc/registro.csv) comparadas con el satélite y con lo que Street View alcanza. Cambian canchas, estacionamiento, jardines, sombrillas, azoteas y terreno sureste. La ruta del acceso principal al Edificio 5 pasa de 169,25 a 182,69 m porque rodea la plataforma.
 - **Exportación.** `campus-escom/exportar-nodo.mjs` genera los GLB, los planos y capturas sin navegador.
 - **Apps.** Android toma los mismos archivos. No se probó en teléfono.
 - **Alcance en Salones UAM:** ninguno. De ahí sólo se tomó el método.

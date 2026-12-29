@@ -1,0 +1,14 @@
+{
+  "ESC": {
+    "nombre": "ESCOM",
+    "carpeta": "campus-escom",
+    "importantes": [
+      {"nombre": "Explanada", "poligono": [[-9.487, -47.229], [29.779, -29.041], [14.354, 4.218], [-24.915, -13.69]]},
+      {"nombre": "Portada de Laboratorios", "centro": [-6, -5], "radio": 11},
+      {"nombre": "Gobierno, frente a la explanada", "centro": [9, -44], "radio": 13},
+      {"nombre": "Acceso principal", "centro": [63.2, -36.6], "radio": 13},
+      {"nombre": "Acceso del estacionamiento de Gobierno", "centro": [140, -68.1], "radio": 13},
+      {"nombre": "Acceso de la cafetería", "centro": [-118.7, 95.7], "radio": 13}
+    ]
+  }
+}

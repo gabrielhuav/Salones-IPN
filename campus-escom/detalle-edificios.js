@@ -262,10 +262,11 @@ export function crearDetalleEdificios({taller, data, X, Z, volume, box, roofColo
     // Franjas de rodillo y juntas transversales.
     for (let s = 1.1; s < L - 1; s += 1.1) { const f = fondoEn(s) - 1.1; if (f < 2) continue; const [x, q] = enLocal(s, .5 + f / 2), junta = Math.round(s / 1.1) % 6 === 0; z.losa(junta ? 'Junta_de_azotea' : 'Traslape_de_impermeabilizante', x, y + .012, q, junta ? .16 : .05, f, 'azotea', junta ? oscuro : claro, giro); }
     const equipos = equiposObservados();
-    if (b.id === 'LAB') { const c = data.skylight; for (let k = 0; k <= 8; k++) equipos.push([X(c.a[0] + (c.b[0] - c.a[0]) * k / 8), Z(c.a[1] + (c.b[1] - c.a[1]) * k / 8), 6.6]); }
+    if (b.id === 'LAB') for (const s of [-5, 5]) for (let k = 0; k < 8; k++) equipos.push([-22.5 - k * 5 / 7 + s, 22.9 + k * 18.7 / 7, 3]);
+    const desde = j => [1, 2, 3].includes(+b.id) ? L * .07 + j * 1.75 : L * .93 - j * 1.75; // los tinacos van en el extremo sur
     const pon = (s, d, f) => { const [x, q] = enLocal(s, d); if (equipos.some(e => Math.hypot(e[0] - x, e[1] - q) < e[2] + 1.2)) return; if (![[-1.2, -1.2], [1.2, -1.2], [1.2, 1.2], [-1.2, 1.2]].every(([m, r]) => dentro(x + m, q + r))) return; z.marco(x, y, q, giro); f(); z.marco(); };
     const ancho = fondoEn(L / 2), tinacos = {1: 4, 2: 4, 3: 4, 4: 4, 5: 3, LAB: 2, GOB: 3, AUD: 0}[b.id];
-    for (let j = 0; j < tinacos; j++) pon(L * .93 - j * 1.75, Math.min(3, ancho / 2), () => { z.caja('Base_de_tinaco', 0, .22, 0, 1.5, .44, 1.5, 'concreto', '#a7a59c'); z.cilindro('Tinaco', 0, 1.02, 0, .56, .6, 1.15, 'pintura', '#23282b', 12); z.cilindro('Tapa_de_tinaco', 0, 1.68, 0, .2, .52, .2, 'pintura', '#2d3235', 12); });
+    for (let j = 0; j < tinacos; j++) pon(desde(j), Math.min(3, ancho / 2), () => { z.caja('Base_de_tinaco', 0, .22, 0, 1.5, .44, 1.5, 'concreto', '#a7a59c'); z.cilindro('Tinaco', 0, 1.02, 0, .56, .6, 1.15, 'pintura', '#23282b', 12); z.cilindro('Tapa_de_tinaco', 0, 1.68, 0, .2, .52, .2, 'pintura', '#2d3235', 12); });
     for (let s = 6; s < L - 8; s += b.id === 'LAB' ? 11 : 8.6) pon(s, ancho * .5, () => { z.cilindro('Extractor_eolico', 0, .3, 0, .16, .16, .6, 'metal', '#c9ccc8', 8); z.bola('Turbina_de_extractor', 0, .72, 0, .3, .26, .3, 'metal', '#d9dbd7'); });
     pon(L * .2, ancho * .3, () => { z.caja('Tuberia_de_azotea', 0, .2, 0, 2.2, .1, .1, 'metal', '#7f8583'); });
     if (b.id !== 'AUD') for (let s = 3; s < L - 3; s += 3.5) pon(s, 1.9, () => { z.caja('Tubo_hidraulico', 0, .16, 0, 3.5, .08, .08, 'metal', '#8b918f'); z.caja('Apoyo_de_tubo', 0, .06, 0, .18, .12, .25, 'concreto', '#b5b3aa'); });
@@ -314,8 +315,8 @@ export function crearDetalleEdificios({taller, data, X, Z, volume, box, roofColo
     patio.poligono('Piso_de_patio', anillo, .27, 'concreto', '#bfb6a4');
     patio.marco(cx, 0, cz, data.campusYaw);
     for (let i = -5; i <= 5; i++) { patio.losa('Junta_de_piso', i * 1.35, .285, 0, .05, 13, 'concreto', '#a59c8a'); patio.losa('Junta_de_piso', 0, .285, i * 1.35, 13, .05, 'concreto', '#a59c8a'); }
-    patio.cilindro('Jardinera_circular', 0, .5, 0, 1.55, 1.6, .5, 'concreto', '#cfccc1', 20); patio.cilindro('Tierra_de_jardinera', 0, .76, 0, 1.36, 1.36, .04, 'terracota', '#6d5a43', 20); for (let k = 0; k < 7; k++) patio.bola('Arbusto_de_patio', k ? Math.cos(k * 1.05) * .82 : 0, k ? 1.02 : 1.3, k ? Math.sin(k * 1.05) * .82 : 0, k ? .42 : .6, k ? .38 : .62, k ? .42 : .6, 'follaje', ['#4c7a43', '#5d8a4c', '#3f6b3b'][k % 3], k);
-    for (const [x, zz] of [[-4.6, -4.4], [4.6, -4.4], [-4.6, 4.4], [4.6, 4.4]]) { patio.caja('Jardinera_de_patio', x, .5, zz, 2.2, .5, 2.2, 'concreto', '#cfccc1'); patio.caja('Tierra_de_jardinera', x, .77, zz, 1.9, .06, 1.9, 'terracota', '#6d5a43'); for (const s of [0, 1, 2]) patio.bola('Arbusto_de_patio', x + Math.sin(s * 2.1) * .5, 1.15, zz + Math.cos(s * 2.1) * .5, .55, .6, .55, 'follaje', ['#4c7a43', '#5d8a4c', '#3f6b3b'][s], s + x); }
+    patio.cilindro('Pie_del_cuenco', 0, .5, -3.8, .8, .95, .46, 'concreto', '#bdb9ad', 20); patio.cilindro('Cuenco_de_concreto', 0, 1.05, -3.8, 2.15, .85, .7, 'concreto', '#d9d6cc', 28); patio.cilindro('Fondo_del_cuenco', 0, 1.42, -3.8, 1.95, 1.95, .03, 'concreto', '#efede6', 28);
+    for (const [x, zz] of [[-4.6, 4.4], [0, 4.4], [4.6, 4.4]]) { patio.caja('Jardinera_de_patio', x, .5, zz, 2.2, .5, 2.2, 'concreto', '#cfccc1'); patio.caja('Tierra_de_jardinera', x, .77, zz, 1.9, .06, 1.9, 'terracota', '#6d5a43'); for (const s of [0, 1, 2]) patio.bola('Arbusto_de_patio', x + Math.sin(s * 2.1) * .5, 1.15, zz + Math.cos(s * 2.1) * .5, .55, .6, .55, 'follaje', ['#4c7a43', '#5d8a4c', '#3f6b3b'][s], s + x); }
     for (const s of [-1, 1]) { patio.caja('Asiento_de_patio', s * 3.1, .7, 0, .45, .1, 2, 'terracota', '#9b6b45'); for (const t of [-.8, .8]) patio.caja('Pata_de_banca', s * 3.1, .48, t, .4, .4, .1, 'metal', NEGRO); }
     patio.cerrar();
   }

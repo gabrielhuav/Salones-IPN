@@ -121,3 +121,17 @@ Esta sección sustituye lo que arriba se dice del dintel de Laboratorios, de la 
 | Azoteas de 1 a 5 y LAB | Impermeabilizante rojo en el satélite y en el video. | Rojo opaco en el plano y en el modelo. | Tono estimado. Gobierno conserva su color claro. |
 
 Se quitaron bandas de piso, farolas, macetas, bancas sueltas y barandal porque no aparecen en esas tomas. La red peatonal rodea la plataforma y conserva sus 19 destinos.
+
+## Revisión de 100 zonas, 29 de diciembre de 2026
+
+[Atlas](../revision-100-zonas/esc/index.html) y [registro](../revision-100-zonas/esc/registro.csv) de 130 zonas: 100 base y las importantes partidas en cuatro. Sustituye lo que arriba describe de las canchas del norte, las áreas de estudio, el patio de Gobierno, las azoteas, el estacionamiento oriente y el terreno sureste. El satélite y Street View se miraron y se anotaron con palabras.
+
+| Lugar | Fuente de la posición | Qué es aproximado |
+|---|---|---|
+| Carriles, manzanas y banquetas del estacionamiento | OSM, vías 83450074, 189156256 a 189156259, 883759250, 883789811, 1088051306, 1063751726 y 1063751727, © colaboradores de OpenStreetMap, ODbL | Tamaño de las isletas y número de cajones |
+| Canchas del norte | Huella de OSM ya usada, partida a lo largo | Colores, tableros y malla |
+| Sombrillas y andador sur | Área de estudio de OSM | Número de sombrillas. La ruta por ese andador se movió hasta 9 m, a su orilla poniente. |
+| Paneles solares de Laboratorios | Proporción estimada sobre la azotea del modelo | Número y tamaño de las filas |
+| Terreno sureste, terreno adoquinado del norte, techumbre y andador ancho | Sin fuente de geometría | Contorno y medidas |
+
+Los tres árboles que Esri mostraba en el terreno sureste ya no aparecen en el satélite de 2026 y se retiraron. También se quitaron dos árboles editables que caían en esa tierra.
