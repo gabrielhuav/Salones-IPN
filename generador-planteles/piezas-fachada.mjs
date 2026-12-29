@@ -74,6 +74,10 @@ export const MATERIALES = {
   tejaRoja: {nombre: 'Cubierta_teja_roja', color: '#8a4a3e'},
   laminaCrema: {nombre: 'Cubierta_lamina_crema', color: '#cfc7ae', roughness: 0.5},
   rosaTecho: {nombre: 'Cubierta_rosada', color: '#a08072'},
+  concretoClaro: {nombre: 'Muro_concreto_claro', color: '#d9d5ca'},
+  dorado: {nombre: 'Banda_dorada', color: '#a78c4a', roughness: 0.5, metalness: 0.25},
+  losetaClara: {nombre: 'plaza_loseta_clara', color: '#c4bbab', sinSombra: true},
+  juntaRoja: {nombre: 'Junta_roja', color: '#9c5a4c', sinSombra: true},
   domoRosa: {nombre: 'Domo_andador', color: '#c9a095', roughness: 0.4},
   asfaltoPatio: {nombre: 'Asfalto_patio', color: '#6f6f70', sinSombra: true},
   tabiqueOscuro: {nombre: 'Testero_tabique_oscuro', color: '#6b4a3e', textura: 'ladrillo'},
@@ -161,9 +165,9 @@ export async function abrirObra(slug) {
     propios.add(e.id);
     if (!techo) { techo = `azotea_${e.id}`; materiales[techo] = {nombre: 'Azotea', color: tonoAzotea(e.azotea ?? '#b7b0a4'), azotea: true}; }
     const M = [...centroide(e.poligonos[0].exterior), 0], piezas = [];
-    for (const {exterior} of e.poligonos) {
-      const p = exterior.map(q => aLocal(M, q));
-      piezas.push(['s', muro, p, 0, alto], ['s', techo, p, alto, 0.05]);
+    for (const {exterior, interiores = []} of e.poligonos) {
+      const p = exterior.map(q => aLocal(M, q)), patios = interiores.map(h => h.map(q => aLocal(M, q))), h = patios.length ? [patios] : [];
+      piezas.push(['s', muro, p, 0, alto, ...h], ['s', techo, p, alto, 0.05, ...h], ...patios.flatMap(a => [['s', 'pisoPatio', a, 0.05, 0.06], ...a.map((q, i) => ['k', remate, ...q, alto, ...a[(i + 1) % a.length], alto, 0.2, 0.3])]));
       if (pretil) p.forEach((a, i) => { const b = p[(i + 1) % p.length]; if (dist(a, b) > 0.05) piezas.push(['k', remate, ...a, alto, ...b, alto, 0.26, pretil]); });
     }
     obra.grupo(`${e.id}-cuerpo`, {...meta, marco: M, edificio: e.id}, piezas);
@@ -221,6 +225,13 @@ export function cinta({u0, u1, v, d}, {y0 = 0, pisos = 1, piso = N, vano = 4.6, 
   ];
   if (travesano) s.push(['q', marco, c, e(0.07), y0 + travesano, L, 0.05, d, rep]);
   if (columna) s.push(['c', marco, u0, e(0.14), y0, columna, columna, pisos * piso, [n + 1, b]]);
+  return s;
+}
+/** Muro liso de concreto con ventanas corridas remetidas, como los edificios de la ENCB Zacatenco. */
+export function franjas({u0, u1, v, d}, {y0 = 0, pisos = 1, piso = N, vano = 9, muro = 'concretoClaro', antepecho = 1.15, alto = 1.35} = {}) {
+  const L = u1 - u0, c = (u0 + u1) / 2, n = Math.max(1, Math.round(L / vano)), b = L / n, e = k => v + d * k, w = b - 1.5, m = Math.max(1, Math.round(w / 1.6)), s = [['q', muro, c, e(0.03), y0, L, pisos * piso, d]];
+  if (w > 1) s.push(['c', 'vidrio', u0 + b / 2, e(0.02), y0 + antepecho, w, 0.1, alto, [n, b, pisos, piso]], ['l', 'junta', u0 + b / 2, e(0.12), y0 + antepecho - 0.1, w + 0.2, 0.2, 0.1, [n, b, pisos, piso]], ['l', 'junta', u0 + b / 2, e(0.12), y0 + antepecho + alto, w + 0.2, 0.2, 0.1, [n, b, pisos, piso]]);
+  for (let i = 1; w > 1 && i < m; i++) s.push(['q', 'acero', u0 + (b - w) / 2 + w * i / m, e(0.09), y0 + antepecho, 0.06, alto, d, [n, b, pisos, piso]]);
   return s;
 }
 /** Paño ciego entre perfiles, con juntas claras por piso. */

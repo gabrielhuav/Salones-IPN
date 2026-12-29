@@ -11,8 +11,25 @@
    "S2": [
     19.501026,
     -99.145318
+   ],
+   "S60a": [
+    19.4995,
+    -99.14467
+   ],
+   "S60b": [
+    19.49902,
+    -99.1456
+   ],
+   "S60c": [
+    19.49962,
+    -99.14608
+   ],
+   "S120": [
+    19.5005,
+    -99.1447
    ]
-  }
+  },
+  "nota": "Las vistas S60 abarcan 63 m y la S120 abarca 127 m; se usaron en los lugares importantes. Las demás abarcan 253 m."
  },
  "calle": {
   "C1": {
@@ -24,5 +41,14 @@
    "fecha": "2025-01",
    "tipo": "Street View"
   }
- }
+ },
+ "fotos": [
+  {
+   "sitio": "Bing Imágenes",
+   "busqueda": "ENCB IPN unidad Zacatenco edificio fachada Wilfrido Massieu",
+   "fecha": "2026-12-29",
+   "se_vio": "Entrada con banda dorada y muro con el nombre, edificio Farmacia, plaza, escultura verde y una torre redonda",
+   "uso": "sólo para mirar; no se guardan"
+  }
+ ]
 }

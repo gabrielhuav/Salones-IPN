@@ -5,16 +5,16 @@
    "Se ajustó el tono."
   ],
   "edificio-15": [
-   "Edificio 15: azotea gris rosada con torres redondas de escalera y un patio alargado al centro.",
-   "Se ajustó el tono. Pendiente: el patio central no se abre en el modelo."
+   "Edificio 15: dos barras paralelas de tres niveles, patio abierto al centro y una torre redondeada con domo en cada extremo.",
+   "Se rehízo la forma: se abrió el patio, se separaron las barras y se añadieron torres, domos y fachada de ventanas remetidas."
   ],
   "edificio-14": [
-   "Edificio 14: azotea gris rosada con torres redondas de escalera y un patio alargado al centro.",
-   "Se ajustó el tono. Pendiente: el patio central no se abre en el modelo."
+   "Edificio 14: dos barras paralelas de tres niveles, patio abierto al centro con carpa y sombrillas y una torre redondeada con domo en cada extremo.",
+   "Se rehízo la forma: se abrió el patio, se separaron las barras y se añadieron torres, domos y fachada de ventanas remetidas."
   ],
   "edificio-7": [
-   "Edificio 7, de cuatro alas: azotea gris rosada.",
-   "Se ajustó el tono."
+   "Farmacia: concreto claro, ventanas corridas remetidas y esquina redondeada ciega con el nombre y ventanas redondas.",
+   "Se rehízo la fachada y se redondeó la esquina. Pendiente: una escalera curva de color coral se ve en fotos, pero no se sabe en qué ala."
   ],
   "servicios-8-13": "Servicios: techos claros acanalados.",
   "cafeteria-3": "Cafetería: cubierta blanca de cuatro aguas.",
@@ -30,13 +30,22 @@
   "aula-30": "Aulas provisionales de techo crema, en hileras. El modelo ya coincide.",
   "aula-31": "Aulas provisionales de techo crema, en hileras. El modelo ya coincide.",
   "gradas": "Gradas metálicas a los lados de una cancha de tierra.",
-  "palapas-4": "Palapas de color naranja.",
-  "palapas-5": "Palapas y sombrillas claras.",
+  "palapas-4": [
+   "Sombrillas color arena sobre placas claras.",
+   "Eran de palma; se cambió la forma y el tono de la sombrilla."
+  ],
+  "palapas-5": [
+   "Sombrillas blancas en el jardín poniente.",
+   "Eran de palma; se cambiaron por sombrillas blancas."
+  ],
   "plancha-18": [
    "Plancha con cubierta roja.",
    "La cubierta salía gris; se puso roja."
   ],
-  "portico-entrada": "Cubierta curva de concreto en la entrada. El modelo ya la tiene.",
+  "portico-entrada": [
+   "Entrada: cubierta ondulada con banda dorada, columnas gruesas y muro curvo con el nombre en letras doradas.",
+   "Se rehízo la cubierta y se añadieron el muro con el nombre y el emblema."
+  ],
   "osm-overture-87e5141e": [
    "Jardín pequeño con piso rojizo, no un edificio.",
    "Pendiente: el modelo dibuja aquí una construcción que parece error de la detección automática."
@@ -106,7 +115,63 @@
    ],
    "nota": [
     "Terreno cubierto por vegetación densa.",
-    "Pendiente: el modelo lo muestra como pasto."
+    "El modelo lo mostraba como pasto; se añadió matorral, repartido a modo de ilustración."
+   ]
+  },
+  {
+   "punto": [
+    -48.5,
+    133
+   ],
+   "poligono": [
+    [
+     -62,
+     124
+    ],
+    [
+     -40,
+     133
+    ],
+    [
+     -37,
+     146
+    ],
+    [
+     -60,
+     138
+    ]
+   ],
+   "nota": [
+    "Piso de losetas claras con líneas rojas detrás de la entrada, con una escultura verde.",
+    "Se añadieron las losetas y la escultura, simplificada y con lugar estimado."
+   ]
+  },
+  {
+   "punto": [
+    -50,
+    90
+   ],
+   "poligono": [
+    [
+     -44,
+     30
+    ],
+    [
+     -75,
+     110
+    ],
+    [
+     -40,
+     125
+    ],
+    [
+     -2,
+     50
+    ]
+   ],
+   "nota": [
+    "Plaza grande de losas de concreto, con retícula clara.",
+    "El piso era liso; se añadió la retícula."
    ]
   }
  ],
@@ -117,14 +182,14 @@
   "ENZ-075b": {
    "street_view": "visible",
    "vista_calle": "C1",
-   "observado": "Cubierta curva de concreto sobre columnas, reja y letrero de la escuela.",
-   "cambio": ""
+   "observado": "Cubierta ondulada con banda dorada sobre columnas, reja y muro con el nombre de la escuela.",
+   "cambio": "Se rehízo la cubierta y se añadió el muro con el nombre."
   },
   "ENZ-075d": {
    "street_view": "visible",
    "vista_calle": "C1",
-   "observado": "Cubierta curva de concreto sobre columnas, reja y letrero de la escuela.",
-   "cambio": ""
+   "observado": "Cubierta ondulada con banda dorada sobre columnas, reja y muro con el nombre de la escuela.",
+   "cambio": "Se rehízo la cubierta y se añadió el muro con el nombre."
   },
   "ENZ-075a": {
    "street_view": "parcial",
@@ -134,7 +199,7 @@
    "street_view": "visible",
    "vista_calle": "C1",
    "observado": "Jardinera con piedras y placa IPN junto a la entrada. Reja guinda y tres cipreses en la banqueta.",
-   "cambio": "Pendiente: los cipreses de la banqueta no se dibujan."
+   "cambio": "Se añadieron los tres cipreses y la jardinera con placa; lugar estimado."
   },
   "ENZ-093": {
    "street_view": "parcial",

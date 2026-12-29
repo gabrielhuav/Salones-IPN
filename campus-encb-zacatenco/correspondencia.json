@@ -1,7 +1,11 @@
 {
  "fuente": "Croquis oficial «Mapa de ubicación ENCB Zacatenco» (programa de inducción, agosto de 2026): los números del croquis se asignaron a las huellas de OSM por forma, orden y vecindad.",
- "tonos": {"estacionamiento": "#8b8780"},
- "tonosSuperficies": {"way/1312941990": "#82807d"},
+ "tonos": {
+  "estacionamiento": "#8b8780"
+ },
+ "tonosSuperficies": {
+  "way/1312941990": "#82807d"
+ },
  "edificios": [
   {
    "id": "edificio-33",
@@ -23,7 +27,27 @@
    ],
    "detalle": "Salones y Unidad de Informática (UDI). Es el más al norte de los dos edificios gemelos.",
    "nota": "OSM lo nombra «Microbiología»; el croquis oficial de 2026 lo rotula como aulas y manda.",
-   "azotea": "#a98a80"
+   "azotea": "#a98a80",
+   "patios": [
+    [
+     [
+      52.08,
+      3.83
+     ],
+     [
+      78.77,
+      16.16
+     ],
+     [
+      74.24,
+      25.97
+     ],
+     [
+      47.55,
+      13.63
+     ]
+    ]
+   ]
   },
   {
    "id": "edificio-14",
@@ -33,7 +57,27 @@
     "way/293808386"
    ],
    "detalle": "Departamento de Ingeniería en Sistemas Ambientales, salón de seminarios y laboratorio de cómputo. La biblioteca (14A) ocupa la esquina suroeste.",
-   "azotea": "#a98a80"
+   "azotea": "#a98a80",
+   "patios": [
+    [
+     [
+      27.05,
+      57.99
+     ],
+     [
+      53.74,
+      70.32
+     ],
+     [
+      49.21,
+      80.12
+     ],
+     [
+      22.52,
+      67.79
+     ]
+    ]
+   ]
   },
   {
    "id": "edificio-7",
