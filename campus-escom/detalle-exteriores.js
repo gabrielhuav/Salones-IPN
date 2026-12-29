@@ -5,6 +5,7 @@
 import {BASE_ROUTES} from 'route-data';
 import {normalFuera} from 'detalle-edificios';
 import {construirExplanada} from 'explanada-escom';
+import {contornoDibujado, juntoALaAvenida, tramosReja} from 'reja-escom';
 
 const NEGRO = '#2b2f31', CONCRETO = '#c9c6bb', CLARO = '#dedbd0', MADERA = '#94673f', BLANCO = '#f2f0e8', AMARILLO = '#d9a92e', AZUL = '#1f5f86', GUINDA = '#7a1f3d', OCRE = '#dbbc68', ROJO = '#b04a3c', GUINDA_REJA = '#741d3c', TIERRA = '#7b6549';
 const VERDES = ['#3f6b3b', '#4c7a43', '#5d8a4c', '#376138'], FLOR = ['#c2417c', '#e0b13a', '#efe9dc', '#b8433d'];
@@ -18,17 +19,26 @@ export function ladosDePuente(b, puentes) {
     sal[s] = sal[s].flatMap(([p, c]) => [[p, Math.min(c, h[0])], [Math.max(p, h[1]), c]].filter(t => t[1] - t[0] > .1)); if (h[1] > L / 2 - .1) { sal.cierre = s; sal[-s].at(-1)[1] = L / 2 - .045; } }
   return sal;
 }
+/** Mesas con sombrilla de un área de estudio: tres hileras al tresbolillo a lo largo del área, como se ven en el satélite de 2026. [x, z, giro]; ninguna sobre un andador. */
+export function mesasDeEstudio(p, andadores) {
+  let k = 0, L = 0; p.forEach((a, i) => { const b = p[(i + 1) % p.length], l = Math.hypot(b[0] - a[0], b[1] - a[1]); if (l > L) { L = l; k = i; } });
+  const a = p[k], b = p[(k + 1) % p.length], u = [(b[0] - a[0]) / L, (b[1] - a[1]) / L], c = p.reduce((s, q) => [s[0] + q[0] / p.length, s[1] + q[1] / p.length], [0, 0]), lados = p.map((q, i) => [q, p[(i + 1) % p.length]]);
+  const d = ([x, z], [q, r]) => { const dx = r[0] - q[0], dz = r[1] - q[1], t = Math.max(0, Math.min(1, ((x - q[0]) * dx + (z - q[1]) * dz) / (dx * dx + dz * dz || 1))); return Math.hypot(x - q[0] - t * dx, z - q[1] - t * dz); };
+  const dentro = ([x, z]) => lados.reduce((v, [q, r]) => (q[1] > z) !== (r[1] > z) && x < (r[0] - q[0]) * (z - q[1]) / (r[1] - q[1]) + q[0] ? !v : v, false), mesas = [];
+  for (const [i, f] of [-1, 0, 1].entries()) for (let n = -4; n <= 4; n++) { const s = (n + (i === 1 ? .5 : 0)) * 6.4, q = [c[0] + u[0] * s - u[1] * f * 4.4, c[1] + u[1] * s + u[0] * f * 4.4]; if (dentro(q) && lados.every(l => d(q, l) > 1.85) && !andadores.some(w => w.slice(1).some((r, j) => d(q, [w[j], r]) < 2.9))) mesas.push([...q, Math.atan2(u[1], u[0])]); }
+  return mesas;
+}
 export function crearDetalleExteriores({taller, data, world, X, Z}) {
   const yaw = data.campusYaw, m = p => [X(p[0]), Z(p[1])], poli = ps => ps.map(m), abiertas = {}, omitidas = {};
   const andadores = data.walkways.map(poli), edificios = data.buildings.flatMap(b => b.polygons.map(poli)), canchas = data.courts.map(poli), plazas = data.plazas.map(p => poli(p.polygon)), estudio = data.studyAreas.map(a => poli(a.polygon)), autos = data.parkingPolygons.map(p => poli(p.polygon));
-  const predio = poli(data.site), nodo = new Map(BASE_ROUTES.nodos.map(n => [n.id, n])), rutas = BASE_ROUTES.aristas.map(a => [nodo.get(a.de), nodo.get(a.a)]).filter(r => r[0] && r[1]).map(([a, b]) => [[a.x, a.z], [b.x, b.z]]);
+  const AV = (t, r) => juntoALaAvenida(data, t, r), predio = poli(contornoDibujado(data)), rejas = tramosReja(data), nodo = new Map(BASE_ROUTES.nodos.map(n => [n.id, n])), rutas = BASE_ROUTES.aristas.map(a => [nodo.get(a.de), nodo.get(a.a)]).filter(r => r[0] && r[1]).map(([a, b]) => [[a.x, a.z], [b.x, b.z]]);
   const dentro = (x, z, p) => { let v = false; for (let i = 0, j = p.length - 1; i < p.length; j = i++) { const a = p[i], b = p[j]; if ((a[1] > z) !== (b[1] > z) && x < (b[0] - a[0]) * (z - a[1]) / (b[1] - a[1]) + a[0]) v = !v; } return v; };
   const aTramo = (x, z, [a, b]) => { const dx = b[0] - a[0], dz = b[1] - a[1], t = Math.max(0, Math.min(1, ((x - a[0]) * dx + (z - a[1]) * dz) / (dx * dx + dz * dz || 1))); return Math.hypot(x - a[0] - t * dx, z - a[1] - t * dz); };
   const aBorde = (x, z, p) => Math.min(...p.map((a, i) => aTramo(x, z, [a, p[(i + 1) % p.length]])));
   const aLinea = (x, z, l) => { let d = Infinity; for (let i = 1; i < l.length; i++) d = Math.min(d, aTramo(x, z, [l[i - 1], l[i]])); return d; };
   const aRuta = (x, z) => Math.min(...rutas.map(r => aTramo(x, z, r))), en = (x, z, ps, r = 0) => ps.some(p => dentro(x, z, p) || (r && aBorde(x, z, p) < r));
   /** ¿Cabe una pieza de radio r sin tocar rutas, andadores, edificios, canchas ni cajones? */
-  const libre = (x, z, r, {plaza = true, auto = false, ruta = .62} = {}) => dentro(x, z, predio) && aBorde(x, z, predio) > r + .25 && aRuta(x, z) > r + ruta && !andadores.some(l => aLinea(x, z, l) < 1.25 + r) && !en(x, z, edificios, r + .15) && !en(x, z, canchas, r + .1) && (auto || !en(x, z, autos, r)) && (plaza || !en(x, z, plazas, r));
+  const libre = (x, z, r, {plaza = true, auto = false, ruta = .62} = {}) => dentro(x, z, predio) && aBorde(x, z, predio) > r + .25 && !rejas.some(t => aTramo(x, z, t) < r + .3) && aRuta(x, z) > r + ruta && !andadores.some(l => aLinea(x, z, l) < 1.25 + r) && !en(x, z, edificios, r + .15) && !en(x, z, canchas, r + .1) && (auto || !en(x, z, autos, r)) && (plaza || !en(x, z, plazas, r));
   const zona = (n, nombre, evidencia, fuente) => abiertas[n] ||= taller.zona(n, nombre, world, {evidencia, fuente});
   const encimado = (x, zz, r) => taller.estorbos.some(e => dentro(x, zz, e.p) || aBorde(x, zz, e.p) < r + .25) || taller.reservas.some(q => Math.hypot(q[0] - x, q[1] - zz) < q[2] + r);
   /** Dibuja una pieza en (x, zz) o en el lugar libre más próximo (hasta 4,5 m); si no hay, la omite y lo cuenta. */
@@ -64,7 +74,7 @@ export function crearDetalleExteriores({taller, data, world, X, Z}) {
     andadores.forEach((l, k) => { const otros = andadores.filter((_, j) => j !== k), roja = k === 0 || k === 12;
       for (let i = 1; i < l.length; i++) { const [a, b] = [l[i - 1], l[i]], L = Math.hypot(b[0] - a[0], b[1] - a[1]), g = Math.atan2(b[0] - a[0], b[1] - a[1]), n = Math.round(L / 1.2);
         for (let j = 0; j < n; j++) { const t = (j + .5) / n, x = a[0] + (b[0] - a[0]) * t, q = a[1] + (b[1] - a[1]) * t; if (en(x, q, canchas) || en(x, q, plazas) || en(x, q, estudio)) continue; const z = abiertas[cerca(x, q)]; if (!z) continue; z.marco(x, 0, q, g);
-          if (en(x, q, autos)) { z.losa('Franja_de_cruce_peatonal', 0, .333, 0, 2.3, .5, 'pintura', BLANCO); continue; }
+          if (en(x, q, autos)) { for (const s of [-1, 1]) z.losa('Raya_de_paso_peatonal', s * 1.1, .262, 0, .14, L / n + .02, 'pintura', '#e6cf86'); continue; } // en el piso real son dos rayas claras, no una cebra
           if (otros.some(o => aLinea(x, q, o) < 1.3)) continue;
           z.losa('Junta_de_andador', 0, .325, 0, 2.36, .045, 'concreto', roja ? '#9d7d72' : '#a3977f'); if (roja) z.losa('Junta_de_andador', 0, .324, 0, .04, L / n, 'concreto', '#9d7d72');
           if (Math.min(t * L, L - t * L) > .8 || (i === 1 && t < .5) || (i === l.length - 1 && t > .5)) for (const s of [-1, 1]) { const ex = x + Math.cos(g) * s * 1.29, ez = q - Math.sin(g) * s * 1.29; if (otros.some(o => aLinea(ex, ez, o) < 1.36) || aRuta(ex, ez) < .8 || en(ex, ez, edificios, .2) || en(ex, ez, plazas, .3) || en(ex, ez, autos)) continue; z.caja('Guarnicion_de_andador', s * 1.29, .31, 0, .16, .2, L / n + .02, 'concreto', '#dcd8cb'); } }
@@ -130,7 +140,8 @@ export function crearDetalleExteriores({taller, data, world, X, Z}) {
     for (const [x, q, s] of [[22, -123, 1.3], [24.6, -121.4, 1], [21, -120.2, 1.1], [44, -113.4, 1.2], [46.6, -112, 1], [60, -106.6, 1.2], [58, -108.6, .9], [34, -108, 1.1]]) maguey(x, q, s)(z); for (const [x, q] of [[23.2, -121.6], [45, -111.6], [59.4, -108]]) piedra(x, q, 1.3)(z);
     for (const [x, q] of [[19.6, -117], [30, -112.4], [40, -106.4], [52, -102.6]]) topiario(x, q, 2)(z); for (const [x, q] of [[26, -114.6], [37, -109.4], [47.6, -104.6]]) flores(x, q, 1.1)(z); for (const [x, q] of [[19.2, -112], [33, -106.6], [55, -105]]) farol(x, q)(z);
     banca(22.8, -110.4, yaw + Math.PI)(z); banca(36, -105, yaw + Math.PI)(z); botes(28.4, -108, yaw + Math.PI)(z); for (const [x, q] of [[13, -133], [10.6, -128], [8.2, -123]]) cipres(x, q, 5.2)(z);
-    z.marco(); z.poligono('Plazoleta_adoquinada_junto_a_la_avenida', [[20.4, -160.6], [78, -121.8], [72.6, -108.8], [19.4, -133.6]], .15, 'concreto', '#8b7c74'); // vista en Street View (ene 2025) y satélite; contorno aproximado
+    z.marco(); z.poligono('Plazoleta_adoquinada_junto_a_la_avenida', [AV(26, .3), AV(94, .3), AV(94, 9.5), AV(26, 9.6)], .15, 'concreto', '#8b7c74'); // entre la banqueta y la reja, vista en Street View (ene 2025) y satélite; contorno aproximado
+    z.poligono('Paso_a_la_puerta_de_la_avenida', [AV(125.6, .2), AV(128.8, .2), AV(132, 10.4), AV(128.8, 10.4)], .152, 'concreto', '#c9c2b2'); // banqueta de OSM way/1063751727
   }
   function accesoVehicular() {
     const z = zona('05', 'Acceso_vehicular_y_reja', 'documentada', FUENTE_REJA), a = m(data.site[1]), b = m(data.site[2]), L = Math.hypot(b[0] - a[0], b[1] - a[1]), g = -Math.atan2(b[1] - a[1], b[0] - a[0]), t = 10.1; // vano de 9 m centrado en el nodo GOBIERNO
@@ -148,8 +159,8 @@ export function crearDetalleExteriores({taller, data, world, X, Z}) {
   // ───── Áreas de estudio y barra de café ─────
   function areaEstudio(n, nombre, k, evidencia, fuente, extra) {
     const z = zona(n, nombre, evidencia, fuente), p = estudio[k], xs = p.map(q => q[0]), zs = p.map(q => q[1]), norte = k === 0;
-    // Mesas ya existentes (misma cuadrícula de architecture.js): apoyos, contactos y sombra.
-    for (let x = Math.min(...xs) + 3; x < Math.max(...xs) - 2; x += 5.5) for (let q = Math.min(...zs) + 3; q < Math.max(...zs) - 2; q += 5.5) { if (!dentro(x, q, p) || andadores.some(l => aLinea(x, q, l) < 2.4)) continue; z.marco(x, 0, q, 0); z.reservar(0, 0, 2.2);
+    // Las mismas mesas que dibuja architecture.js: apoyos, contactos y sombra.
+    for (const [x, q, giro] of mesasDeEstudio(p, andadores)) { z.marco(x, 0, q, -giro); z.reservar(0, 0, 2.2);
       z.caja('Contactos_en_mesa', 0, norte ? .9 : .9, .3, .3, .09, .12, 'pintura', AMARILLO, null, true); if ((Math.round(x + q) & 1) === 0) { z.caja('Computadora', -.2, .885, -.25, .34, .025, .24, 'pintura', '#4b5052', null, true); z.caja('Pantalla', -.2, 1, -.38, .34, .22, .02, 'pintura', '#7fa7bd', [-.25, 0, 0], true); } z.cilindro('Base_de_mastil', 0, .34, 0, .3, .34, .1, 'concreto', CONCRETO, 10); }
     z.marco(); const c = p.reduce((s, q) => [s[0] + q[0] / p.length, s[1] + q[1] / p.length], [0, 0]);
     p.forEach((a, i) => { const b = p[(i + 1) % p.length], nf = normalFuera(p, i), d = .55; seto(z, [a[0] + nf[0] * d, a[1] + nf[1] * d], [b[0] + nf[0] * d, b[1] + nf[1] * d], {h: .7}); const l = Math.hypot(b[0] - a[0], b[1] - a[1]); for (let s = 5; s < l - 2; s += 9) { const t = s / l; farol(a[0] + (b[0] - a[0]) * t + nf[0] * 1.35, a[1] + (b[1] - a[1]) * t + nf[1] * 1.35)(z); } });
@@ -225,7 +236,7 @@ export function crearDetalleExteriores({taller, data, world, X, Z}) {
     for (let i = 1; i < rayas.length; i++) { const [a, b] = [rayas[i - 1], rayas[i]], ancho = Math.hypot(b[0][0] - a[0][0], b[0][1] - a[0][1]); if (ancho > 9) continue; const k = Math.max(1, Math.round(ancho / 2.6)), u = [a[1][0] - a[0][0], a[1][1] - a[0][1]], l = Math.hypot(...u), g = Math.atan2(u[0], u[1]);
       for (let j = 0; j < k; j++) { const t = (j + .5) / k, x = a[0][0] + (b[0][0] - a[0][0]) * t, q = a[0][1] + (b[0][1] - a[0][1]) * t; z.marco(x, 0, q, g); if (encontrados) { z.caja('Tope_de_cajon', 0, .31, l / 2 - .28, 1.7, .15, .16, 'concreto', '#cfccc0'); z.caja('Tope_de_cajon', 0, .31, l / 2 + .28, 1.7, .15, .16, 'concreto', '#cfccc0'); z.texto('Numero_de_cajon', String(n++), 0, .276, .55, .42, 'pintura', '#ded1a1', [-Math.PI / 2, 0, 0]); z.texto('Numero_de_cajon', String(n++), 0, .276, l - .55, .42, 'pintura', '#ded1a1', [-Math.PI / 2, 0, 0]); } else { z.caja('Tope_de_cajon', 0, .31, .42, 1.7, .15, .16, 'concreto', '#cfccc0'); z.texto('Numero_de_cajon', String(n++), 0, .276, l - .5, .42, 'pintura', '#ded1a1', [-Math.PI / 2, 0, 0]); }
         if (j) { z.marco(a[0][0] + (b[0][0] - a[0][0]) * j / k, 0, a[0][1] + (b[0][1] - a[0][1]) * j / k, g); z.losa('Raya_intermedia_de_cajon', 0, .272, l / 2, .08, l, 'pintura', '#ded1a1'); } } } z.marco(); return n; }
-  function guarnicion(z, a, b, nf, d = .12) { const L = Math.hypot(b[0] - a[0], b[1] - a[1]), n = Math.round(L / 2), g = -Math.atan2(b[1] - a[1], b[0] - a[0]); for (let i = 0; i < n; i++) { const t = (i + .5) / n, x = a[0] + (b[0] - a[0]) * t - nf[0] * d, q = a[1] + (b[1] - a[1]) * t - nf[1] * d; if (aRuta(x, q) < 1.6 || andadores.some(l => aLinea(x, q, l) < 1.7) || en(x, q, edificios) || !dentro(x, q, poli(data.site))) continue; z.marco(x, 0, q, g); z.caja('Guarnicion_amarilla', 0, .28, 0, L / n - .04, .22, .2, 'pintura', i % 2 ? AMARILLO : '#e4e0d2'); } z.marco(); }
+  function guarnicion(z, a, b, nf, d = .12) { const L = Math.hypot(b[0] - a[0], b[1] - a[1]), n = Math.round(L / 2), g = -Math.atan2(b[1] - a[1], b[0] - a[0]); for (let i = 0; i < n; i++) { const t = (i + .5) / n, x = a[0] + (b[0] - a[0]) * t - nf[0] * d, q = a[1] + (b[1] - a[1]) * t - nf[1] * d; if (aRuta(x, q) < 1.6 || Math.hypot(x - 107, q + 12.9) < 4.4 || Math.hypot(x - 113, q + 10.4) < 4.6 || andadores.some(l => aLinea(x, q, l) < 1.7) || en(x, q, edificios) || !dentro(x, q, poli(data.site))) continue; z.marco(x, 0, q, g); z.caja('Guarnicion_amarilla', 0, .28, 0, L / n - .04, .22, .2, 'pintura', i % 2 ? AMARILLO : '#e4e0d2'); } z.marco(); }
   function flecha(z, x, q, g, s = 1) { z.marco(x, 0, q, g); z.losa('Flecha_de_circulacion', 0, .274, -.7 * s, .22 * s, 2 * s, 'pintura', BLANCO); z.poligono('Punta_de_flecha', [[-.5 * s, .3 * s], [.5 * s, .3 * s], [0, 1.3 * s]], .274, 'pintura', BLANCO); z.marco(); }
   function azul(z, a, b) { const u = [a[1][0] - a[0][0], a[1][1] - a[0][1]], l = Math.min(5, Math.hypot(...u)), g = Math.atan2(u[0], u[1]), c = [(a[1][0] + b[1][0]) / 2, (a[1][1] + b[1][1]) / 2]; z.marco(c[0], 0, c[1], g); simbolo(z, -l / 2, 3.3, l); z.marco(); }
   function simbolo(z, q, w, l) { z.losa('Cajon_azul', 0, .271, q, w, l, 'pintura', '#2f6fb0'); z.losa('Simbolo_accesible', 0, .275, q - .55, .3, .3, 'pintura', BLANCO, .78); trazo(z, [[0, q - .35], [0, q + .25], [.45, q + .25], [.62, q + .75]], .275, .11, BLANCO); trazo(z, arco(-.05, q + .35, .52, .9, 5.2, 14), .275, .1, BLANCO); }
@@ -282,10 +293,13 @@ export function crearDetalleExteriores({taller, data, world, X, Z}) {
     const z = zona('48', 'Estacionamiento_oriente_norte', 'documentada', 'Arbolado observado en Esri z19 (17 dic 2026) sobre la franja oriente; Plan 2020, pp. 26–28 (guarnición amarilla y cajones azules junto a la salida); contorno de isletas, topes, números y flechas ilustrativos'), s = zona('49', 'Estacionamiento_sur_y_terreno', 'documentada', 'Cajones del modelo base y arbolado observado en Esri z19 (17 dic 2026); isletas, topes, alumbrado y piezas de jardín ilustrativos'), r = data.parkingStalls.EST_E.map(poli), pon = r.filter((_, i) => i % 2 === 0), ori = r.filter((_, i) => i % 2).map(([a, b]) => [b, a]); // rayas alternadas poniente/oriente
     const mitad = l => l[0][1] < 14; let n = 21; for (const f of [pon, ori.map(([a, b]) => [b, a])]) { n = cajones(z, f.filter(mitad), false, n); n = cajones(s, f.filter((l, i) => !mitad(l) || !mitad(f[Math.min(i + 1, f.length - 1)])), false, n); }
     // Manzanas entre los carriles de OSM (vías 83450074, 189156256–189156259, 883759250 y 883789811): pasto al centro y cajones en ángulo.
-    isla(z, [[117.4, -34.8], [122.6, -33], [99.6, 13.8], [93, 13.4]]); isla(s, [[92, 15.4], [98.8, 15.4], [74, 63.4], [67.4, 65]]);
+    isla(z, [[117.4, -34.8], [122.6, -33], [113.3, -14.1], [108, -16.3]]); isla(z, [[110.1, -7.7], [99.6, 13.8], [93, 13.4], [104.8, -9.9]]); // el hueco es la entrada desde la calle interna isla(s, [[92, 15.4], [98.8, 15.4], [74, 63.4], [67.4, 65]]);
     [[[89.1, -55.5], [113.4, -44.6], [102.2, -14.9], [72.7, -27.7]], [[72.7, -27.7], [102.2, -14.9], [88.7, 14.1], [59.6, 1.6]], [[59.6, 1.6], [88.7, 14.1], [75.6, 43.1], [46.5, 30]], [[46.5, 30], [75.6, 43.1], [62.7, 69], [34, 57.6]]].forEach((q, k) => manzana(k < 2 ? z : s, q));
+    // Fila del extremo sur, de cara al terreno (satélite de 2026); número de cajones aproximado.
+    { const [b, a] = [autos[0][0], autos[0][1]], L = Math.hypot(b[0] - a[0], b[1] - a[1]), u = [(b[0] - a[0]) / L, (b[1] - a[1]) / L], d = [u[1], -u[0]]; s.marco();
+      for (let t = 4; t < L - 5; t += 2.6) { const x = a[0] + u[0] * (t + 1.3) + d[0] * 3.1, q = a[1] + u[1] * (t + 1.3) + d[1] * 3.1; s.losa('Raya_de_cajon_sur', a[0] + u[0] * t + d[0] * 3.1, .272, a[1] + u[1] * t + d[1] * 3.1, .12, 4.8, 'pintura', '#e0b93a', Math.atan2(d[0], d[1])); if (Math.hypot(x - 30, q - 70.6) > 2.6 && Math.hypot(x - 60.4, q - 78) > 2.6) (taller.cajones ??= []).push({x, z: q, dx: d[0], dz: d[1]}); } }
     const p = autos[0]; p.forEach((a, i) => { const b = p[(i + 1) % p.length], nf = normalFuera(p, i), c = (a[1] + b[1]) / 2; guarnicion(c < 14 && i !== 1 ? z : s, a, b, nf); });
-    for (const [x, q, g] of [[66.2, -13, yaw], [96, -9 + 7, yaw + Math.PI], [96, -44 - 7.6, yaw + 1.57], [87, -21.3, yaw - 1.57]]) flecha(z, x, q, g, 1.2); for (const [x, q, g] of [[53, 16, yaw], [40.2, 43, yaw], [82, 28.6, yaw + Math.PI], [48, 65, yaw - 1.57]]) flecha(s, x, q, g, 1.2);
+    for (const [x, q, g] of [[66.2, -13, yaw], [96, -9 + 7, yaw + Math.PI], [96, -44 - 7.6, yaw + 1.57], [87, -21.3, yaw - 1.57]]) flecha(z, x, q, g, 1.2); for (const [x, q, g] of [[53, 16, yaw], [40.2, 43, yaw], [82, 28.6, yaw + Math.PI], [48, 65, yaw + 1.57]]) flecha(s, x, q, g, 1.2);
     for (const [x, q] of [[100, -18.4 + 8], [90.6, -30.4], [111, -22]]) reflector(x, q)(z); for (const [x, q] of [[88.4, 24], [78.4, 44], [30, 70.6], [60.4, 78]]) reflector(x, q)(s);
     // Cajones azules junto a la salida peatonal (p. 28).
     for (const [k, e] of [[-1, 0], [0, 1], [1, 2]]) { const x = 66.6 + e * 2.9 * -.435 - 1.2, q = -26 + e * 2.9 * .9; if (en(x, q, autos)) { z.marco(x, 0, q, yaw + 1.5708); simbolo(z, 0, 2.6, 4.8); } } z.marco(); letrero(71, -29.2, yaw + 1.57, ['SALIDA PEATONAL'], {color: '#2b5f3c'})(z, {auto: true});
@@ -297,7 +311,7 @@ export function crearDetalleExteriores({taller, data, world, X, Z}) {
     const c = q.reduce((v, p) => [v[0] + p[0] / 4, v[1] + p[1] / 4], [0, 0]), hacia = (p, k) => [c[0] + (p[0] - c[0]) * k, c[1] + (p[1] - c[1]) * k];
     isla(z, q.map(p => hacia(p, .4)));
     for (const i of [0, 2, 3]) { const a = hacia(q[i], .77), b = hacia(q[(i + 1) % 4], .77), L = Math.hypot(b[0] - a[0], b[1] - a[1]), u = [(b[0] - a[0]) / L, (b[1] - a[1]) / L], m = [(a[0] + b[0]) / 2 - c[0], (a[1] + b[1]) / 2 - c[1]], l = Math.hypot(...m), n = [-m[0] / l, -m[1] / l], d = [n[0] * .87 + u[0] * .5, n[1] * .87 + u[1] * .5];
-      z.marco(); for (let t = 3; t < L - 5; t += 2.9) z.losa('Raya_en_angulo', a[0] + u[0] * t + d[0] * 2.4, .272, a[1] + u[1] * t + d[1] * 2.4, .15, 4.8, 'pintura', '#e0b93a', Math.atan2(d[0], d[1])); }
+      z.marco(); for (let t = 3; t < L - 5; t += 2.9) { if (t + 2.9 < L - 5) (taller.cajones ??= []).push({x: a[0] + u[0] * (t + 1.45) + d[0] * 2.4, z: a[1] + u[1] * (t + 1.45) + d[1] * 2.4, dx: d[0], dz: d[1]}); z.losa('Raya_en_angulo', a[0] + u[0] * t + d[0] * 2.4, .272, a[1] + u[1] * t + d[1] * 2.4, .15, 4.8, 'pintura', '#e0b93a', Math.atan2(d[0], d[1])); } }
     z.marco();
   }
   const elipse = (x, z, a, b, g) => Array.from({length: 18}, (_, i) => { const t = i / 18 * 6.2832, u = Math.cos(t) * a, v = Math.sin(t) * b; return [x + u * Math.cos(g) + v * Math.sin(g), z - u * Math.sin(g) + v * Math.cos(g)]; });

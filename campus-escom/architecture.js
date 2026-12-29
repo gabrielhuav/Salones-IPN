@@ -4,7 +4,7 @@ import {tramosReja} from 'reja-escom';
 import {PUERTAS,TRANSPORTE} from 'accesos-escom';
 import {dibujarReja,dibujarPuertas,dibujarTrolebus} from 'accesos-ipn';
 import {crearDetalleEdificios} from 'detalle-edificios';
-import {crearDetalleExteriores,ladosDePuente} from 'detalle-exteriores';
+import {crearDetalleExteriores,ladosDePuente,mesasDeEstudio} from 'detalle-exteriores';
 import {adoquinado,JARDINERAS} from 'explanada-escom';
 
 // Geometría propia de ESCOM. Niveles documentados; detalles de fachada interpretados de fotografías.
@@ -57,7 +57,7 @@ export function createEscomArchitecture({data,world,X,Z,box,material,meshPoly,li
   const p=b.polygons[0],{frame,width}=facadeFrame(g,'Barra_frente_a_Gestion',p[0],p[3]);
   const depth=Math.hypot(X(p[1][0])-X(p[0][0]),Z(p[1][1])-Z(p[0][1]));
   const left=width*.12,right=width*.88,front=depth*.79,back=depth*.22;
-  box(frame,'Plataforma_barra',width/2,.23,depth/2,width,.12,depth,'#b6b6a7');
+  box(frame,'Plataforma_barra',width/2,.23,depth/2,width,.12,depth,'#c79c89');
   box(frame,'Antepecho_ladrillo',width/2,h*.20,depth/2,right-left,h*.40,front-back,'#a96b52');
   box(frame,'Ventanales_verdes',width/2,h*.57,depth/2,right-left,h*.37,front-back,'#77978d');
   for(const z of [front,back]){
@@ -66,7 +66,7 @@ export function createEscomArchitecture({data,world,X,Z,box,material,meshPoly,li
   }
   box(frame,'Friso_sobre_ventanillas',width/2,h*.81,depth/2,right-left,h*.13,front-back,'#d4d7c8');
   for(const x of [.26,width-.26])for(const z of [.26,depth-.26])box(frame,'Pilar_blanco_del_quiosco',x,h/2,z,.21,h,.21,'#e7e9df');
-  box(frame,'Losa_blanca_en_voladizo',width/2,h,depth/2,width,.34,depth,'#ecebdb');
+  box(frame,'Losa_blanca_en_voladizo',width/2,h,depth/2,width,.34,depth,'#ecebdb');box(frame,'Cubierta_rojiza_de_la_barra',width/2,h+.19,depth/2,width-.3,.05,depth-.3,'#a06f62');
  }
  function publicFront(b,g,p,h){
   const lab=b.id==='LAB';
@@ -141,11 +141,8 @@ export function createEscomArchitecture({data,world,X,Z,box,material,meshPoly,li
  function studyArea(area){
   const south=area.id==='1088051109';
   const p=area.polygon,xs=p.map(q=>X(q[0])),zs=p.map(q=>Z(q[1]));meshPoly(world,p,.28,south?'#a3a79a':'#7f985d','Área_de_estudio');
-  for(let x=Math.min(...xs)+3;x<Math.max(...xs)-2;x+=5.5)for(let z=Math.min(...zs)+3;z<Math.max(...zs)-2;z+=5.5){
-   if(!pointInsideRaw(x+895,z+390,p))continue;
-   // Ninguna mesa sobre un andador (tres del área sur lo tapaban).
-   if(data.walkways.some(w=>w.slice(1).some((q,i)=>{const ax=X(w[i][0]),az=Z(w[i][1]),dx=X(q[0])-ax,dz=Z(q[1])-az,t=Math.max(0,Math.min(1,((x-ax)*dx+(z-az)*dz)/(dx*dx+dz*dz)));return Math.hypot(x-ax-t*dx,z-az-t*dz)<2.4;})))continue;
-   const g=new THREE.Group();g.name='Mesa_exterior';g.position.set(x,0,z);world.add(g);
+  for(const [x,z,giro]of mesasDeEstudio(p.map(q=>[X(q[0]),Z(q[1])]),data.walkways.map(w=>w.map(q=>[X(q[0]),Z(q[1])])))){
+   const g=new THREE.Group();g.name='Mesa_exterior';g.position.set(x,0,z);g.rotation.y=-giro;world.add(g);
    if(south){
     const concrete=material('#d1d4cb');
     function disk(name,r,y,height){const m=new THREE.Mesh(new THREE.CylinderGeometry(r,r,height,24),concrete);m.name=name;m.position.y=y;m.receiveShadow=true;g.add(m);}
@@ -217,7 +214,14 @@ export function createEscomArchitecture({data,world,X,Z,box,material,meshPoly,li
    registerEditable('parking_'+p.id,p.name,'parking',g,{width:Math.max(...xs)-Math.min(...xs),depth:Math.max(...zs)-Math.min(...zs)});
    label(p.name,cx,1,cz,'place');
   }
-  for(const [i,p]of data.walkways.entries())line(world,p.map(q=>[X(q[0]),Z(q[1])]),i===0||i===12?'#c7a79b':'#cfc2a8',2.4,.3);
+  // Donde un andador cruza un estacionamiento no hay losa: sólo las dos rayas del paso peatonal (detalle-exteriores.js).
+  for(const [i,p]of data.walkways.entries()){
+   const color=i===0||i===12?'#c7a79b':'#cfc2a8',enCajones=q=>data.parkingPolygons.some(k=>pointInsideRaw(X(q[0])+895,Z(q[1])+390,k.polygon));
+   for(let k=1;k<p.length;k++){
+    const a=p[k-1],b=p[k],n=Math.ceil(Math.hypot(X(b[0])-X(a[0]),Z(b[1])-Z(a[1]))/.4),en=t=>[a[0]+(b[0]-a[0])*t/n,a[1]+(b[1]-a[1])*t/n];
+    for(let t=0;t<n;){let u=t;while(u<n&&enCajones(en(u+.5))===enCajones(en(t+.5)))u++;if(!enCajones(en(t+.5)))line(world,[en(t),en(u)].map(q=>[X(q[0]),Z(q[1])]),color,2.4,.3);t=u;}
+   }
+  }
   for(const b of data.bridges)for(const level of [1,2]){
    const a=[X(b.a[0]),Z(b.a[1])],p=[X(b.b[0]),Z(b.b[1])],dx=p[0]-a[0],dz=p[1]-a[1],len=Math.hypot(dx,dz),g=new THREE.Group();g.name='Puente_entre_edificios_P'+level;g.position.set((a[0]+p[0])/2,level*H+.2,(a[1]+p[1])/2);g.rotation.y=Math.atan2(dx,dz);world.add(g);
    box(g,'Losa_puente',0,0,0,b.width,.22,len,'#d6d5c8');
@@ -241,7 +245,7 @@ export function createEscomArchitecture({data,world,X,Z,box,material,meshPoly,li
   const sitio=data.site.map(p=>[X(p[0]),Z(p[1])]),reja=dibujarReja(tramosReja(data),{recintos:[sitio]});
   reja.name='Barda_perimetral';reja.userData={evidencia:'ilustrativa',fuente:'Foto «Rejas remodeladas» del IPN (dic 2026). Pasos de OpenStreetMap en Zacatenco. Medidas y continuidad aproximadas.'};
   world.add(reja,dibujarPuertas(PUERTAS));
-  if(TRANSPORTE)world.add(dibujarTrolebus(TRANSPORTE));
+  if(TRANSPORTE){const t=dibujarTrolebus(TRANSPORTE);t.getObjectByName('Trolebus_recorrido')?.removeFromParent();world.add(t);} // la calle ya la dibuja vialidades-escom.js
  }
  return {renderBuilding,environment,taller};
 }

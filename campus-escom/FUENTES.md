@@ -137,3 +137,45 @@ Se quitaron bandas de piso, farolas, macetas, bancas sueltas y barandal porque n
 | Terreno sureste, terreno adoquinado del norte, techumbre y andador ancho | Sin fuente de geometría | Contorno y medidas |
 
 Los tres árboles que Esri mostraba en el terreno sureste ya no aparecen en el satélite de 2026 y se retiraron. También se quitaron dos árboles editables que caían en esa tierra.
+
+## Calles, autos y tráfico, 29 de diciembre de 2026
+
+Segunda revisión de ESCOM que pidió Gabriel. El satélite de Google Maps (2026) y Street View (2024 a 2026) se miraron y se anotaron con palabras; no se calcaron ni se midieron.
+
+| Elemento | Fuente de la posición | Qué es aproximado |
+|---|---|---|
+| Av. Bátiz, Av. Mendizábal, retornos y Corredor Computacional | Ejes de OSM en `campus-zacatenco/red-osm.json`, © colaboradores de OpenStreetMap, ODbL | Anchos, número de carriles, camellón, banquetas, topes y rayas |
+| Entrada al estacionamiento | Vía de servicio 83450088 de OSM. La reja se abre 8 m ahí | Ancho y rampa |
+| Canchas de pasto, estacionamiento de pasto y lugar de motos | Superficies de OSM en `campus-zacatenco/osm.json` | Tono y rayas |
+| Semáforos | Nodos 885837590 y 885837605 de OSM | Tiempos y forma |
+| Paso peatonal de la avenida | Visto junto al acceso; sin fuente de posición exacta | Lugar y ancho |
+| Sombrillas | Áreas de estudio de OSM; giradas y al tresbolillo, como en el satélite | Número y separación |
+| Barra de café | Techo rojizo visto en el satélite | Tono |
+| Autos | Catorce carrocerías con proporciones comunes en México. Sin marcas, emblemas ni un modelo identificable | Mezcla de tipos y colores |
+| Tráfico y peatones | Sentidos de OSM y Línea 8 del trolebús | Todo lo demás: no representa aforos ni horarios |
+
+### Reja de la avenida
+
+El 29 de diciembre Gabriel autorizó recorrerla. Va unos 10 m adentro del lindero y pasa junto a la puerta que OSM registra en el nodo 9770785820 (`access=no`, por eso se dibuja cerrada). En Street View se ve ahí, detrás de adoquín y pasto. Entre esa puerta y las dos esquinas el trazo es aproximado. `data.site` no cambió: sólo se recorta al dibujar la punta norte, donde el lindero caía sobre la calzada. El acceso vehicular dibujado en el lado de Gobierno parece ser, en sitio, la puerta del Corredor Computacional; no se movió.
+
+### Estacionamiento
+
+Lleno deja libre alrededor de un lugar de cada trece, para que entren y salgan autos. Se ocupan los cajones del modelo base, los que rodean las islas y una fila en el extremo sur, vista en el satélite. El número de cajones es aproximado.
+
+### Camino al Metro Politécnico
+
+Gabriel pidió que el mapa llegue a la estación por el andador que rodea al CIC.
+
+| Elemento | Fuente de la posición | Qué es aproximado |
+|---|---|---|
+| Andador | Vía 1063749090 de OSM, desde el acceso de la cafetería hasta Cerrada Venus | Ancho |
+| Banqueta del Eje Central | A 4,3 m del eje de la lateral de OSM | Todo el tramo entre Venus y Diana, con sus dos cruces |
+| Estación, vías y entrada oriente | OSM; vías 217900648, 535042566 y 535042569 | Forma, letreros y trenes |
+| CIC, CIDETEC, centro infantil, gasolinera, agencias y naves | Huellas de Overture Maps `2026-12-16.0` en `entorno-overture.json` | Alturas, colores y equipo. Los negocios van con nombre genérico |
+| Calle Diana, Poniente 152 y Wilfrido Massieu | Overture Maps (OSM) | Ancho |
+
+© colaboradores de OpenStreetMap y Overture Maps Foundation; Microsoft ML Buildings (ODbL 1.0) y Google Open Buildings (CC BY 4.0). [Atribución de Overture](https://docs.overturemaps.org/attribution/).
+
+La ruta sale por el acceso de la cafetería. No está comprobado en campo que siempre esté abierto. El tiempo a pie supone 1,2 m/s. Los pasos del trolebús y del Metro son ilustrativos: no se encontró un horario oficial legible.
+
+El plano 2D, el GLB y la app terminan donde siempre: el tramo hasta el Metro sólo existe en el visor web.
