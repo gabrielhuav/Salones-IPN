@@ -5,6 +5,7 @@
 import {BASE_ROUTES} from 'route-data';
 import {normalFuera} from 'detalle-edificios';
 import {construirExplanada} from 'explanada-escom';
+import {contornoDibujado, juntoALaAvenida, tramosReja} from 'reja-escom';
 
 const NEGRO = '#2b2f31', CONCRETO = '#c9c6bb', CLARO = '#dedbd0', MADERA = '#94673f', BLANCO = '#f2f0e8', AMARILLO = '#d9a92e', AZUL = '#1f5f86', GUINDA = '#7a1f3d', OCRE = '#dbbc68', ROJO = '#b04a3c', GUINDA_REJA = '#741d3c', TIERRA = '#7b6549';
 const VERDES = ['#3f6b3b', '#4c7a43', '#5d8a4c', '#376138'], FLOR = ['#c2417c', '#e0b13a', '#efe9dc', '#b8433d'];
@@ -30,14 +31,14 @@ export function mesasDeEstudio(p, andadores) {
 export function crearDetalleExteriores({taller, data, world, X, Z}) {
   const yaw = data.campusYaw, m = p => [X(p[0]), Z(p[1])], poli = ps => ps.map(m), abiertas = {}, omitidas = {};
   const andadores = data.walkways.map(poli), edificios = data.buildings.flatMap(b => b.polygons.map(poli)), canchas = data.courts.map(poli), plazas = data.plazas.map(p => poli(p.polygon)), estudio = data.studyAreas.map(a => poli(a.polygon)), autos = data.parkingPolygons.map(p => poli(p.polygon));
-  const predio = poli(data.site), nodo = new Map(BASE_ROUTES.nodos.map(n => [n.id, n])), rutas = BASE_ROUTES.aristas.map(a => [nodo.get(a.de), nodo.get(a.a)]).filter(r => r[0] && r[1]).map(([a, b]) => [[a.x, a.z], [b.x, b.z]]);
+  const AV = (t, r) => juntoALaAvenida(data, t, r), predio = poli(contornoDibujado(data)), rejas = tramosReja(data), nodo = new Map(BASE_ROUTES.nodos.map(n => [n.id, n])), rutas = BASE_ROUTES.aristas.map(a => [nodo.get(a.de), nodo.get(a.a)]).filter(r => r[0] && r[1]).map(([a, b]) => [[a.x, a.z], [b.x, b.z]]);
   const dentro = (x, z, p) => { let v = false; for (let i = 0, j = p.length - 1; i < p.length; j = i++) { const a = p[i], b = p[j]; if ((a[1] > z) !== (b[1] > z) && x < (b[0] - a[0]) * (z - a[1]) / (b[1] - a[1]) + a[0]) v = !v; } return v; };
   const aTramo = (x, z, [a, b]) => { const dx = b[0] - a[0], dz = b[1] - a[1], t = Math.max(0, Math.min(1, ((x - a[0]) * dx + (z - a[1]) * dz) / (dx * dx + dz * dz || 1))); return Math.hypot(x - a[0] - t * dx, z - a[1] - t * dz); };
   const aBorde = (x, z, p) => Math.min(...p.map((a, i) => aTramo(x, z, [a, p[(i + 1) % p.length]])));
   const aLinea = (x, z, l) => { let d = Infinity; for (let i = 1; i < l.length; i++) d = Math.min(d, aTramo(x, z, [l[i - 1], l[i]])); return d; };
   const aRuta = (x, z) => Math.min(...rutas.map(r => aTramo(x, z, r))), en = (x, z, ps, r = 0) => ps.some(p => dentro(x, z, p) || (r && aBorde(x, z, p) < r));
   /** ¿Cabe una pieza de radio r sin tocar rutas, andadores, edificios, canchas ni cajones? */
-  const libre = (x, z, r, {plaza = true, auto = false, ruta = .62} = {}) => dentro(x, z, predio) && aBorde(x, z, predio) > r + .25 && aRuta(x, z) > r + ruta && !andadores.some(l => aLinea(x, z, l) < 1.25 + r) && !en(x, z, edificios, r + .15) && !en(x, z, canchas, r + .1) && (auto || !en(x, z, autos, r)) && (plaza || !en(x, z, plazas, r));
+  const libre = (x, z, r, {plaza = true, auto = false, ruta = .62} = {}) => dentro(x, z, predio) && aBorde(x, z, predio) > r + .25 && !rejas.some(t => aTramo(x, z, t) < r + .3) && aRuta(x, z) > r + ruta && !andadores.some(l => aLinea(x, z, l) < 1.25 + r) && !en(x, z, edificios, r + .15) && !en(x, z, canchas, r + .1) && (auto || !en(x, z, autos, r)) && (plaza || !en(x, z, plazas, r));
   const zona = (n, nombre, evidencia, fuente) => abiertas[n] ||= taller.zona(n, nombre, world, {evidencia, fuente});
   const encimado = (x, zz, r) => taller.estorbos.some(e => dentro(x, zz, e.p) || aBorde(x, zz, e.p) < r + .25) || taller.reservas.some(q => Math.hypot(q[0] - x, q[1] - zz) < q[2] + r);
   /** Dibuja una pieza en (x, zz) o en el lugar libre más próximo (hasta 4,5 m); si no hay, la omite y lo cuenta. */
@@ -139,7 +140,8 @@ export function crearDetalleExteriores({taller, data, world, X, Z}) {
     for (const [x, q, s] of [[22, -123, 1.3], [24.6, -121.4, 1], [21, -120.2, 1.1], [44, -113.4, 1.2], [46.6, -112, 1], [60, -106.6, 1.2], [58, -108.6, .9], [34, -108, 1.1]]) maguey(x, q, s)(z); for (const [x, q] of [[23.2, -121.6], [45, -111.6], [59.4, -108]]) piedra(x, q, 1.3)(z);
     for (const [x, q] of [[19.6, -117], [30, -112.4], [40, -106.4], [52, -102.6]]) topiario(x, q, 2)(z); for (const [x, q] of [[26, -114.6], [37, -109.4], [47.6, -104.6]]) flores(x, q, 1.1)(z); for (const [x, q] of [[19.2, -112], [33, -106.6], [55, -105]]) farol(x, q)(z);
     banca(22.8, -110.4, yaw + Math.PI)(z); banca(36, -105, yaw + Math.PI)(z); botes(28.4, -108, yaw + Math.PI)(z); for (const [x, q] of [[13, -133], [10.6, -128], [8.2, -123]]) cipres(x, q, 5.2)(z);
-    z.marco(); z.poligono('Plazoleta_adoquinada_junto_a_la_avenida', [[20.4, -160.6], [78, -121.8], [72.6, -108.8], [19.4, -133.6]], .15, 'concreto', '#8b7c74'); // vista en Street View (ene 2025) y satélite; contorno aproximado
+    z.marco(); z.poligono('Plazoleta_adoquinada_junto_a_la_avenida', [AV(26, .3), AV(94, .3), AV(94, 9.5), AV(26, 9.6)], .15, 'concreto', '#8b7c74'); // entre la banqueta y la reja, vista en Street View (ene 2025) y satélite; contorno aproximado
+    z.poligono('Paso_a_la_puerta_de_la_avenida', [AV(125.6, .2), AV(128.8, .2), AV(132, 10.4), AV(128.8, 10.4)], .152, 'concreto', '#c9c2b2'); // banqueta de OSM way/1063751727
   }
   function accesoVehicular() {
     const z = zona('05', 'Acceso_vehicular_y_reja', 'documentada', FUENTE_REJA), a = m(data.site[1]), b = m(data.site[2]), L = Math.hypot(b[0] - a[0], b[1] - a[1]), g = -Math.atan2(b[1] - a[1], b[0] - a[0]), t = 10.1; // vano de 9 m centrado en el nodo GOBIERNO
@@ -293,6 +295,9 @@ export function crearDetalleExteriores({taller, data, world, X, Z}) {
     // Manzanas entre los carriles de OSM (vías 83450074, 189156256–189156259, 883759250 y 883789811): pasto al centro y cajones en ángulo.
     isla(z, [[117.4, -34.8], [122.6, -33], [113.3, -14.1], [108, -16.3]]); isla(z, [[110.1, -7.7], [99.6, 13.8], [93, 13.4], [104.8, -9.9]]); // el hueco es la entrada desde la calle interna isla(s, [[92, 15.4], [98.8, 15.4], [74, 63.4], [67.4, 65]]);
     [[[89.1, -55.5], [113.4, -44.6], [102.2, -14.9], [72.7, -27.7]], [[72.7, -27.7], [102.2, -14.9], [88.7, 14.1], [59.6, 1.6]], [[59.6, 1.6], [88.7, 14.1], [75.6, 43.1], [46.5, 30]], [[46.5, 30], [75.6, 43.1], [62.7, 69], [34, 57.6]]].forEach((q, k) => manzana(k < 2 ? z : s, q));
+    // Fila del extremo sur, de cara al terreno (satélite de 2026); número de cajones aproximado.
+    { const [b, a] = [autos[0][0], autos[0][1]], L = Math.hypot(b[0] - a[0], b[1] - a[1]), u = [(b[0] - a[0]) / L, (b[1] - a[1]) / L], d = [u[1], -u[0]]; s.marco();
+      for (let t = 4; t < L - 5; t += 2.6) { const x = a[0] + u[0] * (t + 1.3) + d[0] * 3.1, q = a[1] + u[1] * (t + 1.3) + d[1] * 3.1; s.losa('Raya_de_cajon_sur', a[0] + u[0] * t + d[0] * 3.1, .272, a[1] + u[1] * t + d[1] * 3.1, .12, 4.8, 'pintura', '#e0b93a', Math.atan2(d[0], d[1])); if (Math.hypot(x - 30, q - 70.6) > 2.6 && Math.hypot(x - 60.4, q - 78) > 2.6) (taller.cajones ??= []).push({x, z: q, dx: d[0], dz: d[1]}); } }
     const p = autos[0]; p.forEach((a, i) => { const b = p[(i + 1) % p.length], nf = normalFuera(p, i), c = (a[1] + b[1]) / 2; guarnicion(c < 14 && i !== 1 ? z : s, a, b, nf); });
     for (const [x, q, g] of [[66.2, -13, yaw], [96, -9 + 7, yaw + Math.PI], [96, -44 - 7.6, yaw + 1.57], [87, -21.3, yaw - 1.57]]) flecha(z, x, q, g, 1.2); for (const [x, q, g] of [[53, 16, yaw], [40.2, 43, yaw], [82, 28.6, yaw + Math.PI], [48, 65, yaw + 1.57]]) flecha(s, x, q, g, 1.2);
     for (const [x, q] of [[100, -18.4 + 8], [90.6, -30.4], [111, -22]]) reflector(x, q)(z); for (const [x, q] of [[88.4, 24], [78.4, 44], [30, 70.6], [60.4, 78]]) reflector(x, q)(s);
@@ -306,7 +311,7 @@ export function crearDetalleExteriores({taller, data, world, X, Z}) {
     const c = q.reduce((v, p) => [v[0] + p[0] / 4, v[1] + p[1] / 4], [0, 0]), hacia = (p, k) => [c[0] + (p[0] - c[0]) * k, c[1] + (p[1] - c[1]) * k];
     isla(z, q.map(p => hacia(p, .4)));
     for (const i of [0, 2, 3]) { const a = hacia(q[i], .77), b = hacia(q[(i + 1) % 4], .77), L = Math.hypot(b[0] - a[0], b[1] - a[1]), u = [(b[0] - a[0]) / L, (b[1] - a[1]) / L], m = [(a[0] + b[0]) / 2 - c[0], (a[1] + b[1]) / 2 - c[1]], l = Math.hypot(...m), n = [-m[0] / l, -m[1] / l], d = [n[0] * .87 + u[0] * .5, n[1] * .87 + u[1] * .5];
-      z.marco(); for (let t = 3; t < L - 5; t += 2.9) z.losa('Raya_en_angulo', a[0] + u[0] * t + d[0] * 2.4, .272, a[1] + u[1] * t + d[1] * 2.4, .15, 4.8, 'pintura', '#e0b93a', Math.atan2(d[0], d[1])); }
+      z.marco(); for (let t = 3; t < L - 5; t += 2.9) { if (t + 2.9 < L - 5) (taller.cajones ??= []).push({x: a[0] + u[0] * (t + 1.45) + d[0] * 2.4, z: a[1] + u[1] * (t + 1.45) + d[1] * 2.4, dx: d[0], dz: d[1]}); z.losa('Raya_en_angulo', a[0] + u[0] * t + d[0] * 2.4, .272, a[1] + u[1] * t + d[1] * 2.4, .15, 4.8, 'pintura', '#e0b93a', Math.atan2(d[0], d[1])); } }
     z.marco();
   }
   const elipse = (x, z, a, b, g) => Array.from({length: 18}, (_, i) => { const t = i / 18 * 6.2832, u = Math.cos(t) * a, v = Math.sin(t) * b; return [x + u * Math.cos(g) + v * Math.sin(g), z - u * Math.sin(g) + v * Math.cos(g)]; });

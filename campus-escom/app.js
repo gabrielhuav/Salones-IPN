@@ -11,7 +11,10 @@ import {createEfectos,formatoHora} from 'efectos';
 import {crearLotes,CAPA_PIEZAS} from 'lotes-vista';
 import {crearAcabado} from 'acabado-vista';
 import {crearVida} from 'vida-vista';
+import {contornoDibujado,tramosReja} from 'reja-escom';
 import {crearVialidades} from 'vialidades-escom';
+import {crearEntornoMetro,dibujarRuta,ROTULOS_METRO} from 'entorno-metro';
+import {CAMINO} from 'calles-escom';
 import {ZONAS_ESCOM} from 'zonas-escom';
 import {SECTORES} from 'sectores-escom';
 import {crearControlZonas} from 'control-zonas';
@@ -45,15 +48,16 @@ const acabado=crearAcabado({scene});
 // Arbolado observado y autos decorativos (vida-vista.js con referencia-aerea.js).
 const vida=crearVida({scene,vestir:acabado.vestir});
 // Av. Bátiz y Corredor Computacional (vialidades-escom.js): lo que cae en el plano entra a `world`; lo de fuera sólo se ve aquí.
-const calles=crearVialidades({plano:UNIT.plan});scene.add(calles.fuera);for(const [clase,m]of Object.entries(calles.materiales))acabado.vestir(m,clase==='banqueta'?'concreto':clase);
+const calles=crearVialidades({plano:UNIT.plan});scene.add(calles.fuera);const entorno=crearEntornoMetro();calles.fuera.add(entorno);for(const [clase,m]of Object.entries(calles.materiales))acabado.vestir(m,clase==='banqueta'?'concreto':clase);
 // Capas opcionales de la vista (remates de azotea y personas): si alguna falla, el mapa sigue funcionando sin ella.
 const capaOpcional=async(modulo,crear,mas={})=>{try{return (await import(modulo))[crear]({scene,acabado,...mas});}catch(error){console.error('Capa de vista no disponible: '+modulo,error);return null;}};
 const fachadas=await capaOpcional('fachadas-vista','crearFachadas'),gente=await capaOpcional('gente-vista','crearGente');
 // Tráfico, trolebús y peatones en movimiento (trafico-visor.js), con sus controles. Sólo en la vista.
-const MIRADAS={avenida:[[72,15,-158],[118,0,-104]],interna:[[139,9,-24],[108,0,18]]};
-trafico=(await capaOpcional('trafico-visor','crearTrafico',{lugaresLibres:()=>vida.cuenta.libres||[],mundo:()=>world,enfocar(sitio){
+const MIRADAS={avenida:[[72,15,-158],[118,0,-104]],interna:[[139,9,-24],[108,0,18]],parada:[[104,8,-121],[131,1,-88]],metro:[[-206,34,376],[-229,0,436]],andador:[[-152,10,113],[-210,0,236]],ruta:[[90,260,440],[-120,0,190]]};
+function verSitio(sitio){
  if($('zona').value)zonas.seleccionar('');view('maps');modoDetalle(true);$('detalleZona').textContent='Ver detalle';const [ojo,mira]=MIRADAS[sitio];
- camera.position.set(...ojo);controls.target.set(...mira);resize();controls.update();$('maps').classList.remove('active');}}));
+ camera.position.set(...ojo);controls.target.set(...mira);resize();controls.update();$('maps').classList.remove('active');}
+trafico=await capaOpcional('trafico-visor','crearTrafico',{lugaresLibres:()=>vida.cuenta.libres||[],mundo:()=>world,enfocar:verSitio});
 // Cielo físico con hora del día, nublado y efectos opcionales (efectos.js). Ajuste por sede: las bandas claras de ESCOM
 // (luminosidad ≈ .85) se queman con la exposición original, y los cuerpos y vanos oscuros piden algo más de luz ambiente que
 // AZC (.8/.62): de día .8/.72; de noche se compensa aparte. Medición de luminancia en MEMORIA_COMPARTIDA.md.
@@ -198,7 +202,7 @@ function generate(){
  if(world){scene.remove(world);world.traverse(o=>{if(o.geometry&&![cube,cylinder,crown].includes(o.geometry))o.geometry.dispose();if(o.userData.disposeCopyrightMaterial){o.material.map?.dispose();o.material.dispose();}if(o.userData.disposeMaterial){o.material.map?.dispose();o.material.dispose();}});}
  clearEditSelection();labelLayer.replaceChildren();labels=[];buildingGroups.clear();editables.clear();world=new THREE.Group();world.name='ESCOM_IPN';world.userData={units:'meters',approximate:true,reference:data.reference,unit:UNIT.name,dataLicense:data.license};scene.add(world);
  vegetation=new THREE.Group();vegetation.name='Vegetación';world.add(vegetation);const p=UNIT.plan;
- box(world,'Base maqueta',(p.xMin+p.xMax)/2,-2,(p.zMin+p.zMax)/2,p.xMax-p.xMin,4,p.zMax-p.zMin,'#bbc3b5');meshPoly(world,data.site,.1,'#b1be94','Predio_aproximado');
+ box(world,'Base maqueta',(p.xMin+p.xMax)/2,-2,(p.zMin+p.zMax)/2,p.xMax-p.xMin,4,p.zMax-p.zMin,'#bbc3b5');meshPoly(world,contornoDibujado(data),.1,'#b1be94','Predio_aproximado');
  escomArchitecture=createEscomArchitecture({data,world,X,Z,box,material,meshPoly,line,label,tree,registerEditable,roofColor});
  for(const r of data.paths)slab(world,r,'#d5cbb1');for(const plaza of data.plazas){meshPoly(world,plaza.polygon,.25,'#c9bda2',plaza.id);label(plaza.name,X((plaza.rect[0]+plaza.rect[2])/2),1,Z((plaza.rect[1]+plaza.rect[3])/2),'place');}
  for(const [i,r]of data.parking.entries())parkingArea(r,'parking_'+i,'Estacionamiento '+(i+1));for(const [i,p]of(data.extraParking||[]).entries())parkingArea(p.rect,p.id,'Estacionamiento nuevo '+(i+1));
@@ -206,6 +210,7 @@ function generate(){
  escomArchitecture.environment();
  // Copia ligera: `generate` libera las geometrías de `world` al reconstruirlo.
  world.add(calles.dentro.clone());
+ for(const [t,x,y,z]of ROTULOS_METRO)label(t,x,y,z,'place');
  vegetation.visible=$('trees').checked;labelLayer.hidden=!$('names').checked;addCopyrightToModel();world.updateMatrixWorld(true);selectBuilding(selected);refreshEditor();routeEditor?.refresh();
  acabado.aplicar(world);lotes.preparar(world);vestirCampus();try{trafico?.construir({capa:CAPA_PIEZAS});}catch(error){console.error('Tráfico no disponible',error);trafico=null;}renderer.shadowMap.needsUpdate=true;
 }
@@ -483,17 +488,36 @@ function mapaDeSuelo(){
 }
 // Vida del campus en la vista: azoteas con el tono observado (o el de la cubierta del modelo), autos en los cajones y arbolado
 // donde el modelo tiene área verde o tierra.
+// Ruta a pie al Metro: red peatonal del campus hasta el acceso de la cafetería y, de ahí, el andador del CIC (calles-escom.js).
+let rutaMetro=null;
+function caminoAlMetro(origen){
+ const {nodos,aristas,destinos}=BASE_ROUTES,por=new Map(nodos.map(n=>[n.id,n])),de=destinos.find(d=>d.id===origen)?.nodo,fin=destinos.find(d=>d.id==='ACCESO_CAFETERIA').nodo,D=new Map([[de,0]]),prev=new Map(),cola=new Set([de]);
+ if(!de)return null;while(cola.size){let u=null;for(const k of cola)if(u===null||D.get(k)<D.get(u))u=k;cola.delete(u);if(u===fin)break;for(const a of aristas){const v=a.de===u?a.a:a.a===u?a.de:null;if(!v)continue;const e=D.get(u)+a.metros;if(e<(D.get(v)??Infinity)){D.set(v,e);prev.set(v,u);cola.add(v);}}}
+ if(!D.has(fin))return null;const l=[fin];while(l[0]!==de)l.unshift(prev.get(l[0]));return [...l.map(id=>[por.get(id).x,por.get(id).z]),...CAMINO.puntos];
+}
+function pintarRutaMetro(){
+ if(rutaMetro){scene.remove(rutaMetro);rutaMetro.geometry.dispose();rutaMetro.material.dispose();rutaMetro=null;}
+ const origen=$('origenMetro').value,p=origen&&caminoAlMetro(origen);if(!p){$('avisoRuta').textContent='';return;}
+ rutaMetro=dibujarRuta(p);scene.add(rutaMetro);const m=rutaMetro.userData.metros;$('avisoRuta').textContent='Unos '+Math.round(m/10)*10+' m, '+Math.round(m/72)+' min a pie, por el acceso de la cafetería y el andador del CIC. Revisa que ese acceso esté abierto.';
+}
+$('origenMetro').append(...BASE_ROUTES.destinos.filter(d=>d.id!=='ACCESO_CAFETERIA').map(d=>new Option(d.nombre,d.id)));
+$('origenMetro').onchange=()=>{pintarRutaMetro();if(rutaMetro)verSitio('ruta');};
+// Ocupación del estacionamiento. Los árboles se plantan como si estuviera lleno, así no cambian con el control.
+const OCUPACION={vacio:.3,medio:.65,lleno:.97};let troncos=[];
+function estacionarAutos(arboles=troncos){troncos=arboles;return vida.estacionar(world,{calle:calles.lugares,angulo:escomArchitecture.taller.cajones||[],arboles,ocupacion:OCUPACION[$('nivelEstacionamiento').value]||OCUPACION.lleno});}
+$('nivelEstacionamiento').onchange=()=>{if(!world)return;estacionarAutos();vida.autos.visible=$('autos').checked;trafico?.construir({capa:CAPA_PIEZAS});renderer.shadowMap.needsUpdate=true;};
 function vestirCampus(){
  const poligono=(b,p)=>p.map(q=>[X(q[0])+(b.offsetX||0),Z(q[1])+(b.offsetZ||0)]);
  // Gobierno y Auditorio se pintan primero: el difuminado de su borde no debe aclarar la azotea roja vecina.
  acabado.azoteas([...data.buildings].sort((a,b)=>['GOB','AUD'].includes(b.id)-['GOB','AUD'].includes(a.id)).map(b=>({id:b.id,color:AZOTEAS[b.id],porDefecto:b.roof,poligonos:b.polygons.map(p=>poligono(b,p))})),PLANO);
- const autos=vida.estacionar(world,{calle:calles.lugares});
  const delModelo=vegetation.children.map(n=>[n.position.x,n.position.z,3.2]);
  const esVerde=mapaDeSuelo();
  // Observaciones a mano: las hileras se reparten en árboles con un vaivén fijo para que no queden en línea recta.
  const fijos=[...ARBOLES];for(const [x0,z0,x1,z1,paso,radio] of HILERAS){const n=Math.max(1,Math.round(Math.hypot(x1-x0,z1-z0)/paso)),largo=Math.hypot(x1-x0,z1-z0)||1,nx=-(z1-z0)/largo,nz=(x1-x0)/largo;for(let i=0;i<=n;i++){const d=((i*7)%3-1)*.9;fijos.push([x0+(x1-x0)*i/n+nx*d,z0+(z1-z0)*i/n+nz*d,radio*(.9+((i*5)%4)*.06)]);}}
+ const autos=estacionarAutos(fijos);
  // La barda perimetral (architecture.js) sigue `data.site`: ningún tronco a menos de 0,9 m de su eje.
  const barda=[];for(let i=0;i<data.site.length;i++){const a=data.site[i],b=data.site[(i+1)%data.site.length],ax=X(a[0]),az=Z(a[1]),bx=X(b[0]),bz=Z(b[1]),n=Math.ceil(Math.hypot(bx-ax,bz-az));for(let k=0;k<=n;k++)barda.push([ax+(bx-ax)*k/n,az+(bz-az)*k/n,.9]);}
+ for(const [p,q]of tramosReja(data)){const n=Math.ceil(Math.hypot(q[0]-p[0],q[1]-p[1]));for(let k=0;k<=n;k++)barda.push([p[0]+(q[0]-p[0])*k/n,p[1]+(q[1]-p[1])*k/n,.9]);}
  const {estorbos,reservas}=escomArchitecture.taller,obra=[];
  for(const e of estorbos){const x=e.p.reduce((s,p)=>s+p[0]/4,0),z=e.p.reduce((s,p)=>s+p[1]/4,0),r=Math.max(...e.p.map(p=>Math.hypot(p[0]-x,p[1]-z)));if(r<3)obra.push([x,z,r+.55]);else for(let i=0;i<4;i++){const a=e.p[i],b=e.p[(i+1)%4],n=Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])/1.2);for(let k=0;k<n;k++)obra.push([a[0]+(b[0]-a[0])*k/n,a[1]+(b[1]-a[1])*k/n,1]);}}
  for(const r of reservas)obra.push([r[0],r[1],r[2]]);

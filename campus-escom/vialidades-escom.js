@@ -2,7 +2,7 @@
 // Lo que cae en el plano se dibuja en `world` (viaja en el GLB y el plano 2D); lo de fuera sólo existe en la vista, para que las calles no terminen en seco.
 // Ejes y superficies: OpenStreetMap (calles-escom.js). Anchos, guarniciones, rayas y camellón aproximados.
 import * as THREE from 'three';
-import {SUPERFICIES} from 'calles-escom';
+import {SUPERFICIES, CAMINO} from 'calles-escom';
 import {EJE, ORIENTE as O, PONIENTE as P, INTERNA, COTA, AVANCE as A, ENTRADA, LUGARES_AVENIDA, FILA_AVENIDA, curva} from 'trazo-calles';
 
 const C = {asfalto: '#6f7274', interna: '#7c7e7c', blanco: '#ece9df', amarillo: '#d9a92e', banqueta: '#c3beb1', concreto: '#cfcabd', guarnicion: '#d8d3c4', pasto: '#87a565', cancha: '#8fae68', tierra: '#a59a7c', negro: '#2f3233'};
@@ -76,6 +76,8 @@ export function crearVialidades({plano}) {
   calle(w, P.borde, P.guarnicion); calle(mo, -4.9, 4.6, 0, mo.largo, y - .004); calle(mp, -4.9, 4.9, 0, mp.largo, y - .006);
   for (const r of ['retornoPoniente', 'retornoOriente']) calle(EJE[r], -4.6, 4.6, 0, EJE[r].largo, y - .008);
   calle(c, s => -MEDIA_INTERNA(s), MEDIA_INTERNA, 3.5, c.largo, y - .01, C.interna);
+  // Av. Lázaro Cárdenas (Eje Central), a los dos lados del Metro Politécnico: queda fuera del plano, sólo en la vista.
+  for (const [k, m] of [['cardenasNorte', 6], ['cardenasSur', 7], ['cardenasLateral', 3.4]]) { const v = EJE[k]; calle(v, -m, m, 0, v.largo, y - .014); if (k === 'cardenasSur') L.franja('banqueta', v, m + .1, m + 3, 0, v.largo, COTA.banqueta, C.banqueta, {canto: -.4}); for (const d of k === 'cardenasLateral' ? [0] : [-m / 3, m / 3]) for (let s = 2; s < v.largo - 4; s += 8) L.franja('pintura', v, d - .07, d + .07, s, s + 3, COTA.raya - .012, C.blanco); }
   { const p = [o.en(A.glorietaO, -3), o.en(A.glorietaO + 18, -4.8), o.en(A.glorietaO + 36, O.camellon - .2), w.en(A.semaforoA - 18, P.camellon - .2), w.en(A.semaforoA, 0)]; L.poligono('asfalto', p.map(q => q.slice(0, 2)), y - .012, C.asfalto); }
   // Abocinado de la calle interna al llegar a la avenida.
   for (const l of [-1, 1]) { const e = o.en(A.corredorO + l * 11, O.guarnicion), f = o.en(A.corredorO, O.guarnicion), g = c.en(13, -l * 3.2), k = o.en(A.corredorO + l * 5.5, O.guarnicion + 2.2); L.poligono('asfalto', [[e[0], e[1]], [k[0], k[1]], [g[0], g[1]], [c.en(13)[0], c.en(13)[1]], [f[0], f[1]]], y - .012, C.interna); }
@@ -129,6 +131,13 @@ export function crearVialidades({plano}) {
   // Calle interna: topes y pasos peatonales amarillos en los cruces de OSM.
   for (const [s, tope] of [[c.cerca(39.04, 160.61) - 12, 1], [c.cerca(39.04, 160.61) - 6, 0], [c.cerca(-1.91, 160.01), 0], [c.cerca(-1.91, 160.01) - 6, 1], [24, 1], [sEntrada - 12, 1]]) {
     const m = MEDIA_INTERNA(s); for (let d = -m + .15, k = 0; d < m - .3; d += tope ? .5 : .9, k++) L.franja('pintura', c, d, d + (tope ? .5 : .45), s - (tope ? .3 : 1.4), s + (tope ? .3 : 1.4), y + (tope ? .03 : .01), tope && k % 2 ? C.negro : C.amarillo); }
+
+  // ── Andador al Metro ── lo que cae en el plano viaja en el GLB; el resto, sólo en la vista. Acera del CIC, cruce de Cerrada Venus y banqueta del Eje Central.
+  { const p = CAMINO.puntos, igual = q => p.findIndex(o => o[0] === q[0] && o[1] === q[1]), [[v0], [d0]] = CAMINO.cruces, k = igual(v0), e = igual(d0), a = curva(p.slice(0, k + 1)); L.franja('banqueta', a, -1.4, 1.4, 0, a.largo, COTA.banqueta - .02, C.concreto, {canto: -.4});
+    for (let s = 3; s < a.largo; s += 3) L.franja('pintura', a, -1.4, 1.4, s - .04, s + .04, COTA.banqueta - .012, '#a9a498');
+    for (const b of [curva(p.slice(k + 1, e + 1)), curva(p.slice(e + 1, -1))]) L.franja('banqueta', b, -1.1, 1.2, 0, b.largo, COTA.banqueta - .02, C.concreto, {canto: -.4});
+    for (const par of CAMINO.cruces) { const z = curva(par); for (let s = .8; s < z.largo - .8; s += 1) L.franja('pintura', z, -1.6, 1.6, s, s + .5, h, C.amarillo); }
+    for (const v of CAMINO.calles) { const m = {residencial: 4, terciaria: 4.6, servicio: 2.6}[v.tipo]; if (m) { const q = curva(v.puntos); calle(q, -m, m, 0, q.largo, y - .016 - (v.tipo === 'servicio' ? .004 : 0)); } } }
 
   // ── Superficies vecinas ──
   for (const s of SUPERFICIES) {

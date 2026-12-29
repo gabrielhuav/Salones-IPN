@@ -131,9 +131,10 @@ export function crearVida({scene, vestir = null}) {
    * padre es un grupo `Estacionamiento_*` (EST_E, EST_N o los paños rectangulares de app.js). Cada raya es una caja larga en su
    * eje z local; dos rayas paralelas y vecinas de la misma fila delimitan un claro que cabe uno o más autos (cada ~2,55 m), y una
    * raya larga (> 8 m, cajones encontrados) admite dos autos a lo largo. Devuelve [[x, z, radio]…] para no encimar árboles.
-   * calle: [[x, z, giro]…] de los autos estacionados en la avenida.
+   * calle: [[x, z, giro]…] de los autos estacionados en la avenida. angulo: [{x, z, dx, dz}…], cajones en ángulo de las manzanas;
+   * se omiten los que tocan otro cajón o un tronco de `arboles`. Devuelve los lugares como si todos estuvieran ocupados.
    */
-  function estacionar(mundo, {ocupacion = .68, calle = []} = {}) {
+  function estacionar(mundo, {ocupacion = .97, calle = [], angulo = [], arboles = []} = {}) {
     vaciar(autos);
     mundo.updateMatrixWorld(true);
     const rayas = [], e3 = new THREE.Vector3(), t = new THREE.Vector3();
@@ -149,7 +150,7 @@ export function crearVida({scene, vestir = null}) {
       const fila = filas.find(f => f.rayas.some(m => vecina(r, m)));
       if (fila) fila.rayas.push(r); else filas.push({x: r.x, z: r.z, dx: r.dx, dz: r.dz, rayas: [r]});
     }
-    const azar = azarDe(1151055), lista = [], libres = [];
+    const azar = azarDe(1151055), lista = [], libres = []; let turno = 0;
     for (const f of filas) {
       const px = -f.dz, pz = f.dx, pos = r => (r.x - f.x) * px + (r.z - f.z) * pz;
       f.rayas.sort((a, b) => pos(a) - pos(b));
@@ -160,15 +161,24 @@ export function crearVida({scene, vestir = null}) {
         for (let k = 0; k < n; k++) for (let j = 0; j < fondo; j++) {
           const s = (k + .5) / n, cx = a.x + (b.x - a.x) * s, cz = a.z + (b.z - a.z) * s, dl = fondo === 2 ? (j ? 1 : -1) * largo / 4 : 0;
           const r = [azar(), azar(), azar(), azar()];
-          if (r[0] > ocupacion) { if (fondo === 1) libres.push({x: cx, z: cz, dx: f.dx, dz: f.dz}); continue; }
+          if (r[0] > ocupacion || (fondo === 1 && ++turno % 13 === 6)) { // aun lleno quedan unos lugares para que entren y salgan autos
+            if (fondo === 1) libres.push({x: cx, z: cz, dx: f.dx, dz: f.dz}); continue; }
           const sentido = (fondo === 2 ? j : r[3] > .5) ? 1 : -1;               // encontrados: cada uno mira a su pasillo
           lista.push({x: cx + f.dx * dl, z: cz + f.dz * dl, giro: Math.atan2(f.dx * sentido, f.dz * sentido), a: r});
         }
       }
     }
+    // Cajones en ángulo alrededor de las islas.
+    const todos = [...lista, ...libres].map(q => ({x: q.x, z: q.z, dx: q.dx ?? Math.sin(q.giro), dz: q.dz ?? Math.cos(q.giro)})), azar2 = azarDe(7345001);
+    const choca = (a, b) => { const V = [[a.dx, a.dz], [-a.dz, a.dx], [b.dx, b.dz], [-b.dz, b.dx]], cx = b.x - a.x, cz = b.z - a.z; return V.every(([x, z]) => Math.abs(cx * x + cz * z) < [a, b].reduce((s, q) => s + 2.3 * Math.abs(q.dx * x + q.dz * z) + .92 * Math.abs(q.dz * x - q.dx * z), 0)); };
+    for (const q of angulo) {
+      const r = [azar2(), azar2(), azar2(), azar2()]; if (todos.some(b => Math.hypot(b.x - q.x, b.z - q.z) < 5.5 && choca(q, b)) || arboles.some(([x, z]) => { const u = (x - q.x) * q.dx + (z - q.z) * q.dz, v = (x - q.x) * q.dz - (z - q.z) * q.dx; return Math.abs(u) < 2.7 && Math.abs(v) < 1.25; })) continue;
+      todos.push({...q, corto: true}); if (r[0] > ocupacion) continue;
+      const s = r[3] > .25 ? 1 : -1; lista.push({x: q.x, z: q.z, giro: Math.atan2(q.dx * s, q.dz * s), a: r});
+    }
     // Fila junto al camellón y otros autos fijos de la calle: [x, z, giro].
     const enCajon = lista.length;
-    for (const [x, z, giro] of calle) { const r = [azar(), azar(), azar(), azar()]; if (r[0] <= .86) lista.push({x, z, giro, a: r, calle: true}); }
+    for (const [x, z, giro] of calle) { const r = [azar(), azar(), azar(), azar()]; if (r[0] <= Math.min(.95, ocupacion)) lista.push({x, z, giro, a: r, calle: true}); }
     const m = new THREE.Matrix4(), q = new THREE.Quaternion(), eje = new THREE.Vector3(0, 1, 0), s = new THREE.Vector3(), p = new THREE.Vector3(), c = new THREE.Color(), porTipo = new Map();
     for (const auto of lista) { const tipo = auto.tipo = tipoAlAzar(auto.a[3], auto.calle ? MEZCLA_AVENIDA : MEZCLA); if (!porTipo.has(tipo)) porTipo.set(tipo, []); porTipo.get(tipo).push(auto); }
     for (const [tipo, grupoTipo] of porTipo) {
@@ -184,7 +194,7 @@ export function crearVida({scene, vestir = null}) {
     }
     puestos = lista; fina = true;
     cuenta.autos = lista.length; cuenta.enCajon = enCajon; cuenta.libres = libres; cuenta.rayas = rayas.length; cuenta.filas = filas.length;
-    return lista.map(a => [a.x, a.z, 3.2]);
+    return [...todos.map(a => [a.x, a.z, a.corto ? 2.1 : 3.2]), ...calle.map(a => [a[0], a[1], 3.2])];
   }
 
   /** Los autos estacionados usan su geometría fina sólo cuando la cámara está cerca de alguno. */

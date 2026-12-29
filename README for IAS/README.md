@@ -139,11 +139,13 @@ ESCOM es la primera escuela con calles y tráfico. Para llevarlo a otra:
 4. La simulación no depende de three. `verificar-trafico.mjs` busca choques, rojos pasados, peatones atropellados y atascos. Conviene probar varias semillas antes de darla por buena.
 5. Los autos en movimiento usan mallas instanciadas y sombra propia, porque recalcular las sombras del campus en cada cuadro es caro.
 6. Los autos son genéricos: sin marca, emblema ni modelo reconocible.
+7. Si piden llegar a una estación cercana, el camino sale de las vías peatonales de OSM y las construcciones de Overture Maps. Los negocios van con nombre genérico. Ese tramo va sólo en la vista, para que el plano y el GLB no crezcan.
 
 ### Pendientes de ESCOM
 
 - El muro blanco entre la cafetería y la multicancha no se dibuja.
-- La reja de la avenida pasa por dentro, detrás de un terreno adoquinado. El modelo la dibuja en el límite del predio, y en la punta norte la calle se abre para no encimarse. Moverla espera la palabra de Gabriel.
+- La reja de la avenida ya va unos 10 m adentro, con la palabra de Gabriel. Falta confirmar su trazo entre la puerta cerrada y las esquinas.
+- La ruta al Metro sale por el acceso de la cafetería. Falta confirmar en qué horario abre.
 - El acceso vehicular del lado de Gobierno parece ser la puerta del Corredor Computacional.
 - Falta situar el elevador del patio, confirmar la techumbre del acceso y el tamaño del estacionamiento norte.
 

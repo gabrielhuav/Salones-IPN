@@ -3,8 +3,10 @@
 import * as THREE from 'three';
 import {BASE_ROUTES} from 'route-data';
 import {TRANSPORTE} from 'accesos-escom';
+import {CAMINO} from 'calles-escom';
 import {tallerDeCarros, tipoAlAzar, pinturaDe, MEZCLA_AVENIDA, CARROCERIAS} from 'carros-escom';
-import {crearSimulacion, SEMAFOROS, luz, CUPO} from 'trafico-escom';
+import {crearSimulacion, SEMAFOROS, luz, CUPO, PASO_TROLEBUS} from 'trafico-escom';
+import {crearMetro} from 'transporte-visor';
 
 const TIPOS = [...Object.keys(CARROCERIAS), 'moto'], CERCA = 75;
 const PIEL = ['#c99a78', '#b98562', '#a8734f', '#d6ab8b', '#96643f'], ROPA = ['#3d4a5c', '#7b2f33', '#2f4f46', '#c9c5bb', '#4a5d7a', '#93744f', '#1f2328', '#a8483e', '#d8d4cc', '#5d6f52'], PANTALON = ['#27303d', '#1d1f24', '#3a4658', '#5b5142', '#2d3a4f'], MOCHILA = ['#1c1d20', '#2b3340', '#5a2326', '#33402f'];
@@ -52,16 +54,30 @@ export function crearTrafico({scene, lugaresLibres = () => [], mundo = () => nul
     const lampara = pieza(new THREE.CircleGeometry(.14, 16), 3.36, .156, new THREE.MeshBasicMaterial({color: '#ff3b30'})); for (const y of [3.36, 3.02, 2.68]) pieza(new THREE.CircleGeometry(.14, 16), y, .153, new THREE.MeshStandardMaterial({color: '#454b4e', roughness: .4}));
     return {s, lampara, ultimo: ''}; });
 
+  // ── Transporte ── el Metro funciona aparte del nivel de tráfico.
+  let metro = null; try { metro = crearMetro(); grupo.add(metro.grupo); } catch (error) { console.error('Metro no disponible', error); }
+  const segundos = (id, porDefecto) => +$(id).value || porDefecto, espera = n => n === null ? 'sin servicio' : n < 1 ? 'en la parada' : `en ${Math.max(5, Math.round(n / 5) * 5)} s`;
+  const ESCOM = {ET: TRANSPORTE?.paradas.find(p => p.ref === '24'), WT: TRANSPORTE?.paradas.find(p => p.ref === '13')}; let aviso = 0;
+  function avisar() {
+    const t = id => ESCOM[id] && sim ? espera(sim.proximoTrolebus(id, ESCOM[id].x, ESCOM[id].z)) : 'sin parada';
+    $('avisoTrolebus').textContent = $('trolebusTrafico').checked ? `Próximo en ESCOM: hacia el oriente, ${t('ET')}; hacia el poniente, ${t('WT')}.` : 'Trolebús detenido.';
+    $('avisoMetro').textContent = metro?.activo ? `Próxima llegada, ${espera(metro.sim.proximo(0)).replace('parada', 'estación')}; próxima salida, ${espera(metro.sim.proximo(1)).replace('parada', 'estación')}.` : 'Trenes detenidos.';
+  }
+
   let sim = null;
-  const leer = () => ({nivel: $('nivelTrafico').value || 'bajo', motos: $('motosTrafico').checked, maniobras: $('maniobrasTrafico').checked, trolebus: $('trolebusTrafico').checked, peatones: $('peatonesTrafico').checked, nivelPeatones: $('nivelPeatones').value || 'bajo'});
+  const leer = () => ({nivel: $('nivelTrafico').value || 'bajo', motos: $('motosTrafico').checked, maniobras: $('maniobrasTrafico').checked, trolebus: $('trolebusTrafico').checked, cadaTrole: segundos('pasoTrolebus', PASO_TROLEBUS.inicial), peatones: $('peatonesTrafico').checked, nivelPeatones: $('nivelPeatones').value || 'bajo'});
   function controles() {
-    const a = leer(), apagado = a.nivel === 'apagado'; for (const id of ['motosTrafico', 'maniobrasTrafico', 'trolebusTrafico']) $(id).disabled = apagado; $('controlNivelPeatones').hidden = !a.peatones;
+    const a = leer(), apagado = a.nivel === 'apagado'; for (const id of ['motosTrafico', 'maniobrasTrafico']) $(id).disabled = apagado; $('pasoTrolebus').disabled = $('mandarTrolebus').disabled = !a.trolebus; $('pasoTrolebusTxt').textContent = a.cadaTrole + ' s';
+    if (metro) { const on = $('metroTrafico').checked, cada = segundos('pasoMetro', 90); metro.activo = on; metro.sim.ajustar(cada); $('pasoMetroTxt').textContent = cada + ' s'; $('pasoMetro').disabled = $('mandarMetro').disabled = !on; } $('controlNivelPeatones').hidden = !a.peatones;
     postes.visible = $('semaforosTrafico').checked; sim?.ajustar(a);
     // El trolebús detenido de la maqueta se aparta mientras circulan los del tráfico (sigue en el GLB y el plano).
-    const fijo = mundo()?.getObjectByName('Trolebus_unidad'), rotulo = mundo()?.getObjectByName('Trolebus_ruta'); for (const o of [fijo, rotulo]) if (o) o.layers.set(!apagado && a.trolebus ? CAPA : 0);
+    const fijo = mundo()?.getObjectByName('Trolebus_unidad'), rotulo = mundo()?.getObjectByName('Trolebus_ruta'); for (const o of [fijo, rotulo]) if (o) o.layers.set(a.trolebus ? CAPA : 0); aviso = 0;
   }
   let CAPA = 5;
-  for (const id of ['nivelTrafico', 'motosTrafico', 'maniobrasTrafico', 'semaforosTrafico', 'trolebusTrafico', 'peatonesTrafico', 'nivelPeatones']) $(id).onchange = controles;
+  for (const id of ['nivelTrafico', 'motosTrafico', 'maniobrasTrafico', 'semaforosTrafico', 'trolebusTrafico', 'peatonesTrafico', 'nivelPeatones', 'metroTrafico']) $(id).onchange = controles;
+  for (const id of ['pasoTrolebus', 'pasoMetro']) $(id).oninput = controles;
+  for (const [id, sitio] of [['verParada', 'parada'], ['verMetro', 'metro'], ['verAndador', 'andador']]) $(id).onclick = () => enfocar?.(sitio);
+  $('mandarTrolebus').onclick = () => { sim?.mandarTrolebus(); aviso = 0; }; $('mandarMetro').onclick = () => { metro?.sim.mandar(); aviso = 0; };
   $('verAvenida').onclick = () => enfocar?.('avenida'); $('verInterna').onclick = () => enfocar?.('interna');
 
   const poner = (malla, x, y, z, giro, sx, sy = sx, sz = sx) => { q.setFromAxisAngle(eje, giro); m.compose(p.set(x, y, z), q, e.set(sx, sy, sz)); malla.setMatrixAt(malla.count++, m); };
@@ -88,11 +104,11 @@ export function crearTrafico({scene, lugaresLibres = () => [], mundo = () => nul
     grupo, get simulacion() { return sim; },
     /** Se llama cada vez que se reconstruye el campus: cambian los cajones libres y el trolebús que sirve de molde. */
     construir({capa = 5} = {}) {
-      CAPA = capa; sim = crearSimulacion({cajones: lugaresLibres(), rutas: BASE_ROUTES, paradas: TRANSPORTE?.paradas ?? [], tipoDe: u => tipoAlAzar(u, MEZCLA_AVENIDA)});
+      CAPA = capa; sim = crearSimulacion({cajones: lugaresLibres(), rutas: BASE_ROUTES, camino: CAMINO.puntos, paradas: TRANSPORTE?.paradas ?? [], tipoDe: u => tipoAlAzar(u, MEZCLA_AVENIDA)});
       const molde = mundo()?.getObjectByName('Trolebus_unidad'), rotulo = mundo()?.getObjectByName('Trolebus_ruta');
       if (molde && !buses) { buses = [instancias(molde.geometry.clone(), molde.material, 12, 'Trafico_trolebus')]; if (rotulo) buses.push(instancias(rotulo.geometry.clone().translate(5.98, 2.72, 0), rotulo.material, 12, 'Trafico_trolebus_ruta')); }
       controles(); dibujar(null);
     },
-    paso(dt, camara) { if (!sim || !grupo.visible) return; const n = Math.min(.12, dt); if (n > .06) { sim.avanzar(n / 2); sim.avanzar(n / 2); } else sim.avanzar(n); dibujar(camara); },
+    paso(dt, camara) { if (!sim || !grupo.visible) return; const n = Math.min(.12, dt); if (n > .06) { sim.avanzar(n / 2); sim.avanzar(n / 2); } else sim.avanzar(n); dibujar(camara); metro?.paso(n); if ((aviso -= n) <= 0) { aviso = .5; avisar(); } },
   };
 }

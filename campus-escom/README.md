@@ -10,16 +10,21 @@ El [registro de 100 zonas](CONTRASTE_MAPS_100_ZONAS.md) relaciona las aulas y se
 
 El visor ya dibuja la Av. Juan de Dios Bátiz y el Corredor Computacional, con autos genéricos sin marca y tráfico que se configura. [Fuentes y límites](FUENTES.md#calles-autos-y-tráfico-29-de-diciembre-de-2026).
 
-En **Tráfico** se elige el nivel (apagado, bajo, medio o alto), y se encienden o apagan motos, entradas y salidas del estacionamiento, trolebús, semáforos y peatones. **Ver avenida** y **Ver calle interna** acercan la cámara. El movimiento es ilustrativo y sólo existe en el visor web; las calles y los autos estacionados sí van en el GLB y en el plano 2D.
+En **Tráfico**, arriba del panel, se elige el nivel (apagado, bajo, medio o alto) y qué tan lleno está el estacionamiento, y se encienden o apagan motos, entradas y salidas del estacionamiento, semáforos y peatones. **Ver avenida** y **Ver calle interna** acercan la cámara. El movimiento es ilustrativo y sólo existe en el visor web; las calles y los autos estacionados sí van en el GLB y en el plano 2D.
+
+En **Transporte** se ajusta cada cuánto pasan el trolebús y el Metro, y se elige una **ruta a pie al Metro** desde cualquier destino de ESCOM. El mapa llega a la estación por el andador del CIC. Ese tramo sólo está en el visor web.
 
 | Archivo | Qué hace |
 |---|---|
 | `generar-calles.mjs` → `calles-escom.js` | Ejes de las calles y superficies vecinas, de OpenStreetMap. Lo ejecuta `build.mjs` |
 | `trazo-calles.js` | Anchos, carriles y lugares de la avenida |
 | `vialidades-escom.js` | Dibujo de calzadas, rayas, camellón y banquetas |
-| `carros-escom.js` | Seis carrocerías genéricas y una moto, con una versión fina y otra ligera |
+| `carros-escom.js` | Catorce carrocerías genéricas y una moto, con una versión fina y otra ligera |
 | `trafico-escom.js` | Simulación, sin three |
 | `trafico-visor.js` | Dibujo del tráfico y controles |
+| `entorno-metro.js` | CIC, gasolinera, agencias y calles hasta el Metro, y la línea de la ruta |
+| `trenes-metro.js`, `transporte-visor.js` | Movimiento y dibujo de los trenes |
+| `entorno-overture.json` | Huellas y calles vecinas, recorte de Overture Maps |
 | `verificar-trafico.mjs` | Pruebas: choques, rojos, peatones y controles |
 
 `node campus-escom/exportar-nodo.mjs medir` da el costo del tráfico por nivel.

@@ -96,7 +96,7 @@ if (orden === 'exportar') {
     if (v.planta) { const [x0, z0, x1, z1] = v.planta; cam = new THREE.OrthographicCamera(x0, x1, -z0, -z1, 1, 2000); cam.position.set(0, 900, 0); cam.up.set(0, 0, -1); cam.lookAt(0, 0, 0); }
     else { cam = new THREE.PerspectiveCamera(v.fov ?? 50, w / h, .3, 3000); cam.position.set(...v.camara); cam.lookAt(...v.objetivo); }
     cam.updateProjectionMatrix(); cam.updateMatrixWorld(); e.lotes.actualizar(); e.renderer.shadowMap.needsUpdate = true; e.renderer.setRenderTarget(null); e.camera = cam;
-    if (v.trafico) { for (const [id, valor] of Object.entries(v.trafico)) document.getElementById(id)[typeof valor === 'boolean' ? 'checked' : 'value'] = valor; document.getElementById('nivelTrafico').onchange(); }
+    if (v.trafico) { for (const [id, valor] of Object.entries(v.trafico)) document.getElementById(id)[typeof valor === 'boolean' ? 'checked' : 'value'] = valor; for (const id of new Set(['nivelTrafico', ...Object.keys(v.trafico)])) document.getElementById(id).onchange?.(); }
     for (let k = 0; k < (v.segundos ?? 0) * 10; k++) e.trafico?.paso(.1, cam); e.trafico?.paso(0, cam); e.renderViewport();
     await fs.writeFile(path.join(salida, v.nombre + '.jpg'), Lienzo.prototype.toBuffer.call(foto(e.renderer.domElement), 'image/jpeg', 90)); console.log(v.nombre, e.renderer.info.render.triangles, 'triángulos');
   }

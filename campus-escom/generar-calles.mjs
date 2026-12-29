@@ -10,14 +10,38 @@ const EJES = {
   mendizabalPoniente: [[32.6, -261.7], [-45.8, -226.1], [-84.4, -208.3]],
   retornoPoniente: [[60.1, -147.1], [70.1, -161.7]],
   retornoOriente: [[154.5, -81.1], [161.5, -95.2]],
-  corredor: [[154.5, -81.1], [146, -66.6], [119, -7.8], [39, 160.6], [31.6, 175.7], [-1.9, 160], [-133.1, 100.3], [-178.4, 185.7]], // Corredor Computacional IPN
+  corredor: [[154.5, -81.1], [146, -66.6], [119, -7.8], [39, 160.6], [31.6, 175.7], [-1.9, 160], [-133.1, 100.3], [-178.4, 185.7], [-219.7, 261.9], [-257.2, 329.2]], // Corredor Computacional IPN y Cerrada Venus, hasta el Eje Central
+  cardenasNorte: [[-100.5, 806.1], [-162, 639.9], [-236.9, 436.9], [-278.2, 319.8], [-349.6, 129], [-377.3, 55.7]],     // Av. Lázaro Cárdenas (Eje Central), calzada oriente
+  cardenasSur: [[-380.2, 230.9], [-300.6, 453.9], [-262.9, 555.6], [-195, 738.3], [-164.3, 821.2]],                     // calzada poniente
+  cardenasLateral: [[-109.5, 733.6], [-162.3, 588.8], [-222.5, 422.7], [-257.2, 329.2], [-318.4, 161.4], [-337.4, 109.3]],
 };
-// La punta norte de la reja del modelo cae sobre la calzada de OSM. La reja no se mueve: es la calle la que se abre ahí hacia el camellón.
-const NODOS_PUNTA = [[-22.28, -179.88], [27.35, -166.5]], DESVIO = [3.9, -183.6];
-export const conDesvio = l => { const i = l.findIndex((p, k) => k && NODOS_PUNTA.every((q, j) => Math.hypot(l[k - 1 + j][0] - q[0], l[k - 1 + j][1] - q[1]) < .1)); return i > 0 ? [...l.slice(0, i), DESVIO, ...l.slice(i)] : l; };
 /** Superficies vecinas de OSM (campus-zacatenco/osm.json): canchas y estacionamiento de pasto al oriente, y lugar de motos junto al estacionamiento. */
 const SUPERFICIES = {'way/293808669': 'cancha', 'way/293808670': 'cancha', 'way/552987135': 'cancha', 'way/424472060': 'pasto', 'way/1301458236': 'motos'};
 const VIAL = /^(primary|secondary|tertiary|residential|unclassified|service|living_street|trunk)(_link)?$/;
+
+/** Construcciones que se dibujan con nombre genérico: gasolinera y agencias, sin marcas. */
+const TIPOS = {w853013296: 'gasolinera', w853013295: 'gasolinera', w293808590: 'cic', w293808589: 'cidetec', w423031206: 'cendi'}, AGENCIAS = [[-221, 314], [-205, 380]];
+/** Andador de OSM way/1063749090 que rodea al CIC, banqueta oriente del Eje Central y entrada oriente del Metro Politécnico; más las construcciones de alrededor. */
+async function caminoAlMetro({osm, M, lateral, lee}) {
+  const via = id => osm.vias.find(v => v.id === id).nodos.map(n => M(osm.nodos[n].p)), r = p => p.map(v => Math.round(v * 100) / 100), andador = via(1063749090);
+  const i = andador.findIndex(p => Math.hypot(p[0] + 116.1, p[1] - 103) < 1.5), g = andador.length - 2; if (i < 0 || osm.nodos[osm.vias.find(v => v.id === 1063749090).nodos[g]].barrier !== 'gate') throw Error('Cambió el andador al Metro en OSM');
+  // El último tramo de OSM termina en el eje de la calle: aquí se cruza Cerrada Venus y se sigue por la banqueta, a 4,3 m del eje de la lateral.
+  const banqueta = []; for (let k = lateral.length - 1; k > 0; k--) { const [a, b] = [lateral[k], lateral[k - 1]], l = Math.hypot(b[0] - a[0], b[1] - a[1]), u = [(b[0] - a[0]) / l, (b[1] - a[1]) / l]; for (const t of [0, l]) { const p = [a[0] + u[0] * t - u[1] * 4.3, a[1] + u[1] * t + u[0] * 4.3]; if (p[1] > 340 && p[1] < 412) banqueta.push(r(p)); } }
+  const puerta = andador[g], fin = andador.at(-1), k = .82, orilla = r([puerta[0] + (fin[0] - puerta[0]) * k, puerta[1] + (fin[1] - puerta[1]) * k]);
+  const transbordo = via(535042569), puntos = [...andador.slice(i, -1), orilla, [-252.8, 326.5], ...banqueta, ...transbordo.slice(-4)].map(r).filter((p, j, l) => !j || Math.hypot(p[0] - l[j - 1][0], p[1] - l[j - 1][1]) > .4);
+  const [dato, zac] = [await lee('./entorno-overture.json'), await lee('../campus-zacatenco/maqueta.json')], area = l => Math.abs(l.reduce((s, a, j) => { const b = l[(j + 1) % l.length]; return s + a[0] * b[1] - b[0] * a[1]; }, 0) / 2);
+  // Cruces de calle del recorrido: Cerrada Venus y Calle Diana, a 5 m a cada lado de su eje.
+  const cruces = [[orilla, [-252.8, 326.5]]], cal = dato.vias.map(v => ({id: v.id, tipo: v.tipo, puntos: v.puntos.map(M)})), diana = cal.find(v => v.id === 'w679271123' && v.puntos.some(p => p[0] < -200)).puntos;
+  for (let n = 1; n < puntos.length; n++) for (let q = 1; q < diana.length; q++) { const [a, b, c, e] = [puntos[n - 1], puntos[n], diana[q - 1], diana[q]], dx = b[0] - a[0], dz = b[1] - a[1], ex = e[0] - c[0], ez = e[1] - c[1], den = dx * ez - dz * ex, t = ((c[0] - a[0]) * ez - (c[1] - a[1]) * ex) / den, u = ((c[0] - a[0]) * dz - (c[1] - a[1]) * dx) / den; if (!(t > 0 && t < 1 && u > 0 && u < 1) || cruces.length > 1) continue;
+    const l = Math.hypot(dx, dz), en = m => r([a[0] + dx * m, a[1] + dz * m]); cruces.push([en(Math.max(.01, t - 5 / l)), en(t + 5 / l)]); puntos.splice(n, 0, ...cruces[1]); n += 2; }
+  if (cruces.length !== 2) throw Error('El camino al Metro debe cruzar Venus y Diana');
+  const rieles = [...(await lee('../campus-zacatenco/trolebus.json')).metro.vias.map(v => v.puntos.map(M)), ...cal.filter(v => v.tipo === 'riel').map(v => v.puntos)], aRiel = p => Math.min(...rieles.flatMap(l => l.slice(1).map((b, i) => { const a = l[i], dx = b[0] - a[0], dz = b[1] - a[1], t = Math.max(0, Math.min(1, ((p[0] - a[0]) * dx + (p[1] - a[1]) * dz) / (dx * dx + dz * dz || 1))); return Math.hypot(p[0] - a[0] - t * dx, p[1] - a[1] - t * dz); })));
+  const entorno = dato.edificios.map(e => { const p = e.puntos.map(M), c = [0, 1].map(j => p.reduce((s, q) => s + q[j], 0) / p.length), z = zac.edificios.find(q => q.osm.includes('way/' + e.id.slice(1))), A = area(p);
+    const tipo = TIPOS[e.id] ?? (AGENCIAS.some(q => Math.hypot(q[0] - c[0], q[1] - c[1]) < 25 && A > 900) ? 'agencia' : A > 700 ? 'nave' : 'casa');
+    return {id: e.id, tipo, alto: z ? z.pisos * 3.4 + .6 : tipo === 'gasolinera' ? 5.4 : tipo === 'agencia' || tipo === 'nave' ? 8 : A < 60 ? 2.8 : 5.2, puntos: p, c, A}; })
+    .filter(e => !['w217900648', '76F2GV22+9J65', '76F2GV22+9J8H'].includes(e.id) && /* la estación y su entrada las dibuja accesos-ipn.js */ e.A > 12 && aRiel(e.c) > 9 && e.c[0] > -345 && e.c[0] < 22 && e.c[1] > 78 && e.c[1] < 600 && !(e.c[1] < 100 && e.c[0] > -160)).map(({c, A, ...e}) => e);
+  return {camino: {puntos, cruces, calles: cal, andador: andador.slice(0, -1), osm: ['way/1063749090', 'way/535042569']}, entorno};
+}
 
 export async function callesEscom() {
   const lee = async p => JSON.parse(await fs.readFile(new URL(p, import.meta.url), 'utf8'));
@@ -36,8 +60,7 @@ export async function callesEscom() {
     const ns = puntos.map(q => { const [n, e] = cerca(q); if (e > 1.5) throw Error(`${nombre}: no hay nodo de OSM en ${q}`); return n; });
     salida[nombre] = ns.slice(1).reduce((l, n, i) => [...l, ...camino(ns[i], n).slice(1)], [ns[0]]).map(n => P[n]);
   }
-  salida.oriente = conDesvio(salida.oriente);
   const superficies = (await lee('../campus-zacatenco/osm.json')).elementos.filter(e => SUPERFICIES[e.osm]).map(e => ({osm: e.osm, tipo: SUPERFICIES[e.osm], puntos: e.puntos.slice(0, -1).map(M)}));
   if (superficies.length !== Object.keys(SUPERFICIES).length) throw Error('Faltan superficies de OSM');
-  return {calles: salida, superficies};
+  return {calles: salida, superficies, ...await caminoAlMetro({osm, M, lateral: salida.cardenasLateral, lee})};
 }

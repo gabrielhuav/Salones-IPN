@@ -19,15 +19,33 @@ export const CARROCERIAS = {
   pickup:    {largo: 5.25, ancho: 1.84, alto: 1.79, rueda: .37, ejes: [-1.52, 1.62], claro: .3, perfil: [[-2.625, 1.12], [-2.6, 1.14], [-.86, 1.14], [-.8, 1.12], [1.05, 1.09], [1.35, 1.12], [2.1, 1.1], [2.45, 1.04], [2.58, .97], [2.625, .88]], cabina: [-.82, -.62, .74, 1.42], postes: [.1], puertas: [-.74, .14, 1.06], caja: [-2.5, -.94], faldon: true},
   van:       {largo: 4.95, ancho: 1.72, alto: 2.02, rueda: .33, ejes: [-1.3, 1.4], claro: .21, perfil: [[-2.475, 1.02], [-2.46, 1.06], [1.3, 1.06], [1.9, 1.03], [2.25, .95], [2.42, .85], [2.475, .76]], cabina: [-2.44, -2.3, 1.3, 2.16], postes: [-1.32, .04, 1.12], puertas: [-1.32, .04, 1.16]},
 };
+// Variantes: `base` dice de qué clase toman luces, parrilla y postes; las medidas son propias.
+const perfil = (l, kz, ky) => l.map(([z, y]) => [+(z * kz).toFixed(3), +(y * ky).toFixed(3)]);
+Object.assign(CARROCERIAS, {
+  compacto:    {base: 'hatchback', largo: 3.55, ancho: 1.62, alto: 1.55, rueda: .285, ejes: [-1.12, 1.16], claro: .19, perfil: perfil(CARROCERIAS.hatchback.perfil, .92, 1.03), cabina: [-1.71, -1.44, .26, 1.02], postes: [-.32], puertas: [-.96, -.28, .68]},
+  sedangrande: {base: 'sedan', largo: 4.86, ancho: 1.84, alto: 1.46, rueda: .335, ejes: [-1.42, 1.43], claro: .19, perfil: perfil(CARROCERIAS.sedan.perfil, 1.092, .99), cabina: [-1.98, -.82, .34, 1.26], postes: [-.32], puertas: [-1.12, -.28, .84]},
+  cupe:        {base: 'sedan', largo: 4.3, ancho: 1.8, alto: 1.36, rueda: .335, ejes: [-1.22, 1.32], claro: .17, perfil: perfil(CARROCERIAS.sedan.perfil, .966, .95), cabina: [-1.8, -.62, .02, .92], postes: [], puertas: [-.62, .72]},
+  crossover:   {base: 'suv', largo: 4.12, ancho: 1.78, alto: 1.6, rueda: .335, ejes: [-1.22, 1.29], claro: .24, perfil: perfil(CARROCERIAS.suv.perfil, .947, .98), cabina: [-2.0, -1.08, .18, 1.04], postes: [-.36], puertas: [-1.06, -.3, .68], faldon: true},
+  suvgrande:   {base: 'suv', largo: 4.88, ancho: 1.93, alto: 1.81, rueda: .385, ejes: [-1.44, 1.5], claro: .28, perfil: perfil(CARROCERIAS.suv.perfil, 1.122, 1.09), cabina: [-2.36, -2.1, .32, 1.22], postes: [-1.3, -.3], puertas: [-1.26, -.26, .84], faldon: true, barras: true},
+  minivan:     {base: 'suv', largo: 5.05, ancho: 1.94, alto: 1.75, rueda: .345, ejes: [-1.48, 1.55], claro: .19, perfil: [[-2.525, .98], [-2.49, 1.08], [-1.2, 1.07], [.9, 1.05], [1.5, 1.04], [2.05, .96], [2.35, .86], [2.47, .79], [2.525, .72]], cabina: [-2.44, -2.18, .62, 1.74], postes: [-1.24, .12], puertas: [-1.24, .08, 1.12]},
+  cabinachica: {base: 'pickup', largo: 5.0, ancho: 1.78, alto: 1.69, rueda: .345, ejes: [-1.44, 1.55], claro: .27, perfil: perfil(CARROCERIAS.pickup.perfil, .9524, .95), cabina: [-.14, .02, .78, 1.38], postes: [], puertas: [.04, 1.02], caja: [-2.38, -.26]},
+  carga:       {base: 'van', largo: 5.3, ancho: 1.93, alto: 2.28, rueda: .35, ejes: [-1.45, 1.62], claro: .22, perfil: perfil(CARROCERIAS.van.perfil, 1.071, 1.08), cabina: [-2.6, -2.5, 1.42, 2.3], postes: [.42, 1.22], puertas: [.42, 1.3], ciego: .42},
+});
+// Frentes y rines distintos por tipo. parrilla: [semiancho, alto, barras]; faros: bajadas desde el cofre [dentro abajo, fuera abajo, fuera arriba, dentro arriba].
+const FRENTES = {hatchback: {parrilla: [.42, .13, 1], faros: [.16, .19, .03, .05]}, compacto: {parrilla: [.36, .11, 1], faros: [.19, .2, .03, .04], rines: 'lisos'}, sedangrande: {parrilla: [.46, .27, 5], faros: [.1, .13, .035, .055], rines: 'multi'}, cupe: {parrilla: [.6, .12, 0], faros: [.1, .12, .04, .07], rines: 'negros'},
+  crossover: {parrilla: [.5, .22, 3], faros: [.09, .11, .03, .045], rines: 'multi'}, suvgrande: {parrilla: [.5, .38, 3], faros: [.24, .25, .04, .05]}, minivan: {parrilla: [.55, .2, 2], faros: [.15, .17, .03, .06], rines: 'multi'}, pickup: {parrilla: [.6, .36, 3], faros: [.27, .28, .05, .05], rines: 'negros'}, cabinachica: {parrilla: [.55, .2, 1], faros: [.2, .21, .04, .04], rines: 'lisos'}, van: {rines: 'lisos'}, carga: {parrilla: [.5, .24, 2], faros: [.27, .3, .03, .05], rines: 'lisos'}};
+for (const [k, v] of Object.entries(FRENTES)) Object.assign(CARROCERIAS[k], v);
 CARROCERIAS.taxi = {...CARROCERIAS.sedan, tonos: ['#c9246b', '#efeee9'], copete: true};
 
 /** Reparto aproximado del parque: [tipo, peso]. */
-export const MEZCLA = [['sedan', .36], ['hatchback', .25], ['suv', .24], ['pickup', .08], ['van', .04], ['taxi', .03]];
-export const MEZCLA_AVENIDA = [['sedan', .3], ['hatchback', .22], ['suv', .22], ['pickup', .08], ['van', .07], ['taxi', .11]];
-/** Pinturas más comunes: blanco, plata, gris y negro; pocos rojos y azules. */
-export const PINTURAS = ['#e9e9e5', '#e9e9e5', '#e4e5e3', '#e9e9e5', '#b4b9bd', '#b4b9bd', '#a5aaae', '#70767b', '#5c6166', '#44494e', '#1b1d20', '#1b1d20', '#24272b', '#8f1a1f', '#a3242a', '#243f6b', '#33557f', '#a99f8c', '#5b2127'];
-/** Las camionetas de pasajeros casi siempre son claras. */
-export const pinturaDe = (tipo, u) => tipo === 'taxi' ? '#ffffff' : (tipo === 'van' ? PINTURAS.slice(0, 7) : PINTURAS)[Math.floor(u * (tipo === 'van' ? 7 : PINTURAS.length)) % PINTURAS.length];
+export const MEZCLA = [['sedan', .19], ['hatchback', .13], ['compacto', .12], ['suv', .13], ['crossover', .12], ['sedangrande', .07], ['suvgrande', .06], ['minivan', .04], ['pickup', .05], ['cabinachica', .03], ['cupe', .03], ['van', .01], ['carga', .01], ['taxi', .01]];
+export const MEZCLA_AVENIDA = [['sedan', .17], ['hatchback', .12], ['compacto', .1], ['suv', .11], ['crossover', .1], ['sedangrande', .05], ['suvgrande', .05], ['minivan', .04], ['pickup', .05], ['cabinachica', .04], ['cupe', .02], ['van', .04], ['carga', .03], ['taxi', .08]];
+/** Pinturas más comunes, repetidas según se ven en la calle (blancos, platas, grises y negros), y otras menos frecuentes. */
+export const PINTURAS = ['#e9e9e5', '#eeeeea', '#e4e5e3', '#dfe2e2', '#b4b9bd', '#c0c4c6', '#a5aaae', '#8b9195', '#70767b', '#5c6166', '#44494e', '#1b1d20', '#24272b', '#101214', '#8f1a1f', '#b3262b', '#c23a2e', '#5b2127', '#243f6b', '#2f62a0', '#5b8db5', '#1f4a4f', '#3f5a43', '#6b7a5a', '#a99f8c', '#c9bda3', '#8a6f55', '#5a4636', '#b8622a', '#cf9a2e'];
+const PESOS = [6, 5, 5, 4, 5, 4, 4, 3, 4, 3, 3, 4, 3, 3, 2, 2, 1, 1, 2, 2, 1, 1, 1, 1, 2, 1, 1, 1, 1, .6], CLARAS = 7;
+const elegirPintura = (u, n) => { let t = u * PESOS.slice(0, n).reduce((a, b) => a + b, 0); for (let i = 0; i < n; i++) if ((t -= PESOS[i]) < 0) return PINTURAS[i]; return PINTURAS[0]; };
+/** Las camionetas de pasajeros y de carga casi siempre son claras. */
+export const pinturaDe = (tipo, u) => tipo === 'taxi' ? '#ffffff' : elegirPintura(u, tipo === 'van' || tipo === 'carga' ? CLARAS : PINTURAS.length);
 export function tipoAlAzar(u, mezcla = MEZCLA) { for (const [tipo, peso] of mezcla) if ((u -= peso) < 0) return tipo; return mezcla[0][0]; }
 
 const interpolar = (l, z) => { if (z <= l[0][0]) return l[0][1]; for (let i = 1; i < l.length; i++) if (z <= l[i][0]) { const [a, b] = [l[i - 1], l[i]]; return a[1] + (b[1] - a[1]) * (z - a[0]) / (b[0] - a[0] || 1); } return l.at(-1)[1]; };
@@ -61,8 +79,8 @@ class Tela {
 }
 
 /** Geometrías de un tipo. `fino` = vista web; sin él, la versión ligera que se hornea en el GLB. */
-export function geometriasDeCarro(tipo, fino = true) {
-  const e = CARROCERIAS[tipo], M = e.largo / 2, A = e.ancho / 2, P = new Tela(), V = new Tela(30), R = new Tela(30);
+export function geometriasDeCarro(nombre, fino = true) {
+  const e = CARROCERIAS[nombre], tipo = e.base ?? nombre, M = e.largo / 2, A = e.ancho / 2, P = new Tela(), V = new Tela(30), R = new Tela(30);
   const [cb, ct, cf, cp] = e.cabina, arriba = z => interpolar(e.perfil, z), arco = e.rueda * 1.17, [bajoTono, altoTono] = e.tonos ?? [];
   // Planta: los extremos se cierran con una curva suave. Sección: panza a media altura, estribo y hombro remetidos.
   const planta = z => 1 - .13 * suave((Math.abs(z) - M * .66) / (M * .34)) ** 1.5;
@@ -94,8 +112,8 @@ export function geometriasDeCarro(tipo, fino = true) {
   const zc = [...new Set([cb, ...techo.map(t => t[0]), ...e.postes, ...(fino ? [(cb + ct) / 2, (cf + cp) / 2, (ct + cf) / 2] : [])])].sort((a, b) => a - b), us = fino ? [-1, -.72, 0, .72, 1] : [-1, 0, 1];
   const domo = (z, u) => { const y = yt(z); return [u * vx(z, y), y + .035 * (1 - u * u) * (z > cb && z < cp ? 1 : 0), z]; };
   for (let i = 1; i < zc.length; i++) { const [a, b] = [zc[i - 1], zc[i]], m = (a + b) / 2;
-    for (const s of [1, -1]) { const base = z => [s * vx(z, arriba(z) - .02), arriba(z) - .02, z], alto = z => [s * vx(z, yt(z)), yt(z), z], q = [base(b), base(a), alto(a), alto(b)]; V.cuad(...(s > 0 ? q : q.reverse())); }
-    const esTecho = m > ct && m < cf, tela = esTecho ? P : V;
+    for (const s of [1, -1]) { const base = z => [s * vx(z, arriba(z) - .02), arriba(z) - .02, z], alto = z => [s * vx(z, yt(z)), yt(z), z], q = [base(b), base(a), alto(a), alto(b)]; (e.ciego !== undefined && m < e.ciego ? P : V).cuad(...(s > 0 ? q : q.reverse())); }
+    const esTecho = m > ct && m < cf, tela = esTecho || (e.ciego !== undefined && m < ct) ? P : V;
     for (let k = 1; k < us.length; k++) tela.cuad(domo(b, us[k - 1]), domo(b, us[k]), domo(a, us[k]), domo(a, us[k - 1]), esTecho ? altoTono : undefined); }
   // Postes, marco de las ventanillas y larguero del techo: láminas de pintura apoyadas en el costado de la cabina.
   const lamina = (tela, puntos, color, d = .008) => { for (const s of [1, -1]) { const q = puntos.map(([z, y]) => [s * (vx(z, y) + d), y, z]); if (s > 0) q.reverse(); for (let k = 2; k < q.length; k++) tela.tri(q[0], q[k - 1], q[k], color); } };
@@ -127,9 +145,9 @@ export function geometriasDeCarro(tipo, fino = true) {
   const trapecio = (s, x0, x1, ya, yb, color, d) => { const n = fino ? 6 : 4, X = (i, j) => (x0 + (x1 - x0) * j / 2) * (2 * i / n - 1), Y = j => ya + (yb - ya) * j / 2; for (let i = 0; i < n; i++) for (let j = 0; j < 2; j++) cara(s, [[X(i, j), Y(j)], [X(i + 1, j), Y(j)], [X(i + 1, j + 1), Y(j + 1)], [X(i, j + 1), Y(j + 1)]], color, d); };
   const wf = ancho(M, yn - .1), wt = ancho(-M, yc - .12), alta = tipo === 'pickup' || tipo === 'suv' || tipo === 'van';
   // Parrilla en trapecio bajo la línea del cofre, toma de aire inferior y fascia.
-  const gy = yn - (alta ? .31 : .2), gw = alta ? .58 : .5;
+  const [gw, gh, nb] = e.parrilla ?? (alta ? [.58, .31, 4] : [.5, .2, 2]), gy = yn - gh;
   trapecio(1, wf * gw * .84, wf * gw, gy, yn - .06, C.plastico, .01);
-  for (let k = 1; k < (alta ? 5 : 3); k++) { const y = yn - .07 - k * (alta ? .05 : .042); panel(1, -wf * gw * (1 - k * .03), wf * gw * (1 - k * .03), y - .008, y, C.faroAro, .015); }
+  for (let k = 1; k <= nb; k++) { const y = yn - .07 - k * (gh - .08) / (nb + .6); panel(1, -wf * gw * (1 - k * .03), wf * gw * (1 - k * .03), y - .008, y, C.faroAro, .015); }
   trapecio(1, wf * .5, wf * .62, e.claro + .06, e.claro + (alta ? .2 : .155), C.plastico, .012); panel(-1, -wt * .78, wt * .78, e.claro + .05, e.claro + .17, C.plastico, .01);
   { const y = (gy + e.claro + (alta ? .2 : .155)) / 2 - .05; panel(1, -.17, .17, y, y + .1, C.placaBorde, .018); panel(1, -.16, .16, y + .008, y + .092, C.placa, .024); }
   const pl = tipo === 'pickup' ? e.claro + .22 : (e.claro + yc) / 2 - .02; panel(-1, -.18, .18, pl, pl + .12, C.placaBorde, .014); panel(-1, -.168, .168, pl + .008, pl + .112, C.placa, .018);
@@ -137,7 +155,7 @@ export function geometriasDeCarro(tipo, fino = true) {
   for (const s of [1, -1]) {
     const f = (x0, x1, ya, yb, color, d, v = 1) => { const [a, b] = s > 0 ? [x0, x1] : [-x1, -x0]; cara(v, [[a, ya], [b, ya], [b, yb], [a, yb]], color, d); };
     // Faro rasgado: angosto junto a la parrilla y alto hacia la salpicadera.
-    const faro = (k, color, d) => { const q = [[wf * (gw + .06 + k), yn - .125 + k * .3], [wf * (.99 - k * .5), yn - (alta ? .185 : .16) + k * .5], [wf * (.99 - k * .5), yn - .035 - k * .5], [wf * (gw + .1 + k), yn - .075 - k * .2]].map(([x, y]) => [s * x, y]); cara(1, s > 0 ? q : q.reverse(), color, d); };
+    const faro = (k, color, d) => { const [a, b, c, d2] = e.faros ?? [.125, alta ? .185 : .16, .035, .075], q = [[wf * (gw + .06 + k), yn - a + k * .3], [wf * (.99 - k * .5), yn - b + k * .5], [wf * (.99 - k * .5), yn - c - k * .5], [wf * (gw + .1 + k), yn - d2 - k * .2]].map(([x, y]) => [s * x, y]); cara(1, s > 0 ? q : q.reverse(), color, d); };
     faro(0, C.rinOscuro, .012); faro(.035, C.faro, .018);
     f(wf * .74, wf * .87, e.claro + .1, e.claro + .145, C.faroAro, .016);
     const h = tipo === 'pickup' || tipo === 'van' ? .36 : tipo === 'sedan' || tipo === 'taxi' ? .17 : .26, y1 = yc - .03, x0 = tipo === 'pickup' || tipo === 'van' ? .84 : .62;
@@ -154,7 +172,7 @@ export function geometriasDeCarro(tipo, fino = true) {
   for (const q of e.ejes) for (const s of [1, -1]) { const xo = s * (A * .985), xi = xo - s * an, r = e.rueda, p = (k, rr, x) => { const a = k / seg * 2 * Math.PI; return [x, r + Math.sin(a) * rr, q + Math.cos(a) * rr]; };
     for (let k = 0; k < seg; k++) { const tri = (a, b, c, d, color) => R.cuad(...(s > 0 ? [a, b, c, d] : [d, c, b, a]), color);
       tri(p(k + 1, r, xi), p(k, r, xi), p(k, r, xo), p(k + 1, r, xo), C.llanta); tri(p(k + 1, r, xo), p(k, r, xo), p(k, r * .66, xo + s * .006), p(k + 1, r * .66, xo + s * .006), C.llanta);
-      const centro = [xo - s * .03, r, q], rin = k % 3 === 2 || !fino && k % 2 ? C.rinOscuro : C.rin; const t = [p(k + 1, r * .66, xo + s * .006), p(k, r * .66, xo + s * .006), centro]; R.tri(...(s > 0 ? t : t.reverse()), rin); }
+      const centro = [xo - s * .03, r, q], rin = (e.rines === 'lisos' ? k % 8 === 7 : e.rines === 'multi' ? k % 2 : k % 3 === 2 || !fino && k % 2) ? C.rinOscuro : e.rines === 'negros' ? '#5a5f64' : C.rin; const t = [p(k + 1, r * .66, xo + s * .006), p(k, r * .66, xo + s * .006), centro]; R.tri(...(s > 0 ? t : t.reverse()), rin); }
     if (fino) for (let k = 0; k < 6; k++) { const a = k / 6 * 6.2832, b = (k + 1) / 6 * 6.2832, t = [[xo, r + Math.sin(b) * .05, q + Math.cos(b) * .05], [xo, r + Math.sin(a) * .05, q + Math.cos(a) * .05], [xo + s * .008, r, q]]; R.tri(...(s > 0 ? t : t.reverse()), C.cromo); } }
   return {pintura: P.geometria(!!e.tonos), vidrio: V.geometria(false), resto: R.geometria(true)};
 }

@@ -6,10 +6,11 @@ import {EJE, ORIENTE as O, PONIENTE as P, INTERNA, AVANCE as A, ENTRADA, COTA, c
 /** Vehículos por minuto de cada nivel: [avenida, por carril; calles que se cruzan; calle interna; estacionamiento]. */
 export const NIVELES = {apagado: null, bajo: [4.5, 1.8, 1, 1.2], medio: [9, 3.4, 1.8, 2], alto: [13, 4.4, 2.4, 2.6]};
 export const PEATONES = {bajo: 26, medio: 52, alto: 96};
-export const CUPO = {vehiculos: 96, peatones: 96};
-const LARGO = {sedan: 4.5, hatchback: 3.95, suv: 4.6, pickup: 5.3, van: 5.2, taxi: 4.5, moto: 2.1, trolebus: 12};
+export const CUPO = {vehiculos: 170, peatones: 96};
+const LARGO = {sedan: 4.5, hatchback: 3.95, compacto: 3.65, sedangrande: 4.95, cupe: 4.4, suv: 4.6, crossover: 4.2, suvgrande: 5, minivan: 5.15, pickup: 5.3, cabinachica: 5.1, van: 5.2, carga: 5.4, taxi: 4.5, moto: 2.1, trolebus: 12};
 const CICLO = 62;
-const TROLEBUS_CADA = {bajo: 85, medio: 70, alto: 55};
+/** Segundos entre trolebuses de cada sentido. Ilustrativo: no hay horario oficial en el modelo. */
+export const PASO_TROLEBUS = {min: 30, max: 180, inicial: 60};
 
 function azarDe(semilla) { let s = semilla >>> 0; return () => (s = (s * 1664525 + 1013904223) >>> 0) / 4294967296; }
 const pto = p => [p[0], p[1]];
@@ -33,8 +34,8 @@ tramo('W1a', w.paralela(P.carril[0], 0, A.semaforoB + 9), 13.5, ['W1b']); tramo(
 tramo('W2', w.paralela(P.carril[1]), 14, []); tramo('WT', w.paralela(P.trole), 10.5, []);
 tramo('MP', [...mp.paralela(2.2, 0, mp.largo - 13), ...vuelta(mp.en(mp.largo - 13, 2.2), w.en(A.semaforoB + 9, P.carril[0])).slice(1)], 12, ['W1b']);
 tramo('CSg', vuelta(o.en(sc, O.carril[0]), c.en(17, INTERNA.carril)), 5, ['CSa']);
-tramo('CSa', interna(17, sEnt - 8, 1), 8, ['CSb', 'PI']); tramo('CSb', interna(sEnt - 8, sEnt + 9, 1), 8, ['CSc']); tramo('CSc', interna(sEnt + 9, c.largo, 1), 8, []);
-tramo('CNa', interna(c.largo, sEnt + 10, -1), 8, ['CNb', 'PIn']); tramo('CNb', interna(sEnt + 10, sEnt - 10, -1), 8, ['CNc']); tramo('CNc', interna(sEnt - 10, 11, -1), 8, ['CNg']);
+tramo('CSa', interna(17, sEnt - 8, 1), 8, ['CSb', 'PI']); tramo('CSb', interna(sEnt - 8, sEnt + 9, 1), 8, ['CSc']); tramo('CSc', interna(sEnt + 9, c.largo - 11, 1), 8, []);
+tramo('CNa', interna(c.largo - 11, sEnt + 10, -1), 8, ['CNb', 'PIn']); tramo('CNb', interna(sEnt + 10, sEnt - 10, -1), 8, ['CNc']); tramo('CNc', interna(sEnt - 10, 11, -1), 8, ['CNg']);
 tramo('CNg', vuelta(inverso(c.en(11, -INTERNA.carril)), o.en(sm, O.carril[0])), 5, ['E1c']);
 const rampa = (de, a) => (s, L) => de + (a - de) * Math.min(1, s / L);
 tramo('PI', vuelta(c.en(sEnt - 8, INTERNA.carril), en(5, 1)), 4, ['PL'], {y: rampa(COTA.rueda, .12)});
@@ -42,6 +43,9 @@ tramo('PIn', vuelta(inverso(c.en(sEnt + 10, -INTERNA.carril)), en(5, 1)), 4, ['P
 // Circuito del estacionamiento por los carriles de OSM, en un solo sentido: baja junto al Edificio 4 y sube por el lado de la reja.
 const patio = suavizar([pto(en(5, 1)), pto(en(14.5, 1)), [73.4, -27.4], [59.6, 1.6], [46.5, 30], [34.6, 56.2], [36.4, 61], [57.9, 70.2], [62.4, 69.2], [75.6, 43.1], [88.7, 14.1], [101.2, -12.6], pto(en(9, -1)), pto(en(5, -1))], 3);
 tramo('PL', patio, 4.2, ['POd', 'POi'], {y: (s, L) => COTA.cajon + .005 - .12 * Math.max(0, 1 - Math.min(s, L - s) / 4)});
+// Eje Central, a los lados del Metro: sólo de paso.
+const {cardenasNorte: cn, cardenasSur: cs, cardenasLateral: cl} = EJE;
+for (const [id, eje, d, v] of [['L1', cn, 1.9, 14], ['L2', cn, -1.9, 15], ['L3', cs, 2.2, 14], ['L4', cs, -2.2, 15], ['L5', cl, 0, 9]]) tramo(id, eje.paralela(d), v, []);
 const salida = inverso(en(5, -1));
 tramo('POd', vuelta(salida, c.en(sEnt + 9, INTERNA.carril)), 4, ['CSc'], {y: rampa(.12, COTA.rueda)}); tramo('POi', vuelta(salida, inverso(c.en(sEnt - 10, -INTERNA.carril))), 4, ['CNc'], {y: rampa(.12, COTA.rueda)});
 /** Metros que tardan en separarse dos ramales que nacen del mismo tramo: hasta ahí se estorban. */
@@ -51,6 +55,7 @@ export {TRAMOS};
 /** Rutas: [tramos, índice de la tasa en NIVELES, peso, sólo con maniobras]. */
 const RUTAS = [
   [['E1a', 'E1b', 'E1c'], 0, 1], [['E2a', 'E2b'], 0, 1], [['W1a', 'W1b'], 0, 1], [['W2'], 0, 1],
+  [['L1'], 0, .9], [['L2'], 0, .9], [['L3'], 0, .8], [['L4'], 0, .8], [['L5'], 1, 1],
   [['E2a', 'MO'], 1, 1], [['MP', 'W1b'], 1, 1], [['E1a', 'CSg', 'CSa', 'CSb', 'CSc'], 2, 1], [['CNa', 'CNb', 'CNc', 'CNg', 'E1c'], 2, 1],
   [['E1a', 'CSg', 'CSa', 'PI', 'PL', 'POi', 'CNc', 'CNg', 'E1c'], 3, .4, true], [['CNa', 'PIn', 'PL', 'POd', 'CSc'], 3, .3, true], [['CNa', 'PIn', 'PL', 'POi', 'CNc', 'CNg', 'E1c'], 3, .3, true],
 ];
@@ -63,16 +68,17 @@ export const ALTOS = [
 ].map(([id, s, control, fase]) => ({id, s, control, fase}));
 /** Cruce de Mendizábal con Bátiz: nadie entra mientras lo ocupe quien viene por la otra calle, aunque tenga verde. */
 const CAJA = [['MO', en1('MO', mo.en(sA, -2.3))], ['W1a', en1('W1a', w.en(A.semaforoA, P.carril[0]))], ['W2', en1('W2', w.en(A.semaforoA, P.carril[1]))], ['WT', en1('WT', w.en(A.semaforoA, P.trole))]].map(([id, m]) => [id, m, ALTOS.find(a => a.id === id && a.control === 'A').s]);
+const LIBRE_A = Object.fromEntries(CAJA.map(([id, m]) => [id, m + 15]));
 const cruzaTrole = [en1('ET', o.en(A.corredorO - 7, O.trole)), en1('ET', o.en(A.corredorO + 8, O.trole))];
 /** Ceda el paso al final de un tramo cuando se sigue por otro: [tramo, siguiente, [[tramo con prioridad, desde, hasta, segundos de antelación]…]]. Infinity = hasta el final. */
 const CEDAS = [
   ['E1a', 'CSg', [['ET', cruzaTrole[0] - 8, cruzaTrole[0] + 12, 3.5]]],
-  ['CNc', 'CNg', [['E1b', 0, Infinity, 0], ['E1a', TRAMOS.E1a.largo, Infinity, 5, 'E1b'], ['E1c', 0, 5, 0], ['ET', cruzaTrole[1] - 8, cruzaTrole[1] + 12, 6]]],
+  ['CNc', 'CNg', [['E1b', 0, Infinity, 0], ['E1a', TRAMOS.E1a.largo, Infinity, 4.6, 'E1b'], ['E1c', 0, 5, 0], ['ET', cruzaTrole[1] - 8, cruzaTrole[1] + 12, 6]]],
   ['CNa', 'PIn', [['CSb', 0, Infinity, 0], ['CSa', TRAMOS.CSa.largo, Infinity, 4.5], ['PI', 0, Infinity, 0], ['PL', 0, 5, 0], ['POd', 0, Infinity, 0], ['POi', 0, Infinity, 0]]],
   ['CSa', 'PI', [['PIn', 0, Infinity, 0], ['PL', 0, 4, 0]]],
   ['CSa', 'CSb', [['PIn', 0, Infinity, 0], ['POi', 0, Infinity, 0]]],
   ['PL', 'POd', [['CSb', 0, Infinity, 0], ['CSa', TRAMOS.CSa.largo, Infinity, 4, 'CSb'], ['CSc', 0, 5, 0], ['PIn', 0, Infinity, 0]]],
-  ['PL', 'POi', [['CSb', 0, Infinity, 0], ['CSa', TRAMOS.CSa.largo, Infinity, 5], ['CNb', 0, Infinity, 0], ['CNa', TRAMOS.CNa.largo, Infinity, 5, 'CNb'], ['CNc', 0, 5, 0], ['PIn', 0, Infinity, 0], ['CNa', TRAMOS.CNa.largo, Infinity, 2, 'PIn'], ['PI', 0, 6, 0]]],
+  ['PL', 'POi', [['CSb', 0, Infinity, 0], ['CSa', TRAMOS.CSa.largo, Infinity, 5], ['CNb', 0, Infinity, 0], ['CNa', TRAMOS.CNa.largo, Infinity, 7, 'CNb'], ['CNc', 0, 5, 0], ['PIn', 0, Infinity, 0], ['CNa', TRAMOS.CNa.largo, Infinity, 2, 'PIn'], ['PI', 0, 6, 0]]],
 ];
 const cedaDe = new Map(CEDAS.map(([a, b, l]) => [a + '>' + b, l]));
 export const SEMAFOROS = [
@@ -80,11 +86,11 @@ export const SEMAFOROS = [
   {id: 'B', fase: 0, en: w.en(A.semaforoB - 25.2, P.guarnicion + .9)}, {id: 'B', fase: 1, en: mp.en(mp.largo - 15.2, 5.8)},
 ];
 /** Color de un semáforo en el segundo t: fase 0 es la avenida y fase 1 la calle que cruza. */
-export function luz(id, fase, t) { const u = (t + (id === 'B' ? 9 : 0)) % CICLO; return fase === 0 ? (u < 34 ? 'verde' : u < 37.5 ? 'amarillo' : 'rojo') : (u < 40 ? 'rojo' : u < 55 ? 'verde' : u < 58.5 ? 'amarillo' : 'rojo'); }
+export function luz(id, fase, t) { const u = (t + (id === 'B' ? CICLO - 7 : 0)) % CICLO; return fase === 0 ? (u < 34 ? 'verde' : u < 37.5 ? 'amarillo' : 'rojo') : (u < 40 ? 'rojo' : u < 55 ? 'verde' : u < 58.5 ? 'amarillo' : 'rojo'); }
 
 // ───── Red de peatones ─────
 /** Une la red peatonal del campus con las banquetas y el cruce de la avenida. rutas: {nodos, aristas} de route-data. */
-function redPeatonal(rutas) {
+function redPeatonal(rutas, camino) {
   const nodos = [], pasos = [], vecinos = [], mapa = new Map(), nodo = (x, z, y) => { nodos.push([x, z, y]); vecinos.push([]); return nodos.length - 1; };
   const unir = (a, b, cruce = null) => { const l = Math.hypot(nodos[a][0] - nodos[b][0], nodos[a][1] - nodos[b][1]); pasos.push({a, b, l, cruce}); vecinos[a].push([b, l, cruce]); vecinos[b].push([a, l, cruce]); };
   for (const a of rutas.aristas) { if (a.tipo !== 'exterior') continue; const par = [a.de, a.a].map(id => { if (!mapa.has(id)) { const n = rutas.nodos.find(n => n.id === id); mapa.set(id, nodo(n.x, n.z, .32)); } return mapa.get(id); }); unir(...par); }
@@ -96,7 +102,9 @@ function redPeatonal(rutas) {
   const banqueta = linea(c, s => INTERNA.media + 1, 14, sEnt - 6, COTA.banqueta); unir(sur2.at(-1), banqueta[0]);
   // Puertas junto a la calle interna: el nodo del campus más cercano a la banqueta.
   for (const [x, z] of [[140.06, -68.12]]) { const [k, e] = cerca(x, z, Array.from({length: campus}, (_, i) => i)), [q] = cerca(x, z, banqueta); if (e < 6) unir(k, q); }
-  const avenida = [sur1[0], sur1[Math.floor(sur1.length / 2)], sur2.at(-2), nor1[0], nor2.at(-1), nor2[2], banqueta.at(-1)];
+  // Andador al Metro: sale por el acceso de la cafetería y llega a la entrada oriente de la estación.
+  const metro = []; if (camino.length) { let u = cerca(...camino[0], Array.from({length: campus}, (_, i) => i))[0]; camino.forEach(([x, z], i) => { const a = i ? camino[i - 1] : [x, z], n = Math.max(1, Math.ceil(Math.hypot(x - a[0], z - a[1]) / 12)); for (let k = 1; k <= n; k++) { const v = nodo(a[0] + (x - a[0]) * k / n, a[1] + (z - a[1]) * k / n, .15); unir(u, v); u = v; metro.push(v); } }); }
+  const avenida = [...(metro.length ? [metro.at(-1), metro.at(-1), metro.at(-1), metro[Math.floor(metro.length / 2)]] : []), sur1[0], sur1[Math.floor(sur1.length / 2)], sur2.at(-2), nor1[0], nor2.at(-1), nor2[2], banqueta.at(-1)];
   const interior = Array.from({length: campus}, (_, i) => i).filter(k => { const v = new Set([k]), cola = [k]; while (cola.length && v.size < 40) for (const [n] of vecinos[cola.pop()]) if (n < campus && !v.has(n)) { v.add(n); cola.push(n); } return v.size >= 40; });
   return {nodos, vecinos, avenida, interior};
 }
@@ -110,8 +118,8 @@ function caminoMinimo(red, de, a) {
  * cajones: lugares libres del estacionamiento [{x, z, dx, dz}] (rumbo del cajón). tipoDe(u): tipo de carrocería.
  * paradas: [{x, z}] del trolebús. rutas: red peatonal del campus.
  */
-export function crearSimulacion({cajones = [], tipoDe = () => 'sedan', paradas = [], rutas = null, semilla = 20261229} = {}) {
-  const azar = azarDe(semilla), ajustes = {nivel: 'bajo', motos: true, maniobras: true, peatones: true, nivelPeatones: 'bajo', trolebus: true};
+export function crearSimulacion({cajones = [], tipoDe = () => 'sedan', paradas = [], rutas = null, camino = [], semilla = 20261229} = {}) {
+  const azar = azarDe(semilla), ajustes = {nivel: 'bajo', motos: true, maniobras: true, peatones: true, nivelPeatones: 'bajo', trolebus: true, cadaTrole: PASO_TROLEBUS.inicial};
   const enTramo = Object.fromEntries(Object.keys(TRAMOS).map(k => [k, []])), vehiculos = [], gente = [], cruce = {O: {dentro: 0, espera: 0, desde: -99}, P: {dentro: 0, espera: 0, desde: -99}};
   let t = 0, numero = 0; const fuentes = RUTAS.map(() => azar() * 6), sigTrole = {ET: 4, WT: 30};
   // Cajones donde se puede maniobrar: la curva sale del carril y entra de frente.
@@ -121,7 +129,7 @@ export function crearSimulacion({cajones = [], tipoDe = () => 'sedan', paradas =
   const trole = {}; for (const id of ['ET', 'WT']) trole[id] = paradas.map(p => { const s = TRAMOS[id].c.cerca(p.x, p.z), q = TRAMOS[id].c.en(s); return Math.hypot(q[0] - p.x, q[1] - p.z) < 5 ? s : null; }).filter(s => s !== null).sort((a, b) => a - b);
 
   function nacer(ruta, tipo, v0) {
-    const id = ruta[0], L = LARGO[tipo], ultimo = enTramo[id].reduce((m, v) => Math.min(m, v.s - v.L / 2), Infinity);
+    const id = ruta[0], L = LARGO[tipo] ?? 4.6, ultimo = enTramo[id].reduce((m, v) => Math.min(m, v.s - v.L / 2), Infinity);
     if (vehiculos.length >= CUPO.vehiculos || ultimo < L + 7) return null;
     const v = {n: ++numero, tipo, L, ruta, i: 0, s: L / 2, v: Math.min(v0, ultimo < 40 ? 7 : v0), deseo: .9 + azar() * .18, tono: azar(), lado: tipo === 'moto' ? (azar() - .5) * 1.1 : (azar() - .5) * .24, edad: 0, estado: 'rueda', parada: 0, u: 0};
     if (ruta.includes('PL') && azar() < .75) { const l = lugares.filter(q => q.libre); if (l.length) { v.lugar = l[Math.floor(azar() * l.length)]; v.lugar.libre = false; } }
@@ -131,7 +139,7 @@ export function crearSimulacion({cajones = [], tipoDe = () => 'sedan', paradas =
   function borrar(v) { quitar(v); if (v.lugar) v.lugar.libre = true; vehiculos.splice(vehiculos.indexOf(v), 1); }
   /** ¿Hay alguien con prioridad ocupando o por llegar? */
   function ocupado(lista, yo) {
-    for (const [id, desde, hasta, seg, sigue] of lista) for (const q of enTramo[id]) { if (q === yo || (sigue && q.ruta[q.i + 1] !== sigue)) continue; if (q.s + q.L / 2 > desde - q.v * seg - (seg ? 4 : 0) && q.s - q.L / 2 < hasta) return true; }
+    for (const [id, desde, hasta, seg, sigue] of lista) for (const q of enTramo[id]) { if (q === yo || (sigue && q.ruta[q.i + 1] !== sigue)) continue; if (q.s + q.L / 2 > desde - Math.max(q.v, q.tipo === 'trolebus' ? 4 : 0) * seg - (seg ? 4 : 0) && q.s - q.L / 2 < hasta) return true; }
     return false;
   }
   function frenada(v, gap, vl) { const s = Math.max(gap, .1), q = 2 + Math.max(0, v.v * 1.25 + v.v * (v.v - vl) / (2 * Math.sqrt(1.7 * 2.3))); return (q / s) ** 2; }
@@ -153,10 +161,14 @@ export function crearSimulacion({cajones = [], tipoDe = () => 'sedan', paradas =
       // La cola de quien ya tomó otro ramal todavía estorba en la bifurcación.
       for (const [r, s] of HERMANOS[v.ruta[k + 1]] || []) for (const q of enTramo[r]) if (q.s - q.L / 2 < s) inter = Math.max(inter, frenada(v, base + q.s - q.L / 2 - frente, q.v));
     } }
+    // Quien va por la avenida abre lugar al que ya sale de la calle interna.
+    if (v.ruta[v.i] === 'E1a' || v.ruta[v.i] === 'E1b') { const falta = tr.largo - v.s + (v.ruta[v.i] === 'E1a' ? (v.ruta[v.i + 1] === 'E1b' ? TRAMOS.E1b.largo : NaN) : 0); for (const q of enTramo.CNg) { const g = falta - (TRAMOS.CNg.largo - q.s) - (v.L + q.L) / 2; if (g > 0 && g < 60) inter = Math.max(inter, frenada(v, g, q.v)); } }
     // Semáforos y cruce peatonal.
     { let base = 0; for (let k = v.i; k < v.ruta.length && base - frente < 60; k++) { const id = v.ruta[k];
       for (const a of ALTOS) { if (a.id !== id) continue; const g = base + a.s - frente; if (g < -1.2 || g > 60) continue; const cr = cruce[a.control];
-        if (cr) { if (cr.dentro || (cr.espera && t - cr.desde > 9)) alto(g, cr.dentro > 0 && g > 0); } else { const c = a.control === 'A' && CAJA.some(([q, m, linea]) => (q === 'MO') === (a.fase === 0) && enTramo[q].some(x => x.s + x.L / 2 > linea + 1 && x.s - x.L / 2 < m + 6.5)) ? 'rojo' : luz(a.control, a.fase, t); if (c === 'rojo') alto(g, g > 0); else if (c === 'amarillo') alto(g, false); } }
+        if (cr) { if (cr.dentro || (cr.espera && t - cr.desde > 9)) alto(g, cr.dentro > 0 && g > 0); } else { const c = a.control === 'A' && CAJA.some(([q, m, linea]) => (q === 'MO') === (a.fase === 0) && enTramo[q].some(x => x.s + x.L / 2 > linea + 1 && x.s - x.L / 2 < m + (q === 'MO' ? 6.5 : 15))) ? 'rojo' : luz(a.control, a.fase, t); if (c === 'rojo') alto(g, g > 0);
+          // No se entra al cruce si del otro lado no hay lugar para salir de él.
+          else if (a.control === 'A' && a.fase === 0 && g > 0 && enTramo[id].some(q => q !== v && q.s > a.s + q.L / 2 && q.s - q.L / 2 < LIBRE_A[id] + v.L + 1.5 && q.v < 2.5)) alto(g, false); else if (c === 'amarillo') alto(g, false); } }
       base += TRAMOS[id].largo; } }
     // Ceda el paso al final de los próximos dos tramos.
     { let base = tr.largo; for (let k = v.i; k < Math.min(v.i + 2, v.ruta.length - 1); k++) { const l = cedaDe.get(v.ruta[k] + '>' + v.ruta[k + 1]), g = base - frente; if (l && g > -.6 && g < 30 && ocupado(l, v)) alto(g - .4, true); base += TRAMOS[v.ruta[k + 1]].largo; } }
@@ -168,15 +180,15 @@ export function crearSimulacion({cajones = [], tipoDe = () => 'sedan', paradas =
   }
 
   // ── Peatones ──
-  const red = rutas ? redPeatonal(rutas) : null, elegir = l => l[Math.floor(azar() * l.length)];
+  const red = rutas ? redPeatonal(rutas, camino) : null, elegir = l => l[Math.floor(azar() * l.length)];
   function pasear(g) { const deAvenida = g.avenida ? azar() < .7 : azar() < .08; for (let k = 0; k < 4; k++) { const l = caminoMinimo(red, g.nodo, elegir(deAvenida ? red.avenida : red.interior)); if (l && l.length > 1) { g.camino = l; g.k = 0; g.s = 0; return; } } g.camino = null; g.pausa = 3; }
   function nuevoPeaton() { const avenida = gente.length % 3 === 0, nodo = elegir(avenida ? red.avenida : red.interior), [x, z, y] = red.nodos[nodo]; gente.push({n: gente.length, avenida, nodo, x, z, y, giro: azar() * 6.28, v: 1.05 + azar() * .4, lado: (azar() - .5) * .7, tonos: [azar(), azar(), azar(), azar()], alto: .93 + azar() * .13, paso: azar() * 6, pausa: 0, andando: 1, camino: null}); pasear(gente.at(-1)); }
-  /** Un peatón entra a la calzada sólo si nadie viene encima. */
-  function puedeCruzar(id) { const cr = cruce[id]; if (cr.dentro) return true; for (const a of ALTOS) if (a.control === id) for (const v of enTramo[a.id]) { const g = a.s - v.s - v.L / 2; if (g < -v.L - 9 || g > 34) continue; if (g < .5 && g > -v.L - 8) return false; if (v.v > .8 && g < v.v * v.v / 4 + 5) return false; } return true; }
+  /** Un peatón entra a la calzada sólo si nadie viene encima. Cruzan en grupo: después de 9 s los demás esperan a que pasen los autos. */
+  function puedeCruzar(id) { const cr = cruce[id]; if (cr.dentro) return t - cr.inicio < 9; if (t - cr.desde < 6) return false; for (const a of ALTOS) if (a.control === id) for (const v of enTramo[a.id]) { const g = a.s - v.s - v.L / 2; if (g < -v.L - 9 || g > 34 || (v.v < .3 && g > -1.3)) continue; if (g < .5 && g > -v.L - 8) return false; if (v.v > .8 && g < v.v * v.v / 4 + 5) return false; } return true; }
   function caminar(g, dt) {
     if (g.pausa > 0) { g.pausa -= dt; g.andando = 0; return; } if (!g.camino) { pasear(g); return; }
     const a = red.nodos[g.camino[g.k]], b = red.nodos[g.camino[g.k + 1]], paso = red.vecinos[g.camino[g.k]].find(q => q[0] === g.camino[g.k + 1]), [, l, cr] = paso;
-    if (cr && g.s === 0 && !g.cruzando) { if (!puedeCruzar(cr)) { if (!g.espera) { g.espera = cr; cruce[cr].espera++; } g.andando = 0; return; } if (g.espera) { cruce[g.espera].espera--; g.espera = null; } g.cruzando = cr; cruce[cr].dentro++; }
+    if (cr && g.s === 0 && !g.cruzando) { if (!puedeCruzar(cr)) { if (!g.espera) { g.espera = cr; cruce[cr].espera++; } g.andando = 0; return; } if (g.espera) { cruce[g.espera].espera--; g.espera = null; } g.cruzando = cr; if (!cruce[cr].dentro++) cruce[cr].inicio = t; }
     g.s += g.v * (cr ? 1.15 : 1) * dt; g.andando = 1; g.paso += g.v * dt * 4.4;
     const f = Math.min(1, g.s / l), ux = (b[0] - a[0]) / l, uz = (b[1] - a[1]) / l, k = 1 - Math.exp(-dt * 3.2), qx = a[0] + (b[0] - a[0]) * f - uz * g.lado, qz = a[1] + (b[1] - a[1]) * f + ux * g.lado;
     g.x += (qx - g.x) * k; g.z += (qz - g.z) * k; g.y = cr ? COTA.rueda : a[2] + (b[2] - a[2]) * f; const d = Math.atan2(Math.sin(Math.atan2(ux, uz) - g.giro), Math.cos(Math.atan2(ux, uz) - g.giro)); g.giro += d * k * 1.4;
@@ -187,8 +199,8 @@ export function crearSimulacion({cajones = [], tipoDe = () => 'sedan', paradas =
     t += dt; const tasa = NIVELES[ajustes.nivel];
     if (tasa) {
       RUTAS.forEach(([ruta, k, peso, maniobra], i) => { if (maniobra && !ajustes.maniobras) return; fuentes[i] -= dt; if (fuentes[i] > 0) return; const tipo = ajustes.motos && !maniobra && azar() < .13 ? 'moto' : tipoDe(azar()); if (nacer(ruta, tipo, TRAMOS[ruta[0]].v * .85)) fuentes[i] = (.35 + azar() * 1.3) * 60 / (tasa[k] * peso); else fuentes[i] = 1; });
-      if (ajustes.trolebus) for (const id of ['ET', 'WT']) if (trole[id].length && (sigTrole[id] -= dt) <= 0) { sigTrole[id] = nacer([id], 'trolebus', 8) ? TROLEBUS_CADA[ajustes.nivel] * (.85 + azar() * .3) : 3; }
     }
+    if (ajustes.trolebus) for (const id of ['ET', 'WT']) if (trole[id].length && (sigTrole[id] -= dt) <= 0) { sigTrole[id] = nacer([id], 'trolebus', 8) ? ajustes.cadaTrole * (.92 + azar() * .16) : 3; }
     for (const v of [...vehiculos]) mover(v, dt);
     if (red && ajustes.peatones) { const n = PEATONES[ajustes.nivelPeatones]; while (gente.length < n) nuevoPeaton(); for (const g of gente) caminar(g, dt); }
   }
@@ -209,9 +221,18 @@ export function crearSimulacion({cajones = [], tipoDe = () => 'sedan', paradas =
     /** Cambia los controles. Al subir de nivel se simula un rato para que la calle no empiece vacía. */
     ajustar(cambios) {
       const antes = ajustes.nivel; Object.assign(ajustes, cambios);
-      const sobra = v => !NIVELES[ajustes.nivel] || (!ajustes.motos && v.tipo === 'moto') || (!ajustes.trolebus && v.tipo === 'trolebus') || (!ajustes.maniobras && v.ruta.includes('PL')); for (const v of vehiculos.filter(sobra)) borrar(v);
+      const sobra = v => (!NIVELES[ajustes.nivel] && v.tipo !== 'trolebus') || (!ajustes.motos && v.tipo === 'moto') || (!ajustes.trolebus && v.tipo === 'trolebus') || (!ajustes.maniobras && v.ruta.includes('PL')); for (const v of vehiculos.filter(sobra)) borrar(v);
       if (red) { const n = ajustes.peatones ? PEATONES[ajustes.nivelPeatones] : 0; while (gente.length > n) soltar(gente.pop()); }
-      if (NIVELES[ajustes.nivel] && (antes === 'apagado' || !vehiculos.length)) this.preparar(75);
+      if ('cadaTrole' in cambios) for (const id in sigTrole) sigTrole[id] = Math.min(sigTrole[id], ajustes.cadaTrole);
+      if ((NIVELES[ajustes.nivel] && antes === 'apagado') || (!vehiculos.length && (NIVELES[ajustes.nivel] || ajustes.trolebus))) this.preparar(75);
+    },
+    /** Manda un trolebús en cada sentido. */
+    mandarTrolebus() { sigTrole.ET = 0; sigTrole.WT = Math.min(sigTrole.WT, 6); },
+    /** Segundos aproximados para el próximo trolebús en la parada cercana a (x, z); 0 = está ahí. sentido: 'ET' o 'WT'. */
+    proximoTrolebus(id, x, z) {
+      const s = TRAMOS[id].c.cerca(x, z), l = trole[id], v0 = 9, falta = de => Math.max(0, (s - de) / v0) + 9 * l.filter(p => p > de && p < s - 3).length;
+      const r = enTramo[id].map(v => v.s - v.L / 2 > s + 2 ? null : v.v < .3 && Math.abs(v.s - s) < 12 ? 0 : v.s > s ? null : falta(v.s)).filter(n => n !== null);
+      return r.length ? Math.min(...r) : ajustes.trolebus ? Math.max(0, sigTrole[id]) + falta(0) : null;
     },
     preparar(segundos) { for (let k = 0; k < segundos * 8; k++) avanzar(.125); },
   };
