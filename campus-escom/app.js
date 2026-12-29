@@ -11,11 +11,12 @@ import {createEfectos,formatoHora} from 'efectos';
 import {crearLotes,CAPA_PIEZAS} from 'lotes-vista';
 import {crearAcabado} from 'acabado-vista';
 import {crearVida} from 'vida-vista';
+import {crearVialidades} from 'vialidades-escom';
 import {ZONAS_ESCOM} from 'zonas-escom';
 import {SECTORES} from 'sectores-escom';
 import {crearControlZonas} from 'control-zonas';
 import {AZOTEAS,ARBOLADO,HILERAS,ARBOLES,CLAROS,SETOS} from 'referencia-aerea';
-let escomArchitecture,focusBounds=null;
+let escomArchitecture,focusBounds=null,trafico=null;
 
 const UNIT=ORIGINAL.unit;
 const $=id=>document.getElementById(id);
@@ -43,9 +44,16 @@ const lotes=crearLotes({scene});
 const acabado=crearAcabado({scene});
 // Arbolado observado y autos decorativos (vida-vista.js con referencia-aerea.js).
 const vida=crearVida({scene,vestir:acabado.vestir});
+// Av. Bátiz y Corredor Computacional (vialidades-escom.js): lo que cae en el plano entra a `world`; lo de fuera sólo se ve aquí.
+const calles=crearVialidades({plano:UNIT.plan});scene.add(calles.fuera);for(const [clase,m]of Object.entries(calles.materiales))acabado.vestir(m,clase==='banqueta'?'concreto':clase);
 // Capas opcionales de la vista (remates de azotea y personas): si alguna falla, el mapa sigue funcionando sin ella.
-const capaOpcional=async(modulo,crear)=>{try{return (await import(modulo))[crear]({scene,acabado});}catch(error){console.error('Capa de vista no disponible: '+modulo,error);return null;}};
+const capaOpcional=async(modulo,crear,mas={})=>{try{return (await import(modulo))[crear]({scene,acabado,...mas});}catch(error){console.error('Capa de vista no disponible: '+modulo,error);return null;}};
 const fachadas=await capaOpcional('fachadas-vista','crearFachadas'),gente=await capaOpcional('gente-vista','crearGente');
+// Tráfico, trolebús y peatones en movimiento (trafico-visor.js), con sus controles. Sólo en la vista.
+const MIRADAS={avenida:[[72,15,-158],[118,0,-104]],interna:[[139,9,-24],[108,0,18]]};
+trafico=(await capaOpcional('trafico-visor','crearTrafico',{lugaresLibres:()=>vida.cuenta.libres||[],mundo:()=>world,enfocar(sitio){
+ if($('zona').value)zonas.seleccionar('');view('maps');modoDetalle(true);$('detalleZona').textContent='Ver detalle';const [ojo,mira]=MIRADAS[sitio];
+ camera.position.set(...ojo);controls.target.set(...mira);resize();controls.update();$('maps').classList.remove('active');}}));
 // Cielo físico con hora del día, nublado y efectos opcionales (efectos.js). Ajuste por sede: las bandas claras de ESCOM
 // (luminosidad ≈ .85) se queman con la exposición original, y los cuerpos y vanos oscuros piden algo más de luz ambiente que
 // AZC (.8/.62): de día .8/.72; de noche se compensa aparte. Medición de luminancia en MEMORIA_COMPARTIDA.md.
@@ -119,8 +127,10 @@ function excluded(x,y){return data.buildings.some(b=>b.polygons.some(p=>inside(x
 function roofColor(b){const c=AZOTEAS[b.id];if(!c)return b.roof;const t={h:0,s:0,l:0};new THREE.Color(c).getHSL(t,THREE.SRGBColorSpace);return t.l<.29?b.roof:c;}
 // Hornea los InstancedMesh de la capa de vista en mallas estándar indexadas glTF 2.0 (sin EXT_mesh_gpu_instancing,
 // porque Filament no aplica _COLOR_0 por instancia) para que GLB y web coincidan en azoteas, equipos, árboles, autos y gente.
+// Color por vértice en bytes RGBA normalizados: glTF los admite y pesan la tercera parte que en coma flotante.
+const byte=v=>Math.max(0,Math.min(255,Math.round(v*255)));
 function hornearInstancias(im){
- const src=im.geometry,pSrc=src.attributes.position,nSrc=src.attributes.normal,cSrc=src.attributes.color;
+ const src=im.userData.ligera||im.geometry,pSrc=src.attributes.position,nSrc=src.attributes.normal,cSrc=src.attributes.color;
  if(!pSrc||!im.count)return null;
  const bPos=[],bNor=[],bCol=cSrc?[]:null,bIdx=[];
  if(src.index){
@@ -143,7 +153,7 @@ function hornearInstancias(im){
   }
  }
  const baseV=bPos.length/3,n=im.count,totalV=n*baseV,tieneInstCol=!!im.instanceColor,tieneCol=tieneInstCol||!!cSrc;
- const posOut=new Float32Array(totalV*3),norOut=new Float32Array(totalV*3),colOut=tieneCol?new Float32Array(totalV*3):null;
+ const posOut=new Float32Array(totalV*3),norOut=new Float32Array(totalV*3),colOut=tieneCol?new Uint8Array(totalV*4).fill(255):null;
  const idxOut=totalV>65535?new Uint32Array(n*bIdx.length):new Uint16Array(n*bIdx.length);
  im.updateWorldMatrix(true,false);
  const mW=im.matrixWorld,mI=new THREE.Matrix4(),mT=new THREE.Matrix4(),nMat=new THREE.Matrix3(),v=new THREE.Vector3(),no=new THREE.Vector3(),ci=new THREE.Color();
@@ -155,7 +165,7 @@ function hornearInstancias(im){
    const j3=j*3,o3=(vOff+j)*3;
    v.set(bPos[j3],bPos[j3+1],bPos[j3+2]).applyMatrix4(mT);posOut[o3]=v.x;posOut[o3+1]=v.y;posOut[o3+2]=v.z;
    no.set(bNor[j3],bNor[j3+1],bNor[j3+2]).applyMatrix3(nMat).normalize();norOut[o3]=no.x;norOut[o3+1]=no.y;norOut[o3+2]=no.z;
-   if(tieneCol){colOut[o3]=(bCol?bCol[j3]:1)*ci.r;colOut[o3+1]=(bCol?bCol[j3+1]:1)*ci.g;colOut[o3+2]=(bCol?bCol[j3+2]:1)*ci.b;}
+   if(tieneCol){const o4=(vOff+j)*4;colOut[o4]=byte((bCol?bCol[j3]:1)*ci.r);colOut[o4+1]=byte((bCol?bCol[j3+1]:1)*ci.g);colOut[o4+2]=byte((bCol?bCol[j3+2]:1)*ci.b);}
   }
   for(let t=0;t<bIdx.length;t+=3){
    idxOut[tOff+t]=vOff+bIdx[t];
@@ -166,7 +176,7 @@ function hornearInstancias(im){
  const geo=new THREE.BufferGeometry();
  geo.setAttribute('position',new THREE.BufferAttribute(posOut,3));
  geo.setAttribute('normal',new THREE.BufferAttribute(norOut,3));
- if(tieneCol)geo.setAttribute('color',new THREE.BufferAttribute(colOut,3));
+ if(tieneCol)geo.setAttribute('color',new THREE.BufferAttribute(colOut,4,true));
  geo.setIndex(new THREE.BufferAttribute(idxOut,1));
  const mat=new THREE.MeshStandardMaterial({color:im.material.color.clone(),roughness:im.material.roughness??.9,metalness:im.material.metalness??0,vertexColors:tieneCol,side:im.material.side});
  const mesh=new THREE.Mesh(geo,mat);mesh.name=im.name||'Detalle_observado';mesh.castShadow=im.castShadow;mesh.receiveShadow=im.receiveShadow;
@@ -194,8 +204,10 @@ function generate(){
  for(const [i,r]of data.parking.entries())parkingArea(r,'parking_'+i,'Estacionamiento '+(i+1));for(const [i,p]of(data.extraParking||[]).entries())parkingArea(p.rect,p.id,'Estacionamiento nuevo '+(i+1));
  for(const b of data.buildings)building(b);
  escomArchitecture.environment();
+ // Copia ligera: `generate` libera las geometrías de `world` al reconstruirlo.
+ world.add(calles.dentro.clone());
  vegetation.visible=$('trees').checked;labelLayer.hidden=!$('names').checked;addCopyrightToModel();world.updateMatrixWorld(true);selectBuilding(selected);refreshEditor();routeEditor?.refresh();
- acabado.aplicar(world);lotes.preparar(world);vestirCampus();renderer.shadowMap.needsUpdate=true;
+ acabado.aplicar(world);lotes.preparar(world);vestirCampus();try{trafico?.construir({capa:CAPA_PIEZAS});}catch(error){console.error('Tráfico no disponible',error);trafico=null;}renderer.shadowMap.needsUpdate=true;
 }
 // Las piezas agrupadas en lotes viven en otra capa: el rayo de selección debe seguir encontrándolas.
 const raycaster=new THREE.Raycaster(),pointer=new THREE.Vector2();raycaster.layers.enable(CAPA_PIEZAS);let down;
@@ -286,7 +298,7 @@ $('detalleZona').onclick=()=>{
  resize();controls.update();
 };
 function view(mode){
- if($('zona').value)zonas.seleccionar('');
+ if($('zona').value)zonas.seleccionar('');if(enDetalle)modoDetalle(false);
  topMode=mode==='top';focusMode=['approved','permanent','modules','nature','sign'].includes(mode);focusBounds=focusMode?data.cameras[mode==='approved'?'academic':mode]:null;
 
  camera=topMode?ortho:perspective;controls.object=camera;controls.enableRotate=!topMode;controls.target.set(focusBounds?(focusBounds[0]+focusBounds[1])/2:0,0,focusBounds?(focusBounds[2]+focusBounds[3])/2:0);camera.zoom=1;camera.up.set(0,1,0);const north=campusNorth(georeference)||{x:0,z:-1};
@@ -432,7 +444,7 @@ async function planoBlob(withMark=true){
  const cam=new THREE.OrthographicCamera(PLANO.xMin,PLANO.xMax,-PLANO.zMin,-PLANO.zMax,1,2500);cam.position.set(0,1000,0);cam.up.set(0,0,-1);cam.lookAt(0,0,0);
  // El plano dibuja las piezas originales, no sus lotes: así cada píxel sale por el mismo camino que antes de la capa de vista.
  cam.layers.enable(CAPA_PIEZAS);
- const ocultos=[...['Base maqueta','Eje_5_Norte_Montevideo','Av_San_Pablo'].map(n=>world.getObjectByName(n)),editHelper,highlight,routeEditor?.group,lotes.grupo].filter(Boolean).map(node=>({node,visible:node.visible})),visibles=[vegetation,vida.grupo,vida.arboles,vida.autos,fachadas?.grupo,gente?.grupo].filter(Boolean).map(node=>({node,visible:node.visible})),fog=scene.fog,g=grid.visible;
+ const ocultos=[...['Base maqueta','Eje_5_Norte_Montevideo','Av_San_Pablo'].map(n=>world.getObjectByName(n)),editHelper,highlight,routeEditor?.group,lotes.grupo,calles.fuera,trafico?.grupo].filter(Boolean).map(node=>({node,visible:node.visible})),visibles=[vegetation,vida.grupo,vida.arboles,vida.autos,fachadas?.grupo,gente?.grupo].filter(Boolean).map(node=>({node,visible:node.visible})),fog=scene.fog,g=grid.visible;
  for(const o of ocultos)o.node.visible=false;for(const v of visibles)v.node.visible=true;scene.fog=null;grid.visible=false;
  try{
   // Sólo durante este dibujo (síncrono) los materiales se compilan sin la inyección de la vista: programas originales.
@@ -445,7 +457,7 @@ async function planoBlob(withMark=true){
 function mapaDeSuelo(){
  const E=2,ancho=(PLANO.xMax-PLANO.xMin)*E,fondo=(PLANO.zMax-PLANO.zMin)*E,destino=new THREE.WebGLRenderTarget(ancho,fondo),px=new Uint8Array(ancho*fondo*4);
  const cam=new THREE.OrthographicCamera(PLANO.xMin,PLANO.xMax,-PLANO.zMin,-PLANO.zMax,1,2500);cam.position.set(0,1000,0);cam.up.set(0,0,-1);cam.lookAt(0,0,0);
- const ocultos=[vegetation,world.getObjectByName('Marca_copyright_modelo'),editHelper,highlight,routeEditor?.group,vida.grupo,fachadas?.grupo,gente?.grupo,grid].filter(Boolean).map(node=>({node,visible:node.visible}));
+ const ocultos=[vegetation,world.getObjectByName('Marca_copyright_modelo'),editHelper,highlight,routeEditor?.group,vida.grupo,fachadas?.grupo,gente?.grupo,calles.fuera,trafico?.grupo,grid].filter(Boolean).map(node=>({node,visible:node.visible}));
  const salirPlano=efectos.modoPlano(),fog=scene.fog;acabado.activar(false);
  for(const o of ocultos)o.node.visible=false;scene.fog=null;
  // Las juntas, bandas y pisos del detalle por zonas se leen como pavimento (gris): su tono café se confundía con tierra.
@@ -475,7 +487,7 @@ function vestirCampus(){
  const poligono=(b,p)=>p.map(q=>[X(q[0])+(b.offsetX||0),Z(q[1])+(b.offsetZ||0)]);
  // Gobierno y Auditorio se pintan primero: el difuminado de su borde no debe aclarar la azotea roja vecina.
  acabado.azoteas([...data.buildings].sort((a,b)=>['GOB','AUD'].includes(b.id)-['GOB','AUD'].includes(a.id)).map(b=>({id:b.id,color:AZOTEAS[b.id],porDefecto:b.roof,poligonos:b.polygons.map(p=>poligono(b,p))})),PLANO);
- const autos=vida.estacionar(world);
+ const autos=vida.estacionar(world,{calle:calles.lugares});
  const delModelo=vegetation.children.map(n=>[n.position.x,n.position.z,3.2]);
  const esVerde=mapaDeSuelo();
  // Observaciones a mano: las hileras se reparten en árboles con un vaivén fijo para que no queden en línea recta.
@@ -485,7 +497,8 @@ function vestirCampus(){
  const {estorbos,reservas}=escomArchitecture.taller,obra=[];
  for(const e of estorbos){const x=e.p.reduce((s,p)=>s+p[0]/4,0),z=e.p.reduce((s,p)=>s+p[1]/4,0),r=Math.max(...e.p.map(p=>Math.hypot(p[0]-x,p[1]-z)));if(r<3)obra.push([x,z,r+.55]);else for(let i=0;i<4;i++){const a=e.p[i],b=e.p[(i+1)%4],n=Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])/1.2);for(let k=0;k<n;k++)obra.push([a[0]+(b[0]-a[0])*k/n,a[1]+(b[1]-a[1])*k/n,1]);}}
  for(const r of reservas)obra.push([r[0],r[1],r[2]]);
- vida.plantar(ARBOLADO,esVerde.plantable,[...autos,...delModelo,...barda,...obra],{fijos,claros:CLAROS,setos:SETOS,sinCancha});
+ obra.push(...calles.evitar);fijos.push(...calles.arboles);
+ vida.plantar(ARBOLADO,esVerde.plantable,[...autos,...delModelo,...barda,...obra],{fijos,claros:CLAROS,setos:[...SETOS,...calles.setos],sinCancha});
  vida.arboles.visible=$('trees').checked;vida.autos.visible=$('autos').checked;
  const caja=p=>[Math.min(...p.map(q=>q[0])),Math.min(...p.map(q=>q[1])),Math.max(...p.map(q=>q[0])),Math.max(...p.map(q=>q[1]))];
  const ctx={world,data,PLANO,X,Z,esVerde,autos,estorbos,edificios:data.buildings.map(b=>{const poligonos=b.polygons.map(p=>poligono(b,p));return {id:b.id,datos:b,rects:poligonos.map(caja),poligonos};})};
@@ -522,12 +535,15 @@ startCampus();
 // Dibujo de la vista: cielo y efectos opcionales (efectos.js); el plano y el GLB no pasan por aquí.
 let firmaSol=NaN;
 function renderViewport(){
+ vida.detalle(camera);
  // Las sombras sólo se recalculan si cambió el campus (piezas, capas, ediciones) o la posición del sol.
  const sol=sun.position.x+sun.position.y*3.1+sun.position.z*7.3+sun.intensity*11.7;
  if(lotes.actualizar()||sol!==firmaSol){renderer.shadowMap.needsUpdate=true;firmaSol=sol;}
  efectos.render();
 }
-const v=new THREE.Vector3();function animate(){requestAnimationFrame(animate);controls.update();renderViewport();const w=mount.clientWidth,h=mount.clientHeight;if(!enDetalle)zonas.dibujar(camera);routeEditor?.paint(camera,w,h);for(const l of labels){v.copy(l.p).project(camera);l.el.style.display=v.z<1&&v.z>-1&&Math.abs(v.x)<1.1&&Math.abs(v.y)<1.1?'':'none';l.el.style.left=((v.x+1)*w/2)+'px';l.el.style.top=((-v.y+1)*h/2)+'px';}
+// El tráfico avanza con el tiempo real entre cuadros; al volver de otra pestaña no da saltos.
+let cuadroAnterior=0;
+const v=new THREE.Vector3();function animate(ahora=0){requestAnimationFrame(animate);controls.update();trafico?.paso(Math.max(0,Math.min(.12,(ahora-cuadroAnterior)/1000)),camera);cuadroAnterior=ahora;renderViewport();const w=mount.clientWidth,h=mount.clientHeight;if(!enDetalle)zonas.dibujar(camera);routeEditor?.paint(camera,w,h);for(const l of labels){v.copy(l.p).project(camera);l.el.style.display=v.z<1&&v.z>-1&&Math.abs(v.x)<1.1&&Math.abs(v.y)<1.1?'':'none';l.el.style.left=((v.x+1)*w/2)+'px';l.el.style.top=((-v.y+1)*h/2)+'px';}
  // Escala local en el plano del suelo: varía con cámara y perspectiva.
  const origin=controls.target.clone();origin.y=0;const a=origin.clone().project(camera);let px=0,meters=50;
  for(const m of [50,20,10,5,2,1]){meters=m;const b=origin.clone().add(new THREE.Vector3(m,0,0)).project(camera),c=origin.clone().add(new THREE.Vector3(0,0,m)).project(camera);px=Math.max(Math.hypot((b.x-a.x)*w/2,(b.y-a.y)*h/2),Math.hypot((c.x-a.x)*w/2,(c.y-a.y)*h/2));if(px<130)break;}

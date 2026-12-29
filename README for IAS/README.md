@@ -129,10 +129,22 @@ La lista completa está en [ci.yml](../.github/workflows/ci.yml).
 | UPIIP Palenque | 127 zonas. Satélite: 104 visibles, 23 parciales. Street View: sin cobertura. 28 con pendientes. | [Atlas](../revision-100-zonas/upa/index.html) |
 | UPIIT Tlaxcala | 157 zonas. Satélite: 157 visibles, 0 parciales. Street View: 0 visibles y 35 parciales. 98 con pendientes. | [Atlas](../revision-100-zonas/utl/index.html) |
 
+### Calles y tráfico (ESCOM)
+
+ESCOM es la primera escuela con calles y tráfico. Para llevarlo a otra:
+
+1. Los ejes salen de OSM con un generador como `campus-escom/generar-calles.mjs`. Anchos y carriles se observan y se declaran aproximados.
+2. Lo que cae en el plano va en la maqueta. Lo de fuera sólo en la vista, para que la calle no termine en seco.
+3. Si una calle choca con la reja o un edificio, no se mueve la reja ni el edificio: se ajusta la calle, se anota y se pregunta.
+4. La simulación no depende de three. `verificar-trafico.mjs` busca choques, rojos pasados, peatones atropellados y atascos. Conviene probar varias semillas antes de darla por buena.
+5. Los autos en movimiento usan mallas instanciadas y sombra propia, porque recalcular las sombras del campus en cada cuadro es caro.
+6. Los autos son genéricos: sin marca, emblema ni modelo reconocible.
+
 ### Pendientes de ESCOM
 
 - El muro blanco entre la cafetería y la multicancha no se dibuja.
-- La reja de la avenida pasa por dentro, detrás de un terreno adoquinado. El modelo la dibuja en el límite del predio.
+- La reja de la avenida pasa por dentro, detrás de un terreno adoquinado. El modelo la dibuja en el límite del predio, y en la punta norte la calle se abre para no encimarse. Moverla espera la palabra de Gabriel.
+- El acceso vehicular del lado de Gobierno parece ser la puerta del Corredor Computacional.
 - Falta situar el elevador del patio, confirmar la techumbre del acceso y el tamaño del estacionamiento norte.
 
 Resuelto con la palabra de Gabriel el 29 de diciembre de 2026: el puente del Edificio 1 a Laboratorios sale de la unión con el Edificio 3, la cafetería es la casa en L de techo rojizo junto a la multicancha y las letras de la explanada dicen #ESCOM33. En 2027 dirán #ESCOM34: basta cambiar `NUMERO_LETRAS` en `campus-escom/zonas-escom.js`, correr `node campus-escom/build.mjs` y exportar de nuevo.

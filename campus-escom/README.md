@@ -6,6 +6,24 @@ Esta carpeta contiene la maqueta que utiliza Salones IPN. Abre el [visor autóno
 
 El [registro de 100 zonas](CONTRASTE_MAPS_100_ZONAS.md) relaciona las aulas y servicios con las siete láminas del IPN y distingue los dos pines que el SIC enlaza en Google Maps.
 
+## Calles, autos y tráfico (29 de diciembre)
+
+El visor ya dibuja la Av. Juan de Dios Bátiz y el Corredor Computacional, con autos genéricos sin marca y tráfico que se configura. [Fuentes y límites](FUENTES.md#calles-autos-y-tráfico-29-de-diciembre-de-2026).
+
+En **Tráfico** se elige el nivel (apagado, bajo, medio o alto), y se encienden o apagan motos, entradas y salidas del estacionamiento, trolebús, semáforos y peatones. **Ver avenida** y **Ver calle interna** acercan la cámara. El movimiento es ilustrativo y sólo existe en el visor web; las calles y los autos estacionados sí van en el GLB y en el plano 2D.
+
+| Archivo | Qué hace |
+|---|---|
+| `generar-calles.mjs` → `calles-escom.js` | Ejes de las calles y superficies vecinas, de OpenStreetMap. Lo ejecuta `build.mjs` |
+| `trazo-calles.js` | Anchos, carriles y lugares de la avenida |
+| `vialidades-escom.js` | Dibujo de calzadas, rayas, camellón y banquetas |
+| `carros-escom.js` | Seis carrocerías genéricas y una moto, con una versión fina y otra ligera |
+| `trafico-escom.js` | Simulación, sin three |
+| `trafico-visor.js` | Dibujo del tráfico y controles |
+| `verificar-trafico.mjs` | Pruebas: choques, rojos, peatones y controles |
+
+`node campus-escom/exportar-nodo.mjs medir` da el costo del tráfico por nivel.
+
 ## Explanada (29 de diciembre)
 
 La plaza entre Gobierno y Laboratorios se rehízo con fotos de 2019 a 2026 y el satélite. [Qué se vio y qué es aproximado](FUENTES.md#explanada-29-de-diciembre-de-2026). El código está en [explanada-escom.js](explanada-escom.js) y usa un marco propio: `a` son metros a lo largo del frente de LAB, de poniente a oriente, y `d` metros desde ese frente hacia Gobierno.
@@ -27,8 +45,8 @@ Los contornos aproximados se calculan por proximidad a los 50 centros documentad
 | Archivo | Uso |
 |---|---|
 | `campus_editado.json` | Estado editable, geometría, niveles, posiciones y bandera `showCopyright` |
-| `ESCOM_IPN.glb` | Maqueta 3D exportada (~14,8 MB) con el detalle de las 50 zonas, reja guinda con las siglas IPN, puertas con vigilantes, trolebús, azoteas observadas, equipos/paneles solares de `LAB`, arbolado/setos, autos, personas y marca azul integrada en `Marca_copyright_modelo` |
-| `ESCOM_IPN_sin_marca.glb` | Mismo campus (~14,7 MB) sin el grupo de copyright |
+| `ESCOM_IPN.glb` | Maqueta 3D exportada (~17,3 MB) con el detalle de las 50 zonas, reja guinda con las siglas IPN, puertas con vigilantes, trolebús, azoteas observadas, equipos/paneles solares de `LAB`, arbolado/setos, autos, personas y marca azul integrada en `Marca_copyright_modelo` |
+| `ESCOM_IPN_sin_marca.glb` | Mismo campus (~17,2 MB) sin el grupo de copyright |
 | `plano_2d.png` | Vista superior transparente con marca, 1220×1420 (incluye las capas observadas y vida del campus) |
 | `plano_2d_sin_marca.png` | Mismo encuadre y resolución, sin marca |
 | `georreferencia.json` | Tres esquinas lat/lon y metadatos de calibración |

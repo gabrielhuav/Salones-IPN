@@ -65,6 +65,7 @@ const POR_NOMBRE_ESCOM = [
   [/^Base maqueta$/, 'piedra'],             // base de la maqueta fuera del predio: suelo neutro, no pasto
   [/_cuerpo_\d+$/, 'concreto'],            // cuerpos de los edificios
   [/^Banda_retranqueada$/, 'vidrio'],       // franja oscura de ventanas detrás de los antepechos de las galerías
+  [/^Calle_banqueta$/, 'concreto'], [/^Calle_asfalto$/, 'asfalto'], [/^Calle_pasto$/, 'pasto'], [/^Calle_pintura$/, 'pintura'],   // vialidades-escom.js
   [/^EST_/, 'asfalto'],                     // estacionamientos poligonales EST_E y EST_N
   [/^Cancha_\d+$/, 'pintura'],              // canchas pintadas
   [/^Bandera_/, 'pintura'],

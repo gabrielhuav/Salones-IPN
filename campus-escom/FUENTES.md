@@ -137,3 +137,21 @@ Se quitaron bandas de piso, farolas, macetas, bancas sueltas y barandal porque n
 | Terreno sureste, terreno adoquinado del norte, techumbre y andador ancho | Sin fuente de geometría | Contorno y medidas |
 
 Los tres árboles que Esri mostraba en el terreno sureste ya no aparecen en el satélite de 2026 y se retiraron. También se quitaron dos árboles editables que caían en esa tierra.
+
+## Calles, autos y tráfico, 29 de diciembre de 2026
+
+Segunda revisión de ESCOM que pidió Gabriel. El satélite de Google Maps (2026) y Street View (enero de 2025) se miraron y se anotaron con palabras; no se calcaron ni se midieron.
+
+| Elemento | Fuente de la posición | Qué es aproximado |
+|---|---|---|
+| Av. Bátiz, Av. Mendizábal, retornos y Corredor Computacional | Ejes de OSM en `campus-zacatenco/red-osm.json`, © colaboradores de OpenStreetMap, ODbL | Anchos, número de carriles, camellón, banquetas, topes y rayas |
+| Entrada al estacionamiento | Vía de servicio 83450088 de OSM. La reja se abre 8 m ahí | Ancho y rampa |
+| Canchas de pasto, estacionamiento de pasto y lugar de motos | Superficies de OSM en `campus-zacatenco/osm.json` | Tono y rayas |
+| Semáforos | Nodos 885837590 y 885837605 de OSM | Tiempos y forma |
+| Paso peatonal de la avenida | Visto junto al acceso; sin fuente de posición exacta | Lugar y ancho |
+| Sombrillas | Áreas de estudio de OSM; giradas y al tresbolillo, como en el satélite | Número y separación |
+| Barra de café | Techo rojizo visto en el satélite | Tono |
+| Autos | Proporciones comunes en México. Sin marcas, emblemas ni un modelo identificable | Mezcla de tipos y colores |
+| Tráfico y peatones | Sentidos de OSM y Línea 8 del trolebús | Todo lo demás: no representa aforos ni horarios |
+
+En la punta norte, la reja del modelo cae sobre la calzada de OSM. La reja no se movió: la calle se abre unos 9 m hacia el camellón. En Street View la reja de la avenida se ve varios metros adentro, detrás de adoquín y pasto. Moverla espera la palabra de Gabriel. El acceso vehicular dibujado en el lado de Gobierno parece ser, en sitio, la puerta del Corredor Computacional.

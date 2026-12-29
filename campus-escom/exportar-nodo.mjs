@@ -2,15 +2,16 @@
 // Necesita `gl` (WebGL por software) y `@napi-rs/canvas`, que no se versionan: instálalos fuera del repositorio e indica su carpeta en NODO_GL.
 //   NODO_GL=/ruta xvfb-run -a node campus-escom/exportar-nodo.mjs                       GLB, PNG, campus_editado.json y rutas.json
 //   … exportar-nodo.mjs --salida /tmp/prueba                                            lo mismo, en otra carpeta
-//   … exportar-nodo.mjs capturas <vistas.json> <carpeta>                                [{nombre, camara, objetivo, fov, tamano} | {nombre, planta:[x0,z0,x1,z1]}]
+//   … exportar-nodo.mjs capturas <vistas.json> <carpeta>                                [{nombre, camara, objetivo, fov, tamano} | {nombre, planta:[x0,z0,x1,z1]}]; opcionales: trafico:{nivelTrafico:'alto'…} y segundos
+//   … exportar-nodo.mjs medir                                                          costo del tráfico: ms de cálculo, llamadas de dibujo y triángulos por nivel
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import {createRequire, registerHooks} from 'node:module';
 import {fileURLToPath, pathToFileURL} from 'node:url';
 import {readFileSync} from 'node:fs';
 
-const aqui = path.dirname(fileURLToPath(import.meta.url)), args = process.argv.slice(2), orden = args[0] === 'capturas' ? 'capturas' : 'exportar';
-const salida = path.resolve(orden === 'capturas' ? args[2] : args[0] === '--salida' ? args[1] : aqui);
+const aqui = path.dirname(fileURLToPath(import.meta.url)), args = process.argv.slice(2), orden = ['capturas', 'medir'].includes(args[0]) ? args[0] : 'exportar';
+const salida = path.resolve(orden === 'medir' ? '.' : orden === 'capturas' ? args[2] : args[0] === '--salida' ? args[1] : aqui);
 const pedir = createRequire(path.join(process.env.NODO_GL || aqui, 'x.js')), crearGL = pedir('gl'), {createCanvas, loadImage} = pedir('@napi-rs/canvas');
 await fs.mkdir(salida, {recursive: true});
 
@@ -19,7 +20,7 @@ const APP = pathToFileURL(path.join(aqui, 'app.js')).href;
 registerHooks({
   resolve: (n, ctx, sig) => (mapa[n] ? {url: pathToFileURL(path.resolve(aqui, mapa[n])).href, format: 'module', shortCircuit: true} : sig(n, ctx)),
   // El módulo no exporta nada: se le añade una línea que deja a la mano la escena y las funciones de guardado.
-  load: (url, ctx, sig) => (url === APP ? {format: 'module', shortCircuit: true, source: readFileSync(new URL(url), 'utf8') + '\n;globalThis.__escom={THREE,scene,renderer,efectos,lotes,saveEditorChanges,get world(){return world;},get camera(){return camera;},set camera(c){camera=c;},get listo(){return !!routeEditor;},renderViewport};'} : sig(url, ctx)),
+  load: (url, ctx, sig) => (url === APP ? {format: 'module', shortCircuit: true, source: readFileSync(new URL(url), 'utf8') + '\n;globalThis.__escom={THREE,scene,renderer,efectos,lotes,saveEditorChanges,get world(){return world;},get trafico(){return trafico;},get camera(){return camera;},set camera(c){camera=c;},get listo(){return !!routeEditor;},renderViewport};'} : sig(url, ctx)),
 });
 
 // ── Lo mínimo del navegador ──
@@ -80,13 +81,23 @@ await new Promise(r => setTimeout(r, 1500));
 const e = globalThis.__escom; if (!e?.listo) throw Error('El visor no terminó de cargar.');
 if (orden === 'exportar') {
   await e.saveEditorChanges(true); if (guardados.length !== 6) throw Error('Exportación incompleta: ' + guardados.join(', ') + ' · ' + document.getElementById('status').textContent); console.log(guardados.join('\n'));
+} else if (orden === 'medir') {
+  const {THREE} = e, cam = new THREE.PerspectiveCamera(42, 16 / 9, .3, 3000), el = id => document.getElementById(id); cam.position.set(150, 60, -40); cam.lookAt(60, 0, -60); cam.updateMatrixWorld(); e.camera = cam; e.lotes.actualizar();
+  for (const nivel of ['apagado', 'bajo', 'medio', 'alto']) {
+    el('nivelTrafico').value = nivel; el('nivelPeatones').value = nivel === 'apagado' ? 'bajo' : nivel; el('peatonesTrafico').checked = nivel !== 'apagado'; el('nivelTrafico').onchange();
+    const ms = [], max = [0, 0], estados = {}; for (let k = 0; k < 3600; k++) { const t = performance.now(); e.trafico.paso(1 / 30, cam); ms.push(performance.now() - t); const s = e.trafico.simulacion; max[0] = Math.max(max[0], s.vehiculos.length); max[1] = Math.max(max[1], s.gente.length); for (const v of s.vehiculos) estados[v.estado] = (estados[v.estado] || 0) + 1; }
+    ms.sort((a, b) => a - b); e.renderer.info.reset(); e.renderViewport(); const i = e.renderer.info.render;
+    console.log(`${nivel}: hasta ${max[0]} vehículos y ${max[1]} peatones · ${ms[1800].toFixed(2)} ms por cuadro (p95 ${ms[3420].toFixed(2)}) · ${i.calls} llamadas · ${i.triangles} triángulos · lugares ${e.trafico.simulacion.lugares.length} · ${JSON.stringify(estados)}`);
+  }
 } else {
   const {THREE} = e, marca = e.world.getObjectByName('Marca_copyright_modelo');
   for (const v of JSON.parse(await fs.readFile(path.resolve(args[1]), 'utf8'))) {
     const [w, h] = v.tamano ?? [1280, 720]; e.renderer.setSize(w, h, false); marca.visible = false; let cam;
     if (v.planta) { const [x0, z0, x1, z1] = v.planta; cam = new THREE.OrthographicCamera(x0, x1, -z0, -z1, 1, 2000); cam.position.set(0, 900, 0); cam.up.set(0, 0, -1); cam.lookAt(0, 0, 0); }
     else { cam = new THREE.PerspectiveCamera(v.fov ?? 50, w / h, .3, 3000); cam.position.set(...v.camara); cam.lookAt(...v.objetivo); }
-    cam.updateProjectionMatrix(); cam.updateMatrixWorld(); e.lotes.actualizar(); e.renderer.shadowMap.needsUpdate = true; e.renderer.setRenderTarget(null); e.camera = cam; e.renderViewport();
+    cam.updateProjectionMatrix(); cam.updateMatrixWorld(); e.lotes.actualizar(); e.renderer.shadowMap.needsUpdate = true; e.renderer.setRenderTarget(null); e.camera = cam;
+    if (v.trafico) { for (const [id, valor] of Object.entries(v.trafico)) document.getElementById(id)[typeof valor === 'boolean' ? 'checked' : 'value'] = valor; document.getElementById('nivelTrafico').onchange(); }
+    for (let k = 0; k < (v.segundos ?? 0) * 10; k++) e.trafico?.paso(.1, cam); e.trafico?.paso(0, cam); e.renderViewport();
     await fs.writeFile(path.join(salida, v.nombre + '.jpg'), Lienzo.prototype.toBuffer.call(foto(e.renderer.domElement), 'image/jpeg', 90)); console.log(v.nombre, e.renderer.info.render.triangles, 'triángulos');
   }
 }

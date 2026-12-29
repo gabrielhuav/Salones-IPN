@@ -4,6 +4,7 @@ import {createHash} from 'node:crypto';
 import {routeIssues,modelToGeo,geoDistance,pointInside,obstacles,cutsClosedBody} from './campus-escom/route-space.js';
 import {ORIGINAL} from './campus-escom/model-data.js';
 import {BASE_ROUTES,ROUTE_GEO} from './campus-escom/route-data.js';
+import {trafico} from './campus-escom/verificar-trafico.mjs';
 const root=new URL('./campus-escom/',import.meta.url),read=async p=>JSON.parse(await fs.readFile(new URL(p,root),'utf8'));
 const data=await read('campus_editado.json'),geo=await read('georreferencia.json'),net=await read('rutas.json'),cal=await read('calibracion/puntos.json');
 assert.deepEqual(data,ORIGINAL,'Base y JSON guardado deben corresponder al checkpoint inicial.');
@@ -73,9 +74,10 @@ const marked=await glb('ESCOM_IPN.glb'),plain=await glb('ESCOM_IPN_sin_marca.glb
 for(const g of [marked,plain]){
  assert(g.buffers.every(b=>!b.uri),'GLB autónomo sin buffers externos');assert((g.images||[]).every(i=>!i.uri),'Texturas embebidas');
  for(const b of data.buildings)assert(g.nodes.some(n=>n.name==='Edificio_'+b.id),'Falta edificio en GLB '+b.id);
+ assert(!g.nodes.some(n=>/^(Trafico|Peatones|Semaforos|Vialidades_fuera)/.test(n.name||'')),'El tráfico es sólo de la vista');
  assert(!g.nodes.some(n=>n.name==='Editor_red_peatonal_no_exportar'),'La capa de rutas no se hornea en la maqueta');
  assert(g.nodes.some(n=>n.name==='Puente_entre_edificios_P1'));assert(!g.nodes.some(n=>n.name==='Lucernario_Laboratorios'),'En Laboratorios hay paneles solares, no lucernarios');
- for(const n of ['Barda_perimetral','Reja_siglas_IPN','Reja_murete','Puerta_Principal','Puerta_Gobierno','Puerta_hoja','Vigilante','Trolebus_linea_8','Trolebus_parada_24'])assert(g.nodes.some(x=>x.name===n),'Falta '+n);
+ for(const n of ['Barda_perimetral','Reja_siglas_IPN','Reja_murete','Puerta_Principal','Puerta_Gobierno','Puerta_hoja','Vigilante','Trolebus_linea_8','Trolebus_parada_24','Calle_asfalto','Calle_pintura','Autos_sedan_pintura','Autos_suv_resto'])assert(g.nodes.some(x=>x.name===n),'Falta '+n);
  const zonas=new Set(g.nodes.map(n=>n.name?.match(/^Zona50_(\d+)_/)?.[1]).filter(Boolean));
  for(let i=1;i<=50;i++)assert(zonas.has(String(i).padStart(2,'0')),'Falta detalle de la zona '+i+' en GLB');
 }
@@ -85,4 +87,4 @@ const embedded=await fs.readFile(new URL('Visor_ESCOM_autonomo.html',root),'utf8
 // Un manifiesto SHA-256 anterior permite comprobar archivos ajenos al cambio de ESCOM.
 let protectedFiles=0;
 if(process.env.CAMPUS_ESCOM_PROTEGIDOS){const manifest=JSON.parse((await fs.readFile(process.env.CAMPUS_ESCOM_PROTEGIDOS,'utf8')).replace(/^\uFEFF/,''));assert(manifest.length>0);for(const file of manifest){const hash=createHash('sha256').update(await fs.readFile(new URL(file.path,import.meta.url))).digest('hex');assert.equal(hash.toLowerCase(),file.sha256.toLowerCase(),'Archivo ajeno alterado: '+file.path);protectedFiles++;}}
-console.log(JSON.stringify({ok:true,edificios:data.buildings.length,nodos:net.nodos.length,tramos:net.aristas.length,destinos:net.destinos.length,accesoPrincipalA5Metros:principal5,marcas:marks.length,plano:[geo.ancho,geo.alto],rmsInternoMetros:geo.calibracion.rmsMetros,incertidumbreAbsolutaMetros:geo.calibracion.incertidumbreAbsolutaMetros,archivosProtegidosVerificados:protectedFiles},null,2));
+console.log(JSON.stringify({ok:true,edificios:data.buildings.length,nodos:net.nodos.length,tramos:net.aristas.length,destinos:net.destinos.length,accesoPrincipalA5Metros:principal5,marcas:marks.length,plano:[geo.ancho,geo.alto],rmsInternoMetros:geo.calibracion.rmsMetros,incertidumbreAbsolutaMetros:geo.calibracion.incertidumbreAbsolutaMetros,trafico,archivosProtegidosVerificados:protectedFiles},null,2));

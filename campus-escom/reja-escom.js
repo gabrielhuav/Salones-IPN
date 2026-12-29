@@ -4,7 +4,9 @@ import {RECORTES} from './recortes-reja.js';
 // que el frente no quede sin reja y el paso siga libre: [lado de site, [avance desde su inicio, metros hacia dentro] …]. Retiro aproximado.
 const REMETIDOS = [
   [1, [24.4, 3.2], [29.8, 3.2]],
-  [1, [35.4, 3.2], [138.4, 3.2], [139.1, 0]],
+  // El hueco de 70 a 78 m es la entrada al estacionamiento (vía de servicio 83450088 de OSM).
+  [1, [35.4, 3.2], [70, 3.2]],
+  [1, [78, 3.2], [138.4, 3.2], [139.1, 0]],
   [3, [3, 3.4], [58.2, 3.4]],
   [3, [68.2, 3.4], [84.6, 3.4]],
 ];
