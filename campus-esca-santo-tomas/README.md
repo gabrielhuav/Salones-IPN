@@ -13,6 +13,8 @@ Escuela Superior de Comercio y Administración del IPN, Unidad Santo Tomás, en 
 | [huellas-plano.json](huellas-plano.json) | Lo medido sobre el plano oficial. |
 | [arquitectura.json](arquitectura.json) | Piezas propias, con su certeza. |
 
+La [revisión de 148 zonas](../revision-100-zonas/ecs/registro.csv) del 29 de diciembre de 2026 comparó el modelo con la vista satelital de Google Maps y con Street View donde lo hay, sólo para mirar. La fachada del Edificio C, las torres de escalera, el nombre y la entrada siguen fotos públicas, con medidas estimadas.
+
 ## Qué es aproximado
 
 - **Pasillos techados, jardines, plaza cívica y casetas.** La lámina está en perspectiva: se respeta su orden y se acomodan entre las huellas de OSM.

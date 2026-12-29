@@ -855,7 +855,7 @@
    "id": "cajones",
    "tipo": "cajones",
    "certeza": "aproximado",
-   "fuente": "Lámina en perspectiva de escasto.ipn.mx (Conócenos, Instalaciones). Tres zonas de estacionamiento, puestas junto a los caminos de servicio de OSM. El número de cajones es supuesto.",
+   "fuente": "Lámina en perspectiva de escasto.ipn.mx (Conócenos, Instalaciones). Tres zonas de estacionamiento, puestas junto a los caminos de servicio de OSM. El número de cajones es supuesto. La doble fila central se ve en el satélite de Google Maps, sólo para mirar.",
    "nombre": "Cajones de estacionamiento",
    "filas": [
     {
@@ -901,6 +901,28 @@
       40.02
      ],
      "hacia": 1
+    },
+    {
+     "a": [
+      -68,
+      59.7
+     ],
+     "b": [
+      -3.81,
+      70.03
+     ],
+     "hacia": 1
+    },
+    {
+     "a": [
+      -68,
+      59.7
+     ],
+     "b": [
+      -3.81,
+      70.03
+     ],
+     "hacia": -1
     }
    ],
    "semilla": 71
@@ -993,24 +1015,6 @@
    "color": "#94414a"
   },
   {
-   "id": "torre-c",
-   "tipo": "volumen",
-   "certeza": "foto",
-   "fuente": "Lámina en perspectiva de escasto.ipn.mx (Conócenos, Instalaciones). Torre de concreto junto a la entrada del Edificio C. Sin escudo; medidas aproximadas.",
-   "nombre": "Torre de la entrada",
-   "p": [
-    8.5,
-    51.2
-   ],
-   "medidas": [
-    3.4,
-    2.0,
-    15.5
-   ],
-   "giro": 0.13,
-   "color": "#b9b4a8"
-  },
-  {
    "id": "rotulo-d",
    "tipo": "rotulo",
    "certeza": "aproximado",
@@ -1069,21 +1073,6 @@
     -84.29
    ],
    "giroY": 3.0
-  },
-  {
-   "id": "rotulo-esca",
-   "tipo": "rotulo",
-   "certeza": "aproximado",
-   "fuente": "Rótulo de orientación; no reproduce emblemas.",
-   "texto": "ESCA",
-   "p": [
-    -30.0,
-    42.2
-   ],
-   "y": 9.75,
-   "ancho": 9,
-   "giroY": -0.13,
-   "color": "#741d3c"
   },
   {
    "id": "personas-patio",

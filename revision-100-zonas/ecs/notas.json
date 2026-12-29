@@ -1,0 +1,218 @@
+{
+ "edificios": {
+  "auditorio": [
+   "Techo beige rosado con borde de tabique rojo.",
+   "El borde y el techo tenían otro color; se ajustaron. Pendiente: los domos blancos del techo no tienen medida."
+  ],
+  "biblioteca": [
+   "Techo rojo plano con unos doce tragaluces blancos.",
+   "Se añadieron los tragaluces y se ajustó el techo; número y lugar aproximados."
+  ],
+  "caseta-1": [
+   "Construcción pequeña junto a la calle, vista desde arriba.",
+   ""
+  ],
+  "caseta-2": [
+   "Construcción pequeña junto a la calle, vista desde arriba.",
+   ""
+  ],
+  "caseta-3": [
+   "Construcción pequeña junto a la calle, vista desde arriba.",
+   ""
+  ],
+  "caseta-4": [
+   "Construcción pequeña junto a la calle, vista desde arriba.",
+   ""
+  ],
+  "cuerpo-b-a": [
+   "Torre de escalera de muros morados con techo rojo, pegada al Edificio A.",
+   "Era un cuerpo de un nivel; se rehízo como torre de tres niveles. Pendiente: confirmar su altura."
+  ],
+  "cuerpo-d": [
+   "Cuerpo bajo de techo rojo junto a D.",
+   "El tono era anaranjado; se ajustó al del satélite."
+  ],
+  "cuerpo-patio": [
+   "Torre de escalera de muros morados con techo rojo, pegada al Edificio B.",
+   "Era un cuerpo de un nivel; se rehízo como torre de tres niveles. Pendiente: confirmar su altura."
+  ],
+  "edificio-a": [
+   "Barra larga de techo beige rosado; el pasillo abierto se ve del lado poniente.",
+   "El pasillo se puso al poniente en lugar de una fachada cerrada, y se ajustó el tono del techo."
+  ],
+  "edificio-b": [
+   "Barra larga de techo beige rosado; el pasillo abierto se ve del lado poniente.",
+   "El pasillo estaba al oriente; quedó movido al poniente."
+  ],
+  "edificio-c": [
+   "Edificio de tres niveles con antepechos blancos, ventana corrida oscura, escalera entre muros morados inclinados y nombre de la escuela en la fachada (fotos y satélite).",
+   "Fachada rehecha: se añadieron los antepechos, dos torres de escalera, el nombre, el seto y el techo rojo de la curva. Medidas estimadas."
+  ],
+  "edificio-d": [
+   "Barra de techo de teja roja.",
+   "El tono era anaranjado; se ajustó al del satélite."
+  ],
+  "edificio-e": [
+   "Barra de techo de teja roja al norte.",
+   "El tono era anaranjado; se ajustó al del satélite."
+  ],
+  "edificio-f": [
+   "Techo de teja roja al poniente del patio.",
+   "El tono era anaranjado; se ajustó al del satélite."
+  ],
+  "edificio-g": [
+   "Techo beige con escalera clara al sur.",
+   "El techo salía más gris; se ajustó al tono."
+  ],
+  "edificio-h": [
+   "Techo café rojizo oscuro. En fotos, entrada de vidrio con malla metálica y cubiertas claras escalonadas al sur.",
+   "Se oscureció el techo. Pendiente: la entrada de vidrio y las cubiertas escalonadas no tienen medida."
+  ],
+  "osm-overture-1e6bb013-b2dd-4e88-a0b5-c5f77428a2ef": [
+   "Construcción pequeña junto a la calle, vista desde arriba.",
+   ""
+  ],
+  "osm-overture-3ea36978-68d7-4adf-9ea5-9793ec3d9ef0": [
+   "Construcción pequeña junto a la calle, vista desde arriba.",
+   ""
+  ],
+  "osm-overture-18cf3a9a-6f3e-486c-8f22-60334dc187ea": [
+   "Torre de escalera de la entrada, entre dos muros morados inclinados.",
+   "Era un bloque sin identificar; se rehízo como escalera abierta con emblema dorado."
+  ],
+  "osm-overture-24c17fbc-de2e-4f7d-875b-b70672974407": [
+   "Construcción pequeña junto a la calle, vista desde arriba.",
+   ""
+  ],
+  "osm-overture-28afb0f9-2b82-4f8f-a6a4-2c225c682a3d": [
+   "Construcción pequeña junto a la calle, vista desde arriba.",
+   ""
+  ],
+  "osm-overture-061e117b-48ae-4ba8-ba51-f14642075a85": [
+   "Local largo de lámina rojiza en la esquina suroriente.",
+   "El techo tenía otro color; se ajustó al óxido."
+  ],
+  "osm-overture-165e6836-b0ee-4129-80f3-42e0d3efdeef": [
+   "Construcción pequeña junto a la calle, vista desde arriba.",
+   ""
+  ],
+  "osm-overture-904f39e3-7a15-4e09-9c48-d162f9b78b28": [
+   "Construcción pequeña junto a la calle, vista desde arriba.",
+   ""
+  ],
+  "osm-overture-38130688-2ecc-4c46-b174-5ef30ae58ee8": [
+   "Construcción pequeña junto a la calle, vista desde arriba.",
+   ""
+  ],
+  "osm-overture-d2b89344-65dc-4ded-b97a-00f18a5bd6af": [
+   "Construcción pequeña junto a la calle, vista desde arriba.",
+   ""
+  ]
+ },
+ "arbolado": "Copas densas: el suelo casi no se ve desde arriba.",
+ "arboles": "Árboles sueltos sobre pasto o tierra.",
+ "claro": "Suelo despejado: pasto, andador o pavimento, sin construcciones.",
+ "superficies": {
+  "cancha": [
+   "Cancha azul en el patio, entre D, E y G.",
+   ""
+  ]
+ },
+ "lugares": [
+  {
+   "punto": [
+    -85.6,
+    76.2
+   ],
+   "poligono": [
+    [
+     -90,
+     72
+    ],
+    [
+     -80,
+     72
+    ],
+    [
+     -80,
+     80
+    ],
+    [
+     -90,
+     80
+    ]
+   ],
+   "nota": [
+    "Entrada: caseta redonda blanca con franja guinda y emblema, y cubiertas ligeras (fotos).",
+    "Se añadió la caseta redonda; lugar y tamaño estimados. Pendiente: confirmar su lugar exacto."
+   ]
+  },
+  {
+   "punto": [
+    -30,
+    63
+   ],
+   "poligono": [
+    [
+     -68,
+     53
+    ],
+    [
+     0,
+     64
+    ],
+    [
+     0,
+     76
+    ],
+    [
+     -68,
+     66
+    ]
+   ],
+   "nota": [
+    "Estacionamiento con doble fila de autos al centro y dos cajones azules junto a la torre de escalera.",
+    "Se añadió la doble fila central."
+   ]
+  },
+  {
+   "punto": [
+    -40,
+    82
+   ],
+   "poligono": [
+    [
+     -75,
+     74
+    ],
+    [
+     0,
+     84
+    ],
+    [
+     0,
+     92
+    ],
+    [
+     -75,
+     82
+    ]
+   ],
+   "nota": [
+    "Masa de árboles entre el estacionamiento y la calle Manuel Carpio.",
+    "Se añadieron árboles repartidos, a modo de ilustración."
+   ]
+  },
+  {
+   "punto": [
+    -52,
+    30
+   ],
+   "nota": [
+    "En fotos hay un busto sobre base de concreto cerca del Edificio C.",
+    "Pendiente: falta saber su lugar exacto; no se dibuja."
+   ]
+  }
+ ],
+ "zonas": {}
+}

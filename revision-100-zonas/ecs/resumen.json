@@ -1,0 +1,21 @@
+{
+  "escuela": "ESCA Santo Tomás",
+  "base": 100,
+  "zonas": 148,
+  "satelite": {
+    "visible": 126,
+    "parcial": 22,
+    "dudosa": 0,
+    "sin cobertura": 0
+  },
+  "street_view": {
+    "visible": 0,
+    "parcial": 0,
+    "dudosa": 0,
+    "sin cobertura": 148
+  },
+  "corregidas": 105,
+  "corregidas_forma": 62,
+  "corregidas_solo_tono": 43,
+  "pendientes": 26
+}

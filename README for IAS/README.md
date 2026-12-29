@@ -85,7 +85,7 @@ node verificar-planteles-ipn.mjs
 node campus-zacatenco/verificar-rutas.mjs
 node generador-planteles/zonas-moviles.mjs --comprobar
 node generador-planteles/contraste-zonas.mjs --comprobar
-node revision-100-zonas/registro.mjs ESC EQE EMZ EIT EFM EIA ENZ UPM --comprobar
+node revision-100-zonas/registro.mjs ESC EQE EMZ EIT EFM EIA ENZ UPM ECS --comprobar
 node sitio-web/construir.mjs
 node sitio-web/verificar.mjs
 ```
@@ -104,6 +104,7 @@ La lista completa está en [ci.yml](../.github/workflows/ci.yml).
 | ESIA Zacatenco | 124 zonas. Satélite: 112 visibles, 12 parciales. Street View: 0 visibles y 5 parciales. 10 con pendientes. | [Atlas](../revision-100-zonas/eia/index.html) |
 | ENCB Zacatenco | 124 zonas. Satélite: 121 visibles, 3 parciales. Street View: 3 visibles y 2 parciales. 10 con pendientes. | [Atlas](../revision-100-zonas/enz/index.html) |
 | UPIEM | 124 zonas. Satélite: 117 visibles, 7 parciales. Street View: 3 visibles y 3 parciales. 0 con pendientes. | [Atlas](../revision-100-zonas/upm/index.html) |
+| ESCA Santo Tomás | 148 zonas. Satélite: 126 visibles, 22 parciales. Street View: sin cobertura. 26 con pendientes. | [Atlas](../revision-100-zonas/ecs/index.html) |
 
 ### Pendientes de ESCOM
 
