@@ -633,5 +633,51 @@
     "radio": 12
    }
   ]
+ },
+ "EMT": {
+  "nombre": "ESIME Ticomán",
+  "carpeta": "campus-esime-ticoman",
+  "importantes": [
+   {
+    "nombre": "Plaza entre B y C",
+    "centro": [
+     -14,
+     81
+    ],
+    "radio": 14
+   },
+   {
+    "nombre": "Biblioteca y explanada",
+    "centro": [
+     66,
+     56
+    ],
+    "radio": 18
+   },
+   {
+    "nombre": "Entrada de calzada Ticomán",
+    "centro": [
+     99,
+     -68
+    ],
+    "radio": 10
+   },
+   {
+    "nombre": "Hangar y Boeing 727",
+    "centro": [
+     -90,
+     58
+    ],
+    "radio": 18
+   },
+   {
+    "nombre": "Gobierno",
+    "centro": [
+     10,
+     26
+    ],
+    "radio": 14
+   }
+  ]
  }
 }

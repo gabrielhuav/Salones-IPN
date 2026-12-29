@@ -275,6 +275,7 @@ Petición de Gabriel: revisar cada escuela del IPN en 100 zonas, con más zonas 
 - **ESE y CICS Santo Tomás.** 127 y 130 zonas. ESE: Gobierno con vanos triangulares, nombre y fuente, Posgrado con rampa, canchas azules con rojo. CICS: entrada con siglas, techos con pliegues, pasos techados rojos y patios con emblema. En `escena.js`, un edificio con cuerpo propio ya no dibuja además su fachada anterior: se volvieron a exportar ESCA, ESM y ESEO.
 - **Ticomán, revisión por zonas (29 dic 2026).** ESIA en 130 zonas y EST en 139, en la rama `revision/santo-tomas` (PR 29), sin publicar. `piezas-fachada.mjs` acepta zonas con `poligono`, `poligonos` o `contorno` y trae `letrasBloque`; `croquis.json` acepta `tonos` y `tonosSuperficies`; `notas.json` acepta `calle` para lo visto en Street View.
 - **ENMyH y ENBA (29 dic 2026).** 123 y 130 zonas en la misma rama, sin publicar.
+- **ESIME Ticomán, revisión por zonas (29 dic 2026).** 133 zonas (código EMT), en la misma rama, sin publicar. Las plazas entre B y C y entre D y E se rehicieron con la vista satelital; edificios y aeronaves siguen en `arquitectura.mjs` y lo nuevo en `detalle-50-zonas.mjs`.
 - **Exportación.** `campus-escom/exportar-nodo.mjs` genera los GLB, los planos y capturas sin navegador.
 - **Apps.** Android toma los mismos archivos. No se probó en teléfono.
 - **Alcance en Salones UAM:** ninguno. De ahí sólo se tomó el método.

@@ -85,7 +85,7 @@ node verificar-planteles-ipn.mjs
 node campus-zacatenco/verificar-rutas.mjs
 node generador-planteles/zonas-moviles.mjs --comprobar
 node generador-planteles/contraste-zonas.mjs --comprobar
-node revision-100-zonas/registro.mjs ESC EQE EMZ EIT EFM EIA ENZ UPM ECS ENS EME EEO ESN CST ETI ETU EMH EBA --comprobar
+node revision-100-zonas/registro.mjs ESC EQE EMZ EIT EFM EIA ENZ UPM ECS ENS EME EEO ESN CST ETI ETU EMH EBA EMT --comprobar
 node sitio-web/construir.mjs
 node sitio-web/verificar.mjs
 ```
@@ -114,6 +114,7 @@ La lista completa está en [ci.yml](../.github/workflows/ci.yml).
 | EST Ticomán | 139 zonas. Satélite: 130 visibles, 9 parciales. Street View: 1 visibles y 0 parciales. 31 con pendientes. | [Atlas](../revision-100-zonas/etu/index.html) |
 | ENMyH | 123 zonas. Satélite: 120 visibles, 3 parciales. Street View: 2 visibles y 3 parciales. 12 con pendientes. | [Atlas](../revision-100-zonas/emh/index.html) |
 | ENBA | 130 zonas. Satélite: 128 visibles, 2 parciales. Street View: 11 visibles y 3 parciales. 17 con pendientes. | [Atlas](../revision-100-zonas/eba/index.html) |
+| ESIME Ticomán | 133 zonas. Satélite: 129 visibles, 4 parciales. Street View: 1 visibles y 1 parciales. 29 con pendientes. | [Atlas](../revision-100-zonas/emt/index.html) |
 
 ### Pendientes de ESCOM
 
@@ -173,3 +174,4 @@ Resuelto con la palabra de Gabriel el 29 de diciembre de 2026: el puente del Edi
 - ENMyH: uso de los seis módulos blancos junto a la cafetería, contorno de la cafetería y patio de Gobierno, que se marca sobre la azotea.
 - ENBA: fachada de Aulas, con foto sólo parcial.
 - EST: fachada del Edificio B, largo exacto de los patios del Edificio A, uso del piso terracota y de cuatro construcciones junto al lindero, y trazo del paso techado de la entrada.
+- ESIME: puerta peatonal de calzada Ticomán (la tapa un arbusto), fachadas de C, F, G y H, cuál edificio lleva la línea verde, uso de tres módulos blancos y del terreno rojizo junto a la cancha, y las piezas sueltas alrededor del 727. Sus edificios se dibujan en `campus-esime-ticoman/arquitectura.mjs`; `detalle-50-zonas.mjs` sólo agrega letrero, sombras, pisos y casetas.

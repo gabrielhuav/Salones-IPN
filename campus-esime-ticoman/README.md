@@ -2,6 +2,8 @@
 
 Croquis de la Escuela Superior de Ingeniería Mecánica y Eléctrica, Unidad Ticomán, en avenida Ticomán 600, San José Ticomán, Gustavo A. Madero, Ciudad de México. Abrir [index.html](index.html) para consultar cada lugar en planta o en relieve.
 
+La [revisión de 133 zonas](../revision-100-zonas/emt/registro.csv) del 29 de diciembre de 2026 comparó el modelo con la vista satelital de Google Maps y con Street View donde lo hay, sólo para mirar.
+
 ## Fuentes
 
 El Instituto Politécnico Nacional publica el plano de la unidad en su sección Instalaciones. De ahí salen los nombres y el lugar de cada edificio. Consulta del 24 de diciembre de 2026. [Página institucional](https://www.esimetic.ipn.mx/conocenos/instalaciones.html) · [Plano de la ESIME Ticomán, JPG](https://www.esimetic.ipn.mx/assets/files/esimetic/img/conocenos/Instalaciones/planouesimetic.jpg).

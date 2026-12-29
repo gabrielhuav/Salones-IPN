@@ -1,0 +1,565 @@
+{
+ "edificios": {
+  "edificio-a": [
+   "Edificio A, Gobierno: techo pardo malva con nervaduras a lo largo y una junta entre el bloque y el ala.",
+   "Se añadieron las nervaduras; el tono se ajustó."
+  ],
+  "edificio-b": [
+   "Edificio B: techo pardo con nervaduras a lo largo.",
+   "Se añadieron las nervaduras y la línea verde de los antepechos; el tono se ajustó. Pendiente: la foto con la línea verde no dice de cuál edificio es."
+  ],
+  "edificio-c": [
+   "Edificio C: techo gris con pretil blanco, esquinas curvas y cuerpo redondo al sur.",
+   "El tono se ajustó. Pendiente: su cancelería y su portada no se ven en las fotos."
+  ],
+  "edificio-e": [
+   "Edificio E: techo rojo con una junta clara cerca del extremo oriente.",
+   "Se añadió la junta; el tono se ajustó."
+  ],
+  "edificio-f": [
+   "Edificio F: techo largo color crema con tres respiraderos.",
+   "El tono se ajustó. Pendiente: su fachada, sin foto."
+  ],
+  "edificio-g": [
+   "Edificio G: techo rojo en dos tramos.",
+   "El techo salía blanco; el tono se ajustó. Pendiente: su fachada, sin foto."
+  ],
+  "edificio-h": [
+   "Edificio H: no se distingue bien entre los árboles y las construcciones vecinas.",
+   "Sin cambio. Pendiente: confirmar su techo y su fachada."
+  ],
+  "fomento-deportivo": [
+   "Construcción de techo rojo a un lado de las canchas.",
+   "El techo salía blanco; el tono se ajustó."
+  ],
+  "salon-espejos": [
+   "Construcción de techo claro junto a las canchas.",
+   "Sin cambio."
+  ],
+  "cafeteria": [
+   "Cafetería: techo rojo con un tramo gris al centro.",
+   "El tono se ajustó."
+  ],
+  "laboratorios-ligeros": [
+   "Laboratorios ligeros: techo rojo con respiraderos y un rebaje largo.",
+   "El techo salía más claro; el tono se ajustó."
+  ],
+  "pesados-hangar": [
+   "Laboratorios pesados y Hangar: techo rojo con tragaluces claros a lo ancho y la mitad norte más alta.",
+   "El techo salía más claro; el tono se ajustó."
+  ],
+  "biblioteca": [
+   "Biblioteca: bóveda clara sobre dos cuerpos de techo pardo; portal de cristal bajo la bóveda (foto).",
+   "El tono de los cuerpos se ajustó."
+  ],
+  "posgrado": [
+   "Edificio D, posgrado: techo rojo oscuro con pretil blanco, cuerpo redondo al sur y portada olivo (foto).",
+   "Se añadió la fila de aletas al pie de la fachada sur; el tono se ajustó."
+  ]
+ },
+ "caminos": [],
+ "superficies": {
+  "estacionamiento": [
+   "Estacionamiento de asfalto oscuro con camellones arbolados.",
+   "El asfalto salía casi blanco; el tono se ajustó."
+  ]
+ },
+ "lugares": [
+  {
+   "punto": [
+    -14,
+    81
+   ],
+   "poligono": [
+    [
+     -27,
+     74
+    ],
+    [
+     -20,
+     68
+    ],
+    [
+     2,
+     82
+    ],
+    [
+     -5,
+     94
+    ],
+    [
+     -16,
+     90
+    ]
+   ],
+   "nota": [
+    "Plaza entre los edificios B y C: franja clara al centro y piso oscuro en cuadros a los lados, con bancas y jardineras en arco.",
+    "Se rehízo la plaza en lugar de la glorieta con jardinera que tenía el modelo."
+   ]
+  },
+  {
+   "punto": [
+    35,
+    110
+   ],
+   "poligono": [
+    [
+     24,
+     103
+    ],
+    [
+     30,
+     97
+    ],
+    [
+     52,
+     110
+    ],
+    [
+     45,
+     122
+    ],
+    [
+     32,
+     118
+    ]
+   ],
+   "nota": [
+    "Plaza entre los edificios E y D: igual que la de B y C, medio tapada por árboles.",
+    "Se rehízo la plaza en lugar de la glorieta con jardinera. Pendiente: el piso bajo los árboles se tomó de la otra plaza."
+   ]
+  },
+  {
+   "punto": [
+    0,
+    98
+   ],
+   "nota": [
+    "Jardín con dos sombras cuadradas color crema al oriente del Edificio C.",
+    "Se añadieron las sombras."
+   ]
+  },
+  {
+   "punto": [
+    44.4,
+    83.6
+   ],
+   "nota": [
+    "Sombra cuadrada color crema junto al Edificio E.",
+    "Se añadió la sombra."
+   ]
+  },
+  {
+   "punto": [
+    54,
+    128
+   ],
+   "nota": [
+    "Jardín con dos sombras cuadradas color crema al oriente del Edificio D.",
+    "Se añadieron las sombras."
+   ]
+  },
+  {
+   "punto": [
+    46,
+    146
+   ],
+   "poligono": [
+    [
+     34,
+     142
+    ],
+    [
+     40,
+     148
+    ],
+    [
+     46,
+     150
+    ],
+    [
+     53,
+     146
+    ],
+    [
+     57,
+     136
+    ],
+    [
+     60,
+     140
+    ],
+    [
+     52,
+     152
+    ],
+    [
+     42,
+     153
+    ],
+    [
+     32,
+     147
+    ]
+   ],
+   "nota": [
+    "Franja rojiza curva con borde claro alrededor del Edificio D.",
+    "Se añadió la franja. Pendiente: confirmar su material."
+   ]
+  },
+  {
+   "punto": [
+    21,
+    155
+   ],
+   "nota": [
+    "Franja rojiza recta al sur del Edificio D.",
+    "Se añadió la franja. Pendiente: confirmar su material."
+   ]
+  },
+  {
+   "punto": [
+    -29,
+    -54
+   ],
+   "poligono": [
+    [
+     -49,
+     -63
+    ],
+    [
+     -7,
+     -67
+    ],
+    [
+     -5,
+     -43
+    ],
+    [
+     -47,
+     -39
+    ]
+   ],
+   "nota": [
+    "Cancha de futbol de pasto sintético verde oscuro, descubierta.",
+    "El tono se ajustó."
+   ]
+  },
+  {
+   "punto": [
+    -134,
+    43
+   ],
+   "poligono": [
+    [
+     -133,
+     25
+    ],
+    [
+     -119,
+     34
+    ],
+    [
+     -136,
+     61
+    ],
+    [
+     -150,
+     52
+    ]
+   ],
+   "nota": [
+    "Cancha de basquetbol azul morada con áreas y círculo verde azulados.",
+    "Salía verde; el tono se ajustó."
+   ]
+  },
+  {
+   "punto": [
+    -31,
+    -81
+   ],
+   "poligono": [
+    [
+     -46,
+     -93
+    ],
+    [
+     -31,
+     -88
+    ],
+    [
+     -18,
+     -82
+    ],
+    [
+     -12,
+     -80
+    ],
+    [
+     -13,
+     -72
+    ],
+    [
+     -31,
+     -69
+    ],
+    [
+     -47,
+     -76
+    ],
+    [
+     -51,
+     -85
+    ]
+   ],
+   "nota": [
+    "Terreno rojizo con autos entre la cancha de futbol y el lindero.",
+    "Se añadió el piso rojizo. Pendiente: confirmar si es estacionamiento."
+   ]
+  },
+  {
+   "punto": [
+    -100,
+    58
+   ],
+   "poligono": [
+    [
+     -122,
+     48
+    ],
+    [
+     -100,
+     40
+    ],
+    [
+     -78,
+     58
+    ],
+    [
+     -84,
+     66
+    ],
+    [
+     -104,
+     68
+    ],
+    [
+     -122,
+     58
+    ]
+   ],
+   "nota": [
+    "Boeing 727 sobre una plataforma de concreto.",
+    "Sin cambio."
+   ]
+  },
+  {
+   "punto": [
+    -93.4,
+    70.2
+   ],
+   "nota": [
+    "Aeronave chica y piezas sueltas al sur del 727.",
+    "Se añadió la aeronave. Pendiente: su modelo y las piezas sueltas."
+   ]
+  },
+  {
+   "punto": [
+    -108.5,
+    46
+   ],
+   "nota": [
+    "Aeronave o pieza angosta al norte del 727.",
+    "Sin cambio. Pendiente: no se distingue qué es."
+   ]
+  },
+  {
+   "punto": [
+    -90.6,
+    45.4
+   ],
+   "nota": [
+    "Módulo de techo blanco pegado a la esquina del Hangar.",
+    "Se añadió el módulo. Pendiente: su uso y su fachada."
+   ]
+  },
+  {
+   "punto": [
+    -91.6,
+    90.6
+   ],
+   "nota": [
+    "Módulo alargado de techo blanco junto al lindero sur.",
+    "Se añadió el módulo. Pendiente: su uso y su fachada."
+   ]
+  },
+  {
+   "punto": [
+    -64,
+    92
+   ],
+   "nota": [
+    "Construcción de techo rojo junto al Edificio F.",
+    "El tono se ajustó."
+   ]
+  },
+  {
+   "punto": [
+    43.9,
+    6.3
+   ],
+   "nota": [
+    "Caseta cuadrada de techo oscuro entre Gobierno y Ligeros.",
+    "Se añadió la caseta. Pendiente: su uso y su fachada."
+   ]
+  },
+  {
+   "punto": [
+    98,
+    57
+   ],
+   "nota": [
+    "Jardinera redonda y registro con muro bajo al oriente de la Biblioteca.",
+    "Se añadieron la jardinera y el registro."
+   ]
+  },
+  {
+   "punto": [
+    40,
+    52
+   ],
+   "poligono": [
+    [
+     31,
+     56
+    ],
+    [
+     45,
+     31
+    ],
+    [
+     57,
+     37
+    ],
+    [
+     50,
+     50
+    ],
+    [
+     50,
+     67
+    ],
+    [
+     46,
+     66
+    ]
+   ],
+   "nota": [
+    "Explanada de piso oscuro con líneas claras al poniente de la Biblioteca.",
+    "El piso salía claro; el tono se ajustó."
+   ]
+  },
+  {
+   "punto": [
+    -20,
+    -22
+   ],
+   "nota": [
+    "Dos avionetas sobre su plataforma.",
+    "Sin cambio."
+   ]
+  },
+  {
+   "punto": [
+    25,
+    -44
+   ],
+   "nota": [
+    "Avioneta blanca en el jardín, junto al estacionamiento.",
+    "Sin cambio."
+   ]
+  },
+  {
+   "punto": [
+    104,
+    -16
+   ],
+   "nota": [
+    "Avión grande junto a Ligeros.",
+    "Sin cambio."
+   ]
+  },
+  {
+   "punto": [
+    -59,
+    -34
+   ],
+   "nota": [
+    "Mancha oscura poligonal en el jardín, de unos 12 metros.",
+    "Sin cambio. Pendiente: no se distingue si es lona o sombra."
+   ]
+  },
+  {
+   "punto": [
+    -61,
+    -17
+   ],
+   "nota": [
+    "Caja o remolque blanco alargado cerca del lindero poniente.",
+    "Sin cambio. Pendiente: no se distingue qué es."
+   ]
+  },
+  {
+   "punto": [
+    99,
+    -68
+   ],
+   "poligono": [
+    [
+     88,
+     -76
+    ],
+    [
+     98,
+     -84
+    ],
+    [
+     110,
+     -66
+    ],
+    [
+     102,
+     -58
+    ]
+   ],
+   "nota": [
+    "Entrada de calzada Ticomán: banqueta ancha y letrero blanco con marco guinda y el nombre de la escuela (Street View).",
+    "Se añadió el letrero con el nombre. Pendiente: un arbusto tapa la puerta; el pórtico sigue siendo supuesto."
+   ]
+  }
+ ],
+ "arbolado": "Copas densas: el suelo casi no se ve desde arriba.",
+ "arboles": "Árboles sueltos sobre pasto o tierra.",
+ "claro": "Suelo despejado: pasto, andador o pavimento, sin construcciones.",
+ "calle": [
+  {
+   "punto": [
+    101,
+    -69
+   ],
+   "radio": 13,
+   "vista": "C1",
+   "estado": "visible"
+  },
+  {
+   "punto": [
+    112,
+    -52
+   ],
+   "radio": 14,
+   "vista": "C1",
+   "estado": "parcial"
+  }
+ ],
+ "zonas": {}
+}

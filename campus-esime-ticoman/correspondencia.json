@@ -1,5 +1,6 @@
 {
   "fuente": "El plano del directorio que hoy publica el IPN (planouesimetic.jpg, consulta del 2026-12-24) sustituyó a la lámina anterior, y desde el 2026-12-24 también es la base del croquis web. Rotula cada edificio y, girado con el sur arriba, coincide con las huellas de OSM: el ajuste afín de ocho edificios, dos canchas y dos aviones deja entre 0.6 y 8 m de residuo (entre 0.6 y 4 m en los edificios). Con eso se identifican todas las construcciones. Corrección: el id `posgrado` estaba en la planta en cruz, que es la Biblioteca; Posgrado es el Edificio D. Se conservan los ids que siguen existiendo en el plano. Las construcciones que OSM no traza llevan huella aproximada de la lámina.",
+  "tonosSuperficies": {"way/180074274": "#75706b", "way/180074276": "#75706b", "way/1088053651": "#2f5b45", "way/1176705425": "#50507c"},
   "edificios": [
     {"id": "edificio-a", "nombre": "Edificio A · Gobierno", "corto": "A · Gobierno", "osm": ["way/421575389"], "pisos": 2, "pisosFuente": "Dos niveles en la foto del IPN del Edificio de Gobierno.", "nota": "Rotulado en la lámina; planta en L.", "propio": true},
     {"id": "edificio-b", "nombre": "Edificio B", "corto": "B", "osm": ["way/421575391"], "pisos": 2, "pisosFuente": "Dos niveles en la foto aérea oblicua del IPN.", "nota": "Rotulado en la lámina.", "propio": true},
