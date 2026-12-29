@@ -1,0 +1,52 @@
+{
+ "consulta": "2026-12-29",
+ "satelite": {
+  "imagen": "Airbus y Maxar, 2026, en Google Maps",
+  "alto_m": 253,
+  "vistas": {
+   "S1": [
+    19.51585,
+    -99.127607
+   ],
+   "S2": [
+    19.514233,
+    -99.128179
+   ],
+   "S3": [
+    19.512706,
+    -99.128179
+   ],
+   "S4": [
+    19.515203,
+    -99.128179
+   ],
+   "S5": [
+    19.516299,
+    -99.12715
+   ]
+  },
+  "nota": "S1 a S3 abarcan 253 m; S4, la Planta Piloto, y S5, Gobierno, 127 m."
+ },
+ "calle": {
+  "C1": {
+   "punto": [
+    19.517076,
+    -99.1270673
+   ],
+   "rumbo": 170,
+   "fecha": "2025-01",
+   "tipo": "Street View"
+  }
+ },
+ "sin_cobertura": [],
+ "nota": "Street View desde avenida Acueducto.",
+ "fotos": [
+  {
+   "sitio": "Bing Imágenes",
+   "busqueda": "UPIBI IPN Acueducto edificio gobierno entrada aulas",
+   "fecha": "2026-12-29",
+   "se_vio": "Fachada de Gobierno con marquesina guinda y vestíbulo de cristal, y lámina de ubicación de los edificios",
+   "uso": "sólo para mirar; no se guardan"
+  }
+ ]
+}

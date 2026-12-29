@@ -111,7 +111,7 @@ function puntos(p) {
 export async function abrirObra(slug) {
   const carpeta = path.join(raiz, `campus-${slug}`), base = await construir(slug, {soloBase: true});
   // Zacatenco reparte sus zonas en franjas (zonas-50.json); los demás planteles guardan los polígonos en zonas.json.
-  const leer = f => fs.readFile(path.join(carpeta, f), 'utf8').then(JSON.parse, () => null), franjasZ = await leer('zonas-50.json'), zonasZ = franjasZ ? null : (await leer('zonas.json'))?.zonas;
+  const leer = f => fs.readFile(path.join(carpeta, f), 'utf8').then(JSON.parse, () => null), zonas50 = await leer('zonas-50.json'), franjasZ = zonas50?.cortes ? zonas50 : null, zonasZ = franjasZ ? null : (await leer('zonas.json') ?? zonas50)?.zonas;
   // Cada plantel guardó sus zonas con un nombre distinto: poligono, poligonos o contorno. Sin polígonos no se anota zona.
   const poligonosZ = Array.isArray(zonasZ) ? zonasZ.filter(q => q.poligono ?? q.poligonos ?? q.contorno).map(q => ({id: q.id, centro: q.centro, poligonos: (q.poligono ? [q.poligono] : q.poligonos ?? [q.contorno]).map(p => p.exterior ?? p)})) : [];
   const zonaDe = franjasZ
