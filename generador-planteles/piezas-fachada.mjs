@@ -244,6 +244,15 @@ export function torreEscalera({u = 0, ancho = 6.4, fondo = 7, tope = 4.8, pisos 
   for (let k = 0; k < pisos; k++) { const y = k * N, m = tope - 1.1; s.push(['c', 'panelBlanco', u, 0.6, y + N - 0.2, ancho, 1.8, 0.2], ['k', 'panelBlanco', u - ancho / 4, m + 0.5, y + N / 2, u - ancho / 4, 1.2, y + 0.1, ancho / 2 - 0.2, 0.22], ['k', 'panelBlanco', u + ancho / 4, m + 0.5, y + N / 2, u + ancho / 4, 1.2, y + N - 0.05, ancho / 2 - 0.2, 0.22], ['c', 'panelBlanco', u, m + 0.6, y + N / 2 - 0.15, ancho, 1.2, 0.2], ['c', 'panelBlanco', u, m + 1.15, y + N / 2 + 0.05, ancho, 0.08, 0.9]); }
   return s;
 }
+/** Refuerzo de tubos blancos frente a una fachada, como en la ENCB Santo Tomás. Sale de v = 0 hacia +v en módulos triangulares. */
+export function celosiaTubos({L, n = 10, fondo = 8, pisos = 3, m = 'panelBlanco', d = 0.24} = {}) {
+  const p = L / n, S = [], fuera = k => fondo * (1 - 0.2 * k), t = (a, b) => S.push(['k', m, ...a, ...b, d, d]);
+  for (let i = 0; i < n; i++) {
+    const u = i * p, c = u + p / 2, O = rango(pisos + 1, k => [c, fuera(k), k * N]), A = rango(pisos + 1, k => [u, 0.3, k * N]), B = rango(pisos + 1, k => [u + p, 0.3, k * N]);
+    for (let k = 0; k <= pisos; k++) { if (k) { t(O[k - 1], O[k]); t(A[k], O[k]); t(B[k], O[k]); t(A[k - 1], O[k]); t(B[k - 1], O[k]); if (i) t([u - p / 2, fuera(k), k * N], O[k]); } }
+  }
+  return S;
+}
 /** Paño ciego entre perfiles, con juntas claras por piso. */
 export function ciego({u0, u1, v, d}, {y0 = 0, pisos = 1, piso = N, muro = 'ladrillo', marco = 'acero', cortes = []} = {}) {
   const L = u1 - u0, c = (u0 + u1) / 2, H = pisos * piso, e = k => v + d * k;

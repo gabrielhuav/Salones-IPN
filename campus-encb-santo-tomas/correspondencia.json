@@ -88,8 +88,8 @@
      "e": "cinta",
      "o": "cinta"
     },
-    "remate": "#b9b2a4",
-    "fuente": "Fachada aproximada: no hallé foto exterior."
+    "remate": "#b5573c",
+    "fuente": "Muros claros con remates color coral, vistos en fotos del patio. Reparto de ventanas aproximado."
    }
   },
   {
@@ -109,8 +109,8 @@
      "e": "cinta",
      "o": "cinta"
     },
-    "remate": "#b9b2a4",
-    "fuente": "Fachada aproximada: no hallé foto exterior."
+    "remate": "#b5573c",
+    "fuente": "Muros claros con remates color coral, vistos en fotos del patio. Reparto de ventanas aproximado."
    }
   },
   {
@@ -130,8 +130,8 @@
      "e": "ciego",
      "o": "ciego"
     },
-    "remate": "#b9b2a4",
-    "fuente": "Fachada aproximada: no hallé foto exterior."
+    "remate": "#b5573c",
+    "fuente": "Muros claros con remates color coral, vistos en fotos del patio. Reparto de ventanas aproximado."
    }
   },
   {
@@ -215,8 +215,8 @@
      "e": "ciego",
      "o": "ciego"
     },
-    "remate": "#b9b2a4",
-    "fuente": "Fachada aproximada: no hallé foto exterior."
+    "remate": "#b5573c",
+    "fuente": "Muros claros con remates color coral, vistos en fotos del patio. Reparto de ventanas aproximado."
    }
   },
   {
@@ -494,7 +494,7 @@
      "tipo": "lamina",
      "alto": 0.8,
      "vuelo": 0.2,
-     "color": "#aeb7ba"
+     "color": "#8b4a40"
     }
    }
   },
@@ -622,7 +622,7 @@
      "tipo": "lamina",
      "alto": 1.0,
      "vuelo": 0.2,
-     "color": "#a9adac"
+     "color": "#93503f"
     }
    }
   },
@@ -1202,7 +1202,13 @@
      "o": "cinta"
     },
     "remate": "#b9b2a4",
-    "fuente": "Fachada aproximada: no hallé foto exterior."
+    "fuente": "Fachada aproximada: no hallé foto exterior.",
+    "cubierta": {
+     "tipo": "dosaguas",
+     "alto": 1.3,
+     "vuelo": 0.3,
+     "color": "#96604a"
+    }
    }
   },
   {

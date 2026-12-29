@@ -363,5 +363,35 @@
         "radio": 14
       }
     ]
+  },
+  "ENS": {
+    "nombre": "ENCB Santo Tomás",
+    "carpeta": "campus-encb-santo-tomas",
+    "importantes": [
+      {
+        "nombre": "Entrada principal",
+        "centro": [
+          -83,
+          115
+        ],
+        "radio": 12
+      },
+      {
+        "nombre": "Frente de Gobierno",
+        "centro": [
+          -85,
+          78
+        ],
+        "radio": 24
+      },
+      {
+        "nombre": "Patio central",
+        "centro": [
+          -72,
+          45
+        ],
+        "radio": 20
+      }
+    ]
   }
 }

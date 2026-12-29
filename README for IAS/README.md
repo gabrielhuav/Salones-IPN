@@ -85,7 +85,7 @@ node verificar-planteles-ipn.mjs
 node campus-zacatenco/verificar-rutas.mjs
 node generador-planteles/zonas-moviles.mjs --comprobar
 node generador-planteles/contraste-zonas.mjs --comprobar
-node revision-100-zonas/registro.mjs ESC EQE EMZ EIT EFM EIA ENZ UPM ECS --comprobar
+node revision-100-zonas/registro.mjs ESC EQE EMZ EIT EFM EIA ENZ UPM ECS ENS --comprobar
 node sitio-web/construir.mjs
 node sitio-web/verificar.mjs
 ```
@@ -105,6 +105,7 @@ La lista completa está en [ci.yml](../.github/workflows/ci.yml).
 | ENCB Zacatenco | 124 zonas. Satélite: 121 visibles, 3 parciales. Street View: 3 visibles y 2 parciales. 13 con pendientes. | [Atlas](../revision-100-zonas/enz/index.html) |
 | UPIEM | 124 zonas. Satélite: 117 visibles, 7 parciales. Street View: 3 visibles y 3 parciales. 0 con pendientes. | [Atlas](../revision-100-zonas/upm/index.html) |
 | ESCA Santo Tomás | 148 zonas. Satélite: 126 visibles, 22 parciales. Street View: sin cobertura. 26 con pendientes. | [Atlas](../revision-100-zonas/ecs/index.html) |
+| ENCB Santo Tomás | 124 zonas. Satélite: 98 visibles, 26 parciales. Street View: sin cobertura. 19 con pendientes. | [Atlas](../revision-100-zonas/ens/index.html) |
 
 ### Pendientes de ESCOM
 
@@ -135,3 +136,10 @@ La lista completa está en [ci.yml](../.github/workflows/ci.yml).
 - ENCB: dos construcciones junto a los edificios 14 y 15 (`osm-overture-87e5141e` y `osm-overture-49b6c9a2`) parecen un jardín de piso rojizo. Quitarlas espera la palabra de Gabriel.
 - ENCB: en fotos se ve una escalera curva de color coral; falta saber en qué ala del edificio Farmacia está.
 - UPIEM: no hay fotos de las fachadas de los módulos.
+
+### Pendientes de ESCA y ENCB Santo Tomás
+
+- ESCA: la entrada de vidrio y las cubiertas escalonadas del Edificio H, los domos del auditorio y el busto junto al Edificio C no tienen medida ni lugar exacto.
+- ESCA: falta confirmar la altura de las dos torres de escalera junto a A y B, y el lugar de la caseta redonda.
+- ENCB: en una foto los edificios 4 y 6 parecen tener dos niveles y no tres; el cuerpo circular del patio parece un quiosco bajo.
+- ENCB: falta medir la rampa diagonal del patio y el muro curvo del edificio 12, y saber qué es la losa clara junto a Ferrocarril de Cuernavaca.

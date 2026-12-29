@@ -1005,7 +1005,7 @@ Cada fila conserva la numeración del registro original. Se cuentan los centros 
 | Z24 | — | 17 | — |
 | Z25 | — | 20 | — |
 | Z26 | edificio-43-1, edificio-44 | 4 | — |
-| Z27 | mini-muro, osm-overture-f522fc0a-6988-4a60-853c-864edeb81d4e | 15 | — |
+| Z27 | mini-muro, osm-overture-f522fc0a-6988-4a60-853c-864edeb81d4e | 11 | — |
 | Z28 | edificio-13-1, edificio-14, muro-escalada, osm-overture-db47abc4-7783-442e-8218-d7d5b7067b3d | 6 | — |
 | Z29 | edificio-31, edificio-39 | 22 | — |
 | Z30 | — | 25 | — |
@@ -1013,7 +1013,7 @@ Cada fila conserva la numeración del registro original. Se cuentan los centros 
 | Z32 | — | 15 | — |
 | Z33 | edificio-41, edificio-42-1, edificio-43-2 | 0 | — |
 | Z34 | edificio-18, edificio-19 | 11 | — |
-| Z35 | edificio-15 | 1 | — |
+| Z35 | edificio-15 | 0 | — |
 | Z36 | edificio-4, edificio-7, escalera-caracol | 3 | — |
 | Z37 | edificio-5, edificio-6, edificio-13-2, edificio-13-3, edificio-13-4 | 1 | — |
 | Z38 | edificio-12 | 4 | — |
@@ -1021,14 +1021,14 @@ Cada fila conserva la numeración del registro original. Se cuentan los centros 
 | Z40 | edificio-11 | 14 | — |
 | Z41 | edificio-16, edificio-17 | 20 | — |
 | Z42 | — | 25 | — |
-| Z43 | — | 23 | — |
+| Z43 | — | 19 | — |
 | Z44 | — | 14 | — |
 | Z45 | edificio-1 | 5 | — |
 | Z46 | cuerpo-circular | 0 | — |
-| Z47 | — | 19 | — |
+| Z47 | — | 18 | — |
 | Z48 | cuerpo-1-9, edificio-10 | 4 | — |
 | Z49 | edificio-2 | 23 | — |
-| Z50 | edificio-3 | 21 | — |
+| Z50 | edificio-3 | 20 | — |
 
 ## ESCA Santo Tomás
 
