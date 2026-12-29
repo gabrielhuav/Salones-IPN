@@ -1,0 +1,37 @@
+{
+ "consulta": "2026-12-29",
+ "satelite": {
+  "imagen": "Airbus y Maxar, 2026, en Google Maps",
+  "alto_m": 253,
+  "vistas": {
+   "S1": [
+    19.502055,
+    -99.134768
+   ],
+   "S2": [
+    19.502055,
+    -99.133434
+   ],
+   "S3": [
+    19.500797,
+    -99.134768
+   ],
+   "S4": [
+    19.500797,
+    -99.133434
+   ]
+  }
+ },
+ "calle": {},
+ "sin_cobertura": [
+  [
+   19.500851,
+   -99.135912
+  ],
+  [
+   19.501633,
+   -99.13574
+  ]
+ ],
+ "nota": "Street View no entra a las calles interiores de Zacatenco. Desde la avenida IPN (mayo de 2026) sólo se ve un muro crema y la reja; no se alcanza a ver la ESIQIE."
+}

@@ -3,12 +3,169 @@
     "nombre": "ESCOM",
     "carpeta": "campus-escom",
     "importantes": [
-      {"nombre": "Explanada", "poligono": [[-9.487, -47.229], [29.779, -29.041], [14.354, 4.218], [-24.915, -13.69]]},
-      {"nombre": "Portada de Laboratorios", "centro": [-6, -5], "radio": 11},
-      {"nombre": "Gobierno, frente a la explanada", "centro": [9, -44], "radio": 13},
-      {"nombre": "Acceso principal", "centro": [63.2, -36.6], "radio": 13},
-      {"nombre": "Acceso del estacionamiento de Gobierno", "centro": [140, -68.1], "radio": 13},
-      {"nombre": "Acceso de la cafetería", "centro": [-118.7, 95.7], "radio": 13}
+      {
+        "nombre": "Explanada",
+        "poligono": [
+          [
+            -9.487,
+            -47.229
+          ],
+          [
+            29.779,
+            -29.041
+          ],
+          [
+            14.354,
+            4.218
+          ],
+          [
+            -24.915,
+            -13.69
+          ]
+        ]
+      },
+      {
+        "nombre": "Portada de Laboratorios",
+        "centro": [
+          -6,
+          -5
+        ],
+        "radio": 11
+      },
+      {
+        "nombre": "Gobierno, frente a la explanada",
+        "centro": [
+          9,
+          -44
+        ],
+        "radio": 13
+      },
+      {
+        "nombre": "Acceso principal",
+        "centro": [
+          63.2,
+          -36.6
+        ],
+        "radio": 13
+      },
+      {
+        "nombre": "Acceso del estacionamiento de Gobierno",
+        "centro": [
+          140,
+          -68.1
+        ],
+        "radio": 13
+      },
+      {
+        "nombre": "Acceso de la cafetería",
+        "centro": [
+          -118.7,
+          95.7
+        ],
+        "radio": 13
+      }
+    ]
+  },
+  "EQE": {
+    "nombre": "ESIQIE",
+    "carpeta": "campus-esiqie",
+    "importantes": [
+      {
+        "nombre": "Biblioteca",
+        "centro": [
+          82,
+          -65
+        ],
+        "radio": 18
+      },
+      {
+        "nombre": "Jardín entre los edificios 8 y 7",
+        "poligono": [
+          [
+            -72,
+            -28
+          ],
+          [
+            14,
+            -12
+          ],
+          [
+            10,
+            6
+          ],
+          [
+            -76,
+            -10
+          ]
+        ]
+      },
+      {
+        "nombre": "Fachada del Edificio Z",
+        "centro": [
+          52,
+          60
+        ],
+        "radio": 18
+      },
+      {
+        "nombre": "Acceso poniente",
+        "centro": [
+          -181.8,
+          79.4
+        ],
+        "radio": 14
+      }
+    ]
+  },
+  "EMZ": {
+    "nombre": "ESIME Zacatenco",
+    "carpeta": "campus-esime-zacatenco",
+    "importantes": [
+      {
+        "nombre": "Plaza entre los edificios 2 y 3",
+        "poligono": [
+          [
+            -110,
+            6
+          ],
+          [
+            -20,
+            14
+          ],
+          [
+            -24,
+            30
+          ],
+          [
+            -114,
+            24
+          ]
+        ]
+      },
+      {
+        "nombre": "Fachada del Edificio Z",
+        "centro": [
+          14,
+          20
+        ],
+        "radio": 18
+      },
+      {
+        "nombre": "Acceso oriente",
+        "centro": [
+          167.7,
+          131.5
+        ],
+        "radio": 16
+      },
+      {
+        "nombre": "Laboratorios Pesados 1",
+        "centro": [
+          56,
+          140
+        ],
+        "radio": 18
+      }
     ]
   }
 }

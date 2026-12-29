@@ -1594,11 +1594,11 @@ export function construirMundo(maqueta) {
     if (fuera && !e.volumenPropio) mundo.add(losa(e.poligonos.map(p => ({exterior: ensanchar(p.exterior, 2)})), 0, COLORES.suelo, `Suelo_anexo_${e.id}`));
   }
 
-  const capas = CAPAS;
+  const capas = CAPAS, TONOS = {...COLORES, ...maqueta.unidad.tonos}; // correspondencia.json puede traer el tono visto del estacionamiento o de los caminos
   const superficies = new THREE.Group();
   superficies.name = 'Superficies';
   for (const s of maqueta.superficies) {
-    const color = s.color ? s.color : s.tipo === 'cancha' ? (s.cesped ? COLORES.cancha : COLORES.canchaDura) : COLORES[s.tipo];
+    const color = s.color ? s.color : s.tipo === 'cancha' ? (s.cesped ? COLORES.cancha : COLORES.canchaDura) : TONOS[s.tipo];
     superficies.add(losa(s.poligonos, capas[s.tipo] ?? 0.05, color, `${s.tipo}_${s.osm.replace('/', '_')}`));
   }
   mundo.add(superficies);
@@ -1608,7 +1608,7 @@ export function construirMundo(maqueta) {
   for (const [tipo, ancho, y] of [['avenida', 9, 0.105], ['servicio', 5, 0.11], ['peatonal', 2.4, 0.13]]) {
     const tramos = maqueta.caminos.filter(c => c.tipo === tipo).map(c => c.puntos);
     if (!tramos.length) continue;
-    const m = new THREE.Mesh(cintas(tramos, ancho, y), material(tipo === 'avenida' ? '#81878d' : COLORES[tipo], {side: THREE.DoubleSide}));
+    const m = new THREE.Mesh(cintas(tramos, ancho, y), material(tipo === 'avenida' ? '#81878d' : TONOS[tipo], {side: THREE.DoubleSide}));
     m.name = `Caminos_${tipo}`;
     m.receiveShadow = true;
     caminos.add(m);

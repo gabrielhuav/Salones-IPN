@@ -1,7 +1,7 @@
 // Divide el predio de una escuela en 100 zonas de igual superficie y parte en cuatro las que caen en un lugar importante.
 //   node revision-100-zonas/malla.mjs ESC      escribe esc/malla.json
 // Coordenadas: x, z en metros del modelo. Los cortes siguen el giro de los edificios (campusYaw).
-import {readFileSync, writeFileSync, mkdirSync} from 'node:fs';
+import {existsSync, readFileSync, writeFileSync, mkdirSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
 import path from 'node:path';
 const AQUI = path.dirname(fileURLToPath(import.meta.url)), RAIZ = path.dirname(AQUI), leer = p => JSON.parse(readFileSync(p, 'utf8')), r3 = v => Math.round(v * 1000) / 1000;
@@ -20,9 +20,18 @@ function* dividir(p, n) {
   const c = (i + j) / 2; yield* dividir(medio(p, eje, c, 1), k); yield* dividir(medio(p, eje, c, -1), n - k);
 }
 
+/** Planteles del generador común: el predio puede traer varios polígonos; se usa el mayor. El giro sale de su edificio más grande. */
+function deMaqueta(e, cod, geo, d) {
+  const m = d.unidad.plano, px = ([x, z]) => [(x - m.xMin) * m.pxPorMetro, (z - m.zMin) * m.pxPorMetro], {superiorIzquierda: A, superiorDerecha: B, inferiorIzquierda: C} = geo;
+  const latlon = p => { const [u, v] = px(p); return [0, 1].map(i => A[i] + (B[i] - A[i]) * u / geo.ancho + (C[i] - A[i]) * v / geo.alto); };
+  const anillo = p => p.exterior || p, predio = d.predio.map(anillo).sort((a, b) => area(b) - area(a))[0], edificios = d.edificios.map(b => ({id: b.id, nombre: b.nombre, poligonos: b.poligonos.map(anillo)}));
+  const mayor = edificios.flatMap(b => b.poligonos).sort((a, b) => area(b) - area(a))[0], lado = mayor.map((a, i) => { const b = mayor[(i + 1) % mayor.length]; return [Math.hypot(b[0] - a[0], b[1] - a[1]), Math.atan2(b[1] - a[1], b[0] - a[0])]; }).sort((a, b) => b[0] - a[0])[0][1], cuarto = Math.PI / 2;
+  return {...e, cod, yaw: -(lado - Math.round(lado / cuarto) * cuarto), predio, px, latlon, ancho: geo.ancho, alto: geo.alto, edificios};
+}
 /** Lee el predio, los edificios y la escala de una escuela. */
 export function campus(cod) {
   const e = leer(path.join(AQUI, 'escuelas.json'))[cod], dir = path.join(RAIZ, e.carpeta), geo = leer(path.join(dir, 'georreferencia.json'));
+  if (existsSync(path.join(dir, 'maqueta.json'))) return deMaqueta(e, cod, geo, leer(path.join(dir, 'maqueta.json')));
   const d = leer(path.join(dir, 'campus_editado.json')), m = geo.calibracion.encuadre, k = d.metersPerPixel, w = ([x, y]) => [(x - 895) * k, (y - 390) * k];
   const px = ([x, z]) => [(x - m.xMin) * m.pxPorMetro, (z - m.zMin) * m.pxPorMetro];
   const {superiorIzquierda: A, superiorDerecha: B, inferiorIzquierda: C} = geo;

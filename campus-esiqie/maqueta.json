@@ -16,6 +16,10 @@
    "zMin": -135,
    "zMax": 180,
    "pxPorMetro": 4
+  },
+  "tonos": {
+   "estacionamiento": "#74777a",
+   "servicio": "#7d8083"
   }
  },
  "alturaPiso": 3.4,
@@ -130,7 +134,7 @@
      "interiores": []
     }
    ],
-   "azotea": "#bf6c57"
+   "azotea": "#7a5a4c"
   },
   {
    "id": "cafeteria-6",
@@ -183,7 +187,7 @@
      "interiores": []
     }
    ],
-   "azotea": "#b05442"
+   "azotea": "#76443b"
   },
   {
    "id": "cafeteria-7",
@@ -220,7 +224,7 @@
      "interiores": []
     }
    ],
-   "azotea": "#9b5948"
+   "azotea": "#78483f"
   },
   {
    "id": "cafeteria-8",
@@ -261,7 +265,7 @@
      "interiores": []
     }
    ],
-   "azotea": "#aa5a44"
+   "azotea": "#7a453b"
   },
   {
    "id": "edificio-6",
@@ -353,7 +357,7 @@
      "interiores": []
     }
    ],
-   "azotea": "#a06048"
+   "azotea": "#74423a"
   },
   {
    "id": "edificio-7",
@@ -445,7 +449,7 @@
      "interiores": []
     }
    ],
-   "azotea": "#a8614a"
+   "azotea": "#74423a"
   },
   {
    "id": "edificio-8",
@@ -537,7 +541,7 @@
      "interiores": []
     }
    ],
-   "azotea": "#bc6853"
+   "azotea": "#74423a"
   },
   {
    "id": "edificio-z-norte",
@@ -578,7 +582,7 @@
      "interiores": []
     }
    ],
-   "azotea": "#c1917d"
+   "azotea": "#8c7269"
   },
   {
    "id": "edificio-z5",
@@ -647,7 +651,7 @@
      "interiores": []
     }
    ],
-   "azotea": "#bd7d69"
+   "azotea": "#8c7269"
   },
   {
    "id": "edificio-z6",
@@ -707,7 +711,7 @@
      "interiores": []
     }
    ],
-   "azotea": "#b47f6d"
+   "azotea": "#8c7269"
   },
   {
    "id": "laboratorios-pesados",
@@ -748,7 +752,7 @@
      "interiores": []
     }
    ],
-   "azotea": "#cbb09f"
+   "azotea": "#8f7f76"
   },
   {
    "id": "osm-overture-5a77943e",
@@ -3242,12 +3246,6 @@
     12
    ],
    [
-    -88.7,
-    -52,
-    4.8,
-    12
-   ],
-   [
     -29.9,
     71.8,
     4.9,
@@ -3359,12 +3357,6 @@
     47.8,
     -53.1,
     4.6,
-    11
-   ],
-   [
-    -117.7,
-    109,
-    4.7,
     11
    ],
    [
@@ -3998,12 +3990,6 @@
     8
    ],
    [
-    -102.1,
-    23.4,
-    3.3,
-    7
-   ],
-   [
     -99.7,
     32.4,
     3.4,
@@ -4114,12 +4100,6 @@
    [
     8.4,
     65.1,
-    3.4,
-    7
-   ],
-   [
-    -119.7,
-    100,
     3.4,
     7
    ],
@@ -4844,12 +4824,6 @@
     5
    ],
    [
-    -122.2,
-    113.5,
-    2.7,
-    5
-   ],
-   [
     -93,
     -92.5,
     3.1,
@@ -4892,12 +4866,6 @@
     5
    ],
    [
-    -86.5,
-    -64.4,
-    2.5,
-    5
-   ],
-   [
     23,
     -11.5,
     2.4,
@@ -4925,12 +4893,6 @@
     39.9,
     -73.4,
     2.8,
-    5
-   ],
-   [
-    -111,
-    7.7,
-    2.4,
     5
    ],
    [
@@ -5093,12 +5055,6 @@
     -96.3,
     40.3,
     2.1,
-    4
-   ],
-   [
-    -86.2,
-    -90.3,
-    2.5,
     4
    ],
    [
@@ -5804,12 +5760,6 @@
     3
    ],
    [
-    -80.7,
-    -98.2,
-    2,
-    3
-   ],
-   [
     -77.2,
     -34.2,
     2,
@@ -5897,12 +5847,6 @@
     -102,
     -93.7,
     2,
-    3
-   ],
-   [
-    -85.81,
-    -94.09,
-    1.8,
     3
    ],
    [
@@ -15206,9 +15150,13 @@
     "color": "#b1be94",
     "sinSombra": true
    },
-   "rojoTecho": {
-    "nombre": "Cubierta_nave",
-    "color": "#9c5a4c"
+   "losaRoja": {
+    "nombre": "Cubierta_andador_roja",
+    "color": "#7f4036"
+   },
+   "pardoTecho": {
+    "nombre": "Cubierta_nave_parda",
+    "color": "#8d7e76"
    },
    "cejaRoja": {
     "nombre": "Ceja_roja",
@@ -15216,7 +15164,7 @@
    },
    "techoAnexo": {
     "nombre": "Cubierta_anexo_roja",
-    "color": "#a06656"
+    "color": "#8c5d51"
    },
    "blanco": {
     "nombre": "Barandal_blanco",
@@ -15260,52 +15208,52 @@
    },
    "azotea_edificio-6": {
     "nombre": "Azotea",
-    "color": "#ae6d64",
+    "color": "#7f433a",
     "azotea": true
    },
    "azotea_edificio-7": {
     "nombre": "Azotea",
-    "color": "#ae6d64",
+    "color": "#7f433a",
     "azotea": true
    },
    "azotea_edificio-8": {
     "nombre": "Azotea",
-    "color": "#ae6d64",
+    "color": "#7f433a",
     "azotea": true
    },
    "azotea_edificio-z5": {
     "nombre": "Azotea",
-    "color": "#ae6d64",
+    "color": "#96786e",
     "azotea": true
    },
    "azotea_edificio-z6": {
     "nombre": "Azotea",
-    "color": "#ae6d64",
+    "color": "#96786e",
     "azotea": true
    },
    "azotea_edificio-z-norte": {
     "nombre": "Azotea",
-    "color": "#ae6d64",
+    "color": "#96786e",
     "azotea": true
    },
    "azotea_biblioteca": {
     "nombre": "Azotea",
-    "color": "#bdb1a4",
+    "color": "#845e4e",
     "azotea": true
    },
    "azotea_cafeteria-6": {
     "nombre": "Azotea",
-    "color": "#d4ccbe",
+    "color": "#81453b",
     "azotea": true
    },
    "azotea_cafeteria-7": {
     "nombre": "Azotea",
-    "color": "#d4ccbe",
+    "color": "#834a3f",
     "azotea": true
    },
    "azotea_cafeteria-8": {
     "nombre": "Azotea",
-    "color": "#d4ccbe",
+    "color": "#85463b",
     "azotea": true
    }
   },
@@ -32039,7 +31987,7 @@
     "id": "laboratorios-pesados-cuerpo",
     "edificio": "laboratorios-pesados",
     "clase": "analogia",
-    "fuente": "Fotos del interior y del frente de los laboratorios pesados en esiqie.ipn.mx · fotos y croquis del IPN del conjunto de ESIME Zacatenco · OpenStreetMap (planta)",
+    "fuente": "Fotos del interior y del frente de los laboratorios pesados en esiqie.ipn.mx · fotos y croquis del IPN del conjunto de ESIME Zacatenco · Vista satelital de Google Maps, sólo para mirar, diciembre de 2026 · OpenStreetMap (planta)",
     "que": "Nave de laboratorios pesados",
     "zonas": [
      "Z42",
@@ -32083,7 +32031,7 @@
      ],
      [
       "s",
-      "rojoTecho",
+      "pardoTecho",
       [
        [
         30.13,
@@ -32115,7 +32063,7 @@
     "id": "laboratorios-pesados-cubierta",
     "edificio": "laboratorios-pesados",
     "clase": "analogia",
-    "fuente": "Fotos del interior y del frente de los laboratorios pesados en esiqie.ipn.mx · fotos y croquis del IPN del conjunto de ESIME Zacatenco · OpenStreetMap (planta)",
+    "fuente": "Fotos del interior y del frente de los laboratorios pesados en esiqie.ipn.mx · fotos y croquis del IPN del conjunto de ESIME Zacatenco · Vista satelital de Google Maps, sólo para mirar, diciembre de 2026 · OpenStreetMap (planta)",
     "que": "Cubierta de dientes de sierra con ventanas altas, como la que se ve por dentro en las fotos",
     "zonas": [
      "Z42",
@@ -32155,7 +32103,7 @@
      ],
      [
       "p",
-      "rojoTecho",
+      "pardoTecho",
       [
        [
         -36.57,
@@ -32251,7 +32199,7 @@
      ],
      [
       "p",
-      "rojoTecho",
+      "pardoTecho",
       [
        [
         -29.93,
@@ -32347,7 +32295,7 @@
      ],
      [
       "p",
-      "rojoTecho",
+      "pardoTecho",
       [
        [
         -23.29,
@@ -32443,7 +32391,7 @@
      ],
      [
       "p",
-      "rojoTecho",
+      "pardoTecho",
       [
        [
         -16.65,
@@ -32539,7 +32487,7 @@
      ],
      [
       "p",
-      "rojoTecho",
+      "pardoTecho",
       [
        [
         -10.01,
@@ -32635,7 +32583,7 @@
      ],
      [
       "p",
-      "rojoTecho",
+      "pardoTecho",
       [
        [
         -3.37,
@@ -32731,7 +32679,7 @@
      ],
      [
       "p",
-      "rojoTecho",
+      "pardoTecho",
       [
        [
         3.27,
@@ -32827,7 +32775,7 @@
      ],
      [
       "p",
-      "rojoTecho",
+      "pardoTecho",
       [
        [
         9.91,
@@ -32923,7 +32871,7 @@
      ],
      [
       "p",
-      "rojoTecho",
+      "pardoTecho",
       [
        [
         16.55,
@@ -33019,7 +32967,7 @@
      ],
      [
       "p",
-      "rojoTecho",
+      "pardoTecho",
       [
        [
         23.19,
@@ -33115,7 +33063,7 @@
      ],
      [
       "p",
-      "rojoTecho",
+      "pardoTecho",
       [
        [
         29.84,
@@ -33195,7 +33143,7 @@
     "id": "laboratorios-pesados-fachada-1",
     "edificio": "laboratorios-pesados",
     "clase": "analogia",
-    "fuente": "Fotos del interior y del frente de los laboratorios pesados en esiqie.ipn.mx · fotos y croquis del IPN del conjunto de ESIME Zacatenco · OpenStreetMap (planta)",
+    "fuente": "Fotos del interior y del frente de los laboratorios pesados en esiqie.ipn.mx · fotos y croquis del IPN del conjunto de ESIME Zacatenco · Vista satelital de Google Maps, sólo para mirar, diciembre de 2026 · OpenStreetMap (planta)",
     "que": "Muros de ladrillo con marcos de acero; al oriente, frente de dos niveles con ventanas y toldos claros",
     "zonas": [
      "Z42",
@@ -33623,7 +33571,7 @@
     "id": "laboratorios-pesados-fachada-2",
     "edificio": "laboratorios-pesados",
     "clase": "analogia",
-    "fuente": "Fotos del interior y del frente de los laboratorios pesados en esiqie.ipn.mx · fotos y croquis del IPN del conjunto de ESIME Zacatenco · OpenStreetMap (planta)",
+    "fuente": "Fotos del interior y del frente de los laboratorios pesados en esiqie.ipn.mx · fotos y croquis del IPN del conjunto de ESIME Zacatenco · Vista satelital de Google Maps, sólo para mirar, diciembre de 2026 · OpenStreetMap (planta)",
     "que": "Muros de ladrillo con marcos de acero; al oriente, frente de dos niveles con ventanas y toldos claros",
     "zonas": [
      "Z42",
@@ -34825,6 +34773,33 @@
       0.3,
       0.55,
       8
+     ]
+    ]
+   },
+   {
+    "id": "biblioteca-cubierta-central",
+    "edificio": "biblioteca",
+    "clase": "ilustrativo",
+    "fuente": "Vista satelital de Google Maps, sólo para mirar, diciembre de 2026 · tamaño estimado dentro de la huella de OSM",
+    "que": "Paño rojizo al centro de la azotea parda",
+    "zonas": [
+     "Z41"
+    ],
+    "marco": [
+     67.27934,
+     -52.77612,
+     -1.40336
+    ],
+    "piezas": [
+     [
+      "c",
+      "losaRoja",
+      15.06,
+      12.41,
+      6.86,
+      12.65,
+      10.42,
+      0.35
      ]
     ]
    },
@@ -38700,10 +38675,1580 @@
     ]
    },
    {
+    "id": "paso-techado-293890213",
+    "clase": "observado",
+    "fuente": "Vista satelital de Google Maps, sólo para mirar, diciembre de 2026 · fotos y croquis del IPN del conjunto de ESIME Zacatenco · OpenStreetMap (planta)",
+    "que": "Paso techado de cubierta roja sobre postes, como los de ESIME Zacatenco",
+    "zonas": [
+     "Z11",
+     "Z12",
+     "Z13",
+     "Z14",
+     "Z15"
+    ],
+    "marco": [
+     0,
+     0,
+     0
+    ],
+    "piezas": [
+     [
+      "w",
+      "loseta",
+      [
+       [
+        -81.39,
+        -107.56
+       ],
+       [
+        -81.42,
+        -107.41
+       ],
+       [
+        -89.26,
+        -62.91
+       ],
+       [
+        -93.32,
+        -39.82
+       ],
+       [
+        -101.66,
+        7.56
+       ],
+       [
+        -106.09,
+        32.74
+       ],
+       [
+        -114.15,
+        78.56
+       ],
+       [
+        -118.03,
+        100.58
+       ],
+       [
+        -121.42,
+        119.85
+       ]
+      ],
+      2.6,
+      0.17
+     ],
+     [
+      "s",
+      "losaRoja",
+      [
+       [
+        -79.77,
+        -107.24
+       ],
+       [
+        -79.83,
+        -106.97
+       ],
+       [
+        -83.06,
+        -107.62
+       ],
+       [
+        -83.01,
+        -107.88
+       ]
+      ],
+      2.7,
+      0.2
+     ],
+     [
+      "k",
+      "acero",
+      -80.21,
+      -107.32,
+      2.54,
+      -80.24,
+      -107.17,
+      2.54,
+      0.1,
+      0.16
+     ],
+     [
+      "k",
+      "acero",
+      -82.57,
+      -107.8,
+      2.54,
+      -82.6,
+      -107.65,
+      2.54,
+      0.1,
+      0.16
+     ],
+     [
+      "t",
+      "posteVino",
+      -80.21,
+      -107.32,
+      0,
+      0.07,
+      0.07,
+      2.7,
+      6
+     ],
+     [
+      "t",
+      "posteVino",
+      -82.57,
+      -107.8,
+      0,
+      0.07,
+      0.07,
+      2.7,
+      6
+     ],
+     [
+      "s",
+      "losaRoja",
+      [
+       [
+        -79.8,
+        -107.12
+       ],
+       [
+        -87.66,
+        -62.51
+       ],
+       [
+        -90.91,
+        -63.08
+       ],
+       [
+        -83.04,
+        -107.7
+       ]
+      ],
+      2.7,
+      0.2
+     ],
+     [
+      "k",
+      "acero",
+      -80.24,
+      -107.2,
+      2.54,
+      -88.08,
+      -62.7,
+      2.54,
+      0.1,
+      0.16
+     ],
+     [
+      "k",
+      "acero",
+      -82.6,
+      -107.62,
+      2.54,
+      -90.44,
+      -63.12,
+      2.54,
+      0.1,
+      0.16
+     ],
+     [
+      "t",
+      "posteVino",
+      -81.01,
+      -102.82,
+      0,
+      0.07,
+      0.07,
+      2.7,
+      6
+     ],
+     [
+      "t",
+      "posteVino",
+      -83.37,
+      -103.24,
+      0,
+      0.07,
+      0.07,
+      2.7,
+      6
+     ],
+     [
+      "t",
+      "posteVino",
+      -81.81,
+      -98.29,
+      0,
+      0.07,
+      0.07,
+      2.7,
+      6
+     ],
+     [
+      "t",
+      "posteVino",
+      -84.17,
+      -98.71,
+      0,
+      0.07,
+      0.07,
+      2.7,
+      6
+     ],
+     [
+      "t",
+      "posteVino",
+      -82.61,
+      -93.76,
+      0,
+      0.07,
+      0.07,
+      2.7,
+      6
+     ],
+     [
+      "t",
+      "posteVino",
+      -84.97,
+      -94.18,
+      0,
+      0.07,
+      0.07,
+      2.7,
+      6
+     ],
+     [
+      "t",
+      "posteVino",
+      -83.4,
+      -89.23,
+      0,
+      0.07,
+      0.07,
+      2.7,
+      6
+     ],
+     [
+      "t",
+      "posteVino",
+      -85.77,
+      -89.65,
+      0,
+      0.07,
+      0.07,
+      2.7,
+      6
+     ],
+     [
+      "t",
+      "posteVino",
+      -84.2,
+      -84.7,
+      0,
+      0.07,
+      0.07,
+      2.7,
+      6
+     ],
+     [
+      "t",
+      "posteVino",
+      -86.57,
+      -85.12,
+      0,
+      0.07,
+      0.07,
+      2.7,
+      6
+     ],
+     [
+      "t",
+      "posteVino",
+      -85,
+      -80.17,
+      0,
+      0.07,
+      0.07,
+      2.7,
+      6
+     ],
+     [
+      "t",
+      "posteVino",
+      -87.36,
+      -80.59,
+      0,
+      0.07,
+      0.07,
+      2.7,
+      6
+     ],
+     [
+      "t",
+      "posteVino",
+      -85.8,
+      -75.64,
+      0,
+      0.07,
+      0.07,
+      2.7,
+      6
+     ],
+     [
+      "t",
+      "posteVino",
+      -88.16,
+      -76.06,
+      0,
+      0.07,
+      0.07,
+      2.7,
+      6
+     ],
+     [
+      "t",
+      "posteVino",
+      -86.6,
+      -71.11,
+      0,
+      0.07,
+      0.07,
+      2.7,
+      6
+     ],
+     [
+      "t",
+      "posteVino",
+      -88.96,
+      -71.53,
+      0,
+      0.07,
+      0.07,
+      2.7,
+      6
+     ],
+     [
+      "t",
+      "posteVino",
+      -87.39,
+      -66.58,
+      0,
+      0.07,
+      0.07,
+      2.7,
+      6
+     ],
+     [
+      "t",
+      "posteVino",
+      -89.76,
+      -67,
+      0,
+      0.07,
+      0.07,
+      2.7,
+      6
+     ],
+     [
+      "s",
+      "losaRoja",
+      [
+       [
+        -87.63,
+        -62.62
+       ],
+       [
+        -91.72,
+        -39.42
+       ],
+       [
+        -94.97,
+        -39.99
+       ],
+       [
+        -90.89,
+        -63.2
+       ]
+      ],
+      2.7,
+      0.2
+     ],
+     [
+      "k",
+      "acero",
+      -88.08,
+      -62.7,
+      2.54,
+      -92.14,
+      -39.61,
+      2.54,
+      0.1,
+      0.16
+     ],
+     [
+      "k",
+      "acero",
+      -90.44,
+      -63.12,
+      2.54,
+      -94.5,
+      -40.03,
+      2.54,
+      0.1,
+      0.16
+     ],
+     [
+      "t",
+      "posteVino",
+      -88.19,
+      -62.05,
+      0,
+      0.07,
+      0.07,
+      2.7,
+      6
+     ],
+     [
+      "t",
+      "posteVino",
+      -90.56,
+      -62.47,
+      0,
+      0.07,
+      0.07,
+      2.7,
+      6
+     ],
+     [
+      "t",
+      "posteVino",
+      -88.99,
+      -57.52,
+      0,
+      0.07,
+      0.07,
+      2.7,
+      6
+     ],
+     [
+      "t",
+      "posteVino",
+      -91.35,
+      -57.94,
+      0,
+      0.07,
+      0.07,
+      2.7,
+      6
+     ],
+     [
+      "t",
+      "posteVino",
+      -89.79,
+      -52.99,
+      0,
+      0.07,
+      0.07,
+      2.7,
+      6
+     ],
+     [
+      "t",
+      "posteVino",
+      -92.15,
+      -53.41,
+      0,
+      0.07,
+      0.07,
+      2.7,
+      6
+     ],
+     [
+      "t",
+      "posteVino",
+      -90.58,
+      -48.46,
+      0,
+      0.07,
+      0.07,
+      2.7,
+      6
+     ],
+     [
+      "t",
+      "posteVino",
+      -92.95,
+      -48.87,
+      0,
+      0.07,
+      0.07,
+      2.7,
+      6
+     ],
+     [
+      "t",
+      "posteVino",
+      -91.38,
+      -43.93,
+      0,
+      0.07,
+      0.07,
+      2.7,
+      6
+     ],
+     [
+      "t",
+      "posteVino",
+      -93.74,
+      -44.34,
+      0,
+      0.07,
+      0.07,
+      2.7,
+      6
+     ],
+     [
+      "s",
+      "losaRoja",
+      [
+       [
+        -91.69,
+        -39.53
+       ],
+       [
+        -100.06,
+        7.96
+       ],
+       [
+        -103.31,
+        7.39
+       ],
+       [
+        -94.95,
+        -40.11
+       ]
+      ],
+      2.7,
+      0.2
+     ],
+     [
+      "k",
+      "acero",
+      -92.14,
+      -39.61,
+      2.54,
+      -100.48,
+      7.77,
+      2.54,
+      0.1,
+      0.16
+     ],
+     [
+      "k",
+      "acero",
+      -94.5,
+      -40.03,
+      2.54,
+      -102.84,
+      7.35,
+      2.54,
+      0.1,
+      0.16
+     ],
+     [
+      "t",
+      "posteVino",
+      -92.18,
+      -39.4,
+      0,
+      0.07,
+      0.07,
+      2.7,
+      6
+     ],
+     [
+      "t",
+      "posteVino",
+      -94.54,
+      -39.81,
+      0,
+      0.07,
+      0.07,
+      2.7,
+      6
+     ],
+     [
+      "t",
+      "posteVino",
+      -92.97,
+      -34.87,
+      0,
+      0.07,
+      0.07,
+      2.7,
+      6
+     ],
+     [
+      "t",
+      "posteVino",
+      -95.34,
+      -35.28,
+      0,
+      0.07,
+      0.07,
+      2.7,
+      6
+     ],
+     [
+      "t",
+      "posteVino",
+      -93.77,
+      -30.34,
+      0,
+      0.07,
+      0.07,
+      2.7,
+      6
+     ],
+     [
+      "t",
+      "posteVino",
+      -96.13,
+      -30.75,
+      0,
+      0.07,
+      0.07,
+      2.7,
+      6
+     ],
+     [
+      "t",
+      "posteVino",
+      -94.57,
+      -25.81,
+      0,
+      0.07,
+      0.07,
+      2.7,
+      6
+     ],
+     [
+      "t",
+      "posteVino",
+      -96.93,
+      -26.22,
+      0,
+      0.07,
+      0.07,
+      2.7,
+      6
+     ],
+     [
+      "t",
+      "posteVino",
+      -95.37,
+      -21.28,
+      0,
+      0.07,
+      0.07,
+      2.7,
+      6
+     ],
+     [
+      "t",
+      "posteVino",
+      -97.73,
+      -21.69,
+      0,
+      0.07,
+      0.07,
+      2.7,
+      6
+     ],
+     [
+      "t",
+      "posteVino",
+      -96.16,
+      -16.75,
+      0,
+      0.07,
+      0.07,
+      2.7,
+      6
+     ],
+     [
+      "t",
+      "posteVino",
+      -98.53,
+      -17.16,
+      0,
+      0.07,
+      0.07,
+      2.7,
+      6
+     ],
+     [
+      "t",
+      "posteVino",
+      -96.96,
+      -12.22,
+      0,
+      0.07,
+      0.07,
+      2.7,
+      6
+     ],
+     [
+      "t",
+      "posteVino",
+      -99.32,
+      -12.63,
+      0,
+      0.07,
+      0.07,
+      2.7,
+      6
+     ],
+     [
+      "t",
+      "posteVino",
+      -97.76,
+      -7.69,
+      0,
+      0.07,
+      0.07,
+      2.7,
+      6
+     ],
+     [
+      "t",
+      "posteVino",
+      -100.12,
+      -8.1,
+      0,
+      0.07,
+      0.07,
+      2.7,
+      6
+     ],
+     [
+      "t",
+      "posteVino",
+      -98.56,
+      -3.16,
+      0,
+      0.07,
+      0.07,
+      2.7,
+      6
+     ],
+     [
+      "t",
+      "posteVino",
+      -100.92,
+      -3.57,
+      0,
+      0.07,
+      0.07,
+      2.7,
+      6
+     ],
+     [
+      "t",
+      "posteVino",
+      -99.35,
+      1.38,
+      0,
+      0.07,
+      0.07,
+      2.7,
+      6
+     ],
+     [
+      "t",
+      "posteVino",
+      -101.72,
+      0.96,
+      0,
+      0.07,
+      0.07,
+      2.7,
+      6
+     ],
+     [
+      "t",
+      "posteVino",
+      -100.15,
+      5.91,
+      0,
+      0.07,
+      0.07,
+      2.7,
+      6
+     ],
+     [
+      "t",
+      "posteVino",
+      -102.51,
+      5.49,
+      0,
+      0.07,
+      0.07,
+      2.7,
+      6
+     ],
+     [
+      "s",
+      "losaRoja",
+      [
+       [
+        -100.03,
+        7.85
+       ],
+       [
+        -104.49,
+        33.14
+       ],
+       [
+        -107.74,
+        32.57
+       ],
+       [
+        -103.29,
+        7.27
+       ]
+      ],
+      2.7,
+      0.2
+     ],
+     [
+      "k",
+      "acero",
+      -100.48,
+      7.77,
+      2.54,
+      -104.91,
+      32.95,
+      2.54,
+      0.1,
+      0.16
+     ],
+     [
+      "k",
+      "acero",
+      -102.84,
+      7.35,
+      2.54,
+      -107.27,
+      32.53,
+      2.54,
+      0.1,
+      0.16
+     ],
+     [
+      "t",
+      "posteVino",
+      -100.95,
+      10.44,
+      0,
+      0.07,
+      0.07,
+      2.7,
+      6
+     ],
+     [
+      "t",
+      "posteVino",
+      -103.31,
+      10.02,
+      0,
+      0.07,
+      0.07,
+      2.7,
+      6
+     ],
+     [
+      "t",
+      "posteVino",
+      -101.74,
+      14.97,
+      0,
+      0.07,
+      0.07,
+      2.7,
+      6
+     ],
+     [
+      "t",
+      "posteVino",
+      -104.11,
+      14.55,
+      0,
+      0.07,
+      0.07,
+      2.7,
+      6
+     ],
+     [
+      "t",
+      "posteVino",
+      -102.54,
+      19.5,
+      0,
+      0.07,
+      0.07,
+      2.7,
+      6
+     ],
+     [
+      "t",
+      "posteVino",
+      -104.91,
+      19.08,
+      0,
+      0.07,
+      0.07,
+      2.7,
+      6
+     ],
+     [
+      "t",
+      "posteVino",
+      -103.34,
+      24.03,
+      0,
+      0.07,
+      0.07,
+      2.7,
+      6
+     ],
+     [
+      "t",
+      "posteVino",
+      -105.7,
+      23.61,
+      0,
+      0.07,
+      0.07,
+      2.7,
+      6
+     ],
+     [
+      "t",
+      "posteVino",
+      -104.14,
+      28.56,
+      0,
+      0.07,
+      0.07,
+      2.7,
+      6
+     ],
+     [
+      "t",
+      "posteVino",
+      -106.5,
+      28.14,
+      0,
+      0.07,
+      0.07,
+      2.7,
+      6
+     ],
+     [
+      "s",
+      "losaRoja",
+      [
+       [
+        -104.46,
+        33.03
+       ],
+       [
+        -112.55,
+        78.96
+       ],
+       [
+        -115.8,
+        78.39
+       ],
+       [
+        -107.72,
+        32.45
+       ]
+      ],
+      2.7,
+      0.2
+     ],
+     [
+      "k",
+      "acero",
+      -104.91,
+      32.95,
+      2.54,
+      -112.97,
+      78.77,
+      2.54,
+      0.1,
+      0.16
+     ],
+     [
+      "k",
+      "acero",
+      -107.27,
+      32.53,
+      2.54,
+      -115.33,
+      78.35,
+      2.54,
+      0.1,
+      0.16
+     ],
+     [
+      "t",
+      "posteVino",
+      -104.93,
+      33.09,
+      0,
+      0.07,
+      0.07,
+      2.7,
+      6
+     ],
+     [
+      "t",
+      "posteVino",
+      -107.3,
+      32.67,
+      0,
+      0.07,
+      0.07,
+      2.7,
+      6
+     ],
+     [
+      "t",
+      "posteVino",
+      -105.73,
+      37.62,
+      0,
+      0.07,
+      0.07,
+      2.7,
+      6
+     ],
+     [
+      "t",
+      "posteVino",
+      -108.09,
+      37.2,
+      0,
+      0.07,
+      0.07,
+      2.7,
+      6
+     ],
+     [
+      "t",
+      "posteVino",
+      -106.53,
+      42.15,
+      0,
+      0.07,
+      0.07,
+      2.7,
+      6
+     ],
+     [
+      "t",
+      "posteVino",
+      -108.89,
+      41.73,
+      0,
+      0.07,
+      0.07,
+      2.7,
+      6
+     ],
+     [
+      "t",
+      "posteVino",
+      -107.32,
+      46.68,
+      0,
+      0.07,
+      0.07,
+      2.7,
+      6
+     ],
+     [
+      "t",
+      "posteVino",
+      -109.69,
+      46.26,
+      0,
+      0.07,
+      0.07,
+      2.7,
+      6
+     ],
+     [
+      "t",
+      "posteVino",
+      -108.12,
+      51.21,
+      0,
+      0.07,
+      0.07,
+      2.7,
+      6
+     ],
+     [
+      "t",
+      "posteVino",
+      -110.48,
+      50.79,
+      0,
+      0.07,
+      0.07,
+      2.7,
+      6
+     ],
+     [
+      "t",
+      "posteVino",
+      -108.92,
+      55.74,
+      0,
+      0.07,
+      0.07,
+      2.7,
+      6
+     ],
+     [
+      "t",
+      "posteVino",
+      -111.28,
+      55.32,
+      0,
+      0.07,
+      0.07,
+      2.7,
+      6
+     ],
+     [
+      "t",
+      "posteVino",
+      -109.71,
+      60.27,
+      0,
+      0.07,
+      0.07,
+      2.7,
+      6
+     ],
+     [
+      "t",
+      "posteVino",
+      -112.08,
+      59.85,
+      0,
+      0.07,
+      0.07,
+      2.7,
+      6
+     ],
+     [
+      "t",
+      "posteVino",
+      -110.51,
+      64.8,
+      0,
+      0.07,
+      0.07,
+      2.7,
+      6
+     ],
+     [
+      "t",
+      "posteVino",
+      -112.88,
+      64.39,
+      0,
+      0.07,
+      0.07,
+      2.7,
+      6
+     ],
+     [
+      "t",
+      "posteVino",
+      -111.31,
+      69.33,
+      0,
+      0.07,
+      0.07,
+      2.7,
+      6
+     ],
+     [
+      "t",
+      "posteVino",
+      -113.67,
+      68.92,
+      0,
+      0.07,
+      0.07,
+      2.7,
+      6
+     ],
+     [
+      "t",
+      "posteVino",
+      -112.11,
+      73.86,
+      0,
+      0.07,
+      0.07,
+      2.7,
+      6
+     ],
+     [
+      "t",
+      "posteVino",
+      -114.47,
+      73.45,
+      0,
+      0.07,
+      0.07,
+      2.7,
+      6
+     ],
+     [
+      "t",
+      "posteVino",
+      -112.9,
+      78.39,
+      0,
+      0.07,
+      0.07,
+      2.7,
+      6
+     ],
+     [
+      "t",
+      "posteVino",
+      -115.27,
+      77.98,
+      0,
+      0.07,
+      0.07,
+      2.7,
+      6
+     ],
+     [
+      "s",
+      "losaRoja",
+      [
+       [
+        -112.53,
+        78.85
+       ],
+       [
+        -116.43,
+        100.98
+       ],
+       [
+        -119.68,
+        100.41
+       ],
+       [
+        -115.77,
+        78.27
+       ]
+      ],
+      2.7,
+      0.2
+     ],
+     [
+      "k",
+      "acero",
+      -112.97,
+      78.77,
+      2.54,
+      -116.85,
+      100.79,
+      2.54,
+      0.1,
+      0.16
+     ],
+     [
+      "k",
+      "acero",
+      -115.33,
+      78.35,
+      2.54,
+      -119.21,
+      100.37,
+      2.54,
+      0.1,
+      0.16
+     ],
+     [
+      "t",
+      "posteVino",
+      -113.7,
+      82.92,
+      0,
+      0.07,
+      0.07,
+      2.7,
+      6
+     ],
+     [
+      "t",
+      "posteVino",
+      -116.06,
+      82.51,
+      0,
+      0.07,
+      0.07,
+      2.7,
+      6
+     ],
+     [
+      "t",
+      "posteVino",
+      -114.5,
+      87.45,
+      0,
+      0.07,
+      0.07,
+      2.7,
+      6
+     ],
+     [
+      "t",
+      "posteVino",
+      -116.86,
+      87.04,
+      0,
+      0.07,
+      0.07,
+      2.7,
+      6
+     ],
+     [
+      "t",
+      "posteVino",
+      -115.3,
+      91.98,
+      0,
+      0.07,
+      0.07,
+      2.7,
+      6
+     ],
+     [
+      "t",
+      "posteVino",
+      -117.66,
+      91.57,
+      0,
+      0.07,
+      0.07,
+      2.7,
+      6
+     ],
+     [
+      "t",
+      "posteVino",
+      -116.1,
+      96.51,
+      0,
+      0.07,
+      0.07,
+      2.7,
+      6
+     ],
+     [
+      "t",
+      "posteVino",
+      -118.46,
+      96.1,
+      0,
+      0.07,
+      0.07,
+      2.7,
+      6
+     ],
+     [
+      "s",
+      "losaRoja",
+      [
+       [
+        -116.4,
+        100.87
+       ],
+       [
+        -119.79,
+        120.14
+       ],
+       [
+        -123.05,
+        119.56
+       ],
+       [
+        -119.66,
+        100.29
+       ]
+      ],
+      2.7,
+      0.2
+     ],
+     [
+      "k",
+      "acero",
+      -116.85,
+      100.79,
+      2.54,
+      -120.24,
+      120.06,
+      2.54,
+      0.1,
+      0.16
+     ],
+     [
+      "k",
+      "acero",
+      -119.21,
+      100.37,
+      2.54,
+      -122.6,
+      119.64,
+      2.54,
+      0.1,
+      0.16
+     ],
+     [
+      "t",
+      "posteVino",
+      -116.89,
+      101.04,
+      0,
+      0.07,
+      0.07,
+      2.7,
+      6
+     ],
+     [
+      "t",
+      "posteVino",
+      -119.26,
+      100.63,
+      0,
+      0.07,
+      0.07,
+      2.7,
+      6
+     ],
+     [
+      "t",
+      "posteVino",
+      -117.69,
+      105.57,
+      0,
+      0.07,
+      0.07,
+      2.7,
+      6
+     ],
+     [
+      "t",
+      "posteVino",
+      -120.05,
+      105.16,
+      0,
+      0.07,
+      0.07,
+      2.7,
+      6
+     ],
+     [
+      "t",
+      "posteVino",
+      -118.49,
+      110.1,
+      0,
+      0.07,
+      0.07,
+      2.7,
+      6
+     ],
+     [
+      "t",
+      "posteVino",
+      -120.85,
+      109.69,
+      0,
+      0.07,
+      0.07,
+      2.7,
+      6
+     ],
+     [
+      "t",
+      "posteVino",
+      -119.28,
+      114.63,
+      0,
+      0.07,
+      0.07,
+      2.7,
+      6
+     ],
+     [
+      "t",
+      "posteVino",
+      -121.65,
+      114.22,
+      0,
+      0.07,
+      0.07,
+      2.7,
+      6
+     ],
+     [
+      "t",
+      "posteVino",
+      -120.08,
+      119.17,
+      0,
+      0.07,
+      0.07,
+      2.7,
+      6
+     ],
+     [
+      "t",
+      "posteVino",
+      -122.44,
+      118.75,
+      0,
+      0.07,
+      0.07,
+      2.7,
+      6
+     ]
+    ]
+   },
+   {
     "id": "paso-techado-293890215",
-    "clase": "analogia",
-    "fuente": "fotos y croquis del IPN del conjunto de ESIME Zacatenco · OpenStreetMap (planta)",
-    "que": "Paso techado de losa clara sobre postes, como los de ESIME Zacatenco",
+    "clase": "observado",
+    "fuente": "Vista satelital de Google Maps, sólo para mirar, diciembre de 2026 · fotos y croquis del IPN del conjunto de ESIME Zacatenco · OpenStreetMap (planta)",
+    "que": "Paso techado de cubierta roja sobre postes, como los de ESIME Zacatenco",
     "zonas": [
      "Z35",
      "Z40"
@@ -38736,7 +40281,7 @@
      ],
      [
       "s",
-      "losaTecho",
+      "losaRoja",
       [
        [
         9.25,
@@ -38828,7 +40373,7 @@
      ],
      [
       "s",
-      "losaTecho",
+      "losaRoja",
       [
        [
         17.49,
@@ -38988,9 +40533,9 @@
    },
    {
     "id": "paso-techado-293890216",
-    "clase": "analogia",
-    "fuente": "fotos y croquis del IPN del conjunto de ESIME Zacatenco · OpenStreetMap (planta)",
-    "que": "Paso techado de losa clara sobre postes, como los de ESIME Zacatenco",
+    "clase": "observado",
+    "fuente": "Vista satelital de Google Maps, sólo para mirar, diciembre de 2026 · fotos y croquis del IPN del conjunto de ESIME Zacatenco · OpenStreetMap (planta)",
+    "que": "Paso techado de cubierta roja sobre postes, como los de ESIME Zacatenco",
     "zonas": [
      "Z33",
      "Z38"
@@ -39023,7 +40568,7 @@
      ],
      [
       "s",
-      "losaTecho",
+      "losaRoja",
       [
        [
         22.14,
@@ -39137,7 +40682,7 @@
      ],
      [
       "s",
-      "losaTecho",
+      "losaRoja",
       [
        [
         30.85,
@@ -39275,10 +40820,11 @@
    },
    {
     "id": "paso-techado-293890225",
-    "clase": "analogia",
-    "fuente": "fotos y croquis del IPN del conjunto de ESIME Zacatenco · OpenStreetMap (planta)",
-    "que": "Paso techado de losa clara sobre postes, como los de ESIME Zacatenco",
+    "clase": "observado",
+    "fuente": "Vista satelital de Google Maps, sólo para mirar, diciembre de 2026 · fotos y croquis del IPN del conjunto de ESIME Zacatenco · OpenStreetMap (planta)",
+    "que": "Paso techado de cubierta roja sobre postes, como los de ESIME Zacatenco",
     "zonas": [
+     "Z06",
      "Z11",
      "Z12",
      "Z16",
@@ -39299,8 +40845,12 @@
         -59.23
        ],
        [
-        -84.83,
-        -62.06
+        -89.26,
+        -62.91
+       ],
+       [
+        -122.37,
+        -69.27
        ]
       ],
       2.6,
@@ -39308,19 +40858,19 @@
      ],
      [
       "s",
-      "losaTecho",
+      "losaRoja",
       [
        [
         -70.41,
         -57.61
        ],
        [
-        -85.14,
-        -60.44
+        -89.69,
+        -61.31
        ],
        [
-        -84.52,
-        -63.68
+        -89.07,
+        -64.55
        ],
        [
         -69.79,
@@ -39336,8 +40886,8 @@
       -70.33,
       -58.05,
       2.54,
-      -85.06,
-      -60.88,
+      -89.49,
+      -61.73,
       2.54,
       0.1,
       0.16
@@ -39348,8 +40898,8 @@
       -69.87,
       -60.41,
       2.54,
-      -84.6,
-      -63.24,
+      -89.03,
+      -64.09,
       2.54,
       0.1,
       0.16
@@ -39441,15 +40991,240 @@
       0.07,
       2.7,
       6
+     ],
+     [
+      "t",
+      "posteVino",
+      -88.4,
+      -61.52,
+      0,
+      0.07,
+      0.07,
+      2.7,
+      6
+     ],
+     [
+      "t",
+      "posteVino",
+      -87.94,
+      -63.88,
+      0,
+      0.07,
+      0.07,
+      2.7,
+      6
+     ],
+     [
+      "s",
+      "losaRoja",
+      [
+       [
+        -89.57,
+        -61.29
+       ],
+       [
+        -122.68,
+        -67.65
+       ],
+       [
+        -122.06,
+        -70.89
+       ],
+       [
+        -88.95,
+        -64.53
+       ]
+      ],
+      2.7,
+      0.2
+     ],
+     [
+      "k",
+      "acero",
+      -89.49,
+      -61.73,
+      2.54,
+      -122.6,
+      -68.09,
+      2.54,
+      0.1,
+      0.16
+     ],
+     [
+      "k",
+      "acero",
+      -89.03,
+      -64.09,
+      2.54,
+      -122.14,
+      -70.45,
+      2.54,
+      0.1,
+      0.16
+     ],
+     [
+      "t",
+      "posteVino",
+      -92.91,
+      -62.39,
+      0,
+      0.07,
+      0.07,
+      2.7,
+      6
+     ],
+     [
+      "t",
+      "posteVino",
+      -92.46,
+      -64.75,
+      0,
+      0.07,
+      0.07,
+      2.7,
+      6
+     ],
+     [
+      "t",
+      "posteVino",
+      -97.43,
+      -63.26,
+      0,
+      0.07,
+      0.07,
+      2.7,
+      6
+     ],
+     [
+      "t",
+      "posteVino",
+      -96.98,
+      -65.61,
+      0,
+      0.07,
+      0.07,
+      2.7,
+      6
+     ],
+     [
+      "t",
+      "posteVino",
+      -101.95,
+      -64.13,
+      0,
+      0.07,
+      0.07,
+      2.7,
+      6
+     ],
+     [
+      "t",
+      "posteVino",
+      -101.5,
+      -66.48,
+      0,
+      0.07,
+      0.07,
+      2.7,
+      6
+     ],
+     [
+      "t",
+      "posteVino",
+      -106.47,
+      -64.99,
+      0,
+      0.07,
+      0.07,
+      2.7,
+      6
+     ],
+     [
+      "t",
+      "posteVino",
+      -106.01,
+      -67.35,
+      0,
+      0.07,
+      0.07,
+      2.7,
+      6
+     ],
+     [
+      "t",
+      "posteVino",
+      -110.98,
+      -65.86,
+      0,
+      0.07,
+      0.07,
+      2.7,
+      6
+     ],
+     [
+      "t",
+      "posteVino",
+      -110.53,
+      -68.22,
+      0,
+      0.07,
+      0.07,
+      2.7,
+      6
+     ],
+     [
+      "t",
+      "posteVino",
+      -115.5,
+      -66.73,
+      0,
+      0.07,
+      0.07,
+      2.7,
+      6
+     ],
+     [
+      "t",
+      "posteVino",
+      -115.05,
+      -69.09,
+      0,
+      0.07,
+      0.07,
+      2.7,
+      6
+     ],
+     [
+      "t",
+      "posteVino",
+      -120.02,
+      -67.6,
+      0,
+      0.07,
+      0.07,
+      2.7,
+      6
+     ],
+     [
+      "t",
+      "posteVino",
+      -119.57,
+      -69.95,
+      0,
+      0.07,
+      0.07,
+      2.7,
+      6
      ]
     ]
    },
    {
     "id": "paso-techado-293890227",
-    "clase": "analogia",
-    "fuente": "fotos y croquis del IPN del conjunto de ESIME Zacatenco · OpenStreetMap (planta)",
-    "que": "Paso techado de losa clara sobre postes, como los de ESIME Zacatenco",
+    "clase": "observado",
+    "fuente": "Vista satelital de Google Maps, sólo para mirar, diciembre de 2026 · fotos y croquis del IPN del conjunto de ESIME Zacatenco · OpenStreetMap (planta)",
+    "que": "Paso techado de cubierta roja sobre postes, como los de ESIME Zacatenco",
     "zonas": [
+     "Z08",
      "Z13",
      "Z18"
     ],
@@ -39468,8 +41243,12 @@
         10.9
        ],
        [
-        -96.4,
-        8.44
+        -101.66,
+        7.56
+       ],
+       [
+        -135.77,
+        1.86
        ]
       ],
       2.6,
@@ -39477,19 +41256,19 @@
      ],
      [
       "s",
-      "losaTecho",
+      "losaRoja",
       [
        [
         -81.87,
         12.53
        ],
        [
-        -96.67,
-        10.06
+        -102.05,
+        9.17
        ],
        [
-        -96.13,
-        6.81
+        -101.51,
+        5.91
        ],
        [
         -81.33,
@@ -39505,8 +41284,8 @@
       -81.8,
       12.08,
       2.54,
-      -96.59,
-      9.62,
+      -101.86,
+      8.74,
       2.54,
       0.1,
       0.16
@@ -39517,8 +41296,8 @@
       -81.4,
       9.72,
       2.54,
-      -96.2,
-      7.25,
+      -101.46,
+      6.38,
       2.54,
       0.1,
       0.16
@@ -39610,15 +41389,241 @@
       0.07,
       2.7,
       6
+     ],
+     [
+      "t",
+      "posteVino",
+      -99.95,
+      9.06,
+      0,
+      0.07,
+      0.07,
+      2.7,
+      6
+     ],
+     [
+      "t",
+      "posteVino",
+      -99.55,
+      6.69,
+      0,
+      0.07,
+      0.07,
+      2.7,
+      6
+     ],
+     [
+      "s",
+      "losaRoja",
+      [
+       [
+        -101.93,
+        9.19
+       ],
+       [
+        -136.04,
+        3.49
+       ],
+       [
+        -135.5,
+        0.23
+       ],
+       [
+        -101.39,
+        5.93
+       ]
+      ],
+      2.7,
+      0.2
+     ],
+     [
+      "k",
+      "acero",
+      -101.86,
+      8.74,
+      2.54,
+      -135.97,
+      3.04,
+      2.54,
+      0.1,
+      0.16
+     ],
+     [
+      "k",
+      "acero",
+      -101.46,
+      6.38,
+      2.54,
+      -135.57,
+      0.68,
+      2.54,
+      0.1,
+      0.16
+     ],
+     [
+      "t",
+      "posteVino",
+      -104.49,
+      8.3,
+      0,
+      0.07,
+      0.07,
+      2.7,
+      6
+     ],
+     [
+      "t",
+      "posteVino",
+      -104.09,
+      5.94,
+      0,
+      0.07,
+      0.07,
+      2.7,
+      6
+     ],
+     [
+      "t",
+      "posteVino",
+      -109.02,
+      7.55,
+      0,
+      0.07,
+      0.07,
+      2.7,
+      6
+     ],
+     [
+      "t",
+      "posteVino",
+      -108.63,
+      5.18,
+      0,
+      0.07,
+      0.07,
+      2.7,
+      6
+     ],
+     [
+      "t",
+      "posteVino",
+      -113.56,
+      6.79,
+      0,
+      0.07,
+      0.07,
+      2.7,
+      6
+     ],
+     [
+      "t",
+      "posteVino",
+      -113.16,
+      4.42,
+      0,
+      0.07,
+      0.07,
+      2.7,
+      6
+     ],
+     [
+      "t",
+      "posteVino",
+      -118.1,
+      6.03,
+      0,
+      0.07,
+      0.07,
+      2.7,
+      6
+     ],
+     [
+      "t",
+      "posteVino",
+      -117.7,
+      3.66,
+      0,
+      0.07,
+      0.07,
+      2.7,
+      6
+     ],
+     [
+      "t",
+      "posteVino",
+      -122.63,
+      5.27,
+      0,
+      0.07,
+      0.07,
+      2.7,
+      6
+     ],
+     [
+      "t",
+      "posteVino",
+      -122.24,
+      2.9,
+      0,
+      0.07,
+      0.07,
+      2.7,
+      6
+     ],
+     [
+      "t",
+      "posteVino",
+      -127.17,
+      4.51,
+      0,
+      0.07,
+      0.07,
+      2.7,
+      6
+     ],
+     [
+      "t",
+      "posteVino",
+      -126.78,
+      2.15,
+      0,
+      0.07,
+      0.07,
+      2.7,
+      6
+     ],
+     [
+      "t",
+      "posteVino",
+      -131.71,
+      3.76,
+      0,
+      0.07,
+      0.07,
+      2.7,
+      6
+     ],
+     [
+      "t",
+      "posteVino",
+      -131.31,
+      1.39,
+      0,
+      0.07,
+      0.07,
+      2.7,
+      6
      ]
     ]
    },
    {
     "id": "paso-techado-293890228",
-    "clase": "analogia",
-    "fuente": "fotos y croquis del IPN del conjunto de ESIME Zacatenco · OpenStreetMap (planta)",
-    "que": "Paso techado de losa clara sobre postes, como los de ESIME Zacatenco",
+    "clase": "observado",
+    "fuente": "Vista satelital de Google Maps, sólo para mirar, diciembre de 2026 · fotos y croquis del IPN del conjunto de ESIME Zacatenco · OpenStreetMap (planta)",
+    "que": "Paso techado de cubierta roja sobre postes, como los de ESIME Zacatenco",
     "zonas": [
+     "Z09",
+     "Z10",
      "Z15",
      "Z20"
     ],
@@ -39637,8 +41642,12 @@
         81.93
        ],
        [
-        -110.42,
-        79.24
+        -114.15,
+        78.56
+       ],
+       [
+        -150.72,
+        71.89
        ]
       ],
       2.6,
@@ -39646,19 +41655,19 @@
      ],
      [
       "s",
-      "losaTecho",
+      "losaRoja",
       [
        [
         -95.96,
         83.55
        ],
        [
-        -110.71,
-        80.86
+        -114.56,
+        80.16
        ],
        [
-        -110.12,
-        77.62
+        -113.97,
+        76.92
        ],
        [
         -95.36,
@@ -39674,8 +41683,8 @@
       -95.88,
       83.11,
       2.54,
-      -110.63,
-      80.42,
+      -114.37,
+      79.74,
       2.54,
       0.1,
       0.16
@@ -39686,8 +41695,8 @@
       -95.44,
       80.75,
       2.54,
-      -110.2,
-      78.06,
+      -113.93,
+      77.38,
       2.54,
       0.1,
       0.16
@@ -39774,6 +41783,893 @@
       "posteVino",
       -109.02,
       78.28,
+      0,
+      0.07,
+      0.07,
+      2.7,
+      6
+     ],
+     [
+      "t",
+      "posteVino",
+      -113.98,
+      79.81,
+      0,
+      0.07,
+      0.07,
+      2.7,
+      6
+     ],
+     [
+      "t",
+      "posteVino",
+      -113.55,
+      77.45,
+      0,
+      0.07,
+      0.07,
+      2.7,
+      6
+     ],
+     [
+      "s",
+      "losaRoja",
+      [
+       [
+        -114.45,
+        80.18
+       ],
+       [
+        -151.02,
+        73.51
+       ],
+       [
+        -150.42,
+        70.27
+       ],
+       [
+        -113.85,
+        76.94
+       ]
+      ],
+      2.7,
+      0.2
+     ],
+     [
+      "k",
+      "acero",
+      -114.37,
+      79.74,
+      2.54,
+      -150.94,
+      73.07,
+      2.54,
+      0.1,
+      0.16
+     ],
+     [
+      "k",
+      "acero",
+      -113.93,
+      77.38,
+      2.54,
+      -150.5,
+      70.71,
+      2.54,
+      0.1,
+      0.16
+     ],
+     [
+      "t",
+      "posteVino",
+      -118.5,
+      78.99,
+      0,
+      0.07,
+      0.07,
+      2.7,
+      6
+     ],
+     [
+      "t",
+      "posteVino",
+      -118.07,
+      76.62,
+      0,
+      0.07,
+      0.07,
+      2.7,
+      6
+     ],
+     [
+      "t",
+      "posteVino",
+      -123.03,
+      78.16,
+      0,
+      0.07,
+      0.07,
+      2.7,
+      6
+     ],
+     [
+      "t",
+      "posteVino",
+      -122.6,
+      75.8,
+      0,
+      0.07,
+      0.07,
+      2.7,
+      6
+     ],
+     [
+      "t",
+      "posteVino",
+      -127.55,
+      77.34,
+      0,
+      0.07,
+      0.07,
+      2.7,
+      6
+     ],
+     [
+      "t",
+      "posteVino",
+      -127.12,
+      74.97,
+      0,
+      0.07,
+      0.07,
+      2.7,
+      6
+     ],
+     [
+      "t",
+      "posteVino",
+      -132.08,
+      76.51,
+      0,
+      0.07,
+      0.07,
+      2.7,
+      6
+     ],
+     [
+      "t",
+      "posteVino",
+      -131.65,
+      74.15,
+      0,
+      0.07,
+      0.07,
+      2.7,
+      6
+     ],
+     [
+      "t",
+      "posteVino",
+      -136.6,
+      75.68,
+      0,
+      0.07,
+      0.07,
+      2.7,
+      6
+     ],
+     [
+      "t",
+      "posteVino",
+      -136.17,
+      73.32,
+      0,
+      0.07,
+      0.07,
+      2.7,
+      6
+     ],
+     [
+      "t",
+      "posteVino",
+      -141.13,
+      74.86,
+      0,
+      0.07,
+      0.07,
+      2.7,
+      6
+     ],
+     [
+      "t",
+      "posteVino",
+      -140.7,
+      72.5,
+      0,
+      0.07,
+      0.07,
+      2.7,
+      6
+     ],
+     [
+      "t",
+      "posteVino",
+      -145.65,
+      74.03,
+      0,
+      0.07,
+      0.07,
+      2.7,
+      6
+     ],
+     [
+      "t",
+      "posteVino",
+      -145.22,
+      71.67,
+      0,
+      0.07,
+      0.07,
+      2.7,
+      6
+     ],
+     [
+      "t",
+      "posteVino",
+      -150.18,
+      73.21,
+      0,
+      0.07,
+      0.07,
+      2.7,
+      6
+     ],
+     [
+      "t",
+      "posteVino",
+      -149.75,
+      70.85,
+      0,
+      0.07,
+      0.07,
+      2.7,
+      6
+     ]
+    ]
+   },
+   {
+    "id": "paso-techado-944409215",
+    "clase": "observado",
+    "fuente": "Vista satelital de Google Maps, sólo para mirar, diciembre de 2026 · fotos y croquis del IPN del conjunto de ESIME Zacatenco · OpenStreetMap (planta)",
+    "que": "Paso techado de cubierta roja sobre postes, como los de ESIME Zacatenco",
+    "zonas": [
+     "Z04",
+     "Z05",
+     "Z09",
+     "Z10"
+    ],
+    "marco": [
+     0,
+     0,
+     0
+    ],
+    "piezas": [
+     [
+      "w",
+      "loseta",
+      [
+       [
+        -150.72,
+        71.89
+       ],
+       [
+        -175.17,
+        67.43
+       ]
+      ],
+      2.6,
+      0.17
+     ],
+     [
+      "s",
+      "losaRoja",
+      [
+       [
+        -151.02,
+        73.51
+       ],
+       [
+        -175.47,
+        69.05
+       ],
+       [
+        -174.87,
+        65.81
+       ],
+       [
+        -150.42,
+        70.27
+       ]
+      ],
+      2.7,
+      0.2
+     ],
+     [
+      "k",
+      "acero",
+      -150.94,
+      73.07,
+      2.54,
+      -175.39,
+      68.61,
+      2.54,
+      0.1,
+      0.16
+     ],
+     [
+      "k",
+      "acero",
+      -150.5,
+      70.71,
+      2.54,
+      -174.95,
+      66.25,
+      2.54,
+      0.1,
+      0.16
+     ],
+     [
+      "t",
+      "posteVino",
+      -150.94,
+      73.07,
+      0,
+      0.07,
+      0.07,
+      2.7,
+      6
+     ],
+     [
+      "t",
+      "posteVino",
+      -150.5,
+      70.71,
+      0,
+      0.07,
+      0.07,
+      2.7,
+      6
+     ],
+     [
+      "t",
+      "posteVino",
+      -155.46,
+      72.25,
+      0,
+      0.07,
+      0.07,
+      2.7,
+      6
+     ],
+     [
+      "t",
+      "posteVino",
+      -155.03,
+      69.88,
+      0,
+      0.07,
+      0.07,
+      2.7,
+      6
+     ],
+     [
+      "t",
+      "posteVino",
+      -159.99,
+      71.42,
+      0,
+      0.07,
+      0.07,
+      2.7,
+      6
+     ],
+     [
+      "t",
+      "posteVino",
+      -159.56,
+      69.06,
+      0,
+      0.07,
+      0.07,
+      2.7,
+      6
+     ],
+     [
+      "t",
+      "posteVino",
+      -164.51,
+      70.59,
+      0,
+      0.07,
+      0.07,
+      2.7,
+      6
+     ],
+     [
+      "t",
+      "posteVino",
+      -164.08,
+      68.23,
+      0,
+      0.07,
+      0.07,
+      2.7,
+      6
+     ],
+     [
+      "t",
+      "posteVino",
+      -169.04,
+      69.77,
+      0,
+      0.07,
+      0.07,
+      2.7,
+      6
+     ],
+     [
+      "t",
+      "posteVino",
+      -168.61,
+      67.41,
+      0,
+      0.07,
+      0.07,
+      2.7,
+      6
+     ],
+     [
+      "t",
+      "posteVino",
+      -173.56,
+      68.94,
+      0,
+      0.07,
+      0.07,
+      2.7,
+      6
+     ],
+     [
+      "t",
+      "posteVino",
+      -173.13,
+      66.58,
+      0,
+      0.07,
+      0.07,
+      2.7,
+      6
+     ]
+    ]
+   },
+   {
+    "id": "paso-techado-944409219",
+    "clase": "observado",
+    "fuente": "Vista satelital de Google Maps, sólo para mirar, diciembre de 2026 · fotos y croquis del IPN del conjunto de ESIME Zacatenco · OpenStreetMap (planta)",
+    "que": "Paso techado de cubierta roja sobre postes, como los de ESIME Zacatenco",
+    "zonas": [
+     "Z01",
+     "Z06"
+    ],
+    "marco": [
+     0,
+     0,
+     0
+    ],
+    "piezas": [
+     [
+      "w",
+      "loseta",
+      [
+       [
+        -122.37,
+        -69.27
+       ],
+       [
+        -148.27,
+        -74.03
+       ]
+      ],
+      2.6,
+      0.17
+     ],
+     [
+      "s",
+      "losaRoja",
+      [
+       [
+        -122.67,
+        -67.65
+       ],
+       [
+        -148.57,
+        -72.41
+       ],
+       [
+        -147.97,
+        -75.65
+       ],
+       [
+        -122.07,
+        -70.89
+       ]
+      ],
+      2.7,
+      0.2
+     ],
+     [
+      "k",
+      "acero",
+      -122.59,
+      -68.09,
+      2.54,
+      -148.49,
+      -72.85,
+      2.54,
+      0.1,
+      0.16
+     ],
+     [
+      "k",
+      "acero",
+      -122.15,
+      -70.45,
+      2.54,
+      -148.05,
+      -75.21,
+      2.54,
+      0.1,
+      0.16
+     ],
+     [
+      "t",
+      "posteVino",
+      -122.59,
+      -68.09,
+      0,
+      0.07,
+      0.07,
+      2.7,
+      6
+     ],
+     [
+      "t",
+      "posteVino",
+      -122.15,
+      -70.45,
+      0,
+      0.07,
+      0.07,
+      2.7,
+      6
+     ],
+     [
+      "t",
+      "posteVino",
+      -127.11,
+      -68.92,
+      0,
+      0.07,
+      0.07,
+      2.7,
+      6
+     ],
+     [
+      "t",
+      "posteVino",
+      -126.68,
+      -71.28,
+      0,
+      0.07,
+      0.07,
+      2.7,
+      6
+     ],
+     [
+      "t",
+      "posteVino",
+      -131.64,
+      -69.75,
+      0,
+      0.07,
+      0.07,
+      2.7,
+      6
+     ],
+     [
+      "t",
+      "posteVino",
+      -131.2,
+      -72.11,
+      0,
+      0.07,
+      0.07,
+      2.7,
+      6
+     ],
+     [
+      "t",
+      "posteVino",
+      -136.16,
+      -70.58,
+      0,
+      0.07,
+      0.07,
+      2.7,
+      6
+     ],
+     [
+      "t",
+      "posteVino",
+      -135.73,
+      -72.94,
+      0,
+      0.07,
+      0.07,
+      2.7,
+      6
+     ],
+     [
+      "t",
+      "posteVino",
+      -140.68,
+      -71.42,
+      0,
+      0.07,
+      0.07,
+      2.7,
+      6
+     ],
+     [
+      "t",
+      "posteVino",
+      -140.25,
+      -73.78,
+      0,
+      0.07,
+      0.07,
+      2.7,
+      6
+     ],
+     [
+      "t",
+      "posteVino",
+      -145.21,
+      -72.25,
+      0,
+      0.07,
+      0.07,
+      2.7,
+      6
+     ],
+     [
+      "t",
+      "posteVino",
+      -144.77,
+      -74.61,
+      0,
+      0.07,
+      0.07,
+      2.7,
+      6
+     ]
+    ]
+   },
+   {
+    "id": "paso-techado-944409220",
+    "clase": "observado",
+    "fuente": "Vista satelital de Google Maps, sólo para mirar, diciembre de 2026 · fotos y croquis del IPN del conjunto de ESIME Zacatenco · OpenStreetMap (planta)",
+    "que": "Paso techado de cubierta roja sobre postes, como los de ESIME Zacatenco",
+    "zonas": [
+     "Z03",
+     "Z08"
+    ],
+    "marco": [
+     0,
+     0,
+     0
+    ],
+    "piezas": [
+     [
+      "w",
+      "loseta",
+      [
+       [
+        -135.77,
+        1.86
+       ],
+       [
+        -161.79,
+        -2.96
+       ]
+      ],
+      2.6,
+      0.17
+     ],
+     [
+      "s",
+      "losaRoja",
+      [
+       [
+        -136.07,
+        3.48
+       ],
+       [
+        -162.09,
+        -1.34
+       ],
+       [
+        -161.49,
+        -4.58
+       ],
+       [
+        -135.47,
+        0.24
+       ]
+      ],
+      2.7,
+      0.2
+     ],
+     [
+      "k",
+      "acero",
+      -135.99,
+      3.04,
+      2.54,
+      -162.01,
+      -1.78,
+      2.54,
+      0.1,
+      0.16
+     ],
+     [
+      "k",
+      "acero",
+      -135.55,
+      0.68,
+      2.54,
+      -161.57,
+      -4.14,
+      2.54,
+      0.1,
+      0.16
+     ],
+     [
+      "t",
+      "posteVino",
+      -135.99,
+      3.04,
+      0,
+      0.07,
+      0.07,
+      2.7,
+      6
+     ],
+     [
+      "t",
+      "posteVino",
+      -135.55,
+      0.68,
+      0,
+      0.07,
+      0.07,
+      2.7,
+      6
+     ],
+     [
+      "t",
+      "posteVino",
+      -140.51,
+      2.2,
+      0,
+      0.07,
+      0.07,
+      2.7,
+      6
+     ],
+     [
+      "t",
+      "posteVino",
+      -140.07,
+      -0.16,
+      0,
+      0.07,
+      0.07,
+      2.7,
+      6
+     ],
+     [
+      "t",
+      "posteVino",
+      -145.03,
+      1.36,
+      0,
+      0.07,
+      0.07,
+      2.7,
+      6
+     ],
+     [
+      "t",
+      "posteVino",
+      -144.6,
+      -1,
+      0,
+      0.07,
+      0.07,
+      2.7,
+      6
+     ],
+     [
+      "t",
+      "posteVino",
+      -149.56,
+      0.53,
+      0,
+      0.07,
+      0.07,
+      2.7,
+      6
+     ],
+     [
+      "t",
+      "posteVino",
+      -149.12,
+      -1.83,
+      0,
+      0.07,
+      0.07,
+      2.7,
+      6
+     ],
+     [
+      "t",
+      "posteVino",
+      -154.08,
+      -0.31,
+      0,
+      0.07,
+      0.07,
+      2.7,
+      6
+     ],
+     [
+      "t",
+      "posteVino",
+      -153.64,
+      -2.67,
+      0,
+      0.07,
+      0.07,
+      2.7,
+      6
+     ],
+     [
+      "t",
+      "posteVino",
+      -158.6,
+      -1.15,
+      0,
+      0.07,
+      0.07,
+      2.7,
+      6
+     ],
+     [
+      "t",
+      "posteVino",
+      -158.17,
+      -3.51,
       0,
       0.07,
       0.07,

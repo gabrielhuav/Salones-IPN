@@ -49,13 +49,15 @@ export const MATERIALES = {
   adoquin: {nombre: 'Andador_adoquin', color: '#a8604f', textura: 'loseta', sinSombra: true},
   guarnicion: {nombre: 'Guarnicion_andador', color: '#b9b4a8', sinSombra: true},
   suelo: {nombre: 'Suelo_anexo', color: '#b1be94', sinSombra: true},
+  losaRoja: {nombre: 'Cubierta_andador_roja', color: '#7f4036'},
   rojoTecho: {nombre: 'Cubierta_nave', color: '#9c5a4c'},
+  pardoTecho: {nombre: 'Cubierta_nave_parda', color: '#8d7e76'},
   rojoNervio: {nombre: 'Nervadura_cubierta', color: '#86483c'},
   cejaRoja: {nombre: 'Ceja_roja', color: '#8f3127'},
   techoGris: {nombre: 'Cubierta_gris', color: '#a7a49b'},
   lamina: {nombre: 'Cubierta_lamina', color: '#c9cdcf', roughness: 0.45, metalness: 0.25},
   laminaNervio: {nombre: 'Nervadura_lamina', color: '#b2b7ba', roughness: 0.45, metalness: 0.25},
-  techoAnexo: {nombre: 'Cubierta_anexo_roja', color: '#a06656'},
+  techoAnexo: {nombre: 'Cubierta_anexo_roja', color: '#8c5d51'},
   blanco: {nombre: 'Barandal_blanco', color: '#e8e8e4'},
   huella: {nombre: 'Huella_escalera', color: '#33363b'},
   concreto: {nombre: 'Concreto', color: '#c9c6bc'},
@@ -393,10 +395,11 @@ export function tramoZ(obra, e, {letra, saliente, fuente, remate = false}) {
 }
 
 /** Pasos techados del conjunto: `completos` se techan enteros; de `testeros`, sólo los primeros 15 m desde el edificio. */
-export function pasosTechados(obra, completos, testeros, fuente) {
+export function pasosTechados(obra, completos, testeros, fuente, {losa = 'losaTecho', clase = 'analogia'} = {}) {
+  const tono = losa === 'losaRoja' ? 'cubierta roja' : 'losa clara';
   const de = id => obra.base.caminos.find(c => c.osm === id)?.puntos, lista = completos.map(id => [id, de(id)]);
   for (const id of testeros) { const p = de(id); if (p) lista.push([id, [p[0], (() => { const b = p[1], l = dist(p[0], b), t = Math.min(1, 15 / l); return [p[0][0] + (b[0] - p[0][0]) * t, p[0][1] + (b[1] - p[0][1]) * t]; })()]]); }
-  for (const [id, p] of lista) if (p) { obra.grupo(`paso-techado-${id.split('/')[1]}`, {clase: 'analogia', fuente, que: 'Paso techado de losa clara sobre postes, como los de ESIME Zacatenco'}, techado(p, {ancho: 2.6, y: 2.7})); obra.despejar(p); }
+  for (const [id, p] of lista) if (p) { obra.grupo(`paso-techado-${id.split('/')[1]}`, {clase, fuente, que: `Paso techado de ${tono} sobre postes, como los de ESIME Zacatenco`}, techado(p, {ancho: 2.6, y: 2.7, losa})); obra.despejar(p); }
 }
 
 /** Construcción baja de servicio (cafetería): ventana corrida, toldo y mesas con sombrilla al frente. */

@@ -1,0 +1,79 @@
+{
+ "edificios": {
+  "edificio-6": [
+   "Edificio 6: techo rojo vino oscuro, con cuerpos salientes del mismo tono al norte.",
+   "El modelo lo tenía más claro; se oscureció."
+  ],
+  "edificio-7": [
+   "Edificio 7: techo rojo vino oscuro, con cuerpos salientes del mismo tono al norte.",
+   "El modelo lo tenía más claro; se oscureció."
+  ],
+  "edificio-8": [
+   "Edificio 8: techo rojo vino oscuro, con cuerpos salientes del mismo tono al norte.",
+   "El modelo lo tenía más claro; se oscureció."
+  ],
+  "edificio-z5": [
+   "Edificio Z: azotea gris rosada, con tramos rojizos donde llegan los pasos techados.",
+   "El techo salía salmón o beige; se cambió a gris rosado."
+  ],
+  "edificio-z6": [
+   "Edificio Z: azotea gris rosada, con tramos rojizos donde llegan los pasos techados.",
+   "El techo salía salmón o beige; se cambió a gris rosado."
+  ],
+  "edificio-z-norte": [
+   "Edificio Z: azotea gris rosada, con tramos rojizos donde llegan los pasos techados.",
+   "El techo salía salmón o beige; se cambió a gris rosado."
+  ],
+  "laboratorios-pesados": [
+   "Laboratorios Pesados: cubierta de dientes de sierra gris parda.",
+   "El modelo la tenía roja; se cambió a gris pardo."
+  ],
+  "biblioteca": [
+   "Biblioteca: azotea parda con un paño rojizo al centro.",
+   "Salía beige; se cambió el tono y se añadió el paño, de tamaño estimado."
+  ],
+  "cafeteria-6": [
+   "Cafetería 6: techo rojo de cuatro aguas.",
+   "Salía beige y plano; se puso rojo. Pendiente: la forma de cuatro aguas."
+  ],
+  "cafeteria-7": [
+   "Cafetería 7: techo rojo con borde blanco.",
+   "Salía beige; se puso rojo."
+  ],
+  "cafeteria-8": [
+   "Cafetería 8: techo rojo pequeño.",
+   "Salía beige; se puso rojo."
+  ],
+  "osm-overture-5a77943e": "Construcción baja junto al estacionamiento.",
+  "osm-overture-82c6d1cc": "Construcción pequeña junto a la entrada poniente.",
+  "osm-overture-c9866769": "Construcción pequeña pegada al Edificio Z."
+ },
+ "caminos": [
+  [
+   [
+    "way/293890213",
+    "way/293890225",
+    "way/293890227",
+    "way/293890228",
+    "way/944409215",
+    "way/944409219",
+    "way/944409220",
+    "way/293890215",
+    "way/293890216"
+   ],
+   [
+    "Andador con cubierta roja, larga y continua.",
+    "El modelo sólo tenía el piso; se puso la cubierta sobre el trazo de OSM."
+   ]
+  ]
+ ],
+ "superficies": {
+  "estacionamiento": [
+   "Estacionamiento de asfalto oscuro con cajones pintados.",
+   "El piso salía como concreto claro; se cambió a asfalto."
+  ]
+ },
+ "arbolado": "Copas densas: el suelo casi no se ve desde arriba.",
+ "arboles": "Árboles sueltos sobre pasto o tierra.",
+ "claro": "Suelo despejado: pasto, andador o pavimento, sin construcciones."
+}

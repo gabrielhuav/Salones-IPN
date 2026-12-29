@@ -1,0 +1,19 @@
+{
+  "escuela": "ESIQIE",
+  "base": 100,
+  "zonas": 127,
+  "satelite": {
+    "visible": 84,
+    "parcial": 43,
+    "dudosa": 0,
+    "sin cobertura": 0
+  },
+  "street_view": {
+    "visible": 0,
+    "parcial": 0,
+    "dudosa": 0,
+    "sin cobertura": 127
+  },
+  "corregidas": 92,
+  "pendientes": 1
+}

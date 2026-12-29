@@ -413,7 +413,7 @@ export async function construir(slug, {soloBase = false, inventario} = {}) {
 
   const maqueta = {
     version: 2,
-    unidad: {nombre: plantel.nombre, titulo: croquis.titulo, slug, glb: plantel.glb, acento: ACENTO_IPN, origen, plano},
+    unidad: {nombre: plantel.nombre, titulo: croquis.titulo, slug, glb: plantel.glb, acento: ACENTO_IPN, origen, plano, ...(corr.tonos ? {tonos: corr.tonos} : {})},
     ...(plantel.opciones ? {opciones: plantel.opciones} : {}),
     alturaPiso: ALTURA_PISO,
     fuentes: {
