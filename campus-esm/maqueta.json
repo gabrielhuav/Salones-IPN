@@ -144,7 +144,7 @@
      "interiores": []
     }
    ],
-   "azotea": "#c78068"
+   "azotea": "#98746a"
   },
   {
    "id": "008",
@@ -215,7 +215,7 @@
      "interiores": []
     }
    ],
-   "azotea": "#9f5d47"
+   "azotea": "#8f4b41"
   },
   {
    "id": "009",
@@ -281,7 +281,7 @@
      "interiores": []
     }
    ],
-   "azotea": "#90674d"
+   "azotea": "#8b5d52"
   },
   {
    "id": "011",
@@ -335,7 +335,7 @@
      "interiores": []
     }
    ],
-   "azotea": "#be785f"
+   "azotea": "#95695e"
   },
   {
    "id": "014",
@@ -384,7 +384,7 @@
      "interiores": []
     }
    ],
-   "azotea": "#c2bbaf"
+   "azotea": "#9c7468"
   },
   {
    "id": "020",
@@ -433,7 +433,7 @@
      "interiores": []
     }
    ],
-   "azotea": "#d7d0b9"
+   "azotea": "#a99a90"
   },
   {
    "id": "022",
@@ -460,7 +460,7 @@
      "n": 5,
      "alto": 1.3,
      "vuelo": 0.1,
-     "color": "#c5c0b5"
+     "color": "#9a877a"
     },
     "fuente": "Un nivel en el mapa 2026. Cubierta y fachada aproximadas."
    },
@@ -487,7 +487,7 @@
      "interiores": []
     }
    ],
-   "azotea": "#ab6c53"
+   "azotea": "#8f7468"
   },
   {
    "id": "025",
@@ -510,7 +510,7 @@
      "tipo": "lamina",
      "alto": 0.7,
      "vuelo": 0.3,
-     "color": "#b9bcbb"
+     "color": "#94483f"
     },
     "fuente": "Conjunto de cuartos en el croquis oficial. Fachada aproximada: no hallé foto exterior."
    },
@@ -537,7 +537,7 @@
      "interiores": []
     }
    ],
-   "azotea": "#bdb6aa"
+   "azotea": "#8f4a40"
   },
   {
    "id": "046",
@@ -586,7 +586,7 @@
      "interiores": []
     }
    ],
-   "azotea": "#ad8e7a"
+   "azotea": "#8f7d77"
   },
   {
    "id": "048",
@@ -680,7 +680,7 @@
      "interiores": []
     }
    ],
-   "azotea": "#b9765c"
+   "azotea": "#9c776b"
   },
   {
    "id": "061-1",
@@ -745,7 +745,7 @@
      "interiores": []
     }
    ],
-   "azotea": "#bdb6aa"
+   "azotea": "#cfc9bd"
   },
   {
    "id": "061-2",
@@ -810,7 +810,7 @@
      "interiores": []
     }
    ],
-   "azotea": "#bdb6aa"
+   "azotea": "#cfc9bd"
   },
   {
    "id": "061-3",
@@ -875,7 +875,7 @@
      "interiores": []
     }
    ],
-   "azotea": "#cbbfa8"
+   "azotea": "#cfc9bd"
   },
   {
    "id": "061-4",
@@ -940,7 +940,7 @@
      "interiores": []
     }
    ],
-   "azotea": "#daceb8"
+   "azotea": "#cfc9bd"
   },
   {
    "id": "061-5",
@@ -1005,7 +1005,7 @@
      "interiores": []
     }
    ],
-   "azotea": "#e7dec8"
+   "azotea": "#cfc9bd"
   },
   {
    "id": "061-6",
@@ -1070,7 +1070,7 @@
      "interiores": []
     }
    ],
-   "azotea": "#bdb6aa"
+   "azotea": "#cfc9bd"
   },
   {
    "id": "061-7",
@@ -1135,7 +1135,7 @@
      "interiores": []
     }
    ],
-   "azotea": "#bdb6aa"
+   "azotea": "#cfc9bd"
   },
   {
    "id": "062",
@@ -1161,7 +1161,7 @@
      "tipo": "dosaguas",
      "alto": 0.7,
      "vuelo": 0.3,
-     "color": "#d5d7d6"
+     "color": "#8f4a40"
     },
     "fuente": "Nave angosta de aulas prefabricadas en el mapa 2026. Fachada aproximada: no hallé foto exterior."
    },
@@ -1188,7 +1188,7 @@
      "interiores": []
     }
    ],
-   "azotea": "#a97a60"
+   "azotea": "#8f4a40"
   },
   {
    "id": "070",
@@ -1292,7 +1292,7 @@
      "interiores": []
     }
    ],
-   "azotea": "#c77d63"
+   "azotea": "#9a7569"
   },
   {
    "id": "071",
@@ -1341,7 +1341,7 @@
      "interiores": []
     }
    ],
-   "azotea": "#ba927f"
+   "azotea": "#947369"
   },
   {
    "id": "072-1",
@@ -1406,7 +1406,7 @@
      "interiores": []
     }
    ],
-   "azotea": "#f8f0dd"
+   "azotea": "#d3cdc2"
   },
   {
    "id": "072-2",
@@ -1471,7 +1471,7 @@
      "interiores": []
     }
    ],
-   "azotea": "#f6efdd"
+   "azotea": "#d3cdc2"
   },
   {
    "id": "072-3",
@@ -1536,7 +1536,7 @@
      "interiores": []
     }
    ],
-   "azotea": "#bdb6aa"
+   "azotea": "#d3cdc2"
   },
   {
    "id": "072-4",
@@ -1601,7 +1601,7 @@
      "interiores": []
     }
    ],
-   "azotea": "#f2ebd9"
+   "azotea": "#d3cdc2"
   },
   {
    "id": "072-5",
@@ -1666,7 +1666,7 @@
      "interiores": []
     }
    ],
-   "azotea": "#e9e1cf"
+   "azotea": "#d3cdc2"
   },
   {
    "id": "072-6",
@@ -1731,7 +1731,7 @@
      "interiores": []
     }
    ],
-   "azotea": "#bdb6aa"
+   "azotea": "#d3cdc2"
   },
   {
    "id": "072-7",
@@ -1796,7 +1796,7 @@
      "interiores": []
     }
    ],
-   "azotea": "#ece5d2"
+   "azotea": "#d3cdc2"
   },
   {
    "id": "072-8",
@@ -1861,7 +1861,7 @@
      "interiores": []
     }
    ],
-   "azotea": "#c2bfae"
+   "azotea": "#d3cdc2"
   },
   {
    "id": "072-9",
@@ -1926,7 +1926,7 @@
      "interiores": []
     }
    ],
-   "azotea": "#bdb6aa"
+   "azotea": "#d3cdc2"
   },
   {
    "id": "073",
@@ -1972,7 +1972,7 @@
      "interiores": []
     }
    ],
-   "azotea": "#956a4b"
+   "azotea": "#94483f"
   },
   {
    "id": "caseta-entrada",
@@ -20899,5 +20899,1022 @@
    "osm": "overture/e81f7be7-5af5-46dc-a151-ce14f8563940",
    "motivo": "Se encima con una construcción ya dibujada; se conserva la de la lista de edificios."
   }
- ]
+ ],
+ "detalleFino": {
+  "nota": "Detalle fino de la ESM. La planta sale de OpenStreetMap, Overture y el plano oficial; el muro inclinado, la cubierta del auditorio y las azoteas siguen fotos públicas y la vista satelital, con medidas estimadas. Sin levantamiento de campo.",
+  "cuerpoPropio": [
+   "008"
+  ],
+  "materiales": {
+   "acero": {
+    "nombre": "Estructura_oscura",
+    "color": "#434b5a",
+    "roughness": 0.7
+   },
+   "panelBlanco": {
+    "nombre": "Panel_blanco",
+    "color": "#ecebe6"
+   },
+   "muro": {
+    "nombre": "Muro",
+    "color": "#cbc6b8"
+   },
+   "vidrio": {
+    "nombre": "Ventanas",
+    "color": "#5a6b76",
+    "roughness": 0.3
+   },
+   "lamaGris": {
+    "nombre": "Parasol_gris",
+    "color": "#9aa0a3",
+    "roughness": 0.6
+   },
+   "posteBlanco": {
+    "nombre": "Columna_blanca",
+    "color": "#eceae4",
+    "roughness": 0.55
+   },
+   "rojoAcero": {
+    "nombre": "Estructura_roja",
+    "color": "#8a3b2c",
+    "roughness": 0.6
+   },
+   "rojoNervio": {
+    "nombre": "Nervadura_cubierta",
+    "color": "#86483c"
+   },
+   "metal": {
+    "nombre": "Tubo_metal",
+    "color": "#aeb3b6",
+    "roughness": 0.4,
+    "metalness": 0.4
+   },
+   "domo": {
+    "nombre": "Domo",
+    "color": "#dfe7ea",
+    "roughness": 0.3
+   },
+   "navAlta": {
+    "nombre": "Cubierta_nave_viva",
+    "color": "#a5463c"
+   },
+   "nervioOscuro": {
+    "nombre": "Nervadura_oscura",
+    "color": "#6b382f"
+   },
+   "azotea_008": {
+    "nombre": "Azotea",
+    "color": "#9d4c40",
+    "azotea": true
+   }
+  },
+  "grupos": [
+   {
+    "id": "gobierno-muro-inclinado",
+    "edificio": "004",
+    "clase": "observado",
+    "fuente": "Fotos de la ESM vistas en Bing Imágenes, sólo para mirar · medidas estimadas",
+    "que": "Muro blanco ciego que se inclina hacia afuera, encima de la entrada",
+    "zonas": [
+     "Z26",
+     "Z27",
+     "Z36"
+    ],
+    "marco": [
+     -63.7,
+     2.1,
+     1.7989
+    ],
+    "piezas": [
+     [
+      "p",
+      "panelBlanco",
+      [
+       [
+        0,
+        3.3
+       ],
+       [
+        0.5,
+        3.3
+       ],
+       [
+        2.3,
+        14.4
+       ],
+       [
+        0,
+        14.4
+       ]
+      ],
+      0,
+      34.49
+     ]
+    ]
+   },
+   {
+    "id": "gobierno-nombre",
+    "edificio": "004",
+    "clase": "observado",
+    "fuente": "Fotos de la ESM vistas en Bing Imágenes, sólo para mirar · medidas estimadas",
+    "que": "Nombre de la escuela en letras doradas y emblema redondo",
+    "zonas": [
+     "Z26",
+     "Z27"
+    ],
+    "marco": [
+     -63.7,
+     2.1,
+     1.7989
+    ],
+    "piezas": [
+     [
+      "r",
+      "ESCUELA SUPERIOR",
+      18.97,
+      1.28,
+      6.4,
+      11,
+      1,
+      1.57,
+      "#8a6a2c"
+     ],
+     [
+      "r",
+      "DE",
+      18.97,
+      1.07,
+      5.2,
+      1.6,
+      0.9,
+      1.57,
+      "#8a6a2c"
+     ],
+     [
+      "r",
+      "MEDICINA",
+      18.97,
+      0.9,
+      4,
+      6.4,
+      1,
+      1.57,
+      "#8a6a2c"
+     ],
+     [
+      "r",
+      "IPN",
+      6.9,
+      0.9,
+      4,
+      2.4,
+      1,
+      1.57,
+      "#8a6a2c"
+     ],
+     [
+      "c",
+      "lamaGris",
+      6.9,
+      1.55,
+      9.09,
+      1.83,
+      0.12,
+      0.46
+     ],
+     [
+      "c",
+      "lamaGris",
+      6.9,
+      1.62,
+      9.54,
+      2.98,
+      0.12,
+      0.46
+     ],
+     [
+      "c",
+      "lamaGris",
+      6.9,
+      1.69,
+      9.98,
+      3.58,
+      0.12,
+      0.46
+     ],
+     [
+      "c",
+      "lamaGris",
+      6.9,
+      1.76,
+      10.43,
+      3.9,
+      0.12,
+      0.46
+     ],
+     [
+      "c",
+      "lamaGris",
+      6.9,
+      1.83,
+      10.87,
+      4,
+      0.12,
+      0.46
+     ],
+     [
+      "c",
+      "lamaGris",
+      6.9,
+      1.91,
+      11.31,
+      3.9,
+      0.12,
+      0.46
+     ],
+     [
+      "c",
+      "lamaGris",
+      6.9,
+      1.98,
+      11.76,
+      3.58,
+      0.12,
+      0.46
+     ],
+     [
+      "c",
+      "lamaGris",
+      6.9,
+      2.05,
+      12.2,
+      2.98,
+      0.12,
+      0.46
+     ],
+     [
+      "c",
+      "lamaGris",
+      6.9,
+      2.12,
+      12.65,
+      1.83,
+      0.12,
+      0.46
+     ]
+    ]
+   },
+   {
+    "id": "gobierno-entrada",
+    "edificio": "004",
+    "clase": "observado",
+    "fuente": "Fotos de la ESM vistas en Bing Imágenes, sólo para mirar · medidas estimadas",
+    "que": "Planta baja remetida con cancel oscuro, marco cobrizo y columnas blancas",
+    "zonas": [
+     "Z26",
+     "Z27",
+     "Z36"
+    ],
+    "marco": [
+     -63.7,
+     2.1,
+     1.7989
+    ],
+    "piezas": [
+     [
+      "c",
+      "vidrio",
+      17.25,
+      0.12,
+      0.1,
+      32.49,
+      0.14,
+      2.9
+     ],
+     [
+      "c",
+      "rojoAcero",
+      13.25,
+      0.24,
+      0,
+      0.35,
+      0.25,
+      3.1,
+      [
+       2,
+       8
+      ]
+     ],
+     [
+      "c",
+      "rojoAcero",
+      17.25,
+      0.24,
+      2.75,
+      8.3,
+      0.25,
+      0.35
+     ],
+     [
+      "c",
+      "acero",
+      1.2,
+      0.2,
+      0.1,
+      0.08,
+      0.1,
+      2.9,
+      [
+       21,
+       1.6
+      ]
+     ],
+     [
+      "c",
+      "posteBlanco",
+      11.25,
+      2.4,
+      0,
+      0.45,
+      0.45,
+      3.1,
+      [
+       3,
+       6
+      ]
+     ],
+     [
+      "c",
+      "panelBlanco",
+      17.25,
+      1.7,
+      3.05,
+      17,
+      3.4,
+      0.28
+     ]
+    ]
+   },
+   {
+    "id": "gobierno-domos",
+    "edificio": "004",
+    "clase": "observado",
+    "fuente": "Vista satelital de Google Maps, sólo para mirar, diciembre de 2026 · medidas estimadas",
+    "que": "Tragaluz de vidrio y pérgola sobre la azotea",
+    "zonas": [
+     "Z28",
+     "Z30"
+    ],
+    "marco": [
+     -44.4,
+     15.5,
+     0.23
+    ],
+    "piezas": [
+     [
+      "t",
+      "domo",
+      -1,
+      0,
+      13.7,
+      5.6,
+      0.3,
+      1.5,
+      4
+     ],
+     [
+      "c",
+      "panelBlanco",
+      19,
+      0,
+      13.7,
+      9.5,
+      0.3,
+      0.7,
+      [
+       1,
+       0,
+       1,
+       0,
+       8,
+       1.1
+      ]
+     ]
+    ]
+   },
+   {
+    "id": "008-cuerpo",
+    "edificio": "008",
+    "clase": "observado",
+    "fuente": "Vista satelital de Google Maps, sólo para mirar, diciembre de 2026 · planta de OpenStreetMap",
+    "que": "Cuerpo en abanico",
+    "zonas": [
+     "Z20",
+     "Z21",
+     "Z22",
+     "Z29"
+    ],
+    "marco": [
+     -0.8427,
+     -13.53167,
+     0
+    ],
+    "piezas": [
+     [
+      "s",
+      "panelBlanco",
+      [
+       [
+        -7.36,
+        16.3
+       ],
+       [
+        0.21,
+        21.62
+       ],
+       [
+        21.3,
+        -8.41
+       ],
+       [
+        16.62,
+        -11.96
+       ],
+       [
+        14.02,
+        -16.98
+       ],
+       [
+        -20.26,
+        -7.6
+       ],
+       [
+        -17.75,
+        1.11
+       ],
+       [
+        -13.14,
+        9.89
+       ]
+      ],
+      0,
+      6.8
+     ],
+     [
+      "s",
+      "azotea_008",
+      [
+       [
+        -7.36,
+        16.3
+       ],
+       [
+        0.21,
+        21.62
+       ],
+       [
+        21.3,
+        -8.41
+       ],
+       [
+        16.62,
+        -11.96
+       ],
+       [
+        14.02,
+        -16.98
+       ],
+       [
+        -20.26,
+        -7.6
+       ],
+       [
+        -17.75,
+        1.11
+       ],
+       [
+        -13.14,
+        9.89
+       ]
+      ],
+      6.8,
+      0.05
+     ],
+     [
+      "k",
+      "rojoNervio",
+      -7.36,
+      16.3,
+      6.8,
+      0.21,
+      21.62,
+      6.8,
+      0.26,
+      0.4
+     ],
+     [
+      "k",
+      "rojoNervio",
+      0.21,
+      21.62,
+      6.8,
+      21.3,
+      -8.41,
+      6.8,
+      0.26,
+      0.4
+     ],
+     [
+      "k",
+      "rojoNervio",
+      21.3,
+      -8.41,
+      6.8,
+      16.62,
+      -11.96,
+      6.8,
+      0.26,
+      0.4
+     ],
+     [
+      "k",
+      "rojoNervio",
+      16.62,
+      -11.96,
+      6.8,
+      14.02,
+      -16.98,
+      6.8,
+      0.26,
+      0.4
+     ],
+     [
+      "k",
+      "rojoNervio",
+      14.02,
+      -16.98,
+      6.8,
+      -20.26,
+      -7.6,
+      6.8,
+      0.26,
+      0.4
+     ],
+     [
+      "k",
+      "rojoNervio",
+      -20.26,
+      -7.6,
+      6.8,
+      -17.75,
+      1.11,
+      6.8,
+      0.26,
+      0.4
+     ],
+     [
+      "k",
+      "rojoNervio",
+      -17.75,
+      1.11,
+      6.8,
+      -13.14,
+      9.89,
+      6.8,
+      0.26,
+      0.4
+     ],
+     [
+      "k",
+      "rojoNervio",
+      -13.14,
+      9.89,
+      6.8,
+      -7.36,
+      16.3,
+      6.8,
+      0.26,
+      0.4
+     ]
+    ]
+   },
+   {
+    "id": "auditorio-nervaduras",
+    "edificio": "008",
+    "clase": "observado",
+    "fuente": "Vista satelital de Google Maps, sólo para mirar, diciembre de 2026 · planta de OpenStreetMap",
+    "que": "Nervaduras rojas que se abren desde la entrada",
+    "zonas": [
+     "Z20",
+     "Z21",
+     "Z22",
+     "Z29"
+    ],
+    "marco": [
+     0,
+     0,
+     0
+    ],
+    "piezas": [
+     [
+      "k",
+      "nervioOscuro",
+      -4.4,
+      5,
+      6.9,
+      -20.6,
+      -21.2,
+      6.9,
+      0.5,
+      0.75
+     ],
+     [
+      "k",
+      "nervioOscuro",
+      -4.4,
+      5,
+      6.9,
+      -12.3,
+      -23.5,
+      6.9,
+      0.5,
+      0.75
+     ],
+     [
+      "k",
+      "nervioOscuro",
+      -4.4,
+      5,
+      6.9,
+      -3.9,
+      -25.8,
+      6.9,
+      0.5,
+      0.75
+     ],
+     [
+      "k",
+      "nervioOscuro",
+      -4.4,
+      5,
+      6.9,
+      4.6,
+      -28.1,
+      6.9,
+      0.5,
+      0.75
+     ],
+     [
+      "k",
+      "nervioOscuro",
+      -4.4,
+      5,
+      6.9,
+      13.2,
+      -30.3,
+      6.9,
+      0.5,
+      0.75
+     ],
+     [
+      "k",
+      "nervioOscuro",
+      -4.4,
+      5,
+      6.9,
+      15.8,
+      -25.5,
+      6.9,
+      0.5,
+      0.75
+     ],
+     [
+      "k",
+      "nervioOscuro",
+      -4.4,
+      5,
+      6.9,
+      20.2,
+      -21.9,
+      6.9,
+      0.5,
+      0.75
+     ]
+    ]
+   },
+   {
+    "id": "008-fachada-4",
+    "edificio": "008",
+    "clase": "analogia",
+    "fuente": "Vista satelital de Google Maps, sólo para mirar, diciembre de 2026 · planta de OpenStreetMap",
+    "que": "Muros claros con puertas de vidrio al poniente",
+    "zonas": [
+     "Z20",
+     "Z29"
+    ],
+    "marco": [
+     -0.8427,
+     -13.53167,
+     1.09291
+    ],
+    "piezas": [
+     [
+      "c",
+      "vidrio",
+      -2.22,
+      16.34,
+      0.1,
+      8.92,
+      0.14,
+      2.7
+     ]
+    ]
+   },
+   {
+    "id": "008-fachada-6",
+    "edificio": "008",
+    "clase": "analogia",
+    "fuente": "Vista satelital de Google Maps, sólo para mirar, diciembre de 2026 · planta de OpenStreetMap",
+    "que": "Muros claros con puertas de vidrio al poniente",
+    "zonas": [
+     "Z20"
+    ],
+    "marco": [
+     -0.8427,
+     -13.53167,
+     1.29022
+    ],
+    "piezas": [
+     [
+      "c",
+      "vidrio",
+      -8.38,
+      17.46,
+      0.1,
+      8.06,
+      0.14,
+      2.7
+     ]
+    ]
+   },
+   {
+    "id": "008-fachada-7",
+    "edificio": "008",
+    "clase": "analogia",
+    "fuente": "Vista satelital de Google Maps, sólo para mirar, diciembre de 2026 · planta de OpenStreetMap",
+    "que": "Muros claros con puertas de vidrio al poniente",
+    "zonas": [
+     "Z29"
+    ],
+    "marco": [
+     -0.8427,
+     -13.53167,
+     0.83703
+    ],
+    "piezas": [
+     [
+      "c",
+      "vidrio",
+      2.86,
+      16.48,
+      0.1,
+      7.63,
+      0.14,
+      2.7
+     ]
+    ]
+   },
+   {
+    "id": "bioterio-nave",
+    "edificio": "009",
+    "clase": "observado",
+    "fuente": "Vista satelital de Google Maps, sólo para mirar, diciembre de 2026 · medidas estimadas",
+    "que": "Nave central más alta, de lámina roja",
+    "zonas": [
+     "Z23",
+     "Z33"
+    ],
+    "marco": [
+     69.4,
+     -11.6,
+     1.7884
+    ],
+    "piezas": [
+     [
+      "p",
+      "muro",
+      [
+       [
+        -1,
+        5.2
+       ],
+       [
+        3.5,
+        6.4
+       ],
+       [
+        8,
+        5.2
+       ]
+      ],
+      0,
+      27,
+      [
+       1,
+       0,
+       1,
+       0,
+       1,
+       9
+      ]
+     ],
+     [
+      "p",
+      "navAlta",
+      [
+       [
+        -1.3,
+        5.2
+       ],
+       [
+        3.5,
+        6.42
+       ],
+       [
+        8.3,
+        5.2
+       ],
+       [
+        8.3,
+        5.3
+       ],
+       [
+        3.5,
+        6.54
+       ],
+       [
+        -1.3,
+        5.3
+       ]
+      ],
+      -0.3,
+      27.3,
+      [
+       1,
+       0,
+       1,
+       0,
+       1,
+       9
+      ]
+     ],
+     [
+      "k",
+      "rojoNervio",
+      1.23,
+      -1,
+      5.3,
+      1.23,
+      3.5,
+      6.54,
+      0.07,
+      0.07,
+      [
+       11,
+       2.45
+      ]
+     ],
+     [
+      "k",
+      "rojoNervio",
+      1.23,
+      8,
+      5.3,
+      1.23,
+      3.5,
+      6.54,
+      0.07,
+      0.07,
+      [
+       11,
+       2.45
+      ]
+     ],
+     [
+      "c",
+      "rojoNervio",
+      13.5,
+      3.5,
+      6.52,
+      27.6,
+      0.4,
+      0.1
+     ]
+    ]
+   },
+   {
+    "id": "bioterio-nave-muros",
+    "edificio": "009",
+    "clase": "analogia",
+    "fuente": "Vista satelital de Google Maps, sólo para mirar, diciembre de 2026",
+    "que": "Muros de la nave central",
+    "zonas": [
+     "Z23",
+     "Z33"
+    ],
+    "marco": [
+     69.4,
+     -11.6,
+     1.7884
+    ],
+    "piezas": [
+     [
+      "c",
+      "muro",
+      13.5,
+      3.5,
+      4.5,
+      26.6,
+      8.6,
+      0.75
+     ]
+    ]
+   },
+   {
+    "id": "posgrado-paneles",
+    "edificio": "071",
+    "clase": "observado",
+    "fuente": "Vista satelital de Google Maps, sólo para mirar, diciembre de 2026 · medidas estimadas",
+    "que": "Rejilla metálica y equipos sobre la azotea",
+    "zonas": [
+     "Z31",
+     "Z38",
+     "Z39"
+    ],
+    "marco": [
+     4,
+     39.5,
+     0.23
+    ],
+    "piezas": [
+     [
+      "c",
+      "lamaGris",
+      2.4,
+      0,
+      14.5,
+      5,
+      9,
+      0.12
+     ],
+     [
+      "c",
+      "acero",
+      0,
+      -4.3,
+      13.6,
+      0.14,
+      0.14,
+      0.9,
+      [
+       2,
+       4.8,
+       1,
+       0,
+       2,
+       8.6
+      ]
+     ],
+     [
+      "c",
+      "metal",
+      -8,
+      -8,
+      13.6,
+      2.2,
+      1.6,
+      1.3,
+      [
+       3,
+       3.6
+      ]
+     ],
+     [
+      "c",
+      "metal",
+      10,
+      2,
+      13.6,
+      1.8,
+      2.4,
+      1.4,
+      [
+       2,
+       3
+      ]
+     ]
+    ]
+   }
+  ]
+ }
 }

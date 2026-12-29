@@ -1611,7 +1611,7 @@
     20.78
    ],
    "edificado": 0.43,
-   "arboles": 15,
+   "arboles": 11,
    "autos": 0,
    "hay": [
     "Análisis Clínicos, Servicio Médico y Dental",
@@ -1619,7 +1619,7 @@
     "Construcción sin identificar",
     "Mini muro de escalada",
     "Área verde",
-    "15 árboles",
+    "11 árboles",
     "barda"
    ],
    "hecho": [
@@ -1696,17 +1696,15 @@
    ],
    "fuentes": [
     "OSM",
-    "Fotos",
     "Overture",
     "Plano",
+    "Fotos",
     "Meta/WRI"
    ],
    "falta": [
     "niveles de «Salones»",
-    "fachada de «Salones»",
     "niveles de «Muro de escalada»",
     "fachada de «Muro de escalada»",
-    "fachada de «Salones y Recursos Financieros»",
     "uso de la construcción sin identificar",
     "niveles de «Laboratorios 13, módulo 1»",
     "fachada de «Laboratorios 13, módulo 1»"
@@ -2141,21 +2139,19 @@
     50.04
    ],
    "edificado": 0.63,
-   "arboles": 1,
+   "arboles": 0,
    "autos": 0,
    "hay": [
     "Análisis Clínicos, Servicio Médico y Dental",
     "Fisiología y Morfología",
     "Pagaduría",
-    "Área verde",
-    "1 árbol"
+    "Área verde"
    ],
    "hecho": [
     "volumen de 2 niveles con ventana corrida",
     "volumen de 3 niveles con retícula de marcos",
     "volumen de 3 niveles con ventana corrida",
-    "césped",
-    "copas con altura medida"
+    "césped"
    ],
    "fuentes": [
     "OSM",
@@ -2229,7 +2225,6 @@
     "niveles de «Escalera de caracol del edificio 4»",
     "niveles de «Edificio de Gobierno»",
     "fachada de «Edificio de Gobierno»",
-    "fachada de «Salones y Recursos Financieros»",
     "niveles de «Cafetería»",
     "fachada de «Cafetería»"
    ]
@@ -2294,10 +2289,8 @@
     "niveles de «Cafetería»",
     "fachada de «Cafetería»",
     "niveles de «Salones»",
-    "fachada de «Salones»",
     "niveles de «Laboratorios 13, módulo 3»",
     "fachada de «Laboratorios 13, módulo 3»",
-    "fachada de «Gestión Escolar, Subdirecciones y salones»",
     "niveles de «Laboratorios 13, módulo 4»",
     "fachada de «Laboratorios 13, módulo 4»"
    ]
@@ -2379,7 +2372,6 @@
    ],
    "falta": [
     "niveles de «Salones»",
-    "fachada de «Salones»",
     "niveles de «Química Orgánica e Inorgánica»",
     "fachada de «Química Orgánica e Inorgánica»",
     "lugar exacto de sombrilla 1 mesa",
@@ -2646,12 +2638,12 @@
     85.45
    ],
    "edificado": 0.14,
-   "arboles": 23,
+   "arboles": 19,
    "autos": 0,
    "hay": [
     "Fisiología y Morfología",
     "Área verde",
-    "23 árboles",
+    "19 árboles",
     "barda"
    ],
    "hecho": [
@@ -2832,7 +2824,6 @@
     "fachada de «Cafetería»",
     "niveles de «Edificio de Gobierno»",
     "fachada de «Edificio de Gobierno»",
-    "fachada de «Gestión Escolar, Subdirecciones y salones»",
     "niveles de «Cuerpo circular junto al edificio 6»",
     "fachada de «Cuerpo circular junto al edificio 6»",
     "niveles de «Cuerpo entre Gobierno y Química»",
@@ -2862,13 +2853,13 @@
     88.7
    ],
    "edificado": 0.16,
-   "arboles": 19,
+   "arboles": 18,
    "autos": 0,
    "hay": [
     "Cuerpo entre Gobierno y Química",
     "Química Orgánica e Inorgánica",
     "Área verde",
-    "19 árboles",
+    "18 árboles",
     "barda"
    ],
    "hecho": [
@@ -3049,12 +3040,12 @@
     103.52
    ],
    "edificado": 0.08,
-   "arboles": 21,
+   "arboles": 20,
    "autos": 0,
    "hay": [
     "Reloj Checador",
     "Área verde",
-    "21 árboles",
+    "20 árboles",
     "barda"
    ],
    "hecho": [

@@ -30,7 +30,13 @@ Son errores internos del ajuste. Los contrastes posteriores ayudan a interpretar
 - **Z03–Z09, Z16–Z19 y Z27.** Se ajustaron el arcotecho, la velaria y la malla al norte de los módulos. Al oriente de la plaza hay dos hileras de casetas y cuatro pares de cubiertas. Se distinguen dos tonos rojizos y el resto claros. Se muestran los techos y apoyos esquemáticos sin asignar uso al interior. El Edificio 5 tiene bandas oscuras en la imagen de fecha incierta. Se conserva el retiro de paneles documentado por F3.
 - **Z22–Z23, Z28–Z29, Z34–Z38, Z42 y Z49–Z50.** Se ajustaron las casetas y la vereda del Edificio 1, se añadieron anexos al sur de Laboratorios Pesados, la cubierta frontal, árboles jóvenes y la losa de las dos canchas. El taller se asocia tentativamente a la cubierta larga del sureste y se distingue su anexo. Los colores de las azoteas 1–4 y 6–8 aproximan la mediana RGB de áreas despejadas en F4.
 
+## Revisión del 29 de diciembre de 2026
+
+Se miró la vista satelital de Google Maps y una foto publicada, sólo para comparar. Cambiaron tonos de techos, suelo y tezontle, los paneles del Edificio 5, la cubierta blanca de Pesados y los dientes de sierra de Ligeros. Google sigue sin ser fuente de posiciones: el andador techado, el kiosco y los cajones azules que se vieron ahí no se dibujaron.
+
 ## Pendientes
+
+- Colocar el andador techado, el kiosco y los cajones azules con un plano o una imagen de uso libre.
 
 - Deslinde legal del predio y conexión peatonal con la cafetería exterior.
 - Desniveles. El terreno se dibuja plano, aunque las fotos muestran terrazas.

@@ -919,39 +919,6 @@
    "giroY": -1.72
   },
   {
-   "id": "rotulo-ese",
-   "tipo": "rotulo",
-   "certeza": "aproximado",
-   "fuente": "Rótulo de orientación; no reproduce emblemas.",
-   "texto": "ESE",
-   "y": 8.4,
-   "ancho": 7,
-   "color": "#741d3c",
-   "p": [
-    49.73,
-    64.16
-   ],
-   "giroY": 1.46
-  },
-  {
-   "id": "rampa-posgrado",
-   "tipo": "volumen",
-   "certeza": "foto",
-   "fuente": "Fotografías de ese.ipn.mx (Conócenos, Instalaciones). Rampa azul en la entrada de Posgrado. Lugar y medidas aproximados.",
-   "nombre": "Rampa de Posgrado",
-   "p": [
-    -16.87,
-    -94.83
-   ],
-   "medidas": [
-    9,
-    1.5,
-    0.5
-   ],
-   "giro": -1.43,
-   "color": "#4d79a8"
-  },
-  {
    "id": "personas-andador",
    "tipo": "personas",
    "certeza": "decorativo",

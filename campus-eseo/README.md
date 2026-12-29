@@ -13,6 +13,8 @@ Escuela Superior de Enfermería y Obstetricia del IPN, en Prolongación de Carpi
 | [huellas-plano.json](huellas-plano.json) | Lo medido sobre el plano oficial. |
 | [arquitectura.json](arquitectura.json) | Piezas propias, con su certeza. |
 
+La [revisión de 175 zonas](../revision-100-zonas/eeo/registro.csv) del 29 de diciembre de 2026 comparó el modelo con la vista satelital de Google Maps y con Street View donde lo hay, sólo para mirar. La fachada, la azotea con pista y el nombre siguen fotos públicas y la vista satelital, con medidas estimadas.
+
 ## Qué es aproximado
 
 - **Niveles de Gobierno.** Los cuatro niveles se dedujeron de la superficie construida del plano. Los de Aulas sí están documentados.

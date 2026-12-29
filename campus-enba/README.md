@@ -2,6 +2,8 @@
 
 Croquis de la Escuela Nacional de Biblioteconomía y Archivonomía, en calzada Ticomán 645, Santa María Ticomán, Gustavo A. Madero, 07330, Ciudad de México. La escuela [pasó de la SEP al IPN en febrero de 2017](https://www.jornada.com.mx/2017/02/04/sociedad/031n2soc). Abrir [index.html](index.html) para consultar cada lugar en planta o en relieve, o el [visor de maquetas](../generador-planteles/Visor_planteles_autonomo.html) para verlo en 3D.
 
+La [revisión de 130 zonas](../revision-100-zonas/eba/registro.csv) del 29 de diciembre de 2026 comparó el modelo con la vista satelital de Google Maps y con Street View donde lo hay, sólo para mirar. Se añadieron la entrada con el nombre, la cubierta roja de la Biblioteca y los tragaluces de Gobierno.
+
 ## Fuentes
 
 - **Identificación, niveles y colores:** la página [Instalaciones de la ENBA](https://www.enba.ipn.mx/conocenos/instalaciones.html): croquis con los edificios A a E y fotos de fachadas, explanada y estacionamiento. Consulta del 24 de diciembre de 2026. Las imágenes no se guardan en el repositorio.

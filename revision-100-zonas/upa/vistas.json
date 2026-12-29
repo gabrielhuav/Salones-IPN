@@ -1,0 +1,26 @@
+{
+ "consulta": "2026-12-29",
+ "satelite": {
+  "imagen": "Airbus, 2026, en Google Maps",
+  "alto_m": 480,
+  "vistas": {
+   "S1": [
+    17.534801,
+    -91.994
+   ]
+  },
+  "nota": "Una sola vista abarca todo el plantel."
+ },
+ "calle": {},
+ "sin_cobertura": [],
+ "nota": "No se pidió Street View.",
+ "fotos": [
+  {
+   "sitio": "Bing Imágenes",
+   "busqueda": "UPIIP IPN Palenque edificios campus",
+   "fecha": "2026-12-29",
+   "se_vio": "Aulas de ladrillo naranja con columnas y techo blanco, y el abanico norte con muro terracota y armaduras oscuras",
+   "uso": "sólo para mirar; no se guardan"
+  }
+ ]
+}

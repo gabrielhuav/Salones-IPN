@@ -599,21 +599,21 @@ Cada fila conserva la numeración del registro original. Se cuentan los centros 
 | Z17 | — | 2 | — |
 | Z18 | — | 3 | — |
 | Z19 | — | 6 | — |
-| Z20 | — | 4 | — |
-| Z21 | — | 2 | — |
+| Z20 | deportes | 4 | — |
+| Z21 | osm-overture-535c703e-fd1f-43f0-ac72-d31757965137, osm-overture-a143d572-6cbd-4f7b-9b3b-bbbd0eb56907, osm-overture-ef05cc29-3252-4ace-951e-65ab227294d1 | 2 | — |
 | Z22 | edificio-b | 3 | — |
 | Z23 | — | 4 | — |
 | Z24 | — | 9 | — |
 | Z25 | — | 7 | — |
-| Z26 | bicentenario | 3 | — |
+| Z26 | bicentenario, bicentenario-oriente, osm-overture-fefdf21a-2395-43be-93d5-646fce0f8132 | 3 | — |
 | Z27 | — | 0 | — |
 | Z28 | edificio-a | 0 | — |
 | Z29 | — | 0 | — |
 | Z30 | — | 4 | — |
-| Z31 | — | 4 | — |
+| Z31 | bicentenario-poniente | 4 | — |
 | Z32 | — | 3 | — |
 | Z33 | — | 4 | — |
-| Z34 | — | 1 | — |
+| Z34 | cafeteria | 1 | — |
 | Z35 | — | 4 | — |
 | Z36 | — | 9 | — |
 | Z37 | gobierno | 1 | — |
@@ -624,12 +624,12 @@ Cada fila conserva la numeración del registro original. Se cuentan los centros 
 | Z42 | — | 9 | — |
 | Z43 | — | 8 | — |
 | Z44 | — | 8 | — |
-| Z45 | — | 6 | — |
+| Z45 | — | 3 | — |
 | Z46 | — | 1 | — |
 | Z47 | — | 10 | — |
 | Z48 | — | 4 | — |
 | Z49 | — | 4 | — |
-| Z50 | — | 7 | — |
+| Z50 | — | 5 | — |
 
 ## ENMyH
 
@@ -650,14 +650,14 @@ Cada fila conserva la numeración del registro original. Se cuentan los centros 
 | Z11 | — | 4 | — |
 | Z12 | — | 7 | — |
 | Z13 | — | 2 | — |
-| Z14 | — | 0 | — |
+| Z14 | aulas-30 | 0 | — |
 | Z15 | aulas-31, aulas-32 | 2 | — |
 | Z16 | — | 5 | — |
 | Z17 | — | 10 | — |
 | Z18 | — | 0 | — |
 | Z19 | — | 0 | — |
 | Z20 | — | 7 | — |
-| Z21 | — | 3 | — |
+| Z21 | — | 2 | — |
 | Z22 | cafeteria | 2 | — |
 | Z23 | — | 5 | — |
 | Z24 | — | 0 | — |
@@ -929,7 +929,7 @@ Cada fila conserva la numeración del registro original. Se cuentan los centros 
 | Z05 | — | 0 | — |
 | Z06 | edificio-a, edificio-c | 0 | — |
 | Z07 | — | 0 | — |
-| Z08 | — | 3 | — |
+| Z08 | — | 2 | — |
 | Z09 | — | 0 | — |
 | Z10 | — | 0 | — |
 | Z11 | — | 0 | — |
@@ -947,7 +947,7 @@ Cada fila conserva la numeración del registro original. Se cuentan los centros 
 | Z23 | edificio-k | 0 | — |
 | Z24 | — | 3 | — |
 | Z25 | — | 0 | — |
-| Z26 | — | 2 | — |
+| Z26 | — | 0 | — |
 | Z27 | — | 5 | — |
 | Z28 | — | 0 | — |
 | Z29 | — | 0 | — |
@@ -1005,7 +1005,7 @@ Cada fila conserva la numeración del registro original. Se cuentan los centros 
 | Z24 | — | 17 | — |
 | Z25 | — | 20 | — |
 | Z26 | edificio-43-1, edificio-44 | 4 | — |
-| Z27 | mini-muro, osm-overture-f522fc0a-6988-4a60-853c-864edeb81d4e | 15 | — |
+| Z27 | mini-muro, osm-overture-f522fc0a-6988-4a60-853c-864edeb81d4e | 11 | — |
 | Z28 | edificio-13-1, edificio-14, muro-escalada, osm-overture-db47abc4-7783-442e-8218-d7d5b7067b3d | 6 | — |
 | Z29 | edificio-31, edificio-39 | 22 | — |
 | Z30 | — | 25 | — |
@@ -1013,7 +1013,7 @@ Cada fila conserva la numeración del registro original. Se cuentan los centros 
 | Z32 | — | 15 | — |
 | Z33 | edificio-41, edificio-42-1, edificio-43-2 | 0 | — |
 | Z34 | edificio-18, edificio-19 | 11 | — |
-| Z35 | edificio-15 | 1 | — |
+| Z35 | edificio-15 | 0 | — |
 | Z36 | edificio-4, edificio-7, escalera-caracol | 3 | — |
 | Z37 | edificio-5, edificio-6, edificio-13-2, edificio-13-3, edificio-13-4 | 1 | — |
 | Z38 | edificio-12 | 4 | — |
@@ -1021,14 +1021,14 @@ Cada fila conserva la numeración del registro original. Se cuentan los centros 
 | Z40 | edificio-11 | 14 | — |
 | Z41 | edificio-16, edificio-17 | 20 | — |
 | Z42 | — | 25 | — |
-| Z43 | — | 23 | — |
+| Z43 | — | 19 | — |
 | Z44 | — | 14 | — |
 | Z45 | edificio-1 | 5 | — |
 | Z46 | cuerpo-circular | 0 | — |
-| Z47 | — | 19 | — |
+| Z47 | — | 18 | — |
 | Z48 | cuerpo-1-9, edificio-10 | 4 | — |
 | Z49 | edificio-2 | 23 | — |
-| Z50 | edificio-3 | 21 | — |
+| Z50 | edificio-3 | 20 | — |
 
 ## ESCA Santo Tomás
 
@@ -1096,7 +1096,7 @@ Cada fila conserva la numeración del registro original. Se cuentan los centros 
 | Z01 | biblioteca | 17 | — |
 | Z02 | — | 54 | — |
 | Z03 | osm-overture-9320f08c-9f8f-4e3f-9d07-f34339515341 | 54 | — |
-| Z04 | — | 52 | — |
+| Z04 | — | 50 | — |
 | Z05 | — | 86 | — |
 | Z06 | osm-overture-045974f1-2ec2-48e1-87ac-a33033b28c77, osm-overture-da19f40b-68a6-4187-8dda-bf9454f5b99c | 42 | — |
 | Z07 | osm-overture-072e232e-7f0c-4222-b94b-a3172bb04d4b, osm-overture-303f4b69-4913-4173-879b-d23107b85c90 | 20 | — |
@@ -1116,7 +1116,7 @@ Cada fila conserva la numeración del registro original. Se cuentan los centros 
 | Z21 | — | 0 | — |
 | Z22 | cafeteria, cafeteria-norte, cafeteria-sur | 8 | — |
 | Z23 | — | 0 | — |
-| Z24 | osm-derivado-frente-b, osm-overture-48a757e5-8546-4eee-ba01-125bc8acd744 | 33 | — |
+| Z24 | osm-overture-48a757e5-8546-4eee-ba01-125bc8acd744, osm-derivado-frente-b | 33 | — |
 | Z25 | — | 30 | — |
 | Z26 | osm-overture-086c85b6-703d-4945-9584-5dc64280d7dc | 29 | — |
 | Z27 | osm-overture-6b444f56-8051-4314-b7b6-69933ebc6d85, osm-overture-c76fae8a-af89-4de1-8ec6-ebfb98451e3a | 0 | — |

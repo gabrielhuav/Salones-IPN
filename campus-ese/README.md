@@ -13,6 +13,8 @@ Escuela Superior de Economía del IPN, en Plan de Agua Prieta, Casco de Santo To
 | [huellas-plano.json](huellas-plano.json) | Lo medido sobre el plano oficial. |
 | [arquitectura.json](arquitectura.json) | Piezas propias, con su certeza. |
 
+La [revisión de 127 zonas](../revision-100-zonas/esn/registro.csv) del 29 de diciembre de 2026 comparó el modelo con la vista satelital de Google Maps y con Street View donde lo hay, sólo para mirar. De ahí salen la fachada de Gobierno, Posgrado, las canchas y los tonos.
+
 ## Qué es aproximado
 
 - **Contorno norte.** OSM no incluye Posgrado en el predio; ese tramo sale del plano.

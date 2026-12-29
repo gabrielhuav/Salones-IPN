@@ -1,0 +1,21 @@
+{
+  "escuela": "UPIICSA",
+  "base": 100,
+  "zonas": 136,
+  "satelite": {
+    "visible": 135,
+    "parcial": 1,
+    "dudosa": 0,
+    "sin cobertura": 0
+  },
+  "street_view": {
+    "visible": 1,
+    "parcial": 6,
+    "dudosa": 0,
+    "sin cobertura": 129
+  },
+  "corregidas": 98,
+  "corregidas_forma": 42,
+  "corregidas_solo_tono": 56,
+  "pendientes": 19
+}

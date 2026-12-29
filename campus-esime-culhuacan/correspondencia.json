@@ -1,5 +1,6 @@
 {
   "fuente": "Dos láminas oficiales de la página Instalaciones de ESIME Culhuacán (consultadas el 23 de diciembre de 2026). El croquis numerado sólo coincide por nombre con OSM en la Biblioteca: sus edificios 1 a 9 siguen sin correspondencia segura. El mapa general (mapageneral.jpg) usa otros códigos y sí permite nombrar varias huellas por su posición; esas entradas llevan «fueraDelCroquis» y conservan su ID de OSM. OSM llama «Edificio 1», «Edificio 2» y «Edificio 3» a las tres barras de aulas.",
+  "tonosSuperficies": {"way/296585206": "#726d6b", "way/296585216": "#726d6b"},
   "edificios": [
     {"id": "edificio-10", "osm": ["way/174786401"], "pisos": 2, "pisosFuente": "Estimado; ni OSM ni el croquis dan niveles."},
     {"id": "osm-way-174786399", "osm": ["way/174786399"], "fueraDelCroquis": true, "nombre": "Edificio 1 · Aulas ICE", "corto": "60", "pisos": 4, "pisosFuente": "Cuatro niveles en la fotografía oficial de Instalaciones y por la sombra en la imagen aérea del 24 de febrero de 2025.", "nota": "Código 60 del mapa general."},

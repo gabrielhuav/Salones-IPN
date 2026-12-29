@@ -1,0 +1,21 @@
+{
+  "escuela": "ESIME Culhuacán",
+  "base": 100,
+  "zonas": 127,
+  "satelite": {
+    "visible": 126,
+    "parcial": 1,
+    "dudosa": 0,
+    "sin cobertura": 0
+  },
+  "street_view": {
+    "visible": 1,
+    "parcial": 4,
+    "dudosa": 0,
+    "sin cobertura": 122
+  },
+  "corregidas": 96,
+  "corregidas_forma": 24,
+  "corregidas_solo_tono": 72,
+  "pendientes": 16
+}

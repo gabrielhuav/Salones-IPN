@@ -1,0 +1,477 @@
+{
+ "edificios": {
+  "biblioteca": [
+   "Biblioteca triangular en la esquina norponiente.",
+   "Sin cambio."
+  ],
+  "cafeteria": [
+   "Cafetería en cruz de techo rojizo con domo cuadrado y toldo gris al oriente.",
+   "El tono se ajustó."
+  ],
+  "cafeteria-norte": [
+   "Brazo norte de la cafetería, rojizo.",
+   "El tono se ajustó."
+  ],
+  "cafeteria-sur": [
+   "Brazo sur de la cafetería, rojizo.",
+   "El tono se ajustó."
+  ],
+  "polifuncional": [
+   "Polifuncional: techo gris rosado; al oriente, paneles claros con tres paños altos de cristal oscuro a cada lado (fotos).",
+   "Se rehízo la fachada oriente con sus seis paños de cristal; el tono se ajustó. Pendiente: las otras fachadas."
+  ],
+  "polifuncional-oriente": [
+   "Cuerpo saliente claro con escudo y tres ventanas corridas (fotos).",
+   "Se rehízo más alto, con sus ventanas. Pendiente: el escudo no se copia."
+  ],
+  "polifuncional-poniente": [
+   "Cuerpo bajo de techo rojizo con equipos.",
+   "El tono se ajustó."
+  ],
+  "osm-derivado-frente-a": [
+   "Gobierno: techo gris con toldo claro al poniente.",
+   "El tono se ajustó. Se quitó el «sin identificar»: lleva el nombre del rótulo público del mapa. Pendiente: su fachada, sin foto."
+  ],
+  "osm-derivado-frente-b": [
+   "Remate rojizo al norte de Gobierno.",
+   "El tono se ajustó."
+  ],
+  "osm-overture-bae68c77-b5f3-4ee5-80e0-aa4ec3b7be82": [
+   "Laboratorios Ligeros 1: barra larga de techo rosado pardo.",
+   "El tono se ajustó. Se quitó el «sin identificar»: lleva el nombre del rótulo público del mapa. Pendiente: su fachada, sin foto."
+  ],
+  "osm-overture-9320f08c-9f8f-4e3f-9d07-f34339515341": [
+   "Aulas 2: barra de techo rosado pardo.",
+   "El tono se ajustó. Se quitó el «sin identificar»: lleva el nombre del rótulo público del mapa. Pendiente: su fachada, sin foto."
+  ],
+  "osm-overture-48a757e5-8546-4eee-ba01-125bc8acd744": [
+   "Aulas 1: barra de techo rosado pardo.",
+   "El tono se ajustó. Se quitó el «sin identificar»: lleva el nombre del rótulo público del mapa. Pendiente: su fachada, sin foto."
+  ],
+  "osm-overture-045974f1-2ec2-48e1-87ac-a33033b28c77": [
+   "Aulas 3: barra de techo gris pardo.",
+   "El tono se ajustó. Se quitó el «sin identificar»: lleva el nombre del rótulo público del mapa. Pendiente: su fachada, sin foto."
+  ],
+  "osm-overture-072e232e-7f0c-4222-b94b-a3172bb04d4b": [
+   "Aulas 4: barra de techo gris pardo.",
+   "El tono se ajustó. Se quitó el «sin identificar»: lleva el nombre del rótulo público del mapa. Pendiente: su fachada, sin foto."
+  ],
+  "osm-overture-008ea6ba-07ca-40ca-8b59-3be54c75e3e2": [
+   "Posgrado: barra larga de techo rojizo con una caseta clara, junto al estacionamiento oriente.",
+   "El tono se ajustó. Se quitó el «sin identificar»: lleva el nombre del rótulo público del mapa. Pendiente: su fachada, sin foto."
+  ],
+  "osm-overture-6b444f56-8051-4314-b7b6-69933ebc6d85": [
+   "Laboratorios Pesados 1: nave de techo blanco.",
+   "El tono se ajustó. Se quitó el «sin identificar»: lleva el nombre del rótulo público del mapa. Pendiente: su fachada, sin foto."
+  ],
+  "osm-overture-c76fae8a-af89-4de1-8ec6-ebfb98451e3a": [
+   "Nave de techo blanco igual a Pesados 1.",
+   "El tono se ajustó. Pendiente: confirmar su nombre."
+  ],
+  "osm-overture-5d33ed3f-c821-425a-8028-05425b81b79a": [
+   "Nave de lona clara de techo curvo, con aviones enfrente.",
+   "El tono se ajustó. Pendiente: su techo es curvo y en el modelo es plano."
+  ],
+  "osm-overture-4e460cd4-d991-404a-a9e5-ab9d499224de": [
+   "Barra larga de techo rojizo al oriente del canal.",
+   "El tono se ajustó. Pendiente: su nombre."
+  ],
+  "osm-overture-bbdcc4e4-a18b-4988-8d24-30373cfbc108": [
+   "Barra del extremo nororiente, con vigas claras sobre el techo.",
+   "El tono se ajustó. Pendiente: su nombre y las vigas."
+  ],
+  "osm-overture-5ff5436c-6185-431d-82c8-8313b03f6c7b": [
+   "Cuerpo bajo rojizo pegado a Gobierno.",
+   "El tono se ajustó."
+  ],
+  "osm-overture-a9a52004-28a1-40b8-842b-189a8beb693c": [
+   "Gimnasio: construcción chica junto a las canchas.",
+   "El tono se ajustó. Se quitó el «sin identificar»: lleva el nombre del rótulo público del mapa. Pendiente: su fachada, sin foto."
+  ],
+  "osm-overture-0ea2ac1d-57fb-4c8f-a922-c8fc14f79f5d": [
+   "Cuarto rojizo al norte de las naves.",
+   "El tono se ajustó."
+  ],
+  "osm-overture-086c85b6-703d-4945-9584-5dc64280d7dc": [
+   "Construcción chica.",
+   "Sin cambio. Pendiente: su uso."
+  ],
+  "osm-overture-303f4b69-4913-4173-879b-d23107b85c90": [
+   "Construcción chica.",
+   "Sin cambio. Pendiente: su uso."
+  ],
+  "osm-overture-798b6908-7a11-4b08-a8d3-7c740879e623": [
+   "Construcción chica.",
+   "Sin cambio. Pendiente: su uso."
+  ],
+  "osm-overture-8853a2fa-114e-451b-a536-98b4cbeb1bbf": [
+   "Construcción chica.",
+   "Sin cambio. Pendiente: su uso."
+  ],
+  "osm-overture-695752b2-0d4a-4468-8be5-5b4720149817": [
+   "Construcción chica.",
+   "Sin cambio. Pendiente: su uso."
+  ],
+  "osm-overture-bcfde600-2768-4a8e-98b8-bf98a769f05f": [
+   "Construcción chica.",
+   "Sin cambio. Pendiente: su uso."
+  ],
+  "osm-overture-bebd02bd-ff16-424e-a89e-e46519ef2446": [
+   "Construcción chica.",
+   "Sin cambio. Pendiente: su uso."
+  ],
+  "osm-overture-da19f40b-68a6-4187-8dda-bf9454f5b99c": [
+   "Construcción chica.",
+   "Sin cambio. Pendiente: su uso."
+  ],
+  "osm-overture-ebbd840e-942a-459d-a146-8e37874c36e4": [
+   "Construcción chica.",
+   "Sin cambio. Pendiente: su uso."
+  ],
+  "osm-overture-f5f516af-8e64-467d-a083-af562354e03d": [
+   "Construcción chica.",
+   "Sin cambio. Pendiente: su uso."
+  ],
+  "osm-overture-f9bc116b-7914-4334-a757-db810177a526": [
+   "Construcción chica.",
+   "Sin cambio. Pendiente: su uso."
+  ]
+ },
+ "caminos": [],
+ "superficies": {},
+ "lugares": [
+  {
+   "punto": [
+    -132,
+    -26.5
+   ],
+   "poligono": [
+    [
+     -141,
+     -34
+    ],
+    [
+     -122,
+     -34
+    ],
+    [
+     -122,
+     -18
+    ],
+    [
+     -141,
+     -18
+    ]
+   ],
+   "nota": [
+    "Letras blancas UPIIG sobre el pasto (satélite y fotos).",
+    "Se añadieron las letras con su base."
+   ]
+  },
+  {
+   "punto": [
+    -229,
+    159
+   ],
+   "poligono": [
+    [
+     -263,
+     82
+    ],
+    [
+     -181,
+     84
+    ],
+    [
+     -196,
+     238
+    ],
+    [
+     -276,
+     232
+    ]
+   ],
+   "nota": [
+    "Campo de pasto ovalado con pista de tierra y dos porterías.",
+    "Se añadió el campo en lugar del terreno despejado; el tono de la pista se ajustó."
+   ]
+  },
+  {
+   "punto": [
+    172,
+    -70
+   ],
+   "poligono": [
+    [
+     126,
+     -104
+    ],
+    [
+     194,
+     -104
+    ],
+    [
+     194,
+     -30
+    ],
+    [
+     126,
+     -52
+    ]
+   ],
+   "nota": [
+    "Tres aviones y una avioneta sobre el pasto y frente a la nave de lona.",
+    "Se añadieron cuatro aviones de forma simplificada. Pendiente: su modelo."
+   ]
+  },
+  {
+   "punto": [
+    100,
+    -42
+   ],
+   "poligono": [
+    [
+     37,
+     -62
+    ],
+    [
+     164,
+     -40
+    ],
+    [
+     162,
+     -24
+    ],
+    [
+     36,
+     -43
+    ]
+   ],
+   "nota": [
+    "Estacionamiento principal lleno, en varias hileras.",
+    "Se añadieron las hileras de autos; el tono se ajustó."
+   ]
+  },
+  {
+   "punto": [
+    260,
+    -12
+   ],
+   "poligono": [
+    [
+     182,
+     -26
+    ],
+    [
+     336,
+     -2
+    ],
+    [
+     334,
+     4
+    ],
+    [
+     182,
+     -20
+    ]
+   ],
+   "nota": [
+    "Estacionamiento largo junto a la avenida, lleno.",
+    "Se añadieron los autos; el tono se ajustó."
+   ]
+  },
+  {
+   "punto": [
+    247,
+    -94
+   ],
+   "poligono": [
+    [
+     229,
+     -40
+    ],
+    [
+     244,
+     -150
+    ],
+    [
+     266,
+     -150
+    ],
+    [
+     250,
+     -34
+    ]
+   ],
+   "nota": [
+    "Estacionamiento oriente en anillo, lleno.",
+    "Se añadieron más autos."
+   ]
+  },
+  {
+   "punto": [
+    -37,
+    -130
+   ],
+   "poligono": [
+    [
+     -62,
+     -60
+    ],
+    [
+     -36,
+     -60
+    ],
+    [
+     -12,
+     -200
+    ],
+    [
+     -44,
+     -200
+    ]
+   ],
+   "nota": [
+    "Canal con hileras de árboles de copa en punta en las dos orillas.",
+    "Se añadieron dos hileras de quince árboles. Pendiente: el número real."
+   ]
+  },
+  {
+   "punto": [
+    -207,
+    -183
+   ],
+   "nota": [
+    "Velaria blanca al sur de la biblioteca.",
+    "Se añadió la velaria en lugar de una mancha en el piso."
+   ]
+  },
+  {
+   "punto": [
+    48,
+    -162
+   ],
+   "nota": [
+    "Dos lonas blancas en un jardín.",
+    "Se añadieron las dos lonas."
+   ]
+  },
+  {
+   "punto": [
+    -87,
+    -166
+   ],
+   "poligono": [
+    [
+     -103,
+     -194
+    ],
+    [
+     -62,
+     -189
+    ],
+    [
+     -69,
+     -139
+    ],
+    [
+     -110,
+     -144
+    ]
+   ],
+   "nota": [
+    "Patio gris grande con asta y jardinera al sur.",
+    "Sin cambio."
+   ]
+  },
+  {
+   "punto": [
+    -126,
+    144
+   ],
+   "poligono": [
+    [
+     -146,
+     126
+    ],
+    [
+     -104,
+     126
+    ],
+    [
+     -104,
+     166
+    ],
+    [
+     -146,
+     166
+    ]
+   ],
+   "nota": [
+    "Dos canchas azul violeta.",
+    "Sin cambio."
+   ]
+  },
+  {
+   "punto": [
+    -94,
+    79
+   ],
+   "poligono": [
+    [
+     -117,
+     61
+    ],
+    [
+     -72,
+     61
+    ],
+    [
+     -72,
+     95
+    ],
+    [
+     -117,
+     95
+    ]
+   ],
+   "nota": [
+    "Estacionamiento surponiente.",
+    "Sin cambio."
+   ]
+  },
+  {
+   "punto": [
+    310,
+    -80
+   ],
+   "poligono": [
+    [
+     270,
+     -160
+    ],
+    [
+     378,
+     -160
+    ],
+    [
+     378,
+     -10
+    ],
+    [
+     270,
+     -20
+    ]
+   ],
+   "nota": [
+    "Terreno de pasto con arbustos al oriente.",
+    "Sin cambio."
+   ]
+  }
+ ],
+ "arbolado": "Copas densas: el suelo casi no se ve desde arriba.",
+ "arboles": "Árboles sueltos sobre pasto o tierra.",
+ "claro": "Suelo despejado: pasto, andador o pavimento, sin construcciones.",
+ "calle": [],
+ "zonas": {}
+}

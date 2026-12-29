@@ -2,6 +2,8 @@
 
 Croquis de la Escuela Superior de Turismo, en Miguel Bernard 39, Gustavo A. Madero, 07630, Ciudad de México. Abrir [index.html](index.html) para consultar cada lugar en planta o en relieve, o el [visor de maquetas](../generador-planteles/Visor_planteles_autonomo.html) para verlo en 3D.
 
+La [revisión de 139 zonas](../revision-100-zonas/etu/registro.csv) del 29 de diciembre de 2026 comparó el modelo con la vista satelital de Google Maps y con Street View donde lo hay, sólo para mirar. Se rehicieron el Edificio A con sus dos patios, el frente de Gobierno, la plaza y las cuatro canchas de basquetbol.
+
 ## Fuentes
 
 - **Identificación, niveles y colores:** la página [Instalaciones de la EST](https://www.est.ipn.mx/conocenos/instalaciones.html): plano oficial 2024 con 15 lugares numerados, fotos y descripción por piso. Consulta del 24 de diciembre de 2026. Las imágenes no se guardan en el repositorio.

@@ -1,0 +1,34 @@
+{
+ "consulta": "2026-12-29",
+ "satelite": {
+  "imagen": "Airbus, CNES y Maxar, 2026, en Google Maps",
+  "alto_m": 251,
+  "vistas": {
+   "S1": [
+    21.014904,
+    -101.503903
+   ],
+   "S2": [
+    21.0152,
+    -101.501296
+   ],
+   "S3": [
+    21.014302,
+    -101.502903
+   ]
+  },
+  "nota": "S1 y S2 abarcan 251 m; S3, todo el plantel, 501 m."
+ },
+ "calle": {},
+ "sin_cobertura": [],
+ "nota": "No se pidió Street View: la escuela se ve mejor en las fotos publicadas.",
+ "fotos": [
+  {
+   "sitio": "Bing Imágenes",
+   "busqueda": "UPIIG IPN Silao Guanajuato edificio campus",
+   "fecha": "2026-12-29",
+   "se_vio": "Dos fotos de la fachada oriente del Polifuncional con las letras UPIIG",
+   "uso": "sólo para mirar; no se guardan"
+  }
+ ]
+}

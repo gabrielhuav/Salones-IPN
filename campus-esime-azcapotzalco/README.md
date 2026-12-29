@@ -6,6 +6,8 @@ La [revisión de 100 zonas](CONTRASTE_MAPS_100_ZONAS.md) documenta las referenci
 
 La [revisión de 50 zonas del 24 de diciembre](REVISION_50_ZONAS_2026-12-24.md) describe el detalle del modelo 3D: qué se observó, qué es aproximado y qué falta decidir.
 
+La [revisión de 118 zonas](../revision-100-zonas/eaz/registro.csv) del 29 de diciembre de 2026 comparó el modelo con la vista satelital de Google Maps y con Street View donde lo hay, sólo para mirar.
+
 ## Fuentes
 
 - El IPN rotula los edificios, las dos entradas, los estacionamientos y los servicios en su lámina de instalaciones. Se interpretaron sus posiciones relativas y se simplificaron las siluetas para dibujar una planta propia. El 10 se encuentra entre el 4 y el 5. El 7 se sitúa junto a las aulas prefabricadas. [Croquis ilustrado de ESIME Azcapotzalco](https://www.esimeazc.ipn.mx/assets/files/esimeazc/img/instalaciones/mapa33.jpg).

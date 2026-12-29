@@ -1,329 +1,1193 @@
 {
-  "ESC": {
-    "nombre": "ESCOM",
-    "carpeta": "campus-escom",
-    "importantes": [
-      {
-        "nombre": "Explanada",
-        "poligono": [
-          [
-            -9.487,
-            -47.229
-          ],
-          [
-            29.779,
-            -29.041
-          ],
-          [
-            14.354,
-            4.218
-          ],
-          [
-            -24.915,
-            -13.69
-          ]
-        ]
-      },
-      {
-        "nombre": "Portada de Laboratorios",
-        "centro": [
-          -6,
-          -5
-        ],
-        "radio": 11
-      },
-      {
-        "nombre": "Gobierno, frente a la explanada",
-        "centro": [
-          9,
-          -44
-        ],
-        "radio": 13
-      },
-      {
-        "nombre": "Acceso principal",
-        "centro": [
-          63.2,
-          -36.6
-        ],
-        "radio": 13
-      },
-      {
-        "nombre": "Acceso del estacionamiento de Gobierno",
-        "centro": [
-          140,
-          -68.1
-        ],
-        "radio": 13
-      },
-      {
-        "nombre": "Acceso de la cafetería",
-        "centro": [
-          -118.7,
-          95.7
-        ],
-        "radio": 13
-      }
+ "ESC": {
+  "nombre": "ESCOM",
+  "carpeta": "campus-escom",
+  "importantes": [
+   {
+    "nombre": "Explanada",
+    "poligono": [
+     [
+      -9.487,
+      -47.229
+     ],
+     [
+      29.779,
+      -29.041
+     ],
+     [
+      14.354,
+      4.218
+     ],
+     [
+      -24.915,
+      -13.69
+     ]
     ]
-  },
-  "EQE": {
-    "nombre": "ESIQIE",
-    "carpeta": "campus-esiqie",
-    "importantes": [
-      {
-        "nombre": "Biblioteca",
-        "centro": [
-          82,
-          -65
-        ],
-        "radio": 18
-      },
-      {
-        "nombre": "Jardín entre los edificios 8 y 7",
-        "poligono": [
-          [
-            -72,
-            -28
-          ],
-          [
-            14,
-            -12
-          ],
-          [
-            10,
-            6
-          ],
-          [
-            -76,
-            -10
-          ]
-        ]
-      },
-      {
-        "nombre": "Fachada del Edificio Z",
-        "centro": [
-          52,
-          60
-        ],
-        "radio": 18
-      },
-      {
-        "nombre": "Acceso poniente",
-        "centro": [
-          -181.8,
-          79.4
-        ],
-        "radio": 14
-      }
+   },
+   {
+    "nombre": "Portada de Laboratorios",
+    "centro": [
+     -6,
+     -5
+    ],
+    "radio": 11
+   },
+   {
+    "nombre": "Gobierno, frente a la explanada",
+    "centro": [
+     9,
+     -44
+    ],
+    "radio": 13
+   },
+   {
+    "nombre": "Acceso principal",
+    "centro": [
+     63.2,
+     -36.6
+    ],
+    "radio": 13
+   },
+   {
+    "nombre": "Acceso del estacionamiento de Gobierno",
+    "centro": [
+     140,
+     -68.1
+    ],
+    "radio": 13
+   },
+   {
+    "nombre": "Acceso de la cafetería",
+    "centro": [
+     -118.7,
+     95.7
+    ],
+    "radio": 13
+   }
+  ]
+ },
+ "EQE": {
+  "nombre": "ESIQIE",
+  "carpeta": "campus-esiqie",
+  "importantes": [
+   {
+    "nombre": "Biblioteca",
+    "centro": [
+     82,
+     -65
+    ],
+    "radio": 18
+   },
+   {
+    "nombre": "Jardín entre los edificios 8 y 7",
+    "poligono": [
+     [
+      -72,
+      -28
+     ],
+     [
+      14,
+      -12
+     ],
+     [
+      10,
+      6
+     ],
+     [
+      -76,
+      -10
+     ]
     ]
-  },
-  "EMZ": {
-    "nombre": "ESIME Zacatenco",
-    "carpeta": "campus-esime-zacatenco",
-    "importantes": [
-      {
-        "nombre": "Plaza entre los edificios 2 y 3",
-        "poligono": [
-          [
-            -110,
-            6
-          ],
-          [
-            -20,
-            14
-          ],
-          [
-            -24,
-            30
-          ],
-          [
-            -114,
-            24
-          ]
-        ]
-      },
-      {
-        "nombre": "Fachada del Edificio Z",
-        "centro": [
-          14,
-          20
-        ],
-        "radio": 18
-      },
-      {
-        "nombre": "Acceso oriente",
-        "centro": [
-          167.7,
-          131.5
-        ],
-        "radio": 16
-      },
-      {
-        "nombre": "Laboratorios Pesados 1",
-        "centro": [
-          56,
-          140
-        ],
-        "radio": 18
-      }
+   },
+   {
+    "nombre": "Fachada del Edificio Z",
+    "centro": [
+     52,
+     60
+    ],
+    "radio": 18
+   },
+   {
+    "nombre": "Acceso poniente",
+    "centro": [
+     -181.8,
+     79.4
+    ],
+    "radio": 14
+   }
+  ]
+ },
+ "EMZ": {
+  "nombre": "ESIME Zacatenco",
+  "carpeta": "campus-esime-zacatenco",
+  "importantes": [
+   {
+    "nombre": "Plaza entre los edificios 2 y 3",
+    "poligono": [
+     [
+      -110,
+      6
+     ],
+     [
+      -20,
+      14
+     ],
+     [
+      -24,
+      30
+     ],
+     [
+      -114,
+      24
+     ]
     ]
-  },
-  "EIT": {
-    "nombre": "ESIT",
-    "carpeta": "campus-esit",
-    "importantes": [
-      {
-        "nombre": "Entrada principal",
-        "centro": [
-          33,
-          34
-        ],
-        "radio": 9
-      },
-      {
-        "nombre": "Fachada principal",
-        "centro": [
-          27,
-          -5
-        ],
-        "radio": 10
-      },
-      {
-        "nombre": "Aulas externas del poniente",
-        "centro": [
-          -35,
-          8
-        ],
-        "radio": 9
-      }
-    ]
-  },
-  "EFM": {
-    "nombre": "ESFM",
-    "carpeta": "campus-esfm",
-    "importantes": [
-      {
-        "nombre": "Biblioteca",
-        "centro": [
-          65,
-          6
-        ],
-        "radio": 18
-      },
-      {
-        "nombre": "Frente del Edificio 9",
-        "centro": [
-          -28,
-          -12
-        ],
-        "radio": 17
-      },
-      {
-        "nombre": "Acceso poniente",
-        "centro": [
-          -92,
-          -78
-        ],
-        "radio": 14
-      }
-    ]
-  },
-  "EIA": {
-    "nombre": "ESIA Zacatenco",
-    "carpeta": "campus-esia-zacatenco",
-    "importantes": [
-      {
-        "nombre": "Explanada principal",
-        "centro": [
-          82,
-          115
-        ],
-        "radio": 24
-      },
-      {
-        "nombre": "Edificio de Gobierno",
-        "centro": [
-          7,
-          36
-        ],
-        "radio": 20
-      },
-      {
-        "nombre": "Explanada de Posgrado",
-        "centro": [
-          -75,
-          -108
-        ],
-        "radio": 22
-      },
-      {
-        "nombre": "Biblioteca",
-        "centro": [
-          -215,
-          60
-        ],
-        "radio": 18
-      }
-    ]
-  },
-  "ENZ": {
-    "nombre": "ENCB Zacatenco",
-    "carpeta": "campus-encb-zacatenco",
-    "importantes": [
-      {
-        "nombre": "Entrada principal",
-        "centro": [
-          -72,
-          134
-        ],
-        "radio": 18
-      },
-      {
-        "nombre": "Plancha de usos múltiples",
-        "centro": [
-          8,
-          -19
-        ],
-        "radio": 18
-      },
-      {
-        "nombre": "Aulas provisionales",
-        "centro": [
-          58,
-          -60
-        ],
-        "radio": 20
-      },
-      {
-        "nombre": "Cafetería y palapas",
-        "centro": [
-          4,
-          108
-        ],
-        "radio": 16
-      }
-    ]
-  },
-  "UPM": {
-    "nombre": "UPIEM",
-    "carpeta": "campus-upiem",
-    "importantes": [
-      {
-        "nombre": "Acceso",
-        "centro": [
-          -34,
-          42
-        ],
-        "radio": 9
-      },
-      {
-        "nombre": "Patio",
-        "centro": [
-          33,
-          -10
-        ],
-        "radio": 8
-      }
-    ]
-  }
+   },
+   {
+    "nombre": "Fachada del Edificio Z",
+    "centro": [
+     14,
+     20
+    ],
+    "radio": 18
+   },
+   {
+    "nombre": "Acceso oriente",
+    "centro": [
+     167.7,
+     131.5
+    ],
+    "radio": 16
+   },
+   {
+    "nombre": "Laboratorios Pesados 1",
+    "centro": [
+     56,
+     140
+    ],
+    "radio": 18
+   }
+  ]
+ },
+ "EIT": {
+  "nombre": "ESIT",
+  "carpeta": "campus-esit",
+  "importantes": [
+   {
+    "nombre": "Entrada principal",
+    "centro": [
+     33,
+     34
+    ],
+    "radio": 9
+   },
+   {
+    "nombre": "Fachada principal",
+    "centro": [
+     27,
+     -5
+    ],
+    "radio": 10
+   },
+   {
+    "nombre": "Aulas externas del poniente",
+    "centro": [
+     -35,
+     8
+    ],
+    "radio": 9
+   }
+  ]
+ },
+ "EFM": {
+  "nombre": "ESFM",
+  "carpeta": "campus-esfm",
+  "importantes": [
+   {
+    "nombre": "Biblioteca",
+    "centro": [
+     65,
+     6
+    ],
+    "radio": 18
+   },
+   {
+    "nombre": "Frente del Edificio 9",
+    "centro": [
+     -28,
+     -12
+    ],
+    "radio": 17
+   },
+   {
+    "nombre": "Acceso poniente",
+    "centro": [
+     -92,
+     -78
+    ],
+    "radio": 14
+   }
+  ]
+ },
+ "EIA": {
+  "nombre": "ESIA Zacatenco",
+  "carpeta": "campus-esia-zacatenco",
+  "importantes": [
+   {
+    "nombre": "Explanada principal",
+    "centro": [
+     82,
+     115
+    ],
+    "radio": 24
+   },
+   {
+    "nombre": "Edificio de Gobierno",
+    "centro": [
+     7,
+     36
+    ],
+    "radio": 20
+   },
+   {
+    "nombre": "Explanada de Posgrado",
+    "centro": [
+     -75,
+     -108
+    ],
+    "radio": 22
+   },
+   {
+    "nombre": "Biblioteca",
+    "centro": [
+     -215,
+     60
+    ],
+    "radio": 18
+   }
+  ]
+ },
+ "ENZ": {
+  "nombre": "ENCB Zacatenco",
+  "carpeta": "campus-encb-zacatenco",
+  "importantes": [
+   {
+    "nombre": "Entrada principal",
+    "centro": [
+     -72,
+     134
+    ],
+    "radio": 18
+   },
+   {
+    "nombre": "Plancha de usos múltiples",
+    "centro": [
+     8,
+     -19
+    ],
+    "radio": 18
+   },
+   {
+    "nombre": "Aulas provisionales",
+    "centro": [
+     58,
+     -60
+    ],
+    "radio": 20
+   },
+   {
+    "nombre": "Cafetería y palapas",
+    "centro": [
+     4,
+     108
+    ],
+    "radio": 16
+   }
+  ]
+ },
+ "UPM": {
+  "nombre": "UPIEM",
+  "carpeta": "campus-upiem",
+  "importantes": [
+   {
+    "nombre": "Acceso",
+    "centro": [
+     -34,
+     42
+    ],
+    "radio": 9
+   },
+   {
+    "nombre": "Patio",
+    "centro": [
+     33,
+     -10
+    ],
+    "radio": 8
+   }
+  ]
+ },
+ "ECS": {
+  "nombre": "ESCA Santo Tomás",
+  "carpeta": "campus-esca-santo-tomas",
+  "importantes": [
+   {
+    "nombre": "Acceso por Manuel Carpio",
+    "centro": [
+     -84,
+     74
+    ],
+    "radio": 9
+   },
+   {
+    "nombre": "Frente del Edificio C",
+    "centro": [
+     -22,
+     48
+    ],
+    "radio": 24
+   },
+   {
+    "nombre": "Auditorio y jardín",
+    "centro": [
+     -42,
+     -9
+    ],
+    "radio": 18
+   },
+   {
+    "nombre": "Patio de D y E",
+    "centro": [
+     -22,
+     -66
+    ],
+    "radio": 14
+   }
+  ]
+ },
+ "ENS": {
+  "nombre": "ENCB Santo Tomás",
+  "carpeta": "campus-encb-santo-tomas",
+  "importantes": [
+   {
+    "nombre": "Entrada principal",
+    "centro": [
+     -83,
+     115
+    ],
+    "radio": 12
+   },
+   {
+    "nombre": "Frente de Gobierno",
+    "centro": [
+     -85,
+     78
+    ],
+    "radio": 24
+   },
+   {
+    "nombre": "Patio central",
+    "centro": [
+     -72,
+     45
+    ],
+    "radio": 20
+   }
+  ]
+ },
+ "EME": {
+  "nombre": "ESM Santo Tomás",
+  "carpeta": "campus-esm",
+  "importantes": [
+   {
+    "nombre": "Entrada de Gobierno",
+    "centro": [
+     -74,
+     18
+    ],
+    "radio": 16
+   },
+   {
+    "nombre": "Auditorio y jardín",
+    "centro": [
+     0,
+     -10
+    ],
+    "radio": 20
+   },
+   {
+    "nombre": "Entrada principal",
+    "centro": [
+     -100,
+     53
+    ],
+    "radio": 9
+   }
+  ]
+ },
+ "EEO": {
+  "nombre": "ESEO Santo Tomás",
+  "carpeta": "campus-eseo",
+  "importantes": [
+   {
+    "nombre": "Frente de Gobierno",
+    "centro": [
+     -16,
+     28
+    ],
+    "radio": 18
+   },
+   {
+    "nombre": "Acceso",
+    "centro": [
+     -46,
+     42
+    ],
+    "radio": 9
+   },
+   {
+    "nombre": "Kiosco y canchas",
+    "centro": [
+     42,
+     -6
+    ],
+    "radio": 14
+   }
+  ]
+ },
+ "ESN": {
+  "nombre": "ESE Santo Tomás",
+  "carpeta": "campus-ese",
+  "importantes": [
+   {
+    "nombre": "Entrada de Gobierno",
+    "centro": [
+     52,
+     64
+    ],
+    "radio": 10
+   },
+   {
+    "nombre": "Canchas",
+    "centro": [
+     -24,
+     -61
+    ],
+    "radio": 12
+   },
+   {
+    "nombre": "Andador techado",
+    "centro": [
+     -8,
+     5
+    ],
+    "radio": 14
+   },
+   {
+    "nombre": "Posgrado",
+    "centro": [
+     -22,
+     -95
+    ],
+    "radio": 9
+   }
+  ]
+ },
+ "CST": {
+  "nombre": "CICS Santo Tomás",
+  "carpeta": "campus-cics-santo-tomas",
+  "importantes": [
+   {
+    "nombre": "Entrada con siglas",
+    "centro": [
+     -52,
+     48
+    ],
+    "radio": 9
+   },
+   {
+    "nombre": "Patio con emblema",
+    "centro": [
+     -34.6,
+     45.8
+    ],
+    "radio": 9
+   },
+   {
+    "nombre": "Cancha",
+    "centro": [
+     -27,
+     8
+    ],
+    "radio": 13
+   }
+  ]
+ },
+ "ETI": {
+  "nombre": "ESIA Ticomán",
+  "carpeta": "campus-esia-ticoman",
+  "importantes": [
+   {
+    "nombre": "Plaza y Gobierno",
+    "centro": [
+     -6,
+     6
+    ],
+    "radio": 26
+   },
+   {
+    "nombre": "Acceso peatonal",
+    "centro": [
+     40,
+     -10
+    ],
+    "radio": 10
+   },
+   {
+    "nombre": "Canchas",
+    "centro": [
+     57,
+     79
+    ],
+    "radio": 14
+   }
+  ]
+ },
+ "ETU": {
+  "nombre": "EST Ticomán",
+  "carpeta": "campus-est",
+  "importantes": [
+   {
+    "nombre": "Plaza y Gobierno",
+    "centro": [
+     -40,
+     30
+    ],
+    "radio": 24
+   },
+   {
+    "nombre": "Edificio A",
+    "centro": [
+     0,
+     -2
+    ],
+    "radio": 16
+   },
+   {
+    "nombre": "Canchas de basquetbol",
+    "centro": [
+     19,
+     -117
+    ],
+    "radio": 14
+   }
+  ]
+ },
+ "EMH": {
+  "nombre": "ENMyH",
+  "carpeta": "campus-enmyh",
+  "importantes": [
+   {
+    "nombre": "Edificio A y plazoleta",
+    "centro": [
+     52,
+     42
+    ],
+    "radio": 20
+   },
+   {
+    "nombre": "Entrada",
+    "centro": [
+     -88,
+     152
+    ],
+    "radio": 10
+   },
+   {
+    "nombre": "Biblioteca y Gimnasio",
+    "centro": [
+     -28,
+     82
+    ],
+    "radio": 13
+   }
+  ]
+ },
+ "EBA": {
+  "nombre": "ENBA",
+  "carpeta": "campus-enba",
+  "importantes": [
+   {
+    "nombre": "Entrada",
+    "centro": [
+     -50,
+     76
+    ],
+    "radio": 9
+   },
+   {
+    "nombre": "Biblioteca y explanada",
+    "centro": [
+     24,
+     -68
+    ],
+    "radio": 12
+   }
+  ]
+ },
+ "EMT": {
+  "nombre": "ESIME Ticomán",
+  "carpeta": "campus-esime-ticoman",
+  "importantes": [
+   {
+    "nombre": "Plaza entre B y C",
+    "centro": [
+     -14,
+     81
+    ],
+    "radio": 14
+   },
+   {
+    "nombre": "Biblioteca y explanada",
+    "centro": [
+     66,
+     56
+    ],
+    "radio": 18
+   },
+   {
+    "nombre": "Entrada de calzada Ticomán",
+    "centro": [
+     99,
+     -68
+    ],
+    "radio": 10
+   },
+   {
+    "nombre": "Hangar y Boeing 727",
+    "centro": [
+     -90,
+     58
+    ],
+    "radio": 18
+   },
+   {
+    "nombre": "Gobierno",
+    "centro": [
+     10,
+     26
+    ],
+    "radio": 14
+   }
+  ]
+ },
+ "EAZ": {
+  "nombre": "ESIME Azcapotzalco",
+  "carpeta": "campus-esime-azcapotzalco",
+  "importantes": [
+   {
+    "nombre": "Entrada principal",
+    "centro": [
+     -36,
+     -128
+    ],
+    "radio": 13
+   },
+   {
+    "nombre": "Patio de la torre",
+    "centro": [
+     -72,
+     -115
+    ],
+    "radio": 12
+   },
+   {
+    "nombre": "Edificio 1 y su plaza",
+    "centro": [
+     30,
+     -98
+    ],
+    "radio": 17
+   },
+   {
+    "nombre": "Edificio 10",
+    "centro": [
+     -85,
+     72
+    ],
+    "radio": 14
+   },
+   {
+    "nombre": "Patio entre 5 y 6",
+    "centro": [
+     -20,
+     68
+    ],
+    "radio": 12
+   }
+  ]
+ },
+ "ECU": {
+  "nombre": "ESIME Culhuacán",
+  "carpeta": "campus-esime-culhuacan",
+  "importantes": [
+   {
+    "nombre": "Plaza cívica y Gobierno",
+    "centro": [
+     76,
+     198
+    ],
+    "radio": 24
+   },
+   {
+    "nombre": "Biblioteca y jardín",
+    "centro": [
+     0,
+     52
+    ],
+    "radio": 18
+   },
+   {
+    "nombre": "Entrada de Santa Ana",
+    "centro": [
+     26,
+     222
+    ],
+    "radio": 12
+   },
+   {
+    "nombre": "Alberca y canchas",
+    "centro": [
+     -22,
+     -70
+    ],
+    "radio": 20
+   },
+   {
+    "nombre": "Cafetería",
+    "centro": [
+     66,
+     124
+    ],
+    "radio": 14
+   }
+  ]
+ },
+ "UPB": {
+  "nombre": "UPIBI",
+  "carpeta": "campus-upibi",
+  "importantes": [
+   {
+    "nombre": "Entrada de Acueducto",
+    "centro": [
+     111,
+     -280
+    ],
+    "radio": 14
+   },
+   {
+    "nombre": "Gobierno",
+    "centro": [
+     119,
+     -224
+    ],
+    "radio": 24
+   },
+   {
+    "nombre": "Patio de mesas",
+    "centro": [
+     51,
+     -176
+    ],
+    "radio": 14
+   },
+   {
+    "nombre": "Planta Piloto",
+    "centro": [
+     -19,
+     -98
+    ],
+    "radio": 20
+   },
+   {
+    "nombre": "Canchas",
+    "centro": [
+     112,
+     115
+    ],
+    "radio": 20
+   }
+  ]
+ },
+ "UPC": {
+  "nombre": "UPIICSA",
+  "carpeta": "campus-upiicsa",
+  "importantes": [
+   {
+    "nombre": "Explanada principal",
+    "centro": [
+     22,
+     -42
+    ],
+    "radio": 24
+   },
+   {
+    "nombre": "Acceso de avenida Té",
+    "centro": [
+     18,
+     14
+    ],
+    "radio": 14
+   },
+   {
+    "nombre": "Actividades Culturales",
+    "centro": [
+     93,
+     -40
+    ],
+    "radio": 24
+   },
+   {
+    "nombre": "Gobierno",
+    "centro": [
+     -31,
+     -58
+    ],
+    "radio": 18
+   },
+   {
+    "nombre": "Canchas",
+    "centro": [
+     232,
+     -20
+    ],
+    "radio": 22
+   }
+  ]
+ },
+ "UTA": {
+  "nombre": "UPIITA",
+  "carpeta": "campus-upiita",
+  "importantes": [
+   {
+    "nombre": "Explanada y entrada",
+    "centro": [
+     14,
+     74
+    ],
+    "radio": 20
+   },
+   {
+    "nombre": "Gobierno y su patio",
+    "centro": [
+     60,
+     14
+    ],
+    "radio": 24
+   },
+   {
+    "nombre": "Patio central",
+    "centro": [
+     -46,
+     -32
+    ],
+    "radio": 14
+   },
+   {
+    "nombre": "Laboratorios Pesados",
+    "centro": [
+     106,
+     -32
+    ],
+    "radio": 18
+   }
+  ]
+ },
+ "ETC": {
+  "nombre": "ESIA Tecamachalco",
+  "carpeta": "campus-esia-tecamachalco",
+  "importantes": [
+   {
+    "nombre": "Explanada",
+    "centro": [
+     -18,
+     8
+    ],
+    "radio": 20
+   },
+   {
+    "nombre": "Gobierno",
+    "centro": [
+     -60,
+     26
+    ],
+    "radio": 18
+   },
+   {
+    "nombre": "Jardín del Edificio 3",
+    "centro": [
+     52,
+     36
+    ],
+    "radio": 14
+   },
+   {
+    "nombre": "Entrada de Agua Caliente",
+    "centro": [
+     -4,
+     -26
+    ],
+    "radio": 12
+   }
+  ]
+ },
+ "TEP": {
+  "nombre": "ESCA Tepepan",
+  "carpeta": "campus-esca-tepepan",
+  "importantes": [
+   {
+    "nombre": "Plaza Cívica",
+    "centro": [
+     -91,
+     -66
+    ],
+    "radio": 20
+   },
+   {
+    "nombre": "Gobierno",
+    "centro": [
+     -138,
+     -67
+    ],
+    "radio": 18
+   },
+   {
+    "nombre": "Cafetería",
+    "centro": [
+     -94,
+     -26
+    ],
+    "radio": 14
+   },
+   {
+    "nombre": "Canchas y alberca",
+    "centro": [
+     150,
+     72
+    ],
+    "radio": 24
+   }
+  ]
+ },
+ "CMA": {
+  "nombre": "CICS Milpa Alta",
+  "carpeta": "campus-cics-milpa-alta",
+  "importantes": [
+   {
+    "nombre": "Explanada",
+    "centro": [
+     0,
+     -23
+    ],
+    "radio": 20
+   },
+   {
+    "nombre": "Gobierno",
+    "centro": [
+     -44,
+     6
+    ],
+    "radio": 16
+   },
+   {
+    "nombre": "Clínicas",
+    "centro": [
+     28,
+     6
+    ],
+    "radio": 16
+   },
+   {
+    "nombre": "Canchas",
+    "centro": [
+     149,
+     -12
+    ],
+    "radio": 20
+   }
+  ]
+ },
+ "UPG": {
+  "nombre": "UPIIG Guanajuato",
+  "carpeta": "campus-upiig",
+  "importantes": [
+   {
+    "nombre": "Polifuncional y letras",
+    "centro": [
+     -146,
+     -38
+    ],
+    "radio": 26
+   },
+   {
+    "nombre": "Patio central",
+    "centro": [
+     -87,
+     -166
+    ],
+    "radio": 22
+   },
+   {
+    "nombre": "Naves y aviones",
+    "centro": [
+     150,
+     -72
+    ],
+    "radio": 26
+   },
+   {
+    "nombre": "Gobierno",
+    "centro": [
+     -76,
+     -38
+    ],
+    "radio": 18
+   }
+  ]
+ },
+ "UPZ": {
+  "nombre": "UPIIZ Zacatecas",
+  "carpeta": "campus-upiiz",
+  "importantes": [
+   {
+    "nombre": "Entrada y explanada",
+    "centro": [
+     24,
+     -52
+    ],
+    "radio": 26
+   },
+   {
+    "nombre": "Aulas 1 y 2",
+    "centro": [
+     -72,
+     -88
+    ],
+    "radio": 26
+   },
+   {
+    "nombre": "Laboratorios",
+    "centro": [
+     118,
+     -46
+    ],
+    "radio": 28
+   },
+   {
+    "nombre": "Gobierno",
+    "centro": [
+     -172,
+     -108
+    ],
+    "radio": 20
+   }
+  ]
+ },
+ "UPH": {
+  "nombre": "UPIIH Hidalgo",
+  "carpeta": "campus-upiih",
+  "importantes": [
+   {
+    "nombre": "Plaza circular",
+    "centro": [
+     47,
+     1.5
+    ],
+    "radio": 22
+   },
+   {
+    "nombre": "Edificios 2 y 3",
+    "centro": [
+     -8,
+     18
+    ],
+    "radio": 24
+   },
+   {
+    "nombre": "Laboratorios Pesados",
+    "centro": [
+     -106,
+     18
+    ],
+    "radio": 24
+   },
+   {
+    "nombre": "Laboratorios Ligeros y arcotecho",
+    "centro": [
+     -90,
+     -50
+    ],
+    "radio": 28
+   }
+  ]
+ },
+ "UPA": {
+  "nombre": "UPIIP Palenque",
+  "carpeta": "campus-upiip",
+  "importantes": [
+   {
+    "nombre": "Acceso y edificio anular",
+    "centro": [
+     194,
+     30
+    ],
+    "radio": 34
+   },
+   {
+    "nombre": "Abanico norte",
+    "centro": [
+     178,
+     -38
+    ],
+    "radio": 26
+   },
+   {
+    "nombre": "Aulas norte",
+    "centro": [
+     50,
+     -90
+    ],
+    "radio": 36
+   }
+  ]
+ },
+ "UTL": {
+  "nombre": "UPIIT Tlaxcala",
+  "carpeta": "campus-upiit",
+  "importantes": [
+   {
+    "nombre": "Fachada principal y explanada",
+    "centro": [
+     -32,
+     34
+    ],
+    "radio": 20
+   },
+   {
+    "nombre": "Torre y cilindro",
+    "centro": [
+     -26,
+     -20
+    ],
+    "radio": 16
+   },
+   {
+    "nombre": "Edificio nororiente",
+    "centro": [
+     0,
+     -40
+    ],
+    "radio": 18
+   }
+  ]
+ }
 }

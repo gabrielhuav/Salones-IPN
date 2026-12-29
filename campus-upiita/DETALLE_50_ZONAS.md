@@ -6,6 +6,8 @@ La maqueta y el plano pasan de volúmenes genéricos a edificios con fachada pro
 
 ![Antes y después](../docs/capturas/upiita-50-zonas/upiita-general-antes-despues.jpg)
 
+> **Cambios del 29 de diciembre de 2026.** La [revisión de 145 zonas](../revision-100-zonas/uta/registro.csv) comparó el modelo con la vista satelital de Google Maps, sólo para mirar. Sustituye lo escrito abajo en las zonas 03, 04, 11, 16, 17, 21, 22, 28, 33, 38, 39, 40, 41 y 43: Gobierno tiene patio y ya no pórtico; el estacionamiento sur no lleva cubiertas; Laboratorios Pesados es de tablero terracota; los tragaluces de las azoteas se quitaron, y el patio central lleva jardineras redondas y andadores techados. El texto vigente de cada zona está en `detalle-50-zonas.mjs`.
+
 ## Qué tenía la UAM y le faltaba a UPIITA
 
 Comparación con UAM Azcapotzalco, la más detallada (`navegacion-uam-equipo-00/campus`, 18 519 nodos y 11,5 MB en su GLB). El GLB de UPIITA tenía 202 nodos y 2,8 MB; ahora pesa 9 MB.

@@ -4,6 +4,8 @@ Maqueta 3D, plano 2D y croquis del Centro Interdisciplinario de Ciencias de la S
 
 > **Croquis ilustrativo.** La revisión del 27 de diciembre de 2026 confirmó que la distribución de los edificios y las canchas difiere de la imagen aérea. Los documentos identifican cinco edificios, pero no permiten asociar cada nombre con una cubierta. No uses el croquis para medir ni para trazar rutas.
 
+La [revisión de 118 zonas](../revision-100-zonas/cma/registro.csv) del 29 de diciembre de 2026 comparó el modelo con la vista satelital de Google Maps y con Street View donde lo hay, sólo para mirar. El modelo sigue siendo un croquis ilustrativo: se corrigieron tonos, no lugares.
+
 ## Qué tiene fuente y qué no
 
 | Tema | Con fuente | Aproximado o supuesto |

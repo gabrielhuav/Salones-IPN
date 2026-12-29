@@ -1,0 +1,21 @@
+{
+  "escuela": "EST Ticomán",
+  "base": 100,
+  "zonas": 139,
+  "satelite": {
+    "visible": 130,
+    "parcial": 9,
+    "dudosa": 0,
+    "sin cobertura": 0
+  },
+  "street_view": {
+    "visible": 1,
+    "parcial": 0,
+    "dudosa": 0,
+    "sin cobertura": 138
+  },
+  "corregidas": 82,
+  "corregidas_forma": 77,
+  "corregidas_solo_tono": 5,
+  "pendientes": 31
+}

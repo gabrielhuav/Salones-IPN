@@ -1,0 +1,44 @@
+{
+ "consulta": "2026-12-29",
+ "satelite": {
+  "imagen": "Airbus y Maxar, 2026, en Google Maps",
+  "alto_m": 253,
+  "vistas": {
+   "S1": [
+    19.284497,
+    -99.149797
+   ],
+   "S2": [
+    19.283904,
+    -99.147903
+   ],
+   "S3": [
+    19.284748,
+    -99.149749
+   ]
+  },
+  "nota": "S1 y S2 abarcan 253 m; S3, la plaza, Gobierno y la cafetería, 127 m."
+ },
+ "calle": {
+  "C1": {
+   "punto": [
+    19.2838651,
+    -99.1501653
+   ],
+   "rumbo": 20,
+   "fecha": "2026-01",
+   "tipo": "Street View"
+  }
+ },
+ "sin_cobertura": [],
+ "nota": "Street View desde Calzada Arenal.",
+ "fotos": [
+  {
+   "sitio": "Bing Imágenes",
+   "busqueda": "ESCA Tepepan IPN explanada edificio gobierno",
+   "fecha": "2026-12-29",
+   "se_vio": "Gobierno desde la plaza: dos niveles de cristal con marcos claros, columnas blancas, filo rojo y adoquín gris con un dibujo turquesa",
+   "uso": "sólo para mirar; no se guardan"
+  }
+ ]
+}

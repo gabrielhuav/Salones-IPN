@@ -1,0 +1,26 @@
+{
+ "consulta": "2026-12-29",
+ "satelite": {
+  "imagen": "Airbus y Maxar, 2026, en Google Maps",
+  "alto_m": 253,
+  "vistas": {
+   "S1": [
+    19.45325,
+    -99.1677
+   ]
+  },
+  "nota": "Una vista general de 253 m y varias de 63 m sobre los edificios A, B, C, la biblioteca, el posgrado y la entrada."
+ },
+ "calle": {},
+ "sin_cobertura": [],
+ "nota": "Street View no se usó aquí: el arbolado de Manuel Carpio tapa la escuela. La fachada se vio en fotos.",
+ "fotos": [
+  {
+   "sitio": "Bing Imágenes",
+   "busqueda": "ESCA Santo Tomás IPN fachada entrada",
+   "fecha": "2026-12-29",
+   "se_vio": "Edificio C, torre de escalera morada, letrero, seto, caseta redonda, entrada del posgrado y busto",
+   "uso": "sólo para mirar; no se guardan"
+  }
+ ]
+}

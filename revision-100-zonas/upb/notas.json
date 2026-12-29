@@ -1,0 +1,619 @@
+{
+ "edificios": {
+  "osm-way-419133106": [
+   "CIIEMAD: techo guinda pardo con una franja clara al oriente.",
+   "El techo salía naranja; el tono se ajustó. Pendiente: sus fachadas, sin foto."
+  ],
+  "osm-way-424229298": [
+   "Gobierno: techo guinda pardo con un paño rojo más vivo al sur y una cubierta oscura de cristal al centro; frente con columnas, marquesina guinda y vestíbulo de cristal (fotos).",
+   "Se añadió el paño más vivo; el tono se ajustó."
+  ],
+  "osm-way-424229299": [
+   "Planta Piloto: nave de dos aguas con unas diecisiete franjas claras a cada lado y un respiradero gris en la cumbrera.",
+   "Se añadieron las franjas claras en lugar de las nervaduras rojas; el tono se ajustó."
+  ],
+  "osm-way-424229300": [
+   "Talleres y CAE: techo guinda pardo con tres franjas claras.",
+   "El techo salía naranja; el tono se ajustó."
+  ],
+  "osm-way-424229301": [
+   "Aulas provisionales: techo guinda pardo.",
+   "El techo salía naranja; el tono se ajustó."
+  ],
+  "osm-way-424229302": [
+   "Laboratorios de Ciencia Básica: techo guinda pardo.",
+   "El techo salía naranja; el tono se ajustó."
+  ],
+  "osm-way-424229303": [
+   "Laboratorios de Ciencia Básica: techo guinda pardo.",
+   "El techo salía naranja; el tono se ajustó."
+  ],
+  "osm-way-424229304": [
+   "Laboratorios de Ciencia Básica: techo guinda pardo.",
+   "El techo salía naranja; el tono se ajustó."
+  ],
+  "osm-way-424229305": [
+   "Laboratorios de Ciencia Básica: techo guinda pardo.",
+   "El techo salía naranja; el tono se ajustó."
+  ],
+  "osm-way-424229306": [
+   "Laboratorios de Ciencia Básica: techo guinda pardo.",
+   "El techo salía naranja; el tono se ajustó."
+  ],
+  "osm-way-424229314": [
+   "Aulas 1 a 26: techo guinda pardo con patio.",
+   "El techo salía naranja; el tono se ajustó."
+  ],
+  "osm-way-424229315": [
+   "Aulas 1 a 26: techo guinda pardo con patio.",
+   "El techo salía naranja; el tono se ajustó."
+  ]
+ },
+ "caminos": [],
+ "superficies": {
+  "pista": [
+   "Pista de tezontle parda.",
+   "Salía naranja; el tono se ajustó."
+  ],
+  "jardin": [
+   "Pasto verde oscuro con claros secos.",
+   "El tono se ajustó."
+  ]
+ },
+ "lugares": [
+  {
+   "punto": [
+    111,
+    -286
+   ],
+   "poligono": [
+    [
+     96,
+     -299
+    ],
+    [
+     104,
+     -299
+    ],
+    [
+     128,
+     -279
+    ],
+    [
+     124,
+     -268
+    ],
+    [
+     100,
+     -280
+    ]
+   ],
+   "nota": [
+    "Entrada de avenida Acueducto: muros blancos curvos con UPIBI IPN, reja guinda, pluma amarilla y paso peatonal amarillo (Street View).",
+    "Se añadieron los muros, el paso y la guarnición amarilla. Pendiente: la curva de los muros."
+   ]
+  },
+  {
+   "punto": [
+    137,
+    -258
+   ],
+   "poligono": [
+    [
+     126,
+     -268
+    ],
+    [
+     148,
+     -250
+    ],
+    [
+     142,
+     -244
+    ],
+    [
+     122,
+     -262
+    ]
+   ],
+   "nota": [
+    "Hilera de cipreses junto a la reja de Acueducto (Street View).",
+    "Se añadieron siete cipreses. Pendiente: su número y lugar exactos."
+   ]
+  },
+  {
+   "punto": [
+    142,
+    -195
+   ],
+   "poligono": [
+    [
+     164,
+     -221
+    ],
+    [
+     158,
+     -224
+    ],
+    [
+     119,
+     -172
+    ],
+    [
+     126,
+     -168
+    ]
+   ],
+   "nota": [
+    "Andador con cubierta gris entre Gobierno y Aulas.",
+    "La cubierta salía blanca; el tono se ajustó."
+   ]
+  },
+  {
+   "punto": [
+    158,
+    -194
+   ],
+   "poligono": [
+    [
+     166,
+     -214
+    ],
+    [
+     194,
+     -204
+    ],
+    [
+     166,
+     -168
+    ],
+    [
+     142,
+     -184
+    ]
+   ],
+   "nota": [
+    "Jardín oriente con una pieza al centro y andadores angostos.",
+    "Sin cambio."
+   ]
+  },
+  {
+   "punto": [
+    130,
+    -163
+   ],
+   "nota": [
+    "Emblema verde azulado en el piso, junto a los laboratorios.",
+    "El tono se ajustó."
+   ]
+  },
+  {
+   "punto": [
+    51,
+    -176
+   ],
+   "poligono": [
+    [
+     52,
+     -194
+    ],
+    [
+     68,
+     -181
+    ],
+    [
+     53,
+     -157
+    ],
+    [
+     36,
+     -168
+    ]
+   ],
+   "nota": [
+    "Patio de mesas con sombrillas blancas entre árboles.",
+    "Sin cambio."
+   ]
+  },
+  {
+   "punto": [
+    72,
+    -255
+   ],
+   "poligono": [
+    [
+     86,
+     -300
+    ],
+    [
+     104,
+     -272
+    ],
+    [
+     62,
+     -214
+    ],
+    [
+     40,
+     -236
+    ]
+   ],
+   "nota": [
+    "Estacionamiento norte con cajones de raya amarilla.",
+    "Sin cambio. Pendiente: sus rayas, que son amarillas."
+   ]
+  },
+  {
+   "punto": [
+    -40,
+    -100
+   ],
+   "poligono": [
+    [
+     -30,
+     -150
+    ],
+    [
+     -20,
+     -142
+    ],
+    [
+     -66,
+     -84
+    ],
+    [
+     -38,
+     -54
+    ],
+    [
+     -30,
+     -60
+    ],
+    [
+     -58,
+     -86
+    ]
+   ],
+   "nota": [
+    "Camino pardo de tezontle que rodea la Planta Piloto.",
+    "Salía rosado; el tono se ajustó."
+   ]
+  },
+  {
+   "punto": [
+    21,
+    -56
+   ],
+   "nota": [
+    "Anexo y nave blanca al sur de Talleres.",
+    "El tono se ajustó."
+   ]
+  },
+  {
+   "punto": [
+    80,
+    -50
+   ],
+   "nota": [
+    "Gimnasio chico y andador de concreto hacia el campo.",
+    "Sin cambio."
+   ]
+  },
+  {
+   "punto": [
+    127,
+    4
+   ],
+   "poligono": [
+    [
+     96,
+     -54
+    ],
+    [
+     150,
+     -34
+    ],
+    [
+     198,
+     46
+    ],
+    [
+     164,
+     56
+    ],
+    [
+     99,
+     55
+    ],
+    [
+     70,
+     -10
+    ]
+   ],
+   "nota": [
+    "Campo de futbol de pasto verde con una vereda gastada al poniente.",
+    "El tono se ajustó."
+   ]
+  },
+  {
+   "punto": [
+    155,
+    -20
+   ],
+   "nota": [
+    "Vestidores de techo guinda junto al lindero oriente.",
+    "El tono se ajustó."
+   ]
+  },
+  {
+   "punto": [
+    -80,
+    120
+   ],
+   "poligono": [
+    [
+     -7,
+     -18
+    ],
+    [
+     85,
+     50
+    ],
+    [
+     46,
+     68
+    ],
+    [
+     -20,
+     81
+    ],
+    [
+     -32,
+     196
+    ],
+    [
+     -40,
+     226
+    ],
+    [
+     -213,
+     69
+    ],
+    [
+     -169,
+     45
+    ],
+    [
+     -90,
+     80
+    ]
+   ],
+   "nota": [
+    "Terreno sin construir cubierto de matorral verde oscuro.",
+    "Salía color arena; se añadieron matas y el tono se ajustó."
+   ]
+  },
+  {
+   "punto": [
+    18,
+    150
+   ],
+   "poligono": [
+    [
+     -20,
+     80
+    ],
+    [
+     57,
+     80
+    ],
+    [
+     57,
+     230
+    ],
+    [
+     -20,
+     230
+    ]
+   ],
+   "nota": [
+    "Campo de pasto seco dentro de la pista, con tres porterías chicas.",
+    "El tono se ajustó."
+   ]
+  },
+  {
+   "punto": [
+    88,
+    130
+   ],
+   "poligono": [
+    [
+     79,
+     73
+    ],
+    [
+     98,
+     73
+    ],
+    [
+     98,
+     188
+    ],
+    [
+     79,
+     188
+    ]
+   ],
+   "nota": [
+    "Tres canchas de basquetbol moradas con zonas verde azuladas y borde rojizo.",
+    "Salían azules; el tono se ajustó."
+   ]
+  },
+  {
+   "punto": [
+    128,
+    79
+   ],
+   "poligono": [
+    [
+     104,
+     64
+    ],
+    [
+     151,
+     64
+    ],
+    [
+     151,
+     94
+    ],
+    [
+     104,
+     94
+    ]
+   ],
+   "nota": [
+    "Tres canchas de frontenis moradas con muro al centro.",
+    "Salían azules; el tono se ajustó."
+   ]
+  },
+  {
+   "punto": [
+    115,
+    130
+   ],
+   "poligono": [
+    [
+     108,
+     100
+    ],
+    [
+     123,
+     100
+    ],
+    [
+     123,
+     158
+    ],
+    [
+     108,
+     158
+    ]
+   ],
+   "nota": [
+    "Dos canchas de voleibol moradas y verdes.",
+    "El tono se ajustó."
+   ]
+  },
+  {
+   "punto": [
+    -55,
+    -42
+   ],
+   "nota": [
+    "Techos redondos rojizos entre los árboles del CIIEMAD.",
+    "El tono se ajustó."
+   ]
+  },
+  {
+   "punto": [
+    -80,
+    -60
+   ],
+   "nota": [
+    "Explanada de concreto del CIIEMAD.",
+    "Sin cambio."
+   ]
+  },
+  {
+   "punto": [
+    -135,
+    22
+   ],
+   "poligono": [
+    [
+     -160,
+     28
+    ],
+    [
+     -128,
+     -6
+    ],
+    [
+     -104,
+     16
+    ],
+    [
+     -126,
+     44
+    ]
+   ],
+   "nota": [
+    "Estacionamiento del CIIEMAD con isleta de árboles.",
+    "Sin cambio."
+   ]
+  },
+  {
+   "punto": [
+    -98,
+    60
+   ],
+   "nota": [
+    "Construcciones chicas al sur del CIIEMAD.",
+    "El tono se ajustó. Pendiente: su uso."
+   ]
+  },
+  {
+   "punto": [
+    -42,
+    60
+   ],
+   "nota": [
+    "Vereda rojiza de tierra hacia la pista.",
+    "Sin cambio."
+   ]
+  }
+ ],
+ "arbolado": "Copas densas: el suelo casi no se ve desde arriba.",
+ "arboles": "Árboles sueltos sobre pasto o tierra.",
+ "claro": "Suelo despejado: pasto, andador o pavimento, sin construcciones.",
+ "calle": [
+  {
+   "punto": [
+    111,
+    -283
+   ],
+   "radio": 14,
+   "vista": "C1",
+   "estado": "visible"
+  },
+  {
+   "punto": [
+    138,
+    -256
+   ],
+   "radio": 16,
+   "vista": "C1",
+   "estado": "visible"
+  },
+  {
+   "punto": [
+    96,
+    -270
+   ],
+   "radio": 14,
+   "vista": "C1",
+   "estado": "parcial"
+  },
+  {
+   "punto": [
+    120,
+    -232
+   ],
+   "radio": 16,
+   "vista": "C1",
+   "estado": "parcial"
+  }
+ ],
+ "zonas": {}
+}

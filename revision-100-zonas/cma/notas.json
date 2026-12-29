@@ -1,0 +1,186 @@
+{
+ "edificios": {
+  "edificio-gobierno": [
+   "Gobierno: en la vista es el del poniente, junto a la carretera de entrada: rectángulo alargado con lucernarios en hilera, una cuadrícula de domos y una plaza de concreto al sur",
+   "El techo salía verde olivo; el tono se ajustó a rosado pardo. Pendiente: moverlo a su lugar real; la distribución del modelo es ilustrativa y sólo Gabriel decide si se cambia."
+  ],
+  "edificio-clinicas": [
+   "Clínicas: en la vista es el del centro, casi cuadrado, con un patio chico y pasos techados a los edificios de los lados",
+   "El techo salía verde olivo; el tono se ajustó a rosado pardo. Pendiente: moverlo a su lugar real; la distribución del modelo es ilustrativa y sólo Gabriel decide si se cambia."
+  ],
+  "edificio-laboratorios": [
+   "Laboratorios: en la vista es el del noreste, casi cuadrado, junto a las canchas y con la Clínica de Nutrición",
+   "El techo salía verde olivo; el tono se ajustó a rosado pardo. Pendiente: moverlo a su lugar real; la distribución del modelo es ilustrativa y sólo Gabriel decide si se cambia."
+  ],
+  "edificio-morfologia": [
+   "Morfología: en la vista es el del sureste, casi cuadrado, unido a Clínicas por un paso y junto al jardín etnobotánico",
+   "El techo salía verde olivo; el tono se ajustó a rosado pardo. Pendiente: moverlo a su lugar real; la distribución del modelo es ilustrativa y sólo Gabriel decide si se cambia."
+  ],
+  "edificio-metrologia": [
+   "Metrología: en la vista está solo, al sur, entre los árboles",
+   "El techo salía verde olivo; el tono se ajustó a rosado pardo. Pendiente: moverlo a su lugar real; la distribución del modelo es ilustrativa y sólo Gabriel decide si se cambia."
+  ],
+  "modulo-bajo": [
+   "No se distingue con seguridad en la vista.",
+   "Sin cambio. Pendiente: su lugar."
+  ],
+  "aula-prefabricada-1": [
+   "No se distingue con seguridad en la vista.",
+   "Sin cambio. Pendiente: su lugar."
+  ],
+  "aula-prefabricada-2": [
+   "No se distingue con seguridad en la vista.",
+   "Sin cambio. Pendiente: su lugar."
+  ],
+  "cuarto-de-bombas": [
+   "No se distingue con seguridad en la vista.",
+   "Sin cambio. Pendiente: su lugar."
+  ],
+  "planta-de-emergencia": [
+   "No se distingue con seguridad en la vista.",
+   "Sin cambio. Pendiente: su lugar."
+  ],
+  "bioterio": [
+   "No se distingue con seguridad en la vista.",
+   "Sin cambio. Pendiente: su lugar."
+  ],
+  "taller-mecanico": [
+   "No se distingue con seguridad en la vista.",
+   "Sin cambio. Pendiente: su lugar."
+  ]
+ },
+ "caminos": [],
+ "superficies": {
+  "futbol-rapido": [
+   "Cancha de futbol de pasto verde, junto a la de basquetbol.",
+   "Sin cambio."
+  ],
+  "basquetbol": [
+   "Cancha de basquetbol rojiza.",
+   "Salía azul; el tono se ajustó."
+  ],
+  "estacionamiento": [
+   "Estacionamientos de asfalto oscuro: docentes, alumnos y autobuses, en tres lugares.",
+   "Salía claro; el tono se ajustó. Pendiente: son tres y no uno."
+  ]
+ },
+ "lugares": [
+  {
+   "punto": [
+    0,
+    -23
+   ],
+   "poligono": [
+    [
+     -68,
+     -44
+    ],
+    [
+     52,
+     -44
+    ],
+    [
+     52,
+     -2
+    ],
+    [
+     -68,
+     -2
+    ]
+   ],
+   "nota": [
+    "La vista no muestra una plaza cerrada por los edificios: entre ellos hay árboles y pasos.",
+    "Sin cambio. Pendiente: revisar la explanada con Gabriel."
+   ]
+  },
+  {
+   "punto": [
+    -120,
+    110
+   ],
+   "poligono": [
+    [
+     -160,
+     85
+    ],
+    [
+     -70,
+     85
+    ],
+    [
+     -70,
+     146
+    ],
+    [
+     -160,
+     146
+    ]
+   ],
+   "nota": [
+    "Jardín etnobotánico: en la vista queda al poniente de Morfología, cercado con seto.",
+    "Sin cambio. Pendiente: su lugar."
+   ]
+  },
+  {
+   "punto": [
+    -170,
+    20
+   ],
+   "poligono": [
+    [
+     -200,
+     -160
+    ],
+    [
+     -140,
+     -160
+    ],
+    [
+     -140,
+     160
+    ],
+    [
+     -200,
+     160
+    ]
+   ],
+   "nota": [
+    "Bosque denso alrededor de la escuela.",
+    "Sin cambio."
+   ]
+  },
+  {
+   "punto": [
+    0,
+    -140
+   ],
+   "poligono": [
+    [
+     -140,
+     -160
+    ],
+    [
+     200,
+     -160
+    ],
+    [
+     200,
+     -120
+    ],
+    [
+     -140,
+     -120
+    ]
+   ],
+   "nota": [
+    "Bosque y caminos de tierra al norte y al oriente.",
+    "Sin cambio."
+   ]
+  }
+ ],
+ "arbolado": "Copas densas: el suelo casi no se ve desde arriba.",
+ "arboles": "Árboles sueltos sobre pasto o tierra.",
+ "claro": "Suelo despejado: pasto, andador o pavimento, sin construcciones.",
+ "calle": [],
+ "zonas": {}
+}

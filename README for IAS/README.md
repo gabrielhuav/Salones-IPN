@@ -85,7 +85,7 @@ node verificar-planteles-ipn.mjs
 node campus-zacatenco/verificar-rutas.mjs
 node generador-planteles/zonas-moviles.mjs --comprobar
 node generador-planteles/contraste-zonas.mjs --comprobar
-node revision-100-zonas/registro.mjs ESC EQE EMZ EIT EFM EIA ENZ UPM --comprobar
+node revision-100-zonas/registro.mjs ESC EQE EMZ EIT EFM EIA ENZ UPM ECS ENS EME EEO ESN CST ETI ETU EMH EBA EMT EAZ ECU UPB UPC UTA ETC TEP CMA UPG UPZ UPH UPA UTL --comprobar
 node sitio-web/construir.mjs
 node sitio-web/verificar.mjs
 ```
@@ -104,6 +104,30 @@ La lista completa está en [ci.yml](../.github/workflows/ci.yml).
 | ESIA Zacatenco | 124 zonas. Satélite: 112 visibles, 12 parciales. Street View: 0 visibles y 5 parciales. 10 con pendientes. | [Atlas](../revision-100-zonas/eia/index.html) |
 | ENCB Zacatenco | 124 zonas. Satélite: 121 visibles, 3 parciales. Street View: 3 visibles y 2 parciales. 10 con pendientes. | [Atlas](../revision-100-zonas/enz/index.html) |
 | UPIEM | 124 zonas. Satélite: 117 visibles, 7 parciales. Street View: 3 visibles y 3 parciales. 0 con pendientes. | [Atlas](../revision-100-zonas/upm/index.html) |
+| ESCA Santo Tomás | 148 zonas. Satélite: 126 visibles, 22 parciales. Street View: sin cobertura. 26 con pendientes. | [Atlas](../revision-100-zonas/ecs/index.html) |
+| ENCB Santo Tomás | 124 zonas. Satélite: 98 visibles, 26 parciales. Street View: sin cobertura. 19 con pendientes. | [Atlas](../revision-100-zonas/ens/index.html) |
+| ESM Santo Tomás | 133 zonas. Satélite: 102 visibles, 31 parciales. Street View: sin cobertura. 6 con pendientes. | [Atlas](../revision-100-zonas/eme/index.html) |
+| ESEO Santo Tomás | 175 zonas. Satélite: 149 visibles, 26 parciales. Street View: sin cobertura. 24 con pendientes. | [Atlas](../revision-100-zonas/eeo/index.html) |
+| ESE Santo Tomás | 127 zonas. Satélite: 102 visibles, 25 parciales. Street View: sin cobertura. 12 con pendientes. | [Atlas](../revision-100-zonas/esn/index.html) |
+| CICS Santo Tomás | 130 zonas. Satélite: 123 visibles, 7 parciales. Street View: sin cobertura. 46 con pendientes. | [Atlas](../revision-100-zonas/cst/index.html) |
+| ESIA Ticomán | 130 zonas. Satélite: 124 visibles, 6 parciales. Street View: 3 visibles y 2 parciales. 35 con pendientes. | [Atlas](../revision-100-zonas/eti/index.html) |
+| EST Ticomán | 139 zonas. Satélite: 130 visibles, 9 parciales. Street View: 1 visibles y 0 parciales. 31 con pendientes. | [Atlas](../revision-100-zonas/etu/index.html) |
+| ENMyH | 123 zonas. Satélite: 120 visibles, 3 parciales. Street View: 2 visibles y 3 parciales. 12 con pendientes. | [Atlas](../revision-100-zonas/emh/index.html) |
+| ENBA | 130 zonas. Satélite: 128 visibles, 2 parciales. Street View: 11 visibles y 3 parciales. 17 con pendientes. | [Atlas](../revision-100-zonas/eba/index.html) |
+| ESIME Ticomán | 133 zonas. Satélite: 129 visibles, 4 parciales. Street View: 1 visibles y 1 parciales. 29 con pendientes. | [Atlas](../revision-100-zonas/emt/index.html) |
+| ESIME Azcapotzalco | 118 zonas. Satélite: 115 visibles, 3 parciales. Street View: 2 visibles y 4 parciales. 13 con pendientes. | [Atlas](../revision-100-zonas/eaz/index.html) |
+| ESIME Culhuacán | 127 zonas. Satélite: 126 visibles, 1 parciales. Street View: 1 visibles y 4 parciales. 16 con pendientes. | [Atlas](../revision-100-zonas/ecu/index.html) |
+| UPIBI | 124 zonas. Satélite: 123 visibles, 1 parciales. Street View: 1 visibles y 3 parciales. 11 con pendientes. | [Atlas](../revision-100-zonas/upb/index.html) |
+| UPIICSA | 136 zonas. Satélite: 135 visibles, 1 parciales. Street View: 1 visibles y 6 parciales. 19 con pendientes. | [Atlas](../revision-100-zonas/upc/index.html) |
+| UPIITA | 145 zonas. Satélite: 145 visibles, 0 parciales. Street View: sin cobertura. 96 con pendientes. | [Atlas](../revision-100-zonas/uta/index.html) |
+| ESIA Tecamachalco | 130 zonas. Satélite: 110 visibles, 20 parciales. Street View: 4 visibles y 7 parciales. 11 con pendientes. | [Atlas](../revision-100-zonas/etc/index.html) |
+| ESCA Tepepan | 135 zonas. Satélite: 119 visibles, 16 parciales. Street View: 4 visibles y 1 parciales. 31 con pendientes. | [Atlas](../revision-100-zonas/tep/index.html) |
+| CICS Milpa Alta | 118 zonas. Satélite: 65 visibles, 53 parciales. Street View: sin cobertura. 48 con pendientes. | [Atlas](../revision-100-zonas/cma/index.html) |
+| UPIIG Guanajuato | 118 zonas. Satélite: 118 visibles, 0 parciales. Street View: sin cobertura. 43 con pendientes. | [Atlas](../revision-100-zonas/upg/index.html) |
+| UPIIZ Zacatecas | 124 zonas. Satélite: 124 visibles, 0 parciales. Street View: sin cobertura. 45 con pendientes. | [Atlas](../revision-100-zonas/upz/index.html) |
+| UPIIH Hidalgo | 130 zonas. Satélite: 130 visibles, 0 parciales. Street View: sin cobertura. 22 con pendientes. | [Atlas](../revision-100-zonas/uph/index.html) |
+| UPIIP Palenque | 127 zonas. Satélite: 104 visibles, 23 parciales. Street View: sin cobertura. 28 con pendientes. | [Atlas](../revision-100-zonas/upa/index.html) |
+| UPIIT Tlaxcala | 157 zonas. Satélite: 157 visibles, 0 parciales. Street View: 0 visibles y 35 parciales. 98 con pendientes. | [Atlas](../revision-100-zonas/utl/index.html) |
 
 ### Pendientes de ESCOM
 
@@ -134,3 +158,69 @@ Resuelto con la palabra de Gabriel el 29 de diciembre de 2026: el puente del Edi
 - ENCB: se quitaron con el sí de Gabriel dos construcciones junto a los edificios 14 y 15 (`overture/87e5141e` y `overture/49b6c9a2`); eran un jardín de piso rojizo.
 - ENCB: en fotos se ve una escalera curva de color coral; falta saber en qué ala del edificio Farmacia está.
 - UPIEM: no hay fotos de las fachadas de los módulos.
+
+### Pendientes de ESCA y ENCB Santo Tomás
+
+- ESCA: la entrada de vidrio y las cubiertas escalonadas del Edificio H, los domos del auditorio y el busto junto al Edificio C no tienen medida ni lugar exacto.
+- ESCA: falta confirmar la altura de las dos torres de escalera junto a A y B, y el lugar de la caseta redonda.
+- ENCB: en una foto los edificios 4 y 6 parecen tener dos niveles y no tres; el cuerpo circular del patio parece un quiosco bajo.
+- ENCB: falta medir la rampa diagonal del patio y el muro curvo del edificio 12, y saber qué es la losa clara junto a Ferrocarril de Cuernavaca.
+
+### Pendientes de ESM y ESEO
+
+- ESM: el plano dibuja siete aulas prefabricadas 61 y en satélite se cuentan cuatro o cinco; Cirugía parece tener techo liso.
+- ESEO: la cancha chica se ve con borde rojizo y la cubierta de la Biblioteca no se distingue desde arriba.
+- ESEO: el mural se dibuja sólo con manchas de color, para no copiar la obra.
+
+### Pendientes de ESE y CICS Santo Tomás
+
+- ESE: la foto de Gobierno hace pensar en dos niveles altos; el modelo tiene tres.
+- ESE: el Auditorio tiene techo en abanico y se dibuja como rectángulo.
+- ESE: el lugar de la fuente y de las rampas es estimado.
+- CICS: faltan las viseras blancas del edificio I y la franja roja al poniente de la cancha.
+- CICS: las fachadas de F, G, H, I y J siguen siendo supuestas; no hay fotos.
+- Las barras al norponiente del CICS quedan fuera del predio dibujado; falta saber de qué escuela son.
+
+### Pendientes de Ticomán
+
+- ESIA: fachadas de Posgrado y de atrás de Gobierno, mural del Museo, altura exacta de la torre de agua y uso de cinco construcciones chicas.
+- ENMyH: uso de los seis módulos blancos junto a la cafetería, contorno de la cafetería y patio de Gobierno, que se marca sobre la azotea.
+- ENBA: fachada de Aulas, con foto sólo parcial.
+- EST: fachada del Edificio B, largo exacto de los patios del Edificio A, uso del piso terracota y de cuatro construcciones junto al lindero, y trazo del paso techado de la entrada.
+- ESIME: puerta peatonal de calzada Ticomán (la tapa un arbusto), fachadas de C, F, G y H, cuál edificio lleva la línea verde, uso de tres módulos blancos y del terreno rojizo junto a la cancha, y las piezas sueltas alrededor del 727. Sus edificios se dibujan en `campus-esime-ticoman/arquitectura.mjs`; `detalle-50-zonas.mjs` sólo agrega letrero, sombras, pisos y casetas.
+
+### Pendientes de ESIME Azcapotzalco y Culhuacán
+
+- ESIME Azcapotzalco: la construcción `osm-way-353889874`, al sur del Edificio 1, no se ve bajo los árboles y sólo la marca OpenStreetMap; la base de la torre se ve unos 10 m más al sur; falta confirmar dónde están las letras del jardín y de quién son las construcciones al sur de posgrado.
+- ESIME Culhuacán: fachadas norte y oriente de Gobierno, lugar exacto de las letras de la plaza y uso de cuatro construcciones chicas.
+- Azcapotzalco se dibuja en `generador-planteles/detalle-esime-azcapotzalco.js`, que reemplaza el grupo de cada edificio: en su `detalle-50-zonas.mjs` las piezas no llevan `edificio`. Culhuacán se dibuja desde `campus-esime-culhuacan/detalle/` (correr `construir-detalle.mjs` antes de la maqueta).
+
+### Pendientes de UPIBI y UPIICSA
+
+- UPIBI: la curva de los muros blancos de la entrada, el número de cipreses y las fachadas del CIIEMAD, sin foto.
+- UPIBI: las rayas amarillas del estacionamiento norte y el uso de las construcciones chicas del CIIEMAD.
+- UPIICSA: la explanada exterior de avenida Té y su barandal rojo quedan fuera del predio y no se dibujaron.
+- UPIICSA: el alto de los dientes de la cubierta de Laboratorios Pesados y las marcas de la cancha de futbol rápido, tapada por árboles.
+
+### Pendientes de UPIITA y ESIA Tecamachalco
+
+- UPIITA: las fachadas de Aulas 1 a 4 y Laboratorios 1, sin foto; en cuál testero de Laboratorios Pesados está el nombre, y los cajones diagonales del estacionamiento sur.
+- UPIITA: el cuerpo oriente de Gobierno se ve más corto que la huella de OpenStreetMap; no se movió.
+- ESIA Tecamachalco: los equipos de la azotea de Laboratorios, el color del techo del CAE y el uso de las construcciones chicas.
+
+### Pendientes de ESCA Tepepan y CICS Milpa Alta
+
+- ESCA Tepepan: lugar exacto de los contravientos en equis, puntas del cascarón de la cafetería y uso de la cubierta poniente.
+- CICS Milpa Alta: el modelo es ilustrativo. Los rótulos de Google Maps ya permiten saber cuál edificio es cuál (Gobierno al poniente junto a la carretera, Clínicas al centro, Laboratorios al noreste, Morfología al sureste y Metrología sola al sur). Reacomodarlos cambia toda la escuela y espera la palabra de Gabriel.
+
+### Pendientes de UPIIG y UPIIZ
+
+- UPIIG: confirmar en sitio los nombres tomados de rótulos públicos, los de la nave 2, la barra al oriente del canal y la del extremo nororiente; fachadas de aulas, laboratorios y Gobierno.
+- UPIIZ: si las bandas oscuras de los laboratorios ligeros son paneles o tragaluces, alturas de la entrada y fachadas de Gobierno y laboratorios.
+
+### Pendientes de UPIIH, UPIIP y UPIIT
+
+- UPIIH: andador techado, kiosco y cajones azules, vistos en el satélite. El plantel no acepta a Google como fuente de posiciones y se respeta: hace falta otra fuente.
+- UPIIP: fachadas del conjunto sur, sin foto; siguen marcadas como supuestas.
+- UPIIT: contorno del edificio nororiente, alturas, y la huella de Gobierno, que sale unos 7 m al oriente de la imagen.
+- Estos tres planteles tienen motor propio: `malla.mjs` los lee con `modelo(carpeta)`, que da la misma forma que `maqueta.json`.

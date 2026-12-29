@@ -9,6 +9,8 @@ El visor recorre las 50 zonas, separa por color lo medido de lo aproximado y per
 
 En **Explorar por zonas**, elige **Ver las 50 zonas** y toca un sector o usa las flechas. [Abrir Z03](Visor_UPIIP_autonomo.html?zona=Z03). Los límites de cada zona proceden de `zonas.json` y se muestran sólo en el visor.
 
+La [revisión de 127 zonas](../revision-100-zonas/upa/registro.csv) del 29 de diciembre de 2026 comparó el modelo con la vista satelital de Google Maps y con Street View donde lo hay, sólo para mirar. El modelo coincidía casi por completo; cambiaron los tonos y se añadieron autos ilustrativos.
+
 ## Archivos
 
 | Archivo | Contenido |
@@ -18,13 +20,14 @@ En **Explorar por zonas**, elige **Ver las 50 zonas** y toca un sector o usa las
 | `vegetacion.json` | Árboles, bosque y tierra derivados de la imagen. |
 | `escena.js`, `app.js`, `index.html` | Escena Three.js y visor. |
 | `zonas.json`, `georreferencia.json`, `Visor_UPIIP_autonomo.html` | Generados por `construir.mjs`. |
-| `UPIIP_Palenque_IPN*.glb`, `plano_2d*.png` | Generados por `exportar.mjs`, con y sin marca. |
+| `UPIIP_Palenque_IPN*.glb`, `plano_2d*.png` | Generados por `exportar.mjs` o `exportar-nodo.mjs`, con y sin marca. |
 
 ## Regenerar
 
 ```bash
 node campus-upiip/construir.mjs     # zonas, georreferencia, tabla y visor autónomo
 node campus-upiip/exportar.mjs      # GLB y PNG; necesita Playwright
+UPIIP_NODO=/carpeta xvfb-run -a node campus-upiip/exportar-nodo.mjs   # lo mismo sin navegador
 node campus-upiip/verificar.mjs     # pruebas
 node sitio-web/construir.mjs        # copia publicada
 ```

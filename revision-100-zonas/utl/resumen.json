@@ -1,0 +1,21 @@
+{
+  "escuela": "UPIIT Tlaxcala",
+  "base": 100,
+  "zonas": 157,
+  "satelite": {
+    "visible": 157,
+    "parcial": 0,
+    "dudosa": 0,
+    "sin cobertura": 0
+  },
+  "street_view": {
+    "visible": 0,
+    "parcial": 35,
+    "dudosa": 0,
+    "sin cobertura": 122
+  },
+  "corregidas": 92,
+  "corregidas_forma": 77,
+  "corregidas_solo_tono": 15,
+  "pendientes": 98
+}

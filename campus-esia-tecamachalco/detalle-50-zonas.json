@@ -1,0 +1,11 @@
+{
+"nota": "Detalle de la ESIA Tecamachalco: cubos de luz de Gobierno e hilera de árboles de la explanada.",
+"cuerpoPropio": [],
+"claros": [],
+"autos": [],
+"materiales": {"tronco":{"nombre":"Tronco","color":"#6b5443"},"hueco":{"nombre":"Cubo_de_luz","color":"#39342f","roughness":0.6},"marcoHueco":{"nombre":"Borde_cubo_de_luz","color":"#8f4a37"},"copa":{"nombre":"Copa_recortada","color":"#47703a"},"cajete":{"nombre":"Cajete","color":"#5d4d40","sinSombra":true}},
+"grupos": [
+{"id":"gobierno-cubos-de-luz","edificio":"gobierno","clase":"observado","fuente":"Vista satelital de Google Maps, sólo para mirar, diciembre de 2026 · medidas y lugar estimados","que":"Dos cubos de luz oscuros en la azotea de Gobierno, con un volumen rojizo entre los dos","zonas":[],"marco":[-54,23.4,-0.194],"piezas":[["c","marcoHueco",0,-3.9,7.75,6.2,4.6,0.5],["c","hueco",0,-3.9,8.25,5.4,3.8,0.04],["c","marcoHueco",0,3.6,7.75,6.2,4.6,0.5],["c","hueco",0,3.6,8.25,5.4,3.8,0.04],["c","marcoHueco",0,-0.1,7.75,6.2,2.9,0.9]]},
+{"id":"explanada-arboles","clase":"observado","fuente":"Vista satelital de Google Maps, sólo para mirar, diciembre de 2026 · medidas y lugar estimados","que":"Hilera de cinco árboles chicos de copa redonda en la explanada, frente al Edificio 2","zonas":[],"marco":[0,0,0],"piezas":[["t","cajete",-13.4,-0.6,0.1,0.9,0.9,0.06,12],["t","tronco",-13.4,-0.6,0.1,0.12,0.1,1.9,6],["t","copa",-13.4,-0.6,1.7,0.75,1.25,0.9,9],["t","copa",-13.4,-0.6,2.6,1.25,0.55,1.1,9],["t","cajete",-12.6,4.4,0.1,0.9,0.9,0.06,12],["t","tronco",-12.6,4.4,0.1,0.12,0.1,1.9,6],["t","copa",-12.6,4.4,1.7,0.75,1.25,0.9,9],["t","copa",-12.6,4.4,2.6,1.25,0.55,1.1,9],["t","cajete",-12,9.4,0.1,0.9,0.9,0.06,12],["t","tronco",-12,9.4,0.1,0.12,0.1,1.9,6],["t","copa",-12,9.4,1.7,0.75,1.25,0.9,9],["t","copa",-12,9.4,2.6,1.25,0.55,1.1,9],["t","cajete",-11.4,14,0.1,0.9,0.9,0.06,12],["t","tronco",-11.4,14,0.1,0.12,0.1,1.9,6],["t","copa",-11.4,14,1.7,0.75,1.25,0.9,9],["t","copa",-11.4,14,2.6,1.25,0.55,1.1,9],["t","cajete",-10.8,18.6,0.1,0.9,0.9,0.06,12],["t","tronco",-10.8,18.6,0.1,0.12,0.1,1.9,6],["t","copa",-10.8,18.6,1.7,0.75,1.25,0.9,9],["t","copa",-10.8,18.6,2.6,1.25,0.55,1.1,9]]}
+]
+}

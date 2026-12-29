@@ -1,0 +1,42 @@
+{
+ "consulta": "2026-12-29",
+ "satelite": {
+  "imagen": "Airbus y Maxar, 2026, en Google Maps",
+  "alto_m": 507,
+  "vistas": {
+   "S1": [
+    19.079172,
+    -98.958418
+   ],
+   "S2": [
+    19.079846,
+    -98.959302
+   ],
+   "S3": [
+    19.080897,
+    -98.958903
+   ]
+  },
+  "nota": "S1 abarca 507 m; S2 y S3, 254 m. El modelo es ilustrativo: una zona del modelo no cae sobre el mismo lugar de la vista, así que se comparó cada elemento por su nombre."
+ },
+ "calle": {},
+ "sin_cobertura": [
+  {
+   "punto": [
+    19.0799,
+    -98.96045
+   ],
+   "fecha": "2026-12-29"
+  }
+ ],
+ "nota": "No hay Street View en la carretera de la escuela.",
+ "fotos": [
+  {
+   "sitio": "Bing Imágenes",
+   "busqueda": "CICS Milpa Alta IPN instalaciones edificio",
+   "fecha": "2026-12-29",
+   "se_vio": "Un edificio de cuatro niveles de paneles claros con nervios sobre planta baja abierta, puente de cristal con diagonales, escalinata y muro de piedra oscura: así está ya el modelo",
+   "uso": "sólo para mirar; no se guardan"
+  }
+ ]
+}

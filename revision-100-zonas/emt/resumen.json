@@ -1,0 +1,21 @@
+{
+  "escuela": "ESIME Ticomán",
+  "base": 100,
+  "zonas": 133,
+  "satelite": {
+    "visible": 129,
+    "parcial": 4,
+    "dudosa": 0,
+    "sin cobertura": 0
+  },
+  "street_view": {
+    "visible": 1,
+    "parcial": 1,
+    "dudosa": 0,
+    "sin cobertura": 131
+  },
+  "corregidas": 98,
+  "corregidas_forma": 31,
+  "corregidas_solo_tono": 67,
+  "pendientes": 29
+}

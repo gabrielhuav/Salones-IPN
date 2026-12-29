@@ -1,0 +1,21 @@
+{
+  "escuela": "ESIA Tecamachalco",
+  "base": 100,
+  "zonas": 130,
+  "satelite": {
+    "visible": 110,
+    "parcial": 20,
+    "dudosa": 0,
+    "sin cobertura": 0
+  },
+  "street_view": {
+    "visible": 4,
+    "parcial": 7,
+    "dudosa": 0,
+    "sin cobertura": 119
+  },
+  "corregidas": 90,
+  "corregidas_forma": 33,
+  "corregidas_solo_tono": 57,
+  "pendientes": 11
+}

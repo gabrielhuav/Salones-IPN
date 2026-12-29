@@ -1,0 +1,179 @@
+{
+ "edificios": {
+  "edificio-a": [
+   "Gobierno: techo pardo rosado; muro blanco con vanos triangulares, puerta de vidrio, nombre dorado y una fuente con agua azul (fotos). Dos aleros blancos al sur.",
+   "Fachada rehecha: se añadieron vanos triangulares, nombre, puerta, fuente, rampa azul y aleros. Pendiente: la foto hace pensar en dos niveles altos y el modelo tiene tres."
+  ],
+  "edificio-b": [
+   "Edificio B: barra larga de techo pardo rosado.",
+   "El techo salía naranja; se ajustó al tono del satélite."
+  ],
+  "edificio-c": [
+   "Edificio C: barra larga de techo pardo rosado.",
+   "El techo salía naranja; se ajustó al tono del satélite."
+  ],
+  "edificio-d": [
+   "Edificio D: techo pardo rosado, muros blancos con franjas guinda (foto).",
+   "El techo salía naranja; se ajustó al tono del satélite."
+  ],
+  "edificio-e": [
+   "Edificio E: techo pardo, casi tapado por árboles al oriente.",
+   "El tono se ajustó."
+  ],
+  "edificio-f": [
+   "Edificio F: techo rojizo.",
+   "El techo salía pardo; se puso rojizo."
+  ],
+  "edificio-g": [
+   "Edificio G: techo rojizo.",
+   "El techo salía gris; se puso rojizo."
+  ],
+  "edificio-h": [
+   "Auditorio de techo claro en abanico, con un remate blanco en arco hacia Gobierno.",
+   "Se añadió el remate en arco y se ajustó el tono. Pendiente: el abanico se dibuja como rectángulo."
+  ],
+  "edificio-i": [
+   "Dos canchas de basquetbol azul grisáceo, con zonas, borde y franja central rojos.",
+   "Se añadieron las zonas rojas, la franja y el borde, y se quitó la losa que tapaba el piso azul."
+  ],
+  "edificio-j": [
+   "Posgrado: paneles blancos con ventanas corridas y una rampa de barandal azul y murete amarillo (fotos).",
+   "Fachada y rampa rehechas; el lugar de la rampa es estimado."
+  ],
+  "modulo-j1": [
+   "Módulo con techo claro de lámina.",
+   "El tono del techo se ajustó."
+  ],
+  "modulo-j2": [
+   "Módulo con techo claro de lámina.",
+   "El tono del techo se ajustó."
+  ],
+  "modulo-j3": [
+   "Módulo con techo claro de lámina.",
+   "El tono del techo se ajustó."
+  ],
+  "modulo-j4": [
+   "Módulo con techo claro de lámina.",
+   "El tono del techo se ajustó."
+  ],
+  "modulo-j5": [
+   "Módulo con techo claro de lámina.",
+   "El tono del techo se ajustó."
+  ],
+  "modulo-j6": [
+   "Módulo con techo claro de lámina.",
+   "El tono del techo se ajustó."
+  ],
+  "modulo-f1": [
+   "Módulo con techo claro de lámina.",
+   "El tono del techo se ajustó."
+  ],
+  "modulo-f2": [
+   "Módulo con techo claro de lámina.",
+   "El tono del techo se ajustó."
+  ],
+  "modulo-f3": [
+   "Módulo con techo claro de lámina.",
+   "El tono del techo se ajustó."
+  ],
+  "modulo-f4": [
+   "Módulo con techo claro de lámina.",
+   "El tono del techo se ajustó."
+  ],
+  "modulo-f5": [
+   "Módulo con techo claro de lámina.",
+   "El tono del techo se ajustó."
+  ],
+  "caseta-1": [
+   "Caseta de Posgrado.",
+   ""
+  ],
+  "caseta-2": [
+   "Caseta junto a la calle.",
+   ""
+  ],
+  "osm-overture-0618b095-7fca-4718-88ae-179ab6a59482": [
+   "Construcción pequeña entre árboles, sin identificar.",
+   ""
+  ]
+ },
+ "caminos": [
+  [
+   [
+    "plano/andador-bc"
+   ],
+   [
+    "Andador entre los edificios B y C, tapado por árboles; en fotos se ve techado y guinda.",
+    ""
+   ]
+  ]
+ ],
+ "superficies": {
+  "estacionamiento": [
+   "Asfalto oscuro con cajones y autos.",
+   "El asfalto salía claro; se oscureció."
+  ]
+ },
+ "lugares": [
+  {
+   "punto": [
+    -24,
+    70
+   ],
+   "poligono": [
+    [
+     -38,
+     56
+    ],
+    [
+     -10,
+     56
+    ],
+    [
+     -10,
+     82
+    ],
+    [
+     -38,
+     82
+    ]
+   ],
+   "nota": [
+    "Cuatro cuadros pintados con cruz en los carriles.",
+    "Se añadieron los cuatro cuadros pintados."
+   ]
+  },
+  {
+   "punto": [
+    54.4,
+    60.4
+   ],
+   "poligono": [
+    [
+     51,
+     57
+    ],
+    [
+     57,
+     57
+    ],
+    [
+     57,
+     69
+    ],
+    [
+     50,
+     69
+    ]
+   ],
+   "nota": [
+    "Fuente redonda y rampa azul frente a la puerta (fotos).",
+    "Se añadieron la fuente y la rampa."
+   ]
+  }
+ ],
+ "arbolado": "Copas densas: el suelo casi no se ve desde arriba.",
+ "arboles": "Árboles sueltos sobre pasto o tierra.",
+ "claro": "Suelo despejado: pasto, andador o pavimento, sin construcciones.",
+ "zonas": {}
+}

@@ -1,0 +1,21 @@
+{
+  "escuela": "ESE Santo Tomás",
+  "base": 100,
+  "zonas": 127,
+  "satelite": {
+    "visible": 102,
+    "parcial": 25,
+    "dudosa": 0,
+    "sin cobertura": 0
+  },
+  "street_view": {
+    "visible": 0,
+    "parcial": 0,
+    "dudosa": 0,
+    "sin cobertura": 127
+  },
+  "corregidas": 104,
+  "corregidas_forma": 50,
+  "corregidas_solo_tono": 54,
+  "pendientes": 12
+}

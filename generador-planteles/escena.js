@@ -461,7 +461,7 @@ function cuerpoConFachada(e, alturaPiso) {
 
 function edificio(e, alturaPiso, cuerpoPropio = false, {pretilDentro = false} = {}) {
   if (typeof e.fachada === 'string') return edificioDetallado(e, alturaPiso); // CICS Milpa Alta
-  if (e.fachada) return cuerpoConFachada(e, alturaPiso);
+  if (e.fachada && !cuerpoPropio) return cuerpoConFachada(e, alturaPiso);
   const grupo = new THREE.Group();
   grupo.name = `Edificio_${e.id}`;
   grupo.userData = {id: e.id, nombre: e.nombre, pisos: e.pisos};
@@ -801,7 +801,7 @@ function entornoTres(maqueta, mundo) {
     const g = new THREE.Group(); g.name = 'Banquetas'; g.userData = {nota: ent.banquetas.nota};
     if (ent.banquetas.tramos) for (const b of ent.banquetas.tramos) g.add(banquetaExterior(b));
     else for (const e of maqueta.edificios) {
-      if (e.tipo === 'cubierta' || ent.arquitectura?.edificios?.[e.id]?.sinBanqueta) continue;
+      if (e.tipo === 'cubierta' || e.sinBanqueta || ent.arquitectura?.edificios?.[e.id]?.sinBanqueta) continue;
       const pol = e.poligonos.map(p => ({exterior: ensanchar(p.exterior, ent.banquetas.ancho), interiores: [p.exterior]}));
       g.add(prisma(pol, 0, 0.15, COLORES.banqueta, COLORES.guarnicion, `Banqueta_${e.id}`));
     }

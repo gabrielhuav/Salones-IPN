@@ -13,6 +13,8 @@ La app Android incluye el mapa de UPIIZ. Al contraste inicial con Sentinel a 10 
 | `osm.json`, `satelite.json` | Datos de entrada |
 | `correspondencia.json`, `referencia-aerea.json`, `arquitectura.json`, `zonas.json` | Datos derivados |
 
+La [revisión de 124 zonas](../revision-100-zonas/upz/registro.csv) del 29 de diciembre de 2026 comparó el modelo con la vista satelital de Google Maps y con Street View donde lo hay, sólo para mirar.
+
 ## Cómo se genera
 
 ```bash

@@ -1,0 +1,44 @@
+{
+ "consulta": "2026-12-29",
+ "satelite": {
+  "imagen": "Airbus y Maxar, 2026, en Google Maps",
+  "alto_m": 253,
+  "vistas": {
+   "S1": [
+    19.511165,
+    -99.126301
+   ],
+   "S2": [
+    19.51085,
+    -99.125748
+   ],
+   "S3": [
+    19.511551,
+    -99.126701
+   ]
+  },
+  "nota": "S1 abarca 253 m; S2, Gobierno y la explanada, y S3, el patio central, 127 m."
+ },
+ "calle": {
+  "C1": {
+   "punto": [
+    19.5103006,
+    -99.1250947
+   ],
+   "rumbo": 320,
+   "fecha": "2025-01",
+   "tipo": "Street View"
+  }
+ },
+ "sin_cobertura": [],
+ "nota": "Street View desde avenida Instituto Politécnico Nacional: una construcción ajena y los autobuses tapan el plantel, así que ninguna zona se dio por vista desde la calle.",
+ "fotos": [
+  {
+   "sitio": "Bing Imágenes",
+   "busqueda": "UPIITA IPN fachada edificio gobierno letras",
+   "fecha": "2026-12-29",
+   "se_vio": "Dos fotos de prensa del edificio de laboratorios: tablero terracota, franjas claras, nombre y esquina con columna blanca",
+   "uso": "sólo para mirar; no se guardan"
+  }
+ ]
+}

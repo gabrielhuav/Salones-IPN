@@ -17,8 +17,8 @@ const MATERIALES = {
   cancel: ['#4a4f52', {roughness: 0.5, metalness: 0.4}], puerta: ['#2f3b42', {roughness: 0.4}],
   acero: ['#8b9296', {roughness: 0.45, metalness: 0.55}], aceroRojo: ['#8f2f27', {roughness: 0.55, metalness: 0.2}], policarbonato: ['#e6ebeb', {roughness: 0.3, transparent: true, opacity: 0.58}],
   barandal: ['#d5d8d8', {roughness: 0.4, metalness: 0.4}], cortina: ['#8c9498', {roughness: 0.6, metalness: 0.3}],
-  pasto: ['#a3a676', {}], tierra: ['#c4a578', {}], bosque: ['#5d6f45', {}], andador: ['#ddd6c4', {}], junta: ['#bdb6a4', {}], losa: ['#d9d2c0', {}], losaAzotea: ['#e2ddd0', {}], losaAzotea2: ['#d2ccbe', {}],
-  pastoCancha: ['#8fa366', {}], arcilla: ['#b98a5c', {}], linea: ['#f6f4ec', {}],
+  pasto: ['#8b9a5e', {}], tierra: ['#b3a272', {}], bosque: ['#5d6f45', {}], andador: ['#ddd6c4', {}], junta: ['#bdb6a4', {}], losa: ['#d9d2c0', {}], losaAzotea: ['#e2ddd0', {}], losaAzotea2: ['#d2ccbe', {}],
+  pastoCancha: ['#7c9654', {}], arcilla: ['#b98a5c', {}], linea: ['#f6f4ec', {}],
   naranja: ['#e8651d', {roughness: 0.5}], naranjaClaro: ['#f08a45', {roughness: 0.5}], techoVagon: ['#c9ccca', {roughness: 0.5}], negro: ['#2b2c2d', {}], riel: ['#7c6f66', {roughness: 0.5, metalness: 0.5}], durmiente: ['#8d8375', {}],
   reja: ['#7c1f2c', {roughness: 0.5, metalness: 0.2}], malla: ['#aeb6b4', {transparent: true, opacity: 0.32}], sinIdentificar: ['#b9b4a6', {}],
   tronco: ['#75593d', {}], copa: ['#ffffff', {vertexColors: true, roughness: 1}],
@@ -629,6 +629,13 @@ export function construirIlustrativo() {
       L.barra('cancel', [b[0], 0, b[1]], [b[0], 4.6, b[1]], 0.11); L.barra('luz', [b[0], 4.55, b[1]], [b[0] - w[0] * lado * 0.9, 4.7, b[1] - w[1] * lado * 0.9], 0.16);
       if (i % 2) { const s = [m[0] - w[0] * lado * (a.ancho / 2 + 1), m[1] - w[1] * lado * (a.ancho / 2 + 1)], d = [(o[0] - m[0]) / l * 0.9, (o[1] - m[1]) / l * 0.9]; if (!obst(s)) { L.barra('madera', [s[0] - d[0], 0.48, s[1] - d[1]], [s[0] + d[0], 0.48, s[1] + d[1]], 0.34); for (const k of [-0.7, 0.7]) L.barra('cancel', [s[0] + d[0] * k, 0, s[1] + d[1] * k], [s[0] + d[0] * k, 0.4, s[1] + d[1] * k], 0.12); } }
     }
+  }
+  // Autos: la explanada sur se usa de estacionamiento. Número y lugar ilustrativos.
+  const sur = SUPERFICIES.find(s => s.id === 'explanada-sur').contorno, S = [sur[0], sur[1], sur[2], sur.at(-1)], PINTURA = ['techoVagon', 'negro', 'aceroRojo', 'acero', 'linea', 'vidrio'];
+  for (const v of [0.24, 0.72]) for (let i = 0; i < 16; i++) {
+    if (A() < 0.2) continue;
+    const m = bilineal(S, 0.05 + i * 0.058, v), o = bilineal(S, 0.05 + i * 0.058, v + 0.05), l = distancia(m, o) || 1, f = [(o[0] - m[0]) / l, (o[1] - m[1]) / l], caja = (a, b, w) => [[a, -w], [b, -w], [b, w], [a, w]].map(([s, t]) => [m[0] + f[0] * s - f[1] * t, m[1] + f[1] * s + f[0] * t]), c = PINTURA[Math.floor(A() * PINTURA.length)];
+    L.prisma(c, caja(-2.1, 2.1, 0.88), 0.4, 0.95); L.prisma('vidrio', caja(-1.3, 0.9, 0.78), 0.95, 1.45); L.prisma(c, caja(-1.2, 0.8, 0.76), 1.45, 1.5); for (const e of [-1.35, 1.35]) L.prisma('negro', caja(e - 0.32, e + 0.32, 0.9), 0.16, 0.6);
   }
   L.a(g, 'ilustrativo');
   // Personas para dar escala.

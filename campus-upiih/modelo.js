@@ -6,14 +6,14 @@ import {dibujarReja, dibujarPuertas} from 'accesos-ipn';
 
 // Color, clase de acabado de la vista (acabado-planteles.js) y propiedades del material.
 const MAT = {
-  suelo: ['#a89f7c', 'pasto'], tierra: ['#b59f80', 'concreto'], terraceria: ['#c2ad8d', 'concreto'], pasto: ['#8fa06a', 'pasto'],
+  suelo: ['#a8957c', 'pasto'], tierra: ['#b59f80', 'concreto'], terraceria: ['#c2ad8d', 'concreto'], pasto: ['#8fa06a', 'pasto'],
   pavimento: ['#a9aba6', 'asfalto'], azul: ['#8fb0b4', 'asfalto'], andador: ['#cfcdc4', 'concreto'], franja: ['#a06a62', 'concreto'], concreto: ['#c8c5ba', 'concreto'],
-  tezontle: ['#99665b', 'piedra'], guarnicion: ['#dcdad2', 'concreto'], amarillo: ['#e2b23c', 'pintura'], raya: ['#f1f0ea', 'pintura'],
+  tezontle: ['#b0786a', 'piedra'], guarnicion: ['#dcdad2', 'concreto'], amarillo: ['#e2b23c', 'pintura'], raya: ['#f1f0ea', 'pintura'],
   blanco: ['#eeece6', 'concreto'], panel: ['#e4e2db', 'concreto'], junta: ['#b9b6ad', 'pintura'], juntaPiso: ['#8f918d', 'pintura'], interior: ['#d6d1c4', 'concreto'], piso: ['#bdb9ae', 'concreto'],
   vidrio: ['#33424d', 'vidrio', {roughness: 0.3}], hueco: ['#2b2f33', 'pintura'], puerta: ['#b5723c', 'pintura'], cancel: ['#43494e', 'metal'],
-  // Tonos aproximados de las zonas despejadas de las cubiertas en F4.
-  azoteaAulas: ['#9a7e6e', 'terracota'], azoteaClara: ['#9d897b', 'terracota'],
-  azoteaLab: ['#946248', 'terracota'], azoteaCafe: ['#887465', 'terracota'],
+  // Tonos ajustados a ojo en la revisión del 29 dic 2026 (../revision-100-zonas/uph).
+  azoteaAulas: ['#ad7768', 'terracota'], azoteaClara: ['#b48373', 'terracota'],
+  azoteaLab: ['#a75c46', 'terracota'], azoteaLigeros: ['#bb6242', 'terracota'], azoteaCafe: ['#887465', 'terracota'],
   guinda: ['#8b3a45', 'terracota'], gris: ['#9b9c98', 'concreto'], claro: ['#d9d6cd', 'concreto'], lamina: ['#e6e8e8', 'pintura', {roughness: 0.55, metalness: 0.1}],
   laminaInt: ['#a9aaa7', 'pintura', {roughness: 0.6}], membrana: ['#f7f6f1', 'pintura', {roughness: 0.7}], block: ['#a8a59c', 'concreto'], azulPorton: ['#2359b8', 'pintura'], persiana: ['#6d7072', 'metal'],
   acero: ['#8a9095', 'metal'], celda: ['#22364f', 'pintura', {roughness: 0.25, metalness: 0.4}], lampara: ['#f3f2ea', 'pintura'], malla: ['#3d8b55', 'pintura'],
@@ -178,7 +178,7 @@ function aulas(L, e) {
   for (const dz of [0.25, 1.35]) L.bloque('acero', pB + 2, pB + 7, zS + dz - 0.03, zS + dz + 0.03, 1.0, 1.06);
   for (let k = 0; k < 4; k++) for (const dz of [0.25, 1.35]) L.bloque('acero', pB + 2 + k * 1.66, pB + 2.06 + k * 1.66, zS + dz - 0.03, zS + dz + 0.03, 0.16, 1.0);
   // Paneles solares observados sobre el Edificio 2.
-  for (const [a, b] of e.paneles ?? []) for (let f = 0; f < 3; f++) {
+  for (const [a, b] of e.paneles ?? []) for (let f = 0; f < (e.filasPanel ?? 3); f++) {
     const z = zN + 2.3 + f * 2.5;
     for (let x = a + 1; x + 2 < b; x += 2.15) { L.quad('celda', [x, H + 0.35, z + 0.9], [x + 2, H + 0.35, z + 0.9], [x + 2, H + 1.0, z - 0.75], [x, H + 1.0, z - 0.75]); L.bloque('acero', x + 0.95, x + 1.05, z - 0.7, z - 0.6, H + 0.05, H + 0.95); }
   }
@@ -214,8 +214,8 @@ function pesados(L, e) {
   ventanaCorrida(L, [px0 + 0.4, pz1], [px1 - 0.4, pz1], [0, -1], 0.16, 3.3, 1.5, 0.07);
   for (let x = px0 + 1; x < px1 - 1.4; x += 2) ventanaCorrida(L, [x, pz1], [x + 1, pz1], [0, -1], 4.4, 6.9, 1.2, 0.07);
   for (let z = pz0 + 1; z < pz1 - 1.4; z += 2) ventanaCorrida(L, [px0, z], [px0, z + 1], [1, 0], 4.4, 6.9, 1.2, 0.07);
-  // Cubierta: lucernarios en hileras y cuerpos bajos vistos en la foto aérea.
-  for (let i = 0; i < 4; i++) for (let j = 0; j < 2; j++) { const x = x0 + 7 + i * 8.6, z = z0 + 13 + j * 12; if (x + 5 > px0 && z < pz1 + 3) continue; L.bloque('claro', x, x + 5.6, z, z + 2.2, H, H + 0.7); L.quad('vidrio', [x + 0.2, H + 0.72, z + 2], [x + 5.4, H + 0.72, z + 2], [x + 5.4, H + 0.72, z + 0.2], [x + 0.2, H + 0.72, z + 0.2]); }
+  // Cubierta: membrana blanca en la esquina surponiente y cuerpos bajos, según la revisión del 29 dic 2026.
+  L.losa('membrana', [[x0 + 3, z1 - 30], [x0 + 26, z1 - 30], [x0 + 26, z1 - 11], [x0 + 3, z1 - 11]], H + 0.08);
   L.bloque('claro', x0 + 4, x0 + 13, z0 + 3, z0 + 8, H, H + 1.6); L.bloque('claro', x0 + 17, x0 + 23, z0 + 3.5, z0 + 7.5, H, H + 1.2);
 }
 
@@ -223,10 +223,11 @@ function ligeros(L, e) {
   const an = e.poligonos[0].exterior, H = e.alto, [x0, x1, z0, z1] = caja2(an);
   cuerpoLaboratorio(L, an, H, {y: [[1.3, 2.5], [4.9, 6.2]]});
   cubierta(L, an, H, e.techo);
-  // Cuerpo central claro sobre la cubierta (foto aérea).
+  // Cuerpo central claro con dientes de sierra y un panel solar (foto aérea y revisión del 29 dic 2026).
   const cx = (x0 + x1) / 2 + 2, cz = (z0 + z1) / 2;
   L.bloque('blanco', cx - 7, cx + 7, cz - 8, cz + 8, H, H + 1.5, 'gris');
-  L.quad('vidrio', [cx - 6, H + 1.53, cz + 3], [cx + 6, H + 1.53, cz + 3], [cx + 6, H + 1.53, cz - 3], [cx - 6, H + 1.53, cz - 3]);
+for (let k = 0; k < 4; k++) { const z = cz - 7 + k * 3.6; L.quad('claro', [cx - 6.5, H + 1.55, z + 3], [cx + 6.5, H + 1.55, z + 3], [cx + 6.5, H + 2.7, z], [cx - 6.5, H + 2.7, z]); L.quad('vidrio', [cx + 6.5, H + 1.55, z], [cx - 6.5, H + 1.55, z], [cx - 6.5, H + 2.7, z], [cx + 6.5, H + 2.7, z]); }
+  L.quad('celda', [cx - 13, H + 0.4, cz + 5], [cx - 8.5, H + 0.4, cz + 5], [cx - 8.5, H + 1, cz - 4], [cx - 13, H + 1, cz - 4]);
   for (const [dx, dz] of [[-11, -9], [-10, 10], [10, -12]]) L.bloque('claro', cx + dx - 1.2, cx + dx + 1.2, cz + dz - 1, cz + dz + 1, H, H + 0.9);
   // Pérgola oriente: columnas redondas, trabe longitudinal y trabes transversales cada 1.6 m (fig. 3.10).
   const [px0, px1, pz0, pz1] = caja2(e.pergola), xc = px1 - 1.1, n = 6;

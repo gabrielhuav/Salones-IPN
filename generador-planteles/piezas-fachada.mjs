@@ -78,6 +78,8 @@ export const MATERIALES = {
   dorado: {nombre: 'Banda_dorada', color: '#a78c4a', roughness: 0.5, metalness: 0.25},
   losetaClara: {nombre: 'plaza_loseta_clara', color: '#c4bbab', sinSombra: true},
   juntaRoja: {nombre: 'Junta_roja', color: '#9c5a4c', sinSombra: true},
+  precoladoGris: {nombre: 'Precolado_gris', color: '#968c85'},
+  muroMorado: {nombre: 'Muro_morado', color: '#5a3444'},
   domoRosa: {nombre: 'Domo_andador', color: '#c9a095', roughness: 0.4},
   asfaltoPatio: {nombre: 'Asfalto_patio', color: '#6f6f70', sinSombra: true},
   tabiqueOscuro: {nombre: 'Testero_tabique_oscuro', color: '#6b4a3e', textura: 'ladrillo'},
@@ -108,8 +110,13 @@ function puntos(p) {
 
 export async function abrirObra(slug) {
   const carpeta = path.join(raiz, `campus-${slug}`), base = await construir(slug, {soloBase: true});
-  const {cortes} = JSON.parse(await fs.readFile(path.join(carpeta, 'zonas-50.json'), 'utf8'));
-  const zonaDe = (x, z) => { const [c, s] = cortes.eje, u = x * c + z * s, v = (-x * s + z * c) * cortes.signoCelda, f = cortes.franjas.filter(k => u >= k).length; return 'Z' + String(f * 5 + cortes.celdas[f].filter(k => v >= k).length + 1).padStart(2, '0'); };
+  // Zacatenco reparte sus zonas en franjas (zonas-50.json); los demás planteles guardan los polígonos en zonas.json.
+  const leer = f => fs.readFile(path.join(carpeta, f), 'utf8').then(JSON.parse, () => null), zonas50 = await leer('zonas-50.json'), franjasZ = zonas50?.cortes ? zonas50 : null, zonasZ = franjasZ ? null : (await leer('zonas.json') ?? zonas50)?.zonas;
+  // Cada plantel guardó sus zonas con un nombre distinto: poligono, poligonos o contorno. Sin polígonos no se anota zona.
+  const poligonosZ = Array.isArray(zonasZ) ? zonasZ.filter(q => q.poligono ?? q.poligonos ?? q.contorno).map(q => ({id: q.id, centro: q.centro, poligonos: (q.poligono ? [q.poligono] : q.poligonos ?? [q.contorno]).map(p => p.exterior ?? p)})) : [];
+  const zonaDe = franjasZ
+    ? (x, z) => { const {cortes} = franjasZ, [c, s] = cortes.eje, u = x * c + z * s, v = (-x * s + z * c) * cortes.signoCelda, f = cortes.franjas.filter(k => u >= k).length; return 'Z' + String(f * 5 + cortes.celdas[f].filter(k => v >= k).length + 1).padStart(2, '0'); }
+    : (x, z) => (poligonosZ.find(q => q.poligonos.some(p => puntoEnAnillo([x, z], p))) ?? poligonosZ.reduce((m, q) => !m || dist([x, z], q.centro) < dist([x, z], m.centro) ? q : m, null))?.id;
   const grupos = [], claros = [], autos = [], propios = new Set(), materiales = {...MATERIALES}, enPredio = p => base.predio.some(a => puntoEnAnillo(p, a));
   const pr = proyeccion(base.unidad.origen);
   const obra = {slug, base, aModelo: p => pr.aModelo(p), corr: JSON.parse(await fs.readFile(path.join(carpeta, 'correspondencia.json'), 'utf8')), claros, autos, propios, materiales, ed: Object.fromEntries(base.edificios.map(e => [e.id, e]))};
@@ -117,7 +124,7 @@ export async function abrirObra(slug) {
   obra.grupo = (id, {marco = [0, 0, 0], edificio, clase, fuente, que}, piezas) => {
     if (!piezas.length) return;
     const cuenta = new Set();
-    for (const p of piezas) for (const [u, v] of puntos(p)) { const q = aMundo(marco, u, v); if (enPredio(q)) cuenta.add(zonaDe(...q)); }
+    for (const p of piezas) for (const [u, v] of puntos(p)) { const q = aMundo(marco, u, v); if (enPredio(q)) { const z = zonaDe(...q); if (z) cuenta.add(z); } }
     grupos.push({id, ...(edificio ? {edificio} : {}), clase, fuente: [fuente].flat().join(' · '), que, zonas: [...cuenta].sort(), marco: marco.map(v => Math.round(v * 1e5) / 1e5), piezas: piezas.map(r2)});
   };
 
@@ -233,6 +240,27 @@ export function franjas({u0, u1, v, d}, {y0 = 0, pisos = 1, piso = N, vano = 9, 
   if (w > 1) s.push(['c', 'vidrio', u0 + b / 2, e(0.02), y0 + antepecho, w, 0.1, alto, [n, b, pisos, piso]], ['l', 'junta', u0 + b / 2, e(0.12), y0 + antepecho - 0.1, w + 0.2, 0.2, 0.1, [n, b, pisos, piso]], ['l', 'junta', u0 + b / 2, e(0.12), y0 + antepecho + alto, w + 0.2, 0.2, 0.1, [n, b, pisos, piso]]);
   for (let i = 1; w > 1 && i < m; i++) s.push(['q', 'acero', u0 + (b - w) / 2 + w * i / m, e(0.09), y0 + antepecho, 0.06, alto, d, [n, b, pisos, piso]]);
   return s;
+}
+/** Escalera abierta entre dos muros altos inclinados, como en la ESCA Santo Tomás. Sale de v = 0 hacia +v. */
+export function torreEscalera({u = 0, ancho = 6.4, fondo = 7, tope = 4.8, pisos = 3, extra = 1.6, muro = 'muroMorado', techo = 'tejaRoja'} = {}) {
+  const H = pisos * N + extra, g = 0.55, a = u - ancho / 2, s = [['p', muro, [[-0.4, 0], [fondo, 0], [tope, H], [-0.4, H]], a - g, a, [2, ancho + g]], ['c', techo, u, tope / 2 - 0.4, H - 0.5, ancho, tope - 0.2, 0.18]];
+  for (let k = 0; k < pisos; k++) { const y = k * N, m = tope - 1.1; s.push(['c', 'panelBlanco', u, 0.6, y + N - 0.2, ancho, 1.8, 0.2], ['k', 'panelBlanco', u - ancho / 4, m + 0.5, y + N / 2, u - ancho / 4, 1.2, y + 0.1, ancho / 2 - 0.2, 0.22], ['k', 'panelBlanco', u + ancho / 4, m + 0.5, y + N / 2, u + ancho / 4, 1.2, y + N - 0.05, ancho / 2 - 0.2, 0.22], ['c', 'panelBlanco', u, m + 0.6, y + N / 2 - 0.15, ancho, 1.2, 0.2], ['c', 'panelBlanco', u, m + 1.15, y + N / 2 + 0.05, ancho, 0.08, 0.9]); }
+  return s;
+}
+/** Fachada de precolado: columnas anchas salientes y antepechos inclinados, con la ventana oscura al fondo. */
+export function precolados({u0, u1, v, d}, {pisos = 4, vano = 5.1, muro = 'precoladoGris'} = {}) {
+  const L = u1 - u0, n = Math.max(1, Math.round(L / vano)), b = L / n, c = (u0 + u1) / 2, w = k => v + d * k;
+  return [['c', 'vidrio', c, w(0.04), 1.25, L, 0.08, N - 1.7, [1, 0, pisos, N]], ['p', muro, [[w(0), 0.1], [w(0.75), 0.35], [w(0.75), 0.6], [w(0.12), 1.3], [w(0), 1.3]], u0, u1, [1, 0, pisos, N]],
+    ['c', muro, u0, w(0.4), 0, 0.95, 0.85, pisos * N, [n + 1, b]], ['c', muro, c, w(0.35), N - 0.4, L, 0.7, 0.4, [1, 0, pisos, N]], ['c', 'acero', u0 + b / 3, w(0.12), 1.25, 0.07, 0.08, N - 1.7, [n * 3 - 1, b / 3, pisos, N]]];
+}
+/** Refuerzo de tubos blancos frente a una fachada, como en la ENCB Santo Tomás. Sale de v = 0 hacia +v en módulos triangulares. */
+export function celosiaTubos({L, n = 10, fondo = 8, pisos = 3, m = 'panelBlanco', d = 0.24} = {}) {
+  const p = L / n, S = [], fuera = k => fondo * (1 - 0.2 * k), t = (a, b) => S.push(['k', m, ...a, ...b, d, d]);
+  for (let i = 0; i < n; i++) {
+    const u = i * p, c = u + p / 2, O = rango(pisos + 1, k => [c, fuera(k), k * N]), A = rango(pisos + 1, k => [u, 0.3, k * N]), B = rango(pisos + 1, k => [u + p, 0.3, k * N]);
+    for (let k = 0; k <= pisos; k++) { if (k) { t(O[k - 1], O[k]); t(A[k], O[k]); t(B[k], O[k]); t(A[k - 1], O[k]); t(B[k - 1], O[k]); if (i) t([u - p / 2, fuera(k), k * N], O[k]); } }
+  }
+  return S;
 }
 /** Paño ciego entre perfiles, con juntas claras por piso. */
 export function ciego({u0, u1, v, d}, {y0 = 0, pisos = 1, piso = N, muro = 'ladrillo', marco = 'acero', cortes = []} = {}) {
@@ -451,4 +479,15 @@ export function patio(obra, id, M, [a, b, c, d], meta, {juntas = 0, mat = 'pisoP
   if (juntas) s.push(['c', 'junta', (a + b) / 2, c + juntas / 2, 0.07, b - a, 0.05, 0.05, [1, 0, 1, 0, Math.floor((d - c) / juntas), juntas]], ['c', 'junta', a + juntas / 2, (c + d) / 2, 0.07, 0.05, d - c, 0.05, [Math.floor((b - a) / juntas), juntas]]);
   obra.grupo(id, {...meta, marco: M}, s);
   if (libre) for (let u = a + 3; u < b - 2; u += 6) for (let v = c + 3; v < d - 2; v += 6) { const [x, z] = aMundo(M, u, v); obra.claros.push([x - 3.2, z - 3.2, x + 3.2, z + 3.2]); }
+}
+
+/** Letras de bloque para plazas (E S T I P N M): trazos rectos de grueso g que miran hacia `d` sobre el eje dado ('u' o 'v'). */
+export function letrasBloque(texto, {u = 0, v = 0, y = 0.1, alto = 1.8, ancho = 1.1, paso = 1.45, g = 0.32, fondo = 0.4, eje = 'u', sentido = 1, material = 'blanco'} = {}) {
+  const T = {I: [[0, 0, 0, 1]], P: [[0, 0, 0, 1], [0, 1, 1, 1], [0, 0.45, 1, 0.45], [1, 0.45, 1, 1]], M: [[0, 0, 0, 1], [1, 0, 1, 1], [0, 1, 0.5, 0.4], [0.5, 0.4, 1, 1]], N: [[0, 0, 0, 1], [1, 0, 1, 1], [0, 1, 1, 0]], E: [[0, 0, 0, 1], [0, 0, 1, 0], [0, 0.5, 0.85, 0.5], [0, 1, 1, 1]], S: [[0, 0, 1, 0], [1, 0, 1, 0.5], [0, 0.5, 1, 0.5], [0, 0.5, 0, 1], [0, 1, 1, 1]], T: [[0, 1, 1, 1], [0.5, 0, 0.5, 1]]}, w = ancho - g, h = alto - g;
+  return [...texto].flatMap((c, i) => (T[c] ?? []).map(([a, b, p, q]) => {
+    const s = t => sentido * (i * paso + (c === 'I' ? 0.5 : t) * w), P = (t, k) => eje === 'u' ? [u + s(t), v, y + k * h] : [u, v + s(t), y + k * h], A = P(a, b), B = P(p, q);
+    if (a === p) return eje === 'u' ? ['c', material, A[0], v, y + b * h, g, fondo, (q - b) * h + g] : ['c', material, u, A[1], y + b * h, fondo, g, (q - b) * h + g];
+    if (b === q) return eje === 'u' ? ['c', material, (A[0] + B[0]) / 2, v, y + b * h, Math.abs(B[0] - A[0]) + g, fondo, g] : ['c', material, u, (A[1] + B[1]) / 2, y + b * h, fondo, Math.abs(B[1] - A[1]) + g, g];
+    return ['k', material, ...A, ...B, fondo, g];
+  }));
 }

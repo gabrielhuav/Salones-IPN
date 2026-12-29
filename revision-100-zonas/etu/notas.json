@@ -1,0 +1,254 @@
+{
+ "edificios": {
+  "almacen": [
+   "Almacén en la punta norte, bajo los árboles.",
+   "El tono se ajustó."
+  ],
+  "bicentenario": [
+   "Salones Bicentenario: techo rojo largo junto al lindero.",
+   "El tono se ajustó."
+  ],
+  "bicentenario-oriente": [
+   "Techo rojo chico al norte de los Salones Bicentenario.",
+   "El tono se ajustó."
+  ],
+  "bicentenario-poniente": [
+   "Techo rojo chico al sur de los Salones Bicentenario.",
+   "El tono se ajustó."
+  ],
+  "cafeteria": [
+   "Cafetería: techo rojo entre la plaza y el Edificio A.",
+   "El tono se ajustó."
+  ],
+  "deportes": [
+   "Deportes: techo pardo con tragaluces claros.",
+   "Se añadieron los tragaluces y se ajustó el tono."
+  ],
+  "edificio-a": [
+   "Edificio A: techo rojo, dos barras largas unidas al centro y dos patios alargados con escaleras; muros crema con remate rojo (satélite y foto).",
+   "Forma rehecha con sus dos patios, escaleras y fachada crema. Pendiente: el largo exacto de los patios; el croquis web conserva la huella del plano oficial."
+  ],
+  "edificio-b": [
+   "Edificio B: techo gris rosado en escuadra, con equipos claros.",
+   "El tono se ajustó y se añadieron los equipos. Pendiente: no hay foto de su fachada."
+  ],
+  "gobierno": [
+   "Gobierno: frente guinda con ventanal al centro, rótulos blancos a los lados y planta baja de cristal; techo pardo con patio (fotos y satélite).",
+   "Frente rehecho con el ventanal, los rótulos y la planta baja remetida; el tono se ajustó."
+  ],
+  "subestacion-1": [
+   "Subestación bajo los árboles, no se distingue.",
+   "Sin cambio."
+  ],
+  "subestacion-2": [
+   "Subestación junto al Edificio B, no se distingue bien.",
+   "Sin cambio."
+  ],
+  "osm-overture-535c703e-fd1f-43f0-ac72-d31757965137": [
+   "Techo rojo chico junto al lindero.",
+   "El tono se ajustó. Pendiente: su uso no se sabe."
+  ],
+  "osm-overture-a143d572-6cbd-4f7b-9b3b-bbbd0eb56907": [
+   "Techo claro junto al lindero.",
+   "El tono se ajustó. Pendiente: su uso no se sabe."
+  ],
+  "osm-overture-ef05cc29-3252-4ace-951e-65ab227294d1": [
+   "Lámina gris junto al lindero.",
+   "El tono se ajustó. Pendiente: su uso no se sabe."
+  ],
+  "osm-overture-fefdf21a-2395-43be-93d5-646fce0f8132": [
+   "Techo rojo chico junto a los Salones Bicentenario.",
+   "El tono se ajustó. Pendiente: su uso no se sabe."
+  ]
+ },
+ "caminos": [],
+ "superficies": {
+  "estacionamiento": [
+   "Asfalto gris pardo con cajones amarillos y árboles.",
+   "El tono se ajustó."
+  ],
+  "cancha": [
+   "Campo de pasto con partes secas.",
+   "Sin cambio."
+  ]
+ },
+ "lugares": [
+  {
+   "punto": [
+    -48,
+    24
+   ],
+   "poligono": [
+    [
+     -85,
+     28.5
+    ],
+    [
+     -57.9,
+     -4.5
+    ],
+    [
+     -16.3,
+     21.4
+    ],
+    [
+     -33,
+     49.3
+    ]
+   ],
+   "nota": [
+    "Plaza gris, sin techo, con dos cuadros verdes de punto de reunión y una línea blanca.",
+    "Se quitó el cuadro verde grande y se añadieron los dos cuadros en su lugar; el tono se ajustó."
+   ]
+  },
+  {
+   "punto": [
+    19,
+    -117
+   ],
+   "poligono": [
+    [
+     24.1,
+     -153.1
+    ],
+    [
+     49,
+     -137.9
+    ],
+    [
+     14.3,
+     -81
+    ],
+    [
+     -10.6,
+     -96.2
+    ]
+   ],
+   "nota": [
+    "Cuatro canchas de basquetbol violáceas con zonas de tiro rojizas y franja gris entre ellas.",
+    "Se rehicieron como cuatro canchas de basquetbol; antes eran tres y una con red."
+   ]
+  },
+  {
+   "punto": [
+    3,
+    -77
+   ],
+   "poligono": [
+    [
+     -4,
+     -86
+    ],
+    [
+     1,
+     -86
+    ],
+    [
+     11,
+     -74
+    ],
+    [
+     8,
+     -68
+    ],
+    [
+     2,
+     -70
+    ]
+   ],
+   "nota": [
+    "Piso terracota entre los árboles.",
+    "Se añadió el piso, de contorno aproximado. Pendiente: su uso no se sabe."
+   ]
+  },
+  {
+   "punto": [
+    53,
+    -25
+   ],
+   "poligono": [
+    [
+     37,
+     -37
+    ],
+    [
+     41,
+     -39
+    ],
+    [
+     70,
+     -17
+    ],
+    [
+     66,
+     -11
+    ]
+   ],
+   "nota": [
+    "Mesas con sombrilla entre el Edificio B y el campo.",
+    "Se añadieron ocho mesas; número y lugar aproximados."
+   ]
+  },
+  {
+   "punto": [
+    -112,
+    22
+   ],
+   "poligono": [
+    [
+     -131,
+     31
+    ],
+    [
+     -126,
+     29
+    ],
+    [
+     -90,
+     4
+    ],
+    [
+     -88,
+     10
+    ],
+    [
+     -104,
+     20
+    ],
+    [
+     -127,
+     35
+    ]
+   ],
+   "nota": [
+    "Entrada de Miguel Bernard: reja roja con siglas y paso de techo curvo verde oscuro (Street View).",
+    "Se añadió el paso techado; el trazo hacia adentro es supuesto."
+   ]
+  },
+  {
+   "punto": [
+    17,
+    75
+   ],
+   "nota": [
+    "Kiosco de techo gris a cuatro aguas.",
+    "El techo salía azul verdoso; el tono se ajustó."
+   ]
+  }
+ ],
+ "arbolado": "Copas densas: el suelo casi no se ve desde arriba.",
+ "arboles": "Árboles sueltos sobre pasto o tierra.",
+ "claro": "Suelo despejado: pasto, andador o pavimento, sin construcciones.",
+ "zonas": {},
+ "calle": [
+  {
+   "punto": [
+    -120,
+    25
+   ],
+   "radio": 13,
+   "vista": "C1",
+   "estado": "visible"
+  }
+ ]
+}

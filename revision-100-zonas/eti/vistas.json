@@ -1,0 +1,48 @@
+{
+ "consulta": "2026-12-29",
+ "satelite": {
+  "imagen": "Airbus, 2026, en Google Maps",
+  "alto_m": 127,
+  "vistas": {
+   "S1": [
+    19.50877,
+    -99.132297
+   ],
+   "S2": [
+    19.50773,
+    -99.132297
+   ],
+   "S3": [
+    19.507142,
+    -99.131153
+   ],
+   "S4": [
+    19.506283,
+    -99.130439
+   ]
+  },
+  "nota": "Cada vista abarca 127 m; Gobierno se vio también a 63 m."
+ },
+ "calle": {
+  "C1": {
+   "punto": [
+    19.5077214,
+    -99.1311076
+   ],
+   "rumbo": 225,
+   "fecha": "2026-05",
+   "tipo": "Street View"
+  }
+ },
+ "sin_cobertura": [],
+ "nota": "Street View desde la calzada Ticomán, en la entrada peatonal. Hacia adentro tapan los árboles.",
+ "fotos": [
+  {
+   "sitio": "Bing Imágenes, Flickr y Vimeo",
+   "busqueda": "ESIA Ticomán IPN fachada entrada edificio",
+   "fecha": "2026-12-29",
+   "se_vio": "Frente de Gobierno, plaza, torre de agua desde el aire y entrada de Aulas",
+   "uso": "sólo para mirar; no se guardan"
+  }
+ ]
+}

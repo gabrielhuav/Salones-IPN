@@ -127,7 +127,7 @@ export function ajustar({predio, edificios, superficies, caminos, caminosComplet
   sup('patio-5-6', 'losetas', [F5.p(F5.lu + 1, 21), [F5.p(F5.lu + 1, 21)[0] + 25, F5.p(F5.lu + 1, 21)[1] + 3.4], F6.p(28, -1.6), F6.p(2.4, -1.6)], 'Patio enlosado entre el 5 y el 6 (Esri y Google).', '#cfc9ba');
   sup('explanada-principal', 'losetas', [[pN[0] - 8, pN[1] + 3.6], [pN[0] + 8, pN[1] + 0.8], [pN[0] + 9, pN[1] + 13], [pN[0] - 6, pN[1] + 15]], 'Llegada del acceso principal.', '#cbc4b4');
   sup('plaza-del-1', 'losetas', [F1.p(F1.lu + 1.8, F1.lv * 0.44), F1.p(F1.lu + 15, F1.lv * 0.44), F1.p(F1.lu + 15, F1.lv * 0.74), F1.p(F1.lu + 1.8, F1.lv * 0.74)], 'Plaza frente a la puerta del 1 (Esri y Street View).', '#d3cdbe');
-  sup('motos', 'azul', [[-73.5, -129.4], [-58.5, -132.6], [-57.6, -121], [-72.6, -117.8]], 'Estacionamiento de motocicletas de la lámina, sobre pavimento observado en Esri.', '#5f7fae');
+  sup('motos', 'asfalto', [[-73.9, -121.8], [-67.6, -122.3], [-67.4, -109], [-73.9, -108.6]], 'Patio de asfalto oscuro entre la nave norte y la torre (Google Maps, sólo para mirar, diciembre de 2026); el uso para motocicletas es de la lámina.', '#6a6663');
   // Cajones de posgrado: dentro de la vuelta de la vialidad de OSM.
   const lote = [[93.6, -92], [128.2, -88], [126.2, -77.4], [92.4, -81.2]];
   superficies.push({tipo: 'estacionamiento', osm: 'relacion/estacionamiento-posgrado', poligonos: [{exterior: lote, interiores: []}]});

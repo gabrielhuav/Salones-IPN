@@ -1,0 +1,427 @@
+{
+ "edificios": {
+  "culturales": [
+   "Actividades Culturales: techo rojo con franja clara al poniente, patio angosto con árboles, antena redonda, equipos al norte del patio y ductos.",
+   "Se quitaron diez domos que no existen y se añadieron la antena, los equipos, los ductos y la franja clara; el tono se ajustó."
+  ],
+  "gimnasio": [
+   "Gimnasio: techo gris claro con nervaduras finas y sin tragaluces.",
+   "Se quitaron cuatro tragaluces que no existen; el tono se ajustó."
+  ],
+  "pesados": [
+   "Laboratorios Pesados: techo rojo en dientes, con unos veinte lomos transversales.",
+   "Se rehízo la cubierta en lugar de los tragaluces anchos; el tono se ajustó. Pendiente: el alto de los dientes."
+  ],
+  "gobierno": [
+   "Gobierno: techo guinda pardo con patio cuadrado y banda blanca alta al frente (foto).",
+   "El techo salía naranja; el tono se ajustó."
+  ],
+  "graduados": [
+   "Graduados: techo guinda pardo con dos patios.",
+   "El techo salía naranja; el tono se ajustó."
+  ],
+  "basicas": [
+   "Formación Básica: techo guinda pardo con dos torres al norte.",
+   "El techo salía naranja; el tono se ajustó."
+  ],
+  "sociales": [
+   "Ciencias Sociales: techo guinda pardo con dos torres al norte.",
+   "El techo salía naranja; el tono se ajustó."
+  ],
+  "ingenieria": [
+   "Ingeniería: techo guinda pardo con dos torres al norte; testero de concreto con escudo (foto).",
+   "El techo salía naranja; el tono se ajustó."
+  ],
+  "ligeros": [
+   "Laboratorios Ligeros: techo guinda pardo con dos equipos claros.",
+   "El techo salía naranja; el tono se ajustó."
+  ],
+  "osm-way-461171583": [
+   "Salón de los espejos: techo pardo.",
+   "Sin cambio."
+  ],
+  "osm-way-1309500417": [
+   "Construcción chica de techo claro junto al gimnasio.",
+   "Sin cambio. Pendiente: su uso."
+  ],
+  "osm-way-461008105": [
+   "Andador techado con losa cubierta de rojo.",
+   "La losa salía gris; el tono se ajustó."
+  ],
+  "osm-way-461008106": [
+   "Andador techado con losa cubierta de rojo.",
+   "La losa salía gris; el tono se ajustó."
+  ],
+  "osm-way-461008107": [
+   "Andador techado con losa cubierta de rojo.",
+   "La losa salía gris; el tono se ajustó."
+  ],
+  "osm-way-461008108": [
+   "Andador techado con losa cubierta de rojo.",
+   "La losa salía gris; el tono se ajustó."
+  ],
+  "osm-way-461008109": [
+   "Andador techado con losa cubierta de rojo.",
+   "La losa salía gris; el tono se ajustó."
+  ],
+  "osm-way-461008110": [
+   "Andador techado con losa cubierta de rojo.",
+   "La losa salía gris; el tono se ajustó."
+  ],
+  "osm-way-461008111": [
+   "Andador techado con losa cubierta de rojo.",
+   "La losa salía gris; el tono se ajustó."
+  ],
+  "osm-way-461008112": [
+   "Andador techado con losa cubierta de rojo.",
+   "La losa salía gris; el tono se ajustó."
+  ],
+  "osm-way-461008113": [
+   "Andador techado con losa cubierta de rojo.",
+   "La losa salía gris; el tono se ajustó."
+  ],
+  "osm-way-461008114": [
+   "Andador techado con losa cubierta de rojo.",
+   "La losa salía gris; el tono se ajustó."
+  ],
+  "osm-way-461008115": [
+   "Andador techado con losa cubierta de rojo.",
+   "La losa salía gris; el tono se ajustó."
+  ],
+  "osm-way-461008116": [
+   "Andador techado con losa cubierta de rojo.",
+   "La losa salía gris; el tono se ajustó."
+  ],
+  "osm-way-461008117": [
+   "Andador techado con losa cubierta de rojo.",
+   "La losa salía gris; el tono se ajustó."
+  ]
+ },
+ "caminos": [],
+ "superficies": {
+  "estacionamiento": [
+   "Estacionamiento de asfalto con hileras de árboles.",
+   "Sin cambio."
+  ],
+  "cancha": [
+   "Cancha vista entre árboles.",
+   "El tono se ajustó."
+  ],
+  "plaza": [
+   "Explanada de losas pardas con árboles en jardineras.",
+   "Sin cambio."
+  ],
+  "jardin": [
+   "Jardín con pasto y árboles densos.",
+   "Sin cambio."
+  ]
+ },
+ "lugares": [
+  {
+   "punto": [
+    22,
+    -42
+   ],
+   "poligono": [
+    [
+     -2,
+     -100
+    ],
+    [
+     48,
+     -92
+    ],
+    [
+     36,
+     16
+    ],
+    [
+     4,
+     14
+    ]
+   ],
+   "nota": [
+    "Explanada principal de losas grandes con árboles y punto de reunión verde azulado (foto aérea y satélite).",
+    "Sin cambio en la forma; el tono del punto de reunión se ajustó."
+   ]
+  },
+  {
+   "punto": [
+    31,
+    34
+   ],
+   "nota": [
+    "Muro blanco del acceso con escudo y nombre de la escuela (Street View).",
+    "Sin cambio."
+   ]
+  },
+  {
+   "punto": [
+    12,
+    17
+   ],
+   "nota": [
+    "Puerta de avenida Té con reja guinda y siglas (Street View).",
+    "Sin cambio. Pendiente: la explanada exterior y su barandal rojo, fuera del predio."
+   ]
+  },
+  {
+   "punto": [
+    236,
+    -62
+   ],
+   "poligono": [
+    [
+     170,
+     -90
+    ],
+    [
+     286,
+     -74
+    ],
+    [
+     280,
+     -34
+    ],
+    [
+     164,
+     -50
+    ]
+   ],
+   "nota": [
+    "Campo de futbol americano con pasto seco y pardo; las rayas casi no se ven.",
+    "Salía verde vivo; el tono se ajustó."
+   ]
+  },
+  {
+   "punto": [
+    190,
+    -20
+   ],
+   "poligono": [
+    [
+     176,
+     -40
+    ],
+    [
+     214,
+     -36
+    ],
+    [
+     210,
+     0
+    ],
+    [
+     172,
+     -4
+    ]
+   ],
+   "nota": [
+    "Dos canchas de basquetbol rosadas con zonas verde azuladas.",
+    "Salían pardas; el tono se ajustó."
+   ]
+  },
+  {
+   "punto": [
+    232,
+    -14
+   ],
+   "poligono": [
+    [
+     216,
+     -34
+    ],
+    [
+     244,
+     -30
+    ],
+    [
+     240,
+     4
+    ],
+    [
+     213,
+     0
+    ]
+   ],
+   "nota": [
+    "Cancha de futbol rápido verde oscura, casi tapada por árboles.",
+    "Se añadieron las áreas de las porterías; el tono se ajustó. Pendiente: sus marcas, tapadas."
+   ]
+  },
+  {
+   "punto": [
+    254,
+    -10
+   ],
+   "poligono": [
+    [
+     245,
+     -28
+    ],
+    [
+     266,
+     -26
+    ],
+    [
+     262,
+     8
+    ],
+    [
+     242,
+     5
+    ]
+   ],
+   "nota": [
+    "Cancha rosada con medios círculos verde azulados.",
+    "Salía verde pálida; se añadieron los medios círculos y el tono se ajustó."
+   ]
+  },
+  {
+   "punto": [
+    274,
+    -14
+   ],
+   "poligono": [
+    [
+     267,
+     -36
+    ],
+    [
+     286,
+     -34
+    ],
+    [
+     281,
+     4
+    ],
+    [
+     264,
+     2
+    ]
+   ],
+   "nota": [
+    "Cancha de tenis morada con orilla gris oscura y cerca.",
+    "Salía verde; el tono se ajustó."
+   ]
+  },
+  {
+   "punto": [
+    -240,
+    -170
+   ],
+   "nota": [
+    "Estacionamiento de Graduados con zona marcada de amarillo.",
+    "Sin cambio."
+   ]
+  },
+  {
+   "punto": [
+    -90,
+    -150
+   ],
+   "nota": [
+    "Andador techado entre Laboratorios Ligeros y Ciencias Sociales.",
+    "El tono se ajustó."
+   ]
+  },
+  {
+   "punto": [
+    150,
+    90
+   ],
+   "poligono": [
+    [
+     92,
+     68
+    ],
+    [
+     196,
+     74
+    ],
+    [
+     190,
+     150
+    ],
+    [
+     120,
+     110
+    ]
+   ],
+   "nota": [
+    "Estacionamiento de Ingeniería con hileras de árboles.",
+    "Sin cambio."
+   ]
+  },
+  {
+   "punto": [
+    285,
+    90
+   ],
+   "poligono": [
+    [
+     268,
+     20
+    ],
+    [
+     302,
+     40
+    ],
+    [
+     296,
+     120
+    ],
+    [
+     262,
+     158
+    ]
+   ],
+   "nota": [
+    "Estacionamiento de Pesados con dos autobuses.",
+    "Sin cambio."
+   ]
+  }
+ ],
+ "arbolado": "Copas densas: el suelo casi no se ve desde arriba.",
+ "arboles": "Árboles sueltos sobre pasto o tierra.",
+ "claro": "Suelo despejado: pasto, andador o pavimento, sin construcciones.",
+ "calle": [
+  {
+   "punto": [
+    14,
+    14
+   ],
+   "radio": 16,
+   "vista": "C1",
+   "estado": "visible"
+  },
+  {
+   "punto": [
+    31,
+    34
+   ],
+   "radio": 14,
+   "vista": "C1",
+   "estado": "visible"
+  },
+  {
+   "punto": [
+    20,
+    -30
+   ],
+   "radio": 22,
+   "vista": "C1",
+   "estado": "parcial"
+  },
+  {
+   "punto": [
+    62,
+    -10
+   ],
+   "radio": 16,
+   "vista": "C1",
+   "estado": "parcial"
+  }
+ ],
+ "zonas": {}
+}

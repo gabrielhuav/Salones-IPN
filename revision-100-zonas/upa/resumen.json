@@ -1,0 +1,21 @@
+{
+  "escuela": "UPIIP Palenque",
+  "base": 100,
+  "zonas": 127,
+  "satelite": {
+    "visible": 104,
+    "parcial": 23,
+    "dudosa": 0,
+    "sin cobertura": 0
+  },
+  "street_view": {
+    "visible": 0,
+    "parcial": 0,
+    "dudosa": 0,
+    "sin cobertura": 127
+  },
+  "corregidas": 41,
+  "corregidas_forma": 4,
+  "corregidas_solo_tono": 37,
+  "pendientes": 28
+}

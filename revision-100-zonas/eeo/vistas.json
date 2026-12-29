@@ -1,0 +1,26 @@
+{
+ "consulta": "2026-12-29",
+ "satelite": {
+  "imagen": "Airbus, 2026, en Google Maps",
+  "alto_m": 127,
+  "vistas": {
+   "S1": [
+    19.4533634,
+    -99.1706951
+   ]
+  },
+  "nota": "Cada vista abarca 127 m."
+ },
+ "calle": {},
+ "sin_cobertura": [],
+ "nota": "Street View no se usó aquí: los árboles y la reja tapan la escuela. La fachada se vio en fotos.",
+ "fotos": [
+  {
+   "sitio": "Bing Imágenes",
+   "busqueda": "ESEO IPN Escuela Superior de Enfermería y Obstetricia edificio fachada",
+   "fecha": "2026-12-29",
+   "se_vio": "Fachada de precolado gris con el nombre, mural de colores y palmeras",
+   "uso": "sólo para mirar; no se guardan"
+  }
+ ]
+}

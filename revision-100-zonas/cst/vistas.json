@@ -1,0 +1,30 @@
+{
+ "consulta": "2026-12-29",
+ "satelite": {
+  "imagen": "Airbus, 2026, en Google Maps",
+  "alto_m": 127,
+  "vistas": {
+   "S1": [
+    19.455548,
+    -99.165512
+   ],
+   "S2": [
+    19.454734,
+    -99.165512
+   ]
+  },
+  "nota": "Cada vista abarca 127 m; las entradas se vieron también a 63 m."
+ },
+ "calle": {},
+ "sin_cobertura": [],
+ "nota": "Street View no se usó aquí: los árboles y la reja tapan la escuela. Las fachadas se vieron en fotos.",
+ "fotos": [
+  {
+   "sitio": "Bing Imágenes",
+   "busqueda": "CICS Santo Tomás IPN fachada entrada edificio",
+   "fecha": "2026-12-29",
+   "se_vio": "Entrada con las siglas en vertical y edificio D con retícula guinda",
+   "uso": "sólo para mirar; no se guardan"
+  }
+ ]
+}

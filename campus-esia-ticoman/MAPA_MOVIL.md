@@ -7,6 +7,7 @@ La app muestra ESIA Ticomán en las vistas Mapa, 2D y 3D, sin rutas ni cámara e
 - **Geometría.** Huellas, superficies, caminos y árboles de Overture Maps 2026-12-16.0 (S3 público de la Overture Maps Foundation), que redistribuye OpenStreetMap y añade construcciones detectadas por Microsoft y Google. ODbL 1.0 · © colaboradores de OpenStreetMap, Overture Maps Foundation · Microsoft ML Buildings (ODbL) · Google Open Buildings (CC BY 4.0) · https://docs.overturemaps.org/attribution/. [Extracto](osm.json).
 - **Identificación.** El croquis oficial numera 1 Laboratorios, 2 Aulas, 3 Gobierno, 4 Posgrado y M Museo; OSM usa los mismos nombres en las huellas. La cafetería se identifica por el símbolo de alimentos del croquis y la etiqueta comercial de OSM. Los niveles salen de los planos por planta de la escuela.
 - **Imagen aérea.** Esri World Imagery (Esri, Vantor, Earthstar Geographics, GIS User Community), z19, consulta del 2026-12-27. Se estiman 226 árboles, las manchas de pasto y pavimento y el tono de 11 azoteas. Son estimaciones. La imagen no se guarda. [Datos derivados](referencia-aerea.json).
+- **Detalle.** Detalle de la ESIA Ticomán: Gobierno con muro cortina, plaza, torre de agua, nave de Posgrado, canchas y arcos. [Piezas y fuente de cada una](detalle-50-zonas.json).
 - **Alturas.** Entrepiso estimado de 3.4 m, el mismo que ESCOM. Cada construcción indica de dónde sale su número de niveles.
 - **Georreferencia.** Proyección local equirectangular con origen en 19.5076396, -99.1315823. El plano y el GLB comparten el mismo encuadre. El contraste aéreo permite estimar acabados y vegetación. La precisión de las huellas depende de la cartografía de origen y falta comprobarla en campo.
 - **Puertas.** 5 accesos con reja abierta, 5 casetas y 8 vigilantes ilustrativos; su lugar es aproximado. [Criterio](../generador-planteles/README.md#rejas-puertas-y-vigilancia).
@@ -56,7 +57,6 @@ La maqueta dibuja 8 construcciones sin asignarles un ID del croquis. La primera 
 ## Pendientes de campo
 
 - `mural-museo`: Falta la fachada exacta del mural del museo.
-- `arcos-verdes`: La página muestra un andador con arcos de follaje; falta ubicar el tramo.
 - `fachada-posgrado`: No hay foto de la fachada completa de Posgrado; sus colores son los de los demás edificios.
 - Confirmar niveles, accesos y la identificación de las construcciones sin nombre.
 - Una red peatonal requiere trazar y validar caminos como en ESCOM antes de ofrecer rutas.

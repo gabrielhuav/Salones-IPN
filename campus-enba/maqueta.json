@@ -122,7 +122,7 @@
      "interiores": []
     }
    ],
-   "azotea": "#c36d55"
+   "azotea": "#8a5650"
   },
   {
    "id": "aulas",
@@ -173,7 +173,7 @@
      "interiores": []
     }
    ],
-   "azotea": "#cb6952"
+   "azotea": "#8a645e"
   },
   {
    "id": "biblioteca",
@@ -223,7 +223,7 @@
      "interiores": []
     }
    ],
-   "azotea": "#c8705a"
+   "azotea": "#8a635e"
   },
   {
    "id": "deporte",
@@ -312,7 +312,7 @@
      "interiores": []
     }
    ],
-   "azotea": "#c96b55"
+   "azotea": "#875a54"
   },
   {
    "id": "vigilancia",
@@ -6797,5 +6797,698 @@
    "osm": "overture/37ce01da-b6f7-420a-b150-7fe9a0b496ed",
    "motivo": "El croquis dibuja ahí un registro en el estacionamiento."
   }
- ]
+ ],
+ "detalleFino": {
+  "nota": "Detalle de la ENBA: entrada con su trabe, cubierta roja de la Biblioteca, tragaluces de Gobierno y punto de reunión.",
+  "cuerpoPropio": [],
+  "materiales": {
+   "panelBlanco": {
+    "nombre": "Panel_blanco",
+    "color": "#ecebe6"
+   },
+   "vidrio": {
+    "nombre": "Ventanas",
+    "color": "#5a6b76",
+    "roughness": 0.3
+   },
+   "techoRojo": {
+    "nombre": "Cubierta_roja",
+    "color": "#8a3a3b"
+   },
+   "nervioRojo": {
+    "nombre": "Nervadura_roja",
+    "color": "#6e2e30"
+   },
+   "marcoOscuro": {
+    "nombre": "Canal_oscuro",
+    "color": "#4b3634"
+   },
+   "sierra": {
+    "nombre": "Tragaluz_sierra",
+    "color": "#6f3a36"
+   },
+   "trabe": {
+    "nombre": "Trabe_concreto",
+    "color": "#b9b7b0"
+   },
+   "muroBlanco": {
+    "nombre": "Muro_blanco",
+    "color": "#eeece6"
+   },
+   "guinda": {
+    "nombre": "Remate_guinda",
+    "color": "#6d1f36"
+   },
+   "verdePunto": {
+    "nombre": "Punto_de_reunion",
+    "color": "#3d6b57",
+    "sinSombra": true
+   },
+   "blancoPiso": {
+    "nombre": "Pintura_blanca",
+    "color": "#dedfda",
+    "sinSombra": true
+   }
+  },
+  "grupos": [
+   {
+    "id": "biblioteca-cubierta",
+    "edificio": "biblioteca",
+    "clase": "observado",
+    "fuente": "Vista satelital de Google Maps, sólo para mirar, diciembre de 2026 · medidas estimadas",
+    "que": "Cubierta roja a dos aguas al centro de la azotea, con canal oscuro alrededor",
+    "zonas": [
+     "Z02",
+     "Z03",
+     "Z04",
+     "Z07",
+     "Z08",
+     "Z09",
+     "Z10"
+    ],
+    "marco": [
+     22.12,
+     -97.5,
+     0.56647
+    ],
+    "piezas": [
+     [
+      "c",
+      "marcoOscuro",
+      19.5,
+      15.7,
+      10.25,
+      23,
+      18.6,
+      0.08
+     ],
+     [
+      "p",
+      "techoRojo",
+      [
+       [
+        7.4,
+        10.32
+       ],
+       [
+        15.7,
+        11.4
+       ],
+       [
+        24,
+        10.32
+       ]
+      ],
+      9,
+      30,
+      [
+       1,
+       0,
+       1,
+       0,
+       1,
+       16.6
+      ]
+     ],
+     [
+      "p",
+      "techoRojo",
+      [
+       [
+        7.3,
+        10.32
+       ],
+       [
+        15.7,
+        11.42
+       ],
+       [
+        24.1,
+        10.32
+       ],
+       [
+        24.1,
+        10.42
+       ],
+       [
+        15.7,
+        11.54
+       ],
+       [
+        7.3,
+        10.42
+       ]
+      ],
+      8.9,
+      30.1,
+      [
+       1,
+       0,
+       1,
+       0,
+       1,
+       16.6
+      ]
+     ],
+     [
+      "k",
+      "nervioRojo",
+      10.31,
+      7.4,
+      10.42,
+      10.31,
+      15.7,
+      11.54,
+      0.07,
+      0.07,
+      [
+       8,
+       2.63
+      ]
+     ],
+     [
+      "k",
+      "nervioRojo",
+      10.31,
+      24,
+      10.42,
+      10.31,
+      15.7,
+      11.54,
+      0.07,
+      0.07,
+      [
+       8,
+       2.63
+      ]
+     ],
+     [
+      "c",
+      "nervioRojo",
+      19.5,
+      15.7,
+      11.52,
+      21.2,
+      0.4,
+      0.1
+     ],
+     [
+      "c",
+      "panelBlanco",
+      5,
+      21,
+      10.25,
+      1.2,
+      1.2,
+      1,
+      [
+       2,
+       2.2,
+       1,
+       0,
+       2,
+       2.6
+      ]
+     ]
+    ]
+   },
+   {
+    "id": "gobierno-tragaluces",
+    "edificio": "gobierno",
+    "clase": "observado",
+    "fuente": "Vista satelital de Google Maps, sólo para mirar, diciembre de 2026 · medidas estimadas",
+    "que": "Tragaluces en sierra al centro de la azotea",
+    "zonas": [
+     "Z28",
+     "Z29",
+     "Z33",
+     "Z34"
+    ],
+    "marco": [
+     -42.83,
+     29.92,
+     -1.01804
+    ],
+    "piezas": [
+     [
+      "k",
+      "sierra",
+      17.4,
+      7.2,
+      6.9,
+      18.2,
+      7.2,
+      7.55,
+      4.8,
+      0.12
+     ],
+     [
+      "k",
+      "sierra",
+      18.6,
+      7.2,
+      6.9,
+      19.4,
+      7.2,
+      7.55,
+      4.8,
+      0.12
+     ],
+     [
+      "k",
+      "sierra",
+      19.8,
+      7.2,
+      6.9,
+      20.6,
+      7.2,
+      7.55,
+      4.8,
+      0.12
+     ],
+     [
+      "k",
+      "sierra",
+      21,
+      7.2,
+      6.9,
+      21.8,
+      7.2,
+      7.55,
+      4.8,
+      0.12
+     ],
+     [
+      "k",
+      "sierra",
+      22.2,
+      7.2,
+      6.9,
+      23,
+      7.2,
+      7.55,
+      4.8,
+      0.12
+     ],
+     [
+      "k",
+      "sierra",
+      23.4,
+      7.2,
+      6.9,
+      24.2,
+      7.2,
+      7.55,
+      4.8,
+      0.12
+     ],
+     [
+      "k",
+      "sierra",
+      24.6,
+      7.2,
+      6.9,
+      25.4,
+      7.2,
+      7.55,
+      4.8,
+      0.12
+     ],
+     [
+      "k",
+      "sierra",
+      25.8,
+      7.2,
+      6.9,
+      26.6,
+      7.2,
+      7.55,
+      4.8,
+      0.12
+     ],
+     [
+      "k",
+      "sierra",
+      27,
+      7.2,
+      6.9,
+      27.8,
+      7.2,
+      7.55,
+      4.8,
+      0.12
+     ],
+     [
+      "k",
+      "sierra",
+      28.2,
+      7.2,
+      6.9,
+      29,
+      7.2,
+      7.55,
+      4.8,
+      0.12
+     ],
+     [
+      "k",
+      "sierra",
+      29.4,
+      7.2,
+      6.9,
+      30.2,
+      7.2,
+      7.55,
+      4.8,
+      0.12
+     ],
+     [
+      "k",
+      "sierra",
+      30.6,
+      7.2,
+      6.9,
+      31.4,
+      7.2,
+      7.55,
+      4.8,
+      0.12
+     ],
+     [
+      "k",
+      "sierra",
+      31.8,
+      7.2,
+      6.9,
+      32.6,
+      7.2,
+      7.55,
+      4.8,
+      0.12
+     ],
+     [
+      "k",
+      "sierra",
+      33,
+      7.2,
+      6.9,
+      33.8,
+      7.2,
+      7.55,
+      4.8,
+      0.12
+     ],
+     [
+      "c",
+      "vidrio",
+      18.25,
+      7.2,
+      6.85,
+      0.08,
+      4.7,
+      0.65,
+      [
+       14,
+       1.2
+      ]
+     ],
+     [
+      "c",
+      "marcoOscuro",
+      25.2,
+      7.2,
+      6.85,
+      17.2,
+      5.2,
+      0.05
+     ]
+    ]
+   },
+   {
+    "id": "entrada-trabe",
+    "clase": "observado",
+    "fuente": "Street View de Google Maps, calzada Ticomán, mayo de 2026, sólo para mirar · Fotos de la ENBA vistas en Bing Imágenes, sólo para mirar · medidas estimadas",
+    "que": "Trabe de concreto con el nombre de la escuela sobre la entrada",
+    "zonas": [
+     "Z49",
+     "Z50"
+    ],
+    "marco": [
+     -55.4,
+     76.5,
+     0.99934
+    ],
+    "piezas": [
+     [
+      "c",
+      "trabe",
+      0.6,
+      0,
+      3.05,
+      11,
+      0.7,
+      1.75
+     ],
+     [
+      "c",
+      "trabe",
+      -4.7,
+      0,
+      0,
+      0.6,
+      0.7,
+      3.05
+     ],
+     [
+      "c",
+      "trabe",
+      5.9,
+      0,
+      0,
+      0.6,
+      0.7,
+      3.05
+     ],
+     [
+      "k",
+      "muroBlanco",
+      6,
+      0,
+      0,
+      8.4,
+      -2,
+      0,
+      0.3,
+      3.9
+     ],
+     [
+      "r",
+      "ESCUELA NACIONAL DE",
+      0,
+      0.38,
+      4.35,
+      7.03,
+      0.44,
+      1.57,
+      "#33363a"
+     ],
+     [
+      "r",
+      "BIBLIOTECONOMÍA",
+      0,
+      0.38,
+      3.85,
+      5.55,
+      0.44,
+      1.57,
+      "#33363a"
+     ],
+     [
+      "r",
+      "Y ARCHIVONOMÍA",
+      0,
+      0.38,
+      3.35,
+      5.18,
+      0.44,
+      1.57,
+      "#33363a"
+     ]
+    ]
+   },
+   {
+    "id": "entrada-muro",
+    "clase": "observado",
+    "fuente": "Street View de Google Maps, calzada Ticomán, mayo de 2026, sólo para mirar · medidas estimadas",
+    "que": "Muro blanco con remate guinda y las siglas IPN junto a la entrada",
+    "zonas": [],
+    "marco": [
+     -59.32,
+     70.34,
+     -1.19655
+    ],
+    "piezas": [
+     [
+      "c",
+      "muroBlanco",
+      6.6,
+      -0.4,
+      0,
+      12.6,
+      0.25,
+      3.2
+     ],
+     [
+      "c",
+      "guinda",
+      6.6,
+      -0.4,
+      3.2,
+      12.7,
+      0.34,
+      0.16
+     ],
+     [
+      "c",
+      "guinda",
+      6.6,
+      -0.54,
+      0,
+      12.6,
+      0.04,
+      0.35
+     ],
+     [
+      "c",
+      "guinda",
+      8.05,
+      -0.56,
+      1.1,
+      0.24,
+      0.08,
+      1.3
+     ],
+     [
+      "c",
+      "guinda",
+      7.2,
+      -0.56,
+      1.1,
+      0.24,
+      0.08,
+      1.3
+     ],
+     [
+      "c",
+      "guinda",
+      6.85,
+      -0.56,
+      2.16,
+      0.95,
+      0.08,
+      0.24
+     ],
+     [
+      "c",
+      "guinda",
+      6.85,
+      -0.56,
+      1.58,
+      0.95,
+      0.08,
+      0.24
+     ],
+     [
+      "c",
+      "guinda",
+      6.49,
+      -0.56,
+      1.58,
+      0.24,
+      0.08,
+      0.82
+     ],
+     [
+      "c",
+      "guinda",
+      6,
+      -0.56,
+      1.1,
+      0.24,
+      0.08,
+      1.3
+     ],
+     [
+      "c",
+      "guinda",
+      5.29,
+      -0.56,
+      1.1,
+      0.24,
+      0.08,
+      1.3
+     ],
+     [
+      "k",
+      "guinda",
+      6,
+      -0.56,
+      2.16,
+      5.29,
+      -0.56,
+      1.1,
+      0.08,
+      0.24
+     ]
+    ]
+   },
+   {
+    "id": "punto-reunion",
+    "clase": "observado",
+    "fuente": "Vista satelital de Google Maps, sólo para mirar, diciembre de 2026 · medidas estimadas",
+    "que": "Cuadro verde de punto de reunión en el estacionamiento",
+    "zonas": [
+     "Z44",
+     "Z45"
+    ],
+    "marco": [
+     -43.4,
+     56,
+     1
+    ],
+    "piezas": [
+     [
+      "c",
+      "verdePunto",
+      0,
+      0,
+      0.13,
+      5,
+      5,
+      0.02
+     ],
+     [
+      "c",
+      "blancoPiso",
+      0,
+      0,
+      0.15,
+      3.6,
+      0.6,
+      0.01
+     ],
+     [
+      "c",
+      "blancoPiso",
+      0,
+      0,
+      0.15,
+      0.6,
+      3.6,
+      0.01
+     ]
+    ]
+   }
+  ]
+ }
 }

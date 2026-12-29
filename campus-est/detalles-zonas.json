@@ -37,7 +37,7 @@
    "id": "plaza-civica",
    "tipo": "plaza",
    "nombre": "10 · Plaza cívica",
-   "color": "#c7b3a5",
+   "color": "#85807d",
    "nota": "plano oficial EST 2024",
    "poligono": [
     [-84.95, 28.48],
@@ -50,7 +50,7 @@
    "id": "plaza-kiosco",
    "tipo": "plaza",
    "nombre": "Plazoleta del kiosco",
-   "color": "#bfd3da",
+   "color": "#99948f",
    "nota": "plano oficial EST 2024",
    "poligono": [
     [5.73, 76.56],
@@ -60,23 +60,10 @@
    ]
   },
   {
-   "id": "punto-reunion-plaza",
-   "tipo": "plaza",
-   "nombre": "Punto de reunión",
-   "color": "#3f9d5a",
-   "y": 0.115,
-   "nota": "plano oficial EST 2024",
-   "poligono": [
-    [-55.17, 26.23],
-    [-47.58, 16.22],
-    [-37.8, 21.65],
-    [-44.65, 31.19]
-   ]
-  },
-  {
    "id": "estacionamiento-a",
    "tipo": "estacionamiento",
    "nombre": "9 · Estacionamiento A, alumnos",
+   "color": "#77716c",
    "cajones": true,
    "nota": "plano oficial EST 2024",
    "poligono": [
@@ -103,6 +90,7 @@
   {
    "id": "vialidad-a",
    "tipo": "estacionamiento",
+   "color": "#6d6a69",
    "y": 0.07,
    "nota": "plano oficial EST 2024",
    "poligono": [
@@ -135,6 +123,7 @@
    "id": "estacionamiento-b",
    "tipo": "estacionamiento",
    "nombre": "8 · Estacionamiento B, personal",
+   "color": "#77736f",
    "cajones": true,
    "nota": "plano oficial EST 2024",
    "poligono": [
@@ -148,6 +137,7 @@
   {
    "id": "vialidad-b",
    "tipo": "estacionamiento",
+   "color": "#6d6a69",
    "y": 0.07,
    "nota": "plano oficial EST 2024",
    "poligono": [
@@ -175,7 +165,7 @@
    "id": "deportivo-base",
    "tipo": "plaza",
    "nombre": "11 · Canchas deportivas",
-   "color": "#3f7fc0",
+   "color": "#4f5680",
    "nota": "plano oficial EST 2024",
    "poligono": [
     [24.1, -153.07],
@@ -190,13 +180,13 @@
    "nombre": "Cancha de basquetbol 1",
    "deporte": "basketball",
    "cesped": false,
-   "color": "#4f93d6",
+   "color": "#59618c",
    "nota": "plano oficial EST 2024",
    "poligono": [
-    [-3.36, -105.28],
-    [20.19, -90.91],
-    [14.7, -81.91],
-    [-8.85, -96.29]
+    [24.3, -151.9],
+    [47.9, -137.5],
+    [40.2, -124.9],
+    [16.6, -139.3]
    ]
   },
   {
@@ -205,13 +195,13 @@
    "nombre": "Cancha de basquetbol 2",
    "deporte": "basketball",
    "cesped": false,
-   "color": "#4f93d6",
+   "color": "#59618c",
    "nota": "plano oficial EST 2024",
    "poligono": [
-    [3.05, -116.17],
-    [26.46, -101.89],
-    [20.93, -92.83],
-    [-2.48, -107.12]
+    [15.6, -137.7],
+    [39.2, -123.3],
+    [31.5, -110.7],
+    [7.9, -125.1]
    ]
   },
   {
@@ -220,28 +210,28 @@
    "nombre": "Cancha de basquetbol 3",
    "deporte": "basketball",
    "cesped": false,
-   "color": "#4f93d6",
+   "color": "#59618c",
    "nota": "plano oficial EST 2024",
    "poligono": [
-    [12.76, -132.57],
-    [35.29, -118.82],
-    [27.74, -106.45],
-    [5.21, -120.2]
+    [7, -123.5],
+    [30.5, -109.1],
+    [22.8, -96.5],
+    [-0.7, -110.8]
    ]
   },
   {
-   "id": "red-1",
+   "id": "basquetbol-4",
    "tipo": "cancha",
-   "nombre": "Cancha con red",
-   "deporte": "volleyball",
+   "nombre": "Cancha de basquetbol 4",
+   "deporte": "basketball",
    "cesped": false,
-   "color": "#4f93d6",
+   "color": "#59618c",
    "nota": "plano oficial EST 2024",
    "poligono": [
-    [25.26, -147.73],
-    [38.97, -139.36],
-    [32.1, -128.1],
-    [18.39, -136.47]
+    [-1.7, -109.2],
+    [21.9, -94.9],
+    [14.1, -82.2],
+    [-9.4, -96.6]
    ]
   },
   {
@@ -532,24 +522,7 @@
  "anexosObservados": [],
  "equiposAzoteaExtra": [],
  "singulares": [],
- "rotulosExtra": [
-  {
-   "edificioId": "gobierno",
-   "texto": "INSTITUTO\nPOLITÉCNICO\nNACIONAL",
-   "color": "#f1efe9",
-   "ancho": 5.4,
-   "bajada": 1.7,
-   "placa": {
-    "ancho": 9.6,
-    "alto": 3.4,
-    "color": "#6d1f36"
-   },
-   "x": -20.68,
-   "z": 30.5,
-   "giroY": -2.1065473269019663,
-   "fuente": "Foto oficial del acceso principal: letras blancas sobre un paño guinda sin ventanas, a la izquierda de la fachada que da a la plaza; medida estimada"
-  }
- ],
+ "rotulosExtra": [],
  "arbolesCroquis": [
   [-89.45, 25.21, 2.4],
   [-87.31, 39.19, 2.4],
@@ -702,7 +675,7 @@
    "base": 3,
    "alto": 0.25,
    "giro": 0.55,
-   "color": "#2f9d93",
+   "color": "#8f8a84",
    "fuente": "Número 15 del plano oficial 2024; altura estimada"
   },
   {
@@ -715,7 +688,7 @@
    "base": 3.25,
    "alto": 0.35,
    "giro": 0.55,
-   "color": "#2f9d93",
+   "color": "#8f8a84",
    "fuente": "Número 15 del plano oficial 2024; altura estimada"
   },
   {
@@ -728,7 +701,7 @@
    "base": 3.6,
    "alto": 0.35,
    "giro": 0.55,
-   "color": "#2f9d93",
+   "color": "#8f8a84",
    "fuente": "Número 15 del plano oficial 2024; altura estimada"
   },
   {

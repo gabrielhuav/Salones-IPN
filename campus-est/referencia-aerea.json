@@ -2,25 +2,9 @@
  "fuente": "Esri World Imagery (Esri, Vantor, Earthstar Geographics, GIS User Community), z19, consulta del 2026-12-27",
  "nota": "Estimaciones visuales derivadas de la imagen con muestreo-aereo.js; no son un levantamiento ni un inventario. La imagen no se guarda.",
  "desfaseOsmImagen": [-4, 6],
- "azoteas": {
-  "almacen": "#3b4961",
-  "bicentenario": "#c47d6a",
-  "edificio-a": "#c48a76",
-  "edificio-b": "#b89787",
-  "gobierno": "#af8e7c"
- },
- "sinTono": [
-  "bicentenario-oriente",
-  "bicentenario-poniente",
-  "cafeteria",
-  "deportes",
-  "subestacion-1",
-  "subestacion-2",
-  "osm-overture-535c703e-fd1f-43f0-ac72-d31757965137",
-  "osm-overture-a143d572-6cbd-4f7b-9b3b-bbbd0eb56907",
-  "osm-overture-ef05cc29-3252-4ace-951e-65ab227294d1",
-  "osm-overture-fefdf21a-2395-43be-93d5-646fce0f8132"
- ],
+ "notaAzoteas": "Tonos ajustados el 2026-12-29 a ojo, con la vista satelital de Google Maps sólo para mirar.",
+ "azoteas": {"almacen": "#4a4c55", "bicentenario": "#86393a", "edificio-a": "#803a3b", "edificio-b": "#9a857f", "gobierno": "#857069", "bicentenario-oriente": "#7f3a3b", "bicentenario-poniente": "#7f3a3b", "cafeteria": "#7d3c3c", "deportes": "#7d5c57", "osm-overture-535c703e-fd1f-43f0-ac72-d31757965137": "#7d3f40", "osm-overture-a143d572-6cbd-4f7b-9b3b-bbbd0eb56907": "#b5aea2", "osm-overture-ef05cc29-3252-4ace-951e-65ab227294d1": "#8d8a88", "osm-overture-fefdf21a-2395-43be-93d5-646fce0f8132": "#7d3f40"},
+ "sinTono": ["subestacion-1", "subestacion-2"],
  "copas": [
   [11.5, -78.5, 4.6],
   [-90.5, 1.5, 4.6],

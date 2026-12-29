@@ -1,0 +1,21 @@
+{
+  "escuela": "UPIIH Hidalgo",
+  "base": 100,
+  "zonas": 130,
+  "satelite": {
+    "visible": 130,
+    "parcial": 0,
+    "dudosa": 0,
+    "sin cobertura": 0
+  },
+  "street_view": {
+    "visible": 0,
+    "parcial": 0,
+    "dudosa": 0,
+    "sin cobertura": 130
+  },
+  "corregidas": 83,
+  "corregidas_forma": 26,
+  "corregidas_solo_tono": 57,
+  "pendientes": 22
+}

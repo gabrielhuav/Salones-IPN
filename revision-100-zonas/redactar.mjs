@@ -5,12 +5,12 @@
 import {readFileSync, writeFileSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
 import path from 'node:path';
-import {campus, malla} from './malla.mjs';
+import {campus, malla, modelo} from './malla.mjs';
 const AQUI = path.dirname(fileURLToPath(import.meta.url)), dentro = ([x, z], a) => { let s = false; for (let i = 0, j = a.length - 1; i < a.length; j = i++) if ((a[i][1] > z) !== (a[j][1] > z) && x < (a[j][0] - a[i][0]) * (z - a[i][1]) / (a[j][1] - a[i][1]) + a[i][0]) s = !s; return s; };
 const campo = t => /[",\n]/.test(t) ? `"${t.replaceAll('"', '""')}"` : t;
 for (const cod of process.argv.slice(2)) {
   const dir = path.join(AQUI, cod.toLowerCase()), lee = f => JSON.parse(readFileSync(path.join(dir, f), 'utf8')), n = lee('notas.json'), v = lee('vistas.json'), c = campus(cod);
-  const m = JSON.parse(readFileSync(path.join(AQUI, '..', c.carpeta, 'maqueta.json'), 'utf8')), copas = JSON.parse(readFileSync(path.join(AQUI, '..', c.carpeta, 'referencia-aerea.json'), 'utf8')).copas ?? [];
+  const m = modelo(c.carpeta), copas = m.copas;
   const filas = malla(cod).zonas.map(z => {
     const xs = z.poligono.map(p => p[0]), zs = z.poligono.map(p => p[1]), pts = [];
     for (let x = Math.min(...xs); x <= Math.max(...xs); x += 1.5) for (let y = Math.min(...zs); y <= Math.max(...zs); y += 1.5) if (dentro([x, y], z.poligono)) pts.push([x, y]);
@@ -23,7 +23,8 @@ for (const cod of process.argv.slice(2)) {
     const libre = parte(q => pisa.some(e => e.poligonos.some(a => dentro(q, a.exterior)))), sombra = parte(q => copas.some(([x, y, r]) => Math.hypot(q[0] - x, q[1] - y) < r));
     if (sombra > 0.5) pon(n.arbolado); else if (sombra > 0.12) pon(n.arboles); else if (!obs.length) pon(n.claro);
     const cerca = Object.entries(v.satelite.vistas).map(([k, [la, lo]]) => [k, Math.hypot(la - z.lat, (lo - z.lon) * 0.943)]).sort((a, b) => a[1] - b[1])[0][0];
-    const f = {satelite: sombra > 0.5 && libre < 0.5 ? 'parcial' : 'visible', vista_satelite: cerca, street_view: 'sin cobertura', vista_calle: '', observado: obs.join(' '), cambio: cam.join(' '), ...n.zonas?.[z.id]};
+    const k = (n.calle ?? []).find(q => Math.hypot(q.punto[0] - z.centro[0], q.punto[1] - z.centro[1]) <= q.radio), calle = k ? {street_view: k.estado ?? 'parcial', vista_calle: k.vista} : {}; // lo que alcanza a verse desde la calle
+    const f = {satelite: sombra > 0.5 && libre < 0.5 ? 'parcial' : 'visible', vista_satelite: cerca, street_view: 'sin cobertura', vista_calle: '', ...calle, observado: obs.join(' '), cambio: cam.join(' '), ...n.zonas?.[z.id]};
     return [z.id, f.satelite, f.vista_satelite, f.street_view, f.vista_calle, f.observado, f.cambio].map(campo).join();
   });
   writeFileSync(path.join(dir, 'registro.csv'), ['zona,satelite,vista_satelite,street_view,vista_calle,observado,cambio', ...filas].join('\n') + '\n'); console.log(cod, filas.length, 'zonas');

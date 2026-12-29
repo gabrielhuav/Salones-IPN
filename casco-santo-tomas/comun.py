@@ -227,7 +227,7 @@ class Escuela:
                 for j, q in enumerate(partes(g)):
                     if q.area > 6: self._al_plano(f'plano/arriate-{k + 1}' + (f'-{j + 1}' if j else ''), Polygon(q.exterior), {'leisure': 'garden', 'source': 'Suelo verde supuesto bajo las masas arboladas de Meta/WRI, donde el plano oficial no pinta jardín.'})
         esc('huellas-plano.json', {'nota': 'Huellas y superficies medidas sobre el plano oficial de la escuela y colocadas en grados con el ajuste a OpenStreetMap. «source» dice de dónde sale cada una. No son un levantamiento.', 'plano': self.trazo['fuente'], 'ajuste': self.residuo, 'elementos': self.plano})
-        esc('correspondencia.json', {'fuente': fuente, 'edificios': self.edificios, 'excluir': self.excluir, 'omitidos': self.omitidos, **({'barda': self.barda} if self.barda else {})})
+        esc('correspondencia.json', {'fuente': fuente, 'edificios': self.edificios, 'excluir': self.excluir, 'omitidos': self.omitidos, **({'barda': self.barda} if self.barda else {}), **({'tonos': self.tonos} if getattr(self, 'tonos', None) else {})})
         esc('arquitectura.json', {'nota': 'Piezas propias de la escuela. certeza: huella (dato vectorial), plano (medido sobre el plano oficial), foto (se ve en foto, posición aproximada), aproximado o decorativo.', 'edificios': {}, 'piezas': self.piezas})
         esc('referencia-aerea.json', {
             'fuente': 'Altura de dosel de 1 m de Meta y World Resources Institute (High Resolution Canopy Height Maps, CC BY 4.0) y plano oficial del IPN',
