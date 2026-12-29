@@ -1,0 +1,21 @@
+{
+  "escuela": "ENCB Santo Tomás",
+  "base": 100,
+  "zonas": 124,
+  "satelite": {
+    "visible": 98,
+    "parcial": 26,
+    "dudosa": 0,
+    "sin cobertura": 0
+  },
+  "street_view": {
+    "visible": 0,
+    "parcial": 0,
+    "dudosa": 0,
+    "sin cobertura": 124
+  },
+  "corregidas": 85,
+  "corregidas_forma": 38,
+  "corregidas_solo_tono": 47,
+  "pendientes": 19
+}

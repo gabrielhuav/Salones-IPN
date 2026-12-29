@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
-"""Escuela Nacional de Ciencias Biológicas, Unidad Santo Tomás. Uso: python3 casco-santo-tomas/encb_santo_tomas.py [--copas]"""
+"""Escuela Nacional de Ciencias Biológicas, Unidad Santo Tomás. Uso: python3 casco-santo-tomas/encb_santo_tomas.py [--copas]
+Después: node campus-encb-santo-tomas/detalle-50-zonas.mjs, que añade la estructura blanca, la entrada y los techos."""
 from comun import *
 E = Escuela('encb-santo-tomas')
 E.ajustar([('edificio-15', '412327'), ('edificio-9', '412328'), ('edificio-40', '516749'), ('edificio-41', '516747'), ('edificio-26+edificio-27', '226508'), ('edificio-19', '226506'), ('edificio-37', '516734'), ('edificio-29+edificio-28', '179906'), ('edificio-50', '696516')])
+PATIO, CORAL = 'Muros claros con remates color coral, vistos en fotos del patio. Reparto de ventanas aproximado.', '#b5573c'
 PL = 'Plano oficial ENCB Santo Tomás.'
 APROX = 'Fachada aproximada: no hallé foto exterior.'
 SIN = 'Aproximado: ninguna fuente consultada da sus niveles.'
@@ -21,36 +23,36 @@ abierto = lambda alto=3.2: {'entrepiso': alto, 'abierto': {'cada': 4, 'seccion':
 # --- conjunto principal: el cuerpo de Gobierno y sus alas
 G, C = E.h('978950'), E.h('17508554')
 nivel1 = 'Aproximado: se iguala con los edificios 4 y 6, donde la leyenda cita un segundo piso.'
-E.edificio('edificio-7', corta(G, [(-140, 40), (-107.4, 40), (-109.6, 90), (-140, 90)]), 3, nivel1, fach(remate=GUINDA), origen=CERTEZAS['osm'] + ' OSM traza 7, 1 y el cuerpo siguiente en una sola huella; el corte sale del plano.', azotea='#c4bdb1')
-E.edificio('edificio-1', corta(G, [(-107.4, 40), (-63.6, 40), (-65.6, 90), (-109.6, 90)]), 3, nivel1, fach(tipo='reticula', pb='vidrio', marco='#dcd7cb', remate=GUINDA), origen=CERTEZAS['osm'] + ' El corte con sus vecinos sale del plano.', azotea='#c6bfb3')
-E.edificio('cuerpo-1-9', corta(G, [(-63.6, 40), (-30, 40), (-30, 90), (-65.6, 90)]), 3, nivel1, fach(remate=GUINDA), origen=CERTEZAS['osm'] + ' El corte sale del plano.', azotea='#c4bdb1')
-E.edificio('edificio-4', corta(C, [(-102.1, 20), (-88, 20), (-88, 70), (-107, 70), (-103.4, 36.2)]), 3, E.T['edificio-4']['fuenteNiveles'], fach('eo'), origen=CERTEZAS['osm'] + ' OSM llama Edificio Común al conjunto 4, 6 y 14.', azotea='#bfb8ac')
-E.edificio('edificio-6', corta(C, [(-77.05, 56.04), (-74.76, 40), (-60, 40), (-60, 70), (-78.2, 70)]), 3, E.T['edificio-6']['fuenteNiveles'], fach('eo'), origen=CERTEZAS['osm'] + ' OSM llama Edificio Común al conjunto 4, 6 y 14.', azotea='#bfb8ac')
-E.edificio('edificio-14', corta(C, [(-130, 10), (-102.1, 10), (-102.1, 30.65), (-103.4, 36.3), (-130, 36.3)]), 2, SIN, fach(), origen=CERTEZAS['osm'] + ' OSM llama Edificio Común al conjunto 4, 6 y 14.', azotea='#c4bdb1')
+E.edificio('edificio-7', corta(G, [(-140, 40), (-107.4, 40), (-109.6, 90), (-140, 90)]), 3, nivel1, fach(remate=GUINDA), origen=CERTEZAS['osm'] + ' OSM traza 7, 1 y el cuerpo siguiente en una sola huella; el corte sale del plano.', azotea='#8f5247')
+E.edificio('edificio-1', corta(G, [(-107.4, 40), (-63.6, 40), (-65.6, 90), (-109.6, 90)]), 3, nivel1, fach(tipo='reticula', pb='vidrio', marco='#dcd7cb', remate=GUINDA), origen=CERTEZAS['osm'] + ' El corte con sus vecinos sale del plano.', azotea='#8f5247')
+E.edificio('cuerpo-1-9', corta(G, [(-63.6, 40), (-30, 40), (-30, 90), (-65.6, 90)]), 3, nivel1, fach(remate=GUINDA), origen=CERTEZAS['osm'] + ' El corte sale del plano.', azotea='#8f5247')
+E.edificio('edificio-4', corta(C, [(-102.1, 20), (-88, 20), (-88, 70), (-107, 70), (-103.4, 36.2)]), 3, E.T['edificio-4']['fuenteNiveles'], fach('eo', remate=CORAL, fuente=PATIO), origen=CERTEZAS['osm'] + ' OSM llama Edificio Común al conjunto 4, 6 y 14.', azotea='#8f5247')
+E.edificio('edificio-6', corta(C, [(-77.05, 56.04), (-74.76, 40), (-60, 40), (-60, 70), (-78.2, 70)]), 3, E.T['edificio-6']['fuenteNiveles'], fach('eo', remate=CORAL, fuente=PATIO), origen=CERTEZAS['osm'] + ' OSM llama Edificio Común al conjunto 4, 6 y 14.', azotea='#8f5247')
+E.edificio('edificio-14', corta(C, [(-130, 10), (-102.1, 10), (-102.1, 30.65), (-103.4, 36.3), (-130, 36.3)]), 2, SIN, fach(remate=CORAL, fuente=PATIO), origen=CERTEZAS['osm'] + ' OSM llama Edificio Común al conjunto 4, 6 y 14.', azotea='#8f5247')
 E.edificio('muro-escalada', ['945095'], 3, 'Aproximado: altura supuesta para un muro de escalada.', chico(muro='#9a8f7e', fuente='OSM lo llama Muro de Escalada. Forma aproximada.'), nombre='Muro de escalada', corto='')
 E.fuera('17508554', 'Repartida en los edificios 4, 6 y 14 con el plano oficial.'); E.fuera('978950', 'Repartida en los edificios 7, 1 y el cuerpo 1-9 con el plano oficial.')
-E.edificio('edificio-9', ['412328'], 3, 'Aproximado: el plano cita sótano, sin decir cuántos pisos.', fach('eo', remate=GUINDA), azotea='#c0b9ad', nota='El sótano no se dibuja.')
-E.edificio('edificio-15', ['412327'], 3, SIN, fach('eo', 'reticula', marco='#d6d0c4', remate=GUINDA), azotea='#c4bdb1', nota='OSM lo llama Histología.')
-E.edificio('edificio-12', ['412331', '412332'], 2, SIN, fach(), azotea='#c0b9ad', nota=MEDIO)
+E.edificio('edificio-9', ['412328'], 3, 'Aproximado: el plano cita sótano, sin decir cuántos pisos.', fach('eo', remate=GUINDA), azotea='#8f5247', nota='El sótano no se dibuja.')
+E.edificio('edificio-15', ['412327'], 3, SIN, fach('eo', 'reticula', marco='#d6d0c4', remate=GUINDA), azotea='#8f5247', nota='OSM lo llama Histología.')
+E.edificio('edificio-12', ['412331', '412332'], 2, SIN, fach(remate=CORAL, fuente=PATIO), azotea='#8f5247', nota=MEDIO)
 base = unary_union([E.croquis['edificio-12'], E.h('db47a')]).buffer(0.15)
 for k in range(1, 5): E.edificio(f'edificio-13-{k}', E.p(f'edificio-13-{k}').difference(base).buffer(-0.1).buffer(0.1), 1, TAM, chico(lados={'e': 'ventanas', 'o': 'ventanas', 'n': 'ciego', 's': 'ciego'}, cubierta={'tipo': 'dosaguas', 'alto': 0.7, 'vuelo': 0.2, 'color': '#c9ccca'}), nota='El plano dibuja cuatro naves en peine al norte del edificio 12; se recortan donde OSM ya pone el 12.')
-E.edificio('edificio-5', ['412320'], 1, TAM, chico(lados={'todos': 'vidrio'}, remate=GUINDA), azotea='#c9c2b6', nota="OSM lo llama Olga's food.")
+E.edificio('edificio-5', ['412320'], 1, TAM, chico(lados={'todos': 'vidrio'}, remate=GUINDA), azotea='#7d4238', nota="OSM lo llama Olga's food.")
 E.edificio('escalera-caracol', ['647314'], 3, 'Aproximado: se iguala con el edificio 4.', {'muro': CONC, 'lados': {'todos': 'parteluces'}, 'lama': '#e4e0d6', 'fuente': 'La leyenda del plano cita la escalera de caracol del edificio 4; OSM traza un cuerpo circular en ese lugar.'}, nombre='Escalera de caracol del edificio 4', corto='')
 E.edificio('cuerpo-circular', ['696515'], 3, 'Aproximado: se iguala con el edificio 6.', {'muro': CONC, 'lados': {'todos': 'parteluces'}, 'lama': '#e4e0d6', 'fuente': 'Cuerpo circular de OSM entre los edificios 1 y 6. Forma aproximada.'}, nombre='Cuerpo circular junto al edificio 6', corto='', nota='Uso por confirmar.')
 # --- norte del conjunto
 V = E.h('226508'); B = E.h('179906')
-E.edificio('edificio-26', corta(V, [(-70, -40), (-40.4, -40), (-43.6, 10), (-70, 10)]), 2, SIN, fach(), origen=CERTEZAS['osm'] + ' OSM traza 26 y 27 juntos; el corte sale del plano.', azotea='#c4bdb1')
-E.edificio('edificio-27', corta(V, [(-40.4, -40), (0, -40), (0, 10), (-43.6, 10)]), 2, SIN, fach(pb='vidrio'), origen=CERTEZAS['osm'] + ' OSM traza 26 y 27 juntos; el corte sale del plano.', azotea='#c9c2b6', nota='OSM lo llama Laboratorio Nacional de Vacunología y Virus Tropicales.')
+E.edificio('edificio-26', corta(V, [(-70, -40), (-40.4, -40), (-43.6, 10), (-70, 10)]), 2, SIN, fach(), origen=CERTEZAS['osm'] + ' OSM traza 26 y 27 juntos; el corte sale del plano.', azotea='#8b4a40')
+E.edificio('edificio-27', corta(V, [(-40.4, -40), (0, -40), (0, 10), (-43.6, 10)]), 2, SIN, fach(pb='vidrio'), origen=CERTEZAS['osm'] + ' OSM traza 26 y 27 juntos; el corte sale del plano.', azotea='#8b4a40', nota='OSM lo llama Laboratorio Nacional de Vacunología y Virus Tropicales.')
 E.fuera('226508', 'Repartida en los edificios 26 y 27 con el plano oficial.')
-E.edificio('edificio-28', corta(B, [(-20, -40), (11.6, -40), (6.2, 12), (-20, 12)]), 2, SIN, fach(), origen=CERTEZAS['osm'] + ' OSM traza 28 y 29 juntos; el corte sale del plano.', azotea='#c4bdb1')
-E.edificio('edificio-29', corta(B, [(11.6, -40), (40, -40), (40, 14), (6.2, 14)]), 2, SIN, fach('nse'), origen=CERTEZAS['osm'] + ' OSM traza 28 y 29 juntos y los llama Bioterio; el corte sale del plano.', azotea='#c0b9ad')
+E.edificio('edificio-28', corta(B, [(-20, -40), (11.6, -40), (6.2, 12), (-20, 12)]), 2, SIN, fach(), origen=CERTEZAS['osm'] + ' OSM traza 28 y 29 juntos; el corte sale del plano.', azotea='#8b4a40')
+E.edificio('edificio-29', corta(B, [(11.6, -40), (40, -40), (40, 14), (6.2, 14)]), 2, SIN, fach('nse'), origen=CERTEZAS['osm'] + ' OSM traza 28 y 29 juntos y los llama Bioterio; el corte sale del plano.', azotea='#8b4a40')
 E.fuera('179906', 'Repartida en los edificios 28 y 29 con el plano oficial.')
-E.edificio('gimnasio', ['444931'], 1, TAM, chico(muro='#e2ddd2', entrepiso=4.2, lados={'n': 'cinta', 'todos': 'ciego'}, cubierta={'tipo': 'lamina', 'alto': 0.8, 'vuelo': 0.2, 'color': '#aeb7ba'}), nombre='Gimnasio de la ENCB', corto='Gym', nota='No aparece en el plano oficial; sale de OSM (Gym ENCB).')
-E.edificio('anexo-gimnasio', ['444932'], 1, TAM, chico(), nombre='Anexo del gimnasio', corto='', nota='No aparece en el plano oficial; uso por confirmar.')
-E.edificio('edificio-32', ['226507'], 2, SIN, fach('nseo'), azotea='#c4bdb1', incluye=['edificio-32-2'], nota='OSM lo llama Flecha y lo traza en una sola huella con su cuerpo triangular.')
-E.edificio('edificio-37', ['516734'], 2, 'Planta baja y primer piso en la leyenda.', fach('nseo', pb='vidrio', remate=GUINDA), azotea='#c6bfb3')
+E.edificio('gimnasio', ['444931'], 1, TAM, chico(muro='#e2ddd2', entrepiso=4.2, lados={'n': 'cinta', 'todos': 'ciego'}, cubierta={'tipo': 'lamina', 'alto': 0.8, 'vuelo': 0.2, 'color': '#8b4a40'}), nombre='Gimnasio de la ENCB', corto='Gym', nota='No aparece en el plano oficial; sale de OSM (Gym ENCB).', azotea='#8b4a40')
+E.edificio('anexo-gimnasio', ['444932'], 1, TAM, chico(), nombre='Anexo del gimnasio', corto='', nota='No aparece en el plano oficial; uso por confirmar.', azotea='#8b4a40')
+E.edificio('edificio-32', ['226507'], 2, SIN, fach('nseo'), azotea='#9c675b', incluye=['edificio-32-2'], nota='OSM lo llama Flecha y lo traza en una sola huella con su cuerpo triangular.')
+E.edificio('edificio-37', ['516734'], 2, 'Planta baja y primer piso en la leyenda.', fach('nseo', pb='vidrio', remate=GUINDA), azotea='#8b4a40')
 E.edificio('cobertizo-37', ['444934'], 1, 'Cubierta ligera.', abierto(), nombre='Paso cubierto de la Biblioteca', corto='')
-E.edificio('edificio-36', ['945096'], 1, TAM, chico(entrepiso=4.4, lados={'s': 'ventanas', 'todos': 'ciego'}, cubierta={'tipo': 'lamina', 'alto': 1.0, 'vuelo': 0.2, 'color': '#a9adac'}), nota='Se reconoce por su lugar en el plano.')
+E.edificio('edificio-36', ['945096'], 1, TAM, chico(entrepiso=4.4, lados={'s': 'ventanas', 'todos': 'ciego'}, cubierta={'tipo': 'lamina', 'alto': 1.0, 'vuelo': 0.2, 'color': '#93503f'}), nota='Se reconoce por su lugar en el plano.', azotea='#93503f')
 E.edificio('cobertizo-36', ['142043'], 1, 'Cubierta ligera.', abierto(4), nombre='Cobertizo entre Calderas y Biblioteca', corto='', nota='Sale de OSM; uso por confirmar.')
 # --- lindero norponiente: el plano queda unos metros afuera del contorno de OSM
 corre = lambda i, dx, dz: shapely.affinity.translate(E.p(i, None), dx, dz).intersection(E.predio.buffer(-0.4))
@@ -61,7 +63,7 @@ E.fuera('0ca4f', 'Franja sobre el lindero donde el plano dibuja 21, 22 y 23 por 
 cis = E.h('412309'); E.edificio('edificio-24', mayor(corre('edificio-24', -6, -1).difference(unary_union([cis.buffer(1.2)] + [E.croquis[f'edificio-{k}'].buffer(0.6) for k in (21, 22, 23)]))), 1, TAM, chico(), nota='Se corrió 6 m para acompañar a la cisterna que traza OSM.')
 E.edificio('edificio-25', ['412309'], 1, 'Tanque a nivel de piso; altura estimada.', {'muro': CONC, 'entrepiso': 1.4, 'lados': {'todos': 'ciego'}, 'fuente': 'Tanque circular en el plano oficial y en OSM.'}, azotea='#a9b5b8')
 E.edificio('edificio-30', E.p('edificio-30'), 1, TAM, chico(lados={'e': 'ventanas', 'o': 'ventanas', 'todos': 'ciego'}), azotea='#bdb6aa'); E.edificio('edificio-31', E.p('edificio-31'), 1, TAM, chico(entrepiso=2.4), azotea='#a9a498'); E.edificio('edificio-39', E.p('edificio-39', 0.8), 1, TAM, chico(), azotea='#b7b0a4')
-E.edificio('edificio-10', ['945097'], 1, SIN, fach('nseo'), azotea='#c0b9ad'); E.edificio('edificio-11', ['516733'], 2, SIN, fach('nseo'), azotea='#c4bdb1', nota=MEDIO)
+E.edificio('edificio-10', ['945097'], 1, SIN, fach('nseo'), azotea='#c0b9ad'); E.edificio('edificio-11', ['516733'], 2, SIN, fach('nseo'), azotea='#95513f', nota=MEDIO)
 # --- poniente
 E.edificio('edificio-19', ['226506'], 2, SIN, fach('nseo'), azotea='#c4bdb1', nota='OSM lo llama Enfermería.'); E.edificio('edificio-18', ['945094'], 1, TAM, chico(lados={'todos': 'ventanas'}), azotea='#c0b9ad', nota=MEDIO)
 E.edificio('edificio-16', ['235720'], 1, SIN, fach('nseo'), azotea='#bdb6aa'); E.edificio('edificio-17', mayor(corre('edificio-17', 4, 3).difference(E.croquis['edificio-16'].buffer(0.6))), 1, TAM, chico(), nota=CO.format(5).strip())
@@ -69,8 +71,8 @@ E.fuera('647306', 'Aula de Montañismo: OSM la traza dentro del edificio 15; se 
 E.edificio('mini-muro', E.h('647307').difference(E.croquis['edificio-15'].buffer(0.05)), 1, TAM, chico(muro='#9a8f7e', entrepiso=3.6, fuente='OSM lo llama Mini muro de Escalada. Forma aproximada.'), nombre='Mini muro de escalada', corto='', origen=CERTEZAS['osm']); E.fuera('647307', 'Recortada contra el edificio 15 en plano/mini-muro.')
 for i in ('edificio-2', 'edificio-3'): E.edificio(i, E.p(i, 0.6), 1, TAM, chico(lados={'todos': 'ventanas'}, remate=GUINDA), azotea='#c0b9ad')
 # --- área anexa
-E.edificio('edificio-40', ['516749'], 2, SIN, fach('nseo', remate=GUINDA), azotea='#c4bdb1'); E.edificio('edificio-41', ['516747'], 2, SIN, fach('nseo', remate=GUINDA), azotea='#c0b9ad')
-E.edificio('edificio-50', ['696516', '226512'], 2, SIN, fach('nseo', pb='vidrio'), azotea='#c6bfb3'); E.edificio('edificio-52', ['516737'], 2, SIN, fach('nseo', remate=GUINDA), azotea='#c4bdb1', nota=MEDIO)
+E.edificio('edificio-40', ['516749'], 2, SIN, fach('nseo', remate=GUINDA), azotea='#9f877b'); E.edificio('edificio-41', ['516747'], 2, SIN, fach('nseo', remate=GUINDA), azotea='#9f877b')
+E.edificio('edificio-50', ['696516', '226512'], 2, SIN, fach('nseo', pb='vidrio'), azotea='#e8e5dd'); E.edificio('edificio-52', ['516737'], 2, SIN, fach('nseo', remate=GUINDA), azotea='#a08a7c', nota=MEDIO)
 for k, c in ((1, '142040'), (2, '142041')): E.edificio(f'cobertizo-52-{k}', [c], 1, 'Cubierta ligera.', abierto(), nombre=f'Cobertizo {k} de Bioquímica', corto='', nota='Sale de OSM; uso por confirmar.')
 E.edificio('edificio-48', ['516742'], 1, SIN, fach('nseo'), azotea='#c0b9ad'); E.edificio('edificio-49', ['945101'], 1, SIN, fach('nseo'), azotea='#c4bdb1')
 E.edificio('edificio-44', ['945100'], 1, TAM, vivero('dientes'), nota='OSM lo llama Botánica.')
