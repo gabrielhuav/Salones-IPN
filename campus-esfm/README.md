@@ -2,6 +2,8 @@
 
 Mapa de la Escuela Superior de Física y Matemáticas, entre la ESIQIE y la avenida Juan de Dios Bátiz.
 
+La [revisión de 124 zonas](../revision-100-zonas/efm/registro.csv) del 29 de diciembre de 2026 comparó el modelo con la vista satelital de Google Maps y con Street View donde lo hay, sólo para mirar. De ahí salen los tonos de azoteas y asfalto, la cubierta roja del andador y el paño rojo de la biblioteca, de tamaño estimado.
+
 ## De dónde sale cada cosa
 
 | Elemento | Fuente |

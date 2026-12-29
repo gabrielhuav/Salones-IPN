@@ -1,0 +1,125 @@
+zona,satelite,vista_satelite,street_view,vista_calle,observado,cambio
+EFM-001,visible,S1,sin cobertura,,Árboles sueltos sobre pasto o tierra.,
+EFM-002,visible,S1,sin cobertura,,"El estacionamiento parece llegar más al norte, bajo los árboles.",Pendiente: confirmar hasta dónde llega.
+EFM-003,parcial,S1,sin cobertura,,"El estacionamiento parece llegar más al norte, bajo los árboles. Copas densas: el suelo casi no se ve desde arriba.",Pendiente: confirmar hasta dónde llega.
+EFM-004,visible,S1,sin cobertura,,Árboles sueltos sobre pasto o tierra.,
+EFM-005,parcial,S1,sin cobertura,,"El estacionamiento parece llegar más al norte, bajo los árboles. Copas densas: el suelo casi no se ve desde arriba.",Pendiente: confirmar hasta dónde llega.
+EFM-006,visible,S1,sin cobertura,,"El estacionamiento parece llegar más al norte, bajo los árboles. Árboles sueltos sobre pasto o tierra.",Pendiente: confirmar hasta dónde llega.
+EFM-007,visible,S1,sin cobertura,,Estacionamiento de asfalto con autos y árboles entre los cajones.,El piso salía claro; se cambió a asfalto.
+EFM-008,visible,S1,sin cobertura,,Estacionamiento de asfalto con autos y árboles entre los cajones.,El piso salía claro; se cambió a asfalto.
+EFM-009,visible,S1,sin cobertura,,Estacionamiento de asfalto con autos y árboles entre los cajones.,El piso salía claro; se cambió a asfalto.
+EFM-010,visible,S1,sin cobertura,,"Estacionamiento de asfalto con autos y árboles entre los cajones. El estacionamiento parece llegar más al norte, bajo los árboles. Árboles sueltos sobre pasto o tierra.",El piso salía claro; se cambió a asfalto. Pendiente: confirmar hasta dónde llega.
+EFM-011,visible,S1,sin cobertura,,Estacionamiento de asfalto con autos y árboles entre los cajones. Árboles sueltos sobre pasto o tierra.,El piso salía claro; se cambió a asfalto.
+EFM-012,visible,S1,sin cobertura,,Estacionamiento de asfalto con autos y árboles entre los cajones.,El piso salía claro; se cambió a asfalto.
+EFM-013a,visible,S1,sin cobertura,,Árboles sueltos sobre pasto o tierra.,
+EFM-013b,visible,S1,sin cobertura,,Andador con cubierta roja que baja desde la avenida y entra al Edificio 9.,El modelo sólo tenía el piso; se puso la cubierta sobre el trazo de OSM.
+EFM-013c,parcial,S1,sin cobertura,,Copas densas: el suelo casi no se ve desde arriba.,
+EFM-013d,visible,S1,sin cobertura,,Andador con cubierta roja que baja desde la avenida y entra al Edificio 9.,El modelo sólo tenía el piso; se puso la cubierta sobre el trazo de OSM.
+EFM-014,visible,S1,sin cobertura,,Andador con cubierta roja que baja desde la avenida y entra al Edificio 9. Árboles sueltos sobre pasto o tierra.,El modelo sólo tenía el piso; se puso la cubierta sobre el trazo de OSM.
+EFM-015,visible,S1,sin cobertura,,Andador con cubierta roja que baja desde la avenida y entra al Edificio 9. Árboles sueltos sobre pasto o tierra.,El modelo sólo tenía el piso; se puso la cubierta sobre el trazo de OSM.
+EFM-016a,visible,S1,parcial,C1,Árboles sueltos sobre pasto o tierra.,
+EFM-016b,parcial,S1,visible,C1,"Reja guinda sobre murete blanco y, detrás, el Edificio 9 con franjas claras y ventanas corridas.",
+EFM-016c,parcial,S1,sin cobertura,,Copas densas: el suelo casi no se ve desde arriba.,
+EFM-016d,parcial,S1,sin cobertura,,Copas densas: el suelo casi no se ve desde arriba.,
+EFM-017,visible,S1,sin cobertura,,Árboles sueltos sobre pasto o tierra.,
+EFM-018,visible,S1,sin cobertura,,Árboles sueltos sobre pasto o tierra.,
+EFM-019,visible,S1,sin cobertura,,Árboles sueltos sobre pasto o tierra.,
+EFM-020,visible,S1,sin cobertura,,Andador con cubierta roja que baja desde la avenida y entra al Edificio 9. Árboles sueltos sobre pasto o tierra.,El modelo sólo tenía el piso; se puso la cubierta sobre el trazo de OSM.
+EFM-021,visible,S1,sin cobertura,,"Edificio 9: azotea gris rosada, con una franja clara entre el cuerpo alto y el bajo. Andador con cubierta roja que baja desde la avenida y entra al Edificio 9. Árboles sueltos sobre pasto o tierra.",Salía salmón; se cambió a gris rosado. Pendiente: la franja clara no se dibuja. El modelo sólo tenía el piso; se puso la cubierta sobre el trazo de OSM.
+EFM-022,visible,S1,sin cobertura,,Andador con cubierta roja que baja desde la avenida y entra al Edificio 9. Árboles sueltos sobre pasto o tierra.,El modelo sólo tenía el piso; se puso la cubierta sobre el trazo de OSM.
+EFM-023,visible,S1,sin cobertura,,Andador con cubierta roja que baja desde la avenida y entra al Edificio 9.,El modelo sólo tenía el piso; se puso la cubierta sobre el trazo de OSM.
+EFM-024,visible,S1,sin cobertura,,"Edificio 9: azotea gris rosada, con una franja clara entre el cuerpo alto y el bajo. Árboles sueltos sobre pasto o tierra.",Salía salmón; se cambió a gris rosado. Pendiente: la franja clara no se dibuja.
+EFM-025,visible,S1,sin cobertura,,Árboles sueltos sobre pasto o tierra.,
+EFM-026,parcial,S1,parcial,C1,Copas densas: el suelo casi no se ve desde arriba.,
+EFM-027,parcial,S1,sin cobertura,,Copas densas: el suelo casi no se ve desde arriba.,
+EFM-028,parcial,S1,sin cobertura,,Copas densas: el suelo casi no se ve desde arriba.,
+EFM-029,parcial,S1,sin cobertura,,Copas densas: el suelo casi no se ve desde arriba.,
+EFM-030,parcial,S1,sin cobertura,,Copas densas: el suelo casi no se ve desde arriba.,
+EFM-031,visible,S1,sin cobertura,,Árboles sueltos sobre pasto o tierra.,
+EFM-032,visible,S1,sin cobertura,,"Edificio 9: azotea gris rosada, con una franja clara entre el cuerpo alto y el bajo. Árboles sueltos sobre pasto o tierra.",Salía salmón; se cambió a gris rosado. Pendiente: la franja clara no se dibuja.
+EFM-033,visible,S1,sin cobertura,,"Edificio 9: azotea gris rosada, con una franja clara entre el cuerpo alto y el bajo.",Salía salmón; se cambió a gris rosado. Pendiente: la franja clara no se dibuja.
+EFM-034a,parcial,S1,sin cobertura,,Copas densas: el suelo casi no se ve desde arriba.,
+EFM-034b,parcial,S1,sin cobertura,,Copas densas: el suelo casi no se ve desde arriba.,
+EFM-034c,visible,S1,sin cobertura,,"Edificio 9: azotea gris rosada, con una franja clara entre el cuerpo alto y el bajo.",Salía salmón; se cambió a gris rosado. Pendiente: la franja clara no se dibuja.
+EFM-034d,visible,S1,sin cobertura,,"Edificio 9: azotea gris rosada, con una franja clara entre el cuerpo alto y el bajo. Árboles sueltos sobre pasto o tierra.",Salía salmón; se cambió a gris rosado. Pendiente: la franja clara no se dibuja.
+EFM-035,visible,S1,sin cobertura,,"Edificio 9: azotea gris rosada, con una franja clara entre el cuerpo alto y el bajo.",Salía salmón; se cambió a gris rosado. Pendiente: la franja clara no se dibuja.
+EFM-036,visible,S1,sin cobertura,,"Edificio 9: azotea gris rosada, con una franja clara entre el cuerpo alto y el bajo.",Salía salmón; se cambió a gris rosado. Pendiente: la franja clara no se dibuja.
+EFM-037,visible,S1,sin cobertura,,"Edificio 9: azotea gris rosada, con una franja clara entre el cuerpo alto y el bajo.",Salía salmón; se cambió a gris rosado. Pendiente: la franja clara no se dibuja.
+EFM-038,parcial,S1,sin cobertura,,Copas densas: el suelo casi no se ve desde arriba.,
+EFM-039,parcial,S1,sin cobertura,,Copas densas: el suelo casi no se ve desde arriba.,
+EFM-040,visible,S1,sin cobertura,,Árboles sueltos sobre pasto o tierra.,
+EFM-041,parcial,S2,sin cobertura,,Copas densas: el suelo casi no se ve desde arriba.,
+EFM-042,parcial,S2,sin cobertura,,Copas densas: el suelo casi no se ve desde arriba.,
+EFM-043,parcial,S2,sin cobertura,,Copas densas: el suelo casi no se ve desde arriba.,
+EFM-044a,parcial,S1,sin cobertura,,Copas densas: el suelo casi no se ve desde arriba.,
+EFM-044b,parcial,S1,sin cobertura,,Copas densas: el suelo casi no se ve desde arriba.,
+EFM-044c,visible,S1,sin cobertura,,"Edificio 9: azotea gris rosada, con una franja clara entre el cuerpo alto y el bajo. Árboles sueltos sobre pasto o tierra.",Salía salmón; se cambió a gris rosado. Pendiente: la franja clara no se dibuja.
+EFM-044d,visible,S1,sin cobertura,,"Edificio 9: azotea gris rosada, con una franja clara entre el cuerpo alto y el bajo. Árboles sueltos sobre pasto o tierra.",Salía salmón; se cambió a gris rosado. Pendiente: la franja clara no se dibuja.
+EFM-045,visible,S1,sin cobertura,,"Edificio 9: azotea gris rosada, con una franja clara entre el cuerpo alto y el bajo. Árboles sueltos sobre pasto o tierra.",Salía salmón; se cambió a gris rosado. Pendiente: la franja clara no se dibuja.
+EFM-046,visible,S2,sin cobertura,,"Edificio 9: azotea gris rosada, con una franja clara entre el cuerpo alto y el bajo. Árboles sueltos sobre pasto o tierra.",Salía salmón; se cambió a gris rosado. Pendiente: la franja clara no se dibuja.
+EFM-047a,visible,S1,sin cobertura,,"Edificio 9: azotea gris rosada, con una franja clara entre el cuerpo alto y el bajo.",Salía salmón; se cambió a gris rosado. Pendiente: la franja clara no se dibuja.
+EFM-047b,visible,S1,sin cobertura,,"Edificio 9: azotea gris rosada, con una franja clara entre el cuerpo alto y el bajo.",Salía salmón; se cambió a gris rosado. Pendiente: la franja clara no se dibuja.
+EFM-047c,visible,S1,sin cobertura,,Árboles sueltos sobre pasto o tierra.,
+EFM-047d,visible,S1,sin cobertura,,Árboles sueltos sobre pasto o tierra.,
+EFM-048,parcial,S1,sin cobertura,,Copas densas: el suelo casi no se ve desde arriba.,
+EFM-049,visible,S2,sin cobertura,,"Cafetería 9: cubierta clara con orilla rojiza. El modelo ya coincide. Edificio 9: azotea gris rosada, con una franja clara entre el cuerpo alto y el bajo.",Salía salmón; se cambió a gris rosado. Pendiente: la franja clara no se dibuja.
+EFM-050,visible,S1,sin cobertura,,Cafetería 9: cubierta clara con orilla rojiza. El modelo ya coincide.,
+EFM-051,parcial,S2,sin cobertura,,Copas densas: el suelo casi no se ve desde arriba.,
+EFM-052,parcial,S2,sin cobertura,,Copas densas: el suelo casi no se ve desde arriba.,
+EFM-053,parcial,S2,sin cobertura,,Copas densas: el suelo casi no se ve desde arriba.,
+EFM-054,parcial,S2,sin cobertura,,Copas densas: el suelo casi no se ve desde arriba.,
+EFM-055,parcial,S2,sin cobertura,,Copas densas: el suelo casi no se ve desde arriba.,
+EFM-056,parcial,S2,sin cobertura,,Biblioteca: azotea gris rosada con un paño rojo grande al centro. Copas densas: el suelo casi no se ve desde arriba.,"Salía beige; se cambió el tono y se añadió el paño, de tamaño estimado."
+EFM-057,visible,S2,visible,C2,"Reja guinda con siglas IPN en blanco sobre murete, con camionetas estacionadas detrás.",
+EFM-058,visible,S2,visible,C2,"Reja guinda sobre murete blanco, con autos y árboles detrás.",
+EFM-059,visible,S2,parcial,C2,"Suelo despejado: pasto, andador o pavimento, sin construcciones.",
+EFM-060,visible,S2,sin cobertura,,Biblioteca: azotea gris rosada con un paño rojo grande al centro. Árboles sueltos sobre pasto o tierra.,"Salía beige; se cambió el tono y se añadió el paño, de tamaño estimado."
+EFM-061,visible,S2,sin cobertura,,Biblioteca: azotea gris rosada con un paño rojo grande al centro. Estacionamiento de asfalto con autos y árboles entre los cajones. Árboles sueltos sobre pasto o tierra.,"Salía beige; se cambió el tono y se añadió el paño, de tamaño estimado. El piso salía claro; se cambió a asfalto."
+EFM-062,parcial,S2,sin cobertura,,Estacionamiento de asfalto con autos y árboles entre los cajones. Copas densas: el suelo casi no se ve desde arriba.,El piso salía claro; se cambió a asfalto.
+EFM-063,visible,S2,sin cobertura,,"Edificio 9: azotea gris rosada, con una franja clara entre el cuerpo alto y el bajo. Árboles sueltos sobre pasto o tierra.",Salía salmón; se cambió a gris rosado. Pendiente: la franja clara no se dibuja.
+EFM-064,visible,S2,sin cobertura,,Árboles sueltos sobre pasto o tierra.,
+EFM-065a,parcial,S2,sin cobertura,,Copas densas: el suelo casi no se ve desde arriba.,
+EFM-065b,visible,S2,sin cobertura,,Biblioteca: azotea gris rosada con un paño rojo grande al centro. Árboles sueltos sobre pasto o tierra.,"Salía beige; se cambió el tono y se añadió el paño, de tamaño estimado."
+EFM-065c,parcial,S2,sin cobertura,,Copas densas: el suelo casi no se ve desde arriba.,
+EFM-065d,visible,S2,sin cobertura,,Biblioteca: azotea gris rosada con un paño rojo grande al centro. Árboles sueltos sobre pasto o tierra.,"Salía beige; se cambió el tono y se añadió el paño, de tamaño estimado."
+EFM-066a,visible,S2,sin cobertura,,Biblioteca: azotea gris rosada con un paño rojo grande al centro.,"Salía beige; se cambió el tono y se añadió el paño, de tamaño estimado."
+EFM-066b,visible,S2,sin cobertura,,Biblioteca: azotea gris rosada con un paño rojo grande al centro.,"Salía beige; se cambió el tono y se añadió el paño, de tamaño estimado."
+EFM-066c,visible,S2,sin cobertura,,Biblioteca: azotea gris rosada con un paño rojo grande al centro.,"Salía beige; se cambió el tono y se añadió el paño, de tamaño estimado."
+EFM-066d,visible,S2,sin cobertura,,Biblioteca: azotea gris rosada con un paño rojo grande al centro.,"Salía beige; se cambió el tono y se añadió el paño, de tamaño estimado."
+EFM-067a,visible,S2,sin cobertura,,Biblioteca: azotea gris rosada con un paño rojo grande al centro.,"Salía beige; se cambió el tono y se añadió el paño, de tamaño estimado."
+EFM-067b,visible,S2,sin cobertura,,Árboles sueltos sobre pasto o tierra.,
+EFM-067c,visible,S2,sin cobertura,,Biblioteca: azotea gris rosada con un paño rojo grande al centro.,"Salía beige; se cambió el tono y se añadió el paño, de tamaño estimado."
+EFM-067d,parcial,S2,sin cobertura,,Copas densas: el suelo casi no se ve desde arriba.,
+EFM-068,parcial,S2,sin cobertura,,Copas densas: el suelo casi no se ve desde arriba.,
+EFM-069,visible,S2,sin cobertura,,Cafetería 9: cubierta clara con orilla rojiza. El modelo ya coincide.,
+EFM-070,parcial,S2,sin cobertura,,Copas densas: el suelo casi no se ve desde arriba.,
+EFM-071,visible,S2,sin cobertura,,Biblioteca: azotea gris rosada con un paño rojo grande al centro. Unión clara entre las dos bibliotecas. Árboles sueltos sobre pasto o tierra.,"Salía beige; se cambió el tono y se añadió el paño, de tamaño estimado."
+EFM-072,visible,S2,sin cobertura,,Biblioteca: azotea gris rosada con un paño rojo grande al centro. Unión clara entre las dos bibliotecas.,"Salía beige; se cambió el tono y se añadió el paño, de tamaño estimado."
+EFM-073,parcial,S2,sin cobertura,,Copas densas: el suelo casi no se ve desde arriba.,
+EFM-074,visible,S2,sin cobertura,,Árboles sueltos sobre pasto o tierra.,
+EFM-075,parcial,S2,sin cobertura,,Copas densas: el suelo casi no se ve desde arriba.,
+EFM-076,visible,S2,sin cobertura,,Estacionamiento de asfalto con autos y árboles entre los cajones. Árboles sueltos sobre pasto o tierra.,El piso salía claro; se cambió a asfalto.
+EFM-077,visible,S2,sin cobertura,,"Suelo despejado: pasto, andador o pavimento, sin construcciones.",
+EFM-078,visible,S2,sin cobertura,,Estacionamiento de asfalto con autos y árboles entre los cajones. Árboles sueltos sobre pasto o tierra.,El piso salía claro; se cambió a asfalto.
+EFM-079,visible,S2,sin cobertura,,Estacionamiento de asfalto con autos y árboles entre los cajones. Árboles sueltos sobre pasto o tierra.,El piso salía claro; se cambió a asfalto.
+EFM-080,visible,S2,sin cobertura,,Estacionamiento de asfalto con autos y árboles entre los cajones. Árboles sueltos sobre pasto o tierra.,El piso salía claro; se cambió a asfalto.
+EFM-081,visible,S2,sin cobertura,,"Suelo despejado: pasto, andador o pavimento, sin construcciones.",
+EFM-082,visible,S2,sin cobertura,,Estacionamiento de asfalto con autos y árboles entre los cajones.,El piso salía claro; se cambió a asfalto.
+EFM-083,visible,S2,sin cobertura,,Árboles sueltos sobre pasto o tierra.,
+EFM-084,visible,S2,sin cobertura,,"Suelo despejado: pasto, andador o pavimento, sin construcciones.",
+EFM-085,visible,S2,sin cobertura,,Árboles sueltos sobre pasto o tierra.,
+EFM-086,visible,S2,sin cobertura,,"Suelo despejado: pasto, andador o pavimento, sin construcciones.",
+EFM-087,visible,S2,sin cobertura,,Árboles sueltos sobre pasto o tierra.,
+EFM-088,visible,S2,sin cobertura,,"Suelo despejado: pasto, andador o pavimento, sin construcciones.",
+EFM-089,visible,S2,sin cobertura,,"Suelo despejado: pasto, andador o pavimento, sin construcciones.",
+EFM-090,visible,S2,sin cobertura,,Laboratorios: azotea gris rosada clara. Árboles sueltos sobre pasto o tierra.,Salía anaranjada; se cambió a gris rosado.
+EFM-091,visible,S2,sin cobertura,,Laboratorios: azotea gris rosada clara. Árboles sueltos sobre pasto o tierra.,Salía anaranjada; se cambió a gris rosado.
+EFM-092,visible,S2,sin cobertura,,Laboratorios: azotea gris rosada clara. Árboles sueltos sobre pasto o tierra.,Salía anaranjada; se cambió a gris rosado.
+EFM-093,visible,S2,sin cobertura,,Laboratorios: azotea gris rosada clara. Árboles sueltos sobre pasto o tierra.,Salía anaranjada; se cambió a gris rosado.
+EFM-094,visible,S2,sin cobertura,,Árboles sueltos sobre pasto o tierra.,
+EFM-095,parcial,S2,sin cobertura,,Copas densas: el suelo casi no se ve desde arriba.,
+EFM-096,parcial,S2,sin cobertura,,Copas densas: el suelo casi no se ve desde arriba.,
+EFM-097,visible,S2,sin cobertura,,Laboratorios: azotea gris rosada clara. Árboles sueltos sobre pasto o tierra.,Salía anaranjada; se cambió a gris rosado.
+EFM-098,parcial,S2,sin cobertura,,Copas densas: el suelo casi no se ve desde arriba.,
+EFM-099,visible,S2,sin cobertura,,Laboratorios: azotea gris rosada clara.,Salía anaranjada; se cambió a gris rosado.
+EFM-100,visible,S2,sin cobertura,,Laboratorios: azotea gris rosada clara.,Salía anaranjada; se cambió a gris rosado.

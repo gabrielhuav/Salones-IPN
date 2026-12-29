@@ -1,0 +1,101 @@
+{
+ "edificios": {
+  "edificio-9": [
+   "Edificio 9: azotea gris rosada, con una franja clara entre el cuerpo alto y el bajo.",
+   "Salía salmón; se cambió a gris rosado. Pendiente: la franja clara no se dibuja."
+  ],
+  "biblioteca": [
+   "Biblioteca: azotea gris rosada con un paño rojo grande al centro.",
+   "Salía beige; se cambió el tono y se añadió el paño, de tamaño estimado."
+  ],
+  "laboratorios": [
+   "Laboratorios: azotea gris rosada clara.",
+   "Salía anaranjada; se cambió a gris rosado."
+  ],
+  "cafeteria-9": "Cafetería 9: cubierta clara con orilla rojiza. El modelo ya coincide.",
+  "osm-overture-628329a9": "Unión clara entre las dos bibliotecas."
+ },
+ "caminos": [
+  [
+   [
+    "way/293890213",
+    "way/293890226"
+   ],
+   [
+    "Andador con cubierta roja que baja desde la avenida y entra al Edificio 9.",
+    "El modelo sólo tenía el piso; se puso la cubierta sobre el trazo de OSM."
+   ]
+  ]
+ ],
+ "superficies": {
+  "estacionamiento": [
+   "Estacionamiento de asfalto con autos y árboles entre los cajones.",
+   "El piso salía claro; se cambió a asfalto."
+  ]
+ },
+ "lugares": [
+  {
+   "punto": [
+    -140,
+    -45
+   ],
+   "poligono": [
+    [
+     -152,
+     -62
+    ],
+    [
+     -118,
+     -56
+    ],
+    [
+     -122,
+     -36
+    ],
+    [
+     -156,
+     -42
+    ]
+   ],
+   "nota": [
+    "El estacionamiento parece llegar más al norte, bajo los árboles.",
+    "Pendiente: confirmar hasta dónde llega."
+   ]
+  }
+ ],
+ "arbolado": "Copas densas: el suelo casi no se ve desde arriba.",
+ "arboles": "Árboles sueltos sobre pasto o tierra.",
+ "claro": "Suelo despejado: pasto, andador o pavimento, sin construcciones.",
+ "zonas": {
+  "EFM-016b": {
+   "street_view": "visible",
+   "vista_calle": "C1",
+   "observado": "Reja guinda sobre murete blanco y, detrás, el Edificio 9 con franjas claras y ventanas corridas.",
+   "cambio": ""
+  },
+  "EFM-026": {
+   "street_view": "parcial",
+   "vista_calle": "C1"
+  },
+  "EFM-016a": {
+   "street_view": "parcial",
+   "vista_calle": "C1"
+  },
+  "EFM-057": {
+   "street_view": "visible",
+   "vista_calle": "C2",
+   "observado": "Reja guinda con siglas IPN en blanco sobre murete, con camionetas estacionadas detrás.",
+   "cambio": ""
+  },
+  "EFM-058": {
+   "street_view": "visible",
+   "vista_calle": "C2",
+   "observado": "Reja guinda sobre murete blanco, con autos y árboles detrás.",
+   "cambio": ""
+  },
+  "EFM-059": {
+   "street_view": "parcial",
+   "vista_calle": "C2"
+  }
+ }
+}

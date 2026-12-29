@@ -81,7 +81,7 @@ node verificar-planteles-ipn.mjs
 node campus-zacatenco/verificar-rutas.mjs
 node generador-planteles/zonas-moviles.mjs --comprobar
 node generador-planteles/contraste-zonas.mjs --comprobar
-node revision-100-zonas/registro.mjs ESC EQE EMZ --comprobar
+node revision-100-zonas/registro.mjs ESC EQE EMZ EIT EFM --comprobar
 node sitio-web/construir.mjs
 node sitio-web/verificar.mjs
 ```
@@ -95,6 +95,8 @@ La lista completa está en [ci.yml](../.github/workflows/ci.yml).
 | ESCOM | 130 zonas revisadas. Satélite: 85 visibles, 39 parciales y 6 dudosas. Street View y esferas: 18 visibles, 19 parciales y 93 sin cobertura. 19 zonas con pendientes. | [Atlas](../revision-100-zonas/esc/index.html) · [Fuentes](../campus-escom/FUENTES.md#revisión-de-100-zonas-29-de-diciembre-de-2026) |
 | ESIQIE | 127 zonas. Satélite: 84 visibles y 43 parciales. Street View: sin cobertura. 1 con pendientes. | [Atlas](../revision-100-zonas/eqe/index.html) |
 | ESIME Zacatenco | 121 zonas. Satélite: 115 visibles y 6 parciales. Street View: 2 visibles y 3 parciales, desde la avenida IPN. 7 con pendientes. | [Atlas](../revision-100-zonas/emz/index.html) |
+| ESIT | 139 zonas. Satélite: 126 visibles, 13 parciales. Street View: sin cobertura. 10 con pendientes. | [Atlas](../revision-100-zonas/eit/index.html) |
+| ESFM | 124 zonas. Satélite: 86 visibles, 38 parciales. Street View: 3 visibles y 3 parciales. 22 con pendientes. | [Atlas](../revision-100-zonas/efm/index.html) |
 
 ### Pendientes de ESCOM
 
@@ -111,3 +113,10 @@ La lista completa está en [ci.yml](../.github/workflows/ci.yml).
 - ESIME: un letrero de la avenida llama Puerta 5 a la entrada de autos.
 - ESIQIE: la Cafetería 6 tiene techo de cuatro aguas y el modelo lo lleva plano.
 - Street View no entra a las calles interiores de Zacatenco.
+
+### Pendientes de ESIT y ESFM
+
+- ESIT: una superficie gris al sur de la biblioteca puede ser un patio, y la cubierta del patio norte no tiene medida.
+- ESIT: la posición de cada aula externa sigue siendo aproximada.
+- ESFM: hay una franja clara entre los dos cuerpos del Edificio 9 que no se dibuja.
+- ESFM: el estacionamiento poniente parece seguir hacia el norte, bajo los árboles.

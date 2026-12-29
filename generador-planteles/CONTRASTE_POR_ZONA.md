@@ -475,7 +475,7 @@ Cada fila conserva la numeración del registro original. Se cuentan los centros 
 | Z07 | — | 8 | 0 |
 | Z08 | — | 5 | 0 |
 | Z09 | — | 6 | 0 |
-| Z10 | — | 5 | 0 |
+| Z10 | — | 4 | 0 |
 | Z11 | — | 13 | 36 |
 | Z12 | — | 9 | 0 |
 | Z13 | — | 14 | 0 |
