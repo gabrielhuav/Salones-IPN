@@ -130,7 +130,7 @@
   },
   "cafeteria": {
    "tipo": "hojas",
-   "color": "#c96f5b",
+   "color": "#a4503f",
    "altoCresta": 7.6,
    "altoBorde": 5.6,
    "arranqueBorde": 2.3,
@@ -368,7 +368,7 @@
      -13.4
     ]
    ],
-   "color": "#8f867c",
+   "color": "#7f7a75",
    "y": 0.105,
    "certeza": "plano",
    "fuente": "Plano oficial de la escuela (esiatec.ipn.mx, Instalaciones), georreferenciado con seis edificios de OSM: residuo medio de 1.0 m. Fotografías de la explanada en .135 Mag, 13 feb 2020 (entrevista a Gerardo Buendía). Adoquín oscuro."
@@ -614,7 +614,7 @@
      86.5
     ]
    ],
-   "color": "#8d8a84",
+   "color": "#75726d",
    "y": 0.08,
    "certeza": "plano",
    "fuente": "Plano oficial de la escuela (esiatec.ipn.mx, Instalaciones), georreferenciado con seis edificios de OSM: residuo medio de 1.0 m. Circuito vial de OSM."
@@ -661,7 +661,7 @@
      -7.0
     ]
    ],
-   "color": "#8d8a84",
+   "color": "#75726d",
    "y": 0.08,
    "certeza": "plano",
    "fuente": "Plano oficial de la escuela (esiatec.ipn.mx, Instalaciones), georreferenciado con seis edificios de OSM: residuo medio de 1.0 m. Circuito vial de OSM."
@@ -712,7 +712,7 @@
      -70.0
     ]
    ],
-   "color": "#8d8a84",
+   "color": "#75726d",
    "y": 0.08,
    "certeza": "plano",
    "fuente": "Plano oficial de la escuela (esiatec.ipn.mx, Instalaciones), georreferenciado con seis edificios de OSM: residuo medio de 1.0 m. Circuito vial de OSM."
@@ -783,12 +783,12 @@
    "id": "marca-explanada",
    "tipo": "cuadro",
    "p": [
-    -19.6,
-    6.4
+    -23.6,
+    7.8
    ],
    "lado": 9.2,
    "giro": -0.194,
-   "color": "#3f9f6b",
+   "color": "#5f8c90",
    "certeza": "plano",
    "fuente": "Plano oficial de la escuela (esiatec.ipn.mx, Instalaciones), georreferenciado con seis edificios de OSM: residuo medio de 1.0 m. Fotografías de la explanada en .135 Mag, 13 feb 2020 (entrevista a Gerardo Buendía). Cuadro verde con borde blanco y centro claro."
   },
@@ -1461,8 +1461,8 @@
      -49.9
     ]
    ],
-   "color": "#1f6fc4",
-   "borde": "#c4553f",
+   "color": "#64668a",
+   "borde": "#857a86",
    "certeza": "huella",
    "fuente": "Huella de OpenStreetMap (ODbL 1.0). Fotografías oficiales de la escuela (esiatec.ipn.mx: Instalaciones, Historia e Inicio). Azul con margen terracota, zonas grises, líneas amarillas y porterías. El trazo de las líneas es aproximado."
   },

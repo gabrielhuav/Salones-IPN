@@ -863,5 +863,81 @@
     "radio": 22
    }
   ]
+ },
+ "UTA": {
+  "nombre": "UPIITA",
+  "carpeta": "campus-upiita",
+  "importantes": [
+   {
+    "nombre": "Explanada y entrada",
+    "centro": [
+     14,
+     74
+    ],
+    "radio": 20
+   },
+   {
+    "nombre": "Gobierno y su patio",
+    "centro": [
+     60,
+     14
+    ],
+    "radio": 24
+   },
+   {
+    "nombre": "Patio central",
+    "centro": [
+     -46,
+     -32
+    ],
+    "radio": 14
+   },
+   {
+    "nombre": "Laboratorios Pesados",
+    "centro": [
+     106,
+     -32
+    ],
+    "radio": 18
+   }
+  ]
+ },
+ "ETC": {
+  "nombre": "ESIA Tecamachalco",
+  "carpeta": "campus-esia-tecamachalco",
+  "importantes": [
+   {
+    "nombre": "Explanada",
+    "centro": [
+     -18,
+     8
+    ],
+    "radio": 20
+   },
+   {
+    "nombre": "Gobierno",
+    "centro": [
+     -60,
+     26
+    ],
+    "radio": 18
+   },
+   {
+    "nombre": "Jardín del Edificio 3",
+    "centro": [
+     52,
+     36
+    ],
+    "radio": 14
+   },
+   {
+    "nombre": "Entrada de Agua Caliente",
+    "centro": [
+     -4,
+     -26
+    ],
+    "radio": 12
+   }
+  ]
  }
 }

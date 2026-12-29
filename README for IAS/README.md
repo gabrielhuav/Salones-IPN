@@ -85,7 +85,7 @@ node verificar-planteles-ipn.mjs
 node campus-zacatenco/verificar-rutas.mjs
 node generador-planteles/zonas-moviles.mjs --comprobar
 node generador-planteles/contraste-zonas.mjs --comprobar
-node revision-100-zonas/registro.mjs ESC EQE EMZ EIT EFM EIA ENZ UPM ECS ENS EME EEO ESN CST ETI ETU EMH EBA EMT EAZ ECU UPB UPC --comprobar
+node revision-100-zonas/registro.mjs ESC EQE EMZ EIT EFM EIA ENZ UPM ECS ENS EME EEO ESN CST ETI ETU EMH EBA EMT EAZ ECU UPB UPC UTA ETC --comprobar
 node sitio-web/construir.mjs
 node sitio-web/verificar.mjs
 ```
@@ -119,6 +119,8 @@ La lista completa está en [ci.yml](../.github/workflows/ci.yml).
 | ESIME Culhuacán | 127 zonas. Satélite: 126 visibles, 1 parciales. Street View: 1 visibles y 4 parciales. 16 con pendientes. | [Atlas](../revision-100-zonas/ecu/index.html) |
 | UPIBI | 124 zonas. Satélite: 123 visibles, 1 parciales. Street View: 1 visibles y 3 parciales. 11 con pendientes. | [Atlas](../revision-100-zonas/upb/index.html) |
 | UPIICSA | 136 zonas. Satélite: 135 visibles, 1 parciales. Street View: 1 visibles y 6 parciales. 19 con pendientes. | [Atlas](../revision-100-zonas/upc/index.html) |
+| UPIITA | 145 zonas. Satélite: 145 visibles, 0 parciales. Street View: sin cobertura. 96 con pendientes. | [Atlas](../revision-100-zonas/uta/index.html) |
+| ESIA Tecamachalco | 130 zonas. Satélite: 110 visibles, 20 parciales. Street View: 4 visibles y 7 parciales. 11 con pendientes. | [Atlas](../revision-100-zonas/etc/index.html) |
 
 ### Pendientes de ESCOM
 
@@ -192,3 +194,9 @@ Resuelto con la palabra de Gabriel el 29 de diciembre de 2026: el puente del Edi
 - UPIBI: las rayas amarillas del estacionamiento norte y el uso de las construcciones chicas del CIIEMAD.
 - UPIICSA: la explanada exterior de avenida Té y su barandal rojo quedan fuera del predio y no se dibujaron.
 - UPIICSA: el alto de los dientes de la cubierta de Laboratorios Pesados y las marcas de la cancha de futbol rápido, tapada por árboles.
+
+### Pendientes de UPIITA y ESIA Tecamachalco
+
+- UPIITA: las fachadas de Aulas 1 a 4 y Laboratorios 1, sin foto; en cuál testero de Laboratorios Pesados está el nombre, y los cajones diagonales del estacionamiento sur.
+- UPIITA: el cuerpo oriente de Gobierno se ve más corto que la huella de OpenStreetMap; no se movió.
+- ESIA Tecamachalco: los equipos de la azotea de Laboratorios, el color del techo del CAE y el uso de las construcciones chicas.
