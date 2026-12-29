@@ -5,6 +5,7 @@ export function detallar(m) {
   const e = m.edificios.find(e => e.id === 'edificio-i');
   delete e.fachada;
   e.volumenPropio = true;
+  e.sinBanqueta = true; // la banqueta tapaba el piso de las canchas
   e.pisosFuente = 'Canchas a nivel de suelo';
   e.nota = 'Canchas abiertas según la imagen aérea consultada. Falta confirmar si hay una techumbre posterior.';
 }

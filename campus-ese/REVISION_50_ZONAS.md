@@ -5,7 +5,7 @@ El predio (21,577 m²) se dividió en 50 zonas de 432 m². Todas quedan dentro d
 ![Mapa de las 50 zonas](plano_50_zonas.svg)
 
 - **Ajuste del plano oficial:** error medio de 0.77 m contra 7 huellas (afín).
-- **Zonas con algo por confirmar:** 24 de 50.
+- **Zonas con algo por confirmar:** 19 de 50.
 - **Fuentes:** OSM, Google y Microsoft son huellas abiertas vía Overture Maps. Plano, Fotos y Documentos son del IPN. Meta/WRI es la altura de los árboles. El detalle está en [FUENTES.md](FUENTES.md).
 - **Datos:** [zonas.json](zonas.json).
 
@@ -13,14 +13,14 @@ El predio (21,577 m²) se dividió en 50 zonas de 432 m². Todas quedan dentro d
 | --- | ---: | --- | --- | --- | --- |
 | Z01 | 52 % | Edificio J, Posgrado (SEPI); Jardín de Posgrado; Estacionamiento de Posgrado; barda | Volumen de 3 niveles con ventana corrida; césped; piso y cajones; reja | OSM, Fotos, Documentos, Plano | Nada propio de la zona |
 | Z02 | 53 % | Edificio J, Posgrado (SEPI); Jardín de Posgrado; barda | Volumen de 3 niveles con ventana corrida; césped; reja | OSM, Fotos, Documentos, Plano | Nada propio de la zona |
-| Z03 | 29 % | Edificio J, Posgrado (SEPI); Estacionamiento de Posgrado; Rampa de Posgrado; 1 árbol | Volumen de 3 niveles con ventana corrida; piso y cajones; copas con altura medida | OSM, Fotos, Documentos, Plano, Meta/WRI | Lugar exacto de rampa de posgrado |
+| Z03 | 29 % | Edificio J, Posgrado (SEPI); Estacionamiento de Posgrado; 1 árbol | Volumen de 3 niveles con ventana corrida; piso y cajones; copas con altura medida | OSM, Fotos, Documentos, Plano, Meta/WRI | Nada propio de la zona |
 | Z04 | 20 % | Módulo 1 junto a Posgrado; Módulo 2 junto a Posgrado; Estacionamiento de Posgrado; Camellón de los módulos de Posgrado; barda | Volumen de 1 nivel con ventanas; piso y cajones; césped; reja | Microsoft, Plano, Fotos, OSM | Niveles de «Módulo 1 junto a Posgrado»; fachada de «Módulo 1 junto a Posgrado»; uso de «Módulo 1 junto a Posgrado»; niveles de «Módulo 2 junto a Posgrado»; fachada de «Módulo 2 junto a Posgrado»; uso de «Módulo 2 junto a Posgrado» |
 | Z05 | 2 % | Caseta de Posgrado; Estacionamiento de Posgrado; Camellón de los módulos de Posgrado; 1 árbol; barda | Volumen de 1 nivel con ventanas; piso y cajones; césped; copas con altura medida; reja | Plano, Fotos, Meta/WRI, OSM | Niveles de «Caseta de Posgrado»; fachada de «Caseta de Posgrado»; uso de «Caseta de Posgrado» |
-| Z06 | 92 % | Edificio I, Canchas Deportivas; Cancha | Canchas abiertas según el contraste del 27 de diciembre. cancha con sus líneas | Google, Plano, OSM | Fachada de «Edificio I, Canchas Deportivas» |
+| Z06 | 92 % | Edificio I, Canchas Deportivas; Cancha | Volumen de 1 nivel; cancha con sus líneas | Google, OSM | Nada propio de la zona |
 | Z07 | 38 % | Módulo 4 junto a Posgrado; Módulo 3 junto a Posgrado; Módulo 5 junto a Posgrado; Módulo 6 junto a Posgrado; Camellón de los módulos de Posgrado; 4 árboles; barda | Volumen de 1 nivel con ventanas; césped; copas con altura medida; reja | Microsoft, Plano, Fotos, Meta/WRI, OSM | Niveles de «Módulo 4 junto a Posgrado»; fachada de «Módulo 4 junto a Posgrado»; uso de «Módulo 4 junto a Posgrado»; niveles de «Módulo 3 junto a Posgrado»; fachada de «Módulo 3 junto a Posgrado»; uso de «Módulo 3 junto a Posgrado»; niveles de «Módulo 5 junto a Posgrado»; fachada de «Módulo 5 junto a Posgrado»; uso de «Módulo 5 junto a Posgrado»; niveles de «Módulo 6 junto a Posgrado»; fachada de «Módulo 6 junto a Posgrado»; uso de «Módulo 6 junto a Posgrado» |
-| Z08 | 27 % | Edificio I, Canchas Deportivas; Jardín detrás de la Biblioteca; Cancha; 6 árboles; barda | Canchas abiertas según el contraste del 27 de diciembre. césped; cancha con sus líneas; copas con altura medida; reja | Google, Plano, OSM, Meta/WRI | Fachada de «Edificio I, Canchas Deportivas» |
-| Z09 | 74 % | Edificio I, Canchas Deportivas; Cancha; 3 árboles | Canchas abiertas según el contraste del 27 de diciembre. cancha con sus líneas; copas con altura medida | Google, Plano, OSM, Meta/WRI | Fachada de «Edificio I, Canchas Deportivas» |
-| Z10 | 46 % | Edificio I, Canchas Deportivas; Edificio D, Servicio Médico y Aulas; Jardín grande de la avenida; 5 árboles | Canchas abiertas según el contraste del 27 de diciembre. volumen de 3 niveles con ventana corrida; césped; copas con altura medida | Google, Plano, OSM, Fotos, Meta/WRI | Fachada de «Edificio I, Canchas Deportivas» |
+| Z08 | 27 % | Edificio I, Canchas Deportivas; Jardín detrás de la Biblioteca; Cancha; 6 árboles; barda | Volumen de 1 nivel; césped; cancha con sus líneas; copas con altura medida; reja | Google, Plano, OSM, Meta/WRI | Nada propio de la zona |
+| Z09 | 74 % | Edificio I, Canchas Deportivas; Cancha; 3 árboles | Volumen de 1 nivel; cancha con sus líneas; copas con altura medida | Google, OSM, Meta/WRI | Nada propio de la zona |
+| Z10 | 46 % | Edificio I, Canchas Deportivas; Edificio D, Servicio Médico y Aulas; Jardín grande de la avenida; 5 árboles | Volumen de 1 nivel; volumen de 3 niveles con ventana corrida; césped; copas con altura medida | Google, OSM, Fotos, Plano, Meta/WRI | Nada propio de la zona |
 | Z11 | 58 % | Edificio D, Servicio Médico y Aulas; Jardín grande de la avenida; 6 árboles | Volumen de 3 niveles con ventana corrida; césped; copas con altura medida | OSM, Fotos, Plano, Meta/WRI | Nada propio de la zona |
 | Z12 | 50 % | Edificio D, Servicio Médico y Aulas; Jardín grande de la avenida; 7 árboles; barda | Volumen de 3 niveles con ventana corrida; césped; copas con altura medida; reja | OSM, Fotos, Plano, Meta/WRI | Nada propio de la zona |
 | Z13 | 0 % | Jardín detrás de la Biblioteca; 11 árboles; barda | Césped; copas con altura medida; reja | Plano, Meta/WRI, OSM | Nada propio de la zona |
