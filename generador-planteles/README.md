@@ -69,7 +69,7 @@ En **Explorar por zonas**, **Ver las 50 zonas** muestra los números sobre el mo
 
 [zonas-visor.mjs](zonas-visor.mjs) cruza la geometría vigente con las fichas de revisión. Cada ficha muestra los identificadores de las construcciones que tocan la zona. Una construcción puede ocupar varias zonas. La superficie se refiere al modelo y las copas estimadas sólo se cuentan cuando existen puntos de arbolado observado.
 
-- Se usan los polígonos guardados o, en seis escuelas de Zacatenco, las diez franjas y sus cortes transversales. En CICS Milpa Alta se usa el rectángulo ilustrativo de su registro.
+- Se usan los polígonos guardados o, en seis escuelas de Zacatenco, las diez franjas y sus cortes transversales. En CICS Milpa Alta se usa el rectángulo de trabajo de su registro.
 - UPIICSA reparte el predio por cercanía a los centros de revisión. En UPIBI, UPIITA y ESIME Culhuacán se estiman límites con el mismo método a partir de los puntos de revisión, el centro de cada ficha o las piezas del grupo.
 - En ESIME Zacatenco, al excluir la ESIT, Z05 perdió su superficie. Z04 y Z05 se reparten el último tramo de la primera fila dentro del límite actual. El resto de la retícula conserva su orden.
 - En ESIME Azcapotzalco y ESIME Ticomán varias celdas históricas quedaban fuera. Las zonas de consulta V01 a V50 tienen igual superficie e indican las celdas Z que tocan. El edificio G de ESIME Ticomán y el CAE de UPIITA se muestran en el modelo fuera del contorno utilizado para las zonas.
@@ -152,7 +152,7 @@ Un plantel sin huellas de OSM puede tener su propio `construir.mjs`. Se registra
 - `edificios[].fachada` y `edificios[].base`: tipo de fachada (`paneles` o `modulo`) y altura de desplante.
 - `arquitectura.grupos`: piezas sueltas con su nota, su fuente y su `certeza` (documentado, foto o ilustrativo).
 
-El primero es [CICS Milpa Alta](../campus-cics-milpa-alta/README.md), con posiciones aproximadas.
+El primero es [CICS Milpa Alta](../campus-cics-milpa-alta/README.md), con huellas de datos abiertos y exteriores aproximados.
 
 ## Planteles sin Overpass ni imagen aérea
 

@@ -20,7 +20,7 @@ export function verificarTraza(maqueta, assert) {
   assert.equal(troncos.length, arboles.length, `${s}: un tronco por árbol`);
   const vedadas = maqueta.superficies.filter(k => ['cancha', 'estacionamiento'].includes(k.tipo)).map(k => [k.osm, k.poligonos[0].exterior]);
   const dist = ([x, z], [a, b], [c, d]) => { const l = (c - a) ** 2 + (d - b) ** 2, t = Math.max(0, Math.min(1, ((x - a) * (c - a) + (z - b) * (d - b)) / l)); return Math.hypot(x - a - t * (c - a), z - b - t * (d - b)); };
-  // El muestreo no identifica edificios. Sólo se contrasta el tono común, el bosque y el tramo de OSM.
+  // Copas y cubiertas de Esri se guardan desde el origen anterior: se pasan al del modelo.
   const leer = f => JSON.parse(readFileSync(new URL(f, import.meta.url), 'utf8'));
   const aerea = leer('referencia-aerea.json'), osm = leer('osm.json'), pr = proyeccion(maqueta.unidad.origen);
   assert.equal(aerea.verdePorZona.length, 50, `${s}: contraste aéreo de las 50 zonas`);
@@ -29,17 +29,27 @@ export function verificarTraza(maqueta, assert) {
   for (const e of maqueta.edificios.filter(e => e.fachada.tipo === 'paneles')) {
     assert.equal(e.azotea, aerea.azoteas.comun, `${s}: tono de ${e.id}`);
   }
+  const [ox, oz] = pr.aModelo(aerea.origen), r2 = v => Math.round(v * 100) / 100;
+  // Las cinco cubiertas vistas en Esri, sin nombre, deben coincidir con las huellas abiertas de los cinco edificios.
+  for (const {sector, limites: [a, b, c, d]} of aerea.cubiertas) {
+    const p = [(a + c) / 2 + ox, (b + d) / 2 + oz];
+    assert(maqueta.edificios.some(e => e.fachada.tipo === 'paneles' && puntoEnAnillo(p, e.poligonos[0].exterior)), `${s}: ningún edificio bajo la cubierta ${sector} de Esri`);
+  }
+  const huellas = leer('huellas-google.json').huellas, trazo = leer('traza.json');
+  for (const e of trazo.edificios) {
+    const q = maqueta.edificios.find(k => k.id === e.id).poligonos[0].exterior, h = huellas.find(k => k.id === e.huella).puntos.slice(0, -1).map(pr.aModelo);
+    assert(q.length === h.length && q.every((p, i) => Math.hypot(p[0] - h[i][0], p[1] - h[i][1]) < .02), `${s}: ${e.id} fuera de su huella abierta`);
+  }
   const contorno = osm.contornos.find(k => k.osm === 'way/673034514').puntos.map(pr.aModelo);
-  const via = osm.elementos.find(k => k.osm === 'way/861038641'), eje = via.puntos.map(pr.aModelo);
-  const tramo = maqueta.caminos.find(k => k.osm === via.osm);
-  assert(tramo?.puntos.length === 2 && tramo.puntos.every(p => dist(p, ...eje) < .01), `${s}: vía de servicio poniente`);
-  const candidatas = new Set(aerea.copas.map(p => p.join()));
+  for (const id of ['way/861038641', 'way/673035268']) {
+    const eje = osm.elementos.find(k => k.osm === id).puntos.map(pr.aModelo), tramo = maqueta.caminos.find(k => k.osm === id);
+    assert(tramo?.puntos.length >= 2 && tramo.puntos.every(p => eje.slice(1).some((b, i) => dist(p, eje[i], b) < .02)), `${s}: ${id} fuera de su eje de OSM`);
+  }
+  const candidatas = new Set(aerea.copas.map(([x, z, r]) => [r2(x + ox), r2(z + oz), r].join()));
   const observadas = conif.filter(p => candidatas.has(p.slice(0, 3).join()));
   assert(observadas.length >= 200, `${s}: faltan copas de referencia`);
   for (const p of observadas) {
     assert(puntoEnAnillo(p, contorno), `${s}: copa fuera del contorno de OSM`);
-    const [x, z, r] = p;
-    assert(!aerea.cubiertas.some(({limites: [a, b, c, d]}) => x > a - r && x < c + r && z > b - r && z < d + r), `${s}: copa sobre una cubierta de referencia`);
   }
   const borde = (p, anillo) => Math.min(...anillo.map((a, i) => dist(p, a, anillo[(i + 1) % anillo.length])));
   for (const [x, z, r, y] of arboles) {

@@ -2,19 +2,19 @@
 
 Maqueta 3D, plano 2D y croquis del Centro Interdisciplinario de Ciencias de la Salud, Unidad Milpa Alta.
 
-> **Croquis ilustrativo.** La revisión del 27 de diciembre de 2026 confirmó que la distribución de los edificios y las canchas difiere de la imagen aérea. Los documentos identifican cinco edificios, pero no permiten asociar cada nombre con una cubierta. No uses el croquis para medir ni para trazar rutas.
+> **Edificios en su lugar, exteriores aproximados.** Desde el 29 de diciembre de 2026 los cinco edificios y seis construcciones bajas usan las huellas de [Google Open Buildings v3](https://sites.research.google/gr/open-buildings/) (CC BY 4.0). Patios, canchas, estacionamientos y jardines están colocados a ojo. No uses el croquis para medir ni para trazar rutas.
 
-La [revisión de 118 zonas](../revision-100-zonas/cma/registro.csv) del 29 de diciembre de 2026 comparó el modelo con la vista satelital de Google Maps y con Street View donde lo hay, sólo para mirar. El modelo sigue siendo un croquis ilustrativo: se corrigieron tonos, no lugares.
+La [revisión por zonas](../revision-100-zonas/cma/registro.csv) comparó el modelo con la vista satelital de Google Maps, sólo para mirar. De ahí sale qué nombre lleva cada edificio, leído en los rótulos públicos del mapa.
 
 ## Qué tiene fuente y qué no
 
 | Tema | Con fuente | Aproximado o supuesto |
 | --- | --- | --- |
-| Edificios | Son cinco: Gobierno, Laboratorios, Clínicas, Metrología y Morfología. | Posición, tamaño, rumbo y niveles. Se dibujan planta baja y cuatro niveles, como en las fotos. |
+| Edificios | Son cinco: Gobierno, Laboratorios, Clínicas, Metrología y Morfología. Su huella es de datos abiertos y coincide con las cinco cubiertas vistas en Esri. | Niveles: se dibujan planta baja y cuatro, como en las fotos. El nombre de cada huella falta confirmarlo en el plantel. |
 | Fachadas | Paneles con nervios, ventanas de esquinas achaflanadas y columnas guinda o blancas, vistos en fotos oficiales. | Qué edificio tiene cada color de columna. |
-| Exteriores | Puentes, explanada, fuente, asta, rampas, canchas con malla, cinco captadores de lluvia, lámparas solares, torre de telefonía, jardín etnobotánico y circuito biológico. | Lugar y medidas de cada uno. |
-| Límite y vías | El punto del plantel (SIC, ficha 3581), el contorno de OSM y la vía de servicio poniente. | El rectángulo de 400 × 320 m sigue siendo de trabajo. No hay una barda documentada: la reja del frente poniente y sus dos puertas son aproximadas. |
-| Arbolado y cubiertas | Bosque de pinos y cipreses. Hay 249 copas exteriores estimadas a partir de Esri y un tono de referencia para las azoteas. | Las hileras, la jardinería, las alturas y las especies individuales son ilustrativas. |
+| Exteriores | Pasos entre edificios, explanada, fuente, asta, rampas, canchas con malla, cinco captadores de lluvia, lámparas solares, torre de telefonía, jardín etnobotánico y circuito biológico. | Lugar y medidas de casi todos. Los pasos entre edificios sí tienen huella. |
+| Límite y vías | El contorno de OSM, la carretera de entrada y su ramal. | El rectángulo de 350 × 356 m es de trabajo. No hay una barda documentada: la reja del frente poniente y su puerta son aproximadas. |
+| Arbolado y cubiertas | Bosque de pinos y cipreses. Hay 532 copas estimadas a partir de Esri y un tono de referencia para las azoteas. | Las arboledas entre edificios, la jardinería, las alturas y las especies son ilustrativas. |
 
 Cada pieza de `maqueta.json` lleva su `certeza`: **documentado**, **foto** o **ilustrativo**. Las fuentes completas están en [fuentes.json](fuentes.json) y el detalle por zona, en [REVISION_50_ZONAS_2026-12-24.md](REVISION_50_ZONAS_2026-12-24.md).
 
@@ -22,8 +22,9 @@ Cada pieza de `maqueta.json` lleva su `certeza`: **documentado**, **foto** o **i
 
 | Archivo | Contenido |
 | --- | --- |
-| `traza.json` | Edificios, módulos, puentes y escaleras. **Es el archivo que se corrige a mano.** |
-| `zonas.json` | Texto de las 50 zonas. |
+| `traza.json` | Nombres, pasos, escaleras y huella de cada edificio. **Es el archivo que se corrige a mano.** |
+| `huellas-google.json` | Huellas de Google Open Buildings v3, recortadas a la escuela. |
+| `zonas.json` | Texto de las 50 zonas. Lo genera `construir.mjs`. |
 | `fuentes.json` | Título, enlace y aporte de cada fuente. |
 | `osm.json`, `referencia-aerea.json` | Contorno y caminos de OSM, referencias de cubiertas, copas y contraste por zona. |
 | [MAPA_MOVIL.md](MAPA_MOVIL.md) | Encuadre, revisión, discrepancias y límites de uso. |
@@ -52,7 +53,7 @@ node sitio-web/verificar.mjs
 
 ## Pendiente de confirmar
 
-- Qué volumen es cada edificio, su rumbo y sus niveles.
-- Dónde están el Auditorio Dr. Luis López Antúnez, la biblioteca, el quirófano y el anfiteatro. Tienen fuente, pero no se sabe en qué edificio.
-- Cuántas aulas prefabricadas siguen en pie.
-- El perímetro oficial, la posición de los accesos y el plano conjunto necesarios para sustituir la traza ilustrativa.
+- El nombre de cada edificio y sus niveles, en el plantel.
+- Dónde están el Auditorio Dr. Luis López Antúnez, el anfiteatro, el bioterio, el taller mecánico, las aulas prefabricadas, el cuarto de bombas y la planta de emergencia. Tienen fuente, pero no lugar, y ya no se dibujan.
+- Lugar real de la fuente, el asta, la escalinata con muro de piedra, las letras CICS y la torre de telefonía. Se ven en fotos o memorias y se dibujan donde parece probable.
+- Contorno de patios, canchas y estacionamientos, y el perímetro oficial.

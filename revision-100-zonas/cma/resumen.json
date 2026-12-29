@@ -1,10 +1,10 @@
 {
   "escuela": "CICS Milpa Alta",
   "base": 100,
-  "zonas": 118,
+  "zonas": 130,
   "satelite": {
-    "visible": 65,
-    "parcial": 53,
+    "visible": 88,
+    "parcial": 42,
     "dudosa": 0,
     "sin cobertura": 0
   },
@@ -12,10 +12,10 @@
     "visible": 0,
     "parcial": 0,
     "dudosa": 0,
-    "sin cobertura": 118
+    "sin cobertura": 130
   },
-  "corregidas": 28,
-  "corregidas_forma": 0,
-  "corregidas_solo_tono": 28,
-  "pendientes": 48
+  "corregidas": 80,
+  "corregidas_forma": 79,
+  "corregidas_solo_tono": 1,
+  "pendientes": 65
 }

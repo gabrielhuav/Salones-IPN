@@ -282,6 +282,7 @@ Petición de Gabriel: revisar cada escuela del IPN en 100 zonas, con más zonas 
 - **ESCA Tepepan y CICS Milpa Alta (29 dic 2026).** 135 y 118 zonas. Tepepan: techos rosado pardo, plaza de adoquín gris, equis blancas en las fachadas sur, canchas y alberca. CICS: sólo tonos; ya se sabe cuál edificio es cuál en la vista satelital, pero moverlos espera la palabra de Gabriel.
 - **UPIIG y UPIIZ (29 dic 2026).** 118 y 124 zonas. UPIIG: fachada del Polifuncional, letras, aviones, campo con pista, estacionamientos llenos y nueve nombres de rótulos públicos por confirmar. UPIIZ: aulas rosas con corredores, techos color barro, andadores techados, tragaluces y entrada.
 - **UPIIH, UPIIP y UPIIT.** Revisadas por zonas el 29 dic 2026 (130, 127 y 157). `campus-upiip/exportar-nodo.mjs` exporta sin navegador, igual que en UPIIT.
+- **CICS Milpa Alta reacomodado (29 dic 2026).** Los cinco edificios y seis construcciones bajas usan huellas de Google Open Buildings v3 (`huellas-google.json`, CC BY 4.0). Cambió el origen y el encuadre del plano. `zonas.json` ahora lo genera `construir.mjs`.
 - **Exportación.** `campus-escom/exportar-nodo.mjs` genera los GLB, los planos y capturas sin navegador.
 - **Apps.** Android toma los mismos archivos. No se probó en teléfono.
 - **Alcance en Salones UAM:** ninguno. De ahí sólo se tomó el método.

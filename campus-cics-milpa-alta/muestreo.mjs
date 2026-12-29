@@ -17,7 +17,7 @@ export function medir() {
     const i = (Math.round(v) * c.width + Math.round(u)) * 4;
     return [data[i], data[i + 1], data[i + 2]];
   };
-  // Recorte z18 desde la tesela (59011,116913). El origen de traza.json
+  // Recorte z18 desde la tesela (59011,116913). El origen anterior, guardado en referencia-aerea.json,
   // se proyecta a (429.7534,476.2292) y cada píxel mide unos 0.56436 m.
   const ox = 429.7534, oz = 476.2292, m = 0.56436;
   const mediana = valores => valores.sort((a, b) => a - b)[valores.length >> 1];

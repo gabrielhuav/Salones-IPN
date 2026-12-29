@@ -1,37 +1,37 @@
 {
-  "descripcion": "CICS Milpa Alta · proyección local equirectangular desde el origen; traza aproximada, sin levantamiento.",
+  "descripcion": "CICS Milpa Alta · proyección local equirectangular desde el origen; huellas de datos abiertos, sin levantamiento.",
   "plano": "plano_2d.png",
-  "ancho": 1720,
-  "alto": 1400,
+  "ancho": 1520,
+  "alto": 1544,
   "metrosPorUnidad": 1,
   "superiorIzquierda": [
-    19.0807442517,
-    -98.9604621395
+    19.0813012485,
+    -98.9606998113
   ],
   "superiorDerecha": [
-    19.0807442517,
-    -98.9563748605
+    19.0813012485,
+    -98.9570877887
   ],
   "inferiorIzquierda": [
-    19.0776001483,
-    -98.9604621395
+    19.0778337515,
+    -98.9606998113
   ],
   "calibracion": {
-    "metodo": "x = (lon − lon0)·k·cos(lat0), z = −(lat − lat0)·k, con k = π·6378137/180. El origen sale de un solo punto publicado (SIC, ficha 3581).",
+    "metodo": "x = (lon − lon0)·k·cos(lat0), z = −(lat − lat0)·k, con k = π·6378137/180. Las huellas y la carretera se proyectan con la misma fórmula.",
     "origen": [
-      19.0791722,
-      -98.9584185
+      19.0795675,
+      -98.9588938
     ],
     "encuadre": {
-      "xMin": -215,
-      "xMax": 215,
-      "zMin": -175,
-      "zMax": 175,
+      "xMin": -190,
+      "xMax": 190,
+      "zMin": -193,
+      "zMax": 193,
       "pxPorMetro": 4
     },
     "baseOsm": null,
     "independiente": false,
     "incertidumbreAbsolutaMetros": null,
-    "advertencia": "Sólo el punto del plantel tiene fuente. Las posiciones internas y el rumbo son aproximados: no usar para medir ni para trazar rutas."
+    "advertencia": "Las huellas de edificios son detecciones automáticas de datos abiertos y la carretera es de OpenStreetMap. Lo demás está colocado a ojo: no usar para medir ni para trazar rutas."
   }
 }
