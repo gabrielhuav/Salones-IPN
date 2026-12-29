@@ -1,6 +1,6 @@
 {
-  "consulta": "2026-12-24",
-  "nota": "Las páginas y los documentos se leyeron; las fotos sólo se miraron y no se guarda ninguna. No se copió ni se midió nada de Google Maps.",
+  "consulta": "2026-12-29",
+  "nota": "Las páginas y los documentos se leyeron; las fotos sólo se miraron y no se guarda ninguna. No se calcó ni se midió nada sobre las imágenes de Google Maps. Google Open Buildings es otra cosa: un conjunto de datos abierto con licencia CC BY 4.0.",
   "fuentes": {
     "osm": {
       "titulo": "OpenStreetMap, contorno del CICS y vías de servicio",
@@ -83,6 +83,12 @@
       "titulo": "Wikimedia Commons, cuatro fotos de Jennifer York",
       "url": "https://commons.wikimedia.org/wiki/Category:Centro_Interdisciplinario_de_Ciencias_de_la_Salud_Unidad_Milpa_Alta",
       "aporta": "Edificios, entrada y escalinata. Licencia CC BY-SA 4.0. No se incluyen en el repositorio."
+    },
+    "open-buildings": {
+      "titulo": "Google Open Buildings v3",
+      "url": "https://sites.research.google/gr/open-buildings/",
+      "consulta": "2026-12-29",
+      "aporta": "Huellas de los cinco edificios, sus pasos y seis construcciones bajas, con licencia CC BY 4.0. No trae nombres ni alturas."
     }
   }
 }

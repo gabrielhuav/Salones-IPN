@@ -61,7 +61,7 @@ async function registro({predio, entorno, unidad: {slug}}) {
     fichas: zonas.map(z => ({...z, id: z.id ?? z.zona, poligonos: z.poligonos ?? [z.poligono]})),
   };
   if (slug === 'cics-milpa-alta') return {
-    metodo: 'Distribución ilustrativa sobre el rectángulo de trabajo. Las posiciones difieren de la imagen aérea.',
+    metodo: 'Retícula sobre el rectángulo de trabajo. Edificios con huellas de datos abiertos; exteriores aproximados.',
     fichas: porFilas(predio, 10).map((z, i) => ({...z, nombre: zonas[i].hay})),
   };
   if (slug === 'esime-zacatenco') {

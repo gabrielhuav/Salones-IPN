@@ -122,7 +122,7 @@ La lista completa está en [ci.yml](../.github/workflows/ci.yml).
 | UPIITA | 145 zonas. Satélite: 145 visibles, 0 parciales. Street View: sin cobertura. 96 con pendientes. | [Atlas](../revision-100-zonas/uta/index.html) |
 | ESIA Tecamachalco | 130 zonas. Satélite: 110 visibles, 20 parciales. Street View: 4 visibles y 7 parciales. 11 con pendientes. | [Atlas](../revision-100-zonas/etc/index.html) |
 | ESCA Tepepan | 135 zonas. Satélite: 119 visibles, 16 parciales. Street View: 4 visibles y 1 parciales. 31 con pendientes. | [Atlas](../revision-100-zonas/tep/index.html) |
-| CICS Milpa Alta | 118 zonas. Satélite: 65 visibles, 53 parciales. Street View: sin cobertura. 48 con pendientes. | [Atlas](../revision-100-zonas/cma/index.html) |
+| CICS Milpa Alta | 130 zonas. Satélite: 88 visibles, 42 parciales. Street View: sin cobertura. 65 con pendientes. | [Atlas](../revision-100-zonas/cma/index.html) |
 | UPIIG Guanajuato | 118 zonas. Satélite: 118 visibles, 0 parciales. Street View: sin cobertura. 43 con pendientes. | [Atlas](../revision-100-zonas/upg/index.html) |
 | UPIIZ Zacatecas | 124 zonas. Satélite: 124 visibles, 0 parciales. Street View: sin cobertura. 45 con pendientes. | [Atlas](../revision-100-zonas/upz/index.html) |
 | UPIIH Hidalgo | 130 zonas. Satélite: 130 visibles, 0 parciales. Street View: sin cobertura. 22 con pendientes. | [Atlas](../revision-100-zonas/uph/index.html) |
@@ -211,7 +211,7 @@ Resuelto con la palabra de Gabriel el 29 de diciembre de 2026: el puente del Edi
 ### Pendientes de ESCA Tepepan y CICS Milpa Alta
 
 - ESCA Tepepan: lugar exacto de los contravientos en equis, puntas del cascarón de la cafetería y uso de la cubierta poniente.
-- CICS Milpa Alta: el modelo es ilustrativo. Los rótulos de Google Maps ya permiten saber cuál edificio es cuál (Gobierno al poniente junto a la carretera, Clínicas al centro, Laboratorios al noreste, Morfología al sureste y Metrología sola al sur). Reacomodarlos cambia toda la escuela y espera la palabra de Gabriel.
+- CICS Milpa Alta: reacomodado con su sí el 29 dic 2026. Edificios con huellas de Google Open Buildings v3, un conjunto de datos abierto distinto de Google Maps; exteriores a ojo. Falta confirmar en el plantel los nombres, la fuente, el asta, la escalinata y las letras CICS.
 
 ### Pendientes de UPIIG y UPIIZ
 

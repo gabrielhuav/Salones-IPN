@@ -983,36 +983,36 @@
   "carpeta": "campus-cics-milpa-alta",
   "importantes": [
    {
-    "nombre": "Explanada",
+    "nombre": "Gobierno y explanada",
     "centro": [
-     0,
-     -23
+     -89,
+     -85
+    ],
+    "radio": 30
+   },
+   {
+    "nombre": "Clínicas y Laboratorios",
+    "centro": [
+     14,
+     -88
+    ],
+    "radio": 28
+   },
+   {
+    "nombre": "Morfología",
+    "centro": [
+     11,
+     -25
     ],
     "radio": 20
    },
    {
-    "nombre": "Gobierno",
+    "nombre": "Quirófanos y Biblioteca",
     "centro": [
-     -44,
-     6
+     102,
+     2
     ],
-    "radio": 16
-   },
-   {
-    "nombre": "Clínicas",
-    "centro": [
-     28,
-     6
-    ],
-    "radio": 16
-   },
-   {
-    "nombre": "Canchas",
-    "centro": [
-     149,
-     -12
-    ],
-    "radio": 20
+    "radio": 26
    }
   ]
  },

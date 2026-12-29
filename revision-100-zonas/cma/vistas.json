@@ -2,22 +2,22 @@
  "consulta": "2026-12-29",
  "satelite": {
   "imagen": "Airbus y Maxar, 2026, en Google Maps",
-  "alto_m": 507,
+  "alto_m": 458,
   "vistas": {
    "S1": [
-    19.079172,
-    -98.958418
+    19.07955,
+    -98.9589
    ],
    "S2": [
-    19.079846,
-    -98.959302
+    19.08025,
+    -98.9592
    ],
    "S3": [
-    19.080897,
-    -98.958903
+    19.0793,
+    -98.9586
    ]
   },
-  "nota": "S1 abarca 507 m; S2 y S3, 254 m. El modelo es ilustrativo: una zona del modelo no cae sobre el mismo lugar de la vista, así que se comparó cada elemento por su nombre."
+  "nota": "S1 abarca 458 m; S2 y S3, 229 m. Sólo se miró: las huellas de los edificios son de Google Open Buildings, un conjunto de datos abierto."
  },
  "calle": {},
  "sin_cobertura": [

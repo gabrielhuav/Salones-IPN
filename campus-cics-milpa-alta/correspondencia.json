@@ -1,5 +1,5 @@
 {
-  "fuente": "Los nombres salen de las memorias del CICS y del Manual de Organización; no hay huellas de OSM que asignar. Qué volumen es cada edificio está por confirmar.",
+  "fuente": "Los nombres salen de las memorias del CICS y del Manual de Organización; las huellas, de Google Open Buildings v3; qué nombre lleva cada una, de los rótulos públicos del mapa, consultados sólo para leer. Falta confirmarlo en el plantel.",
   "edificios": [
     {
       "id": "edificio-gobierno",
@@ -47,69 +47,79 @@
       ]
     },
     {
-      "id": "modulo-bajo",
+      "id": "biblioteca",
       "osm": [],
       "fuentes": [
-        "fotos-oficiales"
+        "open-buildings",
+        "manual"
       ]
     },
     {
-      "id": "aula-prefabricada-1",
+      "id": "quirofanos",
       "osm": [],
       "fuentes": [
-        "memoria-2017",
-        "fotos-oficiales"
+        "open-buildings",
+        "manual"
       ]
     },
     {
-      "id": "aula-prefabricada-2",
+      "id": "construccion-oriente",
       "osm": [],
       "fuentes": [
-        "memoria-2017"
+        "open-buildings"
       ]
     },
     {
-      "id": "cuarto-de-bombas",
+      "id": "sanitarios",
       "osm": [],
       "fuentes": [
-        "memoria-2017",
+        "open-buildings"
+      ]
+    },
+    {
+      "id": "puesto-de-comida",
+      "osm": [],
+      "fuentes": [
+        "open-buildings",
         "memoria-2024"
       ]
     },
     {
-      "id": "planta-de-emergencia",
+      "id": "nave-norponiente",
       "osm": [],
       "fuentes": [
-        "memoria-2019-2021"
-      ]
-    },
-    {
-      "id": "bioterio",
-      "osm": [],
-      "fuentes": [
-        "memoria-2018"
-      ]
-    },
-    {
-      "id": "taller-mecanico",
-      "osm": [],
-      "fuentes": [
-        "memoria-2017"
+        "open-buildings"
       ]
     }
   ],
   "omitidos": [
     {
+      "id": "modulo-bajo",
+      "motivo": "Construcción baja con faldón guinda: se ve en una foto oficial, sin lugar conocido."
+    },
+    {
+      "id": "aulas-prefabricadas",
+      "motivo": "Aulas prefabricadas de 2017: no se sabe cuántas siguen en pie ni dónde."
+    },
+    {
+      "id": "cuarto-de-bombas",
+      "motivo": "Cuarto de bombas y cisterna: documentados, sin lugar conocido."
+    },
+    {
+      "id": "planta-de-emergencia",
+      "motivo": "Planta de emergencia: documentada, sin lugar conocido."
+    },
+    {
+      "id": "bioterio",
+      "motivo": "Bioterio: documentado en 2018, sin lugar conocido."
+    },
+    {
+      "id": "taller-mecanico",
+      "motivo": "Taller mecánico: documentado en 2017, sin lugar conocido."
+    },
+    {
       "id": "auditorio",
       "motivo": "Auditorio Dr. Luis López Antúnez: documentado, sin edificio ni nivel conocido."
-    },
-    {
-      "id": "biblioteca",
-      "motivo": "Documentada; edificio por confirmar."
-    },
-    {
-      "id": "quirofano",
-      "motivo": "Documentado; edificio por confirmar."
     },
     {
       "id": "anfiteatro",

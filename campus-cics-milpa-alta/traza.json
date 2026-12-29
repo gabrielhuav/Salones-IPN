@@ -1,226 +1,265 @@
 {
-  "aviso": "Croquis ilustrativo con medidas y rumbo aproximados. La ubicación de edificios y canchas difiere de la imagen aérea. Los nombres tienen fuente, pero falta identificar cada edificio en el terreno. No lo uses para trazar rutas.",
-  "origen": [19.0791722, -98.9584185],
-  "origenNota": "Centro del polígono de trabajo. El punto de la ficha 3581 del SIC (19.079262, -98.959274) queda en x = -90, z = -10.",
-  "poligonoDeTrabajo": {
-    "ancho": 400,
-    "fondo": 320,
-    "nota": "Rectángulo de trabajo de 400 × 320 m. No es el lindero: el Manual de Organización habla de un terreno de 350 hectáreas y no publica su plano."
+ "aviso": "Los edificios usan huellas de un conjunto de datos abierto. Alturas, fachadas, caminos y exteriores son aproximados. No lo uses para medir ni para trazar rutas.",
+ "origen": [
+  19.0795675,
+  -98.9588938
+ ],
+ "origenNota": "Centro del polígono de trabajo desde el 29 de diciembre de 2026. Queda 50 m al poniente y 44 m al norte del origen anterior [19.0791722, -98.9584185], para que quepan los cinco edificios.",
+ "poligonoDeTrabajo": {
+  "ancho": 350,
+  "fondo": 356,
+  "nota": "Rectángulo de trabajo de 350 × 356 m. No es el lindero: el Manual de Organización habla de un terreno de 350 hectáreas y no publica su plano."
+ },
+ "niveles": {
+  "calle": 0,
+  "explanada": 0.64,
+  "nota": "El terreno se dibuja plano. Las fotos muestran muros de piedra y escalinatas; su lugar y su altura son estimados."
+ },
+ "edificios": [
+  {
+   "id": "edificio-gobierno",
+   "nombre": "Gobierno",
+   "pisos": 5,
+   "columnas": "#741d3c",
+   "documentado": "Dirección y servicios. Las memorias citan su lobby, sus pisos 1 y 2, sus rampas de acceso, el cambio de domos y las luminarias solares.",
+   "fuentes": [
+    "memoria-2019-2021",
+    "memoria-2023",
+    "memoria-2017"
+   ],
+   "huella": "edificio-gobierno"
   },
-  "niveles": {
-    "calle": 0,
-    "terraza": 1.8,
-    "plataforma": 4.2,
-    "nota": "Las fotos muestran muro de piedra, escalinatas y terrazas a distinta altura; los desniveles en metros son estimados."
+  {
+   "id": "edificio-clinicas",
+   "nombre": "Clínicas",
+   "pisos": 5,
+   "columnas": "#efece4",
+   "documentado": "Uno de los tres primeros edificios (1977-1979), como clínicas interdisciplinarias. Tiene rampa de acceso. Las cuatro clínicas de Odontología suman 63 unidades.",
+   "fuentes": [
+    "manual",
+    "memoria-2017",
+    "memoria-2024"
+   ],
+   "huella": "edificio-clinicas"
   },
-  "edificios": [
-    {
-      "id": "edificio-gobierno",
-      "nombre": "Gobierno",
-      "centro": [-44, 6],
-      "largo": 48,
-      "ancho": 16.8,
-      "giro": 0,
-      "pisos": 5,
-      "columnas": "#741d3c",
-      "documentado": "Dirección y servicios. Las memorias citan su lobby, sus pisos 1 y 2, sus rampas de acceso, el cambio de domos y las luminarias solares.",
-      "fuentes": ["memoria-2019-2021", "memoria-2023", "memoria-2017"]
-    },
-    {
-      "id": "edificio-clinicas",
-      "nombre": "Clínicas",
-      "centro": [28, 6],
-      "largo": 48,
-      "ancho": 16.8,
-      "giro": 0,
-      "pisos": 5,
-      "columnas": "#efece4",
-      "documentado": "Uno de los tres primeros edificios (1977-1979), como clínicas interdisciplinarias. Tiene rampa de acceso. Las cuatro clínicas de Odontología suman 63 unidades.",
-      "fuentes": ["manual", "memoria-2017", "memoria-2024"]
-    },
-    {
-      "id": "edificio-laboratorios",
-      "nombre": "Laboratorios",
-      "centro": [84, -23.6],
-      "largo": 52.8,
-      "ancho": 16.8,
-      "giro": 90,
-      "pisos": 5,
-      "columnas": "#741d3c",
-      "documentado": "En el nivel 2 están la Clínica de Nutrición y el Laboratorio de Composición Corporal; las cocinas, en el nivel 3. En las fotos de simulacros, su escalera de emergencia da a las canchas.",
-      "fuentes": ["manual", "sepi", "fotos-oficiales"]
-    },
-    {
-      "id": "edificio-metrologia",
-      "nombre": "Metrología",
-      "centro": [28, -52],
-      "largo": 48,
-      "ancho": 16.8,
-      "giro": 0,
-      "pisos": 5,
-      "columnas": "#efece4",
-      "documentado": "Se construyó para el Centro Nacional de Metrología. En el nivel 1 está Acondicionamiento Físico; en el nivel 2, posgrado y la Unidad de Informática. Tiene rampa de acceso y luminarias solares.",
-      "fuentes": ["manual", "sepi", "memoria-2017", "memoria-2023"]
-    },
-    {
-      "id": "edificio-morfologia",
-      "nombre": "Morfología",
-      "centro": [-44, -52],
-      "largo": 48,
-      "ancho": 16.8,
-      "giro": 0,
-      "pisos": 5,
-      "columnas": "#741d3c",
-      "documentado": "Tiene rampa de acceso. En 2020 se lavó y selló el edificio.",
-      "fuentes": ["memoria-2017", "memoria-2019-2021"]
-    }
+  {
+   "id": "edificio-laboratorios",
+   "nombre": "Laboratorios",
+   "pisos": 5,
+   "columnas": "#741d3c",
+   "documentado": "En el nivel 2 están la Clínica de Nutrición y el Laboratorio de Composición Corporal; las cocinas, en el nivel 3. En las fotos de simulacros, su escalera de emergencia da a las canchas.",
+   "fuentes": [
+    "manual",
+    "sepi",
+    "fotos-oficiales"
+   ],
+   "huella": "edificio-laboratorios"
+  },
+  {
+   "id": "edificio-metrologia",
+   "nombre": "Metrología",
+   "pisos": 5,
+   "columnas": "#efece4",
+   "documentado": "Se construyó para el Centro Nacional de Metrología. En el nivel 1 está Acondicionamiento Físico; en el nivel 2, posgrado y la Unidad de Informática. Tiene rampa de acceso y luminarias solares.",
+   "fuentes": [
+    "manual",
+    "sepi",
+    "memoria-2017",
+    "memoria-2023"
+   ],
+   "huella": "edificio-metrologia"
+  },
+  {
+   "id": "edificio-morfologia",
+   "nombre": "Morfología",
+   "pisos": 5,
+   "columnas": "#741d3c",
+   "documentado": "Tiene rampa de acceso. En 2020 se lavó y selló el edificio.",
+   "fuentes": [
+    "memoria-2017",
+    "memoria-2019-2021"
+   ],
+   "huella": "edificio-morfologia"
+  }
+ ],
+ "modulos": [
+  {
+   "id": "biblioteca",
+   "nombre": "Biblioteca",
+   "corto": "Biblioteca",
+   "huella": [
+    "biblioteca"
+   ],
+   "alto": 4.2,
+   "azotea": "#a88981",
+   "documentado": "Construcción baja al oriente. El Manual de Organización cita la biblioteca; el rótulo público del mapa la ubica aquí.",
+   "fuentes": [
+    "open-buildings",
+    "manual"
+   ]
+  },
+  {
+   "id": "quirofanos",
+   "nombre": "Quirófanos",
+   "corto": "Quirófanos",
+   "huella": [
+    "quirofanos",
+    "quirofanos-sur"
+   ],
+   "alto": 4,
+   "azotea": "#9c5a50",
+   "documentado": "Construcción baja y larga con techo a dos aguas y un tragaluz al centro. El rótulo público del mapa la llama Quirófanos.",
+   "fuentes": [
+    "open-buildings",
+    "manual"
+   ]
+  },
+  {
+   "id": "construccion-oriente",
+   "nombre": "Construcción baja junto a Quirófanos",
+   "corto": "",
+   "huella": [
+    "construccion-oriente"
+   ],
+   "alto": 3.4,
+   "azotea": "#9c5a50",
+   "documentado": "Construcción chica de techo rojizo. Su uso está por confirmar.",
+   "fuentes": [
+    "open-buildings"
+   ]
+  },
+  {
+   "id": "sanitarios",
+   "nombre": "Sanitarios",
+   "corto": "",
+   "huella": [
+    "sanitarios"
+   ],
+   "alto": 3,
+   "azotea": "#a8584c",
+   "documentado": "Construcción chica entre Laboratorios y Morfología. El nombre sale del rótulo público del mapa.",
+   "fuentes": [
+    "open-buildings"
+   ]
+  },
+  {
+   "id": "puesto-de-comida",
+   "nombre": "Puesto de comida",
+   "corto": "",
+   "huella": [
+    "puesto-de-comida"
+   ],
+   "alto": 2.8,
+   "azotea": "#c9c4b7",
+   "documentado": "Construcción chica al norponiente de Laboratorios, junto al estacionamiento. Las memorias citan espacios de cafetería.",
+   "fuentes": [
+    "open-buildings",
+    "memoria-2024"
+   ]
+  },
+  {
+   "id": "nave-norponiente",
+   "nombre": "Construcción baja al norponiente",
+   "corto": "",
+   "huella": [
+    "nave-norponiente"
+   ],
+   "alto": 3.6,
+   "azotea": "#c4bfb2",
+   "documentado": "Construcción larga cerca de la carretera de entrada. Su uso está por confirmar.",
+   "fuentes": [
+    "open-buildings"
+   ]
+  }
+ ],
+ "puentes": [
+  {
+   "entre": [
+    "edificio-clinicas",
+    "edificio-laboratorios"
+   ],
+   "de": [
+    2,
+    -86.7
+   ],
+   "a": [
+    27.8,
+    -86.7
+   ],
+   "huella": "paso-clinicas-laboratorios"
+  },
+  {
+   "entre": [
+    "edificio-clinicas",
+    "edificio-morfologia"
+   ],
+   "de": [
+    -1.4,
+    -61.2
+   ],
+   "a": [
+    -1.4,
+    -40.4
+   ],
+   "huella": "paso-clinicas-morfologia"
+  }
+ ],
+ "escalerasDeEmergencia": [
+  {
+   "edificio": "edificio-gobierno",
+   "x": -70.3,
+   "z": -94,
+   "giro": 90
+  },
+  {
+   "edificio": "edificio-clinicas",
+   "x": -30.8,
+   "z": -70,
+   "giro": 90
+  },
+  {
+   "edificio": "edificio-laboratorios",
+   "x": 61.4,
+   "z": -94,
+   "giro": 90
+  },
+  {
+   "edificio": "edificio-metrologia",
+   "x": 0.4,
+   "z": 134,
+   "giro": 90
+  },
+  {
+   "edificio": "edificio-morfologia",
+   "x": 28.9,
+   "z": -24,
+   "giro": 90
+  }
+ ],
+ "omitidos": [
+  [
+   "modulo-bajo",
+   "Construcción baja con faldón guinda: se ve en una foto oficial, sin lugar conocido."
   ],
-  "modulos": [
-    {
-      "id": "modulo-bajo",
-      "nombre": "Construcción baja con faldón guinda",
-      "corto": "Módulo bajo",
-      "centro": [-98, 8],
-      "largo": 27,
-      "ancho": 8,
-      "giro": 0,
-      "nivel": "plataforma",
-      "frente": 1,
-      "faldon": 0.55,
-      "documentado": "Una foto oficial muestra una construcción baja con faldón guinda, rampa azul, tinaco y antena. Su uso no está documentado.",
-      "fuentes": ["fotos-oficiales"]
-    },
-    {
-      "id": "aula-prefabricada-1",
-      "nombre": "Aula prefabricada 1",
-      "corto": "Prefabricada 1",
-      "centro": [152, 104],
-      "largo": 27,
-      "ancho": 7,
-      "giro": 0,
-      "nivel": "calle",
-      "frente": -1,
-      "documentado": "La memoria de 2017 dice que las primeras 10 aulas prefabricadas se entregaron el 30 de octubre de ese año. Una foto oficial muestra un módulo blanco con pórtico junto al pasto. Cuántas siguen en pie está por confirmar.",
-      "fuentes": ["memoria-2017", "fotos-oficiales"]
-    },
-    {
-      "id": "aula-prefabricada-2",
-      "nombre": "Aula prefabricada 2",
-      "corto": "Prefabricada 2",
-      "centro": [152, 126],
-      "largo": 27,
-      "ancho": 7,
-      "giro": 0,
-      "nivel": "calle",
-      "frente": -1,
-      "documentado": "Segundo módulo de aulas; se dibujan dos como muestra porque no hay plano ni conteo actual.",
-      "fuentes": ["memoria-2017"]
-    },
-    {
-      "id": "cuarto-de-bombas",
-      "nombre": "Cuarto de bombas y cisterna",
-      "corto": "Bombas",
-      "centro": [-102, -62],
-      "largo": 9,
-      "ancho": 5,
-      "giro": 0,
-      "nivel": "plataforma",
-      "frente": 1,
-      "documentado": "La memoria de 2017 cita el cuarto de bombas principal; la de 2024, la cisterna que abastece a cuatro de los cinco edificios.",
-      "fuentes": ["memoria-2017", "memoria-2024"]
-    },
-    {
-      "id": "planta-de-emergencia",
-      "nombre": "Planta de emergencia",
-      "corto": "Planta eléctrica",
-      "centro": [-102, -80],
-      "largo": 9,
-      "ancho": 5,
-      "giro": 0,
-      "nivel": "plataforma",
-      "frente": 1,
-      "documentado": "Las memorias citan la planta de emergencia; su lugar no está documentado.",
-      "fuentes": ["memoria-2019-2021"]
-    },
-    {
-      "id": "bioterio",
-      "nombre": "Bioterio",
-      "corto": "Bioterio",
-      "centro": [-98, -36],
-      "largo": 18,
-      "ancho": 8,
-      "giro": 0,
-      "nivel": "plataforma",
-      "frente": 1,
-      "documentado": "La memoria de 2018 cita su impermeabilización y pintura, por eso se supone una construcción con techo propio.",
-      "fuentes": ["memoria-2018"]
-    },
-    {
-      "id": "taller-mecanico",
-      "nombre": "Taller mecánico",
-      "corto": "Taller",
-      "centro": [66, 104],
-      "largo": 13.5,
-      "ancho": 8,
-      "giro": 0,
-      "nivel": "calle",
-      "frente": -1,
-      "documentado": "La memoria de 2017 cita que se pintó; su lugar no está documentado.",
-      "fuentes": ["memoria-2017"]
-    }
+  [
+   "aulas-prefabricadas",
+   "Aulas prefabricadas de 2017: no se sabe cuántas siguen en pie ni dónde."
   ],
-  "puentes": [
-    {
-      "entre": ["edificio-gobierno", "edificio-clinicas"],
-      "de": [-20, 6],
-      "a": [4, 6]
-    },
-    {
-      "entre": ["edificio-morfologia", "edificio-metrologia"],
-      "de": [-20, -52],
-      "a": [4, -52]
-    },
-    {
-      "entre": ["edificio-clinicas", "edificio-laboratorios"],
-      "de": [52, 0],
-      "a": [75.6, 0]
-    },
-    {
-      "entre": ["edificio-metrologia", "edificio-laboratorios"],
-      "de": [52, -46.6],
-      "a": [75.6, -46.6]
-    }
+  [
+   "cuarto-de-bombas",
+   "Cuarto de bombas y cisterna: documentados, sin lugar conocido."
   ],
-  "escalerasDeEmergencia": [
-    {
-      "edificio": "edificio-gobierno",
-      "x": -69.9,
-      "z": 9,
-      "giro": 90
-    },
-    {
-      "edificio": "edificio-clinicas",
-      "x": 53.9,
-      "z": 10.6,
-      "giro": 90
-    },
-    {
-      "edificio": "edificio-laboratorios",
-      "x": 87,
-      "z": 4.7,
-      "giro": 0
-    },
-    {
-      "edificio": "edificio-metrologia",
-      "x": 53.9,
-      "z": -56.6,
-      "giro": 90
-    },
-    {
-      "edificio": "edificio-morfologia",
-      "x": -69.9,
-      "z": -55,
-      "giro": 90
-    }
+  [
+   "planta-de-emergencia",
+   "Planta de emergencia: documentada, sin lugar conocido."
+  ],
+  [
+   "bioterio",
+   "Bioterio: documentado en 2018, sin lugar conocido."
+  ],
+  [
+   "taller-mecanico",
+   "Taller mecánico: documentado en 2017, sin lugar conocido."
   ]
+ ]
 }
