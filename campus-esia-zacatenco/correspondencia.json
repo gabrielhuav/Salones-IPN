@@ -1,8 +1,17 @@
 {
  "fuente": "Plano oficial de instalaciones de la ESIA Zacatenco, colocado sobre las huellas con una semejanza ajustada a cinco edificios (error medio de unos 5 m). Las huellas son de OpenStreetMap y, donde OSM no traza nada, de Microsoft ML Buildings. De Google Maps no queda ningún nombre ni medida.",
  "urlFuente": "https://www.esiaz.ipn.mx/conocenos/instalaciones.html",
- "tonos": {"estacionamiento": "#696c6f", "servicio": "#74777a"},
- "tonosSuperficies": {"croquis/cancha-norte-1": "#7c9c84", "croquis/cancha-norte-2": "#7c9c84", "croquis/cancha-oriente": "#a89b78", "croquis/explanada-principal": "#9a8a80", "croquis/explanada-posgrado": "#aaa698"},
+ "tonos": {
+  "estacionamiento": "#696c6f",
+  "servicio": "#74777a"
+ },
+ "tonosSuperficies": {
+  "croquis/cancha-norte-1": "#7c9c84",
+  "croquis/cancha-norte-2": "#7c9c84",
+  "croquis/cancha-oriente": "#a89b78",
+  "croquis/explanada-principal": "#9a8a80",
+  "croquis/explanada-posgrado": "#aaa698"
+ },
  "edificios": [
   {
    "id": "edificio-principal",
@@ -77,7 +86,27 @@
    "pisosFuente": "Estimado; el plano y la memoria de la escuela lo nombran sin dar niveles.",
    "detalle": "Al norte del tramo 11, junto al estacionamiento norte.",
    "nota": "Nombre del plano oficial de instalaciones de la ESIA. Huella detectada por computadora en una imagen satelital (Microsoft ML Buildings): el borde puede variar 1 o 2 m. El plano lo dibuja unos metros más largo hacia el oriente.",
-   "azotea": "#a48c80"
+   "azotea": "#a48c80",
+   "patios": [
+    [
+     [
+      13.6,
+      31.6
+     ],
+     [
+      17.4,
+      32.2
+     ],
+     [
+      16.2,
+      39.6
+     ],
+     [
+      12.4,
+      39
+     ]
+    ]
+   ]
   },
   {
    "id": "posgrado",
@@ -99,7 +128,27 @@
    ],
    "detalle": "Edificio al sur del extremo oriente del cuerpo principal.",
    "nota": "Nombre del plano oficial de instalaciones de la ESIA. El plano marca además una cancha en su esquina.",
-   "azotea": "#9c5a4c"
+   "azotea": "#9c5a4c",
+   "patios": [
+    [
+     [
+      117.2,
+      117.4
+     ],
+     [
+      125.4,
+      118.8
+     ],
+     [
+      124.2,
+      126.4
+     ],
+     [
+      115.9,
+      125
+     ]
+    ]
+   ]
   },
   {
    "id": "mantenimiento-almacen",

@@ -1,18 +1,23 @@
 // Detalle fino de la ESIA Zacatenco: escribe detalle-50-zonas.json. Uso: node campus-esia-zacatenco/detalle-50-zonas.mjs
-import {abrirObra, intervalos, cinta, ciego, muroNave, dosAguas, parasolesVerticales, tramoCorto, techado, cafeteria, palapa, rango, aLocal, N} from '../generador-planteles/piezas-fachada.mjs';
+import {abrirObra, intervalos, cinta, ciego, muroNave, dosAguas, parasolesVerticales, persianas, cuatroAguas, tramoCorto, techado, cafeteria, palapa, rango, aLocal, aMundo, N} from '../generador-planteles/piezas-fachada.mjs';
 
 const F = {
   P: 'Plano oficial de instalaciones de la ESIA', A: 'Foto aérea del edificio principal en esiaz.ipn.mx, Instalaciones', G: 'Foto de la sección de posgrado en esiaz.ipn.mx (img-0057)',
-  J: 'Foto del jardín y los laboratorios en esiaz.ipn.mx (img-0052)', O: 'OpenStreetMap (planta)', M: 'Microsoft ML Buildings (planta)', V: 'Vista satelital de Google Maps, sólo para mirar, diciembre de 2026',
+  J: 'Foto del jardín y los laboratorios en esiaz.ipn.mx (img-0052)', O: 'OpenStreetMap (planta)', M: 'Microsoft ML Buildings (planta)', B: 'Fotos de la ESIA vistas en Bing Imágenes, sólo para mirar', T: 'medidas estimadas', V: 'Vista satelital de Google Maps, sólo para mirar, diciembre de 2026',
 };
 const o = await abrirObra('esia-zacatenco'), {ed} = o;
-Object.assign(o.materiales, {rojoTecho: {...o.materiales.rojoTecho, color: '#84493f'}, losaGris: {nombre: 'Cubierta_andador_gris', color: '#8c766e'}, laminaRosada: {nombre: 'Cubierta_nave_rosada', color: '#a58d80'}, techoOscuro: {nombre: 'Cubierta_nave_oscura', color: '#5a4a44'}, laminaAmarilla: {nombre: 'Cubierta_amarilla', color: '#cdb368'}, laminaAzul: {nombre: 'Cubierta_azul', color: '#66699a'}}); // tonos vistos en satélite
+Object.assign(o.materiales, {lama: {...o.materiales.lama, nombre: 'Persiana_parda', color: '#8f8071'}, cobalto: {nombre: 'Cancel_azul', color: '#3f5f94'}, bandera: {nombre: 'Franja_verde', color: '#2f7a4f'}, morado: {nombre: 'cancha_orilla_morada', color: '#6f5c86', sinSombra: true}, naranja: {nombre: 'cancha_zona_naranja', color: '#c27a4e', sinSombra: true}, linea: {nombre: 'cancha_linea', color: '#ecebe6', sinSombra: true}, adoquinPardo: {nombre: 'Terraza_adoquin', color: '#85756b', textura: 'loseta', sinSombra: true}, rojoTecho: {...o.materiales.rojoTecho, color: '#84493f'}, losaGris: {nombre: 'Cubierta_andador_gris', color: '#8c766e'}, laminaRosada: {nombre: 'Cubierta_nave_rosada', color: '#a58d80'}, techoOscuro: {nombre: 'Cubierta_nave_oscura', color: '#5a4a44'}, laminaAmarilla: {nombre: 'Cubierta_amarilla', color: '#cdb368'}, laminaAzul: {nombre: 'Cubierta_azul', color: '#66699a'}}); // tonos vistos en satélite
 
 { // Edificio principal: cuatro niveles, estructura oscura, parasoles verticales grises en los tres pisos altos del frente
   const e = ed['edificio-principal'], m = {clase: 'observado', fuente: [F.A, F.P, F.O]}, H = 4 * N;
   o.cuerpo(e, {...m, que: 'Cuerpo de cuatro niveles y seis torres al norte; en 2026 la cubierta se ve gris rosada, salvo el extremo oriente'}, {alto: H, pretil: 0.5, remate: 'cejaRoja'});
-  o.fachadas(e, {...m, que: 'Frente sur con parasoles verticales grises en los tres pisos altos y planta baja de paneles blancos; ventana corrida al norte y torres casi ciegas'}, f => {
-    if (f.L > 30 && f.rumbo === 'sur') return [...cinta(f, {pisos: 1, vano: 4.7, mod: 4, muro: 'panelBlanco', antepecho: 1.1}), ...cinta(f, {y0: N, pisos: 3, vano: 4.7, mod: 3, travesano: 0}), ...parasolesVerticales(f, {y0: N, pisos: 3, paso: 1.175})];
+  o.fachadas(e, {...m, que: 'Frente sur con persianas pardas de lama horizontal en los tres pisos altos y planta baja con marcos azules; ventana corrida al norte y torres casi ciegas'}, f => {
+    if (f.L > 30 && f.rumbo === 'sur') return [...cinta(f, {pisos: 1, vano: 4.7, mod: 4, muro: 'panelBlanco', marco: 'cobalto', antepecho: 1.1}), ...cinta(f, {y0: N, pisos: 3, vano: 4.7, mod: 3, travesano: 0}), ...persianas(f, {y0: N, pisos: 3, vano: 4.7})];
+    if (f.rumbo === 'oriente' && f.L > 9) { // testero oriente: paneles grises, ranura de ventanas, escudo y franja tricolor
+      const c = (f.u0 + f.u1) / 2, y = k => f.v + f.d * k, b = f.d < 0 ? f.u0 + 0.9 : f.u1 - 0.9;
+      return [['c', 'concreto', c, y(0.05), 0, f.L, 0.16, H], ['c', 'junta', f.u0 + f.L / 6, y(0.15), 0, 0.05, 0.03, H, [5, f.L / 6]], ['c', 'junta', c, y(0.15), N, f.L, 0.03, 0.05, [1, 0, 3, N]], ['c', 'negro', c, y(0.16), 0.6, 1.9, 0.08, H - 1.2], ['c', 'vidrio', c, y(0.22), 0.9, 1.6, 0.08, 1.5, [1, 0, 4, N]], ['c', 'dorado', c + (b - c) * 0.6, y(0.2), 2.5 * N, 1.5, 0.12, 1.9],
+        ['c', 'bandera', b - 0.35, y(0.18), 0.4, 0.35, 0.05, H - 0.8], ['c', 'panelBlanco', b, y(0.18), 0.4, 0.35, 0.05, H - 0.8], ['c', 'cejaRoja', b + 0.35, y(0.18), 0.4, 0.35, 0.05, H - 0.8]];
+    }
     if (f.L > 12) return cinta(f, {pisos: 4, vano: 4.7, mod: 4});
     const c = (f.u0 + f.u1) / 2; // torres y testeros
     return [...ciego(f, {pisos: 4, muro: 'panelBlanco'}), ['c', 'vidrio', c, f.v + f.d * 0.1, 1.2, Math.min(1.4, f.L * 0.3), 0.1, 1.5, [1, 0, 4, N]]];
@@ -20,6 +25,9 @@ Object.assign(o.materiales, {rojoTecho: {...o.materiales.rojoTecho, color: '#844
   o.entradas(e, {clase: 'ilustrativo', fuente: [F.O, 'puerta donde llega el andador'], que: 'Entrada al edificio principal'}, {ancho: 3.4, marquesina: 'cejaRoja', marco: 'posteBlanco'});
   o.equipo(e, {alto: H, extractores: 14});
   { const {M, L, W} = o.rect(e); o.grupo('edificio-principal-extremo-rojo', {marco: M, edificio: e.id, clase: 'observado', fuente: [F.V, 'largo estimado'], que: 'Extremo oriente de la cubierta, todavía rojo'}, [['c', 'rojoTecho', L - 9.5, W - 6, H + 0.05, 17, 10.5, 0.07]]); }
+  { const {M, L, W} = o.rect(e), h = W + 4.6; // banqueta ancha de adoquín y letrero de la escuela
+    o.grupo('edificio-principal-banqueta', {marco: M, clase: 'observado', fuente: [F.B, F.V, F.T], que: 'Banqueta ancha de adoquín pardo a lo largo del frente sur'}, [['s', 'adoquinPardo', [[4, W + 0.6], [L - 4, W + 0.6], [L - 4, h + 4], [4, h + 4]], 0.06, 0.05]]);
+    o.grupo('letrero-esia', {marco: aMundo(M, L * 0.47, h + 3).concat(M[2]), clase: 'observado', fuente: [F.B, 'lugar y tamaño estimados'], que: 'Letrero azul y blanco del IPN y la ESIA junto a la banqueta'}, [['c', 'cobalto', 0, 0, 0.9, 0.16, 2.6, 2.2], ['c', 'panelBlanco', -0.1, 0, 1.05, 0.04, 2.3, 1], ['c', 'acero', 0, -1, 0, 0.12, 0.12, 0.9, [1, 0, 1, 0, 2, 2]], ['r', 'IPN', -0.14, 0, 2.15, 1.6, 0.75, Math.PI, '#ffffff'], ['r', 'ESIA', -0.15, 0, 1.2, 1.8, 0.7, Math.PI, '#2f4f86']]); }
   // Números de los tramos, sobre el frente sur y a la altura en que el plano los escribe.
   const R = o.rect(e), refs = o.corr.croquis.referencias.filter(r => /^edificio-1/.test(r.id));
   o.grupo('edificio-principal-numeros', {marco: R.M, edificio: e.id, clase: 'ilustrativo', fuente: [F.P, 'el plano da el número de cada tramo; el rótulo en la fachada es supuesto'], que: 'Números 12, 11 y 10 de los tramos'}, refs.flatMap(r => { const u = aLocal(R.M, o.aModelo(r.punto))[0]; return [['c', 'panelBlanco', u, R.W + 0.95, 1.5 * N + 0.2, 2.2, 0.08, 1.9], ['r', r.corto, u, R.W + 1.02, 1.5 * N + 0.35, 2, 1.6, Math.PI / 2, '#6c1d45', '#ecebe6']]; }));
@@ -34,7 +42,6 @@ Object.assign(o.materiales, {rojoTecho: {...o.materiales.rojoTecho, color: '#844
 }
 { // Terraza entre la biblioteca y el Edificio principal, con sombrillas blancas
   const e = ed.biblioteca.poligonos[0].exterior, a = e[1], b = e[3], n = [Math.cos(0.18), Math.sin(0.18)], w = 21, P = [a, [a[0] + n[0] * w, a[1] + n[1] * w], [b[0] + n[0] * w, b[1] + n[1] * w], b].map(q => [q[0] + n[0] * 0.4, q[1] + n[1] * 0.4]), S = [['s', 'adoquinPardo', P, 0.1, 0.05]];
-  o.materiales.adoquinPardo = {nombre: 'Terraza_adoquin', color: '#85756b', textura: 'loseta', sinSombra: true};
   for (const [k, t] of [[0.25, 0.12], [0.55, 0.2], [0.3, 0.38], [0.68, 0.42], [0.2, 0.6], [0.5, 0.62], [0.8, 0.66], [0.3, 0.85], [0.62, 0.88]]) { const x = a[0] + (b[0] - a[0]) * t + n[0] * w * k, z = a[1] + (b[1] - a[1]) * t + n[1] * w * k; S.push(...palapa(x, z, {r: 1.4, techo: 'panelBlanco'})); o.despejar([[x, z], [x + 0.1, z]], 2); }
   o.grupo('terraza-biblioteca', {clase: 'observado', fuente: [F.V, 'borde y lugar de las sombrillas aproximados'], que: 'Terraza de adoquín pardo con mesas y sombrillas blancas'}, S);
 }
@@ -75,6 +82,25 @@ for (const [id, pisos, muro, fuente] of [['biblioteca', 2, 'panelBlanco', F.O], 
 }
 { const {M, L, W} = o.rect(ed.biblioteca); o.grupo('biblioteca-patios', {marco: M, edificio: 'biblioteca', clase: 'ilustrativo', fuente: [F.V, 'tamaño y lugar estimados; se marcan sobre la azotea'], que: 'Dos patios con plantas dentro de la biblioteca'}, [0.33, 0.68].flatMap(k => [['c', 'remate', L * k, W / 2, 2 * N, 6.6, 4.6, 0.5], ['c', 'seto', L * k, W / 2, 2 * N + 0.02, 6, 4, 0.5]])); }
 for (const id of ['cafeteria-central', 'cafeteria-oriente']) cafeteria(o, ed[id], {clase: 'ilustrativo', fuente: [id.endsWith('central') ? F.M : F.O, F.P, 'sin foto; barra, toldos y mesas supuestos']});
+{ const {M, L, W} = o.rect(ed['cafeteria-central']); cuatroAguas(o, 'cafeteria-central-techo', M, {u: L / 2, v: W / 2, lado: Math.min(L, W) + 1.4, y: 4.1, alto: 1.9, mat: 'laminaCrema'}, {clase: 'observado', edificio: 'cafeteria-central', fuente: [F.V, 'altura estimada'], que: 'Techo claro de cuatro aguas'}); }
+{ // Gobierno: segundo patio y tragaluces de lámina, vistos en la azotea; auditorio con aletas blancas al extremo oriente
+  const g = 0.175, M = [30.68, 35.68, g], a = 2 * N;
+  o.grupo('gobierno-tragaluces', {marco: M, clase: 'observado', fuente: [F.V, F.T], que: 'Tragaluces de lámina y segundo patio en la azotea de Gobierno'}, [['c', 'remate', 4.5, 5, a + 0.03, 4.4, 8.2, 0.35], ['c', 'pisoPatio', 4.5, 5, a + 0.05, 3.8, 7.6, 0.36], ['c', 'lamina', 47.5, 4.6, a + 0.05, 5.6, 8.6, 0.5], ['c', 'laminaNervio', 47.5, 1.2, a + 0.55, 5.6, 0.2, 0.08, [1, 0, 1, 0, 6, 1.35]], ['c', 'lamina', -31.5, 3.6, a + 0.05, 5.6, 9, 0.5], ['c', 'laminaNervio', -31.5, 0, a + 0.55, 5.6, 0.2, 0.08, [1, 0, 1, 0, 6, 1.4]]]);
+  o.grupo('auditorio-aletas', {marco: M, clase: 'observado', fuente: [F.B, F.V, 'la foto muestra el edificio; el lado y el largo son estimados'], que: 'Auditorio de muros blancos con aletas altas y vidrio entre ellas'}, [['c', 'panelBlanco', 66, -0.1, 0, 22, 0.3, a + 1.6], ['c', 'panelBlanco', 56.2, -0.75, 0, 0.7, 1.4, a + 1.9, [8, 2.8]], ['c', 'vidrio', 57.6, -0.3, 0.6, 1.5, 0.14, a - 1.2, [7, 2.8]], ['c', 'adoquin', 66, -4.6, 0.05, 22, 7, 0.08], ['t', 'tronco', 57.6, -3, 0, 0.1, 0.1, 0.6, 6, [4, 5.6]], ['t', 'seto', 57.6, -3, 0.4, 0.6, 0.1, 4.6, 8, [4, 5.6]]]);
+}
+{ // Gestión Escolar: el ala oriente tiene la cubierta más clara
+  const {M, L, W} = o.rect(ed['gestion-escolar']), q = [[127.6, 105], [132.8, 106], [128.6, 131], [123.6, 130]].map(p => aLocal(M, p));
+  o.grupo('gestion-escolar-ala-oriente', {marco: M, edificio: 'gestion-escolar', clase: 'observado', fuente: [F.V, F.T], que: 'Cubierta más clara del ala oriente'}, [['s', 'rosaTecho', q, 2 * N + 0.06, 0.05]]);
+}
+{ // Patio de tierra al poniente de Gestión Escolar, con cuatro sombrillas blancas
+  const p = [[80.5, 134], [85.5, 134.9], [90.5, 135.8], [95, 136.6]];
+  o.grupo('explanada-sombrillas', {clase: 'observado', fuente: [F.V, 'lugar aproximado'], que: 'Cuatro sombrillas blancas con mesa en la orilla sur de la explanada'}, p.flatMap(q => palapa(...q, {r: 1.6, techo: 'panelBlanco'}))); for (const q of p) o.despejar([q, [q[0] + 0.1, q[1]]], 2);
+}
+// Canchas del norte: orilla morada, zonas anaranjadas y líneas
+for (const s of o.base.superficies.filter(x => /cancha-norte/.test(x.osm))) {
+  const {M, L, W} = o.rect(s.poligonos[0].exterior), y = 0.16, c = [L / 2, W / 2];
+  o.grupo(s.osm.split('/')[1] + '-colores', {marco: M, clase: 'observado', fuente: [F.V, 'zonas de color a la medida habitual del básquetbol'], que: 'Orilla morada, zonas anaranjadas y líneas de básquetbol'}, [['c', 'morado', c[0], 0.8, y, L, 1.6, 0.02, [1, 0, 1, 0, 2, W - 1.6]], ['c', 'morado', 0.8, c[1], y, 1.6, W - 3.2, 0.02, [2, L - 1.6]], ['c', 'naranja', 1.6 + 2.6, c[1], y, 5.2, 4.6, 0.02, [2, L - 3.2 - 5.2]], ['t', 'naranja', ...c, y, 1.8, 1.8, 0.02, 20], ['c', 'linea', c[0], c[1], y + 0.02, 0.08, W - 3.2, 0.015], ['c', 'linea', c[0], 1.6, y + 0.02, L - 3.2, 0.08, 0.015, [1, 0, 1, 0, 2, W - 3.2]], ['c', 'linea', 1.6, c[1], y + 0.02, 0.08, W - 3.2, 0.015, [2, L - 3.2]]]);
+}
 { // Plaza circular del plano: jardinera central y bancas
   const c = o.base.superficies.find(s => s.osm === 'croquis/explanada-posgrado').poligonos[0].exterior, x = c.reduce((s, p) => s + p[0], 0) / c.length, z = c.reduce((s, p) => s + p[1], 0) / c.length;
   o.grupo('plaza-posgrado', {marco: [x, z, 0.2], clase: 'analogia', fuente: [F.P, F.O, 'el plano dibuja la plaza circular; jardinera y bancas supuestas'], que: 'Plaza circular con jardinera y bancas'}, [['t', 'concreto', 0, 0, 0, 3.2, 3.2, 0.45, 24], ['t', 'seto', 0, 0, 0.4, 2.8, 2.6, 0.35, 20], ...rango(8, i => { const a = i * Math.PI / 4, r = 6.2; return ['c', 'concreto', Math.cos(a) * r, Math.sin(a) * r, 0, 1.1, 1.1, 0.45]; })]);

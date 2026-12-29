@@ -19,8 +19,17 @@
    "S4": [
     19.504117,
     -99.13485
+   ],
+   "S60": [
+    19.5041,
+    -99.13548
+   ],
+   "S120": [
+    19.5048,
+    -99.13638
    ]
-  }
+  },
+  "nota": "La vista S60 abarca 63 m y la S120, 127 m; se usaron en los lugares importantes. Las demás abarcan 253 m."
  },
  "calle": {
   "C1": {
@@ -41,5 +50,14 @@
    "fecha": "2019-01",
    "tipo": "esfera aérea de un usuario"
   }
- }
+ },
+ "fotos": [
+  {
+   "sitio": "Bing Imágenes",
+   "busqueda": "ESIA Zacatenco IPN edificio principal fachada",
+   "fecha": "2026-12-29",
+   "se_vio": "Frente con persianas pardas, letrero azul, testero de paneles grises con franja tricolor y edificio blanco de aletas",
+   "uso": "sólo para mirar; no se guardan"
+  }
+ ]
 }

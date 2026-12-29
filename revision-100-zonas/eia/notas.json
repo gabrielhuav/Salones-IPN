@@ -1,16 +1,16 @@
 {
  "edificios": {
   "edificio-principal": [
-   "Edificio principal: azotea gris rosada con torres al norte. El extremo oriente sigue rojo.",
-   "Salía anaranjada; se corrigió el tono y el tramo rojo. En 2019 toda la cubierta era roja."
+   "Edificio principal: persianas pardas de lama horizontal, planta baja con marcos azules, banqueta ancha de adoquín y testero oriente de paneles grises con escudo y franja tricolor.",
+   "Se rehicieron el frente y el testero, y se añadieron la banqueta y el letrero; se corrigió el tono de la azotea."
   ],
   "biblioteca": [
    "Biblioteca: azotea gris rosada con dos patios.",
    "Se marcaron los dos patios, de tamaño estimado."
   ],
   "edificio-gobierno": [
-   "Gobierno: cuerpo bajo y muy largo, que sigue hacia el oriente hasta el auditorio.",
-   "El modelo sólo tenía el tramo poniente; se añadió el ala oriente, de largo estimado. Pendiente: confirmar su planta."
+   "Gobierno: cuerpo bajo y muy largo con dos patios y tragaluces de lámina; el auditorio queda al extremo oriente.",
+   "Se alargó el ala oriente, se abrió un patio y se añadieron tragaluces y las aletas del auditorio. Pendiente: confirmar su planta."
   ],
   "laboratorio-costas": [
    "Laboratorio de Puertos y Costas: techo rojo con franjas blancas.",
@@ -29,15 +29,18 @@
    "Salía anaranjado; se oscureció."
   ],
   "gestion-escolar": [
-   "Gestión Escolar: techo rojo en forma de L, con un patio.",
-   "Se oscureció el rojo. Pendiente: el modelo lo dibuja como rectángulo completo."
+   "Gestión Escolar: techo rojo en L con un patio al centro y el ala oriente más clara.",
+   "Se abrió el patio y se cambió la cubierta del ala oriente."
   ],
   "mantenimiento-almacen": "Techo claro y alargado, que Google Maps nombra como gimnasio.",
   "cae": [
    "C.A.E.: azotea gris rosada.",
    "El techo salía de otro tono; se cambió a gris rosado."
   ],
-  "cafeteria-central": "Cafetería: techo claro de cuatro aguas.",
+  "cafeteria-central": [
+   "Cafetería: techo claro de cuatro aguas.",
+   "El techo era plano; se puso de cuatro aguas."
+  ],
   "cafeteria-oriente": [
    "Cafetería pequeña de techo rojo.",
    "Se corrigió el tono."
@@ -93,7 +96,7 @@
    ],
    "nota": [
     "Canchas de básquetbol verdes con zonas anaranjadas y orilla morada.",
-    "Salían celestes; se pusieron verdes. Pendiente: las zonas de color."
+    "Se añadieron la orilla morada, las zonas anaranjadas y las líneas."
    ]
   },
   {
@@ -188,8 +191,8 @@
     ]
    ],
    "nota": [
-    "Explanada de adoquín pardo con árboles y un pasillo techado en su orilla poniente.",
-    "Se corrigió el piso y se añadió el pasillo, de trazo aproximado."
+    "Explanada de adoquín pardo con árboles, un pasillo techado al poniente y cuatro sombrillas blancas al sur.",
+    "Se corrigió el piso y se añadieron el pasillo y las sombrillas, de lugar aproximado."
    ]
   },
   {
@@ -203,12 +206,12 @@
      36
     ],
     [
-     94,
-     47
+     107.8,
+     49.3
     ],
     [
-     92.7,
-     62
+     106.4,
+     64.3
     ],
     [
      29,
@@ -216,8 +219,8 @@
     ]
    ],
    "nota": [
-    "Ala larga de Gobierno, con tragaluces.",
-    "Se añadió, de largo estimado. Pendiente: confirmar su planta."
+    "Ala larga de Gobierno, con patio, tragaluces y el auditorio de aletas blancas.",
+    "Se alargó y se añadieron tragaluces y aletas; lado y largo estimados. Pendiente: confirmar su planta."
    ]
   },
   {
