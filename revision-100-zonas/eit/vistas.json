@@ -1,0 +1,25 @@
+{
+ "consulta": "2026-12-29",
+ "satelite": {
+  "imagen": "Airbus y Maxar, 2026, en Google Maps",
+  "alto_m": 127,
+  "vistas": {
+   "S1": [
+    19.500674,
+    -99.133019
+   ],
+   "S2": [
+    19.50018,
+    -99.133019
+   ]
+  }
+ },
+ "calle": {},
+ "sin_cobertura": [
+  [
+   19.50035,
+   -99.13262
+  ]
+ ],
+ "nota": "Street View no entra a la calle interior del frente."
+}

@@ -2,9 +2,10 @@
 import {abrirObra, cinta, ciego, toldos, muroNave, sierra, prefabricado, tramoCorto, cafeteria, N} from '../generador-planteles/piezas-fachada.mjs';
 
 const F = {
-  E: 'Recorrido 360 oficial de la ESIT (Panoraven), entrada principal', A: 'Recorrido 360 oficial de la ESIT (Panoraven), aulas externas', C: 'Croquis oficial de aulas y laboratorios de la ESIT (2026-2)', O: 'OpenStreetMap (contorno)',
+  E: 'Recorrido 360 oficial de la ESIT (Panoraven), entrada principal', A: 'Recorrido 360 oficial de la ESIT (Panoraven), aulas externas', C: 'Croquis oficial de aulas y laboratorios de la ESIT (2026-2)', O: 'OpenStreetMap (contorno)', V: 'Vista satelital de Google Maps, sólo para mirar, diciembre de 2026',
 };
 const o = await abrirObra('esit'), {ed, base} = o;
+o.materiales.rojoTecho = {...o.materiales.rojoTecho, color: '#84493f'}; o.materiales.rojoNervio = {...o.materiales.rojoNervio, color: '#733e35'}; // tono visto en satélite
 
 { // Edificio principal: tres niveles, columnas oscuras, paneles crema, toldos claros y borde rojo
   const e = ed['cuerpo-principal'], m = {clase: 'observado', fuente: [F.E, F.C, F.O]}, H = 3 * N;
@@ -38,8 +39,8 @@ for (const id of [...NAVES, 'servicios-estudiantiles', 'vestibulo', 'aulas-102-1
 }
 // Aulas externas: paneles blancos, marco azul con contraventeo, base roja y techo bajo a dos aguas.
 for (const e of base.edificios.filter(x => x.id.startsWith('aula-e'))) {
-  const R = o.rect(e), m = {clase: 'observado', fuente: [F.A, F.C, 'posición aproximada']}; o.propios.add(e.id);
-  o.grupo(`${e.id}-modulo`, {...m, marco: R.M, edificio: e.id, que: 'Aula prefabricada de panel blanco con marco azul contraventeado, base roja y techo bajo a dos aguas'}, [...prefabricado(R, {aulas: 1, frente: o.frente(R), cruz: true}), ['r', e.corto, R.L - 0.9, o.frente(R) > 0 ? R.W + 0.12 : -0.12, 2.25, 1, 0.42, o.frente(R) * Math.PI / 2, '#ffffff', '#2f63a8']]);
+  const R = o.rect(e), m = {clase: 'observado', fuente: [F.A, F.C, F.V, 'posición aproximada']}; o.propios.add(e.id);
+  o.grupo(`${e.id}-modulo`, {...m, marco: R.M, edificio: e.id, que: 'Aula prefabricada de panel blanco con marco azul contraventeado, base roja y techo rojo bajo a dos aguas'}, [...prefabricado(R, {aulas: 1, frente: o.frente(R), cruz: true, techo: 'rojoTecho', nervio: 'rojoNervio'}), ['r', e.corto, R.L - 0.9, o.frente(R) > 0 ? R.W + 0.12 : -0.12, 2.25, 1, 0.42, o.frente(R) * Math.PI / 2, '#ffffff', '#2f63a8']]);
 }
 cafeteria(o, ed.cafeteria, {clase: 'ilustrativo', fuente: [F.C, 'sin foto']}, {mesas: 0, alto: 3});
 for (const id of ['banos-exteriores', 'bodega-norte']) { const e = ed[id], m = {clase: 'ilustrativo', fuente: [F.C, 'sin foto']}; o.cuerpo(e, {...m, que: 'Volumen bajo'}, {alto: 3, muro: 'panelBlanco', pretil: 0.25}); o.fachadas(e, {...m, que: 'Muro con ventila alta'}, f => [...ciego(f, {piso: 3, muro: 'panelBlanco', marco: 'lamaGris'}), ['c', 'vidrio', (f.u0 + f.u1) / 2, f.v + f.d * 0.1, 2.05, Math.max(0.6, f.L * 0.5), 0.08, 0.45]], {corto: tramoCorto({piso: 3, muro: 'panelBlanco', marco: 'lamaGris', vidrio: false})}); }

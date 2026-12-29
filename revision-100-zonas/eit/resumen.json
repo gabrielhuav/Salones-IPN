@@ -1,0 +1,19 @@
+{
+  "escuela": "ESIT",
+  "base": 100,
+  "zonas": 139,
+  "satelite": {
+    "visible": 126,
+    "parcial": 13,
+    "dudosa": 0,
+    "sin cobertura": 0
+  },
+  "street_view": {
+    "visible": 0,
+    "parcial": 0,
+    "dudosa": 0,
+    "sin cobertura": 139
+  },
+  "corregidas": 105,
+  "pendientes": 10
+}
