@@ -1,4 +1,9 @@
 {
+ "tonosSuperficies": {
+  "way/452332427": "#6f6b67",
+  "way/452332430": "#6f6b67",
+  "way/452332431": "#6f6b67"
+ },
  "fuente": "Croquis oficial de la escuela (https://www.escatep.ipn.mx/conocenos/instalaciones.html) y croquis por niveles de su Sección de Posgrado (https://www.sepi.escatep.ipn.mx/conocenos/instalaciones.html), consultados el 24 de diciembre de 2026. Cada huella de OSM se identificó por su forma y su lugar en el conjunto; las seis construcciones con nombre y los tres andadores del croquis tienen una huella clara. No se tomó geometría de los croquis.",
  "edificios": [
   {

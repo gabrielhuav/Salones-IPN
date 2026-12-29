@@ -1,0 +1,21 @@
+{
+  "escuela": "ESCA Tepepan",
+  "base": 100,
+  "zonas": 135,
+  "satelite": {
+    "visible": 119,
+    "parcial": 16,
+    "dudosa": 0,
+    "sin cobertura": 0
+  },
+  "street_view": {
+    "visible": 4,
+    "parcial": 1,
+    "dudosa": 0,
+    "sin cobertura": 130
+  },
+  "corregidas": 103,
+  "corregidas_forma": 24,
+  "corregidas_solo_tono": 79,
+  "pendientes": 31
+}
