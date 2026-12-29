@@ -1,0 +1,21 @@
+{
+  "escuela": "UPIIG Guanajuato",
+  "base": 100,
+  "zonas": 118,
+  "satelite": {
+    "visible": 118,
+    "parcial": 0,
+    "dudosa": 0,
+    "sin cobertura": 0
+  },
+  "street_view": {
+    "visible": 0,
+    "parcial": 0,
+    "dudosa": 0,
+    "sin cobertura": 118
+  },
+  "corregidas": 65,
+  "corregidas_forma": 52,
+  "corregidas_solo_tono": 13,
+  "pendientes": 43
+}
