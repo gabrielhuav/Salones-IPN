@@ -1,0 +1,404 @@
+{
+ "edificios": {
+  "1": [
+   "Edificio 1: barra de techo rojizo rosado con cubo de escaleras al norte.",
+   "El tono se ajustó."
+  ],
+  "2": [
+   "Edificio 2: barra de techo rojizo con paneles solares en dos grupos.",
+   "El tono se ajustó."
+  ],
+  "3": [
+   "Edificio 3: barra de techo rojizo rosado.",
+   "El tono se ajustó."
+  ],
+  "4": [
+   "Edificio 4: barra de techo rojizo rosado, tres niveles.",
+   "El tono se ajustó."
+  ],
+  "5": [
+   "Edificio 5: techo rojizo con dos hileras de paneles solares.",
+   "Se añadieron los paneles; el tono, que salía gris, se ajustó. Pendiente: el número de paneles."
+  ],
+  "6": [
+   "Laboratorios Pesados: techo rojo anaranjado con una cubierta blanca grande al surponiente, sin domos.",
+   "Se añadió la cubierta blanca en lugar de los tragaluces; el tono se ajustó."
+  ],
+  "7": [
+   "Laboratorios Ligeros: techo rojo anaranjado, cuerpo blanco en dientes de sierra y un panel solar.",
+   "Se añadieron los dientes de sierra y el panel; el tono se ajustó."
+  ],
+  "8": [
+   "Cafetería de dos niveles con techo pardo.",
+   "Sin cambio."
+  ],
+  "arcotecho": [
+   "Arcotecho claro en la explanada de laboratorios.",
+   "Sin cambio."
+  ],
+  "velaria": [
+   "Velaria blanca frente a la cafetería.",
+   "Sin cambio."
+  ],
+  "hilera-oriente": [
+   "Segunda hilera de casetas.",
+   "Sin cambio."
+  ],
+  "cubierta-frontal": [
+   "Cubierta clara junto al andador frontal.",
+   "Sin cambio."
+  ],
+  "modulo-1-1": [
+   "Módulo prefabricado crema con techo blanco (satélite y foto).",
+   "Sin cambio."
+  ],
+  "modulo-1-2": [
+   "Módulo prefabricado con techo rojizo.",
+   "Sin cambio."
+  ],
+  "modulo-2-1": [
+   "Módulo prefabricado crema con techo blanco (satélite y foto).",
+   "Sin cambio."
+  ],
+  "modulo-2-2": [
+   "Módulo prefabricado crema con techo blanco (satélite y foto).",
+   "Sin cambio."
+  ],
+  "modulo-3-1": [
+   "Módulo prefabricado con techo rojizo.",
+   "Sin cambio."
+  ],
+  "modulo-3-2": [
+   "Módulo prefabricado crema con techo blanco (satélite y foto).",
+   "Sin cambio."
+  ],
+  "modulo-4-1": [
+   "Módulo prefabricado crema con techo blanco (satélite y foto).",
+   "Sin cambio."
+  ],
+  "modulo-4-2": [
+   "Módulo prefabricado crema con techo blanco (satélite y foto).",
+   "Sin cambio."
+  ],
+  "caseta-5": [
+   "Construcción chica: Casetas junto al Edificio 5.",
+   "Sin cambio. Pendiente: su uso y altura."
+  ],
+  "caseta-oriente": [
+   "Construcción chica: Casetas al oriente.",
+   "Sin cambio. Pendiente: su uso y altura."
+  ],
+  "caseta-1": [
+   "Construcción chica: Casetas junto al Edificio 1.",
+   "Sin cambio. Pendiente: su uso y altura."
+  ],
+  "taller-isisa": [
+   "Construcción chica: Taller mecánico de ISISA (UPIIH).",
+   "Sin cambio. Pendiente: su uso y altura."
+  ],
+  "vigilancia": [
+   "Construcción chica: Caseta de vigilancia del acceso.",
+   "Sin cambio. Pendiente: su uso y altura."
+  ],
+  "anexo-plaza": [
+   "Construcción chica: Cubierta junto a la plaza circular.",
+   "Sin cambio. Pendiente: su uso y altura."
+  ],
+  "anexo-taller": [
+   "Construcción chica: Cubierta al norte del taller.",
+   "Sin cambio. Pendiente: su uso y altura."
+  ],
+  "anexo-pesados-1": [
+   "Construcción chica: Anexo sur de Pesados, poniente.",
+   "Sin cambio. Pendiente: su uso y altura."
+  ],
+  "anexo-pesados-2": [
+   "Construcción chica: Anexo sur de Pesados, oriente.",
+   "Sin cambio. Pendiente: su uso y altura."
+  ]
+ },
+ "caminos": [],
+ "superficies": {},
+ "lugares": [
+  {
+   "punto": [
+    47,
+    1.5
+   ],
+   "poligono": [
+    [
+     27,
+     -18
+    ],
+    [
+     68,
+     -18
+    ],
+    [
+     68,
+     22
+    ],
+    [
+     27,
+     22
+    ]
+   ],
+   "nota": [
+    "Plaza circular con centro de tezontle rosado.",
+    "El tono del tezontle se ajustó."
+   ]
+  },
+  {
+   "punto": [
+    18,
+    51
+   ],
+   "poligono": [
+    [
+     -8,
+     48
+    ],
+    [
+     44,
+     48
+    ],
+    [
+     44,
+     55
+    ],
+    [
+     -8,
+     55
+    ]
+   ],
+   "nota": [
+    "Andador techado oscuro que sale del Edificio 2 hacia el oriente.",
+    "Pendiente: el modelo no lo tiene y sus reglas no aceptan a Google como fuente de posiciones; falta un plano o una foto libre."
+   ]
+  },
+  {
+   "punto": [
+    42,
+    62
+   ],
+   "poligono": [
+    [
+     38,
+     55
+    ],
+    [
+     46,
+     55
+    ],
+    [
+     46,
+     72
+    ],
+    [
+     38,
+     72
+    ]
+   ],
+   "nota": [
+    "El andador techado baja junto al eje de acceso.",
+    "Pendiente: el modelo no lo tiene y sus reglas no aceptan a Google como fuente de posiciones; falta un plano o una foto libre."
+   ]
+  },
+  {
+   "punto": [
+    95,
+    72
+   ],
+   "poligono": [
+    [
+     42,
+     70
+    ],
+    [
+     152,
+     70
+    ],
+    [
+     152,
+     76
+    ],
+    [
+     42,
+     76
+    ]
+   ],
+   "nota": [
+    "Andador techado oscuro sobre el andador frontal, hasta el oriente.",
+    "Pendiente: el modelo no lo tiene y sus reglas no aceptan a Google como fuente de posiciones; falta un plano o una foto libre."
+   ]
+  },
+  {
+   "punto": [
+    113,
+    52
+   ],
+   "poligono": [
+    [
+     104,
+     46
+    ],
+    [
+     121,
+     46
+    ],
+    [
+     121,
+     70
+    ],
+    [
+     104,
+     70
+    ]
+   ],
+   "nota": [
+    "Ramal del andador techado desde el Edificio 1.",
+    "Pendiente: el modelo no lo tiene y sus reglas no aceptan a Google como fuente de posiciones; falta un plano o una foto libre."
+   ]
+  },
+  {
+   "punto": [
+    50.5,
+    45.5
+   ],
+   "nota": [
+    "Kiosco oscuro en la explanada entre los edificios 1 y 2.",
+    "Pendiente: el kiosco no está en el modelo; falta una fuente libre para colocarlo."
+   ]
+  },
+  {
+   "punto": [
+    59,
+    91
+   ],
+   "nota": [
+    "Cajones azules en la orilla norte del estacionamiento.",
+    "Pendiente: marcarlos con una fuente libre."
+   ]
+  },
+  {
+   "punto": [
+    80,
+    60
+   ],
+   "poligono": [
+    [
+     59,
+     54
+    ],
+    [
+     150,
+     54
+    ],
+    [
+     150,
+     71
+    ],
+    [
+     59,
+     71
+    ]
+   ],
+   "nota": [
+    "Jardín largo de tezontle rosado con plantas.",
+    "El tono se ajustó."
+   ]
+  },
+  {
+   "punto": [
+    20,
+    120
+   ],
+   "poligono": [
+    [
+     -76,
+     83
+    ],
+    [
+     200,
+     83
+    ],
+    [
+     200,
+     143
+    ],
+    [
+     -76,
+     143
+    ]
+   ],
+   "nota": [
+    "Estacionamiento grande de losas claras en tres niveles, con muros blancos.",
+    "Sin cambio."
+   ]
+  },
+  {
+   "punto": [
+    -99,
+    127
+   ],
+   "poligono": [
+    [
+     -120,
+     109
+    ],
+    [
+     -78,
+     109
+    ],
+    [
+     -78,
+     146
+    ],
+    [
+     -120,
+     146
+    ]
+   ],
+   "nota": [
+    "Dos canchas de piso verde azulado.",
+    "Sin cambio."
+   ]
+  },
+  {
+   "punto": [
+    -20,
+    -48
+   ],
+   "poligono": [
+    [
+     -40,
+     -52
+    ],
+    [
+     37,
+     -52
+    ],
+    [
+     37,
+     -45
+    ],
+    [
+     -40,
+     -45
+    ]
+   ],
+   "nota": [
+    "Jardín de tezontle entre los edificios 4 y 5.",
+    "El tono se ajustó."
+   ]
+  }
+ ],
+ "arbolado": "Copas densas: el suelo casi no se ve desde arriba.",
+ "arboles": "Árboles sueltos sobre pasto o tierra.",
+ "claro": [
+  "Suelo pardo grisáceo con matorral seco.",
+  "El tono se ajustó."
+ ],
+ "calle": [],
+ "zonas": {}
+}
