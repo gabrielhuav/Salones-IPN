@@ -929,7 +929,7 @@ Cada fila conserva la numeración del registro original. Se cuentan los centros 
 | Z05 | — | 0 | — |
 | Z06 | edificio-a, edificio-c | 0 | — |
 | Z07 | — | 0 | — |
-| Z08 | — | 3 | — |
+| Z08 | — | 2 | — |
 | Z09 | — | 0 | — |
 | Z10 | — | 0 | — |
 | Z11 | — | 0 | — |
@@ -947,7 +947,7 @@ Cada fila conserva la numeración del registro original. Se cuentan los centros 
 | Z23 | edificio-k | 0 | — |
 | Z24 | — | 3 | — |
 | Z25 | — | 0 | — |
-| Z26 | — | 2 | — |
+| Z26 | — | 0 | — |
 | Z27 | — | 5 | — |
 | Z28 | — | 0 | — |
 | Z29 | — | 0 | — |

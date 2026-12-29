@@ -13,6 +13,8 @@ Centro Interdisciplinario de Ciencias de la Salud del IPN, Unidad Santo Tomás, 
 | [huellas-plano.json](huellas-plano.json) | Lo medido sobre el plano oficial. |
 | [arquitectura.json](arquitectura.json) | Piezas propias, con su certeza. |
 
+La [revisión de 130 zonas](../revision-100-zonas/cst/registro.csv) del 29 de diciembre de 2026 comparó el modelo con la vista satelital de Google Maps y con Street View donde lo hay, sólo para mirar. De ahí salen la entrada, los techos con pliegues, los pasos techados, los patios y los tonos.
+
 ## Qué es aproximado
 
 - **Contorno norte.** OSM deja fuera los edificios A, B y C; ese tramo sale del plano.

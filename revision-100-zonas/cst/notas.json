@@ -1,0 +1,202 @@
+{
+ "edificios": {
+  "edificio-a": [
+   "Edificio A: techo rojo.",
+   "El tono se ajustó."
+  ],
+  "edificio-b": [
+   "Edificio B: techo claro rosado.",
+   "El techo salía naranja; se aclaró."
+  ],
+  "edificio-c": [
+   "Edificio C: techo rojizo oscuro, bajo.",
+   "El tono se ajustó."
+  ],
+  "edificio-d": [
+   "Edificio D: techo pardo rosado; retícula guinda oscura con muros claros y autos al frente (foto).",
+   "El techo salía naranja; se ajustó al tono del satélite."
+  ],
+  "edificio-e": [
+   "Gobierno: techo pardo rosado.",
+   "El techo salía naranja; se ajustó al tono del satélite."
+  ],
+  "edificio-f": [
+   "Edificio F: techo rojizo con pliegues de poniente a oriente.",
+   "Techo rehecho con seis pliegues y cumbreras."
+  ],
+  "edificio-g": [
+   "Clínicas: techo rojizo con pliegues y muchos ductos y equipos.",
+   "Techo rehecho con cinco pliegues; se añadieron ductos y equipos."
+  ],
+  "edificio-h": [
+   "Auditorio de techo rojizo, con un alero blanco con costillas del lado de la plaza.",
+   "Se añadió el alero blanco y se ajustó el tono."
+  ],
+  "edificio-i": [
+   "Edificio I: techo grande pardo rojizo con cinco pliegues de poniente a oriente.",
+   "Techo rehecho con cinco pliegues y cumbreras. Pendiente: las viseras blancas del borde norte no se dibujan."
+  ],
+  "edificio-j": [
+   "Edificio J: franja de techo rojizo junto al lindero oriente.",
+   "El techo salía gris; se puso rojizo."
+  ],
+  "edificio-k": [
+   "Techo rojo pequeño.",
+   "El tono se ajustó."
+  ],
+  "cuerpo-f-g": [
+   "Cuerpo bajo entre F y G.",
+   "El tono se ajustó."
+  ],
+  "portico-acceso": [
+   "Entrada: muro crema con IPN, CICS y UST en vertical y barras guinda (foto).",
+   "Entrada rehecha: se añadieron el muro crema, las siglas y las barras."
+  ],
+  "caseta-gallos": [
+   "Caseta junto a la calzada, tapada en parte.",
+   ""
+  ],
+  "caseta-maestros": [
+   "Caseta de la avenida, bajo los árboles.",
+   ""
+  ]
+ },
+ "caminos": [],
+ "superficies": {},
+ "lugares": [
+  {
+   "punto": [
+    -34.6,
+    45.8
+   ],
+   "poligono": [
+    [
+     -47,
+     42
+    ],
+    [
+     -21,
+     43
+    ],
+    [
+     -21,
+     51
+    ],
+    [
+     -47,
+     48
+    ]
+   ],
+   "nota": [
+    "Patio gris con un emblema redondo pintado y dos tableros.",
+    "La cancha verde ya no se ve: se puso el piso gris, se quitaron las líneas y se añadió el emblema."
+   ]
+  },
+  {
+   "punto": [
+    -27,
+    8
+   ],
+   "poligono": [
+    [
+     -43,
+     -8
+    ],
+    [
+     -13,
+     -5
+    ],
+    [
+     -15,
+     24
+    ],
+    [
+     -43,
+     21
+    ]
+   ],
+   "nota": [
+    "Cancha azul con líneas.",
+    "La cancha salía verde; se puso azul. Pendiente: la franja roja del poniente no se dibuja."
+   ]
+  },
+  {
+   "punto": [
+    -7,
+    82.6
+   ],
+   "nota": [
+    "Patio del sur con otro emblema redondo pintado.",
+    "Se añadió el emblema."
+   ]
+  },
+  {
+   "punto": [
+    -20,
+    -38
+   ],
+   "poligono": [
+    [
+     -41,
+     -42
+    ],
+    [
+     2,
+     -38
+    ],
+    [
+     2,
+     -34
+    ],
+    [
+     -41,
+     -39
+    ]
+   ],
+   "nota": [
+    "Paso de techo rojo a lo largo del lindero norte.",
+    "Se añadió el paso techado; trazo aproximado."
+   ]
+  },
+  {
+   "punto": [
+    -10,
+    3
+   ],
+   "poligono": [
+    [
+     -10,
+     -12
+    ],
+    [
+     -7,
+     -12
+    ],
+    [
+     -12,
+     24
+    ],
+    [
+     -16,
+     41
+    ],
+    [
+     -18,
+     41
+    ],
+    [
+     -13,
+     20
+    ]
+   ],
+   "nota": [
+    "Paso de techo rojo entre la cancha y los edificios.",
+    "Se añadió el paso techado; trazo aproximado."
+   ]
+  }
+ ],
+ "arbolado": "Copas densas: el suelo casi no se ve desde arriba.",
+ "arboles": "Árboles sueltos sobre pasto o tierra.",
+ "claro": "Suelo despejado: pasto, andador o pavimento, sin construcciones.",
+ "zonas": {}
+}

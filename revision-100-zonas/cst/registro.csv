@@ -1,0 +1,131 @@
+zona,satelite,vista_satelite,street_view,vista_calle,observado,cambio
+CST-001,visible,S1,sin cobertura,,Edificio B: techo claro rosado.,El techo salía naranja; se aclaró.
+CST-002,visible,S1,sin cobertura,,"Edificio B: techo claro rosado. Edificio C: techo rojizo oscuro, bajo. Árboles sueltos sobre pasto o tierra.",El techo salía naranja; se aclaró. El tono se ajustó.
+CST-003,visible,S1,sin cobertura,,"Edificio C: techo rojizo oscuro, bajo.",El tono se ajustó.
+CST-004,visible,S1,sin cobertura,,Paso de techo rojo a lo largo del lindero norte. Árboles sueltos sobre pasto o tierra.,Se añadió el paso techado; trazo aproximado.
+CST-005,visible,S1,sin cobertura,,Paso de techo rojo a lo largo del lindero norte.,Se añadió el paso techado; trazo aproximado.
+CST-006,visible,S1,sin cobertura,,Paso de techo rojo a lo largo del lindero norte.,Se añadió el paso techado; trazo aproximado.
+CST-007,visible,S1,sin cobertura,,Edificio A: techo rojo. Edificio B: techo claro rosado.,El tono se ajustó. El techo salía naranja; se aclaró.
+CST-008,visible,S1,sin cobertura,,Edificio A: techo rojo. Edificio B: techo claro rosado.,El tono se ajustó. El techo salía naranja; se aclaró.
+CST-009,visible,S1,sin cobertura,,"Edificio A: techo rojo. Edificio C: techo rojizo oscuro, bajo.",El tono se ajustó.
+CST-010,visible,S1,sin cobertura,,"Edificio A: techo rojo. Edificio C: techo rojizo oscuro, bajo.",El tono se ajustó.
+CST-011,visible,S1,sin cobertura,,"Edificio A: techo rojo. Edificio C: techo rojizo oscuro, bajo.",El tono se ajustó.
+CST-012,visible,S1,sin cobertura,,"Suelo despejado: pasto, andador o pavimento, sin construcciones.",
+CST-013,visible,S1,sin cobertura,,Edificio A: techo rojo.,El tono se ajustó.
+CST-014,visible,S1,sin cobertura,,Edificio A: techo rojo.,El tono se ajustó.
+CST-015,visible,S1,sin cobertura,,Edificio A: techo rojo.,El tono se ajustó.
+CST-016,visible,S1,sin cobertura,,"Caseta junto a la calzada, tapada en parte.",
+CST-017,visible,S1,sin cobertura,,"Suelo despejado: pasto, andador o pavimento, sin construcciones.",
+CST-018,visible,S1,sin cobertura,,"Suelo despejado: pasto, andador o pavimento, sin construcciones.",
+CST-019,visible,S1,sin cobertura,,Edificio A: techo rojo.,El tono se ajustó.
+CST-020,visible,S1,sin cobertura,,"Suelo despejado: pasto, andador o pavimento, sin construcciones.",
+CST-021,visible,S1,sin cobertura,,"Suelo despejado: pasto, andador o pavimento, sin construcciones.",
+CST-022,visible,S1,sin cobertura,,Edificio A: techo rojo.,El tono se ajustó.
+CST-023,visible,S1,sin cobertura,,"Suelo despejado: pasto, andador o pavimento, sin construcciones.",
+CST-024,visible,S1,sin cobertura,,"Suelo despejado: pasto, andador o pavimento, sin construcciones.",
+CST-025,visible,S1,sin cobertura,,"Suelo despejado: pasto, andador o pavimento, sin construcciones.",
+CST-026,parcial,S1,sin cobertura,,Gobierno: techo pardo rosado. Copas densas: el suelo casi no se ve desde arriba.,El techo salía naranja; se ajustó al tono del satélite.
+CST-027,visible,S1,sin cobertura,,Gobierno: techo pardo rosado.,El techo salía naranja; se ajustó al tono del satélite.
+CST-028,visible,S1,sin cobertura,,Gobierno: techo pardo rosado.,El techo salía naranja; se ajustó al tono del satélite.
+CST-029,parcial,S1,sin cobertura,,Cancha azul con líneas. Copas densas: el suelo casi no se ve desde arriba.,La cancha salía verde; se puso azul. Pendiente: la franja roja del poniente no se dibuja.
+CST-030,visible,S1,sin cobertura,,Cancha azul con líneas.,La cancha salía verde; se puso azul. Pendiente: la franja roja del poniente no se dibuja.
+CST-031a,visible,S1,sin cobertura,,Cancha azul con líneas.,La cancha salía verde; se puso azul. Pendiente: la franja roja del poniente no se dibuja.
+CST-031b,visible,S1,sin cobertura,,Cancha azul con líneas.,La cancha salía verde; se puso azul. Pendiente: la franja roja del poniente no se dibuja.
+CST-031c,visible,S2,sin cobertura,,Cancha azul con líneas.,La cancha salía verde; se puso azul. Pendiente: la franja roja del poniente no se dibuja.
+CST-031d,visible,S2,sin cobertura,,Cancha azul con líneas.,La cancha salía verde; se puso azul. Pendiente: la franja roja del poniente no se dibuja.
+CST-032,visible,S1,sin cobertura,,Gobierno: techo pardo rosado.,El techo salía naranja; se ajustó al tono del satélite.
+CST-033,visible,S1,sin cobertura,,Edificio D: techo pardo rosado; retícula guinda oscura con muros claros y autos al frente (foto). Gobierno: techo pardo rosado. Árboles sueltos sobre pasto o tierra.,El techo salía naranja; se ajustó al tono del satélite.
+CST-034,visible,S1,sin cobertura,,Edificio D: techo pardo rosado; retícula guinda oscura con muros claros y autos al frente (foto). Gobierno: techo pardo rosado.,El techo salía naranja; se ajustó al tono del satélite.
+CST-035a,visible,S1,sin cobertura,,Cancha azul con líneas.,La cancha salía verde; se puso azul. Pendiente: la franja roja del poniente no se dibuja.
+CST-035b,visible,S1,sin cobertura,,Cancha azul con líneas.,La cancha salía verde; se puso azul. Pendiente: la franja roja del poniente no se dibuja.
+CST-035c,visible,S2,sin cobertura,,Cancha azul con líneas.,La cancha salía verde; se puso azul. Pendiente: la franja roja del poniente no se dibuja.
+CST-035d,visible,S2,sin cobertura,,Cancha azul con líneas.,La cancha salía verde; se puso azul. Pendiente: la franja roja del poniente no se dibuja.
+CST-036,visible,S1,sin cobertura,,Edificio F: techo rojizo con pliegues de poniente a oriente. Paso de techo rojo entre la cancha y los edificios.,Techo rehecho con seis pliegues y cumbreras. Se añadió el paso techado; trazo aproximado.
+CST-037a,visible,S1,sin cobertura,,Cancha azul con líneas.,La cancha salía verde; se puso azul. Pendiente: la franja roja del poniente no se dibuja.
+CST-037b,visible,S2,sin cobertura,,Edificio F: techo rojizo con pliegues de poniente a oriente. Paso de techo rojo entre la cancha y los edificios.,Techo rehecho con seis pliegues y cumbreras. Se añadió el paso techado; trazo aproximado.
+CST-037c,visible,S2,sin cobertura,,Cancha azul con líneas.,La cancha salía verde; se puso azul. Pendiente: la franja roja del poniente no se dibuja.
+CST-037d,visible,S2,sin cobertura,,Edificio F: techo rojizo con pliegues de poniente a oriente. Paso de techo rojo entre la cancha y los edificios.,Techo rehecho con seis pliegues y cumbreras. Se añadió el paso techado; trazo aproximado.
+CST-038,visible,S1,sin cobertura,,Edificio D: techo pardo rosado; retícula guinda oscura con muros claros y autos al frente (foto).,El techo salía naranja; se ajustó al tono del satélite.
+CST-039,visible,S1,sin cobertura,,Edificio D: techo pardo rosado; retícula guinda oscura con muros claros y autos al frente (foto).,El techo salía naranja; se ajustó al tono del satélite.
+CST-040,visible,S1,sin cobertura,,Edificio D: techo pardo rosado; retícula guinda oscura con muros claros y autos al frente (foto).,El techo salía naranja; se ajustó al tono del satélite.
+CST-041,visible,S1,sin cobertura,,Edificio F: techo rojizo con pliegues de poniente a oriente.,Techo rehecho con seis pliegues y cumbreras.
+CST-042,visible,S1,sin cobertura,,Edificio F: techo rojizo con pliegues de poniente a oriente.,Techo rehecho con seis pliegues y cumbreras.
+CST-043,visible,S2,sin cobertura,,Edificio F: techo rojizo con pliegues de poniente a oriente.,Techo rehecho con seis pliegues y cumbreras.
+CST-044,visible,S1,sin cobertura,,Edificio D: techo pardo rosado; retícula guinda oscura con muros claros y autos al frente (foto).,El techo salía naranja; se ajustó al tono del satélite.
+CST-045,visible,S1,sin cobertura,,Edificio D: techo pardo rosado; retícula guinda oscura con muros claros y autos al frente (foto). Techo rojo pequeño.,El techo salía naranja; se ajustó al tono del satélite. El tono se ajustó.
+CST-046,visible,S1,sin cobertura,,Edificio D: techo pardo rosado; retícula guinda oscura con muros claros y autos al frente (foto). Techo rojo pequeño.,El techo salía naranja; se ajustó al tono del satélite. El tono se ajustó.
+CST-047,visible,S1,sin cobertura,,Edificio F: techo rojizo con pliegues de poniente a oriente. Techo rojo pequeño.,Techo rehecho con seis pliegues y cumbreras. El tono se ajustó.
+CST-048,visible,S2,sin cobertura,,Edificio F: techo rojizo con pliegues de poniente a oriente.,Techo rehecho con seis pliegues y cumbreras.
+CST-049,visible,S1,sin cobertura,,Edificio F: techo rojizo con pliegues de poniente a oriente. Techo rojo pequeño.,Techo rehecho con seis pliegues y cumbreras. El tono se ajustó.
+CST-050,visible,S2,sin cobertura,,Edificio F: techo rojizo con pliegues de poniente a oriente.,Techo rehecho con seis pliegues y cumbreras.
+CST-051,parcial,S2,sin cobertura,,Copas densas: el suelo casi no se ve desde arriba.,
+CST-052a,visible,S2,sin cobertura,,Cancha azul con líneas.,La cancha salía verde; se puso azul. Pendiente: la franja roja del poniente no se dibuja.
+CST-052b,visible,S2,sin cobertura,,Cancha azul con líneas.,La cancha salía verde; se puso azul. Pendiente: la franja roja del poniente no se dibuja.
+CST-052c,visible,S2,sin cobertura,,Cancha azul con líneas.,La cancha salía verde; se puso azul. Pendiente: la franja roja del poniente no se dibuja.
+CST-052d,visible,S2,sin cobertura,,Cancha azul con líneas.,La cancha salía verde; se puso azul. Pendiente: la franja roja del poniente no se dibuja.
+CST-053,visible,S2,sin cobertura,,Cancha azul con líneas.,La cancha salía verde; se puso azul. Pendiente: la franja roja del poniente no se dibuja.
+CST-054,parcial,S2,sin cobertura,,Copas densas: el suelo casi no se ve desde arriba.,
+CST-055,visible,S2,sin cobertura,,"Auditorio de techo rojizo, con un alero blanco con costillas del lado de la plaza.",Se añadió el alero blanco y se ajustó el tono.
+CST-056a,visible,S2,sin cobertura,,"Auditorio de techo rojizo, con un alero blanco con costillas del lado de la plaza.",Se añadió el alero blanco y se ajustó el tono.
+CST-056b,visible,S2,sin cobertura,,"Auditorio de techo rojizo, con un alero blanco con costillas del lado de la plaza.",Se añadió el alero blanco y se ajustó el tono.
+CST-056c,visible,S2,sin cobertura,,Patio gris con un emblema redondo pintado y dos tableros.,"La cancha verde ya no se ve: se puso el piso gris, se quitaron las líneas y se añadió el emblema."
+CST-056d,visible,S2,sin cobertura,,Patio gris con un emblema redondo pintado y dos tableros.,"La cancha verde ya no se ve: se puso el piso gris, se quitaron las líneas y se añadió el emblema."
+CST-057a,visible,S2,sin cobertura,,Cancha azul con líneas.,La cancha salía verde; se puso azul. Pendiente: la franja roja del poniente no se dibuja.
+CST-057b,visible,S2,sin cobertura,,Cancha azul con líneas.,La cancha salía verde; se puso azul. Pendiente: la franja roja del poniente no se dibuja.
+CST-057c,visible,S2,sin cobertura,,Cancha azul con líneas.,La cancha salía verde; se puso azul. Pendiente: la franja roja del poniente no se dibuja.
+CST-057d,visible,S2,sin cobertura,,Cancha azul con líneas.,La cancha salía verde; se puso azul. Pendiente: la franja roja del poniente no se dibuja.
+CST-058a,visible,S2,sin cobertura,,Cancha azul con líneas.,La cancha salía verde; se puso azul. Pendiente: la franja roja del poniente no se dibuja.
+CST-058b,visible,S2,sin cobertura,,Edificio F: techo rojizo con pliegues de poniente a oriente. Paso de techo rojo entre la cancha y los edificios.,Techo rehecho con seis pliegues y cumbreras. Se añadió el paso techado; trazo aproximado.
+CST-058c,visible,S2,sin cobertura,,Cancha azul con líneas.,La cancha salía verde; se puso azul. Pendiente: la franja roja del poniente no se dibuja.
+CST-058d,parcial,S2,sin cobertura,,Paso de techo rojo entre la cancha y los edificios. Copas densas: el suelo casi no se ve desde arriba.,Se añadió el paso techado; trazo aproximado.
+CST-059,visible,S2,sin cobertura,,Clínicas: techo rojizo con pliegues y muchos ductos y equipos. Cancha azul con líneas. Paso de techo rojo entre la cancha y los edificios. Árboles sueltos sobre pasto o tierra.,Techo rehecho con cinco pliegues; se añadieron ductos y equipos. La cancha salía verde; se puso azul. Pendiente: la franja roja del poniente no se dibuja. Se añadió el paso techado; trazo aproximado.
+CST-060,visible,S2,sin cobertura,,"Auditorio de techo rojizo, con un alero blanco con costillas del lado de la plaza. Patio gris con un emblema redondo pintado y dos tableros.","Se añadió el alero blanco y se ajustó el tono. La cancha verde ya no se ve: se puso el piso gris, se quitaron las líneas y se añadió el emblema."
+CST-061,visible,S2,sin cobertura,,"Clínicas: techo rojizo con pliegues y muchos ductos y equipos. Auditorio de techo rojizo, con un alero blanco con costillas del lado de la plaza. Paso de techo rojo entre la cancha y los edificios.",Techo rehecho con cinco pliegues; se añadieron ductos y equipos. Se añadió el alero blanco y se ajustó el tono. Se añadió el paso techado; trazo aproximado.
+CST-062,visible,S2,sin cobertura,,"Clínicas: techo rojizo con pliegues y muchos ductos y equipos. Auditorio de techo rojizo, con un alero blanco con costillas del lado de la plaza.",Techo rehecho con cinco pliegues; se añadieron ductos y equipos. Se añadió el alero blanco y se ajustó el tono.
+CST-063a,visible,S2,sin cobertura,,"Entrada: muro crema con IPN, CICS y UST en vertical y barras guinda (foto).","Entrada rehecha: se añadieron el muro crema, las siglas y las barras."
+CST-063b,visible,S2,sin cobertura,,"Edificio I: techo grande pardo rojizo con cinco pliegues de poniente a oriente. Entrada: muro crema con IPN, CICS y UST en vertical y barras guinda (foto).","Techo rehecho con cinco pliegues y cumbreras. Pendiente: las viseras blancas del borde norte no se dibujan. Entrada rehecha: se añadieron el muro crema, las siglas y las barras."
+CST-063c,visible,S2,sin cobertura,,"Entrada: muro crema con IPN, CICS y UST en vertical y barras guinda (foto). Árboles sueltos sobre pasto o tierra.","Entrada rehecha: se añadieron el muro crema, las siglas y las barras."
+CST-063d,visible,S2,sin cobertura,,Edificio I: techo grande pardo rojizo con cinco pliegues de poniente a oriente.,Techo rehecho con cinco pliegues y cumbreras. Pendiente: las viseras blancas del borde norte no se dibujan.
+CST-064a,visible,S2,sin cobertura,,Patio gris con un emblema redondo pintado y dos tableros.,"La cancha verde ya no se ve: se puso el piso gris, se quitaron las líneas y se añadió el emblema."
+CST-064b,visible,S2,sin cobertura,,Patio gris con un emblema redondo pintado y dos tableros.,"La cancha verde ya no se ve: se puso el piso gris, se quitaron las líneas y se añadió el emblema."
+CST-064c,visible,S2,sin cobertura,,Edificio I: techo grande pardo rojizo con cinco pliegues de poniente a oriente.,Techo rehecho con cinco pliegues y cumbreras. Pendiente: las viseras blancas del borde norte no se dibujan.
+CST-064d,visible,S2,sin cobertura,,Edificio I: techo grande pardo rojizo con cinco pliegues de poniente a oriente.,Techo rehecho con cinco pliegues y cumbreras. Pendiente: las viseras blancas del borde norte no se dibujan.
+CST-065,visible,S2,sin cobertura,,Edificio I: techo grande pardo rojizo con cinco pliegues de poniente a oriente.,Techo rehecho con cinco pliegues y cumbreras. Pendiente: las viseras blancas del borde norte no se dibujan.
+CST-066,parcial,S2,sin cobertura,,"Caseta de la avenida, bajo los árboles. Edificio I: techo grande pardo rojizo con cinco pliegues de poniente a oriente. Copas densas: el suelo casi no se ve desde arriba.",Techo rehecho con cinco pliegues y cumbreras. Pendiente: las viseras blancas del borde norte no se dibujan.
+CST-067,visible,S2,sin cobertura,,Edificio I: techo grande pardo rojizo con cinco pliegues de poniente a oriente.,Techo rehecho con cinco pliegues y cumbreras. Pendiente: las viseras blancas del borde norte no se dibujan.
+CST-068,parcial,S2,sin cobertura,,Copas densas: el suelo casi no se ve desde arriba.,
+CST-069a,visible,S2,sin cobertura,,Edificio I: techo grande pardo rojizo con cinco pliegues de poniente a oriente. Patio gris con un emblema redondo pintado y dos tableros.,"Techo rehecho con cinco pliegues y cumbreras. Pendiente: las viseras blancas del borde norte no se dibujan. La cancha verde ya no se ve: se puso el piso gris, se quitaron las líneas y se añadió el emblema."
+CST-069b,visible,S2,sin cobertura,,Edificio I: techo grande pardo rojizo con cinco pliegues de poniente a oriente. Patio gris con un emblema redondo pintado y dos tableros.,"Techo rehecho con cinco pliegues y cumbreras. Pendiente: las viseras blancas del borde norte no se dibujan. La cancha verde ya no se ve: se puso el piso gris, se quitaron las líneas y se añadió el emblema."
+CST-069c,visible,S2,sin cobertura,,Edificio I: techo grande pardo rojizo con cinco pliegues de poniente a oriente.,Techo rehecho con cinco pliegues y cumbreras. Pendiente: las viseras blancas del borde norte no se dibujan.
+CST-069d,visible,S2,sin cobertura,,Edificio I: techo grande pardo rojizo con cinco pliegues de poniente a oriente.,Techo rehecho con cinco pliegues y cumbreras. Pendiente: las viseras blancas del borde norte no se dibujan.
+CST-070,visible,S2,sin cobertura,,Edificio I: techo grande pardo rojizo con cinco pliegues de poniente a oriente. Patio gris con un emblema redondo pintado y dos tableros.,"Techo rehecho con cinco pliegues y cumbreras. Pendiente: las viseras blancas del borde norte no se dibujan. La cancha verde ya no se ve: se puso el piso gris, se quitaron las líneas y se añadió el emblema."
+CST-071,visible,S2,sin cobertura,,Edificio I: techo grande pardo rojizo con cinco pliegues de poniente a oriente.,Techo rehecho con cinco pliegues y cumbreras. Pendiente: las viseras blancas del borde norte no se dibujan.
+CST-072,visible,S2,sin cobertura,,Edificio I: techo grande pardo rojizo con cinco pliegues de poniente a oriente.,Techo rehecho con cinco pliegues y cumbreras. Pendiente: las viseras blancas del borde norte no se dibujan.
+CST-073,visible,S2,sin cobertura,,"Suelo despejado: pasto, andador o pavimento, sin construcciones.",
+CST-074,visible,S2,sin cobertura,,Edificio I: techo grande pardo rojizo con cinco pliegues de poniente a oriente.,Techo rehecho con cinco pliegues y cumbreras. Pendiente: las viseras blancas del borde norte no se dibujan.
+CST-075,visible,S2,sin cobertura,,"Suelo despejado: pasto, andador o pavimento, sin construcciones.",
+CST-076,visible,S2,sin cobertura,,Edificio F: techo rojizo con pliegues de poniente a oriente. Clínicas: techo rojizo con pliegues y muchos ductos y equipos. Árboles sueltos sobre pasto o tierra.,Techo rehecho con seis pliegues y cumbreras. Techo rehecho con cinco pliegues; se añadieron ductos y equipos.
+CST-077,visible,S2,sin cobertura,,Edificio F: techo rojizo con pliegues de poniente a oriente. Árboles sueltos sobre pasto o tierra.,Techo rehecho con seis pliegues y cumbreras.
+CST-078,visible,S2,sin cobertura,,Clínicas: techo rojizo con pliegues y muchos ductos y equipos. Árboles sueltos sobre pasto o tierra.,Techo rehecho con cinco pliegues; se añadieron ductos y equipos.
+CST-079,visible,S2,sin cobertura,,Clínicas: techo rojizo con pliegues y muchos ductos y equipos.,Techo rehecho con cinco pliegues; se añadieron ductos y equipos.
+CST-080,visible,S2,sin cobertura,,Clínicas: techo rojizo con pliegues y muchos ductos y equipos.,Techo rehecho con cinco pliegues; se añadieron ductos y equipos.
+CST-081,visible,S2,sin cobertura,,Clínicas: techo rojizo con pliegues y muchos ductos y equipos.,Techo rehecho con cinco pliegues; se añadieron ductos y equipos.
+CST-082,visible,S2,sin cobertura,,Edificio F: techo rojizo con pliegues de poniente a oriente. Clínicas: techo rojizo con pliegues y muchos ductos y equipos.,Techo rehecho con seis pliegues y cumbreras. Techo rehecho con cinco pliegues; se añadieron ductos y equipos.
+CST-083,visible,S2,sin cobertura,,Cuerpo bajo entre F y G. Edificio F: techo rojizo con pliegues de poniente a oriente.,El tono se ajustó. Techo rehecho con seis pliegues y cumbreras.
+CST-084,visible,S2,sin cobertura,,Cuerpo bajo entre F y G. Clínicas: techo rojizo con pliegues y muchos ductos y equipos.,El tono se ajustó. Techo rehecho con cinco pliegues; se añadieron ductos y equipos.
+CST-085,visible,S2,sin cobertura,,Clínicas: techo rojizo con pliegues y muchos ductos y equipos.,Techo rehecho con cinco pliegues; se añadieron ductos y equipos.
+CST-086,visible,S2,sin cobertura,,Clínicas: techo rojizo con pliegues y muchos ductos y equipos.,Techo rehecho con cinco pliegues; se añadieron ductos y equipos.
+CST-087,visible,S2,sin cobertura,,Clínicas: techo rojizo con pliegues y muchos ductos y equipos. Edificio J: franja de techo rojizo junto al lindero oriente.,Techo rehecho con cinco pliegues; se añadieron ductos y equipos. El techo salía gris; se puso rojizo.
+CST-088,visible,S2,sin cobertura,,Edificio I: techo grande pardo rojizo con cinco pliegues de poniente a oriente.,Techo rehecho con cinco pliegues y cumbreras. Pendiente: las viseras blancas del borde norte no se dibujan.
+CST-089,visible,S2,sin cobertura,,Edificio I: techo grande pardo rojizo con cinco pliegues de poniente a oriente.,Techo rehecho con cinco pliegues y cumbreras. Pendiente: las viseras blancas del borde norte no se dibujan.
+CST-090,visible,S2,sin cobertura,,Edificio I: techo grande pardo rojizo con cinco pliegues de poniente a oriente.,Techo rehecho con cinco pliegues y cumbreras. Pendiente: las viseras blancas del borde norte no se dibujan.
+CST-091,visible,S2,sin cobertura,,Edificio I: techo grande pardo rojizo con cinco pliegues de poniente a oriente. Patio del sur con otro emblema redondo pintado.,Techo rehecho con cinco pliegues y cumbreras. Pendiente: las viseras blancas del borde norte no se dibujan. Se añadió el emblema.
+CST-092,visible,S2,sin cobertura,,Edificio I: techo grande pardo rojizo con cinco pliegues de poniente a oriente.,Techo rehecho con cinco pliegues y cumbreras. Pendiente: las viseras blancas del borde norte no se dibujan.
+CST-093,visible,S2,sin cobertura,,"Suelo despejado: pasto, andador o pavimento, sin construcciones.",
+CST-094,visible,S2,sin cobertura,,Edificio I: techo grande pardo rojizo con cinco pliegues de poniente a oriente.,Techo rehecho con cinco pliegues y cumbreras. Pendiente: las viseras blancas del borde norte no se dibujan.
+CST-095,visible,S2,sin cobertura,,Edificio J: franja de techo rojizo junto al lindero oriente.,El techo salía gris; se puso rojizo.
+CST-096,visible,S2,sin cobertura,,Edificio J: franja de techo rojizo junto al lindero oriente.,El techo salía gris; se puso rojizo.
+CST-097,visible,S2,sin cobertura,,Edificio I: techo grande pardo rojizo con cinco pliegues de poniente a oriente.,Techo rehecho con cinco pliegues y cumbreras. Pendiente: las viseras blancas del borde norte no se dibujan.
+CST-098,visible,S2,sin cobertura,,"Suelo despejado: pasto, andador o pavimento, sin construcciones.",
+CST-099,visible,S2,sin cobertura,,Edificio J: franja de techo rojizo junto al lindero oriente.,El techo salía gris; se puso rojizo.
+CST-100,visible,S2,sin cobertura,,Edificio J: franja de techo rojizo junto al lindero oriente.,El techo salía gris; se puso rojizo.

@@ -453,5 +453,73 @@
         "radio": 14
       }
     ]
+  },
+  "ESN": {
+    "nombre": "ESE Santo Tomás",
+    "carpeta": "campus-ese",
+    "importantes": [
+      {
+        "nombre": "Entrada de Gobierno",
+        "centro": [
+          52,
+          64
+        ],
+        "radio": 10
+      },
+      {
+        "nombre": "Canchas",
+        "centro": [
+          -24,
+          -61
+        ],
+        "radio": 12
+      },
+      {
+        "nombre": "Andador techado",
+        "centro": [
+          -8,
+          5
+        ],
+        "radio": 14
+      },
+      {
+        "nombre": "Posgrado",
+        "centro": [
+          -22,
+          -95
+        ],
+        "radio": 9
+      }
+    ]
+  },
+  "CST": {
+    "nombre": "CICS Santo Tomás",
+    "carpeta": "campus-cics-santo-tomas",
+    "importantes": [
+      {
+        "nombre": "Entrada con siglas",
+        "centro": [
+          -52,
+          48
+        ],
+        "radio": 9
+      },
+      {
+        "nombre": "Patio con emblema",
+        "centro": [
+          -34.6,
+          45.8
+        ],
+        "radio": 9
+      },
+      {
+        "nombre": "Cancha",
+        "centro": [
+          -27,
+          8
+        ],
+        "radio": 13
+      }
+    ]
   }
 }

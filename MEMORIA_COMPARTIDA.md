@@ -272,6 +272,7 @@ Petición de Gabriel: revisar cada escuela del IPN en 100 zonas, con más zonas 
 - **ESCA Santo Tomás (100 zonas).** Fachada, torres de escalera y entrada van en `campus-esca-santo-tomas/detalle-50-zonas.mjs`; `abrirObra` lee `zonas.json` donde no hay `zonas-50.json`. El plano sigue en `casco-santo-tomas/esca_santo_tomas.py`.
 - **ENCB Santo Tomás (100 zonas).** `celosiaTubos` dibuja el refuerzo blanco de Gobierno y del edificio 15; la entrada y los techos van en `campus-encb-santo-tomas/detalle-50-zonas.mjs`.
 - **ESM y ESEO (100 zonas).** El detalle va en `campus-esm/detalle-50-zonas.mjs` y `campus-eseo/detalle-50-zonas.mjs`; `precolados` dibuja la fachada de columnas y antepechos inclinados. El mural de la ESEO es sólo color.
+- **ESE y CICS Santo Tomás.** 127 y 130 zonas. ESE: Gobierno con vanos triangulares, nombre y fuente, Posgrado con rampa, canchas azules con rojo. CICS: entrada con siglas, techos con pliegues, pasos techados rojos y patios con emblema. En `escena.js`, un edificio con cuerpo propio ya no dibuja además su fachada anterior: se volvieron a exportar ESCA, ESM y ESEO.
 - **Exportación.** `campus-escom/exportar-nodo.mjs` genera los GLB, los planos y capturas sin navegador.
 - **Apps.** Android toma los mismos archivos. No se probó en teléfono.
 - **Alcance en Salones UAM:** ninguno. De ahí sólo se tomó el método.

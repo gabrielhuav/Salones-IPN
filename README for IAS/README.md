@@ -85,7 +85,7 @@ node verificar-planteles-ipn.mjs
 node campus-zacatenco/verificar-rutas.mjs
 node generador-planteles/zonas-moviles.mjs --comprobar
 node generador-planteles/contraste-zonas.mjs --comprobar
-node revision-100-zonas/registro.mjs ESC EQE EMZ EIT EFM EIA ENZ UPM ECS ENS EME EEO --comprobar
+node revision-100-zonas/registro.mjs ESC EQE EMZ EIT EFM EIA ENZ UPM ECS ENS EME EEO ESN CST --comprobar
 node sitio-web/construir.mjs
 node sitio-web/verificar.mjs
 ```
@@ -108,6 +108,8 @@ La lista completa está en [ci.yml](../.github/workflows/ci.yml).
 | ENCB Santo Tomás | 124 zonas. Satélite: 98 visibles, 26 parciales. Street View: sin cobertura. 19 con pendientes. | [Atlas](../revision-100-zonas/ens/index.html) |
 | ESM Santo Tomás | 133 zonas. Satélite: 102 visibles, 31 parciales. Street View: sin cobertura. 6 con pendientes. | [Atlas](../revision-100-zonas/eme/index.html) |
 | ESEO Santo Tomás | 175 zonas. Satélite: 149 visibles, 26 parciales. Street View: sin cobertura. 24 con pendientes. | [Atlas](../revision-100-zonas/eeo/index.html) |
+| ESE Santo Tomás | 127 zonas. Satélite: 102 visibles, 25 parciales. Street View: sin cobertura. 12 con pendientes. | [Atlas](../revision-100-zonas/esn/index.html) |
+| CICS Santo Tomás | 130 zonas. Satélite: 123 visibles, 7 parciales. Street View: sin cobertura. 46 con pendientes. | [Atlas](../revision-100-zonas/cst/index.html) |
 
 ### Pendientes de ESCOM
 
@@ -151,3 +153,12 @@ Resuelto con la palabra de Gabriel el 29 de diciembre de 2026: el puente del Edi
 - ESM: el plano dibuja siete aulas prefabricadas 61 y en satélite se cuentan cuatro o cinco; Cirugía parece tener techo liso.
 - ESEO: la cancha chica se ve con borde rojizo y la cubierta de la Biblioteca no se distingue desde arriba.
 - ESEO: el mural se dibuja sólo con manchas de color, para no copiar la obra.
+
+### Pendientes de ESE y CICS Santo Tomás
+
+- ESE: la foto de Gobierno hace pensar en dos niveles altos; el modelo tiene tres.
+- ESE: el Auditorio tiene techo en abanico y se dibuja como rectángulo.
+- ESE: el lugar de la fuente y de las rampas es estimado.
+- CICS: faltan las viseras blancas del edificio I y la franja roja al poniente de la cancha.
+- CICS: las fachadas de F, G, H, I y J siguen siendo supuestas; no hay fotos.
+- Las barras al norponiente del CICS quedan fuera del predio dibujado; falta saber de qué escuela son.

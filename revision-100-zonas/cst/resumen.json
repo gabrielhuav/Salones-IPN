@@ -1,0 +1,21 @@
+{
+  "escuela": "CICS Santo Tomás",
+  "base": 100,
+  "zonas": 130,
+  "satelite": {
+    "visible": 123,
+    "parcial": 7,
+    "dudosa": 0,
+    "sin cobertura": 0
+  },
+  "street_view": {
+    "visible": 0,
+    "parcial": 0,
+    "dudosa": 0,
+    "sin cobertura": 130
+  },
+  "corregidas": 114,
+  "corregidas_forma": 85,
+  "corregidas_solo_tono": 29,
+  "pendientes": 46
+}
