@@ -48,78 +48,6 @@
  "arbolesCroquis": [],
  "piezas": [
   {
-   "grupo": "torre-de-agua",
-   "forma": "cilindro",
-   "x": -0.3,
-   "z": -41,
-   "radio": 3.3,
-   "base": 0,
-   "alto": 0.4,
-   "color": "#cfcabd",
-   "giro": 0,
-   "fuente": "OSM way/1034620559 (man_made=water_tower); forma según foto oficial, altura estimada"
-  },
-  {
-   "grupo": "torre-de-agua",
-   "forma": "cilindro",
-   "x": -0.3,
-   "z": -41,
-   "radio": 1.15,
-   "base": 0.4,
-   "alto": 7,
-   "color": "#ecebe6",
-   "giro": 0,
-   "fuente": "OSM way/1034620559 (man_made=water_tower); forma según foto oficial, altura estimada"
-  },
-  {
-   "grupo": "torre-de-agua",
-   "forma": "cilindro",
-   "x": -0.3,
-   "z": -41,
-   "radio": 2.4,
-   "base": 7.4,
-   "alto": 0.5,
-   "color": "#ecebe6",
-   "giro": 0,
-   "fuente": "OSM way/1034620559 (man_made=water_tower); forma según foto oficial, altura estimada"
-  },
-  {
-   "grupo": "torre-de-agua",
-   "forma": "cilindro",
-   "x": -0.3,
-   "z": -41,
-   "radio": 3.2,
-   "base": 7.9,
-   "alto": 2.4,
-   "color": "#f2f1ec",
-   "giro": 0,
-   "fuente": "OSM way/1034620559 (man_made=water_tower); forma según foto oficial, altura estimada"
-  },
-  {
-   "grupo": "torre-de-agua",
-   "forma": "cilindro",
-   "x": -0.3,
-   "z": -41,
-   "radio": 3.24,
-   "base": 8.9,
-   "alto": 0.35,
-   "color": "#1f4a94",
-   "giro": 0,
-   "fuente": "OSM way/1034620559 (man_made=water_tower); forma según foto oficial, altura estimada"
-  },
-  {
-   "grupo": "torre-de-agua",
-   "forma": "cilindro",
-   "x": -0.3,
-   "z": -41,
-   "radio": 2.3,
-   "base": 10.3,
-   "alto": 0.55,
-   "color": "#ecebe6",
-   "giro": 0,
-   "fuente": "OSM way/1034620559 (man_made=water_tower); forma según foto oficial, altura estimada"
-  },
-  {
    "grupo": "portico-acceso",
    "forma": "caja",
    "x": 39.05,
@@ -127,10 +55,10 @@
    "ancho": 3.61,
    "fondo": 0.4,
    "base": 0,
-   "alto": 2.85,
+   "alto": 3.55,
    "giro": 3.0509,
-   "color": "#e4e1d8",
-   "fuente": "Dos muros curvos en el acceso peatonal del croquis oficial; tamaño estimado"
+   "color": "#f0efea",
+   "fuente": "Dos muros curvos en el acceso peatonal del croquis oficial; blancos y altos en Street View; tamaño estimado"
   },
   {
    "grupo": "portico-acceso",
@@ -140,10 +68,10 @@
    "ancho": 3.8,
    "fondo": 0.4,
    "base": 0,
-   "alto": 3.2,
+   "alto": 3.9,
    "giro": 2.6012,
-   "color": "#e4e1d8",
-   "fuente": "Dos muros curvos en el acceso peatonal del croquis oficial; tamaño estimado"
+   "color": "#f0efea",
+   "fuente": "Dos muros curvos en el acceso peatonal del croquis oficial; blancos y altos en Street View; tamaño estimado"
   },
   {
    "grupo": "portico-acceso",
@@ -153,10 +81,10 @@
    "ancho": 3.8,
    "fondo": 0.4,
    "base": 0,
-   "alto": 2.85,
+   "alto": 3.55,
    "giro": 2.1112,
-   "color": "#e4e1d8",
-   "fuente": "Dos muros curvos en el acceso peatonal del croquis oficial; tamaño estimado"
+   "color": "#f0efea",
+   "fuente": "Dos muros curvos en el acceso peatonal del croquis oficial; blancos y altos en Street View; tamaño estimado"
   },
   {
    "grupo": "portico-acceso-b",
@@ -166,10 +94,10 @@
    "ancho": 3.77,
    "fondo": 0.4,
    "base": 0,
-   "alto": 2.85,
+   "alto": 3.55,
    "giro": 2.295,
-   "color": "#e4e1d8",
-   "fuente": "Dos muros curvos en el acceso peatonal del croquis oficial; tamaño estimado"
+   "color": "#f0efea",
+   "fuente": "Dos muros curvos en el acceso peatonal del croquis oficial; blancos y altos en Street View; tamaño estimado"
   },
   {
    "grupo": "portico-acceso-b",
@@ -179,10 +107,10 @@
    "ancho": 3.85,
    "fondo": 0.4,
    "base": 0,
-   "alto": 3.2,
+   "alto": 3.9,
    "giro": 2.7662999999999998,
-   "color": "#e4e1d8",
-   "fuente": "Dos muros curvos en el acceso peatonal del croquis oficial; tamaño estimado"
+   "color": "#f0efea",
+   "fuente": "Dos muros curvos en el acceso peatonal del croquis oficial; blancos y altos en Street View; tamaño estimado"
   },
   {
    "grupo": "portico-acceso-b",
@@ -192,10 +120,10 @@
    "ancho": 3.72,
    "fondo": 0.4,
    "base": 0,
-   "alto": 2.85,
+   "alto": 3.55,
    "giro": -3.0244999999999997,
-   "color": "#e4e1d8",
-   "fuente": "Dos muros curvos en el acceso peatonal del croquis oficial; tamaño estimado"
+   "color": "#f0efea",
+   "fuente": "Dos muros curvos en el acceso peatonal del croquis oficial; blancos y altos en Street View; tamaño estimado"
   },
   {
    "grupo": "subestacion",

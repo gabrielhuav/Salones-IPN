@@ -166,13 +166,16 @@
    "motivo": "Falta la fachada exacta del mural del museo."
   },
   {
-   "id": "arcos-verdes",
-   "motivo": "La página muestra un andador con arcos de follaje; falta ubicar el tramo."
-  },
-  {
    "id": "fachada-posgrado",
    "en": [-87, -107],
    "motivo": "No hay foto de la fachada completa de Posgrado; sus colores son los de los demás edificios."
   }
- ]
+ ],
+ "tonosSuperficies": {
+  "way/1088053648": "#6f6e70",
+  "way/1088053649": "#6a696c",
+  "way/1088053650": "#8d8a8a",
+  "way/335487034": "#b5a792",
+  "way/335487035": "#b5a792"
+ }
 }

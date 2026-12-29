@@ -23,7 +23,8 @@ for (const cod of process.argv.slice(2)) {
     const libre = parte(q => pisa.some(e => e.poligonos.some(a => dentro(q, a.exterior)))), sombra = parte(q => copas.some(([x, y, r]) => Math.hypot(q[0] - x, q[1] - y) < r));
     if (sombra > 0.5) pon(n.arbolado); else if (sombra > 0.12) pon(n.arboles); else if (!obs.length) pon(n.claro);
     const cerca = Object.entries(v.satelite.vistas).map(([k, [la, lo]]) => [k, Math.hypot(la - z.lat, (lo - z.lon) * 0.943)]).sort((a, b) => a[1] - b[1])[0][0];
-    const f = {satelite: sombra > 0.5 && libre < 0.5 ? 'parcial' : 'visible', vista_satelite: cerca, street_view: 'sin cobertura', vista_calle: '', observado: obs.join(' '), cambio: cam.join(' '), ...n.zonas?.[z.id]};
+    const k = (n.calle ?? []).find(q => Math.hypot(q.punto[0] - z.centro[0], q.punto[1] - z.centro[1]) <= q.radio), calle = k ? {street_view: k.estado ?? 'parcial', vista_calle: k.vista} : {}; // lo que alcanza a verse desde la calle
+    const f = {satelite: sombra > 0.5 && libre < 0.5 ? 'parcial' : 'visible', vista_satelite: cerca, street_view: 'sin cobertura', vista_calle: '', ...calle, observado: obs.join(' '), cambio: cam.join(' '), ...n.zonas?.[z.id]};
     return [z.id, f.satelite, f.vista_satelite, f.street_view, f.vista_calle, f.observado, f.cambio].map(campo).join();
   });
   writeFileSync(path.join(dir, 'registro.csv'), ['zona,satelite,vista_satelite,street_view,vista_calle,observado,cambio', ...filas].join('\n') + '\n'); console.log(cod, filas.length, 'zonas');

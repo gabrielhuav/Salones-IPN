@@ -111,10 +111,12 @@ function puntos(p) {
 export async function abrirObra(slug) {
   const carpeta = path.join(raiz, `campus-${slug}`), base = await construir(slug, {soloBase: true});
   // Zacatenco reparte sus zonas en franjas (zonas-50.json); los demás planteles guardan los polígonos en zonas.json.
-  const leer = f => fs.readFile(path.join(carpeta, f), 'utf8').then(JSON.parse, () => null), franjasZ = await leer('zonas-50.json'), poligonosZ = franjasZ ? null : (await leer('zonas.json')).zonas;
+  const leer = f => fs.readFile(path.join(carpeta, f), 'utf8').then(JSON.parse, () => null), franjasZ = await leer('zonas-50.json'), zonasZ = franjasZ ? null : (await leer('zonas.json'))?.zonas;
+  // Cada plantel guardó sus zonas con un nombre distinto: poligono, poligonos o contorno. Sin polígonos no se anota zona.
+  const poligonosZ = Array.isArray(zonasZ) ? zonasZ.filter(q => q.poligono ?? q.poligonos ?? q.contorno).map(q => ({id: q.id, centro: q.centro, poligonos: (q.poligono ? [q.poligono] : q.poligonos ?? [q.contorno]).map(p => p.exterior ?? p)})) : [];
   const zonaDe = franjasZ
     ? (x, z) => { const {cortes} = franjasZ, [c, s] = cortes.eje, u = x * c + z * s, v = (-x * s + z * c) * cortes.signoCelda, f = cortes.franjas.filter(k => u >= k).length; return 'Z' + String(f * 5 + cortes.celdas[f].filter(k => v >= k).length + 1).padStart(2, '0'); }
-    : (x, z) => (poligonosZ.find(q => puntoEnAnillo([x, z], q.poligono)) ?? poligonosZ.reduce((m, q) => dist([x, z], q.centro) < dist([x, z], m.centro) ? q : m)).id;
+    : (x, z) => (poligonosZ.find(q => q.poligonos.some(p => puntoEnAnillo([x, z], p))) ?? poligonosZ.reduce((m, q) => !m || dist([x, z], q.centro) < dist([x, z], m.centro) ? q : m, null))?.id;
   const grupos = [], claros = [], autos = [], propios = new Set(), materiales = {...MATERIALES}, enPredio = p => base.predio.some(a => puntoEnAnillo(p, a));
   const pr = proyeccion(base.unidad.origen);
   const obra = {slug, base, aModelo: p => pr.aModelo(p), corr: JSON.parse(await fs.readFile(path.join(carpeta, 'correspondencia.json'), 'utf8')), claros, autos, propios, materiales, ed: Object.fromEntries(base.edificios.map(e => [e.id, e]))};
@@ -122,7 +124,7 @@ export async function abrirObra(slug) {
   obra.grupo = (id, {marco = [0, 0, 0], edificio, clase, fuente, que}, piezas) => {
     if (!piezas.length) return;
     const cuenta = new Set();
-    for (const p of piezas) for (const [u, v] of puntos(p)) { const q = aMundo(marco, u, v); if (enPredio(q)) cuenta.add(zonaDe(...q)); }
+    for (const p of piezas) for (const [u, v] of puntos(p)) { const q = aMundo(marco, u, v); if (enPredio(q)) { const z = zonaDe(...q); if (z) cuenta.add(z); } }
     grupos.push({id, ...(edificio ? {edificio} : {}), clase, fuente: [fuente].flat().join(' · '), que, zonas: [...cuenta].sort(), marco: marco.map(v => Math.round(v * 1e5) / 1e5), piezas: piezas.map(r2)});
   };
 
@@ -477,4 +479,15 @@ export function patio(obra, id, M, [a, b, c, d], meta, {juntas = 0, mat = 'pisoP
   if (juntas) s.push(['c', 'junta', (a + b) / 2, c + juntas / 2, 0.07, b - a, 0.05, 0.05, [1, 0, 1, 0, Math.floor((d - c) / juntas), juntas]], ['c', 'junta', a + juntas / 2, (c + d) / 2, 0.07, 0.05, d - c, 0.05, [Math.floor((b - a) / juntas), juntas]]);
   obra.grupo(id, {...meta, marco: M}, s);
   if (libre) for (let u = a + 3; u < b - 2; u += 6) for (let v = c + 3; v < d - 2; v += 6) { const [x, z] = aMundo(M, u, v); obra.claros.push([x - 3.2, z - 3.2, x + 3.2, z + 3.2]); }
+}
+
+/** Letras de bloque para plazas (E S T I P N): trazos rectos de grueso g que miran hacia `d` sobre el eje dado ('u' o 'v'). */
+export function letrasBloque(texto, {u = 0, v = 0, y = 0.1, alto = 1.8, ancho = 1.1, paso = 1.45, g = 0.32, fondo = 0.4, eje = 'u', sentido = 1, material = 'blanco'} = {}) {
+  const T = {I: [[0, 0, 0, 1]], P: [[0, 0, 0, 1], [0, 1, 1, 1], [0, 0.45, 1, 0.45], [1, 0.45, 1, 1]], N: [[0, 0, 0, 1], [1, 0, 1, 1], [0, 1, 1, 0]], E: [[0, 0, 0, 1], [0, 0, 1, 0], [0, 0.5, 0.85, 0.5], [0, 1, 1, 1]], S: [[0, 0, 1, 0], [1, 0, 1, 0.5], [0, 0.5, 1, 0.5], [0, 0.5, 0, 1], [0, 1, 1, 1]], T: [[0, 1, 1, 1], [0.5, 0, 0.5, 1]]}, w = ancho - g, h = alto - g;
+  return [...texto].flatMap((c, i) => (T[c] ?? []).map(([a, b, p, q]) => {
+    const s = t => sentido * (i * paso + (c === 'I' ? 0.5 : t) * w), P = (t, k) => eje === 'u' ? [u + s(t), v, y + k * h] : [u, v + s(t), y + k * h], A = P(a, b), B = P(p, q);
+    if (a === p) return eje === 'u' ? ['c', material, A[0], v, y + b * h, g, fondo, (q - b) * h + g] : ['c', material, u, A[1], y + b * h, fondo, g, (q - b) * h + g];
+    if (b === q) return eje === 'u' ? ['c', material, (A[0] + B[0]) / 2, v, y + b * h, Math.abs(B[0] - A[0]) + g, fondo, g] : ['c', material, u, (A[1] + B[1]) / 2, y + b * h, fondo, Math.abs(B[1] - A[1]) + g, g];
+    return ['k', material, ...A, ...B, fondo, g];
+  }));
 }

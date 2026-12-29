@@ -194,10 +194,6 @@
    "motivo": "Falta la fachada exacta del mural del museo."
   },
   {
-   "id": "arcos-verdes",
-   "motivo": "La página muestra un andador con arcos de follaje; falta ubicar el tramo."
-  },
-  {
    "id": "fachada-posgrado",
    "en": [-87, -107],
    "motivo": "No hay foto de la fachada completa de Posgrado; sus colores son los de los demás edificios."
@@ -243,12 +239,6 @@
  ],
  "objetos": [
   {
-   "id": "torre-de-agua",
-   "tipo": "torreAgua",
-   "en": [-0.3, -41],
-   "fuente": "OSM way/1034620559 (man_made=water_tower); forma según foto oficial, altura estimada"
-  },
-  {
    "id": "portico-acceso",
    "tipo": "muroCurvo",
    "m": [
@@ -257,7 +247,9 @@
     [34.4, -15.7],
     [32.6, -12.7]
    ],
-   "fuente": "Dos muros curvos en el acceso peatonal del croquis oficial; tamaño estimado"
+   "alto": 3.9,
+   "color": "#f0efea",
+   "fuente": "Dos muros curvos en el acceso peatonal del croquis oficial; blancos y altos en Street View; tamaño estimado"
   },
   {
    "id": "portico-acceso-b",
@@ -268,7 +260,9 @@
     [42.2, -1.9],
     [38.8, -2.3]
    ],
-   "fuente": "Dos muros curvos en el acceso peatonal del croquis oficial; tamaño estimado"
+   "alto": 3.9,
+   "color": "#f0efea",
+   "fuente": "Dos muros curvos en el acceso peatonal del croquis oficial; blancos y altos en Street View; tamaño estimado"
   },
   {
    "id": "subestacion",
@@ -334,5 +328,12 @@
    "fuente": "Foto oficial del encabezado de Instalaciones: emblema sobre la primera franja azul, arriba del acceso. Se dibuja una placa con el texto, no el emblema; sitio exacto por confirmar"
   }
  ],
- "giroBancas": 0.55
+ "giroBancas": 0.55,
+ "tonosSuperficies": {
+  "way/1088053648": "#6f6e70",
+  "way/1088053649": "#6a696c",
+  "way/1088053650": "#8d8a8a",
+  "way/335487034": "#b5a792",
+  "way/335487035": "#b5a792"
+ }
 }
