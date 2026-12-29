@@ -19,8 +19,21 @@
    "S4": [
     19.500797,
     -99.133434
+   ],
+   "S60a": [
+    19.501172,
+    -99.134101
+   ],
+   "S60b": [
+    19.500575,
+    -99.13425
+   ],
+   "S60c": [
+    19.50199,
+    -99.13363
    ]
-  }
+  },
+  "nota": "S1 a S4 abarcan 253 m; las vistas S60 abarcan 63 m y se usaron en los lugares importantes."
  },
  "calle": {},
  "sin_cobertura": [
@@ -33,5 +46,14 @@
    -99.13574
   ]
  ],
- "nota": "Street View no entra a las calles interiores de Zacatenco. Desde la avenida IPN (mayo de 2026) sólo se ve un muro crema y la reja; no se alcanza a ver la ESIQIE."
+ "nota": "Street View no entra a las calles interiores de Zacatenco. Desde la avenida IPN (mayo de 2026) sólo se ve un muro crema y la reja; no se alcanza a ver la ESIQIE.",
+ "fotos": [
+  {
+   "sitio": "Bing Imágenes",
+   "busqueda": "ESIQIE IPN Zacatenco edificio 7 entrada fachada",
+   "fecha": "2026-12-29",
+   "se_vio": "Testeros del Edificio 6 por el poniente y el oriente, fachadas y cubierta de los andadores",
+   "uso": "sólo para mirar; no se guardan"
+  }
+ ]
 }

@@ -134,7 +134,7 @@
      "interiores": []
     }
    ],
-   "azotea": "#7a5a4c"
+   "azotea": "#8d7166"
   },
   {
    "id": "cafeteria-6",
@@ -15092,6 +15092,10 @@
     "nombre": "Antepecho_panel",
     "color": "#dcd8cb"
    },
+   "panelBlanco": {
+    "nombre": "Panel_blanco",
+    "color": "#ecebe6"
+   },
    "muro": {
     "nombre": "Muro",
     "color": "#cbc6b8"
@@ -15162,6 +15166,10 @@
     "nombre": "Ceja_roja",
     "color": "#8f3127"
    },
+   "techoGris": {
+    "nombre": "Cubierta_gris",
+    "color": "#a7a49b"
+   },
    "techoAnexo": {
     "nombre": "Cubierta_anexo_roja",
     "color": "#8c5d51"
@@ -15196,8 +15204,8 @@
     "color": "#76583b"
    },
    "emblema": {
-    "nombre": "Emblema_verde",
-    "color": "#1f8a86",
+    "nombre": "Emblema_azul",
+    "color": "#4a5a9c",
     "roughness": 0.5
    },
    "metal": {
@@ -15205,6 +15213,29 @@
     "color": "#aeb3b6",
     "roughness": 0.4,
     "metalness": 0.4
+   },
+   "pisoPatio": {
+    "nombre": "plaza_patio",
+    "color": "#a5a298",
+    "sinSombra": true
+   },
+   "junta": {
+    "nombre": "Junta_patio",
+    "color": "#7f7d75",
+    "sinSombra": true
+   },
+   "tejaRoja": {
+    "nombre": "Cubierta_teja_roja",
+    "color": "#8a4a3e"
+   },
+   "laminaCrema": {
+    "nombre": "Cubierta_lamina_crema",
+    "color": "#cfc7ae",
+    "roughness": 0.5
+   },
+   "rosaTecho": {
+    "nombre": "Cubierta_rosada",
+    "color": "#a08072"
    },
    "azotea_edificio-6": {
     "nombre": "Azotea",
@@ -15238,7 +15269,7 @@
    },
    "azotea_biblioteca": {
     "nombre": "Azotea",
-    "color": "#845e4e",
+    "color": "#97776a",
     "azotea": true
    },
    "azotea_cafeteria-6": {
@@ -15262,7 +15293,7 @@
     "id": "edificio-6-cuerpo",
     "edificio": "edificio-6",
     "clase": "analogia",
-    "fuente": "Foto de testero con emblema en esiqie.ipn.mx, Instalaciones · OpenStreetMap (planta) · fotos y croquis del IPN de los edificios gemelos 1 a 5 de ESIME Zacatenco",
+    "fuente": "Foto de testero con emblema en esiqie.ipn.mx, Instalaciones; fotos del Edificio 6 vistas en Bing, sólo para mirar · OpenStreetMap (planta) · fotos y croquis del IPN de los edificios gemelos 1 a 5 de ESIME Zacatenco",
     "que": "Barra de planta baja y tres pisos con pórtico en ambos testeros y paso peatonal bajo el edificio",
     "zonas": [
      "Z20",
@@ -15612,7 +15643,7 @@
     "id": "edificio-6-fachada-norte",
     "edificio": "edificio-6",
     "clase": "analogia",
-    "fuente": "Foto de testero con emblema en esiqie.ipn.mx, Instalaciones · OpenStreetMap (planta) · fotos y croquis del IPN de los edificios gemelos 1 a 5 de ESIME Zacatenco",
+    "fuente": "Foto de testero con emblema en esiqie.ipn.mx, Instalaciones; fotos del Edificio 6 vistas en Bing, sólo para mirar · OpenStreetMap (planta) · fotos y croquis del IPN de los edificios gemelos 1 a 5 de ESIME Zacatenco",
     "que": "Ventana corrida con antepecho de panel, montantes y columnas de acero en la fachada norte",
     "zonas": [
      "Z20",
@@ -15982,7 +16013,7 @@
     "id": "edificio-6-fachada-sur",
     "edificio": "edificio-6",
     "clase": "analogia",
-    "fuente": "Foto de testero con emblema en esiqie.ipn.mx, Instalaciones · OpenStreetMap (planta) · fotos y croquis del IPN de los edificios gemelos 1 a 5 de ESIME Zacatenco",
+    "fuente": "Foto de testero con emblema en esiqie.ipn.mx, Instalaciones; fotos del Edificio 6 vistas en Bing, sólo para mirar · OpenStreetMap (planta) · fotos y croquis del IPN de los edificios gemelos 1 a 5 de ESIME Zacatenco",
     "que": "Fachada sur con persianas exteriores de lama, antepechos de panel y estructura de acero a la vista",
     "zonas": [
      "Z20",
@@ -16652,7 +16683,7 @@
     "id": "edificio-6-testero-poniente",
     "edificio": "edificio-6",
     "clase": "observado",
-    "fuente": "Foto de testero con emblema en esiqie.ipn.mx, Instalaciones · OpenStreetMap (planta)",
+    "fuente": "Foto de testero con emblema en esiqie.ipn.mx, Instalaciones; fotos del Edificio 6 vistas en Bing, sólo para mirar · OpenStreetMap (planta)",
     "que": "Testero poniente de tabique claro vidriado entre perfiles de acero, con el número 6 y el emblema de ESIQIE",
     "zonas": [
      "Z20"
@@ -16774,234 +16805,86 @@
      ],
      [
       "c",
-      "emblema",
+      "negro",
       -0.2,
-      4.29,
-      11.71,
-      0.08,
-      0.3,
-      0.3
+      6,
+      11.64,
+      0.06,
+      1.5,
+      0.05,
+      [
+       1,
+       0,
+       2,
+       1.5
+      ]
+     ],
+     [
+      "c",
+      "negro",
+      -0.2,
+      5.25,
+      11.64,
+      0.06,
+      0.05,
+      1.5,
+      [
+       1,
+       0,
+       1,
+       0,
+       2,
+       1.5
+      ]
      ],
      [
       "c",
       "emblema",
-      -0.2,
-      4.15,
-      12.24,
-      0.08,
-      0.3,
-      0.3
+      -0.18,
+      1.4,
+      11,
+      0.06,
+      1.5,
+      1.95
+     ],
+     [
+      "c",
+      "panelBlanco",
+      -0.21,
+      1.4,
+      11.1,
+      0.06,
+      1.3,
+      1.75
      ],
      [
       "c",
       "emblema",
-      -0.2,
-      3.76,
-      12.62,
-      0.08,
-      0.3,
-      0.3
-     ],
-     [
-      "c",
-      "emblema",
-      -0.2,
-      3.24,
-      12.76,
-      0.08,
-      0.3,
-      0.3
-     ],
-     [
-      "c",
-      "emblema",
-      -0.2,
-      2.71,
-      12.62,
-      0.08,
-      0.3,
-      0.3
-     ],
-     [
-      "c",
-      "emblema",
-      -0.2,
-      2.33,
-      12.24,
-      0.08,
-      0.3,
-      0.3
-     ],
-     [
-      "c",
-      "emblema",
-      -0.2,
-      2.19,
-      11.71,
-      0.08,
-      0.3,
-      0.3
-     ],
-     [
-      "c",
-      "emblema",
-      -0.2,
-      2.33,
-      11.18,
-      0.08,
-      0.3,
-      0.3
-     ],
-     [
-      "c",
-      "emblema",
-      -0.2,
-      2.71,
-      10.8,
-      0.08,
-      0.3,
-      0.3
-     ],
-     [
-      "c",
-      "emblema",
-      -0.2,
-      3.24,
-      10.66,
-      0.08,
-      0.3,
-      0.3
-     ],
-     [
-      "c",
-      "emblema",
-      -0.2,
-      3.76,
-      10.8,
-      0.08,
-      0.3,
-      0.3
-     ],
-     [
-      "c",
-      "emblema",
-      -0.2,
-      4.15,
-      11.18,
-      0.08,
-      0.3,
-      0.3
-     ],
-     [
-      "c",
-      "emblema",
-      -0.2,
-      2.43,
-      11.27,
-      0.07,
-      0.19,
-      1.16
-     ],
-     [
-      "c",
-      "emblema",
-      -0.2,
-      2.61,
-      11.08,
-      0.07,
-      0.19,
-      1.54
-     ],
-     [
-      "c",
-      "emblema",
-      -0.2,
-      2.79,
-      10.96,
-      0.07,
-      0.19,
-      1.77
-     ],
-     [
-      "c",
-      "emblema",
-      -0.2,
-      2.97,
-      10.89,
-      0.07,
-      0.19,
-      1.92
-     ],
-     [
-      "c",
-      "emblema",
-      -0.2,
-      3.15,
-      10.86,
-      0.07,
-      0.19,
-      1.98
-     ],
-     [
-      "c",
-      "emblema",
-      -0.2,
-      3.33,
-      10.86,
-      0.07,
-      0.19,
-      1.98
-     ],
-     [
-      "c",
-      "emblema",
-      -0.2,
-      3.51,
-      10.89,
-      0.07,
-      0.19,
-      1.92
-     ],
-     [
-      "c",
-      "emblema",
-      -0.2,
-      3.69,
-      10.96,
-      0.07,
-      0.19,
-      1.77
-     ],
-     [
-      "c",
-      "emblema",
-      -0.2,
-      3.87,
-      11.08,
-      0.07,
-      0.19,
-      1.54
-     ],
-     [
-      "c",
-      "emblema",
-      -0.2,
-      4.05,
-      11.27,
-      0.07,
-      0.19,
-      1.16
+      -0.25,
+      1.4,
+      11.6,
+      0.05,
+      0.24,
+      1,
+      [
+       1,
+       0,
+       1,
+       0,
+       3,
+       0.36
+      ]
      ],
      [
       "r",
       "ESIQIE",
-      -0.27,
-      3.24,
-      11.62,
-      1.75,
-      0.46,
+      -0.29,
+      1.4,
+      11.35,
+      1.2,
+      0.32,
       3.14,
-      "#f2f2ee"
+      "#3a4a8c"
      ],
      [
       "c",
@@ -17057,7 +16940,7 @@
     "id": "edificio-6-testero-oriente",
     "edificio": "edificio-6",
     "clase": "observado",
-    "fuente": "Foto de testero con emblema en esiqie.ipn.mx, Instalaciones · OpenStreetMap (planta)",
+    "fuente": "Foto de testero con emblema en esiqie.ipn.mx, Instalaciones; fotos del Edificio 6 vistas en Bing, sólo para mirar · OpenStreetMap (planta)",
     "que": "Testero oriente de tabique claro vidriado entre perfiles de acero, con el número 6 y el emblema de ESIQIE",
     "zonas": [
      "Z35"
@@ -17179,234 +17062,134 @@
      ],
      [
       "c",
-      "emblema",
+      "negro",
       107.55,
-      4.29,
-      11.71,
-      0.08,
-      0.3,
-      0.3
+      6,
+      11.64,
+      0.06,
+      1.5,
+      0.05,
+      [
+       1,
+       0,
+       2,
+       1.5
+      ]
+     ],
+     [
+      "c",
+      "negro",
+      107.55,
+      5.25,
+      11.64,
+      0.06,
+      0.05,
+      1.5,
+      [
+       1,
+       0,
+       1,
+       0,
+       2,
+       1.5
+      ]
      ],
      [
       "c",
       "emblema",
-      107.55,
-      4.15,
-      12.24,
-      0.08,
-      0.3,
-      0.3
+      107.53,
+      1.4,
+      11,
+      0.06,
+      1.5,
+      1.95
+     ],
+     [
+      "c",
+      "panelBlanco",
+      107.56,
+      1.4,
+      11.1,
+      0.06,
+      1.3,
+      1.75
      ],
      [
       "c",
       "emblema",
-      107.55,
-      3.76,
-      12.62,
-      0.08,
-      0.3,
-      0.3
-     ],
-     [
-      "c",
-      "emblema",
-      107.55,
-      3.24,
-      12.76,
-      0.08,
-      0.3,
-      0.3
-     ],
-     [
-      "c",
-      "emblema",
-      107.55,
-      2.71,
-      12.62,
-      0.08,
-      0.3,
-      0.3
-     ],
-     [
-      "c",
-      "emblema",
-      107.55,
-      2.33,
-      12.24,
-      0.08,
-      0.3,
-      0.3
-     ],
-     [
-      "c",
-      "emblema",
-      107.55,
-      2.19,
-      11.71,
-      0.08,
-      0.3,
-      0.3
-     ],
-     [
-      "c",
-      "emblema",
-      107.55,
-      2.33,
-      11.18,
-      0.08,
-      0.3,
-      0.3
-     ],
-     [
-      "c",
-      "emblema",
-      107.55,
-      2.71,
-      10.8,
-      0.08,
-      0.3,
-      0.3
-     ],
-     [
-      "c",
-      "emblema",
-      107.55,
-      3.24,
-      10.66,
-      0.08,
-      0.3,
-      0.3
-     ],
-     [
-      "c",
-      "emblema",
-      107.55,
-      3.76,
-      10.8,
-      0.08,
-      0.3,
-      0.3
-     ],
-     [
-      "c",
-      "emblema",
-      107.55,
-      4.15,
-      11.18,
-      0.08,
-      0.3,
-      0.3
-     ],
-     [
-      "c",
-      "emblema",
-      107.55,
-      2.43,
-      11.27,
-      0.07,
-      0.19,
-      1.16
-     ],
-     [
-      "c",
-      "emblema",
-      107.55,
-      2.61,
-      11.08,
-      0.07,
-      0.19,
-      1.54
-     ],
-     [
-      "c",
-      "emblema",
-      107.55,
-      2.79,
-      10.96,
-      0.07,
-      0.19,
-      1.77
-     ],
-     [
-      "c",
-      "emblema",
-      107.55,
-      2.97,
-      10.89,
-      0.07,
-      0.19,
-      1.92
-     ],
-     [
-      "c",
-      "emblema",
-      107.55,
-      3.15,
-      10.86,
-      0.07,
-      0.19,
-      1.98
-     ],
-     [
-      "c",
-      "emblema",
-      107.55,
-      3.33,
-      10.86,
-      0.07,
-      0.19,
-      1.98
-     ],
-     [
-      "c",
-      "emblema",
-      107.55,
-      3.51,
-      10.89,
-      0.07,
-      0.19,
-      1.92
-     ],
-     [
-      "c",
-      "emblema",
-      107.55,
-      3.69,
-      10.96,
-      0.07,
-      0.19,
-      1.77
-     ],
-     [
-      "c",
-      "emblema",
-      107.55,
-      3.87,
-      11.08,
-      0.07,
-      0.19,
-      1.54
-     ],
-     [
-      "c",
-      "emblema",
-      107.55,
-      4.05,
-      11.27,
-      0.07,
-      0.19,
-      1.16
+      107.6,
+      1.4,
+      11.6,
+      0.05,
+      0.24,
+      1,
+      [
+       1,
+       0,
+       1,
+       0,
+       3,
+       0.36
+      ]
      ],
      [
       "r",
       "ESIQIE",
-      107.62,
-      3.24,
-      11.62,
-      1.75,
-      0.46,
+      107.64,
+      1.4,
+      11.35,
+      1.2,
+      0.32,
       0,
-      "#f2f2ee"
+      "#3a4a8c"
+     ],
+     [
+      "c",
+      "vidriado",
+      107.33,
+      5.3,
+      0,
+      0.14,
+      4.8,
+      3.3
+     ],
+     [
+      "c",
+      "negro",
+      107.59,
+      5.3,
+      1,
+      0.16,
+      3.5,
+      1.5
+     ],
+     [
+      "c",
+      "panelBlanco",
+      107.69,
+      5.3,
+      1.1,
+      0.04,
+      3.2,
+      1.3
+     ],
+     [
+      "c",
+      "acero",
+      107.59,
+      3.7,
+      0,
+      0.12,
+      0.12,
+      1.1,
+      [
+       1,
+       0,
+       1,
+       0,
+       2,
+       3.1
+      ]
      ],
      [
       "c",
@@ -17462,7 +17245,7 @@
     "id": "edificio-6-nucleo-poniente",
     "edificio": "edificio-6",
     "clase": "analogia",
-    "fuente": "Foto de testero con emblema en esiqie.ipn.mx, Instalaciones · OpenStreetMap (planta) · fotos y croquis del IPN de los edificios gemelos 1 a 5 de ESIME Zacatenco",
+    "fuente": "Foto de testero con emblema en esiqie.ipn.mx, Instalaciones; fotos del Edificio 6 vistas en Bing, sólo para mirar · OpenStreetMap (planta) · fotos y croquis del IPN de los edificios gemelos 1 a 5 de ESIME Zacatenco",
     "que": "Núcleo norte: escalera de dos tramos detrás de cancel y cuerpo de sanitarios de tabique",
     "zonas": [
      "Z19",
@@ -18384,7 +18167,7 @@
     "id": "edificio-6-nucleo-oriente",
     "edificio": "edificio-6",
     "clase": "analogia",
-    "fuente": "Foto de testero con emblema en esiqie.ipn.mx, Instalaciones · OpenStreetMap (planta) · fotos y croquis del IPN de los edificios gemelos 1 a 5 de ESIME Zacatenco",
+    "fuente": "Foto de testero con emblema en esiqie.ipn.mx, Instalaciones; fotos del Edificio 6 vistas en Bing, sólo para mirar · OpenStreetMap (planta) · fotos y croquis del IPN de los edificios gemelos 1 a 5 de ESIME Zacatenco",
     "que": "Núcleo norte: escalera de dos tramos detrás de cancel y cuerpo de sanitarios de tabique",
     "zonas": [
      "Z30",
@@ -19304,7 +19087,7 @@
     "id": "edificio-6-anexo",
     "edificio": "edificio-6",
     "clase": "analogia",
-    "fuente": "Foto de testero con emblema en esiqie.ipn.mx, Instalaciones · OpenStreetMap (planta) · fotos y croquis del IPN de los edificios gemelos 1 a 5 de ESIME Zacatenco",
+    "fuente": "Foto de testero con emblema en esiqie.ipn.mx, Instalaciones; fotos del Edificio 6 vistas en Bing, sólo para mirar · OpenStreetMap (planta) · fotos y croquis del IPN de los edificios gemelos 1 a 5 de ESIME Zacatenco",
     "que": "Anexo sur de un nivel alto con patio interior, muros de tabique y ventana alta corrida",
     "zonas": [
      "Z20",
@@ -19791,7 +19574,7 @@
     "id": "edificio-7-cuerpo",
     "edificio": "edificio-7",
     "clase": "analogia",
-    "fuente": "Foto de testero con emblema en esiqie.ipn.mx, Instalaciones · OpenStreetMap (planta) · fotos y croquis del IPN de los edificios gemelos 1 a 5 de ESIME Zacatenco",
+    "fuente": "Foto de testero con emblema en esiqie.ipn.mx, Instalaciones; fotos del Edificio 6 vistas en Bing, sólo para mirar · OpenStreetMap (planta) · fotos y croquis del IPN de los edificios gemelos 1 a 5 de ESIME Zacatenco",
     "que": "Barra de planta baja y tres pisos con pórtico en ambos testeros y paso peatonal bajo el edificio",
     "zonas": [
      "Z18",
@@ -20141,7 +19924,7 @@
     "id": "edificio-7-fachada-norte",
     "edificio": "edificio-7",
     "clase": "analogia",
-    "fuente": "Foto de testero con emblema en esiqie.ipn.mx, Instalaciones · OpenStreetMap (planta) · fotos y croquis del IPN de los edificios gemelos 1 a 5 de ESIME Zacatenco",
+    "fuente": "Foto de testero con emblema en esiqie.ipn.mx, Instalaciones; fotos del Edificio 6 vistas en Bing, sólo para mirar · OpenStreetMap (planta) · fotos y croquis del IPN de los edificios gemelos 1 a 5 de ESIME Zacatenco",
     "que": "Ventana corrida con antepecho de panel, montantes y columnas de acero en la fachada norte",
     "zonas": [
      "Z18",
@@ -20511,7 +20294,7 @@
     "id": "edificio-7-fachada-sur",
     "edificio": "edificio-7",
     "clase": "analogia",
-    "fuente": "Foto de testero con emblema en esiqie.ipn.mx, Instalaciones · OpenStreetMap (planta) · fotos y croquis del IPN de los edificios gemelos 1 a 5 de ESIME Zacatenco",
+    "fuente": "Foto de testero con emblema en esiqie.ipn.mx, Instalaciones; fotos del Edificio 6 vistas en Bing, sólo para mirar · OpenStreetMap (planta) · fotos y croquis del IPN de los edificios gemelos 1 a 5 de ESIME Zacatenco",
     "que": "Fachada sur con persianas exteriores de lama, antepechos de panel y estructura de acero a la vista",
     "zonas": [
      "Z18",
@@ -21181,7 +20964,7 @@
     "id": "edificio-7-testero-poniente",
     "edificio": "edificio-7",
     "clase": "observado",
-    "fuente": "Foto de testero con emblema en esiqie.ipn.mx, Instalaciones · OpenStreetMap (planta)",
+    "fuente": "Foto de testero con emblema en esiqie.ipn.mx, Instalaciones; fotos del Edificio 6 vistas en Bing, sólo para mirar · OpenStreetMap (planta)",
     "que": "Testero poniente de tabique claro vidriado entre perfiles de acero, con el número 7 y el emblema de ESIQIE",
     "zonas": [
      "Z18"
@@ -21303,234 +21086,86 @@
      ],
      [
       "c",
-      "emblema",
+      "negro",
       -0.2,
-      4.38,
-      11.71,
-      0.08,
-      0.3,
-      0.3
+      6.23,
+      11.64,
+      0.06,
+      1.5,
+      0.05,
+      [
+       1,
+       0,
+       2,
+       1.5
+      ]
+     ],
+     [
+      "c",
+      "negro",
+      -0.2,
+      5.48,
+      11.64,
+      0.06,
+      0.05,
+      1.5,
+      [
+       1,
+       0,
+       1,
+       0,
+       2,
+       1.5
+      ]
      ],
      [
       "c",
       "emblema",
-      -0.2,
-      4.24,
-      12.24,
-      0.08,
-      0.3,
-      0.3
+      -0.18,
+      1.4,
+      11,
+      0.06,
+      1.5,
+      1.95
+     ],
+     [
+      "c",
+      "panelBlanco",
+      -0.21,
+      1.4,
+      11.1,
+      0.06,
+      1.3,
+      1.75
      ],
      [
       "c",
       "emblema",
-      -0.2,
-      3.85,
-      12.62,
-      0.08,
-      0.3,
-      0.3
-     ],
-     [
-      "c",
-      "emblema",
-      -0.2,
-      3.33,
-      12.76,
-      0.08,
-      0.3,
-      0.3
-     ],
-     [
-      "c",
-      "emblema",
-      -0.2,
-      2.8,
-      12.62,
-      0.08,
-      0.3,
-      0.3
-     ],
-     [
-      "c",
-      "emblema",
-      -0.2,
-      2.42,
-      12.24,
-      0.08,
-      0.3,
-      0.3
-     ],
-     [
-      "c",
-      "emblema",
-      -0.2,
-      2.28,
-      11.71,
-      0.08,
-      0.3,
-      0.3
-     ],
-     [
-      "c",
-      "emblema",
-      -0.2,
-      2.42,
-      11.18,
-      0.08,
-      0.3,
-      0.3
-     ],
-     [
-      "c",
-      "emblema",
-      -0.2,
-      2.8,
-      10.8,
-      0.08,
-      0.3,
-      0.3
-     ],
-     [
-      "c",
-      "emblema",
-      -0.2,
-      3.33,
-      10.66,
-      0.08,
-      0.3,
-      0.3
-     ],
-     [
-      "c",
-      "emblema",
-      -0.2,
-      3.85,
-      10.8,
-      0.08,
-      0.3,
-      0.3
-     ],
-     [
-      "c",
-      "emblema",
-      -0.2,
-      4.24,
-      11.18,
-      0.08,
-      0.3,
-      0.3
-     ],
-     [
-      "c",
-      "emblema",
-      -0.2,
-      2.52,
-      11.27,
-      0.07,
-      0.19,
-      1.16
-     ],
-     [
-      "c",
-      "emblema",
-      -0.2,
-      2.7,
-      11.08,
-      0.07,
-      0.19,
-      1.54
-     ],
-     [
-      "c",
-      "emblema",
-      -0.2,
-      2.88,
-      10.96,
-      0.07,
-      0.19,
-      1.77
-     ],
-     [
-      "c",
-      "emblema",
-      -0.2,
-      3.06,
-      10.89,
-      0.07,
-      0.19,
-      1.92
-     ],
-     [
-      "c",
-      "emblema",
-      -0.2,
-      3.24,
-      10.86,
-      0.07,
-      0.19,
-      1.98
-     ],
-     [
-      "c",
-      "emblema",
-      -0.2,
-      3.42,
-      10.86,
-      0.07,
-      0.19,
-      1.98
-     ],
-     [
-      "c",
-      "emblema",
-      -0.2,
-      3.6,
-      10.89,
-      0.07,
-      0.19,
-      1.92
-     ],
-     [
-      "c",
-      "emblema",
-      -0.2,
-      3.78,
-      10.96,
-      0.07,
-      0.19,
-      1.77
-     ],
-     [
-      "c",
-      "emblema",
-      -0.2,
-      3.96,
-      11.08,
-      0.07,
-      0.19,
-      1.54
-     ],
-     [
-      "c",
-      "emblema",
-      -0.2,
-      4.14,
-      11.27,
-      0.07,
-      0.19,
-      1.16
+      -0.25,
+      1.4,
+      11.6,
+      0.05,
+      0.24,
+      1,
+      [
+       1,
+       0,
+       1,
+       0,
+       3,
+       0.36
+      ]
      ],
      [
       "r",
       "ESIQIE",
-      -0.27,
-      3.33,
-      11.62,
-      1.75,
-      0.46,
+      -0.29,
+      1.4,
+      11.35,
+      1.2,
+      0.32,
       3.14,
-      "#f2f2ee"
+      "#3a4a8c"
      ],
      [
       "c",
@@ -21586,7 +21221,7 @@
     "id": "edificio-7-testero-oriente",
     "edificio": "edificio-7",
     "clase": "observado",
-    "fuente": "Foto de testero con emblema en esiqie.ipn.mx, Instalaciones · OpenStreetMap (planta)",
+    "fuente": "Foto de testero con emblema en esiqie.ipn.mx, Instalaciones; fotos del Edificio 6 vistas en Bing, sólo para mirar · OpenStreetMap (planta)",
     "que": "Testero oriente de tabique claro vidriado entre perfiles de acero, con el número 7 y el emblema de ESIQIE",
     "zonas": [
      "Z33"
@@ -21708,234 +21343,134 @@
      ],
      [
       "c",
-      "emblema",
+      "negro",
       106.3,
-      4.38,
-      11.71,
-      0.08,
-      0.3,
-      0.3
+      6.23,
+      11.64,
+      0.06,
+      1.5,
+      0.05,
+      [
+       1,
+       0,
+       2,
+       1.5
+      ]
+     ],
+     [
+      "c",
+      "negro",
+      106.3,
+      5.48,
+      11.64,
+      0.06,
+      0.05,
+      1.5,
+      [
+       1,
+       0,
+       1,
+       0,
+       2,
+       1.5
+      ]
      ],
      [
       "c",
       "emblema",
-      106.3,
-      4.24,
-      12.24,
-      0.08,
-      0.3,
-      0.3
+      106.28,
+      1.4,
+      11,
+      0.06,
+      1.5,
+      1.95
+     ],
+     [
+      "c",
+      "panelBlanco",
+      106.31,
+      1.4,
+      11.1,
+      0.06,
+      1.3,
+      1.75
      ],
      [
       "c",
       "emblema",
-      106.3,
-      3.85,
-      12.62,
-      0.08,
-      0.3,
-      0.3
-     ],
-     [
-      "c",
-      "emblema",
-      106.3,
-      3.33,
-      12.76,
-      0.08,
-      0.3,
-      0.3
-     ],
-     [
-      "c",
-      "emblema",
-      106.3,
-      2.8,
-      12.62,
-      0.08,
-      0.3,
-      0.3
-     ],
-     [
-      "c",
-      "emblema",
-      106.3,
-      2.42,
-      12.24,
-      0.08,
-      0.3,
-      0.3
-     ],
-     [
-      "c",
-      "emblema",
-      106.3,
-      2.28,
-      11.71,
-      0.08,
-      0.3,
-      0.3
-     ],
-     [
-      "c",
-      "emblema",
-      106.3,
-      2.42,
-      11.18,
-      0.08,
-      0.3,
-      0.3
-     ],
-     [
-      "c",
-      "emblema",
-      106.3,
-      2.8,
-      10.8,
-      0.08,
-      0.3,
-      0.3
-     ],
-     [
-      "c",
-      "emblema",
-      106.3,
-      3.33,
-      10.66,
-      0.08,
-      0.3,
-      0.3
-     ],
-     [
-      "c",
-      "emblema",
-      106.3,
-      3.85,
-      10.8,
-      0.08,
-      0.3,
-      0.3
-     ],
-     [
-      "c",
-      "emblema",
-      106.3,
-      4.24,
-      11.18,
-      0.08,
-      0.3,
-      0.3
-     ],
-     [
-      "c",
-      "emblema",
-      106.3,
-      2.52,
-      11.27,
-      0.07,
-      0.19,
-      1.16
-     ],
-     [
-      "c",
-      "emblema",
-      106.3,
-      2.7,
-      11.08,
-      0.07,
-      0.19,
-      1.54
-     ],
-     [
-      "c",
-      "emblema",
-      106.3,
-      2.88,
-      10.96,
-      0.07,
-      0.19,
-      1.77
-     ],
-     [
-      "c",
-      "emblema",
-      106.3,
-      3.06,
-      10.89,
-      0.07,
-      0.19,
-      1.92
-     ],
-     [
-      "c",
-      "emblema",
-      106.3,
-      3.24,
-      10.86,
-      0.07,
-      0.19,
-      1.98
-     ],
-     [
-      "c",
-      "emblema",
-      106.3,
-      3.42,
-      10.86,
-      0.07,
-      0.19,
-      1.98
-     ],
-     [
-      "c",
-      "emblema",
-      106.3,
-      3.6,
-      10.89,
-      0.07,
-      0.19,
-      1.92
-     ],
-     [
-      "c",
-      "emblema",
-      106.3,
-      3.78,
-      10.96,
-      0.07,
-      0.19,
-      1.77
-     ],
-     [
-      "c",
-      "emblema",
-      106.3,
-      3.96,
-      11.08,
-      0.07,
-      0.19,
-      1.54
-     ],
-     [
-      "c",
-      "emblema",
-      106.3,
-      4.14,
-      11.27,
-      0.07,
-      0.19,
-      1.16
+      106.35,
+      1.4,
+      11.6,
+      0.05,
+      0.24,
+      1,
+      [
+       1,
+       0,
+       1,
+       0,
+       3,
+       0.36
+      ]
      ],
      [
       "r",
       "ESIQIE",
-      106.37,
-      3.33,
-      11.62,
-      1.75,
-      0.46,
+      106.39,
+      1.4,
+      11.35,
+      1.2,
+      0.32,
       0,
-      "#f2f2ee"
+      "#3a4a8c"
+     ],
+     [
+      "c",
+      "vidriado",
+      106.08,
+      5.41,
+      0,
+      0.14,
+      5.03,
+      3.3
+     ],
+     [
+      "c",
+      "negro",
+      106.34,
+      5.41,
+      1,
+      0.16,
+      3.73,
+      1.5
+     ],
+     [
+      "c",
+      "panelBlanco",
+      106.44,
+      5.41,
+      1.1,
+      0.04,
+      3.43,
+      1.3
+     ],
+     [
+      "c",
+      "acero",
+      106.34,
+      3.7,
+      0,
+      0.12,
+      0.12,
+      1.1,
+      [
+       1,
+       0,
+       1,
+       0,
+       2,
+       3.33
+      ]
      ],
      [
       "c",
@@ -21991,7 +21526,7 @@
     "id": "edificio-7-nucleo-poniente",
     "edificio": "edificio-7",
     "clase": "analogia",
-    "fuente": "Foto de testero con emblema en esiqie.ipn.mx, Instalaciones · OpenStreetMap (planta) · fotos y croquis del IPN de los edificios gemelos 1 a 5 de ESIME Zacatenco",
+    "fuente": "Foto de testero con emblema en esiqie.ipn.mx, Instalaciones; fotos del Edificio 6 vistas en Bing, sólo para mirar · OpenStreetMap (planta) · fotos y croquis del IPN de los edificios gemelos 1 a 5 de ESIME Zacatenco",
     "que": "Núcleo norte: escalera de dos tramos detrás de cancel y cuerpo de sanitarios de tabique",
     "zonas": [
      "Z18",
@@ -22911,7 +22446,7 @@
     "id": "edificio-7-nucleo-oriente",
     "edificio": "edificio-7",
     "clase": "analogia",
-    "fuente": "Foto de testero con emblema en esiqie.ipn.mx, Instalaciones · OpenStreetMap (planta) · fotos y croquis del IPN de los edificios gemelos 1 a 5 de ESIME Zacatenco",
+    "fuente": "Foto de testero con emblema en esiqie.ipn.mx, Instalaciones; fotos del Edificio 6 vistas en Bing, sólo para mirar · OpenStreetMap (planta) · fotos y croquis del IPN de los edificios gemelos 1 a 5 de ESIME Zacatenco",
     "que": "Núcleo norte: escalera de dos tramos detrás de cancel y cuerpo de sanitarios de tabique",
     "zonas": [
      "Z28",
@@ -23831,7 +23366,7 @@
     "id": "edificio-7-anexo",
     "edificio": "edificio-7",
     "clase": "analogia",
-    "fuente": "Foto de testero con emblema en esiqie.ipn.mx, Instalaciones · OpenStreetMap (planta) · fotos y croquis del IPN de los edificios gemelos 1 a 5 de ESIME Zacatenco",
+    "fuente": "Foto de testero con emblema en esiqie.ipn.mx, Instalaciones; fotos del Edificio 6 vistas en Bing, sólo para mirar · OpenStreetMap (planta) · fotos y croquis del IPN de los edificios gemelos 1 a 5 de ESIME Zacatenco",
     "que": "Anexo sur de un nivel alto con patio interior, muros de tabique y ventana alta corrida",
     "zonas": [
      "Z18",
@@ -24320,7 +23855,7 @@
     "id": "edificio-8-cuerpo",
     "edificio": "edificio-8",
     "clase": "analogia",
-    "fuente": "Foto de testero con emblema en esiqie.ipn.mx, Instalaciones · OpenStreetMap (planta) · fotos y croquis del IPN de los edificios gemelos 1 a 5 de ESIME Zacatenco",
+    "fuente": "Foto de testero con emblema en esiqie.ipn.mx, Instalaciones; fotos del Edificio 6 vistas en Bing, sólo para mirar · OpenStreetMap (planta) · fotos y croquis del IPN de los edificios gemelos 1 a 5 de ESIME Zacatenco",
     "que": "Barra de planta baja y tres pisos con pórtico en ambos testeros y paso peatonal bajo el edificio",
     "zonas": [
      "Z16",
@@ -24673,7 +24208,7 @@
     "id": "edificio-8-fachada-norte",
     "edificio": "edificio-8",
     "clase": "analogia",
-    "fuente": "Foto de testero con emblema en esiqie.ipn.mx, Instalaciones · OpenStreetMap (planta) · fotos y croquis del IPN de los edificios gemelos 1 a 5 de ESIME Zacatenco",
+    "fuente": "Foto de testero con emblema en esiqie.ipn.mx, Instalaciones; fotos del Edificio 6 vistas en Bing, sólo para mirar · OpenStreetMap (planta) · fotos y croquis del IPN de los edificios gemelos 1 a 5 de ESIME Zacatenco",
     "que": "Ventana corrida con antepecho de panel, montantes y columnas de acero en la fachada norte",
     "zonas": [
      "Z16",
@@ -25043,7 +24578,7 @@
     "id": "edificio-8-fachada-sur",
     "edificio": "edificio-8",
     "clase": "analogia",
-    "fuente": "Foto de testero con emblema en esiqie.ipn.mx, Instalaciones · OpenStreetMap (planta) · fotos y croquis del IPN de los edificios gemelos 1 a 5 de ESIME Zacatenco",
+    "fuente": "Foto de testero con emblema en esiqie.ipn.mx, Instalaciones; fotos del Edificio 6 vistas en Bing, sólo para mirar · OpenStreetMap (planta) · fotos y croquis del IPN de los edificios gemelos 1 a 5 de ESIME Zacatenco",
     "que": "Fachada sur con persianas exteriores de lama, antepechos de panel y estructura de acero a la vista",
     "zonas": [
      "Z17",
@@ -25713,7 +25248,7 @@
     "id": "edificio-8-testero-poniente",
     "edificio": "edificio-8",
     "clase": "observado",
-    "fuente": "Foto de testero con emblema en esiqie.ipn.mx, Instalaciones · OpenStreetMap (planta)",
+    "fuente": "Foto de testero con emblema en esiqie.ipn.mx, Instalaciones; fotos del Edificio 6 vistas en Bing, sólo para mirar · OpenStreetMap (planta)",
     "que": "Testero poniente de tabique claro vidriado entre perfiles de acero, con el número 8 y el emblema de ESIQIE",
     "zonas": [
      "Z16",
@@ -25836,234 +25371,86 @@
      ],
      [
       "c",
-      "emblema",
+      "negro",
       -0.2,
-      4.32,
-      11.71,
-      0.08,
-      0.3,
-      0.3
+      6.1,
+      11.64,
+      0.06,
+      1.5,
+      0.05,
+      [
+       1,
+       0,
+       2,
+       1.5
+      ]
+     ],
+     [
+      "c",
+      "negro",
+      -0.2,
+      5.35,
+      11.64,
+      0.06,
+      0.05,
+      1.5,
+      [
+       1,
+       0,
+       1,
+       0,
+       2,
+       1.5
+      ]
      ],
      [
       "c",
       "emblema",
-      -0.2,
-      4.18,
-      12.24,
-      0.08,
-      0.3,
-      0.3
+      -0.18,
+      1.4,
+      11,
+      0.06,
+      1.5,
+      1.95
+     ],
+     [
+      "c",
+      "panelBlanco",
+      -0.21,
+      1.4,
+      11.1,
+      0.06,
+      1.3,
+      1.75
      ],
      [
       "c",
       "emblema",
-      -0.2,
-      3.8,
-      12.62,
-      0.08,
-      0.3,
-      0.3
-     ],
-     [
-      "c",
-      "emblema",
-      -0.2,
-      3.27,
-      12.76,
-      0.08,
-      0.3,
-      0.3
-     ],
-     [
-      "c",
-      "emblema",
-      -0.2,
-      2.75,
-      12.62,
-      0.08,
-      0.3,
-      0.3
-     ],
-     [
-      "c",
-      "emblema",
-      -0.2,
-      2.36,
-      12.24,
-      0.08,
-      0.3,
-      0.3
-     ],
-     [
-      "c",
-      "emblema",
-      -0.2,
-      2.22,
-      11.71,
-      0.08,
-      0.3,
-      0.3
-     ],
-     [
-      "c",
-      "emblema",
-      -0.2,
-      2.36,
-      11.18,
-      0.08,
-      0.3,
-      0.3
-     ],
-     [
-      "c",
-      "emblema",
-      -0.2,
-      2.75,
-      10.8,
-      0.08,
-      0.3,
-      0.3
-     ],
-     [
-      "c",
-      "emblema",
-      -0.2,
-      3.27,
-      10.66,
-      0.08,
-      0.3,
-      0.3
-     ],
-     [
-      "c",
-      "emblema",
-      -0.2,
-      3.8,
-      10.8,
-      0.08,
-      0.3,
-      0.3
-     ],
-     [
-      "c",
-      "emblema",
-      -0.2,
-      4.18,
-      11.18,
-      0.08,
-      0.3,
-      0.3
-     ],
-     [
-      "c",
-      "emblema",
-      -0.2,
-      2.46,
-      11.27,
-      0.07,
-      0.19,
-      1.16
-     ],
-     [
-      "c",
-      "emblema",
-      -0.2,
-      2.64,
-      11.08,
-      0.07,
-      0.19,
-      1.54
-     ],
-     [
-      "c",
-      "emblema",
-      -0.2,
-      2.82,
-      10.96,
-      0.07,
-      0.19,
-      1.77
-     ],
-     [
-      "c",
-      "emblema",
-      -0.2,
-      3,
-      10.89,
-      0.07,
-      0.19,
-      1.92
-     ],
-     [
-      "c",
-      "emblema",
-      -0.2,
-      3.18,
-      10.86,
-      0.07,
-      0.19,
-      1.98
-     ],
-     [
-      "c",
-      "emblema",
-      -0.2,
-      3.36,
-      10.86,
-      0.07,
-      0.19,
-      1.98
-     ],
-     [
-      "c",
-      "emblema",
-      -0.2,
-      3.54,
-      10.89,
-      0.07,
-      0.19,
-      1.92
-     ],
-     [
-      "c",
-      "emblema",
-      -0.2,
-      3.72,
-      10.96,
-      0.07,
-      0.19,
-      1.77
-     ],
-     [
-      "c",
-      "emblema",
-      -0.2,
-      3.9,
-      11.08,
-      0.07,
-      0.19,
-      1.54
-     ],
-     [
-      "c",
-      "emblema",
-      -0.2,
-      4.08,
-      11.27,
-      0.07,
-      0.19,
-      1.16
+      -0.25,
+      1.4,
+      11.6,
+      0.05,
+      0.24,
+      1,
+      [
+       1,
+       0,
+       1,
+       0,
+       3,
+       0.36
+      ]
      ],
      [
       "r",
       "ESIQIE",
-      -0.27,
-      3.27,
-      11.62,
-      1.75,
-      0.46,
+      -0.29,
+      1.4,
+      11.35,
+      1.2,
+      0.32,
       3.14,
-      "#f2f2ee"
+      "#3a4a8c"
      ],
      [
       "c",
@@ -26119,7 +25506,7 @@
     "id": "edificio-8-testero-oriente",
     "edificio": "edificio-8",
     "clase": "observado",
-    "fuente": "Foto de testero con emblema en esiqie.ipn.mx, Instalaciones · OpenStreetMap (planta)",
+    "fuente": "Foto de testero con emblema en esiqie.ipn.mx, Instalaciones; fotos del Edificio 6 vistas en Bing, sólo para mirar · OpenStreetMap (planta)",
     "que": "Testero oriente de tabique claro vidriado entre perfiles de acero, con el número 8 y el emblema de ESIQIE",
     "zonas": [
      "Z31",
@@ -26242,234 +25629,134 @@
      ],
      [
       "c",
-      "emblema",
+      "negro",
       107.02,
-      4.32,
-      11.71,
-      0.08,
-      0.3,
-      0.3
+      6.1,
+      11.64,
+      0.06,
+      1.5,
+      0.05,
+      [
+       1,
+       0,
+       2,
+       1.5
+      ]
+     ],
+     [
+      "c",
+      "negro",
+      107.02,
+      5.35,
+      11.64,
+      0.06,
+      0.05,
+      1.5,
+      [
+       1,
+       0,
+       1,
+       0,
+       2,
+       1.5
+      ]
      ],
      [
       "c",
       "emblema",
-      107.02,
-      4.18,
-      12.24,
-      0.08,
-      0.3,
-      0.3
+      107,
+      1.4,
+      11,
+      0.06,
+      1.5,
+      1.95
+     ],
+     [
+      "c",
+      "panelBlanco",
+      107.03,
+      1.4,
+      11.1,
+      0.06,
+      1.3,
+      1.75
      ],
      [
       "c",
       "emblema",
-      107.02,
-      3.8,
-      12.62,
-      0.08,
-      0.3,
-      0.3
-     ],
-     [
-      "c",
-      "emblema",
-      107.02,
-      3.27,
-      12.76,
-      0.08,
-      0.3,
-      0.3
-     ],
-     [
-      "c",
-      "emblema",
-      107.02,
-      2.75,
-      12.62,
-      0.08,
-      0.3,
-      0.3
-     ],
-     [
-      "c",
-      "emblema",
-      107.02,
-      2.36,
-      12.24,
-      0.08,
-      0.3,
-      0.3
-     ],
-     [
-      "c",
-      "emblema",
-      107.02,
-      2.22,
-      11.71,
-      0.08,
-      0.3,
-      0.3
-     ],
-     [
-      "c",
-      "emblema",
-      107.02,
-      2.36,
-      11.18,
-      0.08,
-      0.3,
-      0.3
-     ],
-     [
-      "c",
-      "emblema",
-      107.02,
-      2.75,
-      10.8,
-      0.08,
-      0.3,
-      0.3
-     ],
-     [
-      "c",
-      "emblema",
-      107.02,
-      3.27,
-      10.66,
-      0.08,
-      0.3,
-      0.3
-     ],
-     [
-      "c",
-      "emblema",
-      107.02,
-      3.8,
-      10.8,
-      0.08,
-      0.3,
-      0.3
-     ],
-     [
-      "c",
-      "emblema",
-      107.02,
-      4.18,
-      11.18,
-      0.08,
-      0.3,
-      0.3
-     ],
-     [
-      "c",
-      "emblema",
-      107.02,
-      2.46,
-      11.27,
-      0.07,
-      0.19,
-      1.16
-     ],
-     [
-      "c",
-      "emblema",
-      107.02,
-      2.64,
-      11.08,
-      0.07,
-      0.19,
-      1.54
-     ],
-     [
-      "c",
-      "emblema",
-      107.02,
-      2.82,
-      10.96,
-      0.07,
-      0.19,
-      1.77
-     ],
-     [
-      "c",
-      "emblema",
-      107.02,
-      3,
-      10.89,
-      0.07,
-      0.19,
-      1.92
-     ],
-     [
-      "c",
-      "emblema",
-      107.02,
-      3.18,
-      10.86,
-      0.07,
-      0.19,
-      1.98
-     ],
-     [
-      "c",
-      "emblema",
-      107.02,
-      3.36,
-      10.86,
-      0.07,
-      0.19,
-      1.98
-     ],
-     [
-      "c",
-      "emblema",
-      107.02,
-      3.54,
-      10.89,
-      0.07,
-      0.19,
-      1.92
-     ],
-     [
-      "c",
-      "emblema",
-      107.02,
-      3.72,
-      10.96,
-      0.07,
-      0.19,
-      1.77
-     ],
-     [
-      "c",
-      "emblema",
-      107.02,
-      3.9,
-      11.08,
-      0.07,
-      0.19,
-      1.54
-     ],
-     [
-      "c",
-      "emblema",
-      107.02,
-      4.08,
-      11.27,
-      0.07,
-      0.19,
-      1.16
+      107.07,
+      1.4,
+      11.6,
+      0.05,
+      0.24,
+      1,
+      [
+       1,
+       0,
+       1,
+       0,
+       3,
+       0.36
+      ]
      ],
      [
       "r",
       "ESIQIE",
-      107.09,
-      3.27,
-      11.62,
-      1.75,
-      0.46,
+      107.11,
+      1.4,
+      11.35,
+      1.2,
+      0.32,
       0,
-      "#f2f2ee"
+      "#3a4a8c"
+     ],
+     [
+      "c",
+      "vidriado",
+      106.8,
+      5.35,
+      0,
+      0.14,
+      4.9,
+      3.3
+     ],
+     [
+      "c",
+      "negro",
+      107.06,
+      5.35,
+      1,
+      0.16,
+      3.6,
+      1.5
+     ],
+     [
+      "c",
+      "panelBlanco",
+      107.16,
+      5.35,
+      1.1,
+      0.04,
+      3.3,
+      1.3
+     ],
+     [
+      "c",
+      "acero",
+      107.06,
+      3.7,
+      0,
+      0.12,
+      0.12,
+      1.1,
+      [
+       1,
+       0,
+       1,
+       0,
+       2,
+       3.2
+      ]
      ],
      [
       "c",
@@ -26525,7 +25812,7 @@
     "id": "edificio-8-nucleo-poniente",
     "edificio": "edificio-8",
     "clase": "analogia",
-    "fuente": "Foto de testero con emblema en esiqie.ipn.mx, Instalaciones · OpenStreetMap (planta) · fotos y croquis del IPN de los edificios gemelos 1 a 5 de ESIME Zacatenco",
+    "fuente": "Foto de testero con emblema en esiqie.ipn.mx, Instalaciones; fotos del Edificio 6 vistas en Bing, sólo para mirar · OpenStreetMap (planta) · fotos y croquis del IPN de los edificios gemelos 1 a 5 de ESIME Zacatenco",
     "que": "Núcleo norte: escalera de dos tramos detrás de cancel y cuerpo de sanitarios de tabique",
     "zonas": [
      "Z16",
@@ -27445,7 +26732,7 @@
     "id": "edificio-8-nucleo-oriente",
     "edificio": "edificio-8",
     "clase": "analogia",
-    "fuente": "Foto de testero con emblema en esiqie.ipn.mx, Instalaciones · OpenStreetMap (planta) · fotos y croquis del IPN de los edificios gemelos 1 a 5 de ESIME Zacatenco",
+    "fuente": "Foto de testero con emblema en esiqie.ipn.mx, Instalaciones; fotos del Edificio 6 vistas en Bing, sólo para mirar · OpenStreetMap (planta) · fotos y croquis del IPN de los edificios gemelos 1 a 5 de ESIME Zacatenco",
     "que": "Núcleo norte: escalera de dos tramos detrás de cancel y cuerpo de sanitarios de tabique",
     "zonas": [
      "Z26",
@@ -28365,7 +27652,7 @@
     "id": "edificio-8-anexo",
     "edificio": "edificio-8",
     "clase": "analogia",
-    "fuente": "Foto de testero con emblema en esiqie.ipn.mx, Instalaciones · OpenStreetMap (planta) · fotos y croquis del IPN de los edificios gemelos 1 a 5 de ESIME Zacatenco",
+    "fuente": "Foto de testero con emblema en esiqie.ipn.mx, Instalaciones; fotos del Edificio 6 vistas en Bing, sólo para mirar · OpenStreetMap (planta) · fotos y croquis del IPN de los edificios gemelos 1 a 5 de ESIME Zacatenco",
     "que": "Anexo sur de un nivel alto con patio interior, muros de tabique y ventana alta corrida",
     "zonas": [
      "Z17",
@@ -34777,29 +34064,49 @@
     ]
    },
    {
-    "id": "biblioteca-cubierta-central",
+    "id": "biblioteca-cuerpo-alto",
     "edificio": "biblioteca",
-    "clase": "ilustrativo",
-    "fuente": "Vista satelital de Google Maps, sólo para mirar, diciembre de 2026 · tamaño estimado dentro de la huella de OSM",
-    "que": "Paño rojizo al centro de la azotea parda",
+    "clase": "observado",
+    "fuente": "Vista satelital de Google Maps, sólo para mirar, diciembre de 2026 · tamaño y altura estimados dentro de la huella de OSM",
+    "que": "Cuerpo alto de techo rojo sobre la azotea rosada, con ventana corrida",
     "zonas": [
      "Z41"
     ],
     "marco": [
-     67.27934,
-     -52.77612,
-     -1.40336
+     79.2,
+     -62.8,
+     0.167
     ],
     "piezas": [
      [
       "c",
-      "losaRoja",
-      15.06,
-      12.41,
-      6.86,
-      12.65,
-      10.42,
-      0.35
+      "vidriado",
+      0,
+      0,
+      6.8,
+      10.8,
+      19.6,
+      1.5
+     ],
+     [
+      "c",
+      "vidrio",
+      0,
+      0,
+      7.25,
+      10.9,
+      19.7,
+      0.7
+     ],
+     [
+      "c",
+      "tejaRoja",
+      0,
+      0,
+      8.3,
+      11.6,
+      20.4,
+      0.22
      ]
     ]
    },
@@ -38670,6 +37977,421 @@
        0,
        2,
        -1.9
+      ]
+     ]
+    ]
+   },
+   {
+    "id": "cafeteria-6-techo-faldon",
+    "clase": "observado",
+    "fuente": "Vista satelital de Google Maps, sólo para mirar, diciembre de 2026 · tamaño y altura estimados",
+    "que": "Techo rojo de cuatro aguas de la cafetería 6",
+    "zonas": [
+     "Z30",
+     "Z35"
+    ],
+    "marco": [
+     -17.86793,
+     118.42526,
+     -1.37065
+    ],
+    "piezas": [
+     [
+      "k",
+      "tejaRoja",
+      0.53,
+      0.45,
+      3.5,
+      13.33,
+      0.45,
+      3.5,
+      0.06,
+      0.25
+     ],
+     [
+      "k",
+      "tejaRoja",
+      13.33,
+      0.45,
+      3.5,
+      13.33,
+      13.25,
+      3.5,
+      0.06,
+      0.25
+     ],
+     [
+      "k",
+      "tejaRoja",
+      13.33,
+      13.25,
+      3.5,
+      0.53,
+      13.25,
+      3.5,
+      0.06,
+      0.25
+     ],
+     [
+      "k",
+      "tejaRoja",
+      0.53,
+      13.25,
+      3.5,
+      0.53,
+      0.45,
+      3.5,
+      0.06,
+      0.25
+     ]
+    ]
+   },
+   {
+    "id": "cafeteria-6-techo",
+    "clase": "observado",
+    "fuente": "Vista satelital de Google Maps, sólo para mirar, diciembre de 2026 · tamaño y altura estimados",
+    "que": "Techo rojo de cuatro aguas de la cafetería 6",
+    "zonas": [
+     "Z35"
+    ],
+    "marco": [
+     -17.86793,
+     118.42526,
+     -0.58525
+    ],
+    "piezas": [
+     [
+      "t",
+      "tejaRoja",
+      9.75,
+      -0.06,
+      3.75,
+      9.05,
+      0.1,
+      2.1,
+      4
+     ]
+    ]
+   },
+   {
+    "id": "cafeteria-6-patio",
+    "clase": "observado",
+    "fuente": "Vista satelital de Google Maps, sólo para mirar, diciembre de 2026 · tamaño y altura estimados",
+    "que": "Patio de concreto alrededor de la cafetería 6",
+    "zonas": [
+     "Z30",
+     "Z35"
+    ],
+    "marco": [
+     -9.73,
+     112.9,
+     0.18
+    ],
+    "piezas": [
+     [
+      "s",
+      "pisoPatio",
+      [
+       [
+        -19,
+        -9.5
+       ],
+       [
+        12,
+        -9.5
+       ],
+       [
+        12,
+        8.6
+       ],
+       [
+        -19,
+        8.6
+       ]
+      ],
+      0.05,
+      0.06
+     ],
+     [
+      "c",
+      "junta",
+      -3.5,
+      -8,
+      0.07,
+      31,
+      0.05,
+      0.05,
+      [
+       1,
+       0,
+       1,
+       0,
+       6,
+       3
+      ]
+     ],
+     [
+      "c",
+      "junta",
+      -17.5,
+      -0.45,
+      0.07,
+      0.05,
+      18.1,
+      0.05,
+      [
+       10,
+       3
+      ]
+     ]
+    ]
+   },
+   {
+    "id": "edificio-6-toldos-sur",
+    "clase": "observado",
+    "fuente": "Vista satelital de Google Maps, sólo para mirar, diciembre de 2026 · tamaño y altura estimados",
+    "que": "Dos cubiertas pequeñas, clara y gris, pegadas a la fachada sur del Edificio 6",
+    "zonas": [
+     "Z30"
+    ],
+    "marco": [
+     -24,
+     100.6,
+     0.198
+    ],
+    "piezas": [
+     [
+      "c",
+      "laminaCrema",
+      0,
+      0,
+      2.9,
+      6,
+      2.6,
+      0.1
+     ],
+     [
+      "c",
+      "techoGris",
+      6.2,
+      0.1,
+      2.8,
+      5.6,
+      2.4,
+      0.1
+     ],
+     [
+      "c",
+      "acero",
+      -2.8,
+      1.2,
+      0,
+      0.1,
+      0.1,
+      2.9,
+      [
+       4,
+       3.9
+      ]
+     ]
+    ]
+   },
+   {
+    "id": "cafeteria-7-lamina",
+    "edificio": "cafeteria-7",
+    "clase": "observado",
+    "fuente": "Vista satelital de Google Maps, sólo para mirar, diciembre de 2026 · tamaño y altura estimados",
+    "que": "Lámina crema en forma de C por el poniente y las dos esquinas de la cafetería 7",
+    "zonas": [
+     "Z28",
+     "Z29"
+    ],
+    "marco": [
+     -9.8,
+     32.19,
+     0.21137
+    ],
+    "piezas": [
+     [
+      "c",
+      "laminaCrema",
+      0.6,
+      8.25,
+      3.78,
+      3.4,
+      18.11,
+      0.14
+     ],
+     [
+      "c",
+      "laminaCrema",
+      4.6,
+      0.5,
+      3.78,
+      4.8,
+      2.6,
+      0.14
+     ],
+     [
+      "c",
+      "laminaCrema",
+      4.2,
+      16.01,
+      3.78,
+      4,
+      2.6,
+      0.14
+     ]
+    ]
+   },
+   {
+    "id": "cafeteria-7-patio",
+    "clase": "observado",
+    "fuente": "Vista satelital de Google Maps, sólo para mirar, diciembre de 2026 · tamaño y altura estimados",
+    "que": "Piso de concreto entre el Edificio 7 y la cafetería",
+    "zonas": [
+     "Z28",
+     "Z33",
+     "Z34"
+    ],
+    "marco": [
+     -9.8,
+     32.19,
+     0.21137
+    ],
+    "piezas": [
+     [
+      "s",
+      "pisoPatio",
+      [
+       [
+        -1,
+        -6.2
+       ],
+       [
+        30.12,
+        -6.2
+       ],
+       [
+        30.12,
+        -0.4
+       ],
+       [
+        -1,
+        -0.4
+       ]
+      ],
+      0.05,
+      0.06
+     ]
+    ]
+   },
+   {
+    "id": "cafeteria-8-franjas",
+    "edificio": "cafeteria-8",
+    "clase": "observado",
+    "fuente": "Vista satelital de Google Maps, sólo para mirar, diciembre de 2026 · tamaño y altura estimados",
+    "que": "Franjas rosadas de lámina al poniente y al sur del techo rojo de la cafetería 8",
+    "zonas": [
+     "Z32"
+    ],
+    "marco": [
+     10.77687,
+     -36.55059,
+     0.18472
+    ],
+    "piezas": [
+     [
+      "c",
+      "rosaTecho",
+      1.6,
+      5.93,
+      3.78,
+      4,
+      13.05,
+      0.12
+     ],
+     [
+      "c",
+      "rosaTecho",
+      8.61,
+      10.65,
+      3.78,
+      10.01,
+      3.4,
+      0.12
+     ]
+    ]
+   },
+   {
+    "id": "cafeteria-8-patio",
+    "clase": "observado",
+    "fuente": "Vista satelital de Google Maps, sólo para mirar, diciembre de 2026 · tamaño y altura estimados",
+    "que": "Patio de losas de concreto entre el Edificio 8 y la cafetería",
+    "zonas": [
+     "Z27",
+     "Z32"
+    ],
+    "marco": [
+     10.77687,
+     -36.55059,
+     0.18472
+    ],
+    "piezas": [
+     [
+      "s",
+      "pisoPatio",
+      [
+       [
+        -22,
+        -8.6
+       ],
+       [
+        22.61,
+        -8.6
+       ],
+       [
+        22.61,
+        -0.4
+       ],
+       [
+        -22,
+        -0.4
+       ]
+      ],
+      0.05,
+      0.06
+     ],
+     [
+      "c",
+      "junta",
+      0.31,
+      -7.1,
+      0.07,
+      44.61,
+      0.05,
+      0.05,
+      [
+       1,
+       0,
+       1,
+       0,
+       2,
+       3
+      ]
+     ],
+     [
+      "c",
+      "junta",
+      -20.5,
+      -4.5,
+      0.07,
+      0.05,
+      8.2,
+      0.05,
+      [
+       14,
+       3
       ]
      ]
     ]
