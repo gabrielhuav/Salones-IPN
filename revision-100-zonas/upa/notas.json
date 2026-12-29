@@ -1,0 +1,302 @@
+{
+ "edificios": {
+  "norte-1": [
+   "Aulas norte 1: techo blanco largo; fachada de ladrillo naranja con columnas (fotos).",
+   "Sin cambio."
+  ],
+  "norte-2": [
+   "Aulas norte 2: techo blanco largo; fachada de ladrillo naranja con columnas (fotos).",
+   "Sin cambio."
+  ],
+  "norte-3": [
+   "Aulas norte 3: techo blanco largo; fachada de ladrillo naranja con columnas (fotos).",
+   "Sin cambio."
+  ],
+  "norte-4": [
+   "Aulas norte 4: techo blanco largo; fachada de ladrillo naranja con columnas (fotos).",
+   "Sin cambio."
+  ],
+  "norte-5": [
+   "Aulas norte 5: techo blanco largo; fachada de ladrillo naranja con columnas (fotos).",
+   "Sin cambio."
+  ],
+  "abanico-norte": [
+   "Abanico norte: techo blanco curvo, muro terracota y armaduras oscuras (fotos).",
+   "Sin cambio."
+  ],
+  "edificio-anular": [
+   "Edificio anular bajo de azotea clara, con patio de pasto.",
+   "Sin cambio."
+  ],
+  "abanico-sur": [
+   "Abanico sur de techo blanco curvo.",
+   "Sin cambio. Pendiente: su fachada; no hay foto y el modelo la deja como supuesta."
+  ],
+  "sur-1": [
+   "Edificio sur 1: barra larga de techo blanco.",
+   "Sin cambio. Pendiente: su fachada; no hay foto y el modelo la deja como supuesta."
+  ],
+  "sur-2": [
+   "Edificio sur 2: barra de techo blanco.",
+   "Sin cambio. Pendiente: su fachada; no hay foto y el modelo la deja como supuesta."
+  ],
+  "sur-3": [
+   "Edificio sur 3 de techo blanco, junto al bosque.",
+   "Sin cambio. Pendiente: su fachada; no hay foto y el modelo la deja como supuesta."
+  ],
+  "nave-poniente": [
+   "Nave poniente de techo blanco.",
+   "Sin cambio. Pendiente: su fachada; no hay foto y el modelo la deja como supuesta."
+  ],
+  "nave-oriente": [
+   "Nave oriente de techo blanco.",
+   "Sin cambio. Pendiente: su fachada; no hay foto y el modelo la deja como supuesta."
+  ],
+  "anexo-oriente": [
+   "Anexo bajo de techo blanco.",
+   "Sin cambio. Pendiente: su fachada; no hay foto y el modelo la deja como supuesta."
+  ]
+ },
+ "caminos": [],
+ "superficies": {},
+ "lugares": [
+  {
+   "punto": [
+    92,
+    150
+   ],
+   "poligono": [
+    [
+     32,
+     127
+    ],
+    [
+     152,
+     155
+    ],
+    [
+     143,
+     173
+    ],
+    [
+     40,
+     153
+    ]
+   ],
+   "nota": [
+    "Explanada de concreto con unos veinticinco autos en hileras.",
+    "Se añadieron autos ilustrativos en dos hileras. Pendiente: si es el estacionamiento anunciado."
+   ]
+  },
+  {
+   "punto": [
+    -202,
+    -160
+   ],
+   "poligono": [
+    [
+     -207,
+     -189
+    ],
+    [
+     -178,
+     -177
+    ],
+    [
+     -200,
+     -131
+    ],
+    [
+     -226,
+     -143
+    ]
+   ],
+   "nota": [
+    "Cancha de futbol 7 de pasto.",
+    "El tono se ajustó."
+   ]
+  },
+  {
+   "punto": [
+    -185,
+    -120
+   ],
+   "poligono": [
+    [
+     -171,
+     -156
+    ],
+    [
+     -120,
+     -105
+    ],
+    [
+     -160,
+     -85
+    ],
+    [
+     -211,
+     -92
+    ]
+   ],
+   "nota": [
+    "Campo de softbol con pasto y arcilla.",
+    "El tono se ajustó."
+   ]
+  },
+  {
+   "punto": [
+    -115,
+    -163
+   ],
+   "poligono": [
+    [
+     -130,
+     -186
+    ],
+    [
+     -88,
+     -170
+    ],
+    [
+     -101,
+     -138
+    ],
+    [
+     -141,
+     -158
+    ]
+   ],
+   "nota": [
+    "Cancha de usos múltiples de concreto.",
+    "Sin cambio."
+   ]
+  },
+  {
+   "punto": [
+    181,
+    112
+   ],
+   "poligono": [
+    [
+     168,
+     104
+    ],
+    [
+     199,
+     104
+    ],
+    [
+     199,
+     131
+    ],
+    [
+     168,
+     131
+    ]
+   ],
+   "nota": [
+    "Vagón naranja del Metro en exhibición.",
+    "Sin cambio."
+   ]
+  },
+  {
+   "punto": [
+    228,
+    16
+   ],
+   "poligono": [
+    [
+     208,
+     0
+    ],
+    [
+     236,
+     0
+    ],
+    [
+     236,
+     40
+    ],
+    [
+     208,
+     40
+    ]
+   ],
+   "nota": [
+    "Acceso con caseta junto a la carretera.",
+    "Sin cambio."
+   ]
+  },
+  {
+   "punto": [
+    140,
+    30
+   ],
+   "poligono": [
+    [
+     108,
+     -6
+    ],
+    [
+     165,
+     -6
+    ],
+    [
+     165,
+     60
+    ],
+    [
+     108,
+     60
+    ]
+   ],
+   "nota": [
+    "Pasto verde con andadores curvos entre los dos conjuntos.",
+    "El tono del pasto, que salía seco, se ajustó."
+   ]
+  },
+  {
+   "punto": [
+    -20,
+    80
+   ],
+   "poligono": [
+    [
+     -130,
+     30
+    ],
+    [
+     100,
+     30
+    ],
+    [
+     100,
+     130
+    ],
+    [
+     -130,
+     130
+    ]
+   ],
+   "nota": [
+    "Pasto y tierra alrededor de los edificios del sur.",
+    "El tono, que salía muy arenoso, se ajustó."
+   ]
+  }
+ ],
+ "arbolado": [
+  "Selva densa: el suelo no se ve desde arriba.",
+  "Sin cambio."
+ ],
+ "arboles": [
+  "Árboles sueltos sobre pasto.",
+  "El tono se ajustó."
+ ],
+ "claro": [
+  "Suelo despejado con pasto.",
+  "El tono se ajustó."
+ ],
+ "calle": [],
+ "zonas": {}
+}
