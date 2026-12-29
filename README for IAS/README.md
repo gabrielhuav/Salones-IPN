@@ -101,9 +101,9 @@ La lista completa está en [ci.yml](../.github/workflows/ci.yml).
 | ESIME Zacatenco | 121 zonas. Satélite: 115 visibles y 6 parciales. Street View: 2 visibles y 3 parciales, desde la avenida IPN. Fotos de Bing en lo importante. 4 con pendientes. | [Atlas](../revision-100-zonas/emz/index.html) |
 | ESIT Zacatenco | 139 zonas. Satélite: 126 visibles, 13 parciales. Street View: sin cobertura. 10 con pendientes. | [Atlas](../revision-100-zonas/eit/index.html) |
 | ESFM Zacatenco | 124 zonas. Satélite: 86 visibles, 38 parciales. Street View: 3 visibles y 3 parciales. 5 con pendientes. | [Atlas](../revision-100-zonas/efm/index.html) |
-| ESIA Zacatenco | 124 zonas. Satélite: 112 visibles, 12 parciales. Street View: 0 visibles y 5 parciales. 16 con pendientes. | [Atlas](../revision-100-zonas/eia/index.html) |
-| ENCB Zacatenco | 124 zonas. Satélite: 121 visibles, 3 parciales. Street View: 3 visibles y 2 parciales. 28 con pendientes. | [Atlas](../revision-100-zonas/enz/index.html) |
-| UPIEM | 124 zonas. Satélite: 117 visibles, 7 parciales. Street View: 3 visibles y 3 parciales. 5 con pendientes. | [Atlas](../revision-100-zonas/upm/index.html) |
+| ESIA Zacatenco | 124 zonas. Satélite: 112 visibles, 12 parciales. Street View: 0 visibles y 5 parciales. 10 con pendientes. | [Atlas](../revision-100-zonas/eia/index.html) |
+| ENCB Zacatenco | 124 zonas. Satélite: 121 visibles, 3 parciales. Street View: 3 visibles y 2 parciales. 13 con pendientes. | [Atlas](../revision-100-zonas/enz/index.html) |
+| UPIEM | 124 zonas. Satélite: 117 visibles, 7 parciales. Street View: 3 visibles y 3 parciales. 0 con pendientes. | [Atlas](../revision-100-zonas/upm/index.html) |
 
 ### Pendientes de ESCOM
 
@@ -130,8 +130,7 @@ La lista completa está en [ci.yml](../.github/workflows/ci.yml).
 
 ### Pendientes de ESIA, ENCB y UPIEM
 
-- ESIA: el ala oriente de Gobierno se añadió con largo estimado, hasta la quinta torre del Edificio principal. Falta confirmar su planta.
-- ESIA: Gestión Escolar parece tener forma de L con patio y el modelo la dibuja como rectángulo. Las canchas del norte tienen zonas anaranjadas y moradas.
+- ESIA: el ala oriente de Gobierno y el auditorio tienen largo estimado. Falta confirmar su planta.
 - ENCB: dos construcciones junto a los edificios 14 y 15 (`osm-overture-87e5141e` y `osm-overture-49b6c9a2`) parecen un jardín de piso rojizo. Quitarlas espera la palabra de Gabriel.
-- ENCB: los edificios 14 y 15 tienen un patio central que no se abre en el modelo. Al oriente hay vegetación densa donde el modelo pone pasto.
-- UPIEM y ENCB: faltan los cipreses de la orilla y el letrero de la reja.
+- ENCB: en fotos se ve una escalera curva de color coral; falta saber en qué ala del edificio Farmacia está.
+- UPIEM: no hay fotos de las fachadas de los módulos.
