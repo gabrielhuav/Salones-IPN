@@ -1,0 +1,21 @@
+{
+  "escuela": "ENBA",
+  "base": 100,
+  "zonas": 130,
+  "satelite": {
+    "visible": 128,
+    "parcial": 2,
+    "dudosa": 0,
+    "sin cobertura": 0
+  },
+  "street_view": {
+    "visible": 11,
+    "parcial": 3,
+    "dudosa": 0,
+    "sin cobertura": 116
+  },
+  "corregidas": 90,
+  "corregidas_forma": 69,
+  "corregidas_solo_tono": 21,
+  "pendientes": 17
+}

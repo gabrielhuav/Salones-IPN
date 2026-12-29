@@ -1,0 +1,117 @@
+{
+ "edificios": {
+  "almacen": [
+   "Almacén: techo pardo rojizo.",
+   "El techo salía naranja; el tono se ajustó."
+  ],
+  "aulas": [
+   "Aulas: techo pardo liso con dos tinacos.",
+   "El techo salía naranja; el tono se ajustó. Pendiente: la foto de su fachada es parcial."
+  ],
+  "biblioteca": [
+   "Biblioteca: techo pardo con una cubierta roja a dos aguas al centro.",
+   "Se añadió la cubierta roja con su canal; el tono se ajustó."
+  ],
+  "deporte": [
+   "Salón de deporte: construcción blanca chica al fondo de la explanada (foto).",
+   "Sin cambio."
+  ],
+  "gobierno": [
+   "Gobierno: techo pardo con tragaluces en sierra; muros blancos con columnas y remate guinda (foto).",
+   "Se añadieron los tragaluces; el tono se ajustó."
+  ],
+  "vigilancia": [
+   "Caseta junto a la entrada.",
+   "Sin cambio."
+  ]
+ },
+ "caminos": [],
+ "superficies": {
+  "estacionamiento": [
+   "Estacionamiento de adoquín y asfalto, con árboles.",
+   "Sin cambio."
+  ]
+ },
+ "lugares": [
+  {
+   "punto": [
+    -52,
+    76
+   ],
+   "poligono": [
+    [
+     -59,
+     70
+    ],
+    [
+     -54,
+     68
+    ],
+    [
+     -46,
+     86
+    ],
+    [
+     -50,
+     88
+    ]
+   ],
+   "nota": [
+    "Entrada con trabe de concreto y el nombre de la escuela, reja guinda y muro blanco con remate guinda y siglas (Street View).",
+    "Se añadieron la trabe con el nombre y el muro blanco con las siglas."
+   ]
+  },
+  {
+   "punto": [
+    -55.5,
+    62
+   ],
+   "nota": [
+    "Muro blanco con siglas junto a la entrada (Street View).",
+    "Se añadió el muro."
+   ]
+  },
+  {
+   "punto": [
+    -43.4,
+    56
+   ],
+   "nota": [
+    "Cuadro verde de punto de reunión en el estacionamiento.",
+    "Se añadió el cuadro."
+   ]
+  }
+ ],
+ "arbolado": "Copas densas: el suelo casi no se ve desde arriba.",
+ "arboles": "Árboles sueltos sobre pasto o tierra.",
+ "claro": "Suelo despejado: pasto, andador o pavimento, sin construcciones.",
+ "calle": [
+  {
+   "punto": [
+    -52,
+    76
+   ],
+   "radio": 9,
+   "vista": "C1",
+   "estado": "visible"
+  },
+  {
+   "punto": [
+    -54,
+    64
+   ],
+   "radio": 7,
+   "vista": "C1",
+   "estado": "visible"
+  },
+  {
+   "punto": [
+    -42,
+    88
+   ],
+   "radio": 9,
+   "vista": "C1"
+  }
+ ],
+ "zonas": {}
+}

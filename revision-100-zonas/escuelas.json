@@ -581,5 +581,57 @@
     "radio": 14
    }
   ]
+ },
+ "EMH": {
+  "nombre": "ENMyH",
+  "carpeta": "campus-enmyh",
+  "importantes": [
+   {
+    "nombre": "Edificio A y plazoleta",
+    "centro": [
+     52,
+     42
+    ],
+    "radio": 20
+   },
+   {
+    "nombre": "Entrada",
+    "centro": [
+     -88,
+     152
+    ],
+    "radio": 10
+   },
+   {
+    "nombre": "Biblioteca y Gimnasio",
+    "centro": [
+     -28,
+     82
+    ],
+    "radio": 13
+   }
+  ]
+ },
+ "EBA": {
+  "nombre": "ENBA",
+  "carpeta": "campus-enba",
+  "importantes": [
+   {
+    "nombre": "Entrada",
+    "centro": [
+     -50,
+     76
+    ],
+    "radio": 9
+   },
+   {
+    "nombre": "Biblioteca y explanada",
+    "centro": [
+     24,
+     -68
+    ],
+    "radio": 12
+   }
+  ]
  }
 }

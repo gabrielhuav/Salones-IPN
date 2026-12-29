@@ -650,14 +650,14 @@ Cada fila conserva la numeración del registro original. Se cuentan los centros 
 | Z11 | — | 4 | — |
 | Z12 | — | 7 | — |
 | Z13 | — | 2 | — |
-| Z14 | — | 0 | — |
+| Z14 | aulas-30 | 0 | — |
 | Z15 | aulas-31, aulas-32 | 2 | — |
 | Z16 | — | 5 | — |
 | Z17 | — | 10 | — |
 | Z18 | — | 0 | — |
 | Z19 | — | 0 | — |
 | Z20 | — | 7 | — |
-| Z21 | — | 3 | — |
+| Z21 | — | 2 | — |
 | Z22 | cafeteria | 2 | — |
 | Z23 | — | 5 | — |
 | Z24 | — | 0 | — |
