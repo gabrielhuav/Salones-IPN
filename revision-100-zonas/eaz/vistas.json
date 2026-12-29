@@ -1,0 +1,53 @@
+{
+ "consulta": "2026-12-29",
+ "satelite": {
+  "imagen": "Airbus, 2026, en Google Maps",
+  "alto_m": 127,
+  "vistas": {
+   "S1": [
+    19.489881,
+    -99.174714
+   ],
+   "S2": [
+    19.488803,
+    -99.174667
+   ],
+   "S3": [
+    19.489971,
+    -99.17338
+   ]
+  },
+  "nota": "Cada vista abarca 127 m; la entrada, el patio de la torre y el jardín al sur del Edificio 1 se vieron también a la mitad de altura."
+ },
+ "calle": {
+  "C1": {
+   "punto": [
+    19.490603,
+    -99.1743075
+   ],
+   "rumbo": 200,
+   "fecha": "2025-01",
+   "tipo": "Street View"
+  },
+  "C2": {
+   "punto": [
+    19.4905978,
+    -99.1746613
+   ],
+   "rumbo": 185,
+   "fecha": "2025-01",
+   "tipo": "Street View"
+  }
+ },
+ "sin_cobertura": [],
+ "nota": "Street View desde la calzada del norte; los puestos tapan parte de la reja.",
+ "fotos": [
+  {
+   "sitio": "Bing Imágenes",
+   "busqueda": "ESIME Azcapotzalco IPN edificio entrada fachada",
+   "fecha": "2026-12-29",
+   "se_vio": "Portada de la entrada, letras del jardín, Edificio 10 con mural y muro con el nombre de la escuela",
+   "uso": "sólo para mirar; no se guardan"
+  }
+ ]
+}

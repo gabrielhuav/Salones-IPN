@@ -679,5 +679,97 @@
     "radio": 14
    }
   ]
+ },
+ "EAZ": {
+  "nombre": "ESIME Azcapotzalco",
+  "carpeta": "campus-esime-azcapotzalco",
+  "importantes": [
+   {
+    "nombre": "Entrada principal",
+    "centro": [
+     -36,
+     -128
+    ],
+    "radio": 13
+   },
+   {
+    "nombre": "Patio de la torre",
+    "centro": [
+     -72,
+     -115
+    ],
+    "radio": 12
+   },
+   {
+    "nombre": "Edificio 1 y su plaza",
+    "centro": [
+     30,
+     -98
+    ],
+    "radio": 17
+   },
+   {
+    "nombre": "Edificio 10",
+    "centro": [
+     -85,
+     72
+    ],
+    "radio": 14
+   },
+   {
+    "nombre": "Patio entre 5 y 6",
+    "centro": [
+     -20,
+     68
+    ],
+    "radio": 12
+   }
+  ]
+ },
+ "ECU": {
+  "nombre": "ESIME Culhuacán",
+  "carpeta": "campus-esime-culhuacan",
+  "importantes": [
+   {
+    "nombre": "Plaza cívica y Gobierno",
+    "centro": [
+     76,
+     198
+    ],
+    "radio": 24
+   },
+   {
+    "nombre": "Biblioteca y jardín",
+    "centro": [
+     0,
+     52
+    ],
+    "radio": 18
+   },
+   {
+    "nombre": "Entrada de Santa Ana",
+    "centro": [
+     26,
+     222
+    ],
+    "radio": 12
+   },
+   {
+    "nombre": "Alberca y canchas",
+    "centro": [
+     -22,
+     -70
+    ],
+    "radio": 20
+   },
+   {
+    "nombre": "Cafetería",
+    "centro": [
+     66,
+     124
+    ],
+    "radio": 14
+   }
+  ]
  }
 }

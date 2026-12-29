@@ -6,7 +6,8 @@ La app muestra ESIME Azcapotzalco en las vistas Mapa, 2D y 3D, sin rutas ni cám
 
 - **Geometría.** Huellas, superficies, caminos y árboles de OpenStreetMap, extracto con base del 2026-12-16. Datos bajo ODbL 1.0, © colaboradores de OpenStreetMap. [Extracto](osm.json) · [Licencia](https://www.openstreetmap.org/copyright).
 - **Identificación.** OSM nombra los edificios con la misma numeración del croquis (1 a 6, 8 y 10). Las posiciones relativas coinciden: 4 y 10 contiguos, 5 y 6 junto a ellos, el 1 en un extremo y Posgrado en su propio predio.
-- **Imagen aérea.** Esri World Imagery (Esri, Maxar, Earthstar Geographics), z19, consulta del 2026-12-23. Se estiman 281 árboles, las manchas de pasto y pavimento y el tono de 10 azoteas. Son estimaciones. La imagen no se guarda. [Datos derivados](referencia-aerea.json).
+- **Imagen aérea.** Esri World Imagery (Esri, Maxar, Earthstar Geographics), z19, consulta del 2026-12-23. Se estiman 282 árboles, las manchas de pasto y pavimento y el tono de 11 azoteas. Son estimaciones. La imagen no se guarda. [Datos derivados](referencia-aerea.json).
+- **Detalle.** Detalle de la ESIME Azcapotzalco: andadores lavanda, letras de la escuela, mural del Edificio 10 y cruce amarillo. [Piezas y fuente de cada una](detalle-50-zonas.json).
 - **Alturas.** Entrepiso estimado de 3.4 m, el mismo que ESCOM. Cada construcción indica de dónde sale su número de niveles.
 - **Georreferencia.** Proyección local equirectangular con origen en 19.489207, -99.1742378. El plano y el GLB comparten el mismo encuadre. El contraste aéreo permite estimar acabados y vegetación. La precisión de las huellas depende de la cartografía de origen y falta comprobarla en campo.
 - **Puertas.** 6 accesos con reja abierta, 4 casetas y 10 vigilantes ilustrativos; su lugar es aproximado. [Criterio](../generador-planteles/README.md#rejas-puertas-y-vigilancia).

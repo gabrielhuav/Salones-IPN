@@ -450,12 +450,14 @@ export function detallarEsimeAzcapotzalco(mundo, maqueta, {material}) {
       {
         for (let k = 0; k < 3; k++) G.caja('Escalones_acceso_principal', C.concretoClaro, F, -w + 0.3, w - 0.3, 1.2 + k * 0.4, 9.2, 0.1 + k * 0.0 + k * 0.12, 0.1 + (k + 1) * 0.12);
         const y = 0.46;
-        for (const s of [-1, 1]) { const u0 = s < 0 ? -9 : 2.6, u1 = s < 0 ? -2.6 : 9; G.caja('Muro_acceso_principal', C.blanco, F, u0, u1, 7.6, 7.95, 0, 3.4); }
-        G.caja('Losa_acceso_principal', C.blanco, F, -3.4, 3.4, 5.8, 8.9, 3.0, 3.35); for (const u of [-3.1, 3.1]) G.caja('Columnas_acceso_principal', C.guinda, F, u - 0.14, u + 0.14, 6, 6.28, 0, 3.0);
+        for (const s of [-1, 1]) { const u0 = s < 0 ? -9 : 2.6, u1 = s < 0 ? -2.6 : 9; G.caja('Muro_acceso_principal', C.blanco, F, u0, u1, 7.6, 7.95, 0, 4.1); }
+        // Portada blanca corrida con el nombre completo sobre el vano (foto) y cubierta clara detrás (vista satelital).
+        G.caja('Dintel_acceso_principal', C.blanco, F, -2.6, 2.6, 7.6, 7.95, 2.75, 4.1);
+        G.caja('Losa_acceso_principal', '#cdbf9f', F, -4.6, 4.6, 7.95, 13.4, 3.0, 3.2); for (const u of [-4.2, 4.2]) G.caja('Columnas_acceso_principal', C.guinda, F, u - 0.1, u + 0.1, 12.9, 13.1, 0, 3.0);
         for (let k = 0; k < 4; k++) { const u = -2 + k * 1.33; G.caja('Torniquetes', C.aluminio, F, u - 0.12, u + 0.12, 7.1, 8.3, y, y + 1); if (k < 3) G.caja('Torniquetes_brazo', C.gris, F, u + 0.12, u + 0.7, 7.66, 7.72, y + 0.8, y + 0.86); }
         G.caja('Jardinera_acceso', C.guinda, F, 3.9, 8.8, 5.4, 7.5, 0, 0.6); G.caja('Tierra_jardinera', '#6d5843', F, 4.05, 8.65, 5.55, 7.35, 0.6, 0.64);
         for (let k = 0; k < 9; k++) { const [x, z] = F.p(4.5 + k * 0.48, 6 + (k % 3) * 0.45); G.cilindro('Cactus', '#4f7a4b', x, z, 0.13, 0.11, 0.62, 1.7 + (k * 5 % 4) * 0.35, 7); }
-        gx.add(rotulo('Rotulo_acceso_principal', texto(['ESIME AZCAPOTZALCO'], {ancho: 1024, alto: 128, color: C.guinda}), 5.6, 0.7, F.p(-5.8, 7.55), 2.5, N.map(q => -q)));
+        gx.add(rotulo('Rotulo_acceso_principal', texto(['INSTITUTO POLITÉCNICO NACIONAL', 'ESCUELA SUPERIOR DE INGENIERÍA MECÁNICA Y ELÉCTRICA', 'UNIDAD AZCAPOTZALCO'], {ancho: 1600, alto: 220, color: '#33363a'}), 9.4, 1.25, F.p(0, 7.55), 3.42, N.map(q => -q)));
       }
     }
     // Letrero grande sobre Granjas.

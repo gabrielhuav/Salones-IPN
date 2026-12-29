@@ -481,9 +481,9 @@ export function patio(obra, id, M, [a, b, c, d], meta, {juntas = 0, mat = 'pisoP
   if (libre) for (let u = a + 3; u < b - 2; u += 6) for (let v = c + 3; v < d - 2; v += 6) { const [x, z] = aMundo(M, u, v); obra.claros.push([x - 3.2, z - 3.2, x + 3.2, z + 3.2]); }
 }
 
-/** Letras de bloque para plazas (E S T I P N): trazos rectos de grueso g que miran hacia `d` sobre el eje dado ('u' o 'v'). */
+/** Letras de bloque para plazas (E S T I P N M): trazos rectos de grueso g que miran hacia `d` sobre el eje dado ('u' o 'v'). */
 export function letrasBloque(texto, {u = 0, v = 0, y = 0.1, alto = 1.8, ancho = 1.1, paso = 1.45, g = 0.32, fondo = 0.4, eje = 'u', sentido = 1, material = 'blanco'} = {}) {
-  const T = {I: [[0, 0, 0, 1]], P: [[0, 0, 0, 1], [0, 1, 1, 1], [0, 0.45, 1, 0.45], [1, 0.45, 1, 1]], N: [[0, 0, 0, 1], [1, 0, 1, 1], [0, 1, 1, 0]], E: [[0, 0, 0, 1], [0, 0, 1, 0], [0, 0.5, 0.85, 0.5], [0, 1, 1, 1]], S: [[0, 0, 1, 0], [1, 0, 1, 0.5], [0, 0.5, 1, 0.5], [0, 0.5, 0, 1], [0, 1, 1, 1]], T: [[0, 1, 1, 1], [0.5, 0, 0.5, 1]]}, w = ancho - g, h = alto - g;
+  const T = {I: [[0, 0, 0, 1]], P: [[0, 0, 0, 1], [0, 1, 1, 1], [0, 0.45, 1, 0.45], [1, 0.45, 1, 1]], M: [[0, 0, 0, 1], [1, 0, 1, 1], [0, 1, 0.5, 0.4], [0.5, 0.4, 1, 1]], N: [[0, 0, 0, 1], [1, 0, 1, 1], [0, 1, 1, 0]], E: [[0, 0, 0, 1], [0, 0, 1, 0], [0, 0.5, 0.85, 0.5], [0, 1, 1, 1]], S: [[0, 0, 1, 0], [1, 0, 1, 0.5], [0, 0.5, 1, 0.5], [0, 0.5, 0, 1], [0, 1, 1, 1]], T: [[0, 1, 1, 1], [0.5, 0, 0.5, 1]]}, w = ancho - g, h = alto - g;
   return [...texto].flatMap((c, i) => (T[c] ?? []).map(([a, b, p, q]) => {
     const s = t => sentido * (i * paso + (c === 'I' ? 0.5 : t) * w), P = (t, k) => eje === 'u' ? [u + s(t), v, y + k * h] : [u, v + s(t), y + k * h], A = P(a, b), B = P(p, q);
     if (a === p) return eje === 'u' ? ['c', material, A[0], v, y + b * h, g, fondo, (q - b) * h + g] : ['c', material, u, A[1], y + b * h, fondo, g, (q - b) * h + g];

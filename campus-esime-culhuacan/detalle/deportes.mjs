@@ -101,6 +101,9 @@ export default function zonasDeportes() {
       z.losa('sintetico', 0.172, recortar(encoger(pista, 9.4), r(-33.6, 0, 33.6, 58.4)));
       for (const u of [-W2, W2]) campo.linea(z, 'linea', y, u, 0, u, v(L2), 0.35);
       campo.linea(z, 'linea', y, -W2, v(L2), W2, v(L2), 0.35);
+      // Marco gris alrededor del campo (Google Maps, sólo para mirar, diciembre de 2026).
+      for (const u of [-W2 - 1.35, W2 + 1.35]) campo.linea(z, 'adoquinGris', 0.19, u, 0, u, v(L2 + 2.4), 2.2);
+      campo.linea(z, 'adoquinGris', 0.189, -W2 - 0.3, v(L2 + 1.35), W2 + 0.3, v(L2 + 1.35), 2.2);
       for (let k = s < 0 ? 0 : 1; k <= 10; k++) { const d = k * 4.572; campo.linea(z, 'linea', y, -W2, v(d), W2, v(d), k === 10 ? 0.2 : 0.11); }
       for (let k = 1; k < 50; k++) { if (k % 5 === 0) continue; const d = k * 0.9144; for (const u of [-W2 + 0.5, -6.1, 6.1, W2 - 0.5]) campo.linea(z, 'linea', y, u - 0.3, v(d), u + 0.3, v(d), 0.09); }
       // Números cada diez yardas, orientados hacia cada banda.
@@ -166,7 +169,7 @@ export default function zonasDeportes() {
     const rect = m.rect(0, 0, W, L);
     z.losa('losaClara', 0.18, m.rect(-5.4, -4, W + 3.4, L + 2.2), [rect]); z.losa('agua', 0.185, rect);
     for (const [u0, v0, u1, v1] of [[-0.4, -0.4, W + 0.4, 0], [-0.4, L, W + 0.4, L + 0.4], [-0.4, 0, 0, L], [W, 0, W + 0.4, L]]) m.caja(z, 'blanco', u0, v0, u1, v1, 0, 0.3);
-    for (let k = 1; k < 6; k++) { m.linea(z, 'vidrioAzul', 0.21, k * W / 6 - W / 12, 1.4, k * W / 6 - W / 12, L - 1.4, 0.22); for (let v = 0.6; v < L - 0.5; v += 1.7) m.caja(z, k % 2 ? 'rojo' : 'blanco', k * W / 6 - 0.06, v, k * W / 6 + 0.06, v + 1.1, 0.186, 0.08); }
+    // Agua verde oscura y sin corcheras (Google Maps, sólo para mirar, diciembre de 2026).
     for (let k = 0; k < 6; k++) { const u = (k + 0.5) * W / 6; m.caja(z, 'blanco', u - 0.28, -1.15, u + 0.28, -0.45, 0.16, 0.55); m.caja(z, 'acrilico', u - 0.28, -1.15, u + 0.28, -0.45, 0.71, 0.05); }
     for (const [u, v] of [[-0.15, 3], [-0.15, 21], [W + 0.15, 3], [W + 0.15, 21]]) for (const d of [0, 0.55]) { z.barra('metal', m.P3(u, 0.2, v + d), m.P3(u, 1.05, v + d), 0.06); z.barra('metal', m.P3(u, 1.05, v + d), m.P3(u > 0 ? u - 0.6 : u + 0.6, 0.35, v + d), 0.06); }
     // Silla de salvavidas y bancas.

@@ -1,0 +1,418 @@
+{
+ "edificios": {
+  "edificio-10": [
+   "Biblioteca: techo pardo rosado con dos cubiertas oscuras de cristal y ductos claros.",
+   "El techo salía más naranja; el tono se ajustó."
+  ],
+  "osm-way-80893856": [
+   "Gobierno: techo pardo rosado con patio y volumen alto al oriente; frente a la plaza con bandas de cristal oscuro y aletas blancas, y testero sur blanco con escudo (foto).",
+   "Se rehízo la fachada de la plaza y el testero sur; el tono del techo se ajustó. Pendiente: las fachadas norte y oriente, sin foto."
+  ],
+  "osm-way-174786397": [
+   "Edificio 3: techo pardo rosado con tres cuerpos de escalera al sur.",
+   "El techo salía más naranja; el tono se ajustó."
+  ],
+  "osm-way-174786398": [
+   "Edificio 2: techo pardo rosado con tres cuerpos de escalera al sur.",
+   "El techo salía más naranja; el tono se ajustó."
+  ],
+  "osm-way-174786399": [
+   "Edificio 1: techo pardo rosado; testero blanco con el nombre en verde (foto).",
+   "El techo salía más naranja; el tono se ajustó."
+  ],
+  "osm-way-174786400": [
+   "Gimnasio: techo claro con domos en cuadrícula.",
+   "Sin cambio."
+  ],
+  "osm-way-174786403": [
+   "Vestidores de la alberca: techo claro.",
+   "Sin cambio."
+  ],
+  "osm-way-174786404": [
+   "Laboratorios ligeros: techo pardo rosado, largo y angosto.",
+   "El techo salía más naranja; el tono se ajustó."
+  ],
+  "osm-way-627699231": [
+   "Laboratorios pesados: nave con franjas claras y oscuras de tragaluces.",
+   "Sin cambio."
+  ],
+  "osm-way-174786405": [
+   "Recursos materiales: construcción baja junto a tres naves blancas.",
+   "Sin cambio."
+  ],
+  "osm-way-174786406": [
+   "Cafetería: techo plegado rojo.",
+   "El rojo salía muy vivo; el tono se ajustó."
+  ],
+  "osm-way-174786402": [
+   "Centro de un nivel con techo pardo rosado.",
+   "El techo salía más naranja; el tono se ajustó."
+  ],
+  "osm-way-526167596": [
+   "Construcción chica de techo azul gris junto al jardín.",
+   "Sin cambio. Pendiente: su uso."
+  ],
+  "osm-way-527530188": [
+   "Construcción chica junto a los laboratorios.",
+   "Sin cambio. Pendiente: su uso."
+  ],
+  "osm-way-527530189": [
+   "Construcción chica junto a los laboratorios.",
+   "Sin cambio. Pendiente: su uso."
+  ]
+ },
+ "caminos": [],
+ "superficies": {
+  "estacionamiento": [
+   "Estacionamiento de asfalto oscuro con hileras de árboles.",
+   "El asfalto salía casi blanco; el tono se ajustó."
+  ],
+  "pista": [
+   "Pista de tartán rojiza parda.",
+   "El tono se ajustó."
+  ],
+  "cancha": [
+   "Canchas moradas con zonas rojizas.",
+   "Salían azules; el tono se ajustó."
+  ],
+  "alberca": [
+   "Alberca con el agua verde oscura y sin corcheras.",
+   "Salía turquesa y con corcheras; se quitó el dibujo de los carriles y el tono se ajustó."
+  ]
+ },
+ "lugares": [
+  {
+   "punto": [
+    -93,
+    -104
+   ],
+   "poligono": [
+    [
+     -117,
+     -163
+    ],
+    [
+     -59,
+     -159
+    ],
+    [
+     -68,
+     -42
+    ],
+    [
+     -124,
+     -47
+    ]
+   ],
+   "nota": [
+    "Campo de futbol americano de pasto sintético verde oscuro, con un marco gris alrededor.",
+    "Se añadió el marco gris; el tono se ajustó."
+   ]
+  },
+  {
+   "punto": [
+    -22,
+    -110
+   ],
+   "poligono": [
+    [
+     -36,
+     -131
+    ],
+    [
+     -19,
+     -130
+    ],
+    [
+     -3,
+     -100
+    ],
+    [
+     -4,
+     -72
+    ],
+    [
+     -38,
+     -74
+    ]
+   ],
+   "nota": [
+    "Tres canchas moradas con zonas rojizas.",
+    "Salían azules; el tono se ajustó."
+   ]
+  },
+  {
+   "punto": [
+    10,
+    -52
+   ],
+   "poligono": [
+    [
+     4,
+     -66
+    ],
+    [
+     19,
+     -64
+    ],
+    [
+     17,
+     -40
+    ],
+    [
+     2,
+     -42
+    ]
+   ],
+   "nota": [
+    "Cancha chica morada junto a la alberca.",
+    "Salía azul; el tono se ajustó."
+   ]
+  },
+  {
+   "punto": [
+    -29,
+    -52
+   ],
+   "poligono": [
+    [
+     -38,
+     -66
+    ],
+    [
+     -20,
+     -66
+    ],
+    [
+     -21,
+     -36
+    ],
+    [
+     -40,
+     -37
+    ]
+   ],
+   "nota": [
+    "Alberca con el agua verde oscura.",
+    "Se quitó el dibujo de los carriles; el tono se ajustó."
+   ]
+  },
+  {
+   "punto": [
+    -8,
+    8
+   ],
+   "poligono": [
+    [
+     -46,
+     -2
+    ],
+    [
+     26,
+     -2
+    ],
+    [
+     26,
+     38
+    ],
+    [
+     -46,
+     32
+    ]
+   ],
+   "nota": [
+    "Campo de tierra y pasto seco entre dos hileras de lonas blancas.",
+    "El tono se ajustó."
+   ]
+  },
+  {
+   "punto": [
+    30,
+    20
+   ],
+   "nota": [
+    "Lonas blancas junto al andador principal.",
+    "Sin cambio."
+   ]
+  },
+  {
+   "punto": [
+    62,
+    196
+   ],
+   "poligono": [
+    [
+     45,
+     172
+    ],
+    [
+     81,
+     175
+    ],
+    [
+     78,
+     214
+    ],
+    [
+     44,
+     216
+    ]
+   ],
+   "nota": [
+    "Plaza cívica de adoquín gris con astas y letras metálicas grandes de la escuela (foto).",
+    "Se añadieron las letras. Pendiente: su lugar exacto."
+   ]
+  },
+  {
+   "punto": [
+    73,
+    182
+   ],
+   "nota": [
+    "Jardín con escultura junto a Gobierno.",
+    "Sin cambio."
+   ]
+  },
+  {
+   "punto": [
+    92,
+    222
+   ],
+   "nota": [
+    "Dos cubiertas blancas al sur de Gobierno.",
+    "Sin cambio."
+   ]
+  },
+  {
+   "punto": [
+    32,
+    150
+   ],
+   "poligono": [
+    [
+     24,
+     -10
+    ],
+    [
+     42,
+     -10
+    ],
+    [
+     40,
+     228
+    ],
+    [
+     14,
+     228
+    ]
+   ],
+   "nota": [
+    "Andador principal techado, de color pardo rojizo.",
+    "Salía naranja; el tono se ajustó."
+   ]
+  },
+  {
+   "punto": [
+    -90,
+    92
+   ],
+   "nota": [
+    "Andador techado entre los laboratorios y el Edificio 3.",
+    "El tono se ajustó."
+   ]
+  },
+  {
+   "punto": [
+    -90,
+    142
+   ],
+   "nota": [
+    "Andador techado entre los laboratorios y el Edificio 2.",
+    "El tono se ajustó."
+   ]
+  },
+  {
+   "punto": [
+    80,
+    150
+   ],
+   "nota": [
+    "Andador techado hacia Cafetales.",
+    "El tono se ajustó."
+   ]
+  },
+  {
+   "punto": [
+    -54,
+    165
+   ],
+   "nota": [
+    "Construcción blanca chica entre los edificios 1 y 2.",
+    "Sin cambio. Pendiente: su uso."
+   ]
+  },
+  {
+   "punto": [
+    -96,
+    205
+   ],
+   "nota": [
+    "Cajones con rayas amarillas para motos.",
+    "Sin cambio."
+   ]
+  },
+  {
+   "punto": [
+    -126,
+    28
+   ],
+   "nota": [
+    "Tres naves blancas alargadas.",
+    "Sin cambio."
+   ]
+  },
+  {
+   "punto": [
+    26,
+    230
+   ],
+   "nota": [
+    "Entrada de Santa Ana con reja guinda y siglas (Street View).",
+    "Sin cambio."
+   ]
+  }
+ ],
+ "arbolado": "Copas densas: el suelo casi no se ve desde arriba.",
+ "arboles": "Árboles sueltos sobre pasto o tierra.",
+ "claro": "Suelo despejado: pasto, andador o pavimento, sin construcciones.",
+ "calle": [
+  {
+   "punto": [
+    54,
+    232
+   ],
+   "radio": 16,
+   "vista": "C1",
+   "estado": "visible"
+  },
+  {
+   "punto": [
+    24,
+    228
+   ],
+   "radio": 12,
+   "vista": "C1",
+   "estado": "parcial"
+  },
+  {
+   "punto": [
+    80,
+    222
+   ],
+   "radio": 14,
+   "vista": "C1",
+   "estado": "parcial"
+  }
+ ],
+ "zonas": {}
+}

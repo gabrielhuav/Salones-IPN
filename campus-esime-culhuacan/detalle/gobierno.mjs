@@ -17,7 +17,14 @@ export default function zonasGobierno() {
       q.caja(z, 'blanco', -0.2, dir > 0 ? v - 0.25 : v - 0.5, largo + 0.2, dir > 0 ? v + 0.5 : v + 0.25, H - 0.35, 1.05);
       q.caja(z, 'guinda', -0.25, dir > 0 ? v - 0.28 : v - 0.55, largo + 0.25, dir > 0 ? v + 0.55 : v + 0.28, H + 0.7, 0.16);
     };
-    cara(m, L, 0, -1); cara(m, L, D, 1); cara(O, D, 0, 1, 1);
+    cara(m, L, 0, -1); cara(m, L, D, 1, 0, 14.6);
+    // Testero sur: primer tramo ciego y blanco junto a la plaza (foto); el escudo sólo se indica con un disco dorado.
+    m.caja(z, 'blanco', -0.2, D, 14, D + 0.56, 0, H + 0.7); z.barra('bordillo', m.P3(3.2, H - 2.6, D + 0.5), m.P3(3.2, H - 2.6, D + 0.66), 1.7);
+    // Frente a la plaza: bandas corridas de cristal oscuro con aletas blancas delgadas y columnas verdes en la planta baja (foto).
+    for (let i = 1; i < 4; i++) { O.pano(z, 'vidrioOscuro', 0.4, 0.06, D - 0.4, 0.06, i * PISO + 0.62, i * PISO + 3.05); for (let u = 0.4; u <= D - 0.3; u += 1.24) O.caja(z, 'blanco', u - 0.05, 0, u + 0.05, 0.36, i * PISO + 0.3, 2.8); }
+    for (let i = 1; i <= 4; i++) O.caja(z, 'blanco', -0.2, -0.25, D + 0.2, 0.42, i * PISO - 0.38, i === 4 ? 1.08 : 0.98);
+    O.caja(z, 'guinda', -0.25, -0.28, D + 0.25, 0.48, H + 0.7, 0.16); O.pano(z, 'oscuro', 0.4, 0.04, D - 0.4, 0.04, 0.1, 3);
+    for (let u = 0.5; u < D; u += 5.2) O.caja(z, 'verdeFarol', u - 0.22, 0.02, u + 0.22, 0.5, 0, 3.05);
     // Planta baja poniente con acceso principal hacia la plaza (posición aproximada).
     ventanaCorrida(z, O, 1.2, 11, 0, 1, 0.85, 2.95, {vidrio: 'vidrioAzul', modulo: 1.6, hojas: false}); ventanaCorrida(z, O, 21, D - 1.2, 0, 1, 0.85, 2.95, {vidrio: 'vidrioAzul', modulo: 1.6, hojas: false});
     O.pano(z, 'puerta', 12.4, 0.09, 19.6, 0.09, 0.3, 2.95); for (let u = 12.4; u <= 19.7; u += 1.2) O.pano(z, 'marco', u - 0.04, 0.13, u + 0.04, 0.13, 0.3, 2.95);

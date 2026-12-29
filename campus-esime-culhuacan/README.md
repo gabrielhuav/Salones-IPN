@@ -4,6 +4,8 @@ Abrir [el visor de instalaciones](index.html) para ubicar los diez edificios num
 
 El [contraste de 100 zonas](CONTRASTE_MAPS_100_ZONAS.md) relaciona los sectores con el pin de la escuela, fotos históricas y publicaciones del IPN. Las fichas de las canchas recogen su reubicación documentada en marzo de 2026.
 
+La [revisión de 127 zonas](../revision-100-zonas/ecu/registro.csv) del 29 de diciembre de 2026 comparó el modelo con la vista satelital de Google Maps y con Street View donde lo hay, sólo para mirar.
+
 ## Fuente y trazado
 
 Instituto Politécnico Nacional, ESIME Unidad Culhuacán. *Instalaciones*. Lámina sin fecha impresa visible, consultada el 4 de diciembre de 2026. [Página institucional](https://www.esimecu.ipn.mx/conocenos/instalaciones.html) · [Croquis e índice de edificios](https://esimecu.ipn.mx/assets/files/esimecu/img/B-Conocenos/B4-Instalaciones/instalaciones.jpeg).

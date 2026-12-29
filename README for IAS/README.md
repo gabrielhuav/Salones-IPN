@@ -85,7 +85,7 @@ node verificar-planteles-ipn.mjs
 node campus-zacatenco/verificar-rutas.mjs
 node generador-planteles/zonas-moviles.mjs --comprobar
 node generador-planteles/contraste-zonas.mjs --comprobar
-node revision-100-zonas/registro.mjs ESC EQE EMZ EIT EFM EIA ENZ UPM ECS ENS EME EEO ESN CST ETI ETU EMH EBA EMT --comprobar
+node revision-100-zonas/registro.mjs ESC EQE EMZ EIT EFM EIA ENZ UPM ECS ENS EME EEO ESN CST ETI ETU EMH EBA EMT EAZ ECU --comprobar
 node sitio-web/construir.mjs
 node sitio-web/verificar.mjs
 ```
@@ -115,6 +115,8 @@ La lista completa está en [ci.yml](../.github/workflows/ci.yml).
 | ENMyH | 123 zonas. Satélite: 120 visibles, 3 parciales. Street View: 2 visibles y 3 parciales. 12 con pendientes. | [Atlas](../revision-100-zonas/emh/index.html) |
 | ENBA | 130 zonas. Satélite: 128 visibles, 2 parciales. Street View: 11 visibles y 3 parciales. 17 con pendientes. | [Atlas](../revision-100-zonas/eba/index.html) |
 | ESIME Ticomán | 133 zonas. Satélite: 129 visibles, 4 parciales. Street View: 1 visibles y 1 parciales. 29 con pendientes. | [Atlas](../revision-100-zonas/emt/index.html) |
+| ESIME Azcapotzalco | 118 zonas. Satélite: 115 visibles, 3 parciales. Street View: 2 visibles y 4 parciales. 13 con pendientes. | [Atlas](../revision-100-zonas/eaz/index.html) |
+| ESIME Culhuacán | 127 zonas. Satélite: 126 visibles, 1 parciales. Street View: 1 visibles y 4 parciales. 16 con pendientes. | [Atlas](../revision-100-zonas/ecu/index.html) |
 
 ### Pendientes de ESCOM
 
@@ -175,3 +177,9 @@ Resuelto con la palabra de Gabriel el 29 de diciembre de 2026: el puente del Edi
 - ENBA: fachada de Aulas, con foto sólo parcial.
 - EST: fachada del Edificio B, largo exacto de los patios del Edificio A, uso del piso terracota y de cuatro construcciones junto al lindero, y trazo del paso techado de la entrada.
 - ESIME: puerta peatonal de calzada Ticomán (la tapa un arbusto), fachadas de C, F, G y H, cuál edificio lleva la línea verde, uso de tres módulos blancos y del terreno rojizo junto a la cancha, y las piezas sueltas alrededor del 727. Sus edificios se dibujan en `campus-esime-ticoman/arquitectura.mjs`; `detalle-50-zonas.mjs` sólo agrega letrero, sombras, pisos y casetas.
+
+### Pendientes de ESIME Azcapotzalco y Culhuacán
+
+- ESIME Azcapotzalco: la construcción `osm-way-353889874`, al sur del Edificio 1, no se ve bajo los árboles y sólo la marca OpenStreetMap; la base de la torre se ve unos 10 m más al sur; falta confirmar dónde están las letras del jardín y de quién son las construcciones al sur de posgrado.
+- ESIME Culhuacán: fachadas norte y oriente de Gobierno, lugar exacto de las letras de la plaza y uso de cuatro construcciones chicas.
+- Azcapotzalco se dibuja en `generador-planteles/detalle-esime-azcapotzalco.js`, que reemplaza el grupo de cada edificio: en su `detalle-50-zonas.mjs` las piezas no llevan `edificio`. Culhuacán se dibuja desde `campus-esime-culhuacan/detalle/` (correr `construir-detalle.mjs` antes de la maqueta).
