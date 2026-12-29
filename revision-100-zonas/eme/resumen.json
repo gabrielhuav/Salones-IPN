@@ -1,0 +1,21 @@
+{
+  "escuela": "ESM Santo Tomás",
+  "base": 100,
+  "zonas": 133,
+  "satelite": {
+    "visible": 102,
+    "parcial": 31,
+    "dudosa": 0,
+    "sin cobertura": 0
+  },
+  "street_view": {
+    "visible": 0,
+    "parcial": 0,
+    "dudosa": 0,
+    "sin cobertura": 133
+  },
+  "corregidas": 81,
+  "corregidas_forma": 25,
+  "corregidas_solo_tono": 56,
+  "pendientes": 6
+}
