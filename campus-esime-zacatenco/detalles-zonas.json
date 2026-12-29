@@ -137,7 +137,7 @@
       "id": "explanada-sur-e1",
       "tipo": "plaza",
       "zona": "Z42",
-      "color": "#d4cec0",
+      "color": "#a5a298",
       "nota": "Explanada sur frente al edificio 1.",
       "poligono": [
         [
@@ -164,7 +164,7 @@
       "id": "lanta",
       "tipo": "edificio",
       "pisos": 2,
-      "azotea": "#a65240",
+      "azotea": "#74473f",
       "zona": "Z29",
       "nota": "Edificio entre Z y Laboratorios Pesados, observado en Esri; el croquis del IPN lo rotula LANTA.",
       "poligono": [

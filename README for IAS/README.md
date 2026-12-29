@@ -52,7 +52,11 @@ Todo está en `revision-100-zonas/`.
 - `esc/registro.csv` se escribe a mano, una fila por zona. Si no hubo vista de calle se anota `sin cobertura`.
 - `node revision-100-zonas/registro.mjs ESC` arma `esc/index.html` y `esc/resumen.json`. Con `--comprobar` revisa que todo coincida.
 
-`malla.mjs` lee hoy el formato de ESCOM (`campus_editado.json`). Para otra escuela hay que añadir la lectura de su `maqueta.json` en la función `campus`.
+`malla.mjs` lee el formato de ESCOM (`campus_editado.json`) y el de las demás escuelas (`maqueta.json`).
+
+En las escuelas del generador, el registro se redacta por elementos. `notas.json` guarda lo que se vio de cada edificio, andador y superficie, y `node revision-100-zonas/redactar.mjs EQE` lo reparte en `registro.csv`. Lo particular de una zona va en `zonas`. El estado del suelo (visible o parcial) sale de la cobertura de árboles que ya trae el modelo. Bastan cuatro vistas de satélite de 253 m de alto por escuela; las zonas se comparan sobre esas vistas, no con una toma por zona.
+
+Los tonos de techo se ponen a ojo en `referencia-aerea.json` (`azoteas`) y el del asfalto en `correspondencia.json` (`tonos`). El visor aclara y satura: conviene elegir un tono más oscuro y apagado que el que se busca.
 
 Para comparar, conviene recortar el plano con la malla al mismo encuadre que la vista de satélite y poner las dos imágenes una junto a otra. La cobertura de Street View se prueba con la dirección `https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=LAT,LON&heading=GRADOS`. Si no hay foto, la página lo dice. Dentro de los planteles suele haber sólo esferas de usuarios, y su posición puede estar corrida.
 
@@ -77,7 +81,7 @@ node verificar-planteles-ipn.mjs
 node campus-zacatenco/verificar-rutas.mjs
 node generador-planteles/zonas-moviles.mjs --comprobar
 node generador-planteles/contraste-zonas.mjs --comprobar
-node revision-100-zonas/registro.mjs ESC --comprobar
+node revision-100-zonas/registro.mjs ESC EQE EMZ --comprobar
 node sitio-web/construir.mjs
 node sitio-web/verificar.mjs
 ```
@@ -89,6 +93,8 @@ La lista completa está en [ci.yml](../.github/workflows/ci.yml).
 | Escuela | Estado | Registro |
 |---|---|---|
 | ESCOM | 130 zonas revisadas. Satélite: 85 visibles, 39 parciales y 6 dudosas. Street View y esferas: 18 visibles, 19 parciales y 93 sin cobertura. 19 zonas con pendientes. | [Atlas](../revision-100-zonas/esc/index.html) · [Fuentes](../campus-escom/FUENTES.md#revisión-de-100-zonas-29-de-diciembre-de-2026) |
+| ESIQIE | 127 zonas. Satélite: 84 visibles y 43 parciales. Street View: sin cobertura. 1 con pendientes. | [Atlas](../revision-100-zonas/eqe/index.html) |
+| ESIME Zacatenco | 121 zonas. Satélite: 115 visibles y 6 parciales. Street View: 2 visibles y 3 parciales, desde la avenida IPN. 7 con pendientes. | [Atlas](../revision-100-zonas/emz/index.html) |
 
 ### Pendientes de ESCOM
 
@@ -97,3 +103,11 @@ La lista completa está en [ci.yml](../.github/workflows/ci.yml).
 - La reja de la avenida pasa por dentro, detrás de un terreno adoquinado. El modelo la dibuja en el límite del predio.
 - Falta situar el elevador del patio, confirmar la techumbre del acceso y el tamaño del estacionamiento norte.
 - Falta confirmar el número de las letras de la explanada.
+
+### Pendientes de ESIQIE y ESIME Zacatenco
+
+- ESIME: el patio al sur del Edificio 1 tiene rayas que parecen canchas. Falta confirmarlo para pintarlas.
+- ESIME: hay techos claros pequeños entre Pesados 1 y 2, y una torre gris junto a la caseta de la avenida. No se dibujan.
+- ESIME: un letrero de la avenida llama Puerta 5 a la entrada de autos.
+- ESIQIE: la Cafetería 6 tiene techo de cuatro aguas y el modelo lo lleva plano.
+- Street View no entra a las calles interiores de Zacatenco.

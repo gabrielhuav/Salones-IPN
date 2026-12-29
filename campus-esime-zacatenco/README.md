@@ -6,6 +6,8 @@ La [revisión de 100 zonas](CONTRASTE_MAPS_100_ZONAS.md) identifica los destinos
 
 La [revisión de detalle por 50 zonas](DETALLE_50_ZONAS_2026-12-24.md) da a cada edificio de la maqueta 3D su propio volumen y fachada a partir de las fotos, el croquis y la tesis del IPN: barras de cuatro niveles con pórticos, anexos bajos, núcleos de escalera, andadores techados, naves de Pesados con techo de dientes de sierra y jardines. Su autor es [detalle-50-zonas.mjs](detalle-50-zonas.mjs), que distingue lo observado, lo que va por analogía y lo ilustrativo.
 
+La [revisión de 121 zonas](../revision-100-zonas/emz/registro.csv) del 29 de diciembre de 2026 comparó el modelo con la vista satelital de Google Maps y con Street View desde la avenida, sólo para mirar. De ahí salen los tonos de techos y asfalto, la cubierta roja de los andadores y las planchas de las cafeterías 2 y 3. Los trazos siguen siendo de OpenStreetMap.
+
 ## Evidencia de ubicación
 
 | Elementos | Cómo se ubicaron |
