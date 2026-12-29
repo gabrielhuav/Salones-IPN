@@ -13,6 +13,8 @@ Escuela Superior de Medicina del IPN, entre Plan de San Luis, Salvador Díaz Mir
 | [huellas-plano.json](huellas-plano.json) | Lo medido sobre el plano oficial. |
 | [arquitectura.json](arquitectura.json) | Piezas propias, con su certeza. |
 
+La [revisión de 133 zonas](../revision-100-zonas/eme/registro.csv) del 29 de diciembre de 2026 comparó el modelo con la vista satelital de Google Maps y con Street View donde lo hay, sólo para mirar. El muro inclinado de Gobierno, el auditorio y las azoteas siguen fotos públicas y la vista satelital, con medidas estimadas.
+
 ## Qué es aproximado
 
 - **Aulas prefabricadas 61 y 72.** El croquis dibuja siete y nueve módulos sin rotular; la posición sale de ahí.

@@ -78,6 +78,7 @@ export const MATERIALES = {
   dorado: {nombre: 'Banda_dorada', color: '#a78c4a', roughness: 0.5, metalness: 0.25},
   losetaClara: {nombre: 'plaza_loseta_clara', color: '#c4bbab', sinSombra: true},
   juntaRoja: {nombre: 'Junta_roja', color: '#9c5a4c', sinSombra: true},
+  precoladoGris: {nombre: 'Precolado_gris', color: '#968c85'},
   muroMorado: {nombre: 'Muro_morado', color: '#5a3444'},
   domoRosa: {nombre: 'Domo_andador', color: '#c9a095', roughness: 0.4},
   asfaltoPatio: {nombre: 'Asfalto_patio', color: '#6f6f70', sinSombra: true},
@@ -243,6 +244,12 @@ export function torreEscalera({u = 0, ancho = 6.4, fondo = 7, tope = 4.8, pisos 
   const H = pisos * N + extra, g = 0.55, a = u - ancho / 2, s = [['p', muro, [[-0.4, 0], [fondo, 0], [tope, H], [-0.4, H]], a - g, a, [2, ancho + g]], ['c', techo, u, tope / 2 - 0.4, H - 0.5, ancho, tope - 0.2, 0.18]];
   for (let k = 0; k < pisos; k++) { const y = k * N, m = tope - 1.1; s.push(['c', 'panelBlanco', u, 0.6, y + N - 0.2, ancho, 1.8, 0.2], ['k', 'panelBlanco', u - ancho / 4, m + 0.5, y + N / 2, u - ancho / 4, 1.2, y + 0.1, ancho / 2 - 0.2, 0.22], ['k', 'panelBlanco', u + ancho / 4, m + 0.5, y + N / 2, u + ancho / 4, 1.2, y + N - 0.05, ancho / 2 - 0.2, 0.22], ['c', 'panelBlanco', u, m + 0.6, y + N / 2 - 0.15, ancho, 1.2, 0.2], ['c', 'panelBlanco', u, m + 1.15, y + N / 2 + 0.05, ancho, 0.08, 0.9]); }
   return s;
+}
+/** Fachada de precolado: columnas anchas salientes y antepechos inclinados, con la ventana oscura al fondo. */
+export function precolados({u0, u1, v, d}, {pisos = 4, vano = 5.1, muro = 'precoladoGris'} = {}) {
+  const L = u1 - u0, n = Math.max(1, Math.round(L / vano)), b = L / n, c = (u0 + u1) / 2, w = k => v + d * k;
+  return [['c', 'vidrio', c, w(0.04), 1.25, L, 0.08, N - 1.7, [1, 0, pisos, N]], ['p', muro, [[w(0), 0.1], [w(0.75), 0.35], [w(0.75), 0.6], [w(0.12), 1.3], [w(0), 1.3]], u0, u1, [1, 0, pisos, N]],
+    ['c', muro, u0, w(0.4), 0, 0.95, 0.85, pisos * N, [n + 1, b]], ['c', muro, c, w(0.35), N - 0.4, L, 0.7, 0.4, [1, 0, pisos, N]], ['c', 'acero', u0 + b / 3, w(0.12), 1.25, 0.07, 0.08, N - 1.7, [n * 3 - 1, b / 3, pisos, N]]];
 }
 /** Refuerzo de tubos blancos frente a una fachada, como en la ENCB Santo Tomás. Sale de v = 0 hacia +v en módulos triangulares. */
 export function celosiaTubos({L, n = 10, fondo = 8, pisos = 3, m = 'panelBlanco', d = 0.24} = {}) {
