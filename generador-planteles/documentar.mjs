@@ -42,6 +42,8 @@ async function documentar(slug) {
     `- **Alturas.** Entrepiso estimado de ${maqueta.alturaPiso} m, el mismo que ESCOM. Cada construcción indica de dónde sale su número de niveles.`,
     `- **Georreferencia.** Proyección local equirectangular con origen en ${origen[0]}, ${origen[1]}. ${conPlano ? conPlano.ajuste.resumen : "El plano y el GLB comparten el mismo encuadre."} ${propio.exactitud ?? "El contraste aéreo permite estimar acabados y vegetación. La precisión de las huellas depende de la cartografía de origen y falta comprobarla en campo."}`,
     ...(planteles[slug].rejasZacatenco ? [`- **Cerramiento.** ${maqueta.entorno.barda.tramos.length} tramos de reja con murete. [Trazos, vanos y límites de la estimación](../campus-zacatenco/FUENTES.md).`] : []),
+    ...((puertas => puertas.length ? [`- **Puertas.** ${puertas.length} accesos con reja abierta, ${puertas.filter(p => p.caseta).length} casetas y ${puertas.reduce((s, p) => s + p.vigilantes.length, 0)} vigilantes ilustrativos${(d => d ? `; ${d} accesos tienen fuente y el resto es aproximado` : '; su lugar es aproximado')(puertas.filter(p => p.certeza === 'documentada').length)}. [Criterio](../generador-planteles/README.md#rejas-puertas-y-vigilancia).`] : [])((maqueta.entorno.puertas ?? []).filter(p => p.tipo !== 'caseta'))),
+    ...(maqueta.entorno.transporte ? [`- **Transporte.** Trolebús Línea 8${maqueta.entorno.transporte.metro ? ' y Metro Politécnico' : ''}. [Fuentes y límites](../campus-zacatenco/TROLEBUS.md).`] : []),
     ...(maqueta.fuentes.predio ? [`- **Predio.** ${maqueta.fuentes.predio}`] : []),
     '',
     '[Revisión por zonas y pendientes de campo](../generador-planteles/REVISION_50_ZONAS_2026-12-27.md)',

@@ -2230,8 +2230,8 @@
  "entorno": {
   "nota": "Derivado de huellas de OSM y Overture, del plano oficial del IPN, de fotografías institucionales y de la altura de dosel de Meta/WRI, sin visita: la barda, las líneas de juego, los cajones y las fachadas sin foto son aproximaciones.",
   "barda": {
-   "alto": 2.6,
-   "grueso": 0.25,
+   "alto": 3,
+   "grueso": 0.3,
    "tramos": [
     [
      [
@@ -2342,8 +2342,11 @@
    ],
    "supuesto": "Reja sobre murete, aproximada: sigue el contorno y se abre donde un camino de OSM o un acceso del plano lo cruzan.",
    "reja": {
-    "color": "#7a2f41",
-    "murete": 0.7
+    "estilo": "ipn",
+    "murete": 0.55,
+    "color": "#75242b",
+    "colorMurete": "#e8e6df",
+    "fuente": "Foto «Rejas remodeladas» del IPN enviada por Gabriel el 28 de diciembre de 2026; medidas estimadas en la foto."
    }
   },
   "arbolesIlustrativos": [],
@@ -5080,18 +5083,6 @@
    "bancas": [],
    "botes": []
   },
-  "casetas": [
-   {
-    "x": 54.12,
-    "z": -59.34,
-    "giro": -1.5119,
-    "pluma": {
-     "x": 54.97,
-     "z": -56.78,
-     "largo": 6.2
-    }
-   }
-  ],
   "azoteas": [
    {
     "id": "edificio-d",
@@ -5299,7 +5290,171 @@
   "banquetas": {
    "ancho": 1.8,
    "nota": "Banqueta de concreto de 1.8 m alrededor de cada construcción: supuesto, como en los planteles de la UAM."
-  }
+  },
+  "puertas": [
+   {
+    "id": "P01",
+    "centro": [
+     57.28,
+     -53.44
+    ],
+    "a": [
+     57.48,
+     -56.93
+    ],
+    "b": [
+     57.07,
+     -49.95
+    ],
+    "dentro": [
+     -0.9983,
+     -0.0586
+    ],
+    "tipo": "vehicular",
+    "hojas": null,
+    "caseta": {
+     "x": 54.12,
+     "z": -59.34,
+     "giro": -1.5121,
+     "lado": 2.6
+    },
+    "pluma": {
+     "x": 53.02,
+     "z": -56.74,
+     "giro": 1.6295,
+     "largo": 5.79
+    },
+    "vigilantes": [
+     [
+      57.86,
+      -50.52,
+      -1.2621
+     ],
+     [
+      56.19,
+      -59.62,
+      -1.5121
+     ]
+    ],
+    "certeza": "aproximada",
+    "fuente": "Vano donde un camino de OSM o del croquis cruza la reja. Hojas, caseta y vigilantes ilustrativos."
+   },
+   {
+    "id": "P02",
+    "centro": [
+     46.32,
+     -88.96
+    ],
+    "a": [
+     52.05,
+     -88.41
+    ],
+    "b": [
+     40.58,
+     -89.51
+    ],
+    "dentro": [
+     -0.0955,
+     0.9954
+    ],
+    "tipo": "vehicular",
+    "hojas": "abatible",
+    "columnas": [
+     false,
+     true
+    ],
+    "lados": [
+     -1
+    ],
+    "caseta": null,
+    "pluma": {
+     "x": 40.55,
+     "z": -84.49,
+     "giro": 0.0956,
+     "largo": 6
+    },
+    "vigilantes": [
+     [
+      41.27,
+      -90.2,
+      -2.796
+     ]
+    ],
+    "certeza": "aproximada",
+    "fuente": "Vano donde un camino de OSM o del croquis cruza la reja. Hojas, caseta y vigilantes ilustrativos."
+   },
+   {
+    "id": "P03",
+    "centro": [
+     -56.06,
+     53.62
+    ],
+    "a": [
+     -55.86,
+     51.88
+    ],
+    "b": [
+     -56.26,
+     55.36
+    ],
+    "dentro": [
+     0.9935,
+     0.1142
+    ],
+    "tipo": "peatonal",
+    "hojas": null,
+    "caseta": null,
+    "pluma": null,
+    "vigilantes": [
+     [
+      -56.93,
+      54.66,
+      1.9352
+     ]
+    ],
+    "certeza": "aproximada",
+    "fuente": "Vano donde un camino de OSM o del croquis cruza la reja. Hojas, caseta y vigilantes ilustrativos."
+   },
+   {
+    "id": "P04",
+    "centro": [
+     -58.69,
+     76.71
+    ],
+    "a": [
+     -58.3,
+     73.23
+    ],
+    "b": [
+     -59.09,
+     80.19
+    ],
+    "dentro": [
+     0.9936,
+     0.1128
+    ],
+    "tipo": "vehicular",
+    "hojas": "corrediza",
+    "columnas": [
+     false,
+     true
+    ],
+    "lados": [
+     -1
+    ],
+    "caseta": null,
+    "pluma": null,
+    "vigilantes": [
+     [
+      -59.77,
+      79.49,
+      1.9338
+     ]
+    ],
+    "certeza": "aproximada",
+    "fuente": "Vano donde un camino de OSM o del croquis cruza la reja. Hojas, caseta y vigilantes ilustrativos."
+   }
+  ]
  },
  "excluidos": [
   {

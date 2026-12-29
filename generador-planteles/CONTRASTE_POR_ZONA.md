@@ -469,7 +469,7 @@ Cada fila conserva la numeración del registro original. Se cuentan los centros 
 | Z01 | — | 7 | 27 |
 | Z02 | — | 9 | 0 |
 | Z03 | — | 5 | 0 |
-| Z04 | — | 6 | 0 |
+| Z04 | — | 5 | 0 |
 | Z05 | — | 0 | 0 |
 | Z06 | — | 6 | 33 |
 | Z07 | — | 8 | 0 |
@@ -1156,23 +1156,23 @@ Cada fila conserva la numeración del registro original. Se cuentan los centros 
 | Z04 | cenac, poi | 73 | 195 |
 | Z05 | secretaria-academica | 71 | 0 |
 | Z06 | innovacion, osm-way-421576240 | 52 | 421 |
-| Z07 | esia-zacatenco, osm-way-421576241, osm-way-421576242 | 35 | 84 |
-| Z08 | osm-way-424472085 | 35 | 82 |
-| Z09 | esfm, osm-way-421576239 | 60 | 293 |
+| Z07 | esia-zacatenco, osm-way-421576241, osm-way-421576242 | 30 | 84 |
+| Z08 | osm-way-424472085 | 29 | 82 |
+| Z09 | esfm, osm-way-421576239 | 56 | 293 |
 | Z10 | osm-way-293805765, osm-way-293805766, osm-way-293807084, osm-way-293884334, osm-way-526032467, osm-way-526032468 | 78 | 131 |
-| Z11 | — | 72 | 351 |
-| Z12 | — | 93 | 180 |
-| Z13 | — | 44 | 0 |
-| Z14 | — | 35 | 17 |
-| Z15 | edificio-8, esiqie, osm-way-293884330, osm-way-293884332 | 52 | 75 |
+| Z11 | — | 66 | 351 |
+| Z12 | — | 91 | 180 |
+| Z13 | — | 36 | 0 |
+| Z14 | — | 28 | 17 |
+| Z15 | edificio-8, esiqie, osm-way-293884330, osm-way-293884332 | 47 | 75 |
 | Z16 | esit, osm-way-293805764, osm-way-526032465, osm-way-526032466, osm-way-536755942, osm-way-537368352 | 42 | 70 |
 | Z17 | escom, osm-way-1088051110 | 36 | 271 |
 | Z18 | osm-way-424472061 | 18 | 61 |
 | Z19 | — | 4 | 23 |
 | Z20 | burros, osm-way-1541972845, osm-way-1541972846 | 24 | 0 |
 | Z21 | osm-way-359873611, osm-way-359873612 | 14 | 0 |
-| Z22 | — | 49 | 69 |
-| Z23 | edificio-4, edificio-5, edificio-6, osm-way-293884326, osm-way-293884328 | 39 | 10 |
+| Z22 | — | 41 | 69 |
+| Z23 | edificio-4, edificio-5, edificio-6, osm-way-293884326, osm-way-293884328 | 38 | 10 |
 | Z24 | edificio-z, laboratorios, osm-way-168083467, osm-way-526837148 | 50 | 148 |
 | Z25 | osm-way-293808593, osm-way-293808596, osm-way-293808598, osm-way-753788860, osm-way-1046691114, osm-way-1088051103 | 21 | 441 |
 | Z26 | — | 50 | 0 |
@@ -1180,7 +1180,7 @@ Cada fila conserva la numeración del registro original. Se cuentan los centros 
 | Z28 | — | 6 | 0 |
 | Z29 | atletismo, ciclopista | 41 | 0 |
 | Z30 | — | 10 | 0 |
-| Z31 | — | 44 | 0 |
+| Z31 | — | 38 | 0 |
 | Z32 | edificio-2, edificio-3, osm-way-293884321, osm-way-293884324 | 39 | 0 |
 | Z33 | dae, osm-way-168083468 | 50 | 118 |
 | Z34 | cic, cidetec, cocendi, osm-way-423031207, osm-way-423031208, osm-way-423031209, osm-way-423031210, osm-way-423031211, osm-way-423031212, osm-way-423031213, osm-way-423031214, osm-way-423031215 | 33 | 215 |
@@ -1189,7 +1189,7 @@ Cada fila conserva la numeración del registro original. Se cuentan los centros 
 | Z37 | — | 4 | 0 |
 | Z38 | — | 20 | 0 |
 | Z39 | — | 34 | 0 |
-| Z40 | deportes | 42 | 0 |
+| Z40 | deportes | 33 | 0 |
 | Z41 | centro-cultural, esime-zacatenco | 50 | 0 |
 | Z42 | biblioteca-nacional, osm-way-293807735, osm-way-293884317, osm-way-526095270 | 29 | 81 |
 | Z43 | osm-way-293808385, osm-way-424472077, osm-way-424472081, osm-way-1390572471, osm-way-1390572474 | 13 | 239 |
@@ -1198,6 +1198,6 @@ Cada fila conserva la numeración del registro original. Se cuentan los centros 
 | Z46 | cnmn, tecnopoli, osm-way-293808384 | 22 | 160 |
 | Z47 | gimnasio, planetario, osm-way-526180016, osm-way-526180018, osm-way-526180020, osm-way-526180021 | 67 | 103 |
 | Z48 | cenlex, osm-way-293807822, osm-way-526180015, osm-way-526180017 | 41 | 118 |
-| Z49 | — | 81 | 125 |
-| Z50 | osm-way-293808679 | 59 | 218 |
+| Z49 | — | 69 | 125 |
+| Z50 | osm-way-293808679 | 58 | 218 |
 | Borde o fuera de las celdas | — | 0 | 1330 |

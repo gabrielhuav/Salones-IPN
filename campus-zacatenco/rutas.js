@@ -1,4 +1,4 @@
-window.RUTAS_IPN = {"version":1,"unidad":"zacatenco","plano":{"xMin":-930,"xMax":930,"zMin":-835,"zMax":835,"pxPorMetro":1},"nodos":[{"id":"z1","x":652.47,"z":279.26,"lat":19.49939516,"lon":-99.13398934,"nivel":0,"tipo":"cruce"},
+window.RUTAS_IPN = {"version":1,"unidad":"zacatenco","plano":{"xMin":-1025,"xMax":930,"zMin":-835,"zMax":835,"pxPorMetro":1},"nodos":[{"id":"z1","x":652.47,"z":279.26,"lat":19.49939516,"lon":-99.13398934,"nivel":0,"tipo":"cruce"},
 {"id":"z2","x":630.95,"z":280.42,"lat":19.49938474,"lon":-99.13419442,"nivel":0,"tipo":"cruce"},
 {"id":"z3","x":624.11,"z":280.79,"lat":19.49938142,"lon":-99.13425961,"nivel":0,"tipo":"cruce"},
 {"id":"z4","x":639.25,"z":207.92,"lat":19.50003602,"lon":-99.13411533,"nivel":0,"tipo":"cruce"},

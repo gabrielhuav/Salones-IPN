@@ -75,10 +75,7 @@ for(const g of [marked,plain]){
  for(const b of data.buildings)assert(g.nodes.some(n=>n.name==='Edificio_'+b.id),'Falta edificio en GLB '+b.id);
  assert(!g.nodes.some(n=>n.name==='Editor_red_peatonal_no_exportar'),'La capa de rutas no se hornea en la maqueta');
  assert(g.nodes.some(n=>n.name==='Puente_entre_edificios_P1'));assert(g.nodes.some(n=>n.name==='Lucernario_Laboratorios'));
- const reja=g.nodes.find(n=>n.name==='Barda_perimetral'),piezas=reja?.extras?.piezas;
- assert(piezas?.Barrote>piezas?.Poste_de_reja&&piezas.Poste_de_reja>0,'Barrotes y postes de la reja de Zacatenco');
- assert(piezas.Murete_de_reja>0&&piezas.Solera_de_reja===2*piezas.Murete_de_reja,'Dos largueros por tramo de murete');
- assert(reja.children.some(i=>g.meshes[g.nodes[i].mesh].primitives.some(p=>g.materials[p.material].name==='metal_741d3c')),'Herrería guinda de la reja');
+ for(const n of ['Barda_perimetral','Reja_siglas_IPN','Reja_murete','Puerta_Principal','Puerta_Gobierno','Puerta_hoja','Vigilante','Trolebus_linea_8','Trolebus_parada_24'])assert(g.nodes.some(x=>x.name===n),'Falta '+n);
  const zonas=new Set(g.nodes.map(n=>n.name?.match(/^Zona50_(\d+)_/)?.[1]).filter(Boolean));
  for(let i=1;i<=50;i++)assert(zonas.has(String(i).padStart(2,'0')),'Falta detalle de la zona '+i+' en GLB');
 }

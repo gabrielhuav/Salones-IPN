@@ -11,6 +11,8 @@ La app muestra ESIA Zacatenco en las vistas Mapa, 2D y 3D, sin rutas ni cámara 
 - **Alturas.** Entrepiso estimado de 3.4 m, el mismo que ESCOM. Cada construcción indica de dónde sale su número de niveles.
 - **Georreferencia.** Proyección local equirectangular con origen en 19.505195, -99.13647. El plano y el GLB comparten el mismo encuadre. El contraste aéreo permite estimar acabados y vegetación. La precisión de las huellas depende de la cartografía de origen y falta comprobarla en campo.
 - **Cerramiento.** 19 tramos de reja con murete. [Trazos, vanos y límites de la estimación](../campus-zacatenco/FUENTES.md).
+- **Puertas.** 6 accesos con reja abierta, 6 casetas y 6 vigilantes ilustrativos; 4 accesos tienen fuente y el resto es aproximado. [Criterio](../generador-planteles/README.md#rejas-puertas-y-vigilancia).
+- **Transporte.** Trolebús Línea 8. [Fuentes y límites](../campus-zacatenco/TROLEBUS.md).
 - **Predio.** ESIA no tiene contorno propio en el respaldo de OSM. El polígono ocupa la manzana entre las avenidas Luis Enrique Erro, Juan de Dios Bátiz y Miguel Bernard.
 
 [Revisión por zonas y pendientes de campo](../generador-planteles/REVISION_50_ZONAS_2026-12-27.md)

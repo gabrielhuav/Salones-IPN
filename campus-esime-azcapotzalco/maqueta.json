@@ -1207,13 +1207,17 @@
  "entorno": {
   "nota": "Derivado de la geometría de OSM con reglas fijas y de observaciones de imagen aérea (arbolado, pasto, pavimento, tono de azotea y revisión por 50 zonas), sin visita: la barda, las líneas de juego y los cajones son aproximaciones.",
   "barda": {
-   "alto": 2.4,
-   "grueso": 0.25,
+   "alto": 3,
+   "grueso": 0.3,
    "tramos": [
     [
      [
       41.34,
       60.52
+     ],
+     [
+      44.97,
+      30.13
      ],
      [
       54.76,
@@ -1224,6 +1228,10 @@
      [
       55.6,
       -58.65
+     ],
+     [
+      57.89,
+      -77.77
      ],
      [
       66.66,
@@ -1258,8 +1266,8 @@
       -119.45
      ],
      [
-      -148.01,
-      29.66
+      -133.86,
+      -77.77
      ]
     ],
     [
@@ -1298,12 +1306,28 @@
       -172.45
      ],
      [
+      133.49,
+      -77.77
+     ],
+     [
+      105.2,
+      30.13
+     ],
+     [
       67.88,
       172.45
      ],
      [
       55.78,
       170.17
+     ],
+     [
+      73.11,
+      30.13
+     ],
+     [
+      86.46,
+      -77.77
      ],
      [
       87.4,
@@ -1355,7 +1379,26 @@
      "contorno": 1
     }
    ],
-   "supuesto": "Aproximación: sigue el contorno del predio de OSM, con 2.4 m de alto estimados. Se abre donde un camino de OSM cruza el contorno o llega a menos de 3 m. Sin imagen aérea ni visita."
+   "supuesto": "Aproximación: sigue el contorno del predio de OSM, con altura estimada. Se abre donde un camino de OSM cruza el contorno o llega a menos de 3 m. Sin imagen aérea ni visita.",
+   "muros": [
+    [
+     [
+      -133.86,
+      -77.77
+     ],
+     [
+      -148.01,
+      29.66
+     ]
+    ]
+   ],
+   "reja": {
+    "estilo": "ipn",
+    "murete": 0.55,
+    "color": "#75242b",
+    "colorMurete": "#e8e6df",
+    "fuente": "Foto «Rejas remodeladas» del IPN enviada por Gabriel el 28 de diciembre de 2026; medidas estimadas en la foto."
+   }
   },
   "arbolesIlustrativos": [],
   "arbolesObservados": [
@@ -7498,48 +7541,6 @@
     }
    ]
   },
-  "casetas": [
-   {
-    "x": 38.12,
-    "z": 57.92,
-    "giro": -1.4517,
-    "pluma": {
-     "x": 38.82,
-     "z": 60.53,
-     "largo": 6.2
-    }
-   },
-   {
-    "x": -56.25,
-    "z": -131.63,
-    "giro": 2.9264,
-    "pluma": {
-     "x": -54.02,
-     "z": -133.14,
-     "largo": 6.2
-    }
-   },
-   {
-    "x": -145.74,
-    "z": 39.24,
-    "giro": 1.7018,
-    "pluma": {
-     "x": -146.41,
-     "z": 36.63,
-     "largo": 6.2
-    }
-   },
-   {
-    "x": 92,
-    "z": -94.1,
-    "giro": -1.4477,
-    "pluma": {
-     "x": 90.7,
-     "z": -91.74,
-     "largo": 6.2
-    }
-   }
-  ],
   "azoteas": [
    {
     "id": "osm-way-353889874",
@@ -24383,43 +24384,6 @@
     ],
     "zPosgrado": -78
    },
-   "letrasReja": [
-    {
-     "texto": "IPN",
-     "punto": [
-      47.14,
-      12
-     ]
-    },
-    {
-     "texto": "IPN",
-     "punto": [
-      53.13,
-      -38
-     ]
-    },
-    {
-     "texto": "IPN",
-     "punto": [
-      59.59,
-      -92
-     ]
-    },
-    {
-     "texto": "ESIME",
-     "punto": [
-      -62.2,
-      -133.92
-     ]
-    },
-    {
-     "texto": "IPN",
-     "punto": [
-      -152.27,
-      62
-     ]
-    }
-   ],
    "accesos": {
     "principal": [
      -36.1,
@@ -24438,7 +24402,266 @@
      33.13
     ]
    }
-  }
+  },
+  "puertas": [
+   {
+    "id": "P01",
+    "centro": [
+     40.92,
+     64
+    ],
+    "a": [
+     41.34,
+     60.52
+    ],
+    "b": [
+     40.51,
+     67.48
+    ],
+    "dentro": [
+     -0.993,
+     -0.1184
+    ],
+    "tipo": "vehicular",
+    "hojas": "abatible",
+    "caseta": {
+     "x": 38.12,
+     "z": 57.92,
+     "giro": -1.4521,
+     "lado": 2.6
+    },
+    "pluma": {
+     "x": 36.86,
+     "z": 60.44,
+     "giro": 1.6895,
+     "largo": 5.81
+    },
+    "vigilantes": [
+     [
+      41.33,
+      66.95,
+      -1.2021
+     ],
+     [
+      40.2,
+      57.77,
+      -1.4521
+     ]
+    ],
+    "certeza": "aproximada",
+    "fuente": "Vano donde un camino de OSM o del croquis cruza la reja. Hojas, caseta y vigilantes ilustrativos."
+   },
+   {
+    "id": "P02",
+    "centro": [
+     55.18,
+     -55.17
+    ],
+    "a": [
+     54.76,
+     -51.69
+    ],
+    "b": [
+     55.6,
+     -58.65
+    ],
+    "dentro": [
+     -0.9928,
+     -0.1198
+    ],
+    "tipo": "vehicular",
+    "hojas": "abatible",
+    "caseta": {
+     "x": 50.75,
+     "z": -47.64,
+     "giro": -1.4507,
+     "lado": 2.2
+    },
+    "pluma": {
+     "x": 50.39,
+     "z": -52.67,
+     "giro": -1.4507,
+     "largo": 5.81
+    },
+    "vigilantes": [
+     [
+      56.27,
+      -57.94,
+      -1.2007
+     ],
+     [
+      52.63,
+      -47.82,
+      -1.4507
+     ]
+    ],
+    "certeza": "aproximada",
+    "fuente": "Vano donde un camino de OSM o del croquis cruza la reja. Hojas, caseta y vigilantes ilustrativos."
+   },
+   {
+    "id": "P03",
+    "centro": [
+     -36.1,
+     -139.61
+    ],
+    "a": [
+     -32.68,
+     -140.36
+    ],
+    "b": [
+     -39.52,
+     -138.87
+    ],
+    "dentro": [
+     0.2128,
+     0.9771
+    ],
+    "tipo": "peatonal",
+    "hojas": "corrediza",
+    "caseta": null,
+    "pluma": null,
+    "vigilantes": [
+     [
+      -39.07,
+      -139.73,
+      3.1771
+     ]
+    ],
+    "certeza": "aproximada",
+    "fuente": "Vano donde un camino de OSM o del croquis cruza la reja. Hojas, caseta y vigilantes ilustrativos."
+   },
+   {
+    "id": "P04",
+    "centro": [
+     -51.43,
+     -136.27
+    ],
+    "a": [
+     -48.01,
+     -137.02
+    ],
+    "b": [
+     -54.85,
+     -135.52
+    ],
+    "dentro": [
+     0.2142,
+     0.9768
+    ],
+    "tipo": "vehicular",
+    "hojas": "abatible",
+    "caseta": {
+     "x": -56.25,
+     "z": -131.63,
+     "giro": 2.9257,
+     "lado": 2.6
+    },
+    "pluma": {
+     "x": -53.46,
+     "z": -131.27,
+     "giro": -0.2159,
+     "largo": 5.8
+    },
+    "vigilantes": [
+     [
+      -54.41,
+      -136.39,
+      3.1757
+     ],
+     [
+      -57.08,
+      -133.55,
+      2.9257
+     ]
+    ],
+    "certeza": "aproximada",
+    "fuente": "Vano donde un camino de OSM o del croquis cruza la reja. Hojas, caseta y vigilantes ilustrativos."
+   },
+   {
+    "id": "P05",
+    "centro": [
+     -148.47,
+     33.13
+    ],
+    "a": [
+     -148.93,
+     36.6
+    ],
+    "b": [
+     -148.01,
+     29.66
+    ],
+    "dentro": [
+     0.9913,
+     0.1314
+    ],
+    "tipo": "vehicular",
+    "hojas": "abatible",
+    "caseta": null,
+    "pluma": {
+     "x": -143.66,
+     "z": 30.69,
+     "giro": 1.7026,
+     "largo": 5.8
+    },
+    "vigilantes": [
+     [
+      -148.83,
+      30.18,
+      1.9526
+     ]
+    ],
+    "certeza": "aproximada",
+    "fuente": "Vano donde un camino de OSM o del croquis cruza la reja. Hojas, caseta y vigilantes ilustrativos."
+   },
+   {
+    "id": "P06",
+    "centro": [
+     87.83,
+     -88.86
+    ],
+    "a": [
+     88.26,
+     -92.34
+    ],
+    "b": [
+     87.4,
+     -85.39
+    ],
+    "dentro": [
+     0.9924,
+     0.1228
+    ],
+    "tipo": "vehicular",
+    "hojas": "corrediza",
+    "caseta": {
+     "x": 92,
+     "z": -94.1,
+     "giro": 1.6939,
+     "lado": 2.6
+    },
+    "pluma": {
+     "x": 92.62,
+     "z": -91.35,
+     "giro": 1.6939,
+     "largo": 5.8
+    },
+    "vigilantes": [
+     [
+      86.73,
+      -86.1,
+      1.9439
+     ],
+     [
+      89.92,
+      -93.95,
+      1.6939
+     ]
+    ],
+    "certeza": "aproximada",
+    "fuente": "Vano donde un camino de OSM o del croquis cruza la reja. Hojas, caseta y vigilantes ilustrativos."
+   }
+  ]
  },
  "excluidos": []
 }

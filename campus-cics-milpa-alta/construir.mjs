@@ -7,6 +7,7 @@
 // Convención del repositorio: x al este, z al sur, metros. El rumbo real está por confirmar.
 import fs from 'node:fs/promises';
 import {canchas as calcularCanchas, cajones as calcularCajones, vida as calcularVida} from '../generador-planteles/entorno.mjs';
+import {colocarPuertas, REJA_IPN, ALTO_REJA} from '../generador-planteles/puertas-ipn.mjs';
 import {proyeccion, puntoEnAnillo, centroide} from '../generador-planteles/geometria.mjs';
 
 const aqui = new URL('./', import.meta.url);
@@ -336,6 +337,10 @@ const MARGEN = 15, plano = {xMin: -HX - MARGEN, xMax: HX + MARGEN, zMin: -HZ - M
 const cajonesE = calcularCajones(superficies, edificios);
 const entorno = {nota: `${T.aviso} Autos, personas, bancas y jardinería son ilustrativos.`, barda: null, canchas: calcularCanchas(superficies), cajones: cajonesE};
 entorno.vida = calcularVida({entorno, caminos: caminos.filter(c => c.tipo === 'peatonal'), edificios});
+// Reja sólo en el frente poniente, donde el esquema tiene su acceso con caseta y la vía de servicio de OSM. El resto del lindero no se conoce.
+const XR = -186, REJA_OESTE = [[[XR, -62], [XR, -25.6]], [[XR, -17], [XR, 73.4]], [[XR, 82.6], [XR, 141]]];
+entorno.barda = {tipo: 'reja', alto: ALTO_REJA, reja: REJA_IPN, tramos: REJA_OESTE, nota: 'Frente poniente aproximado: el predio real no tiene lindero publicado. Reja según la foto del IPN de 2026.',
+  accesos: [{x: XR, z: 78, ancho: 9.2, tipo: 'servicio'}, {x: XR, z: -21.3, ancho: 8.6, tipo: 'servicio'}]};
 const maqueta = {
   version: 2,
   unidad: {nombre: plantel.nombre, titulo: 'Centro Interdisciplinario de Ciencias de la Salud, Unidad Milpa Alta', slug: 'cics-milpa-alta', glb: plantel.glb, acento: '#741d3c', origen: T.origen, plano, aviso: T.aviso},
@@ -345,6 +350,8 @@ const maqueta = {
   arquitectura: {nota: 'certeza: «documentado» existe según una fuente, «foto» se ve en fotos oficiales, «ilustrativo» es un supuesto. En los tres casos la posición y las medidas son aproximadas.', grupos: [...grupos.values()]},
   excluidos: [],
 };
+// El acceso principal conserva su caseta y su pluma; la entrada de servicio recibe las suyas.
+colocarPuertas(maqueta, {propias: [{x: XR, z: 78, caseta: null, sinPluma: true, hojas: 'corrediza'}], obstaculos: (await leer('../generador-planteles/puertas-obstaculos.json'))['cics-milpa-alta']});
 await escribir('maqueta.json', JSON.stringify(maqueta) + '\n');
 
 const esquina = (x, z) => pr.aGrados([x, z]).map(v => Number(v.toFixed(10)));

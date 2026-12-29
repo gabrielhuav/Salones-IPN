@@ -5,6 +5,7 @@ import {construirDetalleFino} from 'detalle-fino';
 import {detallarEsimeAzcapotzalco} from 'detalle-esime-azcapotzalco';
 import {edificioDetallado, gruposDePiezas} from 'detalle-arquitectonico';
 import {crearArquitectura, marco} from 'arquitectura';
+import {dibujarReja, dibujarPuertas, dibujarTrolebus, dibujarMetro} from 'accesos-ipn';
 
 export const COLORES = {
   // Suelo sin pavimentar del predio con el mismo tono que ESCOM (`Predio_aproximado`, #b1be94); lo pavimentado va encima.
@@ -852,23 +853,6 @@ function entornoTres(maqueta, mundo) {
     mundo.add(g);
   }
 
-  // Casetas de vigilancia y plumas en los accesos vehiculares de la barda.
-  if (ent.casetas?.length) {
-    const g = new THREE.Group(); g.name = 'Casetas_de_acceso'; g.userData = {nota: 'Una caseta y una pluma por acceso vehicular: supuesto.'};
-    const cuerpos = [], techos = [], vent = [], postes = [], plumas = [];
-    for (const c of ent.casetas) {
-      cuerpos.push({x: c.x, z: c.z, ancho: 2.6, fondo: 2.6, base: 0, alto: 2.6, giro: c.giro});
-      techos.push({x: c.x, z: c.z, ancho: 3.4, fondo: 3.4, base: 2.6, alto: 0.18, giro: c.giro});
-      vent.push({x: c.x, z: c.z, ancho: 2.66, fondo: 2.66, base: 1.1, alto: 1.0, giro: c.giro});
-      postes.push({x: c.pluma.x, z: c.pluma.z, ancho: 0.3, fondo: 0.3, base: 0, alto: 1.05, giro: c.giro});
-      const gx = Math.cos(c.giro), gz = Math.sin(c.giro);
-      plumas.push({x: c.pluma.x - gx * c.pluma.largo / 2, z: c.pluma.z - gz * c.pluma.largo / 2, ancho: c.pluma.largo, fondo: 0.08, base: 0.95, alto: 0.08, giro: c.giro});
-    }
-    g.add(malla(cajas(cuerpos), COLORES.caseta, 'Caseta_cuerpo'), malla(cajas(vent), COLORES.ventana, 'Caseta_ventanas', {extra: {roughness: 0.35}}), malla(cajas(techos), COLORES.marquesina, 'Caseta_techo'),
-      malla(cajas(postes), COLORES.patas, 'Pluma_poste'), malla(cajas(plumas), COLORES.pluma, 'Pluma_brazo'));
-    mundo.add(g);
-  }
-
   // Azoteas: tinacos y cubo de escalera (ilustrativos).
   if (ent.azoteas?.length) {
     const g = new THREE.Group(); g.name = 'Equipos_de_azotea'; g.userData = {nota: 'Tinacos y cubos de escalera ilustrativos: no se observaron.'};
@@ -1574,28 +1558,6 @@ const CAPAS = {jardin: 0.06, estacionamiento: 0.08, plaza: 0.1, cancha: 0.14, pi
 
 const ARQUITECTURA = crearArquitectura({COLORES, cajas, cajasColor, cilindros, malla, muro, losa, prisma, cintas, material, tonoAzotea, dentro});
 
-// Un paño recortado por alfa permite repetir miles de barrotes sin exportar una caja por barrote.
-function panelesReja(b) {
-  const lienzo = document.createElement('canvas');
-  lienzo.width = lienzo.height = 256;
-  const ctx = lienzo.getContext('2d');
-  ctx.fillStyle = '#fff';
-  for (let x = 0; x < 256; x += 32) ctx.fillRect(x + 11, 0, 9, 256);
-  const map = new THREE.CanvasTexture(lienzo);
-  map.wrapS = THREE.RepeatWrapping;
-  const pos = [], uv = [], y = b.reja.murete;
-  for (const [[x,z],[u,v]] of b.tramos) {
-    const veces = Math.max(1, Math.round(Math.hypot(u-x,v-z)/1.6));
-    pos.push(x,y,z, u,y,v, u,b.alto,v, x,y,z, u,b.alto,v, x,b.alto,z);
-    uv.push(0,0, veces,0, veces,1, 0,0, veces,1, 0,1);
-  }
-  const geo = new THREE.BufferGeometry();
-  geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
-  geo.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
-  geo.computeVertexNormals();
-  return malla(geo, b.reja.color, 'Reja_barrotes', {extra:{map, alphaTest:0.4, side:THREE.DoubleSide}});
-}
-
 function rotulosPlanoGeneral(mundo, lista) {
   const grupo = new THREE.Group();
   grupo.name = 'Rotulos_plano_general';
@@ -1696,35 +1658,14 @@ export function construirMundo(maqueta) {
     mundo.add(g);
   }
   if (ent.barda?.tramos?.length) {
-    const b = ent.barda, g = new THREE.Group();
+    const b = ent.barda, g = dibujarReja(b.tramos, {recintos: b.recintos ?? maqueta.predio, ligera: maqueta.unidad.slug === 'zacatenco'});
     g.name = 'Barda_perimetral';
-    g.userData = {nota: b.supuesto, accesos: b.accesos};
-    const reja = b.reja, m = new THREE.Mesh(muro(b.tramos, b.grueso, 0, reja ? reja.murete ?? 0.6 : b.alto), material(reja?.colorMurete ?? COLORES.barda));
-    m.name = 'Barda'; m.castShadow = true; m.receiveShadow = true;
-    // Pilastras cada 4 m a lo largo de cada tramo.
-    const pil = [];
-    for (const t of b.tramos) {
-      let resto = 0;
-      for (let i = 1; i < t.length; i++) {
-        const [ax, az] = t[i - 1], [bx, bz] = t[i], l = Math.hypot(bx - ax, bz - az), giro = Math.atan2(bz - az, bx - ax);
-        for (let d = resto; d <= l; d += 4) pil.push({x: ax + (bx - ax) * d / l, z: az + (bz - az) * d / l, ancho: 0.42, fondo: 0.42, alto: b.alto + 0.15, giro});
-        resto = (4 - ((l - resto) % 4)) % 4;
-      }
-      const [x, z] = t[t.length - 1]; pil.push({x, z, ancho: 0.42, fondo: 0.42, alto: b.alto + 0.15, giro: 0});
-    }
-    const p = new THREE.Mesh(cajas(pil), material(reja?.paneles ? reja.color : COLORES.pilastra)); p.name = 'Pilastras'; p.castShadow = true;
-    if (reja?.paneles) {
-      g.add(panelesReja(b), malla(muro(b.tramos, 0.08, reja.murete + 0.15, 0.08), reja.color, 'Reja_larguero_bajo'),
-        malla(muro(b.tramos, 0.08, b.alto - 0.2, 0.08), reja.color, 'Reja_larguero_alto'));
-    } else if (reja) {
-      // Reja: murete bajo, barrotes cada 40 cm y dos largueros.
-      const y0 = reja.murete ?? 0.6, bar = [];
-      for (const t of b.tramos) for (let i = 1; i < t.length; i++) { const [ax, az] = t[i - 1], [bx, bz] = t[i], l = Math.hypot(bx - ax, bz - az), n = Math.floor(l / 0.4), giro = Math.atan2(bz - az, bx - ax); for (let k = 0; k <= n; k++) bar.push({x: ax + (bx - ax) * k / (n || 1), z: az + (bz - az) * k / (n || 1), ancho: 0.05, fondo: 0.05, base: y0, alto: b.alto - y0, giro}); }
-      g.add(malla(cajas(bar), reja.color, 'Reja_barrotes'), malla(muro(b.tramos, 0.07, y0 + 0.15, 0.07), reja.color, 'Reja_larguero_bajo'), malla(muro(b.tramos, 0.07, b.alto - 0.2, 0.07), reja.color, 'Reja_larguero_alto'));
-    }
-    g.add(m, p);
+    g.userData = {nota: b.supuesto, aspecto: b.reja.fuente, accesos: b.accesos};
     mundo.add(g);
   }
+  if (ent.puertas?.length) mundo.add(dibujarPuertas(ent.puertas));
+  if (ent.transporte?.tramos.length) mundo.add(dibujarTrolebus(ent.transporte));
+  if (ent.transporte?.metro) mundo.add(dibujarMetro(ent.transporte.metro));
 
   if (ent.zonas50) zonas50(ent.zonas50, mundo);
   entornoTres(maqueta, mundo);

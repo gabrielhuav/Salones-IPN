@@ -103,6 +103,12 @@ for (const [[x,z],[u,v]] of m.entorno.barda.tramos) {
   const k = 0.6 / Math.hypot(u-x, v-z), dx = (z-v)*k, dz = (u-x)*k;
   fondo.push({tipo:'reja', poligono:[[x+dx,z+dz],[u+dx,v+dz],[u-dx,v-dz],[x-dx,z-dz]].map(punto)});
 }
+// Línea 8 del Trolebús, sus paradas y la estación del Metro. Sólo contexto: no son destinos de la red peatonal.
+const t = m.entorno.transporte, cuadro = (x,z,r) => [[x-r,z-r],[x+r,z-r],[x+r,z+r],[x-r,z+r]].map(punto);
+for (const l of t.tramos) fondo.push({tipo:'trolebus', poligono:[...l,...[...l].reverse()].map(punto)});
+for (const p of t.paradas) fondo.push({tipo:'parada', poligono:cuadro(p.x,p.z,3.5), nombre:'Trolebús · '+p.nombre});
+fondo.push({tipo:'metro', poligono:t.metro.estacion.map(punto), texto:'Metro Politécnico', encuadre:true});
+for (const e of t.metro.entradas) fondo.push({tipo:'metro', poligono:cuadro(e.x,e.z,5), nombre:e.nombre, encuadre:true});
 const mapa = {nombre,titulo,slug,fuente,atribucion:'© colaboradores de OpenStreetMap',urlAtribucion:'https://www.openstreetmap.org/copyright',
   descripcion:'De la Zona Escolar a ESCOM por la Unidad Adolfo López Mateos. Elige un lugar o acerca el plano. El signo ≈ indica una ubicación aproximada.',
   escalaRotulos:2.2,contorno:m.predio[0].map(punto),fondo,elementos};

@@ -9,6 +9,7 @@ La app muestra UPIIG Guanajuato en las vistas Mapa, 2D y 3D, sin rutas ni cámar
 - **Vegetación y suelo.** Las 973 copas candidatas y su altura salen de la altura de dosel de 1 m de Meta y World Resources Institute (CC BY 4.0): marcan hileras y masas reales, pero cada tronco es una estimación. El pasto procede del promedio de 47 fechas de Sentinel-2 de 2026 y el pavimento de Esri. Esri World Imagery (Esri, Vantor, Earthstar Geographics, GIS User Community), z19, consulta del 2026-12-27. Se midió el tono de 25 azoteas. Las demás conservan el acabado anterior. Las sombras y las copas limitan la lectura. [Datos derivados](referencia-aerea.json).
 - **Alturas.** Entrepiso estimado de 3.4 m, el mismo que ESCOM. Cada construcción indica de dónde sale su número de niveles.
 - **Georreferencia.** Proyección local equirectangular con origen en 21.01414, -101.5026236. El plano y el GLB comparten el mismo encuadre. El contraste aéreo permite estimar acabados y vegetación. La precisión de las huellas depende de la cartografía de origen y falta comprobarla en campo.
+- **Puertas.** 4 accesos con reja abierta, 4 casetas y 8 vigilantes ilustrativos; su lugar es aproximado. [Criterio](../generador-planteles/README.md#rejas-puertas-y-vigilancia).
 
 [Revisión por zonas y pendientes de campo](../generador-planteles/REVISION_50_ZONAS_2026-12-27.md)
 

@@ -158,9 +158,9 @@ La columna «Certeza» da la mejor y la peor de los elementos de la zona. En el 
 | Malla verde noreste | B | F1, F4 | Cierre lineal al norte de los módulos en F4. Se conserva el material de la foto del IPN. |
 | Malla verde al norte del Edificio 5 | C | F1 | Mallas al norte en figs. 3.2 y 3.9; trazo estimado. |
 | Barda perimetral construida (tramo visible) | C | F1, F3 | Tramo blanco en la foto aérea. El programa y F3 confirman que la barda está inconclusa; no se dibuja el resto. |
-| Reja de acceso | C | F1 | Reja de barrotes blancos sobre rodapié en fig. 3.12; posición en la flecha de acceso del croquis. |
-| Reja de acceso, tramo sur | C | F1 | Figs. 3.11 y 3.12; trazo estimado. |
-| Portón vehicular | C | F1 | Portón corredizo en fig. 3.12. |
+| Reja de acceso | C | F1 | Reja sobre rodapié en fig. 3.12; posición en la flecha de acceso del croquis. Acabado guinda con siglas IPN según la foto de 2026. |
+| Reja de acceso, tramo sur | C | F1 | Figs. 3.11 y 3.12; trazo estimado. Acabado guinda con siglas IPN según la foto de 2026. |
+| Portón vehicular | C | F1 | Portón corredizo en fig. 3.12, dibujado abierto. Pluma y vigilantes ilustrativos. |
 | Vereda al noreste | B | F1 | Foto aérea rectificada; el extremo norte se prolongó hacia la Cafetería UPIIH. |
 | Vereda del monte | C | F1 | Foto aérea; a esa distancia el error crece. |
 | Vereda oriente | B | F1, F4 | Foto aérea rectificada y desvío al este de las casetas de F4. |

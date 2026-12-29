@@ -28,6 +28,7 @@ export function detallar(m) {
   }
   ent.rotulosPlano.push(
     {id:'erro', texto:'Av. Luis Enrique Erro', x:52, z:68, giro:1.76},
+    {id:'metro', texto:'Metro Politécnico', x:-950, z:120},
     {id:'batiz', texto:'Av. Juan de Dios Bátiz', x:-142, z:-310, giro:0.18}
   );
 }

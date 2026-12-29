@@ -9,7 +9,7 @@ En **Explorar por zonas**, elige **Ver las 50 zonas** y toca un sector o usa las
 ## Qué contiene
 
 - Veintinueve construcciones y cubiertas. A las catorce cubiertas situadas en Esri se suman los ocho edificios del croquis, el arcotecho, la velaria, tres grupos de casetas, el taller de ISISA y la vigilancia.
-- Plazas, andadores, jardineras de tezontle, estacionamiento, dos canchas, muros, rejas y mallas.
+- Plazas, andadores, jardineras de tezontle, estacionamiento, dos canchas, muros, mallas y reja guinda con las siglas IPN, con portón, pluma y vigilantes ilustrativos.
 - Matorral, autos y personas ilustrativos, que se pueden ocultar.
 - Vista 3D y planta, ficha por zona y por edificio, hora del día y color por certeza.
 

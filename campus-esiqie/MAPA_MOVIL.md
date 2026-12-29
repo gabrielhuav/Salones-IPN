@@ -11,6 +11,8 @@ La app muestra ESIQIE en las vistas Mapa, 2D y 3D, sin rutas ni cámara en este 
 - **Alturas.** Entrepiso estimado de 3.4 m, el mismo que ESCOM. Cada construcción indica de dónde sale su número de niveles.
 - **Georreferencia.** Proyección local equirectangular con origen en 19.501561, -99.134101. El plano y el GLB comparten el mismo encuadre. El contraste aéreo permite estimar acabados y vegetación. La precisión de las huellas depende de la cartografía de origen y falta comprobarla en campo.
 - **Cerramiento.** 11 tramos de reja con murete. [Trazos, vanos y límites de la estimación](../campus-zacatenco/FUENTES.md).
+- **Puertas.** 9 accesos con reja abierta, 9 casetas y 15 vigilantes ilustrativos; su lugar es aproximado. [Criterio](../generador-planteles/README.md#rejas-puertas-y-vigilancia).
+- **Transporte.** Trolebús Línea 8. [Fuentes y límites](../campus-zacatenco/TROLEBUS.md).
 - **Predio.** ESIQIE no tiene contorno propio en OSM. El polígono de trabajo va del límite norte de ESIME Zacatenco al andador entre los edificios 8 y 9, rodea el predio de la ESIT e incluye la biblioteca y los laboratorios pesados.
 
 [Revisión por zonas y pendientes de campo](../generador-planteles/REVISION_50_ZONAS_2026-12-27.md)

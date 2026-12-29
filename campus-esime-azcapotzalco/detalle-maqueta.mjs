@@ -137,6 +137,10 @@ export function ajustar({predio, edificios, superficies, caminos, caminosComplet
     ...detalles.anexosObservados.map(a => ({id: a.id, tipo: a.tipo, poligonos: [{exterior: a.poligono, interiores: []}]}))];
   const barda = E.barda(predio, conNuevos, {extras});
   entorno.barda = barda;
+  // El frente poniente del Edificio 3 es un muro de ladrillo (Street View): no lleva reja.
+  Object.assign(barda, separarMuro(barda.tramos, P1, [r2(F3.no[1] - 1), r2(zC - 3)]));
+  // El acceso principal sube por escalones: sus hojas se recogen a los lados y no lleva otra caseta.
+  barda.propias = [{x: pN[0], z: pN[1], hojas: 'corrediza', caseta: null}];
   entorno.cajones = E.cajones(superficies, obst).map(c => {
     // Sin cajones sobre las vialidades ni frente a los accesos.
     const libre = ([x, z]) => !caminos.some(k => k.tipo === 'servicio' && distPoli([x, z], k.puntos) < 4.6) && !barda.accesos.some(a => Math.hypot(a.x - x, a.z - z) < 7);
@@ -217,12 +221,26 @@ export function ajustar({predio, edificios, superficies, caminos, caminosComplet
     // Tramos del perímetro con reja o muro según Street View; el resto conserva la barda aproximada.
     perimetro: {reja: ['norte', 'oriente', 'poniente-sur'], ladrillo: ['poniente-edificio-3'], fuente: 'Street View (ene y feb 2025, jun 2026)',
       zLadrillo: [r2(F3.no[1] - 1), r2(zC - 3)], zPosgrado: -78},
-    letrasReja: [
-      {texto: 'IPN', punto: [r2(borde(P1, 12, 'max')), 12]}, {texto: 'IPN', punto: [r2(borde(P1, -38, 'max')), -38]}, {texto: 'IPN', punto: [r2(borde(P1, -92, 'max')), -92]},
-      {texto: 'ESIME', punto: medio(P1[5], P1[6], 0.14).map(r2)}, {texto: 'IPN', punto: [r2(borde(P1, 62, 'min')), 62]},
-    ],
     accesos: {principal: pN.map(r2), granjas: pG.map(r2), granjasSur: pGs.map(r2), cecati: pC.map(r2)},
   };
+}
+
+/** Separa de la reja los tramos del lado poniente de `anillo` entre dos valores de z. */
+function separarMuro(tramos, anillo, [z0, z1]) {
+  const cx = (Math.min(...anillo.map(p => p[0])) + Math.max(...anillo.map(p => p[0]))) / 2, salida = {tramos: [], muros: []};
+  const esMuro = ([x, z]) => x < cx && z > z0 && z < z1 && distPoli([x, z], [...anillo, anillo[0]]) < 0.3;
+  for (const t of tramos) {
+    let actual = null;
+    for (let i = 1; i < t.length; i++) {
+      const [a, b] = [t[i - 1], t[i]], en = k => [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k];
+      const cortes = [0, ...[z0, z1].map(z => (z - a[1]) / (b[1] - a[1])).filter(k => k > 0 && k < 1).sort((p, q) => p - q), 1];
+      for (let k = 1; k < cortes.length; k++) {
+        const [p, q] = [en(cortes[k - 1]), en(cortes[k])].map(v => v.map(r2)), clase = esMuro(en((cortes[k - 1] + cortes[k]) / 2)) ? 'muros' : 'tramos';
+        if (actual?.clase === clase) actual.linea.push(q); else salida[clase].push((actual = {clase, linea: [p, q]}).linea);
+      }
+    }
+  }
+  return salida;
 }
 
 function distPoli([px, pz], l) {

@@ -12,9 +12,11 @@ El [plano general](index.html) abarca la Zona Escolar, la zona de gobierno, los 
 
 ## Rejas, andadores y accesos
 
-En la [vista de calle junto al Planetario](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=19.4964,-99.14052&heading=85&pitch=0&fov=85) se aprecia un murete claro, postes guinda y barrotes verticales con dos largueros. Se consultó el aspecto de la reja en la toma de junio de 2021. También se revisó la [fotografía del acceso de Wilfrido Massieu](https://oncenoticias.digital/agenda-ipn/gaceta-politecnica-celebra-60-anos/279793/). El acabado se dibuja en el generador. Las dimensiones de 0.48 m para el murete y 2.35 m de alto total son ilustrativas.
+En la [vista de calle junto al Planetario](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=19.4964,-99.14052&heading=85&pitch=0&fov=85) se aprecia un murete claro, postes guinda y barrotes verticales con dos largueros. Se consultó el aspecto de la reja en la toma de junio de 2021. También se revisó la [fotografía del acceso de Wilfrido Massieu](https://oncenoticias.digital/agenda-ipn/gaceta-politecnica-celebra-60-anos/279793/). Desde el 28 de diciembre de 2026 el acabado sigue la foto «Rejas remodeladas» que envió Gabriel: postes guinda, murete blanco y las siglas IPN pintadas sobre los postes. El murete de 0.55 m y los 3 m de alto se estimaron en esa foto.
 
 [rejas.mjs](rejas.mjs) proyecta los frentes seleccionados en cada mapa. En ESIME, ESIT, ESFM y ESIQIE se dejan abiertas las divisiones interiores de trabajo. Se usan el frente de la explanada de ESIA, los siete vanos de ENCB, la planta de UPIEM y el perímetro de ESCOM con su transformación afín original. El conjunto omite tramos cerca de los pasos, las construcciones y otras cercas. Hay sectores donde sólo se conoce el lindero. La continuidad de la reja, los anchos y la apertura diaria necesitan revisión en campo.
+
+Cada vano por donde pasa un camino lleva su [puerta y su vigilancia](../generador-planteles/README.md#rejas-puertas-y-vigilancia). El [trolebús y el Metro](TROLEBUS.md) tienen su propia ficha.
 
 La [red peatonal del conjunto](RUTAS.md) comunica las ocho escuelas con las oficinas y los espacios de servicio. Las rutas llegan a referencias exteriores. Se usaron pasos y accesos cartografiados y enlaces aproximados. La accesibilidad y los horarios requieren verificación presencial. Los [niveles de edificios compartidos](alturas.mjs) se cotejan por huella con el inventario de cada escuela.
 

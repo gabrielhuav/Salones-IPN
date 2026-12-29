@@ -9337,8 +9337,8 @@
  "entorno": {
   "nota": "Derivado de huellas de OSM y Overture, del plano oficial del IPN, de fotografías institucionales y de la altura de dosel de Meta/WRI, sin visita: la barda, las líneas de juego, los cajones y las fachadas sin foto son aproximaciones.",
   "barda": {
-   "alto": 2.6,
-   "grueso": 0.25,
+   "alto": 3,
+   "grueso": 0.3,
    "tramos": [
     [
      [
@@ -9378,8 +9378,11 @@
    ],
    "supuesto": "Reja guinda sobre murete, como en la foto de la caseta y en la Memoria 2024 (rejas perimetrales). Sigue el contorno de OSM; el alto es estimado.",
    "reja": {
-    "color": "#8a2432",
-    "murete": 0.5
+    "estilo": "ipn",
+    "murete": 0.55,
+    "color": "#75242b",
+    "colorMurete": "#e8e6df",
+    "fuente": "Foto «Rejas remodeladas» del IPN enviada por Gabriel el 28 de diciembre de 2026; medidas estimadas en la foto."
    }
   },
   "arbolesIlustrativos": [],
@@ -12442,7 +12445,6 @@
    "bancas": [],
    "botes": []
   },
-  "casetas": [],
   "azoteas": [
    {
     "id": "050",
@@ -14827,7 +14829,51 @@
   "banquetas": {
    "ancho": 1.8,
    "nota": "Banqueta de concreto de 1.8 m alrededor de cada construcción: supuesto, como en los planteles de la UAM."
-  }
+  },
+  "puertas": [
+   {
+    "id": "P01",
+    "centro": [
+     -41.22,
+     46.24
+    ],
+    "a": [
+     -37.76,
+     46.77
+    ],
+    "b": [
+     -44.68,
+     45.7
+    ],
+    "dentro": [
+     0.1528,
+     -0.9883
+    ],
+    "tipo": "vehicular",
+    "hojas": "corrediza",
+    "caseta": {
+     "x": -45.36,
+     "z": 36.39,
+     "giro": 0.1534,
+     "lado": 2.2
+    },
+    "pluma": null,
+    "vigilantes": [
+     [
+      -44.18,
+      46.54,
+      0.4034
+     ],
+     [
+      -45.25,
+      38.28,
+      0.1534
+     ]
+    ],
+    "certeza": "aproximada",
+    "fuente": "Vano donde un camino de OSM o del croquis cruza la reja. Hojas, caseta y vigilantes ilustrativos."
+   }
+  ]
  },
  "excluidos": [
   {

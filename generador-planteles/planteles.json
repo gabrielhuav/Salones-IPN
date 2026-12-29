@@ -389,6 +389,7 @@
     "nombre": "Zacatenco · Plano general",
     "glb": "Zacatenco_IPN.glb",
     "areas": ["way/81453020"],
+    "encuadre": [[19.5006, -99.14985]],
     "avenidas": true,
     "sinBarda": true,
     "opciones": {"pretilDentro": true},
