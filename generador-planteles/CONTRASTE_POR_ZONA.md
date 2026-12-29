@@ -210,7 +210,7 @@ Cada fila conserva la numeración del registro original. Se cuentan los centros 
 | Z27 | — | 0 | 0 |
 | Z28 | — | 0 | 0 |
 | Z29 | — | 0 | 0 |
-| Z30 | osm-overture-49b6c9a2, osm-overture-87e5141e | 0 | 33 |
+| Z30 | — | 0 | 33 |
 | Z31 | — | 0 | 0 |
 | Z32 | — | 0 | 0 |
 | Z33 | — | 0 | 0 |

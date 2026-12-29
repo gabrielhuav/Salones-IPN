@@ -26,8 +26,6 @@
   "osm-overture-92538017": "#8c8779",
   "osm-overture-e0add7d1": "#e3e2d6",
   "osm-overture-f08cebe4": "#c9c1b2",
-  "osm-overture-87e5141e": "#c39277",
-  "osm-overture-49b6c9a2": "#9f9370",
   "osm-overture-bc954f92": "#c9c1b2"
  },
  "copas": [[-147.1,118.3,5.5,20],
@@ -1697,8 +1695,6 @@
    "gradas",
    "servicios-8-13",
    "sseis-20",
-   "osm-overture-49b6c9a2",
-   "osm-overture-87e5141e",
    "osm-overture-92538017",
    "osm-overture-e0add7d1"
   ]

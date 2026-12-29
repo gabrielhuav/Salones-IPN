@@ -2873,78 +2873,6 @@
    "azotea": "#fcfbe9"
   },
   {
-   "id": "osm-overture-49b6c9a2",
-   "nombre": "Construcción detectada, sin identificar",
-   "corto": "",
-   "tipo": "edificio",
-   "identificado": false,
-   "osm": [
-    "overture/49b6c9a2"
-   ],
-   "pisos": 1,
-   "pisosFuente": "Estimado; huella detectada por computadora (Google Open Buildings)",
-   "poligonos": [
-    {
-     "exterior": [
-      [
-       95.15,
-       66.41
-      ],
-      [
-       97.53,
-       61.59
-      ],
-      [
-       83.89,
-       54.79
-      ],
-      [
-       81.51,
-       59.61
-      ]
-     ],
-     "interiores": []
-    }
-   ],
-   "azotea": "#9f9370"
-  },
-  {
-   "id": "osm-overture-87e5141e",
-   "nombre": "Construcción detectada, sin identificar",
-   "corto": "",
-   "tipo": "edificio",
-   "identificado": false,
-   "osm": [
-    "overture/87e5141e"
-   ],
-   "pisos": 1,
-   "pisosFuente": "Estimado; huella detectada por computadora (Google Open Buildings)",
-   "poligonos": [
-    {
-     "exterior": [
-      [
-       93.46,
-       55.08
-      ],
-      [
-       99.76,
-       40.99
-      ],
-      [
-       91.12,
-       37.08
-      ],
-      [
-       84.83,
-       51.17
-      ]
-     ],
-     "interiores": []
-    }
-   ],
-   "azotea": "#c39277"
-  },
-  {
    "id": "osm-overture-92538017",
    "nombre": "Construcción detectada, sin identificar",
    "corto": "",
@@ -13765,24 +13693,7 @@
     ]
    }
   ],
-  "entradas": [
-   {
-    "id": "osm-overture-49b6c9a2",
-    "x": 96.64,
-    "z": 63.38,
-    "nx": 0.9,
-    "nz": 0.44,
-    "giro": -1.1121
-   },
-   {
-    "id": "osm-overture-87e5141e",
-    "x": 92.94,
-    "z": 37.9,
-    "nx": 0.41,
-    "nz": -0.91,
-    "giro": -2.7166
-   }
-  ],
+  "entradas": [],
   "mobiliario": {
    "luminarias": [
     {
@@ -14086,6 +13997,11 @@
      "giro": 0.449
     },
     {
+     "x": 90.5,
+     "z": 58.52,
+     "giro": 0.4494
+    },
+    {
      "x": 69.46,
      "z": -7.71,
      "giro": 0.4463
@@ -14106,9 +14022,9 @@
      "giro": 0.4397
     },
     {
-     "x": 87.08,
-     "z": 65.68,
-     "giro": 0.395
+     "x": 81.2,
+     "z": 71.62,
+     "giro": -2.7091
     },
     {
      "x": 101.13,
@@ -14119,11 +14035,6 @@
      "x": 65.71,
      "z": 88.4,
      "giro": 2.0307
-    },
-    {
-     "x": 82.56,
-     "z": 85.24,
-     "giro": 0.4594
     },
     {
      "x": 54.74,
@@ -14358,6 +14269,11 @@
      "giro": -1.597
     },
     {
+     "x": 89.86,
+     "z": 37.39,
+     "giro": -2.741
+    },
+    {
      "x": 65,
      "z": 42.36,
      "giro": 0.449
@@ -14541,11 +14457,6 @@
      "x": 45.79,
      "z": -34.01,
      "giro": 2.0257
-    },
-    {
-     "x": 91.34,
-     "z": 33.67,
-     "giro": -2.7166
     }
    ],
    "botes": [
@@ -16820,18 +16731,6 @@
      -37.32,
      5.7253,
      49
-    ],
-    [
-     98.62,
-     64.35,
-     4.3392,
-     85
-    ],
-    [
-     93.84,
-     35.9,
-     0.8662,
-     12
     ]
    ]
   },
@@ -17365,7 +17264,16 @@
    "fuente": "Servicio de Transportes Eléctricos de la Ciudad de México, Línea 8; posiciones de OpenStreetMap, ODbL 1.0. Ver campus-zacatenco/TROLEBUS.md."
   }
  },
- "excluidos": [],
+ "excluidos": [
+  {
+   "osm": "overture/49b6c9a2",
+   "motivo": "Error de la detección automática: en la vista satelital hay un jardín de piso rojizo. Se quitó con el sí de Gabriel el 29 dic 2026."
+  },
+  {
+   "osm": "overture/87e5141e",
+   "motivo": "Error de la detección automática: en la vista satelital hay un jardín de piso rojizo. Se quitó con el sí de Gabriel el 29 dic 2026."
+  }
+ ],
  "detalleFino": {
   "nota": "Detalle fino de la ENCB Zacatenco por 50 zonas. Planta, niveles, plazas y bardas de OpenStreetMap; usos del croquis oficial. Las fachadas de los edificios 7, 14 y 15 y la entrada siguen fotos; las demás son ilustrativas. Sin levantamiento de campo.",
   "cuerpoPropio": [
