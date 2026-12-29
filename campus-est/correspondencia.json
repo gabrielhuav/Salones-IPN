@@ -223,14 +223,9 @@
    "motivo": "Tres construcciones pequeñas junto a los Salones Bicentenario aparecen en el plano sin número: falta su uso."
   },
   {
-   "id": "techumbre-plaza",
-   "en": [-60, 30],
-   "motivo": "Google detecta una cubierta de unos 1 500 m² sobre la plaza cívica que el plano 2024 no dibuja: confirmar si hay techumbre."
-  },
-  {
    "id": "fachadas-a-b",
    "en": [34, -26],
-   "motivo": "Sólo hay foto parcial del Edificio A (gris con franjas); el color del B se supone igual."
+   "motivo": "No hay foto de la fachada del Edificio B; su color se supone como el de los demás."
   }
  ]
 }

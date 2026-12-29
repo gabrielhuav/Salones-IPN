@@ -85,7 +85,7 @@ node verificar-planteles-ipn.mjs
 node campus-zacatenco/verificar-rutas.mjs
 node generador-planteles/zonas-moviles.mjs --comprobar
 node generador-planteles/contraste-zonas.mjs --comprobar
-node revision-100-zonas/registro.mjs ESC EQE EMZ EIT EFM EIA ENZ UPM ECS ENS EME EEO ESN CST --comprobar
+node revision-100-zonas/registro.mjs ESC EQE EMZ EIT EFM EIA ENZ UPM ECS ENS EME EEO ESN CST ETI ETU --comprobar
 node sitio-web/construir.mjs
 node sitio-web/verificar.mjs
 ```
@@ -110,6 +110,8 @@ La lista completa está en [ci.yml](../.github/workflows/ci.yml).
 | ESEO Santo Tomás | 175 zonas. Satélite: 149 visibles, 26 parciales. Street View: sin cobertura. 24 con pendientes. | [Atlas](../revision-100-zonas/eeo/index.html) |
 | ESE Santo Tomás | 127 zonas. Satélite: 102 visibles, 25 parciales. Street View: sin cobertura. 12 con pendientes. | [Atlas](../revision-100-zonas/esn/index.html) |
 | CICS Santo Tomás | 130 zonas. Satélite: 123 visibles, 7 parciales. Street View: sin cobertura. 46 con pendientes. | [Atlas](../revision-100-zonas/cst/index.html) |
+| ESIA Ticomán | 130 zonas. Satélite: 124 visibles, 6 parciales. Street View: 3 visibles y 2 parciales. 35 con pendientes. | [Atlas](../revision-100-zonas/eti/index.html) |
+| EST Ticomán | 139 zonas. Satélite: 130 visibles, 9 parciales. Street View: 1 visibles y 0 parciales. 31 con pendientes. | [Atlas](../revision-100-zonas/etu/index.html) |
 
 ### Pendientes de ESCOM
 
@@ -162,3 +164,8 @@ Resuelto con la palabra de Gabriel el 29 de diciembre de 2026: el puente del Edi
 - CICS: faltan las viseras blancas del edificio I y la franja roja al poniente de la cancha.
 - CICS: las fachadas de F, G, H, I y J siguen siendo supuestas; no hay fotos.
 - Las barras al norponiente del CICS quedan fuera del predio dibujado; falta saber de qué escuela son.
+
+### Pendientes de Ticomán
+
+- ESIA: fachadas de Posgrado y de atrás de Gobierno, mural del Museo, altura exacta de la torre de agua y uso de cinco construcciones chicas.
+- EST: fachada del Edificio B, largo exacto de los patios del Edificio A, uso del piso terracota y de cuatro construcciones junto al lindero, y trazo del paso techado de la entrada.

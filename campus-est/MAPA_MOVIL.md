@@ -6,7 +6,8 @@ La app muestra EST en las vistas Mapa, 2D y 3D, sin rutas ni cámara en este map
 
 - **Geometría.** Huellas, superficies, caminos y árboles de Overture Maps 2026-12-16.0 (S3 público de la Overture Maps Foundation), que redistribuye OpenStreetMap y añade construcciones detectadas por Microsoft y Google. ODbL 1.0 · © colaboradores de OpenStreetMap, Overture Maps Foundation · Microsoft ML Buildings (ODbL) · Google Open Buildings (CC BY 4.0) · https://docs.overturemaps.org/attribution/. [Extracto](osm.json).
 - **Identificación.** El plano oficial 2024 numera 15 lugares. Sus edificios 1, 2, 3 y 6 y el campo 12 coinciden en forma y posición con huellas de OSM; el 4 coincide con huellas de Google y Microsoft. Los lugares 5, 7, 11, 13, 14 y 15 sólo están en el plano y se colocan por su ajuste a las huellas.
-- **Imagen aérea.** Esri World Imagery (Esri, Vantor, Earthstar Geographics, GIS User Community), z19, consulta del 2026-12-27. Se estiman 181 árboles, las manchas de pasto y pavimento y el tono de 5 azoteas. Son estimaciones. La imagen no se guarda. [Datos derivados](referencia-aerea.json).
+- **Imagen aérea.** Esri World Imagery (Esri, Vantor, Earthstar Geographics, GIS User Community), z19, consulta del 2026-12-27. Se estiman 176 árboles, las manchas de pasto y pavimento y el tono de 13 azoteas. Son estimaciones. La imagen no se guarda. [Datos derivados](referencia-aerea.json).
+- **Detalle.** Detalle de la EST: Edificio A con sus dos patios, frente de Gobierno, plaza, canchas y paso de la entrada. [Piezas y fuente de cada una](detalle-50-zonas.json).
 - **Alturas.** Entrepiso estimado de 3.4 m, el mismo que ESCOM. Cada construcción indica de dónde sale su número de niveles.
 - **Georreferencia.** Proyección local equirectangular con origen en 19.5145476, -99.140873. El plano y el GLB comparten el mismo encuadre. El contraste aéreo permite estimar acabados y vegetación. La precisión de las huellas depende de la cartografía de origen y falta comprobarla en campo.
 - **Puertas.** 3 accesos con reja abierta, 3 casetas y 5 vigilantes ilustrativos; su lugar es aproximado. [Criterio](../generador-planteles/README.md#rejas-puertas-y-vigilancia).
@@ -55,7 +56,6 @@ La maqueta dibuja 4 construcciones sin asignarles un ID del croquis. La primera 
 ## Pendientes de campo
 
 - `construcciones-sur`: Tres construcciones pequeñas junto a los Salones Bicentenario aparecen en el plano sin número: falta su uso.
-- `techumbre-plaza`: Google detecta una cubierta de unos 1 500 m² sobre la plaza cívica que el plano 2024 no dibuja: confirmar si hay techumbre.
-- `fachadas-a-b`: Sólo hay foto parcial del Edificio A (gris con franjas); el color del B se supone igual.
+- `fachadas-a-b`: No hay foto de la fachada del Edificio B; su color se supone como el de los demás.
 - Confirmar niveles, accesos y la identificación de las construcciones sin nombre.
 - Una red peatonal requiere trazar y validar caminos como en ESCOM antes de ofrecer rutas.

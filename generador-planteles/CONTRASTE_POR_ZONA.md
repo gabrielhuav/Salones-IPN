@@ -599,21 +599,21 @@ Cada fila conserva la numeración del registro original. Se cuentan los centros 
 | Z17 | — | 2 | — |
 | Z18 | — | 3 | — |
 | Z19 | — | 6 | — |
-| Z20 | — | 4 | — |
-| Z21 | — | 2 | — |
+| Z20 | deportes | 4 | — |
+| Z21 | osm-overture-535c703e-fd1f-43f0-ac72-d31757965137, osm-overture-a143d572-6cbd-4f7b-9b3b-bbbd0eb56907, osm-overture-ef05cc29-3252-4ace-951e-65ab227294d1 | 2 | — |
 | Z22 | edificio-b | 3 | — |
 | Z23 | — | 4 | — |
 | Z24 | — | 9 | — |
 | Z25 | — | 7 | — |
-| Z26 | bicentenario | 3 | — |
+| Z26 | bicentenario, bicentenario-oriente, osm-overture-fefdf21a-2395-43be-93d5-646fce0f8132 | 3 | — |
 | Z27 | — | 0 | — |
 | Z28 | edificio-a | 0 | — |
 | Z29 | — | 0 | — |
 | Z30 | — | 4 | — |
-| Z31 | — | 4 | — |
+| Z31 | bicentenario-poniente | 4 | — |
 | Z32 | — | 3 | — |
 | Z33 | — | 4 | — |
-| Z34 | — | 1 | — |
+| Z34 | cafeteria | 1 | — |
 | Z35 | — | 4 | — |
 | Z36 | — | 9 | — |
 | Z37 | gobierno | 1 | — |
@@ -624,12 +624,12 @@ Cada fila conserva la numeración del registro original. Se cuentan los centros 
 | Z42 | — | 9 | — |
 | Z43 | — | 8 | — |
 | Z44 | — | 8 | — |
-| Z45 | — | 6 | — |
+| Z45 | — | 3 | — |
 | Z46 | — | 1 | — |
 | Z47 | — | 10 | — |
 | Z48 | — | 4 | — |
 | Z49 | — | 4 | — |
-| Z50 | — | 7 | — |
+| Z50 | — | 5 | — |
 
 ## ENMyH
 
