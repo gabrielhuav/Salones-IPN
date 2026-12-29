@@ -624,7 +624,8 @@
      ],
      "interiores": []
     }
-   ]
+   ],
+   "azotea": "#8c766e"
   },
   {
    "id": "cenac",
@@ -1129,7 +1130,7 @@
      "interiores": []
     }
    ],
-   "azotea": "#a6604b"
+   "azotea": "#74473f"
   },
   {
    "id": "deportes",
@@ -1398,7 +1399,7 @@
      "interiores": []
     }
    ],
-   "azotea": "#a49484"
+   "azotea": "#74423a"
   },
   {
    "id": "edificio-3",
@@ -1494,7 +1495,7 @@
      "interiores": []
     }
    ],
-   "azotea": "#a39687"
+   "azotea": "#74423a"
   },
   {
    "id": "edificio-4",
@@ -1594,7 +1595,7 @@
      "interiores": []
     }
    ],
-   "azotea": "#a69989"
+   "azotea": "#74423a"
   },
   {
    "id": "edificio-5",
@@ -1694,7 +1695,7 @@
      "interiores": []
     }
    ],
-   "azotea": "#a36450"
+   "azotea": "#74423a"
   },
   {
    "id": "edificio-6",
@@ -1786,7 +1787,7 @@
      "interiores": []
     }
    ],
-   "azotea": "#9b614c"
+   "azotea": "#74423a"
   },
   {
    "id": "edificio-8",
@@ -1878,7 +1879,7 @@
      "interiores": []
     }
    ],
-   "azotea": "#b56855"
+   "azotea": "#74423a"
   },
   {
    "id": "edificio-z",
@@ -2046,7 +2047,7 @@
      "interiores": []
     }
    ],
-   "azotea": "#af8c7a"
+   "azotea": "#8c7269"
   },
   {
    "id": "encb-zacatenco",
@@ -2174,7 +2175,7 @@
      "interiores": []
     }
    ],
-   "azotea": "#b28a77"
+   "azotea": "#8f7b73"
   },
   {
    "id": "escom",
@@ -2238,7 +2239,7 @@
      "interiores": []
     }
    ],
-   "azotea": "#c4b8a7"
+   "azotea": "#8f847a"
   },
   {
    "id": "esfm",
@@ -2326,7 +2327,7 @@
      "interiores": []
     }
    ],
-   "azotea": "#be9482"
+   "azotea": "#8c766e"
   },
   {
    "id": "esia-zacatenco",
@@ -2466,7 +2467,7 @@
      "interiores": []
     }
    ],
-   "azotea": "#bf826f"
+   "azotea": "#8c766e"
   },
   {
    "id": "esime-zacatenco",
@@ -2558,7 +2559,7 @@
      "interiores": []
     }
    ],
-   "azotea": "#8e584e"
+   "azotea": "#74423a"
   },
   {
    "id": "esiqie",
@@ -2650,7 +2651,7 @@
      "interiores": []
     }
    ],
-   "azotea": "#a3604c"
+   "azotea": "#74423a"
   },
   {
    "id": "esit",
@@ -2690,7 +2691,7 @@
      "interiores": []
     }
    ],
-   "azotea": "#b55e4d"
+   "azotea": "#7d463d"
   },
   {
    "id": "gestion",
@@ -2929,7 +2930,7 @@
      "interiores": []
     }
    ],
-   "azotea": "#bd6c5a"
+   "azotea": "#84574c"
   },
   {
    "id": "planetario",
@@ -3214,7 +3215,7 @@
      "interiores": []
     }
    ],
-   "azotea": "#ece2ca"
+   "azotea": "#cfc3ae"
   },
   {
    "id": "osm-plano-edificio-14",
@@ -3250,6 +3251,7 @@
      "interiores": []
     }
    ],
+   "azotea": "#8a4a40",
    "fachadaPropia": true
   },
   {
@@ -3286,6 +3288,7 @@
      "interiores": []
     }
    ],
+   "azotea": "#ddd8ce",
    "fachadaPropia": true
   },
   {
@@ -3322,6 +3325,7 @@
      "interiores": []
     }
    ],
+   "azotea": "#ddd8ce",
    "fachadaPropia": true
   },
   {
@@ -3358,6 +3362,7 @@
      "interiores": []
     }
    ],
+   "azotea": "#74423a",
    "fachadaPropia": true
   },
   {
@@ -3402,7 +3407,7 @@
      "interiores": []
     }
    ],
-   "azotea": "#ece3ce",
+   "azotea": "#cfc3ae",
    "fachadaPropia": true
   },
   {
@@ -3439,7 +3444,7 @@
      "interiores": []
     }
    ],
-   "azotea": "#f7f0de",
+   "azotea": "#faf4e3",
    "fachadaPropia": true
   },
   {
@@ -3476,7 +3481,7 @@
      "interiores": []
     }
    ],
-   "azotea": "#f3efdb",
+   "azotea": "#f5efdc",
    "fachadaPropia": true
   },
   {
@@ -3513,7 +3518,7 @@
      "interiores": []
     }
    ],
-   "azotea": "#eeecd7",
+   "azotea": "#f4edda",
    "fachadaPropia": true
   },
   {
@@ -3550,7 +3555,7 @@
      "interiores": []
     }
    ],
-   "azotea": "#f8f8ea",
+   "azotea": "#fdfdf1",
    "fachadaPropia": true
   },
   {
@@ -3587,7 +3592,7 @@
      "interiores": []
     }
    ],
-   "azotea": "#fbf9e8",
+   "azotea": "#fdfbee",
    "fachadaPropia": true
   },
   {
@@ -3624,7 +3629,7 @@
      "interiores": []
     }
    ],
-   "azotea": "#faf8eb",
+   "azotea": "#fdfcf0",
    "fachadaPropia": true
   },
   {
@@ -3661,7 +3666,7 @@
      "interiores": []
     }
    ],
-   "azotea": "#faf8ec",
+   "azotea": "#fdfcf1",
    "fachadaPropia": true
   },
   {
@@ -3698,7 +3703,7 @@
      "interiores": []
     }
    ],
-   "azotea": "#f7f8eb",
+   "azotea": "#fdfcee",
    "fachadaPropia": true
   },
   {
@@ -3735,7 +3740,7 @@
      "interiores": []
     }
    ],
-   "azotea": "#cab9a1",
+   "azotea": "#d5b7a6",
    "fachadaPropia": true
   },
   {
@@ -3772,7 +3777,7 @@
      "interiores": []
     }
    ],
-   "azotea": "#f7f7ee",
+   "azotea": "#f8f7ec",
    "fachadaPropia": true
   },
   {
@@ -3809,7 +3814,7 @@
      "interiores": []
     }
    ],
-   "azotea": "#e3e6d9",
+   "azotea": "#e3e3d6",
    "fachadaPropia": true
   },
   {
@@ -3846,7 +3851,7 @@
      "interiores": []
     }
    ],
-   "azotea": "#f6f1e0",
+   "azotea": "#fcfaeb",
    "fachadaPropia": true
   },
   {
@@ -3969,7 +3974,7 @@
      "interiores": []
     }
    ],
-   "azotea": "#c6aa9b",
+   "azotea": "#8f7f76",
    "fachadaPropia": true
   },
   {
@@ -4006,7 +4011,7 @@
      "interiores": []
     }
    ],
-   "azotea": "#b66e5b",
+   "azotea": "#7a5a4c",
    "fachadaPropia": true
   },
   {
@@ -4043,7 +4048,7 @@
      "interiores": []
     }
    ],
-   "azotea": "#a56b56",
+   "azotea": "#8c766e",
    "fachadaPropia": true
   },
   {
@@ -4096,7 +4101,7 @@
      "interiores": []
     }
    ],
-   "azotea": "#a48675",
+   "azotea": "#94807a",
    "fachadaPropia": true
   },
   {
@@ -4336,7 +4341,7 @@
      "interiores": []
     }
    ],
-   "azotea": "#b18470",
+   "azotea": "#8f7b73",
    "fachadaPropia": true
   },
   {
@@ -4465,7 +4470,7 @@
      "interiores": []
     }
    ],
-   "azotea": "#b28470",
+   "azotea": "#8f7b73",
    "fachadaPropia": true
   },
   {
@@ -4518,7 +4523,7 @@
      "interiores": []
     }
    ],
-   "azotea": "#b5836f",
+   "azotea": "#8f7b73",
    "fachadaPropia": true
   },
   {
@@ -4567,7 +4572,7 @@
      "interiores": []
     }
    ],
-   "azotea": "#a5988a",
+   "azotea": "#7f544c",
    "fachadaPropia": true
   },
   {
@@ -4656,7 +4661,7 @@
      "interiores": []
     }
    ],
-   "azotea": "#b7a492",
+   "azotea": "#83574f",
    "fachadaPropia": true
   },
   {
@@ -4761,7 +4766,7 @@
      "interiores": []
     }
    ],
-   "azotea": "#b8a291",
+   "azotea": "#83574f",
    "fachadaPropia": true
   },
   {
@@ -4920,7 +4925,7 @@
      "interiores": []
     }
    ],
-   "azotea": "#c0bcb0",
+   "azotea": "#cec9b6",
    "fachadaPropia": true
   },
   {
@@ -4973,7 +4978,7 @@
      "interiores": []
     }
    ],
-   "azotea": "#61524d",
+   "azotea": "#cfc8ba",
    "fachadaPropia": true
   },
   {
@@ -5010,7 +5015,7 @@
      "interiores": []
     }
    ],
-   "azotea": "#ab6751",
+   "azotea": "#78483f",
    "fachadaPropia": true
   },
   {
@@ -5063,7 +5068,7 @@
      "interiores": []
     }
    ],
-   "azotea": "#955748",
+   "azotea": "#76443b",
    "fachadaPropia": true
   },
   {
@@ -5100,7 +5105,7 @@
      "interiores": []
     }
    ],
-   "azotea": "#935d4d",
+   "azotea": "#78483f",
    "fachadaPropia": true
   },
   {
@@ -5141,7 +5146,7 @@
      "interiores": []
     }
    ],
-   "azotea": "#78594b",
+   "azotea": "#7a453b",
    "fachadaPropia": true
   },
   {
@@ -5178,7 +5183,7 @@
      "interiores": []
     }
    ],
-   "azotea": "#d2c2b8",
+   "azotea": "#dacebf",
    "fachadaPropia": true
   },
   {
@@ -5405,6 +5410,7 @@
      "interiores": []
     }
    ],
+   "azotea": "#cfc6b4",
    "fachadaPropia": true
   },
   {
@@ -5441,7 +5447,7 @@
      "interiores": []
     }
    ],
-   "azotea": "#584532",
+   "azotea": "#74423a",
    "fachadaPropia": true
   },
   {
@@ -5482,7 +5488,7 @@
      "interiores": []
     }
    ],
-   "azotea": "#ab7762",
+   "azotea": "#8c766e",
    "fachadaPropia": true
   },
   {
@@ -5523,7 +5529,7 @@
      "interiores": []
     }
    ],
-   "azotea": "#be7760",
+   "azotea": "#c1765f",
    "fachadaPropia": true
   },
   {
@@ -5576,7 +5582,7 @@
      "interiores": []
     }
    ],
-   "azotea": "#cfb49e",
+   "azotea": "#d0b59d",
    "fachadaPropia": true
   },
   {
@@ -5649,7 +5655,7 @@
      "interiores": []
     }
    ],
-   "azotea": "#b96d5a",
+   "azotea": "#7d463d",
    "fachadaPropia": true
   },
   {
@@ -6216,7 +6222,7 @@
      "interiores": []
     }
    ],
-   "azotea": "#f4f5e1",
+   "azotea": "#f6f3e3",
    "fachadaPropia": true
   },
   {
@@ -6378,7 +6384,7 @@
      "interiores": []
     }
    ],
-   "azotea": "#c3bba6",
+   "azotea": "#c5bca8",
    "fachadaPropia": true
   },
   {
@@ -6423,7 +6429,7 @@
      "interiores": []
     }
    ],
-   "azotea": "#6c5141",
+   "azotea": "#74423a",
    "fachadaPropia": true
   },
   {
@@ -7267,7 +7273,7 @@
      "interiores": []
     }
    ],
-   "azotea": "#b0856f",
+   "azotea": "#80554d",
    "fachadaPropia": true
   },
   {
@@ -7324,7 +7330,7 @@
      "interiores": []
     }
    ],
-   "azotea": "#af836c",
+   "azotea": "#80554d",
    "fachadaPropia": true
   },
   {
@@ -7365,7 +7371,7 @@
      "interiores": []
     }
    ],
-   "azotea": "#aaa596",
+   "azotea": "#8f878a",
    "fachadaPropia": true
   },
   {
@@ -9130,7 +9136,7 @@
      "interiores": []
     }
    ],
-   "azotea": "#f5f2dd",
+   "azotea": "#f2f0de",
    "fachadaPropia": true
   },
   {
@@ -9167,7 +9173,7 @@
      "interiores": []
     }
    ],
-   "azotea": "#f6f1dd",
+   "azotea": "#f6f1de",
    "fachadaPropia": true
   },
   {
@@ -9204,7 +9210,7 @@
      "interiores": []
     }
    ],
-   "azotea": "#f4f3df",
+   "azotea": "#f4f1e0",
    "fachadaPropia": true
   },
   {
@@ -9241,7 +9247,7 @@
      "interiores": []
     }
    ],
-   "azotea": "#eeeddc",
+   "azotea": "#eeecdb",
    "fachadaPropia": true
   },
   {
@@ -9278,6 +9284,7 @@
      "interiores": []
     }
    ],
+   "azotea": "#e6e2d6",
    "fachadaPropia": true
   },
   {
@@ -9314,7 +9321,7 @@
      "interiores": []
     }
    ],
-   "azotea": "#f2efde",
+   "azotea": "#f2eedc",
    "fachadaPropia": true
   },
   {
@@ -9351,7 +9358,7 @@
      "interiores": []
     }
    ],
-   "azotea": "#f4eed8",
+   "azotea": "#f3efdd",
    "fachadaPropia": true
   },
   {
@@ -9388,7 +9395,7 @@
      "interiores": []
     }
    ],
-   "azotea": "#f2eede",
+   "azotea": "#fcf9e8",
    "fachadaPropia": true
   },
   {
@@ -9425,7 +9432,7 @@
      "interiores": []
     }
    ],
-   "azotea": "#f2f4df",
+   "azotea": "#fbf7e5",
    "fachadaPropia": true
   },
   {
@@ -9462,7 +9469,7 @@
      "interiores": []
     }
    ],
-   "azotea": "#f4f3dc",
+   "azotea": "#fcfbe9",
    "fachadaPropia": true
   },
   {
@@ -9499,7 +9506,7 @@
      "interiores": []
     }
    ],
-   "azotea": "#f6f5e2",
+   "azotea": "#fcfbe9",
    "fachadaPropia": true
   },
   {
@@ -9581,6 +9588,7 @@
      "interiores": []
     }
    ],
+   "azotea": "#b9b198",
    "fachadaPropia": true
   },
   {
@@ -9625,7 +9633,7 @@
      "interiores": []
     }
    ],
-   "azotea": "#c5bda7",
+   "azotea": "#b9b198",
    "fachadaPropia": true
   },
   {

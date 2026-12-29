@@ -23,7 +23,7 @@ La [red peatonal del conjunto](RUTAS.md) comunica las ocho escuelas con las ofic
 ## Regeneración desde la raíz
 
 1. Actualizar las maquetas escolares afectadas, incluida ENCB si cambian sus pasos. Ver el [generador](../generador-planteles/README.md).
-2. Ejecutar `node campus-zacatenco/construir-croquis.mjs`. Genera las huellas complementarias y la correspondencia, construye la maqueta y escribe el croquis desde las mismas coordenadas.
+2. Ejecutar `node campus-zacatenco/construir-croquis.mjs`. Genera las huellas complementarias y la correspondencia, construye la maqueta y escribe el croquis desde las mismas coordenadas. Si cambiaron los tonos de azotea de una escuela, ejecutar antes `node campus-zacatenco/tonos-escuelas.mjs`.
 3. Ejecutar `node campus-zacatenco/generar-rutas.mjs` y actualizar los sectores con `node generador-planteles/zonas.mjs zacatenco`, `node generador-planteles/contraste-zonas.mjs` y `node generador-planteles/zonas-moviles.mjs`. Validar con `node campus-zacatenco/verificar-rutas.mjs`. Consultar las [50 zonas](ZONAS_50.md) y los [límites de exportación](MAPA_MOVIL.md).
 4. Con `node generador-planteles/servidor.mjs`, exportar en Chrome con WebGL las dos variantes de GLB y PNG del conjunto y de las escuelas que cambiaron. Ejecutar `node generador-planteles/documentar.mjs todos`, `node generador-planteles/construir-visor.mjs` y `node verificar-planteles-ipn.mjs`.
 5. Regenerar y verificar el sitio con `node sitio-web/construir.mjs` y `node sitio-web/verificar.mjs`.
