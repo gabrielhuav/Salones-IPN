@@ -1015,5 +1015,81 @@
     "radio": 20
    }
   ]
+ },
+ "UPG": {
+  "nombre": "UPIIG Guanajuato",
+  "carpeta": "campus-upiig",
+  "importantes": [
+   {
+    "nombre": "Polifuncional y letras",
+    "centro": [
+     -146,
+     -38
+    ],
+    "radio": 26
+   },
+   {
+    "nombre": "Patio central",
+    "centro": [
+     -87,
+     -166
+    ],
+    "radio": 22
+   },
+   {
+    "nombre": "Naves y aviones",
+    "centro": [
+     150,
+     -72
+    ],
+    "radio": 26
+   },
+   {
+    "nombre": "Gobierno",
+    "centro": [
+     -76,
+     -38
+    ],
+    "radio": 18
+   }
+  ]
+ },
+ "UPZ": {
+  "nombre": "UPIIZ Zacatecas",
+  "carpeta": "campus-upiiz",
+  "importantes": [
+   {
+    "nombre": "Entrada y explanada",
+    "centro": [
+     24,
+     -52
+    ],
+    "radio": 26
+   },
+   {
+    "nombre": "Aulas 1 y 2",
+    "centro": [
+     -72,
+     -88
+    ],
+    "radio": 26
+   },
+   {
+    "nombre": "Laboratorios",
+    "centro": [
+     118,
+     -46
+    ],
+    "radio": 28
+   },
+   {
+    "nombre": "Gobierno",
+    "centro": [
+     -172,
+     -108
+    ],
+    "radio": 20
+   }
+  ]
  }
 }

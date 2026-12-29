@@ -1096,7 +1096,7 @@ Cada fila conserva la numeración del registro original. Se cuentan los centros 
 | Z01 | biblioteca | 17 | — |
 | Z02 | — | 54 | — |
 | Z03 | osm-overture-9320f08c-9f8f-4e3f-9d07-f34339515341 | 54 | — |
-| Z04 | — | 52 | — |
+| Z04 | — | 50 | — |
 | Z05 | — | 86 | — |
 | Z06 | osm-overture-045974f1-2ec2-48e1-87ac-a33033b28c77, osm-overture-da19f40b-68a6-4187-8dda-bf9454f5b99c | 42 | — |
 | Z07 | osm-overture-072e232e-7f0c-4222-b94b-a3172bb04d4b, osm-overture-303f4b69-4913-4173-879b-d23107b85c90 | 20 | — |
@@ -1116,7 +1116,7 @@ Cada fila conserva la numeración del registro original. Se cuentan los centros 
 | Z21 | — | 0 | — |
 | Z22 | cafeteria, cafeteria-norte, cafeteria-sur | 8 | — |
 | Z23 | — | 0 | — |
-| Z24 | osm-derivado-frente-b, osm-overture-48a757e5-8546-4eee-ba01-125bc8acd744 | 33 | — |
+| Z24 | osm-overture-48a757e5-8546-4eee-ba01-125bc8acd744, osm-derivado-frente-b | 33 | — |
 | Z25 | — | 30 | — |
 | Z26 | osm-overture-086c85b6-703d-4945-9584-5dc64280d7dc | 29 | — |
 | Z27 | osm-overture-6b444f56-8051-4314-b7b6-69933ebc6d85, osm-overture-c76fae8a-af89-4de1-8ec6-ebfb98451e3a | 0 | — |

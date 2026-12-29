@@ -1,0 +1,34 @@
+{
+ "consulta": "2026-12-29",
+ "satelite": {
+  "imagen": "Airbus y Maxar, 2026, en Google Maps",
+  "alto_m": 247,
+  "vistas": {
+   "S1": [
+    22.783895,
+    -102.617004
+   ],
+   "S2": [
+    22.783303,
+    -102.615202
+   ],
+   "S3": [
+    22.783141,
+    -102.61603
+   ]
+  },
+  "nota": "S1 y S2 abarcan 247 m de alto; S3, todo el plantel, 495 m."
+ },
+ "calle": {},
+ "sin_cobertura": [],
+ "nota": "No se pidió Street View.",
+ "fotos": [
+  {
+   "sitio": "Bing Imágenes",
+   "busqueda": "UPIIZ IPN Zacatecas edificio gobierno campus",
+   "fecha": "2026-12-29",
+   "se_vio": "Un edificio de aulas de tres niveles, aplanado rosa, punta curva, corredores con barandal blanco y andador techado",
+   "uso": "sólo para mirar; no se guardan"
+  }
+ ]
+}

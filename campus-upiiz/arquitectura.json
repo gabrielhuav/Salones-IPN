@@ -10,7 +10,7 @@
    "tipo": "bloque",
    "niveles": 2,
    "entrepiso": 3.4,
-   "muro": "#e9e2d3",
+   "muro": "#d6bfb3",
    "lados": {},
    "modulo": 1.8,
    "fuente": "Huella, nombre y niveles de OpenStreetMap (ODbL 1.0), leídos en Overture Maps 2026-12-16.0. Copernicus Sentinel-2, 28 sep y 26 abr 2026, 10 m por píxel. Techo terracota. La fachada es aproximada: no se consultó ninguna fotografía."
@@ -19,7 +19,7 @@
    "tipo": "bloque",
    "niveles": 2,
    "entrepiso": 3.4,
-   "muro": "#e9e2d3",
+   "muro": "#d6bfb3",
    "lados": {},
    "modulo": 1.8,
    "fuente": "Huella, nombre y niveles de OpenStreetMap (ODbL 1.0), leídos en Overture Maps 2026-12-16.0. Copernicus Sentinel-2, 28 sep y 26 abr 2026, 10 m por píxel. Techo terracota. La fachada es aproximada: no se consultó ninguna fotografía."
@@ -48,7 +48,7 @@
    "tipo": "bloque",
    "niveles": 1,
    "entrepiso": 3.4,
-   "muro": "#e9e2d3",
+   "muro": "#d6bfb3",
    "lados": {},
    "modulo": 1.8,
    "fuente": "Huella, nombre y niveles de OpenStreetMap (ODbL 1.0), leídos en Overture Maps 2026-12-16.0. Copernicus Sentinel-2, 28 sep y 26 abr 2026, 10 m por píxel. Techo terracota. La fachada es aproximada: no se consultó ninguna fotografía."
@@ -1834,7 +1834,7 @@
      ]
     ]
    ],
-   "color": "#bfb28e",
+   "color": "#a8926d",
    "y": 0.055,
    "certeza": "satelite",
    "fuente": "Copernicus Sentinel-2, 28 sep y 26 abr 2026, 10 m por píxel. Color general del terreno sin vegetación densa; el contorno exterior es el de OSM."
@@ -2526,7 +2526,7 @@
     ]
    ],
    "huecos": [],
-   "color": "#a3aa74",
+   "color": "#93835f",
    "y": 0.062,
    "certeza": "satelite",
    "fuente": "Copernicus Sentinel-2, 28 sep y 26 abr 2026, 10 m por píxel. Matorral o pastizal que reverdece con la lluvia. No hay árboles de 3 m o más en el mapa de dosel de Meta y WRI."
@@ -2578,7 +2578,7 @@
     ]
    ],
    "huecos": [],
-   "color": "#a3aa74",
+   "color": "#93835f",
    "y": 0.062,
    "certeza": "satelite",
    "fuente": "Copernicus Sentinel-2, 28 sep y 26 abr 2026, 10 m por píxel. Matorral o pastizal que reverdece con la lluvia. No hay árboles de 3 m o más en el mapa de dosel de Meta y WRI."
@@ -2666,7 +2666,7 @@
     ]
    ],
    "huecos": [],
-   "color": "#a3aa74",
+   "color": "#93835f",
    "y": 0.062,
    "certeza": "satelite",
    "fuente": "Copernicus Sentinel-2, 28 sep y 26 abr 2026, 10 m por píxel. Matorral o pastizal que reverdece con la lluvia. No hay árboles de 3 m o más en el mapa de dosel de Meta y WRI."
@@ -2757,7 +2757,7 @@
     ]
    ],
    "huecos": [],
-   "color": "#d9c6a2",
+   "color": "#c2a883",
    "y": 0.068,
    "certeza": "satelite",
    "fuente": "Copernicus Sentinel-2, 28 sep y 26 abr 2026, 10 m por píxel. Suelo descubierto o pavimento claro en las dos fechas."
@@ -2816,7 +2816,7 @@
     ]
    ],
    "huecos": [],
-   "color": "#d9c6a2",
+   "color": "#c2a883",
    "y": 0.068,
    "certeza": "satelite",
    "fuente": "Copernicus Sentinel-2, 28 sep y 26 abr 2026, 10 m por píxel. Suelo descubierto o pavimento claro en las dos fechas."
@@ -2867,7 +2867,7 @@
     ]
    ],
    "huecos": [],
-   "color": "#d9c6a2",
+   "color": "#c2a883",
    "y": 0.068,
    "certeza": "satelite",
    "fuente": "Copernicus Sentinel-2, 28 sep y 26 abr 2026, 10 m por píxel. Suelo descubierto o pavimento claro en las dos fechas."
@@ -2958,7 +2958,7 @@
     ]
    ],
    "huecos": [],
-   "color": "#d9c6a2",
+   "color": "#c2a883",
    "y": 0.068,
    "certeza": "satelite",
    "fuente": "Copernicus Sentinel-2, 28 sep y 26 abr 2026, 10 m por píxel. Suelo descubierto o pavimento claro en las dos fechas."
@@ -2989,7 +2989,7 @@
     ]
    ],
    "huecos": [],
-   "color": "#d9c6a2",
+   "color": "#c2a883",
    "y": 0.068,
    "certeza": "satelite",
    "fuente": "Copernicus Sentinel-2, 28 sep y 26 abr 2026, 10 m por píxel. Suelo descubierto o pavimento claro en las dos fechas."
@@ -3040,7 +3040,7 @@
     ]
    ],
    "huecos": [],
-   "color": "#d9c6a2",
+   "color": "#c2a883",
    "y": 0.068,
    "certeza": "satelite",
    "fuente": "Copernicus Sentinel-2, 28 sep y 26 abr 2026, 10 m por píxel. Suelo descubierto o pavimento claro en las dos fechas."
@@ -3119,7 +3119,7 @@
     ]
    ],
    "huecos": [],
-   "color": "#d9c6a2",
+   "color": "#c2a883",
    "y": 0.068,
    "certeza": "satelite",
    "fuente": "Copernicus Sentinel-2, 28 sep y 26 abr 2026, 10 m por píxel. Suelo descubierto o pavimento claro en las dos fechas."
@@ -3298,7 +3298,7 @@
     ]
    ],
    "huecos": [],
-   "color": "#d9c6a2",
+   "color": "#c2a883",
    "y": 0.068,
    "certeza": "satelite",
    "fuente": "Copernicus Sentinel-2, 28 sep y 26 abr 2026, 10 m por píxel. Suelo descubierto o pavimento claro en las dos fechas."
@@ -3453,7 +3453,7 @@
     ]
    ],
    "huecos": [],
-   "color": "#d9c6a2",
+   "color": "#c2a883",
    "y": 0.068,
    "certeza": "satelite",
    "fuente": "Copernicus Sentinel-2, 28 sep y 26 abr 2026, 10 m por píxel. Suelo descubierto o pavimento claro en las dos fechas."
@@ -3516,7 +3516,7 @@
     ]
    ],
    "huecos": [],
-   "color": "#d9c6a2",
+   "color": "#c2a883",
    "y": 0.068,
    "certeza": "satelite",
    "fuente": "Copernicus Sentinel-2, 28 sep y 26 abr 2026, 10 m por píxel. Suelo descubierto o pavimento claro en las dos fechas."
@@ -3567,7 +3567,7 @@
     ]
    ],
    "huecos": [],
-   "color": "#d9c6a2",
+   "color": "#c2a883",
    "y": 0.068,
    "certeza": "satelite",
    "fuente": "Copernicus Sentinel-2, 28 sep y 26 abr 2026, 10 m por píxel. Suelo descubierto o pavimento claro en las dos fechas."
@@ -3593,7 +3593,7 @@
      -40
     ]
    ],
-   "color": "#dfcfaf",
+   "color": "#b7a183",
    "y": 0.074,
    "certeza": "satelite",
    "fuente": "Copernicus Sentinel-2, 28 sep y 26 abr 2026, 10 m por píxel. Superficie clara y despejada entre Aulas y Laboratorios. Su borde sigue los andadores de OSM. No se sabe si es tierra, grava o pavimento."
@@ -3671,7 +3671,7 @@
      -80.52
     ]
    ],
-   "color": "#7a9a63",
+   "color": "#4f7a45",
    "y": 0.147,
    "certeza": "satelite",
    "fuente": "Huella, nombre y niveles de OpenStreetMap (ODbL 1.0), leídos en Overture Maps 2026-12-16.0. Copernicus Sentinel-2, 28 sep y 26 abr 2026, 10 m por píxel. Verde oscuro también en temporada seca."

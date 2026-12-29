@@ -1,0 +1,441 @@
+{
+ "edificios": {
+  "aulas-1": [
+   "Aulas 1: techo color barro con puntas curvas al sur; tres niveles de aplanado rosa con corredores abiertos y barandal blanco (foto).",
+   "Se añadieron los corredores, las puntas curvas y el muro rosa; el tono, que salía gris, se ajustó. Pendiente: el muro norte, sin foto."
+  ],
+  "aulas-2": [
+   "Aulas 2: techo color barro con puntas curvas al sur; tres niveles de aplanado rosa con corredores abiertos y barandal blanco (foto).",
+   "Se añadieron los corredores, las puntas curvas y el muro rosa; el tono, que salía gris, se ajustó. Pendiente: el muro norte, sin foto."
+  ],
+  "gobierno": [
+   "Gobierno: techo color barro en rombo, con ductos, casetas, un hueco oscuro y la esquina sur abierta con vigas.",
+   "Se añadieron los ductos, las casetas y la esquina con vigas; el tono, que salía gris, se ajustó. Pendiente: su fachada, sin foto."
+  ],
+  "ligeros-1": [
+   "Laboratorios Ligeros I: techo color barro con catorce bandas oscuras.",
+   "Se añadieron las bandas; el tono se ajustó. Pendiente: si son paneles solares o tragaluces, y la fachada."
+  ],
+  "ligeros-2": [
+   "Laboratorios Ligeros II: techo color barro con catorce bandas oscuras.",
+   "Se añadieron las bandas; el tono se ajustó. Pendiente: si son paneles solares o tragaluces, y la fachada."
+  ],
+  "pesados-1": [
+   "Laboratorios Pesados I: techo color barro con siete tragaluces blancos en hilera.",
+   "Se añadieron los siete tragaluces; el tono se ajustó. Pendiente: su fachada, sin foto."
+  ],
+  "pesados-2": [
+   "Laboratorios Pesados II: techo blanco con franja gris en L y caseta color barro.",
+   "Se añadieron la franja y la caseta; el tono, que salía pardo, se ajustó. Pendiente: su fachada, sin foto."
+  ],
+  "cafeteria": [
+   "Cafeterías: techos bajos color barro y blanco.",
+   "El tono se ajustó."
+  ],
+  "osm-overture-2b12b715-ac7c-4622-9539-e13b7e55cedc": [
+   "Construcción chica.",
+   "Sin cambio. Pendiente: su uso."
+  ],
+  "osm-overture-9ed035d4-88ac-4888-962d-dc781dcf215b": [
+   "Construcción chica.",
+   "Sin cambio. Pendiente: su uso."
+  ],
+  "osm-overture-15f4042f-9285-4c18-bf33-1ce5c783f27e": [
+   "Construcción chica.",
+   "Sin cambio. Pendiente: su uso."
+  ],
+  "osm-overture-1105b5f1-bf7c-4390-98d8-b490124e002b": [
+   "Construcción chica.",
+   "Sin cambio. Pendiente: su uso."
+  ],
+  "osm-overture-3320a27a-63eb-4592-9ae2-d6de6d20f4a6": [
+   "Construcción chica.",
+   "Sin cambio. Pendiente: su uso."
+  ],
+  "osm-overture-75261d0a-7f06-490b-9568-c397cdd249b8": [
+   "Construcción chica.",
+   "Sin cambio. Pendiente: su uso."
+  ],
+  "osm-overture-b9b7c7f0-fd6f-4b92-89c2-4f03b18f5208": [
+   "Construcción chica.",
+   "Sin cambio. Pendiente: su uso."
+  ],
+  "osm-overture-b058c574-9b18-460b-83ee-9295fa4d76ff": [
+   "Construcción chica.",
+   "Sin cambio. Pendiente: su uso."
+  ],
+  "osm-overture-b71693db-9200-4675-b0e1-1cab91ff6c4c": [
+   "Construcción chica.",
+   "Sin cambio. Pendiente: su uso."
+  ],
+  "osm-overture-befc4533-b5f5-42ab-9ae4-cb87242e5dd1": [
+   "Construcción chica.",
+   "Sin cambio. Pendiente: su uso."
+  ],
+  "osm-overture-e4929f2c-78e6-45ee-8280-8dc3d757df82": [
+   "Construcción chica.",
+   "Sin cambio. Pendiente: su uso."
+  ],
+  "osm-overture-edf25af2-792a-4070-a086-a45a41457c2f": [
+   "Construcción chica.",
+   "Sin cambio. Pendiente: su uso."
+  ]
+ },
+ "caminos": [],
+ "superficies": {
+  "estacionamiento": [
+   "Estacionamiento suroriente lleno, en hileras inclinadas.",
+   "Sin cambio."
+  ]
+ },
+ "lugares": [
+  {
+   "punto": [
+    28,
+    -73
+   ],
+   "poligono": [
+    [
+     -3,
+     -106
+    ],
+    [
+     59,
+     -106
+    ],
+    [
+     59,
+     -42
+    ],
+    [
+     -3,
+     -42
+    ]
+   ],
+   "nota": [
+    "Explanada de tierra rodeada de andadores de adoquín.",
+    "Salía casi blanca; el tono se ajustó."
+   ]
+  },
+  {
+   "punto": [
+    21,
+    -34
+   ],
+   "poligono": [
+    [
+     -8,
+     -41
+    ],
+    [
+     51,
+     -41
+    ],
+    [
+     51,
+     -13
+    ],
+    [
+     -8,
+     -20
+    ]
+   ],
+   "nota": [
+    "Entrada con plaza de adoquín, cubiertas quebradas de color claro y escalinata.",
+    "Se añadieron la plaza, las cubiertas y la escalinata. Pendiente: su forma exacta y alturas."
+   ]
+  },
+  {
+   "punto": [
+    40,
+    -117
+   ],
+   "poligono": [
+    [
+     -20,
+     -120
+    ],
+    [
+     106,
+     -120
+    ],
+    [
+     106,
+     -114
+    ],
+    [
+     -20,
+     -114
+    ]
+   ],
+   "nota": [
+    "Andador techado norte, con tramos color barro y claros.",
+    "Se añadió el andador techado."
+   ]
+  },
+  {
+   "punto": [
+    -57,
+    -93
+   ],
+   "poligono": [
+    [
+     -101,
+     -97
+    ],
+    [
+     -14,
+     -97
+    ],
+    [
+     -14,
+     -90
+    ],
+    [
+     -101,
+     -90
+    ]
+   ],
+   "nota": [
+    "Andador techado al sur de Aulas 2.",
+    "Se añadió el andador techado."
+   ]
+  },
+  {
+   "punto": [
+    -57,
+    -53
+   ],
+   "poligono": [
+    [
+     -101,
+     -57
+    ],
+    [
+     -14,
+     -57
+    ],
+    [
+     -14,
+     -50
+    ],
+    [
+     -101,
+     -50
+    ]
+   ],
+   "nota": [
+    "Andador techado al sur de Aulas 1.",
+    "Se añadió el andador techado."
+   ]
+  },
+  {
+   "punto": [
+    118,
+    -58
+   ],
+   "poligono": [
+    [
+     110,
+     -88
+    ],
+    [
+     126,
+     -88
+    ],
+    [
+     126,
+     -44
+    ],
+    [
+     110,
+     -44
+    ]
+   ],
+   "nota": [
+    "Techo blanco y pasos color barro entre los dos laboratorios ligeros.",
+    "Se añadió el techo en lugar de una mancha en el piso. Pendiente: su altura."
+   ]
+  },
+  {
+   "punto": [
+    -255,
+    -65
+   ],
+   "poligono": [
+    [
+     -268,
+     -83
+    ],
+    [
+     -242,
+     -83
+    ],
+    [
+     -242,
+     -47
+    ],
+    [
+     -268,
+     -47
+    ]
+   ],
+   "nota": [
+    "Cancha de futbol de pasto verde oscuro.",
+    "El tono se ajustó."
+   ]
+  },
+  {
+   "punto": [
+    -283,
+    -57
+   ],
+   "poligono": [
+    [
+     -295,
+     -75
+    ],
+    [
+     -271,
+     -75
+    ],
+    [
+     -271,
+     -40
+    ],
+    [
+     -295,
+     -40
+    ]
+   ],
+   "nota": [
+    "Cancha de piso claro junto a la de futbol.",
+    "Sin cambio."
+   ]
+  },
+  {
+   "punto": [
+    -236,
+    -110
+   ],
+   "poligono": [
+    [
+     -262,
+     -140
+    ],
+    [
+     -212,
+     -130
+    ],
+    [
+     -212,
+     -70
+    ],
+    [
+     -262,
+     -70
+    ]
+   ],
+   "nota": [
+    "Terreno de tierra con autos al poniente de Gobierno.",
+    "Sin cambio. Pendiente: los autos."
+   ]
+  },
+  {
+   "punto": [
+    300,
+    -40
+   ],
+   "poligono": [
+    [
+     200,
+     -140
+    ],
+    [
+     430,
+     -140
+    ],
+    [
+     430,
+     -60
+    ],
+    [
+     260,
+     60
+    ],
+    [
+     200,
+     -20
+    ]
+   ],
+   "nota": [
+    "Ladera seca con matorral pardo.",
+    "Salía verde; el tono se ajustó."
+   ]
+  },
+  {
+   "punto": [
+    -60,
+    -160
+   ],
+   "poligono": [
+    [
+     -250,
+     -160
+    ],
+    [
+     100,
+     -195
+    ],
+    [
+     100,
+     -150
+    ],
+    [
+     -250,
+     -140
+    ]
+   ],
+   "nota": [
+    "Ladera seca al norte, junto a la carretera.",
+    "Salía verde; el tono se ajustó."
+   ]
+  },
+  {
+   "punto": [
+    -380,
+    -70
+   ],
+   "poligono": [
+    [
+     -458,
+     -120
+    ],
+    [
+     -310,
+     -130
+    ],
+    [
+     -310,
+     20
+    ],
+    [
+     -458,
+     20
+    ]
+   ],
+   "nota": [
+    "Ladera seca al poniente.",
+    "Salía verde; el tono se ajustó."
+   ]
+  }
+ ],
+ "arbolado": "Copas densas: el suelo casi no se ve desde arriba.",
+ "arboles": "Árboles sueltos sobre pasto o tierra.",
+ "claro": [
+  "Suelo pardo con matorral seco.",
+  "Salía verde o muy claro; el tono se ajustó."
+ ],
+ "calle": [],
+ "zonas": {}
+}

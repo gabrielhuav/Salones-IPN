@@ -85,7 +85,7 @@ node verificar-planteles-ipn.mjs
 node campus-zacatenco/verificar-rutas.mjs
 node generador-planteles/zonas-moviles.mjs --comprobar
 node generador-planteles/contraste-zonas.mjs --comprobar
-node revision-100-zonas/registro.mjs ESC EQE EMZ EIT EFM EIA ENZ UPM ECS ENS EME EEO ESN CST ETI ETU EMH EBA EMT EAZ ECU UPB UPC UTA ETC TEP CMA --comprobar
+node revision-100-zonas/registro.mjs ESC EQE EMZ EIT EFM EIA ENZ UPM ECS ENS EME EEO ESN CST ETI ETU EMH EBA EMT EAZ ECU UPB UPC UTA ETC TEP CMA UPG UPZ --comprobar
 node sitio-web/construir.mjs
 node sitio-web/verificar.mjs
 ```
@@ -123,6 +123,8 @@ La lista completa está en [ci.yml](../.github/workflows/ci.yml).
 | ESIA Tecamachalco | 130 zonas. Satélite: 110 visibles, 20 parciales. Street View: 4 visibles y 7 parciales. 11 con pendientes. | [Atlas](../revision-100-zonas/etc/index.html) |
 | ESCA Tepepan | 135 zonas. Satélite: 119 visibles, 16 parciales. Street View: 4 visibles y 1 parciales. 31 con pendientes. | [Atlas](../revision-100-zonas/tep/index.html) |
 | CICS Milpa Alta | 118 zonas. Satélite: 65 visibles, 53 parciales. Street View: sin cobertura. 48 con pendientes. | [Atlas](../revision-100-zonas/cma/index.html) |
+| UPIIG Guanajuato | 118 zonas. Satélite: 118 visibles, 0 parciales. Street View: sin cobertura. 43 con pendientes. | [Atlas](../revision-100-zonas/upg/index.html) |
+| UPIIZ Zacatecas | 124 zonas. Satélite: 124 visibles, 0 parciales. Street View: sin cobertura. 45 con pendientes. | [Atlas](../revision-100-zonas/upz/index.html) |
 
 ### Pendientes de ESCOM
 
@@ -207,3 +209,8 @@ Resuelto con la palabra de Gabriel el 29 de diciembre de 2026: el puente del Edi
 
 - ESCA Tepepan: lugar exacto de los contravientos en equis, puntas del cascarón de la cafetería y uso de la cubierta poniente.
 - CICS Milpa Alta: el modelo es ilustrativo. Los rótulos de Google Maps ya permiten saber cuál edificio es cuál (Gobierno al poniente junto a la carretera, Clínicas al centro, Laboratorios al noreste, Morfología al sureste y Metrología sola al sur). Reacomodarlos cambia toda la escuela y espera la palabra de Gabriel.
+
+### Pendientes de UPIIG y UPIIZ
+
+- UPIIG: confirmar en sitio los nombres tomados de rótulos públicos, los de la nave 2, la barra al oriente del canal y la del extremo nororiente; fachadas de aulas, laboratorios y Gobierno.
+- UPIIZ: si las bandas oscuras de los laboratorios ligeros son paneles o tragaluces, alturas de la entrada y fachadas de Gobierno y laboratorios.
