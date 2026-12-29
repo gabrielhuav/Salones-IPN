@@ -21,11 +21,12 @@ const MATERIALES = {
   vidrio: {color: '#3f5566', roughness: 0.2, metalness: 0.1, sombra: false}, vidrio_claro: {color: '#7f9bab', roughness: 0.15, metalness: 0.1, sombra: false},
   marco: {color: '#e7e9ea', roughness: 0.5}, marco_oscuro: {color: '#3b4349', roughness: 0.5}, baranda: {color: '#5f6a70', roughness: 0.5, metalness: 0.3},
   puerta: {color: '#5a2233', roughness: 0.6, sombra: false}, puerta_gris: {color: '#66707a', roughness: 0.6, sombra: false},
-  junta: {color: '#aaa394', sombra: false}, junta_clara: {color: '#cbc4b5', sombra: false}, imper: {color: '#c7bfb1', sombra: false},
+  junta: {color: '#aaa394', sombra: false}, junta_clara: {color: '#cbc4b5', sombra: false}, imper: {color: '#756d67', sombra: false},
   adoquin: {color: '#cdb9a0', sombra: false}, adoquin_b: {color: '#bfa88c', sombra: false}, andador: {color: '#e3dccb', sombra: false}, explanada: {color: '#d8d0bf', sombra: false},
   asfalto: {color: '#8f9089', sombra: false}, raya: {color: '#f2efe4', sombra: false}, amarillo: {color: '#e0b43a', roughness: 0.7}, azul: {color: '#2f63a8', roughness: 0.7, sombra: false},
   verde: {color: '#3f7a4c', roughness: 0.7}, rojo: {color: '#b8322a', roughness: 0.6}, madera: {color: '#8a6a4a'}, tinaco: {color: '#2a2b2d'}, negro: {color: '#24272a', roughness: 0.8},
   mata: {color: '#5a8a4c'}, mata_oscura: {color: '#456f3d'}, tierra: {color: '#9a8263', sombra: false}, toldo: {color: '#c9d3d8', roughness: 0.5}, domo: {color: '#dfe9ee', roughness: 0.25},
+  terracota: {color: '#bb7a60'}, franja_clara: {color: '#dcc6b6'}, empedrado: {color: '#77706a', sombra: false}, empedrado_b: {color: '#6b645f', sombra: false}, techo_gris: {color: '#96918a', roughness: 0.7}, techo_crema: {color: '#d3cab9'}, verdeazul: {color: '#2f8587', roughness: 0.7},
 };
 
 /* ───────── Piezas ───────── */
@@ -151,6 +152,14 @@ function andador(z, u0, u1, v0, v1, {mat = 'andador', y = 0.155, paso = 2.4, bor
 function bicicleta(z, u, v) {
   for (const s of [-0.52, 0.52]) z.caja('negro', u - 0.025, u + 0.025, v + s - 0.33, v + s + 0.33, 0.02, 0.68);
   z.caja('rojo', u - 0.02, u + 0.02, v - 0.5, v + 0.45, 0.5, 0.58); z.caja('negro', u - 0.22, u + 0.22, v + 0.42, v + 0.48, 0.98, 1.02); z.caja('rojo', u - 0.02, u + 0.02, v + 0.41, v + 0.47, 0.55, 0.98); z.caja('negro', u - 0.06, u + 0.06, v - 0.35, v - 0.1, 0.88, 0.94); z.caja('rojo', u - 0.02, u + 0.02, v - 0.26, v - 0.2, 0.55, 0.9);
+}
+
+/** Andador con cubierta gris curva entre dos puntos (u, v): vista satelital de diciembre de 2026; alto, postes y curva aproximados. */
+function techado(z, [ua, va], [ub, vb], ancho = 4.2, h = 2.75) {
+  const L = Math.hypot(ub - ua, vb - va), e = [(ub - ua) / L, (vb - va) / L], n = [-e[1], e[0]], N = 6, P = (s, k) => { const t = Math.PI * k / N; return [ua + e[0] * s - n[0] * Math.cos(t) * ancho / 2, h + Math.sin(t) * ancho * 0.16, va + e[1] * s - n[1] * Math.cos(t) * ancho / 2]; };
+  for (let k = 0; k < N; k++) z.cara('techo_gris', P(0, k), P(L, k), P(L, k + 1), P(0, k + 1));
+  for (const s of [...reparte(0.2, L - 0.2, 4.5).map(q => q[0]), L - 0.2]) for (const d of [-1, 1]) { const u = ua + e[0] * s + n[0] * d * (ancho / 2 - 0.15), v = va + e[1] * s + n[1] * d * (ancho / 2 - 0.15); z.cil('baranda', u, v, 0.08, 0, h + 0.04); }
+  z.cara('empedrado', ...[[0, -1], [L, -1], [L, 1], [0, 1]].map(([s, d]) => [ua + e[0] * s + n[0] * d * ancho / 2, 0.16, va + e[1] * s + n[1] * d * ancho / 2]));
 }
 
 /* ───────── Aulas 1 a 4: mismo tipo (barra de 3 niveles, pasillo hacia el patio y retorno con escalera) ───────── */
@@ -348,20 +357,25 @@ export function aplicar(maqueta) {
     for (const u of [80.7, 82.0]) { z02.cara('amarillo', [u, 1.02, 53.6], [u, 1.27, 57.0], [u, 1.33, 57.0], [u, 1.08, 53.6]); z02.cara('concreto_oscuro', [u, 0.1, 53.6], [u, 0.1, 57], [u, 0.42, 57], [u, 0.17, 53.6]); for (const [v, y] of [[53.7, 1.05], [55.3, 1.17], [56.95, 1.3]]) z02.caja('amarillo', u - 0.03, u + 0.03, v - 0.03, v + 0.03, 0.1, y); }
     z02.tapa('azul', 80.85, 81.85, 52.4, 53.3, 0.185);
   }
-  const z03 = zona(3, 'Explanada de llegada', [35, 82, 41, 55], 'observado + ilustrativo', `${AEREA}: pavimento continuo entre la entrada y Gobierno`, 'Piso de losas con juntas y cenefas, bancas, luminarias bajas, jardineras y tablero de avisos.', 'Despiece real del piso y mobiliario.');
+  const z03 = zona(3, 'Explanada de llegada', [35, 82, 41, 55], 'observado + ilustrativo', `${AEREA}: pavimento continuo entre la entrada y Gobierno`, 'Piso de losas con juntas, punto de reunión, dos módulos largos de techo claro, mesas, bancas, luminarias bajas, jardineras y tablero de avisos.', 'Despiece real del piso y mobiliario.');
   {
     z03.tapa('explanada', 35.5, 81.5, 24.2, 53.8, 0.12);
     for (const [a] of reparte(35.5, 81.5, 4.6).slice(1)) z03.tapa('junta', a - 0.05, a + 0.05, 24.2, 53.8, 0.135);
     for (const [a] of reparte(24.2, 53.8, 4.9).slice(1)) z03.tapa('junta', 35.5, 81.5, a - 0.05, a + 0.05, 0.135);
-    z03.tapa('adoquin', 35.5, 81.5, 46.5, 50.2, 0.145); for (const [a] of reparte(35.5, 81.5, 1.15).slice(1)) z03.tapa('adoquin_b', a - 0.04, a + 0.04, 46.5, 50.2, 0.157);
+    // Módulos largos de techo claro (CAE, SAE e IEEE según los rótulos del mapa) y mesas a un lado: vista satelital, diciembre de 2026. Muros supuestos.
+    for (const [a, b, c, d, lado] of [[41, 66, 33.6, 39.8, 0], [48, 77.6, 23.4, 29.4, 1]]) {
+      z03.caja('muro_claro', a, b, c, d, 0, 2.8); z03.caja('techo_crema', a - 0.3, b + 0.3, c - 0.3, d + 0.3, 2.8, 2.98); const F = frente(z03, lado, lado ? c : d);
+      for (const [i, [q0, q1]] of reparte(a + 0.3, b - 0.3, 3.4).entries()) { F.placa(i % 2 ? 'puerta_gris' : 'puerta', q0 + 0.3, q0 + 1.2, 0.04, 0.1, 2.15); F.placa('vidrio_claro', q0 + 1.5, q1 - 0.3, 0.04, 1.0, 2.15); F.caja('marco', q0 + 1.45, q1 - 0.25, 0, 0.08, 0.92, 1.0); }
+    }
+    for (const [u, v] of [[42, 22.4], [45, 25.6], [42, 28.6], [45.4, 21], [44.8, 30]]) mesa(z03, u, v);
+    z03.tapa('verdeazul', 47.6, 50.8, 46.4, 49.6, 0.145); for (const [i, j] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) z03.cara('raya', [49.2 + i * 0.3, 0.16, 48 + j * 0.3], [49.2 + i * 1.3 - j * 0.45, 0.16, 48 + j * 1.3 + i * 0.45], [49.2 + i * 1.3 + j * 0.45, 0.16, 48 + j * 1.3 - i * 0.45], [49.2 + i * 0.3, 0.16, 48 + j * 0.3]);
     for (const u of [42, 50, 58]) { jardinera(z03, u - 2.2, u + 2.2, 51.3, 52.7); banca(z03, u, 45.6); }
-    for (const u of [38, 46, 54, 62, 70]) luminariaBaja(z03, u, 44.8);
+    for (const u of [46, 54, 62, 70]) luminariaBaja(z03, u, 44.8);
     z03.caja('madera', 72.8, 76.2, 44.0, 44.12, 0.9, 2.3); z03.caja('vidrio_claro', 72.95, 76.05, 44.12, 44.16, 1.0, 2.2); for (const u of [72.9, 76.1]) z03.caja('baranda', u - 0.05, u + 0.05, 44.0, 44.1, 0, 2.5); z03.caja('guinda', 72.6, 76.4, 43.7, 44.5, 2.5, 2.6);
   }
-  const z04 = zona(4, 'Jardín frente a Gobierno', [37, 91, 4, 23], 'documentado + ilustrativo', `${OSM} way/495296018 (césped)`, 'Setos en el borde, arbustos, dos senderos hacia el pórtico y asta bandera.', 'Confirmar si hay asta y por dónde cruzan los senderos.');
+  const z04 = zona(4, 'Jardín frente a Gobierno', [37, 91, 4, 23], 'documentado + ilustrativo', `${OSM} way/495296018 (césped)`, 'Seto junto a la banqueta, arbustos y asta bandera; la vista satelital muestra pasto sin senderos.', 'Confirmar si hay asta y por dónde cruzan los senderos.');
   {
-    andador(z04, 58.6, 62.4, 4, 24.2); andador(z04, 78.6, 81.0, 4, 24.2);
-    for (const [a, b] of [[39.6, 58.2], [62.8, 78.2]]) for (const v of [5.0, 21.6]) for (const [i, [q0, q1]] of reparte(a, b, 1.5).entries()) z04.mata(i % 2 ? 'mata' : 'mata_oscura', (q0 + q1) / 2, v, 0.02, 0.82, 1.0 + (i % 3) * 0.1);
+        for (const [a, b] of [[40.6, 78.2]]) for (const v of [5.0]) for (const [i, [q0, q1]] of reparte(a, b, 1.5).entries()) z04.mata(i % 2 ? 'mata' : 'mata_oscura', (q0 + q1) / 2, v, 0.02, 0.82, 1.0 + (i % 3) * 0.1);
     for (const [u, v] of [[45, 12], [48.5, 15], [53, 10.5], [68, 14], [72.5, 9.5], [75, 16], [86.5, 10], [88.5, 17]]) { z04.mata('mata', u, v, 0.02, 1.1, 1.5); z04.mata('mata_oscura', u + 1.1, v + 0.7, 0.02, 0.7, 0.9); }
     z04.caja('concreto', 66.6, 69.4, 17.2, 20.0, 0, 0.3); z04.caja('concreto', 67.2, 68.8, 17.8, 19.4, 0.3, 0.6); z04.cil('marco', 68, 18.6, 0.08, 0.6, 12.6);
     for (const [m, a, b] of [['verde', 68.1, 69.1], ['marco', 69.1, 70.1], ['rojo', 70.1, 71.1]]) z04.caja(m, a, b, 18.58, 18.62, 10.7, 12.4);
@@ -435,27 +449,28 @@ export function aplicar(maqueta) {
 
   /* 11–18 · Gobierno */
   const eg = porId('eg'), G = ejesDe(eg), HG = eg.pisos * PISO;
-  const z11 = zona(11, 'Gobierno: pórtico de acceso', [31, 91, -4, 4], 'documentado + ilustrativo', `${GUIA}, lámina 8 (servicios de planta baja y primer piso); memoria 2023, p. 33 (rampas en las entradas)`, 'Pórtico de doble altura con columnas, escalones, rampa, cancel de vidrio y nombre del edificio.', 'Qué fachada tiene el acceso principal. Foto frontal.');
+  const z11 = zona(11, 'Gobierno: pórtico de acceso', [31, 91, -4, 4], 'documentado + ilustrativo', `${GUIA}, lámina 8 (servicios de planta baja y primer piso); memoria 2023, p. 33 (rampas en las entradas)`, 'Acceso a paño con cancel de vidrio, escalón y nombre del edificio; se quitó el pórtico techado porque desde arriba no se ve.', 'Qué fachada tiene el acceso principal. Foto frontal.');
   const z12 = zona(12, 'Gobierno: fachada suroeste', [31, 91, -4, 0], 'ilustrativo', `Niveles: ${GUIA} y building:levels=2 en OSM`, 'Dos niveles de ventana corrida con parasoles, columnas y antepecho guinda.', 'Foto de la fachada hacia el jardín.');
   const z13 = zona(13, 'Gobierno: fachada sureste', [89, 97, -57, -3], 'ilustrativo + observado', `${AEREA}: pavimento junto a la fachada`, 'Ventanas por oficina, puerta de servicio, banqueta con jardineras y equipos de aire al pie.', 'Foto lateral (la infraestructura del doctorado publica dos vistas laterales).');
   const z14 = zona(14, 'Gobierno: elevador y puente a Aulas 1 y 2', [25, 33, -50, -10], 'documentado + ilustrativo', 'Infraestructura del doctorado UPIITA, fig. 53: «Elevador ubicado en el Edificio de Gobierno que conecta con los edificios 1 y 2»', 'Torre de elevador acristalada y galería de primer piso que une Gobierno con A1 y A2.', 'Forma real de la conexión: la fuente la confirma, pero no la dibuja.');
   const z15 = zona(15, 'Gobierno: auditorio', [70, 91, -58, -36], 'documentado + ilustrativo', `${GUIA}, EG-015; Infraestructura del doctorado (250 personas)`, 'Muros ciegos con costillas, puertas de salida y marquesina propia.', 'En qué esquina está el auditorio.');
-  const z16 = zona(16, 'Gobierno: azotea', [31, 91, -57, -3], 'observado + ilustrativo', `${AEREA}: tono claro y paneles solares`, 'Pretil, juntas, tragaluces, ductos y cubos de escalera alrededor de los paneles observados.', 'Lugar de los equipos.');
-  const z17 = zona(17, 'Corredor Gobierno–Aulas', [25, 38, -57, 24], 'derivado + observado + ilustrativo', `Hueco de 6 m entre huellas de ${OSM}; ${AEREA}: pavimento`, 'Andador con cenefas y guía, bancas, jardineras y luminarias; llega a la explanada.', 'Ancho útil y materiales.');
+  const z16 = zona(16, 'Gobierno: azotea', [31, 91, -57, -3], 'observado + ilustrativo', `${AEREA}: tono claro y paneles solares`, 'Patio central con jardín, pretil, juntas, ductos, equipos, dos casetas y los paneles observados. Se quitaron los tragaluces, que no existen.', 'Lugar de los equipos.');
+  const z17 = zona(17, 'Corredor Gobierno–Aulas', [25, 38, -57, 24], 'derivado + observado + ilustrativo', `Hueco de 6 m entre huellas de ${OSM}; ${AEREA}: pavimento`, 'Andador con cubierta gris curva de Gobierno a la explanada (vista satelital), cenefas, guía, bancas y jardineras.', 'Ancho útil y materiales.');
   const z18 = zona(18, 'Patio de servicio tras Gobierno', [31, 92, -68, -57], 'documentado + ilustrativo', `${OSM} way/167558027; ${AEREA}: pavimento entre Gobierno y Pesados`, 'Cuarto de máquinas con rejillas y portón, andador hacia Pesados y contenedores.', 'Uso de la construcción de 70 m².');
   {
-    eg.cuerpo = [{poligono: poligono(G.u0, G.u1, G.v0, G.v1, G.giro), base: 0, alto: HG, azotea: true}];
+    // Patio central con jardín, visto en la vista satelital de diciembre de 2026: el cuerpo se arma con cuatro crujías a su alrededor. Medidas estimadas.
+    const PT = [43.7, 61.7, -40.2, -21];
+    eg.cuerpo = [[G.u0, PT[0], G.v0, G.v1], [PT[1], G.u1, G.v0, G.v1], [PT[0], PT[1], G.v0, PT[2]], [PT[0], PT[1], PT[3], G.v1]].map(q => ({poligono: poligono(...q, G.giro), base: 0, alto: HG, azotea: true}));
     const pu = 60.5;                                                     // eje del pórtico
     z12.usar(G.giro, 'eg'); const F = frente(z12, 0, G.v1), opc = {pisos: 2, crujia: 3.7, hojas: 3, antepecho: 'guinda', parasol: 'horizontal', saliente: 0.35};
     ventanas(F, G.u0 + 0.3, pu - 7.2, opc); ventanas(F, pu + 7.2, G.u1 - 0.3, opc); ventanas(F, pu - 7.2, pu + 7.2, {...opc, desde: 1, parasol: null, columna: null, antepecho: null, base: 0.5, alto: 2.7, crujia: 2.4, vidrio: 'vidrio_claro'});
     z11.usar(G.giro, 'eg'); const E = frente(z11, 0, G.v1);
     E.placa('vidrio_claro', pu - 6.6, pu + 6.6, 0.03, 0.45, 3.0); for (const [q] of [...reparte(pu - 6.6, pu + 6.6, 1.65), [pu + 6.6]]) E.caja('marco_oscuro', q - 0.05, q + 0.05, 0, 0.12, 0.45, 3.0); E.caja('marco_oscuro', pu - 6.6, pu + 6.6, 0, 0.12, 2.35, 2.45);
     for (const s of [-1.65, 0]) for (const o of [0.7, 0.95]) E.caja('marco', pu + s + o - 0.02, pu + s + o + 0.02, 0.1, 0.18, 1.2, 1.8);
-    E.caja('concreto', pu - 7.6, pu + 7.6, 0, 4.4, 0, 0.45); for (const [k, d] of [4.4, 4.75, 5.1].entries()) if (k) E.caja('concreto_oscuro', pu - 5, pu + 5, d - 0.35, d, 0, 0.45 - k * 0.15);
-    E.caja('muro_claro', pu - 8, pu + 8, 0, 4.9, HG - 0.75, HG - 0.15); E.caja('guinda', pu - 8.02, pu + 8.02, 4.9, 5.0, HG - 0.85, HG - 0.05);
-    for (const q of [-7.2, -3.6, 3.6, 7.2]) { E.cil('columna', pu + q, 4.0, 0.32, 0.45, HG - 0.75); E.cil('concreto', pu + q, 4.0, 0.42, 0.45, 0.75); }
-    E.rotulo('EDIFICIO DE GOBIERNO', pu, 5.04, HG - 0.45, 9.5, 0.62, {color: '#fffaf0'});
-    E.cara('concreto', [pu + 7.6, 0.45, 2.6], [pu + 14.6, 0.03, 2.6], [pu + 14.6, 0.03, 4.2], [pu + 7.6, 0.45, 4.2]); for (const d of [2.6, 4.2]) { E.cara('amarillo', [pu + 7.6, 1.32, d], [pu + 14.6, 0.92, d], [pu + 14.6, 0.98, d], [pu + 7.6, 1.38, d]); E.cara('concreto_oscuro', [pu + 7.6, 0, d], [pu + 14.6, 0, d], [pu + 14.6, 0.03, d], [pu + 7.6, 0.45, d]); for (const [q] of [...reparte(pu + 7.6, pu + 14.6, 1.75), [pu + 14.6]]) E.caja('amarillo', q - 0.025, q + 0.025, d - 0.025, d + 0.025, 0, 1.36 - 0.4 * (q - pu - 7.6) / 7); }
+    E.caja('concreto', pu - 7.6, pu + 7.6, 0, 2.4, 0, 0.3); E.caja('concreto_oscuro', pu - 7.6, pu + 7.6, 2.4, 2.75, 0, 0.15);
+    // La vista satelital no muestra un pórtico techado: el acceso queda a paño, con cancel de vidrio y banqueta.
+    for (const q of [-7.2, 7.2]) E.caja('columna', pu + q - 0.3, pu + q + 0.3, 0, 0.4, 0, HG);
+    E.caja('guinda', pu - 5.4, pu + 5.4, 0.1, 0.4, 3.0, 3.75); E.rotulo('EDIFICIO DE GOBIERNO', pu, 0.44, 3.38, 9.5, 0.6, {color: '#fffaf0'});
     for (const s of [-1, 1]) jardinera(z11, pu + s * 6.6 - 0.8, pu + s * 6.6 + 0.8, G.v1 + 0.6, G.v1 + 2.8);
 
     // Fachadas posterior y poniente: mismas crujías; se interrumpen en el elevador y en el auditorio.
@@ -485,16 +500,23 @@ export function aplicar(maqueta) {
     for (const q of [74, 84]) { An.placa('puerta', q - 0.95, q + 0.95, 0.27, 0.12, 2.35); An.caja('marco', q - 0.03, q + 0.03, 0.24, 0.32, 0.12, 2.35); An.caja('verde', q - 0.5, q + 0.5, 0.25, 0.33, 2.5, 2.75); }
     An.caja('losa', 72.3, 85.7, 0, 1.8, 2.95, 3.12); An.rotulo('AUDITORIO', 79, 0.33, HG - 1.6, 5.4, 0.75);
 
-    // Azotea; los paneles observados están en u 60–74, v −30…−20.
-    z16.usar(G.giro, 'eg'); pretil(z16, G.u0, G.u1, G.v0, G.v1, HG, 0.9); juntasAzotea(z16, G.u0, G.u1, G.v0, G.v1, HG, 7.4); for (const v of [-43.5, -16.5]) z16.tapa('imper', G.u0 + 0.3, G.u1 - 0.3, v - 0.06, v + 0.06, HG + 0.036);
-    for (const u of [40, 46, 52]) for (const v of [-37, -30, -23]) domo(z16, u, v, HG, 1.8);
-    cuboEscalera(z16, 34, 38.6, -12.5, -8.5, HG, 2); cuboEscalera(z16, 82, 86.6, -34, -30, HG, 3); tinacos(z16, 34.8, -52, HG, 4);
-    z16.caja('lamina', 72.5, 74.0, -54, -38, HG + 0.4, HG + 1.2); z16.caja('lamina', 74.0, 86, -47, -45.5, HG + 0.4, HG + 1.2); for (const [u, v] of [[78, -52], [83.5, -52], [78, -41], [83.5, -41]]) aire(z16, u, v, HG, 2.6, 1.9, 1.5);
-    for (const v of [-52, -47, -42]) z16.caja('concreto_oscuro', 72.7, 73.8, v - 0.1, v + 0.1, HG, HG + 0.4);
+    // Los paneles observados están en u 56–62, v −50…−43.
+    { const q = ent.detallesZonas.equiposAzoteaExtra.find(x => x.tipo === 'panel' && x.edificioId === 'eg'); if (q) { const [x, z] = aMundo(59, -46.4, G.giro); Object.assign(q, {x, z, ancho: 6.4, fondo: 1.6}); } }
+    // Azotea.
+    z16.usar(G.giro, 'eg'); pretil(z16, G.u0, G.u1, G.v0, G.v1, HG, 0.9); for (const [a, b] of [[G.u0, PT[0]], [PT[1], G.u1]]) juntasAzotea(z16, a, b, G.v0, G.v1, HG, 7); for (const v of [-43.5, -16.5]) z16.tapa('imper', G.u0 + 0.3, G.u1 - 0.3, v - 0.06, v + 0.06, HG + 0.036);
+    // Patio central: pretil, ventanas a los cuatro lados y jardín con jardinera, plantas altas y andador.
+    for (const [a, b, c, d] of [[PT[0] - 0.25, PT[1] + 0.25, PT[2] - 0.25, PT[2]], [PT[0] - 0.25, PT[1] + 0.25, PT[3], PT[3] + 0.25], [PT[0] - 0.25, PT[0], PT[2], PT[3]], [PT[1], PT[1] + 0.25, PT[2], PT[3]]]) z16.caja('losa', a, b, c, d, HG, HG + 0.9);
+    for (const [lado, w, a, b] of [[0, PT[2], PT[0], PT[1]], [1, PT[3], PT[0], PT[1]], [2, PT[0], PT[2], PT[3]], [3, PT[1], PT[2], PT[3]]]) ventanas(frente(z16, lado, w), a + 0.2, b - 0.2, {pisos: 2, crujia: 3.6, hojas: 3, base: 0.9, alto: 2.5, antepecho: 'muro_sombra', saliente: 0.2});
+    z16.tapa('andador', PT[0], PT[1], PT[2], PT[3], 0.14); for (const [a, b, c, d] of [[46.4, 52.6, -37.6, -31.4], [53.8, 59.2, -36.8, -28.4], [46.6, 52.4, -29.6, -23.6]]) { z16.caja('concreto', a, b, c, d, 0.1, 0.45); z16.tapa('mata_oscura', a + 0.2, b - 0.2, c + 0.2, d - 0.2, 0.47); for (let k = 0; k < 6; k++) z16.mata(k % 2 ? 'mata' : 'mata_oscura', a + 1 + (k % 3) * (b - a - 2) / 2, c + 1.2 + (k % 2) * (d - c - 2.4), 0.45, 0.9, 1.2 + (k % 3) * 0.9); }
+    // Ductos y equipos entre el patio y el lado oriente, y dos casetas alargadas (vista satelital).
+    for (const v of [-37.5, -34, -30.5, -27, -23.5]) { z16.caja('lamina_oscura', 64.6, 71.4, v - 0.35, v + 0.35, HG + 0.3, HG + 1.0); aire(z16, 66, v + 1.6, HG, 1.8, 1.4, 1.3); aire(z16, 70, v + 1.6, HG, 1.8, 1.4, 1.3); } z16.caja('lamina_oscura', 67.6, 68.4, -40, -22, HG + 0.3, HG + 1.1);
+    for (const v of [-45.6, -17.6]) { z16.caja('muro', 65.4, 73.2, v - 1.2, v + 1.2, HG, HG + 2.2); z16.caja('losa', 65.1, 73.5, v - 1.5, v + 1.5, HG + 2.2, HG + 2.36); }
+    cuboEscalera(z16, 34, 38.6, -12.5, -8.5, HG, 2); tinacos(z16, 34.8, -52, HG, 4);
     z16.cil('baranda', 36.3, -10.5, 0.05, HG + 2.6, HG + 7); z16.cil('baranda', 36.3, -10.5, 0.3, HG + 5.4, HG + 5.5);
 
     z17.usar(GIRO); andador(z17, 26.6, 29.4, -56.5, 4.2, {paso: 2.0}); andador(z17, 32.7, 37.2, -1, 24.2, {paso: 2.0}); andador(z17, 29.4, 32.7, 1.6, 4.2, {borde: false}); z17.tapa('andador', 37.2, 90, 1.8, 4.0, 0.15);
-    z17.tapa('amarillo', 27.85, 28.05, -56, 3.8, 0.175); for (const v of [7, 13, 19]) { luminariaBaja(z17, 32.3, v); banca(z17, 38.2, v + 1.5, false); }
+    z17.tapa('amarillo', 27.85, 28.05, -56, 3.8, 0.175); for (const v of [7, 13, 19]) { banca(z17, 39.6, v + 1.5, false); }
+    techado(z17, [30.6, -5], [38.2, 57], 4.4);
     for (const v of [-44, -22, -4]) jardinera(z17, 25.3, 26.2, v - 2, v + 2, 1.1);
 
     const e = porId('osm-way-167558027'), q = ejesDe(e), H = 3.4; e.cuerpo = [{poligono: poligono(q.u0, q.u1, q.v0, q.v1, q.giro), base: 0, alto: H, azotea: true}]; z18.usar(q.giro, e.id);
@@ -508,27 +530,27 @@ export function aplicar(maqueta) {
   const ep = porId('ep'), E = ejesDe(ep), HE = ep.pisos * PISO + 0.0;
   const z19 = zona(19, 'Pesados: acceso y fachada a Gobierno', [28, 81, -84, -78], 'documentado + ilustrativo', `${GUIA}, lámina 9 («Control de accesos», EP-01 a EP-09); 2 942 m² en IPN C-041/2022, que coincide con dos niveles de la huella (1 470 m² cada uno)`, 'Fachada de panel con vestíbulo acristalado, marquesina, control de accesos y ventanas por laboratorio.', 'Foto de la fachada inaugurada en 2022.');
   const z20 = zona(20, 'Pesados: portones de taller', [28, 81, -118, -111], 'documentado + ilustrativo', 'Uso de manufactura y robótica industrial (EP-01 a EP-03) en la guía', 'Tres portones enrollables con topes, ventana alta y patio de maniobras.', 'Número y lado de los portones.');
-  const z21 = zona(21, 'Pesados: testeros y salida de emergencia', [27, 82, -112, -83], 'documentado + ilustrativo', `${GUIA}, lámina 9: «SALIDA DE EMERGENCIA» y sanitarios`, 'Escalera metálica exterior de emergencia y testero con clave EP.', 'En qué extremo está la salida.');
-  const z22 = zona(22, 'Pesados: azotea', [28, 81, -112, -83], 'observado + ilustrativo', `${AEREA}: tono claro`, 'Tragaluces corridos, extractores de taller, equipos de aire y pasarela.', 'Equipos reales.');
+  const z21 = zona(21, 'Pesados: testeros y salida de emergencia', [27, 82, -112, -83], 'documentado + ilustrativo', `${GUIA}, lámina 9: «SALIDA DE EMERGENCIA» y sanitarios`, 'Muros de tablero terracota con franjas claras y nombre de la unidad en letras claras, como en dos fotos de prensa; escalera metálica de emergencia. Sin copiar el escudo.', 'En cuál testero está el nombre y en qué extremo la salida.');
+  const z22 = zona(22, 'Pesados: azotea', [28, 81, -112, -83], 'observado + ilustrativo', `${AEREA}: tono claro`, 'Un tragaluz cuadrado, extractores de taller y equipos de aire. Se quitaron cuatro tragaluces corridos, que no se ven desde arriba.', 'Equipos reales.');
   const z23 = zona(23, 'Jardín oriente', [80, 111, -140, -57], 'documentado + observado + ilustrativo', `${OSM} way/495296018; árboles y pavimento de ${AEREA}`, 'Sendero, arbustos en la barda y bancas entre los árboles observados.', 'Trazo real del sendero.');
   {
-    ep.cuerpo = [{poligono: poligono(E.u0, E.u1, E.v0, E.v1, E.giro), base: 0, alto: HE, azotea: true, color: '#d9dcdb'}];
+    ep.cuerpo = [{poligono: poligono(E.u0, E.u1, E.v0, E.v1, E.giro), base: 0, alto: HE, azotea: true, color: '#bb7a60'}];
     const cu = 64.6; z19.usar(E.giro, 'ep'); const F = frente(z19, 0, E.v1);
-    ventanas(F, E.u0 + 0.3, cu - 5, {pisos: 2, crujia: 4.9, hojas: 4, base: 0.9, alto: 2.75, marco: 'marco_oscuro', columna: 'gris', saliente: 0.25, antepecho: 'panel'}); ventanas(F, cu + 5, E.u1 - 0.3, {pisos: 2, crujia: 4.9, hojas: 4, base: 0.9, alto: 2.75, marco: 'marco_oscuro', columna: 'gris', saliente: 0.25, antepecho: 'panel'});
+    ventanas(F, E.u0 + 0.3, cu - 5, {pisos: 2, crujia: 4.9, hojas: 4, base: 0.9, alto: 2.75, marco: 'marco_oscuro', columna: 'terracota', saliente: 0.25, antepecho: 'franja_clara'}); ventanas(F, cu + 5, E.u1 - 0.3, {pisos: 2, crujia: 4.9, hojas: 4, base: 0.9, alto: 2.75, marco: 'marco_oscuro', columna: 'terracota', saliente: 0.25, antepecho: 'franja_clara'});
     F.placa('vidrio_claro', cu - 4.6, cu + 4.6, 0.04, 0.15, HE - 0.4); for (const [q] of [...reparte(cu - 4.6, cu + 4.6, 1.53), [cu + 4.6]]) F.caja('marco_oscuro', q - 0.05, q + 0.05, 0, 0.14, 0.15, HE - 0.4); for (const y of [2.4, 3.4, 5]) F.caja('marco_oscuro', cu - 4.6, cu + 4.6, 0, 0.12, y, y + 0.08);
     F.caja('guinda', cu - 5.4, cu + 5.4, 0, 3.2, 3.05, 3.35); for (const s of [-4.8, 4.8]) F.cil('gris', cu + s, 2.8, 0.14, 0.1, 3.05); F.caja('concreto', cu - 5.4, cu + 5.4, 0, 3.4, 0, 0.16);
     F.rotulo('LABORATORIOS PESADOS', cu, 3.24, 3.2, 7.6, 0.26, {color: '#fffaf0'}); for (const s of [-1, 0.5]) F.caja('lamina', cu + s, cu + s + 0.25, 2.0, 2.9, 0.16, 1.15);
     z20.usar(E.giro, 'ep'); const N = frente(z20, 1, E.v0);
-    ventanas(N, E.u0 + 0.3, E.u1 - 0.3, {pisos: 2, crujia: 5.6, hojas: 5, base: 0.8, alto: 2.6, marco: 'marco_oscuro', columna: 'gris', saliente: 0.25, antepecho: 'panel', desde: 1}); N.caja('concreto', E.u0, E.u1, 0, 0.12, 0.1, 0.6);
+    ventanas(N, E.u0 + 0.3, E.u1 - 0.3, {pisos: 2, crujia: 5.6, hojas: 5, base: 0.8, alto: 2.6, marco: 'marco_oscuro', columna: 'terracota', saliente: 0.25, antepecho: 'franja_clara', desde: 1}); N.caja('concreto', E.u0, E.u1, 0, 0.12, 0.1, 0.6);
     for (const [i, [q0, q1]] of reparte(E.u0 + 0.3, E.u1 - 0.3, 5.6).entries()) if (i % 2 === 0 && q0 > 40) { N.placa('lamina_oscura', q0 + 0.7, q1 - 0.7, 0.14, 0.08, 3.0); for (let y = 0.4; y < 3; y += 0.34) N.caja('lamina', q0 + 0.7, q1 - 0.7, 0.12, 0.18, y, y + 0.05); N.caja('amarillo', q0 + 0.55, q0 + 0.7, 0.1, 0.32, 0.05, 1.1); N.caja('amarillo', q1 - 0.7, q1 - 0.55, 0.1, 0.32, 0.05, 1.1); N.caja('gris', q0 + 0.5, q1 - 0.5, 0, 0.45, 3.0, 3.18); } else { N.placa('vidrio', q0 + 0.6, q1 - 0.6, 0.04, 1.9, 2.8); N.caja('marco_oscuro', q0 + 0.55, q1 - 0.55, 0, 0.1, 1.82, 1.9); }
     z20.usar(GIRO); z20.tapa('concreto', 42, 79, -118.5, -113.6, 0.1); for (const [a] of reparte(42, 79, 5.4).slice(1)) z20.tapa('junta', a - 0.04, a + 0.04, -118.5, -113.6, 0.115); z20.tapa('amarillo', 42.4, 78.6, -118.28, -118.12, 0.12);
     z21.usar(E.giro, 'ep');
-    for (const [lado, w] of [[2, E.u1], [3, E.u0]]) { const T = frente(z21, lado, w); for (const [q] of reparte(E.v0, E.v1, 2.4).slice(1)) T.placa('junta_clara', q - 0.04, q + 0.04, 0.02, 0.6, HE); T.caja('concreto', E.v0, E.v1, 0, 0.1, 0.1, 0.6); T.caja('losa', E.v0, E.v1, 0, 0.1, PISO - 0.15, PISO + 0.15); T.placa('guinda', E.v1 - 5.6, E.v1 - 1.2, 0.04, HE - 3.1, HE - 0.6); T.rotulo('EP', E.v1 - 3.4, 0.08, HE - 1.85, 3.4, 2.1, {color: '#fffaf0'}); }
+    for (const [lado, w] of [[2, E.u1], [3, E.u0]]) { const T = frente(z21, lado, w); for (const [q] of reparte(E.v0, E.v1, 2.4).slice(1)) T.placa('terracota', q - 0.04, q + 0.04, 0.02, 0.6, HE); T.caja('concreto', E.v0, E.v1, 0, 0.1, 0.1, 0.6); for (let y = 1; y < HE; y += 0.95) T.caja('franja_clara', E.v0, E.v1, 0, 0.05, y, y + 0.09); if (lado === 2) { T.rotulo('UNIDAD PROFESIONAL INTERDISCIPLINARIA', E.v0 + 16.4, 0.12, HE - 0.75, 13.5, 0.62, {color: '#f3ece4'}); T.rotulo('EN INGENIERÍA Y TECNOLOGÍAS AVANZADAS', E.v0 + 16.4, 0.12, HE - 1.45, 13.5, 0.62, {color: '#f3ece4'}); T.rotulo('UPIITA · IPN', E.v0 + 6.4, 0.12, HE - 1.1, 3.6, 0.6, {color: '#f3ece4'}); } else { T.placa('guinda', E.v1 - 5.6, E.v1 - 1.2, 0.04, HE - 3.1, HE - 0.6); T.rotulo('EP', E.v1 - 3.4, 0.08, HE - 1.85, 3.4, 2.1, {color: '#fffaf0'}); } }
     { const T = frente(z21, 2, E.u1), v = -103; T.placa('puerta', v - 0.9, v + 0.9, 0.05, 0.1, 2.3); T.placa('puerta', v - 0.6, v + 0.6, 0.05, PISO, PISO + 2.2); T.caja('verde', v - 0.8, v + 0.8, 0.03, 0.12, 2.45, 2.8); T.rotulo('SALIDA DE EMERGENCIA', v, 0.14, 2.62, 1.5, 0.22, {color: '#ffffff'});
       T.caja('lamina_oscura', v - 0.8, v + 1.0, 0, 1.5, PISO - 0.1, PISO); const n = 17; for (let k = 0; k < n; k++) T.caja('lamina_oscura', v + 1.0 + k * 0.29, v + 1.0 + (k + 1) * 0.29, 0.2, 1.4, PISO - (k + 1) * 0.2, PISO - (k + 1) * 0.2 + 0.05);
       for (const d of [0.2, 1.4]) { T.cara('baranda', [v + 1, PISO + 1, d], [v + 1 + n * 0.29, 1, d], [v + 1 + n * 0.29, 1.06, d], [v + 1, PISO + 1.06, d]); T.cara('baranda', [v + 1, PISO - 0.2, d], [v + 1 + n * 0.29, 0, d], [v + 1 + n * 0.29, 0.14, d], [v + 1, PISO, d]); for (let k = 0; k <= n; k += 4) { const y = PISO - k * 0.2; T.caja('baranda', v + 1 + k * 0.29 - 0.025, v + 1 + k * 0.29 + 0.025, d - 0.025, d + 0.025, Math.max(0, y), y + 1); } } baranda(T, v - 0.8, v + 1.0, 1.45, PISO, 0.9); for (const q of [v - 0.7, v + 0.9]) T.caja('baranda', q - 0.05, q + 0.05, 1.35, 1.45, 0, PISO); }
     z22.usar(E.giro, 'ep'); pretil(z22, E.u0, E.u1, E.v0, E.v1, HE, 0.7); juntasAzotea(z22, E.u0, E.u1, E.v0, E.v1, HE, 6.4);
-    for (const u of [36, 45, 54, 63]) { z22.caja('losa', u - 1.1, u + 1.1, E.v0 + 4, E.v0 + 13, HE, HE + 0.35); z22.cara('domo', [u - 1, HE + 0.35, E.v0 + 4.1], [u - 1, HE + 0.35, E.v0 + 12.9], [u, HE + 1.0, E.v0 + 12.9], [u, HE + 1.0, E.v0 + 4.1]); z22.cara('domo', [u, HE + 1.0, E.v0 + 4.1], [u, HE + 1.0, E.v0 + 12.9], [u + 1, HE + 0.35, E.v0 + 12.9], [u + 1, HE + 0.35, E.v0 + 4.1]); for (const v of [E.v0 + 4.1, E.v0 + 12.9]) z22.cara('domo', [u - 1, HE + 0.35, v], [u + 1, HE + 0.35, v], [u, HE + 1.0, v], [u - 1, HE + 0.35, v]); }
+    z22.caja('losa', 59.6, 64.4, -93.4, -89, HE, HE + 0.35); z22.caja('vidrio', 59.9, 64.1, -93.1, -89.3, HE + 0.35, HE + 0.5); // un solo tragaluz (vista satelital)
     for (const u of [40.5, 49.5, 58.5]) { z22.cil('lamina', u, E.v0 + 8.5, 0.45, HE, HE + 0.7); z22.mata('lamina', u, E.v0 + 8.5, HE + 0.6, 0.62, 0.8); }
     for (const u of [36, 40, 44]) aire(z22, u, E.v1 - 5, HE, 2.6, 1.9, 1.5); z22.caja('lamina', 34, 46, E.v1 - 8, E.v1 - 7.2, HE + 0.35, HE + 1.0); for (const u of [35, 40, 45]) z22.caja('concreto_oscuro', u - 0.12, u + 0.12, E.v1 - 7.9, E.v1 - 7.3, HE, HE + 0.35); cuboEscalera(z22, 71, 76, E.v1 - 7, E.v1 - 3, HE, 3); tinacos(z22, 72, E.v0 + 5, HE, 3); for (let u = 50; u < 70; u += 1.1) z22.tapa('gris', u, u + 0.9, E.v1 - 6, E.v1 - 5, HE + 0.06);
     z23.usar(GIRO); andador(z23, 84.4, 86.6, -118, -57.5); for (const v of [-70, -84, -98, -112]) banca(z23, 88, v, false); for (let k = 0; k < 14; k++) z23.mata(k % 3 ? 'mata' : 'mata_oscura', 100 + (k % 4) * 1.7, -114 + k * 5.2, 0.02, 0.9 + (k % 3) * 0.2, 1.3 + (k % 2) * 0.4); for (const v of [-77, -105]) luminariaBaja(z23, 83.6, v);
@@ -544,7 +566,7 @@ export function aplicar(maqueta) {
   const z29 = zona(29, 'Patio entre Aulas 2 y Laboratorios', [-38, 13, -56, -42], 'documentado + observado + ilustrativo', `Jardín ${OSM} way/167703322; pavimento observado en u −15…5`, 'Andador central con adoquín, jardineras, bancas y setos en el jardín.', 'Despiece del piso.');
   {
     const a = aulas(porId('a2'), {ventanas: z25, pasillo: z26, retorno: z27, azotea: z28}, {vMuro: -71.1, vPasillo: -56.35, uRet: 12.6, vRet: -48.3, uMuesca: -34.45, vMuesca: -67.7, corto: 'A2'}), {A, H} = a;
-    tinacos(A, 18, -60, H, 3); for (const u of [-18, -13, -8, 2]) aire(A, u, -66.5, H); for (const u of [-4, 6, 12]) domo(A, u, -61, H);
+    tinacos(A, 18, -60, H, 3); for (const u of [-18, -13, -8, 2]) aire(A, u, -66.5, H); 
     z29.usar(GIRO); z29.tapa('andador', -11.6, -3.8, -54.4, -44.5, 0.14); for (const [u0, u1] of [[-9.6, -5.8]]) { z29.tapa('adoquin', u0, u1, -54.4, -44.5, 0.155); for (const [v] of reparte(-54.4, -44.5, 0.9).slice(1)) z29.tapa('adoquin_b', u0, u1, v - 0.04, v + 0.04, 0.168); }
     jardinera(z29, -14.6, -13.4, -47.6, -45.0); for (const v of [-53.2, -45.8]) banca(z29, -3.0, v, false); for (const [i, [q0, q1]] of reparte(-1.6, 11.6, 1.5).entries()) z29.mata(i % 2 ? 'mata' : 'mata_oscura', (q0 + q1) / 2, -45.6, 0.02, 0.75, 0.95); andador(z29, -36, -11.6, -51.9, -50.3); luminariaBaja(z29, -12.4, -53.6); luminariaBaja(z29, -24, -53);
   }
@@ -554,7 +576,7 @@ export function aplicar(maqueta) {
   const z30 = zona(30, 'Laboratorios 1: fachada noreste', [-49, 6, -44, -42], 'documentado + ilustrativo', `${GUIA}, láminas 6 y 7: tres niveles (LC-100 a LC-133)`, 'Ventanal de laboratorio por crujía con columnas y antepecho de tabique; acceso con marquesina.', 'Foto de la fachada.');
   const z31 = zona(31, 'Laboratorios 1: fachada suroeste', [-53, 6, -17, -15], 'documentado + ilustrativo', `${GUIA}, láminas 6 y 7`, 'Ventanas con parteluces verticales, acceso con marquesina y rótulo.', 'Foto de la fachada.');
   const z32 = zona(32, 'Laboratorios 1: testero y biblioteca', [3, 14, -44, -15], 'documentado + ilustrativo', `${GUIA}: Biblioteca LC-104 y LC-106 a 109; pavimento observado al pie`, 'Ventanal de doble módulo para la biblioteca, clave LC y andador lateral.', 'De qué lado da la biblioteca.');
-  const z33 = zona(33, 'Laboratorios 1: azotea', [-53, 6, -43, -17], 'observado + ilustrativo', `${AEREA}: un equipo de aire`, 'Tragaluces sobre el pasillo central, extractores de química, equipos de aire, tinacos y antenas.', 'Equipos reales.');
+  const z33 = zona(33, 'Laboratorios 1: azotea', [-53, 6, -43, -17], 'observado + ilustrativo', `${AEREA}: un equipo de aire`, 'Volumen bajo alargado con equipos en hilera, extractores de química, tinacos y antenas. Se quitaron los tragaluces, que no se ven desde arriba.', 'Equipos reales.');
   const z34 = zona(34, 'Patio entre Laboratorios y Aulas 1', [-39, 14, -17, -3], 'documentado + observado + ilustrativo', `Jardines ${OSM} way/167703324 y way/167703327; paso pavimentado observado entre ellos`, 'Paso central de adoquín, setos en los bordes de los dos jardines, bancas y luminarias.', 'Despiece del piso.');
   {
     // Cuerpo rectangular; el lado poniente se une a Aulas 4.
@@ -573,7 +595,7 @@ export function aplicar(maqueta) {
     for (let p = 1; p < 3; p++) T.caja('losa', L.v0, L.v1, 0, 0.14, p * PISO - 0.18, p * PISO + 0.18); T.placa('guinda', L.v1 - 6.6, L.v1 - 1.4, 0.04, PISO * 2 + 0.3, HL - 0.3); T.rotulo('LC', L.v1 - 4, 0.08, PISO * 2.5, 3.6, 2.2, {color: '#fffaf0'}); T.rotulo('BIBLIOTECA', (L.v0 + L.v1) / 2 - 3, 0.17, PISO * 2, 5, 0.34);
     z32.usar(GIRO); andador(z32, 7.0, 8.7, -42, -17.4); banca(z32, 12.4, -38, false); banca(z32, 12.4, -22, false); for (const v of [-31.5, -29.8]) z32.mata('mata', 13, v, 0.02, 0.8, 1.1);
     z33.usar(L.giro, 'lc'); pretil(z33, -48.9, L.u1, L.v0, L.v1, HL, 0.85); pretil(z33, L.u0, -48.9, L.v0 + 0.5, L.v1, HL, 0.85); juntasAzotea(z33, -48.9, L.u1, L.v0, L.v1, HL, 6.9); for (const v of [-36.5, -23]) z33.tapa('imper', L.u0 + 0.3, L.u1 - 0.3, v - 0.06, v + 0.06, HL + 0.036);
-    for (let u = -44; u < 2; u += 5.6) domo(z33, u, -30.9, HL, 1.9); for (const u of [-46, -41.5, -37, -32.5]) { z33.cil('lamina', u, -39.6, 0.28, HL, HL + 1.6); z33.cil('lamina_oscura', u, -39.6, 0.42, HL + 1.6, HL + 1.72); }
+    z33.caja('muro_sombra', -45, -23, -29, -26, HL, HL + 0.9); for (let u = -43.5; u < -23; u += 4) aire(z33, u, -31, HL, 2.4, 1.8, 1.4); // volumen bajo y equipos en hilera (vista satelital) for (const u of [-46, -41.5, -37, -32.5]) { z33.cil('lamina', u, -39.6, 0.28, HL, HL + 1.6); z33.cil('lamina_oscura', u, -39.6, 0.42, HL + 1.6, HL + 1.72); }
     for (const u of [-16, -11, 0.5]) aire(z33, u, -20.5, HL, 2.6, 1.8, 1.4); cuboEscalera(z33, -9, -3.6, -27, -22.6, HL, 1); tinacos(z33, -46, -20.4, HL, 5); for (const u of [-1.5, 2]) { z33.cil('baranda', u, -39.5, 0.06, HL, HL + 5.5); z33.cil('marco', u, -39.5, 0.5, HL + 3.6, HL + 3.7); }
     z34.usar(GIRO); z34.tapa('andador', -9.8, -2.3, -14.6, -5.5, 0.14); z34.tapa('adoquin', -8.1, -4.3, -14.6, -5.5, 0.155); for (const [v] of reparte(-14.6, -5.5, 0.9).slice(1)) z34.tapa('adoquin_b', -8.1, -4.3, v - 0.04, v + 0.04, 0.168);
     for (const [a, b] of [[-36.6, -10.6], [-1.4, 9.4]]) for (const v of [-14.2, -6.4]) for (const [i, [q0, q1]] of reparte(a, b, 1.5).entries()) if (Math.hypot((q0 + q1) / 2 + 29.4, v + 10.1) > 2.4 && Math.hypot((q0 + q1) / 2 + 11.6, v + 14.5) > 1.6) z34.mata(i % 2 ? 'mata' : 'mata_oscura', (q0 + q1) / 2, v, 0.02, 0.72, 0.85); for (const v of [-12.8, -7.4]) { banca(z34, -9.1, v, false); banca(z34, -3.1, v, false); } luminariaBaja(z34, -10.2, -10); luminariaBaja(z34, -1.8, -10);
@@ -583,14 +605,14 @@ export function aplicar(maqueta) {
   const z35 = zona(35, 'Aulas 1: pasillos', [-37, 25, -4, -1], 'derivado + ilustrativo', `${GUIA}, lámina 2: siete claves por nivel (A-100 a A-126)`, 'Pasillos abiertos en tres niveles con baranda, columnas y siete puertas por piso.', 'Confirmar de qué lado corre el pasillo.');
   const z36 = zona(36, 'Aulas 1: fachada al estacionamiento', [-37, 25, 9, 14], 'documentado + ilustrativo', `${GUIA}, lámina 2: tres niveles`, 'Crujías con columnas, parteluces verticales, antepecho guinda y clave A1; franja de setos.', 'Foto de la fachada.');
   const z37 = zona(37, 'Aulas 1: retorno y escalera', [12, 26, -12, -3], 'derivado + ilustrativo', `Retorno de la huella de ${OSM}`, 'Escalera de dos tramos visible, celosía, sanitarios y rampa.', 'Lugar de escaleras y sanitarios.');
-  const z38 = zona(38, 'Aulas 1: azotea', [-37, 25, -12, 11], 'observado + ilustrativo', `${AEREA}: tono claro`, 'Pretil, juntas, cubo de escalera, tinacos y tragaluces del Aula Magna.', 'Equipos reales.');
+  const z38 = zona(38, 'Aulas 1: azotea', [-37, 25, -12, 11], 'observado + ilustrativo', `${AEREA}: tono claro`, 'Pretil, juntas, cubo de escalera, tinacos y equipos de aire.', 'Equipos reales.');
   { const {A, H} = aulas(porId('a1'), {ventanas: z36, pasillo: z35, retorno: z37, azotea: z38}, {vMuro: 10.85, vPasillo: -3.6, uRet: 13.2, vRet: -11.6, uMuesca: -34.0, vMuesca: 9.2, corto: 'A1'});
-    tinacos(A, -30, 0.6, H, 3); for (const u of [-6, -1, 4]) domo(A, u, 5, H, 1.9); for (const u of [10, 15]) aire(A, u, 7, H);
+    tinacos(A, -30, 0.6, H, 3);  for (const u of [10, 15]) aire(A, u, 7, H);
     z36.usar(GIRO); for (const [i, [q0, q1]] of reparte(-28, 24, 1.5).entries()) z36.mata(i % 2 ? 'mata' : 'mata_oscura', (q0 + q1) / 2, 13.9, 0.05, 0.7, 0.85); }
 
   /* 39–41 · Estacionamiento techado y patio */
-  const z39 = zona(39, 'Estacionamiento techado: módulos noroeste y centro', [-24, 6, 26, 52], 'documentado + derivado + ilustrativo', `${OSM} way/1429060788: parking=carports; pasillos de ${OSM}`, 'Cubiertas ligeras inclinadas sobre dos filas dobles, con marcos, canalón y cajones alineados a los pasillos de OSM.', 'Color y tipo de la cubierta.');
-  const z40 = zona(40, 'Estacionamiento techado: módulo sureste y cajones accesibles', [-32, 33, 15, 54], 'documentado + ilustrativo', `${OSM} parking=carports; memoria 2023, p. 33 (estacionamiento accesible señalizado)`, 'Tercer módulo techado, fila junto a Aulas 1, cuatro cajones azules y pasos peatonales.', 'Lugar de los cajones accesibles.');
+  const z39 = zona(39, 'Estacionamiento sur: filas noroeste y centro', [-24, 6, 26, 52], 'documentado + derivado + ilustrativo', `${OSM} way/1429060788: parking=carports; pasillos de ${OSM}`, 'Dos filas dobles al aire libre con camellón de borde amarillo. Se quitaron las cubiertas: OSM las anota, pero la vista satelital no las muestra.', 'Color y tipo de la cubierta.');
+  const z40 = zona(40, 'Estacionamiento sur: fila sureste y cajones accesibles', [-32, 33, 15, 54], 'documentado + ilustrativo', `${OSM} parking=carports; memoria 2023, p. 33 (estacionamiento accesible señalizado)`, 'Tercera fila doble al aire libre, fila junto a Aulas 1, cuatro cajones azules y pasos peatonales.', 'Lugar de los cajones accesibles.');
   const plazas = [], rayas = [], autosFuera = [];
   const cajon = (u, v, enV, {largo = 5, ancho = 2.5, giro = GIRO} = {}) => { // enV: el auto apunta a lo largo de v
     const [x, z] = aMundo(u, v, giro); plazas.push([x, z, Math.round((giro + (enV ? Math.PI / 2 : 0)) * 1e4) / 1e4]);
@@ -599,22 +621,24 @@ export function aplicar(maqueta) {
   {
     const modulo = (z, uc0) => {
       for (const [a, b] of reparte(26.6, 51.6, 2.5)) for (const s of [-1, 1]) cajon(uc0 + s * 2.6, (a + b) / 2, false);
-      for (const [v] of [...reparte(27, 51.2, 6.05), [51.2]]) { z.caja('baranda', uc0 - 0.12, uc0 + 0.12, v - 0.12, v + 0.12, 0.08, 2.75); z.cara('baranda', [uc0, 2.5, v - 0.06], [uc0 - 5.1, 3.0, v - 0.06], [uc0 - 5.1, 3.12, v - 0.06], [uc0, 2.74, v - 0.06]); z.cara('baranda', [uc0, 2.5, v - 0.06], [uc0 + 5.1, 3.0, v - 0.06], [uc0 + 5.1, 3.12, v - 0.06], [uc0, 2.74, v - 0.06]); z.caja('concreto', uc0 - 0.3, uc0 + 0.3, v - 0.3, v + 0.3, 0.08, 0.5); z.caja('amarillo', uc0 - 0.31, uc0 + 0.31, v - 0.31, v + 0.31, 0.5, 0.62); }
-      for (const s of [-1, 1]) { z.cara('toldo', [uc0, 2.78, 26.4], [uc0, 2.78, 51.8], [uc0 + s * 5.3, 3.16, 51.8], [uc0 + s * 5.3, 3.16, 26.4]); for (const [v] of reparte(26.4, 51.8, 1.6).slice(1)) z.cara('lamina', [uc0, 2.8, v - 0.05], [uc0, 2.8, v + 0.05], [uc0 + s * 5.3, 3.18, v + 0.05], [uc0 + s * 5.3, 3.18, v - 0.05]); z.caja('guinda', uc0 + s * 5.3 - 0.05, uc0 + s * 5.3 + 0.05, 26.4, 51.8, 3.02, 3.22); }
-      z.caja('gris', uc0 - 0.14, uc0 + 0.14, 26.4, 51.8, 2.72, 2.8); for (const s of [-1, 1]) for (const [a, b] of reparte(26.6, 51.6, 2.5)) z.caja('concreto', uc0 + s * 0.55 - 0.08, uc0 + s * 0.55 + 0.08, (a + b) / 2 - 0.8, (a + b) / 2 + 0.8, 0.08, 0.2);
+      // Sin cubierta: camellón con borde amarillo, pasto y arbustos (vista satelital, diciembre de 2026).
+      for (const [a, b, c, d] of [[uc0 - 0.62, uc0 - 0.45, 26.6, 51.6], [uc0 + 0.45, uc0 + 0.62, 26.6, 51.6], [uc0 - 5.4, uc0 + 5.4, 26.0, 26.18], [uc0 - 5.4, uc0 + 5.4, 52.0, 52.18]]) z.caja('amarillo', a, b, c, d, 0.05, 0.24);
+      z.tapa('mata', uc0 - 0.45, uc0 + 0.45, 26.6, 51.6, 0.2); for (let v = 28; v < 51; v += 3.6) z.mata('mata_oscura', uc0, v, 0.2, 0.55, 0.8);
     };
     modulo(z39, -18.6); modulo(z39, -0.1); modulo(z40, 18.3);
     for (const [i, [a, b]] of reparte(-31, 31.5, 2.5).entries()) { const u = (a + b) / 2; if (i > 20 && i < 25) { z40.tapa('azul', a + 0.1, b - 0.1, 15.9, 20.7, 0.1); z40.tapa('raya', u - 0.35, u + 0.35, 17.6, 19, 0.115); z40.caja('azul', u - 0.25, u + 0.25, 15.3, 15.36, 1.5, 2.1); z40.cil('baranda', u, 15.3, 0.03, 0, 1.5); } cajon(u, 18.3, true); if (i > 20 && i < 25) autosFuera.push(aMundo(u, 18.3)); }
     for (const u of [-9, 9]) for (const [a, b] of reparte(u - 2.1, u + 2.1, 0.85)) z40.tapa('raya', a + 0.1, b - 0.18, 24.9, 26.3, 0.13);
     for (const [u, v, s] of [[-9, 40, 1], [9, 40, -1], [27, 40, 1], [-27.6, 40, -1]]) { z40.tapa('raya', u - 0.1, u + 0.1, v - 1.2, v + 0.6, 0.13); z40.cara('raya', [u - 0.4, 0.13, v + s * 0.6], [u + 0.4, 0.13, v + s * 0.6], [u, 0.13, v + s * 1.7], [u - 0.4, 0.13, v + s * 0.6]); }
   }
-  const z41 = zona(41, 'Patio empedrado central', [-67, -38, -8, 18], 'observado + ilustrativo', `${AEREA}: patio empedrado entre Aulas 3 y Laboratorios`, 'Retícula de adoquín en dos tonos, jardinera circular con borde para sentarse, punto de reunión y jardineras.', 'Traza del empedrado; confirmar la pieza central y el punto de reunión.');
+  const z41 = zona(41, 'Patio empedrado central', [-67, -38, -8, 18], 'observado + ilustrativo', `${AEREA}: patio empedrado entre Aulas 3 y Laboratorios`, 'Piso gris oscuro, cuatro jardineras redondas, punto de reunión al centro y andadores con cubierta gris en tres lados.', 'Traza del empedrado; confirmar la pieza central y el punto de reunión.');
   {
-    z41.usar(GIRO); for (const [i, [a, b]] of reparte(-65.4, -46.4, 3.17).entries()) for (const [k, [c, d]] of reparte(-3.8, 16, 3.3).entries()) z41.tapa((i + k) % 2 ? 'adoquin' : 'adoquin_b', a + 0.06, b - 0.06, c + 0.06, d - 0.06, 0.125);
-    z41.cil('concreto', -55.9, 6.1, 2.6, 0.1, 0.5); z41.cil('mata_oscura', -55.9, 6.1, 2.1, 0.5, 0.56); for (let k = 0; k < 7; k++) z41.mata(k % 2 ? 'mata' : 'mata_oscura', -55.9 + 1.3 * Math.cos(k * 0.9), 6.1 + 1.3 * Math.sin(k * 0.9), 0.45, 0.7, 1.0);
-    for (const [u, v] of [[-63.6, -1], [-63.6, 13], [-48.4, 13]]) jardinera(z41, u - 1.5, u + 1.5, v - 0.7, v + 0.7); for (const [u, v] of [[-59, 14.4], [-53, 14.4], [-59, -2.2], [-53, -2.2]]) banca(z41, u, v);
-    z41.tapa('verde', -50.6, -47.4, 4.5, 7.7, 0.14); for (const [i, j] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const c = [-49, 6.1], pt = (n, t) => [c[0] + i * n - j * t, 0.155, c[1] + j * n + i * t]; z41.cara('raya', pt(0.3, 0), pt(1.0, 0.5), pt(1.0, -0.5), pt(0.3, 0)); z41.cara('raya', pt(1.0, 0.17), pt(1.4, 0.17), pt(1.4, -0.17), pt(1.0, -0.17)); } z41.cil('baranda', -47.2, 6.1, 0.04, 0, 2.2); z41.caja('verde', -47.24, -47.16, 5.6, 6.6, 1.9, 2.7); z41.rotulo('PUNTO DE REUNIÓN', -47.27, 6.1, 2.3, 0.95, 0.2, 3, {color: '#ffffff'});
-    andador(z41, -45.4, -39, 1.4, 4.0); for (const v of [-6.6, 17.4]) luminariaBaja(z41, -46, v);
+    z41.usar(GIRO); for (const [i, [a, b]] of reparte(-65.4, -46.4, 3.17).entries()) for (const [k, [c, d]] of reparte(-3.8, 16, 3.3).entries()) z41.tapa((i + k) % 2 ? 'empedrado' : 'empedrado_b', a + 0.06, b - 0.06, c + 0.06, d - 0.06, 0.125);
+    // Cuatro jardineras redondas con un árbol y el punto de reunión al centro (vista satelital, diciembre de 2026).
+    for (const [u, v] of [[-64.4, 9.6], [-57.7, -0.6], [-57.3, 15.2], [-49.8, 9.6]]) { z41.cil('marco', u, v, 1.5, 0.1, 0.55); z41.cil('tierra', u, v, 1.2, 0.55, 0.58); z41.cil('madera', u, v, 0.14, 0.55, 2.6); z41.mata('mata_oscura', u, v, 2.3, 1.5, 2.4); }
+    techado(z41, [-68.4, -6], [-68.4, 21], 3.8); techado(z41, [-66.4, 21.6], [-47, 21.6], 3.8); techado(z41, [-45.2, 21], [-45.2, -6], 3.8);
+    for (const [u, v] of [[-55, 17.4], [-61.6, 17.4]]) banca(z41, u, v);
+    z41.tapa('verdeazul', -56.4, -53.2, 6.6, 9.8, 0.14); for (const [i, j] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const c = [-54.8, 8.2], pt = (n, t) => [c[0] + i * n - j * t, 0.155, c[1] + j * n + i * t]; z41.cara('raya', pt(0.3, 0), pt(1.0, 0.5), pt(1.0, -0.5), pt(0.3, 0)); z41.cara('raya', pt(1.0, 0.17), pt(1.4, 0.17), pt(1.4, -0.17), pt(1.0, -0.17)); } z41.cil('baranda', -47.2, 6.1, 0.04, 0, 2.2); z41.caja('verde', -47.24, -47.16, 5.6, 6.6, 1.9, 2.7); z41.rotulo('PUNTO DE REUNIÓN', -47.27, 6.1, 2.3, 0.95, 0.2, 3, {color: '#ffffff'});
+    andador(z41, -45.4, -39, 1.4, 4.0); 
   }
 
   /* 42–44 · Aulas 4 y unión con Laboratorios */
@@ -623,7 +647,7 @@ export function aplicar(maqueta) {
   const z44 = zona(44, 'Unión Aulas 4–Laboratorios y cuarto de servicio', [-69, -49, -58, -31], 'documentado + observado + ilustrativo', `${OSM} way/167558023 (building=service); pavimento observado`, 'Patio de servicio pavimentado con cuarto de máquinas, rejillas, tanque y malla.', 'Uso del cuarto de 81 m².');
   {
     const e = porId('a4'), {A, H} = aulas(e, {ventanas: z42, pasillo: z43, retorno: z43, azotea: z43}, {vMuro: -32.0, vPasillo: -16.3, uRet: -66.4, vRet: -9.0, uMuesca: -113.9, vMuesca: -28.4, corto: 'A4'});
-    tinacos(A, -80, -20, H, 3); for (const u of [-108, -101, -94, -87]) { A.cil('lamina', u, -27, 0.3, H, H + 1.7); A.cil('lamina_oscura', u, -27, 0.45, H + 1.7, H + 1.82); } for (const u of [-104, -97]) aire(A, u, -22, H); for (const u of [-72, -68]) domo(A, u, -26, H);
+    tinacos(A, -80, -20, H, 3); for (const u of [-108, -101, -94, -87]) { A.cil('lamina', u, -27, 0.3, H, H + 1.7); A.cil('lamina_oscura', u, -27, 0.45, H + 1.7, H + 1.82); } for (const u of [-104, -97]) aire(A, u, -22, H); 
     const s = porId('osm-way-167558023'), q = ejesDe(s), Hs = 3.4; s.cuerpo = [{poligono: poligono(q.u0, q.u1, q.v0, q.v1, q.giro), base: 0, alto: Hs, azotea: true}]; z44.usar(q.giro, s.id); pretil(z44, q.u0, q.u1, q.v0, q.v1, Hs, 0.4);
     const F = frente(z44, 2, q.u1), F2 = frente(z44, 1, q.v0); for (const v of [q.v0 + 1.2, q.v0 + 5.4]) { F.placa('lamina_oscura', v, v + 2.6, 0.04, 0.1, 2.5); F.caja('marco', v + 1.27, v + 1.33, 0, 0.08, 0.1, 2.5); F.caja('amarillo', v - 0.1, v + 2.7, 0, 0.1, 2.5, 2.62); } for (let y = 0.8; y < 2.6; y += 0.22) F2.caja('lamina', q.u0 + 1, q.u1 - 1, 0, 0.08, y, y + 0.1);
     z44.usar(GIRO); z44.tapa('explanada', -60.2, -42.5, -57, -44.4, 0.1); for (const [a] of reparte(-60.2, -42.5, 3.5).slice(1)) z44.tapa('junta', a - 0.04, a + 0.04, -57, -44.4, 0.115); z44.caja('concreto', -58.2, -54.2, -54.6, -52.4, 0.1, 0.35); z44.caja('marco', -57.8, -54.6, -54.2, -52.8, 0.55, 1.75); for (const u of [-57.4, -55.2]) z44.caja('gris', u, u + 0.25, -54.1, -52.9, 0.35, 0.55);
@@ -694,10 +718,10 @@ export function aplicar(maqueta) {
   // Guarniciones: OSM traza pasillos dentro de los estacionamientos; ahí no hay guarnición a los lados.
   const patios = maqueta.superficies.filter(x => x.tipo === 'estacionamiento').flatMap(x => x.poligonos.map(p => p.exterior));
   ent.guarniciones.viales = ent.guarniciones.viales.filter(l => l.some((p, i) => i && !patios.some(a => puntoEnAnillo([(p[0] + l[i - 1][0]) / 2, (p[1] + l[i - 1][1]) / 2], a))) && l.filter(p => patios.some(a => puntoEnAnillo(p, a))).length < l.length / 2);
-  for (const x of maqueta.superficies) if (x.tipo === 'estacionamiento') x.color = '#a4a59b';
+  for (const x of maqueta.superficies) if (x.tipo === 'estacionamiento') x.color = '#7b7974';
 
   // Personas en los andadores nuevos (decorativas) y luminarias fuera de cubiertas y cajones.
-  const rutas = [[79, 65, 79, 50, 9], [79, 48, 38, 48, 14], [35, 46, 35, 4, 9], [28.8, 2, 28.8, -54, 12], [-6, -53, -6, -45, 4], [-6, -14, -6, -6, 4], [-60, 0, -48, 12, 7], [-90, -12, -90, 32, 6], [40, 3, 58, 3, 4], [60, 6, 60, 22, 4], [64.5, -79, 64.5, -62, 5], [60, 51, 73, 51, 5], [7.8, -40, 7.8, -19, 3], [-37, 2.6, -45, 2.6, 2]];
+  const rutas = [[79, 65, 79, 50, 9], [79, 48, 38, 48, 14], [35, 46, 35, 4, 9], [28.8, 2, 28.8, -54, 12], [-6, -53, -6, -45, 4], [-6, -14, -6, -6, 4], [-60, 0, -48, 12, 7], [-90, -12, -90, 32, 6], [40, 3, 58, 3, 4], [64.5, -79, 64.5, -62, 5], [60, 51, 73, 51, 5], [7.8, -40, 7.8, -19, 3], [-37, 2.6, -45, 2.6, 2]];
   ent.vida.personas = rutas.flatMap(([u0, v0, u1, v1, n]) => Array.from({length: n}, (_, i) => { const t = (i + 0.2 + azar() * 0.6) / n; const [x, z] = aMundo(u0 + (u1 - u0) * t + (azar() - 0.5) * 1.5, v0 + (v1 - v0) * t + (azar() - 0.5) * 1.5); return [x, z, Math.round(azar() * 62832) / 1e4, Math.floor(azar() * 100)]; }));
   ent.mobiliario.luminarias = ent.mobiliario.luminarias.filter(p => { const [u, v] = aEjes([p.x, p.z]); return !(u > -24.5 && u < 24.5 && v > 15 && v < 52.5) && !(u < -126 && u > -137.5 && v > 25 && v < 52); });
   ent.azoteas = [];
