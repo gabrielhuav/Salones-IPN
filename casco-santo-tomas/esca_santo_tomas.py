@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Escuela Superior de Comercio y Administración, Unidad Santo Tomás. Uso: python3 casco-santo-tomas/esca_santo_tomas.py [--copas]"""
+"""Escuela Superior de Comercio y Administración, Unidad Santo Tomás. Uso: python3 casco-santo-tomas/esca_santo_tomas.py [--copas]
+Después: node campus-esca-santo-tomas/detalle-50-zonas.mjs, que añade fachada, torres de escalera y entrada."""
 from comun import *
 E = Escuela('esca-santo-tomas')
 E.ajustar([('edificio-e', '595674'), ('edificio-d', '226525'), ('edificio-b', '226520'), ('edificio-a', '226522'), ('edificio-c', '226523+226521'), ('edificio-f', '226517'), ('edificio-g', '226524'), ('auditorio', '226519'), ('biblioteca', '226518'), ('edificio-h', '516739')])
@@ -11,23 +12,23 @@ BL, GUINDA, CONC, OSC = '#efece5', '#7a2f41', '#cbc6ba', '#4b4a4c'
 n4, n3 = 'Planta baja y tres pisos. ' + DIR, 'Planta baja y dos pisos. ' + DIR
 largos = lambda e, o=None, **k: {'e': e, 'o': o or e, 'n': 'ciego', 's': 'ciego', **k}
 
-E.edificio('edificio-a', ['226522'], 3, n3, {'muro': '#d9d4c9', 'lama': OSC, 'banda': OSC, 'marco': OSC, 'lados': largos('parteluces', 'cinta'), 'remate': '#3f3e40', 'fuente': LAM + ' Fachada oscura de parteluces horizontales.'}, azotea='#b9b2a6')
-E.edificio('edificio-b', ['226520'], 3, n3, {'muro': BL, 'banda': BL, 'columna': GUINDA, 'lados': largos('corredor', 'reticula'), 'remate': GUINDA, 'fuente': LAM + ' Pasillos abiertos con barandal blanco y columnas guinda. El lado del pasillo es una suposición.'}, azotea='#c4bdb1')
-E.edificio('edificio-c', ['226523', '226521'], 3, n3, {'muro': CONC, 'banda': '#dcd8cd', 'lados': {'s': {'t': 'cinta', 'pb': 'vidrio'}, 'todos': 'cinta', 'o': 'ciego'}, 'remate': '#aaa598', 'fuente': LAM + ' Frente largo que remata en curva al oriente.'}, azotea='#bfb8ac', nota='OSM la traza en dos huellas: el frente recto y la curva que se une con A y B.')
-E.edificio('edificio-d', ['226525'], 4, n4, {'muro': BL, 'banda': '#d8d3c8', 'lados': largos('cinta'), 'remate': GUINDA, 'fuente': LAM + ' Ventanas corridas entre franjas claras.'}, azotea='#c1baae')
-E.edificio('edificio-e', ['595674'], 4, n4, {'muro': BL, 'banda': '#d8d3c8', 'lados': {'s': {'t': 'cinta', 'pb': 'vidrio'}, 'n': 'cinta', 'e': 'ciego', 'o': 'ciego'}, 'remate': GUINDA, 'fuente': LAM + ' Cubo de escalera saliente al frente.'}, azotea='#c4bdb1')
-E.edificio('edificio-f', ['226517'], 3, n3, {'muro': '#e4dfd4', 'banda': '#d3cdc1', 'lados': largos('cinta'), 'remate': '#bbb3a5', 'fuente': LAM + ' Muros claros y ventanas corridas.'}, azotea='#bdb6aa')
-E.edificio('edificio-g', ['226524'], 4, n4, {'muro': '#e4dfd4', 'banda': GUINDA, 'lados': largos({'t': 'cinta', 'pb': 'vidrio'}, 'cinta'), 'remate': GUINDA, 'fuente': APROX}, azotea='#c4bdb1')
-E.edificio('edificio-h', ['516739'], 4, n4, {'muro': '#e9e5dc', 'banda': '#d8d3c8', 'marco': GUINDA, 'lados': {'e': {'t': 'cinta', 'pb': 'vidrio'}, 'n': 'cinta', 's': 'cinta', 'o': 'ciego'}, 'remate': '#cfc8ba', 'fuente': LAM + ' Fachada clara con pórtico guinda.'}, azotea='#c7c0b4')
-E.edificio('auditorio', ['226519'], 2, 'Altura dibujada en la lámina; por confirmar.', {'muro': '#dcd7cc', 'lados': {'todos': 'ciego', 's': {'t': 'ciego', 'pb': 'vidrio'}}, 'cubierta': {'tipo': 'escalonada', 'n': 2, 'paso': 3.0, 'alto': 2.2}, 'remate': '#b7afa1', 'fuente': LAM + ' Vestíbulo acristalado hacia el Edificio C. La cubierta es aproximada.'}, azotea='#c6bfb3')
-E.edificio('biblioteca', ['226518'], 1, 'Un nivel dibujado en la lámina.', {'muro': BL, 'entrepiso': 4.4, 'lados': {'n': 'ventanas', 's': 'vidrio', 'e': 'vidrio', 'o': 'ventanas'}, 'remate': GUINDA, 'fuente': 'Un nivel en la lámina. ' + APROX}, azotea='#cbc4b8')
-E.edificio('cuerpo-patio', E.h('68b0c'), 1, 'Un nivel dibujado en la lámina.', {'muro': CONC, 'lados': {'todos': 'ventanas'}, 'fuente': APROX}, origen=CERTEZAS['microsoft'], azotea='#bdb6aa'); E.fuera('68b0c', 'Es el cuerpo bajo del patio D y B (plano/cuerpo-patio).')
-E.edificio('cuerpo-b-a', E.h('bec84'), 1, 'Altura dibujada en la lámina; por confirmar.', {'muro': CONC, 'lados': {'todos': 'ventanas'}, 'fuente': APROX}, origen=CERTEZAS['microsoft'], azotea='#bdb6aa'); E.fuera('bec84', 'Es el cuerpo entre A y B (plano/cuerpo-b-a).')
+E.edificio('edificio-a', ['226522'], 3, n3, {'muro': '#d9d4c9', 'lama': OSC, 'banda': OSC, 'marco': OSC, 'columna': GUINDA, 'lados': largos('parteluces', 'corredor'), 'remate': '#3f3e40', 'fuente': LAM + ' Fachada oscura de parteluces horizontales. Pasillo abierto al poniente, visto en satélite.'}, azotea='#b39d8c')
+E.edificio('edificio-b', ['226520'], 3, n3, {'muro': BL, 'banda': BL, 'columna': GUINDA, 'lados': largos('reticula', 'corredor'), 'remate': GUINDA, 'fuente': LAM + ' Pasillos abiertos con barandal blanco y columnas guinda. El pasillo da al poniente, visto en satélite.'}, azotea='#b39d8c')
+E.edificio('edificio-c', ['226523', '226521'], 3, n3, {'muro': CONC, 'banda': '#dcd8cd', 'lados': {'s': {'t': 'cinta', 'pb': 'vidrio'}, 'todos': 'cinta', 'o': 'ciego'}, 'remate': '#aaa598', 'fuente': LAM + ' Frente largo que remata en curva al oriente.'}, azotea='#ad968a', nota='OSM la traza en dos huellas: el frente recto y la curva que se une con A y B.')
+E.edificio('edificio-d', ['226525'], 4, n4, {'muro': BL, 'banda': '#d8d3c8', 'lados': largos('cinta'), 'remate': GUINDA, 'fuente': LAM + ' Ventanas corridas entre franjas claras.'}, azotea='#94554a')
+E.edificio('edificio-e', ['595674'], 4, n4, {'muro': BL, 'banda': '#d8d3c8', 'lados': {'s': {'t': 'cinta', 'pb': 'vidrio'}, 'n': 'cinta', 'e': 'ciego', 'o': 'ciego'}, 'remate': GUINDA, 'fuente': LAM + ' Cubo de escalera saliente al frente.'}, azotea='#94554a')
+E.edificio('edificio-f', ['226517'], 3, n3, {'muro': '#e4dfd4', 'banda': '#d3cdc1', 'lados': largos('cinta'), 'remate': '#bbb3a5', 'fuente': LAM + ' Muros claros y ventanas corridas.'}, azotea='#94554a')
+E.edificio('edificio-g', ['226524'], 4, n4, {'muro': '#e4dfd4', 'banda': GUINDA, 'lados': largos({'t': 'cinta', 'pb': 'vidrio'}, 'cinta'), 'remate': GUINDA, 'fuente': APROX}, azotea='#b39f8c')
+E.edificio('edificio-h', ['516739'], 4, n4, {'muro': '#e9e5dc', 'banda': '#d8d3c8', 'marco': GUINDA, 'lados': {'e': {'t': 'cinta', 'pb': 'vidrio'}, 'n': 'cinta', 's': 'cinta', 'o': 'ciego'}, 'remate': '#cfc8ba', 'fuente': LAM + ' Fachada clara con pórtico guinda.'}, azotea='#80625a')
+E.edificio('auditorio', ['226519'], 2, 'Altura dibujada en la lámina; por confirmar.', {'muro': '#dcd7cc', 'lados': {'todos': 'ciego', 's': {'t': 'ciego', 'pb': 'vidrio'}}, 'cubierta': {'tipo': 'escalonada', 'n': 2, 'paso': 3.0, 'alto': 2.2}, 'remate': '#935a4b', 'fuente': LAM + ' Vestíbulo acristalado hacia el Edificio C. La cubierta es aproximada.'}, azotea='#b39c8d')
+E.edificio('biblioteca', ['226518'], 1, 'Un nivel dibujado en la lámina.', {'muro': BL, 'entrepiso': 4.4, 'lados': {'n': 'ventanas', 's': 'vidrio', 'e': 'vidrio', 'o': 'ventanas'}, 'remate': GUINDA, 'fuente': 'Un nivel en la lámina. ' + APROX}, azotea='#9c5a47')
+E.edificio('cuerpo-patio', E.h('68b0c'), 3, 'La lámina dibuja un nivel, pero el satélite muestra una torre de escalera a la altura del edificio. Por confirmar.', {'muro': CONC, 'lados': {'todos': 'ventanas'}, 'fuente': APROX}, origen=CERTEZAS['microsoft'], azotea='#935a4b'); E.fuera('68b0c', 'Es el cuerpo bajo del patio D y B (plano/cuerpo-patio).')
+E.edificio('cuerpo-b-a', E.h('bec84'), 3, 'La lámina dibuja un nivel, pero el satélite muestra una torre de escalera a la altura del edificio. Por confirmar.', {'muro': CONC, 'lados': {'todos': 'ventanas'}, 'fuente': APROX}, origen=CERTEZAS['microsoft'], azotea='#935a4b'); E.fuera('bec84', 'Es el cuerpo entre A y B (plano/cuerpo-b-a).')
 # Base inclinada del conjunto: u va de poniente a oriente y v de norte a sur, como las huellas
 ang = math.atan2(26, 204); u, v = np.array([math.cos(ang), math.sin(ang)]), np.array([-math.sin(ang), math.cos(ang)])
 caja = lambda x, z, a, b: Polygon([tuple(np.array([x, z]) + u * i * a / 2 + v * j * b / 2) for i, j in ((-1, -1), (1, -1), (1, 1), (-1, 1))])
 cd = caja(-6.2, -50.5, 6, 15).difference(E.croquis['edificio-d'].buffer(0.02))
-E.edificio('cuerpo-d', cd, 1, 'Un nivel dibujado en la lámina.', {'muro': CONC, 'lados': {'todos': 'cinta', 'e': 'ciego'}, 'fuente': APROX}, origen=ENTRE, azotea='#bdb6aa')
+E.edificio('cuerpo-d', cd, 1, 'Un nivel dibujado en la lámina.', {'muro': CONC, 'lados': {'todos': 'cinta', 'e': 'ciego'}, 'fuente': APROX}, origen=ENTRE, azotea='#935a4b')
 for k, x, z, dx, dz in ((1, -86, 69, 5.5, 3), (2, -50, 80, 4.5, 3), (3, 0, 86.4, 4, 3), (4, 11, 87.8, 4, 3)):
     E.edificio(f'caseta-{k}', caja(x, z, dx, dz), 1, 'Un nivel dibujado en la lámina.', {'muro': BL, 'entrepiso': 2.7, 'lados': {'todos': {'t': 'ventanas', 'vano': 1.8}}, 'remate': GUINDA, 'fuente': APROX}, origen=ENTRE + ' Se pone junto al acceso que traza OSM.')
 E.croquis['acceso-carpio'] = caja(4.8, 89.5, 5, 2.5); E.croquis['acceso-poniente'] = caja(-81.5, 78.5, 5, 2.5)
@@ -64,7 +65,8 @@ def hilera(id, a, n, d, h, evita=None):
         k = j
 evitar = unary_union([masa.buffer(0.8), pasos] + [E.H[i].buffer(1) for i in E.H if i not in E.usados and i.split('/')[1][:5] in ('18cf3', '1e6bb', '24c17', '061e1')])
 s = (87, 14); hilera('estacionamiento-sur-1', (-70, 48.9), 28, s, -1); hilera('estacionamiento-sur-2', (14, 62.3), 17, (51, 7), -1); hilera('estacionamiento-poniente', (-72.6, -12), 24, (-9, 65), 1)
-E.pieza('cajones', 'cajones', 'aproximado', LAM + ' Tres zonas de estacionamiento, puestas junto a los caminos de servicio de OSM. El número de cajones es supuesto.', nombre='Cajones de estacionamiento', filas=filas, semilla=71)
+filas += [dict(a=[-68, 59.7], b=[-3.81, 70.03], hacia=h) for h in (1, -1)]  # doble fila central, vista en satélite
+E.pieza('cajones', 'cajones', 'aproximado', LAM + ' Tres zonas de estacionamiento, puestas junto a los caminos de servicio de OSM. El número de cajones es supuesto. La doble fila central se ve en el satélite de Google Maps, sólo para mirar.', nombre='Cajones de estacionamiento', filas=filas, semilla=71)
 for i in dict(pads): g = unary_union([q for j, q in pads if j == i]); E.croquis[i] = g.convex_hull; E.sup[i] = ('plaza', g, 'x')
 pp = unary_union([q for _, q in pads])
 # plaza cívica con asta, al sur de A y de la curva de C
@@ -76,10 +78,9 @@ JAR = {'jardin-1': [(-46, -101), (74, -84), (78, -66), (68, -64), (60, -82), (24
        'jardin-4': [(54, -84), (68, -62), (54, 34), (38, 30)], 'jardin-5': [(80, -58), (104, 66), (108, 96), (60, 90), (77, 60), (66, 36)], 'jardin-6': [(-60.5, 2), (-20, 7), (22, 5), (24, 34), (-61, 21)]}
 for i, q in JAR.items(): E.superficie(i, 'jardin', Polygon(q).buffer(0), resta=duro, fuente=ENTRE)
 E.pieza('muro-e', 'volumen', 'foto', LAM + ' Muro rojo junto al cubo de escalera del Edificio E. Sin emblema; medidas aproximadas.', nombre='Muro rojo del Edificio E', p=[-28.6, -80.3], medidas=[4.2, 0.35, 11.5], giro=r2(ang), color='#94414a')
-E.pieza('torre-c', 'volumen', 'foto', LAM + ' Torre de concreto junto a la entrada del Edificio C. Sin escudo; medidas aproximadas.', nombre='Torre de la entrada', p=[8.5, 51.2], medidas=[3.4, 2.0, 15.5], giro=r2(ang), color='#b9b4a8')
+# La torre de la entrada y el nombre de la escuela se dibujan en campus-esca-santo-tomas/detalle-50-zonas.mjs.
 for i, t, y in (('edificio-d', 'D', 11.4), ('edificio-g', 'G', 11.4), ('edificio-f', 'F', 8), ('edificio-b', 'B', 8)):
     s = testero(E.croquis[i], (lambda x, z: z) if i in ('edificio-b', 'edificio-f') else (lambda x, z: -z)); E.pieza('rotulo-' + t.lower(), 'rotulo', 'aproximado', 'Rótulo de orientación.', texto=t, y=y, ancho=4.5, color='#741d3c', **s)
-E.pieza('rotulo-esca', 'rotulo', 'aproximado', 'Rótulo de orientación; no reproduce emblemas.', texto='ESCA', p=[-30, 42.2], y=9.75, ancho=9, giroY=r2(-ang), color='#741d3c')
 patio = Polygon([(-24, 9), (-21, -3), (-10, -2), (10, 1), (18, 26), (-10, 26)]).difference(unary_union([masa.buffer(1), pasos])); E.pieza('personas-patio', 'personas', 'decorativo', 'Personas decorativas.', poligono=anillo(mayor(patio)), cuantas=26, semilla=72)
 E.pieza('personas-andador', 'personas', 'decorativo', 'Personas decorativas.', poligono=anillo(LineString(PAS['andador-central'][:2]).buffer(1.0)), cuantas=22, semilla=73)
 E.pieza('personas-plaza', 'personas', 'decorativo', 'Personas decorativas.', poligono=anillo(pz.buffer(-1.5)), cuantas=12, semilla=74)

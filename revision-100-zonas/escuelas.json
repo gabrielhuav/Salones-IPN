@@ -325,5 +325,43 @@
         "radio": 8
       }
     ]
+  },
+  "ECS": {
+    "nombre": "ESCA Santo Tomás",
+    "carpeta": "campus-esca-santo-tomas",
+    "importantes": [
+      {
+        "nombre": "Acceso por Manuel Carpio",
+        "centro": [
+          -84,
+          74
+        ],
+        "radio": 9
+      },
+      {
+        "nombre": "Frente del Edificio C",
+        "centro": [
+          -22,
+          48
+        ],
+        "radio": 24
+      },
+      {
+        "nombre": "Auditorio y jardín",
+        "centro": [
+          -42,
+          -9
+        ],
+        "radio": 18
+      },
+      {
+        "nombre": "Patio de D y E",
+        "centro": [
+          -22,
+          -66
+        ],
+        "radio": 14
+      }
+    ]
   }
 }
