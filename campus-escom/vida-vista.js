@@ -7,7 +7,8 @@
 // cajón; los autos se colocan entre las rayas de cajón de los estacionamientos (mallas `Línea` de EST_E y EST_N y `Cajón`
 // de los paños rectangulares), así siguen también a un estacionamiento movido o girado con el editor. Sin autobuses ni motos.
 import * as THREE from 'three';
-import {tallerDeCarros, tipoAlAzar, pinturaDe, MEZCLA, MEZCLA_AVENIDA} from 'carros-escom';
+import {tallerDeCarros} from 'carros-escom';
+import {tipoAlAzar, pinturaDe, MEZCLA, MEZCLA_AVENIDA} from 'catalogo-carros';
 
 function azarDe(semilla) { let s = semilla >>> 0; return () => (s = (s * 1664525 + 1013904223) >>> 0) / 4294967296; }
 
@@ -182,26 +183,26 @@ export function crearVida({scene, vestir = null}) {
     const m = new THREE.Matrix4(), q = new THREE.Quaternion(), eje = new THREE.Vector3(0, 1, 0), s = new THREE.Vector3(), p = new THREE.Vector3(), c = new THREE.Color(), porTipo = new Map();
     for (const auto of lista) { const tipo = auto.tipo = tipoAlAzar(auto.a[3], auto.calle ? MEZCLA_AVENIDA : MEZCLA); if (!porTipo.has(tipo)) porTipo.set(tipo, []); porTipo.get(tipo).push(auto); }
     for (const [tipo, grupoTipo] of porTipo) {
-      const mallas = carros.mallas(tipo, grupoTipo.length, 'Autos');
+      const malla = carros.malla(tipo, grupoTipo.length, 'Autos', false); malla.userData.pedirLigera = () => carros.geometria(tipo, false);
       grupoTipo.forEach((auto, i) => {
         const frente = auto.calle ? 0 : (auto.a[2] - .5) * .5, e = .985 + auto.a[1] * .03;                // no todos quedan igual de metidos
         q.setFromAxisAngle(eje, auto.giro);
         m.compose(p.set(auto.x + Math.sin(auto.giro) * frente, auto.calle ? COTA_CALLE : COTA_CAJON, auto.z + Math.cos(auto.giro) * frente), q, s.set(e, e, e));
-        for (const malla of mallas) malla.setMatrixAt(i, m);
-        mallas[0].setColorAt(i, c.set(pinturaDe(tipo, auto.a[1] * 97 % 1)));
+        malla.setMatrixAt(i, m); malla.setColorAt(i, c.set(pinturaDe(tipo, auto.a[1] * 97 % 1)));
       });
-      for (const malla of mallas) { malla.instanceMatrix.needsUpdate = true; if (malla.instanceColor) malla.instanceColor.needsUpdate = true; autos.add(malla); }
+      malla.instanceMatrix.needsUpdate = malla.instanceColor.needsUpdate = true; autos.add(malla);
     }
-    puestos = lista; fina = true;
+    puestos = lista; fina = false; porCambiar = []; cuenta.disenos = porTipo.size;
     cuenta.autos = lista.length; cuenta.enCajon = enCajon; cuenta.libres = libres; cuenta.rayas = rayas.length; cuenta.filas = filas.length;
     return [...todos.map(a => [a.x, a.z, a.corto ? 2.1 : 3.2]), ...calle.map(a => [a[0], a[1], 3.2])];
   }
 
-  /** Los autos estacionados usan su geometría fina sólo cuando la cámara está cerca de alguno. */
-  let fina = true, puestos = [];
-  function detalle(camara) {
+  /** Los autos estacionados usan su geometría fina sólo cuando la cámara está cerca de alguno. Son muchos diseños: se cambian de a poco, 6 ms por cuadro, salvo con `todos`. */
+  let fina = false, puestos = [], porCambiar = [];
+  function detalle(camara, todos = false) {
     if (camara && !puestos.length) return; const c = camara?.isPerspectiveCamera ? camara.position : null, cerca = !!c && c.y < 60 && puestos.some(a => (a.x - c.x) ** 2 + (a.z - c.z) ** 2 + c.y * c.y < 3600);
-    if (cerca === fina) return; fina = cerca; for (const m of autos.children) if (m.userData.ligera) { m.userData.fina ??= m.geometry; m.geometry = fina ? m.userData.fina : m.userData.ligera; }
+    if (cerca !== fina) { fina = cerca; porCambiar = [...autos.children]; } if (!porCambiar.length) return;
+    const limite = performance.now() + 6; do { const m = porCambiar.pop(); m.geometry = carros.geometria(m.userData.tipo, fina); } while (porCambiar.length && (todos || !fina || performance.now() < limite));
   }
 
   return {grupo, arboles, autos, plantar, estacionar, detalle, get cuenta() { return {...cuenta}; }};

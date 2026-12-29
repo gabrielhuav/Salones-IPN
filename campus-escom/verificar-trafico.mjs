@@ -6,6 +6,7 @@ import {ORIGINAL} from './model-data.js';
 import {BASE_ROUTES} from './route-data.js';
 import {PUERTAS, TRANSPORTE, METRO} from './accesos-escom.js';
 import {tramosReja} from './reja-escom.js';
+import {CATALOGO, MEZCLA, MEZCLA_AVENIDA, tipoAlAzar} from './catalogo-carros.js';
 
 // Los módulos usan los nombres planos del importmap: aquí se encadenan como data: URI, igual que en el visor autónomo.
 const lee = p => fs.readFile(new URL(p, import.meta.url), 'utf8'), uri = s => 'data:text/javascript;base64,' + Buffer.from(s).toString('base64');
@@ -26,7 +27,7 @@ assert(PUERTAS.some(p => p.tipo === 'vehicular' && Math.hypot(p.centro[0] - 109.
 
 // Cajones libres de muestra a los dos lados del circuito.
 const cajones = ORIGINAL.parkingStalls.EST_E.map(r => r.map(M)).filter((_, i) => i % 5 === 0).map(([a, b]) => { const l = Math.hypot(b[0] - a[0], b[1] - a[1]), u = [(b[0] - a[0]) / l, (b[1] - a[1]) / l]; return {x: (a[0] + b[0]) / 2 - u[1] * 1.3, z: (a[1] + b[1]) / 2 + u[0] * 1.3, dx: u[0], dz: u[1]}; });
-const tipos = ['sedan', 'hatchback', 'compacto', 'sedangrande', 'cupe', 'suv', 'crossover', 'suvgrande', 'minivan', 'pickup', 'cabinachica', 'van', 'carga', 'taxi'], nueva = () => crearSimulacion({cajones, rutas: BASE_ROUTES, camino: CAMINO.puntos, paradas: TRANSPORTE.paradas, tipoDe: u => tipos[Math.floor(u * tipos.length)]});
+const tipos = Object.keys(CATALOGO), nueva = () => crearSimulacion({cajones, rutas: BASE_ROUTES, camino: CAMINO.puntos, paradas: TRANSPORTE.paradas, tipoDe: u => tipoAlAzar(u, MEZCLA_AVENIDA), largoDe: t => CATALOGO[t]?.largo});
 const promedio = {}, vistos = {entra: 0, sale: 0, cruces: 0, moto: 0, trolebus: 0};
 for (const nivel of ['bajo', 'medio', 'alto']) {
   const sim = nueva(); sim.ajustar({nivel, nivelPeatones: nivel}); assert(sim.lugares.length > 3); assert.equal(sim.gente.length, PEATONES[nivel]);
@@ -46,6 +47,13 @@ assert(promedio.bajo > 12 && promedio.medio > promedio.bajo * 1.5 && promedio.al
 for (const [k, v] of Object.entries(vistos)) if (['entra', 'sale', 'cruces', 'moto', 'trolebus'].includes(k)) assert(v > 0, 'Nunca se vio: ' + k);
 const sim = nueva(); sim.ajustar({nivel: 'medio'}); sim.ajustar({motos: false, trolebus: false, maniobras: false}); sim.preparar(40); assert(sim.vehiculos.length > 10 && sim.vehiculos.every(v => v.tipo !== 'moto' && v.tipo !== 'trolebus' && !v.ruta.includes('PL')), 'Las casillas quitan motos, trolebús y maniobras');
 sim.ajustar({nivel: 'apagado', peatones: false}); sim.preparar(20); assert.equal(sim.vehiculos.length, 0); assert.equal(sim.gente.length, 0); assert.equal(NIVELES.apagado, null); sim.ajustar({nivel: 'bajo'}); assert(sim.vehiculos.length > 5, 'Al volver a encenderlo la calle no empieza vacía');
+// ── Autos ── cien diseños o más, todos distintos, con medidas creíbles, sin marcas y con geometría válida.
+{ const l = Object.values(CATALOGO), propios = l.filter(e => !e.taxi), forma = ({nombre, peso, ...e}) => JSON.stringify(e); assert(propios.length >= 100, 'Diseños de auto: ' + propios.length); assert.equal(new Set(propios.map(forma)).size, propios.length, 'Hay diseños repetidos'); assert.equal(new Set(l.map(e => e.nombre)).size, l.length);
+  for (const e of l) { const [cb, ct, cf, cp] = e.cabina; assert(e.largo > 3.3 && e.largo < 5.8 && e.ancho > 1.45 && e.ancho < 2.1 && e.alto > 1.2 && e.alto < 2.5 && cb < ct && ct < cf && cf < cp && e.ejes[0] - e.rueda > -e.largo / 2 && e.ejes[1] + e.rueda < e.largo / 2, 'Medidas de ' + e.nombre); }
+  const fuente = await lee('./catalogo-carros.js') + await lee('./carros-escom.js'); assert(!/tsuru|sentra|\bversa\b|jetta|ibiza|\bpolo\b|\bgolf\b|\bmini\b|aveo|\bspark\b|\bmarch\b|nissan|volkswagen|chevrolet|toyota|honda|mazda|\bkia\b|hyundai|\bseat\b|renault|peugeot|\bfiat\b|\bjeep\b|\bdodge\b|\bbmw\b|\baudi\b|mercedes|\btesla\b|\bford\b/i.test(fuente), 'Los autos van sin marca ni nombre comercial');
+  for (const m of [MEZCLA, MEZCLA_AVENIDA]) assert(Math.abs(m.reduce((s, p) => s + p[1], 0) - 1) < 1e-9 && m.length === l.length && Math.max(...m.map(p => p[1])) < .08, 'Ningún diseño domina la calle');
+  const tres = new URL('./vendor/three.module.js', import.meta.url).href, {tallerDeCarros} = await import(uri((await lee('./carros-escom.js')).replace("'three'", `'${tres}'`).replace("'catalogo-carros'", `'${new URL('./catalogo-carros.js', import.meta.url).href}'`))), taller = tallerDeCarros();
+  for (const id in CATALOGO) for (const fino of [true, false]) { const g = taller.geometria(id, fino), a = g.attributes, n = g.index.count / 3, c = g.boundingSphere; assert(n > 500 && n < (fino ? 2600 : 1400) && [...a.position.array, ...a.normal.array].every(Number.isFinite) && c.radius < 3.6, `Geometría de ${id}: ${n}`); assert(a.acabado.count === a.position.count); } }
 // ── Camino al Metro ── continuo, por fuera de las construcciones y de la puerta de la cafetería a la entrada de la estación.
 { const p = CAMINO.puntos, largo = p.slice(1).reduce((s, b, i) => s + Math.hypot(b[0] - p[i][0], b[1] - p[i][1]), 0), puerta = PUERTAS.find(q => q.id === 'P05').centro, fin = METRO.entradas.find(e => e.id === 'oriente');
   assert(largo > 380 && largo < 560, 'Largo del camino al Metro: ' + largo); assert(Math.hypot(p[0][0] - puerta[0], p[0][1] - puerta[1]) < 6 && Math.hypot(p.at(-1)[0] - fin.x, p.at(-1)[1] - fin.z) < 1, 'El camino une el acceso de la cafetería con la entrada del Metro');

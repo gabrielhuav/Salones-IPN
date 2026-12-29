@@ -138,7 +138,8 @@ ESCOM es la primera escuela con calles y tráfico. Para llevarlo a otra:
 3. Si una calle choca con la reja o un edificio, no se mueve la reja ni el edificio: se ajusta la calle, se anota y se pregunta.
 4. La simulación no depende de three. `verificar-trafico.mjs` busca choques, rojos pasados, peatones atropellados y atascos. Conviene probar varias semillas antes de darla por buena.
 5. Los autos en movimiento usan mallas instanciadas y sombra propia, porque recalcular las sombras del campus en cada cuadro es caro.
-6. Los autos son genéricos: sin marca, emblema ni modelo reconocible.
+6. Los autos son diseños propios, sin marca, emblema ni nombre comercial, y no copian un modelo concreto. En ESCOM hay 108: cada uno es una fila de `campus-escom/catalogo-carros.js` (clase, medidas, luces, parrilla). Cada diseño es una sola malla instanciada; el atributo `acabado` dice qué vértices se tiñen con la pintura, así cien diseños cuestan casi lo mismo que catorce.
+   Al cambiar tipos o largos de autos hay que probar el tráfico con varias semillas: una fila puede quedarse sin turno aunque no haya choques.
 7. Si piden llegar a una estación cercana, el camino sale de las vías peatonales de OSM y las construcciones de Overture Maps. Los negocios van con nombre genérico. Ese tramo va sólo en la vista, para que el plano y el GLB no crezcan.
 
 ### Pendientes de ESCOM

@@ -4,11 +4,12 @@ import * as THREE from 'three';
 import {BASE_ROUTES} from 'route-data';
 import {TRANSPORTE} from 'accesos-escom';
 import {CAMINO} from 'calles-escom';
-import {tallerDeCarros, tipoAlAzar, pinturaDe, MEZCLA_AVENIDA, CARROCERIAS} from 'carros-escom';
+import {tallerDeCarros} from 'carros-escom';
+import {CATALOGO, tipoAlAzar, pinturaDe, MEZCLA_AVENIDA} from 'catalogo-carros';
 import {crearSimulacion, SEMAFOROS, luz, CUPO, PASO_TROLEBUS} from 'trafico-escom';
 import {crearMetro} from 'transporte-visor';
 
-const TIPOS = [...Object.keys(CARROCERIAS), 'moto'], CERCA = 75;
+const CERCA = 75;
 const PIEL = ['#c99a78', '#b98562', '#a8734f', '#d6ab8b', '#96643f'], ROPA = ['#3d4a5c', '#7b2f33', '#2f4f46', '#c9c5bb', '#4a5d7a', '#93744f', '#1f2328', '#a8483e', '#d8d4cc', '#5d6f52'], PANTALON = ['#27303d', '#1d1f24', '#3a4658', '#5b5142', '#2d3a4f'], MOCHILA = ['#1c1d20', '#2b3340', '#5a2326', '#33402f'];
 const de = (l, u) => l[Math.floor(u * l.length) % l.length];
 
@@ -39,9 +40,8 @@ export function crearTrafico({scene, lugaresLibres = () => [], mundo = () => nul
   const grupo = new THREE.Group(); grupo.name = 'Trafico_del_visor'; scene.add(grupo);
   const $ = id => document.getElementById(id), taller = tallerDeCarros(), color = new THREE.Color(), m = new THREE.Matrix4(), q = new THREE.Quaternion(), eje = new THREE.Vector3(0, 1, 0), p = new THREE.Vector3(), e = new THREE.Vector3(), tmp = new THREE.Matrix4(), pose = {};
   const instancias = (geo, mat, cupo, nombre) => { const x = new THREE.InstancedMesh(geo, mat, cupo); x.name = nombre; x.count = 0; x.frustumCulled = false; x.receiveShadow = true; x.instanceMatrix.setUsage(THREE.DynamicDrawUsage); grupo.add(x); return x; };
-  // Cada tipo tiene su juego de mallas de cerca y otro ligero para lo que está lejos de la cámara.
-  const flota = Object.fromEntries(TIPOS.map(t => { const cerca = taller.mallas(t, CUPO.vehiculos, 'Trafico'); const juego = l => l.map(x => instancias(x.geometry, x.material, CUPO.vehiculos, x.name)); return [t, [juego(cerca), juego(cerca.map(x => ({geometry: x.userData.ligera || x.geometry, material: x.material, name: x.name + '_lejos'})))]]; }));
-  for (const juegos of Object.values(flota)) for (const [pintura] of juegos) pintura.instanceColor = new THREE.InstancedBufferAttribute(new Float32Array(CUPO.vehiculos * 3).fill(1), 3);
+  // Cada diseño tiene una malla de cerca y otra ligera para lo que está lejos de la cámara; se crean la primera vez que ese diseño circula.
+  const flota = new Map(), circulante = (tipo, lejos) => { const k = tipo + (lejos ? '_lejos' : ''); let x = flota.get(k); if (!x) { flota.set(k, x = instancias(taller.geometria(tipo, !lejos), taller.mat, CUPO.vehiculos, 'Trafico_' + k)); x.instanceColor = new THREE.InstancedBufferAttribute(new Float32Array(CUPO.vehiculos * 3).fill(1), 3); x.instanceColor.setUsage(THREE.DynamicDrawUsage); } return x; };
   const {geo: gs, mat: ms} = sombra(), sombras = instancias(gs, ms, CUPO.vehiculos + CUPO.peatones, 'Trafico_sombra'); sombras.receiveShadow = false; sombras.renderOrder = 1;
   const cuerpo = figura(), mg = new THREE.MeshStandardMaterial({color: '#ffffff', roughness: .9, vertexColors: true}), gente = {pierna: instancias(cuerpo.pierna, mg, CUPO.peatones * 2, 'Peatones_piernas'), torso: instancias(cuerpo.torso, mg, CUPO.peatones, 'Peatones_torso'), cabeza: instancias(cuerpo.cabeza, mg, CUPO.peatones, 'Peatones_cabeza'), mochila: instancias(cuerpo.mochila, mg, CUPO.peatones, 'Peatones_mochila')};
   let buses = null;
@@ -82,12 +82,12 @@ export function crearTrafico({scene, lugaresLibres = () => [], mundo = () => nul
 
   const poner = (malla, x, y, z, giro, sx, sy = sx, sz = sx) => { q.setFromAxisAngle(eje, giro); m.compose(p.set(x, y, z), q, e.set(sx, sy, sz)); malla.setMatrixAt(malla.count++, m); };
   function dibujar(camara) {
-    const todas = [sombras, ...Object.values(gente), ...Object.values(flota).flat(2), ...(buses || [])]; for (const x of todas) x.count = 0;
+    const todas = [sombras, ...Object.values(gente), ...flota.values(), ...(buses || [])]; for (const x of todas) x.count = 0;
     const cx = camara?.isPerspectiveCamera ? camara.position : null, ancho = {moto: .8, trolebus: 2.9};
     for (const v of sim.vehiculos) {
       sim.pose(v, pose); const {x, y, z, giro, escala: s} = pose;
       if (v.tipo === 'trolebus') { if (buses) for (const b of buses) poner(b, x, y, z, giro - Math.PI / 2, s); }
-      else { const lejos = !cx || (cx.x - x) ** 2 + (cx.y - y) ** 2 + (cx.z - z) ** 2 > CERCA * CERCA ? 1 : 0, juego = flota[v.tipo][lejos]; juego[0].setColorAt(juego[0].count, color.set(v.tipo === 'moto' ? de(['#a8231f', '#1f2226', '#1d4f8f', '#d9d9d6'], v.tono) : pinturaDe(v.tipo, v.tono))); for (const k of juego) poner(k, x, y, z, giro, s); }
+      else { const lejos = !cx || (cx.x - x) ** 2 + (cx.y - y) ** 2 + (cx.z - z) ** 2 > CERCA * CERCA ? 1 : 0, auto = circulante(v.tipo, lejos); auto.visible = true; auto.setColorAt(auto.count, color.set(v.tipo === 'moto' ? de(['#a8231f', '#1f2226', '#1d4f8f', '#d9d9d6'], v.tono) : pinturaDe(v.tipo, v.tono))); poner(auto, x, y, z, giro, s); }
       poner(sombras, x, y + .012, z, giro, (ancho[v.tipo] ?? 2.25) * s, 1, (v.L + .7) * s);
     }
     for (const g of sim.gente) {
@@ -104,7 +104,7 @@ export function crearTrafico({scene, lugaresLibres = () => [], mundo = () => nul
     grupo, get simulacion() { return sim; },
     /** Se llama cada vez que se reconstruye el campus: cambian los cajones libres y el trolebús que sirve de molde. */
     construir({capa = 5} = {}) {
-      CAPA = capa; sim = crearSimulacion({cajones: lugaresLibres(), rutas: BASE_ROUTES, camino: CAMINO.puntos, paradas: TRANSPORTE?.paradas ?? [], tipoDe: u => tipoAlAzar(u, MEZCLA_AVENIDA)});
+      CAPA = capa; sim = crearSimulacion({cajones: lugaresLibres(), rutas: BASE_ROUTES, camino: CAMINO.puntos, paradas: TRANSPORTE?.paradas ?? [], tipoDe: u => tipoAlAzar(u, MEZCLA_AVENIDA), largoDe: t => CATALOGO[t]?.largo});
       const molde = mundo()?.getObjectByName('Trolebus_unidad'), rotulo = mundo()?.getObjectByName('Trolebus_ruta');
       if (molde && !buses) { buses = [instancias(molde.geometry.clone(), molde.material, 12, 'Trafico_trolebus')]; if (rotulo) buses.push(instancias(rotulo.geometry.clone().translate(5.98, 2.72, 0), rotulo.material, 12, 'Trafico_trolebus_ruta')); }
       controles(); dibujar(null);

@@ -134,7 +134,7 @@ function roofColor(b){const c=AZOTEAS[b.id];if(!c)return b.roof;const t={h:0,s:0
 // Color por vértice en bytes RGBA normalizados: glTF los admite y pesan la tercera parte que en coma flotante.
 const byte=v=>Math.max(0,Math.min(255,Math.round(v*255)));
 function hornearInstancias(im){
- const src=im.userData.ligera||im.geometry,pSrc=src.attributes.position,nSrc=src.attributes.normal,cSrc=src.attributes.color;
+ const src=im.userData.pedirLigera?.()||im.userData.ligera||im.geometry,aSrc=src.attributes.acabado,pSrc=src.attributes.position,nSrc=src.attributes.normal,cSrc=src.attributes.color;
  if(!pSrc||!im.count)return null;
  const bPos=[],bNor=[],bCol=cSrc?[]:null,bIdx=[];
  if(src.index){
@@ -169,7 +169,7 @@ function hornearInstancias(im){
    const j3=j*3,o3=(vOff+j)*3;
    v.set(bPos[j3],bPos[j3+1],bPos[j3+2]).applyMatrix4(mT);posOut[o3]=v.x;posOut[o3+1]=v.y;posOut[o3+2]=v.z;
    no.set(bNor[j3],bNor[j3+1],bNor[j3+2]).applyMatrix3(nMat).normalize();norOut[o3]=no.x;norOut[o3+1]=no.y;norOut[o3+2]=no.z;
-   if(tieneCol){const o4=(vOff+j)*4;colOut[o4]=byte((bCol?bCol[j3]:1)*ci.r);colOut[o4+1]=byte((bCol?bCol[j3+1]:1)*ci.g);colOut[o4+2]=byte((bCol?bCol[j3+2]:1)*ci.b);}
+   if(tieneCol){const o4=(vOff+j)*4,t=!aSrc||aSrc.getX(j)===1;colOut[o4]=byte((bCol?bCol[j3]:1)*(t?ci.r:1));colOut[o4+1]=byte((bCol?bCol[j3+1]:1)*(t?ci.g:1));colOut[o4+2]=byte((bCol?bCol[j3+2]:1)*(t?ci.b:1));}
   }
   for(let t=0;t<bIdx.length;t+=3){
    idxOut[tOff+t]=vOff+bIdx[t];
@@ -186,13 +186,21 @@ function hornearInstancias(im){
  const mesh=new THREE.Mesh(geo,mat);mesh.name=im.name||'Detalle_observado';mesh.castShadow=im.castShadow;mesh.receiveShadow=im.receiveShadow;
  return mesh;
 }
+/** Junta mallas horneadas del mismo acabado en una sola: los autos son muchos diseños y así ocupan un nodo del GLB. */
+function unirHorneadas(mallas,nombre){
+ const suma=k=>mallas.reduce((s,m)=>s+k(m.geometry),0),v=suma(g=>g.attributes.position.count),pos=new Float32Array(v*3),nor=new Float32Array(v*3),col=new Uint8Array(v*4),idx=new Uint32Array(suma(g=>g.index.count));let a=0,b=0;
+ for(const {geometry:g} of mallas){pos.set(g.attributes.position.array,a*3);nor.set(g.attributes.normal.array,a*3);col.set(g.attributes.color.array,a*4);for(let i=0;i<g.index.count;i++)idx[b+i]=g.index.array[i]+a;b+=g.index.count;a+=g.attributes.position.count;g.dispose();}
+ const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.BufferAttribute(pos,3));geo.setAttribute('normal',new THREE.BufferAttribute(nor,3));geo.setAttribute('color',new THREE.BufferAttribute(col,4,true));geo.setIndex(new THREE.BufferAttribute(idx,1));
+ const m=new THREE.Mesh(geo,mallas[0].material);m.name=nombre;m.castShadow=m.receiveShadow=true;return m;
+}
 function hornearCapasVista(){
  const grupo=new THREE.Group();grupo.name='Detalles_observados_ESCOM';
  grupo.userData={aproximado:true,fuente:'Referencia aérea Esri z19 y revisión por 50 zonas (23 dic 2026); incluye equipos/paneles de azotea, arbolado y setos observados, autos y personas.'};
  const fuentes=[fachadas?.grupo,vida.arboles,vida.autos,gente?.grupo].filter(Boolean);
  for(const src of fuentes){
   src.updateMatrixWorld(true);
-  src.traverse(o=>{if(o.isInstancedMesh&&o.count>0){const m=hornearInstancias(o);if(m)grupo.add(m);}});
+  const hechas=[];src.traverse(o=>{if(o.isInstancedMesh&&o.count>0){const m=hornearInstancias(o);if(m)hechas.push(m);}});
+  if(src===vida.autos&&hechas.length)grupo.add(unirHorneadas(hechas,'Autos_estacionados'));else grupo.add(...hechas);
  }
  grupo.userData.limpiar=()=>{grupo.removeFromParent();for(const h of [...grupo.children]){h.geometry?.dispose();h.material?.dispose();}grupo.clear();};
  return grupo;
