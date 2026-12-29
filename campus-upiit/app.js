@@ -69,7 +69,7 @@ function rotulo(html, x, y, z, clase, tipo, cerca = Infinity) { const d = docume
 for (const e of EDIFICIOS) if (!e.plataforma) { const [x, z] = centroide(e.contorno); rotulo(e.nombre, x, alturaRotulo(e), z + (e.id === 'gobierno' ? 14 : 0), e.id === 'gobierno' ? '' : 'dudoso', 'nombre', e.corto ? Infinity : 170); }
 const LUGAR = {'patio-poniente': [-104, 8], explanada: [-36, 56], 'patio-maniobras': [10, -20], estacionamiento: [40, 6]};
 for (const s of SUPERFICIES) rotulo(`${s.nombre} ≈`, LUGAR[s.id][0], 2, LUGAR[s.id][1], 'dudoso', 'nombre');
-rotulo('Domo ≈', DOMO.centro[0], 14, DOMO.centro[1], 'dudoso', 'nombre', 260);
+rotulo('Domo ≈', DOMO.centro[0], 21, DOMO.centro[1], 'dudoso', 'nombre', 260);
 rotulo('Ágora ≈', AGORA.centro[0], 3.5, AGORA.centro[1], 'dudoso', 'nombre');
 rotulo('Entrada principal ≈', CASETA.centro[0], 6, CASETA.centro[1], 'dudoso', 'nombre');
 rotulo(CALLE.nombre, CALLE.puntos[0][0], 4, CALLE.puntos[0][1], '', 'nombre');

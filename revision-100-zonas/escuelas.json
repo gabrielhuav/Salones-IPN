@@ -1091,5 +1091,103 @@
     "radio": 20
    }
   ]
+ },
+ "UPH": {
+  "nombre": "UPIIH Hidalgo",
+  "carpeta": "campus-upiih",
+  "importantes": [
+   {
+    "nombre": "Plaza circular",
+    "centro": [
+     47,
+     1.5
+    ],
+    "radio": 22
+   },
+   {
+    "nombre": "Edificios 2 y 3",
+    "centro": [
+     -8,
+     18
+    ],
+    "radio": 24
+   },
+   {
+    "nombre": "Laboratorios Pesados",
+    "centro": [
+     -106,
+     18
+    ],
+    "radio": 24
+   },
+   {
+    "nombre": "Laboratorios Ligeros y arcotecho",
+    "centro": [
+     -90,
+     -50
+    ],
+    "radio": 28
+   }
+  ]
+ },
+ "UPA": {
+  "nombre": "UPIIP Palenque",
+  "carpeta": "campus-upiip",
+  "importantes": [
+   {
+    "nombre": "Acceso y edificio anular",
+    "centro": [
+     194,
+     30
+    ],
+    "radio": 34
+   },
+   {
+    "nombre": "Abanico norte",
+    "centro": [
+     178,
+     -38
+    ],
+    "radio": 26
+   },
+   {
+    "nombre": "Aulas norte",
+    "centro": [
+     50,
+     -90
+    ],
+    "radio": 36
+   }
+  ]
+ },
+ "UTL": {
+  "nombre": "UPIIT Tlaxcala",
+  "carpeta": "campus-upiit",
+  "importantes": [
+   {
+    "nombre": "Fachada principal y explanada",
+    "centro": [
+     -32,
+     34
+    ],
+    "radio": 20
+   },
+   {
+    "nombre": "Torre y cilindro",
+    "centro": [
+     -26,
+     -20
+    ],
+    "radio": 16
+   },
+   {
+    "nombre": "Edificio nororiente",
+    "centro": [
+     0,
+     -40
+    ],
+    "radio": 18
+   }
+  ]
  }
 }

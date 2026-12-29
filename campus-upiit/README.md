@@ -9,6 +9,8 @@ La UPIIT construye otra sede en Contla y dejará ésta al mudarse. Falta decidir
 
 En **Explorar por zonas**, elige **Ver las 50 zonas** y toca un sector o usa las flechas. [Abrir Z20](Visor_UPIIT_autonomo.html?zona=Z20). **Ver a pie** cambia la cámara de la zona seleccionada. El visor usa los límites de `zonas.json` sobre la maqueta de Guillermo Valle.
 
+La [revisión de 157 zonas](../revision-100-zonas/utl/registro.csv) del 29 de diciembre de 2026 comparó el modelo con la vista satelital de Google Maps y con Street View donde lo hay, sólo para mirar. De ahí y de fotos publicadas salió la fachada actual, con medidas estimadas a ojo.
+
 ## Qué tan seguro es
 
 | Clase | Qué significa | En el mapa |
@@ -17,7 +19,7 @@ En **Explorar por zonas**, elige **Ver las 50 zonas** y toca un sector o usa las
 | Aproximado (≈) | Una fuente lo nombra, pero no dice dónde está o cómo es | Explanada, patios, estacionamiento, domo, ágora y plataforma oriente, caseta y lindero |
 | Ilustrativo | No sale de ninguna fuente | Autos, personas, bancas y luminarias; se pueden ocultar |
 
-**Todas las fachadas y alturas son supuestas.** El visor las pinta en naranja con «Colores por precisión».
+**Las alturas son estimadas y las fachadas siguen fotos sólo de forma aproximada.** El visor las pinta en naranja con «Colores por precisión».
 
 ## Archivos
 

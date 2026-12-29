@@ -4,6 +4,8 @@
 import {existsSync, readFileSync, writeFileSync, mkdirSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
 import path from 'node:path';
+// Dos planteles con motor propio describen su trazo en un módulo y no en maqueta.json.
+const TRAZOS = {'campus-upiip': await import('../campus-upiip/trazo.mjs'), 'campus-upiit': await import('../campus-upiit/trazo.mjs')}, {huellas} = await import('../campus-upiip/geometria.mjs');
 const AQUI = path.dirname(fileURLToPath(import.meta.url)), RAIZ = path.dirname(AQUI), leer = p => JSON.parse(readFileSync(p, 'utf8')), r3 = v => Math.round(v * 1000) / 1000;
 export const area = p => Math.abs(p.reduce((s, a, i) => { const b = p[(i + 1) % p.length]; return s + a[0] * b[1] - b[0] * a[1]; }, 0)) / 2;
 /** Parte del polígono con s·(p[eje] − c) ≤ 0. */
@@ -28,10 +30,17 @@ function deMaqueta(e, cod, geo, d) {
   const mayor = edificios.flatMap(b => b.poligonos).sort((a, b) => area(b) - area(a))[0], lado = mayor.map((a, i) => { const b = mayor[(i + 1) % mayor.length]; return [Math.hypot(b[0] - a[0], b[1] - a[1]), Math.atan2(b[1] - a[1], b[0] - a[0])]; }).sort((a, b) => b[0] - a[0])[0][1], cuarto = Math.PI / 2;
   return {...e, cod, yaw: -(lado - Math.round(lado / cuarto) * cuarto), predio, px, latlon, ancho: geo.ancho, alto: geo.alto, edificios};
 }
+/** Modelo de una escuela con la forma de maqueta.json. En UPIIH, que no tiene lindero, el predio es el recorte de trabajo. */
+export function modelo(carpeta) {
+  const T = TRAZOS[carpeta], dir = path.join(RAIZ, carpeta);
+  if (T) return {unidad: {plano: T.PLANO}, predio: [T.PREDIO], edificios: [...T.EDIFICIOS, ...(T.ANEXO ? [T.ANEXO] : [])].map(e => ({id: e.id, nombre: e.nombre, poligonos: (T.ANEXO ? [e.contorno] : huellas(e)).map(exterior => ({exterior}))})), copas: (v => v.arboles ?? v.copas)(leer(path.join(dir, 'vegetacion.json')))};
+  const m = leer(path.join(dir, 'maqueta.json')), aerea = path.join(dir, 'referencia-aerea.json');
+  return {...m, predio: m.predio ?? [m.ambito], copas: existsSync(aerea) ? leer(aerea).copas ?? [] : []};
+}
 /** Lee el predio, los edificios y la escala de una escuela. */
 export function campus(cod) {
   const e = leer(path.join(AQUI, 'escuelas.json'))[cod], dir = path.join(RAIZ, e.carpeta), geo = leer(path.join(dir, 'georreferencia.json'));
-  if (existsSync(path.join(dir, 'maqueta.json'))) return deMaqueta(e, cod, geo, leer(path.join(dir, 'maqueta.json')));
+  if (TRAZOS[e.carpeta] || existsSync(path.join(dir, 'maqueta.json'))) return deMaqueta(e, cod, geo, modelo(e.carpeta));
   const d = leer(path.join(dir, 'campus_editado.json')), m = geo.calibracion.encuadre, k = d.metersPerPixel, w = ([x, y]) => [(x - 895) * k, (y - 390) * k];
   const px = ([x, z]) => [(x - m.xMin) * m.pxPorMetro, (z - m.zMin) * m.pxPorMetro];
   const {superiorIzquierda: A, superiorDerecha: B, inferiorIzquierda: C} = geo;

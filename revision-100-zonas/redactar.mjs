@@ -5,12 +5,12 @@
 import {readFileSync, writeFileSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
 import path from 'node:path';
-import {campus, malla} from './malla.mjs';
+import {campus, malla, modelo} from './malla.mjs';
 const AQUI = path.dirname(fileURLToPath(import.meta.url)), dentro = ([x, z], a) => { let s = false; for (let i = 0, j = a.length - 1; i < a.length; j = i++) if ((a[i][1] > z) !== (a[j][1] > z) && x < (a[j][0] - a[i][0]) * (z - a[i][1]) / (a[j][1] - a[i][1]) + a[i][0]) s = !s; return s; };
 const campo = t => /[",\n]/.test(t) ? `"${t.replaceAll('"', '""')}"` : t;
 for (const cod of process.argv.slice(2)) {
   const dir = path.join(AQUI, cod.toLowerCase()), lee = f => JSON.parse(readFileSync(path.join(dir, f), 'utf8')), n = lee('notas.json'), v = lee('vistas.json'), c = campus(cod);
-  const m = JSON.parse(readFileSync(path.join(AQUI, '..', c.carpeta, 'maqueta.json'), 'utf8')), copas = JSON.parse(readFileSync(path.join(AQUI, '..', c.carpeta, 'referencia-aerea.json'), 'utf8')).copas ?? [];
+  const m = modelo(c.carpeta), copas = m.copas;
   const filas = malla(cod).zonas.map(z => {
     const xs = z.poligono.map(p => p[0]), zs = z.poligono.map(p => p[1]), pts = [];
     for (let x = Math.min(...xs); x <= Math.max(...xs); x += 1.5) for (let y = Math.min(...zs); y <= Math.max(...zs); y += 1.5) if (dentro([x, y], z.poligono)) pts.push([x, y]);

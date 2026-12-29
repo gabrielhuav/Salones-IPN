@@ -3,17 +3,18 @@
 // Las utilerías Lote, marco, caja y rotuloPlano vienen de campus-upiip/escena.js.
 import * as THREE from 'three';
 import {dibujarReja, dibujarPuertas} from 'accesos-ipn';
-import {PREDIO, EDIFICIOS, SUPERFICIES, CALLE, CAJONES, DOMO, AGORA, CASETA, PUERTA, LUMINARIAS} from 'trazo';
+import {PREDIO, EDIFICIOS, SUPERFICIES, CALLE, CAJONES, DOMO, AGORA, CASETA, PUERTA, LUMINARIAS, VOLUMENES, ANEXO} from 'trazo';
 import {banda, centroide, dentro, distancia, ensanchar, enPolilinea, entre, largo, mezcla} from 'geometria';
 
 export const ACENTO = '#741d3c';
 const MATERIALES = {
-  azotea: ['#dcd6c8', {}], azoteaJunta: ['#c6bfae', {}], pretil: ['#e9e4d8', {}], remate: ['#f3efe5', {}],
-  muro: ['#d9d0c0', {}], muroClaro: ['#e8e1d3', {}], muroJunta: ['#b5aa97', {}], columna: ['#f0ebe0', {}], zocalo: ['#a79d8c', {}],
+  blanco: ['#f0eee9', {}], blancoSombra: ['#dedbd4', {}], crema: ['#dfe0d3', {}], techoGris: ['#77746f', {}], techoRojizo: ['#a8674f', {}], cristalVerde: ['#2f6a70', {roughness: 0.2, metalness: 0.2}], cristalOscuro: ['#34414a', {roughness: 0.25}], escalon: ['#c3b7a8', {}], escalonOscuro: ['#a3907f', {}],
+  azotea: ['#dcd6c8', {}], azoteaJunta: ['#c6bfae', {}], pretil: ['#eeece7', {}], remate: ['#f4f2ee', {}],
+  muro: ['#e6e3dd', {}], muroClaro: ['#f0eee9', {}], muroJunta: ['#cfcbc3', {}], columna: ['#f3f1ec', {}], zocalo: ['#d5d1c9', {}],
   vidrio: ['#48626e', {roughness: 0.18, metalness: 0.25}], cancel: ['#4a4f52', {roughness: 0.5, metalness: 0.4}], persiana: ['#b8b0a0', {roughness: 0.7}], puerta: ['#2f3b42', {roughness: 0.4}],
   guinda: ['#741d3c', {roughness: 0.6}], acero: ['#8b9296', {roughness: 0.45, metalness: 0.55}], domo: ['#a9c6cf', {roughness: 0.12, metalness: 0.15, transparent: true, opacity: 0.62}],
   lamina: ['#e6e7e3', {roughness: 0.55, metalness: 0.1}], laminaCosta: ['#cdd0cc', {roughness: 0.6}], panel: ['#ece9df', {}], panelJunta: ['#c4bfb1', {}],
-  sinConfirmar: ['#cfc4a2', {}], concreto: ['#d3ccbd', {}], explanada: ['#d9d0be', {}], junta: ['#b9b09e', {}], asfalto: ['#77777a', {}], guarnicion: ['#dad5c9', {}], raya: ['#f4f2ea', {}], azul: ['#2d63a8', {}],
+  sinConfirmar: ['#b7aa98', {}], concreto: ['#b9ae9f', {}], explanada: ['#bfb3a4', {}], junta: ['#a3988a', {}], asfalto: ['#77777a', {}], guarnicion: ['#dad5c9', {}], raya: ['#f4f2ea', {}], azul: ['#2d63a8', {}],
   grada: ['#cfc6b4', {}], gradaClara: ['#e2dccf', {}], barda: ['#cbc2b1', {}], reja: ['#5b6266', {roughness: 0.5, metalness: 0.4}],
   tronco: ['#75593d', {}], copa: ['#ffffff', {vertexColors: true, roughness: 1}], letra: ['#fbf8f0', {}],
   entorno: ['#c7c3b2', {}], calle: ['#8a8a8b', {}], banqueta: ['#d6d1c5', {}], vecino: ['#d2cdc2', {}], vecinoTecho: ['#dedad0', {}], verde: ['#9fb07c', {}],
@@ -155,17 +156,18 @@ function hueco(L, F, s, ancho, alto) {
 }
 /** Fachada supuesta de un lado: zócalo, columnas, cancelería por nivel, franjas de entrepiso y pretil. */
 function fachada(L, F, e, i) {
-  const H = e.niveles * e.entrepiso, n = reparto(F.l, 5.4), m = F.l / n, corto = F.l < 4.2;
+  const cristal = e.id === 'gobierno' ? 'cristalVerde' : 'vidrio', curvo = e.id === 'gobierno' && i < 7;   // frente curvo de cristal verde (Street View)
+  const H = e.niveles * e.entrepiso, n = reparto(F.l, 5.4), m = F.l / n, corto = F.l < 4.2 || (e.id === 'gobierno' && i > 7);   // al oriente y al norte, muros blancos casi ciegos (fotos)
   caja(L, 'zocalo', F, 0, F.l, 0, 0.45, -0.35, 0.06);
   if (corto) { caja(L, 'muroClaro', F, 0, F.l, 0.45, H, -0.35, 0); for (let y = 1.4; y < H; y += 1.4) caja(L, 'muroJunta', F, 0, F.l, y, y + 0.04, 0, 0.012); }
   else for (let p = 0; p < e.niveles; p++) {
     const y = p * e.entrepiso, techo = y + e.entrepiso;
-    caja(L, 'vidrio', F, 0.05, F.l - 0.05, y + 0.45, techo - 0.7, -0.35, -0.27);
+    caja(L, cristal, F, 0.05, F.l - 0.05, y + 0.45, techo - 0.7, -0.35, -0.27);
     caja(L, p ? 'muroClaro' : 'muro', F, 0, F.l, y + (p ? 0 : 0.45), y + 1.05, -0.35, 0);
     caja(L, 'muroClaro', F, 0, F.l, techo - 0.7, techo, -0.35, 0.02);
     if (p) caja(L, 'muroJunta', F, 0, F.l, y - 0.03, y + 0.03, 0, 0.05);
     for (let k = 0; k < n; k++) {
-      const s0 = k * m + 0.22, s1 = (k + 1) * m - 0.22, ciego = n > 2 && (k + i + p) % 5 === 4;
+      const s0 = k * m + 0.22, s1 = (k + 1) * m - 0.22, ciego = !curvo && n > 2 && (k + i + p) % 5 === 4;
       if (ciego) { caja(L, 'muro', F, s0, s1, y + 1.05, techo - 0.7, -0.35, -0.08); for (let v = y + 1.35; v < techo - 0.8; v += 0.32) caja(L, 'persiana', F, s0 + 0.35, s1 - 0.35, v, v + 0.12, -0.08, 0.02); continue; }
       const c = reparto(s1 - s0, 1.3);
       for (let j = 1; j < c; j++) { const s = mezcla(s0, s1, j / c); caja(L, 'cancel', F, s - 0.03, s + 0.03, y + 1.05, techo - 0.7, -0.27, -0.19); }
@@ -200,23 +202,47 @@ function edificio(e) {
     const b = ensanchar(a, 0.4), xs = b.map(p => p[0]);
     for (let x = Math.min(...xs) + 0.5; x < Math.max(...xs); x += 0.9) for (const [s, t] of tramos(b, 0, x)) T.barra('laminaCosta', [x, H + 0.13, s], [x, H + 0.13, t], 0.07);
   } else {
-    T.prisma(e.cubiertaClara ? 'acero' : 'azotea', ensanchar(a, -0.3), H - 0.25, H, {sinLados: true});
-    if (e.cubiertaClara) T.prisma('remate', e.cubiertaClara, H, H + 0.3);
+    T.prisma(e.cubiertaClara ? 'techoGris' : 'azotea', ensanchar(a, -0.3), H - 0.25, H, {sinLados: true});
+    if (e.cubiertaClara) { T.prisma('blanco', e.cubiertaClara, H - 0.25, VOLUMENES.sala.alto, {tapa: 'crema'}); T.prisma('blancoSombra', ensanchar(e.cubiertaClara, 0.15), VOLUMENES.sala.alto - 0.5, VOLUMENES.sala.alto - 0.35, {sinBase: false}); }
     else juntas(T, 'azoteaJunta', ensanchar(a, -0.5), 6, H + 0.005);
     a.forEach((_, i) => { const m = lado(a, i); caja(T, 'pretil', m, 0, m.l, H, H + e.pretil, -0.28, 0.02); caja(T, 'remate', m, -0.04, m.l + 0.04, H + e.pretil, H + e.pretil + 0.1, -0.34, 0.08); });
   }
-  const fachadas = nuevo(`Fachada_${e.id}`); fachadas.userData = {precision: 'aproximado', nota: 'Fachada y altura supuestas: no se revisaron fotos.'};
+  const fachadas = nuevo(`Fachada_${e.id}`); fachadas.userData = {precision: 'aproximado', nota: e.id === 'gobierno' ? 'Muros blancos y cristal verde según fotos publicadas y Street View; módulo y alturas estimados.' : 'Fachada y altura supuestas: no se revisaron fotos.'};
   g.add(F.a(fachadas, `fachada_${e.id}`)); T.a(g, `cubierta_${e.id}`);
-  if (e.id === 'gobierno') g.add(domo(H), puerta(a, H));
+  if (e.id === 'gobierno') g.add(cuerpos(H), puerta(a, H), escalinata());
   return g;
 }
 
-function domo(H) {
-  const L = new Lote(), g = conDatos(nuevo('Domo'), DOMO), [cx, cz] = DOMO.centro, R = DOMO.radio, N = 20, M = 5, alto = 2.7;
-  const P = (i, j, d = 0) => { const t = i / N * 2 * Math.PI, f = j / M * Math.PI / 2, r = (R + d) * Math.cos(f); return [cx + r * Math.cos(t), H + 0.7 + (alto + d) * Math.sin(f), cz + r * Math.sin(t)]; };
-  L.prisma('remate', Array.from({length: 40}, (_, i) => [cx + (R + 0.35) * Math.cos(i / 20 * Math.PI), cz + (R + 0.35) * Math.sin(i / 20 * Math.PI)]), H, H + 0.7);
-  for (let i = 0; i < N; i++) for (let j = 0; j < M; j++) { L.quad('domo', P(i, j), P(i + 1, j), P(i + 1, j + 1), P(i, j + 1)); L.barra('acero', P(i, j, 0.03), P(i, j + 1, 0.03), 0.09); if (j) L.barra('acero', P(i, j, 0.03), P(i + 1, j, 0.03), 0.07); }
-  return L.a(g, 'domo');
+const circulo = ([cx, cz], r, n = 32) => Array.from({length: n}, (_, i) => [cx + r * Math.cos(i / n * 2 * Math.PI), cz + r * Math.sin(i / n * 2 * Math.PI)]);
+/** Torre rectangular, cilindro con domo, chimenea y muro inclinado: los cuerpos blancos que sobresalen de la azotea. */
+function cuerpos(H) {
+  const L = new Lote(), g = conDatos(nuevo('Domo'), DOMO), {torre, cilindro: c, chimenea: q} = VOLUMENES, N = 28, M = 5;
+  L.prisma('blanco', torre.contorno, H - 0.25, torre.alto, {tapa: 'crema'}); L.prisma('blancoSombra', ensanchar(torre.contorno, 0.12), torre.alto - 0.45, torre.alto - 0.3, {sinBase: false});
+  L.prisma('blanco', circulo(c.centro, c.radio), H - 0.25, c.alto);
+  const P = (i, j) => { const a = i / N * 2 * Math.PI, f = j / M * Math.PI / 2, r = c.radio * 0.93 * Math.cos(f); return [c.centro[0] + r * Math.cos(a), c.alto + 2.1 * Math.sin(f), c.centro[1] + r * Math.sin(a)]; };
+  for (let i = 0; i < N; i++) for (let j = 0; j < M; j++) L.quad('blanco', P(i, j), P(i + 1, j), P(i + 1, j + 1), P(i, j + 1));
+  // Chimenea de boca inclinada, hueca por arriba.
+  const [x, z] = q.centro, Q = (i, r, y) => { const a = i / N * 2 * Math.PI; return [x + r * Math.cos(a), y + Math.cos(a - 0.8) * 1.1, z + r * Math.sin(a)]; }, B = (i, r) => { const a = i / N * 2 * Math.PI; return [x + r * Math.cos(a), H - 0.25, z + r * Math.sin(a)]; };
+  for (let i = 0; i < N; i++) { L.quad('blanco', B(i, q.radio), B(i + 1, q.radio), Q(i + 1, q.radio, q.alto - 1.1), Q(i, q.radio, q.alto - 1.1)); L.quad('blancoSombra', Q(i, q.radio, q.alto - 1.1), Q(i + 1, q.radio, q.alto - 1.1), Q(i + 1, q.radio - 0.45, q.alto - 1.1), Q(i, q.radio - 0.45, q.alto - 1.1)); }
+  L.prisma('cristalOscuro', circulo(q.centro, q.radio - 0.45, N), H, q.alto - 2.6, {sinLados: true});
+  // Muro bajo que va del cilindro hacia la explanada oriente.
+  L.hexa('blanco', [[-23.4, H, -15.6], [-10.6, H, -5.8], [-13.6, H, -1.6], [-26.4, H, -10.6]], [[-23.4, H + 4.6, -15.6], [-10.6, H + 1.4, -5.8], [-13.6, H + 1.4, -1.6], [-26.4, H + 4.6, -10.6]]);
+  return L.a(g, 'cuerpos');
+}
+/** Franjas curvas de la escalinata, al ras: el desnivel real no se midió. */
+function escalinata() {
+  const L = new Lote(), {centro, r0, r1, a0, a1, franjas} = VOLUMENES.escalinata, g = nuevo('Escalinata'), p = (r1 - r0) / franjas;
+  g.userData = {id: 'escalinata', nombre: 'Escalinata curva', precision: 'aproximado', nota: 'Se ve en la vista satelital y en Street View. Se dibuja al ras: falta medir el desnivel.'};
+  for (let k = 0; k < franjas; k++) L.sector(k < 2 || k % 2 ? 'escalonOscuro' : 'escalon', centro, r0 + p * k, r0 + p * (k + 1), a0, a1, 0.135, 20);
+  return L.a(g, 'escalinata', {sombra: false});
+}
+/** Edificio nororiente: techo rojizo con tragaluz y frente blanco con ventanas corridas. */
+function anexo() {
+  const L = new Lote(), g = conDatos(nuevo('Edificio_nororiente'), ANEXO), a = ANEXO.contorno, H = ANEXO.alto;
+  L.prisma('muroClaro', a, 0, H, {tapa: 'techoRojizo'}); L.prisma('blancoSombra', ANEXO.tragaluz, H, H + 0.5); L.prisma('cristalOscuro', ensanchar(ANEXO.tragaluz, -0.5), H + 0.5, H + 0.62);
+  a.forEach((_, i) => { const F = lado(a, i), blanco = i >= 2 && i <= 4; caja(L, blanco ? 'blanco' : 'techoRojizo', F, 0, F.l, H, H + 0.7, -0.3, 0.03);
+    if (blanco) { for (const y of [0.9, 3.6]) { caja(L, 'cristalOscuro', F, 0.25, F.l - 0.25, y, y + 1.6, -0.02, 0.04); for (let k = 1; k < reparto(F.l, 1.6); k++) { const s = F.l * k / reparto(F.l, 1.6); caja(L, 'blancoSombra', F, s - 0.05, s + 0.05, y, y + 1.6, 0.04, 0.08); } } caja(L, 'blanco', F, -0.05, F.l + 0.05, 2.7, 3.3, 0, 0.9); } });
+  return L.a(g, 'nororiente');
 }
 function puerta(a, H) {
   const L = new Lote(), F = lado(a, PUERTA.lado), g = nuevo('Puerta_gobierno'), c = F.l / 2; g.userData = {id: 'puerta', nombre: 'Puerta principal', precision: 'aproximado', nota: 'Lugar y forma supuestos.'};
@@ -252,15 +278,15 @@ function suelo() {
 function obraExterior() {
   const g = nuevo('Obra_exterior');
   for (const s of SUPERFICIES) {
-    const L = new Lote(), k = s.asfalto ? 'asfalto' : s.id === 'explanada' ? 'explanada' : 'concreto';
-    L.prisma('guarnicion', s.contorno, 0, s.y, {tapa: k}); if (!s.asfalto) juntas(L, 'junta', s.contorno, s.id === 'explanada' ? 3 : 5, s.y);
+    const L = new Lote(), k = s.id === 'explanada' ? 'explanada' : 'concreto';
+    L.prisma('guarnicion', s.contorno, 0, s.y, {tapa: k}); juntas(L, 'junta', s.contorno, s.id === 'explanada' ? 3 : 5, s.y);
     for (const franja of s.franjas ?? []) L.prisma('raya', franja, s.y, s.y + 0.02);
-    if (s.asfalto) for (const f of CAJONES) {
+    if (s.cajones) for (const f of CAJONES) {
       const l = distancia(f.a, f.b), n = Math.floor(l / 2.5), u = [(f.b[0] - f.a[0]) / l, (f.b[1] - f.a[1]) / l], w = [-u[1] * f.lado, u[0] * f.lado], P = (i, d) => [f.a[0] + u[0] * 2.5 * i + w[0] * d, f.a[1] + u[1] * 2.5 * i + w[1] * d];
       for (let i = 0; i <= n; i++) L.prisma('raya', banda([P(i, 0), P(i, 4.8)], 0.1), s.y, s.y + 0.012, {sinLados: true});
       for (let i = 0; i < (f.discapacidad ?? 0); i++) L.prisma('azul', [P(i + 0.1, 0.4), P(i + 0.9, 0.4), P(i + 0.9, 4.4), P(i + 0.1, 4.4)], s.y, s.y + 0.008, {sinLados: true});
     }
-    if (s.asfalto) {
+    if (s.cajones) {
       // Guarnición en el borde, salvo hacia el patio y en el cruce con la calle interior; un tope por cajón.
       const via = banda(CALLE.puntos, CALLE.ancho + 1), c = s.contorno;
       c.forEach((a, i) => { if (!i) return; const b = c[(i + 1) % c.length], n = reparto(distancia(a, b), 1.5); for (let k = 0; k < n; k++) { const [p, q] = [entre(a, b, k / n), entre(a, b, (k + 1) / n)]; if (!dentro(entre(p, q, 0.5), via)) L.prisma('guarnicion', banda([p, q], 0.18), 0, s.y + 0.14); } });
@@ -290,14 +316,22 @@ function enLindero(p) {
   PREDIO.forEach((a, i) => { const b = PREDIO[(i + 1) % PREDIO.length], l = distancia(a, b), t = Math.max(0, Math.min(1, ((p[0] - a[0]) * (b[0] - a[0]) + (p[1] - a[1]) * (b[1] - a[1])) / l / l)), q = entre(a, b, t), d = distancia(p, q); if (!r || d < r.d) r = {d, s: d0 + t * l, q}; d0 += l; });
   return r;
 }
-/** Reja guinda con siglas sobre el lindero, abierta en la entrada principal y en el acceso vehicular. */
+/** Street View muestra aquí la reja en blanco con las siglas en rojo, al revés que en los demás planteles: se intercambian los colores. */
+function rejaBlanca(g) {
+  const hechas = new Map(), rojo = new THREE.Color('#c3262f'), claro = new THREE.Color('#eeece7'), sombra = new THREE.Color('#d8d5ce'), base = new THREE.Color('#8f877c');
+  g.traverse(m => { if (!m.isMesh) return; const pie = /murete/.test(m.name);
+    if (!hechas.has(m.geometry)) { const q = m.geometry.clone(), c = q.getAttribute('color'); for (let i = 0; i < c.count; i++) { const [x, y] = [c.getX(i), c.getY(i)], k = pie ? base : x > y * 2.2 ? (x < 0.12 ? sombra : claro) : rojo; c.setXYZ(i, k.r, k.g, k.b); } hechas.set(m.geometry, q); }
+    m.geometry = hechas.get(m.geometry); });
+  return g;
+}
+/** Reja con siglas sobre el lindero, abierta en la entrada principal y en el acceso vehicular. */
 function barda() {
   const g = nuevo('Lindero'); g.userData = {id: 'lindero', nombre: 'Lindero', precision: 'aproximado', nota: 'Sigue el contorno de OSM. Reja según la foto del IPN de 2026; su continuidad en este predio es supuesta.'};
   const total = PREDIO.reduce((t, a, i) => t + distancia(a, PREDIO[(i + 1) % PREDIO.length]), 0), auto = enLindero(CALLE.puntos[0]).s;
   const punto = s => { let d = ((s % total) + total) % total; for (let i = 0; ; i++) { const a = PREDIO[i], b = PREDIO[(i + 1) % PREDIO.length], l = distancia(a, b); if (d <= l) return entre(a, b, d / l); d -= l; } };
   const cortes = [[enLindero(CASETA.centro).s, 4.95], [auto, 4]].sort((p, q) => p[0] - q[0]), esquinas = []; { let d = 0; PREDIO.forEach((a, i) => { esquinas.push([d, a]); d += distancia(a, PREDIO[(i + 1) % PREDIO.length]); }); }
   const tramos = cortes.map(([s, w], i) => { const s0 = s + w, [t, v] = cortes[(i + 1) % cortes.length], s1 = t - v + (i === cortes.length - 1 ? total : 0); return [punto(s0), ...[0, total].flatMap(k => esquinas.map(([d, p]) => [d + k, p])).filter(([d]) => d > s0 + 0.05 && d < s1 - 0.05).sort((p, q) => p[0] - q[0]).map(q => q[1]), punto(s1)]; });
-  g.add(dibujarReja(tramos, {recintos: [PREDIO]}));
+  g.add(rejaBlanca(dibujarReja(tramos, {recintos: [PREDIO]})));
   // Acceso vehicular de OSM: hojas abatibles, caseta compacta, pluma y vigilante; todo ilustrativo.
   const a = punto(auto - 4), b = punto(auto + 4), c = entre(a, b, 0.5), k = centroide(PREDIO), m = Math.hypot(k[0] - c[0], k[1] - c[1]), l = distancia(a, b), u = [(b[0] - a[0]) / l, (b[1] - a[1]) / l];
   let n = [-u[1], u[0]]; if (n[0] * (k[0] - c[0]) + n[1] * (k[1] - c[1]) < 0) n = n.map(v => -v);
@@ -406,6 +440,7 @@ export function construirContexto(ctx) {
 export function construirMundo(vegetacion) {
   const g = nuevo('UPIIT_Tlaxcala'), ed = nuevo('Edificios'); g.userData = {plantel: 'UPIIT', sede: 'Guillermo Valle', unidades: 'metros', nota: 'Huellas de OpenStreetMap y Google Open Buildings (ODbL). Fachadas y alturas supuestas.'};
   for (const e of EDIFICIOS) ed.add(edificio(e));
+  ed.add(anexo());
   g.add(suelo(), obraExterior(), agora(), barda(), caseta(), ed, arbolado(vegetacion.copas.filter(([x, z]) => dentro([x, z], PREDIO) && !EDIFICIOS.some(e => dentro([x, z], ensanchar(e.contorno, 1))))), marca());
   return g;
 }

@@ -85,7 +85,7 @@ node verificar-planteles-ipn.mjs
 node campus-zacatenco/verificar-rutas.mjs
 node generador-planteles/zonas-moviles.mjs --comprobar
 node generador-planteles/contraste-zonas.mjs --comprobar
-node revision-100-zonas/registro.mjs ESC EQE EMZ EIT EFM EIA ENZ UPM ECS ENS EME EEO ESN CST ETI ETU EMH EBA EMT EAZ ECU UPB UPC UTA ETC TEP CMA UPG UPZ --comprobar
+node revision-100-zonas/registro.mjs ESC EQE EMZ EIT EFM EIA ENZ UPM ECS ENS EME EEO ESN CST ETI ETU EMH EBA EMT EAZ ECU UPB UPC UTA ETC TEP CMA UPG UPZ UPH UPA UTL --comprobar
 node sitio-web/construir.mjs
 node sitio-web/verificar.mjs
 ```
@@ -125,6 +125,9 @@ La lista completa está en [ci.yml](../.github/workflows/ci.yml).
 | CICS Milpa Alta | 118 zonas. Satélite: 65 visibles, 53 parciales. Street View: sin cobertura. 48 con pendientes. | [Atlas](../revision-100-zonas/cma/index.html) |
 | UPIIG Guanajuato | 118 zonas. Satélite: 118 visibles, 0 parciales. Street View: sin cobertura. 43 con pendientes. | [Atlas](../revision-100-zonas/upg/index.html) |
 | UPIIZ Zacatecas | 124 zonas. Satélite: 124 visibles, 0 parciales. Street View: sin cobertura. 45 con pendientes. | [Atlas](../revision-100-zonas/upz/index.html) |
+| UPIIH Hidalgo | 130 zonas. Satélite: 130 visibles, 0 parciales. Street View: sin cobertura. 22 con pendientes. | [Atlas](../revision-100-zonas/uph/index.html) |
+| UPIIP Palenque | 127 zonas. Satélite: 104 visibles, 23 parciales. Street View: sin cobertura. 28 con pendientes. | [Atlas](../revision-100-zonas/upa/index.html) |
+| UPIIT Tlaxcala | 157 zonas. Satélite: 157 visibles, 0 parciales. Street View: 0 visibles y 35 parciales. 98 con pendientes. | [Atlas](../revision-100-zonas/utl/index.html) |
 
 ### Pendientes de ESCOM
 
@@ -214,3 +217,10 @@ Resuelto con la palabra de Gabriel el 29 de diciembre de 2026: el puente del Edi
 
 - UPIIG: confirmar en sitio los nombres tomados de rótulos públicos, los de la nave 2, la barra al oriente del canal y la del extremo nororiente; fachadas de aulas, laboratorios y Gobierno.
 - UPIIZ: si las bandas oscuras de los laboratorios ligeros son paneles o tragaluces, alturas de la entrada y fachadas de Gobierno y laboratorios.
+
+### Pendientes de UPIIH, UPIIP y UPIIT
+
+- UPIIH: andador techado, kiosco y cajones azules, vistos en el satélite. El plantel no acepta a Google como fuente de posiciones y se respeta: hace falta otra fuente.
+- UPIIP: fachadas del conjunto sur, sin foto; siguen marcadas como supuestas.
+- UPIIT: contorno del edificio nororiente, alturas, y la huella de Gobierno, que sale unos 7 m al oriente de la imagen.
+- Estos tres planteles tienen motor propio: `malla.mjs` los lee con `modelo(carpeta)`, que da la misma forma que `maqueta.json`.
