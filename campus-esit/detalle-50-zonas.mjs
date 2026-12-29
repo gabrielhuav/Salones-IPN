@@ -1,8 +1,8 @@
 // Detalle fino de la ESIT: escribe detalle-50-zonas.json. Uso: node campus-esit/detalle-50-zonas.mjs
-import {abrirObra, cinta, ciego, toldos, muroNave, sierra, prefabricado, tramoCorto, cafeteria, N} from '../generador-planteles/piezas-fachada.mjs';
+import {abrirObra, cinta, ciego, toldos, muroNave, sierra, prefabricado, tramoCorto, cafeteria, pasosTechados, rango, N} from '../generador-planteles/piezas-fachada.mjs';
 
 const F = {
-  E: 'Recorrido 360 oficial de la ESIT (Panoraven), entrada principal', A: 'Recorrido 360 oficial de la ESIT (Panoraven), aulas externas', C: 'Croquis oficial de aulas y laboratorios de la ESIT (2026-2)', O: 'OpenStreetMap (contorno)', V: 'Vista satelital de Google Maps, sólo para mirar, diciembre de 2026',
+  E: 'Recorrido 360 oficial de la ESIT (Panoraven), entrada principal', A: 'Recorrido 360 oficial de la ESIT (Panoraven), aulas externas', C: 'Croquis oficial de aulas y laboratorios de la ESIT (2026-2)', O: 'OpenStreetMap (contorno)', B: 'Fotos de la entrada de la ESIT vistas en Bing Imágenes, sólo para mirar', V: 'Vista satelital de Google Maps, sólo para mirar, diciembre de 2026',
 };
 const o = await abrirObra('esit'), {ed, base} = o;
 o.materiales.rojoTecho = {...o.materiales.rojoTecho, color: '#84493f'}; o.materiales.rojoNervio = {...o.materiales.rojoNervio, color: '#733e35'}; // tono visto en satélite
@@ -25,9 +25,22 @@ o.materiales.rojoTecho = {...o.materiales.rojoTecho, color: '#84493f'}; o.materi
       ['c', 'negro', 0, d * 0.1, 0.05, 5.4, 0.24, 2.9], ['c', 'vidrio', 0, d * 0.22, 0.12, 5.1, 0.08, 2.7], ['c', 'acero', -2.6, d * 0.24, 0.05, 0.1, 0.12, 2.85, [5, 1.3]], ['c', 'acero', 0, d * 0.24, 2.2, 5.2, 0.12, 0.08], ['c', 'adoquin', 0, d * (f / 2 + 1), 0.02, a + 1, f + 2, 0.13], ['r', 'ESCUELA SUPERIOR DE INGENIERÍA TEXTIL', 0, d * 0.45, 3.2, 6, 0.45, d * Math.PI / 2, '#f1efe8', '#7a2432']]);
     o.grupo('entrada-jardineras', {marco: M, clase: 'observado', fuente: [F.E, 'medidas aproximadas'], que: 'Jardineras blancas con seto a los lados de la entrada y asta'}, [
       ...[-1, 1].flatMap(s => [['c', 'panelBlanco', s * (a / 2 + 4.2), d * 3.4, 0, 6, 1.6, 0.6], ['c', 'seto', s * (a / 2 + 4.2), d * 3.4, 0.6, 5.6, 1.2, 0.6]]), ['c', 'concreto', a / 2 + 9, d * 7, 0, 1.6, 1.6, 0.4], ['t', 'metal', a / 2 + 9, d * 7, 0.4, 0.07, 0.04, 10, 8]]);
+    o.materiales.acentoAmarillo = {nombre: 'Guarnicion_amarilla', color: '#d8b13a'};
+    o.grupo('entrada-muro-nombre', {marco: M, clase: 'observado', fuente: [F.B, 'tamaño y lugar estimados'], que: 'Muro crema con el nombre de la escuela en letras negras y emblema redondo azul, con setos al pie'}, [
+      ['c', 'blockCrema', a / 2 + 5.6, d * 1.5, 0, 10, 0.35, 2.9], ['c', 'remate', a / 2 + 5.6, d * 1.5, 2.9, 10.2, 0.5, 0.12], ...['ESCUELA SUPERIOR', 'DE INGENIERÍA', 'TEXTIL'].map((t, i) => ['r', t, a / 2 + 4.6, d * 1.72, 2.35 - i * 0.62, 5.6, 0.56, d * Math.PI / 2, '#1f2022']),
+      ['c', 'panelBlanco', a / 2 + 9.2, d * 1.72, 0.95, 1.5, 0.06, 1.5], ['c', 'azulAcero', a / 2 + 9.2, d * 1.76, 1.1, 1.2, 0.05, 1.2], ['r', 'ESIT', a / 2 + 9.2, d * 1.8, 1.7, 1.05, 0.42, d * Math.PI / 2, '#ffffff'],
+      ['t', 'seto', a / 2 + 1.6, d * 2.3, 0, 0.42, 0.3, 0.75, 8, [6, 1.6]]]);
+    o.grupo('entrada-rampa', {marco: M, clase: 'observado', fuente: [F.B, F.V, 'tamaño estimado'], que: 'Rampa azul con guarnición amarilla y macetas rojas frente a la puerta'}, [
+      ['c', 'azulAcero', -a / 2 - 0.3, d * 7.9, 0.1, 1.6, 2.2, 0.07], ['c', 'acentoAmarillo', 0, d * 9.05, 0, a + 1.6, 0.18, 0.18], ['t', 'tejaRoja', -a / 2 - 0.9, d * 1.3, 0.12, 0.3, 0.38, 0.5, 8, [2, a + 1.8, 1, 0, 1, 0]], ['t', 'seto', -a / 2 - 0.9, d * 1.3, 0.62, 0.45, 0.15, 0.7, 7, [2, a + 1.8]]]);
     o.despejar([[x.x, x.z], [x.x + x.nx * 9, x.z + x.nz * 9]], 6);
   }
 }
+{ // Junto al edificio principal: seto y banqueta del lado oriente, y juntas de la azotea
+  const e = ed['cuerpo-principal'], R = o.rect(e), n = o.caras(e).find(k => k.rumbo === 'oriente' && k.L > 20), g = R.M[2], s = Math.sign(-n.n[0] * Math.sin(g) + n.n[1] * Math.cos(g)), v = k => (s > 0 ? R.W : 0) + s * k, m = {marco: R.M, clase: 'observado'};
+  o.grupo('principal-juntas-azotea', {...m, edificio: e.id, fuente: [F.V, 'separación estimada'], que: 'Juntas transversales de la azotea'}, [['c', 'junta', 4.4, R.W / 2, 3 * N + 0.052, 0.12, R.W - 0.8, 0.02, [Math.floor((R.L - 4) / 4.4), 4.4]]]);
+  o.grupo('principal-seto-oriente', {...m, fuente: [F.V, F.B, 'ancho estimado'], que: 'Seto bajo a lo largo de la fachada oriente, interrumpido en la entrada'}, (([x]) => { const u = (x.x - R.M[0]) * Math.cos(g) + (x.z - R.M[1]) * Math.sin(g); return [[1, u - 9], [u + 16, R.L - 1]].filter(([a, b]) => b - a > 3).map(([a, b]) => ['c', 'seto', (a + b) / 2, v(1.7), 0, b - a, 1.1, 0.7]); })(base.entorno.entradas.filter(q => q.id === e.id)));
+}
+pasosTechados(o, ['way/293890224'], [], [F.V, F.O, 'ancho estimado'], {losa: 'losaTecho', clase: 'observado', ancho: 3.4}); // corredor de losa gris hacia los laboratorios del norte
 // Naves: dientes de sierra, como se ven detrás de las aulas externas; los locales bajos llevan losa plana.
 const NAVES = ['taller-hilatura', 'taller-calada', 'taller-tejido-punto', 'taller-hilatura-lana', 'taller-confeccion', 'laboratorio-acabados', 'almacenes'], alto = 4.8;
 for (const id of [...NAVES, 'servicios-estudiantiles', 'vestibulo', 'aulas-102-103', 'biblioteca', 'area-corte']) {

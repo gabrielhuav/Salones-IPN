@@ -138,12 +138,12 @@
    "El tono salía anaranjado; se oscureció."
   ],
   "cubierta-norte": [
-   "Patio de concreto con camionetas y una cubierta clara pequeña.",
-   "Pendiente: tamaño de la cubierta."
+   "Patio de concreto con camionetas y una cubierta gris; un corredor de losa gris baja desde los laboratorios del norte.",
+   "La cubierta salía roja y se puso gris; se añadió el corredor techado sobre el trazo de OSM. Pendiente: tamaño de la cubierta."
   ],
   "cuerpo-principal": [
-   "Edificio principal: azotea gris rosada, larga y angosta.",
-   "Se ajustó el tono."
+   "Edificio principal: azotea gris rosada con juntas transversales, toldos claros y seto al pie del lado oriente.",
+   "Se ajustó el tono; se añadieron las juntas de la azotea y el seto a lo largo de la fachada."
   ],
   "laboratorio-acabados": [
    "Naves de talleres con cubierta roja oscura en dientes de sierra.",
@@ -181,5 +181,46 @@
  "arbolado": "Copas densas: el suelo casi no se ve desde arriba.",
  "arboles": "Árboles sueltos sobre pasto o tierra.",
  "claro": "Suelo despejado: pasto, andador o pavimento, sin construcciones.",
- "zonas": {}
+ "zonas": {},
+ "caminos": [
+  [
+   [
+    "way/293890224"
+   ],
+   [
+    "Corredor techado de losa gris entre las naves y los laboratorios del norte.",
+    "Sólo tenía el piso; se puso la cubierta."
+   ]
+  ]
+ ],
+ "lugares": [
+  {
+   "punto": [
+    25,
+    34
+   ],
+   "poligono": [
+    [
+     20,
+     24
+    ],
+    [
+     38,
+     27
+    ],
+    [
+     34,
+     50
+    ],
+    [
+     16,
+     46
+    ]
+   ],
+   "nota": [
+    "Entrada: cubierta azul, muro crema con el nombre en letras negras, emblema redondo azul, rampa azul y guarnición amarilla (fotos).",
+    "Se añadieron el muro con el nombre, la rampa, las macetas y los setos; lugar y tamaño estimados. El aula E-28 del croquis tapa parte del muro: pendiente de confirmar su lugar."
+   ]
+  }
+ ]
 }

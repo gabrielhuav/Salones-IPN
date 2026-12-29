@@ -74,6 +74,9 @@ export const MATERIALES = {
   tejaRoja: {nombre: 'Cubierta_teja_roja', color: '#8a4a3e'},
   laminaCrema: {nombre: 'Cubierta_lamina_crema', color: '#cfc7ae', roughness: 0.5},
   rosaTecho: {nombre: 'Cubierta_rosada', color: '#a08072'},
+  domoRosa: {nombre: 'Domo_andador', color: '#c9a095', roughness: 0.4},
+  asfaltoPatio: {nombre: 'Asfalto_patio', color: '#6f6f70', sinSombra: true},
+  tabiqueOscuro: {nombre: 'Testero_tabique_oscuro', color: '#6b4a3e', textura: 'ladrillo'},
   domo: {nombre: 'Domo', color: '#dfe7ea', roughness: 0.3},
 };
 
@@ -331,7 +334,7 @@ export const palapa = (u, v, {r = 1.7, techo = 'palma'} = {}) => [['t', 'tronco'
 
 // ---------- conjunto Zacatenco: edificios de aulas y edificio Z ----------
 /** Edificio de aulas de planta baja y tres pisos: barra, núcleos al norte y anexo bajo al sur, como los 1 a 5 de ESIME. */
-export function pabellon(obra, e, {numero, testero = 'ladrillo', siglas = null, fuente}) {
+export function pabellon(obra, e, {numero, testero = 'ladrillo', siglas = null, fuente, patios = [[0.24, 0.33]], inicioPatio = 3.2}) {
   const p = e.poligonos[0].exterior, eid = e.id, H = 4 * N; obra.propios.add(eid);
   let best = 0, ia = 0; p.forEach((a, i) => { const l = dist(a, p[(i + 1) % p.length]); if (l > best) { best = l; ia = i; } });
   let [a, b] = [p[ia], p[(ia + 1) % p.length]]; if (a[0] > b[0]) [a, b] = [b, a];
@@ -369,14 +372,14 @@ export function pabellon(obra, e, {numero, testero = 'ladrillo', siglas = null, 
       ['c', 'vidrioClaro', (a1 + md) / 2, -fn, N, md - a1 - 0.3, 0.06, 3 * N - 0.1], ['q', 'acero', a1 + (md - a1) / 4, -fn - 0.05, N, 0.07, 3 * N, -1, [3, (md - a1) / 4]], ['c', 'vidrio', (md + b1) / 2, -fn - 0.02, 2.2, b1 - md - 1.4, 0.1, 0.6, [1, 0, 4, N]], ['c', 'puerta', b1 + 0.03, -1.6, 0.15, 0.08, 1, 2.15],
       ...escalera({u0: a1 + 0.25, u1: md - 0.1, v0: -fn + 0.2, v1: -0.1, pisos: 3})]);
   });
-  const [x0, x1] = [Math.min(...sur.map(x => x[0])), Math.max(...sur.map(x => x[0]))], y1 = prom(sur.map(x => x[1])), h = 4.2, P = [0.24, 0.33].map(t => x0 + (x1 - x0) * t), hueco = [[P[0], W + 3.2], [P[1], W + 3.2], [P[1], y1 - 2.4], [P[0], y1 - 2.4]];
+  const [x0, x1] = [Math.min(...sur.map(x => x[0])), Math.max(...sur.map(x => x[0]))], y1 = prom(sur.map(x => x[1])), h = 4.2, huecos = patios.map(t => t.map(k => x0 + (x1 - x0) * k)).map(P => [[P[0], W + inicioPatio], [P[1], W + inicioPatio], [P[1], y1 - 2.4], [P[0], y1 - 2.4]]);
   obra.grupo(`${eid}-anexo`, {...base, ...como, que: 'Anexo sur de un nivel alto con patio interior, muros de tabique y ventana alta corrida'}, [
-    ['s', 'techoAnexo', [[x0, W], [x1, W], [x1, y1], [x0, y1]], 0, h, [hueco]], ['s', 'suelo', hueco, 0.05, 0.08], ['t', 'tronco', (P[0] + P[1]) / 2, (W + y1) / 2, 0, 0.12, 0.08, 3.4, 6], ['t', 'seto', (P[0] + P[1]) / 2, (W + y1) / 2, 3, 1.3, 0.5, 2.2, 7],
-    ...hueco.map((q, i) => ['k', 'remate', ...q, h, ...hueco[(i + 1) % 4], h, 0.2, 0.3]), ...muroNave({u0: x0, u1: x1, v: y1, d: 1}, {alto: h, vano: 4.65, muro: testero, pilastra: 'acero', ventana: [2.35, 1.1], porton: 0.5}),
+    ['s', 'techoAnexo', [[x0, W], [x1, W], [x1, y1], [x0, y1]], 0, h, huecos], ...huecos.flatMap(hueco => [['s', 'suelo', hueco, 0.05, 0.08], ['t', 'tronco', (hueco[0][0] + hueco[1][0]) / 2, (W + y1) / 2, 0, 0.12, 0.08, 3.4, 6], ['t', 'seto', (hueco[0][0] + hueco[1][0]) / 2, (W + y1) / 2, 3, 1.3, 0.5, 2.2, 7]]),
+    ...huecos.flatMap(hueco => hueco.map((q, i) => ['k', 'remate', ...q, h, ...hueco[(i + 1) % 4], h, 0.2, 0.3])), ...muroNave({u0: x0, u1: x1, v: y1, d: 1}, {alto: h, vano: 4.65, muro: testero, pilastra: 'acero', ventana: [2.35, 1.1], porton: 0.5}),
     ...[[x0, -1], [x1, 1]].flatMap(([u, d]) => [['c', testero, u + d * 0.04, (W + y1) / 2, 0, 0.1, y1 - W, h], ['c', 'vidrio', u + d * 0.08, (W + y1) / 2, 2.35, 0.08, y1 - W - 0.4, 1.1], ['c', 'acero', u + d * 0.12, W + (y1 - W) / 3, 0, 0.28, 0.3, h, [1, 0, 1, 0, 3, (y1 - W) / 3]], ['c', 'acero', u + d * 0.1, (W + y1) / 2, h - 0.3, 0.2, y1 - W + 0.3, 0.42]])]);
   obra.grupo(`${eid}-azotea`, {...base, clase: 'ilustrativo', fuente: 'Equipo habitual de azotea; las fuentes no lo muestran', que: 'Tinacos sobre los núcleos, extractores y registros'}, [
     ...nucleos.flatMap(([a1, b1]) => { const u = (a1 + b1 * 3) / 4; return [['c', 'concreto', u, -fn * 0.55, H + 0.1, 4, 1.6, 0.25], ['t', 'negro', u - 1.2, -fn * 0.55, H + 0.35, 0.6, 0.6, 1.3, 10, [3, 1.2]]]; }), ['t', 'metal', L * 0.2, W * 0.35, H + 0.1, 0.22, 0.28, 0.7, 8, [6, L * 0.12]], ['c', 'concreto', L * 0.14, W * 0.7, H + 0.1, 1.1, 1.1, 0.35, [5, L * 0.18]]]);
-  return {M, L, W, H, fn, nucleos};
+  return {M, L, W, H, fn, nucleos, anexo: {x0, x1, y1, h}};
 }
 
 /** Tramo del edificio Z: cuerpo de cuatro niveles, cancelería al poniente y parasoles inclinados al oriente. `anillo` es la huella completa. */
@@ -403,12 +406,18 @@ export function tramoZ(obra, e, {letra, saliente, fuente, remate = false}) {
 }
 
 /** Pasos techados del conjunto: `completos` se techan enteros; de `testeros`, sólo los primeros 15 m desde el edificio. */
-export function pasosTechados(obra, completos, testeros, fuente, {losa = 'losaTecho', clase = 'analogia'} = {}) {
+export function pasosTechados(obra, completos, testeros, fuente, {losa = 'losaTecho', clase = 'analogia', ancho = 2.6, domos = false} = {}) {
   const tono = losa === 'losaRoja' ? 'cubierta roja' : 'losa clara';
   const de = id => obra.base.caminos.find(c => c.osm === id)?.puntos, lista = completos.map(id => [id, de(id)]);
   for (const id of testeros) { const p = de(id); if (p) lista.push([id, [p[0], (() => { const b = p[1], l = dist(p[0], b), t = Math.min(1, 15 / l); return [p[0][0] + (b[0] - p[0][0]) * t, p[0][1] + (b[1] - p[0][1]) * t]; })()]]); }
-  for (const [id, p] of lista) if (p) { obra.grupo(`paso-techado-${id.split('/')[1]}`, {clase, fuente, que: `Paso techado de ${tono} sobre postes, como los de ESIME Zacatenco`}, techado(p, {ancho: 2.6, y: 2.7, losa})); obra.despejar(p); }
+  for (const [id, p] of lista) if (p) { obra.grupo(`paso-techado-${id.split('/')[1]}`, {clase, fuente, que: `Paso techado de ${tono} sobre postes, como los de ESIME Zacatenco`}, [...techado(p, {ancho, y: 2.7, losa}), ...(domos ? domosEnFila(p, ancho) : [])]); obra.despejar(p); }
 }
+
+/** Domos redondos en dos hileras sobre la cubierta de un andador. */
+const domosEnFila = (p, ancho) => p.slice(1).flatMap((b, i) => {
+  const a = p[i], L = dist(a, b), t = [(b[0] - a[0]) / L, (b[1] - a[1]) / L], k = ancho / 4;
+  return rango(Math.floor(L / 2.4), j => [-k, k].map(n => ['t', 'domoRosa', a[0] + t[0] * (j + 0.5) * 2.4 - t[1] * n, a[1] + t[1] * (j + 0.5) * 2.4 + t[0] * n, 2.9, 0.34, 0.24, 0.12, 8])).flat();
+});
 
 /** Construcción baja de servicio (cafetería): ventana corrida, toldo y mesas con sombrilla al frente. */
 export function cafeteria(obra, e, meta, {mesas = 4, alto = 3.4, techo = 'toldo'} = {}) {
