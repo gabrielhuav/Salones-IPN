@@ -1,0 +1,125 @@
+zona,satelite,vista_satelite,street_view,vista_calle,observado,cambio
+ENZ-001,parcial,S2,sin cobertura,,Copas densas: el suelo casi no se ve desde arriba.,
+ENZ-002,visible,S2,sin cobertura,,Gradas metálicas a los lados de una cancha de tierra. Árboles sueltos sobre pasto o tierra.,
+ENZ-003,visible,S2,sin cobertura,,Gradas metálicas a los lados de una cancha de tierra.,
+ENZ-004,parcial,S2,sin cobertura,,Copas densas: el suelo casi no se ve desde arriba.,
+ENZ-005,parcial,S2,sin cobertura,,Gradas metálicas a los lados de una cancha de tierra. Copas densas: el suelo casi no se ve desde arriba.,
+ENZ-006,visible,S2,sin cobertura,,Gradas metálicas a los lados de una cancha de tierra.,
+ENZ-007,visible,S2,sin cobertura,,Edificio 33: azotea gris rosada.,Se ajustó el tono.
+ENZ-008,visible,S2,sin cobertura,,Edificio 33: azotea gris rosada.,Se ajustó el tono.
+ENZ-009,visible,S2,sin cobertura,,Edificio 33: azotea gris rosada.,Se ajustó el tono.
+ENZ-010,visible,S2,sin cobertura,,Edificio 33: azotea gris rosada.,Se ajustó el tono.
+ENZ-011,visible,S2,sin cobertura,,Edificio 33: azotea gris rosada.,Se ajustó el tono.
+ENZ-012,visible,S2,sin cobertura,,Edificio 33: azotea gris rosada.,Se ajustó el tono.
+ENZ-013,visible,S2,sin cobertura,,Construcción baja entre árboles. Árboles sueltos sobre pasto o tierra.,
+ENZ-014,visible,S2,sin cobertura,,Construcción baja entre árboles. Árboles sueltos sobre pasto o tierra.,
+ENZ-015,visible,S2,sin cobertura,,"Suelo despejado: pasto, andador o pavimento, sin construcciones.",
+ENZ-016,visible,S2,sin cobertura,,Construcción baja junto a la calle. Árboles sueltos sobre pasto o tierra.,
+ENZ-017,visible,S2,sin cobertura,,Árboles sueltos sobre pasto o tierra.,
+ENZ-018,visible,S2,sin cobertura,,"Suelo despejado: pasto, andador o pavimento, sin construcciones.",
+ENZ-019,visible,S2,sin cobertura,,"Suelo despejado: pasto, andador o pavimento, sin construcciones.",
+ENZ-020,visible,S2,sin cobertura,,"Suelo despejado: pasto, andador o pavimento, sin construcciones.",
+ENZ-021,visible,S2,sin cobertura,,"Suelo despejado: pasto, andador o pavimento, sin construcciones.",
+ENZ-022,visible,S2,sin cobertura,,"Suelo despejado: pasto, andador o pavimento, sin construcciones.",
+ENZ-023,visible,S2,sin cobertura,,"Suelo despejado: pasto, andador o pavimento, sin construcciones.",
+ENZ-024,visible,S2,sin cobertura,,Plancha con cubierta roja.,La cubierta salía gris; se puso roja.
+ENZ-025a,visible,S2,sin cobertura,,"Suelo despejado: pasto, andador o pavimento, sin construcciones.",
+ENZ-025b,visible,S2,sin cobertura,,Plancha con cubierta roja.,La cubierta salía gris; se puso roja.
+ENZ-025c,visible,S2,sin cobertura,,"Suelo despejado: pasto, andador o pavimento, sin construcciones.",
+ENZ-025d,visible,S2,sin cobertura,,"Suelo despejado: pasto, andador o pavimento, sin construcciones.",
+ENZ-026,visible,S2,sin cobertura,,Edificio 33: azotea gris rosada.,Se ajustó el tono.
+ENZ-027,visible,S2,sin cobertura,,"Andador techado muy largo, de orilla blanca, de la entrada al Edificio 33.",El modelo sólo tenía el piso; se puso la cubierta sobre el trazo de OSM.
+ENZ-028,visible,S2,sin cobertura,,"Suelo despejado: pasto, andador o pavimento, sin construcciones.",
+ENZ-029,visible,S2,sin cobertura,,"Aulas provisionales de techo crema, en hileras. El modelo ya coincide. Edificio 33: azotea gris rosada.",Se ajustó el tono.
+ENZ-030a,visible,S2,sin cobertura,,"Aulas provisionales de techo crema, en hileras. El modelo ya coincide. Andador techado muy largo, de orilla blanca, de la entrada al Edificio 33.",El modelo sólo tenía el piso; se puso la cubierta sobre el trazo de OSM.
+ENZ-030b,visible,S2,sin cobertura,,"Aulas provisionales de techo crema, en hileras. El modelo ya coincide. Terreno cubierto por vegetación densa.",Pendiente: el modelo lo muestra como pasto.
+ENZ-030c,visible,S2,sin cobertura,,"Aulas provisionales de techo crema, en hileras. El modelo ya coincide. Andador techado muy largo, de orilla blanca, de la entrada al Edificio 33.",El modelo sólo tenía el piso; se puso la cubierta sobre el trazo de OSM.
+ENZ-030d,visible,S2,sin cobertura,,"Aulas provisionales de techo crema, en hileras. El modelo ya coincide. Terreno cubierto por vegetación densa.",Pendiente: el modelo lo muestra como pasto.
+ENZ-031,visible,S2,sin cobertura,,Terreno cubierto por vegetación densa.,Pendiente: el modelo lo muestra como pasto.
+ENZ-032,visible,S2,sin cobertura,,"Suelo despejado: pasto, andador o pavimento, sin construcciones.",
+ENZ-033,visible,S2,sin cobertura,,"Suelo despejado: pasto, andador o pavimento, sin construcciones.",
+ENZ-034,visible,S2,sin cobertura,,"Suelo despejado: pasto, andador o pavimento, sin construcciones.",
+ENZ-035,visible,S2,sin cobertura,,Terreno cubierto por vegetación densa.,Pendiente: el modelo lo muestra como pasto.
+ENZ-036,visible,S2,sin cobertura,,Terreno cubierto por vegetación densa.,Pendiente: el modelo lo muestra como pasto.
+ENZ-037,visible,S2,sin cobertura,,Terreno cubierto por vegetación densa.,Pendiente: el modelo lo muestra como pasto.
+ENZ-038a,visible,S2,sin cobertura,,"Suelo despejado: pasto, andador o pavimento, sin construcciones.",
+ENZ-038b,visible,S2,sin cobertura,,"Aulas provisionales de techo crema, en hileras. El modelo ya coincide.",
+ENZ-038c,visible,S2,sin cobertura,,"Suelo despejado: pasto, andador o pavimento, sin construcciones.",
+ENZ-038d,visible,S2,sin cobertura,,"Aulas provisionales de techo crema, en hileras. El modelo ya coincide.",
+ENZ-039a,visible,S2,sin cobertura,,"Aulas provisionales de techo crema, en hileras. El modelo ya coincide. Andador techado muy largo, de orilla blanca, de la entrada al Edificio 33.",El modelo sólo tenía el piso; se puso la cubierta sobre el trazo de OSM.
+ENZ-039b,visible,S2,sin cobertura,,Terreno cubierto por vegetación densa.,Pendiente: el modelo lo muestra como pasto.
+ENZ-039c,visible,S2,sin cobertura,,"Aulas provisionales de techo crema, en hileras. El modelo ya coincide. Andador techado muy largo, de orilla blanca, de la entrada al Edificio 33.",El modelo sólo tenía el piso; se puso la cubierta sobre el trazo de OSM.
+ENZ-039d,visible,S2,sin cobertura,,Terreno cubierto por vegetación densa.,Pendiente: el modelo lo muestra como pasto.
+ENZ-040,visible,S2,sin cobertura,,"Aulas provisionales de techo crema, en hileras. El modelo ya coincide. Andador techado muy largo, de orilla blanca, de la entrada al Edificio 33. Terreno cubierto por vegetación densa.",El modelo sólo tenía el piso; se puso la cubierta sobre el trazo de OSM. Pendiente: el modelo lo muestra como pasto.
+ENZ-041a,visible,S2,sin cobertura,,Plancha con cubierta roja.,La cubierta salía gris; se puso roja.
+ENZ-041b,visible,S2,sin cobertura,,"Aulas provisionales de techo crema, en hileras. El modelo ya coincide. Plancha con cubierta roja.",La cubierta salía gris; se puso roja.
+ENZ-041c,visible,S2,sin cobertura,,Plancha con cubierta roja.,La cubierta salía gris; se puso roja.
+ENZ-041d,visible,S2,sin cobertura,,Plancha con cubierta roja.,La cubierta salía gris; se puso roja.
+ENZ-042,visible,S2,sin cobertura,,"Edificio 15: azotea gris rosada con torres redondas de escalera y un patio alargado al centro. Andador techado muy largo, de orilla blanca, de la entrada al Edificio 33.",Se ajustó el tono. Pendiente: el patio central no se abre en el modelo. El modelo sólo tenía el piso; se puso la cubierta sobre el trazo de OSM.
+ENZ-043,visible,S1,sin cobertura,,"Edificio 15: azotea gris rosada con torres redondas de escalera y un patio alargado al centro. Andador techado muy largo, de orilla blanca, de la entrada al Edificio 33.",Se ajustó el tono. Pendiente: el patio central no se abre en el modelo. El modelo sólo tenía el piso; se puso la cubierta sobre el trazo de OSM.
+ENZ-044,visible,S2,sin cobertura,,Terreno cubierto por vegetación densa.,Pendiente: el modelo lo muestra como pasto.
+ENZ-045,visible,S2,sin cobertura,,Terreno cubierto por vegetación densa.,Pendiente: el modelo lo muestra como pasto.
+ENZ-046,visible,S2,sin cobertura,,Terreno cubierto por vegetación densa.,Pendiente: el modelo lo muestra como pasto.
+ENZ-047,visible,S2,sin cobertura,,Edificio 15: azotea gris rosada con torres redondas de escalera y un patio alargado al centro.,Se ajustó el tono. Pendiente: el patio central no se abre en el modelo.
+ENZ-048,visible,S1,sin cobertura,,Edificio 15: azotea gris rosada con torres redondas de escalera y un patio alargado al centro.,Se ajustó el tono. Pendiente: el patio central no se abre en el modelo.
+ENZ-049,visible,S1,sin cobertura,,Edificio 15: azotea gris rosada con torres redondas de escalera y un patio alargado al centro.,Se ajustó el tono. Pendiente: el patio central no se abre en el modelo.
+ENZ-050,visible,S1,sin cobertura,,"Edificio 15: azotea gris rosada con torres redondas de escalera y un patio alargado al centro. Jardín pequeño con piso rojizo, no un edificio.",Se ajustó el tono. Pendiente: el patio central no se abre en el modelo. Pendiente: el modelo dibuja aquí una construcción que parece error de la detección automática.
+ENZ-051,visible,S2,sin cobertura,,Servicios: techos claros acanalados. Árboles sueltos sobre pasto o tierra.,
+ENZ-052,visible,S2,sin cobertura,,Servicios: techos claros acanalados. Construcción baja junto a los servicios. Estacionamiento de asfalto gris con camellones. Árboles sueltos sobre pasto o tierra.,El piso salía claro; se oscureció.
+ENZ-053,visible,S2,sin cobertura,,Estacionamiento de asfalto gris con camellones.,El piso salía claro; se oscureció.
+ENZ-054,visible,S1,sin cobertura,,Servicios: techos claros acanalados. Estacionamiento de asfalto gris con camellones.,El piso salía claro; se oscureció.
+ENZ-055,visible,S1,sin cobertura,,"Edificio 7, de cuatro alas: azotea gris rosada. Servicios: techos claros acanalados. Estacionamiento de asfalto gris con camellones.",Se ajustó el tono. El piso salía claro; se oscureció.
+ENZ-056,visible,S1,sin cobertura,,"Edificio 7, de cuatro alas: azotea gris rosada. Estacionamiento de asfalto gris con camellones.",Se ajustó el tono. El piso salía claro; se oscureció.
+ENZ-057,visible,S1,sin cobertura,,Estacionamiento de asfalto gris con camellones.,El piso salía claro; se oscureció.
+ENZ-058,visible,S1,sin cobertura,,"Suelo despejado: pasto, andador o pavimento, sin construcciones.",
+ENZ-059,visible,S1,sin cobertura,,"Suelo despejado: pasto, andador o pavimento, sin construcciones.",
+ENZ-060,visible,S1,sin cobertura,,"Suelo despejado: pasto, andador o pavimento, sin construcciones.",
+ENZ-061,visible,S1,sin cobertura,,Plaza de asfalto gris con un asta al centro.,El piso salía claro; se cambió a asfalto.
+ENZ-062,visible,S1,sin cobertura,,Plaza de asfalto gris con un asta al centro.,El piso salía claro; se cambió a asfalto.
+ENZ-063,visible,S1,sin cobertura,,"Edificio 7, de cuatro alas: azotea gris rosada. Árboles sueltos sobre pasto o tierra.",Se ajustó el tono.
+ENZ-064,visible,S1,sin cobertura,,"Edificio 7, de cuatro alas: azotea gris rosada.",Se ajustó el tono.
+ENZ-065,visible,S1,sin cobertura,,"Edificio 7, de cuatro alas: azotea gris rosada.",Se ajustó el tono.
+ENZ-066,visible,S1,sin cobertura,,"Edificio 7, de cuatro alas: azotea gris rosada. Árboles sueltos sobre pasto o tierra.",Se ajustó el tono.
+ENZ-067,visible,S1,sin cobertura,,"Edificio 7, de cuatro alas: azotea gris rosada. Andador techado de orilla blanca hacia el Edificio 7.",Se ajustó el tono. El modelo sólo tenía el piso; se puso la cubierta.
+ENZ-068,visible,S1,sin cobertura,,Árboles sueltos sobre pasto o tierra.,
+ENZ-069,visible,S1,sin cobertura,,"Edificio 7, de cuatro alas: azotea gris rosada.",Se ajustó el tono.
+ENZ-070,visible,S1,sin cobertura,,"Edificio 7, de cuatro alas: azotea gris rosada. Plaza de asfalto gris con un asta al centro.",Se ajustó el tono. El piso salía claro; se cambió a asfalto.
+ENZ-071,visible,S1,sin cobertura,,Plaza de asfalto gris con un asta al centro.,El piso salía claro; se cambió a asfalto.
+ENZ-072,visible,S1,sin cobertura,,"Edificio 7, de cuatro alas: azotea gris rosada. Andador techado de orilla blanca hacia el Edificio 7.",Se ajustó el tono. El modelo sólo tenía el piso; se puso la cubierta.
+ENZ-073,visible,S1,sin cobertura,,Palapas y sombrillas claras.,
+ENZ-074,visible,S1,sin cobertura,,"Andador techado muy largo, de orilla blanca, de la entrada al Edificio 33. Andador techado de orilla blanca hacia el Edificio 7. Plaza de asfalto gris con un asta al centro.",El modelo sólo tenía el piso; se puso la cubierta sobre el trazo de OSM. El modelo sólo tenía el piso; se puso la cubierta. El piso salía claro; se cambió a asfalto.
+ENZ-075a,visible,S1,parcial,C1,Palapas y sombrillas claras. Andador techado de orilla blanca hacia el Edificio 7.,El modelo sólo tenía el piso; se puso la cubierta.
+ENZ-075b,visible,S1,visible,C1,"Cubierta curva de concreto sobre columnas, reja y letrero de la escuela.",
+ENZ-075c,visible,S1,sin cobertura,,Palapas y sombrillas claras. Cubierta curva de concreto en la entrada. El modelo ya la tiene.,
+ENZ-075d,visible,S1,visible,C1,"Cubierta curva de concreto sobre columnas, reja y letrero de la escuela.",
+ENZ-076,visible,S1,sin cobertura,,"Andador techado muy largo, de orilla blanca, de la entrada al Edificio 33.",El modelo sólo tenía el piso; se puso la cubierta sobre el trazo de OSM.
+ENZ-077,visible,S1,sin cobertura,,Edificio 14: azotea gris rosada con torres redondas de escalera y un patio alargado al centro. Edificio 15: azotea gris rosada con torres redondas de escalera y un patio alargado al centro.,Se ajustó el tono. Pendiente: el patio central no se abre en el modelo.
+ENZ-078,visible,S1,sin cobertura,,Edificio 14: azotea gris rosada con torres redondas de escalera y un patio alargado al centro. Edificio 15: azotea gris rosada con torres redondas de escalera y un patio alargado al centro.,Se ajustó el tono. Pendiente: el patio central no se abre en el modelo.
+ENZ-079,visible,S1,sin cobertura,,"Andador techado muy largo, de orilla blanca, de la entrada al Edificio 33. Plaza de asfalto gris con un asta al centro.",El modelo sólo tenía el piso; se puso la cubierta sobre el trazo de OSM. El piso salía claro; se cambió a asfalto.
+ENZ-080,visible,S1,sin cobertura,,Edificio 14: azotea gris rosada con torres redondas de escalera y un patio alargado al centro.,Se ajustó el tono. Pendiente: el patio central no se abre en el modelo.
+ENZ-081,visible,S1,sin cobertura,,Edificio 14: azotea gris rosada con torres redondas de escalera y un patio alargado al centro.,Se ajustó el tono. Pendiente: el patio central no se abre en el modelo.
+ENZ-082,visible,S1,sin cobertura,,Edificio 14: azotea gris rosada con torres redondas de escalera y un patio alargado al centro. Edificio 15: azotea gris rosada con torres redondas de escalera y un patio alargado al centro.,Se ajustó el tono. Pendiente: el patio central no se abre en el modelo.
+ENZ-083,visible,S1,sin cobertura,,"Edificio 14: azotea gris rosada con torres redondas de escalera y un patio alargado al centro. Jardín pequeño con piso rojizo, no un edificio.",Se ajustó el tono. Pendiente: el patio central no se abre en el modelo. Pendiente: el modelo dibuja aquí una construcción que parece error de la detección automática.
+ENZ-084,visible,S1,sin cobertura,,"Jardín pequeño con piso rojizo, no un edificio.",Pendiente: el modelo dibuja aquí una construcción que parece error de la detección automática.
+ENZ-085,visible,S1,sin cobertura,,Edificio 14: azotea gris rosada con torres redondas de escalera y un patio alargado al centro.,Se ajustó el tono. Pendiente: el patio central no se abre en el modelo.
+ENZ-086,visible,S1,sin cobertura,,Edificio 14: azotea gris rosada con torres redondas de escalera y un patio alargado al centro.,Se ajustó el tono. Pendiente: el patio central no se abre en el modelo.
+ENZ-087,visible,S1,sin cobertura,,"Suelo despejado: pasto, andador o pavimento, sin construcciones.",
+ENZ-088,visible,S1,sin cobertura,,Plaza de asfalto gris con un asta al centro.,El piso salía claro; se cambió a asfalto.
+ENZ-089a,visible,S1,sin cobertura,,"Palapas de color naranja. Andador techado muy largo, de orilla blanca, de la entrada al Edificio 33.",El modelo sólo tenía el piso; se puso la cubierta sobre el trazo de OSM.
+ENZ-089b,visible,S1,sin cobertura,,Cafetería: cubierta blanca de cuatro aguas.,
+ENZ-089c,visible,S1,sin cobertura,,"Andador techado muy largo, de orilla blanca, de la entrada al Edificio 33.",El modelo sólo tenía el piso; se puso la cubierta sobre el trazo de OSM.
+ENZ-089d,visible,S1,sin cobertura,,Cafetería: cubierta blanca de cuatro aguas.,
+ENZ-090a,visible,S1,sin cobertura,,"Palapas de color naranja. Andador techado muy largo, de orilla blanca, de la entrada al Edificio 33.",El modelo sólo tenía el piso; se puso la cubierta sobre el trazo de OSM.
+ENZ-090b,visible,S1,sin cobertura,,Cafetería: cubierta blanca de cuatro aguas.,
+ENZ-090c,visible,S1,sin cobertura,,"Palapas de color naranja. Andador techado muy largo, de orilla blanca, de la entrada al Edificio 33.",El modelo sólo tenía el piso; se puso la cubierta sobre el trazo de OSM.
+ENZ-090d,visible,S1,sin cobertura,,"Suelo despejado: pasto, andador o pavimento, sin construcciones.",
+ENZ-091,visible,S1,visible,C1,Jardinera con piedras y placa IPN junto a la entrada. Reja guinda y tres cipreses en la banqueta.,Pendiente: los cipreses de la banqueta no se dibujan.
+ENZ-092,visible,S1,sin cobertura,,"Suelo despejado: pasto, andador o pavimento, sin construcciones.",
+ENZ-093,visible,S1,parcial,C1,"Suelo despejado: pasto, andador o pavimento, sin construcciones.",
+ENZ-094,visible,S1,sin cobertura,,Estacionamiento de asfalto gris con camellones.,El piso salía claro; se oscureció.
+ENZ-095,visible,S1,sin cobertura,,Estacionamiento de asfalto gris con camellones.,El piso salía claro; se oscureció.
+ENZ-096,visible,S1,sin cobertura,,Estacionamiento de asfalto gris con camellones.,El piso salía claro; se oscureció.
+ENZ-097,visible,S1,sin cobertura,,Estacionamiento de asfalto gris con camellones.,El piso salía claro; se oscureció.
+ENZ-098,visible,S1,sin cobertura,,"Suelo despejado: pasto, andador o pavimento, sin construcciones.",
+ENZ-099,visible,S1,sin cobertura,,Estacionamiento de asfalto gris con camellones.,El piso salía claro; se oscureció.
+ENZ-100,visible,S1,sin cobertura,,Construcción pequeña cerca de la avenida. Árboles sueltos sobre pasto o tierra.,

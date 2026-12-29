@@ -1,5 +1,7 @@
 {
  "fuente": "Croquis oficial «Mapa de ubicación ENCB Zacatenco» (programa de inducción, agosto de 2026): los números del croquis se asignaron a las huellas de OSM por forma, orden y vecindad.",
+ "tonos": {"estacionamiento": "#8b8780"},
+ "tonosSuperficies": {"way/1312941990": "#82807d"},
  "edificios": [
   {
    "id": "edificio-33",

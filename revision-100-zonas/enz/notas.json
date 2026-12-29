@@ -1,0 +1,144 @@
+{
+ "edificios": {
+  "edificio-33": [
+   "Edificio 33: azotea gris rosada.",
+   "Se ajustó el tono."
+  ],
+  "edificio-15": [
+   "Edificio 15: azotea gris rosada con torres redondas de escalera y un patio alargado al centro.",
+   "Se ajustó el tono. Pendiente: el patio central no se abre en el modelo."
+  ],
+  "edificio-14": [
+   "Edificio 14: azotea gris rosada con torres redondas de escalera y un patio alargado al centro.",
+   "Se ajustó el tono. Pendiente: el patio central no se abre en el modelo."
+  ],
+  "edificio-7": [
+   "Edificio 7, de cuatro alas: azotea gris rosada.",
+   "Se ajustó el tono."
+  ],
+  "servicios-8-13": "Servicios: techos claros acanalados.",
+  "cafeteria-3": "Cafetería: cubierta blanca de cuatro aguas.",
+  "cae-19": "Aulas provisionales de techo crema, en hileras. El modelo ya coincide.",
+  "sseis-20": "Aulas provisionales de techo crema, en hileras. El modelo ya coincide.",
+  "aulas-21-23": "Aulas provisionales de techo crema, en hileras. El modelo ya coincide.",
+  "aula-24": "Aulas provisionales de techo crema, en hileras. El modelo ya coincide.",
+  "aula-25": "Aulas provisionales de techo crema, en hileras. El modelo ya coincide.",
+  "aula-26": "Aulas provisionales de techo crema, en hileras. El modelo ya coincide.",
+  "aula-27": "Aulas provisionales de techo crema, en hileras. El modelo ya coincide.",
+  "aula-28": "Aulas provisionales de techo crema, en hileras. El modelo ya coincide.",
+  "aula-29": "Aulas provisionales de techo crema, en hileras. El modelo ya coincide.",
+  "aula-30": "Aulas provisionales de techo crema, en hileras. El modelo ya coincide.",
+  "aula-31": "Aulas provisionales de techo crema, en hileras. El modelo ya coincide.",
+  "gradas": "Gradas metálicas a los lados de una cancha de tierra.",
+  "palapas-4": "Palapas de color naranja.",
+  "palapas-5": "Palapas y sombrillas claras.",
+  "plancha-18": [
+   "Plancha con cubierta roja.",
+   "La cubierta salía gris; se puso roja."
+  ],
+  "portico-entrada": "Cubierta curva de concreto en la entrada. El modelo ya la tiene.",
+  "osm-overture-87e5141e": [
+   "Jardín pequeño con piso rojizo, no un edificio.",
+   "Pendiente: el modelo dibuja aquí una construcción que parece error de la detección automática."
+  ],
+  "osm-overture-49b6c9a2": [
+   "Jardín pequeño con piso rojizo, no un edificio.",
+   "Pendiente: el modelo dibuja aquí una construcción que parece error de la detección automática."
+  ],
+  "osm-overture-92538017": "Construcción baja junto a la calle.",
+  "osm-overture-e0add7d1": "Construcción baja entre árboles.",
+  "osm-overture-f08cebe4": "Construcción baja junto a los servicios.",
+  "osm-overture-bc954f92": "Construcción pequeña cerca de la avenida."
+ },
+ "caminos": [
+  [
+   [
+    "way/424472065"
+   ],
+   [
+    "Andador techado muy largo, de orilla blanca, de la entrada al Edificio 33.",
+    "El modelo sólo tenía el piso; se puso la cubierta sobre el trazo de OSM."
+   ]
+  ],
+  [
+   [
+    "way/424472073"
+   ],
+   [
+    "Andador techado de orilla blanca hacia el Edificio 7.",
+    "El modelo sólo tenía el piso; se puso la cubierta."
+   ]
+  ]
+ ],
+ "superficies": {
+  "plaza": [
+   "Plaza de asfalto gris con un asta al centro.",
+   "El piso salía claro; se cambió a asfalto."
+  ],
+  "estacionamiento": [
+   "Estacionamiento de asfalto gris con camellones.",
+   "El piso salía claro; se oscureció."
+  ]
+ },
+ "lugares": [
+  {
+   "punto": [
+    125,
+    -60
+   ],
+   "poligono": [
+    [
+     85,
+     -95
+    ],
+    [
+     150,
+     -65
+    ],
+    [
+     125,
+     0
+    ],
+    [
+     62,
+     -35
+    ]
+   ],
+   "nota": [
+    "Terreno cubierto por vegetación densa.",
+    "Pendiente: el modelo lo muestra como pasto."
+   ]
+  }
+ ],
+ "arbolado": "Copas densas: el suelo casi no se ve desde arriba.",
+ "arboles": "Árboles sueltos sobre pasto o tierra.",
+ "claro": "Suelo despejado: pasto, andador o pavimento, sin construcciones.",
+ "zonas": {
+  "ENZ-075b": {
+   "street_view": "visible",
+   "vista_calle": "C1",
+   "observado": "Cubierta curva de concreto sobre columnas, reja y letrero de la escuela.",
+   "cambio": ""
+  },
+  "ENZ-075d": {
+   "street_view": "visible",
+   "vista_calle": "C1",
+   "observado": "Cubierta curva de concreto sobre columnas, reja y letrero de la escuela.",
+   "cambio": ""
+  },
+  "ENZ-075a": {
+   "street_view": "parcial",
+   "vista_calle": "C1"
+  },
+  "ENZ-091": {
+   "street_view": "visible",
+   "vista_calle": "C1",
+   "observado": "Jardinera con piedras y placa IPN junto a la entrada. Reja guinda y tres cipreses en la banqueta.",
+   "cambio": "Pendiente: los cipreses de la banqueta no se dibujan."
+  },
+  "ENZ-093": {
+   "street_view": "parcial",
+   "vista_calle": "C1"
+  }
+ }
+}

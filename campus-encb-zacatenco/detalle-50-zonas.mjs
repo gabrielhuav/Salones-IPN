@@ -1,8 +1,8 @@
 // Detalle fino de la ENCB Zacatenco: escribe detalle-50-zonas.json. Uso: node campus-encb-zacatenco/detalle-50-zonas.mjs
-import {abrirObra, cinta, ciego, toldos, parasolesVerticales, prefabricado, tramoCorto, cafeteria, palapa, rango, aLocal, N} from '../generador-planteles/piezas-fachada.mjs';
+import {abrirObra, cinta, ciego, toldos, parasolesVerticales, prefabricado, tramoCorto, cafeteria, palapa, pasosTechados, rango, aLocal, N} from '../generador-planteles/piezas-fachada.mjs';
 
 const F = {
-  C: 'Croquis oficial de la ENCB (agosto de 2026)', O: 'OpenStreetMap (planta y niveles)', B: 'Foto de obra del comunicado 191 de 2019 del IPN (estructura de acero rojiza)', J: 'La Jornada, 1 de octubre de 2016 (dos niveles, elevador y cuarto de máquinas)', S: 'no se encontró foto de la fachada terminada',
+  C: 'Croquis oficial de la ENCB (agosto de 2026)', V: 'Vista satelital de Google Maps, sólo para mirar, diciembre de 2026', O: 'OpenStreetMap (planta y niveles)', B: 'Foto de obra del comunicado 191 de 2019 del IPN (estructura de acero rojiza)', J: 'La Jornada, 1 de octubre de 2016 (dos niveles, elevador y cuarto de máquinas)', S: 'no se encontró foto de la fachada terminada',
 };
 const o = await abrirObra('encb-zacatenco'), {ed, base} = o;
 
@@ -52,7 +52,9 @@ for (const id of ['palapas-4', 'palapas-5']) { // Sombrillas con mesa, una por h
 }
 { // Plancha 18: cubierta ligera sobre columnas
   const e = ed['plancha-18'], {M, L, W} = o.rect(e), n = Math.max(2, Math.round(L / 6)); o.propios.add(e.id);
-  o.grupo('plancha-18-cubierta', {marco: M, edificio: e.id, clase: 'ilustrativo', fuente: [F.C, F.O, 'cubierta supuesta, por confirmar'], que: 'Plancha con cubierta ligera sobre postes'}, [['c', 'concreto', L / 2, W / 2, 0, L, W, 0.15], ['c', 'lamina', L / 2, W / 2, 3.4, L + 0.6, W + 0.6, 0.12], ['t', 'metal', 0.4, 0.4, 0.15, 0.09, 0.09, 3.25, 8, [n, (L - 0.8) / (n - 1), 1, 0, 3, (W - 0.8) / 2]], ['c', 'lamaGris', L / 2, 0.4, 3.2, L, 0.12, 0.2, [1, 0, 1, 0, 3, (W - 0.8) / 2]]]);
+  o.grupo('plancha-18-cubierta', {marco: M, edificio: e.id, clase: 'ilustrativo', fuente: [F.V, F.C, F.O, 'postes supuestos'], que: 'Plancha con cubierta roja sobre postes'}, [['c', 'concreto', L / 2, W / 2, 0, L, W, 0.15], ['c', 'losaRoja', L / 2, W / 2, 3.4, L + 0.6, W + 0.6, 0.12], ['t', 'metal', 0.4, 0.4, 0.15, 0.09, 0.09, 3.25, 8, [n, (L - 0.8) / (n - 1), 1, 0, 3, (W - 0.8) / 2]], ['c', 'lamaGris', L / 2, 0.4, 3.2, L, 0.12, 0.2, [1, 0, 1, 0, 3, (W - 0.8) / 2]]]);
 }
+// Los dos andadores techados que salen de la entrada: el largo junto a los edificios 15, 14 y 33 y el que va al edificio 7.
+pasosTechados(o, ['way/424472065', 'way/424472073'], [], [F.V, F.O], {clase: 'observado'});
 o.andadores({ancho: 2.8});
 await o.guardar('Detalle fino de la ENCB Zacatenco por 50 zonas. Planta, niveles, plazas y bardas de OpenStreetMap; usos del croquis oficial. Las fachadas son ilustrativas: sólo se encontró una foto de la obra. Sin levantamiento de campo.');

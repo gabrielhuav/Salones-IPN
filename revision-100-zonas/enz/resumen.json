@@ -1,0 +1,19 @@
+{
+  "escuela": "ENCB Zacatenco",
+  "base": 100,
+  "zonas": 124,
+  "satelite": {
+    "visible": 121,
+    "parcial": 3,
+    "dudosa": 0,
+    "sin cobertura": 0
+  },
+  "street_view": {
+    "visible": 3,
+    "parcial": 2,
+    "dudosa": 0,
+    "sin cobertura": 119
+  },
+  "corregidas": 65,
+  "pendientes": 28
+}

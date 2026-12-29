@@ -1,0 +1,28 @@
+{
+ "consulta": "2026-12-29",
+ "satelite": {
+  "imagen": "Airbus y Maxar, 2026, en Google Maps",
+  "alto_m": 253,
+  "vistas": {
+   "S1": [
+    19.499275,
+    -99.145414
+   ],
+   "S2": [
+    19.501026,
+    -99.145318
+   ]
+  }
+ },
+ "calle": {
+  "C1": {
+   "punto": [
+    19.4985985,
+    -99.1455467
+   ],
+   "rumbo": 20,
+   "fecha": "2025-01",
+   "tipo": "Street View"
+  }
+ }
+}
