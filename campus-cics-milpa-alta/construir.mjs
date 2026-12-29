@@ -209,7 +209,7 @@ for (let i = 0; i < 60; i++) pieza(letras, `Geranios_acceso_${i % 2}`, i % 2 ? '
 // ── Suelo a nivel de calle ──────────────────────────────────────────────────────────────────────────────────────────
 const sup = (tipo, id, ext, extra = {}) => ({tipo, osm: `trazo/${id}`, ...extra, poligonos: [{exterior: ext, interiores: []}]});
 const superficies = [
-  sup('estacionamiento', 'estacionamiento', rect(-60, 88, 44, 124)), sup('cancha', 'futbol-rapido', rect(136, -22, 162, 28), {deporte: 'soccer', cesped: true}), sup('cancha', 'basquetbol', rect(135, -52, 163, -37), {deporte: 'basketball'}),
+  sup('estacionamiento', 'estacionamiento', rect(-60, 88, 44, 124), {color: '#6d6863'}), sup('cancha', 'futbol-rapido', rect(136, -22, 162, 28), {deporte: 'soccer', cesped: true}), sup('cancha', 'basquetbol', rect(135, -52, 163, -37), {deporte: 'basketball', color: '#a65f5c'}),
   sup('jardin', 'jardin-etnobotanico', rect(-142, 90, -74, 146)), sup('jardin', 'jardin-de-acceso-oeste', rect(-120, 48, -20, 70)), sup('jardin', 'jardin-de-acceso-este', rect(4, 48, 110, 70)),
   sup('jardin', 'prado-de-prefabricadas', rect(100, 88, 186, 146)), sup('jardin', 'area-de-recreacion', rect(126, 36, 184, 66)), sup('jardin', 'prado-de-canchas', rect(126, -96, 184, 34)), sup('plaza', 'plaza-de-canchas', rect(166, -52, 184, 28)),
 ];

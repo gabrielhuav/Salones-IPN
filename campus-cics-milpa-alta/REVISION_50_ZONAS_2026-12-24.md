@@ -8,7 +8,7 @@ El polígono de trabajo se divide en 10 columnas por 5 filas. Cada zona mide 40 
 
 Cada fila compara la misma celda del esquema con la imagen de Esri z18 y el contorno 673034514. Los porcentajes se estiman sobre una cuadrícula de 1 m. Verde indica predominio del canal verde en la imagen, no superficie de bosque medida. Las cubiertas se nombran por posición y no por edificio. Ver [método y límites](MAPA_MOVIL.md).
 
-Se incorporaron 249 copas exteriores. En Z21 y Z22 se añadió el tramo de servicio de OSM. El tono común de azotea pasa a `#a28f6e`.
+Se incorporaron 249 copas exteriores. En Z21 y Z22 se añadió el tramo de servicio de OSM. El tono común de azotea pasa a `#a88981`.
 
 | Zona | Dentro de OSM | Verde en Esri | Copas integradas | Cubiertas de referencia que tocan la zona |
 | --- | ---: | ---: | ---: | --- |

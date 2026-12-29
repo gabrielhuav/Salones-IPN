@@ -939,5 +939,81 @@
     "radio": 12
    }
   ]
+ },
+ "TEP": {
+  "nombre": "ESCA Tepepan",
+  "carpeta": "campus-esca-tepepan",
+  "importantes": [
+   {
+    "nombre": "Plaza Cívica",
+    "centro": [
+     -91,
+     -66
+    ],
+    "radio": 20
+   },
+   {
+    "nombre": "Gobierno",
+    "centro": [
+     -138,
+     -67
+    ],
+    "radio": 18
+   },
+   {
+    "nombre": "Cafetería",
+    "centro": [
+     -94,
+     -26
+    ],
+    "radio": 14
+   },
+   {
+    "nombre": "Canchas y alberca",
+    "centro": [
+     150,
+     72
+    ],
+    "radio": 24
+   }
+  ]
+ },
+ "CMA": {
+  "nombre": "CICS Milpa Alta",
+  "carpeta": "campus-cics-milpa-alta",
+  "importantes": [
+   {
+    "nombre": "Explanada",
+    "centro": [
+     0,
+     -23
+    ],
+    "radio": 20
+   },
+   {
+    "nombre": "Gobierno",
+    "centro": [
+     -44,
+     6
+    ],
+    "radio": 16
+   },
+   {
+    "nombre": "Clínicas",
+    "centro": [
+     28,
+     6
+    ],
+    "radio": 16
+   },
+   {
+    "nombre": "Canchas",
+    "centro": [
+     149,
+     -12
+    ],
+    "radio": 20
+   }
+  ]
  }
 }

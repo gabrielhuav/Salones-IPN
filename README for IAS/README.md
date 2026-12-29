@@ -85,7 +85,7 @@ node verificar-planteles-ipn.mjs
 node campus-zacatenco/verificar-rutas.mjs
 node generador-planteles/zonas-moviles.mjs --comprobar
 node generador-planteles/contraste-zonas.mjs --comprobar
-node revision-100-zonas/registro.mjs ESC EQE EMZ EIT EFM EIA ENZ UPM ECS ENS EME EEO ESN CST ETI ETU EMH EBA EMT EAZ ECU UPB UPC UTA ETC --comprobar
+node revision-100-zonas/registro.mjs ESC EQE EMZ EIT EFM EIA ENZ UPM ECS ENS EME EEO ESN CST ETI ETU EMH EBA EMT EAZ ECU UPB UPC UTA ETC TEP CMA --comprobar
 node sitio-web/construir.mjs
 node sitio-web/verificar.mjs
 ```
@@ -121,6 +121,8 @@ La lista completa está en [ci.yml](../.github/workflows/ci.yml).
 | UPIICSA | 136 zonas. Satélite: 135 visibles, 1 parciales. Street View: 1 visibles y 6 parciales. 19 con pendientes. | [Atlas](../revision-100-zonas/upc/index.html) |
 | UPIITA | 145 zonas. Satélite: 145 visibles, 0 parciales. Street View: sin cobertura. 96 con pendientes. | [Atlas](../revision-100-zonas/uta/index.html) |
 | ESIA Tecamachalco | 130 zonas. Satélite: 110 visibles, 20 parciales. Street View: 4 visibles y 7 parciales. 11 con pendientes. | [Atlas](../revision-100-zonas/etc/index.html) |
+| ESCA Tepepan | 135 zonas. Satélite: 119 visibles, 16 parciales. Street View: 4 visibles y 1 parciales. 31 con pendientes. | [Atlas](../revision-100-zonas/tep/index.html) |
+| CICS Milpa Alta | 118 zonas. Satélite: 65 visibles, 53 parciales. Street View: sin cobertura. 48 con pendientes. | [Atlas](../revision-100-zonas/cma/index.html) |
 
 ### Pendientes de ESCOM
 
@@ -200,3 +202,8 @@ Resuelto con la palabra de Gabriel el 29 de diciembre de 2026: el puente del Edi
 - UPIITA: las fachadas de Aulas 1 a 4 y Laboratorios 1, sin foto; en cuál testero de Laboratorios Pesados está el nombre, y los cajones diagonales del estacionamiento sur.
 - UPIITA: el cuerpo oriente de Gobierno se ve más corto que la huella de OpenStreetMap; no se movió.
 - ESIA Tecamachalco: los equipos de la azotea de Laboratorios, el color del techo del CAE y el uso de las construcciones chicas.
+
+### Pendientes de ESCA Tepepan y CICS Milpa Alta
+
+- ESCA Tepepan: lugar exacto de los contravientos en equis, puntas del cascarón de la cafetería y uso de la cubierta poniente.
+- CICS Milpa Alta: el modelo es ilustrativo. Los rótulos de Google Maps ya permiten saber cuál edificio es cuál (Gobierno al poniente junto a la carretera, Clínicas al centro, Laboratorios al noreste, Morfología al sureste y Metrología sola al sur). Reacomodarlos cambia toda la escuela y espera la palabra de Gabriel.

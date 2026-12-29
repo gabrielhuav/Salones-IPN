@@ -6,7 +6,7 @@ El mapa presenta la arquitectura de los cinco edificios documentados y siete mó
 
 - El tramo poniente de la [vía de servicio de OpenStreetMap](https://www.openstreetmap.org/way/861038641) se dibuja desde el margen del área de trabajo hasta el talud de la plataforma. El eje de 65,6 m se conserva en el croquis, la maqueta y las exportaciones. El ancho de 5 m es aproximado. El dato no indica si la vía es de acceso público.
 - En [Esri World Imagery](https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer) se estimaron 1 330 copas candidatas. Se usaron 249 en el bosque exterior, dentro del contorno OSM y sin invadir caminos, cubiertas, zonas deportivas, estacionamiento ni piezas del esquema. Las otras 134 copas corresponden a jardinería, hileras y árboles ilustrativos. No representan un censo.
-- Para los cinco edificios principales se usa el tono común `#a28f6e`. Se calculó la mediana de cada canal en cinco ventanas de azotea, dejando fuera los cuatro píxeles perimetrales. La mediana de las cinco muestras evita asociar un color individual con un edificio aún sin identificar.
+- Para los cinco edificios principales se usa el tono común `#a88981`. Se calculó la mediana de cada canal en cinco ventanas de azotea, dejando fuera los cuatro píxeles perimetrales. La mediana de las cinco muestras evita asociar un color individual con un edificio aún sin identificar.
 
 ## Qué permanece esquemático
 
@@ -21,6 +21,8 @@ En la imagen se distinguen tres cuerpos próximos unidos por pasos, otro separad
 | Noreste | −28 a 2 | −164 a −132 | `#a08f6e` |
 | Sureste del grupo | −55 a −25 | −89 a −57 | `#a28e6d` |
 | Sur | −84 a −54 | 64 a 96 | `#a6916f` |
+
+El 29 de diciembre de 2026 los rótulos de Google Maps, consultados sólo para mirar, dieron nombre a esas cubiertas: poniente es Gobierno; centro, Clínicas; noreste, Laboratorios; sureste, Morfología, y sur, Metrología. La biblioteca y los quirófanos son construcciones bajas al oriente de Morfología. El modelo no se ha reacomodado.
 
 ## Encuadre y reproducción
 
