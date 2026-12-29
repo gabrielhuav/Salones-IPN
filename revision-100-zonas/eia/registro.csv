@@ -1,0 +1,125 @@
+zona,satelite,vista_satelite,street_view,vista_calle,observado,cambio
+EIA-001,visible,S3,sin cobertura,,"Posgrado: techo rojo oscuro en forma de V, con el frente curvo. Árboles sueltos sobre pasto o tierra.",Salía anaranjado; se oscureció.
+EIA-002,parcial,S3,sin cobertura,,Copas densas: el suelo casi no se ve desde arriba.,
+EIA-003,visible,S3,sin cobertura,,Árboles sueltos sobre pasto o tierra.,
+EIA-004,visible,S3,sin cobertura,,Árboles sueltos sobre pasto o tierra.,
+EIA-005,visible,S3,sin cobertura,,"Suelo despejado: pasto, andador o pavimento, sin construcciones.",
+EIA-006,visible,S3,sin cobertura,,Árboles sueltos sobre pasto o tierra.,
+EIA-007,visible,S1,sin cobertura,,Árboles sueltos sobre pasto o tierra.,
+EIA-008,visible,S1,sin cobertura,,Árboles sueltos sobre pasto o tierra.,
+EIA-009,visible,S1,sin cobertura,,Árboles sueltos sobre pasto o tierra.,
+EIA-010,visible,S1,sin cobertura,,Laboratorio de Puertos y Costas: techo rojo con franjas blancas.,Se oscureció el rojo y se añadieron las franjas.
+EIA-011,visible,S3,sin cobertura,,Laboratorio de Puertos y Costas: techo rojo con franjas blancas.,Se oscureció el rojo y se añadieron las franjas.
+EIA-012,visible,S1,sin cobertura,,Laboratorio de Puertos y Costas: techo rojo con franjas blancas.,Se oscureció el rojo y se añadieron las franjas.
+EIA-013,visible,S3,sin cobertura,,"Posgrado: techo rojo oscuro en forma de V, con el frente curvo. Árboles sueltos sobre pasto o tierra.",Salía anaranjado; se oscureció.
+EIA-014,visible,S3,sin cobertura,,"Posgrado: techo rojo oscuro en forma de V, con el frente curvo. Árboles sueltos sobre pasto o tierra.",Salía anaranjado; se oscureció.
+EIA-015,visible,S3,sin cobertura,,"Posgrado: techo rojo oscuro en forma de V, con el frente curvo. Explanada de losas en cuadrícula y una plaza redonda con árboles. Árboles sueltos sobre pasto o tierra.",Salía anaranjado; se oscureció. Se ajustó el tono del piso.
+EIA-016a,visible,S3,sin cobertura,,Explanada de losas en cuadrícula y una plaza redonda con árboles.,Se ajustó el tono del piso.
+EIA-016b,visible,S3,sin cobertura,,Explanada de losas en cuadrícula y una plaza redonda con árboles.,Se ajustó el tono del piso.
+EIA-016c,visible,S3,sin cobertura,,Explanada de losas en cuadrícula y una plaza redonda con árboles. Árboles sueltos sobre pasto o tierra.,Se ajustó el tono del piso.
+EIA-016d,parcial,S3,sin cobertura,,Explanada de losas en cuadrícula y una plaza redonda con árboles. Copas densas: el suelo casi no se ve desde arriba.,Se ajustó el tono del piso.
+EIA-017a,visible,S3,sin cobertura,,Explanada de losas en cuadrícula y una plaza redonda con árboles. Árboles sueltos sobre pasto o tierra.,Se ajustó el tono del piso.
+EIA-017b,visible,S3,sin cobertura,,Explanada de losas en cuadrícula y una plaza redonda con árboles.,Se ajustó el tono del piso.
+EIA-017c,parcial,S3,sin cobertura,,Explanada de losas en cuadrícula y una plaza redonda con árboles. Copas densas: el suelo casi no se ve desde arriba.,Se ajustó el tono del piso.
+EIA-017d,visible,S3,sin cobertura,,Explanada de losas en cuadrícula y una plaza redonda con árboles.,Se ajustó el tono del piso.
+EIA-018,visible,S3,sin cobertura,,"Suelo despejado: pasto, andador o pavimento, sin construcciones.",
+EIA-019,visible,S3,sin cobertura,,Árboles sueltos sobre pasto o tierra.,
+EIA-020,visible,S3,sin cobertura,,"Suelo despejado: pasto, andador o pavimento, sin construcciones.",
+EIA-021,visible,S3,sin cobertura,,Canchas de básquetbol verdes con zonas anaranjadas y orilla morada. Árboles sueltos sobre pasto o tierra.,Salían celestes; se pusieron verdes. Pendiente: las zonas de color.
+EIA-022,visible,S3,sin cobertura,,Laboratorio de Puertos y Costas: techo rojo con franjas blancas. Árboles sueltos sobre pasto o tierra.,Se oscureció el rojo y se añadieron las franjas.
+EIA-023,visible,S1,sin cobertura,,"Laboratorio de Puertos y Costas: techo rojo con franjas blancas. Laboratorio de Hidráulica: láminas rosadas, con una amarilla y otra azul al oriente. Árboles sueltos sobre pasto o tierra.",Se oscureció el rojo y se añadieron las franjas. Salía rojo; se corrigió el tono y se añadieron las dos láminas.
+EIA-024,visible,S3,sin cobertura,,"Laboratorio de Hidráulica: láminas rosadas, con una amarilla y otra azul al oriente. Construcción pequeña entre árboles, sin uso claro. Árboles sueltos sobre pasto o tierra.",Salía rojo; se corrigió el tono y se añadieron las dos láminas.
+EIA-025,visible,S3,sin cobertura,,"Laboratorio de Hidráulica: láminas rosadas, con una amarilla y otra azul al oriente.",Salía rojo; se corrigió el tono y se añadieron las dos láminas.
+EIA-026,visible,S1,sin cobertura,,"Suelo despejado: pasto, andador o pavimento, sin construcciones.",
+EIA-027,parcial,S1,sin cobertura,,Copas densas: el suelo casi no se ve desde arriba.,
+EIA-028,visible,S1,sin cobertura,,Árboles sueltos sobre pasto o tierra.,
+EIA-029,visible,S1,sin cobertura,,Laboratorios Pesados: techo muy oscuro.,Salía rojo; se cambió a pardo oscuro.
+EIA-030,visible,S1,sin cobertura,,Edificio principal: azotea gris rosada con torres al norte. El extremo oriente sigue rojo. Cubierta azulada pequeña. El modelo ya la tiene. Árboles sueltos sobre pasto o tierra.,Salía anaranjada; se corrigió el tono y el tramo rojo. En 2019 toda la cubierta era roja.
+EIA-031,visible,S1,sin cobertura,,Edificio principal: azotea gris rosada con torres al norte. El extremo oriente sigue rojo. Laboratorios Pesados: techo muy oscuro. Árboles sueltos sobre pasto o tierra.,Salía anaranjada; se corrigió el tono y el tramo rojo. En 2019 toda la cubierta era roja. Salía rojo; se cambió a pardo oscuro.
+EIA-032,visible,S1,sin cobertura,,Biblioteca: azotea gris rosada con dos patios. Árboles sueltos sobre pasto o tierra.,"Se marcaron los dos patios, de tamaño estimado."
+EIA-033,visible,S1,sin cobertura,,Biblioteca: azotea gris rosada con dos patios. Árboles sueltos sobre pasto o tierra.,"Se marcaron los dos patios, de tamaño estimado."
+EIA-034a,visible,S1,sin cobertura,,Biblioteca: azotea gris rosada con dos patios.,"Se marcaron los dos patios, de tamaño estimado."
+EIA-034b,visible,S1,sin cobertura,,Biblioteca: azotea gris rosada con dos patios.,"Se marcaron los dos patios, de tamaño estimado."
+EIA-034c,parcial,S1,sin cobertura,,Biblioteca: azotea gris rosada con dos patios. Copas densas: el suelo casi no se ve desde arriba.,"Se marcaron los dos patios, de tamaño estimado."
+EIA-034d,visible,S1,sin cobertura,,Biblioteca: azotea gris rosada con dos patios. Árboles sueltos sobre pasto o tierra.,"Se marcaron los dos patios, de tamaño estimado."
+EIA-035,visible,S1,sin cobertura,,"Terraza de adoquín pardo con sombrillas blancas, junto a la biblioteca. Árboles sueltos sobre pasto o tierra.",Era pasto; se añadió la terraza.
+EIA-036,visible,S1,sin cobertura,,"Terraza de adoquín pardo con sombrillas blancas, junto a la biblioteca.",Era pasto; se añadió la terraza.
+EIA-037,visible,S1,sin cobertura,,Árboles sueltos sobre pasto o tierra.,
+EIA-038,parcial,S1,sin cobertura,,Laboratorios Pesados: techo muy oscuro. Copas densas: el suelo casi no se ve desde arriba.,Salía rojo; se cambió a pardo oscuro.
+EIA-039,visible,S1,sin cobertura,,Edificio principal: azotea gris rosada con torres al norte. El extremo oriente sigue rojo. Laboratorios Pesados: techo muy oscuro. Árboles sueltos sobre pasto o tierra.,Salía anaranjada; se corrigió el tono y el tramo rojo. En 2019 toda la cubierta era roja. Salía rojo; se cambió a pardo oscuro.
+EIA-040,visible,S1,sin cobertura,,Edificio principal: azotea gris rosada con torres al norte. El extremo oriente sigue rojo. Laboratorios Pesados: techo muy oscuro. Árboles sueltos sobre pasto o tierra.,Salía anaranjada; se corrigió el tono y el tramo rojo. En 2019 toda la cubierta era roja. Salía rojo; se cambió a pardo oscuro.
+EIA-041,visible,S1,sin cobertura,,Laboratorios Pesados: techo muy oscuro. Árboles sueltos sobre pasto o tierra.,Salía rojo; se cambió a pardo oscuro.
+EIA-042,visible,S1,sin cobertura,,Edificio principal: azotea gris rosada con torres al norte. El extremo oriente sigue rojo. Laboratorios Pesados: techo muy oscuro.,Salía anaranjada; se corrigió el tono y el tramo rojo. En 2019 toda la cubierta era roja. Salía rojo; se cambió a pardo oscuro.
+EIA-043,visible,S1,sin cobertura,,Edificio principal: azotea gris rosada con torres al norte. El extremo oriente sigue rojo. Laboratorios Pesados: techo muy oscuro.,Salía anaranjada; se corrigió el tono y el tramo rojo. En 2019 toda la cubierta era roja. Salía rojo; se cambió a pardo oscuro.
+EIA-044,visible,S1,sin cobertura,,Edificio principal: azotea gris rosada con torres al norte. El extremo oriente sigue rojo. Árboles sueltos sobre pasto o tierra.,Salía anaranjada; se corrigió el tono y el tramo rojo. En 2019 toda la cubierta era roja.
+EIA-045,visible,S1,sin cobertura,,Árboles sueltos sobre pasto o tierra.,
+EIA-046,visible,S1,sin cobertura,,Estacionamiento de asfalto oscuro con rayas amarillas y árboles entre filas. Árboles sueltos sobre pasto o tierra.,El piso salía claro; se cambió a asfalto.
+EIA-047,visible,S1,sin cobertura,,Edificio principal: azotea gris rosada con torres al norte. El extremo oriente sigue rojo. Árboles sueltos sobre pasto o tierra.,Salía anaranjada; se corrigió el tono y el tramo rojo. En 2019 toda la cubierta era roja.
+EIA-048,visible,S1,parcial,E1,Edificio principal: azotea gris rosada con torres al norte. El extremo oriente sigue rojo. Árboles sueltos sobre pasto o tierra.,Salía anaranjada; se corrigió el tono y el tramo rojo. En 2019 toda la cubierta era roja.
+EIA-049,visible,S1,sin cobertura,,Estacionamiento de asfalto oscuro con rayas amarillas y árboles entre filas.,El piso salía claro; se cambió a asfalto.
+EIA-050,visible,S1,sin cobertura,,Estacionamiento de asfalto oscuro con rayas amarillas y árboles entre filas. Árboles sueltos sobre pasto o tierra.,El piso salía claro; se cambió a asfalto.
+EIA-051,visible,S3,sin cobertura,,Árboles sueltos sobre pasto o tierra.,
+EIA-052,visible,S3,sin cobertura,,Canchas de básquetbol verdes con zonas anaranjadas y orilla morada.,Salían celestes; se pusieron verdes. Pendiente: las zonas de color.
+EIA-053,visible,S3,sin cobertura,,Canchas de básquetbol verdes con zonas anaranjadas y orilla morada.,Salían celestes; se pusieron verdes. Pendiente: las zonas de color.
+EIA-054,visible,S3,sin cobertura,,Canchas de básquetbol verdes con zonas anaranjadas y orilla morada. Árboles sueltos sobre pasto o tierra.,Salían celestes; se pusieron verdes. Pendiente: las zonas de color.
+EIA-055,visible,S2,sin cobertura,,Árboles sueltos sobre pasto o tierra.,
+EIA-056,visible,S2,sin cobertura,,Árboles sueltos sobre pasto o tierra.,
+EIA-057,visible,S2,sin cobertura,,Árboles sueltos sobre pasto o tierra.,
+EIA-058,visible,S2,sin cobertura,,"Laboratorio de Hidráulica: láminas rosadas, con una amarilla y otra azul al oriente.",Salía rojo; se corrigió el tono y se añadieron las dos láminas.
+EIA-059,visible,S2,sin cobertura,,Estacionamiento de asfalto oscuro con rayas amarillas y árboles entre filas.,El piso salía claro; se cambió a asfalto.
+EIA-060,visible,S2,sin cobertura,,Árboles sueltos sobre pasto o tierra.,
+EIA-061,visible,S2,sin cobertura,,Estacionamiento de asfalto oscuro con rayas amarillas y árboles entre filas. Árboles sueltos sobre pasto o tierra.,El piso salía claro; se cambió a asfalto.
+EIA-062,visible,S2,sin cobertura,,Estacionamiento de asfalto oscuro con rayas amarillas y árboles entre filas.,El piso salía claro; se cambió a asfalto.
+EIA-063,visible,S2,sin cobertura,,"Gobierno: cuerpo bajo y muy largo, que sigue hacia el oriente hasta el auditorio. Árboles sueltos sobre pasto o tierra.","El modelo sólo tenía el tramo poniente; se añadió el ala oriente, de largo estimado. Pendiente: confirmar su planta."
+EIA-064,visible,S2,sin cobertura,,Cafetería: techo claro de cuatro aguas. Edificio principal: azotea gris rosada con torres al norte. El extremo oriente sigue rojo. Árboles sueltos sobre pasto o tierra.,Salía anaranjada; se corrigió el tono y el tramo rojo. En 2019 toda la cubierta era roja.
+EIA-065,visible,S2,sin cobertura,,"Cafetería: techo claro de cuatro aguas. Gobierno: cuerpo bajo y muy largo, que sigue hacia el oriente hasta el auditorio. Edificio principal: azotea gris rosada con torres al norte. El extremo oriente sigue rojo. Árboles sueltos sobre pasto o tierra.","El modelo sólo tenía el tramo poniente; se añadió el ala oriente, de largo estimado. Pendiente: confirmar su planta. Salía anaranjada; se corrigió el tono y el tramo rojo. En 2019 toda la cubierta era roja."
+EIA-066a,visible,S2,sin cobertura,,"Suelo despejado: pasto, andador o pavimento, sin construcciones.",
+EIA-066b,visible,S2,sin cobertura,,"Suelo despejado: pasto, andador o pavimento, sin construcciones.",
+EIA-066c,visible,S2,sin cobertura,,"Gobierno: cuerpo bajo y muy largo, que sigue hacia el oriente hasta el auditorio.","El modelo sólo tenía el tramo poniente; se añadió el ala oriente, de largo estimado. Pendiente: confirmar su planta."
+EIA-066d,visible,S2,sin cobertura,,"Gobierno: cuerpo bajo y muy largo, que sigue hacia el oriente hasta el auditorio. Ala larga de Gobierno, con tragaluces.","El modelo sólo tenía el tramo poniente; se añadió el ala oriente, de largo estimado. Pendiente: confirmar su planta. Se añadió, de largo estimado. Pendiente: confirmar su planta."
+EIA-067a,visible,S2,sin cobertura,,"Gobierno: cuerpo bajo y muy largo, que sigue hacia el oriente hasta el auditorio.","El modelo sólo tenía el tramo poniente; se añadió el ala oriente, de largo estimado. Pendiente: confirmar su planta."
+EIA-067b,visible,S2,sin cobertura,,"Gobierno: cuerpo bajo y muy largo, que sigue hacia el oriente hasta el auditorio.","El modelo sólo tenía el tramo poniente; se añadió el ala oriente, de largo estimado. Pendiente: confirmar su planta."
+EIA-067c,visible,S2,sin cobertura,,Edificio principal: azotea gris rosada con torres al norte. El extremo oriente sigue rojo.,Salía anaranjada; se corrigió el tono y el tramo rojo. En 2019 toda la cubierta era roja.
+EIA-067d,visible,S2,sin cobertura,,Edificio principal: azotea gris rosada con torres al norte. El extremo oriente sigue rojo. Árboles sueltos sobre pasto o tierra.,Salía anaranjada; se corrigió el tono y el tramo rojo. En 2019 toda la cubierta era roja.
+EIA-068,visible,S2,sin cobertura,,"Gobierno: cuerpo bajo y muy largo, que sigue hacia el oriente hasta el auditorio. Edificio principal: azotea gris rosada con torres al norte. El extremo oriente sigue rojo. Ala larga de Gobierno, con tragaluces. Árboles sueltos sobre pasto o tierra.","El modelo sólo tenía el tramo poniente; se añadió el ala oriente, de largo estimado. Pendiente: confirmar su planta. Salía anaranjada; se corrigió el tono y el tramo rojo. En 2019 toda la cubierta era roja. Se añadió, de largo estimado. Pendiente: confirmar su planta."
+EIA-069,visible,S2,parcial,E1,"Edificio principal: azotea gris rosada con torres al norte. El extremo oriente sigue rojo. Pasillo techado que va del estacionamiento al Edificio principal, de cubierta gris rosada. Árboles sueltos sobre pasto o tierra.",Salía anaranjada; se corrigió el tono y el tramo rojo. En 2019 toda la cubierta era roja. La cubierta era roja; se cambió el tono.
+EIA-070,visible,S2,sin cobertura,,"Pasillo techado que va del estacionamiento al Edificio principal, de cubierta gris rosada. Árboles sueltos sobre pasto o tierra.",La cubierta era roja; se cambió el tono.
+EIA-071,visible,S2,sin cobertura,,Estacionamiento de asfalto oscuro con rayas amarillas y árboles entre filas.,El piso salía claro; se cambió a asfalto.
+EIA-072,visible,S2,parcial,E1,Edificio principal: azotea gris rosada con torres al norte. El extremo oriente sigue rojo. Árboles sueltos sobre pasto o tierra.,Salía anaranjada; se corrigió el tono y el tramo rojo. En 2019 toda la cubierta era roja.
+EIA-073,visible,S2,sin cobertura,,Edificio principal: azotea gris rosada con torres al norte. El extremo oriente sigue rojo. Árboles sueltos sobre pasto o tierra.,Salía anaranjada; se corrigió el tono y el tramo rojo. En 2019 toda la cubierta era roja.
+EIA-074,visible,S2,sin cobertura,,Estacionamiento de asfalto oscuro con rayas amarillas y árboles entre filas. Árboles sueltos sobre pasto o tierra.,El piso salía claro; se cambió a asfalto.
+EIA-075,visible,S2,sin cobertura,,Estacionamiento de asfalto oscuro con rayas amarillas y árboles entre filas.,El piso salía claro; se cambió a asfalto.
+EIA-076,visible,S2,sin cobertura,,Estacionamiento de asfalto oscuro con rayas amarillas y árboles entre filas.,El piso salía claro; se cambió a asfalto.
+EIA-077,visible,S2,parcial,C1,"Construcción pequeña entre árboles, sin uso claro. Árboles sueltos sobre pasto o tierra.",
+EIA-078,visible,S2,parcial,C1,Árboles sueltos sobre pasto o tierra.,
+EIA-079,visible,S2,sin cobertura,,"Ala larga de Gobierno, con tragaluces.","Se añadió, de largo estimado. Pendiente: confirmar su planta."
+EIA-080,visible,S2,sin cobertura,,"Construcción pequeña entre árboles, sin uso claro. Ala larga de Gobierno, con tragaluces.","Se añadió, de largo estimado. Pendiente: confirmar su planta."
+EIA-081,visible,S2,sin cobertura,,Árboles sueltos sobre pasto o tierra.,
+EIA-082,visible,S2,sin cobertura,,"Edificio principal: azotea gris rosada con torres al norte. El extremo oriente sigue rojo. Construcción pequeña entre árboles, sin uso claro. Explanada de adoquín pardo con árboles y un pasillo techado en su orilla poniente. Árboles sueltos sobre pasto o tierra.","Salía anaranjada; se corrigió el tono y el tramo rojo. En 2019 toda la cubierta era roja. Se corrigió el piso y se añadió el pasillo, de trazo aproximado."
+EIA-083,visible,S2,sin cobertura,,"Edificio principal: azotea gris rosada con torres al norte. El extremo oriente sigue rojo. Construcción pequeña entre árboles, sin uso claro. Explanada de adoquín pardo con árboles y un pasillo techado en su orilla poniente. Árboles sueltos sobre pasto o tierra.","Salía anaranjada; se corrigió el tono y el tramo rojo. En 2019 toda la cubierta era roja. Se corrigió el piso y se añadió el pasillo, de trazo aproximado."
+EIA-084a,visible,S2,sin cobertura,,Edificio principal: azotea gris rosada con torres al norte. El extremo oriente sigue rojo. Árboles sueltos sobre pasto o tierra.,Salía anaranjada; se corrigió el tono y el tramo rojo. En 2019 toda la cubierta era roja.
+EIA-084b,visible,S2,sin cobertura,,Edificio principal: azotea gris rosada con torres al norte. El extremo oriente sigue rojo.,Salía anaranjada; se corrigió el tono y el tramo rojo. En 2019 toda la cubierta era roja.
+EIA-084c,visible,S2,sin cobertura,,Explanada de adoquín pardo con árboles y un pasillo techado en su orilla poniente.,"Se corrigió el piso y se añadió el pasillo, de trazo aproximado."
+EIA-084d,visible,S2,sin cobertura,,Explanada de adoquín pardo con árboles y un pasillo techado en su orilla poniente.,"Se corrigió el piso y se añadió el pasillo, de trazo aproximado."
+EIA-085,visible,S2,sin cobertura,,Estacionamiento de asfalto oscuro con rayas amarillas y árboles entre filas. Explanada de adoquín pardo con árboles y un pasillo techado en su orilla poniente. Árboles sueltos sobre pasto o tierra.,"El piso salía claro; se cambió a asfalto. Se corrigió el piso y se añadió el pasillo, de trazo aproximado."
+EIA-086a,parcial,S2,sin cobertura,,Explanada de adoquín pardo con árboles y un pasillo techado en su orilla poniente. Copas densas: el suelo casi no se ve desde arriba.,"Se corrigió el piso y se añadió el pasillo, de trazo aproximado."
+EIA-086b,parcial,S2,sin cobertura,,Explanada de adoquín pardo con árboles y un pasillo techado en su orilla poniente. Copas densas: el suelo casi no se ve desde arriba.,"Se corrigió el piso y se añadió el pasillo, de trazo aproximado."
+EIA-086c,parcial,S2,sin cobertura,,Explanada de adoquín pardo con árboles y un pasillo techado en su orilla poniente. Copas densas: el suelo casi no se ve desde arriba.,"Se corrigió el piso y se añadió el pasillo, de trazo aproximado."
+EIA-086d,parcial,S2,sin cobertura,,Explanada de adoquín pardo con árboles y un pasillo techado en su orilla poniente. Copas densas: el suelo casi no se ve desde arriba.,"Se corrigió el piso y se añadió el pasillo, de trazo aproximado."
+EIA-087a,visible,S2,sin cobertura,,Explanada de adoquín pardo con árboles y un pasillo techado en su orilla poniente. Árboles sueltos sobre pasto o tierra.,"Se corrigió el piso y se añadió el pasillo, de trazo aproximado."
+EIA-087b,visible,S4,sin cobertura,,Explanada de adoquín pardo con árboles y un pasillo techado en su orilla poniente.,"Se corrigió el piso y se añadió el pasillo, de trazo aproximado."
+EIA-087c,visible,S2,sin cobertura,,Explanada de adoquín pardo con árboles y un pasillo techado en su orilla poniente. Árboles sueltos sobre pasto o tierra.,"Se corrigió el piso y se añadió el pasillo, de trazo aproximado."
+EIA-087d,visible,S4,sin cobertura,,Explanada de adoquín pardo con árboles y un pasillo techado en su orilla poniente.,"Se corrigió el piso y se añadió el pasillo, de trazo aproximado."
+EIA-088,parcial,S4,sin cobertura,,Copas densas: el suelo casi no se ve desde arriba.,
+EIA-089,visible,S4,sin cobertura,,Cafetería pequeña de techo rojo. Edificio principal: azotea gris rosada con torres al norte. El extremo oriente sigue rojo. Árboles sueltos sobre pasto o tierra.,Se corrigió el tono. Salía anaranjada; se corrigió el tono y el tramo rojo. En 2019 toda la cubierta era roja.
+EIA-090,visible,S4,sin cobertura,,"Techo claro y alargado, que Google Maps nombra como gimnasio.",
+EIA-091,visible,S4,sin cobertura,,"Gestión Escolar: techo rojo en forma de L, con un patio. Terreno de tierra y pasto seco, sin rayas visibles. Árboles sueltos sobre pasto o tierra.",Se oscureció el rojo. Pendiente: el modelo lo dibuja como rectángulo completo. Salía como cancha celeste; se cambió a tierra.
+EIA-092,visible,S4,sin cobertura,,"Gestión Escolar: techo rojo en forma de L, con un patio.",Se oscureció el rojo. Pendiente: el modelo lo dibuja como rectángulo completo.
+EIA-093,visible,S4,sin cobertura,,"Gestión Escolar: techo rojo en forma de L, con un patio. Terreno de tierra y pasto seco, sin rayas visibles. Árboles sueltos sobre pasto o tierra.",Se oscureció el rojo. Pendiente: el modelo lo dibuja como rectángulo completo. Salía como cancha celeste; se cambió a tierra.
+EIA-094,visible,S4,sin cobertura,,"Techo claro y alargado, que Google Maps nombra como gimnasio.",
+EIA-095,visible,S4,sin cobertura,,"Terreno de tierra y pasto seco, sin rayas visibles. Árboles sueltos sobre pasto o tierra.",Salía como cancha celeste; se cambió a tierra.
+EIA-096,parcial,S4,sin cobertura,,"Terreno de tierra y pasto seco, sin rayas visibles. Copas densas: el suelo casi no se ve desde arriba.",Salía como cancha celeste; se cambió a tierra.
+EIA-097,visible,S4,sin cobertura,,"Suelo despejado: pasto, andador o pavimento, sin construcciones.",
+EIA-098,visible,S4,sin cobertura,,C.A.E.: azotea gris rosada. Árboles sueltos sobre pasto o tierra.,El techo salía de otro tono; se cambió a gris rosado.
+EIA-099,visible,S4,sin cobertura,,C.A.E.: azotea gris rosada. Árboles sueltos sobre pasto o tierra.,El techo salía de otro tono; se cambió a gris rosado.
+EIA-100,visible,S4,sin cobertura,,C.A.E.: azotea gris rosada. Árboles sueltos sobre pasto o tierra.,El techo salía de otro tono; se cambió a gris rosado.

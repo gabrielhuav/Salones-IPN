@@ -1,6 +1,8 @@
 {
  "fuente": "Plano oficial de instalaciones de la ESIA Zacatenco, colocado sobre las huellas con una semejanza ajustada a cinco edificios (error medio de unos 5 m). Las huellas son de OpenStreetMap y, donde OSM no traza nada, de Microsoft ML Buildings. De Google Maps no queda ningún nombre ni medida.",
  "urlFuente": "https://www.esiaz.ipn.mx/conocenos/instalaciones.html",
+ "tonos": {"estacionamiento": "#696c6f", "servicio": "#74777a"},
+ "tonosSuperficies": {"croquis/cancha-norte-1": "#7c9c84", "croquis/cancha-norte-2": "#7c9c84", "croquis/cancha-oriente": "#a89b78", "croquis/explanada-principal": "#9a8a80", "croquis/explanada-posgrado": "#aaa698"},
  "edificios": [
   {
    "id": "edificio-principal",

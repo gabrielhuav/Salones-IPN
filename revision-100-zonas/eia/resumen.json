@@ -1,0 +1,19 @@
+{
+  "escuela": "ESIA Zacatenco",
+  "base": 100,
+  "zonas": 124,
+  "satelite": {
+    "visible": 112,
+    "parcial": 12,
+    "dudosa": 0,
+    "sin cobertura": 0
+  },
+  "street_view": {
+    "visible": 0,
+    "parcial": 5,
+    "dudosa": 0,
+    "sin cobertura": 119
+  },
+  "corregidas": 94,
+  "pendientes": 16
+}

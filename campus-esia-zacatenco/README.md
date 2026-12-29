@@ -2,6 +2,8 @@
 
 Mapa de la Escuela Superior de Ingeniería y Arquitectura, en la manzana entre las avenidas Luis Enrique Erro, Juan de Dios Bátiz y Miguel Bernard.
 
+La [revisión de 124 zonas](../revision-100-zonas/eia/registro.csv) del 29 de diciembre de 2026 comparó el modelo con la vista satelital de Google Maps y con Street View donde lo hay, sólo para mirar. De ahí salen los tonos de techos y pisos, la terraza de la biblioteca, el pasillo de la explanada y el largo del ala oriente de Gobierno, todos aproximados.
+
 ## De dónde sale cada cosa
 
 | Elemento | Fuente |

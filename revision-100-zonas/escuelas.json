@@ -227,5 +227,103 @@
         "radio": 14
       }
     ]
+  },
+  "EIA": {
+    "nombre": "ESIA Zacatenco",
+    "carpeta": "campus-esia-zacatenco",
+    "importantes": [
+      {
+        "nombre": "Explanada principal",
+        "centro": [
+          82,
+          115
+        ],
+        "radio": 24
+      },
+      {
+        "nombre": "Edificio de Gobierno",
+        "centro": [
+          7,
+          36
+        ],
+        "radio": 20
+      },
+      {
+        "nombre": "Explanada de Posgrado",
+        "centro": [
+          -75,
+          -108
+        ],
+        "radio": 22
+      },
+      {
+        "nombre": "Biblioteca",
+        "centro": [
+          -215,
+          60
+        ],
+        "radio": 18
+      }
+    ]
+  },
+  "ENZ": {
+    "nombre": "ENCB Zacatenco",
+    "carpeta": "campus-encb-zacatenco",
+    "importantes": [
+      {
+        "nombre": "Entrada principal",
+        "centro": [
+          -72,
+          134
+        ],
+        "radio": 18
+      },
+      {
+        "nombre": "Plancha de usos múltiples",
+        "centro": [
+          8,
+          -19
+        ],
+        "radio": 18
+      },
+      {
+        "nombre": "Aulas provisionales",
+        "centro": [
+          58,
+          -60
+        ],
+        "radio": 20
+      },
+      {
+        "nombre": "Cafetería y palapas",
+        "centro": [
+          4,
+          108
+        ],
+        "radio": 16
+      }
+    ]
+  },
+  "UPM": {
+    "nombre": "UPIEM",
+    "carpeta": "campus-upiem",
+    "importantes": [
+      {
+        "nombre": "Acceso",
+        "centro": [
+          -34,
+          42
+        ],
+        "radio": 9
+      },
+      {
+        "nombre": "Patio",
+        "centro": [
+          33,
+          -10
+        ],
+        "radio": 8
+      }
+    ]
   }
 }
