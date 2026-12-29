@@ -1,28 +1,28 @@
 {
  "edificios": {
   "edificio-2": [
-   "Edificio 2: techo rojo vino oscuro, con cuerpos salientes del mismo tono al norte.",
-   "Salía beige; se puso rojo vino."
+   "Edificio 2: techo rojo vino oscuro, con cuerpos salientes del mismo tono al norte. En fotos de Bing, el ladrillo de los testeros es ocre y las persianas son pardas.",
+   "Salía beige; se puso rojo vino. También se corrigió el tono del ladrillo y de las persianas."
   ],
   "edificio-3": [
-   "Edificio 3: techo rojo vino oscuro, con cuerpos salientes del mismo tono al norte.",
-   "Salía beige; se puso rojo vino."
+   "Edificio 3: techo rojo vino oscuro, con cuerpos salientes del mismo tono al norte. En fotos de Bing, el ladrillo de los testeros es ocre y las persianas son pardas.",
+   "Salía beige; se puso rojo vino. También se corrigió el tono del ladrillo y de las persianas."
   ],
   "edificio-4": [
-   "Edificio 4: techo rojo vino oscuro, con cuerpos salientes del mismo tono al norte.",
-   "Salía beige; se puso rojo vino."
+   "Edificio 4: techo rojo vino oscuro, con cuerpos salientes del mismo tono al norte. En fotos de Bing, el ladrillo de los testeros es ocre y las persianas son pardas.",
+   "Salía beige; se puso rojo vino. También se corrigió el tono del ladrillo y de las persianas."
   ],
   "edificio-5": [
    "Edificio 5: techo rojo vino oscuro, con cuerpos salientes del mismo tono al norte.",
    "Salía anaranjado; se puso rojo vino."
   ],
   "edificio-1": [
-   "Edificio 1: techo rojo vino oscuro con paneles solares en la mitad poniente.",
-   "Salía anaranjado; se puso rojo vino."
+   "Edificio 1: techo rojo vino oscuro con paneles solares en la mitad poniente. En fotos de Bing, el ladrillo de los testeros es ocre y las persianas son pardas.",
+   "Salía anaranjado; se puso rojo vino. También se corrigió el tono del ladrillo y de las persianas."
   ],
   "edificio-z1": [
-   "Edificio Z: azotea gris rosada, con tramos rojizos donde llegan los pasos techados.",
-   "El techo salía salmón o beige; se cambió a gris rosado."
+   "Edificio Z, tramo 1: azotea gris rosada con una franja rojiza, un domo blanco y mástiles.",
+   "Se cambió el tono y se añadieron el domo, la franja y los mástiles."
   ],
   "edificio-z2": [
    "Edificio Z: azotea gris rosada, con tramos rojizos donde llegan los pasos techados.",
@@ -47,12 +47,12 @@
    "Salía anaranjado; se oscureció."
   ],
   "cafeteria-2": [
-   "Cafetería 2: cubierta clara sobre una plancha rojiza.",
-   "Se añadió la plancha rojiza, de tamaño estimado."
+   "Cafetería 2: techo rojo con una velaria blanca encima, cobertizo azulado al poniente, toldo claro al sur y una carpa pequeña al oriente, sobre piso de concreto.",
+   "Tenía una plancha roja en el suelo; se quitó y se añadieron la velaria, los toldos, la carpa y el piso."
   ],
   "cafeteria-3": [
-   "Cafetería 3: cubierta clara sobre una plancha rojiza.",
-   "Salía gris verdosa; se puso clara y se añadió la plancha, de tamaño estimado."
+   "Cafetería 3: techo rojo grande y plano con una velaria blanca encima, sobre piso de concreto con luminarias blancas.",
+   "Tenía una plancha roja en el suelo; se quitó y se añadieron el techo, la velaria y el piso."
   ],
   "cafeteria-4": [
    "Cafetería 4: techo rojo pardo con bordes blancos.",
@@ -163,8 +163,8 @@
     ]
    ],
    "nota": [
-    "Patio de concreto gris con rayas pintadas que parecen canchas.",
-    "Se oscureció el piso. Pendiente: confirmar si son canchas para pintar las rayas."
+    "Patio de losas de concreto con juntas, una caseta blanca de agua, un seto y, según fotos de Bing, un monolito blanco con marco de mosaico verde y el escudo.",
+    "No son canchas. Se añadieron las juntas, la caseta, el seto y el monolito, de lugar y medidas estimados."
    ]
   },
   {
@@ -192,7 +192,38 @@
     -18,
     -142
    ],
-   "nota": "Seis carpas blancas junto al Edificio 5. El modelo ya las tiene."
+   "nota": [
+    "Seis módulos blancos con techo de lámina a dos aguas junto al Edificio 5.",
+    "Eran carpas en punta; se rehicieron como módulos con dos aguas."
+   ],
+   "poligono": [
+    [
+     -37,
+     -155
+    ],
+    [
+     0,
+     -149
+    ],
+    [
+     -3,
+     -128
+    ],
+    [
+     -38,
+     -133
+    ]
+   ]
+  },
+  {
+   "punto": [
+    -40,
+    95
+   ],
+   "nota": [
+    "En fotos de Bing hay un letrero blanco con las letras ESIME en verde y las letras #YO ❤ ESIME sobre un montículo. No se ve en qué jardín están.",
+    "Pendiente: saber dónde están las letras para dibujarlas."
+   ]
   }
  ],
  "arbolado": "Copas densas: el suelo casi no se ve desde arriba.",

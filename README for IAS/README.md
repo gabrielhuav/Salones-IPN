@@ -36,7 +36,7 @@ Satélite y Street View se anotan por separado. No se da por vista una zona que 
 
 1. Leer sus fuentes, su registro anterior y sus pendientes.
 2. Partir el predio en zonas de igual superficie y subdividir las importantes.
-3. Recorrer las zonas en satélite y luego en Street View. Anotar vista, fecha de la imagen, estado y diferencia con el modelo.
+3. Recorrer las zonas en satélite y luego en Street View. Anotar vista, fecha de la imagen, estado y diferencia con el modelo. En lo importante (entrada, plaza, fachada principal, cafeterías, biblioteca y edificios que identifican a la escuela), acercarse al máximo y buscar fotos.
 4. Corregir sólo lo que mejora. Conservar identificadores, georreferencia, barda y árboles ilustrativos.
 5. Comparar antes y después con las mismas cámaras.
 6. Actualizar `FUENTES.md`, el registro de zonas, `MEMORIA_COMPARTIDA.md` y esta guía.
@@ -55,6 +55,10 @@ Todo está en `revision-100-zonas/`.
 `malla.mjs` lee el formato de ESCOM (`campus_editado.json`) y el de las demás escuelas (`maqueta.json`).
 
 En las escuelas del generador, el registro se redacta por elementos. `notas.json` guarda lo que se vio de cada edificio, andador y superficie, y `node revision-100-zonas/redactar.mjs EQE` lo reparte en `registro.csv`. Lo particular de una zona va en `zonas`. El estado del suelo (visible o parcial) sale de la cobertura de árboles que ya trae el modelo. Bastan cuatro vistas de satélite de 253 m de alto por escuela; las zonas se comparan sobre esas vistas, no con una toma por zona.
+
+Esas cuatro vistas no alcanzan para lo importante. Ahí se abre `https://www.google.com/maps/@LAT,LON,60m/data=!3m1!1e3`, que abarca 63 m y deja ver toldos, velarias, juntas del piso, domos y formas de techo que a 253 m parecen manchas. También se busca la escuela en Bing Imágenes, porque Google Imágenes suele pedir verificación, y se compara la foto con una captura del modelo desde el mismo punto. Las vistas y búsquedas se anotan en `vistas.json` (`satelite` y `fotos`). Ninguna imagen se guarda.
+
+`resumen.json` separa las zonas corregidas en `corregidas_forma` (se añadió, quitó, abrió, movió o rehízo algo) y `corregidas_solo_tono`. Al informar hay que dar los dos números.
 
 Los tonos de techo se ponen a ojo en `referencia-aerea.json` (`azoteas`) y el del asfalto en `correspondencia.json` (`tonos`, o `tonosSuperficies` para una superficie concreta). El visor aclara y satura: conviene elegir un tono más oscuro y apagado que el que se busca.
 
@@ -93,8 +97,8 @@ La lista completa está en [ci.yml](../.github/workflows/ci.yml).
 | Escuela | Estado | Registro |
 |---|---|---|
 | ESCOM | 130 zonas revisadas. Satélite: 85 visibles, 39 parciales y 6 dudosas. Street View y esferas: 18 visibles, 19 parciales y 93 sin cobertura. 19 zonas con pendientes. | [Atlas](../revision-100-zonas/esc/index.html) · [Fuentes](../campus-escom/FUENTES.md#revisión-de-100-zonas-29-de-diciembre-de-2026) |
-| ESIQIE | 127 zonas. Satélite: 84 visibles y 43 parciales. Street View: sin cobertura. 1 con pendientes. | [Atlas](../revision-100-zonas/eqe/index.html) |
-| ESIME Zacatenco | 121 zonas. Satélite: 115 visibles y 6 parciales. Street View: 2 visibles y 3 parciales, desde la avenida IPN. 7 con pendientes. | [Atlas](../revision-100-zonas/emz/index.html) |
+| ESIQIE | 127 zonas. Satélite: 84 visibles y 43 parciales. Street View: sin cobertura. Fotos de Bing en lo importante. Sin pendientes. | [Atlas](../revision-100-zonas/eqe/index.html) |
+| ESIME Zacatenco | 121 zonas. Satélite: 115 visibles y 6 parciales. Street View: 2 visibles y 3 parciales, desde la avenida IPN. Fotos de Bing en lo importante. 4 con pendientes. | [Atlas](../revision-100-zonas/emz/index.html) |
 | ESIT | 139 zonas. Satélite: 126 visibles, 13 parciales. Street View: sin cobertura. 10 con pendientes. | [Atlas](../revision-100-zonas/eit/index.html) |
 | ESFM | 124 zonas. Satélite: 86 visibles, 38 parciales. Street View: 3 visibles y 3 parciales. 22 con pendientes. | [Atlas](../revision-100-zonas/efm/index.html) |
 | ESIA Zacatenco | 124 zonas. Satélite: 112 visibles, 12 parciales. Street View: 0 visibles y 5 parciales. 16 con pendientes. | [Atlas](../revision-100-zonas/eia/index.html) |
@@ -111,10 +115,9 @@ La lista completa está en [ci.yml](../.github/workflows/ci.yml).
 
 ### Pendientes de ESIQIE y ESIME Zacatenco
 
-- ESIME: el patio al sur del Edificio 1 tiene rayas que parecen canchas. Falta confirmarlo para pintarlas.
+- ESIME: el letrero ESIME y las letras #YO ❤ ESIME se ven en fotos, pero falta saber en qué jardín están.
 - ESIME: hay techos claros pequeños entre Pesados 1 y 2, y una torre gris junto a la caseta de la avenida. No se dibujan.
 - ESIME: un letrero de la avenida llama Puerta 5 a la entrada de autos.
-- ESIQIE: la Cafetería 6 tiene techo de cuatro aguas y el modelo lo lleva plano.
 - Street View no entra a las calles interiores de Zacatenco.
 
 ### Pendientes de ESIT y ESFM

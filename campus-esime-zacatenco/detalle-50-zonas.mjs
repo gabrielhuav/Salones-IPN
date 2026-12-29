@@ -12,6 +12,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {proyeccion, puntoEnAnillo} from '../generador-planteles/geometria.mjs';
+import {dosAguas} from '../generador-planteles/piezas-fachada.mjs';
 
 const aqui = path.dirname(fileURLToPath(import.meta.url));
 const osm = JSON.parse(await fs.readFile(path.join(aqui, 'osm.json'), 'utf8'));
@@ -31,7 +32,7 @@ const F = {
 const N = 3.4, H = 4 * N;
 const materiales = {
   acero: {nombre: 'Estructura_oscura', color: '#434b5a', roughness: 0.7},
-  ladrillo: {nombre: 'Testero_ladrillo', color: '#94614f', textura: 'ladrillo'},
+  ladrillo: {nombre: 'Testero_ladrillo', color: '#a9775a', textura: 'ladrillo'},
   crema: {nombre: 'Muro_tabique_crema', color: '#cdbd96', textura: 'ladrillo'},
   naveLadrillo: {nombre: 'Muro_nave', color: '#7b5146', textura: 'ladrillo'},
   remate: {nombre: 'Remate', color: '#dedcd5'},
@@ -39,7 +40,7 @@ const materiales = {
   muro: {nombre: 'Muro', color: '#cbc6b8'},
   vidrio: {nombre: 'Ventanas', color: '#5a6b76', roughness: 0.3},
   vidrioClaro: {nombre: 'Cancel_transparente', color: '#8fa6b0', roughness: 0.15, opacidad: 0.32, sinSombra: true},
-  lama: {nombre: 'Persiana_lama', color: '#e7e2d4'},
+  lama: {nombre: 'Persiana_lama', color: '#b3a999'},
   toldo: {nombre: 'Parasol_toldo', color: '#d9d1b8'},
   domo: {nombre: 'Cubierta_curva', color: '#b8ae93', roughness: 0.55},
   plafon: {nombre: 'Plafon', color: '#e9e6dd'},
@@ -78,6 +79,9 @@ const materiales = {
   barro: {nombre: 'Maceta_barro', color: '#b06a3c'},
   sombrilla: {nombre: 'Sombrilla', color: '#8a2b3d'},
   sombrillaClara: {nombre: 'Sombrilla_clara', color: '#e9e4d6'},
+  lamina: {nombre: 'Cubierta_lamina', color: '#d3d5d3', roughness: 0.45, metalness: 0.2}, laminaNervio: {nombre: 'Nervadura_lamina', color: '#b2b7ba', roughness: 0.45, metalness: 0.2},
+  pisoPatio: {nombre: 'plaza_patio', color: '#a5a298', sinSombra: true}, junta: {nombre: 'Junta_patio', color: '#7f7d75', sinSombra: true}, monolito: {nombre: 'Monolito_blanco', color: '#e9e8e2'}, mosaicoVerde: {nombre: 'Mosaico_verde', color: '#2f7f63', roughness: 0.5}, bronce: {nombre: 'Relieve_bronce', color: '#7d6440', roughness: 0.45, metalness: 0.3},
+  chapaAzul: {nombre: 'Cubierta_azulada', color: '#8d9ba3', roughness: 0.5},
   carpa: {nombre: 'Carpa', color: '#f0eee8'},
   engrane: {nombre: 'Emblema_engrane', color: '#c9cdce', roughness: 0.45},
   engraneVerde: {nombre: 'Emblema_verde', color: '#2f8f78', roughness: 0.5},
@@ -469,9 +473,18 @@ for (const [id, w] of Object.entries(cafes)) {
   }
   grupo(`${id}-cuerpo`, {marco: M, edificio: id, clase: 'observado', fuente: [F.OSM, F.CR], que: `Volumen de la ${id.replace('cafeteria-', 'cafetería ')} en su huella`}, [['s', `azotea_${id}`, q, 0, h]]);
   const R = Math.max(...q.map(x => Math.hypot(...x))) + 3, mesas = [];
-  if (id !== 'cafeteria-4') { const lado = k => [Math.min(...q.map(x => x[k])) - 2.6, Math.max(...q.map(x => x[k])) + 2.6], [ua, ub] = lado(0), [va, vb] = lado(1); grupo(`${id}-plancha`, {marco: M, clase: 'observado', fuente: [F.V, 'tamaño estimado a partir de la huella de OSM'], que: 'Plancha rojiza alrededor de la cubierta clara de la cafetería'}, [['s', 'losaRoja', [[ua, va], [ub, va], [ub, vb], [ua, vb]], 0.17, 0.02]]); }
+  // Velaria de cuatro aguas: el faldón va en el marco de la cafetería y el cono de cuatro lados en uno girado 45°, para que queden alineados.
+  const faldon = (u, v, l, y, mat = 'carpa') => [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([a, b], i, e) => { const [c, d] = e[(i + 1) % 4]; return ['k', mat, u + a * l / 2, v + b * l / 2, y - 0.3, u + c * l / 2, v + d * l / 2, y - 0.3, 0.06, 0.3]; });
+  const conos = l => { const G = [M[0], M[1], M[2] + Math.PI / 4]; grupo(`${id}-velarias`, {marco: G, clase: 'observado', fuente: [F.V, 'tamaño y altura estimados'], que: 'Velarias blancas de cuatro aguas'}, l.map(([u, v, a, y, alto]) => ['t', 'carpa', ...aLocal(G, aMundo(M, u, v)), y, a * 0.707, 0.12, alto, 4])); };
+  const postes = (u, v, a, b, y) => ['c', 'acero', u - a / 2, v - b / 2, 0, 0.14, 0.14, y, [2, a, 1, 0, 2, b]];
+  if (id === 'cafeteria-2') grupo(`${id}-cubiertas`, {marco: M, clase: 'observado', fuente: [F.V, 'tamaño y altura estimados'], que: 'Velaria blanca sobre el techo rojo, cobertizo azulado al poniente, toldo claro al sur y carpa pequeña al oriente'}, [...faldon(-3.6, -1.4, 9, h + 0.35), ['c', 'chapaAzul', -12.4, -1.5, 2.85, 4.8, 10, 0.12], postes(-12.4, -1.5, 4.4, 9.6, 2.85), ['c', 'carpa', -4.2, 6.9, 2.9, 7, 3.4, 0.1], postes(-4.2, 7, 6.6, 3, 2.9), ...faldon(10.4, 4.2, 5.2, 3.2), postes(10.4, 4.2, 5, 5, 3)]), conos([[-3.6, -1.4, 9, h + 0.35, 2], [10.4, 4.2, 5.2, 3.2, 1.1]]);
+  if (id === 'cafeteria-3') { const [ua, ub, va, vb] = [-8.6, 9.6, -7.6, 11.2]; grupo(`${id}-cubiertas`, {marco: M, clase: 'observado', fuente: [F.V, 'tamaño y altura estimados'], que: 'Techo rojo plano, más grande que el cuerpo, con una velaria blanca de cuatro aguas encima'}, [['c', 'losaRoja', (ua + ub) / 2, (va + vb) / 2, 3.56, ub - ua, vb - va, 0.2], postes((ua + ub) / 2, (va + vb) / 2, ub - ua - 0.5, vb - va - 0.5, 3.5), ...faldon(-2.2, -0.6, 10.4, 4.1)]); conos([[-2.2, -0.6, 10.4, 4.1, 2.1]]); }
   for (let k = 0; k < 7; k++) { const a = -0.4 + k * 0.62, u = Math.cos(a) * R, v = Math.sin(a) * R; mesas.push(['t', 'metal', u, v, 0, 0.05, 0.05, 2.4, 6], ['t', k % 2 ? 'sombrilla' : 'sombrillaClara', u, v, 2.15, 1.45, 0.04, 0.6, 8], ['t', 'blanco', u, v, 0.7, 0.5, 0.5, 0.05, 10], ...[[0.85, 0], [-0.85, 0], [0, 0.85], [0, -0.85]].map(([x, y]) => ['c', 'metal', u + x, v + y, 0, 0.4, 0.4, 0.45])); }
   grupo(`${id}-terraza`, {marco: M, clase: 'ilustrativo', fuente: 'Sin foto; el croquis sólo dibuja su plancha', que: 'Barras, toldos, rótulo y mesas con sombrilla'}, [...S, ['r', id.replace('cafeteria-', 'CAFETERÍA '), 0, Math.max(...q.map(x => x[1])) + 1.55, 2.95, 4.5, 0.55, Math.PI / 2, '#741d3c', '#efe9da'], ['t', 'metal', 1, 0, h, 0.3, 0.38, 1.1, 8, [2, -3]], ...mesas]);
+  const piso = {'cafeteria-2': [-23, 18, -14.5, 13], 'cafeteria-3': [-19, 20, -11.5, 14.5]}[id];
+  if (piso) { const [a, b, c2, d] = piso; grupo(`${id}-explanada`, {marco: M, clase: 'observado', fuente: [F.V, 'contorno estimado'], que: 'Piso de concreto gris alrededor de la cafetería, con luminarias blancas de cuatro brazos'}, [['s', 'pisoPatio', [[a, c2], [b, c2], [b, d], [a, d]], 0.05, 0.06],
+    ...[[a + 4, 1], [b - 5, 2.5]].flatMap(([u, v]) => [['t', 'blanco', u, v, 0, 0.09, 0.07, 6, 8], ['c', 'blanco', u, v, 5.95, 2.2, 0.09, 0.09], ['c', 'blanco', u, v, 5.95, 0.09, 2.2, 0.09], ['c', 'lampara', u - 1, v, 5.85, 0.4, 0.4, 0.1, [2, 2]], ['c', 'lampara', u, v - 1, 5.85, 0.4, 0.4, 0.1, [1, 0, 1, 0, 2, 2]]])]);
+    for (const [u, v] of [[a + 9, c2 + 7], [a + 9, 4], [b - 8, c2 + 7], [b - 8, 4]]) { const [x, z] = aMundo(M, u, v); claros.push([x - 7, z - 7, x + 7, z + 7]); } }
   const cl = R + 1.6; claros.push([c[0] - cl, c[1] - cl, c[0] + cl, c[1] + cl]);
 }
 { // DAE: referencia, no es de ESIME
@@ -508,6 +521,11 @@ pasos.forEach((c, i) => {
   grupo(`andador-${c.osm.split('/')[1]}${pasos.filter((x, j) => x.osm === c.osm && j < i).length || ''}`, {clase: 'observado', fuente: [F.OSM, F.CR, F.T('fig. 2.6 (losas)')], que: 'Andador con pavimento de losas y guarnición'}, [['w', 'guarnicion', pts, ancho + 0.36, 0.142 + (i % 6) * 0.001], ['w', 'loseta', pts, ancho, 0.15 + (i % 9) * 0.0012]]);
 });
 
+{ // Azotea de Z1: domo blanco, franja rojiza y mástiles
+  const y = H + 0.12, r = [2.0, 2.4, 2.3, 1.7, 0.5]; grupo('edificio-z1-domo', {marco: [7.6, 75, 0.177], edificio: 'edificio-z1', clase: 'observado', fuente: [F.V, 'tamaño y altura estimados'], que: 'Domo blanco, franja rojiza y mástiles en la azotea de Z1'}, [
+    ['c', 'concreto', 0, 0, y, 2.6, 2.6, 0.7], ...[0, 1, 2, 3].map(i => ['t', 'carpa', 0, 0, y + 0.7 + i * 1.1, r[i], r[i + 1], 1.1, 16]), ['c', 'losaRoja', -4.2, 0, y, 2.6, 21, 0.06], ['t', 'metal', -6.4, 3, y, 0.05, 0.04, 3.2, 6, [2, 4.4, 1, 0, 3, 2.6]]]);
+}
+
 // ---------- mobiliario ----------
 { // Frente poniente del edificio 2: botes y rack de bicicletas
   const {M, W} = E[2]; grupo('edificio-2-frente', {marco: M, clase: 'observado', fuente: F.E2, que: 'Rack con bicicletas, botes de separación y murete en el acceso poniente del edificio 2'}, [
@@ -534,10 +552,25 @@ pasos.forEach((c, i) => {
     grupo(`patio-${n}-${m}`, {marco: M, clase: 'ilustrativo', fuente: ['paños de césped del croquis', 'posición del mobiliario supuesta'], que: `Setos, bancas y mesas de concreto en el patio entre los edificios ${n} y ${m}`}, S);
   }
 }
-{ // Módulos blancos del patio norte: ya registrados con Esri; se les da remate a cuatro aguas y cierre de faldones
-  const S = [], M = [-24.88, -152.78, 0.15];
-  for (const [x, z] of [[-29.95, -149], [-17.95, -147], [-5.95, -145], [-31.95, -137], [-19.95, -135], [-7.95, -133]]) { const [u, v] = aLocal(M, [x, z]); for (let a = 0; a < 4; a++) { const e = [[-1, -1], [1, -1], [1, 1], [-1, 1]]; const p = e[a], q = e[(a + 1) % 4]; S.push(['c', 'carpa', u + (p[0] + q[0]) * 2.2, v + (p[1] + q[1]) * 2.2, 3.0, p[1] === q[1] ? 9 : 0.06, p[1] === q[1] ? 0.06 : 9, 0.45]); } S.push(['p4', u, v]); }
-  grupo('patio-norte-modulos', {marco: M, clase: 'analogia', fuente: F.ESRI, que: 'Remate a cuatro aguas y faldón de los seis módulos blancos del patio norte'}, S.flatMap(p => p[0] === 'p4' ? [['t', 'carpa', p[1], p[2], 3.65, 4.6, 0.15, 1.5, 4]] : [p]));
+{ // Patio norte: seis módulos blancos con techo de lámina a dos aguas. La planta ya estaba registrada con Esri; muros y ventanas supuestos.
+  const S = [], M = [-24.88, -152.78, 0.15], l = 8.6;
+  for (const [x, z] of [[-29.95, -149], [-17.95, -147], [-5.95, -145], [-31.95, -137], [-19.95, -135], [-7.95, -133]]) {
+    const [u, v] = aLocal(M, [x, z]);
+    S.push(['c', 'panel', u, v, 0, l, l, 3.35], ...dosAguas({u0: u - l / 2, u1: u + l / 2, v0: v - l / 2, v1: v + l / 2}, {bajo: 3.42, alto: 4.5, techo: 'lamina', nervio: 'laminaNervio', muro: 'panel', vuelo: 0.25, paso: 0.95}));
+    for (const d of [-1, 1]) S.push(['c', 'vidrio', u + 0.9, v + d * (l / 2 + 0.03), 1.1, l - 2.6, 0.08, 1.2], ['c', 'acero', u, v + d * (l / 2 + 0.04), 3.1, l, 0.1, 0.2]);
+    S.push(['c', 'puerta', u - l / 2 + 1, v + l / 2 + 0.05, 0.05, 1.05, 0.1, 2.2]);
+  }
+  grupo('patio-norte-modulos', {marco: M, clase: 'observado', fuente: [F.V, F.ESRI, 'altura, muros y ventanas supuestos'], que: 'Seis módulos blancos con techo de lámina a dos aguas en el patio norte'}, S);
+}
+{ // Patio al sur del edificio 1: losas de concreto con juntas, purificadora de agua, seto y monolito con el escudo
+  const M = [-86.8, 133.71, Math.atan2(6.87, 45.48)], L = 45.9, W = 25.9;
+  grupo('patio-sur-juntas', {marco: M, clase: 'observado', fuente: [F.V, 'separación de juntas estimada'], que: 'Juntas entre las losas de concreto del patio; no son canchas'}, [['c', 'junta', L / 2, 1.6, 0.06, L, 0.05, 0.05, [1, 0, 1, 0, 9, 2.9]], ['c', 'junta', 1.5, W / 2, 0.06, 0.05, W, 0.05, [16, 2.9]]]);
+  grupo('patio-sur-purificadora', {marco: M, clase: 'observado', fuente: [F.V, 'medidas y altura estimadas'], que: 'Caseta blanca de la purificadora de agua sobre su plancha clara'}, [['c', 'concreto', 24, 17.2, 0.08, 7.4, 13, 0.14], ['c', 'panel', 24, 17.5, 0.2, 4.4, 6.2, 2.8], ['c', 'remate', 24, 17.5, 3, 4.8, 6.6, 0.18], ['c', 'puerta', 24, 14.36, 0.2, 1, 0.1, 2.1], ['r', 'PURIFICADORA', 24, 14.3, 2.65, 2.6, 0.32, -Math.PI / 2, '#23456b']]);
+  const u = 38, v = 17.6, rel = (a, b, y, h) => ['c', 'bronce', u + 0.36, v + a, y, 0.16, b, h];
+  grupo('patio-sur-monolito', {marco: M, clase: 'observado', fuente: ['Fotos de prensa del edificio 1 vistas en Bing, sólo para mirar', F.V, 'lugar y medidas estimados; el escudo se resume en un relieve'], que: 'Monolito blanco con marco de mosaico verde y relieve de bronce, junto al seto'}, [
+    ['c', 'monolito', u, v, 0, 0.6, 3.3, 5.2], ['c', 'mosaicoVerde', u + 0.02, v - 1.55, 0, 0.62, 0.32, 5.2, [1, 0, 1, 0, 2, 3.1]], ['c', 'mosaicoVerde', u + 0.02, v, 4.9, 0.62, 3.42, 0.32],
+    rel(0, 1.2, 1.9, 0.7), rel(0, 0.9, 2.6, 0.5), rel(0, 1.15, 3.1, 0.35), rel(-0.3, 0.3, 3.45, 0.75), rel(0.12, 0.35, 3.45, 0.55), rel(0, 0.8, 1.55, 0.35),
+    ['c', 'seto', 40.8, 16.5, 0, 1.3, 13, 1.05]]);
 }
 { // Estacionamiento oriente: cajones a los lados del vial interior de OSM (el croquis dibuja ahí el estacionamiento)
   const v = via('868861803'), lados = [[v[5], v[6], [-1, 1]], [v[17], v[18], [1]], [v[6], v[7], [-1, 1]]], anchoV = 2.7, copas = aerea.copas;

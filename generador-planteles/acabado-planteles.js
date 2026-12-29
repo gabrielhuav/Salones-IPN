@@ -66,6 +66,7 @@ const POR_NOMBRE_ESCOM = [
   [/^(Barda|Pilastras|Pretil_|Albardilla_|Zocalo_)/, 'concreto'],
   [/^(Lineas_cancha|Rayas_cajon|Eje_vial)$/, 'pintura'],
   [/^(Banqueta_|Guarnicion_|Base_asta|Bases_de_tinaco|Cubos_de_escalera|Caseta_cuerpo|Caseta_techo|Marquesinas)/, 'concreto'],
+  [/^(Detalle_)?(Cubierta_(andador_roja|nave|nave_parda|anexo_roja|lamina|lamina_crema|teja_roja|rosada|azulada|gris)|Nervadura_)/, 'pintura'], // techos lisos: sin esto salían con tabique rayado
   [/^(Tinacos|Bancas_|Botes_|Pluma_|Postes_luminaria|Brazos_luminaria|Puertas_de_acceso|Aviones_|Paneles_solares)/, 'pintura'],
 ];
 const hsl = {h: 0, s: 0, l: 0};
