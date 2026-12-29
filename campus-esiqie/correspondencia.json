@@ -2,6 +2,7 @@
  "fuente": "Directorio oficial de la ESIQIE (mayo de 2026) para los usos, y nombres de OpenStreetMap para los edificios 6, 7 y 8, la biblioteca, las cafeterías y los laboratorios. Todas las huellas son de OSM.",
  "urlFuente": "https://www.ipn.mx/assets/files/esiqie/docs/conocenos/directorio/derectorio-esiqie/directorio-esiqie-2026-2-18052026-1.pdf",
  "notaRecortes": "recorteLat es [latitud sur, latitud norte] del tramo. El edificio Z es una sola huella de OSM: ESIME Zacatenco dibuja Z-1 a Z-4 hasta 19.500062 y aquí empieza Z-5. Los cortes pasan al norte de los salientes de la huella.",
+ "tonos": {"estacionamiento": "#74777a", "servicio": "#7d8083"},
  "edificios": [
   {
    "azotea": "#a4675e",

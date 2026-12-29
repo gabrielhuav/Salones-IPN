@@ -1,0 +1,136 @@
+# Salones IPN · guía para IAs
+
+Lee antes [AGENTS.md](../AGENTS.md) y el README de la escuela que vayas a tocar. Esta guía explica cómo se revisan los mapas por zonas y se actualiza al terminar cada escuela.
+
+## Orden y alcance
+
+Pedido de Gabriel del 29 de diciembre de 2026.
+
+1. **ESCOM primero.** Después, dos escuelas a la vez como máximo: el resto de Zacatenco, Santo Tomás, Ticomán y las demás.
+2. **100 zonas base por escuela** y zonas más finas en lo importante: explanadas, entradas y fachadas principales.
+3. Mirar **el satélite y Street View** de Google Maps en cada zona es lo más importante. Las fotos del sitio de la escuela y de los buscadores completan lo que Maps no alcanza.
+4. Commit y push al cerrar cada escuela, en una rama con PR borrador. `main` publica en GitHub Pages, así que fusionar espera el sí de Gabriel.
+
+## Qué se puede hacer con cada fuente
+
+| Fuente | Uso |
+|---|---|
+| Google Maps, Street View y fotos de Google o Bing | Sólo mirar y anotar con palabras. No calcar, no medir coordenadas, no sacar texturas ni guardar capturas en el repositorio. |
+| OpenStreetMap, Overture, planos oficiales, lo que ya está en el repositorio | Geometría, con su atribución en `FUENTES.md`. |
+| Fotos de alumnos del corpus | Privadas. No se publican. |
+
+Si una foto muestra algo que ninguna fuente de geometría sitúa, se dibuja como aproximado y se escribe así en `FUENTES.md`. Si no alcanza para dibujarlo, queda pendiente. Mover un edificio, un puente o un límite necesita la palabra de Gabriel: se junta la lista y se le pregunta una vez.
+
+Si Google muestra una verificación de seguridad, se deja y se sigue con otras fuentes.
+
+## Estados de una zona
+
+- **Visible:** el rasgo principal se reconoce sin duda en la vista indicada.
+- **Parcial:** se ve, pero lo tapan árboles, sombras o el borde de la toma.
+- **Dudosa:** hay algo, y no se puede asegurar qué es o dónde termina.
+- **Sin cobertura:** no se encontró una vista que la muestre.
+
+Satélite y Street View se anotan por separado. No se da por vista una zona que no se abrió.
+
+## Pasos por escuela
+
+1. Leer sus fuentes, su registro anterior y sus pendientes.
+2. Partir el predio en zonas de igual superficie y subdividir las importantes.
+3. Recorrer las zonas en satélite y luego en Street View. Anotar vista, fecha de la imagen, estado y diferencia con el modelo. En lo importante (entrada, plaza, fachada principal, cafeterías, biblioteca y edificios que identifican a la escuela), acercarse al máximo y buscar fotos.
+4. Corregir sólo lo que mejora. Conservar identificadores, georreferencia, barda y árboles ilustrativos.
+5. Comparar antes y después con las mismas cámaras.
+6. Actualizar `FUENTES.md`, el registro de zonas, `MEMORIA_COMPARTIDA.md` y esta guía.
+7. Reconstruir el sitio y pasar las comprobaciones.
+
+## Malla, registro y atlas
+
+Todo está en `revision-100-zonas/`.
+
+- `escuelas.json` guarda la carpeta de cada escuela y sus lugares importantes.
+- `node revision-100-zonas/malla.mjs ESC` escribe `esc/malla.json`. Los cortes siguen el giro de los edificios.
+- `esc/vistas.json` lista las vistas abiertas, con su centro y su fecha. Siete vistas de satélite de 127 m de alto cubren ESCOM.
+- `esc/registro.csv` se escribe a mano, una fila por zona. Si no hubo vista de calle se anota `sin cobertura`.
+- `node revision-100-zonas/registro.mjs ESC` arma `esc/index.html` y `esc/resumen.json`. Con `--comprobar` revisa que todo coincida.
+
+`malla.mjs` lee el formato de ESCOM (`campus_editado.json`) y el de las demás escuelas (`maqueta.json`).
+
+En las escuelas del generador, el registro se redacta por elementos. `notas.json` guarda lo que se vio de cada edificio, andador y superficie, y `node revision-100-zonas/redactar.mjs EQE` lo reparte en `registro.csv`. Lo particular de una zona va en `zonas`. El estado del suelo (visible o parcial) sale de la cobertura de árboles que ya trae el modelo. Bastan cuatro vistas de satélite de 253 m de alto por escuela; las zonas se comparan sobre esas vistas, no con una toma por zona.
+
+Esas cuatro vistas no alcanzan para lo importante. Ahí se abre `https://www.google.com/maps/@LAT,LON,60m/data=!3m1!1e3`, que abarca 63 m y deja ver toldos, velarias, juntas del piso, domos y formas de techo que a 253 m parecen manchas. También se busca la escuela en Bing Imágenes, porque Google Imágenes suele pedir verificación, y se compara la foto con una captura del modelo desde el mismo punto. Las vistas y búsquedas se anotan en `vistas.json` (`satelite` y `fotos`). Ninguna imagen se guarda.
+
+`resumen.json` separa las zonas corregidas en `corregidas_forma` (se añadió, quitó, abrió, movió o rehízo algo) y `corregidas_solo_tono`. Al informar hay que dar los dos números.
+
+Los tonos de techo se ponen a ojo en `referencia-aerea.json` (`azoteas`) y el del asfalto en `correspondencia.json` (`tonos`, o `tonosSuperficies` para una superficie concreta). El visor aclara y satura: conviene elegir un tono más oscuro y apagado que el que se busca.
+
+Para comparar, conviene recortar el plano con la malla al mismo encuadre que la vista de satélite y poner las dos imágenes una junto a otra. La cobertura de Street View se prueba con la dirección `https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=LAT,LON&heading=GRADOS`. Si no hay foto, la página lo dice. Dentro de los planteles suele haber sólo esferas de usuarios, y su posición puede estar corrida.
+
+## Exportar y ver ESCOM sin navegador
+
+`campus-escom/exportar-nodo.mjs` ejecuta el visor en Node. Necesita una carpeta con los paquetes npm `gl` y `@napi-rs/canvas`, fuera del repositorio, y `xvfb-run` en Linux sin pantalla.
+
+```sh
+node campus-escom/build.mjs
+export NODO_GL=/ruta/a/la/carpeta
+xvfb-run -a node campus-escom/exportar-nodo.mjs
+xvfb-run -a node campus-escom/exportar-nodo.mjs capturas vistas.json carpeta-de-salida
+```
+
+El primer comando con `xvfb-run` escribe los dos GLB, los dos planos, `campus_editado.json` y `rutas.json`. Con `--salida DIR` los deja en otra carpeta. El segundo toma capturas con las cámaras de `vistas.json`.
+
+## Comprobaciones
+
+```sh
+node verificar-campus-escom.mjs
+node verificar-planteles-ipn.mjs
+node campus-zacatenco/verificar-rutas.mjs
+node generador-planteles/zonas-moviles.mjs --comprobar
+node generador-planteles/contraste-zonas.mjs --comprobar
+node revision-100-zonas/registro.mjs ESC EQE EMZ EIT EFM EIA ENZ UPM --comprobar
+node sitio-web/construir.mjs
+node sitio-web/verificar.mjs
+```
+
+La lista completa está en [ci.yml](../.github/workflows/ci.yml).
+
+## Avance
+
+| Escuela | Estado | Registro |
+|---|---|---|
+| ESCOM | 130 zonas revisadas. Satélite: 91 visibles y 39 parciales. Street View y esferas: 18 visibles, 19 parciales y 93 sin cobertura. 14 zonas con pendientes. | [Atlas](../revision-100-zonas/esc/index.html) · [Fuentes](../campus-escom/FUENTES.md#revisión-de-100-zonas-29-de-diciembre-de-2026) |
+| ESIQIE | 127 zonas. Satélite: 84 visibles y 43 parciales. Street View: sin cobertura. Fotos de Bing en lo importante. Sin pendientes. | [Atlas](../revision-100-zonas/eqe/index.html) |
+| ESIME Zacatenco | 121 zonas. Satélite: 115 visibles y 6 parciales. Street View: 2 visibles y 3 parciales, desde la avenida IPN. Fotos de Bing en lo importante. 4 con pendientes. | [Atlas](../revision-100-zonas/emz/index.html) |
+| ESIT Zacatenco | 139 zonas. Satélite: 126 visibles, 13 parciales. Street View: sin cobertura. 10 con pendientes. | [Atlas](../revision-100-zonas/eit/index.html) |
+| ESFM Zacatenco | 124 zonas. Satélite: 86 visibles, 38 parciales. Street View: 3 visibles y 3 parciales. 5 con pendientes. | [Atlas](../revision-100-zonas/efm/index.html) |
+| ESIA Zacatenco | 124 zonas. Satélite: 112 visibles, 12 parciales. Street View: 0 visibles y 5 parciales. 10 con pendientes. | [Atlas](../revision-100-zonas/eia/index.html) |
+| ENCB Zacatenco | 124 zonas. Satélite: 121 visibles, 3 parciales. Street View: 3 visibles y 2 parciales. 10 con pendientes. | [Atlas](../revision-100-zonas/enz/index.html) |
+| UPIEM | 124 zonas. Satélite: 117 visibles, 7 parciales. Street View: 3 visibles y 3 parciales. 0 con pendientes. | [Atlas](../revision-100-zonas/upm/index.html) |
+
+### Pendientes de ESCOM
+
+- El muro blanco entre la cafetería y la multicancha no se dibuja.
+- La reja de la avenida pasa por dentro, detrás de un terreno adoquinado. El modelo la dibuja en el límite del predio.
+- Falta situar el elevador del patio, confirmar la techumbre del acceso y el tamaño del estacionamiento norte.
+
+Resuelto con la palabra de Gabriel el 29 de diciembre de 2026: el puente del Edificio 1 a Laboratorios sale de la unión con el Edificio 3, la cafetería es la casa en L de techo rojizo junto a la multicancha y las letras de la explanada dicen #ESCOM33. En 2027 dirán #ESCOM34: basta cambiar `NUMERO_LETRAS` en `campus-escom/zonas-escom.js`, correr `node campus-escom/build.mjs` y exportar de nuevo.
+
+### Pendientes de ESIQIE y ESIME Zacatenco
+
+- ESIME: el letrero ESIME y las letras #YO ❤ ESIME se ven en fotos, pero falta saber en qué jardín están.
+- ESIME: hay techos claros pequeños entre Pesados 1 y 2, y una torre gris junto a la caseta de la avenida. No se dibujan.
+- ESIME: un letrero de la avenida llama Puerta 5 a la entrada de autos.
+- Street View no entra a las calles interiores de Zacatenco.
+
+### Pendientes de ESIT y ESFM
+
+- ESIT: una superficie gris al sur de la biblioteca puede ser un patio, y la cubierta del patio norte no tiene medida.
+- ESIT: la posición de cada aula externa sigue siendo aproximada.
+- ESIT: el muro con el nombre queda detrás del aula E-28 del croquis; falta confirmar el lugar de esa aula.
+- ESFM: al oriente de los laboratorios hay una franja de concreto sin identificar.
+- ESFM: el estacionamiento poniente parece seguir hacia el norte, bajo los árboles.
+
+### Pendientes de ESIA, ENCB y UPIEM
+
+- ESIA: el ala oriente de Gobierno y el auditorio tienen largo estimado. Falta confirmar su planta.
+- ENCB: se quitaron con el sí de Gabriel dos construcciones junto a los edificios 14 y 15 (`overture/87e5141e` y `overture/49b6c9a2`); eran un jardín de piso rojizo.
+- ENCB: en fotos se ve una escalera curva de color coral; falta saber en qué ala del edificio Farmacia está.
+- UPIEM: no hay fotos de las fachadas de los módulos.

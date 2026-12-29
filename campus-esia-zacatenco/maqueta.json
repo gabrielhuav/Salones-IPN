@@ -16,6 +16,10 @@
    "zMin": -195,
    "zMax": 195,
    "pxPorMetro": 4
+  },
+  "tonos": {
+   "estacionamiento": "#696c6f",
+   "servicio": "#74777a"
   }
  },
  "alturaPiso": 3.4,
@@ -150,7 +154,7 @@
      "interiores": []
     }
    ],
-   "azotea": "#b57561"
+   "azotea": "#8c766e"
   },
   {
    "id": "cae",
@@ -203,7 +207,7 @@
      "interiores": []
     }
    ],
-   "azotea": "#b5aa9c"
+   "azotea": "#8c766e"
   },
   {
    "id": "cafeteria-central",
@@ -248,7 +252,7 @@
      "interiores": []
     }
    ],
-   "azotea": "#beb79d"
+   "azotea": "#cfc6b4"
   },
   {
    "id": "cafeteria-oriente",
@@ -293,7 +297,7 @@
      "interiores": []
     }
    ],
-   "azotea": "#715b46"
+   "azotea": "#74423a"
   },
   {
    "id": "edificio-gobierno",
@@ -359,10 +363,29 @@
        25.55
       ]
      ],
-     "interiores": []
+     "interiores": [
+      [
+       [
+        13.6,
+        31.6
+       ],
+       [
+        17.4,
+        32.2
+       ],
+       [
+        16.2,
+        39.6
+       ],
+       [
+        12.4,
+        39
+       ]
+      ]
+     ]
     }
    ],
-   "azotea": "#b58a78"
+   "azotea": "#8c766e"
   },
   {
    "id": "edificio-principal",
@@ -503,7 +526,7 @@
      "interiores": []
     }
    ],
-   "azotea": "#c3816e"
+   "azotea": "#8c766e"
   },
   {
    "id": "gestion-escolar",
@@ -537,10 +560,29 @@
        105.7
       ]
      ],
-     "interiores": []
+     "interiores": [
+      [
+       [
+        117.2,
+        117.4
+       ],
+       [
+        125.4,
+        118.8
+       ],
+       [
+        124.2,
+        126.4
+       ],
+       [
+        115.9,
+        125
+       ]
+      ]
+     ]
     }
    ],
-   "azotea": "#594f39"
+   "azotea": "#74423a"
   },
   {
    "id": "laboratorio-costas",
@@ -754,7 +796,7 @@
      "interiores": []
     }
    ],
-   "azotea": "#b5aa9c"
+   "azotea": "#cfc6b4"
   },
   {
    "id": "posgrado",
@@ -827,7 +869,7 @@
      "interiores": []
     }
    ],
-   "azotea": "#c06b57"
+   "azotea": "#7d463d"
   },
   {
    "id": "osm-overture-3b349096",
@@ -1357,7 +1399,8 @@
      ],
      "interiores": []
     }
-   ]
+   ],
+   "color": "#aaa698"
   },
   {
    "tipo": "plaza",
@@ -1397,7 +1440,8 @@
      ],
      "interiores": []
     }
-   ]
+   ],
+   "color": "#9a8a80"
   },
   {
    "tipo": "estacionamiento",
@@ -1774,7 +1818,8 @@
      ],
      "interiores": []
     }
-   ]
+   ],
+   "color": "#7c9c84"
   },
   {
    "tipo": "cancha",
@@ -1803,7 +1848,8 @@
      ],
      "interiores": []
     }
-   ]
+   ],
+   "color": "#7c9c84"
   },
   {
    "tipo": "cancha",
@@ -1832,7 +1878,8 @@
      ],
      "interiores": []
     }
-   ]
+   ],
+   "color": "#a89b78"
   }
  ],
  "caminos": [
@@ -3478,12 +3525,6 @@
     9
    ],
    [
-    39.7,
-    51.9,
-    3.3,
-    9
-   ],
-   [
     200.6,
     172,
     4.1,
@@ -3859,12 +3900,6 @@
     -6.5,
     82.3,
     3.6,
-    7
-   ],
-   [
-    91.4,
-    61,
-    3.1,
     7
    ],
    [
@@ -4285,12 +4320,6 @@
     71.2,
     -13.3,
     3.3,
-    6
-   ],
-   [
-    97.1,
-    61,
-    2.9,
     6
    ],
    [
@@ -4852,12 +4881,6 @@
     5
    ],
    [
-    35.2,
-    50.8,
-    2,
-    4
-   ],
-   [
     143.2,
     156.6,
     2.7,
@@ -5320,12 +5343,6 @@
     4
    ],
    [
-    47.5,
-    100.4,
-    2.4,
-    4
-   ],
-   [
     61,
     116.1,
     2.1,
@@ -5765,7 +5782,7 @@
    ],
    [
     85.8,
-    62.1,
+    63.1,
     2,
     4
    ],
@@ -5989,12 +6006,6 @@
     -16.5,
     29.4,
     2,
-    3
-   ],
-   [
-    54.3,
-    138.8,
-    1.8,
     3
    ],
    [
@@ -6269,7 +6280,7 @@
    ],
    [
     101.6,
-    64.3,
+    66.3,
     2,
     3
    ],
@@ -12531,11 +12542,38 @@
    ]
   },
   "detallesZonas": {
-   "fuente": "Revisión por 50 zonas del 2026-12-24 sobre OSM y el plano oficial de la ESIA; sin imagen aérea.",
+   "fuente": "Revisión por 50 zonas del 2026-12-24 sobre OSM y el plano oficial de la ESIA; sin imagen aérea. El ala oriente de Gobierno se añadió el 2026-12-29: el plano oficial la dibuja más larga y el satélite, visto sólo para mirar, la muestra hasta la quinta torre del Edificio principal.",
    "claros": [],
    "setos": [],
    "superficiesExtra": [],
-   "anexosObservados": [],
+   "anexosObservados": [
+    {
+     "id": "gobierno-ala-oriente",
+     "tipo": "edificio",
+     "pisos": 2,
+     "azotea": "#8c766e",
+     "zona": "Z28",
+     "nota": "Ala oriente de Gobierno con el auditorio en su extremo. Largo estimado, a la vista del satélite.",
+     "poligono": [
+      [
+       30.68,
+       35.68
+      ],
+      [
+       107.8,
+       49.3
+      ],
+      [
+       106.4,
+       64.3
+      ],
+      [
+       29.34,
+       50.65
+      ]
+     ]
+    }
+   ],
    "equiposAzoteaExtra": [],
    "singulares": [],
    "rotulosExtra": []
@@ -18412,6 +18450,10 @@
     "color": "#5a6b76",
     "roughness": 0.3
    },
+   "lama": {
+    "nombre": "Persiana_parda",
+    "color": "#8f8071"
+   },
    "lamaGris": {
     "nombre": "Parasol_gris",
     "color": "#9aa0a3",
@@ -18436,6 +18478,12 @@
     "textura": "loseta",
     "sinSombra": true
    },
+   "adoquin": {
+    "nombre": "Andador_adoquin",
+    "color": "#a8604f",
+    "textura": "loseta",
+    "sinSombra": true
+   },
    "guarnicion": {
     "nombre": "Guarnicion_andador",
     "color": "#b9b4a8",
@@ -18443,15 +18491,23 @@
    },
    "rojoTecho": {
     "nombre": "Cubierta_nave",
-    "color": "#9c5a4c"
-   },
-   "rojoNervio": {
-    "nombre": "Nervadura_cubierta",
-    "color": "#86483c"
+    "color": "#84493f"
    },
    "cejaRoja": {
     "nombre": "Ceja_roja",
     "color": "#8f3127"
+   },
+   "lamina": {
+    "nombre": "Cubierta_lamina",
+    "color": "#c9cdcf",
+    "roughness": 0.45,
+    "metalness": 0.25
+   },
+   "laminaNervio": {
+    "nombre": "Nervadura_lamina",
+    "color": "#b2b7ba",
+    "roughness": 0.45,
+    "metalness": 0.25
    },
    "concreto": {
     "nombre": "Concreto",
@@ -18480,54 +18536,128 @@
     "roughness": 0.4,
     "metalness": 0.4
    },
+   "pisoPatio": {
+    "nombre": "plaza_patio",
+    "color": "#a5a298",
+    "sinSombra": true
+   },
+   "junta": {
+    "nombre": "Junta_patio",
+    "color": "#7f7d75",
+    "sinSombra": true
+   },
+   "laminaCrema": {
+    "nombre": "Cubierta_lamina_crema",
+    "color": "#cfc7ae",
+    "roughness": 0.5
+   },
+   "rosaTecho": {
+    "nombre": "Cubierta_rosada",
+    "color": "#a08072"
+   },
+   "dorado": {
+    "nombre": "Banda_dorada",
+    "color": "#a78c4a",
+    "roughness": 0.5,
+    "metalness": 0.25
+   },
    "domo": {
     "nombre": "Domo",
     "color": "#dfe7ea",
     "roughness": 0.3
    },
+   "cobalto": {
+    "nombre": "Cancel_azul",
+    "color": "#3f5f94"
+   },
+   "bandera": {
+    "nombre": "Franja_verde",
+    "color": "#2f7a4f"
+   },
+   "morado": {
+    "nombre": "cancha_orilla_morada",
+    "color": "#6f5c86",
+    "sinSombra": true
+   },
+   "naranja": {
+    "nombre": "cancha_zona_naranja",
+    "color": "#c27a4e",
+    "sinSombra": true
+   },
+   "linea": {
+    "nombre": "cancha_linea",
+    "color": "#ecebe6",
+    "sinSombra": true
+   },
+   "adoquinPardo": {
+    "nombre": "Terraza_adoquin",
+    "color": "#85756b",
+    "textura": "loseta",
+    "sinSombra": true
+   },
+   "losaGris": {
+    "nombre": "Cubierta_andador_gris",
+    "color": "#8c766e"
+   },
+   "laminaRosada": {
+    "nombre": "Cubierta_nave_rosada",
+    "color": "#a58d80"
+   },
+   "techoOscuro": {
+    "nombre": "Cubierta_nave_oscura",
+    "color": "#5a4a44"
+   },
+   "laminaAmarilla": {
+    "nombre": "Cubierta_amarilla",
+    "color": "#cdb368"
+   },
+   "laminaAzul": {
+    "nombre": "Cubierta_azul",
+    "color": "#66699a"
+   },
    "azotea_edificio-principal": {
     "nombre": "Azotea",
-    "color": "#aa5c4b",
+    "color": "#957d74",
     "azotea": true
    },
    "azotea_posgrado": {
     "nombre": "Azotea",
-    "color": "#aa5c4b",
+    "color": "#89473d",
     "azotea": true
    },
    "azotea_biblioteca": {
     "nombre": "Azotea",
-    "color": "#ad9588",
+    "color": "#957d74",
     "azotea": true
    },
    "azotea_edificio-gobierno": {
     "nombre": "Azotea",
-    "color": "#ad9588",
+    "color": "#957d74",
     "azotea": true
    },
    "azotea_gestion-escolar": {
     "nombre": "Azotea",
-    "color": "#aa5c4b",
+    "color": "#7f433a",
     "azotea": true
    },
    "azotea_mantenimiento-almacen": {
     "nombre": "Azotea",
-    "color": "#bfb4a6",
+    "color": "#d9d0bf",
     "azotea": true
    },
    "azotea_cae": {
     "nombre": "Azotea",
-    "color": "#bfb4a6",
+    "color": "#957d74",
     "azotea": true
    },
    "azotea_cafeteria-central": {
     "nombre": "Azotea",
-    "color": "#d4ccbe",
+    "color": "#d9d0bf",
     "azotea": true
    },
    "azotea_cafeteria-oriente": {
     "nombre": "Azotea",
-    "color": "#d4ccbe",
+    "color": "#7f433a",
     "azotea": true
    }
   },
@@ -18537,7 +18667,7 @@
     "edificio": "edificio-principal",
     "clase": "observado",
     "fuente": "Foto aérea del edificio principal en esiaz.ipn.mx, Instalaciones · Plano oficial de instalaciones de la ESIA · OpenStreetMap (planta)",
-    "que": "Cuerpo de cuatro niveles con cubierta roja y seis torres al norte",
+    "que": "Cuerpo de cuatro niveles y seis torres al norte; en 2026 la cubierta se ve gris rosada, salvo el extremo oriente",
     "zonas": [
      "Z03",
      "Z04",
@@ -19180,7 +19310,7 @@
     "edificio": "edificio-principal",
     "clase": "observado",
     "fuente": "Foto aérea del edificio principal en esiaz.ipn.mx, Instalaciones · Plano oficial de instalaciones de la ESIA · OpenStreetMap (planta)",
-    "que": "Frente sur con parasoles verticales grises en los tres pisos altos y planta baja de paneles blancos; ventana corrida al norte y torres casi ciegas",
+    "que": "Frente sur con persianas pardas de lama horizontal en los tres pisos altos y planta baja con marcos azules; ventana corrida al norte y torres casi ciegas",
     "zonas": [
      "Z03",
      "Z04",
@@ -19982,74 +20112,62 @@
      ],
      [
       "c",
-      "panelBlanco",
+      "concreto",
       -7.78,
-      162.84,
+      162.86,
       0,
       10.23,
-      0.12,
+      0.16,
       13.6
      ],
      [
       "c",
-      "acero",
-      -12.89,
-      162.91,
+      "junta",
+      -11.19,
+      162.96,
       0,
-      0.32,
-      0.3,
-      13.6
+      0.05,
+      0.03,
+      13.6,
+      [
+       5,
+       1.7
+      ]
      ],
      [
       "c",
-      "acero",
-      -2.66,
-      162.91,
-      0,
-      0.32,
-      0.3,
-      13.6
-     ],
-     [
-      "c",
-      "acero",
+      "junta",
       -7.78,
-      162.9,
-      3.1,
+      162.96,
+      3.4,
       10.23,
-      0.26,
-      0.32,
+      0.03,
+      0.05,
       [
        1,
        0,
-       4,
+       3,
        3.4
       ]
      ],
      [
-      "l",
-      "remate",
+      "c",
+      "negro",
       -7.78,
-      162.93,
-      3.02,
-      10.23,
-      0.12,
-      0.06,
-      [
-       1,
-       0,
-       4,
-       3.4
-      ]
+      162.97,
+      0.6,
+      1.9,
+      0.08,
+      12.4
      ],
      [
       "c",
       "vidrio",
       -7.78,
-      162.91,
-      1.2,
-      1.4,
-      0.1,
+      163.03,
+      0.9,
+      1.6,
+      0.08,
       1.5,
       [
        1,
@@ -20057,6 +20175,46 @@
        4,
        3.4
       ]
+     ],
+     [
+      "c",
+      "dorado",
+      -5.25,
+      163.01,
+      8.5,
+      1.5,
+      0.12,
+      1.9
+     ],
+     [
+      "c",
+      "bandera",
+      -3.91,
+      162.99,
+      0.4,
+      0.35,
+      0.05,
+      12.8
+     ],
+     [
+      "c",
+      "panelBlanco",
+      -3.56,
+      162.99,
+      0.4,
+      0.35,
+      0.05,
+      12.8
+     ],
+     [
+      "c",
+      "cejaRoja",
+      -3.21,
+      162.99,
+      0.4,
+      0.35,
+      0.05,
+      12.8
      ]
     ]
    },
@@ -20065,7 +20223,7 @@
     "edificio": "edificio-principal",
     "clase": "observado",
     "fuente": "Foto aérea del edificio principal en esiaz.ipn.mx, Instalaciones · Plano oficial de instalaciones de la ESIA · OpenStreetMap (planta)",
-    "que": "Frente sur con parasoles verticales grises en los tres pisos altos y planta baja de paneles blancos; ventana corrida al norte y torres casi ciegas",
+    "que": "Frente sur con persianas pardas de lama horizontal en los tres pisos altos y planta baja con marcos azules; ventana corrida al norte y torres casi ciegas",
     "zonas": [
      "Z03",
      "Z09"
@@ -20209,7 +20367,7 @@
     "edificio": "edificio-principal",
     "clase": "observado",
     "fuente": "Foto aérea del edificio principal en esiaz.ipn.mx, Instalaciones · Plano oficial de instalaciones de la ESIA · OpenStreetMap (planta)",
-    "que": "Frente sur con parasoles verticales grises en los tres pisos altos y planta baja de paneles blancos; ventana corrida al norte y torres casi ciegas",
+    "que": "Frente sur con persianas pardas de lama horizontal en los tres pisos altos y planta baja con marcos azules; ventana corrida al norte y torres casi ciegas",
     "zonas": [
      "Z09",
      "Z14",
@@ -20700,7 +20858,7 @@
     "edificio": "edificio-principal",
     "clase": "observado",
     "fuente": "Foto aérea del edificio principal en esiaz.ipn.mx, Instalaciones · Plano oficial de instalaciones de la ESIA · OpenStreetMap (planta)",
-    "que": "Frente sur con parasoles verticales grises en los tres pisos altos y planta baja de paneles blancos; ventana corrida al norte y torres casi ciegas",
+    "que": "Frente sur con persianas pardas de lama horizontal en los tres pisos altos y planta baja con marcos azules; ventana corrida al norte y torres casi ciegas",
     "zonas": [
      "Z09",
      "Z14",
@@ -20972,7 +21130,7 @@
     "edificio": "edificio-principal",
     "clase": "observado",
     "fuente": "Foto aérea del edificio principal en esiaz.ipn.mx, Instalaciones · Plano oficial de instalaciones de la ESIA · OpenStreetMap (planta)",
-    "que": "Frente sur con parasoles verticales grises en los tres pisos altos y planta baja de paneles blancos; ventana corrida al norte y torres casi ciegas",
+    "que": "Frente sur con persianas pardas de lama horizontal en los tres pisos altos y planta baja con marcos azules; ventana corrida al norte y torres casi ciegas",
     "zonas": [
      "Z19",
      "Z43"
@@ -21146,7 +21304,7 @@
     "edificio": "edificio-principal",
     "clase": "observado",
     "fuente": "Foto aérea del edificio principal en esiaz.ipn.mx, Instalaciones · Plano oficial de instalaciones de la ESIA · OpenStreetMap (planta)",
-    "que": "Frente sur con parasoles verticales grises en los tres pisos altos y planta baja de paneles blancos; ventana corrida al norte y torres casi ciegas",
+    "que": "Frente sur con persianas pardas de lama horizontal en los tres pisos altos y planta baja con marcos azules; ventana corrida al norte y torres casi ciegas",
     "zonas": [
      "Z04",
      "Z09",
@@ -21674,7 +21832,7 @@
     "edificio": "edificio-principal",
     "clase": "observado",
     "fuente": "Foto aérea del edificio principal en esiaz.ipn.mx, Instalaciones · Plano oficial de instalaciones de la ESIA · OpenStreetMap (planta)",
-    "que": "Frente sur con parasoles verticales grises en los tres pisos altos y planta baja de paneles blancos; ventana corrida al norte y torres casi ciegas",
+    "que": "Frente sur con persianas pardas de lama horizontal en los tres pisos altos y planta baja con marcos azules; ventana corrida al norte y torres casi ciegas",
     "zonas": [
      "Z38",
      "Z39",
@@ -21819,7 +21977,7 @@
     "edificio": "edificio-principal",
     "clase": "observado",
     "fuente": "Foto aérea del edificio principal en esiaz.ipn.mx, Instalaciones · Plano oficial de instalaciones de la ESIA · OpenStreetMap (planta)",
-    "que": "Frente sur con parasoles verticales grises en los tres pisos altos y planta baja de paneles blancos; ventana corrida al norte y torres casi ciegas",
+    "que": "Frente sur con persianas pardas de lama horizontal en los tres pisos altos y planta baja con marcos azules; ventana corrida al norte y torres casi ciegas",
     "zonas": [
      "Z43"
     ],
@@ -21914,7 +22072,7 @@
     "edificio": "edificio-principal",
     "clase": "observado",
     "fuente": "Foto aérea del edificio principal en esiaz.ipn.mx, Instalaciones · Plano oficial de instalaciones de la ESIA · OpenStreetMap (planta)",
-    "que": "Frente sur con parasoles verticales grises en los tres pisos altos y planta baja de paneles blancos; ventana corrida al norte y torres casi ciegas",
+    "que": "Frente sur con persianas pardas de lama horizontal en los tres pisos altos y planta baja con marcos azules; ventana corrida al norte y torres casi ciegas",
     "zonas": [
      "Z09",
      "Z14",
@@ -21965,7 +22123,7 @@
      ],
      [
       "l",
-      "acero",
+      "cobalto",
       78.13,
       6.27,
       1.06,
@@ -21997,7 +22155,7 @@
      ],
      [
       "l",
-      "acero",
+      "cobalto",
       78.13,
       6.3,
       3.18,
@@ -22013,7 +22171,7 @@
      ],
      [
       "q",
-      "acero",
+      "cobalto",
       -5.76,
       6.29,
       0.12,
@@ -22029,7 +22187,7 @@
      ],
      [
       "q",
-      "acero",
+      "cobalto",
       78.13,
       6.29,
       2.12,
@@ -22045,7 +22203,7 @@
      ],
      [
       "c",
-      "acero",
+      "cobalto",
       -6.94,
       6.36,
       0,
@@ -22168,51 +22326,303 @@
       ]
      ],
      [
+      "l",
+      "lama",
+      -4.58,
+      6.84,
+      4.52,
+      4.39,
+      0.07,
+      0.08,
+      [
+       36,
+       4.73,
+       12,
+       0.16
+      ]
+     ],
+     [
       "c",
-      "lamaGris",
-      -5.88,
-      6.77,
-      3.75,
-      0.09,
-      0.42,
-      2.65,
+      "lama",
+      -6.77,
+      6.82,
+      4.48,
+      0.05,
+      0.12,
+      1.9,
       [
-       144,
-       1.18,
-       3,
-       3.4
+       36,
+       4.73
+      ]
+     ],
+     [
+      "c",
+      "lama",
+      -2.38,
+      6.82,
+      4.48,
+      0.05,
+      0.12,
+      1.9,
+      [
+       36,
+       4.73
+      ]
+     ],
+     [
+      "q",
+      "lama",
+      -5.89,
+      6.88,
+      4.48,
+      0.05,
+      1.9,
+      1,
+      [
+       36,
+       4.73
+      ]
+     ],
+     [
+      "q",
+      "lama",
+      -5.02,
+      6.88,
+      4.48,
+      0.05,
+      1.9,
+      1,
+      [
+       36,
+       4.73
+      ]
+     ],
+     [
+      "q",
+      "lama",
+      -4.14,
+      6.88,
+      4.48,
+      0.05,
+      1.9,
+      1,
+      [
+       36,
+       4.73
+      ]
+     ],
+     [
+      "q",
+      "lama",
+      -3.26,
+      6.88,
+      4.48,
+      0.05,
+      1.9,
+      1,
+      [
+       36,
+       4.73
       ]
      ],
      [
       "l",
-      "acero",
-      78.13,
-      6.77,
-      3.64,
-      170.15,
-      0.5,
-      0.1,
+      "lama",
+      -4.58,
+      6.84,
+      7.92,
+      4.39,
+      0.07,
+      0.08,
       [
-       1,
-       0,
-       3,
-       3.4
+       36,
+       4.73,
+       12,
+       0.16
+      ]
+     ],
+     [
+      "c",
+      "lama",
+      -6.77,
+      6.82,
+      7.88,
+      0.05,
+      0.12,
+      1.9,
+      [
+       36,
+       4.73
+      ]
+     ],
+     [
+      "c",
+      "lama",
+      -2.38,
+      6.82,
+      7.88,
+      0.05,
+      0.12,
+      1.9,
+      [
+       36,
+       4.73
+      ]
+     ],
+     [
+      "q",
+      "lama",
+      -5.89,
+      6.88,
+      7.88,
+      0.05,
+      1.9,
+      1,
+      [
+       36,
+       4.73
+      ]
+     ],
+     [
+      "q",
+      "lama",
+      -5.02,
+      6.88,
+      7.88,
+      0.05,
+      1.9,
+      1,
+      [
+       36,
+       4.73
+      ]
+     ],
+     [
+      "q",
+      "lama",
+      -4.14,
+      6.88,
+      7.88,
+      0.05,
+      1.9,
+      1,
+      [
+       36,
+       4.73
+      ]
+     ],
+     [
+      "q",
+      "lama",
+      -3.26,
+      6.88,
+      7.88,
+      0.05,
+      1.9,
+      1,
+      [
+       36,
+       4.73
       ]
      ],
      [
       "l",
-      "acero",
-      78.13,
-      6.77,
-      6.38,
-      170.15,
-      0.5,
-      0.1,
+      "lama",
+      -4.58,
+      6.84,
+      11.32,
+      4.39,
+      0.07,
+      0.08,
       [
-       1,
-       0,
-       3,
-       3.4
+       36,
+       4.73,
+       12,
+       0.16
+      ]
+     ],
+     [
+      "c",
+      "lama",
+      -6.77,
+      6.82,
+      11.28,
+      0.05,
+      0.12,
+      1.9,
+      [
+       36,
+       4.73
+      ]
+     ],
+     [
+      "c",
+      "lama",
+      -2.38,
+      6.82,
+      11.28,
+      0.05,
+      0.12,
+      1.9,
+      [
+       36,
+       4.73
+      ]
+     ],
+     [
+      "q",
+      "lama",
+      -5.89,
+      6.88,
+      11.28,
+      0.05,
+      1.9,
+      1,
+      [
+       36,
+       4.73
+      ]
+     ],
+     [
+      "q",
+      "lama",
+      -5.02,
+      6.88,
+      11.28,
+      0.05,
+      1.9,
+      1,
+      [
+       36,
+       4.73
+      ]
+     ],
+     [
+      "q",
+      "lama",
+      -4.14,
+      6.88,
+      11.28,
+      0.05,
+      1.9,
+      1,
+      [
+       36,
+       4.73
+      ]
+     ],
+     [
+      "q",
+      "lama",
+      -3.26,
+      6.88,
+      11.28,
+      0.05,
+      1.9,
+      1,
+      [
+       36,
+       4.73
       ]
      ],
      [
@@ -22249,7 +22659,7 @@
      ],
      [
       "l",
-      "acero",
+      "cobalto",
       -74.34,
       6.27,
       1.06,
@@ -22281,7 +22691,7 @@
      ],
      [
       "l",
-      "acero",
+      "cobalto",
       -74.34,
       6.3,
       3.18,
@@ -22297,7 +22707,7 @@
      ],
      [
       "q",
-      "acero",
+      "cobalto",
       -140.59,
       6.3,
       0.12,
@@ -22313,7 +22723,7 @@
      ],
      [
       "q",
-      "acero",
+      "cobalto",
       -74.34,
       6.29,
       2.12,
@@ -22329,7 +22739,7 @@
      ],
      [
       "c",
-      "acero",
+      "cobalto",
       -141.75,
       6.36,
       0,
@@ -22452,51 +22862,303 @@
       ]
      ],
      [
+      "l",
+      "lama",
+      -139.42,
+      6.84,
+      4.52,
+      4.31,
+      0.07,
+      0.08,
+      [
+       29,
+       4.65,
+       12,
+       0.16
+      ]
+     ],
+     [
       "c",
-      "lamaGris",
-      -140.73,
-      6.77,
-      3.75,
-      0.09,
-      0.42,
-      2.65,
+      "lama",
+      -141.58,
+      6.82,
+      4.48,
+      0.05,
+      0.12,
+      1.9,
       [
-       114,
-       1.18,
-       3,
-       3.4
+       29,
+       4.65
+      ]
+     ],
+     [
+      "c",
+      "lama",
+      -137.27,
+      6.82,
+      4.48,
+      0.05,
+      0.12,
+      1.9,
+      [
+       29,
+       4.65
+      ]
+     ],
+     [
+      "q",
+      "lama",
+      -140.72,
+      6.89,
+      4.48,
+      0.05,
+      1.9,
+      1,
+      [
+       29,
+       4.65
+      ]
+     ],
+     [
+      "q",
+      "lama",
+      -139.86,
+      6.89,
+      4.48,
+      0.05,
+      1.9,
+      1,
+      [
+       29,
+       4.65
+      ]
+     ],
+     [
+      "q",
+      "lama",
+      -138.99,
+      6.89,
+      4.48,
+      0.05,
+      1.9,
+      1,
+      [
+       29,
+       4.65
+      ]
+     ],
+     [
+      "q",
+      "lama",
+      -138.13,
+      6.89,
+      4.48,
+      0.05,
+      1.9,
+      1,
+      [
+       29,
+       4.65
       ]
      ],
      [
       "l",
-      "acero",
-      -74.34,
-      6.77,
-      3.64,
-      134.81,
-      0.5,
-      0.1,
+      "lama",
+      -139.42,
+      6.84,
+      7.92,
+      4.31,
+      0.07,
+      0.08,
       [
-       1,
-       0,
-       3,
-       3.4
+       29,
+       4.65,
+       12,
+       0.16
+      ]
+     ],
+     [
+      "c",
+      "lama",
+      -141.58,
+      6.82,
+      7.88,
+      0.05,
+      0.12,
+      1.9,
+      [
+       29,
+       4.65
+      ]
+     ],
+     [
+      "c",
+      "lama",
+      -137.27,
+      6.82,
+      7.88,
+      0.05,
+      0.12,
+      1.9,
+      [
+       29,
+       4.65
+      ]
+     ],
+     [
+      "q",
+      "lama",
+      -140.72,
+      6.89,
+      7.88,
+      0.05,
+      1.9,
+      1,
+      [
+       29,
+       4.65
+      ]
+     ],
+     [
+      "q",
+      "lama",
+      -139.86,
+      6.89,
+      7.88,
+      0.05,
+      1.9,
+      1,
+      [
+       29,
+       4.65
+      ]
+     ],
+     [
+      "q",
+      "lama",
+      -138.99,
+      6.89,
+      7.88,
+      0.05,
+      1.9,
+      1,
+      [
+       29,
+       4.65
+      ]
+     ],
+     [
+      "q",
+      "lama",
+      -138.13,
+      6.89,
+      7.88,
+      0.05,
+      1.9,
+      1,
+      [
+       29,
+       4.65
       ]
      ],
      [
       "l",
-      "acero",
-      -74.34,
-      6.77,
-      6.38,
-      134.81,
-      0.5,
-      0.1,
+      "lama",
+      -139.42,
+      6.84,
+      11.32,
+      4.31,
+      0.07,
+      0.08,
       [
-       1,
-       0,
-       3,
-       3.4
+       29,
+       4.65,
+       12,
+       0.16
+      ]
+     ],
+     [
+      "c",
+      "lama",
+      -141.58,
+      6.82,
+      11.28,
+      0.05,
+      0.12,
+      1.9,
+      [
+       29,
+       4.65
+      ]
+     ],
+     [
+      "c",
+      "lama",
+      -137.27,
+      6.82,
+      11.28,
+      0.05,
+      0.12,
+      1.9,
+      [
+       29,
+       4.65
+      ]
+     ],
+     [
+      "q",
+      "lama",
+      -140.72,
+      6.89,
+      11.28,
+      0.05,
+      1.9,
+      1,
+      [
+       29,
+       4.65
+      ]
+     ],
+     [
+      "q",
+      "lama",
+      -139.86,
+      6.89,
+      11.28,
+      0.05,
+      1.9,
+      1,
+      [
+       29,
+       4.65
+      ]
+     ],
+     [
+      "q",
+      "lama",
+      -138.99,
+      6.89,
+      11.28,
+      0.05,
+      1.9,
+      1,
+      [
+       29,
+       4.65
+      ]
+     ],
+     [
+      "q",
+      "lama",
+      -138.13,
+      6.89,
+      11.28,
+      0.05,
+      1.9,
+      1,
+      [
+       29,
+       4.65
       ]
      ]
     ]
@@ -22954,6 +23616,151 @@
     ]
    },
    {
+    "id": "edificio-principal-extremo-rojo",
+    "edificio": "edificio-principal",
+    "clase": "observado",
+    "fuente": "Vista satelital de Google Maps, sólo para mirar, diciembre de 2026 · largo estimado",
+    "que": "Extremo oriente de la cubierta, todavía rojo",
+    "zonas": [
+     "Z43"
+    ],
+    "marco": [
+     -194.15805,
+     16.20602,
+     0.1813
+    ],
+    "piezas": [
+     [
+      "c",
+      "rojoTecho",
+      314.86,
+      12.07,
+      13.65,
+      17,
+      10.5,
+      0.07
+     ]
+    ]
+   },
+   {
+    "id": "edificio-principal-banqueta",
+    "clase": "observado",
+    "fuente": "Fotos de la ESIA vistas en Bing Imágenes, sólo para mirar · Vista satelital de Google Maps, sólo para mirar, diciembre de 2026 · medidas estimadas",
+    "que": "Banqueta ancha de adoquín pardo a lo largo del frente sur",
+    "zonas": [
+     "Z04",
+     "Z43",
+     "Z44"
+    ],
+    "marco": [
+     -194.15805,
+     16.20602,
+     0.1813
+    ],
+    "piezas": [
+     [
+      "s",
+      "adoquinPardo",
+      [
+       [
+        4,
+        18.67
+       ],
+       [
+        320.36,
+        18.67
+       ],
+       [
+        320.36,
+        26.67
+       ],
+       [
+        4,
+        26.67
+       ]
+      ],
+      0.06,
+      0.05
+     ]
+    ]
+   },
+   {
+    "id": "letrero-esia",
+    "clase": "observado",
+    "fuente": "Fotos de la ESIA vistas en Bing Imágenes, sólo para mirar · lugar y tamaño estimados",
+    "que": "Letrero azul y blanco del IPN y la ESIA junto a la banqueta",
+    "zonas": [
+     "Z29"
+    ],
+    "marco": [
+     -48.83569,
+     68.9452,
+     0.1813
+    ],
+    "piezas": [
+     [
+      "c",
+      "cobalto",
+      0,
+      0,
+      0.9,
+      0.16,
+      2.6,
+      2.2
+     ],
+     [
+      "c",
+      "panelBlanco",
+      -0.1,
+      0,
+      1.05,
+      0.04,
+      2.3,
+      1
+     ],
+     [
+      "c",
+      "acero",
+      0,
+      -1,
+      0,
+      0.12,
+      0.12,
+      0.9,
+      [
+       1,
+       0,
+       1,
+       0,
+       2,
+       2
+      ]
+     ],
+     [
+      "r",
+      "IPN",
+      -0.14,
+      0,
+      2.15,
+      1.6,
+      0.75,
+      3.14,
+      "#ffffff"
+     ],
+     [
+      "r",
+      "ESIA",
+      -0.15,
+      0,
+      1.2,
+      1.8,
+      0.7,
+      3.14,
+      "#2f4f86"
+     ]
+    ]
+   },
+   {
     "id": "edificio-principal-numeros",
     "edificio": "edificio-principal",
     "clase": "ilustrativo",
@@ -23042,7 +23849,7 @@
     "id": "pasillo-rojo-425972291",
     "clase": "analogia",
     "fuente": "Foto aérea del edificio principal en esiaz.ipn.mx, Instalaciones · OpenStreetMap (planta) · la foto muestra el pasillo; el andador exacto es supuesto",
-    "que": "Pasillo techado rojo sobre postes blancos",
+    "que": "Pasillo techado sobre postes blancos",
     "zonas": [
      "Z29",
      "Z30"
@@ -23075,7 +23882,7 @@
      ],
      [
       "s",
-      "cejaRoja",
+      "losaGris",
       [
        [
         -44.1,
@@ -23255,7 +24062,7 @@
      ],
      [
       "s",
-      "cejaRoja",
+      "losaGris",
       [
        [
         -48.42,
@@ -23395,7 +24202,7 @@
     "id": "pasillo-rojo-425972292",
     "clase": "analogia",
     "fuente": "Foto aérea del edificio principal en esiaz.ipn.mx, Instalaciones · OpenStreetMap (planta) · la foto muestra el pasillo; el andador exacto es supuesto",
-    "que": "Pasillo techado rojo sobre postes blancos",
+    "que": "Pasillo techado sobre postes blancos",
     "zonas": [
      "Z05",
      "Z09",
@@ -23429,7 +24236,7 @@
      ],
      [
       "s",
-      "cejaRoja",
+      "losaGris",
       [
        [
         -200.62,
@@ -23587,7 +24394,7 @@
      ],
      [
       "s",
-      "cejaRoja",
+      "losaGris",
       [
        [
         -184.69,
@@ -23786,6 +24593,1116 @@
       0.07,
       2.8,
       6
+     ]
+    ]
+   },
+   {
+    "id": "pasillo-explanada",
+    "clase": "observado",
+    "fuente": "Vista satelital de Google Maps, sólo para mirar, diciembre de 2026 · trazo aproximado sobre el borde de la explanada del plano",
+    "que": "Pasillo techado que une la calle con el Edificio principal junto a la explanada",
+    "zonas": [
+     "Z39",
+     "Z40",
+     "Z45"
+    ],
+    "marco": [
+     0,
+     0,
+     0
+    ],
+    "piezas": [
+     [
+      "w",
+      "loseta",
+      [
+       [
+        53.06,
+        83.1
+       ],
+       [
+        46.47,
+        105.35
+       ],
+       [
+        55.13,
+        139.16
+       ]
+      ],
+      2.8,
+      0.17
+     ],
+     [
+      "s",
+      "losaGris",
+      [
+       [
+        54.74,
+        83.6
+       ],
+       [
+        48.11,
+        105.96
+       ],
+       [
+        44.76,
+        104.97
+       ],
+       [
+        51.38,
+        82.6
+       ]
+      ],
+      2.8,
+      0.2
+     ],
+     [
+      "k",
+      "posteBlanco",
+      54.31,
+      83.47,
+      2.64,
+      47.72,
+      105.72,
+      2.64,
+      0.1,
+      0.16
+     ],
+     [
+      "k",
+      "posteBlanco",
+      51.81,
+      82.73,
+      2.64,
+      45.22,
+      104.98,
+      2.64,
+      0.1,
+      0.16
+     ],
+     [
+      "t",
+      "posteBlanco",
+      54.31,
+      83.47,
+      0,
+      0.07,
+      0.07,
+      2.8,
+      6
+     ],
+     [
+      "t",
+      "posteBlanco",
+      51.81,
+      82.73,
+      0,
+      0.07,
+      0.07,
+      2.8,
+      6
+     ],
+     [
+      "t",
+      "posteBlanco",
+      53.17,
+      87.3,
+      0,
+      0.07,
+      0.07,
+      2.8,
+      6
+     ],
+     [
+      "t",
+      "posteBlanco",
+      50.68,
+      86.57,
+      0,
+      0.07,
+      0.07,
+      2.8,
+      6
+     ],
+     [
+      "t",
+      "posteBlanco",
+      52.03,
+      91.14,
+      0,
+      0.07,
+      0.07,
+      2.8,
+      6
+     ],
+     [
+      "t",
+      "posteBlanco",
+      49.54,
+      90.4,
+      0,
+      0.07,
+      0.07,
+      2.8,
+      6
+     ],
+     [
+      "t",
+      "posteBlanco",
+      50.9,
+      94.98,
+      0,
+      0.07,
+      0.07,
+      2.8,
+      6
+     ],
+     [
+      "t",
+      "posteBlanco",
+      48.41,
+      94.24,
+      0,
+      0.07,
+      0.07,
+      2.8,
+      6
+     ],
+     [
+      "t",
+      "posteBlanco",
+      49.76,
+      98.81,
+      0,
+      0.07,
+      0.07,
+      2.8,
+      6
+     ],
+     [
+      "t",
+      "posteBlanco",
+      47.27,
+      98.07,
+      0,
+      0.07,
+      0.07,
+      2.8,
+      6
+     ],
+     [
+      "t",
+      "posteBlanco",
+      48.63,
+      102.65,
+      0,
+      0.07,
+      0.07,
+      2.8,
+      6
+     ],
+     [
+      "t",
+      "posteBlanco",
+      46.13,
+      101.91,
+      0,
+      0.07,
+      0.07,
+      2.8,
+      6
+     ],
+     [
+      "s",
+      "losaGris",
+      [
+       [
+        48.17,
+        104.92
+       ],
+       [
+        56.83,
+        138.73
+       ],
+       [
+        53.43,
+        139.59
+       ],
+       [
+        44.77,
+        105.78
+       ]
+      ],
+      2.8,
+      0.2
+     ],
+     [
+      "k",
+      "posteBlanco",
+      47.73,
+      105.03,
+      2.64,
+      56.39,
+      138.84,
+      2.64,
+      0.1,
+      0.16
+     ],
+     [
+      "k",
+      "posteBlanco",
+      45.21,
+      105.67,
+      2.64,
+      53.87,
+      139.48,
+      2.64,
+      0.1,
+      0.16
+     ],
+     [
+      "t",
+      "posteBlanco",
+      47.93,
+      105.8,
+      0,
+      0.07,
+      0.07,
+      2.8,
+      6
+     ],
+     [
+      "t",
+      "posteBlanco",
+      45.41,
+      106.44,
+      0,
+      0.07,
+      0.07,
+      2.8,
+      6
+     ],
+     [
+      "t",
+      "posteBlanco",
+      48.92,
+      109.67,
+      0,
+      0.07,
+      0.07,
+      2.8,
+      6
+     ],
+     [
+      "t",
+      "posteBlanco",
+      46.4,
+      110.32,
+      0,
+      0.07,
+      0.07,
+      2.8,
+      6
+     ],
+     [
+      "t",
+      "posteBlanco",
+      49.91,
+      113.55,
+      0,
+      0.07,
+      0.07,
+      2.8,
+      6
+     ],
+     [
+      "t",
+      "posteBlanco",
+      47.39,
+      114.19,
+      0,
+      0.07,
+      0.07,
+      2.8,
+      6
+     ],
+     [
+      "t",
+      "posteBlanco",
+      50.9,
+      117.42,
+      0,
+      0.07,
+      0.07,
+      2.8,
+      6
+     ],
+     [
+      "t",
+      "posteBlanco",
+      48.39,
+      118.07,
+      0,
+      0.07,
+      0.07,
+      2.8,
+      6
+     ],
+     [
+      "t",
+      "posteBlanco",
+      51.9,
+      121.3,
+      0,
+      0.07,
+      0.07,
+      2.8,
+      6
+     ],
+     [
+      "t",
+      "posteBlanco",
+      49.38,
+      121.94,
+      0,
+      0.07,
+      0.07,
+      2.8,
+      6
+     ],
+     [
+      "t",
+      "posteBlanco",
+      52.89,
+      125.17,
+      0,
+      0.07,
+      0.07,
+      2.8,
+      6
+     ],
+     [
+      "t",
+      "posteBlanco",
+      50.37,
+      125.82,
+      0,
+      0.07,
+      0.07,
+      2.8,
+      6
+     ],
+     [
+      "t",
+      "posteBlanco",
+      53.88,
+      129.05,
+      0,
+      0.07,
+      0.07,
+      2.8,
+      6
+     ],
+     [
+      "t",
+      "posteBlanco",
+      51.36,
+      129.69,
+      0,
+      0.07,
+      0.07,
+      2.8,
+      6
+     ],
+     [
+      "t",
+      "posteBlanco",
+      54.87,
+      132.92,
+      0,
+      0.07,
+      0.07,
+      2.8,
+      6
+     ],
+     [
+      "t",
+      "posteBlanco",
+      52.36,
+      133.57,
+      0,
+      0.07,
+      0.07,
+      2.8,
+      6
+     ],
+     [
+      "t",
+      "posteBlanco",
+      55.87,
+      136.8,
+      0,
+      0.07,
+      0.07,
+      2.8,
+      6
+     ],
+     [
+      "t",
+      "posteBlanco",
+      53.35,
+      137.44,
+      0,
+      0.07,
+      0.07,
+      2.8,
+      6
+     ]
+    ]
+   },
+   {
+    "id": "terraza-biblioteca",
+    "clase": "observado",
+    "fuente": "Vista satelital de Google Maps, sólo para mirar, diciembre de 2026 · borde y lugar de las sombrillas aproximados",
+    "que": "Terraza de adoquín pardo con mesas y sombrillas blancas",
+    "zonas": [
+     "Z04",
+     "Z05",
+     "Z09",
+     "Z10"
+    ],
+    "marco": [
+     0,
+     0,
+     0
+    ],
+    "piezas": [
+     [
+      "s",
+      "adoquinPardo",
+      [
+       [
+        -197.29,
+        45.12
+       ],
+       [
+        -176.63,
+        48.88
+       ],
+       [
+        -182.82,
+        83.63
+       ],
+       [
+        -203.48,
+        79.87
+       ]
+      ],
+      0.1,
+      0.05
+     ],
+     [
+      "t",
+      "tronco",
+      -193.26,
+      50.16,
+      0,
+      0.1,
+      0.09,
+      2.5,
+      7
+     ],
+     [
+      "t",
+      "panelBlanco",
+      -193.26,
+      50.16,
+      2.15,
+      1.4,
+      0.06,
+      1.15,
+      10
+     ],
+     [
+      "t",
+      "concreto",
+      -193.26,
+      50.16,
+      0.68,
+      0.6,
+      0.6,
+      0.08,
+      10
+     ],
+     [
+      "t",
+      "concreto",
+      -192.31,
+      50.16,
+      0,
+      0.22,
+      0.22,
+      0.45,
+      8,
+      [
+       2,
+       -1.9
+      ]
+     ],
+     [
+      "t",
+      "concreto",
+      -193.26,
+      51.11,
+      0,
+      0.22,
+      0.22,
+      0.45,
+      8,
+      [
+       1,
+       0,
+       1,
+       0,
+       2,
+       -1.9
+      ]
+     ],
+     [
+      "t",
+      "tronco",
+      -187.55,
+      54.07,
+      0,
+      0.1,
+      0.09,
+      2.5,
+      7
+     ],
+     [
+      "t",
+      "panelBlanco",
+      -187.55,
+      54.07,
+      2.15,
+      1.4,
+      0.06,
+      1.15,
+      10
+     ],
+     [
+      "t",
+      "concreto",
+      -187.55,
+      54.07,
+      0.68,
+      0.6,
+      0.6,
+      0.08,
+      10
+     ],
+     [
+      "t",
+      "concreto",
+      -186.6,
+      54.07,
+      0,
+      0.22,
+      0.22,
+      0.45,
+      8,
+      [
+       2,
+       -1.9
+      ]
+     ],
+     [
+      "t",
+      "concreto",
+      -187.55,
+      55.02,
+      0,
+      0.22,
+      0.22,
+      0.45,
+      8,
+      [
+       1,
+       0,
+       1,
+       0,
+       2,
+       -1.9
+      ]
+     ],
+     [
+      "t",
+      "tronco",
+      -193.83,
+      59.38,
+      0,
+      0.1,
+      0.09,
+      2.5,
+      7
+     ],
+     [
+      "t",
+      "panelBlanco",
+      -193.83,
+      59.38,
+      2.15,
+      1.4,
+      0.06,
+      1.15,
+      10
+     ],
+     [
+      "t",
+      "concreto",
+      -193.83,
+      59.38,
+      0.68,
+      0.6,
+      0.6,
+      0.08,
+      10
+     ],
+     [
+      "t",
+      "concreto",
+      -192.88,
+      59.38,
+      0,
+      0.22,
+      0.22,
+      0.45,
+      8,
+      [
+       2,
+       -1.9
+      ]
+     ],
+     [
+      "t",
+      "concreto",
+      -193.83,
+      60.33,
+      0,
+      0.22,
+      0.22,
+      0.45,
+      8,
+      [
+       1,
+       0,
+       1,
+       0,
+       2,
+       -1.9
+      ]
+     ],
+     [
+      "t",
+      "tronco",
+      -186.23,
+      62.2,
+      0,
+      0.1,
+      0.09,
+      2.5,
+      7
+     ],
+     [
+      "t",
+      "panelBlanco",
+      -186.23,
+      62.2,
+      2.15,
+      1.4,
+      0.06,
+      1.15,
+      10
+     ],
+     [
+      "t",
+      "concreto",
+      -186.23,
+      62.2,
+      0.68,
+      0.6,
+      0.6,
+      0.08,
+      10
+     ],
+     [
+      "t",
+      "concreto",
+      -185.28,
+      62.2,
+      0,
+      0.22,
+      0.22,
+      0.45,
+      8,
+      [
+       2,
+       -1.9
+      ]
+     ],
+     [
+      "t",
+      "concreto",
+      -186.23,
+      63.15,
+      0,
+      0.22,
+      0.22,
+      0.45,
+      8,
+      [
+       1,
+       0,
+       1,
+       0,
+       2,
+       -1.9
+      ]
+     ],
+     [
+      "t",
+      "tronco",
+      -197.26,
+      66.65,
+      0,
+      0.1,
+      0.09,
+      2.5,
+      7
+     ],
+     [
+      "t",
+      "panelBlanco",
+      -197.26,
+      66.65,
+      2.15,
+      1.4,
+      0.06,
+      1.15,
+      10
+     ],
+     [
+      "t",
+      "concreto",
+      -197.26,
+      66.65,
+      0.68,
+      0.6,
+      0.6,
+      0.08,
+      10
+     ],
+     [
+      "t",
+      "concreto",
+      -196.31,
+      66.65,
+      0,
+      0.22,
+      0.22,
+      0.45,
+      8,
+      [
+       2,
+       -1.9
+      ]
+     ],
+     [
+      "t",
+      "concreto",
+      -197.26,
+      67.6,
+      0,
+      0.22,
+      0.22,
+      0.45,
+      8,
+      [
+       1,
+       0,
+       1,
+       0,
+       2,
+       -1.9
+      ]
+     ],
+     [
+      "t",
+      "tronco",
+      -191.19,
+      68.47,
+      0,
+      0.1,
+      0.09,
+      2.5,
+      7
+     ],
+     [
+      "t",
+      "panelBlanco",
+      -191.19,
+      68.47,
+      2.15,
+      1.4,
+      0.06,
+      1.15,
+      10
+     ],
+     [
+      "t",
+      "concreto",
+      -191.19,
+      68.47,
+      0.68,
+      0.6,
+      0.6,
+      0.08,
+      10
+     ],
+     [
+      "t",
+      "concreto",
+      -190.24,
+      68.47,
+      0,
+      0.22,
+      0.22,
+      0.45,
+      8,
+      [
+       2,
+       -1.9
+      ]
+     ],
+     [
+      "t",
+      "concreto",
+      -191.19,
+      69.42,
+      0,
+      0.22,
+      0.22,
+      0.45,
+      8,
+      [
+       1,
+       0,
+       1,
+       0,
+       2,
+       -1.9
+      ]
+     ],
+     [
+      "t",
+      "tronco",
+      -185.24,
+      70.99,
+      0,
+      0.1,
+      0.09,
+      2.5,
+      7
+     ],
+     [
+      "t",
+      "panelBlanco",
+      -185.24,
+      70.99,
+      2.15,
+      1.4,
+      0.06,
+      1.15,
+      10
+     ],
+     [
+      "t",
+      "concreto",
+      -185.24,
+      70.99,
+      0.68,
+      0.6,
+      0.6,
+      0.08,
+      10
+     ],
+     [
+      "t",
+      "concreto",
+      -184.29,
+      70.99,
+      0,
+      0.22,
+      0.22,
+      0.45,
+      8,
+      [
+       2,
+       -1.9
+      ]
+     ],
+     [
+      "t",
+      "concreto",
+      -185.24,
+      71.94,
+      0,
+      0.22,
+      0.22,
+      0.45,
+      8,
+      [
+       1,
+       0,
+       1,
+       0,
+       2,
+       -1.9
+      ]
+     ],
+     [
+      "t",
+      "tronco",
+      -196.74,
+      75.72,
+      0,
+      0.1,
+      0.09,
+      2.5,
+      7
+     ],
+     [
+      "t",
+      "panelBlanco",
+      -196.74,
+      75.72,
+      2.15,
+      1.4,
+      0.06,
+      1.15,
+      10
+     ],
+     [
+      "t",
+      "concreto",
+      -196.74,
+      75.72,
+      0.68,
+      0.6,
+      0.6,
+      0.08,
+      10
+     ],
+     [
+      "t",
+      "concreto",
+      -195.79,
+      75.72,
+      0,
+      0.22,
+      0.22,
+      0.45,
+      8,
+      [
+       2,
+       -1.9
+      ]
+     ],
+     [
+      "t",
+      "concreto",
+      -196.74,
+      76.67,
+      0,
+      0.22,
+      0.22,
+      0.45,
+      8,
+      [
+       1,
+       0,
+       1,
+       0,
+       2,
+       -1.9
+      ]
+     ],
+     [
+      "t",
+      "tronco",
+      -190.32,
+      77.96,
+      0,
+      0.1,
+      0.09,
+      2.5,
+      7
+     ],
+     [
+      "t",
+      "panelBlanco",
+      -190.32,
+      77.96,
+      2.15,
+      1.4,
+      0.06,
+      1.15,
+      10
+     ],
+     [
+      "t",
+      "concreto",
+      -190.32,
+      77.96,
+      0.68,
+      0.6,
+      0.6,
+      0.08,
+      10
+     ],
+     [
+      "t",
+      "concreto",
+      -189.37,
+      77.96,
+      0,
+      0.22,
+      0.22,
+      0.45,
+      8,
+      [
+       2,
+       -1.9
+      ]
+     ],
+     [
+      "t",
+      "concreto",
+      -190.32,
+      78.91,
+      0,
+      0.22,
+      0.22,
+      0.45,
+      8,
+      [
+       1,
+       0,
+       1,
+       0,
+       2,
+       -1.9
+      ]
      ]
     ]
    },
@@ -26823,7 +28740,7 @@
     "edificio": "laboratorio-costas",
     "clase": "analogia",
     "fuente": "Foto del jardín y los laboratorios en esiaz.ipn.mx (img-0052) · Plano oficial de instalaciones de la ESIA · OpenStreetMap (planta) · la foto muestra este tipo de nave sin decir cuál es",
-    "que": "Cubierta roja de lámina a dos aguas con nervaduras y canalón",
+    "que": "Cubierta de lámina a dos aguas con nervaduras y canalón",
     "zonas": [
      "Z07",
      "Z08",
@@ -26905,39 +28822,39 @@
      ],
      [
       "k",
-      "rojoNervio",
-      0.72,
+      "lamina",
+      3.61,
       0,
       6.1,
-      0.72,
+      3.61,
       6.15,
       7.24,
       0.07,
       0.07,
       [
-       40,
-       1.23
+       7,
+       7
       ]
      ],
      [
       "k",
-      "rojoNervio",
-      0.72,
+      "lamina",
+      3.61,
       12.31,
       6.1,
-      0.72,
+      3.61,
       6.15,
       7.24,
       0.07,
       0.07,
       [
-       40,
-       1.23
+       7,
+       7
       ]
      ],
      [
       "c",
-      "rojoNervio",
+      "lamina",
       24.61,
       6.15,
       7.22,
@@ -26947,39 +28864,39 @@
      ],
      [
       "k",
-      "rojoNervio",
-      0.72,
+      "lamina",
+      3.61,
       12.31,
       6.1,
-      0.72,
+      3.61,
       18.46,
       7.24,
       0.07,
       0.07,
       [
-       40,
-       1.23
+       7,
+       7
       ]
      ],
      [
       "k",
-      "rojoNervio",
-      0.72,
+      "lamina",
+      3.61,
       24.62,
       6.1,
-      0.72,
+      3.61,
       18.46,
       7.24,
       0.07,
       0.07,
       [
-       40,
-       1.23
+       7,
+       7
       ]
      ],
      [
       "c",
-      "rojoNervio",
+      "lamina",
       24.61,
       18.46,
       7.22,
@@ -26999,39 +28916,39 @@
      ],
      [
       "k",
-      "rojoNervio",
-      0.72,
+      "lamina",
+      3.61,
       24.62,
       6.1,
-      0.72,
+      3.61,
       30.77,
       7.24,
       0.07,
       0.07,
       [
-       40,
-       1.23
+       7,
+       7
       ]
      ],
      [
       "k",
-      "rojoNervio",
-      0.72,
+      "lamina",
+      3.61,
       36.92,
       6.1,
-      0.72,
+      3.61,
       30.77,
       7.24,
       0.07,
       0.07,
       [
-       40,
-       1.23
+       7,
+       7
       ]
      ],
      [
       "c",
-      "rojoNervio",
+      "lamina",
       24.61,
       30.77,
       7.22,
@@ -27152,7 +29069,7 @@
      ],
      [
       "s",
-      "rojoTecho",
+      "laminaRosada",
       [
        [
         -25.39,
@@ -27926,7 +29843,7 @@
     "edificio": "laboratorio-hidraulica",
     "clase": "analogia",
     "fuente": "Foto del jardín y los laboratorios en esiaz.ipn.mx (img-0052) · Plano oficial de instalaciones de la ESIA · OpenStreetMap (planta) · la foto muestra este tipo de nave sin decir cuál es",
-    "que": "Cubierta roja de lámina a dos aguas con nervaduras y canalón",
+    "que": "Cubierta de lámina a dos aguas con nervaduras y canalón",
     "zonas": [
      "Z18",
      "Z23",
@@ -27969,7 +29886,7 @@
      ],
      [
       "p",
-      "rojoTecho",
+      "laminaRosada",
       [
        [
         0,
@@ -28009,39 +29926,39 @@
      ],
      [
       "k",
-      "rojoNervio",
-      0.88,
+      "rojoTecho",
+      1.82,
       0,
       6.1,
-      0.88,
+      1.82,
       5.51,
       7.24,
       0.07,
       0.07,
       [
-       46,
-       1.21
+       18,
+       3.08
       ]
      ],
      [
       "k",
-      "rojoNervio",
-      0.88,
+      "rojoTecho",
+      1.82,
       11.01,
       6.1,
-      0.88,
+      1.82,
       5.51,
       7.24,
       0.07,
       0.07,
       [
-       46,
-       1.21
+       18,
+       3.08
       ]
      ],
      [
       "c",
-      "rojoNervio",
+      "rojoTecho",
       28.03,
       5.51,
       7.22,
@@ -28051,39 +29968,39 @@
      ],
      [
       "k",
-      "rojoNervio",
-      0.88,
+      "rojoTecho",
+      1.82,
       11.01,
       6.1,
-      0.88,
+      1.82,
       16.52,
       7.24,
       0.07,
       0.07,
       [
-       46,
-       1.21
+       18,
+       3.08
       ]
      ],
      [
       "k",
-      "rojoNervio",
-      0.88,
+      "rojoTecho",
+      1.82,
       22.02,
       6.1,
-      0.88,
+      1.82,
       16.52,
       7.24,
       0.07,
       0.07,
       [
-       46,
-       1.21
+       18,
+       3.08
       ]
      ],
      [
       "c",
-      "rojoNervio",
+      "rojoTecho",
       28.03,
       16.52,
       7.22,
@@ -28183,7 +30100,7 @@
      ],
      [
       "s",
-      "rojoTecho",
+      "techoOscuro",
       [
        [
         -53,
@@ -28255,7 +30172,7 @@
      ],
      [
       "s",
-      "rojoTecho",
+      "techoOscuro",
       [
        [
         -39.4,
@@ -29650,7 +31567,7 @@
     "edificio": "laboratorios-pesados",
     "clase": "analogia",
     "fuente": "Foto del jardín y los laboratorios en esiaz.ipn.mx (img-0052) · Plano oficial de instalaciones de la ESIA · Microsoft ML Buildings (planta) · la foto muestra este tipo de nave sin decir cuál es",
-    "que": "Cubierta roja de lámina a dos aguas con nervaduras y canalón",
+    "que": "Cubierta de lámina a dos aguas con nervaduras y canalón",
     "zonas": [
      "Z08",
      "Z09",
@@ -29695,7 +31612,7 @@
      ],
      [
       "p",
-      "rojoTecho",
+      "techoOscuro",
       [
        [
         -0.3,
@@ -29735,39 +31652,39 @@
      ],
      [
       "k",
-      "rojoNervio",
-      15.33,
+      "acero",
+      16.74,
       0,
       6.1,
-      15.33,
+      16.74,
       9.86,
       7.24,
       0.07,
       0.07,
       [
-       70,
-       1.21
+       21,
+       4.04
       ]
      ],
      [
       "k",
-      "rojoNervio",
-      15.33,
+      "acero",
+      16.74,
       19.72,
       6.1,
-      15.33,
+      16.74,
       9.86,
       7.24,
       0.07,
       0.07,
       [
-       70,
-       1.21
+       21,
+       4.04
       ]
      ],
      [
       "c",
-      "rojoNervio",
+      "acero",
       57.15,
       9.86,
       7.22,
@@ -29788,6 +31705,43 @@
        11,
        8.55
       ]
+     ]
+    ]
+   },
+   {
+    "id": "laboratorio-hidraulica-laminas",
+    "edificio": "laboratorio-hidraulica",
+    "clase": "observado",
+    "fuente": "Vista satelital de Google Maps, sólo para mirar, diciembre de 2026 · tamaño estimado",
+    "que": "Láminas amarilla y azul en el extremo oriente de la cubierta",
+    "zonas": [
+     "Z28"
+    ],
+    "marco": [
+     -79.97,
+     -28.9,
+     0.1775
+    ],
+    "piezas": [
+     [
+      "c",
+      "laminaAmarilla",
+      49.11,
+      6.61,
+      7.25,
+      8,
+      11.01,
+      0.08
+     ],
+     [
+      "c",
+      "laminaAzul",
+      49.61,
+      17.18,
+      7.25,
+      4.5,
+      7.49,
+      0.08
      ]
     ]
    },
@@ -31031,7 +32985,27 @@
        ]
       ],
       0,
-      6.8
+      6.8,
+      [
+       [
+        [
+         7.14,
+         -5.97
+        ],
+        [
+         10.94,
+         -5.37
+        ],
+        [
+         9.74,
+         2.03
+        ],
+        [
+         5.94,
+         1.43
+        ]
+       ]
+      ]
      ],
      [
       "s",
@@ -31087,7 +33061,99 @@
        ]
       ],
       6.8,
-      0.05
+      0.05,
+      [
+       [
+        [
+         7.14,
+         -5.97
+        ],
+        [
+         10.94,
+         -5.37
+        ],
+        [
+         9.74,
+         2.03
+        ],
+        [
+         5.94,
+         1.43
+        ]
+       ]
+      ]
+     ],
+     [
+      "s",
+      "pisoPatio",
+      [
+       [
+        7.14,
+        -5.97
+       ],
+       [
+        10.94,
+        -5.37
+       ],
+       [
+        9.74,
+        2.03
+       ],
+       [
+        5.94,
+        1.43
+       ]
+      ],
+      0.05,
+      0.06
+     ],
+     [
+      "k",
+      "remate",
+      7.14,
+      -5.97,
+      6.8,
+      10.94,
+      -5.37,
+      6.8,
+      0.2,
+      0.3
+     ],
+     [
+      "k",
+      "remate",
+      10.94,
+      -5.37,
+      6.8,
+      9.74,
+      2.03,
+      6.8,
+      0.2,
+      0.3
+     ],
+     [
+      "k",
+      "remate",
+      9.74,
+      2.03,
+      6.8,
+      5.94,
+      1.43,
+      6.8,
+      0.2,
+      0.3
+     ],
+     [
+      "k",
+      "remate",
+      5.94,
+      1.43,
+      6.8,
+      7.14,
+      -5.97,
+      6.8,
+      0.2,
+      0.3
      ],
      [
       "k",
@@ -32913,6 +34979,7 @@
      "Z44",
      "Z45",
      "Z47",
+     "Z48",
      "Z49"
     ],
     "marco": [
@@ -32943,7 +35010,27 @@
        ]
       ],
       0,
-      6.8
+      6.8,
+      [
+       [
+        [
+         1.25,
+         -3.83
+        ],
+        [
+         9.45,
+         -2.43
+        ],
+        [
+         8.25,
+         5.17
+        ],
+        [
+         -0.05,
+         3.77
+        ]
+       ]
+      ]
      ],
      [
       "s",
@@ -32967,7 +35054,99 @@
        ]
       ],
       6.8,
-      0.05
+      0.05,
+      [
+       [
+        [
+         1.25,
+         -3.83
+        ],
+        [
+         9.45,
+         -2.43
+        ],
+        [
+         8.25,
+         5.17
+        ],
+        [
+         -0.05,
+         3.77
+        ]
+       ]
+      ]
+     ],
+     [
+      "s",
+      "pisoPatio",
+      [
+       [
+        1.25,
+        -3.83
+       ],
+       [
+        9.45,
+        -2.43
+       ],
+       [
+        8.25,
+        5.17
+       ],
+       [
+        -0.05,
+        3.77
+       ]
+      ],
+      0.05,
+      0.06
+     ],
+     [
+      "k",
+      "remate",
+      1.25,
+      -3.83,
+      6.8,
+      9.45,
+      -2.43,
+      6.8,
+      0.2,
+      0.3
+     ],
+     [
+      "k",
+      "remate",
+      9.45,
+      -2.43,
+      6.8,
+      8.25,
+      5.17,
+      6.8,
+      0.2,
+      0.3
+     ],
+     [
+      "k",
+      "remate",
+      8.25,
+      5.17,
+      6.8,
+      -0.05,
+      3.77,
+      6.8,
+      0.2,
+      0.3
+     ],
+     [
+      "k",
+      "remate",
+      -0.05,
+      3.77,
+      6.8,
+      1.25,
+      -3.83,
+      6.8,
+      0.2,
+      0.3
      ],
      [
       "k",
@@ -35995,6 +38174,64 @@
     ]
    },
    {
+    "id": "biblioteca-patios",
+    "edificio": "biblioteca",
+    "clase": "ilustrativo",
+    "fuente": "Vista satelital de Google Maps, sólo para mirar, diciembre de 2026 · tamaño y lugar estimados; se marcan sobre la azotea",
+    "que": "Dos patios con plantas dentro de la biblioteca",
+    "zonas": [
+     "Z04",
+     "Z05"
+    ],
+    "marco": [
+     -233.05327,
+     74.3239,
+     -1.38531
+    ],
+    "piezas": [
+     [
+      "c",
+      "remate",
+      11.67,
+      14.85,
+      6.8,
+      6.6,
+      4.6,
+      0.5
+     ],
+     [
+      "c",
+      "seto",
+      11.67,
+      14.85,
+      6.82,
+      6,
+      4,
+      0.5
+     ],
+     [
+      "c",
+      "remate",
+      24.05,
+      14.85,
+      6.8,
+      6.6,
+      4.6,
+      0.5
+     ],
+     [
+      "c",
+      "seto",
+      24.05,
+      14.85,
+      6.82,
+      6,
+      4,
+      0.5
+     ]
+    ]
+   },
+   {
     "id": "cafeteria-central-cuerpo",
     "edificio": "cafeteria-central",
     "clase": "ilustrativo",
@@ -38558,6 +40795,846 @@
        0,
        2,
        -1.9
+      ]
+     ]
+    ]
+   },
+   {
+    "id": "cafeteria-central-techo-faldon",
+    "edificio": "cafeteria-central",
+    "clase": "observado",
+    "fuente": "Vista satelital de Google Maps, sólo para mirar, diciembre de 2026 · altura estimada",
+    "que": "Techo claro de cuatro aguas",
+    "zonas": [
+     "Z29"
+    ],
+    "marco": [
+     -23.95,
+     29.43,
+     1.5708
+    ],
+    "piezas": [
+     [
+      "k",
+      "laminaCrema",
+      2.39,
+      -0.7,
+      3.85,
+      15.9,
+      -0.7,
+      3.85,
+      0.06,
+      0.25
+     ],
+     [
+      "k",
+      "laminaCrema",
+      15.9,
+      -0.7,
+      3.85,
+      15.9,
+      12.8,
+      3.85,
+      0.06,
+      0.25
+     ],
+     [
+      "k",
+      "laminaCrema",
+      15.9,
+      12.8,
+      3.85,
+      2.39,
+      12.8,
+      3.85,
+      0.06,
+      0.25
+     ],
+     [
+      "k",
+      "laminaCrema",
+      2.39,
+      12.8,
+      3.85,
+      2.39,
+      -0.7,
+      3.85,
+      0.06,
+      0.25
+     ]
+    ]
+   },
+   {
+    "id": "cafeteria-central-techo",
+    "edificio": "cafeteria-central",
+    "clase": "observado",
+    "fuente": "Vista satelital de Google Maps, sólo para mirar, diciembre de 2026 · altura estimada",
+    "que": "Techo claro de cuatro aguas",
+    "zonas": [
+     "Z29"
+    ],
+    "marco": [
+     -23.95,
+     29.43,
+     2.35619
+    ],
+    "piezas": [
+     [
+      "t",
+      "laminaCrema",
+      10.74,
+      -2.19,
+      4.1,
+      9.55,
+      0.1,
+      1.9,
+      4
+     ]
+    ]
+   },
+   {
+    "id": "gobierno-tragaluces",
+    "clase": "observado",
+    "fuente": "Vista satelital de Google Maps, sólo para mirar, diciembre de 2026 · medidas estimadas",
+    "que": "Tragaluces de lámina y segundo patio en la azotea de Gobierno",
+    "zonas": [
+     "Z33",
+     "Z38",
+     "Z42"
+    ],
+    "marco": [
+     30.68,
+     35.68,
+     0.175
+    ],
+    "piezas": [
+     [
+      "c",
+      "remate",
+      4.5,
+      5,
+      6.83,
+      4.4,
+      8.2,
+      0.35
+     ],
+     [
+      "c",
+      "pisoPatio",
+      4.5,
+      5,
+      6.85,
+      3.8,
+      7.6,
+      0.36
+     ],
+     [
+      "c",
+      "lamina",
+      47.5,
+      4.6,
+      6.85,
+      5.6,
+      8.6,
+      0.5
+     ],
+     [
+      "c",
+      "laminaNervio",
+      47.5,
+      1.2,
+      7.35,
+      5.6,
+      0.2,
+      0.08,
+      [
+       1,
+       0,
+       1,
+       0,
+       6,
+       1.35
+      ]
+     ],
+     [
+      "c",
+      "lamina",
+      -31.5,
+      3.6,
+      6.85,
+      5.6,
+      9,
+      0.5
+     ],
+     [
+      "c",
+      "laminaNervio",
+      -31.5,
+      0,
+      7.35,
+      5.6,
+      0.2,
+      0.08,
+      [
+       1,
+       0,
+       1,
+       0,
+       6,
+       1.4
+      ]
+     ]
+    ]
+   },
+   {
+    "id": "auditorio-aletas",
+    "clase": "observado",
+    "fuente": "Fotos de la ESIA vistas en Bing Imágenes, sólo para mirar · Vista satelital de Google Maps, sólo para mirar, diciembre de 2026 · la foto muestra el edificio; el lado y el largo son estimados",
+    "que": "Auditorio de muros blancos con aletas altas y vidrio entre ellas",
+    "zonas": [
+     "Z42"
+    ],
+    "marco": [
+     30.68,
+     35.68,
+     0.175
+    ],
+    "piezas": [
+     [
+      "c",
+      "panelBlanco",
+      66,
+      -0.1,
+      0,
+      22,
+      0.3,
+      8.4
+     ],
+     [
+      "c",
+      "panelBlanco",
+      56.2,
+      -0.75,
+      0,
+      0.7,
+      1.4,
+      8.7,
+      [
+       8,
+       2.8
+      ]
+     ],
+     [
+      "c",
+      "vidrio",
+      57.6,
+      -0.3,
+      0.6,
+      1.5,
+      0.14,
+      5.6,
+      [
+       7,
+       2.8
+      ]
+     ],
+     [
+      "c",
+      "adoquin",
+      66,
+      -4.6,
+      0.05,
+      22,
+      7,
+      0.08
+     ],
+     [
+      "t",
+      "tronco",
+      57.6,
+      -3,
+      0,
+      0.1,
+      0.1,
+      0.6,
+      6,
+      [
+       4,
+       5.6
+      ]
+     ],
+     [
+      "t",
+      "seto",
+      57.6,
+      -3,
+      0.4,
+      0.6,
+      0.1,
+      4.6,
+      8,
+      [
+       4,
+       5.6
+      ]
+     ]
+    ]
+   },
+   {
+    "id": "gestion-escolar-ala-oriente",
+    "edificio": "gestion-escolar",
+    "clase": "observado",
+    "fuente": "Vista satelital de Google Maps, sólo para mirar, diciembre de 2026 · medidas estimadas",
+    "que": "Cubierta más clara del ala oriente",
+    "zonas": [
+     "Z47",
+     "Z49"
+    ],
+    "marco": [
+     98.54,
+     136.66,
+     -1.40074
+    ],
+    "piezas": [
+     [
+      "s",
+      "rosaTecho",
+      [
+       [
+        36.12,
+        23.28
+       ],
+       [
+        36.02,
+        28.58
+       ],
+       [
+        10.67,
+        28.67
+       ],
+       [
+        10.81,
+        23.57
+       ]
+      ],
+      6.86,
+      0.05
+     ]
+    ]
+   },
+   {
+    "id": "explanada-sombrillas",
+    "clase": "observado",
+    "fuente": "Vista satelital de Google Maps, sólo para mirar, diciembre de 2026 · lugar aproximado",
+    "que": "Cuatro sombrillas blancas con mesa en la orilla sur de la explanada",
+    "zonas": [
+     "Z45"
+    ],
+    "marco": [
+     0,
+     0,
+     0
+    ],
+    "piezas": [
+     [
+      "t",
+      "tronco",
+      80.5,
+      134,
+      0,
+      0.1,
+      0.09,
+      2.5,
+      7
+     ],
+     [
+      "t",
+      "panelBlanco",
+      80.5,
+      134,
+      2.15,
+      1.6,
+      0.06,
+      1.15,
+      10
+     ],
+     [
+      "t",
+      "concreto",
+      80.5,
+      134,
+      0.68,
+      0.6,
+      0.6,
+      0.08,
+      10
+     ],
+     [
+      "t",
+      "concreto",
+      81.45,
+      134,
+      0,
+      0.22,
+      0.22,
+      0.45,
+      8,
+      [
+       2,
+       -1.9
+      ]
+     ],
+     [
+      "t",
+      "concreto",
+      80.5,
+      134.95,
+      0,
+      0.22,
+      0.22,
+      0.45,
+      8,
+      [
+       1,
+       0,
+       1,
+       0,
+       2,
+       -1.9
+      ]
+     ],
+     [
+      "t",
+      "tronco",
+      85.5,
+      134.9,
+      0,
+      0.1,
+      0.09,
+      2.5,
+      7
+     ],
+     [
+      "t",
+      "panelBlanco",
+      85.5,
+      134.9,
+      2.15,
+      1.6,
+      0.06,
+      1.15,
+      10
+     ],
+     [
+      "t",
+      "concreto",
+      85.5,
+      134.9,
+      0.68,
+      0.6,
+      0.6,
+      0.08,
+      10
+     ],
+     [
+      "t",
+      "concreto",
+      86.45,
+      134.9,
+      0,
+      0.22,
+      0.22,
+      0.45,
+      8,
+      [
+       2,
+       -1.9
+      ]
+     ],
+     [
+      "t",
+      "concreto",
+      85.5,
+      135.85,
+      0,
+      0.22,
+      0.22,
+      0.45,
+      8,
+      [
+       1,
+       0,
+       1,
+       0,
+       2,
+       -1.9
+      ]
+     ],
+     [
+      "t",
+      "tronco",
+      90.5,
+      135.8,
+      0,
+      0.1,
+      0.09,
+      2.5,
+      7
+     ],
+     [
+      "t",
+      "panelBlanco",
+      90.5,
+      135.8,
+      2.15,
+      1.6,
+      0.06,
+      1.15,
+      10
+     ],
+     [
+      "t",
+      "concreto",
+      90.5,
+      135.8,
+      0.68,
+      0.6,
+      0.6,
+      0.08,
+      10
+     ],
+     [
+      "t",
+      "concreto",
+      91.45,
+      135.8,
+      0,
+      0.22,
+      0.22,
+      0.45,
+      8,
+      [
+       2,
+       -1.9
+      ]
+     ],
+     [
+      "t",
+      "concreto",
+      90.5,
+      136.75,
+      0,
+      0.22,
+      0.22,
+      0.45,
+      8,
+      [
+       1,
+       0,
+       1,
+       0,
+       2,
+       -1.9
+      ]
+     ],
+     [
+      "t",
+      "tronco",
+      95,
+      136.6,
+      0,
+      0.1,
+      0.09,
+      2.5,
+      7
+     ],
+     [
+      "t",
+      "panelBlanco",
+      95,
+      136.6,
+      2.15,
+      1.6,
+      0.06,
+      1.15,
+      10
+     ],
+     [
+      "t",
+      "concreto",
+      95,
+      136.6,
+      0.68,
+      0.6,
+      0.6,
+      0.08,
+      10
+     ],
+     [
+      "t",
+      "concreto",
+      95.95,
+      136.6,
+      0,
+      0.22,
+      0.22,
+      0.45,
+      8,
+      [
+       2,
+       -1.9
+      ]
+     ],
+     [
+      "t",
+      "concreto",
+      95,
+      137.55,
+      0,
+      0.22,
+      0.22,
+      0.45,
+      8,
+      [
+       1,
+       0,
+       1,
+       0,
+       2,
+       -1.9
+      ]
+     ]
+    ]
+   },
+   {
+    "id": "cancha-norte-1-colores",
+    "clase": "observado",
+    "fuente": "Vista satelital de Google Maps, sólo para mirar, diciembre de 2026 · zonas de color a la medida habitual del básquetbol",
+    "que": "Orilla morada, zonas anaranjadas y líneas de básquetbol",
+    "zonas": [
+     "Z22",
+     "Z26",
+     "Z27"
+    ],
+    "marco": [
+     -42.02285,
+     -64.18229,
+     -1.21714
+    ],
+    "piezas": [
+     [
+      "c",
+      "morado",
+      12.69,
+      0.8,
+      0.16,
+      25.39,
+      1.6,
+      0.02,
+      [
+       1,
+       0,
+       1,
+       0,
+       2,
+       15.1
+      ]
+     ],
+     [
+      "c",
+      "morado",
+      0.8,
+      8.35,
+      0.16,
+      1.6,
+      13.5,
+      0.02,
+      [
+       2,
+       23.79
+      ]
+     ],
+     [
+      "c",
+      "naranja",
+      4.2,
+      8.35,
+      0.16,
+      5.2,
+      4.6,
+      0.02,
+      [
+       2,
+       16.99
+      ]
+     ],
+     [
+      "t",
+      "naranja",
+      12.69,
+      8.35,
+      0.16,
+      1.8,
+      1.8,
+      0.02,
+      20
+     ],
+     [
+      "c",
+      "linea",
+      12.69,
+      8.35,
+      0.18,
+      0.08,
+      13.5,
+      0.02
+     ],
+     [
+      "c",
+      "linea",
+      12.69,
+      1.6,
+      0.18,
+      22.19,
+      0.08,
+      0.02,
+      [
+       1,
+       0,
+       1,
+       0,
+       2,
+       13.5
+      ]
+     ],
+     [
+      "c",
+      "linea",
+      1.6,
+      8.35,
+      0.18,
+      0.08,
+      13.5,
+      0.02,
+      [
+       2,
+       22.19
+      ]
+     ]
+    ]
+   },
+   {
+    "id": "cancha-norte-2-colores",
+    "clase": "observado",
+    "fuente": "Vista satelital de Google Maps, sólo para mirar, diciembre de 2026 · zonas de color a la medida habitual del básquetbol",
+    "que": "Orilla morada, zonas anaranjadas y líneas de básquetbol",
+    "zonas": [
+     "Z26",
+     "Z27"
+    ],
+    "marco": [
+     -23.38243,
+     -57.2834,
+     -1.21728
+    ],
+    "piezas": [
+     [
+      "c",
+      "morado",
+      12.7,
+      0.8,
+      0.16,
+      25.4,
+      1.6,
+      0.02,
+      [
+       1,
+       0,
+       1,
+       0,
+       2,
+       15.11
+      ]
+     ],
+     [
+      "c",
+      "morado",
+      0.8,
+      8.35,
+      0.16,
+      1.6,
+      13.51,
+      0.02,
+      [
+       2,
+       23.8
+      ]
+     ],
+     [
+      "c",
+      "naranja",
+      4.2,
+      8.35,
+      0.16,
+      5.2,
+      4.6,
+      0.02,
+      [
+       2,
+       17
+      ]
+     ],
+     [
+      "t",
+      "naranja",
+      12.7,
+      8.35,
+      0.16,
+      1.8,
+      1.8,
+      0.02,
+      20
+     ],
+     [
+      "c",
+      "linea",
+      12.7,
+      8.35,
+      0.18,
+      0.08,
+      13.51,
+      0.02
+     ],
+     [
+      "c",
+      "linea",
+      12.7,
+      1.6,
+      0.18,
+      22.2,
+      0.08,
+      0.02,
+      [
+       1,
+       0,
+       1,
+       0,
+       2,
+       13.51
+      ]
+     ],
+     [
+      "c",
+      "linea",
+      1.6,
+      8.35,
+      0.18,
+      0.08,
+      13.51,
+      0.02,
+      [
+       2,
+       22.2
       ]
      ]
     ]

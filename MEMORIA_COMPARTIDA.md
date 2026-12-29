@@ -256,3 +256,20 @@ Petición de Gabriel: que las rejas de todas las escuelas del IPN se vean como e
 - **Transporte.** [Trolebús Línea 8 y Metro Politécnico](campus-zacatenco/TROLEBUS.md) en el conjunto, y el tramo que corresponde en ENCB, ESIA, ESIQIE, ESFM, UPIEM y ESCOM. Falta cotejar la página oficial del STE, que no se pudo abrir.
 - **Peso.** Los 33 GLB con marca pasan de 217.9 a 208.8 MB. El conjunto de Zacatenco queda en 16.1 MB, con más dibujos (794 → 1753); falta medirlo en un teléfono.
 - **Alcance en Salones UAM:** ninguno.
+
+## Revisión por 100 zonas y explanada de ESCOM · 29 de diciembre de 2026
+
+Petición de Gabriel: revisar cada escuela del IPN en 100 zonas, con más zonas donde importa, mirando el satélite y Street View de Google Maps. ESCOM va primero y su explanada se rehace.
+
+- **Método.** Está en la [guía para IAs](README%20for%20IAS/README.md), que se actualiza con cada escuela.
+- **Explanada de ESCOM.** Plataforma, asta, letras, piso, árboles y fachada de Laboratorios según fotos de 2019 a 2026. [Fuentes y límites](campus-escom/FUENTES.md#explanada-29-de-diciembre-de-2026).
+- **Zonas de ESCOM.** [130 zonas](revision-100-zonas/esc/registro.csv) comparadas con el satélite y con lo que Street View alcanza. Cambian canchas, estacionamiento, jardines, sombrillas, azoteas y terreno sureste. La ruta del acceso principal al Edificio 5 pasa de 169,25 a 182,69 m porque rodea la plataforma.
+- **ESIQIE y ESIME Zacatenco.** 127 y 121 zonas. Se techan de rojo los andadores que unen los edificios, sobre su trazo de OSM. Cambian los tonos de azoteas y naves, las cafeterías y el asfalto. No se movió ningún edificio. El mapa general de Zacatenco toma los tonos de azotea corregidos con `campus-zacatenco/tonos-escuelas.mjs`; los andadores techados nuevos sólo están en los mapas de cada escuela.
+- **ESIT y ESFM.** 139 y 124 zonas. Techos rojos en las aulas externas de la ESIT, azoteas gris rosado en la ESFM, andador techado hasta la avenida y asfalto en sus estacionamientos.
+- **ESIA, ENCB y UPIEM.** 124 zonas cada una. En la ESIA cambian techos, naves, explanada, canchas y estacionamientos, y se añaden la terraza de la biblioteca y el ala oriente de Gobierno, de largo estimado. En la ENCB, los dos andadores techados y la plaza de asfalto. En la UPIEM, los techos crema, los paneles y el muro con el nombre.
+- **Segunda pasada a ESIQIE y ESIME Zacatenco.** Vistas de 63 m y fotos de Bing. En la ESIME se rehicieron las cafeterías 2 y 3, los seis módulos del patio norte y el patio del Edificio 1, con su monolito. En la ESIQIE, los testeros, las cafeterías y la biblioteca. Los techos de lámina y los andadores rojos ya no salen con textura de tabique (`acabado-planteles.js`).
+- **Segunda pasada en ESIT, ESFM, ESIA, ENCB y UPIEM.** Con fotos vistas en Bing y el satélite a 63 m. ESIT: muro con el nombre, rampa y corredor del norte. ESFM: testeros con emblema, laboratorios con toldos y cafetería 9. ESIA: persianas pardas, testero oriente, patios de Gobierno y Gestión Escolar, canchas con sus colores. ENCB: patio abierto y torres en los edificios 14 y 15, Farmacia de concreto claro con esquina redondeada, entrada con banda dorada y retícula de la plaza. UPIEM: cipreses y letrero. No se movió ni se quitó ningún edificio.
+- **Palabra de Gabriel del 29 dic 2026.** ESCOM: el puente 2 se movió unos 9 m al sur, a la unión de los edificios 1 y 3; la cafetería es la casa en L de techo rojizo junto a la multicancha y su destino en la ruta (n122) se movió con ella; las letras dicen #ESCOM33 (`NUMERO_LETRAS` en `campus-escom/zonas-escom.js`, 34 en 2027). ENCB Zacatenco: se quitaron dos construcciones que eran un jardín.
+- **Exportación.** `campus-escom/exportar-nodo.mjs` genera los GLB, los planos y capturas sin navegador.
+- **Apps.** Android toma los mismos archivos. No se probó en teléfono.
+- **Alcance en Salones UAM:** ninguno. De ahí sólo se tomó el método.

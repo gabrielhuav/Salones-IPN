@@ -1,0 +1,77 @@
+{
+ "consulta": "2026-12-29",
+ "satelite": {
+  "imagen": "Airbus y Maxar, 2026, en Google Maps",
+  "alto_m": 253,
+  "vistas": {
+   "S1": [
+    19.499593,
+    -99.134594
+   ],
+   "S2": [
+    19.500797,
+    -99.133434
+   ],
+   "S3": [
+    19.497752,
+    -99.134594
+   ],
+   "S4": [
+    19.497752,
+    -99.13326
+   ],
+   "S60a": [
+    19.4974,
+    -99.13475
+   ],
+   "S60b": [
+    19.497881,
+    -99.134546
+   ],
+   "S60c": [
+    19.498632,
+    -99.1345
+   ],
+   "S60d": [
+    19.49985,
+    -99.13435
+   ]
+  },
+  "nota": "S1 a S4 abarcan 253 m; las vistas S60 abarcan 63 m y se usaron en los lugares importantes."
+ },
+ "calle": {
+  "C1": {
+   "punto": [
+    19.4975257,
+    -99.1324429
+   ],
+   "rumbo": 270,
+   "fecha": "2025-01",
+   "tipo": "Street View"
+  },
+  "C2": {
+   "punto": [
+    19.4988552,
+    -99.1321545
+   ],
+   "rumbo": 265,
+   "fecha": "2025-01",
+   "tipo": "Street View"
+  }
+ },
+ "sin_cobertura": [
+  [
+   19.498291,
+   -99.135976
+  ]
+ ],
+ "fotos": [
+  {
+   "sitio": "Bing Imágenes",
+   "busqueda": "ESIME Zacatenco edificio 1 entrada letras explanada",
+   "fecha": "2026-12-29",
+   "se_vio": "Monolito, testeros de ladrillo, persianas, letrero ESIME, letras #YO ❤ ESIME y frente de Ingeniería Eléctrica",
+   "uso": "sólo para mirar; no se guardan"
+  }
+ ]
+}

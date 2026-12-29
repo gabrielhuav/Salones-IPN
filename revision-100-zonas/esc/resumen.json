@@ -1,0 +1,21 @@
+{
+  "escuela": "ESCOM",
+  "base": 100,
+  "zonas": 130,
+  "satelite": {
+    "visible": 91,
+    "parcial": 39,
+    "dudosa": 0,
+    "sin cobertura": 0
+  },
+  "street_view": {
+    "visible": 18,
+    "parcial": 19,
+    "dudosa": 0,
+    "sin cobertura": 93
+  },
+  "corregidas": 92,
+  "corregidas_forma": 77,
+  "corregidas_solo_tono": 15,
+  "pendientes": 14
+}

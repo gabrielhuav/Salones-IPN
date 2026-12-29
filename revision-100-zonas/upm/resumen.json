@@ -1,0 +1,21 @@
+{
+  "escuela": "UPIEM",
+  "base": 100,
+  "zonas": 124,
+  "satelite": {
+    "visible": 117,
+    "parcial": 7,
+    "dudosa": 0,
+    "sin cobertura": 0
+  },
+  "street_view": {
+    "visible": 3,
+    "parcial": 3,
+    "dudosa": 0,
+    "sin cobertura": 118
+  },
+  "corregidas": 123,
+  "corregidas_forma": 29,
+  "corregidas_solo_tono": 94,
+  "pendientes": 0
+}

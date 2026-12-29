@@ -73,7 +73,7 @@ export function crearVida({scene, vestir = null}) {
    * evitar: [[x, z, distancia]…] (árboles del modelo, autos…) para no encimar troncos.
    * fijos: [[x, z, radio]…] en metros, observados a mano: se plantan tal cual (sólo se omiten si chocan con `evitar`).
    * sinCancha(x, z, r) → {x, z, r}: aparta de las canchas el tronco y la copa (o reduce la copa) antes de plantar.
-   * claros: [[x0, z0, x1, z1]…] donde no se plantan puntos automáticos. setos: [[x0, z0, x1, z1, ancho, alto]…].
+   * claros: [[x0, z0, x1, z1]…] o polígonos [[x, z]…] donde no se plantan puntos automáticos. setos: [[x0, z0, x1, z1, ancho, alto]…].
    */
   function plantar(puntos, esVerde, evitar = [], {fijos = [], claros = [], setos = [], sinCancha = (x, z, r) => ({x, z, r})} = {}) {
     vaciar(arboles);
@@ -84,7 +84,8 @@ export function crearVida({scene, vestir = null}) {
       for (let i = -1; i <= 1; i++) for (let j = -1; j <= 1; j++) for (const e of celdas.get((cx + i) + ',' + (cz + j)) || []) if (Math.hypot(e[0] - x, e[1] - z) < e[2]) return true;
       return false; };
     const registrar = (x, z, d) => { const k = clave(x, z); if (!celdas.has(k)) celdas.set(k, []); celdas.get(k).push([x, z, d]); };
-    const enClaro = (x, z) => claros.some(c => x >= Math.min(c[0], c[2]) && x <= Math.max(c[0], c[2]) && z >= Math.min(c[1], c[3]) && z <= Math.max(c[1], c[3]));
+    const enPoligono = (x, z, p) => { let v = false; for (let i = 0, j = p.length - 1; i < p.length; j = i++) if ((p[i][1] > z) !== (p[j][1] > z) && x < (p[j][0] - p[i][0]) * (z - p[i][1]) / (p[j][1] - p[i][1]) + p[i][0]) v = !v; return v; };
+    const enClaro = (x, z) => claros.some(c => Array.isArray(c[0]) ? enPoligono(x, z, c) : x >= Math.min(c[0], c[2]) && x <= Math.max(c[0], c[2]) && z >= Math.min(c[1], c[3]) && z <= Math.max(c[1], c[3]));
     for (const [xo, zo, radio] of fijos) {
       const {x, z, r} = sinCancha(xo, zo, radio * .9);
       if (r < 1.2 || ocupado(x, z)) continue;

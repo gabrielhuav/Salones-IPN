@@ -1,9 +1,36 @@
 {
- "fuente": "Revisión por 50 zonas del 2026-12-24 sobre OSM y el plano oficial de la ESIA; sin imagen aérea.",
+ "fuente": "Revisión por 50 zonas del 2026-12-24 sobre OSM y el plano oficial de la ESIA; sin imagen aérea. El ala oriente de Gobierno se añadió el 2026-12-29: el plano oficial la dibuja más larga y el satélite, visto sólo para mirar, la muestra hasta la quinta torre del Edificio principal.",
  "claros": [],
  "setos": [],
  "superficiesExtra": [],
- "anexosObservados": [],
+ "anexosObservados": [
+  {
+   "id": "gobierno-ala-oriente",
+   "tipo": "edificio",
+   "pisos": 2,
+   "azotea": "#8c766e",
+   "zona": "Z28",
+   "nota": "Ala oriente de Gobierno con el auditorio en su extremo. Largo estimado, a la vista del satélite.",
+   "poligono": [
+    [
+     30.68,
+     35.68
+    ],
+    [
+     107.8,
+     49.3
+    ],
+    [
+     106.4,
+     64.3
+    ],
+    [
+     29.34,
+     50.65
+    ]
+   ]
+  }
+ ],
  "equiposAzoteaExtra": [],
  "singulares": [],
  "rotulosExtra": []

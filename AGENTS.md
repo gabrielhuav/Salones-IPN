@@ -1,5 +1,7 @@
 # Salones IPN
 
+La revisión por zonas de las escuelas sigue la [guía para IAs](README%20for%20IAS/README.md).
+
 1. Antes de cambiar una función presente en Salones UAM, leer [la memoria compartida](MEMORIA_COMPARTIDA.md) y describir el alcance en las dos apps.
 2. Antes de editar ESCOM, leer [el README del plantel](campus-escom/README.md) y [sus fuentes](campus-escom/FUENTES.md). Para otras escuelas, leer sus fuentes, su registro por zonas y su `MAPA_MOVIL.md`. Sus mapas móviles se regeneran con [el generador](generador-planteles/README.md), no a mano, y se comprueban con `node verificar-planteles-ipn.mjs`.
 3. Conservar los identificadores de edificios y destinos y los límites de las exportaciones. Si cambia la georreferencia, registrar la nueva calibración y validar PNG, GLB y rutas en conjunto.

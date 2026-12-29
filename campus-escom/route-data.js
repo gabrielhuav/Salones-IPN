@@ -397,10 +397,10 @@ export const BASE_ROUTES={
     },
     {
       "id": "n37",
-      "x": -7.546,
-      "z": -14.422,
-      "lat": 19.50483201,
-      "lon": -99.14679409,
+      "x": -13.428,
+      "z": -26.1895,
+      "lat": 19.50494026,
+      "lon": -99.14685225,
       "nivel": 0,
       "tipo": "cruce"
     },
@@ -586,28 +586,28 @@ export const BASE_ROUTES={
     },
     {
       "id": "n58",
-      "x": -15.605,
-      "z": 96.889,
-      "lat": 19.50382323,
-      "lon": -99.14686381,
+      "x": -21.9,
+      "z": 90.3,
+      "lat": 19.50388455,
+      "lon": -99.14692559,
       "nivel": 0,
       "tipo": "cruce"
     },
     {
       "id": "n59",
-      "x": -21.766,
-      "z": 109.023,
-      "lat": 19.50371451,
-      "lon": -99.14692282,
+      "x": -28.7,
+      "z": 104.7,
+      "lat": 19.50375541,
+      "lon": -99.14699064,
       "nivel": 0,
       "tipo": "cruce"
     },
     {
       "id": "n60",
-      "x": -27.378,
-      "z": 121.422,
-      "lat": 19.50360326,
-      "lon": -99.14697647,
+      "x": -35.3,
+      "z": 119,
+      "lat": 19.50362713,
+      "lon": -99.14705375,
       "nivel": 0,
       "tipo": "cruce"
     },
@@ -1162,10 +1162,10 @@ export const BASE_ROUTES={
     },
     {
       "id": "n122",
-      "x": -117.684,
-      "z": 75.331,
-      "lat": 19.50404319,
-      "lon": -99.14785891,
+      "x": -116.5,
+      "z": 78.2,
+      "lat": 19.50401685,
+      "lon": -99.14784717,
       "nivel": 0,
       "tipo": "entrada"
     },
@@ -1630,6 +1630,33 @@ export const BASE_ROUTES={
       "lon": -99.14684938,
       "nivel": 0,
       "tipo": "cruce"
+    },
+    {
+      "id": "n174",
+      "x": -18.2055,
+      "z": -17.1232,
+      "nivel": 0,
+      "tipo": "cruce",
+      "lat": 19.50485907,
+      "lon": -99.14689803
+    },
+    {
+      "id": "n175",
+      "x": 4.5258,
+      "z": -3.6341,
+      "nivel": 0,
+      "tipo": "cruce",
+      "lat": 19.5047312,
+      "lon": -99.14667576
+    },
+    {
+      "id": "n176",
+      "x": 9.9332,
+      "z": -13.8967,
+      "nivel": 0,
+      "tipo": "cruce",
+      "lat": 19.5048231,
+      "lon": -99.14662394
     }
   ],
   "aristas": [
@@ -1942,13 +1969,6 @@ export const BASE_ROUTES={
       "accesible": false
     },
     {
-      "de": "n135",
-      "a": "n37",
-      "metros": 9.82,
-      "tipo": "exterior",
-      "accesible": false
-    },
-    {
       "de": "n8",
       "a": "n136",
       "metros": 9.2,
@@ -2098,21 +2118,21 @@ export const BASE_ROUTES={
     {
       "de": "n57",
       "a": "n58",
-      "metros": 15.59,
+      "metros": 15.07,
       "tipo": "exterior",
       "accesible": false
     },
     {
       "de": "n58",
       "a": "n59",
-      "metros": 13.58,
+      "metros": 15.9,
       "tipo": "exterior",
       "accesible": false
     },
     {
       "de": "n59",
       "a": "n60",
-      "metros": 13.59,
+      "metros": 15.72,
       "tipo": "exterior",
       "accesible": false
     },
@@ -2350,7 +2370,7 @@ export const BASE_ROUTES={
     {
       "de": "n60",
       "a": "n77",
-      "metros": 11.47,
+      "metros": 9.47,
       "tipo": "exterior",
       "accesible": false
     },
@@ -2649,13 +2669,6 @@ export const BASE_ROUTES={
       "accesible": false
     },
     {
-      "de": "n118",
-      "a": "n37",
-      "metros": 7.36,
-      "tipo": "exterior",
-      "accesible": false
-    },
-    {
       "de": "n119",
       "a": "n74",
       "metros": 0.71,
@@ -2686,7 +2699,7 @@ export const BASE_ROUTES={
     {
       "de": "n122",
       "a": "n103",
-      "metros": 8.15,
+      "metros": 7.52,
       "tipo": "exterior",
       "accesible": false
     },
@@ -2768,51 +2781,9 @@ export const BASE_ROUTES={
       "accesible": false
     },
     {
-      "de": "n17",
-      "a": "n124",
-      "metros": 21.11,
-      "tipo": "pasillo",
-      "accesible": false
-    },
-    {
       "de": "n124",
       "a": "n135",
       "metros": 5.45,
-      "tipo": "pasillo",
-      "accesible": false
-    },
-    {
-      "de": "n135",
-      "a": "n114",
-      "metros": 26.45,
-      "tipo": "pasillo",
-      "accesible": false
-    },
-    {
-      "de": "n124",
-      "a": "n116",
-      "metros": 25.97,
-      "tipo": "pasillo",
-      "accesible": false
-    },
-    {
-      "de": "n124",
-      "a": "n118",
-      "metros": 19.5,
-      "tipo": "pasillo",
-      "accesible": false
-    },
-    {
-      "de": "n114",
-      "a": "n118",
-      "metros": 26.28,
-      "tipo": "pasillo",
-      "accesible": false
-    },
-    {
-      "de": "n118",
-      "a": "n116",
-      "metros": 36.51,
       "tipo": "pasillo",
       "accesible": false
     },
@@ -3204,7 +3175,7 @@ export const BASE_ROUTES={
     {
       "de": "n36",
       "a": "n122",
-      "metros": 20.54,
+      "metros": 17.72,
       "tipo": "pasillo",
       "accesible": false
     },
@@ -3261,6 +3232,69 @@ export const BASE_ROUTES={
       "de": "n170",
       "a": "n117",
       "metros": 4.46,
+      "tipo": "pasillo",
+      "accesible": false
+    },
+    {
+      "de": "n135",
+      "a": "n37",
+      "metros": 11.59,
+      "tipo": "pasillo",
+      "accesible": false
+    },
+    {
+      "de": "n37",
+      "a": "n114",
+      "metros": 14.86,
+      "tipo": "pasillo",
+      "accesible": false
+    },
+    {
+      "de": "n37",
+      "a": "n174",
+      "metros": 10.22,
+      "tipo": "pasillo",
+      "accesible": false
+    },
+    {
+      "de": "n114",
+      "a": "n174",
+      "metros": 16.48,
+      "tipo": "pasillo",
+      "accesible": false
+    },
+    {
+      "de": "n174",
+      "a": "n118",
+      "metros": 9.8,
+      "tipo": "pasillo",
+      "accesible": false
+    },
+    {
+      "de": "n118",
+      "a": "n175",
+      "metros": 18.78,
+      "tipo": "pasillo",
+      "accesible": false
+    },
+    {
+      "de": "n175",
+      "a": "n116",
+      "metros": 18.76,
+      "tipo": "pasillo",
+      "accesible": false
+    },
+    {
+      "de": "n124",
+      "a": "n176",
+      "metros": 10.98,
+      "tipo": "pasillo",
+      "accesible": false
+    },
+    {
+      "de": "n176",
+      "a": "n116",
+      "metros": 15.22,
       "tipo": "pasillo",
       "accesible": false
     }
@@ -3370,5 +3404,4 @@ export const BASE_ROUTES={
     "entradas": "Destinos en el acceso exterior de referencia del modelo; cuando entry cae en la huella, sobre el borde más próximo desplazado 0.35 m al exterior, nunca en el centro. Biblioteca/Gestión/Salud comparten acceso exterior de Gobierno. Puertas exactas pendientes de comprobación de campo.",
     "interiorLaboratorios": "Gabriel confirma tránsito interior entre edificios 3 y 4 (21-10-2026). Pasillo transversal PB con entradas poniente/oriente; trazado y ancho aproximados sobre el modelo, sin habilitar otros interiores."
   }
-}
-;
+};

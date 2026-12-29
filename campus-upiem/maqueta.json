@@ -16,6 +16,10 @@
    "zMin": -75,
    "zMax": 75,
    "pxPorMetro": 4
+  },
+  "tonos": {
+   "estacionamiento": "#85837f",
+   "servicio": "#85837f"
   }
  },
  "alturaPiso": 3.4,
@@ -109,7 +113,7 @@
      "interiores": []
     }
    ],
-   "azotea": "#f1e3d0"
+   "azotea": "#cfc3ae"
   },
   {
    "id": "edificio-14",
@@ -145,7 +149,7 @@
      "interiores": []
     }
    ],
-   "azotea": "#ddd8ce"
+   "azotea": "#8a4a40"
   },
   {
    "id": "edificio-36",
@@ -253,7 +257,7 @@
      "interiores": []
     }
    ],
-   "azotea": "#ddd8ce"
+   "azotea": "#74423a"
   },
   {
    "id": "edificio-50",
@@ -297,7 +301,7 @@
      "interiores": []
     }
    ],
-   "azotea": "#f4e8d5"
+   "azotea": "#cfc3ae"
   },
   {
    "id": "edificio-60",
@@ -811,7 +815,8 @@
      ],
      "interiores": []
     }
-   ]
+   ],
+   "color": "#a19d94"
   },
   {
    "tipo": "estacionamiento",
@@ -2879,17 +2884,21 @@
     "color": "#b9b4a8",
     "sinSombra": true
    },
+   "cejaRoja": {
+    "nombre": "Ceja_roja",
+    "color": "#8f3127"
+   },
    "lamina": {
     "nombre": "Cubierta_lamina",
-    "color": "#c9cdcf",
-    "roughness": 0.45,
-    "metalness": 0.25
+    "color": "#cdc0aa",
+    "roughness": 0.8,
+    "metalness": 0.05
    },
    "laminaNervio": {
     "nombre": "Nervadura_lamina",
-    "color": "#b2b7ba",
-    "roughness": 0.45,
-    "metalness": 0.25
+    "color": "#b8ab95",
+    "roughness": 0.8,
+    "metalness": 0.05
    },
    "concreto": {
     "nombre": "Concreto",
@@ -2904,25 +2913,37 @@
     "nombre": "Puerta",
     "color": "#8f959a"
    },
+   "seto": {
+    "nombre": "Setos",
+    "color": "#4f7a45"
+   },
+   "tronco": {
+    "nombre": "Tronco",
+    "color": "#76583b"
+   },
    "metal": {
     "nombre": "Tubo_metal",
     "color": "#aeb3b6",
     "roughness": 0.4,
     "metalness": 0.4
    },
+   "bandera": {
+    "nombre": "Franja_verde",
+    "color": "#2f7a4f"
+   },
    "azotea_edificio-04": {
     "nombre": "Azotea",
-    "color": "#d6cfc2",
+    "color": "#d9cebb",
     "azotea": true
    },
    "azotea_edificio-50": {
     "nombre": "Azotea",
-    "color": "#d6cfc2",
+    "color": "#d9cebb",
     "azotea": true
    },
    "azotea_edificio-14": {
     "nombre": "Azotea",
-    "color": "#d6cfc2",
+    "color": "#974b3f",
     "azotea": true
    },
    "azotea_edificio-36": {
@@ -2937,12 +2958,12 @@
    },
    "azotea_edificio-49": {
     "nombre": "Azotea",
-    "color": "#d6cfc2",
+    "color": "#7f433a",
     "azotea": true
    },
    "azotea_sanitarios-oriente": {
     "nombre": "Azotea",
-    "color": "#d6cfc2",
+    "color": "#e8e1b0",
     "azotea": true
    }
   },
@@ -2951,7 +2972,7 @@
     "id": "edificio-60-modulo",
     "edificio": "edificio-60",
     "clase": "ilustrativo",
-    "fuente": "Planta de conjunto oficial de la UPIEM · Diagnóstico ambiental de la UPIEM (cubiertas de lámina de aluminio) · no se encontró ninguna foto de las fachadas",
+    "fuente": "Planta de conjunto oficial de la UPIEM · Diagnóstico ambiental de la UPIEM (cubiertas de lámina de aluminio) · Vista satelital y Street View de Google Maps, sólo para mirar, diciembre de 2026 · no se encontró ninguna foto de las fachadas",
     "que": "Módulo de aulas con techo de lámina a dos aguas, puertas y ventanas",
     "zonas": [
      "Z37",
@@ -4055,7 +4076,7 @@
     "id": "edificio-61-modulo",
     "edificio": "edificio-61",
     "clase": "ilustrativo",
-    "fuente": "Planta de conjunto oficial de la UPIEM · Diagnóstico ambiental de la UPIEM (cubiertas de lámina de aluminio) · no se encontró ninguna foto de las fachadas",
+    "fuente": "Planta de conjunto oficial de la UPIEM · Diagnóstico ambiental de la UPIEM (cubiertas de lámina de aluminio) · Vista satelital y Street View de Google Maps, sólo para mirar, diciembre de 2026 · no se encontró ninguna foto de las fachadas",
     "que": "Módulo de aulas con techo de lámina a dos aguas, puertas y ventanas",
     "zonas": [
      "Z32",
@@ -5325,7 +5346,7 @@
     "id": "edificio-62-modulo",
     "edificio": "edificio-62",
     "clase": "ilustrativo",
-    "fuente": "Planta de conjunto oficial de la UPIEM · Diagnóstico ambiental de la UPIEM (cubiertas de lámina de aluminio) · no se encontró ninguna foto de las fachadas",
+    "fuente": "Planta de conjunto oficial de la UPIEM · Diagnóstico ambiental de la UPIEM (cubiertas de lámina de aluminio) · Vista satelital y Street View de Google Maps, sólo para mirar, diciembre de 2026 · no se encontró ninguna foto de las fachadas",
     "que": "Módulo de aulas con techo de lámina a dos aguas, puertas y ventanas",
     "zonas": [
      "Z26",
@@ -6596,7 +6617,7 @@
     "id": "edificio-63-modulo",
     "edificio": "edificio-63",
     "clase": "ilustrativo",
-    "fuente": "Planta de conjunto oficial de la UPIEM · Diagnóstico ambiental de la UPIEM (cubiertas de lámina de aluminio) · no se encontró ninguna foto de las fachadas",
+    "fuente": "Planta de conjunto oficial de la UPIEM · Diagnóstico ambiental de la UPIEM (cubiertas de lámina de aluminio) · Vista satelital y Street View de Google Maps, sólo para mirar, diciembre de 2026 · no se encontró ninguna foto de las fachadas",
     "que": "Módulo de aulas con techo de lámina a dos aguas, puertas y ventanas",
     "zonas": [
      "Z21",
@@ -7867,7 +7888,7 @@
     "id": "edificio-64-modulo",
     "edificio": "edificio-64",
     "clase": "ilustrativo",
-    "fuente": "Planta de conjunto oficial de la UPIEM · Diagnóstico ambiental de la UPIEM (cubiertas de lámina de aluminio) · no se encontró ninguna foto de las fachadas",
+    "fuente": "Planta de conjunto oficial de la UPIEM · Diagnóstico ambiental de la UPIEM (cubiertas de lámina de aluminio) · Vista satelital y Street View de Google Maps, sólo para mirar, diciembre de 2026 · no se encontró ninguna foto de las fachadas",
     "que": "Módulo de aulas con techo de lámina a dos aguas, puertas y ventanas",
     "zonas": [
      "Z17",
@@ -8971,7 +8992,7 @@
     "id": "edificio-65-modulo",
     "edificio": "edificio-65",
     "clase": "ilustrativo",
-    "fuente": "Planta de conjunto oficial de la UPIEM · Diagnóstico ambiental de la UPIEM (cubiertas de lámina de aluminio) · no se encontró ninguna foto de las fachadas",
+    "fuente": "Planta de conjunto oficial de la UPIEM · Diagnóstico ambiental de la UPIEM (cubiertas de lámina de aluminio) · Vista satelital y Street View de Google Maps, sólo para mirar, diciembre de 2026 · no se encontró ninguna foto de las fachadas",
     "que": "Módulo de aulas con techo de lámina a dos aguas, puertas y ventanas",
     "zonas": [
      "Z12",
@@ -9733,7 +9754,7 @@
     "id": "edificio-66-modulo",
     "edificio": "edificio-66",
     "clase": "ilustrativo",
-    "fuente": "Planta de conjunto oficial de la UPIEM · Diagnóstico ambiental de la UPIEM (cubiertas de lámina de aluminio) · no se encontró ninguna foto de las fachadas",
+    "fuente": "Planta de conjunto oficial de la UPIEM · Diagnóstico ambiental de la UPIEM (cubiertas de lámina de aluminio) · Vista satelital y Street View de Google Maps, sólo para mirar, diciembre de 2026 · no se encontró ninguna foto de las fachadas",
     "que": "Módulo de aulas con techo de lámina a dos aguas, puertas y ventanas",
     "zonas": [
      "Z08",
@@ -10495,7 +10516,7 @@
     "id": "edificio-67-modulo",
     "edificio": "edificio-67",
     "clase": "ilustrativo",
-    "fuente": "Planta de conjunto oficial de la UPIEM · Diagnóstico ambiental de la UPIEM (cubiertas de lámina de aluminio) · no se encontró ninguna foto de las fachadas",
+    "fuente": "Planta de conjunto oficial de la UPIEM · Diagnóstico ambiental de la UPIEM (cubiertas de lámina de aluminio) · Vista satelital y Street View de Google Maps, sólo para mirar, diciembre de 2026 · no se encontró ninguna foto de las fachadas",
     "que": "Módulo de aulas con techo de lámina a dos aguas, puertas y ventanas",
     "zonas": [
      "Z04",
@@ -11085,7 +11106,7 @@
     "id": "edificio-68-modulo",
     "edificio": "edificio-68",
     "clase": "ilustrativo",
-    "fuente": "Planta de conjunto oficial de la UPIEM · Diagnóstico ambiental de la UPIEM (cubiertas de lámina de aluminio) · no se encontró ninguna foto de las fachadas",
+    "fuente": "Planta de conjunto oficial de la UPIEM · Diagnóstico ambiental de la UPIEM (cubiertas de lámina de aluminio) · Vista satelital y Street View de Google Maps, sólo para mirar, diciembre de 2026 · no se encontró ninguna foto de las fachadas",
     "que": "Módulo de aulas con techo de lámina a dos aguas, puertas y ventanas",
     "zonas": [
      "Z04",
@@ -11673,7 +11694,7 @@
     "id": "edificio-70-modulo",
     "edificio": "edificio-70",
     "clase": "ilustrativo",
-    "fuente": "Planta de conjunto oficial de la UPIEM · Diagnóstico ambiental de la UPIEM (cubiertas de lámina de aluminio) · no se encontró ninguna foto de las fachadas",
+    "fuente": "Planta de conjunto oficial de la UPIEM · Diagnóstico ambiental de la UPIEM (cubiertas de lámina de aluminio) · Vista satelital y Street View de Google Maps, sólo para mirar, diciembre de 2026 · no se encontró ninguna foto de las fachadas",
     "que": "Módulo de laboratorio con techo de lámina a dos aguas, puertas y ventanas",
     "zonas": [
      "Z01",
@@ -12617,7 +12638,7 @@
     "id": "edificio-71-modulo",
     "edificio": "edificio-71",
     "clase": "ilustrativo",
-    "fuente": "Planta de conjunto oficial de la UPIEM · Diagnóstico ambiental de la UPIEM (cubiertas de lámina de aluminio) · no se encontró ninguna foto de las fachadas",
+    "fuente": "Planta de conjunto oficial de la UPIEM · Diagnóstico ambiental de la UPIEM (cubiertas de lámina de aluminio) · Vista satelital y Street View de Google Maps, sólo para mirar, diciembre de 2026 · no se encontró ninguna foto de las fachadas",
     "que": "Módulo de laboratorio con techo de lámina a dos aguas, puertas y ventanas",
     "zonas": [
      "Z01",
@@ -17698,6 +17719,206 @@
     ]
    },
    {
+    "id": "letrero-upiem",
+    "edificio": "edificio-49",
+    "clase": "observado",
+    "fuente": "Vista satelital y Street View de Google Maps, sólo para mirar, diciembre de 2026 · medidas estimadas",
+    "que": "Muro guinda con las letras UPIEM, visible desde la reja",
+    "zonas": [
+     "Z37",
+     "Z42"
+    ],
+    "marco": [
+     -30.55,
+     21.65,
+     -1.13764
+    ],
+    "piezas": [
+     [
+      "c",
+      "cejaRoja",
+      3.74,
+      6.08,
+      0,
+      7.48,
+      0.2,
+      3.1
+     ],
+     [
+      "r",
+      "UPIEM",
+      3.74,
+      6.22,
+      1.5,
+      5.61,
+      1.1,
+      1.57,
+      "#ffffff"
+     ]
+    ]
+   },
+   {
+    "id": "edificio-63-paneles",
+    "edificio": "edificio-63",
+    "clase": "observado",
+    "fuente": "Vista satelital y Street View de Google Maps, sólo para mirar, diciembre de 2026 · número y lugar aproximados",
+    "que": "Paneles solares sobre el techo",
+    "zonas": [
+     "Z22"
+    ],
+    "marco": [
+     -13.21,
+     -13.54,
+     0.43355
+    ],
+    "piezas": [
+     [
+      "c",
+      "vidrio",
+      4.4,
+      1.8,
+      3.75,
+      1.7,
+      1,
+      0.08,
+      [
+       3,
+       1.85,
+       1,
+       0,
+       1,
+       0
+      ]
+     ],
+     [
+      "c",
+      "vidrio",
+      4.4,
+      2.9,
+      3.9,
+      1.7,
+      1,
+      0.08,
+      [
+       3,
+       1.85,
+       1,
+       0,
+       1,
+       0
+      ]
+     ]
+    ]
+   },
+   {
+    "id": "edificio-70-paneles",
+    "edificio": "edificio-70",
+    "clase": "observado",
+    "fuente": "Vista satelital y Street View de Google Maps, sólo para mirar, diciembre de 2026 · número y lugar aproximados",
+    "que": "Paneles solares sobre el techo",
+    "zonas": [
+     "Z02",
+     "Z07"
+    ],
+    "marco": [
+     -8.41,
+     -52.97,
+     0.43336
+    ],
+    "piezas": [
+     [
+      "c",
+      "vidrio",
+      13.56,
+      2.27,
+      3.75,
+      1.7,
+      1,
+      0.08,
+      [
+       3,
+       1.85,
+       1,
+       0,
+       1,
+       0
+      ]
+     ],
+     [
+      "c",
+      "vidrio",
+      13.56,
+      3.37,
+      3.9,
+      1.7,
+      1,
+      0.08,
+      [
+       3,
+       1.85,
+       1,
+       0,
+       1,
+       0
+      ]
+     ]
+    ]
+   },
+   {
+    "id": "edificio-71-paneles",
+    "edificio": "edificio-71",
+    "clase": "observado",
+    "fuente": "Vista satelital y Street View de Google Maps, sólo para mirar, diciembre de 2026 · número y lugar aproximados",
+    "que": "Paneles solares sobre el techo",
+    "zonas": [
+     "Z02",
+     "Z03"
+    ],
+    "marco": [
+     -4.32784,
+     -61.79363,
+     0.43336
+    ],
+    "piezas": [
+     [
+      "c",
+      "vidrio",
+      18.07,
+      2.11,
+      3.75,
+      1.7,
+      1,
+      0.08,
+      [
+       6,
+       1.85,
+       1,
+       0,
+       1,
+       0
+      ]
+     ],
+     [
+      "c",
+      "vidrio",
+      18.07,
+      3.21,
+      3.9,
+      1.7,
+      1,
+      0.08,
+      [
+       6,
+       1.85,
+       1,
+       0,
+       1,
+       0
+      ]
+     ]
+    ]
+   },
+   {
     "id": "cisterna-46",
     "clase": "analogia",
     "fuente": "Planta de conjunto oficial de la UPIEM · la planta marca la cisterna; tapas supuestas",
@@ -17734,6 +17955,304 @@
        2,
        3.25
       ]
+     ]
+    ]
+   },
+   {
+    "id": "cipreses-oriente",
+    "clase": "observado",
+    "fuente": "Vista satelital y Street View de Google Maps, sólo para mirar, diciembre de 2026 · número y lugar aproximados",
+    "que": "Hilera de cipreses altos en la orilla oriente",
+    "zonas": [
+     "Z25",
+     "Z30",
+     "Z35",
+     "Z40"
+    ],
+    "marco": [
+     0,
+     0,
+     0
+    ],
+    "piezas": [
+     [
+      "t",
+      "tronco",
+      30.6,
+      11,
+      0,
+      0.13,
+      0.1,
+      0.9,
+      6
+     ],
+     [
+      "t",
+      "seto",
+      30.6,
+      11,
+      0.6,
+      0.85,
+      0.12,
+      6,
+      9
+     ],
+     [
+      "t",
+      "tronco",
+      29.09,
+      14,
+      0,
+      0.13,
+      0.1,
+      0.9,
+      6
+     ],
+     [
+      "t",
+      "seto",
+      29.09,
+      14,
+      0.6,
+      0.85,
+      0.12,
+      7,
+      9
+     ],
+     [
+      "t",
+      "tronco",
+      27.58,
+      17,
+      0,
+      0.13,
+      0.1,
+      0.9,
+      6
+     ],
+     [
+      "t",
+      "seto",
+      27.58,
+      17,
+      0.6,
+      0.85,
+      0.12,
+      8,
+      9
+     ],
+     [
+      "t",
+      "tronco",
+      26.07,
+      20,
+      0,
+      0.13,
+      0.1,
+      0.9,
+      6
+     ],
+     [
+      "t",
+      "seto",
+      26.07,
+      20,
+      0.6,
+      0.85,
+      0.12,
+      6.5,
+      9
+     ],
+     [
+      "t",
+      "tronco",
+      24.56,
+      23,
+      0,
+      0.13,
+      0.1,
+      0.9,
+      6
+     ],
+     [
+      "t",
+      "seto",
+      24.56,
+      23,
+      0.6,
+      0.85,
+      0.12,
+      7.5,
+      9
+     ],
+     [
+      "t",
+      "tronco",
+      23.04,
+      26,
+      0,
+      0.13,
+      0.1,
+      0.9,
+      6
+     ],
+     [
+      "t",
+      "seto",
+      23.04,
+      26,
+      0.6,
+      0.85,
+      0.12,
+      6,
+      9
+     ],
+     [
+      "t",
+      "tronco",
+      21.53,
+      29,
+      0,
+      0.13,
+      0.1,
+      0.9,
+      6
+     ],
+     [
+      "t",
+      "seto",
+      21.53,
+      29,
+      0.6,
+      0.85,
+      0.12,
+      7,
+      9
+     ],
+     [
+      "t",
+      "tronco",
+      20.02,
+      32,
+      0,
+      0.13,
+      0.1,
+      0.9,
+      6
+     ],
+     [
+      "t",
+      "seto",
+      20.02,
+      32,
+      0.6,
+      0.85,
+      0.12,
+      8,
+      9
+     ],
+     [
+      "t",
+      "tronco",
+      18.51,
+      35,
+      0,
+      0.13,
+      0.1,
+      0.9,
+      6
+     ],
+     [
+      "t",
+      "seto",
+      18.51,
+      35,
+      0.6,
+      0.85,
+      0.12,
+      6.5,
+      9
+     ],
+     [
+      "t",
+      "tronco",
+      17,
+      38,
+      0,
+      0.13,
+      0.1,
+      0.9,
+      6
+     ],
+     [
+      "t",
+      "seto",
+      17,
+      38,
+      0.6,
+      0.85,
+      0.12,
+      7.5,
+      9
+     ]
+    ]
+   },
+   {
+    "id": "letrero-reja",
+    "clase": "observado",
+    "fuente": "Vista satelital y Street View de Google Maps, sólo para mirar, diciembre de 2026 · tamaño y lugar estimados",
+    "que": "Letrero blanco y verde de la escuela en la reja del sur",
+    "zonas": [],
+    "marco": [
+     -12.5,
+     53.6,
+     0.456
+    ],
+    "piezas": [
+     [
+      "c",
+      "panelBlanco",
+      0,
+      0.45,
+      1.2,
+      5.2,
+      0.08,
+      1.3
+     ],
+     [
+      "c",
+      "bandera",
+      0,
+      0.5,
+      1.2,
+      5.2,
+      0.05,
+      0.28
+     ],
+     [
+      "c",
+      "metal",
+      -2.3,
+      0.38,
+      0,
+      0.1,
+      0.1,
+      2.5,
+      [
+       3,
+       2.3
+      ]
+     ],
+     [
+      "r",
+      "UPIEM",
+      0,
+      0.52,
+      1.62,
+      3.4,
+      0.7,
+      1.57,
+      "#2f7a4f"
      ]
     ]
    },

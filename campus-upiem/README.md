@@ -2,6 +2,8 @@
 
 Mapa de la Unidad Profesional Interdisciplinaria de Energía y Movilidad, sobre la avenida Wilfrido Massieu.
 
+La [revisión de 124 zonas](../revision-100-zonas/upm/registro.csv) del 29 de diciembre de 2026 comparó el modelo con la vista satelital de Google Maps y con Street View donde lo hay, sólo para mirar. De ahí salen el tono crema de los techos, los paneles solares y el muro con el nombre, con medidas estimadas.
+
 ## De dónde sale cada cosa
 
 | Elemento | Fuente |

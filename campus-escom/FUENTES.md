@@ -104,3 +104,36 @@ El [extracto peatonal del 27 de diciembre de 2026](../campus-zacatenco/red-osm.j
 [recortar-reja.mjs](recortar-reja.mjs) proyecta el lindero mediante la transformación afín de ESCOM. Examina intervalos de hasta medio metro y omite los que se acercan a los caminos peatonales del extracto. Aplica el margen de 2,15 m del [plano general](../campus-zacatenco/rejas.mjs) y 2 cm por redondeo. [reja-escom.js](reja-escom.js) combina estos recortes con los vanos existentes. El resultado conserva ocho tramos de reja. La distancia mínima entre sus ejes y la red general es de 2,17 m en el modelo.
 
 Los recortes dejan espacio para los trazados aproximados. No se midieron anchos libres ni se añadieron portones o destinos. La red interior mantiene los 19 destinos, entre ellos el acceso principal del sector 17.
+
+## Explanada, 29 de diciembre de 2026
+
+Esta sección sustituye lo que arriba se dice del dintel de Laboratorios, de la plaza y de su plataforma. Se miraron nueve fotos: dos de la ficha de Google Maps (junio de 2019 y agosto de 2024), las de los ingresos 25-2, 26-1 y 26-2 del [sitio de ESCOM](https://www.escom.ipn.mx/), la miniatura de un video de dron en YouTube y miniaturas de Bing. También se miró el satélite de Google Maps. Todo ello sólo se observó y se describió con palabras. No se calcó, no se midió sobre esas imágenes y ninguna se guardó en el repositorio. Las huellas de Gobierno, LAB y las aulas son las que ya tenía el modelo.
+
+| Elemento | Qué se ve | Cómo quedó | Límite |
+|---|---|---|---|
+| Fachada de LAB | Muro de paneles de concreto con un hueco vertical central. Sin letras en el dintel en ninguna toma. | Paneles, hueco con galerías y dos reflectores. Se retiró el nombre de la escuela. | Proporciones estimadas a ojo. |
+| Plataforma | Exenta, con adoquín entre ella y LAB, y peldaños en el extremo oriente. | 19,6 × 5,8 m, tres peldaños y dos hileras de mástiles. | Medidas y número de mástiles aproximados. |
+| Asta | Sobre la plataforma, en el extremo poniente. | Se movió del centro de la plaza a la plataforma. | Altura estimada. |
+| Letras | `#ESCOM`, un número e `IPN`, mirando a Gobierno. | Número 33, por el aniversario de 2026 que aparece en el logotipo de la escuela. | Gabriel confirmó el 33 el 29 de diciembre. En 2027 dirán 34: se cambia `NUMERO_LETRAS` en `zonas-escom.js`. |
+| Punto de reunión | Cuadro verde pintado con marcas blancas, al centro. | Pintura al ras del piso. | Posición aproximada. |
+| Piso | Adoquín rectangular rojizo y gris, trabado, sin bandas. | Textura propia generada por código. | Aparejo aproximado. |
+| Árboles | Cipreses columnares más altos que los edificios y un ficus, en alcorques cuadrados. Jardín con seto junto a 1 y 2. | Seis alcorques, jacaranda, coníferas y setos. | Posiciones y especies aproximadas. |
+| Azoteas de 1 a 5 y LAB | Impermeabilizante rojo en el satélite y en el video. | Rojo opaco en el plano y en el modelo. | Tono estimado. Gobierno conserva su color claro. |
+
+Se quitaron bandas de piso, farolas, macetas, bancas sueltas y barandal porque no aparecen en esas tomas. La red peatonal rodea la plataforma y conserva sus 19 destinos.
+
+## Revisión de 100 zonas, 29 de diciembre de 2026
+
+[Atlas](../revision-100-zonas/esc/index.html) y [registro](../revision-100-zonas/esc/registro.csv) de 130 zonas: 100 base y las importantes partidas en cuatro. Sustituye lo que arriba describe de las canchas del norte, las áreas de estudio, el patio de Gobierno, las azoteas, el estacionamiento oriente y el terreno sureste. El satélite y Street View se miraron y se anotaron con palabras.
+
+| Lugar | Fuente de la posición | Qué es aproximado |
+|---|---|---|
+| Carriles, manzanas y banquetas del estacionamiento | OSM, vías 83450074, 189156256 a 189156259, 883759250, 883789811, 1088051306, 1063751726 y 1063751727, © colaboradores de OpenStreetMap, ODbL | Tamaño de las isletas y número de cajones |
+| Canchas del norte | Huella de OSM ya usada, partida a lo largo | Colores, tableros y malla |
+| Sombrillas y andador sur | Área de estudio de OSM | Número de sombrillas. La ruta por ese andador se movió hasta 9 m, a su orilla poniente. |
+| Paneles solares de Laboratorios | Proporción estimada sobre la azotea del modelo | Número y tamaño de las filas |
+| Puente del Edificio 1 a Laboratorios | Palabra de Gabriel (29 de diciembre): sale de la unión con el Edificio 3, unos 9 m al sur de donde estaba | Trazo y ancho |
+| Cafetería | Palabra de Gabriel (29 de diciembre): es la casa en L de techo rojizo junto a la multicancha. Se movió unos 3 m y su destino en la ruta (n122) se movió con ella | Tamaño de la L y acomodo interior |
+| Terreno sureste, terreno adoquinado del norte, techumbre y andador ancho | Sin fuente de geometría | Contorno y medidas |
+
+Los tres árboles que Esri mostraba en el terreno sureste ya no aparecen en el satélite de 2026 y se retiraron. También se quitaron dos árboles editables que caían en esa tierra.

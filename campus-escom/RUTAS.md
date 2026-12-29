@@ -25,7 +25,9 @@ Los puentes de P1/P2 del modelo no se añaden como aristas de PB. La app actual 
 
 ## Distancias de control
 
-Acceso principal → Edificio 5: **353,56 → 169,25 m** en el grafo local. El origen es `ACCESO_PRINCIPAL` (n5), destino `5` (n119). Los 443 m reportados desde la app no se reproducen con ese par en el JSON respaldado; pueden corresponder a otra copia/origen. La app instalada requiere recompilar para incorporar esta red.
+Acceso principal → Edificio 5: **353,56 → 182,69 m** en el grafo local. Eran 169,25 m hasta el 29 de diciembre de 2026, cuando la ruta empezó a rodear la plataforma de la explanada. El origen es `ACCESO_PRINCIPAL` (n5), destino `5` (n119). Los 443 m reportados desde la app no se reproducen con ese par en el JSON respaldado; pueden corresponder a otra copia/origen. La app instalada requiere recompilar para incorporar esta red.
+
+Cafetería (n122): el 29 de diciembre de 2026 pasó con su edificio a X −116,5, Z 78,2. Queda a 17,7 m de su acceso.
 
 Edificio 3 → Edificio 4: **74,53 → 56,44 m**, pasando por el interior de LAB. Una prueba quita el nodo del pasillo y verifica que la ruta vuelve a ser más larga.
 

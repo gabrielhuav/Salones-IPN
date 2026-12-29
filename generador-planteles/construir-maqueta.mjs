@@ -252,6 +252,9 @@ export async function construir(slug, {soloBase = false, inventario} = {}) {
     if (poligono) superficies.push({tipo: sc.tipo, osm: `croquis/${sc.id}`, delCroquis: true, poligonos: [poligono]});
   }
 
+  // Tono visto de una superficie concreta (correspondencia.json, tonosSuperficies: {id: color}).
+  for (const s of superficies) if (corr.tonosSuperficies?.[s.osm]) s.color = corr.tonosSuperficies[s.osm];
+
   // Encuadre del plano: el predio y las construcciones identificadas, con margen, en múltiplos de 5 m.
   const puntosEncuadre = [...predio.flat(), ...edificios.filter(e => e.identificado && !e.aproximado).flatMap(e => e.poligonos.flatMap(p => p.exterior)),
     ...(plantel.encuadre ?? []).map(aModelo)];
@@ -413,7 +416,7 @@ export async function construir(slug, {soloBase = false, inventario} = {}) {
 
   const maqueta = {
     version: 2,
-    unidad: {nombre: plantel.nombre, titulo: croquis.titulo, slug, glb: plantel.glb, acento: ACENTO_IPN, origen, plano},
+    unidad: {nombre: plantel.nombre, titulo: croquis.titulo, slug, glb: plantel.glb, acento: ACENTO_IPN, origen, plano, ...(corr.tonos ? {tonos: corr.tonos} : {})},
     ...(plantel.opciones ? {opciones: plantel.opciones} : {}),
     alturaPiso: ALTURA_PISO,
     fuentes: {
