@@ -2,6 +2,8 @@
 // Una zona es un lugar reconocible del plantel, no una celda: la retícula 5 × 10 de la revisión del 23 dic dejaba nueve zonas fuera del predio.
 // `celda` es la celda de aquella retícula donde cae el centro. centro y radio (m) dan la vista cenital; ojo y mira, la vista a nivel de piso (o de
 // azotea). Los mismos encuadres se usaron antes y después de los cambios, en el visor («Recorrido de 50 zonas») y en la presentación.
+/** Número de las letras #ESCOM de la explanada. En 2026 dice 33 (lo confirmó Gabriel el 29 dic 2026). Para 2027: poner '34', correr build.mjs y volver a exportar. */
+export const NUMERO_LETRAS = '33';
 const Z = [
   ['01', 'Cancha norte poniente', [-33, -145], 15, [-37, 2.2, -126.5], [-33, 1.7, -148]],
   ['02', 'Cancha norte oriente', [-21.7, -139], 15, [-12.5, 2.2, -124.5], [-23, 1.6, -141]],
@@ -48,7 +50,7 @@ const Z = [
   ['43', 'Azotea del Edificio 5', [-48, 78], 46, [-88, 42, 124], [-48, 9, 78]],
   ['44', 'Área de estudio sur', [-19.6, 110], 20, [-10, 1.8, 104], [-24, 1, 114]],
   ['45', 'Multicancha', [-88, 81], 22, [-75, 2.2, 67], [-92, 1.2, 86]],
-  ['46', 'Cafetería', [-124, 73], 19, [-111.6, 1.8, 58], [-121, 1.9, 71]],
+  ['46', 'Cafetería', [-121.5, 74.5], 19, [-109.6, 1.8, 61], [-118.6, 1.9, 74]],
   ['47', 'Andador techado de la cafetería', [-109, 76], 16, [-110.6, 1.9, 94.2], [-109, 1.9, 66]],
   ['48', 'Estacionamiento oriente, parte norte', [92, -32], 32, [82, 1.8, -22], [101, 1, -9]],
   ['49', 'Estacionamiento sur y terreno sureste', [46, 62], 34, [61, 1.8, 27], [78, 1, 42]],
@@ -77,13 +79,13 @@ const CAMBIOS = {
   '19': ['Setos recortados, camas de flores, magueyes con roca, huellas de piedra, bancas y base del rótulo ESCOM · IPN.', 'documentada', 'Plan de regreso 2020, p. 28; posiciones ilustrativas'],
   '20': ['Adoquín rojizo y gris trabado, seis jardineras cuadradas con cipreses muy altos y un ficus, setos y jacaranda; sin faroles ni bancas al centro.', 'documentada', 'Nueve fotos de 2019 a 2026 y vista satelital, sólo consultadas; medidas aproximadas'],
   '21': ['Podio de concreto separado de Laboratorios, con escalones al oriente y dos hileras de mástiles blancos.', 'documentada', 'Nueve fotos de 2019 a 2026 y vista satelital, sólo consultadas; medidas y número aproximados'],
-  '22': ['Letras #ESCOM33 IPN y asta sobre el podio, punto de reunión pintado donde antes se dibujaba el asta, y tótems de edificio.', 'documentada', 'Nueve fotos de 2019 a 2026; el número de las letras cambia cada año; tótems ilustrativos'],
+  '22': [`Letras #ESCOM${NUMERO_LETRAS} IPN y asta sobre el podio, punto de reunión pintado donde antes se dibujaba el asta, y tótems de edificio.`, 'documentada', 'Nueve fotos de 2019 a 2026; el número cambia cada año y Gabriel confirmó el de 2026; tótems ilustrativos'],
   '23': ['Corredores abiertos en tres niveles con muro malva, puertas naranjas numeradas, escalera abierta y barandales.', 'documentada', 'Planos ESCOM 2022 y foto pública de Flickr 2014'],
   '24': ['Bandas de concreto con ventana corrida, persianas, bajadas, aire acondicionado y jardinera al pie.', 'documentada', 'Plan de regreso 2020, p. 28; equipo ilustrativo'],
   '25': ['Juntas, traslapes, tinacos, extractores, tubería, reflectores y pretil con remate en las dos azoteas.', 'ilustrativa', 'Color y registros de Esri z19 (17 y 23 dic 2026)'],
   '26': ['Corredores abiertos con salones 2001–2207, puertas, avisos, escalera, barandal y andador al pie.', 'documentada', 'Planos ESCOM 2022 y foto pública de Flickr 2014'],
   '27': ['Ventana corrida con cancelería, paneles con juntas, bajadas, aire acondicionado, seto y boca del paso peatonal.', 'documentada', 'Plan de regreso 2020, p. 28; red peatonal del proyecto'],
-  '28': ['Puentes sobre pilas, con trabes, barandal, juntas y luz; los puentes 1 y 2 llegan al corredor del Edificio 1.', 'documentada', 'Planos ESCOM 2022 y foto pública de Flickr 2014; llegada al Edificio 1 confirmada por Gabriel, medida aproximada'],
+  '28': ['Puentes sobre pilas, con trabes, barandal, juntas y luz; los puentes 1 y 2 llegan al corredor del Edificio 1; el 2, en la unión con el Edificio 3.', 'documentada', 'Planos ESCOM 2022, foto pública de Flickr 2014 y vista satelital sólo consultada; lugar confirmado por Gabriel, medida aproximada'],
   '29': ['Muro ciego de paneles de concreto con un hueco central abierto a las galerías, sin letras, y dos reflectores en la azotea.', 'documentada', 'Nueve fotos de 2019 a 2026, sólo consultadas, y planos ESCOM 2022'],
   '30': ['Corredor con murete y zócalo de piedra, laboratorios rotulados según plano, columnas y paso interior abierto.', 'documentada', 'Planos ESCOM 2022; paso 3–LAB–4 confirmado por Gabriel (21 oct 2026)'],
   '31': ['Corredor con laboratorios rotulados, paso interior abierto hacia el Edificio 4 y andador al pie.', 'documentada', 'Planos ESCOM 2022; paso 3–LAB–4 confirmado por Gabriel (21 oct 2026)'],
@@ -101,7 +103,7 @@ const CAMBIOS = {
   '43': ['Juntas, traslapes, tinacos, extractores, tubería, antena y pretil con remate.', 'ilustrativa', 'Color y registros de Esri z19 (17 y 23 dic 2026)'],
   '44': ['Mesas con sombrillas azul marino y blancas sobre firme gris y andador por la orilla poniente.', 'documentada', 'Comunicado IPN 066/2022, Plan de regreso 2020, p. 31, y vista satelital de 2026; posición aproximada'],
   '45': ['Cancha gris verdosa con líneas blancas gastadas, tableros de celosía, porterías, gradas y reflectores.', 'documentada', 'Memoria IPN 2023, p. 49; Plan de regreso 2020, p. 31; tono según la vista satelital de 2026'],
-  '46': ['Cocina de tabique, cortinas magenta con ventana, murete morado, 16 mesas con sillas azules, barra y menú.', 'documentada', 'Plan de regreso 2020, pp. 22–24; acomodo ilustrativo'],
+  '46': ['Casa en L de techo rojizo: cocina de tabique, cortinas magenta con ventana, murete morado, 16 mesas con sillas azules, barra y menú.', 'documentada', 'Plan de regreso 2020, pp. 22–24; lugar confirmado por Gabriel el 29 dic 2026 sobre la vista satelital, sólo consultada; medidas y acomodo aproximados'],
   '47': ['Cubierta translúcida sobre postes marrones, setos a ambos lados, cipreses, señal y luminarias; antes no existía.', 'documentada', 'Plan de regreso 2020, pp. 22–23; largo y postes ilustrativos'],
   '48': ['Manzanas con pasto y árboles entre los carriles, cajones amarillos en ángulo, cajones azules, flechas y autos.', 'documentada', 'Carriles de OSM y vista satelital de 2026, sólo consultada; número de cajones aproximado'],
   '49': ['Estacionamiento con isletas de pasto y terreno sureste de tierra con orillas verdes.', 'documentada', 'Carriles de OSM y vista satelital de 2026, sólo consultada; contornos aproximados'],

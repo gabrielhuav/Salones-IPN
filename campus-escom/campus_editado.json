@@ -632,37 +632,37 @@
       "polygons": [
         [
           [
-            766.761,
-            450.733
+            768.361,
+            453.433
           ],
           [
-            780.79,
-            456.789
+            781.765,
+            459.219
           ],
           [
-            778.88,
-            461.219
+            774.345,
+            476.384
           ],
           [
-            774.946,
-            470.348
+            768.285,
+            473.768
           ],
           [
-            773.246,
-            474.277
+            772.373,
+            464.314
           ],
           [
-            759.206,
-            468.21
+            765.028,
+            461.143
           ]
         ]
       ],
       "rects": [
         [
-          759.206,
-          450.733,
-          780.79,
-          474.277
+          765.028,
+          453.433,
+          781.765,
+          476.384
         ]
       ],
       "floors": 1,
@@ -671,8 +671,8 @@
       "source": "https://www.escom.ipn.mx/docs/slider/planIntegralRegresoClases_ESCOM2020.pdf#page=24",
       "heightEvidence": "Un nivel interpretado de foto/croquis; altura aproximada, sin cota oficial.",
       "entry": [
-        777.316,
-        465.331
+        778.5,
+        468.2
       ]
     },
     {
@@ -1283,15 +1283,15 @@
     },
     {
       "a": [
-        860.861,
-        371.718
+        857.04,
+        379.7
       ],
       "b": [
-        880.8,
-        380.485
+        872.97,
+        386.7
       ],
       "width": 2.4,
-      "conexion": "Llega al Edificio 1: confirmado por Gabriel el 24 dic 2026. Trazo y medida aproximados."
+      "conexion": "Llega al Edificio 1, en la unión con el Edificio 3: lugar confirmado por Gabriel el 29 dic 2026 (antes, unos 9 m al norte). Trazo y medida aproximados."
     },
     {
       "a": [

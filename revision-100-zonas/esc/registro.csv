@@ -76,10 +76,10 @@ ESC-053,parcial,S4,sin cobertura,,Arbolado denso. Las copas tapan los andadores.
 ESC-054,parcial,S4,sin cobertura,,Arbolado denso. Las copas tapan los andadores.,
 ESC-055,parcial,S4,sin cobertura,,Arbolado denso. Las copas tapan los andadores.,
 ESC-056,parcial,S4,sin cobertura,,Arbolado denso. Las copas tapan los andadores.,
-ESC-057,visible,S4,sin cobertura,,Azotea roja con equipos cerca del extremo sur.,Color de azotea y equipos reubicados.
+ESC-057,visible,S4,sin cobertura,,Azotea roja con equipos cerca del extremo sur. El puente a Laboratorios sale de la unión con el Edificio 3.,"Color de azotea y equipos reubicados. Se movió el puente unos 9 m al sur, con la confirmación de Gabriel."
 ESC-058a,parcial,S4,parcial,E1,Adoquín entre la plataforma y Laboratorios. Fachada de paneles con hueco central y sin letras.,Fachada corregida.
 ESC-058b,parcial,S4,visible,E1,Adoquín entre la plataforma y Laboratorios. Fachada de paneles con hueco central y sin letras.,Fachada corregida.
-ESC-058c,visible,S4,sin cobertura,,Azotea roja con ductos hacia el centro.,Color de azotea.
+ESC-058c,visible,S4,sin cobertura,,Azotea roja con ductos hacia el centro. El puente a Laboratorios sale de la unión con el Edificio 3.,"Color de azotea. Se movió el puente unos 9 m al sur, con la confirmación de Gabriel."
 ESC-058d,visible,S4,sin cobertura,,Azotea roja con ductos hacia el centro.,Color de azotea.
 ESC-059,visible,S4,sin cobertura,,Azotea roja con ductos hacia el centro.,Color de azotea.
 ESC-060,visible,S4,sin cobertura,,Azotea roja con equipos cerca del extremo sur.,Color de azotea y equipos reubicados.
@@ -87,12 +87,12 @@ ESC-061,visible,S4,sin cobertura,,Un solo arreglo solar de ocho filas en la mita
 ESC-062,visible,S4,sin cobertura,,Un solo arreglo solar de ocho filas en la mitad sur de Laboratorios.,Se unieron los paneles y se quitaron los lucernarios.
 ESC-063,parcial,S6,sin cobertura,,Jardín poniente y una techumbre larga pegada al lindero.,Pendiente: no se sabe si la techumbre es de ESCOM.
 ESC-064,parcial,S4,sin cobertura,,Jardín poniente y una techumbre larga pegada al lindero.,Pendiente: no se sabe si la techumbre es de ESCOM.
-ESC-065,dudosa,S6,sin cobertura,,"Casa de techo rojizo con jardín propio, separada de la cancha por un muro blanco. La cafetería del modelo queda unos metros más al poniente.",Pendiente: Gabriel confirma si esa casa es la cafetería.
-ESC-066,dudosa,S6,sin cobertura,,"Casa de techo rojizo con jardín propio, separada de la cancha por un muro blanco. La cafetería del modelo queda unos metros más al poniente.",Pendiente: Gabriel confirma si esa casa es la cafetería.
-ESC-067a,dudosa,S6,sin cobertura,,"Casa de techo rojizo con jardín propio, separada de la cancha por un muro blanco. La cafetería del modelo queda unos metros más al poniente.",Pendiente: Gabriel confirma si esa casa es la cafetería.
-ESC-067b,dudosa,S6,sin cobertura,,"Casa de techo rojizo con jardín propio, separada de la cancha por un muro blanco. La cafetería del modelo queda unos metros más al poniente.",Pendiente: Gabriel confirma si esa casa es la cafetería.
-ESC-067c,dudosa,S6,sin cobertura,,"Casa de techo rojizo con jardín propio, separada de la cancha por un muro blanco. La cafetería del modelo queda unos metros más al poniente.",Pendiente: Gabriel confirma si esa casa es la cafetería.
-ESC-067d,dudosa,S6,sin cobertura,,"Casa de techo rojizo con jardín propio, separada de la cancha por un muro blanco. La cafetería del modelo queda unos metros más al poniente.",Pendiente: Gabriel confirma si esa casa es la cafetería.
+ESC-065,visible,S6,sin cobertura,,"Jardín de la cafetería, con un muro blanco del lado de la cancha.",Pendiente: el muro blanco no se dibuja.
+ESC-066,visible,S6,sin cobertura,,"Cafetería: casa en L de techo rojizo, con jardín propio y un muro blanco del lado de la cancha.",Se movió la cafetería unos 3 m al suroriente y se rehízo en L con techo rojizo; Gabriel confirmó que es esa casa.
+ESC-067a,visible,S6,sin cobertura,,"Cafetería: casa en L de techo rojizo, con jardín propio y un muro blanco del lado de la cancha.",Se movió la cafetería unos 3 m al suroriente y se rehízo en L con techo rojizo; Gabriel confirmó que es esa casa.
+ESC-067b,visible,S6,sin cobertura,,"Cafetería: casa en L de techo rojizo, con jardín propio y un muro blanco del lado de la cancha.",Se movió la cafetería unos 3 m al suroriente y se rehízo en L con techo rojizo; Gabriel confirmó que es esa casa.
+ESC-067c,visible,S6,sin cobertura,,"Cafetería: casa en L de techo rojizo, con jardín propio y un muro blanco del lado de la cancha.",Se movió la cafetería unos 3 m al suroriente y se rehízo en L con techo rojizo; Gabriel confirmó que es esa casa.
+ESC-067d,visible,S6,sin cobertura,,"Cafetería: casa en L de techo rojizo, con jardín propio y un muro blanco del lado de la cancha.",Se movió la cafetería unos 3 m al suroriente y se rehízo en L con techo rojizo; Gabriel confirmó que es esa casa.
 ESC-068a,visible,S6,sin cobertura,,Andador adoquinado y pasto junto a la calle del sur.,
 ESC-068b,visible,S6,sin cobertura,,Andador adoquinado y pasto junto a la calle del sur.,
 ESC-068c,visible,S6,sin cobertura,,Andador adoquinado y pasto junto a la calle del sur.,

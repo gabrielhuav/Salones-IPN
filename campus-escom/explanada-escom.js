@@ -4,6 +4,7 @@
 // Laboratorios, 26.8 m; Gobierno, a 36.7 m) y se reparten a ojo, por tercios: todo lo de este archivo es aproximado.
 // Marco local: `a` corre sobre el frente de Laboratorios, de poniente a oriente; `d` es la distancia de ese frente hacia Gobierno.
 import * as THREE from 'three';
+import {NUMERO_LETRAS} from 'zonas-escom';
 
 export const FRENTE_LAB = 26.8;
 // Podio de los mástiles: exento, pegado al lado poniente y con unas tres cuartas partes del ancho de Laboratorios.
@@ -12,9 +13,9 @@ export const ASTA = {a: 3.1, d: 8.7};
 export const REUNION = {a: 9, d: 24.2, lado: 3.8};
 // Jardineras cuadradas de concreto con hueco redondo: cuatro cipreses al oriente, uno al poniente y un ficus de copa redonda.
 export const JARDINERAS = [['cipres', 24.4, 30.8, 13.2], ['cipres', 23.9, 24.2, 12.4], ['cipres', 23.9, 18.4, 12.8], ['cipres', 32, 22.4, 11.8], ['cipres', -4.9, 30.8, 12.6], ['ficus', -2.7, 17.7, 6.4]];
-// Cambia cada aniversario; 33 es el de 2026 según el emblema de la escuela.
-const LETRAS = [['#', '#f1f1ec'], ['E', '#1f4fa3'], ['S', '#1f4fa3'], ['C', '#1f4fa3'], ['O', '#1f4fa3'], ['M', '#1f4fa3'], ['3', '#6d1f35'], ['3', '#1f4fa3'], [' ', ''], ['I', '#5a2230'], ['P', '#5a2230'], ['N', '#5a2230']];
-const TRAZOS = {'#': '10 16/30 36/02 42/04 44', E: '46 06 00 40/03 33', S: '45 36 16 05 04 13 33 42 41 30 10 01', C: '45 36 16 05 01 10 30 41', O: '10 01 05 16 36 45 41 30 10', M: '00 06 23 46 40', 3: '05 16 36 45 44 33 42 41 30 10 01/13 33', I: '20 26', P: '00 06 36 45 44 33 03', N: '00 06 40 46'};
+// El número cambia cada aniversario: se pone en NUMERO_LETRAS, al inicio de zonas-escom.js.
+const LETRAS = [['#', '#f1f1ec'], ['E', '#1f4fa3'], ['S', '#1f4fa3'], ['C', '#1f4fa3'], ['O', '#1f4fa3'], ['M', '#1f4fa3'], ...[...NUMERO_LETRAS].map((c, i) => [c, ['#6d1f35', '#1f4fa3'][i % 2]]), [' ', ''], ['I', '#5a2230'], ['P', '#5a2230'], ['N', '#5a2230']];
+const TRAZOS = {'#': '10 16/30 36/02 42/04 44', E: '46 06 00 40/03 33', S: '45 36 16 05 04 13 33 42 41 30 10 01', C: '45 36 16 05 01 10 30 41', O: '10 01 05 16 36 45 41 30 10', M: '00 06 23 46 40', 3: '05 16 36 45 44 33 42 41 30 10 01/13 33', 4: '30 36 02 42', I: '20 26', P: '00 06 36 45 44 33 03', N: '00 06 40 46'};
 const CONCRETO = '#d3d1c9', CONCRETO_OSCURO = '#bbb8ae', BLANCO = '#f3f3ef', ADOQUIN = .33;
 
 /** Marco local de la explanada a partir de la huella de Laboratorios (esquinas 0 y 6). */

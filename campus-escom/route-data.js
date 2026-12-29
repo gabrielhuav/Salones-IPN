@@ -1162,10 +1162,10 @@ export const BASE_ROUTES={
     },
     {
       "id": "n122",
-      "x": -117.684,
-      "z": 75.331,
-      "lat": 19.50404319,
-      "lon": -99.14785891,
+      "x": -116.5,
+      "z": 78.2,
+      "lat": 19.50401685,
+      "lon": -99.14784717,
       "nivel": 0,
       "tipo": "entrada"
     },
@@ -2699,7 +2699,7 @@ export const BASE_ROUTES={
     {
       "de": "n122",
       "a": "n103",
-      "metros": 8.15,
+      "metros": 7.52,
       "tipo": "exterior",
       "accesible": false
     },
@@ -3175,7 +3175,7 @@ export const BASE_ROUTES={
     {
       "de": "n36",
       "a": "n122",
-      "metros": 20.54,
+      "metros": 17.72,
       "tipo": "pasillo",
       "accesible": false
     },

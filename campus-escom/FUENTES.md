@@ -114,7 +114,7 @@ Esta sección sustituye lo que arriba se dice del dintel de Laboratorios, de la 
 | Fachada de LAB | Muro de paneles de concreto con un hueco vertical central. Sin letras en el dintel en ninguna toma. | Paneles, hueco con galerías y dos reflectores. Se retiró el nombre de la escuela. | Proporciones estimadas a ojo. |
 | Plataforma | Exenta, con adoquín entre ella y LAB, y peldaños en el extremo oriente. | 19,6 × 5,8 m, tres peldaños y dos hileras de mástiles. | Medidas y número de mástiles aproximados. |
 | Asta | Sobre la plataforma, en el extremo poniente. | Se movió del centro de la plaza a la plataforma. | Altura estimada. |
-| Letras | `#ESCOM`, un número e `IPN`, mirando a Gobierno. | Número 33, por el aniversario de 2026 que aparece en el logotipo de la escuela. | La última foto vista dice 32. Falta confirmar. |
+| Letras | `#ESCOM`, un número e `IPN`, mirando a Gobierno. | Número 33, por el aniversario de 2026 que aparece en el logotipo de la escuela. | Gabriel confirmó el 33 el 29 de diciembre. En 2027 dirán 34: se cambia `NUMERO_LETRAS` en `zonas-escom.js`. |
 | Punto de reunión | Cuadro verde pintado con marcas blancas, al centro. | Pintura al ras del piso. | Posición aproximada. |
 | Piso | Adoquín rectangular rojizo y gris, trabado, sin bandas. | Textura propia generada por código. | Aparejo aproximado. |
 | Árboles | Cipreses columnares más altos que los edificios y un ficus, en alcorques cuadrados. Jardín con seto junto a 1 y 2. | Seis alcorques, jacaranda, coníferas y setos. | Posiciones y especies aproximadas. |
@@ -132,6 +132,8 @@ Se quitaron bandas de piso, farolas, macetas, bancas sueltas y barandal porque n
 | Canchas del norte | Huella de OSM ya usada, partida a lo largo | Colores, tableros y malla |
 | Sombrillas y andador sur | Área de estudio de OSM | Número de sombrillas. La ruta por ese andador se movió hasta 9 m, a su orilla poniente. |
 | Paneles solares de Laboratorios | Proporción estimada sobre la azotea del modelo | Número y tamaño de las filas |
+| Puente del Edificio 1 a Laboratorios | Palabra de Gabriel (29 de diciembre): sale de la unión con el Edificio 3, unos 9 m al sur de donde estaba | Trazo y ancho |
+| Cafetería | Palabra de Gabriel (29 de diciembre): es la casa en L de techo rojizo junto a la multicancha. Se movió unos 3 m y su destino en la ruta (n122) se movió con ella | Tamaño de la L y acomodo interior |
 | Terreno sureste, terreno adoquinado del norte, techumbre y andador ancho | Sin fuente de geometría | Contorno y medidas |
 
 Los tres árboles que Esri mostraba en el terreno sureste ya no aparecen en el satélite de 2026 y se retiraron. También se quitaron dos árboles editables que caían en esa tierra.

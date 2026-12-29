@@ -79,7 +79,7 @@ export function crearDetalleEdificios({taller, data, X, Z, volume, box, roofColo
   const aristaTipo = (b, i, l) => ARISTAS[b.id]?.[i] || (l < 1 ? 'i' : 'm');
 
   /** Tramos [x0, x1] de la arista a–c donde un puente termina sobre la fachada. */
-  const llegadas = (a, c) => { const l = Math.hypot(c[0] - a[0], c[1] - a[1]), ux = (c[0] - a[0]) / l, uz = (c[1] - a[1]) / l; return data.bridges.flatMap(r => [r.a, r.b].map(p => [X(p[0]) - a[0], Z(p[1]) - a[1]]).filter(([x, y]) => Math.abs(x * uz - y * ux) < .15 && x * ux + y * uz > 2 && x * ux + y * uz < l - 2).map(([x, y]) => [x * ux + y * uz - r.width / 2, x * ux + y * uz + r.width / 2])); };
+  const llegadas = (a, c) => { const l = Math.hypot(c[0] - a[0], c[1] - a[1]), ux = (c[0] - a[0]) / l, uz = (c[1] - a[1]) / l; return data.bridges.flatMap(r => [r.a, r.b].map(p => [X(p[0]) - a[0], Z(p[1]) - a[1]]).filter(([x, y]) => Math.abs(x * uz - y * ux) < .15 && x * ux + y * uz > r.width / 2 && x * ux + y * uz < l - r.width / 2).map(([x, y]) => [x * ux + y * uz - r.width / 2, x * ux + y * uz + r.width / 2])); };
 
   /** Reparto de una galería: devuelve tramos con inicio y fin en metros a partir del extremo norte. */
   function reparto(clave, L, voltear) { const t = AULAS[clave], total = t.reduce((s, r) => s + r[0], 0); let x = 0; return t.map(r => { const a = x / total * L; x += r[0]; const c = x / total * L; return {tipo: r[1], rotulos: r.slice(2), a: voltear ? L - c : a, b: voltear ? L - a : c}; }); }

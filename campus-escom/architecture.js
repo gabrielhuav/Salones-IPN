@@ -25,21 +25,23 @@ export function createEscomArchitecture({data,world,X,Z,box,material,meshPoly,li
  }
  function cafeteria(b,g,h){
   const p=b.polygons[0],{frame,width}=facadeFrame(g,'Pabellon_cafeteria',p[0],p[1]);
-  const depth=Math.hypot(X(p[5][0])-X(p[0][0]),Z(p[5][1])-Z(p[0][1]));
-  const closed=width*.57,eave=h+.1,rise=1.05;
-  box(frame,'Piso_terraza',width/2,.23,depth/2,width,.12,depth,'#aeaa99');
-  box(frame,'Cocina_y_mostrador',closed/2,h/2,depth/2,closed,h,depth,'#9c5b45');
-  for(const z of [.04,depth-.04])box(frame,'Ventana_taller_cafeteria',closed/2,h*.6,z,closed*.73,h*.31,.12,'#7f9499');
-  for(const z of [depth*.25,depth*.74]){
-   box(frame,'Ventanilla_de_servicio',closed,h*.60,z,.09,h*.34,depth*.34,'#aab8aa');
-   box(frame,'Repisa_de_servicio',closed+.18,h*.41,z,.44,.11,depth*.35,'#d2ccba');
+  // Planta en L: cocina al norponiente (closed × back) y comedor abierto a lo largo del lado oriente (depth).
+  const lado=(a,b)=>Math.hypot(X(p[b][0])-X(p[a][0]),Z(p[b][1])-Z(p[a][1])),depth=lado(1,2),back=lado(5,0);
+  const closed=lado(4,5),eave=h+.1,rise=1.05;
+  box(frame,'Piso_terraza',(closed+width)/2,.23,depth/2,width-closed,.12,depth,'#aeaa99');box(frame,'Piso_de_cocina',closed/2,.23,back/2,closed,.12,back,'#aeaa99');
+  box(frame,'Cocina_y_mostrador',closed/2,h/2,back/2,closed,h,back,'#9c5b45');
+  for(const z of [.04,back-.04])box(frame,'Ventana_taller_cafeteria',closed/2,h*.6,z,closed*.73,h*.31,.12,'#7f9499');
+  for(const z of [back*.25,back*.74]){
+   box(frame,'Ventanilla_de_servicio',closed,h*.60,z,.09,h*.34,back*.34,'#aab8aa');
+   box(frame,'Repisa_de_servicio',closed+.18,h*.41,z,.44,.11,back*.35,'#d2ccba');
   }
   for(const z of [.25,depth*.34,depth*.66,depth-.25])box(frame,'Columna_del_comedor',width-.26,eave/2,z,.20,eave,.20,'#c3c5bb');
-  for(const [from,to,ya,yb] of [[0,closed,eave,eave+rise],[closed,width,eave+rise,eave]]){
-   const panel=box(frame,'Cubierta_de_lamina', (from+to)/2,(ya+yb)/2,depth/2,Math.hypot(to-from,yb-ya),.16,depth,'#b5b1a8');
+  for(const z of [(back+depth)/2,depth-.25])box(frame,'Columna_del_comedor',closed+.2,eave/2,z,.20,eave,.20,'#c3c5bb');
+  for(const [from,to,ya,yb,largo] of [[0,closed,eave,eave+rise,back],[closed,width,eave+rise,eave,depth]]){
+   const panel=box(frame,'Cubierta_de_lamina', (from+to)/2,(ya+yb)/2,largo/2,Math.hypot(to-from,yb-ya),.16,largo,'#9c5647');
    panel.rotation.z=Math.atan2(yb-ya,to-from);
    for(let k=1;k<=6;k++){
-    const t=k/7;box(frame,'Nervio_de_lamina',from+(to-from)*t,ya+(yb-ya)*t+.10,depth/2,.08,.07,depth,'#c3bfb5');
+    const t=k/7;box(frame,'Nervio_de_lamina',from+(to-from)*t,ya+(yb-ya)*t+.10,largo/2,.08,.07,largo,'#85463a');
    }
   }
   // Los bordes de lámina conservan el contorno exterior del pabellón que ya fija el PNG.

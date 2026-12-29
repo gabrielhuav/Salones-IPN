@@ -3,9 +3,9 @@
   "base": 100,
   "zonas": 130,
   "satelite": {
-    "visible": 85,
+    "visible": 91,
     "parcial": 39,
-    "dudosa": 6,
+    "dudosa": 0,
     "sin cobertura": 0
   },
   "street_view": {
@@ -14,8 +14,8 @@
     "dudosa": 0,
     "sin cobertura": 93
   },
-  "corregidas": 87,
-  "corregidas_forma": 71,
-  "corregidas_solo_tono": 16,
-  "pendientes": 19
+  "corregidas": 92,
+  "corregidas_forma": 77,
+  "corregidas_solo_tono": 15,
+  "pendientes": 14
 }
