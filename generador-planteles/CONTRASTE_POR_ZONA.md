@@ -275,14 +275,14 @@ Cada fila conserva la numeración del registro original. Se cuentan los centros 
 | Z35 | — | 15 | 9 |
 | Z36 | — | 19 | 58 |
 | Z37 | — | 0 | 0 |
-| Z38 | — | 14 | 0 |
-| Z39 | osm-overture-0679e9ac | 18 | 0 |
+| Z38 | — | 12 | 0 |
+| Z39 | osm-overture-0679e9ac | 17 | 0 |
 | Z40 | — | 6 | 18 |
 | Z41 | osm-overture-45cf034c | 17 | 64 |
-| Z42 | — | 21 | 0 |
-| Z43 | cafeteria-oriente, osm-overture-3b349096, osm-overture-62a1fa25 | 6 | 0 |
+| Z42 | — | 19 | 0 |
+| Z43 | cafeteria-oriente, osm-overture-3b349096, osm-overture-62a1fa25 | 7 | 0 |
 | Z44 | gestion-escolar, osm-overture-5358a57f | 11 | 0 |
-| Z45 | — | 19 | 51 |
+| Z45 | — | 18 | 51 |
 | Z46 | mantenimiento-almacen | 4 | 84 |
 | Z47 | — | 11 | 32 |
 | Z48 | — | 17 | 25 |

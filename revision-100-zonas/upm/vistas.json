@@ -1,0 +1,24 @@
+{
+ "consulta": "2026-12-29",
+ "satelite": {
+  "imagen": "Airbus, 2026, en Google Maps",
+  "alto_m": 127,
+  "vistas": {
+   "S1": [
+    19.498147,
+    -99.142944
+   ]
+  }
+ },
+ "calle": {
+  "C1": {
+   "punto": [
+    19.4976018,
+    -99.1431673
+   ],
+   "rumbo": 20,
+   "fecha": "2025-01",
+   "tipo": "Street View"
+  }
+ }
+}

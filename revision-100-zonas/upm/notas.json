@@ -1,0 +1,136 @@
+{
+ "edificios": {
+  "edificio-60": [
+   "Módulos largos con techo crema a dos aguas.",
+   "El techo salía gris; se cambió a crema."
+  ],
+  "edificio-61": [
+   "Módulos largos con techo crema a dos aguas.",
+   "El techo salía gris; se cambió a crema."
+  ],
+  "edificio-62": [
+   "Módulos largos con techo crema a dos aguas.",
+   "El techo salía gris; se cambió a crema."
+  ],
+  "edificio-64": [
+   "Módulos largos con techo crema a dos aguas.",
+   "El techo salía gris; se cambió a crema."
+  ],
+  "edificio-65": [
+   "Módulos largos con techo crema a dos aguas.",
+   "El techo salía gris; se cambió a crema."
+  ],
+  "edificio-66": [
+   "Módulos largos con techo crema a dos aguas.",
+   "El techo salía gris; se cambió a crema."
+  ],
+  "edificio-67": [
+   "Módulos largos con techo crema a dos aguas.",
+   "El techo salía gris; se cambió a crema."
+  ],
+  "edificio-68": [
+   "Módulos largos con techo crema a dos aguas.",
+   "El techo salía gris; se cambió a crema."
+  ],
+  "edificio-63": [
+   "Edificio 63: techo crema con paneles solares.",
+   "Se cambió el tono y se añadieron los paneles, en número aproximado."
+  ],
+  "edificio-70": [
+   "Edificio 70: techo crema con paneles solares.",
+   "Se cambió el tono y se añadieron los paneles, en número aproximado."
+  ],
+  "edificio-71": [
+   "Edificio 71: techo crema con paneles solares.",
+   "Se cambió el tono y se añadieron los paneles, en número aproximado."
+  ],
+  "edificio-04": "Gobierno: techo crema plano.",
+  "edificio-50": "Gobierno: techo crema plano.",
+  "edificio-14": [
+   "Cafetería con techo rojo.",
+   "Salía clara; se puso roja."
+  ],
+  "edificio-49": [
+   "Cuarto de techo rojo con un muro guinda que dice UPIEM.",
+   "Se puso el techo rojo y se añadió el muro con el nombre."
+  ],
+  "edificio-36": "Caseta entre árboles.",
+  "edificio-48": "Cuarto pequeño junto a la cafetería.",
+  "sanitarios-oriente": "Baños de techo claro."
+ },
+ "superficies": {
+  "estacionamiento": [
+   "Estacionamiento de asfalto gris con autos.",
+   "El piso salía claro; se oscureció."
+  ],
+  "plaza": [
+   "Patio de piso gris entre los módulos.",
+   "Se ajustó el tono."
+  ]
+ },
+ "lugares": [
+  {
+   "punto": [
+    30,
+    20
+   ],
+   "poligono": [
+    [
+     28,
+     12
+    ],
+    [
+     36,
+     14
+    ],
+    [
+     24,
+     40
+    ],
+    [
+     18,
+     38
+    ]
+   ],
+   "nota": [
+    "Hilera de cipreses altos en la orilla oriente.",
+    "Pendiente: los cipreses no se dibujan."
+   ]
+  }
+ ],
+ "arbolado": "Copas densas: el suelo casi no se ve desde arriba.",
+ "arboles": "Árboles sueltos sobre pasto o tierra.",
+ "claro": "Suelo despejado: pasto, andador o pavimento, sin construcciones.",
+ "zonas": {
+  "UPM-074a": {
+   "street_view": "visible",
+   "vista_calle": "C1",
+   "observado": "Entrada de autos con reja guinda, topes amarillos y, al fondo, el muro guinda con el nombre UPIEM.",
+   "cambio": "Se añadió el muro con el nombre."
+  },
+  "UPM-068d": {
+   "street_view": "parcial",
+   "vista_calle": "C1"
+  },
+  "UPM-092": {
+   "street_view": "visible",
+   "vista_calle": "C1",
+   "observado": "Reja guinda sobre murete con el letrero blanco y verde de la escuela, bajo árboles altos.",
+   "cambio": "Pendiente: el letrero de la reja no se dibuja."
+  },
+  "UPM-093": {
+   "street_view": "visible",
+   "vista_calle": "C1",
+   "observado": "Reja guinda y autos estacionados bajo los árboles.",
+   "cambio": ""
+  },
+  "UPM-091": {
+   "street_view": "parcial",
+   "vista_calle": "C1"
+  },
+  "UPM-098": {
+   "street_view": "parcial",
+   "vista_calle": "C1"
+  }
+ }
+}

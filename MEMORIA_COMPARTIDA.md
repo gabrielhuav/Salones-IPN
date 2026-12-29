@@ -266,6 +266,7 @@ Petición de Gabriel: revisar cada escuela del IPN en 100 zonas, con más zonas 
 - **Zonas de ESCOM.** [130 zonas](revision-100-zonas/esc/registro.csv) comparadas con el satélite y con lo que Street View alcanza. Cambian canchas, estacionamiento, jardines, sombrillas, azoteas y terreno sureste. La ruta del acceso principal al Edificio 5 pasa de 169,25 a 182,69 m porque rodea la plataforma.
 - **ESIQIE y ESIME Zacatenco.** 127 y 121 zonas. Se techan de rojo los andadores que unen los edificios, sobre su trazo de OSM. Cambian los tonos de azoteas y naves, las cafeterías y el asfalto. No se movió ningún edificio. El mapa general de Zacatenco se regenera al cerrar todas sus escuelas.
 - **ESIT y ESFM.** 139 y 124 zonas. Techos rojos en las aulas externas de la ESIT, azoteas gris rosado en la ESFM, andador techado hasta la avenida y asfalto en sus estacionamientos.
+- **ESIA, ENCB y UPIEM.** 124 zonas cada una. En la ESIA cambian techos, naves, explanada, canchas y estacionamientos, y se añaden la terraza de la biblioteca y el ala oriente de Gobierno, de largo estimado. En la ENCB, los dos andadores techados y la plaza de asfalto. En la UPIEM, los techos crema, los paneles y el muro con el nombre.
 - **Exportación.** `campus-escom/exportar-nodo.mjs` genera los GLB, los planos y capturas sin navegador.
 - **Apps.** Android toma los mismos archivos. No se probó en teléfono.
 - **Alcance en Salones UAM:** ninguno. De ahí sólo se tomó el método.

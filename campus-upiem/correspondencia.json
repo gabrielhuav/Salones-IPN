@@ -1,5 +1,7 @@
 {
  "fuente": "Planta de conjunto oficial de la UPIEM (RFI 09-17519-8): números, usos y huellas. OSM no traza ninguna de estas construcciones en el respaldo.",
+ "tonos": {"estacionamiento": "#85837f", "servicio": "#85837f"},
+ "tonosSuperficies": {"croquis/patio": "#a19d94"},
  "edificios": [
   {
    "azotea": "#ddd8ce",
