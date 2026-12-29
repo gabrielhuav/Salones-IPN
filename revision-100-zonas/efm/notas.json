@@ -1,18 +1,21 @@
 {
  "edificios": {
   "edificio-9": [
-   "Edificio 9: azotea gris rosada, con una franja clara entre el cuerpo alto y el bajo.",
-   "Salía salmón; se cambió a gris rosado. Pendiente: la franja clara no se dibuja."
+   "Edificio 9: testeros de tabique claro con el emblema de la ESFM, orilla blanca al sur, lámina crema entre la barra y el anexo, dos patios en el anexo y siete toldos rojos frente a la cafetería.",
+   "Se rehicieron testeros y anexo; se añadieron la lámina crema, el segundo patio, los toldos, la orilla blanca y el tablero negro de avisos."
   ],
   "biblioteca": [
-   "Biblioteca: azotea gris rosada con un paño rojo grande al centro.",
-   "Salía beige; se cambió el tono y se añadió el paño, de tamaño estimado."
+   "Biblioteca: azotea gris rosada con un cuerpo alto de techo rojo al centro.",
+   "El cuerpo rojo era plano; se levantó, con altura estimada."
   ],
   "laboratorios": [
-   "Laboratorios: azotea gris rosada clara.",
-   "Salía anaranjada; se cambió a gris rosado."
+   "Laboratorios: dos niveles con toldos claros al oriente, testero de tabique oscuro con el emblema, franja roja y ventilas en la azotea.",
+   "Se rehízo la fachada con toldos y testero, y se añadieron franja roja y ventilas."
   ],
-  "cafeteria-9": "Cafetería 9: cubierta clara con orilla rojiza. El modelo ya coincide.",
+  "cafeteria-9": [
+   "Cafetería 9: dos techos claros de cuatro aguas, orilla roja y patio claro al oriente, junto a un patio de asfalto con cajones.",
+   "Era un volumen plano; se rehicieron techos, orilla roja, patio y asfalto."
+  ],
   "osm-overture-628329a9": "Unión clara entre las dos bibliotecas."
  },
  "caminos": [
@@ -22,8 +25,8 @@
     "way/293890226"
    ],
    [
-    "Andador con cubierta roja que baja desde la avenida y entra al Edificio 9.",
-    "El modelo sólo tenía el piso; se puso la cubierta sobre el trazo de OSM."
+    "Andador ancho de cubierta roja con domos redondos; baja desde la avenida y entra al Edificio 9.",
+    "El modelo sólo tenía el piso; se puso la cubierta roja con sus domos."
    ]
   ]
  ],
@@ -60,6 +63,16 @@
    "nota": [
     "El estacionamiento parece llegar más al norte, bajo los árboles.",
     "Pendiente: confirmar hasta dónde llega."
+   ]
+  },
+  {
+   "punto": [
+    158,
+    59
+   ],
+   "nota": [
+    "Franja de concreto al oriente de los laboratorios.",
+    "Pendiente: saber qué es."
    ]
   }
  ],

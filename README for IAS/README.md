@@ -99,8 +99,8 @@ La lista completa está en [ci.yml](../.github/workflows/ci.yml).
 | ESCOM | 130 zonas revisadas. Satélite: 85 visibles, 39 parciales y 6 dudosas. Street View y esferas: 18 visibles, 19 parciales y 93 sin cobertura. 19 zonas con pendientes. | [Atlas](../revision-100-zonas/esc/index.html) · [Fuentes](../campus-escom/FUENTES.md#revisión-de-100-zonas-29-de-diciembre-de-2026) |
 | ESIQIE | 127 zonas. Satélite: 84 visibles y 43 parciales. Street View: sin cobertura. Fotos de Bing en lo importante. Sin pendientes. | [Atlas](../revision-100-zonas/eqe/index.html) |
 | ESIME Zacatenco | 121 zonas. Satélite: 115 visibles y 6 parciales. Street View: 2 visibles y 3 parciales, desde la avenida IPN. Fotos de Bing en lo importante. 4 con pendientes. | [Atlas](../revision-100-zonas/emz/index.html) |
-| ESIT | 139 zonas. Satélite: 126 visibles, 13 parciales. Street View: sin cobertura. 10 con pendientes. | [Atlas](../revision-100-zonas/eit/index.html) |
-| ESFM | 124 zonas. Satélite: 86 visibles, 38 parciales. Street View: 3 visibles y 3 parciales. 22 con pendientes. | [Atlas](../revision-100-zonas/efm/index.html) |
+| ESIT Zacatenco | 139 zonas. Satélite: 126 visibles, 13 parciales. Street View: sin cobertura. 10 con pendientes. | [Atlas](../revision-100-zonas/eit/index.html) |
+| ESFM Zacatenco | 124 zonas. Satélite: 86 visibles, 38 parciales. Street View: 3 visibles y 3 parciales. 5 con pendientes. | [Atlas](../revision-100-zonas/efm/index.html) |
 | ESIA Zacatenco | 124 zonas. Satélite: 112 visibles, 12 parciales. Street View: 0 visibles y 5 parciales. 16 con pendientes. | [Atlas](../revision-100-zonas/eia/index.html) |
 | ENCB Zacatenco | 124 zonas. Satélite: 121 visibles, 3 parciales. Street View: 3 visibles y 2 parciales. 28 con pendientes. | [Atlas](../revision-100-zonas/enz/index.html) |
 | UPIEM | 124 zonas. Satélite: 117 visibles, 7 parciales. Street View: 3 visibles y 3 parciales. 5 con pendientes. | [Atlas](../revision-100-zonas/upm/index.html) |
@@ -124,7 +124,8 @@ La lista completa está en [ci.yml](../.github/workflows/ci.yml).
 
 - ESIT: una superficie gris al sur de la biblioteca puede ser un patio, y la cubierta del patio norte no tiene medida.
 - ESIT: la posición de cada aula externa sigue siendo aproximada.
-- ESFM: hay una franja clara entre los dos cuerpos del Edificio 9 que no se dibuja.
+- ESIT: el muro con el nombre queda detrás del aula E-28 del croquis; falta confirmar el lugar de esa aula.
+- ESFM: al oriente de los laboratorios hay una franja de concreto sin identificar.
 - ESFM: el estacionamiento poniente parece seguir hacia el norte, bajo los árboles.
 
 ### Pendientes de ESIA, ENCB y UPIEM

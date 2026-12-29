@@ -11,8 +11,25 @@
    "S2": [
     19.502604,
     -99.133064
+   ],
+   "S60a": [
+    19.50242,
+    -99.13378
+   ],
+   "S60b": [
+    19.50254,
+    -99.1332
+   ],
+   "S60c": [
+    19.5027,
+    -99.1345
+   ],
+   "S60d": [
+    19.5021,
+    -99.13258
    ]
-  }
+  },
+  "nota": "Las vistas S60 abarcan 63 m y se usaron en los lugares importantes; las demás abarcan 253 m."
  },
  "calle": {
   "C1": {
@@ -33,5 +50,14 @@
    "fecha": "2026-05",
    "tipo": "Street View"
   }
- }
+ },
+ "fotos": [
+  {
+   "sitio": "Bing Imágenes",
+   "busqueda": "ESFM IPN edificio 9 Zacatenco fachada",
+   "fecha": "2026-12-29",
+   "se_vio": "Testero claro del Edificio 9 con emblema y tablero negro; edificio de dos niveles con toldos claros y testero oscuro",
+   "uso": "sólo para mirar; no se guardan"
+  }
+ ]
 }

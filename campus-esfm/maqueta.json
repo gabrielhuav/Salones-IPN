@@ -8098,7 +8098,7 @@
  },
  "excluidos": [],
  "detalleFino": {
-  "nota": "Detalle fino de la ESFM por 50 zonas. Planta de OpenStreetMap; el edificio 9 se dibuja por analogía con los edificios gemelos de ESIME Zacatenco y lo demás es ilustrativo. Sin levantamiento de campo.",
+  "nota": "Detalle fino de la ESFM por 50 zonas. Planta de OpenStreetMap; el edificio 9 se dibuja con fotos y por analogía con los edificios gemelos de ESIME Zacatenco; cada grupo dice si es observado, por analogía o ilustrativo. Sin levantamiento de campo.",
   "cuerpoPropio": [
    "edificio-9",
    "biblioteca",
@@ -8116,6 +8116,11 @@
     "color": "#94614f",
     "textura": "ladrillo"
    },
+   "vidriado": {
+    "nombre": "Testero_vidriado",
+    "color": "#e2ddcf",
+    "textura": "ladrillo"
+   },
    "remate": {
     "nombre": "Remate",
     "color": "#dedcd5"
@@ -8123,6 +8128,10 @@
    "panel": {
     "nombre": "Antepecho_panel",
     "color": "#dcd8cb"
+   },
+   "panelBlanco": {
+    "nombre": "Panel_blanco",
+    "color": "#ecebe6"
    },
    "muro": {
     "nombre": "Muro",
@@ -8143,10 +8152,6 @@
    "lama": {
     "nombre": "Persiana_lama",
     "color": "#e7e2d4"
-   },
-   "toldo": {
-    "nombre": "Parasol_toldo",
-    "color": "#d9d1b8"
    },
    "plafon": {
     "nombre": "Plafon",
@@ -8186,6 +8191,12 @@
     "nombre": "Cubierta_andador_roja",
     "color": "#7f4036"
    },
+   "laminaNervio": {
+    "nombre": "Nervadura_lamina",
+    "color": "#b2b7ba",
+    "roughness": 0.45,
+    "metalness": 0.25
+   },
    "techoAnexo": {
     "nombre": "Cubierta_anexo_roja",
     "color": "#8c766e"
@@ -8219,11 +8230,44 @@
     "nombre": "Tronco",
     "color": "#76583b"
    },
+   "emblema": {
+    "nombre": "Emblema_ESFM",
+    "color": "#d9862b",
+    "roughness": 0.5
+   },
    "metal": {
     "nombre": "Tubo_metal",
     "color": "#aeb3b6",
     "roughness": 0.4,
     "metalness": 0.4
+   },
+   "carpa": {
+    "nombre": "Carpa",
+    "color": "#f0eee8"
+   },
+   "tejaRoja": {
+    "nombre": "Cubierta_teja_roja",
+    "color": "#8a4a3e"
+   },
+   "laminaCrema": {
+    "nombre": "Cubierta_lamina_crema",
+    "color": "#cfc7ae",
+    "roughness": 0.5
+   },
+   "domoRosa": {
+    "nombre": "Domo_andador",
+    "color": "#c9a095",
+    "roughness": 0.4
+   },
+   "asfaltoPatio": {
+    "nombre": "Asfalto_patio",
+    "color": "#6f6f70",
+    "sinSombra": true
+   },
+   "tabiqueOscuro": {
+    "nombre": "Testero_tabique_oscuro",
+    "color": "#6b4a3e",
+    "textura": "ladrillo"
    },
    "azotea_edificio-9": {
     "nombre": "Azotea",
@@ -8239,11 +8283,6 @@
     "nombre": "Azotea",
     "color": "#9d8882",
     "azotea": true
-   },
-   "azotea_cafeteria-9": {
-    "nombre": "Azotea",
-    "color": "#dbcebd",
-    "azotea": true
    }
   },
   "grupos": [
@@ -8251,7 +8290,7 @@
     "id": "edificio-9-cuerpo",
     "edificio": "edificio-9",
     "clase": "analogia",
-    "fuente": "OpenStreetMap (planta) · fotos y croquis del IPN de los edificios gemelos 1 a 5 de ESIME Zacatenco",
+    "fuente": "Fotos del sitio oficial de la ESFM y del IPN vistas en Bing Imágenes, sólo para mirar · OpenStreetMap (planta) · fotos y croquis del IPN de los edificios gemelos 1 a 5 de ESIME Zacatenco",
     "que": "Barra de planta baja y tres pisos con pórtico en ambos testeros y paso peatonal bajo el edificio",
     "zonas": [
      "Z14",
@@ -8601,7 +8640,7 @@
     "id": "edificio-9-fachada-norte",
     "edificio": "edificio-9",
     "clase": "analogia",
-    "fuente": "OpenStreetMap (planta) · fotos y croquis del IPN de los edificios gemelos 1 a 5 de ESIME Zacatenco",
+    "fuente": "Fotos del sitio oficial de la ESFM y del IPN vistas en Bing Imágenes, sólo para mirar · OpenStreetMap (planta) · fotos y croquis del IPN de los edificios gemelos 1 a 5 de ESIME Zacatenco",
     "que": "Ventana corrida con antepecho de panel, montantes y columnas de acero en la fachada norte",
     "zonas": [
      "Z14",
@@ -8971,7 +9010,7 @@
     "id": "edificio-9-fachada-sur",
     "edificio": "edificio-9",
     "clase": "analogia",
-    "fuente": "OpenStreetMap (planta) · fotos y croquis del IPN de los edificios gemelos 1 a 5 de ESIME Zacatenco",
+    "fuente": "Fotos del sitio oficial de la ESFM y del IPN vistas en Bing Imágenes, sólo para mirar · OpenStreetMap (planta) · fotos y croquis del IPN de los edificios gemelos 1 a 5 de ESIME Zacatenco",
     "que": "Fachada sur con persianas exteriores de lama, antepechos de panel y estructura de acero a la vista",
     "zonas": [
      "Z14",
@@ -9640,9 +9679,9 @@
    {
     "id": "edificio-9-testero-poniente",
     "edificio": "edificio-9",
-    "clase": "analogia",
-    "fuente": "OpenStreetMap (planta) · fotos y croquis del IPN de los edificios gemelos 1 a 5 de ESIME Zacatenco",
-    "que": "Testero poniente de tabique entre perfiles de acero, con el número 9",
+    "clase": "observado",
+    "fuente": "Fotos del sitio oficial de la ESFM y del IPN vistas en Bing Imágenes, sólo para mirar · OpenStreetMap (planta)",
+    "que": "Testero poniente de tabique claro vidriado entre perfiles de acero, con el número 9 y el emblema de ESFM",
     "zonas": [
      "Z14"
     ],
@@ -9654,7 +9693,7 @@
     "piezas": [
      [
       "c",
-      "ladrillo",
+      "vidriado",
       -0.03,
       5.06,
       3.4,
@@ -9741,7 +9780,7 @@
       1.3,
       1.3,
       3.14,
-      "#e4e5e2"
+      "#5d6468"
      ],
      [
       "c",
@@ -9760,6 +9799,89 @@
        2,
        7.81
       ]
+     ],
+     [
+      "c",
+      "negro",
+      -0.2,
+      8.41,
+      11.64,
+      0.06,
+      1.5,
+      0.05,
+      [
+       1,
+       0,
+       2,
+       1.5
+      ]
+     ],
+     [
+      "c",
+      "negro",
+      -0.2,
+      7.66,
+      11.64,
+      0.06,
+      0.05,
+      1.5,
+      [
+       1,
+       0,
+       1,
+       0,
+       2,
+       1.5
+      ]
+     ],
+     [
+      "c",
+      "emblema",
+      -0.18,
+      1.4,
+      11,
+      0.06,
+      1.5,
+      1.95
+     ],
+     [
+      "c",
+      "panelBlanco",
+      -0.21,
+      1.4,
+      11.1,
+      0.06,
+      1.3,
+      1.75
+     ],
+     [
+      "c",
+      "emblema",
+      -0.25,
+      1.4,
+      11.6,
+      0.05,
+      0.24,
+      1,
+      [
+       1,
+       0,
+       1,
+       0,
+       3,
+       0.36
+      ]
+     ],
+     [
+      "r",
+      "ESFM",
+      -0.29,
+      1.4,
+      11.35,
+      1.2,
+      0.32,
+      3.14,
+      "#3a4a8c"
      ],
      [
       "c",
@@ -9814,9 +9936,9 @@
    {
     "id": "edificio-9-testero-oriente",
     "edificio": "edificio-9",
-    "clase": "analogia",
-    "fuente": "OpenStreetMap (planta) · fotos y croquis del IPN de los edificios gemelos 1 a 5 de ESIME Zacatenco",
-    "que": "Testero oriente de tabique entre perfiles de acero, con el número 9",
+    "clase": "observado",
+    "fuente": "Fotos del sitio oficial de la ESFM y del IPN vistas en Bing Imágenes, sólo para mirar · OpenStreetMap (planta)",
+    "que": "Testero oriente de tabique claro vidriado entre perfiles de acero, con el número 9 y el emblema de ESFM",
     "zonas": [
      "Z29"
     ],
@@ -9828,7 +9950,7 @@
     "piezas": [
      [
       "c",
-      "ladrillo",
+      "vidriado",
       107.21,
       5.06,
       3.4,
@@ -9915,7 +10037,7 @@
       1.3,
       1.3,
       0,
-      "#e4e5e2"
+      "#5d6468"
      ],
      [
       "c",
@@ -9933,6 +10055,137 @@
        0,
        2,
        7.81
+      ]
+     ],
+     [
+      "c",
+      "negro",
+      107.38,
+      8.41,
+      11.64,
+      0.06,
+      1.5,
+      0.05,
+      [
+       1,
+       0,
+       2,
+       1.5
+      ]
+     ],
+     [
+      "c",
+      "negro",
+      107.38,
+      7.66,
+      11.64,
+      0.06,
+      0.05,
+      1.5,
+      [
+       1,
+       0,
+       1,
+       0,
+       2,
+       1.5
+      ]
+     ],
+     [
+      "c",
+      "emblema",
+      107.36,
+      1.4,
+      11,
+      0.06,
+      1.5,
+      1.95
+     ],
+     [
+      "c",
+      "panelBlanco",
+      107.39,
+      1.4,
+      11.1,
+      0.06,
+      1.3,
+      1.75
+     ],
+     [
+      "c",
+      "emblema",
+      107.43,
+      1.4,
+      11.6,
+      0.05,
+      0.24,
+      1,
+      [
+       1,
+       0,
+       1,
+       0,
+       3,
+       0.36
+      ]
+     ],
+     [
+      "r",
+      "ESFM",
+      107.47,
+      1.4,
+      11.35,
+      1.2,
+      0.32,
+      0,
+      "#3a4a8c"
+     ],
+     [
+      "c",
+      "vidriado",
+      107.16,
+      6.51,
+      0,
+      0.14,
+      7.21,
+      3.3
+     ],
+     [
+      "c",
+      "negro",
+      107.42,
+      6.51,
+      1,
+      0.16,
+      5.91,
+      1.5
+     ],
+     [
+      "c",
+      "panelBlanco",
+      107.52,
+      6.51,
+      1.1,
+      0.04,
+      5.61,
+      1.3
+     ],
+     [
+      "c",
+      "acero",
+      107.42,
+      3.7,
+      0,
+      0.12,
+      0.12,
+      1.1,
+      [
+       1,
+       0,
+       1,
+       0,
+       2,
+       5.51
       ]
      ],
      [
@@ -9989,7 +10242,7 @@
     "id": "edificio-9-nucleo-poniente",
     "edificio": "edificio-9",
     "clase": "analogia",
-    "fuente": "OpenStreetMap (planta) · fotos y croquis del IPN de los edificios gemelos 1 a 5 de ESIME Zacatenco",
+    "fuente": "Fotos del sitio oficial de la ESFM y del IPN vistas en Bing Imágenes, sólo para mirar · OpenStreetMap (planta) · fotos y croquis del IPN de los edificios gemelos 1 a 5 de ESIME Zacatenco",
     "que": "Núcleo norte: escalera de dos tramos detrás de cancel y cuerpo de sanitarios de tabique",
     "zonas": [
      "Z13",
@@ -10005,7 +10258,7 @@
     "piezas": [
      [
       "c",
-      "ladrillo",
+      "vidriado",
       28.34,
       -4.01,
       0,
@@ -10015,7 +10268,7 @@
      ],
      [
       "c",
-      "ladrillo",
+      "vidriado",
       21.9,
       -4.01,
       0,
@@ -10911,7 +11164,7 @@
     "id": "edificio-9-nucleo-oriente",
     "edificio": "edificio-9",
     "clase": "analogia",
-    "fuente": "OpenStreetMap (planta) · fotos y croquis del IPN de los edificios gemelos 1 a 5 de ESIME Zacatenco",
+    "fuente": "Fotos del sitio oficial de la ESFM y del IPN vistas en Bing Imágenes, sólo para mirar · OpenStreetMap (planta) · fotos y croquis del IPN de los edificios gemelos 1 a 5 de ESIME Zacatenco",
     "que": "Núcleo norte: escalera de dos tramos detrás de cancel y cuerpo de sanitarios de tabique",
     "zonas": [
      "Z23",
@@ -10925,7 +11178,7 @@
     "piezas": [
      [
       "c",
-      "ladrillo",
+      "vidriado",
       82.97,
       -4.01,
       0,
@@ -10935,7 +11188,7 @@
      ],
      [
       "c",
-      "ladrillo",
+      "vidriado",
       75.12,
       -4.01,
       0,
@@ -11831,7 +12084,7 @@
     "id": "edificio-9-anexo",
     "edificio": "edificio-9",
     "clase": "analogia",
-    "fuente": "OpenStreetMap (planta) · fotos y croquis del IPN de los edificios gemelos 1 a 5 de ESIME Zacatenco",
+    "fuente": "Fotos del sitio oficial de la ESFM y del IPN vistas en Bing Imágenes, sólo para mirar · OpenStreetMap (planta) · fotos y croquis del IPN de los edificios gemelos 1 a 5 de ESIME Zacatenco",
     "que": "Anexo sur de un nivel alto con patio interior, muros de tabique y ventana alta corrida",
     "zonas": [
      "Z14",
@@ -11872,11 +12125,11 @@
        [
         [
          14.8,
-         13.31
+         15.51
         ],
         [
          18.74,
-         13.31
+         15.51
         ],
         [
          18.74,
@@ -11884,6 +12137,24 @@
         ],
         [
          14.8,
+         22.89
+        ]
+       ],
+       [
+        [
+         28.82,
+         15.51
+        ],
+        [
+         33.19,
+         15.51
+        ],
+        [
+         33.19,
+         22.89
+        ],
+        [
+         28.82,
          22.89
         ]
        ]
@@ -11895,11 +12166,11 @@
       [
        [
         14.8,
-        13.31
+        15.51
        ],
        [
         18.74,
-        13.31
+        15.51
        ],
        [
         18.74,
@@ -11936,13 +12207,59 @@
       7
      ],
      [
+      "s",
+      "suelo",
+      [
+       [
+        28.82,
+        15.51
+       ],
+       [
+        33.19,
+        15.51
+       ],
+       [
+        33.19,
+        22.89
+       ],
+       [
+        28.82,
+        22.89
+       ]
+      ],
+      0.05,
+      0.08
+     ],
+     [
+      "t",
+      "tronco",
+      31,
+      17.7,
+      0,
+      0.12,
+      0.08,
+      3.4,
+      6
+     ],
+     [
+      "t",
+      "seto",
+      31,
+      17.7,
+      3,
+      1.3,
+      0.5,
+      2.2,
+      7
+     ],
+     [
       "k",
       "remate",
       14.8,
-      13.31,
+      15.51,
       4.2,
       18.74,
-      13.31,
+      15.51,
       4.2,
       0.2,
       0.3
@@ -11951,7 +12268,7 @@
       "k",
       "remate",
       18.74,
-      13.31,
+      15.51,
       4.2,
       18.74,
       22.89,
@@ -11978,14 +12295,62 @@
       22.89,
       4.2,
       14.8,
-      13.31,
+      15.51,
+      4.2,
+      0.2,
+      0.3
+     ],
+     [
+      "k",
+      "remate",
+      28.82,
+      15.51,
+      4.2,
+      33.19,
+      15.51,
+      4.2,
+      0.2,
+      0.3
+     ],
+     [
+      "k",
+      "remate",
+      33.19,
+      15.51,
+      4.2,
+      33.19,
+      22.89,
+      4.2,
+      0.2,
+      0.3
+     ],
+     [
+      "k",
+      "remate",
+      33.19,
+      22.89,
+      4.2,
+      28.82,
+      22.89,
+      4.2,
+      0.2,
+      0.3
+     ],
+     [
+      "k",
+      "remate",
+      28.82,
+      22.89,
+      4.2,
+      28.82,
+      15.51,
       4.2,
       0.2,
       0.3
      ],
      [
       "q",
-      "ladrillo",
+      "vidriado",
       26.19,
       25.32,
       0,
@@ -12121,7 +12486,7 @@
      ],
      [
       "c",
-      "ladrillo",
+      "vidriado",
       4.26,
       17.7,
       0,
@@ -12169,7 +12534,7 @@
      ],
      [
       "c",
-      "ladrillo",
+      "vidriado",
       48.12,
       17.7,
       0,
@@ -12312,6 +12677,183 @@
       [
        5,
        19.29
+      ]
+     ]
+    ]
+   },
+   {
+    "id": "edificio-9-lamina-crema",
+    "edificio": "edificio-9",
+    "clase": "observado",
+    "fuente": "Vista satelital de Google Maps, sólo para mirar, diciembre de 2026 · tamaño estimado",
+    "que": "Cubierta de lámina crema entre la barra alta y el anexo",
+    "zonas": [
+     "Z14",
+     "Z15",
+     "Z19",
+     "Z20"
+    ],
+    "marco": [
+     -79.78932,
+     -20.30174,
+     0.17333
+    ],
+    "piezas": [
+     [
+      "c",
+      "laminaCrema",
+      26.19,
+      12.76,
+      4.5,
+      43.79,
+      5.1,
+      0.12
+     ],
+     [
+      "c",
+      "laminaNervio",
+      5.5,
+      12.76,
+      4.62,
+      0.14,
+      5.1,
+      0.06,
+      [
+       17,
+       2.4
+      ]
+     ]
+    ]
+   },
+   {
+    "id": "edificio-9-alero-claro",
+    "edificio": "edificio-9",
+    "clase": "observado",
+    "fuente": "Vista satelital de Google Maps, sólo para mirar, diciembre de 2026 · tamaño estimado",
+    "que": "Orilla blanca de la azotea por el lado sur",
+    "zonas": [
+     "Z14",
+     "Z19",
+     "Z29"
+    ],
+    "marco": [
+     -79.78932,
+     -20.30174,
+     0.17333
+    ],
+    "piezas": [
+     [
+      "c",
+      "panelBlanco",
+      53.59,
+      10.46,
+      13.9,
+      107.78,
+      0.7,
+      0.12
+     ]
+    ]
+   },
+   {
+    "id": "edificio-9-toldos-rojos",
+    "edificio": "edificio-9",
+    "clase": "observado",
+    "fuente": "Vista satelital de Google Maps, sólo para mirar, diciembre de 2026 · tamaño estimado",
+    "que": "Siete toldos rojos en la planta baja, frente a la cafetería",
+    "zonas": [
+     "Z24",
+     "Z29"
+    ],
+    "marco": [
+     -79.78932,
+     -20.30174,
+     0.17333
+    ],
+    "piezas": [
+     [
+      "c",
+      "tejaRoja",
+      82.18,
+      11.86,
+      2.7,
+      2.7,
+      2.6,
+      0.12,
+      [
+       7,
+       3.55
+      ]
+     ],
+     [
+      "c",
+      "acero",
+      80.98,
+      13.06,
+      0,
+      0.09,
+      0.09,
+      2.7,
+      [
+       7,
+       3.55
+      ]
+     ],
+     [
+      "c",
+      "acero",
+      83.38,
+      13.06,
+      0,
+      0.09,
+      0.09,
+      2.7,
+      [
+       7,
+       3.55
+      ]
+     ]
+    ]
+   },
+   {
+    "id": "edificio-9-pizarron-exterior",
+    "clase": "observado",
+    "fuente": "Fotos del sitio oficial de la ESFM y del IPN vistas en Bing Imágenes, sólo para mirar · posición y tamaño estimados",
+    "que": "Tablero negro de avisos frente al testero poniente",
+    "zonas": [
+     "Z14"
+    ],
+    "marco": [
+     -79.78932,
+     -20.30174,
+     0.17333
+    ],
+    "piezas": [
+     [
+      "c",
+      "negro",
+      -6,
+      5.66,
+      0.5,
+      0.25,
+      7.6,
+      2.7
+     ],
+     [
+      "c",
+      "acero",
+      -6,
+      1.86,
+      0,
+      0.3,
+      0.2,
+      3.3,
+      [
+       1,
+       0,
+       1,
+       0,
+       2,
+       7.6
       ]
      ]
     ]
@@ -13130,7 +13672,7 @@
     "edificio": "biblioteca",
     "clase": "ilustrativo",
     "fuente": "Vista satelital de Google Maps, sólo para mirar, diciembre de 2026 · tamaño estimado dentro de la huella de OSM",
-    "que": "Paño rojo al centro de la azotea gris rosada",
+    "que": "Cuerpo alto con techo rojo al centro de la azotea gris rosada",
     "zonas": [
      "Z33",
      "Z34"
@@ -13143,22 +13685,32 @@
     "piezas": [
      [
       "c",
+      "ladrillo",
+      16.74,
+      11.73,
+      6.85,
+      20.76,
+      9.85,
+      1.5
+     ],
+     [
+      "c",
       "losaRoja",
       16.74,
       11.73,
-      6.86,
-      22.76,
-      9.85,
-      0.35
+      8.35,
+      21.06,
+      10.15,
+      0.16
      ]
     ]
    },
    {
     "id": "laboratorios-cuerpo",
     "edificio": "laboratorios",
-    "clase": "ilustrativo",
-    "fuente": "OpenStreetMap (planta) · sin foto de la fachada; se usa el lenguaje de los edificios vecinos",
-    "que": "Volumen de los laboratorios en su huella escalonada",
+    "clase": "observado",
+    "fuente": "Fotos del sitio oficial de la ESFM y del IPN vistas en Bing Imágenes, sólo para mirar · Vista satelital de Google Maps, sólo para mirar, diciembre de 2026 · OpenStreetMap (planta)",
+    "que": "Volumen de dos niveles de los laboratorios en su huella escalonada",
     "zonas": [
      "Z44",
      "Z45",
@@ -13174,7 +13726,7 @@
     "piezas": [
      [
       "s",
-      "ladrillo",
+      "tabiqueOscuro",
       [
        [
         19.34,
@@ -13353,9 +13905,9 @@
    {
     "id": "laboratorios-fachada-1",
     "edificio": "laboratorios",
-    "clase": "ilustrativo",
-    "fuente": "OpenStreetMap (planta) · sin foto de la fachada; se usa el lenguaje de los edificios vecinos",
-    "que": "Cancelería con antepecho de panel y persianas en los muros al sur",
+    "clase": "observado",
+    "fuente": "Fotos del sitio oficial de la ESFM y del IPN vistas en Bing Imágenes, sólo para mirar · Vista satelital de Google Maps, sólo para mirar, diciembre de 2026 · OpenStreetMap (planta)",
+    "que": "Marcos de acero negro, paneles claros, ventana corrida y toldos claros inclinados al oriente",
     "zonas": [
      "Z44",
      "Z45",
@@ -13370,46 +13922,54 @@
     ],
     "piezas": [
      [
-      "q",
-      "panel",
+      "c",
+      "tabiqueOscuro",
       7.41,
-      -31.36,
+      -31.35,
+      0,
+      13.57,
       0.12,
-      13.57,
-      0.88,
-      -1,
-      [
-       1,
-       0,
-       2,
-       3.4
-      ]
+      6.8
      ],
      [
-      "q",
-      "vidrio",
-      7.41,
-      -31.36,
-      1,
-      13.57,
-      2.08,
-      -1,
-      [
-       1,
-       0,
-       2,
-       3.4
-      ]
+      "c",
+      "acero",
+      0.62,
+      -31.42,
+      0,
+      0.32,
+      0.3,
+      6.8
      ],
      [
-      "l",
+      "c",
+      "acero",
+      5.37,
+      -31.42,
+      0,
+      0.32,
+      0.3,
+      6.8
+     ],
+     [
+      "c",
+      "acero",
+      14.19,
+      -31.42,
+      0,
+      0.32,
+      0.3,
+      6.8
+     ],
+     [
+      "c",
       "acero",
       7.41,
-      -31.37,
-      0.96,
+      -31.41,
+      3.1,
       13.57,
-      0.1,
-      0.08,
+      0.26,
+      0.32,
       [
        1,
        0,
@@ -13421,59 +13981,11 @@
       "l",
       "remate",
       7.41,
-      -31.39,
-      3.08,
+      -31.44,
+      3.02,
       13.57,
-      0.14,
-      0.1,
-      [
-       1,
-       0,
-       2,
-       3.4
-      ]
-     ],
-     [
-      "l",
-      "acero",
-      7.41,
-      -31.4,
-      3.18,
-      13.57,
-      0.16,
-      0.32,
-      [
-       1,
-       0,
-       2,
-       3.4
-      ]
-     ],
-     [
-      "q",
-      "acero",
-      1.75,
-      -31.4,
       0.12,
-      0.07,
-      2.96,
-      -1,
-      [
-       11,
-       1.13,
-       2,
-       3.4
-      ]
-     ],
-     [
-      "q",
-      "acero",
-      7.41,
-      -31.39,
-      2.12,
-      13.57,
-      0.05,
-      -1,
+      0.06,
       [
        1,
        0,
@@ -13482,22 +13994,8 @@
       ]
      ],
      [
-      "c",
-      "acero",
-      0.62,
-      -31.46,
-      0,
-      0.32,
-      0.32,
-      6.8,
-      [
-       4,
-       4.52
-      ]
-     ],
-     [
       "q",
-      "panel",
+      "panelBlanco",
       -9.99,
       -12.08,
       0.12,
@@ -13623,7 +14121,7 @@
      ],
      [
       "q",
-      "panel",
+      "panelBlanco",
       -9.68,
       16.37,
       0.12,
@@ -13748,246 +14246,54 @@
       ]
      ],
      [
-      "l",
-      "lama",
-      -18.42,
-      16.95,
-      1.12,
-      4.03,
-      0.07,
-      0.08,
-      [
-       5,
-       4.37,
-       12,
-       0.16
-      ]
-     ],
-     [
       "c",
-      "lama",
-      -20.43,
-      16.93,
-      1.08,
-      0.05,
-      0.12,
-      1.9,
-      [
-       5,
-       4.37
-      ]
-     ],
-     [
-      "c",
-      "lama",
-      -16.4,
-      16.93,
-      1.08,
-      0.05,
-      0.12,
-      1.9,
-      [
-       5,
-       4.37
-      ]
-     ],
-     [
-      "q",
-      "lama",
-      -19.63,
-      17,
-      1.08,
-      0.05,
-      1.9,
-      1,
-      [
-       5,
-       4.37
-      ]
-     ],
-     [
-      "q",
-      "lama",
-      -18.82,
-      17,
-      1.08,
-      0.05,
-      1.9,
-      1,
-      [
-       5,
-       4.37
-      ]
-     ],
-     [
-      "q",
-      "lama",
-      -18.01,
-      17,
-      1.08,
-      0.05,
-      1.9,
-      1,
-      [
-       5,
-       4.37
-      ]
-     ],
-     [
-      "q",
-      "lama",
-      -17.21,
-      17,
-      1.08,
-      0.05,
-      1.9,
-      1,
-      [
-       5,
-       4.37
-      ]
-     ],
-     [
-      "l",
-      "lama",
-      -18.42,
-      16.95,
-      4.52,
-      4.03,
-      0.07,
-      0.08,
-      [
-       5,
-       4.37,
-       12,
-       0.16
-      ]
-     ],
-     [
-      "c",
-      "lama",
-      -20.43,
-      16.93,
-      4.48,
-      0.05,
-      0.12,
-      1.9,
-      [
-       5,
-       4.37
-      ]
-     ],
-     [
-      "c",
-      "lama",
-      -16.4,
-      16.93,
-      4.48,
-      0.05,
-      0.12,
-      1.9,
-      [
-       5,
-       4.37
-      ]
-     ],
-     [
-      "q",
-      "lama",
-      -19.63,
-      17,
-      4.48,
-      0.05,
-      1.9,
-      1,
-      [
-       5,
-       4.37
-      ]
-     ],
-     [
-      "q",
-      "lama",
-      -18.82,
-      17,
-      4.48,
-      0.05,
-      1.9,
-      1,
-      [
-       5,
-       4.37
-      ]
-     ],
-     [
-      "q",
-      "lama",
-      -18.01,
-      17,
-      4.48,
-      0.05,
-      1.9,
-      1,
-      [
-       5,
-       4.37
-      ]
-     ],
-     [
-      "q",
-      "lama",
-      -17.21,
-      17,
-      4.48,
-      0.05,
-      1.9,
-      1,
-      [
-       5,
-       4.37
-      ]
-     ],
-     [
-      "q",
-      "panel",
+      "tabiqueOscuro",
       7.74,
-      28.58,
+      28.57,
+      0,
+      12.96,
       0.12,
-      12.96,
-      0.88,
-      1,
-      [
-       1,
-       0,
-       2,
-       3.4
-      ]
+      6.8
      ],
      [
-      "q",
-      "vidrio",
-      7.74,
-      28.58,
-      1,
-      12.96,
-      2.08,
-      1,
-      [
-       1,
-       0,
-       2,
-       3.4
-      ]
+      "c",
+      "acero",
+      1.26,
+      28.64,
+      0,
+      0.32,
+      0.3,
+      6.8
      ],
      [
-      "l",
+      "c",
+      "acero",
+      5.79,
+      28.64,
+      0,
+      0.32,
+      0.3,
+      6.8
+     ],
+     [
+      "c",
+      "acero",
+      14.21,
+      28.64,
+      0,
+      0.32,
+      0.3,
+      6.8
+     ],
+     [
+      "c",
       "acero",
       7.74,
-      28.59,
-      0.96,
+      28.63,
+      3.1,
       12.96,
-      0.1,
-      0.08,
+      0.26,
+      0.32,
       [
        1,
        0,
@@ -13999,278 +14305,16 @@
       "l",
       "remate",
       7.74,
-      28.61,
-      3.08,
-      12.96,
-      0.14,
-      0.1,
-      [
-       1,
-       0,
-       2,
-       3.4
-      ]
-     ],
-     [
-      "l",
-      "acero",
-      7.74,
-      28.62,
-      3.18,
-      12.96,
-      0.16,
-      0.32,
-      [
-       1,
-       0,
-       2,
-       3.4
-      ]
-     ],
-     [
-      "q",
-      "acero",
-      2.34,
-      28.62,
-      0.12,
-      0.07,
-      2.96,
-      1,
-      [
-       11,
-       1.08,
-       2,
-       3.4
-      ]
-     ],
-     [
-      "q",
-      "acero",
-      7.74,
-      28.61,
-      2.12,
-      12.96,
-      0.05,
-      1,
-      [
-       1,
-       0,
-       2,
-       3.4
-      ]
-     ],
-     [
-      "c",
-      "acero",
-      1.26,
-      28.68,
-      0,
-      0.32,
-      0.32,
-      6.8,
-      [
-       4,
-       4.32
-      ]
-     ],
-     [
-      "l",
-      "lama",
-      3.42,
-      29.16,
-      1.12,
-      3.98,
-      0.07,
-      0.08,
-      [
-       3,
-       4.32,
-       12,
-       0.16
-      ]
-     ],
-     [
-      "c",
-      "lama",
-      1.43,
-      29.14,
-      1.08,
-      0.05,
-      0.12,
-      1.9,
-      [
-       3,
-       4.32
-      ]
-     ],
-     [
-      "c",
-      "lama",
-      5.41,
-      29.14,
-      1.08,
-      0.05,
-      0.12,
-      1.9,
-      [
-       3,
-       4.32
-      ]
-     ],
-     [
-      "q",
-      "lama",
-      2.22,
-      29.21,
-      1.08,
-      0.05,
-      1.9,
-      1,
-      [
-       3,
-       4.32
-      ]
-     ],
-     [
-      "q",
-      "lama",
+      28.66,
       3.02,
-      29.21,
-      1.08,
-      0.05,
-      1.9,
-      1,
-      [
-       3,
-       4.32
-      ]
-     ],
-     [
-      "q",
-      "lama",
-      3.81,
-      29.21,
-      1.08,
-      0.05,
-      1.9,
-      1,
-      [
-       3,
-       4.32
-      ]
-     ],
-     [
-      "q",
-      "lama",
-      4.61,
-      29.21,
-      1.08,
-      0.05,
-      1.9,
-      1,
-      [
-       3,
-       4.32
-      ]
-     ],
-     [
-      "l",
-      "lama",
-      3.42,
-      29.16,
-      4.52,
-      3.98,
-      0.07,
-      0.08,
-      [
-       3,
-       4.32,
-       12,
-       0.16
-      ]
-     ],
-     [
-      "c",
-      "lama",
-      1.43,
-      29.14,
-      4.48,
-      0.05,
+      12.96,
       0.12,
-      1.9,
+      0.06,
       [
-       3,
-       4.32
-      ]
-     ],
-     [
-      "c",
-      "lama",
-      5.41,
-      29.14,
-      4.48,
-      0.05,
-      0.12,
-      1.9,
-      [
-       3,
-       4.32
-      ]
-     ],
-     [
-      "q",
-      "lama",
-      2.22,
-      29.21,
-      4.48,
-      0.05,
-      1.9,
-      1,
-      [
-       3,
-       4.32
-      ]
-     ],
-     [
-      "q",
-      "lama",
-      3.02,
-      29.21,
-      4.48,
-      0.05,
-      1.9,
-      1,
-      [
-       3,
-       4.32
-      ]
-     ],
-     [
-      "q",
-      "lama",
-      3.81,
-      29.21,
-      4.48,
-      0.05,
-      1.9,
-      1,
-      [
-       3,
-       4.32
-      ]
-     ],
-     [
-      "q",
-      "lama",
-      4.61,
-      29.21,
-      4.48,
-      0.05,
-      1.9,
-      1,
-      [
-       3,
-       4.32
+       1,
+       0,
+       2,
+       3.4
       ]
      ]
     ]
@@ -14278,9 +14322,9 @@
    {
     "id": "laboratorios-fachada-2",
     "edificio": "laboratorios",
-    "clase": "ilustrativo",
-    "fuente": "OpenStreetMap (planta) · sin foto de la fachada; se usa el lenguaje de los edificios vecinos",
-    "que": "Cancelería con antepecho de panel y persianas en los muros al sur",
+    "clase": "observado",
+    "fuente": "Fotos del sitio oficial de la ESFM y del IPN vistas en Bing Imágenes, sólo para mirar · Vista satelital de Google Maps, sólo para mirar, diciembre de 2026 · OpenStreetMap (planta)",
+    "que": "Marcos de acero negro, paneles claros, ventana corrida y toldos claros inclinados al oriente",
     "zonas": [
      "Z44",
      "Z45",
@@ -14296,7 +14340,7 @@
     "piezas": [
      [
       "q",
-      "panel",
+      "panelBlanco",
       21.68,
       0.61,
       0.12,
@@ -14422,7 +14466,7 @@
      ],
      [
       "q",
-      "panel",
+      "panelBlanco",
       -2.14,
       -20.65,
       0.12,
@@ -14547,46 +14591,54 @@
       ]
      ],
      [
-      "q",
-      "panel",
+      "c",
+      "tabiqueOscuro",
       -22.44,
-      1.19,
+      1.2,
+      0,
+      12.23,
       0.12,
-      12.23,
-      0.88,
-      -1,
-      [
-       1,
-       0,
-       2,
-       3.4
-      ]
+      6.8
      ],
      [
-      "q",
-      "vidrio",
-      -22.44,
-      1.19,
-      1,
-      12.23,
-      2.08,
-      -1,
-      [
-       1,
-       0,
-       2,
-       3.4
-      ]
+      "c",
+      "acero",
+      -28.55,
+      1.13,
+      0,
+      0.32,
+      0.3,
+      6.8
      ],
      [
-      "l",
+      "c",
+      "acero",
+      -24.27,
+      1.13,
+      0,
+      0.32,
+      0.3,
+      6.8
+     ],
+     [
+      "c",
+      "acero",
+      -16.32,
+      1.13,
+      0,
+      0.32,
+      0.3,
+      6.8
+     ],
+     [
+      "c",
       "acero",
       -22.44,
-      1.18,
-      0.96,
+      1.14,
+      3.1,
       12.23,
-      0.1,
-      0.08,
+      0.26,
+      0.32,
       [
        1,
        0,
@@ -14598,59 +14650,11 @@
       "l",
       "remate",
       -22.44,
-      1.16,
-      3.08,
+      1.11,
+      3.02,
       12.23,
-      0.14,
-      0.1,
-      [
-       1,
-       0,
-       2,
-       3.4
-      ]
-     ],
-     [
-      "l",
-      "acero",
-      -22.44,
-      1.15,
-      3.18,
-      12.23,
-      0.16,
-      0.32,
-      [
-       1,
-       0,
-       2,
-       3.4
-      ]
-     ],
-     [
-      "q",
-      "acero",
-      -27.53,
-      1.16,
       0.12,
-      0.07,
-      2.96,
-      -1,
-      [
-       11,
-       1.02,
-       2,
-       3.4
-      ]
-     ],
-     [
-      "q",
-      "acero",
-      -22.44,
-      1.16,
-      2.12,
-      12.23,
-      0.05,
-      -1,
+      0.06,
       [
        1,
        0,
@@ -14659,22 +14663,8 @@
       ]
      ],
      [
-      "c",
-      "acero",
-      -28.55,
-      1.09,
-      0,
-      0.32,
-      0.32,
-      6.8,
-      [
-       4,
-       4.08
-      ]
-     ],
-     [
       "q",
-      "panel",
+      "panelBlanco",
       1.38,
       14.24,
       0.12,
@@ -14796,6 +14786,166 @@
       [
        14,
        4.6
+      ]
+     ],
+     [
+      "p",
+      "carpa",
+      [
+       [
+        14.32,
+        3.2
+       ],
+       [
+        15.5,
+        2.68
+       ],
+       [
+        15.5,
+        2.62
+       ],
+       [
+        14.32,
+        3.1
+       ]
+      ],
+      -28.4,
+      -26.29,
+      [
+       26,
+       2.3,
+       2,
+       3.4
+      ]
+     ]
+    ]
+   },
+   {
+    "id": "laboratorios-emblema",
+    "edificio": "laboratorios",
+    "clase": "observado",
+    "fuente": "Fotos del sitio oficial de la ESFM y del IPN vistas en Bing Imágenes, sólo para mirar · testero elegido por la fachada con toldos; tamaño estimado",
+    "que": "Emblema de la ESFM en el testero norte",
+    "zonas": [
+     "Z48"
+    ],
+    "marco": [
+     154.825,
+     26.53,
+     0.17181
+    ],
+    "piezas": [
+     [
+      "c",
+      "emblema",
+      2.6,
+      -0.24,
+      4.1,
+      1.5,
+      0.08,
+      1.9
+     ],
+     [
+      "c",
+      "panelBlanco",
+      2.6,
+      -0.29,
+      4.2,
+      1.3,
+      0.06,
+      1.7
+     ],
+     [
+      "c",
+      "emblema",
+      2.6,
+      -0.34,
+      4.3,
+      0.9,
+      0.05,
+      0.95
+     ],
+     [
+      "r",
+      "ESFM",
+      2.6,
+      -0.38,
+      5.55,
+      1.2,
+      0.4,
+      -1.57,
+      "#3a3a3a"
+     ]
+    ]
+   },
+   {
+    "id": "laboratorios-franja-roja",
+    "edificio": "laboratorios",
+    "clase": "observado",
+    "fuente": "Vista satelital de Google Maps, sólo para mirar, diciembre de 2026 · tamaño estimado",
+    "que": "Franja roja en la azotea del cuerpo largo",
+    "zonas": [
+     "Z48",
+     "Z49"
+    ],
+    "marco": [
+     0,
+     0,
+     0
+    ],
+    "piezas": [
+     [
+      "w",
+      "losaRoja",
+      [
+       [
+        148.5,
+        35.13
+       ],
+       [
+        145.58,
+        62.51
+       ]
+      ],
+      2.4,
+      6.92
+     ]
+    ]
+   },
+   {
+    "id": "laboratorios-ventilas",
+    "edificio": "laboratorios",
+    "clase": "observado",
+    "fuente": "Vista satelital de Google Maps, sólo para mirar, diciembre de 2026 · tamaño estimado",
+    "que": "Ventilas en retícula sobre el ala poniente",
+    "zonas": [
+     "Z44",
+     "Z45",
+     "Z49",
+     "Z50"
+    ],
+    "marco": [
+     123.92,
+     40.75,
+     0.17118
+    ],
+    "piezas": [
+     [
+      "c",
+      "domoRosa",
+      1.8,
+      2.6,
+      6.85,
+      0.7,
+      0.7,
+      0.35,
+      [
+       5,
+       2.6,
+       1,
+       0,
+       7,
+       3.4
       ]
      ]
     ]
@@ -14989,16 +15139,16 @@
    {
     "id": "cafeteria-9-cuerpo",
     "edificio": "cafeteria-9",
-    "clase": "ilustrativo",
-    "fuente": "OpenStreetMap (planta) · sin foto; barra, toldos y mesas supuestos",
+    "clase": "observado",
+    "fuente": "Vista satelital de Google Maps, sólo para mirar, diciembre de 2026 · altura estimada",
     "que": "Volumen bajo de la cafetería",
     "zonas": [
      "Z25",
      "Z30"
     ],
     "marco": [
-     10.2672,
-     18.34553,
+     8.14789,
+     17.97843,
      0
     ],
     "piezas": [
@@ -15007,96 +15157,48 @@
       "panel",
       [
        [
-        11.21,
-        -5.23
+        -6.69,
+        -8.32
        ],
        [
-        -8.81,
-        -8.69
+        9.1,
+        -5.59
        ],
        [
-        -11.22,
-        5.22
+        6.69,
+        8.32
        ],
        [
-        8.81,
-        8.68
+        -9.1,
+        5.59
        ]
       ],
       0,
-      3.4
+      3.1
      ],
      [
       "s",
-      "azotea_cafeteria-9",
+      "laminaCrema",
       [
        [
-        11.21,
-        -5.23
+        -6.69,
+        -8.32
        ],
        [
-        -8.81,
-        -8.69
+        9.1,
+        -5.59
        ],
        [
-        -11.22,
-        5.22
+        6.69,
+        8.32
        ],
        [
-        8.81,
-        8.68
+        -9.1,
+        5.59
        ]
       ],
-      3.4,
+      3.1,
       0.05
-     ],
-     [
-      "k",
-      "remate",
-      11.21,
-      -5.23,
-      3.4,
-      -8.81,
-      -8.69,
-      3.4,
-      0.26,
-      0.35
-     ],
-     [
-      "k",
-      "remate",
-      -8.81,
-      -8.69,
-      3.4,
-      -11.22,
-      5.22,
-      3.4,
-      0.26,
-      0.35
-     ],
-     [
-      "k",
-      "remate",
-      -11.22,
-      5.22,
-      3.4,
-      8.81,
-      8.68,
-      3.4,
-      0.26,
-      0.35
-     ],
-     [
-      "k",
-      "remate",
-      8.81,
-      8.68,
-      3.4,
-      11.21,
-      -5.23,
-      3.4,
-      0.26,
-      0.35
      ]
     ]
    },
@@ -15104,16 +15206,16 @@
     "id": "cafeteria-9-fachada-1",
     "edificio": "cafeteria-9",
     "clase": "ilustrativo",
-    "fuente": "OpenStreetMap (planta) · sin foto; barra, toldos y mesas supuestos",
-    "que": "Antepecho, ventana corrida y toldo alrededor",
+    "fuente": "Vista satelital de Google Maps, sólo para mirar, diciembre de 2026 · altura estimada",
+    "que": "Antepecho y ventana corrida, sin foto de cerca",
     "zonas": [
      "Z25",
      "Z30"
     ],
     "marco": [
-     10.2672,
-     18.34553,
-     0.17114
+     8.14789,
+     17.97843,
+     0.17105
     ],
     "piezas": [
      [
@@ -15122,14 +15224,14 @@
       0,
       -7.1,
       0.12,
-      20.32,
+      16.03,
       0.88,
       -1,
       [
        1,
        0,
        1,
-       3.4
+       3.1
       ]
      ],
      [
@@ -15138,14 +15240,14 @@
       0,
       -7.1,
       1,
-      20.32,
-      2.08,
+      16.03,
+      1.78,
       -1,
       [
        1,
        0,
        1,
-       3.4
+       3.1
       ]
      ],
      [
@@ -15154,14 +15256,14 @@
       0,
       -7.11,
       0.96,
-      20.32,
+      16.03,
       0.1,
       0.08,
       [
        1,
        0,
        1,
-       3.4
+       3.1
       ]
      ],
      [
@@ -15169,15 +15271,15 @@
       "remate",
       0,
       -7.13,
-      3.08,
-      20.32,
+      2.78,
+      16.03,
       0.14,
       0.1,
       [
        1,
        0,
        1,
-       3.4
+       3.1
       ]
      ],
      [
@@ -15185,75 +15287,45 @@
       "acero",
       0,
       -7.14,
-      3.18,
-      20.32,
+      2.88,
+      16.03,
       0.16,
       0.32,
       [
        1,
        0,
        1,
-       3.4
+       3.1
       ]
      ],
      [
       "q",
       "acero",
-      -9.03,
+      -6.68,
       -7.13,
       0.12,
       0.07,
-      2.96,
+      2.66,
       -1,
       [
-       17,
-       1.13,
+       11,
+       1.34,
        1,
-       3.4
+       3.1
       ]
      ],
      [
       "c",
       "acero",
-      -10.16,
+      -8.01,
       -7.2,
       0,
       0.2,
       0.2,
-      3.4,
+      3.1,
       [
-       7,
-       3.39
-      ]
-     ],
-     [
-      "p",
-      "toldo",
-      [
-       [
-        -7.18,
-        3.1
-       ],
-       [
-        -8.36,
-        2.58
-       ],
-       [
-        -8.36,
-        2.52
-       ],
-       [
-        -7.18,
-        3
-       ]
-      ],
-      -10.01,
-      -8.51,
-      [
-       12,
-       1.69,
-       1,
-       3.3
+       5,
+       4.01
       ]
      ],
      [
@@ -15262,14 +15334,14 @@
       0,
       7.1,
       0.12,
-      20.33,
+      16.03,
       0.88,
       1,
       [
        1,
        0,
        1,
-       3.4
+       3.1
       ]
      ],
      [
@@ -15278,14 +15350,14 @@
       0,
       7.1,
       1,
-      20.33,
-      2.08,
+      16.03,
+      1.78,
       1,
       [
        1,
        0,
        1,
-       3.4
+       3.1
       ]
      ],
      [
@@ -15294,14 +15366,14 @@
       0,
       7.11,
       0.96,
-      20.33,
+      16.03,
       0.1,
       0.08,
       [
        1,
        0,
        1,
-       3.4
+       3.1
       ]
      ],
      [
@@ -15309,15 +15381,15 @@
       "remate",
       0,
       7.13,
-      3.08,
-      20.33,
+      2.78,
+      16.03,
       0.14,
       0.1,
       [
        1,
        0,
        1,
-       3.4
+       3.1
       ]
      ],
      [
@@ -15325,75 +15397,45 @@
       "acero",
       0,
       7.14,
-      3.18,
-      20.33,
+      2.88,
+      16.03,
       0.16,
       0.32,
       [
        1,
        0,
        1,
-       3.4
+       3.1
       ]
      ],
      [
       "q",
       "acero",
-      -9.03,
+      -6.68,
       7.13,
       0.12,
       0.07,
-      2.96,
+      2.66,
       1,
       [
-       17,
-       1.13,
+       11,
+       1.34,
        1,
-       3.4
+       3.1
       ]
      ],
      [
       "c",
       "acero",
-      -10.16,
+      -8.01,
       7.2,
       0,
       0.2,
       0.2,
-      3.4,
+      3.1,
       [
-       7,
-       3.39
-      ]
-     ],
-     [
-      "p",
-      "toldo",
-      [
-       [
-        7.18,
-        3.1
-       ],
-       [
-        8.36,
-        2.58
-       ],
-       [
-        8.36,
-        2.52
-       ],
-       [
-        7.18,
-        3
-       ]
-      ],
-      -10.01,
-      -8.52,
-      [
-       12,
-       1.69,
-       1,
-       3.3
+       5,
+       4.01
       ]
      ]
     ]
@@ -15402,163 +15444,23 @@
     "id": "cafeteria-9-fachada-2",
     "edificio": "cafeteria-9",
     "clase": "ilustrativo",
-    "fuente": "OpenStreetMap (planta) · sin foto; barra, toldos y mesas supuestos",
-    "que": "Antepecho, ventana corrida y toldo alrededor",
+    "fuente": "Vista satelital de Google Maps, sólo para mirar, diciembre de 2026 · altura estimada",
+    "que": "Antepecho y ventana corrida, sin foto de cerca",
     "zonas": [
      "Z25",
      "Z30"
     ],
     "marco": [
-     10.2672,
-     18.34553,
-     -1.39924
+     8.14789,
+     17.97843,
+     -1.39974
     ],
     "piezas": [
      [
       "q",
       "panel",
       0,
-      -10.2,
-      0.12,
-      14.12,
-      0.88,
-      -1,
-      [
-       1,
-       0,
-       1,
-       3.4
-      ]
-     ],
-     [
-      "q",
-      "vidrio",
-      0,
-      -10.2,
-      1,
-      14.12,
-      2.08,
-      -1,
-      [
-       1,
-       0,
-       1,
-       3.4
-      ]
-     ],
-     [
-      "l",
-      "acero",
-      0,
-      -10.21,
-      0.96,
-      14.12,
-      0.1,
-      0.08,
-      [
-       1,
-       0,
-       1,
-       3.4
-      ]
-     ],
-     [
-      "l",
-      "remate",
-      0,
-      -10.23,
-      3.08,
-      14.12,
-      0.14,
-      0.1,
-      [
-       1,
-       0,
-       1,
-       3.4
-      ]
-     ],
-     [
-      "l",
-      "acero",
-      0,
-      -10.24,
-      3.18,
-      14.12,
-      0.16,
-      0.32,
-      [
-       1,
-       0,
-       1,
-       3.4
-      ]
-     ],
-     [
-      "q",
-      "acero",
-      -5.89,
-      -10.24,
-      0.12,
-      0.07,
-      2.96,
-      -1,
-      [
-       11,
-       1.18,
-       1,
-       3.4
-      ]
-     ],
-     [
-      "c",
-      "acero",
-      -7.06,
-      -10.3,
-      0,
-      0.2,
-      0.2,
-      3.4,
-      [
-       5,
-       3.53
-      ]
-     ],
-     [
-      "p",
-      "toldo",
-      [
-       [
-        -10.28,
-        3.1
-       ],
-       [
-        -11.46,
-        2.58
-       ],
-       [
-        -11.46,
-        2.52
-       ],
-       [
-        -10.28,
-        3
-       ]
-      ],
-      -6.91,
-      -5.35,
-      [
-       8,
-       1.76,
-       1,
-       3.3
-      ]
-     ],
-     [
-      "q",
-      "panel",
-      0.01,
-      10.2,
+      8.05,
       0.12,
       14.12,
       0.88,
@@ -15567,30 +15469,30 @@
        1,
        0,
        1,
-       3.4
+       3.1
       ]
      ],
      [
       "q",
       "vidrio",
-      0.01,
-      10.2,
+      0,
+      8.05,
       1,
       14.12,
-      2.08,
+      1.78,
       1,
       [
        1,
        0,
        1,
-       3.4
+       3.1
       ]
      ],
      [
       "l",
       "acero",
-      0.01,
-      10.21,
+      0,
+      8.06,
       0.96,
       14.12,
       0.1,
@@ -15599,15 +15501,15 @@
        1,
        0,
        1,
-       3.4
+       3.1
       ]
      ],
      [
       "l",
       "remate",
-      0.01,
-      10.23,
-      3.08,
+      0,
+      8.08,
+      2.78,
       14.12,
       0.14,
       0.1,
@@ -15615,15 +15517,15 @@
        1,
        0,
        1,
-       3.4
+       3.1
       ]
      ],
      [
       "l",
       "acero",
-      0.01,
-      10.24,
-      3.18,
+      0,
+      8.09,
+      2.88,
       14.12,
       0.16,
       0.32,
@@ -15631,77 +15533,159 @@
        1,
        0,
        1,
-       3.4
+       3.1
       ]
      ],
      [
       "q",
       "acero",
       -5.88,
-      10.24,
+      8.09,
       0.12,
       0.07,
-      2.96,
+      2.66,
       1,
       [
        11,
        1.18,
        1,
-       3.4
+       3.1
       ]
      ],
      [
       "c",
       "acero",
-      -7.05,
-      10.3,
+      -7.06,
+      8.15,
       0,
       0.2,
       0.2,
-      3.4,
+      3.1,
       [
        5,
        3.53
       ]
      ],
      [
-      "p",
-      "toldo",
+      "q",
+      "panel",
+      0,
+      -8.05,
+      0.12,
+      14.12,
+      0.88,
+      -1,
       [
-       [
-        10.28,
-        3.1
-       ],
-       [
-        11.46,
-        2.58
-       ],
-       [
-        11.46,
-        2.52
-       ],
-       [
-        10.28,
-        3
-       ]
-      ],
-      -6.9,
-      -5.34,
-      [
-       8,
-       1.76,
        1,
-       3.3
+       0,
+       1,
+       3.1
+      ]
+     ],
+     [
+      "q",
+      "vidrio",
+      0,
+      -8.05,
+      1,
+      14.12,
+      1.78,
+      -1,
+      [
+       1,
+       0,
+       1,
+       3.1
+      ]
+     ],
+     [
+      "l",
+      "acero",
+      0,
+      -8.06,
+      0.96,
+      14.12,
+      0.1,
+      0.08,
+      [
+       1,
+       0,
+       1,
+       3.1
+      ]
+     ],
+     [
+      "l",
+      "remate",
+      0,
+      -8.08,
+      2.78,
+      14.12,
+      0.14,
+      0.1,
+      [
+       1,
+       0,
+       1,
+       3.1
+      ]
+     ],
+     [
+      "l",
+      "acero",
+      0,
+      -8.09,
+      2.88,
+      14.12,
+      0.16,
+      0.32,
+      [
+       1,
+       0,
+       1,
+       3.1
+      ]
+     ],
+     [
+      "q",
+      "acero",
+      -5.88,
+      -8.09,
+      0.12,
+      0.07,
+      2.66,
+      -1,
+      [
+       11,
+       1.18,
+       1,
+       3.1
+      ]
+     ],
+     [
+      "c",
+      "acero",
+      -7.06,
+      -8.15,
+      0,
+      0.2,
+      0.2,
+      3.1,
+      [
+       5,
+       3.53
       ]
      ]
     ]
    },
    {
-    "id": "cafeteria-9-mesas",
-    "clase": "ilustrativo",
-    "fuente": "OpenStreetMap (planta) · sin foto; barra, toldos y mesas supuestos",
-    "que": "Mesas con sombrilla",
-    "zonas": [],
+    "id": "cafeteria-9-techo-1-faldon",
+    "clase": "observado",
+    "fuente": "Vista satelital de Google Maps, sólo para mirar, diciembre de 2026 · altura estimada",
+    "que": "Techo claro de cuatro aguas",
+    "zonas": [
+     "Z25"
+    ],
     "marco": [
      1.45303,
      9.6588,
@@ -15709,271 +15693,442 @@
     ],
     "piezas": [
      [
+      "k",
+      "laminaCrema",
+      0,
+      0,
+      3.2,
+      8.01,
+      0,
+      3.2,
+      0.06,
+      0.25
+     ],
+     [
+      "k",
+      "laminaCrema",
+      8.01,
+      0,
+      3.2,
+      8.01,
+      8.01,
+      3.2,
+      0.06,
+      0.25
+     ],
+     [
+      "k",
+      "laminaCrema",
+      8.01,
+      8.01,
+      3.2,
+      0,
+      8.01,
+      3.2,
+      0.06,
+      0.25
+     ],
+     [
+      "k",
+      "laminaCrema",
+      0,
+      8.01,
+      3.2,
+      0,
+      0,
+      3.2,
+      0.06,
+      0.25
+     ]
+    ]
+   },
+   {
+    "id": "cafeteria-9-techo-1",
+    "clase": "observado",
+    "fuente": "Vista satelital de Google Maps, sólo para mirar, diciembre de 2026 · altura estimada",
+    "que": "Techo claro de cuatro aguas",
+    "zonas": [
+     "Z25"
+    ],
+    "marco": [
+     1.45303,
+     9.6588,
+     0.95645
+    ],
+    "piezas": [
+     [
       "t",
-      "tronco",
-      2.54,
-      17.52,
+      "laminaCrema",
+      5.67,
+      0,
+      3.45,
+      5.67,
+      0.1,
+      1.7,
+      4
+     ]
+    ]
+   },
+   {
+    "id": "cafeteria-9-techo-2-faldon",
+    "clase": "observado",
+    "fuente": "Vista satelital de Google Maps, sólo para mirar, diciembre de 2026 · altura estimada",
+    "que": "Techo claro de cuatro aguas",
+    "zonas": [
+     "Z25",
+     "Z30"
+    ],
+    "marco": [
+     1.45303,
+     9.6588,
+     0.17105
+    ],
+    "piezas": [
+     [
+      "k",
+      "laminaCrema",
+      8.01,
+      0,
+      3.2,
+      16.03,
+      0,
+      3.2,
+      0.06,
+      0.25
+     ],
+     [
+      "k",
+      "laminaCrema",
+      16.03,
+      0,
+      3.2,
+      16.03,
+      8.01,
+      3.2,
+      0.06,
+      0.25
+     ],
+     [
+      "k",
+      "laminaCrema",
+      16.03,
+      8.01,
+      3.2,
+      8.01,
+      8.01,
+      3.2,
+      0.06,
+      0.25
+     ],
+     [
+      "k",
+      "laminaCrema",
+      8.01,
+      8.01,
+      3.2,
+      8.01,
+      0,
+      3.2,
+      0.06,
+      0.25
+     ]
+    ]
+   },
+   {
+    "id": "cafeteria-9-techo-2",
+    "clase": "observado",
+    "fuente": "Vista satelital de Google Maps, sólo para mirar, diciembre de 2026 · altura estimada",
+    "que": "Techo claro de cuatro aguas",
+    "zonas": [
+     "Z30"
+    ],
+    "marco": [
+     1.45303,
+     9.6588,
+     0.95645
+    ],
+    "piezas": [
+     [
+      "t",
+      "laminaCrema",
+      11.33,
+      -5.67,
+      3.45,
+      5.67,
+      0.1,
+      1.7,
+      4
+     ]
+    ]
+   },
+   {
+    "id": "cafeteria-9-orilla",
+    "clase": "observado",
+    "fuente": "Vista satelital de Google Maps, sólo para mirar, diciembre de 2026 · altura estimada",
+    "que": "Orilla de lámina roja al poniente y al sur, con postes",
+    "zonas": [
+     "Z25",
+     "Z30"
+    ],
+    "marco": [
+     1.45303,
+     9.6588,
+     0.17105
+    ],
+    "piezas": [
+     [
+      "c",
+      "tejaRoja",
+      -1.5,
+      7.06,
+      2.75,
+      3,
+      14.12,
+      0.12
+     ],
+     [
+      "c",
+      "tejaRoja",
+      7.51,
+      15.72,
+      2.65,
+      17.03,
+      3.2,
+      0.12
+     ],
+     [
+      "c",
+      "posteVino",
+      -2.8,
+      0.5,
       0,
       0.1,
-      0.09,
-      2.5,
-      7
-     ],
-     [
-      "t",
-      "toldo",
-      2.54,
-      17.52,
-      2.15,
-      1.3,
-      0.06,
-      1.15,
-      10
-     ],
-     [
-      "t",
-      "concreto",
-      2.54,
-      17.52,
-      0.68,
-      0.6,
-      0.6,
-      0.08,
-      10
-     ],
-     [
-      "t",
-      "concreto",
-      3.49,
-      17.52,
-      0,
-      0.22,
-      0.22,
-      0.45,
-      8,
-      [
-       2,
-       -1.9
-      ]
-     ],
-     [
-      "t",
-      "concreto",
-      2.54,
-      18.47,
-      0,
-      0.22,
-      0.22,
-      0.45,
-      8,
+      0.1,
+      2.75,
       [
        1,
        0,
        1,
        0,
-       2,
-       -1.9
+       4,
+       4.37
       ]
      ],
      [
-      "t",
-      "tronco",
-      7.62,
-      17.52,
+      "c",
+      "posteVino",
+      0.5,
+      17.12,
       0,
       0.1,
-      0.09,
-      2.5,
-      7
-     ],
-     [
-      "t",
-      "toldo",
-      7.62,
-      17.52,
-      2.15,
-      1.3,
-      0.06,
-      1.15,
-      10
-     ],
-     [
-      "t",
-      "concreto",
-      7.62,
-      17.52,
-      0.68,
-      0.6,
-      0.6,
-      0.08,
-      10
-     ],
-     [
-      "t",
-      "concreto",
-      8.57,
-      17.52,
-      0,
-      0.22,
-      0.22,
-      0.45,
-      8,
-      [
-       2,
-       -1.9
-      ]
-     ],
-     [
-      "t",
-      "concreto",
-      7.62,
-      18.47,
-      0,
-      0.22,
-      0.22,
-      0.45,
-      8,
-      [
-       1,
-       0,
-       1,
-       0,
-       2,
-       -1.9
-      ]
-     ],
-     [
-      "t",
-      "tronco",
-      12.7,
-      17.52,
-      0,
       0.1,
-      0.09,
-      2.5,
-      7
-     ],
+      2.65,
+      [
+       5,
+       3.76
+      ]
+     ]
+    ]
+   },
+   {
+    "id": "cafeteria-9-patio",
+    "clase": "observado",
+    "fuente": "Vista satelital de Google Maps, sólo para mirar, diciembre de 2026 · altura estimada",
+    "que": "Patio de piso claro al oriente, con cobertizo rojo y mesas",
+    "zonas": [
+     "Z30"
+    ],
+    "marco": [
+     1.45303,
+     9.6588,
+     0.17105
+    ],
+    "piezas": [
      [
-      "t",
-      "toldo",
-      12.7,
-      17.52,
-      2.15,
-      1.3,
-      0.06,
-      1.15,
-      10
-     ],
-     [
-      "t",
-      "concreto",
-      12.7,
-      17.52,
-      0.68,
-      0.6,
-      0.6,
+      "s",
+      "laminaCrema",
+      [
+       [
+        16.03,
+        0
+       ],
+       [
+        20.33,
+        0
+       ],
+       [
+        20.33,
+        14.12
+       ],
+       [
+        16.03,
+        14.12
+       ]
+      ],
       0.08,
-      10
+      0.08
      ],
      [
-      "t",
-      "concreto",
-      13.65,
-      17.52,
-      0,
-      0.22,
-      0.22,
-      0.45,
-      8,
-      [
-       2,
-       -1.9
-      ]
+      "c",
+      "tejaRoja",
+      17.03,
+      7.76,
+      2.6,
+      2,
+      5.5,
+      0.12
      ],
      [
-      "t",
-      "concreto",
-      12.7,
-      18.47,
-      0,
-      0.22,
-      0.22,
-      0.45,
-      8,
-      [
-       1,
-       0,
-       1,
-       0,
-       2,
-       -1.9
-      ]
-     ],
-     [
-      "t",
-      "tronco",
-      17.79,
-      17.52,
-      0,
-      0.1,
-      0.09,
-      2.5,
-      7
-     ],
-     [
-      "t",
-      "toldo",
-      17.79,
-      17.52,
-      2.15,
-      1.3,
+      "c",
+      "negro",
+      18.83,
+      2.6,
+      0.75,
+      1.2,
+      2,
       0.06,
-      1.15,
-      10
-     ],
-     [
-      "t",
-      "concreto",
-      17.79,
-      17.52,
-      0.68,
-      0.6,
-      0.6,
-      0.08,
-      10
-     ],
-     [
-      "t",
-      "concreto",
-      18.74,
-      17.52,
-      0,
-      0.22,
-      0.22,
-      0.45,
-      8,
       [
+       1,
+       0,
+       1,
+       0,
        2,
-       -1.9
+       8
       ]
      ],
      [
-      "t",
-      "concreto",
-      17.79,
-      18.47,
-      0,
-      0.22,
-      0.22,
-      0.45,
-      8,
+      "c",
+      "acero",
+      18.83,
+      2.6,
+      0.15,
+      0.12,
+      0.12,
+      0.6,
       [
        1,
        0,
        1,
        0,
        2,
-       -1.9
+       8
+      ]
+     ]
+    ]
+   },
+   {
+    "id": "cafeteria-9-asfalto",
+    "clase": "observado",
+    "fuente": "Vista satelital de Google Maps, sólo para mirar, diciembre de 2026 · altura estimada",
+    "que": "Patio de asfalto entre el Edificio 9 y la cafetería",
+    "zonas": [
+     "Z24",
+     "Z25",
+     "Z29",
+     "Z30"
+    ],
+    "marco": [
+     1.45303,
+     9.6588,
+     0.17105
+    ],
+    "piezas": [
+     [
+      "s",
+      "asfaltoPatio",
+      [
+       [
+        -13,
+        -7.6
+       ],
+       [
+        24.83,
+        -7.6
+       ],
+       [
+        24.83,
+        -0.3
+       ],
+       [
+        -13,
+        -0.3
+       ]
+      ],
+      0.05,
+      0.06
+     ]
+    ]
+   },
+   {
+    "id": "cafeteria-9-cajones",
+    "clase": "observado",
+    "fuente": "Vista satelital de Google Maps, sólo para mirar, diciembre de 2026 · altura estimada",
+    "que": "Cajones pintados en el asfalto al poniente de la cafetería",
+    "zonas": [
+     "Z25"
+    ],
+    "marco": [
+     1.45303,
+     9.6588,
+     0.17105
+    ],
+    "piezas": [
+     [
+      "s",
+      "asfaltoPatio",
+      [
+       [
+        -13,
+        -0.3
+       ],
+       [
+        -4.2,
+        -0.3
+       ],
+       [
+        -4.2,
+        12
+       ],
+       [
+        -13,
+        12
+       ]
+      ],
+      0.05,
+      0.06
+     ]
+    ]
+   },
+   {
+    "id": "cafeteria-9-rayas",
+    "clase": "observado",
+    "fuente": "Vista satelital de Google Maps, sólo para mirar, diciembre de 2026 · altura estimada",
+    "que": "Rayas blancas de los cajones",
+    "zonas": [
+     "Z25"
+    ],
+    "marco": [
+     1.45303,
+     9.6588,
+     0.17105
+    ],
+    "piezas": [
+     [
+      "c",
+      "remate",
+      -10.4,
+      0.6,
+      0.11,
+      5,
+      0.12,
+      0.02,
+      [
+       1,
+       0,
+       1,
+       0,
+       5,
+       2.6
       ]
      ]
     ]
@@ -16025,7 +16180,7 @@
         7.25
        ]
       ],
-      2.6,
+      3.6,
       0.17
      ],
      [
@@ -16033,20 +16188,20 @@
       "losaRoja",
       [
        [
-        -87.59,
-        -80.32
+        -87.09,
+        -80.25
        ],
        [
-        -88.1,
-        -76.69
+        -87.61,
+        -76.62
        ],
        [
-        -91.37,
-        -77.15
+        -91.87,
+        -77.22
        ],
        [
-        -90.85,
-        -80.78
+        -91.35,
+        -80.85
        ]
       ],
       2.7,
@@ -16055,81 +16210,11 @@
      [
       "k",
       "acero",
-      -88.03,
-      -80.38,
+      -87.54,
+      -80.31,
       2.54,
-      -88.53,
-      -76.87,
-      2.54,
-      0.1,
-      0.16
-     ],
-     [
-      "k",
-      "acero",
-      -90.41,
-      -80.72,
-      2.54,
-      -90.91,
-      -77.21,
-      2.54,
-      0.1,
-      0.16
-     ],
-     [
-      "t",
-      "posteVino",
-      -88.03,
-      -80.38,
-      0,
-      0.07,
-      0.07,
-      2.7,
-      6
-     ],
-     [
-      "t",
-      "posteVino",
-      -90.41,
-      -80.72,
-      0,
-      0.07,
-      0.07,
-      2.7,
-      6
-     ],
-     [
-      "s",
-      "losaRoja",
-      [
-       [
-        -88.1,
-        -76.74
-       ],
-       [
-        -89.24,
-        -70.65
-       ],
-       [
-        -92.48,
-        -71.26
-       ],
-       [
-        -91.34,
-        -77.34
-       ]
-      ],
-      2.7,
-      0.2
-     ],
-     [
-      "k",
-      "acero",
-      -88.54,
-      -76.82,
-      2.54,
-      -89.66,
-      -70.85,
+      -88.04,
+      -76.8,
       2.54,
       0.1,
       0.16
@@ -16138,10 +16223,10 @@
       "k",
       "acero",
       -90.9,
-      -77.26,
+      -80.79,
       2.54,
-      -92.02,
-      -71.29,
+      -91.4,
+      -77.28,
       2.54,
       0.1,
       0.16
@@ -16149,8 +16234,8 @@
      [
       "t",
       "posteVino",
-      -88.74,
-      -75.78,
+      -87.54,
+      -80.31,
       0,
       0.07,
       0.07,
@@ -16160,30 +16245,8 @@
      [
       "t",
       "posteVino",
-      -91.09,
-      -76.22,
-      0,
-      0.07,
-      0.07,
-      2.7,
-      6
-     ],
-     [
-      "t",
-      "posteVino",
-      -89.58,
-      -71.26,
-      0,
-      0.07,
-      0.07,
-      2.7,
-      6
-     ],
-     [
-      "t",
-      "posteVino",
-      -91.94,
-      -71.7,
+      -90.9,
+      -80.79,
       0,
       0.07,
       0.07,
@@ -16195,20 +16258,20 @@
       "losaRoja",
       [
        [
-        -89.22,
-        -70.76
+        -87.61,
+        -76.64
        ],
        [
-        -93.96,
-        -45.6
+        -88.75,
+        -70.56
        ],
        [
-        -97.2,
-        -46.21
+        -92.98,
+        -71.35
        ],
        [
-        -92.46,
-        -71.38
+        -91.83,
+        -77.44
        ]
       ],
       2.7,
@@ -16217,11 +16280,11 @@
      [
       "k",
       "acero",
-      -89.66,
-      -70.85,
+      -88.05,
+      -76.73,
       2.54,
-      -94.38,
-      -45.8,
+      -89.17,
+      -70.76,
       2.54,
       0.1,
       0.16
@@ -16229,11 +16292,11 @@
      [
       "k",
       "acero",
-      -92.02,
-      -71.29,
+      -91.39,
+      -77.35,
       2.54,
-      -96.74,
-      -46.24,
+      -92.51,
+      -71.38,
       2.54,
       0.1,
       0.16
@@ -16241,8 +16304,8 @@
      [
       "t",
       "posteVino",
-      -90.43,
-      -66.74,
+      -88.24,
+      -75.69,
       0,
       0.07,
       0.07,
@@ -16252,8 +16315,8 @@
      [
       "t",
       "posteVino",
-      -92.79,
-      -67.18,
+      -91.59,
+      -76.32,
       0,
       0.07,
       0.07,
@@ -16263,8 +16326,8 @@
      [
       "t",
       "posteVino",
-      -91.29,
-      -62.22,
+      -89.09,
+      -71.17,
       0,
       0.07,
       0.07,
@@ -16274,74 +16337,8 @@
      [
       "t",
       "posteVino",
-      -93.65,
-      -62.66,
-      0,
-      0.07,
-      0.07,
-      2.7,
-      6
-     ],
-     [
-      "t",
-      "posteVino",
-      -92.14,
-      -57.7,
-      0,
-      0.07,
-      0.07,
-      2.7,
-      6
-     ],
-     [
-      "t",
-      "posteVino",
-      -94.5,
-      -58.14,
-      0,
-      0.07,
-      0.07,
-      2.7,
-      6
-     ],
-     [
-      "t",
-      "posteVino",
-      -92.99,
-      -53.18,
-      0,
-      0.07,
-      0.07,
-      2.7,
-      6
-     ],
-     [
-      "t",
-      "posteVino",
-      -95.35,
-      -53.62,
-      0,
-      0.07,
-      0.07,
-      2.7,
-      6
-     ],
-     [
-      "t",
-      "posteVino",
-      -93.84,
-      -48.66,
-      0,
-      0.07,
-      0.07,
-      2.7,
-      6
-     ],
-     [
-      "t",
-      "posteVino",
-      -96.2,
-      -49.1,
+      -92.43,
+      -71.8,
       0,
       0.07,
       0.07,
@@ -16353,20 +16350,20 @@
       "losaRoja",
       [
        [
-        -93.94,
-        -45.73
+        -88.73,
+        -70.67
        ],
        [
-        -98.11,
-        -22.08
+        -93.47,
+        -45.5
        ],
        [
-        -101.36,
-        -22.65
+        -97.7,
+        -46.3
        ],
        [
-        -97.18,
-        -46.31
+        -92.95,
+        -71.47
        ]
       ],
       2.7,
@@ -16375,11 +16372,11 @@
      [
       "k",
       "acero",
-      -94.38,
-      -45.81,
+      -89.17,
+      -70.76,
       2.54,
-      -98.53,
-      -22.27,
+      -93.89,
+      -45.71,
       2.54,
       0.1,
       0.16
@@ -16387,11 +16384,11 @@
      [
       "k",
       "acero",
-      -96.74,
-      -46.23,
+      -92.51,
+      -71.38,
       2.54,
-      -100.89,
-      -22.69,
+      -97.23,
+      -46.33,
       2.54,
       0.1,
       0.16
@@ -16399,8 +16396,8 @@
      [
       "t",
       "posteVino",
-      -94.67,
-      -44.15,
+      -89.94,
+      -66.65,
       0,
       0.07,
       0.07,
@@ -16410,8 +16407,8 @@
      [
       "t",
       "posteVino",
-      -97.04,
-      -44.56,
+      -93.28,
+      -67.28,
       0,
       0.07,
       0.07,
@@ -16421,8 +16418,8 @@
      [
       "t",
       "posteVino",
-      -95.47,
-      -39.62,
+      -90.8,
+      -62.13,
       0,
       0.07,
       0.07,
@@ -16432,8 +16429,8 @@
      [
       "t",
       "posteVino",
-      -97.83,
-      -40.03,
+      -94.14,
+      -62.76,
       0,
       0.07,
       0.07,
@@ -16443,8 +16440,8 @@
      [
       "t",
       "posteVino",
-      -96.27,
-      -35.09,
+      -91.65,
+      -57.61,
       0,
       0.07,
       0.07,
@@ -16454,8 +16451,8 @@
      [
       "t",
       "posteVino",
-      -98.63,
-      -35.5,
+      -94.99,
+      -58.24,
       0,
       0.07,
       0.07,
@@ -16465,248 +16462,1154 @@
      [
       "t",
       "posteVino",
+      -92.5,
+      -53.09,
+      0,
+      0.07,
+      0.07,
+      2.7,
+      6
+     ],
+     [
+      "t",
+      "posteVino",
+      -95.84,
+      -53.72,
+      0,
+      0.07,
+      0.07,
+      2.7,
+      6
+     ],
+     [
+      "t",
+      "posteVino",
+      -93.35,
+      -48.57,
+      0,
+      0.07,
+      0.07,
+      2.7,
+      6
+     ],
+     [
+      "t",
+      "posteVino",
+      -96.69,
+      -49.19,
+      0,
+      0.07,
+      0.07,
+      2.7,
+      6
+     ],
+     [
+      "s",
+      "losaRoja",
+      [
+       [
+        -93.44,
+        -45.65
+       ],
+       [
+        -97.61,
+        -21.99
+       ],
+       [
+        -101.85,
+        -22.74
+       ],
+       [
+        -97.68,
+        -46.39
+       ]
+      ],
+      2.7,
+      0.2
+     ],
+     [
+      "k",
+      "acero",
+      -93.89,
+      -45.72,
+      2.54,
+      -98.04,
+      -22.18,
+      2.54,
+      0.1,
+      0.16
+     ],
+     [
+      "k",
+      "acero",
+      -97.23,
+      -46.32,
+      2.54,
+      -101.38,
+      -22.78,
+      2.54,
+      0.1,
+      0.16
+     ],
+     [
+      "t",
+      "posteVino",
+      -94.18,
+      -44.06,
+      0,
+      0.07,
+      0.07,
+      2.7,
+      6
+     ],
+     [
+      "t",
+      "posteVino",
+      -97.53,
+      -44.65,
+      0,
+      0.07,
+      0.07,
+      2.7,
+      6
+     ],
+     [
+      "t",
+      "posteVino",
+      -94.98,
+      -39.53,
+      0,
+      0.07,
+      0.07,
+      2.7,
+      6
+     ],
+     [
+      "t",
+      "posteVino",
+      -98.33,
+      -40.12,
+      0,
+      0.07,
+      0.07,
+      2.7,
+      6
+     ],
+     [
+      "t",
+      "posteVino",
+      -95.78,
+      -35,
+      0,
+      0.07,
+      0.07,
+      2.7,
+      6
+     ],
+     [
+      "t",
+      "posteVino",
+      -99.12,
+      -35.59,
+      0,
+      0.07,
+      0.07,
+      2.7,
+      6
+     ],
+     [
+      "t",
+      "posteVino",
+      -96.58,
+      -30.47,
+      0,
+      0.07,
+      0.07,
+      2.7,
+      6
+     ],
+     [
+      "t",
+      "posteVino",
+      -99.92,
+      -31.06,
+      0,
+      0.07,
+      0.07,
+      2.7,
+      6
+     ],
+     [
+      "t",
+      "posteVino",
+      -97.37,
+      -25.94,
+      0,
+      0.07,
+      0.07,
+      2.7,
+      6
+     ],
+     [
+      "t",
+      "posteVino",
+      -100.72,
+      -26.53,
+      0,
+      0.07,
+      0.07,
+      2.7,
+      6
+     ],
+     [
+      "s",
+      "losaRoja",
+      [
+       [
+        -97.59,
+        -22.11
+       ],
+       [
+        -102.81,
+        7.62
+       ],
+       [
+        -107.05,
+        6.88
+       ],
+       [
+        -101.83,
+        -22.85
+       ]
+      ],
+      2.7,
+      0.2
+     ],
+     [
+      "k",
+      "acero",
+      -98.04,
+      -22.19,
+      2.54,
+      -103.26,
+      7.54,
+      2.54,
+      0.1,
+      0.16
+     ],
+     [
+      "k",
+      "acero",
+      -101.38,
+      -22.77,
+      2.54,
+      -106.6,
+      6.96,
+      2.54,
+      0.1,
+      0.16
+     ],
+     [
+      "t",
+      "posteVino",
+      -98.17,
+      -21.41,
+      0,
+      0.07,
+      0.07,
+      2.7,
+      6
+     ],
+     [
+      "t",
+      "posteVino",
+      -101.52,
+      -22,
+      0,
+      0.07,
+      0.07,
+      2.7,
+      6
+     ],
+     [
+      "t",
+      "posteVino",
+      -98.97,
+      -16.88,
+      0,
+      0.07,
+      0.07,
+      2.7,
+      6
+     ],
+     [
+      "t",
+      "posteVino",
+      -102.32,
+      -17.47,
+      0,
+      0.07,
+      0.07,
+      2.7,
+      6
+     ],
+     [
+      "t",
+      "posteVino",
+      -99.76,
+      -12.35,
+      0,
+      0.07,
+      0.07,
+      2.7,
+      6
+     ],
+     [
+      "t",
+      "posteVino",
+      -103.11,
+      -12.94,
+      0,
+      0.07,
+      0.07,
+      2.7,
+      6
+     ],
+     [
+      "t",
+      "posteVino",
+      -100.56,
+      -7.82,
+      0,
+      0.07,
+      0.07,
+      2.7,
+      6
+     ],
+     [
+      "t",
+      "posteVino",
+      -103.91,
+      -8.41,
+      0,
+      0.07,
+      0.07,
+      2.7,
+      6
+     ],
+     [
+      "t",
+      "posteVino",
+      -101.35,
+      -3.29,
+      0,
+      0.07,
+      0.07,
+      2.7,
+      6
+     ],
+     [
+      "t",
+      "posteVino",
+      -104.7,
+      -3.88,
+      0,
+      0.07,
+      0.07,
+      2.7,
+      6
+     ],
+     [
+      "t",
+      "posteVino",
+      -102.15,
+      1.24,
+      0,
+      0.07,
+      0.07,
+      2.7,
+      6
+     ],
+     [
+      "t",
+      "posteVino",
+      -105.5,
+      0.65,
+      0,
+      0.07,
+      0.07,
+      2.7,
+      6
+     ],
+     [
+      "t",
+      "posteVino",
+      -102.94,
+      5.77,
+      0,
+      0.07,
+      0.07,
+      2.7,
+      6
+     ],
+     [
+      "t",
+      "posteVino",
+      -106.29,
+      5.18,
+      0,
+      0.07,
+      0.07,
+      2.7,
+      6
+     ],
+     [
+      "t",
+      "domoRosa",
+      -88.5,
+      -79.24,
+      2.9,
+      0.34,
+      0.24,
+      0.12,
+      8
+     ],
+     [
+      "t",
+      "domoRosa",
+      -90.28,
+      -79.49,
+      2.9,
+      0.34,
+      0.24,
+      0.12,
+      8
+     ],
+     [
+      "t",
+      "domoRosa",
+      -89.06,
+      -75.69,
+      2.9,
+      0.34,
+      0.24,
+      0.12,
+      8
+     ],
+     [
+      "t",
+      "domoRosa",
+      -90.83,
+      -76.03,
+      2.9,
+      0.34,
+      0.24,
+      0.12,
+      8
+     ],
+     [
+      "t",
+      "domoRosa",
+      -89.5,
+      -73.34,
+      2.9,
+      0.34,
+      0.24,
+      0.12,
+      8
+     ],
+     [
+      "t",
+      "domoRosa",
+      -91.27,
+      -73.67,
+      2.9,
+      0.34,
+      0.24,
+      0.12,
+      8
+     ],
+     [
+      "t",
+      "domoRosa",
+      -90.18,
+      -69.72,
+      2.9,
+      0.34,
+      0.24,
+      0.12,
+      8
+     ],
+     [
+      "t",
+      "domoRosa",
+      -91.95,
+      -70.06,
+      2.9,
+      0.34,
+      0.24,
+      0.12,
+      8
+     ],
+     [
+      "t",
+      "domoRosa",
+      -90.62,
+      -67.37,
+      2.9,
+      0.34,
+      0.24,
+      0.12,
+      8
+     ],
+     [
+      "t",
+      "domoRosa",
+      -92.39,
+      -67.7,
+      2.9,
+      0.34,
+      0.24,
+      0.12,
+      8
+     ],
+     [
+      "t",
+      "domoRosa",
+      -91.07,
+      -65.01,
+      2.9,
+      0.34,
+      0.24,
+      0.12,
+      8
+     ],
+     [
+      "t",
+      "domoRosa",
+      -92.84,
+      -65.34,
+      2.9,
+      0.34,
+      0.24,
+      0.12,
+      8
+     ],
+     [
+      "t",
+      "domoRosa",
+      -91.51,
+      -62.65,
+      2.9,
+      0.34,
+      0.24,
+      0.12,
+      8
+     ],
+     [
+      "t",
+      "domoRosa",
+      -93.28,
+      -62.98,
+      2.9,
+      0.34,
+      0.24,
+      0.12,
+      8
+     ],
+     [
+      "t",
+      "domoRosa",
+      -91.96,
+      -60.29,
+      2.9,
+      0.34,
+      0.24,
+      0.12,
+      8
+     ],
+     [
+      "t",
+      "domoRosa",
+      -93.72,
+      -60.62,
+      2.9,
+      0.34,
+      0.24,
+      0.12,
+      8
+     ],
+     [
+      "t",
+      "domoRosa",
+      -92.4,
+      -57.93,
+      2.9,
+      0.34,
+      0.24,
+      0.12,
+      8
+     ],
+     [
+      "t",
+      "domoRosa",
+      -94.17,
+      -58.26,
+      2.9,
+      0.34,
+      0.24,
+      0.12,
+      8
+     ],
+     [
+      "t",
+      "domoRosa",
+      -92.84,
+      -55.57,
+      2.9,
+      0.34,
+      0.24,
+      0.12,
+      8
+     ],
+     [
+      "t",
+      "domoRosa",
+      -94.61,
+      -55.91,
+      2.9,
+      0.34,
+      0.24,
+      0.12,
+      8
+     ],
+     [
+      "t",
+      "domoRosa",
+      -93.29,
+      -53.21,
+      2.9,
+      0.34,
+      0.24,
+      0.12,
+      8
+     ],
+     [
+      "t",
+      "domoRosa",
+      -95.06,
+      -53.55,
+      2.9,
+      0.34,
+      0.24,
+      0.12,
+      8
+     ],
+     [
+      "t",
+      "domoRosa",
+      -93.73,
+      -50.86,
+      2.9,
+      0.34,
+      0.24,
+      0.12,
+      8
+     ],
+     [
+      "t",
+      "domoRosa",
+      -95.5,
+      -51.19,
+      2.9,
+      0.34,
+      0.24,
+      0.12,
+      8
+     ],
+     [
+      "t",
+      "domoRosa",
+      -94.18,
+      -48.5,
+      2.9,
+      0.34,
+      0.24,
+      0.12,
+      8
+     ],
+     [
+      "t",
+      "domoRosa",
+      -95.95,
+      -48.83,
+      2.9,
+      0.34,
+      0.24,
+      0.12,
+      8
+     ],
+     [
+      "t",
+      "domoRosa",
+      -94.88,
+      -44.68,
+      2.9,
+      0.34,
+      0.24,
+      0.12,
+      8
+     ],
+     [
+      "t",
+      "domoRosa",
+      -96.65,
+      -44.99,
+      2.9,
+      0.34,
+      0.24,
+      0.12,
+      8
+     ],
+     [
+      "t",
+      "domoRosa",
+      -95.3,
+      -42.32,
+      2.9,
+      0.34,
+      0.24,
+      0.12,
+      8
+     ],
+     [
+      "t",
+      "domoRosa",
       -97.07,
-      -30.56,
-      0,
-      0.07,
-      0.07,
-      2.7,
-      6
+      -42.63,
+      2.9,
+      0.34,
+      0.24,
+      0.12,
+      8
      ],
      [
       "t",
-      "posteVino",
-      -99.43,
-      -30.97,
-      0,
-      0.07,
-      0.07,
-      2.7,
-      6
+      "domoRosa",
+      -95.72,
+      -39.95,
+      2.9,
+      0.34,
+      0.24,
+      0.12,
+      8
      ],
      [
       "t",
-      "posteVino",
-      -97.87,
-      -26.03,
-      0,
-      0.07,
-      0.07,
-      2.7,
-      6
+      "domoRosa",
+      -97.49,
+      -40.27,
+      2.9,
+      0.34,
+      0.24,
+      0.12,
+      8
      ],
      [
       "t",
-      "posteVino",
-      -100.23,
-      -26.44,
-      0,
-      0.07,
-      0.07,
-      2.7,
-      6
-     ],
-     [
-      "s",
-      "losaRoja",
-      [
-       [
-        -98.08,
-        -22.19
-       ],
-       [
-        -103.3,
-        7.54
-       ],
-       [
-        -106.56,
-        6.96
-       ],
-       [
-        -101.34,
-        -22.77
-       ]
-      ],
-      2.7,
-      0.2
-     ],
-     [
-      "k",
-      "acero",
-      -98.53,
-      -22.27,
-      2.54,
-      -103.75,
-      7.46,
-      2.54,
-      0.1,
-      0.16
-     ],
-     [
-      "k",
-      "acero",
-      -100.89,
-      -22.69,
-      2.54,
-      -106.11,
-      7.04,
-      2.54,
-      0.1,
-      0.16
+      "domoRosa",
+      -96.13,
+      -37.59,
+      2.9,
+      0.34,
+      0.24,
+      0.12,
+      8
      ],
      [
       "t",
-      "posteVino",
-      -98.66,
-      -21.5,
-      0,
-      0.07,
-      0.07,
-      2.7,
-      6
+      "domoRosa",
+      -97.9,
+      -37.9,
+      2.9,
+      0.34,
+      0.24,
+      0.12,
+      8
      ],
      [
       "t",
-      "posteVino",
-      -101.03,
-      -21.91,
-      0,
-      0.07,
-      0.07,
-      2.7,
-      6
+      "domoRosa",
+      -96.55,
+      -35.23,
+      2.9,
+      0.34,
+      0.24,
+      0.12,
+      8
      ],
      [
       "t",
-      "posteVino",
-      -99.46,
-      -16.97,
-      0,
-      0.07,
-      0.07,
-      2.7,
-      6
+      "domoRosa",
+      -98.32,
+      -35.54,
+      2.9,
+      0.34,
+      0.24,
+      0.12,
+      8
      ],
      [
       "t",
-      "posteVino",
-      -101.82,
-      -17.38,
-      0,
-      0.07,
-      0.07,
-      2.7,
-      6
+      "domoRosa",
+      -96.97,
+      -32.86,
+      2.9,
+      0.34,
+      0.24,
+      0.12,
+      8
      ],
      [
       "t",
-      "posteVino",
-      -100.26,
-      -12.44,
-      0,
-      0.07,
-      0.07,
-      2.7,
-      6
+      "domoRosa",
+      -98.74,
+      -33.18,
+      2.9,
+      0.34,
+      0.24,
+      0.12,
+      8
      ],
      [
       "t",
-      "posteVino",
-      -102.62,
-      -12.85,
-      0,
-      0.07,
-      0.07,
-      2.7,
-      6
+      "domoRosa",
+      -97.38,
+      -30.5,
+      2.9,
+      0.34,
+      0.24,
+      0.12,
+      8
      ],
      [
       "t",
-      "posteVino",
-      -101.05,
-      -7.91,
-      0,
-      0.07,
-      0.07,
-      2.7,
-      6
+      "domoRosa",
+      -99.15,
+      -30.81,
+      2.9,
+      0.34,
+      0.24,
+      0.12,
+      8
      ],
      [
       "t",
-      "posteVino",
-      -103.41,
-      -8.32,
-      0,
-      0.07,
-      0.07,
-      2.7,
-      6
+      "domoRosa",
+      -97.8,
+      -28.14,
+      2.9,
+      0.34,
+      0.24,
+      0.12,
+      8
      ],
      [
       "t",
-      "posteVino",
-      -101.85,
-      -3.37,
-      0,
-      0.07,
-      0.07,
-      2.7,
-      6
+      "domoRosa",
+      -99.57,
+      -28.45,
+      2.9,
+      0.34,
+      0.24,
+      0.12,
+      8
      ],
      [
       "t",
-      "posteVino",
-      -104.21,
-      -3.79,
-      0,
-      0.07,
-      0.07,
-      2.7,
-      6
+      "domoRosa",
+      -98.22,
+      -25.77,
+      2.9,
+      0.34,
+      0.24,
+      0.12,
+      8
      ],
      [
       "t",
-      "posteVino",
-      -102.64,
-      1.16,
-      0,
-      0.07,
-      0.07,
-      2.7,
-      6
+      "domoRosa",
+      -99.99,
+      -26.09,
+      2.9,
+      0.34,
+      0.24,
+      0.12,
+      8
      ],
      [
       "t",
-      "posteVino",
-      -105.01,
-      0.74,
-      0,
-      0.07,
-      0.07,
-      2.7,
-      6
+      "domoRosa",
+      -99.03,
+      -21.14,
+      2.9,
+      0.34,
+      0.24,
+      0.12,
+      8
      ],
      [
       "t",
-      "posteVino",
-      -103.44,
-      5.69,
-      0,
-      0.07,
-      0.07,
-      2.7,
-      6
+      "domoRosa",
+      -100.8,
+      -21.45,
+      2.9,
+      0.34,
+      0.24,
+      0.12,
+      8
      ],
      [
       "t",
-      "posteVino",
-      -105.8,
-      5.27,
-      0,
-      0.07,
-      0.07,
-      2.7,
-      6
+      "domoRosa",
+      -99.45,
+      -18.78,
+      2.9,
+      0.34,
+      0.24,
+      0.12,
+      8
+     ],
+     [
+      "t",
+      "domoRosa",
+      -101.22,
+      -19.09,
+      2.9,
+      0.34,
+      0.24,
+      0.12,
+      8
+     ],
+     [
+      "t",
+      "domoRosa",
+      -99.86,
+      -16.41,
+      2.9,
+      0.34,
+      0.24,
+      0.12,
+      8
+     ],
+     [
+      "t",
+      "domoRosa",
+      -101.63,
+      -16.73,
+      2.9,
+      0.34,
+      0.24,
+      0.12,
+      8
+     ],
+     [
+      "t",
+      "domoRosa",
+      -100.28,
+      -14.05,
+      2.9,
+      0.34,
+      0.24,
+      0.12,
+      8
+     ],
+     [
+      "t",
+      "domoRosa",
+      -102.05,
+      -14.36,
+      2.9,
+      0.34,
+      0.24,
+      0.12,
+      8
+     ],
+     [
+      "t",
+      "domoRosa",
+      -100.69,
+      -11.69,
+      2.9,
+      0.34,
+      0.24,
+      0.12,
+      8
+     ],
+     [
+      "t",
+      "domoRosa",
+      -102.46,
+      -12,
+      2.9,
+      0.34,
+      0.24,
+      0.12,
+      8
+     ],
+     [
+      "t",
+      "domoRosa",
+      -101.11,
+      -9.32,
+      2.9,
+      0.34,
+      0.24,
+      0.12,
+      8
+     ],
+     [
+      "t",
+      "domoRosa",
+      -102.88,
+      -9.63,
+      2.9,
+      0.34,
+      0.24,
+      0.12,
+      8
+     ],
+     [
+      "t",
+      "domoRosa",
+      -101.52,
+      -6.96,
+      2.9,
+      0.34,
+      0.24,
+      0.12,
+      8
+     ],
+     [
+      "t",
+      "domoRosa",
+      -103.29,
+      -7.27,
+      2.9,
+      0.34,
+      0.24,
+      0.12,
+      8
+     ],
+     [
+      "t",
+      "domoRosa",
+      -101.94,
+      -4.6,
+      2.9,
+      0.34,
+      0.24,
+      0.12,
+      8
+     ],
+     [
+      "t",
+      "domoRosa",
+      -103.71,
+      -4.91,
+      2.9,
+      0.34,
+      0.24,
+      0.12,
+      8
+     ],
+     [
+      "t",
+      "domoRosa",
+      -102.35,
+      -2.23,
+      2.9,
+      0.34,
+      0.24,
+      0.12,
+      8
+     ],
+     [
+      "t",
+      "domoRosa",
+      -104.12,
+      -2.54,
+      2.9,
+      0.34,
+      0.24,
+      0.12,
+      8
+     ],
+     [
+      "t",
+      "domoRosa",
+      -102.77,
+      0.13,
+      2.9,
+      0.34,
+      0.24,
+      0.12,
+      8
+     ],
+     [
+      "t",
+      "domoRosa",
+      -104.54,
+      -0.18,
+      2.9,
+      0.34,
+      0.24,
+      0.12,
+      8
+     ],
+     [
+      "t",
+      "domoRosa",
+      -103.18,
+      2.5,
+      2.9,
+      0.34,
+      0.24,
+      0.12,
+      8
+     ],
+     [
+      "t",
+      "domoRosa",
+      -104.95,
+      2.18,
+      2.9,
+      0.34,
+      0.24,
+      0.12,
+      8
+     ],
+     [
+      "t",
+      "domoRosa",
+      -103.6,
+      4.86,
+      2.9,
+      0.34,
+      0.24,
+      0.12,
+      8
+     ],
+     [
+      "t",
+      "domoRosa",
+      -105.37,
+      4.55,
+      2.9,
+      0.34,
+      0.24,
+      0.12,
+      8
      ]
     ]
    },
@@ -16742,7 +17645,7 @@
         -23.77
        ]
       ],
-      2.6,
+      3.6,
       0.17
      ],
      [
@@ -16750,20 +17653,20 @@
       "losaRoja",
       [
        [
-        -80.34,
-        -17.25
+        -80.43,
+        -16.76
        ],
        [
-        -100.13,
-        -20.88
+        -100.22,
+        -20.39
        ],
        [
-        -99.53,
-        -24.12
+        -99.44,
+        -24.62
        ],
        [
-        -79.74,
-        -20.49
+        -79.65,
+        -20.98
        ]
       ],
       2.7,
@@ -16772,11 +17675,11 @@
      [
       "k",
       "acero",
-      -80.26,
-      -17.69,
+      -80.35,
+      -17.2,
       2.54,
-      -99.93,
-      -21.3,
+      -100.02,
+      -20.81,
       2.54,
       0.1,
       0.16
@@ -16784,11 +17687,11 @@
      [
       "k",
       "acero",
-      -79.82,
-      -20.05,
+      -79.73,
+      -20.54,
       2.54,
-      -99.49,
-      -23.66,
+      -99.4,
+      -24.15,
       2.54,
       0.1,
       0.16
@@ -16796,8 +17699,8 @@
      [
       "t",
       "posteVino",
-      -80.26,
-      -17.69,
+      -80.35,
+      -17.2,
       0,
       0.07,
       0.07,
@@ -16807,8 +17710,8 @@
      [
       "t",
       "posteVino",
-      -79.82,
-      -20.05,
+      -79.73,
+      -20.54,
       0,
       0.07,
       0.07,
@@ -16818,8 +17721,8 @@
      [
       "t",
       "posteVino",
-      -84.78,
-      -18.52,
+      -84.87,
+      -18.03,
       0,
       0.07,
       0.07,
@@ -16829,8 +17732,8 @@
      [
       "t",
       "posteVino",
-      -84.35,
-      -20.88,
+      -84.26,
+      -21.37,
       0,
       0.07,
       0.07,
@@ -16840,8 +17743,8 @@
      [
       "t",
       "posteVino",
-      -89.31,
-      -19.35,
+      -89.4,
+      -18.86,
       0,
       0.07,
       0.07,
@@ -16851,8 +17754,8 @@
      [
       "t",
       "posteVino",
-      -88.87,
-      -21.71,
+      -88.78,
+      -22.2,
       0,
       0.07,
       0.07,
@@ -16862,8 +17765,8 @@
      [
       "t",
       "posteVino",
-      -93.83,
-      -20.18,
+      -93.92,
+      -19.69,
       0,
       0.07,
       0.07,
@@ -16873,8 +17776,8 @@
      [
       "t",
       "posteVino",
-      -93.4,
-      -22.54,
+      -93.31,
+      -23.03,
       0,
       0.07,
       0.07,
@@ -16884,8 +17787,8 @@
      [
       "t",
       "posteVino",
-      -98.35,
-      -21.01,
+      -98.44,
+      -20.52,
       0,
       0.07,
       0.07,
@@ -16895,8 +17798,8 @@
      [
       "t",
       "posteVino",
-      -97.92,
-      -23.37,
+      -97.83,
+      -23.86,
       0,
       0.07,
       0.07,
@@ -16908,20 +17811,20 @@
       "losaRoja",
       [
        [
-        -100.02,
-        -20.86
+        -100.12,
+        -20.37
        ],
        [
-        -106.74,
-        -22.15
+        -106.84,
+        -21.66
        ],
        [
-        -106.12,
-        -25.39
+        -106.02,
+        -25.88
        ],
        [
-        -99.4,
-        -24.1
+        -99.3,
+        -24.59
        ]
       ],
       2.7,
@@ -16930,11 +17833,11 @@
      [
       "k",
       "acero",
-      -99.94,
-      -21.3,
+      -100.03,
+      -20.81,
       2.54,
-      -106.66,
-      -22.59,
+      -106.75,
+      -22.1,
       2.54,
       0.1,
       0.16
@@ -16942,11 +17845,11 @@
      [
       "k",
       "acero",
-      -99.48,
-      -23.66,
+      -99.39,
+      -24.15,
       2.54,
-      -106.2,
-      -24.95,
+      -106.11,
+      -25.44,
       2.54,
       0.1,
       0.16
@@ -16954,8 +17857,8 @@
      [
       "t",
       "posteVino",
-      -102.88,
-      -21.87,
+      -102.98,
+      -21.38,
       0,
       0.07,
       0.07,
@@ -16965,13 +17868,233 @@
      [
       "t",
       "posteVino",
-      -102.43,
-      -24.22,
+      -102.34,
+      -24.72,
       0,
       0.07,
       0.07,
       2.7,
       6
+     ],
+     [
+      "t",
+      "domoRosa",
+      -81.38,
+      -18.2,
+      2.9,
+      0.34,
+      0.24,
+      0.12,
+      8
+     ],
+     [
+      "t",
+      "domoRosa",
+      -81.06,
+      -19.97,
+      2.9,
+      0.34,
+      0.24,
+      0.12,
+      8
+     ],
+     [
+      "t",
+      "domoRosa",
+      -83.74,
+      -18.63,
+      2.9,
+      0.34,
+      0.24,
+      0.12,
+      8
+     ],
+     [
+      "t",
+      "domoRosa",
+      -83.42,
+      -20.41,
+      2.9,
+      0.34,
+      0.24,
+      0.12,
+      8
+     ],
+     [
+      "t",
+      "domoRosa",
+      -86.1,
+      -19.07,
+      2.9,
+      0.34,
+      0.24,
+      0.12,
+      8
+     ],
+     [
+      "t",
+      "domoRosa",
+      -85.78,
+      -20.84,
+      2.9,
+      0.34,
+      0.24,
+      0.12,
+      8
+     ],
+     [
+      "t",
+      "domoRosa",
+      -88.46,
+      -19.5,
+      2.9,
+      0.34,
+      0.24,
+      0.12,
+      8
+     ],
+     [
+      "t",
+      "domoRosa",
+      -88.14,
+      -21.27,
+      2.9,
+      0.34,
+      0.24,
+      0.12,
+      8
+     ],
+     [
+      "t",
+      "domoRosa",
+      -90.83,
+      -19.93,
+      2.9,
+      0.34,
+      0.24,
+      0.12,
+      8
+     ],
+     [
+      "t",
+      "domoRosa",
+      -90.5,
+      -21.7,
+      2.9,
+      0.34,
+      0.24,
+      0.12,
+      8
+     ],
+     [
+      "t",
+      "domoRosa",
+      -93.19,
+      -20.37,
+      2.9,
+      0.34,
+      0.24,
+      0.12,
+      8
+     ],
+     [
+      "t",
+      "domoRosa",
+      -92.86,
+      -22.14,
+      2.9,
+      0.34,
+      0.24,
+      0.12,
+      8
+     ],
+     [
+      "t",
+      "domoRosa",
+      -95.55,
+      -20.8,
+      2.9,
+      0.34,
+      0.24,
+      0.12,
+      8
+     ],
+     [
+      "t",
+      "domoRosa",
+      -95.22,
+      -22.57,
+      2.9,
+      0.34,
+      0.24,
+      0.12,
+      8
+     ],
+     [
+      "t",
+      "domoRosa",
+      -97.91,
+      -21.23,
+      2.9,
+      0.34,
+      0.24,
+      0.12,
+      8
+     ],
+     [
+      "t",
+      "domoRosa",
+      -97.58,
+      -23,
+      2.9,
+      0.34,
+      0.24,
+      0.12,
+      8
+     ],
+     [
+      "t",
+      "domoRosa",
+      -101.06,
+      -21.82,
+      2.9,
+      0.34,
+      0.24,
+      0.12,
+      8
+     ],
+     [
+      "t",
+      "domoRosa",
+      -100.72,
+      -23.59,
+      2.9,
+      0.34,
+      0.24,
+      0.12,
+      8
+     ],
+     [
+      "t",
+      "domoRosa",
+      -103.42,
+      -22.27,
+      2.9,
+      0.34,
+      0.24,
+      0.12,
+      8
+     ],
+     [
+      "t",
+      "domoRosa",
+      -103.08,
+      -24.04,
+      2.9,
+      0.34,
+      0.24,
+      0.12,
+      8
      ]
     ]
    },

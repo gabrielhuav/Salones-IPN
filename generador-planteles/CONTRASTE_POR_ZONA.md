@@ -354,7 +354,7 @@ Cada fila conserva la numeración del registro original. Se cuentan los centros 
 | --- | --- | ---: | ---: |
 | Z01 | aula-e03, aula-e04 | 1 | 12 |
 | Z02 | banos-exteriores | 4 | 0 |
-| Z03 | — | 4 | 0 |
+| Z03 | — | 2 | 0 |
 | Z04 | — | 3 | 0 |
 | Z05 | — | 5 | 0 |
 | Z06 | aula-e02, aula-e05, aula-e06 | 1 | 12 |
