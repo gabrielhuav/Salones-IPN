@@ -4,7 +4,11 @@ Esta carpeta contiene la maqueta que utiliza Salones IPN. Abre el [visor autóno
 
 ## Cotejo de diciembre de 2026
 
-El [registro de 100 zonas](CONTRASTE_MAPS_100_ZONAS.md) relaciona las aulas y servicios con las siete láminas del IPN y distingue los dos pines que el SIC enlaza en Google Maps. Desde la explanada se lee el nombre de la escuela en la fachada de Laboratorios.
+El [registro de 100 zonas](CONTRASTE_MAPS_100_ZONAS.md) relaciona las aulas y servicios con las siete láminas del IPN y distingue los dos pines que el SIC enlaza en Google Maps.
+
+## Explanada (29 de diciembre)
+
+La plaza entre Gobierno y Laboratorios se rehízo con fotos de 2019 a 2026 y el satélite. [Qué se vio y qué es aproximado](FUENTES.md#explanada-29-de-diciembre-de-2026). El código está en [explanada-escom.js](explanada-escom.js) y usa un marco propio: `a` son metros a lo largo del frente de LAB, de poniente a oriente, y `d` metros desde ese frente hacia Gobierno.
 
 ## Detalle por 50 zonas (24 de diciembre)
 
@@ -19,14 +23,14 @@ Los contornos aproximados se calculan por proximidad a los 50 centros documentad
 | Archivo | Uso |
 |---|---|
 | `campus_editado.json` | Estado editable, geometría, niveles, posiciones y bandera `showCopyright` |
-| `ESCOM_IPN.glb` | Maqueta 3D exportada (~14,2 MB) con el detalle de las 50 zonas, reja guinda con las siglas IPN, puertas con vigilantes, trolebús, azoteas observadas, equipos/paneles solares de `LAB`, arbolado/setos, autos, personas y marca azul integrada en `Marca_copyright_modelo` |
-| `ESCOM_IPN_sin_marca.glb` | Mismo campus (~16,2 MB) sin el grupo de copyright |
+| `ESCOM_IPN.glb` | Maqueta 3D exportada (~15,0 MB) con el detalle de las 50 zonas, reja guinda con las siglas IPN, puertas con vigilantes, trolebús, azoteas observadas, equipos/paneles solares de `LAB`, arbolado/setos, autos, personas y marca azul integrada en `Marca_copyright_modelo` |
+| `ESCOM_IPN_sin_marca.glb` | Mismo campus (~14,9 MB) sin el grupo de copyright |
 | `plano_2d.png` | Vista superior transparente con marca, 1220×1420 (incluye las capas observadas y vida del campus) |
 | `plano_2d_sin_marca.png` | Mismo encuadre y resolución, sin marca |
 | `georreferencia.json` | Tres esquinas lat/lon y metadatos de calibración |
-| `rutas.json` | Red peatonal PB: 173 nodos, 233 tramos, 19 destinos |
+| `rutas.json` | Red peatonal PB: 176 nodos, 234 tramos, 19 destinos |
 
-Guardar cambios valida la red y guarda los seis assets y rutas. El HTML portátil incorpora datos base y dependencias; por HTTP carga el JSON guardado. Fuera del servidor, los botones descargan archivos en lugar de escribir la carpeta. `node build.mjs` reconstruye el HTML con el estado de rutas vigente; **no** exporta GLB/PNG.
+Guardar cambios valida la red y guarda los seis assets y rutas. El HTML portátil incorpora datos base y dependencias; por HTTP carga el JSON guardado. Fuera del servidor, los botones descargan archivos en lugar de escribir la carpeta. `node build.mjs` reconstruye el HTML con el estado de rutas vigente; **no** exporta GLB/PNG. Para exportarlos sin navegador se usa `exportar-nodo.mjs`, explicado en la [guía para IAs](../README%20for%20IAS/README.md#exportar-y-ver-escom-sin-navegador).
 
 ## Herramientas
 

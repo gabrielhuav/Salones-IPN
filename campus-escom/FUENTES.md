@@ -104,3 +104,20 @@ El [extracto peatonal del 27 de diciembre de 2026](../campus-zacatenco/red-osm.j
 [recortar-reja.mjs](recortar-reja.mjs) proyecta el lindero mediante la transformación afín de ESCOM. Examina intervalos de hasta medio metro y omite los que se acercan a los caminos peatonales del extracto. Aplica el margen de 2,15 m del [plano general](../campus-zacatenco/rejas.mjs) y 2 cm por redondeo. [reja-escom.js](reja-escom.js) combina estos recortes con los vanos existentes. El resultado conserva ocho tramos de reja. La distancia mínima entre sus ejes y la red general es de 2,17 m en el modelo.
 
 Los recortes dejan espacio para los trazados aproximados. No se midieron anchos libres ni se añadieron portones o destinos. La red interior mantiene los 19 destinos, entre ellos el acceso principal del sector 17.
+
+## Explanada, 29 de diciembre de 2026
+
+Esta sección sustituye lo que arriba se dice del dintel de Laboratorios, de la plaza y de su plataforma. Se miraron nueve fotos: dos de la ficha de Google Maps (junio de 2019 y agosto de 2024), las de los ingresos 25-2, 26-1 y 26-2 del [sitio de ESCOM](https://www.escom.ipn.mx/), la miniatura de un video de dron en YouTube y miniaturas de Bing. También se miró el satélite de Google Maps. Todo ello sólo se observó y se describió con palabras. No se calcó, no se midió sobre esas imágenes y ninguna se guardó en el repositorio. Las huellas de Gobierno, LAB y las aulas son las que ya tenía el modelo.
+
+| Elemento | Qué se ve | Cómo quedó | Límite |
+|---|---|---|---|
+| Fachada de LAB | Muro de paneles de concreto con un hueco vertical central. Sin letras en el dintel en ninguna toma. | Paneles, hueco con galerías y dos reflectores. Se retiró el nombre de la escuela. | Proporciones estimadas a ojo. |
+| Plataforma | Exenta, con adoquín entre ella y LAB, y peldaños en el extremo oriente. | 19,6 × 5,8 m, tres peldaños y dos hileras de mástiles. | Medidas y número de mástiles aproximados. |
+| Asta | Sobre la plataforma, en el extremo poniente. | Se movió del centro de la plaza a la plataforma. | Altura estimada. |
+| Letras | `#ESCOM`, un número e `IPN`, mirando a Gobierno. | Número 33, por el aniversario de 2026 que aparece en el logotipo de la escuela. | La última foto vista dice 32. Falta confirmar. |
+| Punto de reunión | Cuadro verde pintado con marcas blancas, al centro. | Pintura al ras del piso. | Posición aproximada. |
+| Piso | Adoquín rectangular rojizo y gris, trabado, sin bandas. | Textura propia generada por código. | Aparejo aproximado. |
+| Árboles | Cipreses columnares más altos que los edificios y un ficus, en alcorques cuadrados. Jardín con seto junto a 1 y 2. | Seis alcorques, jacaranda, coníferas y setos. | Posiciones y especies aproximadas. |
+| Azoteas de 1 a 5 y LAB | Impermeabilizante rojo en el satélite y en el video. | Rojo opaco en el plano y en el modelo. | Tono estimado. Gobierno conserva su color claro. |
+
+Se quitaron bandas de piso, farolas, macetas, bancas sueltas y barandal porque no aparecen en esas tomas. La red peatonal rodea la plataforma y conserva sus 19 destinos.

@@ -256,3 +256,13 @@ Petición de Gabriel: que las rejas de todas las escuelas del IPN se vean como e
 - **Transporte.** [Trolebús Línea 8 y Metro Politécnico](campus-zacatenco/TROLEBUS.md) en el conjunto, y el tramo que corresponde en ENCB, ESIA, ESIQIE, ESFM, UPIEM y ESCOM. Falta cotejar la página oficial del STE, que no se pudo abrir.
 - **Peso.** Los 33 GLB con marca pasan de 217.9 a 208.8 MB. El conjunto de Zacatenco queda en 16.1 MB, con más dibujos (794 → 1753); falta medirlo en un teléfono.
 - **Alcance en Salones UAM:** ninguno.
+
+## Revisión por 100 zonas y explanada de ESCOM · 29 de diciembre de 2026
+
+Petición de Gabriel: revisar cada escuela del IPN en 100 zonas, con más zonas donde importa, mirando el satélite y Street View de Google Maps. ESCOM va primero y su explanada se rehace.
+
+- **Método.** Está en la [guía para IAs](README%20for%20IAS/README.md), que se actualiza con cada escuela.
+- **Explanada de ESCOM.** Plataforma, asta, letras, piso, árboles y fachada de Laboratorios según fotos de 2019 a 2026. [Fuentes y límites](campus-escom/FUENTES.md#explanada-29-de-diciembre-de-2026).
+- **Exportación.** `campus-escom/exportar-nodo.mjs` genera los GLB, los planos y capturas sin navegador.
+- **Apps.** Android toma los mismos archivos. No se probó en teléfono.
+- **Alcance en Salones UAM:** ninguno. De ahí sólo se tomó el método.

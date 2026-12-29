@@ -343,7 +343,7 @@ export function crearDetalleEdificios({taller, data, X, Z, volume, box, roofColo
   /** Tótems con el número del edificio y el rango de salones que da el plano. */
   function totems() {
     const z = taller.zona('22', 'Totems_de_edificio', padreExterior, {evidencia: 'documentada', fuente: PLANOS + ' (rangos de salones); posición y diseño del tótem ilustrativos'}), y = data.campusYaw;
-    for (const t of [[-22.2, -46.6, '1', ['1001–1007', '1101–1107', '1201–1207']], [31.6, -21.8, '2', ['2001–2007', '2101–2107', '2201–2207']], [-41.2, 5.2, '3', ['1008–1014', '1108–1114', '1208–1214']], [2.6, 32.8, '4', ['2008–2012', '2108–2113', '2208–2213']], [-15.6, 86.6, '5', ['3008–3213', '4008–4213']], [-20.8, -13.6, 'LAB', ['LABORATORIOS', 'CUBÍCULOS']]]) { const c = sitio(t[0], t[1]); if (c) [t[0], t[1]] = c; else continue; totem(z, t[0], t[1], y, t[2], t[3]); }
+    for (const t of [[-22.2, -46.6, '1', ['1001–1007', '1101–1107', '1201–1207']], [31.6, -21.8, '2', ['2001–2007', '2101–2107', '2201–2207']], [-41.2, 5.2, '3', ['1008–1014', '1108–1114', '1208–1214']], [2.6, 32.8, '4', ['2008–2012', '2108–2113', '2208–2213']], [-15.6, 86.6, '5', ['3008–3213', '4008–4213']]]) { const c = sitio(t[0], t[1]); if (c) [t[0], t[1]] = c; else continue; totem(z, t[0], t[1], y, t[2], t[3]); }
     z.cerrar();
   }
   /** Lugar libre más próximo a (x, z): a 1,4 m de la red, 1,2 m de los edificios y sin piezas encima. */

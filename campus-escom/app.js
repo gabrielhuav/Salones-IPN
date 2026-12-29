@@ -6,6 +6,7 @@ import {copyrightPanelsForSite} from 'copyright-layout';
 import {BASE_ROUTES,ROUTE_GEO} from 'route-data';
 import {createRouteEditor} from 'route-editor';
 import {createEscomArchitecture} from 'escom-architecture';
+import {jardinera,marcoExplanada} from 'explanada-escom';
 import {createEfectos,formatoHora} from 'efectos';
 import {crearLotes,CAPA_PIEZAS} from 'lotes-vista';
 import {crearAcabado} from 'acabado-vista';
@@ -101,20 +102,11 @@ function sinCancha(x0,z0,r0){const [x,z]=fueraDeCancha(x0,z0,3.1);let d=Infinity
  // Tampoco sobre los puentes altos.
  for(const b of data.bridges){const ax=X(b.a[0]),az=Z(b.a[1]),dx=X(b.b[0])-ax,dz=Z(b.b[1])-az,t=Math.max(0,Math.min(1,((x-ax)*dx+(z-az)*dz)/(dx*dx+dz*dz))),e=Math.hypot(x-ax-t*dx,z-az-t*dz)-b.width/2;if(e<=0)return {x,z,r:0};d=Math.min(d,e*1.3);}
  return {x,z,r:Math.min(r0,d/1.4)};}
-function tree(px,py,size=1,palm=false,elevation=0,planterOffset){
- const group=new THREE.Group(),[tx,tz]=fueraDeCancha(X(px)+(planterOffset?.[0]||0),Z(py)+(planterOffset?.[1]||0),3.4*size,planterOffset?[]:data.buildings.flatMap(b=>b.polygons));group.name=palm?'Palmera_editable':'Árbol_editable';group.position.set(tx,0,tz);vegetation.add(group);
+function tree(px,py,size=1,palm=false,elevation=0,enJardinera){
+ const group=new THREE.Group(),[tx,tz]=enJardinera?[X(px),Z(py)]:fueraDeCancha(X(px),Z(py),3.4*size,data.buildings.flatMap(b=>b.polygons));group.name=palm?'Palmera_editable':'Árbol_editable';group.position.set(tx,0,tz);vegetation.add(group);
  registerEditable('tree_'+px+'_'+py,(palm?'Palmera':'Árbol')+' · '+Math.round(X(px))+', '+Math.round(Z(py))+' m','tree',group);
- if(planterOffset){
-  const planter=new THREE.Group();planter.name='Alcorque_cuadrado';planter.rotation.y=data.campusYaw;group.add(planter);
-  box(planter,'Tierra_del_alcorque',0,.37,0,1.92,.08,1.92,'#6f7051');
-  for(const side of [-1,1]){
-   box(planter,'Borde_de_concreto',side*1.04,.42,0,.22,.35,2.3,'#d2cebc');
-   box(planter,'Borde_de_concreto',0,.42,side*1.04,1.88,.35,.22,'#d2cebc');
-  }
-  const trunk=new THREE.Mesh(cylinder,material('#75654c'));trunk.scale.set(.20,2.35,.20);trunk.position.y=1.4;group.add(trunk);
-  for(const [i,y,r,h] of [[0,3.6,.91,2.4],[1,5.55,.77,2.15],[2,7.0,.50,1.8]]){
-   const foliage=new THREE.Mesh(crown,material(['#405b45','#49664c','#527353'][i]));foliage.name='Copa_columnar';foliage.scale.set(r,h,r);foliage.position.y=y;foliage.rotation.y=i*.7;group.add(foliage);
-  }
+ if(enJardinera){
+  group.add(jardinera(enJardinera[0],enJardinera[3],material,marcoExplanada(data,X,Z).giro));
   return;
  }
  const x=0,z=0,trunk=new THREE.Mesh(cylinder,material('#857257'));trunk.name=palm?'Palmera_tronco':'Árbol_tronco';trunk.scale.set(palm?.3:.26,palm?12:5.4,palm?.4:.26);trunk.position.set(x,(palm?6:2.7)+elevation,z);trunk.castShadow=true;group.add(trunk);
@@ -481,7 +473,8 @@ function mapaDeSuelo(){
 // donde el modelo tiene área verde o tierra.
 function vestirCampus(){
  const poligono=(b,p)=>p.map(q=>[X(q[0])+(b.offsetX||0),Z(q[1])+(b.offsetZ||0)]);
- acabado.azoteas(data.buildings.map(b=>({id:b.id,color:AZOTEAS[b.id],porDefecto:b.roof,poligonos:b.polygons.map(p=>poligono(b,p))})),PLANO);
+ // Gobierno y Auditorio se pintan primero: el difuminado de su borde no debe aclarar la azotea roja vecina.
+ acabado.azoteas([...data.buildings].sort((a,b)=>['GOB','AUD'].includes(b.id)-['GOB','AUD'].includes(a.id)).map(b=>({id:b.id,color:AZOTEAS[b.id],porDefecto:b.roof,poligonos:b.polygons.map(p=>poligono(b,p))})),PLANO);
  const autos=vida.estacionar(world);
  const delModelo=vegetation.children.map(n=>[n.position.x,n.position.z,3.2]);
  const esVerde=mapaDeSuelo();

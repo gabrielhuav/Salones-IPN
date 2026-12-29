@@ -5,6 +5,7 @@ import {PUERTAS,TRANSPORTE} from 'accesos-escom';
 import {dibujarReja,dibujarPuertas,dibujarTrolebus} from 'accesos-ipn';
 import {crearDetalleEdificios} from 'detalle-edificios';
 import {crearDetalleExteriores,ladosDePuente} from 'detalle-exteriores';
+import {adoquinado,JARDINERAS} from 'explanada-escom';
 
 // Geometría propia de ESCOM. Niveles documentados; detalles de fachada interpretados de fotografías.
 export function createEscomArchitecture({data,world,X,Z,box,material,meshPoly,line,label,tree,registerEditable,roofColor}){
@@ -65,59 +66,22 @@ export function createEscomArchitecture({data,world,X,Z,box,material,meshPoly,li
   for(const x of [.26,width-.26])for(const z of [.26,depth-.26])box(frame,'Pilar_blanco_del_quiosco',x,h/2,z,.21,h,.21,'#e7e9df');
   box(frame,'Losa_blanca_en_voladizo',width/2,h,depth/2,width,.34,depth,'#ecebdb');
  }
- // Letras del dintel vistas desde la explanada. Cada par de cifras es un punto
- // (x, y) en la cuadrícula del carácter; una barra levanta el trazo.
- function rotuloLaboratorios(frame,width,h){
-  const trazos={
-   A:'00 26 40/13 33', C:'45 36 16 05 01 10 30 41', D:'00 06 26 45 41 20 00',
-   E:'46 06 00 40/03 33', I:'06 46/26 20/00 40', L:'06 00 40',
-   M:'00 06 23 46 40', O:'10 01 05 16 36 45 41 30 10',
-   P:'00 06 36 45 44 33 03', R:'00 06 36 45 44 33 03/23 40',
-   S:'45 36 16 05 04 13 33 42 41 30 10 01', T:'06 46/26 20', U:'06 01 10 30 41 46',
-   Ó:'10 01 05 16 36 45 41 30 10/27 38'
-  };
-  const inscripcion='ESCUELA SUPERIOR DE CÓMPUTO',posiciones=[],indices=[];
-  const avance=6, ancho=(inscripcion.length-1)*avance+4;
-  for(const [i,letra] of [...inscripcion].entries()){
-   if(letra===' ')continue;
-   for(const trazo of trazos[letra].split('/')){
-    const puntos=trazo.split(' ').map(par=>[i*avance+Number(par[0]),Number(par[1])]);
-    for(let j=1;j<puntos.length;j++){
-     const [x,y]=puntos[j-1],[u,v]=puntos[j],largo=Math.hypot(u-x,v-y);
-     const dx=(u-x)*.29/largo,dy=(v-y)*.29/largo,inicio=posiciones.length/3;
-     posiciones.push(x-dx+dy,y-dy-dx,0,u+dx+dy,v+dy-dx,0,
-                     u+dx-dy,v+dy+dx,0,x-dx-dy,y-dy+dx,0);
-     indices.push(inicio,inicio+1,inicio+2,inicio,inicio+2,inicio+3);
-    }
-   }
-  }
-  const geometria=new THREE.BufferGeometry();
-  geometria.setAttribute('position',new THREE.Float32BufferAttribute(posiciones,3));
-  geometria.setIndex(indices);geometria.computeVertexNormals();
-  const letras=new THREE.Mesh(geometria,material('#504c46'));
-  letras.name='Inscripcion_Escuela_Superior_de_Computo_LAB';
-  letras.rotation.y=Math.PI;
-  letras.scale.set(width*.78/ancho,h*.073/6,1);
-  letras.position.set(width*.89,.25+h*.866,-.038);
-  frame.add(letras);
- }
  function publicFront(b,g,p,h){
   const lab=b.id==='LAB';
   const edge=lab?[p[0],p[6]]:[p[0],p[1]];
   const {frame,width}=facadeFrame(g,lab?'Portada_Laboratorios':'Frente_Gobierno_explanada',...edge);
   const depth=lab?1.9:1.35,base=.25;
   if(lab){
-   const inset=.42;
-   for(const x of [width*.15+inset/2,width*.85-inset/2])box(frame,'Machon_claro_portada',x,base+h/2,depth/2,width*.30-inset,h,depth,'#cdd0c9');
-   box(frame,'Dintel_sobre_vano',width/2,base+h*.87,depth/2,width*.40,h*.26,depth,'#cdd0c9');
-   rotuloLaboratorios(frame,width,h);
-   box(frame,'Cristal_rehundido_del_atrio',width/2,base+h*.375,depth-.08,width*.40,h*.75,.12,'#435b5e');
-   for(const y of [.25+h*.31,.25+h*.61])box(frame,'Antepecho_al_fondo_del_vano',width/2,y,depth-.18,width*.40,.54,.12,'#bdc1b9');
-   for(const x of [width*.35,width*.45,width*.55,width*.65])box(frame,'Montante_del_atrio',x,base+h*.375,depth-.20,.12,h*.75,.12,'#b8c3be');
-   for(const x of [width*.105,width*.20,width*.80,width*.895]){
-    for(const y of [h*.23,h*.48,h*.72])box(frame,'Junta_en_panel',x,y,-.012,width*.19,.045,.03,'#a2aaa7');
-    box(frame,'Despiece_vertical_portada',x,base+h*.62,-.012,.045,h*.76,.03,'#a2aaa7');
-   }
+   // Muro ciego de paneles con un hueco central de piso a casi el último nivel, abierto a las galerías; sin letras en el dintel (fotos 2019-2026).
+   const claro='#cbcbc5',junta='#9c9d98',v0=width*.36,v1=width*.645,alto=h*.785,tope=base+h+.55;
+   for(const [x0,x1]of [[0,v0],[v1,width]])box(frame,'Muro_ciego_de_paneles',(x0+x1)/2,(base+tope)/2,depth/2,x1-x0,tope-base,depth,claro);
+   box(frame,'Dintel_sobre_vano',(v0+v1)/2,(base+alto+tope)/2,depth/2,v1-v0,tope-base-alto,depth,claro);
+   box(frame,'Fondo_de_galerias',(v0+v1)/2,base+alto/2,depth-.06,v1-v0,alto,.1,'#4a4340');
+   for(const [y,k]of [[.98*H,.34],[1.98*H,.34]]){box(frame,'Losa_de_galeria',(v0+v1)/2,base+y,depth/2+.2,v1-v0,k,depth-.4,'#b4b3ad');box(frame,'Antepecho_de_galeria',(v0+v1)/2,base+y+.62,.52,v1-v0,1.5,.14,'#c4c4be');}
+   for(let k=1;k<9;k++){const y=base+(tope-base)*k/9;for(const [x0,x1]of y>base+alto?[[0,width]]:[[0,v0],[v1,width]])box(frame,'Junta_horizontal_de_panel',(x0+x1)/2,y,-.008,x1-x0,.045,.02,junta);}
+   for(const x of [width*.135,width*.865])box(frame,'Junta_vertical_de_panel',x,(base+tope)/2,-.008,.045,tope-base,.02,junta);
+   for(const x of [v0,v1])box(frame,'Junta_vertical_de_panel',x,(base+alto+tope)/2,-.008,.045,tope-base-alto,.02,junta);
+   for(const x of [width*.26,width*.8]){box(frame,'Brazo_de_reflector',x,tope+.22,.3,.06,.44,.06,'#6d7272');box(frame,'Reflector_de_azotea',x,tope+.48,.1,.5,.32,.2,'#4b5052');}
    // La plataforma con mástiles del frente LAB está en detalle-exteriores.js (zona 21).
   }else{
    for(const y of [base+h*.52,base+h*.90])box(frame,'Banda_de_concreto_frente_plaza',width/2,y,depth/2,width,h*.19,depth,'#d2d2c8');
@@ -223,31 +187,12 @@ export function createEscomArchitecture({data,world,X,Z,box,material,meshPoly,li
   const g=new THREE.Group();g.name='Acceso_'+gate.id;g.position.set(x,0,z);world.add(g);
  }
  function pointInsideRaw(x,z,p){let inside=false;for(let i=0,j=p.length-1;i<p.length;j=i++)if((p[i][1]>z)!=(p[j][1]>z)&&x<(p[j][0]-p[i][0])*(z-p[i][1])/(p[j][1]-p[i][1])+p[i][0])inside=!inside;return inside;}
- function plazaPaving(plaza){
-  const p=plaza.polygon,{frame,width}=facadeFrame(world,'Adoquin_explanada',p[0],p[1]);
-  const depth=Math.min(Math.hypot(X(p[3][0])-X(p[0][0]),Z(p[3][1])-Z(p[0][1])),Math.hypot(X(p[2][0])-X(p[1][0]),Z(p[2][1])-Z(p[1][1])));
-  const columns=Math.floor(width/.80),rows=Math.floor(depth/.59),dx=(width-.4)/columns,dz=(depth-.4)/rows;
-  const positions=[],colors=[],index=[];
-  const palette=['#ada894','#a4a08f','#aaa694','#afab9a','#a9a48f'].map(c=>new THREE.Color(c));
-  for(let row=0;row<rows;row++)for(let col=0;col<=columns;col++){
-   const x0=Math.max(0,col-(row%2)*.5),x1=Math.min(columns,col+1-(row%2)*.5);
-   if(x1<=x0)continue;
-   const left=.2+x0*dx+.018,right=.2+x1*dx-.018,z=.2+row*dz+.014,start=positions.length/3;
-   positions.push(left,.33,z,left,.33,z+dz-.028,right,.33,z+dz-.028,right,.33,z);
-   const c=palette[(row*37+col*23+row*col)%palette.length];for(let i=0;i<4;i++)colors.push(c.r,c.g,c.b);
-   index.push(start,start+1,start+2,start,start+2,start+3);
-  }
-  const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));geo.setAttribute('color',new THREE.Float32BufferAttribute(colors,3));geo.setIndex(index);geo.computeVertexNormals();
-  const paving=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({vertexColors:true,roughness:1}));paving.receiveShadow=true;paving.name='Aparejo_adoquin_explanada';paving.userData.disposeMaterial=true;frame.add(paving);
- }
  function environment(){
   for(const p of data.lawns)meshPoly(world,p,.29,'#83a768','Jardín');
   const plaza=data.plazas.find(p=>p.id==='EXPLANADA');
-  if(plaza)plazaPaving(plaza);
-  const planters=new Map([
-   ['892.589,354.003',[0,0]],['909.022,366.939',[-.25,4]],['890.491,374.941',[1.5,2]],['873.514,361.184',[.5,-3]]
-  ]);
-  for(const p of data.explicitTrees)tree(...p,.85,false,0,planters.get(p.join(',')));
+  if(plaza)world.add(adoquinado(plaza.polygon.map(p=>[X(p[0]),Z(p[1])])));
+  // Los primeros árboles son los de las jardineras de la explanada, en el orden de JARDINERAS.
+  for(const [i,p]of data.explicitTrees.entries())tree(...p,.85,false,0,JARDINERAS[i]);
   for(const area of data.studyAreas)studyArea(area);
   for(const [i,p]of data.courts.entries()){
    meshPoly(world,p,.3,i<2?'#5b99ad':'#647f69','Cancha_'+i);
@@ -281,8 +226,6 @@ export function createEscomArchitecture({data,world,X,Z,box,material,meshPoly,li
   }
   for(const m of data.landmarks)marker(m);
   for(const gate of data.gates){const x=X(gate.point[0]),z=Z(gate.point[1]);accesoAbierto(gate,x,z);label(gate.name,x,4,z,'pedestrian');}
-  // Bancas de la explanada: el asiento (0,40–0,60 m) descansa sobre dos apoyos que bajan al adoquín (0,33 m); antes flotaba sin patas.
-  for(const a of data.benches){const g=new THREE.Group();g.name='Banca_explanada';g.position.set(X(a[0]),0,Z(a[1]));g.rotation.y=data.campusYaw;world.add(g);box(g,'Asiento',0,.5,0,2,.2,.55,'#c7c5b7');box(g,'Respaldo',0,.85,-.22,2,.65,.15,'#a7b4af');for(const dx of [-.75,.75])box(g,'Apoyo_de_banca',dx,.2,-.02,.14,.4,.42,'#b4b2a5');}
   exteriores.construir(H);
   perimeterWall();
   detalle.exterior(world);detalle.totems();
