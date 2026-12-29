@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Escuela Superior de Enfermería y Obstetricia. Uso: python3 casco-santo-tomas/eseo.py [--copas]"""
+"""Escuela Superior de Enfermería y Obstetricia. Uso: python3 casco-santo-tomas/eseo.py [--copas]
+Después: node campus-eseo/detalle-50-zonas.mjs."""
 from comun import *
 E = Escuela('eseo')
 E.ajustar([('060', '16750'), ('014', '45999'), ('002', '45998'), ('017', 'cbe15'), ('037', '23394'), ('080+090+050+040', '26498+16755')])
@@ -17,17 +18,17 @@ union = shapely.MultiPoint(borde(A, True) + borde(B, False)).convex_hull      # 
 aulas = mayor(unary_union([A, B, union.buffer(0.05, join_style=2)])).simplify(0.1)
 gob = E.h('16750').difference(aulas.buffer(0.02))
 E.edificio('050', aulas, 4, MEM23, {'muro': BLANCO, 'banda': '#d8d2c8', 'lados': {'e': 'cinta', 'o': 'cinta', 's': 'cinta', 'n': 'ciego'}, 'pb': 'ventanas', 'remate': '#c9c1b6', 'zocalo': ROSA, 'altoZocalo': 0.9, 'fuente': FOTO + ' El pasillo interior tiene muros claros y franja rosa. ' + APROX},
-           origen=CERTEZAS['osm'] + ' OSM traza el cuerpo en dos tramos; el plano oficial lo muestra continuo y aquí se unen.', incluye=['090'], nota='La Sala de Audiovisual está en el segundo piso, según la Memoria 2022.', azotea='#c4bcb0')
+           origen=CERTEZAS['osm'] + ' OSM traza el cuerpo en dos tramos; el plano oficial lo muestra continuo y aquí se unen.', incluye=['090'], nota='La Sala de Audiovisual está en el segundo piso, según la Memoria 2022.', azotea='#96736a')
 E.fuera('26498', 'Repartida en plano/050.'); E.fuera('16755', 'Repartida en plano/050.'); E.fuera('16750', 'Recortada en plano/060 para no encimarse con el Edificio de Aulas.')
-E.edificio('060', gob, 4, AREA, {'muro': BLANCO, 'banda': '#d8d2c8', 'lados': {'n': 'cinta', 's': {'t': 'cinta', 'pb': 'vidrio'}, 'o': 'ciego', 'e': 'ciego'}, 'pb': 'ventanas', 'remate': '#c9c1b6', 'perfil': '#3a3d40', 'zocalo': ROSA, 'altoZocalo': 0.6, 'fuente': FOTO + ' Cancelería oscura y puertas de vidrio en la planta baja. ' + APROX}, origen=CERTEZAS['osm'], azotea='#c4bcb0')
+E.edificio('060', gob, 4, AREA, {'muro': BLANCO, 'banda': '#d8d2c8', 'lados': {'n': 'cinta', 's': {'t': 'cinta', 'pb': 'vidrio'}, 'o': 'ciego', 'e': 'ciego'}, 'pb': 'ventanas', 'remate': '#c9c1b6', 'perfil': '#3a3d40', 'zocalo': ROSA, 'altoZocalo': 0.6, 'fuente': FOTO + ' Cancelería oscura y puertas de vidrio en la planta baja. ' + APROX}, origen=CERTEZAS['osm'], azotea='#8a4a42')
 E.edificio('070', E.p('070').difference(aulas.buffer(0.05)), 2, 'Aproximado: un solo recinto, dibujado con la altura de dos pisos. El programa le da 250 lugares.', {'muro': '#e9e5dd', 'lados': {'todos': 'ciego', 's': {'t': 'ciego', 'pb': 'vidrio'}}, 'cubierta': {'tipo': 'escalonada', 'n': 2, 'paso': 2.4, 'alto': 1.2}, 'remate': '#c9c1b6', 'fuente': 'Planta en abanico del plano oficial. ' + APROX},
-           nota='OSM traza ahí un rectángulo de 28 × 10 m.', azotea='#bdb6aa'); E.fuera('46000', 'Se dibuja con la planta en abanico del plano oficial (plano/070).')
+           nota='OSM traza ahí un rectángulo de 28 × 10 m.', azotea='#86706a'); E.fuera('46000', 'Se dibuja con la planta en abanico del plano oficial (plano/070).')
 E.edificio('080', corre('080').difference(aulas.buffer(0.05)), 1, 'Un nivel visible en la foto institucional.', {'lados': {'todos': 'vidrio'}, 'perfil': NEGRO, 'muro': '#7d8c90', 'cubierta': {'tipo': 'lamina', 'alto': 0.9, 'vuelo': 0.4, 'color': '#c9d2d3'}, 'zocalo': '#d8d5cd', 'fuente': FOTO + ' Sala con estructura metálica negra, muros de vidrio y techo de lámina translúcida.'}, nota='Es el anexo acristalado; el resto de la Biblioteca ocupa el extremo norte del Edificio de Aulas.')
 E.edificio('040', corre('040').difference(aulas.buffer(0.05)), 1, 'Aproximado: local angosto adosado.', {'muro': BLANCO, 'fuente': APROX}, azotea='#b9b2a6')
 E.edificio('cuerpo-poniente-040', corre('cuerpo-poniente-040').difference(unary_union([E.croquis['080'], E.croquis['040']]).buffer(0.1)), 1, 'Aproximado: sin dato.', {'muro': '#e6e2da', 'fuente': APROX}, azotea='#b9b2a6')
 E.edificio('014', ['45999'], 1, 'Un nivel visible en la foto institucional.', {'muro': ROSA, 'lados': {'o': 'vidrio', 'todos': 'ventanas'}, 'perfil': NEGRO, 'cubierta': {'tipo': 'lamina', 'alto': 0.8, 'vuelo': 0.7, 'color': '#7f5a56'}, 'fuente': FOTO + ' Muros rosas, ventanas oscuras y techo inclinado.'})
 E.edificio('002', E.p('002'), 1, 'Un nivel visible en la foto institucional.', {'muro': '#e4e1da', 'marco': LADRILLO, 'antepecho': '#dedbd4', 'vidrio': '#e6e9ea', 'lados': {'todos': 'reticula'}, 'modulo': 2.4, 'cubierta': {'tipo': 'cuatroaguas', 'alto': 1.7, 'vuelo': 0.7, 'color': TEJA}, 'fuente': FOTO + ' Pilares de ladrillo, antepecho claro, cortinas blancas y techo de teja.'}, nota='OSM traza una huella que rebasa el lindero; se usa la del plano.'); E.fuera('45998', 'Rebasa el lindero de la escuela; se dibuja plano/002.')
-E.edificio('017', E.p('017'), 2, 'Dos niveles visibles en la foto de la cancha de voleibol.', {'muro': '#d5d3ce', 'marco': '#c6c5c0', 'antepecho': LADRILLO, 'vidrio': '#2f363b', 'perfil': '#55595c', 'lados': {'todos': 'reticula', 'e': 'ciego'}, 'modulo': 3.4, 'remate': '#a9a7a1', 'fuente': FOTO + ' Marcos de concreto, antepechos de ladrillo y ventanas oscuras.'}, nota='Microsoft detecta ahí una huella menor.', azotea='#b3ada2'); E.fuera('cbe15', 'Coincide con el Gimnasio, que se dibuja con la planta del plano oficial.')
+E.edificio('017', E.p('017'), 2, 'Dos niveles visibles en la foto de la cancha de voleibol.', {'muro': '#d5d3ce', 'marco': '#c6c5c0', 'antepecho': LADRILLO, 'vidrio': '#2f363b', 'perfil': '#55595c', 'lados': {'todos': 'reticula', 'e': 'ciego'}, 'modulo': 3.4, 'remate': '#a9a7a1', 'fuente': FOTO + ' Marcos de concreto, antepechos de ladrillo y ventanas oscuras.'}, nota='Microsoft detecta ahí una huella menor.', azotea='#7d7370'); E.fuera('cbe15', 'Coincide con el Gimnasio, que se dibuja con la planta del plano oficial.')
 E.edificio('025', E.p('025'), 1, 'Un nivel visible en la foto institucional.', {'muro': '#4b4f52', 'lados': {'o': 'vidrio', 'todos': 'ciego'}, 'perfil': '#e08a2c', 'zocalo': LADRILLO, 'altoZocalo': 0.7, 'cubierta': {'tipo': 'lamina', 'alto': 0.5, 'vuelo': 0.5, 'color': '#aeb3b5', 'eje': 'u'}, 'fuente': FOTO + ' Cancel oscuro con postes naranja, zócalo de ladrillo y techo de lámina.'})
 E.edificio('046', E.p('046'), 1, 'Un nivel visible en la foto institucional.', {'muro': '#e8e8e6', 'lados': {'todos': 'ciego', 'e': 'parteluces'}, 'fuente': FOTO + ' Caseta blanca con rejillas.'}, azotea='#c9c6bf')
 E.edificio('036', E.p('036'), 1, 'Un nivel visible en la foto institucional.', {'muro': ROSA, 'entrepiso': 2.7, 'perfil': NEGRO, 'remate': NEGRO, 'lados': {'todos': {'t': 'ventanas', 'vano': 1.9, 'altoVano': 1.0}}, 'fuente': FOTO + ' Caseta rosa con ventanas y cancelería negra.'})
@@ -64,7 +65,7 @@ c49 = E.croquis['049'].centroid
 E.pieza('contenedor', 'volumen', 'foto', FOTO + ' Contenedor metálico en patio con malla verde.', p=[c49.x, c49.y], medidas=[2.4, 1.5, 1.6], giro=0.6, color='#aab1b4')
 b14 = marco14 = E.croquis['014'].minimum_rotated_rectangle
 s = mayor(E.croquis['060']).minimum_rotated_rectangle
-E.pieza('rotulo-eseo', 'rotulo', 'aproximado', 'Rótulo de orientación; no reproduce emblemas.', texto='ESEO', p=[0, 0], y=11.9, ancho=7, giroY=0, color='#741d3c')
+# El nombre de la escuela se dibuja en campus-eseo/detalle-50-zonas.mjs.
 E.pieza('personas-patio', 'personas', 'decorativo', 'Personas decorativas.', poligono=anillo(pl.convex_hull), huecos=[[k.x, k.y, 1.2]], cuantas=14, semilla=31)
 frente = E.croquis['038']; 
 E.pieza('personas-frente', 'personas', 'decorativo', 'Personas decorativas.', poligono=anillo(mayor(E.croquis['060'].buffer(5).difference(E.croquis['060'].buffer(1.2)).difference(masa.buffer(1)).intersection(E.predio.buffer(-1)))), cuantas=8, semilla=32)
@@ -74,7 +75,6 @@ E.barda = {'alto': 2.6, 'reja': {'color': '#8a2432', 'murete': 0.5}, 'supuesto':
 c = np.array(s.exterior.coords)[:4]; lados = [(c[i], c[(i + 1) % 4]) for i in range(4)]
 a, b = min((l for l in lados if np.hypot(*(l[1] - l[0])) < 20), key=lambda l: (l[0] + l[1])[0])
 m = (a + b) / 2; d = (b - a) / np.hypot(*(b - a)); n = np.array([-d[1], d[0]]); n = n if n[0] < 0 else -n
-E.piezas[[p['id'] for p in E.piezas].index('rotulo-eseo')].update(p=[r2(m[0] + n[0] * 0.35), r2(m[1] + n[1] * 0.35)], giroY=r2(math.atan2(n[0], n[1])))
 E.guardar('Planta de conjunto oficial de la ESEO (División de Infraestructura Física del IPN, marzo de 2019, eseo.ipn.mx), ajustada a las huellas de OpenStreetMap. Las claves son las del plano.',
           croquis={'035': {'detalle': 'Dos juegos marcados sobre el mismo piso. Contorno de OpenStreetMap.'}}, abiertas=('techumbre-estacionamiento',),
           fuentes={

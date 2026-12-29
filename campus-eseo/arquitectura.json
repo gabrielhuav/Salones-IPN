@@ -1125,21 +1125,6 @@
    "color": "#aab1b4"
   },
   {
-   "id": "rotulo-eseo",
-   "tipo": "rotulo",
-   "certeza": "aproximado",
-   "fuente": "Rótulo de orientación; no reproduce emblemas.",
-   "texto": "ESEO",
-   "p": [
-    -29.93,
-    17.37
-   ],
-   "y": 11.9,
-   "ancho": 7,
-   "giroY": -1.73,
-   "color": "#741d3c"
-  },
-  {
    "id": "personas-patio",
    "tipo": "personas",
    "certeza": "decorativo",

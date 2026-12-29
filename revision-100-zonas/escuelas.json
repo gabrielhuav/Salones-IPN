@@ -393,5 +393,65 @@
         "radio": 20
       }
     ]
+  },
+  "EME": {
+    "nombre": "ESM Santo Tomás",
+    "carpeta": "campus-esm",
+    "importantes": [
+      {
+        "nombre": "Entrada de Gobierno",
+        "centro": [
+          -74,
+          18
+        ],
+        "radio": 16
+      },
+      {
+        "nombre": "Auditorio y jardín",
+        "centro": [
+          0,
+          -10
+        ],
+        "radio": 20
+      },
+      {
+        "nombre": "Entrada principal",
+        "centro": [
+          -100,
+          53
+        ],
+        "radio": 9
+      }
+    ]
+  },
+  "EEO": {
+    "nombre": "ESEO Santo Tomás",
+    "carpeta": "campus-eseo",
+    "importantes": [
+      {
+        "nombre": "Frente de Gobierno",
+        "centro": [
+          -16,
+          28
+        ],
+        "radio": 18
+      },
+      {
+        "nombre": "Acceso",
+        "centro": [
+          -46,
+          42
+        ],
+        "radio": 9
+      },
+      {
+        "nombre": "Kiosco y canchas",
+        "centro": [
+          42,
+          -6
+        ],
+        "radio": 14
+      }
+    ]
   }
 }

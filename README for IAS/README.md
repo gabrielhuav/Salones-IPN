@@ -85,7 +85,7 @@ node verificar-planteles-ipn.mjs
 node campus-zacatenco/verificar-rutas.mjs
 node generador-planteles/zonas-moviles.mjs --comprobar
 node generador-planteles/contraste-zonas.mjs --comprobar
-node revision-100-zonas/registro.mjs ESC EQE EMZ EIT EFM EIA ENZ UPM ECS ENS --comprobar
+node revision-100-zonas/registro.mjs ESC EQE EMZ EIT EFM EIA ENZ UPM ECS ENS EME EEO --comprobar
 node sitio-web/construir.mjs
 node sitio-web/verificar.mjs
 ```
@@ -106,6 +106,8 @@ La lista completa está en [ci.yml](../.github/workflows/ci.yml).
 | UPIEM | 124 zonas. Satélite: 117 visibles, 7 parciales. Street View: 3 visibles y 3 parciales. 0 con pendientes. | [Atlas](../revision-100-zonas/upm/index.html) |
 | ESCA Santo Tomás | 148 zonas. Satélite: 126 visibles, 22 parciales. Street View: sin cobertura. 26 con pendientes. | [Atlas](../revision-100-zonas/ecs/index.html) |
 | ENCB Santo Tomás | 124 zonas. Satélite: 98 visibles, 26 parciales. Street View: sin cobertura. 19 con pendientes. | [Atlas](../revision-100-zonas/ens/index.html) |
+| ESM Santo Tomás | 133 zonas. Satélite: 102 visibles, 31 parciales. Street View: sin cobertura. 6 con pendientes. | [Atlas](../revision-100-zonas/eme/index.html) |
+| ESEO Santo Tomás | 175 zonas. Satélite: 149 visibles, 26 parciales. Street View: sin cobertura. 24 con pendientes. | [Atlas](../revision-100-zonas/eeo/index.html) |
 
 ### Pendientes de ESCOM
 
@@ -143,3 +145,9 @@ La lista completa está en [ci.yml](../.github/workflows/ci.yml).
 - ESCA: falta confirmar la altura de las dos torres de escalera junto a A y B, y el lugar de la caseta redonda.
 - ENCB: en una foto los edificios 4 y 6 parecen tener dos niveles y no tres; el cuerpo circular del patio parece un quiosco bajo.
 - ENCB: falta medir la rampa diagonal del patio y el muro curvo del edificio 12, y saber qué es la losa clara junto a Ferrocarril de Cuernavaca.
+
+### Pendientes de ESM y ESEO
+
+- ESM: el plano dibuja siete aulas prefabricadas 61 y en satélite se cuentan cuatro o cinco; Cirugía parece tener techo liso.
+- ESEO: la cancha chica se ve con borde rojizo y la cubierta de la Biblioteca no se distingue desde arriba.
+- ESEO: el mural se dibuja sólo con manchas de color, para no copiar la obra.
