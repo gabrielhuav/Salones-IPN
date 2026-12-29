@@ -1,0 +1,44 @@
+{
+ "consulta": "2026-12-29",
+ "satelite": {
+  "imagen": "Airbus, 2026, en Google Maps",
+  "alto_m": 127,
+  "vistas": {
+   "S1": [
+    19.51225,
+    -99.1378
+   ],
+   "S2": [
+    19.51155,
+    -99.1384
+   ],
+   "S3": [
+    19.51338,
+    -99.1381
+   ]
+  },
+  "nota": "Cada vista abarca 127 m."
+ },
+ "calle": {
+  "C1": {
+   "punto": [
+    19.511075,
+    -99.1388443
+   ],
+   "rumbo": 35,
+   "fecha": "2025-01",
+   "tipo": "Street View"
+  }
+ },
+ "sin_cobertura": [],
+ "nota": "Street View frente a la entrada de Guillermo Massieu. Hacia adentro tapan la reja y los árboles.",
+ "fotos": [
+  {
+   "sitio": "Bing Imágenes",
+   "busqueda": "ENMyH IPN Escuela Nacional de Medicina y Homeopatía edificio fachada",
+   "fecha": "2026-12-29",
+   "se_vio": "Edificio A con sus bandas y torres redondas, edificios blancos con franja azul, Gimnasio y entrada",
+   "uso": "sólo para mirar; no se guardan"
+  }
+ ]
+}

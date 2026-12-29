@@ -437,16 +437,6 @@
    "id": "cancha-basquet",
    "en": [-42, -50],
    "motivo": "El plano dibuja basquetbol donde OSM marca tenis; se conserva OSM."
-  },
-  {
-   "id": "techumbre-cancha",
-   "en": [-42, -50],
-   "motivo": "Microsoft detecta 415 m² techados sobre esa cancha: confirmar en sitio."
-  },
-  {
-   "id": "fachada-a",
-   "en": [50, 50],
-   "motivo": "Sin foto de la fachada del edificio A."
   }
  ],
  "accesos": [
@@ -500,7 +490,8 @@
     [914, 240],
     [905, 215],
     [885, 203]
-   ]
+   ],
+   "color": "#7d7a79"
   },
   {
    "id": "jardin-acceso",
@@ -612,9 +603,9 @@
    "arista": [0, 1],
    "fondo": 3,
    "n": 4,
-   "ancho": 1.6,
-   "alto": 1.5,
-   "color": "#8d2f2c",
+   "ancho": 0.8,
+   "alto": 0.9,
+   "color": "#6b5a55",
    "fuente": "Foto oficial: cuatro remates sobre la cubierta del gimnasio"
   }
  ],
@@ -629,5 +620,10 @@
    "fuente": "Foto oficial del gimnasio: letras grises sobre el muro alto sin ventanas"
   }
  ],
- "giroBancas": 0.9
+ "giroBancas": 0.9,
+ "tonosSuperficies": {
+  "way/363530340": "#a8a194",
+  "way/418851025": "#77736f",
+  "way/418851026": "#75716e"
+ }
 }

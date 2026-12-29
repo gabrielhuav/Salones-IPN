@@ -27,6 +27,7 @@
    "id": "plaza-cafeteria",
    "tipo": "plaza",
    "nombre": "Plazoleta de la cafetería",
+   "color": "#7d7a79",
    "nota": "plano oficial de la ENMyH",
    "poligono": [
     [26.4, -4.11],
@@ -627,12 +628,12 @@
    "forma": "caja",
    "x": -58.99,
    "z": 66.21,
-   "ancho": 1.6,
+   "ancho": 0.8,
    "fondo": 23.93,
    "base": 6.8,
-   "alto": 1.5,
+   "alto": 0.9,
    "giro": 0.6209416964671566,
-   "color": "#8d2f2c",
+   "color": "#6b5a55",
    "fuente": "Foto oficial: cuatro remates sobre la cubierta del gimnasio"
   },
   {
@@ -640,12 +641,12 @@
    "forma": "caja",
    "x": -53.18,
    "z": 70.36,
-   "ancho": 1.6,
+   "ancho": 0.8,
    "fondo": 23.93,
    "base": 6.8,
-   "alto": 1.5,
+   "alto": 0.9,
    "giro": 0.6209416964671566,
-   "color": "#8d2f2c",
+   "color": "#6b5a55",
    "fuente": "Foto oficial: cuatro remates sobre la cubierta del gimnasio"
   },
   {
@@ -653,12 +654,12 @@
    "forma": "caja",
    "x": -47.38,
    "z": 74.52,
-   "ancho": 1.6,
+   "ancho": 0.8,
    "fondo": 23.93,
    "base": 6.8,
-   "alto": 1.5,
+   "alto": 0.9,
    "giro": 0.6209416964671566,
-   "color": "#8d2f2c",
+   "color": "#6b5a55",
    "fuente": "Foto oficial: cuatro remates sobre la cubierta del gimnasio"
   },
   {
@@ -666,12 +667,12 @@
    "forma": "caja",
    "x": -41.57,
    "z": 78.67,
-   "ancho": 1.6,
+   "ancho": 0.8,
    "fondo": 23.93,
    "base": 6.8,
-   "alto": 1.5,
+   "alto": 0.9,
    "giro": 0.6209416964671566,
-   "color": "#8d2f2c",
+   "color": "#6b5a55",
    "fuente": "Foto oficial: cuatro remates sobre la cubierta del gimnasio"
   }
  ]

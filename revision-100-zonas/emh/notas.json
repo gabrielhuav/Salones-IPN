@@ -1,0 +1,226 @@
+{
+ "edificios": {
+  "aulas-22-23": [
+   "Aula provisional de techo rojo.",
+   "El tono se ajustó."
+  ],
+  "aulas-24-25": [
+   "Aula provisional de techo rojo.",
+   "El tono se ajustó."
+  ],
+  "aulas-26-27": [
+   "Aula provisional de techo rojo.",
+   "El tono se ajustó."
+  ],
+  "aulas-28-29": [
+   "Aula provisional de techo rojo.",
+   "El tono se ajustó."
+  ],
+  "aulas-30": [
+   "Aula provisional de techo rojo.",
+   "El tono se ajustó."
+  ],
+  "aulas-31": [
+   "Aula provisional de techo rojo.",
+   "El tono se ajustó."
+  ],
+  "aulas-32": [
+   "Aula provisional de techo rojo.",
+   "El tono se ajustó."
+  ],
+  "policia-1": [
+   "Cuerpo de la Policía Bancaria: techo rojizo, medio tapado por árboles.",
+   "El tono se ajustó."
+  ],
+  "policia-2": [
+   "Cuerpo de la Policía Bancaria: techo rojizo, medio tapado por árboles.",
+   "El tono se ajustó."
+  ],
+  "policia-3": [
+   "Cuerpo de la Policía Bancaria: techo rojizo, medio tapado por árboles.",
+   "El tono se ajustó."
+  ],
+  "almacen": [
+   "Almacén chico junto a la Farmacia, medio tapado.",
+   "Sin cambio."
+  ],
+  "bioterio": [
+   "Bioterio en el lindero oriente, bajo árboles.",
+   "Sin cambio."
+  ],
+  "bombas": [
+   "Cuarto chico junto al Gimnasio.",
+   "Sin cambio."
+  ],
+  "caseta-1": [
+   "Caseta de la entrada de autos.",
+   "Sin cambio."
+  ],
+  "caseta-2": [
+   "Caseta de la entrada sur.",
+   "Sin cambio."
+  ],
+  "mantenimiento": [
+   "Construcción chica junto a la cancha, medio tapada.",
+   "Sin cambio."
+  ],
+  "biblioteca": [
+   "Biblioteca: techo pardo con una cubierta de cuatro aguas al centro.",
+   "Cubierta rehecha a cuatro aguas; antes salía plana y naranja."
+  ],
+  "cafeteria": [
+   "Cafetería: láminas claras de varios tamaños.",
+   "El tono se ajustó. Pendiente: su contorno se ve más irregular que en el modelo."
+  ],
+  "edificio-a": [
+   "Edificio A: tres niveles de concreto beige con bandas voladas, planta baja morada y dos torres redondas con platos; azotea parda al poniente y roja al oriente (fotos y satélite).",
+   "Fachada rehecha con las bandas, la planta baja morada y las dos torres; azotea en dos colores."
+  ],
+  "farmacia": [
+   "Farmacia: techo rojo.",
+   "El tono se ajustó."
+  ],
+  "gimnasio": [
+   "Gimnasio: cinco pliegues con extractores en cuadrícula; muro blanco con las siglas.",
+   "Se añadieron los extractores y las juntas; el tono se ajustó."
+  ],
+  "gobierno": [
+   "Gobierno: techo pardo con un patio cuadrado y una parte roja; muros blancos con franja azul.",
+   "Se añadieron el patio y la parte roja; el tono se ajustó. Pendiente: el patio se marca sobre la azotea, sin abrirlo."
+  ],
+  "laboratorios": [
+   "Laboratorios: techo pardo; muros blancos con franja azul.",
+   "El techo salía naranja; el tono se ajustó."
+  ],
+  "posgrado": [
+   "Posgrado: techo pardo con equipos; muros blancos con franja azul.",
+   "El techo salía naranja; el tono se ajustó."
+  ]
+ },
+ "caminos": [],
+ "superficies": {
+  "estacionamiento": [
+   "Asfalto gris con cajones amarillos.",
+   "El piso salía claro; el tono se ajustó."
+  ]
+ },
+ "lugares": [
+  {
+   "punto": [
+    -42,
+    -50
+   ],
+   "poligono": [
+    [
+     -58,
+     -46
+    ],
+    [
+     -38,
+     -64
+    ],
+    [
+     -27,
+     -52
+    ],
+    [
+     -46,
+     -35
+    ]
+   ],
+   "nota": [
+    "Cancha de concreto gris, sin techo.",
+    "El tono se ajustó y se confirmó que no tiene techo."
+   ]
+  },
+  {
+   "punto": [
+    -13,
+    -2
+   ],
+   "nota": [
+    "Campo de futbol de pasto con partes secas.",
+    "Sin cambio."
+   ]
+  },
+  {
+   "punto": [
+    40,
+    18
+   ],
+   "nota": [
+    "Plazoleta de concreto oscuro con árboles redondos.",
+    "El tono se ajustó."
+   ]
+  },
+  {
+   "punto": [
+    76,
+    38
+   ],
+   "poligono": [
+    [
+     60,
+     48
+    ],
+    [
+     72,
+     28
+    ],
+    [
+     84,
+     24
+    ],
+    [
+     93,
+     34
+    ],
+    [
+     80,
+     52
+    ],
+    [
+     68,
+     54
+    ]
+   ],
+   "nota": [
+    "Seis módulos blancos de un nivel, en dos filas, entre la cafetería y el Edificio A.",
+    "Se añadieron los seis módulos. Pendiente: falta saber su uso."
+   ]
+  },
+  {
+   "punto": [
+    -92,
+    155
+   ],
+   "nota": [
+    "Entrada con reja guinda y muro blanco con el nombre de la escuela (Street View y fotos).",
+    "Se añadió el muro blanco con el nombre."
+   ]
+  }
+ ],
+ "arbolado": "Copas densas: el suelo casi no se ve desde arriba.",
+ "arboles": "Árboles sueltos sobre pasto o tierra.",
+ "claro": "Suelo despejado: pasto, andador o pavimento, sin construcciones.",
+ "calle": [
+  {
+   "punto": [
+    -92,
+    153
+   ],
+   "radio": 10,
+   "vista": "C1",
+   "estado": "visible"
+  },
+  {
+   "punto": [
+    -75,
+    162
+   ],
+   "radio": 11,
+   "vista": "C1"
+  }
+ ],
+ "zonas": {}
+}
