@@ -771,5 +771,97 @@
     "radio": 14
    }
   ]
+ },
+ "UPB": {
+  "nombre": "UPIBI",
+  "carpeta": "campus-upibi",
+  "importantes": [
+   {
+    "nombre": "Entrada de Acueducto",
+    "centro": [
+     111,
+     -280
+    ],
+    "radio": 14
+   },
+   {
+    "nombre": "Gobierno",
+    "centro": [
+     119,
+     -224
+    ],
+    "radio": 24
+   },
+   {
+    "nombre": "Patio de mesas",
+    "centro": [
+     51,
+     -176
+    ],
+    "radio": 14
+   },
+   {
+    "nombre": "Planta Piloto",
+    "centro": [
+     -19,
+     -98
+    ],
+    "radio": 20
+   },
+   {
+    "nombre": "Canchas",
+    "centro": [
+     112,
+     115
+    ],
+    "radio": 20
+   }
+  ]
+ },
+ "UPC": {
+  "nombre": "UPIICSA",
+  "carpeta": "campus-upiicsa",
+  "importantes": [
+   {
+    "nombre": "Explanada principal",
+    "centro": [
+     22,
+     -42
+    ],
+    "radio": 24
+   },
+   {
+    "nombre": "Acceso de avenida Té",
+    "centro": [
+     18,
+     14
+    ],
+    "radio": 14
+   },
+   {
+    "nombre": "Actividades Culturales",
+    "centro": [
+     93,
+     -40
+    ],
+    "radio": 24
+   },
+   {
+    "nombre": "Gobierno",
+    "centro": [
+     -31,
+     -58
+    ],
+    "radio": 18
+   },
+   {
+    "nombre": "Canchas",
+    "centro": [
+     232,
+     -20
+    ],
+    "radio": 22
+   }
+  ]
  }
 }

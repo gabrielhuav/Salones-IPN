@@ -85,7 +85,7 @@ node verificar-planteles-ipn.mjs
 node campus-zacatenco/verificar-rutas.mjs
 node generador-planteles/zonas-moviles.mjs --comprobar
 node generador-planteles/contraste-zonas.mjs --comprobar
-node revision-100-zonas/registro.mjs ESC EQE EMZ EIT EFM EIA ENZ UPM ECS ENS EME EEO ESN CST ETI ETU EMH EBA EMT EAZ ECU --comprobar
+node revision-100-zonas/registro.mjs ESC EQE EMZ EIT EFM EIA ENZ UPM ECS ENS EME EEO ESN CST ETI ETU EMH EBA EMT EAZ ECU UPB UPC --comprobar
 node sitio-web/construir.mjs
 node sitio-web/verificar.mjs
 ```
@@ -117,6 +117,8 @@ La lista completa está en [ci.yml](../.github/workflows/ci.yml).
 | ESIME Ticomán | 133 zonas. Satélite: 129 visibles, 4 parciales. Street View: 1 visibles y 1 parciales. 29 con pendientes. | [Atlas](../revision-100-zonas/emt/index.html) |
 | ESIME Azcapotzalco | 118 zonas. Satélite: 115 visibles, 3 parciales. Street View: 2 visibles y 4 parciales. 13 con pendientes. | [Atlas](../revision-100-zonas/eaz/index.html) |
 | ESIME Culhuacán | 127 zonas. Satélite: 126 visibles, 1 parciales. Street View: 1 visibles y 4 parciales. 16 con pendientes. | [Atlas](../revision-100-zonas/ecu/index.html) |
+| UPIBI | 124 zonas. Satélite: 123 visibles, 1 parciales. Street View: 1 visibles y 3 parciales. 11 con pendientes. | [Atlas](../revision-100-zonas/upb/index.html) |
+| UPIICSA | 136 zonas. Satélite: 135 visibles, 1 parciales. Street View: 1 visibles y 6 parciales. 19 con pendientes. | [Atlas](../revision-100-zonas/upc/index.html) |
 
 ### Pendientes de ESCOM
 
@@ -183,3 +185,10 @@ Resuelto con la palabra de Gabriel el 29 de diciembre de 2026: el puente del Edi
 - ESIME Azcapotzalco: la construcción `osm-way-353889874`, al sur del Edificio 1, no se ve bajo los árboles y sólo la marca OpenStreetMap; la base de la torre se ve unos 10 m más al sur; falta confirmar dónde están las letras del jardín y de quién son las construcciones al sur de posgrado.
 - ESIME Culhuacán: fachadas norte y oriente de Gobierno, lugar exacto de las letras de la plaza y uso de cuatro construcciones chicas.
 - Azcapotzalco se dibuja en `generador-planteles/detalle-esime-azcapotzalco.js`, que reemplaza el grupo de cada edificio: en su `detalle-50-zonas.mjs` las piezas no llevan `edificio`. Culhuacán se dibuja desde `campus-esime-culhuacan/detalle/` (correr `construir-detalle.mjs` antes de la maqueta).
+
+### Pendientes de UPIBI y UPIICSA
+
+- UPIBI: la curva de los muros blancos de la entrada, el número de cipreses y las fachadas del CIIEMAD, sin foto.
+- UPIBI: las rayas amarillas del estacionamiento norte y el uso de las construcciones chicas del CIIEMAD.
+- UPIICSA: la explanada exterior de avenida Té y su barandal rojo quedan fuera del predio y no se dibujaron.
+- UPIICSA: el alto de los dientes de la cubierta de Laboratorios Pesados y las marcas de la cancha de futbol rápido, tapada por árboles.
