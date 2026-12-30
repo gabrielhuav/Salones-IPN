@@ -1,6 +1,8 @@
 # ESCOM Zacatenco · Contraste de 100 zonas
 
-**4 de diciembre de 2026.** Los siete directorios gráficos de ESCOM permiten reconocer aulas y servicios por edificio y planta. El croquis de la Final Mexicana ICPC sitúa esos edificios entre sí y la fotografía de la sede muestra el rótulo en el dintel de Laboratorios, frente a la explanada.
+**4 de diciembre de 2026.** Los siete directorios gráficos de ESCOM permiten reconocer aulas y servicios por edificio y planta. El croquis de la Final Mexicana ICPC sitúa esos edificios entre sí y la fotografía de la sede muestra Laboratorios frente a la explanada.
+
+> **29 de diciembre de 2026.** El rótulo del dintel se retiró del modelo. Las fotos de 2019, 2024, 2025 y 2026 que se miraron muestran la fachada sin letras. La zona 090 y «Cambio en el modelo» se conservan como registro de la revisión del 4 de diciembre. [Explanada vigente](FUENTES.md#explanada-29-de-diciembre-de-2026).
 
 ### Qué se pudo ver en Google Maps
 

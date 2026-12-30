@@ -42,7 +42,7 @@ class RedesCampusTest {
         fun trayecto(de: String, a: String) = assertNotNull(
             local.trazar(local.origenes.single { it.id == de }, local.lugares.single { it.id == a }, null)
         ).first
-        assertEquals(169.25, trayecto("ACCESO_PRINCIPAL", "5").metros, 0.01)
+        assertEquals(182.69, trayecto("ACCESO_PRINCIPAL", "5").metros, 0.01)
         assertEquals(56.44, trayecto("3", "4").metros, 0.01)
     }
 

@@ -361,12 +361,12 @@
     -38.16
    ],
    "edificado": 0.02,
-   "arboles": 3,
+   "arboles": 2,
    "autos": 0,
    "hay": [
     "Edificio E, Gobierno",
     "Área verde",
-    "3 árboles",
+    "2 árboles",
     "barda"
    ],
    "hecho": [
@@ -1208,17 +1208,15 @@
     15.36
    ],
    "edificado": 0.01,
-   "arboles": 2,
+   "arboles": 0,
    "autos": 0,
    "hay": [
     "Cancha 2 de la explanada",
-    "Área verde",
-    "2 árboles"
+    "Área verde"
    ],
    "hecho": [
     "cancha con sus líneas",
-    "césped",
-    "copas con altura medida"
+    "césped"
    ],
    "fuentes": [
     "OSM",

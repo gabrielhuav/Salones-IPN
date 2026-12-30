@@ -1,0 +1,21 @@
+{
+  "escuela": "ESIME Zacatenco",
+  "base": 100,
+  "zonas": 121,
+  "satelite": {
+    "visible": 115,
+    "parcial": 6,
+    "dudosa": 0,
+    "sin cobertura": 0
+  },
+  "street_view": {
+    "visible": 2,
+    "parcial": 3,
+    "dudosa": 0,
+    "sin cobertura": 116
+  },
+  "corregidas": 86,
+  "corregidas_forma": 16,
+  "corregidas_solo_tono": 70,
+  "pendientes": 4
+}

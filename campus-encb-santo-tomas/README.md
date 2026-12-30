@@ -13,6 +13,8 @@ Escuela Nacional de Ciencias Biológicas del IPN, Unidad Lázaro Cárdenas, en P
 | [huellas-plano.json](huellas-plano.json) | Lo medido sobre el plano oficial. |
 | [arquitectura.json](arquitectura.json) | Piezas propias, con su certeza. |
 
+La [revisión de 124 zonas](../revision-100-zonas/ens/registro.csv) del 29 de diciembre de 2026 comparó el modelo con la vista satelital de Google Maps y con Street View donde lo hay, sólo para mirar. La estructura blanca de tubos, la entrada y los techos siguen fotos públicas y la vista satelital, con medidas estimadas.
+
 ## Qué es aproximado
 
 - **Niveles.** Sólo constan los de los edificios 4, 6 y 37. Los demás son una estimación y falta verlos en sitio.

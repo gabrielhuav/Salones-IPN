@@ -69,7 +69,7 @@ En **Explorar por zonas**, **Ver las 50 zonas** muestra los números sobre el mo
 
 [zonas-visor.mjs](zonas-visor.mjs) cruza la geometría vigente con las fichas de revisión. Cada ficha muestra los identificadores de las construcciones que tocan la zona. Una construcción puede ocupar varias zonas. La superficie se refiere al modelo y las copas estimadas sólo se cuentan cuando existen puntos de arbolado observado.
 
-- Se usan los polígonos guardados o, en seis escuelas de Zacatenco, las diez franjas y sus cortes transversales. En CICS Milpa Alta se usa el rectángulo ilustrativo de su registro.
+- Se usan los polígonos guardados o, en seis escuelas de Zacatenco, las diez franjas y sus cortes transversales. En CICS Milpa Alta se usa el rectángulo de trabajo de su registro.
 - UPIICSA reparte el predio por cercanía a los centros de revisión. En UPIBI, UPIITA y ESIME Culhuacán se estiman límites con el mismo método a partir de los puntos de revisión, el centro de cada ficha o las piezas del grupo.
 - En ESIME Zacatenco, al excluir la ESIT, Z05 perdió su superficie. Z04 y Z05 se reparten el último tramo de la primera fila dentro del límite actual. El resto de la retícula conserva su orden.
 - En ESIME Azcapotzalco y ESIME Ticomán varias celdas históricas quedaban fuera. Las zonas de consulta V01 a V50 tienen igual superficie e indican las celdas Z que tocan. El edificio G de ESIME Ticomán y el CAE de UPIITA se muestran en el modelo fuera del contorno utilizado para las zonas.
@@ -81,6 +81,16 @@ El [control de zonas](control-zonas.js) proyecta los polígonos en una capa SVG 
 Gradle copia los archivos de cada `campus-<slug>/` a `assets/campus/<slug>/` (ver `app-kmp/androidApp/build.gradle.kts`). El enum `Unidad` de `Tema.kt` registra nombre, color, carpeta, centro y radio. El centro es el origen de `maqueta.json`; el radio, la distancia a la esquina más lejana del predio.
 
 `node generador-planteles/zonas-moviles.mjs` genera [zonas-moviles.json](zonas-moviles.json). El índice reúne 50 sectores de cada uno de los 33 mapas en metros del GLB, con su ID, nombre, punto de etiqueta y polígonos. Para las 29 maquetas comunes reutiliza el mismo catálogo del visor. Para ESCOM utiliza [los sectores del visor](../campus-escom/sectores-escom.js), para UPIIH los límites de cada ficha de la maqueta y para UPIIP y UPIIT los contornos guardados en sus registros. Se comprueba con `node generador-planteles/zonas-moviles.mjs --comprobar`.
+
+## Rejas, puertas y vigilancia
+
+Las 32 escuelas y el conjunto usan la reja de la foto «Rejas remodeladas» del IPN (28 de diciembre de 2026): postes guinda, murete blanco y las siglas IPN pintadas sobre los postes. Las medidas se estimaron en la foto.
+
+- `accesos-ipn.js` dibuja reja, puertas, casetas, plumas, vigilantes, trolebús y Metro. Lo comparten el visor de planteles, ESCOM, UPIIH, UPIIP y UPIIT. Las piezas se repiten como nodos de una misma malla para que el GLB pese poco.
+- `puertas-ipn.mjs` pone una puerta abierta en cada vano por donde ya pasaba un camino. No abre pasos nuevos ni mueve edificios. Las columnas y las hojas quedan fuera del paso de los caminos: si no caben, el vano se deja abierto sin hojas. Casetas, plumas y vigilantes sólo entran donde caben. Una puerta es `documentada` si su acceso tiene fuente; si no, `aproximada`.
+- `revisar-puertas.mjs` comprueba que ninguna pieza atraviese otra. Con `--ajustar` anota los choques en `puertas-obstaculos.json`; después se repite `construir-maqueta.mjs`.
+
+Las puertas abiertas no indican horarios y los vigilantes son figuras ilustrativas.
 
 ## Límites
 
@@ -142,7 +152,7 @@ Un plantel sin huellas de OSM puede tener su propio `construir.mjs`. Se registra
 - `edificios[].fachada` y `edificios[].base`: tipo de fachada (`paneles` o `modulo`) y altura de desplante.
 - `arquitectura.grupos`: piezas sueltas con su nota, su fuente y su `certeza` (documentado, foto o ilustrativo).
 
-El primero es [CICS Milpa Alta](../campus-cics-milpa-alta/README.md), con posiciones aproximadas.
+El primero es [CICS Milpa Alta](../campus-cics-milpa-alta/README.md), con huellas de datos abiertos y exteriores aproximados.
 
 ## Planteles sin Overpass ni imagen aérea
 

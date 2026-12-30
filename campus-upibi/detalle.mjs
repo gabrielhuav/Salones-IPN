@@ -23,10 +23,10 @@ const PATIOS = {
 };
 
 const C = {
-  rojo: '#a9503f', rojoClaro: '#c4705c', concreto: '#d3cbbb', concretoOscuro: '#8f8578', beige: '#e2d7c3', blanco: '#f1ede4', vidrio: '#566877', vidrioClaro: '#7d97a3',
+  rojo: '#934a3e', rojoClaro: '#8a5148', concreto: '#d3cbbb', concretoOscuro: '#8f8578', beige: '#e2d7c3', blanco: '#f1ede4', vidrio: '#566877', vidrioClaro: '#7d97a3',
   aluminio: '#c7cbce', zocalo: '#a9a192', guinda: '#6f2b3b', puerta: '#33424d', acero: '#5d666c', lamina: '#eceeea', verdeTecho: '#3f5a50',
-  asfalto: '#8d8f8c', adoquin: '#b07a63', losaClara: '#cfccc0', raya: '#f4f1e6', guarnicion: '#dcdad0', tezontle: '#b8674b', pastoSeco: '#bfc08a', pasto: '#a3c27f', matorral: '#aaa273', tierra: '#cdb58c',
-  azul: '#4c70a8', borde: '#b4685a', verdeCancha: '#4f8f6c', madera: '#94643f', mesa: '#d8d5cb', seto: '#4f7a43', agua: '#7fa9b5',
+  asfalto: '#8d8f8c', adoquin: '#786157', losaClara: '#cfccc0', raya: '#f4f1e6', guarnicion: '#dcdad0', tezontle: '#83695c', pastoSeco: '#8d945c', pasto: '#a3c27f', matorral: '#616c4d', tierra: '#cdb58c',
+  azul: '#616e9b', borde: '#93594f', verdeCancha: '#5b8f90', pastoPista: '#8c8759', lamina_gris: '#908e88', madera: '#94643f', mesa: '#d8d5cb', seto: '#4f7a43', agua: '#7fa9b5',
 };
 
 export function detallar(maqueta) {
@@ -182,6 +182,8 @@ export function detallar(maqueta) {
       } else if (L > 40) { puerta(t, m, 3, 2.5); puerta(t, m - 14, 1.8, 2.4, false); }
       else puerta(t, m, 2.2, 2.4, false);
     }
+    // Paño de impermeabilizante más vivo en la mitad sur de la azotea (vista satelital, contorno aproximado).
+    deEdificio(id, 'Impermeabilizante_nuevo', '#b9523f', {sinSombra: true, nota: 'Paño de impermeabilizante más vivo que el resto: visto desde arriba; contorno aproximado.'}).losas.push({p: [[118.6, -222.4], [126, -222.6], [143.2, -209.4], [137.6, -202.9]], y: 6.86});
     // Azotea: banda acristalada central, pretiles y equipos del extremo noroeste (Esri).
     const vid = [[122, -236.5], [130.5, -230], [120, -218], [111.5, -224.5]], y0 = 6.8, cara = deEdificio(id, 'Techo_vidriado', C.verdeTecho, {rugosidad: 0.2, metal: 0.3, nota: 'Techo oscuro de estructura espacial sobre la parte central: visto en la imagen aérea y en fotos.'}), mr = deEdificio(id, 'Techo_vidriado_retícula', C.aluminio, {rugosidad: 0.5, metal: 0.4});
     const alt = 1.5; vid.forEach((a, i) => { const b = vid[(i + 1) % 4]; cara.caras.push([[a[0], y0, a[1]], [b[0], y0, b[1]], [b[0], y0 + alt, b[1]], [a[0], y0 + alt, a[1]]]); });
@@ -218,9 +220,11 @@ export function detallar(maqueta) {
     const g = Number(Math.atan2(v[1], v[0]).toFixed(4));
     for (const a of [a0, a1]) for (let b = b0 + 3; b < b1 - 1; b += 6) { const p = cinta(a, b, 0); vn.cajas.push([p[0], p[2], 4.6, 0.16, 7.35, 0.95, g]); }
     const nerv = deEdificio(id, 'Nave_nervaduras', C.rojo);
-    for (let b = b0; b <= b1; b += 2.42) nerv.tubos.push([...q(a0 - 0.5, b, ya - 0.05), ...q(am, b, yc + 0.05), 0.12], [...q(a1 + 0.5, b, ya - 0.05), ...q(am, b, yc + 0.05), 0.12]);
+    // Franjas claras transversales en las dos aguas, vistas en la vista satelital (diciembre de 2026); número y ancho aproximados.
+    const fr = deEdificio(id, 'Nave_franjas_claras', '#c9b3ab', {dosCaras: true, rugosidad: 0.5, nota: 'Franjas claras transversales en las dos aguas de la nave: vistas desde arriba; número y ancho aproximados.'});
+    for (let b = b0 + 1.4; b < b1 - 1; b += 2.85) for (const e of [a0 - 0.2, a1 + 0.2]) fr.caras.push([q(e, b, ya + 0.02), q(e, b + 1.25, ya + 0.02), q(am, b + 1.25, yc + 0.06), q(am, b, yc + 0.06)]);
     nerv.tubos.push([...q(am, b0 - 0.6, yc + 0.08), ...q(am, b1 + 0.6, yc + 0.08), 0.3]);
-    const luz = deEdificio(id, 'Lucernario', '#eef0ea', {rugosidad: 0.35, nota: 'Franja clara de la cumbrera vista en la imagen aérea.'}); for (const s of [-1, 1]) luz.caras.push([q(am - 0.2, 10, yc + 0.32), q(am - 0.2, 33, yc + 0.32), q(am - 1.7 + (s > 0 ? 0 : 0.01), 33, yc - 0.02), q(am - 1.7 + (s > 0 ? 0 : 0.01), 10, yc - 0.02)]); luz.caras.pop(); luz.dosCaras = true;
+    const luz = deEdificio(id, 'Lucernario', '#8d8a84', {rugosidad: 0.35, nota: 'Franja clara de la cumbrera vista en la imagen aérea.'}); for (const s of [-1, 1]) luz.caras.push([q(am - 0.2, 10, yc + 0.32), q(am - 0.2, 33, yc + 0.32), q(am - 1.7 + (s > 0 ? 0 : 0.01), 33, yc - 0.02), q(am - 1.7 + (s > 0 ? 0 : 0.01), 10, yc - 0.02)]); luz.caras.pop(); luz.dosCaras = true;
     luz.cajas.push([...[q(am - 0.95, 10, 0)].flatMap(p => [p[0], p[2]]), 0.2, 1.6, yc - 0.45, 0.75, g], [...[q(am - 0.95, 33, 0)].flatMap(p => [p[0], p[2]]), 0.2, 1.6, yc - 0.45, 0.75, g]);
     const inst = deEdificio(id, 'Azotea_equipos', '#d9dcda');
     for (const [x, z] of [[-44, -82], [-6.5, -91], [-11.5, -92.5], [-30, -107.5], [4.5, -113]]) inst.cajas.push([x, z, 2.4, 1.5, 6.8, 1.1, g]);
@@ -349,12 +353,12 @@ export function detallar(maqueta) {
   const estadio = (x0, x1, z0, z1, r0, r1) => { const cx = (x0 + x1) / 2, a = (x1 - x0) / 2, p = []; for (let k = 0; k <= 18; k++) { const t = Math.PI + Math.PI * k / 18; p.push([cx + a * Math.cos(t), z0 + r0 + r0 * Math.sin(t)]); } for (let k = 0; k <= 18; k++) { const t = Math.PI * k / 18; p.push([cx + a * Math.cos(t), z1 - r1 + r1 * Math.sin(t)]); } return p; };
   const pistaFuera = estadio(-31, 67, 66.4, 240, 47, 43), pistaDentro = estadio(-20.4, 57.4, 76, 230, 38, 35);
   losa('pista_tezontle', C.tezontle, pistaFuera, 0.19, [pistaDentro], {nota: 'Pista de tezontle de unos 10 m de ancho, medida sobre la imagen aérea: OSM sólo traza su borde interior.'});
-  losa('jardin_campo_pista', C.pastoSeco, pistaDentro, 0.2); borde(pistaDentro, true, 'Guarnicion_pista', 0.28, 0.16);
+  losa('jardin_campo_pista', C.pastoPista, pistaDentro, 0.2); borde(pistaDentro, true, 'Guarnicion_pista', 0.28, 0.16);
   losa('jardin_sur', C.pasto, [[-28, 220], [-12, 236], [4, 243.4], [24, 243.4], [34, 241], [34, 292], [-38.6, 228.4]].filter(enPredio), 0.066);
   losa('estacionamiento_acceso_sur', C.asfalto, [[35.4, 240], [42.4, 238], [43.6, 262], [47.4, 276], [50, 282.6], [40.6, 298.6], [35.2, 293.4]], 0.09, [], {nota: 'Vialidad del acceso sur vista en la imagen aérea.'});
   borde([[35.4, 240], [35.2, 293.4]], false); borde([[42.4, 238], [43.6, 262]], false);
   // Emblema del jardín oriente: pavimento verde con estrella clara (se dibuja sin escudo).
-  const em = [130, -163]; pz('plaza_emblema', '#8fb79b', {grupo: 'Suelos_detalle', sinSombra: true, nota: 'Pavimento verde con figura clara visto en la imagen aérea; dibujo esquemático.'}).cilindros.push([...em, 4.6, 4.6, 0, 0.16, 24]);
+  const em = [130, -163]; pz('plaza_emblema', '#86a9ab', {grupo: 'Suelos_detalle', sinSombra: true, nota: 'Pavimento verde con figura clara visto en la imagen aérea; dibujo esquemático.'}).cilindros.push([...em, 4.6, 4.6, 0, 0.16, 24]);
   for (let k = 0; k < 8; k++) { const t = k * Math.PI / 4, l = k % 2 ? 2 : 3.6; pz('plaza_emblema_estrella', C.blanco, {grupo: 'Suelos_detalle', sinSombra: true}).caras.push([[em[0] + Math.cos(t - 0.5) * 0.7, 0.18, em[1] + Math.sin(t - 0.5) * 0.7], [em[0] + Math.cos(t) * l, 0.18, em[1] + Math.sin(t) * l], [em[0] + Math.cos(t + 0.5) * 0.7, 0.18, em[1] + Math.sin(t + 0.5) * 0.7]]); }
 
   // Guarniciones y eje vial de la ronda anterior: sólo fuera de los lotes que ahora tienen su propio trazo.
@@ -419,8 +423,8 @@ export function detallar(maqueta) {
   // ---------------------------------------------------------------- cubiertas, andadores techados y construcciones menores
   const G2 = 'Cubiertas_detalle';
   /** Andador techado de cubierta curva entre a y b. */
-  const andador = (a, b, w = 4.4, h = 2.7, color = C.lamina, nombre = 'Andador_techado') => {
-    const L = largoDe(a, b), u = [(b[0] - a[0]) / L, (b[1] - a[1]) / L], n = [-u[1], u[0]], c = pz(nombre, color, {grupo: G2, dosCaras: true, rugosidad: 0.6, nota: 'Cubierta curva clara vista en la imagen aérea; altura y postes aproximados.'}), po = pz('Andador_postes', C.acero, {grupo: G2, rugosidad: 0.6, metal: 0.3}), N = 6, q = (s, k) => { const t = Math.PI * k / N; return [r2(a[0] + u[0] * s - n[0] * Math.cos(t) * w / 2), r2(h + Math.sin(t) * w * 0.2), r2(a[1] + u[1] * s - n[1] * Math.cos(t) * w / 2)]; };
+  const andador = (a, b, w = 4.4, h = 2.7, color = C.lamina_gris, nombre = 'Andador_techado') => {
+    const L = largoDe(a, b), u = [(b[0] - a[0]) / L, (b[1] - a[1]) / L], n = [-u[1], u[0]], c = pz(nombre, color, {grupo: G2, dosCaras: true, rugosidad: 0.6, nota: 'Cubierta gris vista en la imagen aérea; altura y postes aproximados.'}), po = pz('Andador_postes', C.acero, {grupo: G2, rugosidad: 0.6, metal: 0.3}), N = 6, q = (s, k) => { const t = Math.PI * k / N; return [r2(a[0] + u[0] * s - n[0] * Math.cos(t) * w / 2), r2(h + Math.sin(t) * w * 0.2), r2(a[1] + u[1] * s - n[1] * Math.cos(t) * w / 2)]; };
     for (let k = 0; k < N; k++) c.caras.push([q(0, k), q(L, k), q(L, k + 1), q(0, k + 1)]);
     const m = Math.max(1, Math.round(L / 4)), g = Number(Math.atan2(u[1], u[0]).toFixed(4));
     for (let i = 0; i <= m; i++) { const s = 0.15 + (L - 0.3) * i / m; for (const e of [-1, 1]) { const x = r2(a[0] + u[0] * s + n[0] * e * (w / 2 - 0.12)), z = r2(a[1] + u[1] * s + n[1] * e * (w / 2 - 0.12)); po.cajas.push([x, z, 0.12, 0.12, 0, h + 0.05, g]); } for (let k = 0; k < N; k++) { const [c0, c1] = [q(s, k), q(s, k + 1)]; po.tubos.push([c0[0], c0[1] - 0.07, c0[2], c1[0], c1[1] - 0.07, c1[2], 0.08]); } }
@@ -489,7 +493,7 @@ export function detallar(maqueta) {
   const tramoSeto = (a, b, w, h) => { const L = largoDe(a, b); pz('Setos_detalle', C.seto, {grupo: 'Jardineria_detalle', nota: 'Setos vistos en la imagen aérea o en fotos; alto aproximado.'}).cajas.push([r2((a[0] + b[0]) / 2), r2((a[1] + b[1]) / 2), r2(L), w, 0, h, Number(Math.atan2(b[1] - a[1], b[0] - a[0]).toFixed(4))]); };
   seto([141, -184], [164, -165.4]); seto([84, -229.4], [104, -213.4]); seto([110, -209], [127, -195.4]); seto([117, -262], [148, -236.4]); seto([152, -233], [160.6, -226.4]); seto([-128.6, -8.4], [-111, 6.6]); seto([-107.4, 9.6], [-93, -7.4]); seto([101, 59.4], [150, 60.2], 0.8, 0.8);
   let sem = 20261224; const azar = () => (sem = (sem * 1664525 + 1013904223) >>> 0) / 4294967296;
-  for (let k = 0, n = 0; k < 4000 && n < 260; k++) { const p = [r2(-214 + azar() * 300), r2(-20 + azar() * 246)]; if (!dentroDe(p, desierto) || !enPredio(p) || [[-3, 0], [3, 0], [0, 3], [0, -3]].some(([a, b]) => !dentroDe([p[0] + a, p[1] + b], desierto)) || vereda.some((v, i) => i && (() => { const a = vereda[i - 1], L = largoDe(a, v), t = Math.max(0, Math.min(1, ((p[0] - a[0]) * (v[0] - a[0]) + (p[1] - a[1]) * (v[1] - a[1])) / L ** 2)); return largoDe(p, mezcla(a, v, t)) < 2.4; })())) continue; const r = 0.5 + azar() * 0.75; pz(n % 3 ? 'Matorral_seco' : 'Matorral_verde', n % 3 ? '#9b9158' : '#7f8f55', {grupo: 'Jardineria_detalle', sinSombra: true, nota: 'Matorral bajo ilustrativo: la imagen aérea muestra vegetación rala, no matas individuales.'}).cilindros.push([...p, r, r * 0.25, 0, r2(r * 0.8), 6]); n++; }
+  for (let k = 0, n = 0; k < 6000 && n < 420; k++) { const p = [r2(-214 + azar() * 300), r2(-20 + azar() * 246)]; if (!dentroDe(p, desierto) || !enPredio(p) || [[-3, 0], [3, 0], [0, 3], [0, -3]].some(([a, b]) => !dentroDe([p[0] + a, p[1] + b], desierto)) || vereda.some((v, i) => i && (() => { const a = vereda[i - 1], L = largoDe(a, v), t = Math.max(0, Math.min(1, ((p[0] - a[0]) * (v[0] - a[0]) + (p[1] - a[1]) * (v[1] - a[1])) / L ** 2)); return largoDe(p, mezcla(a, v, t)) < 2.4; })())) continue; const r = 0.5 + azar() * 0.75; pz(n % 3 ? 'Matorral_seco' : 'Matorral_verde', n % 3 ? '#566b36' : '#435a2f', {grupo: 'Jardineria_detalle', sinSombra: true, nota: 'Matorral bajo ilustrativo: la imagen aérea muestra vegetación rala, no matas individuales.'}).cilindros.push([...p, r, r * 0.25, 0, r2(r * 0.8), 6]); n++; }
 
   // ---------------------------------------------------------------- arbolado
   // Copas falsas del muestreo automático (manchas del terreno sin construir, del campo y de los autos) fuera; copas grandes que faltaban, dentro.

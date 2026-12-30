@@ -66,21 +66,6 @@ window.MAPA_IPN = {
    "detalle": "Posición aproximada, tomada del croquis oficial. plano oficial EST 2024"
   },
   {
-   "id": "punto-reunion-plaza",
-   "nombre": "Punto de reunión",
-   "tipo": "referencia",
-   "corto": "",
-   "poligono": [
-    [441, 1089],
-    [479, 1039],
-    [528, 1066],
-    [494, 1114]
-   ],
-   "altura": 0,
-   "etiqueta": [485, 1077],
-   "detalle": "Posición aproximada, tomada del croquis oficial. plano oficial EST 2024"
-  },
-  {
    "id": "estacionamiento-a",
    "nombre": "9 · Estacionamiento A, alumnos",
    "tipo": "estacionamiento",
@@ -146,13 +131,13 @@ window.MAPA_IPN = {
    "tipo": "referencia",
    "corto": "",
    "poligono": [
-    [700, 432],
-    [818, 504],
-    [791, 549],
-    [673, 477]
+    [839, 199],
+    [957, 271],
+    [918, 334],
+    [800, 262]
    ],
    "altura": 0,
-   "etiqueta": [745, 490],
+   "etiqueta": [878, 266],
    "detalle": "Posición aproximada, tomada del croquis oficial. plano oficial EST 2024"
   },
   {
@@ -161,13 +146,13 @@ window.MAPA_IPN = {
    "tipo": "referencia",
    "corto": "",
    "poligono": [
-    [732, 377],
-    [849, 449],
-    [822, 494],
-    [705, 423]
+    [795, 270],
+    [913, 342],
+    [875, 405],
+    [757, 333]
    ],
    "altura": 0,
-   "etiqueta": [777, 436],
+   "etiqueta": [835, 337],
    "detalle": "Posición aproximada, tomada del croquis oficial. plano oficial EST 2024"
   },
   {
@@ -176,28 +161,28 @@ window.MAPA_IPN = {
    "tipo": "referencia",
    "corto": "",
    "poligono": [
-    [781, 295],
-    [894, 364],
-    [856, 426],
-    [743, 357]
+    [752, 341],
+    [870, 413],
+    [831, 476],
+    [714, 404]
    ],
    "altura": 0,
-   "etiqueta": [818, 361],
+   "etiqueta": [791, 408],
    "detalle": "Posición aproximada, tomada del croquis oficial. plano oficial EST 2024"
   },
   {
-   "id": "red-1",
-   "nombre": "Cancha con red",
+   "id": "basquetbol-4",
+   "nombre": "Cancha de basquetbol 4",
    "tipo": "referencia",
    "corto": "",
    "poligono": [
-    [843, 220],
-    [912, 261],
-    [878, 318],
-    [809, 276]
+    [709, 412],
+    [827, 484],
+    [788, 547],
+    [670, 475]
    ],
    "altura": 0,
-   "etiqueta": [860, 269],
+   "etiqueta": [748, 480],
    "detalle": "Posición aproximada, tomada del croquis oficial. plano oficial EST 2024"
   },
   {

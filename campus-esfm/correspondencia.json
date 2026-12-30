@@ -1,6 +1,7 @@
 {
  "fuente": "Domicilio oficial de la ESFM y convocatoria oficial de su módulo de cafetería, que lo sitúa en la planta baja del Edificio 9; nombres de OpenStreetMap para la biblioteca, los laboratorios y la cafetería. Todas las huellas son de OSM.",
  "urlFuente": "https://www.esfm.ipn.mx/",
+ "tonos": {"estacionamiento": "#74777a", "servicio": "#7d8083"},
  "edificios": [
   {
    "azotea": "#a4675e",

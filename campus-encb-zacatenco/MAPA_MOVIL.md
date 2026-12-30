@@ -7,10 +7,12 @@ La app muestra ENCB Zacatenco en las vistas Mapa, 2D y 3D, sin rutas ni cámara 
 - **Geometría.** OpenStreetMap, por los respaldos de Politécnico Open World (construcciones al 2026-12-05; caminos al 2026-12-04); completado con Overture Maps 2026-12-16.0 (OpenStreetMap, Google Open Buildings y Microsoft ML Buildings). Las superficies con identificador «croquis/…» se colocaron a mano entre las huellas y son aproximadas. Datos de OSM, Google Open Buildings y Microsoft ML Buildings bajo ODbL 1.0, © colaboradores de OpenStreetMap. [Extracto](osm.json) · [Licencia](https://www.openstreetmap.org/copyright).
 - **Identificación.** Croquis oficial «Mapa de ubicación ENCB Zacatenco» (programa de inducción, agosto de 2026): los números del croquis se asignaron a las huellas de OSM por forma, orden y vecindad.
 - **Vegetación y suelo.** Las 189 copas candidatas y su altura salen de los mapas de altura de dosel de 1 m de Meta y World Resources Institute (CC BY 4.0), con imagen del 10 de abril de 2020. Las manchas de pasto y pavimento se estiman con Esri. Esri World Imagery (Esri, Vantor, Earthstar Geographics, GIS User Community), z19, consulta del 2026-12-27. Se midió el tono de 21 azoteas. Las demás conservan el acabado anterior. Las sombras y las copas limitan la lectura. [Datos derivados](referencia-aerea.json).
-- **Detalle.** Detalle fino de la ENCB Zacatenco por 50 zonas. Planta, niveles, plazas y bardas de OpenStreetMap; usos del croquis oficial. Las fachadas son ilustrativas: sólo se encontró una foto de la obra. Sin levantamiento de campo. [Piezas y fuente de cada una](detalle-50-zonas.json).
+- **Detalle.** Detalle fino de la ENCB Zacatenco por 50 zonas. Planta, niveles, plazas y bardas de OpenStreetMap; usos del croquis oficial. Las fachadas de los edificios 7, 14 y 15 y la entrada siguen fotos; las demás son ilustrativas. Sin levantamiento de campo. [Piezas y fuente de cada una](detalle-50-zonas.json).
 - **Alturas.** Entrepiso estimado de 3.4 m, el mismo que ESCOM. Cada construcción indica de dónde sale su número de niveles.
 - **Georreferencia.** Proyección local equirectangular con origen en 19.500128, -99.1450325. El plano y el GLB comparten el mismo encuadre. El contraste aéreo permite estimar acabados y vegetación. La precisión de las huellas depende de la cartografía de origen y falta comprobarla en campo.
 - **Cerramiento.** 19 tramos de reja con murete. [Trazos, vanos y límites de la estimación](../campus-zacatenco/FUENTES.md).
+- **Puertas.** 9 accesos con reja abierta, 9 casetas y 13 vigilantes ilustrativos; su lugar es aproximado. [Criterio](../generador-planteles/README.md#rejas-puertas-y-vigilancia).
+- **Transporte.** Trolebús Línea 8. [Fuentes y límites](../campus-zacatenco/TROLEBUS.md).
 - **Predio.** Contorno de la ENCB en OpenStreetMap (relation/18000987, 82 650 m²), que también traza bardas y puertas.
 
 [Revisión por zonas y pendientes de campo](../generador-planteles/REVISION_50_ZONAS_2026-12-27.md)
@@ -56,12 +58,10 @@ Encuadre: x de -195 a 195 m y z de -220 a 220 m respecto del origen.
 
 ## Construcciones sin identificar
 
-La maqueta dibuja 6 construcciones sin asignarles un ID del croquis. La primera columna indica la procedencia de cada huella.
+La maqueta dibuja 4 construcciones sin asignarles un ID del croquis. La primera columna indica la procedencia de cada huella.
 
 | Huella | Nombre | Niveles |
 | --- | --- | ---: |
-| `overture/49b6c9a2` | Construcción detectada, sin identificar | 1 (Estimado; huella detectada por computadora (Google Open Buildings)) |
-| `overture/87e5141e` | Construcción detectada, sin identificar | 1 (Estimado; huella detectada por computadora (Google Open Buildings)) |
 | `overture/92538017` | Construcción detectada, sin identificar | 1 (Estimado; huella detectada por computadora (Microsoft ML Buildings)) |
 | `overture/bc954f92` | Construcción detectada, sin identificar | 1 (Estimado; huella detectada por computadora (Google Open Buildings)) |
 | `overture/e0add7d1` | Construcción detectada, sin identificar | 1 (Estimado; huella detectada por computadora (Google Open Buildings)) |

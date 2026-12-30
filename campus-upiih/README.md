@@ -6,10 +6,12 @@ Para verlo, abre [Visor_UPIIH_autonomo.html](Visor_UPIIH_autonomo.html). No nece
 
 En **Explorar por zonas**, elige **Ver las 50 zonas** y toca un sector o usa las flechas. La rejilla de 10 × 5 cubre el conjunto construido. [Abrir Z01](Visor_UPIIH_autonomo.html?zona=Z01). La capa es sólo del visor y conserva las fichas de fuentes y certeza.
 
+La [revisión de 130 zonas](../revision-100-zonas/uph/registro.csv) del 29 de diciembre de 2026 comparó el modelo con la vista satelital de Google Maps y con Street View donde lo hay, sólo para mirar. El modelo sólo cambió de aspecto: las posiciones siguen saliendo del croquis y de fuentes abiertas.
+
 ## Qué contiene
 
 - Veintinueve construcciones y cubiertas. A las catorce cubiertas situadas en Esri se suman los ocho edificios del croquis, el arcotecho, la velaria, tres grupos de casetas, el taller de ISISA y la vigilancia.
-- Plazas, andadores, jardineras de tezontle, estacionamiento, dos canchas, muros, rejas y mallas.
+- Plazas, andadores, jardineras de tezontle, estacionamiento, dos canchas, muros, mallas y reja guinda con las siglas IPN, con portón, pluma y vigilantes ilustrativos.
 - Matorral, autos y personas ilustrativos, que se pueden ocultar.
 - Vista 3D y planta, ficha por zona y por edificio, hora del día y color por certeza.
 

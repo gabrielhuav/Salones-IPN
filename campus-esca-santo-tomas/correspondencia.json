@@ -16,12 +16,13 @@
     "marco": "#4b4a4c",
     "lados": {
      "e": "parteluces",
-     "o": "cinta",
+     "o": "corredor",
      "n": "ciego",
      "s": "ciego"
     },
     "remate": "#3f3e40",
-    "fuente": "Lámina en perspectiva de escasto.ipn.mx (Conócenos, Instalaciones). Fachada oscura de parteluces horizontales."
+    "fuente": "Lámina en perspectiva de escasto.ipn.mx (Conócenos, Instalaciones). Fachada oscura de parteluces horizontales. Pasillo abierto al poniente, visto en satélite.",
+    "columna": "#7a2f41"
    }
   },
   {
@@ -37,13 +38,13 @@
     "banda": "#efece5",
     "columna": "#7a2f41",
     "lados": {
-     "e": "corredor",
-     "o": "reticula",
+     "e": "reticula",
+     "o": "corredor",
      "n": "ciego",
      "s": "ciego"
     },
     "remate": "#7a2f41",
-    "fuente": "Lámina en perspectiva de escasto.ipn.mx (Conócenos, Instalaciones). Pasillos abiertos con barandal blanco y columnas guinda. El lado del pasillo es una suposición."
+    "fuente": "Lámina en perspectiva de escasto.ipn.mx (Conócenos, Instalaciones). Pasillos abiertos con barandal blanco y columnas guinda. El pasillo da al poniente, visto en satélite."
    }
   },
   {
@@ -208,7 +209,7 @@
      "paso": 3.0,
      "alto": 2.2
     },
-    "remate": "#b7afa1",
+    "remate": "#935a4b",
     "fuente": "Lámina en perspectiva de escasto.ipn.mx (Conócenos, Instalaciones). Vestíbulo acristalado hacia el Edificio C. La cubierta es aproximada."
    }
   },
@@ -235,8 +236,8 @@
   },
   {
    "id": "cuerpo-patio",
-   "pisos": 1,
-   "pisosFuente": "Un nivel dibujado en la lámina.",
+   "pisos": 3,
+   "pisosFuente": "La lámina dibuja un nivel, pero el satélite muestra una torre de escalera a la altura del edificio. Por confirmar.",
    "osm": [
     "plano/cuerpo-patio"
    ],
@@ -251,8 +252,8 @@
   },
   {
    "id": "cuerpo-b-a",
-   "pisos": 1,
-   "pisosFuente": "Altura dibujada en la lámina; por confirmar.",
+   "pisos": 3,
+   "pisosFuente": "La lámina dibuja un nivel, pero el satélite muestra una torre de escalera a la altura del edificio. Por confirmar.",
    "osm": [
     "plano/cuerpo-b-a"
    ],

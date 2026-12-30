@@ -6,9 +6,11 @@ La app muestra ENMyH en las vistas Mapa, 2D y 3D, sin rutas ni cámara en este m
 
 - **Geometría.** Huellas, superficies, caminos y árboles de Overture Maps 2026-12-16.0 (S3 público de la Overture Maps Foundation), que redistribuye OpenStreetMap y añade construcciones detectadas por Microsoft y Google. ODbL 1.0 · © colaboradores de OpenStreetMap, Overture Maps Foundation · Microsoft ML Buildings (ODbL) · Google Open Buildings (CC BY 4.0) · https://docs.overturemaps.org/attribution/. [Extracto](osm.json).
 - **Identificación.** El plano oficial da una clave a cada edificio. OSM nombra Gobierno, Posgrado, Biblioteca, Gimnasio, Laboratorios y Aulas, Farmacia y las aulas provisionales, en la misma disposición. El plano separa en la huella de Gobierno el cuerpo 04 (Gobierno) y el 70 (laboratorios), y llama «60, edificio de aulas» al que la escuela y OSM llaman hoy Posgrado.
-- **Imagen aérea.** Esri World Imagery (Esri, Vantor, Earthstar Geographics, GIS User Community), z19, consulta del 2026-12-27. Se estiman 159 árboles, las manchas de pasto y pavimento y el tono de 17 azoteas. Son estimaciones. La imagen no se guarda. [Datos derivados](referencia-aerea.json).
+- **Imagen aérea.** Esri World Imagery (Esri, Vantor, Earthstar Geographics, GIS User Community), z19, consulta del 2026-12-27. Se estiman 158 árboles, las manchas de pasto y pavimento y el tono de 18 azoteas. Son estimaciones. La imagen no se guarda. [Datos derivados](referencia-aerea.json).
+- **Detalle.** Detalle de la ENMyH: Edificio A con bandas y torres redondas, Biblioteca, Gimnasio, módulos blancos y entrada. [Piezas y fuente de cada una](detalle-50-zonas.json).
 - **Alturas.** Entrepiso estimado de 3.4 m, el mismo que ESCOM. Cada construcción indica de dónde sale su número de niveles.
 - **Georreferencia.** Proyección local equirectangular con origen en 19.5126283, -99.1379275. El plano y el GLB comparten el mismo encuadre. El contraste aéreo permite estimar acabados y vegetación. La precisión de las huellas depende de la cartografía de origen y falta comprobarla en campo.
+- **Puertas.** 5 accesos con reja abierta, 3 casetas y 5 vigilantes ilustrativos; su lugar es aproximado. [Criterio](../generador-planteles/README.md#rejas-puertas-y-vigilancia).
 
 [Revisión por zonas y pendientes de campo](../generador-planteles/REVISION_50_ZONAS_2026-12-27.md)
 
@@ -63,7 +65,5 @@ Ninguna: la maqueta sólo dibuja las construcciones identificadas.
 - `gimnasio-pesas`: Clave F-2, gimnasio de pesas: el plano la rotula junto a la biblioteca sin dibujar su contorno.
 - `bodegas`: Clave 13, bodegas: contorno ilegible junto a la farmacia.
 - `cancha-basquet`: El plano dibuja basquetbol donde OSM marca tenis; se conserva OSM.
-- `techumbre-cancha`: Microsoft detecta 415 m² techados sobre esa cancha: confirmar en sitio.
-- `fachada-a`: Sin foto de la fachada del edificio A.
 - Confirmar niveles, accesos y la identificación de las construcciones sin nombre.
 - Una red peatonal requiere trazar y validar caminos como en ESCOM antes de ofrecer rutas.

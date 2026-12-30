@@ -4,7 +4,42 @@ Esta carpeta contiene la maqueta que utiliza Salones IPN. Abre el [visor autóno
 
 ## Cotejo de diciembre de 2026
 
-El [registro de 100 zonas](CONTRASTE_MAPS_100_ZONAS.md) relaciona las aulas y servicios con las siete láminas del IPN y distingue los dos pines que el SIC enlaza en Google Maps. Desde la explanada se lee el nombre de la escuela en la fachada de Laboratorios.
+El [registro de 100 zonas](CONTRASTE_MAPS_100_ZONAS.md) relaciona las aulas y servicios con las siete láminas del IPN y distingue los dos pines que el SIC enlaza en Google Maps.
+
+## Calles, autos y tráfico (29 de diciembre)
+
+El visor ya dibuja la Av. Juan de Dios Bátiz y el Corredor Computacional, con autos genéricos sin marca y tráfico que se configura. [Fuentes y límites](FUENTES.md#calles-autos-y-tráfico-29-de-diciembre-de-2026).
+
+En **Tráfico**, arriba del panel, se elige el nivel (apagado, bajo, medio o alto) y qué tan lleno está el estacionamiento, y se encienden o apagan motos, entradas y salidas del estacionamiento, semáforos y peatones. **Ver avenida** y **Ver calle interna** acercan la cámara. El movimiento es ilustrativo y sólo existe en el visor web; las calles y los autos estacionados sí van en el GLB y en el plano 2D.
+
+En **Transporte** se ajusta cada cuánto pasan el trolebús y el Metro, y se elige una **ruta a pie al Metro** desde cualquier destino de ESCOM. El mapa llega a la estación por el andador del CIC. Ese tramo sólo está en el visor web.
+
+| Archivo | Qué hace |
+|---|---|
+| `generar-calles.mjs` → `calles-escom.js` | Ejes de las calles y superficies vecinas, de OpenStreetMap. Lo ejecuta `build.mjs` |
+| `trazo-calles.js` | Anchos, carriles y lugares de la avenida |
+| `vialidades-escom.js` | Dibujo de calzadas, rayas, camellón y banquetas |
+| `catalogo-carros.js` | 220 diseños de autos sin marca y cinco taxis: medidas, forma, luces, parrilla y qué tan comunes son |
+| `catalogo-vehiculos.js` | 30 diseños sin marca de micros, autobuses, motos, camiones de carga y tráileres, y qué circula por cada vía |
+| `AUTOS_DE_REFERENCIA.md` | En qué vehículo real se inspira cada diseño, con sus años y medidas aproximadas |
+| `carros-escom.js` | Dibuja cada auto del catálogo, con una versión fina y otra ligera |
+| `vehiculos-escom.js` | Dibuja micros, autobuses, motos, camiones y tráileres (tractor y remolque por separado) |
+| `trafico-escom.js` | Simulación, sin three |
+| `trafico-visor.js` | Dibujo del tráfico y controles |
+| `entorno-metro.js` | CIC, gasolinera, agencias y calles hasta el Metro, y la línea de la ruta |
+| `trenes-metro.js`, `transporte-visor.js` | Movimiento y dibujo de los trenes |
+| `entorno-overture.json` | Huellas y calles vecinas, recorte de Overture Maps |
+| `verificar-trafico.mjs` | Pruebas: choques, rojos, peatones y controles |
+
+`node campus-escom/exportar-nodo.mjs medir` da el costo del tráfico por nivel.
+
+## Explanada (29 de diciembre)
+
+La plaza entre Gobierno y Laboratorios se rehízo con fotos de 2019 a 2026 y el satélite. [Qué se vio y qué es aproximado](FUENTES.md#explanada-29-de-diciembre-de-2026). El código está en [explanada-escom.js](explanada-escom.js) y usa un marco propio: `a` son metros a lo largo del frente de LAB, de poniente a oriente, y `d` metros desde ese frente hacia Gobierno.
+
+## Revisión de 100 zonas (29 de diciembre)
+
+[Atlas por zonas](../revision-100-zonas/esc/index.html), con lo que se vio en cada una y lo que falta confirmar. Se abre desde el repositorio, sin servidor.
 
 ## Detalle por 50 zonas (24 de diciembre)
 
@@ -19,14 +54,14 @@ Los contornos aproximados se calculan por proximidad a los 50 centros documentad
 | Archivo | Uso |
 |---|---|
 | `campus_editado.json` | Estado editable, geometría, niveles, posiciones y bandera `showCopyright` |
-| `ESCOM_IPN.glb` | Maqueta 3D exportada (~16,3 MB) con el detalle de las 50 zonas, reja guinda de Zacatenco, azoteas observadas, equipos/paneles solares de `LAB`, arbolado/setos, autos, personas y marca azul integrada en `Marca_copyright_modelo` |
-| `ESCOM_IPN_sin_marca.glb` | Mismo campus (~16,2 MB) sin el grupo de copyright |
+| `ESCOM_IPN.glb` | Maqueta 3D exportada (~18,9 MB) con el detalle de las 50 zonas, reja guinda con las siglas IPN, puertas con vigilantes, trolebús, azoteas observadas, equipos/paneles solares de `LAB`, arbolado/setos, autos, personas y marca azul integrada en `Marca_copyright_modelo` |
+| `ESCOM_IPN_sin_marca.glb` | Mismo campus (~17,2 MB) sin el grupo de copyright |
 | `plano_2d.png` | Vista superior transparente con marca, 1220×1420 (incluye las capas observadas y vida del campus) |
 | `plano_2d_sin_marca.png` | Mismo encuadre y resolución, sin marca |
 | `georreferencia.json` | Tres esquinas lat/lon y metadatos de calibración |
-| `rutas.json` | Red peatonal PB: 173 nodos, 233 tramos, 19 destinos |
+| `rutas.json` | Red peatonal PB: 176 nodos, 234 tramos, 19 destinos |
 
-Guardar cambios valida la red y guarda los seis assets y rutas. El HTML portátil incorpora datos base y dependencias; por HTTP carga el JSON guardado. Fuera del servidor, los botones descargan archivos en lugar de escribir la carpeta. `node build.mjs` reconstruye el HTML con el estado de rutas vigente; **no** exporta GLB/PNG.
+Guardar cambios valida la red y guarda los seis assets y rutas. El HTML portátil incorpora datos base y dependencias; por HTTP carga el JSON guardado. Fuera del servidor, los botones descargan archivos en lugar de escribir la carpeta. `node build.mjs` reconstruye el HTML con el estado de rutas vigente; **no** exporta GLB/PNG. Para exportarlos sin navegador se usa `exportar-nodo.mjs`, explicado en la [guía para IAs](../README%20for%20IAS/README.md#exportar-y-ver-escom-sin-navegador).
 
 ## Herramientas
 
@@ -47,7 +82,7 @@ La red es un **borrador de circulación PB**, no una red de evacuación ni una c
 
 ## Comprobación y regeneración
 
-El [recorrido general de Zacatenco](../campus-zacatenco/RUTAS.md) enlaza con el destino `ACCESO_PRINCIPAL` de ESCOM en el sector 17. En los costados donde la banqueta y los andadores se acercan al lindero se omite la reja ilustrativa. Estas interrupciones no identifican portones ni acreditan su apertura.
+El [recorrido general de Zacatenco](../campus-zacatenco/RUTAS.md) enlaza con el destino `ACCESO_PRINCIPAL` de ESCOM en el sector 17. En los costados donde la banqueta y los andadores se acercan al lindero se abre la reja. En el lado de Gobierno y en la esquina de la cafetería, donde la banqueta corre sobre el lindero, la reja va remetida unos 3 m. Los vanos llevan puerta y vigilante ilustrativos: no acreditan horarios ni aperturas. `generar-accesos.mjs` los calcula junto con la [Línea 8 del Trolebús](../campus-zacatenco/TROLEBUS.md) y `build.mjs` los guarda en `accesos-escom.js`.
 
 Si se actualiza el extracto peatonal de Zacatenco, ejecutar `node campus-escom/build.mjs` desde la raíz. El proceso recalcula [los recortes de la reja](recortes-reja.js) y reconstruye el visor autónomo. Si los recortes cambian, volver a exportar las dos variantes del GLB y del PNG con **Guardar cambios**, comprobarlas con `node verificar-campus-escom.mjs` y seguir la [regeneración del conjunto](../campus-zacatenco/FUENTES.md) y [su red](../campus-zacatenco/RUTAS.md).
 
@@ -57,7 +92,7 @@ Salones IPN usa `escom` como identificador estable del plantel. Conserva los nom
 
 ## Revisión peatonal del 21 octubre
 
-[Decisiones, pasos PB, puertas, distancias y verificación](RUTAS.md). Se preservan los 19 IDs de destino y todos los X/Z. Acceso principal → Edificio 5: **169,25 m** frente a **353,56 m** del JSON previo (los 443 m observados en móvil no corresponden a ese par de nodos en el archivo respaldado). Puertas aproximadas junto al acceso de referencia; comprobación de campo pendiente. Los puentes P1/P2 permanecen visuales: no se simulan como conexiones PB.
+[Decisiones, pasos PB, puertas, distancias y verificación](RUTAS.md). Se preservan los 19 IDs de destino y todos los X/Z. Acceso principal → Edificio 5: **182,69 m** frente a **353,56 m** del JSON previo (los 443 m observados en móvil no corresponden a ese par de nodos en el archivo respaldado). Puertas aproximadas junto al acceso de referencia; comprobación de campo pendiente. Los puentes P1/P2 permanecen visuales: no se simulan como conexiones PB.
 
 El pasillo interior de Laboratorios conecta 3 y 4: **56,44 m** entre sus destinos, frente a 74,53 m por el exterior. Se conservan el destino LAB, los demás IDs y X/Z. Su existencia está confirmada por Gabriel; eje y ancho se representan de forma aproximada.
 

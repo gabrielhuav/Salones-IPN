@@ -1,0 +1,21 @@
+{
+  "escuela": "UPIITA",
+  "base": 100,
+  "zonas": 145,
+  "satelite": {
+    "visible": 145,
+    "parcial": 0,
+    "dudosa": 0,
+    "sin cobertura": 0
+  },
+  "street_view": {
+    "visible": 0,
+    "parcial": 0,
+    "dudosa": 0,
+    "sin cobertura": 145
+  },
+  "corregidas": 114,
+  "corregidas_forma": 96,
+  "corregidas_solo_tono": 18,
+  "pendientes": 96
+}

@@ -4,6 +4,8 @@ Croquis de la Unidad Profesional Interdisciplinaria de Biotecnología del IPN, e
 
 La [revisión de 100 zonas](CONTRASTE_MAPS_100_ZONAS.md) permite buscar un aula, un servicio o un sector por edificio. Incluye la correspondencia entre los números para visitantes y las claves técnicas, los locales de planta baja identificados en el plano de Aulas y la comprobación de la ubicación de la biblioteca.
 
+La [revisión de 124 zonas](../revision-100-zonas/upb/registro.csv) del 29 de diciembre de 2026 comparó el modelo con la vista satelital de Google Maps y con Street View donde lo hay, sólo para mirar.
+
 ## Referencias del plano
 
 | Clave | Lugar | Cómo reconocerlo |

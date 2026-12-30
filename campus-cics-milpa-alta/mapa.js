@@ -1,79 +1,51 @@
-// Generado por construir.mjs. Posiciones aproximadas: ver README.md.
+// Generado por construir.mjs. Huellas de datos abiertos y exteriores aproximados: ver README.md.
 window.MAPA_IPN = {
  "nombre": "CICS Milpa Alta",
  "titulo": "Centro Interdisciplinario de Ciencias de la Salud, Unidad Milpa Alta",
- "descripcion": "Croquis ilustrativo con medidas y rumbo aproximados. La ubicación de edificios y canchas difiere de la imagen aérea. Los nombres tienen fuente, pero falta identificar cada edificio en el terreno. No lo uses para trazar rutas.",
+ "descripcion": "Los edificios usan huellas de un conjunto de datos abierto. Alturas, fachadas, caminos y exteriores son aproximados. No lo uses para medir ni para trazar rutas.",
  "fuente": "https://www.cicsma.ipn.mx/conocenos/manual-de-organizaci%C3%B3n.pdf",
- "atribucion": "Vía de servicio © colaboradores de OpenStreetMap",
+ "atribucion": "Huellas: Google Open Buildings (CC BY 4.0). Carretera © colaboradores de OpenStreetMap",
  "urlAtribucion": "https://www.openstreetmap.org/copyright",
- "ancho": 800,
- "alto": 640,
+ "ancho": 700,
+ "alto": 712,
  "contorno": [
   [0,0],
-  [800,0],
-  [800,640],
-  [0,640]
+  [700,0],
+  [700,712],
+  [0,712]
  ],
  "elementos": [
   {
-   "id": "plataforma",
-   "nombre": "Plataforma de los edificios",
-   "tipo": "jardin",
-   "corto": "",
-   "poligono": [
-    [160,130],
-    [620,130],
-    [620,370],
-    [160,370]
-   ],
-   "altura": 0,
-   "etiqueta": [390,250],
-   "detalle": "Los edificios se dibujan sobre una plataforma con muro de piedra, como en las fotos oficiales. Medidas estimadas."
-  },
-  {
-   "id": "terraza",
-   "nombre": "Terraza de adoquín",
+   "id": "carretera-de-entrada",
+   "nombre": "Carretera de entrada",
    "tipo": "andador",
    "corto": "",
    "poligono": [
-    [160,370],
-    [620,370],
-    [620,404],
-    [160,404]
+    [25.3,5.8],
+    [12.9,398.7],
+    [10.8,463.9],
+    [20.8,464.2],
+    [22.9,399],
+    [35.3,6.2]
    ],
    "altura": 0,
-   "etiqueta": [390,387],
-   "detalle": "Terraza con jardineras redondas y barandal blanco, vista en fotos oficiales. Medidas estimadas."
+   "etiqueta": [23.1,235],
+   "detalle": "Vía 673035268 de OpenStreetMap, recortada al área de trabajo."
   },
   {
-   "id": "calle-interior",
-   "nombre": "Calle interior",
+   "id": "ramal-estacionamiento",
+   "nombre": "Ramal al estacionamiento de autobuses",
    "tipo": "andador",
    "corto": "",
    "poligono": [
-    [4,482],
-    [744,482],
-    [744,470],
-    [4,470]
+    [17.7,403.9],
+    [229.1,413.2],
+    [229.6,403.2],
+    [18.1,393.9]
    ],
    "altura": 0,
-   "etiqueta": [374,476],
-   "detalle": "Calle de concreto vista en fotos oficiales. Trazo aproximado."
-  },
-  {
-   "id": "servicio-oeste",
-   "nombre": "Vía de servicio poniente",
-   "tipo": "andador",
-   "corto": "",
-   "poligono": [
-    [5.8,281.5],
-    [136.8,287.3],
-    [137.2,277.3],
-    [6.2,271.5]
-   ],
-   "altura": 0,
-   "etiqueta": [71.5,279.4],
-   "detalle": "Tramo de la vía 861038641 de OpenStreetMap. Se representa hasta el talud del esquema. No se conoce si está abierta al público."
+   "etiqueta": [123.6,403.5],
+   "detalle": "Vía 861038641 de OpenStreetMap. No se conoce si está abierta al público."
   },
   {
    "id": "circuito-biologico",
@@ -81,45 +53,43 @@ window.MAPA_IPN = {
    "tipo": "andador",
    "corto": "",
    "poligono": [
-    [101,476],
-    [101,128.2],
-    [111.6,99.5],
-    [140.1,87],
-    [719.9,87],
-    [753,100],
-    [775,128.3],
-    [775,443.8],
-    [764.7,464.3],
-    [742.4,471.3],
-    [745.6,480.7],
-    [771.3,471.7],
-    [785,444.2],
-    [785,127.7],
-    [759,92],
-    [720.1,77],
-    [139.9,77],
-    [104.4,92.5],
-    [91,127.8],
-    [91,476]
+    [482,121],
+    [543.8,120.5],
+    [573,164.7],
+    [557.6,238.5],
+    [641.7,286.6],
+    [661.2,406.7],
+    [596.5,463.2],
+    [466.7,467],
+    [424.7,439.8],
+    [419.3,448.2],
+    [465.3,477],
+    [599.5,472.8],
+    [670.8,409.3],
+    [650.3,281.4],
+    [566.4,233.5],
+    [583,163.3],
+    [548.2,111.5],
+    [482,111]
    ],
    "altura": 0,
-   "etiqueta": [439.6,195.4],
-   "detalle": "El comité ambiental lo usa para senderismo y para identificar flora y fauna. Trazo aproximado."
+   "etiqueta": [574.2,327],
+   "detalle": "El comité ambiental lo usa para senderismo y para identificar flora y fauna. Trazo estimado a ojo."
   },
   {
    "id": "explanada",
-   "nombre": "Explanada principal",
+   "nombre": "Explanada de Gobierno",
    "tipo": "andador",
    "corto": "",
    "poligono": [
-    [264,240.4],
-    [542,240.4],
-    [542,311.6],
-    [264,311.6]
+    [138,200],
+    [204,200],
+    [204,256],
+    [138,256]
    ],
    "altura": 0,
-   "etiqueta": [403,276],
-   "detalle": "Las memorias de 2018 y 2019 citan actividades aquí. Forma y medidas estimadas."
+   "etiqueta": [171,228],
+   "detalle": "Las memorias de 2018 y 2019 citan actividades en la explanada principal. Está al sur de Gobierno; medidas estimadas."
   },
   {
    "id": "edificio-gobierno",
@@ -127,14 +97,14 @@ window.MAPA_IPN = {
    "tipo": "edificio",
    "corto": "Gobierno",
    "poligono": [
-    [264,315.2],
-    [360,315.2],
-    [360,348.8],
-    [264,348.8]
+    [204.8,90.2],
+    [140.4,88.1],
+    [137.3,185.5],
+    [201.7,187.6]
    ],
    "altura": 30,
-   "etiqueta": [312,332],
-   "detalle": "Dirección y servicios. Las memorias citan su lobby, sus pisos 1 y 2, sus rampas de acceso, el cambio de domos y las luminarias solares. Volumen, posición y rumbo aproximados. Fuente: Memoria 2019-2021 del CICS UMA; Memoria 2023 del CICS UMA; Memoria 2017 del CICS UMA."
+   "etiqueta": [171,137.9],
+   "detalle": "Dirección y servicios. Las memorias citan su lobby, sus pisos 1 y 2, sus rampas de acceso, el cambio de domos y las luminarias solares. Huella de datos abiertos; altura estimada. Fuente: Memoria 2019-2021 del CICS UMA; Memoria 2023 del CICS UMA; Memoria 2017 del CICS UMA."
   },
   {
    "id": "edificio-clinicas",
@@ -142,14 +112,14 @@ window.MAPA_IPN = {
    "tipo": "edificio",
    "corto": "Clínicas",
    "poligono": [
-    [408,315.2],
-    [504,315.2],
-    [504,348.8],
-    [408,348.8]
+    [355,174.8],
+    [295.2,172.7],
+    [293.1,232.7],
+    [352.9,234.8]
    ],
    "altura": 30,
-   "etiqueta": [456,332],
-   "detalle": "Uno de los tres primeros edificios (1977-1979), como clínicas interdisciplinarias. Tiene rampa de acceso. Las cuatro clínicas de Odontología suman 63 unidades. Volumen, posición y rumbo aproximados. Fuente: Manual de Organización del CICS Unidad Milpa Alta; Memoria 2017 del CICS UMA; Memoria 2024 del CICS UMA."
+   "etiqueta": [324.1,203.8],
+   "detalle": "Uno de los tres primeros edificios (1977-1979), como clínicas interdisciplinarias. Tiene rampa de acceso. Las cuatro clínicas de Odontología suman 63 unidades. Huella de datos abiertos; altura estimada. Fuente: Manual de Organización del CICS Unidad Milpa Alta; Memoria 2017 del CICS UMA; Memoria 2024 del CICS UMA."
   },
   {
    "id": "edificio-laboratorios",
@@ -157,14 +127,14 @@ window.MAPA_IPN = {
    "tipo": "edificio",
    "corto": "Laboratorios",
    "poligono": [
-    [584.8,220],
-    [584.8,325.6],
-    [551.2,325.6],
-    [551.2,220]
+    [468,124.7],
+    [405.9,123.5],
+    [404.8,185.5],
+    [466.9,186.6]
    ],
    "altura": 30,
-   "etiqueta": [568,272.8],
-   "detalle": "En el nivel 2 están la Clínica de Nutrición y el Laboratorio de Composición Corporal; las cocinas, en el nivel 3. En las fotos de simulacros, su escalera de emergencia da a las canchas. Volumen, posición y rumbo aproximados. Fuente: Manual de Organización del CICS Unidad Milpa Alta; Sección de Estudios de Posgrado, instalaciones; Fotos del sitio del CICS UMA: portada, protección civil y comité ambiental."
+   "etiqueta": [436.4,155.1],
+   "detalle": "En el nivel 2 están la Clínica de Nutrición y el Laboratorio de Composición Corporal; las cocinas, en el nivel 3. En las fotos de simulacros, su escalera de emergencia da a las canchas. Huella de datos abiertos; altura estimada. Fuente: Manual de Organización del CICS Unidad Milpa Alta; Sección de Estudios de Posgrado, instalaciones; Fotos del sitio del CICS UMA: portada, protección civil y comité ambiental."
   },
   {
    "id": "edificio-metrologia",
@@ -172,14 +142,14 @@ window.MAPA_IPN = {
    "tipo": "edificio",
    "corto": "Metrología",
    "poligono": [
-    [408,199.2],
-    [504,199.2],
-    [504,232.8],
-    [408,232.8]
+    [345.9,578.7],
+    [285,575.9],
+    [282.1,638.4],
+    [343.1,641.3]
    ],
    "altura": 30,
-   "etiqueta": [456,216],
-   "detalle": "Se construyó para el Centro Nacional de Metrología. En el nivel 1 está Acondicionamiento Físico; en el nivel 2, posgrado y la Unidad de Informática. Tiene rampa de acceso y luminarias solares. Volumen, posición y rumbo aproximados. Fuente: Manual de Organización del CICS Unidad Milpa Alta; Sección de Estudios de Posgrado, instalaciones; Memoria 2017 del CICS UMA; Memoria 2023 del CICS UMA."
+   "etiqueta": [314,608.6],
+   "detalle": "Se construyó para el Centro Nacional de Metrología. En el nivel 1 está Acondicionamiento Físico; en el nivel 2, posgrado y la Unidad de Informática. Tiene rampa de acceso y luminarias solares. Huella de datos abiertos; altura estimada. Fuente: Manual de Organización del CICS Unidad Milpa Alta; Sección de Estudios de Posgrado, instalaciones; Memoria 2017 del CICS UMA; Memoria 2023 del CICS UMA."
   },
   {
    "id": "edificio-morfologia",
@@ -187,194 +157,138 @@ window.MAPA_IPN = {
    "tipo": "edificio",
    "corto": "Morfología",
    "poligono": [
-    [264,199.2],
-    [360,199.2],
-    [360,232.8],
-    [264,232.8]
+    [403.3,276.3],
+    [343.2,274.1],
+    [341.1,334.2],
+    [401.2,336.3]
    ],
    "altura": 30,
-   "etiqueta": [312,216],
-   "detalle": "Tiene rampa de acceso. En 2020 se lavó y selló el edificio. Volumen, posición y rumbo aproximados. Fuente: Memoria 2017 del CICS UMA; Memoria 2019-2021 del CICS UMA."
+   "etiqueta": [372.2,305.2],
+   "detalle": "Tiene rampa de acceso. En 2020 se lavó y selló el edificio. Huella de datos abiertos; altura estimada. Fuente: Memoria 2017 del CICS UMA; Memoria 2019-2021 del CICS UMA."
   },
   {
-   "id": "modulo-bajo",
-   "nombre": "Construcción baja con faldón guinda",
+   "id": "biblioteca",
+   "nombre": "Biblioteca",
    "tipo": "edificio",
    "corto": "",
    "poligono": [
-    [177,328],
-    [231,328],
-    [231,344],
-    [177,344]
+    [615.5,355.1],
+    [615.6,315.9],
+    [620.7,316],
+    [620.7,305.5],
+    [566.4,305.3],
+    [566.2,354.9]
    ],
    "altura": 7,
-   "etiqueta": [204,336],
-   "detalle": "Una foto oficial muestra una construcción baja con faldón guinda, rampa azul, tinaco y antena. Su uso no está documentado. Posición y medidas aproximadas. Fuente: Fotos del sitio del CICS UMA: portada, protección civil y comité ambiental."
+   "etiqueta": [591.5,329.8],
+   "detalle": "Construcción baja al oriente. El Manual de Organización cita la biblioteca; el rótulo público del mapa la ubica aquí. Altura estimada. Fuente: Google Open Buildings v3; Manual de Organización del CICS Unidad Milpa Alta."
   },
   {
-   "id": "aula-prefabricada-1",
-   "nombre": "Aula prefabricada 1",
+   "id": "quirofanos",
+   "nombre": "Quirófanos",
    "tipo": "edificio",
    "corto": "",
    "poligono": [
-    [677,521],
-    [731,521],
-    [731,535],
-    [677,535]
+    [491.5,346.1],
+    [529.8,346.1],
+    [529.8,425],
+    [491.5,425]
    ],
    "altura": 7,
-   "etiqueta": [704,528],
-   "detalle": "La memoria de 2017 dice que las primeras 10 aulas prefabricadas se entregaron el 30 de octubre de ese año. Una foto oficial muestra un módulo blanco con pórtico junto al pasto. Cuántas siguen en pie está por confirmar. Posición y medidas aproximadas. Fuente: Memoria 2017 del CICS UMA; Fotos del sitio del CICS UMA: portada, protección civil y comité ambiental."
+   "etiqueta": [510.7,385.6],
+   "detalle": "Construcción baja y larga con techo a dos aguas y un tragaluz al centro. El rótulo público del mapa la llama Quirófanos. Altura estimada. Fuente: Google Open Buildings v3; Manual de Organización del CICS Unidad Milpa Alta."
   },
   {
-   "id": "aula-prefabricada-2",
-   "nombre": "Aula prefabricada 2",
+   "id": "construccion-oriente",
+   "nombre": "Construcción baja junto a Quirófanos",
    "tipo": "edificio",
    "corto": "",
    "poligono": [
-    [677,565],
-    [731,565],
-    [731,579],
-    [677,579]
+    [465.2,346.5],
+    [442.3,345.7],
+    [441.2,377.7],
+    [464.1,378.4]
    ],
    "altura": 7,
-   "etiqueta": [704,572],
-   "detalle": "Segundo módulo de aulas; se dibujan dos como muestra porque no hay plano ni conteo actual. Posición y medidas aproximadas. Fuente: Memoria 2017 del CICS UMA."
+   "etiqueta": [453.2,362.1],
+   "detalle": "Construcción chica de techo rojizo. Su uso está por confirmar. Altura estimada. Fuente: Google Open Buildings v3."
   },
   {
-   "id": "cuarto-de-bombas",
-   "nombre": "Cuarto de bombas y cisterna",
+   "id": "sanitarios",
+   "nombre": "Sanitarios",
    "tipo": "edificio",
    "corto": "",
    "poligono": [
-    [187,191],
-    [205,191],
-    [205,201],
-    [187,201]
+    [453.4,251.2],
+    [453.1,236.2],
+    [443.2,236.3],
+    [443.4,251.3]
    ],
    "altura": 7,
-   "etiqueta": [196,196],
-   "detalle": "La memoria de 2017 cita el cuarto de bombas principal; la de 2024, la cisterna que abastece a cuatro de los cinco edificios. Posición y medidas aproximadas. Fuente: Memoria 2017 del CICS UMA; Memoria 2024 del CICS UMA."
+   "etiqueta": [448.3,243.7],
+   "detalle": "Construcción chica entre Laboratorios y Morfología. El nombre sale del rótulo público del mapa. Altura estimada. Fuente: Google Open Buildings v3."
   },
   {
-   "id": "planta-de-emergencia",
-   "nombre": "Planta de emergencia",
+   "id": "puesto-de-comida",
+   "nombre": "Puesto de comida",
    "tipo": "edificio",
    "corto": "",
    "poligono": [
-    [187,155],
-    [205,155],
-    [205,165],
-    [187,165]
+    [409.3,112.3],
+    [409.2,103.7],
+    [397.4,103.8],
+    [397.5,112.4]
    ],
    "altura": 7,
-   "etiqueta": [196,160],
-   "detalle": "Las memorias citan la planta de emergencia; su lugar no está documentado. Posición y medidas aproximadas. Fuente: Memoria 2019-2021 del CICS UMA."
+   "etiqueta": [403.3,108.1],
+   "detalle": "Construcción chica al norponiente de Laboratorios, junto al estacionamiento. Las memorias citan espacios de cafetería. Altura estimada. Fuente: Google Open Buildings v3; Memoria 2024 del CICS UMA."
   },
   {
-   "id": "bioterio",
-   "nombre": "Bioterio",
+   "id": "nave-norponiente",
+   "nombre": "Construcción baja al norponiente",
    "tipo": "edificio",
    "corto": "",
    "poligono": [
-    [186,240],
-    [222,240],
-    [222,256],
-    [186,256]
+    [118.6,59.9],
+    [65.7,56.7],
+    [65.1,67],
+    [70.1,67.3],
+    [69.7,73.5],
+    [117.6,76.4]
    ],
    "altura": 7,
-   "etiqueta": [204,248],
-   "detalle": "La memoria de 2018 cita su impermeabilización y pintura, por eso se supone una construcción con techo propio. Posición y medidas aproximadas. Fuente: Memoria 2018 del CICS UMA."
-  },
-  {
-   "id": "taller-mecanico",
-   "nombre": "Taller mecánico",
-   "tipo": "edificio",
-   "corto": "",
-   "poligono": [
-    [518.5,520],
-    [545.5,520],
-    [545.5,536],
-    [518.5,536]
-   ],
-   "altura": 7,
-   "etiqueta": [532,528],
-   "detalle": "La memoria de 2017 cita que se pintó; su lugar no está documentado. Posición y medidas aproximadas. Fuente: Memoria 2017 del CICS UMA."
+   "etiqueta": [92.5,66.4],
+   "detalle": "Construcción larga cerca de la carretera de entrada. Su uso está por confirmar. Altura estimada. Fuente: Google Open Buildings v3."
   },
   {
    "id": "puente-1",
-   "nombre": "Puente Gobierno – Clínicas",
+   "nombre": "Paso Clínicas – Laboratorios",
    "tipo": "andador",
    "corto": "",
    "poligono": [
-    [360,335.6],
-    [408,335.6],
-    [408,328.4],
-    [360,328.4]
+    [354,186.2],
+    [405.6,186.2],
+    [405.6,179],
+    [354,179]
    ],
    "altura": 14,
-   "etiqueta": [384,332],
-   "detalle": "La memoria de 2019 cita los puentes que unen a los edificios. Cuáles une cada uno está por confirmar."
+   "etiqueta": [379.8,182.6],
+   "detalle": "La memoria de 2019 cita los puentes que unen a los edificios. Su lugar sale de las huellas abiertas; la altura es estimada."
   },
   {
    "id": "puente-2",
-   "nombre": "Puente Morfología – Metrología",
+   "nombre": "Paso Clínicas – Morfología",
    "tipo": "andador",
    "corto": "",
    "poligono": [
-    [360,219.6],
-    [408,219.6],
-    [408,212.4],
-    [360,212.4]
+    [343.6,233.6],
+    [343.6,275.2],
+    [350.8,275.2],
+    [350.8,233.6]
    ],
    "altura": 14,
-   "etiqueta": [384,216],
-   "detalle": "La memoria de 2019 cita los puentes que unen a los edificios. Cuáles une cada uno está por confirmar."
-  },
-  {
-   "id": "puente-3",
-   "nombre": "Puente Clínicas – Laboratorios",
-   "tipo": "andador",
-   "corto": "",
-   "poligono": [
-    [504,323.6],
-    [551.2,323.6],
-    [551.2,316.4],
-    [504,316.4]
-   ],
-   "altura": 14,
-   "etiqueta": [527.6,320],
-   "detalle": "La memoria de 2019 cita los puentes que unen a los edificios. Cuáles une cada uno está por confirmar."
-  },
-  {
-   "id": "puente-4",
-   "nombre": "Puente Metrología – Laboratorios",
-   "tipo": "andador",
-   "corto": "",
-   "poligono": [
-    [504,230.4],
-    [551.2,230.4],
-    [551.2,223.2],
-    [504,223.2]
-   ],
-   "altura": 14,
-   "etiqueta": [527.6,226.8],
-   "detalle": "La memoria de 2019 cita los puentes que unen a los edificios. Cuáles une cada uno está por confirmar."
-  },
-  {
-   "id": "escalinata",
-   "nombre": "Escalinata principal",
-   "tipo": "acceso",
-   "corto": "E",
-   "poligono": [
-    [368,322],
-    [400,322],
-    [400,411.2],
-    [368,411.2]
-   ],
-   "altura": 0,
-   "etiqueta": [384,366.6],
-   "detalle": "Escalinata bajo un puente, entre dos edificios, como en las fotos oficiales. Posición aproximada."
+   "etiqueta": [347.2,254.4],
+   "detalle": "La memoria de 2019 cita los puentes que unen a los edificios. Su lugar sale de las huellas abiertas; la altura es estimada."
   },
   {
    "id": "fuente",
@@ -382,24 +296,24 @@ window.MAPA_IPN = {
    "tipo": "referencia",
    "corto": "",
    "poligono": [
-    [393.2,276],
-    [392.3,280],
-    [389.7,283.2],
-    [386,285],
-    [382,285],
-    [378.3,283.2],
-    [375.7,280],
-    [374.8,276],
-    [375.7,272],
-    [378.3,268.8],
-    [382,267],
-    [386,267],
-    [389.7,268.8],
-    [392.3,272]
+    [311.2,96],
+    [310.3,100],
+    [307.7,103.2],
+    [304,105],
+    [300,105],
+    [296.3,103.2],
+    [293.7,100],
+    [292.8,96],
+    [293.7,92],
+    [296.3,88.8],
+    [300,87],
+    [304,87],
+    [307.7,88.8],
+    [310.3,92]
    ],
    "altura": 2,
-   "etiqueta": [384,276],
-   "detalle": "Rehabilitada en 2019. Posición aproximada."
+   "etiqueta": [302,96],
+   "detalle": "Rehabilitada en 2019. Posición supuesta, en el patio norte de Clínicas."
   },
   {
    "id": "asta-bandera",
@@ -407,24 +321,24 @@ window.MAPA_IPN = {
    "tipo": "referencia",
    "corto": "",
    "poligono": [
-    [321,276],
-    [320.5,278.2],
-    [319.1,279.9],
-    [317.1,280.9],
-    [314.9,280.9],
-    [312.9,279.9],
-    [311.5,278.2],
-    [311,276],
-    [311.5,273.8],
-    [312.9,272.1],
-    [314.9,271.1],
-    [317.1,271.1],
-    [319.1,272.1],
-    [320.5,273.8]
+    [176,228],
+    [175.5,230.2],
+    [174.1,231.9],
+    [172.1,232.9],
+    [169.9,232.9],
+    [167.9,231.9],
+    [166.5,230.2],
+    [166,228],
+    [166.5,225.8],
+    [167.9,224.1],
+    [169.9,223.1],
+    [172.1,223.1],
+    [174.1,224.1],
+    [175.5,225.8]
    ],
    "altura": 2,
-   "etiqueta": [316,276],
-   "detalle": "Recibió mantenimiento en 2020. Posición aproximada."
+   "etiqueta": [171,228],
+   "detalle": "Recibió mantenimiento en 2020. Posición supuesta, en la explanada."
   },
   {
    "id": "acceso-vehicular",
@@ -432,29 +346,74 @@ window.MAPA_IPN = {
    "tipo": "acceso",
    "corto": "A",
    "poligono": [
-    [32,460],
-    [56,460],
-    [56,484],
-    [32,484]
+    [21.8,12],
+    [49.8,12],
+    [49.8,28],
+    [21.8,28]
    ],
    "altura": 0,
-   "etiqueta": [44,472],
-   "detalle": "La memoria de 2020 cita la pluma de acceso. Posición aproximada."
+   "etiqueta": [35.8,20],
+   "detalle": "La memoria de 2020 cita la pluma de acceso. Se dibuja sobre la carretera de entrada; lugar aproximado."
   },
   {
-   "id": "estacionamiento",
-   "nombre": "Estacionamiento",
+   "id": "estacionamiento-autobuses",
+   "nombre": "Estacionamiento de autobuses",
    "tipo": "estacionamiento",
    "corto": "P",
    "poligono": [
-    [280,496],
-    [488,496],
-    [488,568],
-    [280,568]
+    [106,326],
+    [238,326],
+    [238,392],
+    [106,392]
    ],
    "altura": 0,
-   "etiqueta": [384,532],
-   "detalle": "La memoria de 2018 cita su ampliación. Forma y número de cajones estimados."
+   "etiqueta": [172,359],
+   "detalle": "Entre la carretera y el jardín etnobotánico. Forma y cajones estimados a ojo."
+  },
+  {
+   "id": "estacionamiento-docentes",
+   "nombre": "Estacionamiento de docentes",
+   "tipo": "estacionamiento",
+   "corto": "P",
+   "poligono": [
+    [54,88],
+    [130,88],
+    [130,126],
+    [54,126]
+   ],
+   "altura": 0,
+   "etiqueta": [92,107],
+   "detalle": "Al norponiente de Gobierno. Forma y cajones estimados a ojo."
+  },
+  {
+   "id": "estacionamiento-alumnos",
+   "nombre": "Estacionamiento de alumnos",
+   "tipo": "estacionamiento",
+   "corto": "P",
+   "poligono": [
+    [386,16],
+    [458,16],
+    [458,86],
+    [386,86]
+   ],
+   "altura": 0,
+   "etiqueta": [422,51],
+   "detalle": "Al norte de Laboratorios, junto a las canchas. Forma y cajones estimados a ojo."
+  },
+  {
+   "id": "estacionamiento-metrologia",
+   "nombre": "Estacionamiento de Metrología",
+   "tipo": "estacionamiento",
+   "corto": "",
+   "poligono": [
+    [262,488],
+    [318,488],
+    [318,544],
+    [262,544]
+   ],
+   "altura": 0,
+   "etiqueta": [290,516],
+   "detalle": "Terreno al norte de Metrología donde se estacionan autos. Forma estimada a ojo."
   },
   {
    "id": "cancha-futbol-rapido",
@@ -462,14 +421,14 @@ window.MAPA_IPN = {
    "tipo": "referencia",
    "corto": "",
    "poligono": [
-    [672,276],
-    [724,276],
-    [724,376],
-    [672,376]
+    [508,26],
+    [534,26],
+    [534,106],
+    [508,106]
    ],
    "altura": 0,
-   "etiqueta": [698,326],
-   "detalle": "Recibió mantenimiento en 2023 y malla ciclónica en 2024. Medidas y posición aproximadas."
+   "etiqueta": [521,66],
+   "detalle": "Al nororiente de Laboratorios. Mantenimiento en 2023 y malla ciclónica en 2024. Medidas y posición aproximadas."
   },
   {
    "id": "cancha-basquetbol",
@@ -477,14 +436,14 @@ window.MAPA_IPN = {
    "tipo": "referencia",
    "corto": "",
    "poligono": [
-    [670,216],
-    [726,216],
-    [726,246],
-    [670,246]
+    [469,38],
+    [499,38],
+    [499,94],
+    [469,94]
    ],
    "altura": 0,
-   "etiqueta": [698,231],
-   "detalle": "Recibió malla ciclónica en 2024. Medidas y posición aproximadas."
+   "etiqueta": [484,66],
+   "detalle": "Junto a la de futbol rápido. Malla ciclónica en 2024. Medidas y posición aproximadas."
   },
   {
    "id": "area-de-recreacion",
@@ -492,14 +451,14 @@ window.MAPA_IPN = {
    "tipo": "jardin",
    "corto": "",
    "poligono": [
-    [652,392],
-    [768,392],
-    [768,452],
-    [652,452]
+    [466,240],
+    [550,240],
+    [550,332],
+    [466,332]
    ],
    "altura": 0,
-   "etiqueta": [710,422],
-   "detalle": "La memoria de 2018 cita la creación de un área de recreación. Posición aproximada."
+   "etiqueta": [508,286],
+   "detalle": "La memoria de 2018 cita la creación de un área de recreación. Se supone en el prado del círculo claro."
   },
   {
    "id": "jardin-etnobotanico",
@@ -507,14 +466,14 @@ window.MAPA_IPN = {
    "tipo": "jardin",
    "corto": "",
    "poligono": [
-    [116,500],
-    [252,500],
-    [252,612],
-    [116,612]
+    [264,348],
+    [330,348],
+    [330,432],
+    [264,432]
    ],
    "altura": 0,
-   "etiqueta": [184,556],
-   "detalle": "El comité ambiental reporta 30 magueyes y 50 plantas medicinales plantados en julio de 2026. Posición aproximada."
+   "etiqueta": [297,390],
+   "detalle": "Al surponiente de Morfología, rodeado de seto. El comité ambiental reporta 30 magueyes y 50 plantas medicinales plantados en julio de 2026. Contorno aproximado."
   },
   {
    "id": "palapa",
@@ -522,39 +481,39 @@ window.MAPA_IPN = {
    "tipo": "referencia",
    "corto": "",
    "poligono": [
-    [196.4,552],
-    [195.2,557.4],
-    [191.7,561.7],
-    [186.8,564.1],
-    [181.2,564.1],
-    [176.3,561.7],
-    [172.8,557.4],
-    [171.6,552],
-    [172.8,546.6],
-    [176.3,542.3],
-    [181.2,539.9],
-    [186.8,539.9],
-    [191.7,542.3],
-    [195.2,546.6]
+    [298.4,368],
+    [297.2,373.4],
+    [293.7,377.7],
+    [288.8,380.1],
+    [283.2,380.1],
+    [278.3,377.7],
+    [274.8,373.4],
+    [273.6,368],
+    [274.8,362.6],
+    [278.3,358.3],
+    [283.2,355.9],
+    [288.8,355.9],
+    [293.7,358.3],
+    [297.2,362.6]
    ],
    "altura": 5,
-   "etiqueta": [184,552],
-   "detalle": "Palapa de teja con postes de madera, vista en fotos oficiales. Posición aproximada."
+   "etiqueta": [286,368],
+   "detalle": "Palapa de teja con postes de madera, vista en fotos oficiales. Posición supuesta."
   },
   {
    "id": "jardin-de-acceso",
-   "nombre": "Jardín de acceso con las letras CICS",
+   "nombre": "Jardín con las letras CICS",
    "tipo": "jardin",
    "corto": "",
    "poligono": [
-    [424,420],
-    [500,420],
-    [500,458],
-    [424,458]
+    [48,236],
+    [124,236],
+    [124,274],
+    [48,274]
    ],
    "altura": 0,
-   "etiqueta": [462,439],
-   "detalle": "Letras de seto recortado vistas en fotos oficiales. Posición aproximada."
+   "etiqueta": [86,255],
+   "detalle": "Letras de seto recortado vistas en fotos oficiales. Posición supuesta, junto a la carretera."
   },
   {
    "id": "torre-telefonia",
@@ -562,14 +521,14 @@ window.MAPA_IPN = {
    "tipo": "referencia",
    "corto": "",
    "poligono": [
-    [735,35],
-    [753,35],
-    [753,53],
-    [735,53]
+    [661,27],
+    [679,27],
+    [679,45],
+    [661,45]
    ],
    "altura": 30,
-   "etiqueta": [744,44],
-   "detalle": "Radio base celular instalada en octubre y noviembre de 2025. Posición y altura aproximadas."
+   "etiqueta": [670,36],
+   "detalle": "Radio base celular instalada en octubre y noviembre de 2025. Posición y altura supuestas."
   }
  ]
 };

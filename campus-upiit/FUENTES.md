@@ -41,6 +41,9 @@ Las cuatro primeras se leyeron en [Overture Maps](https://docs.overturemaps.org/
 - **Plataforma oriente.** El semicírculo escalonado de la vista aérea coincide con la detección de Google. Se conserva la huella y se representa el ágora exterior que nombra el IPN. El uso, la ubicación exacta y el número de gradas están por confirmar.
 - **Patio poniente.** Se distinguen dos franjas claras junto a Justo Sierra y pavimento continuo hacia la esquina del bulevar. Se conserva la interpretación como patio, con bordes aproximados.
 - **Lugares propuestos.** Explanada, patio de maniobras, estacionamiento, ágora, caseta, puerta y domo existen según el IPN, pero su posición es una propuesta.
+- **Revisión del 29 de diciembre de 2026.** Se miraron la vista satelital de Google Maps, Street View (junio de 2024) y fotos publicadas, sin calcar ni guardar imágenes. De ahí salen la fachada blanca con cristal verde, el tambor, la torre, el cilindro, la escalinata y la reja blanca con letras rojas; contornos y alturas están estimados a ojo.
+- **Edificio nororiente.** No está en las bases abiertas. Se dibuja de forma aproximada porque se ve desde arriba y desde la calle. Falta un contorno de fuente libre.
+- **Huella de Gobierno.** La de OpenStreetMap aparece unos 7 m al oriente de la imagen satelital. No se movió.
 - **Aulas de 2024.** La memoria menciona más aulas provisionales. No aparecen en las bases abiertas y no se dibujaron.
 - **Canchas.** Ninguna fuente registra una. En 2023 se jugó un torneo en el patio de maniobras.
 

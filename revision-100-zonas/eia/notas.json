@@ -1,0 +1,284 @@
+{
+ "edificios": {
+  "edificio-principal": [
+   "Edificio principal: persianas pardas de lama horizontal, planta baja con marcos azules, banqueta ancha de adoquín y testero oriente de paneles grises con escudo y franja tricolor.",
+   "Se rehicieron el frente y el testero, y se añadieron la banqueta y el letrero; se corrigió el tono de la azotea."
+  ],
+  "biblioteca": [
+   "Biblioteca: azotea gris rosada con dos patios.",
+   "Se marcaron los dos patios, de tamaño estimado."
+  ],
+  "edificio-gobierno": [
+   "Gobierno: cuerpo bajo y muy largo con dos patios y tragaluces de lámina; el auditorio queda al extremo oriente.",
+   "Se alargó el ala oriente, se abrió un patio y se añadieron tragaluces y las aletas del auditorio. Pendiente: confirmar su planta."
+  ],
+  "laboratorio-costas": [
+   "Laboratorio de Puertos y Costas: techo rojo con franjas blancas.",
+   "Se oscureció el rojo y se añadieron las franjas."
+  ],
+  "laboratorio-hidraulica": [
+   "Laboratorio de Hidráulica: láminas rosadas, con una amarilla y otra azul al oriente.",
+   "Salía rojo; se corrigió el tono y se añadieron las dos láminas."
+  ],
+  "laboratorios-pesados": [
+   "Laboratorios Pesados: techo muy oscuro.",
+   "Salía rojo; se cambió a pardo oscuro."
+  ],
+  "posgrado": [
+   "Posgrado: techo rojo oscuro en forma de V, con el frente curvo.",
+   "Salía anaranjado; se oscureció."
+  ],
+  "gestion-escolar": [
+   "Gestión Escolar: techo rojo en L con un patio al centro y el ala oriente más clara.",
+   "Se abrió el patio y se cambió la cubierta del ala oriente."
+  ],
+  "mantenimiento-almacen": "Techo claro y alargado, que Google Maps nombra como gimnasio.",
+  "cae": [
+   "C.A.E.: azotea gris rosada.",
+   "El techo salía de otro tono; se cambió a gris rosado."
+  ],
+  "cafeteria-central": [
+   "Cafetería: techo claro de cuatro aguas.",
+   "El techo era plano; se puso de cuatro aguas."
+  ],
+  "cafeteria-oriente": [
+   "Cafetería pequeña de techo rojo.",
+   "Se corrigió el tono."
+  ],
+  "osm-overture-d63b90f4": "Cubierta azulada pequeña. El modelo ya la tiene.",
+  "osm-overture-62a1fa25": "Construcción pequeña entre árboles, sin uso claro.",
+  "osm-overture-5358a57f": "Construcción pequeña entre árboles, sin uso claro.",
+  "osm-overture-3b349096": "Construcción pequeña entre árboles, sin uso claro.",
+  "osm-overture-0679e9ac": "Construcción pequeña entre árboles, sin uso claro.",
+  "osm-overture-45cf034c": "Construcción pequeña entre árboles, sin uso claro.",
+  "osm-overture-bdfb94cd": "Construcción pequeña entre árboles, sin uso claro."
+ },
+ "caminos": [
+  [
+   [
+    "way/425972291"
+   ],
+   [
+    "Pasillo techado que va del estacionamiento al Edificio principal, de cubierta gris rosada.",
+    "La cubierta era roja; se cambió el tono."
+   ]
+  ]
+ ],
+ "superficies": {
+  "estacionamiento": [
+   "Estacionamiento de asfalto oscuro con rayas amarillas y árboles entre filas.",
+   "El piso salía claro; se cambió a asfalto."
+  ]
+ },
+ "lugares": [
+  {
+   "punto": [
+    -25,
+    -70
+   ],
+   "poligono": [
+    [
+     -42,
+     -88
+    ],
+    [
+     1.1,
+     -82
+    ],
+    [
+     1.1,
+     -51
+    ],
+    [
+     -42,
+     -51
+    ]
+   ],
+   "nota": [
+    "Canchas de básquetbol verdes con zonas anaranjadas y orilla morada.",
+    "Se añadieron la orilla morada, las zonas anaranjadas y las líneas."
+   ]
+  },
+  {
+   "punto": [
+    150,
+    130
+   ],
+   "poligono": [
+    [
+     138.6,
+     107.1
+    ],
+    [
+     167.4,
+     112.3
+    ],
+    [
+     160.1,
+     152.7
+    ],
+    [
+     131.3,
+     147.5
+    ]
+   ],
+   "nota": [
+    "Terreno de tierra y pasto seco, sin rayas visibles.",
+    "Salía como cancha celeste; se cambió a tierra."
+   ]
+  },
+  {
+   "punto": [
+    -186,
+    62
+   ],
+   "poligono": [
+    [
+     -198,
+     45
+    ],
+    [
+     -177,
+     49
+    ],
+    [
+     -182,
+     84
+    ],
+    [
+     -204,
+     80
+    ]
+   ],
+   "nota": [
+    "Terraza de adoquín pardo con sombrillas blancas, junto a la biblioteca.",
+    "Era pasto; se añadió la terraza."
+   ]
+  },
+  {
+   "punto": [
+    82,
+    115
+   ],
+   "poligono": [
+    [
+     53.1,
+     83.1
+    ],
+    [
+     122.3,
+     93.8
+    ],
+    [
+     104.2,
+     100.4
+    ],
+    [
+     99.2,
+     135
+    ],
+    [
+     94.3,
+     146.6
+    ],
+    [
+     55.1,
+     139.2
+    ],
+    [
+     46.5,
+     105.3
+    ]
+   ],
+   "nota": [
+    "Explanada de adoquín pardo con árboles, un pasillo techado al poniente y cuatro sombrillas blancas al sur.",
+    "Se corrigió el piso y se añadieron el pasillo y las sombrillas, de lugar aproximado."
+   ]
+  },
+  {
+   "punto": [
+    62,
+    45
+   ],
+   "poligono": [
+    [
+     31,
+     36
+    ],
+    [
+     107.8,
+     49.3
+    ],
+    [
+     106.4,
+     64.3
+    ],
+    [
+     29,
+     51
+    ]
+   ],
+   "nota": [
+    "Ala larga de Gobierno, con patio, tragaluces y el auditorio de aletas blancas.",
+    "Se alargó y se añadieron tragaluces y aletas; lado y largo estimados. Pendiente: confirmar su planta."
+   ]
+  },
+  {
+   "punto": [
+    -75,
+    -110
+   ],
+   "poligono": [
+    [
+     -97,
+     -123
+    ],
+    [
+     -63,
+     -135
+    ],
+    [
+     -54,
+     -122
+    ],
+    [
+     -62,
+     -90
+    ],
+    [
+     -85,
+     -86
+    ]
+   ],
+   "nota": [
+    "Explanada de losas en cuadrícula y una plaza redonda con árboles.",
+    "Se ajustó el tono del piso."
+   ]
+  }
+ ],
+ "arbolado": "Copas densas: el suelo casi no se ve desde arriba.",
+ "arboles": "Árboles sueltos sobre pasto o tierra.",
+ "claro": "Suelo despejado: pasto, andador o pavimento, sin construcciones.",
+ "zonas": {
+  "EIA-077": {
+   "street_view": "parcial",
+   "vista_calle": "C1"
+  },
+  "EIA-078": {
+   "street_view": "parcial",
+   "vista_calle": "C1"
+  },
+  "EIA-048": {
+   "street_view": "parcial",
+   "vista_calle": "E1"
+  },
+  "EIA-069": {
+   "street_view": "parcial",
+   "vista_calle": "E1"
+  },
+  "EIA-072": {
+   "street_view": "parcial",
+   "vista_calle": "E1"
+  }
+ }
+}

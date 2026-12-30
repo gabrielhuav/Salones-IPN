@@ -1,0 +1,21 @@
+{
+  "escuela": "ENMyH",
+  "base": 100,
+  "zonas": 123,
+  "satelite": {
+    "visible": 120,
+    "parcial": 3,
+    "dudosa": 0,
+    "sin cobertura": 0
+  },
+  "street_view": {
+    "visible": 2,
+    "parcial": 3,
+    "dudosa": 0,
+    "sin cobertura": 118
+  },
+  "corregidas": 69,
+  "corregidas_forma": 37,
+  "corregidas_solo_tono": 32,
+  "pendientes": 12
+}

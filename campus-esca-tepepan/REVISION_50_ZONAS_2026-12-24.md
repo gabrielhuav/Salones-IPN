@@ -99,7 +99,7 @@ El centro va en metros del modelo (x al este, z al sur). Ninguna zona se visitó
 | Cubierta ligera del límite poniente, tramo 3 de 5 | ESRI (posición y color) · ILUST (altura y postes) |
 | Cubierta ligera del límite poniente, tramo 4 de 5 | ESRI (posición y color) · ILUST (altura y postes) |
 | Cubierta ligera del límite poniente, tramo 5 de 5 | ESRI (posición y color) · ILUST (altura y postes) |
-| Plaza Cívica: explanada de concreto con rayas y símbolo de accesibilidad pintados | IPN (nombre en el croquis) · ESRI (forma y pintura) |
+| Plaza Cívica: explanada de adoquín gris pardo con rayas y símbolo de accesibilidad pintados | IPN (nombre en el croquis) · ESRI (forma y pintura) |
 | Astas de la explanada | IPN (el croquis de Posgrado rotula «Astas») · ILUST (posición, número y altura) |
 | Jardín con escultura en forma de gota y pedestal junto a la cafetería | ESRI (posición y contorno) · ILUST (altura y volumen) |
 | Plazoleta semicircular de piedra junto al andador a Periférico | ESRI (forma y tono) |
@@ -110,8 +110,8 @@ El centro va en metros del modelo (x al este, z al sur). Ninguna zona se visitó
 | Patio cercado junto a las aulas prefabricadas | ESRI (forma) · ILUST (altura del murete) |
 | Alberca al aire libre con cinco carriles, andén, bancos de salida y gradas al sur | OSM (recinto) · IPN (nombre y fotografías) · ESRI (lámina de agua) · ILUST (número de carriles y lugar de las gradas) |
 | Cuerpo alargado de techo rojo al oriente de la alberca | ESRI (posición y techo) · ILUST (altura y ventanas) |
-| Cancha de basquetbol poniente, roja con franjas azules, con contorno verde | OSM (huella y deporte) · ESRI (colores) |
-| Cancha de basquetbol oriente, azul, con contorno verde | OSM (huella y deporte) · ESRI (colores) |
+| Cancha de basquetbol poniente, parda con franjas azules, con contorno verde azulado | OSM (huella y deporte) · ESRI (colores) |
+| Cancha de basquetbol oriente, azul grisáceo, con contorno verde azulado | OSM (huella y deporte) · ESRI (colores) |
 | Campo de futbol de pasto con porterías y líneas | OSM (huella y deporte) · IPN (nombre) · ILUST (líneas reglamentarias) |
 | Camellón con guarnición amarilla y árboles | ESRI (guarnición visible) · ILUST (largo) |
 | Estacionamiento norte con 79 cajones a los lados de los pasillos | OSM (superficie y pasillos) · IPN (croquis) · ILUST (cajones de 2.5 × 5 m y autos) |

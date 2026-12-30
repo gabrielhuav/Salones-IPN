@@ -2,7 +2,8 @@
  "fuente": "Nombres de OSM (Edificio 1 a 5, Edificio Z, Laboratorios Pesados, DAE) contrastados con el croquis de ESIME y la evidencia de README.md.",
  "soloIdentificados": true,
  "notaRecortes": "recorteLat es [latitud sur, latitud norte] del tramo. Los cortes del Edificio Z pasan por los estrechamientos donde OSM une cada edificio de aulas con Z.",
- "edificios": [
+ "tonos": {"servicio": "#7d8083"},
+  "edificios": [
   {
    "id": "edificio-1",
    "osm": [

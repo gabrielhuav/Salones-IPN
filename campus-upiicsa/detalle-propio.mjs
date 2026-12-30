@@ -21,10 +21,10 @@ const MATERIALES = {
   Losetas: {color: '#8d8880'}, Juntas_ladrillo: {color: '#a38a74'}, Andadores: {color: '#cfc9bb'}, Juntas_andador: {color: '#a9a293'},
   Bancas_concreto: {color: '#bdb5a6'}, Luminaria_poste: {color: '#2f3436'}, Luminaria_globo: {color: '#f7f4e6'},
   Asfalto: {color: '#85847f'}, Asfalto_carril: {color: '#7f7e79'}, Camellon: {color: '#d5d0c2'}, Pasto_camellon: {color: '#97b873'}, Tierra: {color: '#7b6248'}, Setos_observados: {color: '#4f7a3f'}, Flores: {color: '#b58fc4'},
-  Rayas_blancas: {color: '#f2efe4'}, Rayas_amarillas: {color: '#e2b73a'}, Marca_punto_reunion: {color: '#1d7a45'}, Marca_punto_blanco: {color: '#f5f5ef'},
-  Cesped_a: {color: '#86ad69'}, Cesped_b: {color: '#7aa25e'}, Cancha_verde: {color: '#4d8a5d'}, Cancha_palida: {color: '#a9c3a0'}, Cancha_basquet: {color: '#9c8270'}, Cancha_llave: {color: '#6d6a68'}, Cancha_tenis: {color: '#5d8f79'},
+  Rayas_blancas: {color: '#f2efe4'}, Rayas_amarillas: {color: '#e2b73a'}, Marca_punto_reunion: {color: '#2f8587'}, Marca_punto_blanco: {color: '#f5f5ef'},
+  Cesped_a: {color: '#86806a'}, Cesped_b: {color: '#8e806e'}, Cesped_raya: {color: '#b3ab96'}, Cancha_verde: {color: '#3f5b46'}, Cancha_palida: {color: '#4d5c60'}, Cancha_basquet: {color: '#b98573'}, Cancha_llave: {color: '#5c9799'}, Cancha_tenis: {color: '#666b98'}, Losa_andador: {color: '#a0584c'}, Juntas_losa: {color: '#84463d'},
   Tableros_cancha: {color: '#e9e9e3'}, Malla: {color: '#9aa3a3', extra: {opacity: 0.22}}, Postes: {color: '#8f9796', extra: {roughness: 0.5, metalness: 0.4}},
-  Lamina: {color: '#aeb4b3', extra: {roughness: 0.5, metalness: 0.35}}, Equipos: {color: '#d5d7d3'}, Tinacos: {color: '#2a2b2d'}, Porton: {color: '#4a5256', extra: {roughness: 0.45, metalness: 0.5}},
+  Lamina: {color: '#aeb4b3', extra: {roughness: 0.5, metalness: 0.35}}, Equipos: {color: '#d5d7d3'}, Tinacos: {color: '#2a2b2d'},
 };
 
 /** Recolector de primitivas: una malla por grupo y material. Las listas se guardan como texto compacto («a b c;a b c»). */
@@ -341,8 +341,12 @@ function culturales(T, e) {
     I.caja(G, 'Bandas', 0, p.largo, 0, 0.3, Y + 2.5, 0.8); I.caja(G, 'Bandas', 0, p.largo, 0, 0.3, Y + 5.7, 0.95);
   }
   cajaL(G, 'Andadores', F, h.u0, h.u1, h.v0, h.v1, 0, Y + 0.02); cajaL(G, 'Concreto', F, h.u0 + 2.3, h.u1 - 2.3, h.v0 + 2.5, h.v1 - 2.5, Y, 0.45); cajaL(G, 'Pasto_camellon', F, h.u0 + 2.5, h.u1 - 2.5, h.v0 + 2.7, h.v1 - 2.7, Y, 0.5);
-  const dom = []; for (let v = R.v0 + 14; v < R.v1 - 8; v += 11) for (const u of [R.u0 + 14, R.u0 + 26]) if (u < h.u0 - 4) dom.push([u, v, 2.4, 2.4]);
-  azotea(G, F, R, Y + alto - 0.8, {huecos: [h], pretil: 0, cubos: [[h.u0 - 6, h.v0 - 6, 4.4, 3.2, 2.5], [R.u1 - 9, R.v1 - 9, 4.4, 3.2, 2.5]], tinacos: [R.u0 + 9, R.v0 + 6, 5], domos: dom, aires: [[R.u1 - 10, 0, 3, 2, 1.4], [R.u1 - 10, 5, 3, 2, 1.4], [R.u1 - 10, -5, 3, 2, 1.4]]});
+  // La vista satelital (diciembre de 2026) no muestra domos: hay una antena redonda, equipos al norte del patio, ductos al poniente y una franja clara en el borde poniente.
+  const dom = [], yt = Y + alto - 0.8; cajaL(G, 'Bandas', F, R.u0 + 0.4, R.u0 + 4.2, R.v0 + 0.5, R.v1 - 0.5, yt - 0.02, 0.12);
+  G.cilindro('Bandas', 88, -57, 2.4, yt, 0.35); G.cilindro('Equipos', 88, -57, 2.1, yt + 0.35, 0.5, 0.6);
+  for (const [x, z, a, f, h] of [[78.4, -54.4, 1.2, 4.6, 1.1], [80.8, -54.4, 1.6, 5, 1.3], [83.2, -54, 1.2, 4.2, 1.1], [87, -47.6, 4, 2.6, 1.6], [90.6, -50, 2.4, 3.4, 2]]) G.caja('Equipos', x, z, a, f, yt, h, 0.14);
+  for (const [x, z, a, f] of [[68.8, -28.6, 0.7, 8], [74.6, -23.6, 12, 0.7]]) G.caja('Tinacos', x, z, a, f, yt, 0.6, 0.14);
+  azotea(G, F, R, Y + alto - 0.8, {huecos: [h], pretil: 0, cubos: [[h.u0 - 6, h.v0 - 6, 4.4, 3.2, 2.5], [R.u1 - 9, R.v1 - 9, 4.4, 3.2, 2.5]], tinacos: [R.u0 + 9, R.v0 + 6, 5], domos: dom, aires: [[R.u1 - 5, 0, 2, 1.6, 1]]});
   return {F, R, L, h};
 }
 
@@ -435,9 +439,9 @@ function pesados(T, e) {
     l.caja(G, 'Concreto', 0, l.largo, -0.6, 0.05, H - 1.0, 1.75);
   }
   for (const [a, b] of porO) { puerta(G, L.O, a + 0.5, b - 0.5, -0.5, 0.12, 2.7); L.O.caja(G, 'Concreto', a, b, -0.6, -0.2, 2.85, 1.4); L.O.caja(G, 'Losa_cubierta', a - 0.5, b + 0.5, -0.3, 3, 2.95, 0.3); for (const s of [a - 0.2, b + 0.2]) L.O.caja(G, 'Concreto', s - 0.16, s + 0.16, 2.4, 2.72, 0, 2.95); L.O.caja(G, 'Escalones', a, b, -0.6, 3, 0, 0.12); }
-  // Lucernarios transversales (aproximados) y extractores.
-  const n = 13; for (let i = 0; i < n; i++) { const v = R.v0 + (R.v1 - R.v0) * (i + 1) / (n + 1); cajaL(G, 'Bandas', F, R.u0 + 5, R.u1 - 5, v - 1.1, v + 1.1, H, 0.55); cajaL(G, 'Ventanas', F, R.u0 + 5.3, R.u1 - 5.3, v - 0.85, v + 0.85, H + 0.55, 0.28); for (let u = R.u0 + 9; u < R.u1 - 6; u += 4) cajaL(G, 'Marcos', F, u - 0.04, u + 0.04, v - 0.9, v + 0.9, H + 0.55, 0.32); if (i % 2) for (const u of [R.u0 + 2.6, R.u1 - 2.6]) { const [x, z] = F.P(u, v + 4); G.cilindro('Lamina', x, z, 0.4, H, 0.9); G.esfera('Lamina', x, H + 1.1, z, 0.5); } }
-  azotea(G, F, R, H, {pretil: 0, cubos: [[0, R.v0 + 4, 4.6, 3, 2.4], [0, R.v1 - 4, 4.6, 3, 2.4]], tinacos: [R.u0 + 6, R.v1 - 4, 3]});
+  // Cubierta en dientes transversales (vista satelital, diciembre de 2026): 22 lomos rojos con ventana angosta al norte; número y alto aproximados.
+  const n = 22, paso = (R.v1 - R.v0 - 2) / n; for (let i = 0; i < n; i++) { const v = R.v0 + 1 + i * paso, q = (a, b) => [F.P(R.u0 + 0.9, a), F.P(R.u1 - 0.9, a), F.P(R.u1 - 0.9, b), F.P(R.u0 + 0.9, b)]; for (const [k, h] of [[0.62, 0.35], [0.4, 0.7], [0.2, 1.05]]) G.prisma('Azotea', q(v + 0.5, v + 0.5 + paso * k), H - 0.05, h); cajaL(G, 'Ventanas', F, R.u0 + 1.2, R.u1 - 1.2, v + 0.42, v + 0.5, H + 0.1, 0.8); cajaL(G, 'Bandas', F, R.u0 + 0.9, R.u1 - 0.9, v + 0.38, v + 0.56, H + 0.98, 0.08); }
+  azotea(G, F, R, H, {pretil: 0});
   return {F, R, L, accesos: porO.map(([a, b]) => L.O.Q((a + b) / 2, 3))};
 }
 
@@ -454,8 +458,7 @@ function gimnasio(T, e) {
     l.caja(G, 'Concreto', 0, l.largo, -0.5, 0.35, H - 1.05, 1.75);
     for (const [a, b] of P) { puerta(G, l, a + 0.4, b - 0.4, -0.4, 0.15, 2.7); l.caja(G, 'Losa_cubierta', a - 0.5, b + 0.5, -0.2, 3, 3.0, 0.3); for (const s of [a, b]) l.caja(G, 'Concreto', s - 0.16, s + 0.16, 2.4, 2.72, 0, 3); l.caja(G, 'Escalones', a, b, -0.4, 3, 0, 0.15); }
   }
-  for (let u = R.u0 + 6; u < R.u1 - 3; u += 6) cajaL(G, 'Bandas', F, u - 0.25, u + 0.25, R.v0 + 0.8, R.v1 - 0.8, H, 0.5);
-  for (const u of [-9, -3, 3, 9]) cajaL(G, 'Ventanas', F, u - 1, u + 1, -10, 12, H, 0.3);
+  for (let u = R.u0 + 3; u < R.u1 - 2; u += 3) cajaL(G, 'Bandas', F, u - 0.12, u + 0.12, R.v0 + 0.8, R.v1 - 0.8, H, 0.18);
   azotea(G, F, R, H, {pretil: 0, cubos: [[R.u0 + 3.4, R.v0 + 4, 4, 3, 2.3]], tinacos: [R.u1 - 11, R.v0 + 3.4, 3], aires: [[R.u1 - 3.2, 4, 2, 2, 1.2], [R.u1 - 3.2, 8, 2, 2, 1.2]]});
   return {F, R, L};
 }
@@ -476,10 +479,10 @@ function menor(T, e) {
 }
 
 /* ────────────────────────── Pasillos techados ────────────────────────── */
-// [O] trece polígonos `building=roof`. [F] losa plana de concreto. Peralte, columnas cada 6 m y piso con juntas: aproximados.
+// [O] trece polígonos `building=roof`. [F] losa plana de concreto con impermeabilizante rojo por encima (vista satelital, diciembre de 2026). Peralte, columnas cada 6 m y piso con juntas: aproximados.
 function pasillo(T, e) {
   const G = T.grupo(e.id, e.id), an = e.poligonos[0].exterior, y = 2.95;
-  G.prisma('Losa_cubierta', an, y, 0.32); G.prisma('Andadores', an, 0, 0.14);
+  G.prisma('Losa_andador', an, y, 0.32); G.prisma('Andadores', an, 0, 0.14);
   let largo = 0, g = 0; an.forEach((p, i) => { const q = an[(i + 1) % an.length], l = Math.hypot(q[0] - p[0], q[1] - p[1]); if (l > largo) { largo = l; g = Math.atan2(q[1] - p[1], q[0] - p[0]); } });
   const F = marco(an, g), R = limites(an.map(F.L)), L = R.u1 - R.u0, n = Math.max(1, Math.round((L - 1.6) / 6));
   const corte = u => { const vs = []; const pl = an.map(F.L); pl.forEach((p, i) => { const q = pl[(i + 1) % pl.length]; if ((p[0] > u) !== (q[0] > u)) vs.push(p[1] + (q[1] - p[1]) * (u - p[0]) / (q[0] - p[0])); }); return vs.length >= 2 ? [Math.min(...vs), Math.max(...vs)] : null; };
@@ -488,7 +491,7 @@ function pasillo(T, e) {
     for (const v of [c[0] + 0.45, c[1] - 0.45]) { const [x, z] = F.P(u, v); G.caja('Concreto', x, z, 0.3, 0.3, 0.1, y - 0.1, g); }
     cajaL(G, 'Bandas', F, u - 0.15, u + 0.15, c[0] + 0.15, c[1] - 0.15, y - 0.28, 0.28);
   }
-  for (let u = R.u0 + 1.5; u < R.u1 - 0.3; u += 3) { const c = corte(u); if (c) { const [a, b] = F.P(u, c[0]), [x, z] = F.P(u, c[1]); G.raya('Juntas_andador', a, b, x, z, 0.06, 0.15); G.raya('Juntas_andador', a, b, x, z, 0.06, y + 0.335); } }
+  for (let u = R.u0 + 1.5; u < R.u1 - 0.3; u += 3) { const c = corte(u); if (c) { const [a, b] = F.P(u, c[0]), [x, z] = F.P(u, c[1]); G.raya('Juntas_andador', a, b, x, z, 0.06, 0.15); G.raya('Juntas_losa', a, b, x, z, 0.06, y + 0.335); } }
   // Gotero en el canto de la losa.
   an.forEach((p, i) => { const q = an[(i + 1) % an.length], l = Math.hypot(q[0] - p[0], q[1] - p[1]); if (l > 6) G.caja('Bandas', (p[0] + q[0]) / 2, (p[1] + q[1]) / 2, l, 0.16, y - 0.12, 0.5, Math.atan2(q[1] - p[1], q[0] - p[0])); });
 }
@@ -563,21 +566,6 @@ export function detallar(maqueta) {
     T.carteles.push({nombre: 'Letras_acceso_principal', x: r2(px), y: 1.95, z: r2(pz), giroY: r3(Math.atan2(l.nx, l.nz)), ancho: 14.5, alto: 1.9, color: '#8a6a2c', lineas: [['INSTITUTO POLITECNICO NACIONAL', 62], ['UNIDAD PROFESIONAL INTERDISCIPLINARIA', 40], ['DE INGENIERIA Y CIENCIAS SOCIALES Y ADMINISTRATIVAS', 40], ['1972', 52]]});
     for (const [s, w, h] of [[l.largo * 0.47 - 9.2, 0.9, 1.5], [l.largo * 0.47 + 9.4, 1.1, 1.3]]) { l.caja(A, 'Placa_dorada', s - w / 2, s + w / 2, 0.3, 0.38, 1.35, h); l.caja(A, 'Placa_dorada', s - w / 2 - 0.18, s + w / 2 + 0.18, 0.3, 0.36, 1.35 + h * 0.3, h * 0.4); } }
 
-  /* Portones en los accesos de la barda [C: símbolo de reja en cada acceso]; diseño de la reja aproximado */
-  const PT = T.grupo('portones', null, 'Posición según OSM y el croquis; diseño de la reja aproximado.');
-  for (const c of ent.barda.accesos) {
-    const an = maqueta.predio[c.contorno]; let mejor = null;
-    an.forEach((p, i) => { const q = an[(i + 1) % an.length], l = Math.hypot(q[0] - p[0], q[1] - p[1]), t = Math.max(0, Math.min(1, ((c.x - p[0]) * (q[0] - p[0]) + (c.z - p[1]) * (q[1] - p[1])) / l / l)), d = Math.hypot(p[0] + (q[0] - p[0]) * t - c.x, p[1] + (q[1] - p[1]) * t - c.z) - l * 0.001; if (!mejor || d < mejor.d) mejor = {d, g: Math.atan2(q[1] - p[1], q[0] - p[0])}; });
-    const g = mejor.g, ux = Math.cos(g), uz = Math.sin(g), w = c.ancho / 2; let nx = -uz, nz = ux; if (!enPredio([c.x + nx * 3, c.z + nz * 3])) { nx = -nx; nz = -nz; }
-    for (const s of [-1, 1]) {
-      const hx = c.x + ux * s * (w + 0.25), hz = c.z + uz * s * (w + 0.25); PT.caja('Concreto', hx, hz, 0.55, 0.55, 0, 3.1, g); PT.caja('Losa_cubierta', hx, hz, 0.75, 0.75, 3.1, 0.16, g);
-      // Hoja abierta hacia dentro.
-      const a = 0.18, dx = nx * Math.cos(a) - ux * s * Math.sin(a), dz = nz * Math.cos(a) - uz * s * Math.sin(a), ho = w * 0.95, gg = Math.atan2(dz, dx);
-      for (const y of [0.15, 1.2, 2.25]) PT.caja('Porton', hx + dx * (ho / 2 + 0.3), hz + dz * (ho / 2 + 0.3), ho, 0.06, y, 0.08, gg);
-      for (let k = 0; k <= Math.round(ho / 0.3); k++) { const t = 0.3 + ho * k / Math.round(ho / 0.3); PT.caja('Porton', hx + dx * t, hz + dz * t, 0.045, 0.045, 0.15, 2.25, gg); }
-    }
-  }
-
   /* Estacionamientos: asfalto [O], camellones con árboles y flechas [C, F] */
   const P = T.grupo('estacionamientos', null, 'Asfalto según OSM; camellones y puntos de reunión según el croquis; flechas amarillas según foto de Posgrado, posición aproximada.');
   for (const s of maqueta.superficies.filter(q => q.tipo === 'estacionamiento')) for (const q of s.poligonos) P.prisma('Asfalto', q.exterior, 0, 0.088);
@@ -620,7 +608,7 @@ export function detallar(maqueta) {
     const F = marcoCancha(c), l = c.largo / 2 - 0.4, w = c.ancho / 2 - 0.4, rect = (a, b) => [F.P(-a, -b), F.P(a, -b), F.P(a, b), F.P(-a, b)];
     if (c.deporte === 'american_football') {
       for (let k = 0; k < 20; k++) cajaL(K, k % 2 ? 'Cesped_a' : 'Cesped_b', F, -l + 2 * l * k / 20, -l + 2 * l * (k + 1) / 20, -w, w, 0, 0.147);
-      const seg = (u1, v1, u2, v2, a = 0.14) => { const [x1, z1] = F.P(u1, v1), [x2, z2] = F.P(u2, v2); K.raya('Rayas_blancas', x1, z1, x2, z2, a, 0.158); };
+      const seg = (u1, v1, u2, v2, a = 0.14) => { const [x1, z1] = F.P(u1, v1), [x2, z2] = F.P(u2, v2); K.raya('Cesped_raya', x1, z1, x2, z2, a, 0.158); };
       seg(-l, -w, l, -w, 0.2); seg(l, -w, l, w, 0.2); seg(l, w, -l, w, 0.2); seg(-l, w, -l, -w, 0.2);
       for (let k = 1; k < 20; k++) { const u = -l + 2 * l * k / 20; seg(u, -w, u, w); }
       for (let k = 1; k < 100; k++) if (k % 5) { const u = -l + 2 * l * k / 100; for (const v of [-w * 0.33, w * 0.33]) seg(u, v - 0.35, u, v + 0.35, 0.1); }
@@ -634,9 +622,10 @@ export function detallar(maqueta) {
       }
       for (const s of [-1, 1]) { const [x, z] = F.P(s * (l + 0.9), 0); K.cilindro('Rayas_amarillas', x, z, 0.12, 0, 3.05); K.caja('Rayas_amarillas', x, z, 0.14, 5.64, 3.0, 0.14, c.angulo); for (const t of [-1, 1]) { const [a, b] = F.P(s * (l + 0.9), t * 2.75); K.cilindro('Rayas_amarillas', a, b, 0.06, 3.05, 5.2); } }
     } else {
-      const m = {soccer: c.centro[0] > 240 ? 'Cancha_palida' : 'Cancha_verde', basketball: 'Cancha_basquet', tennis: 'Cancha_palida'}[c.deporte];
+      const m = {soccer: c.centro[0] > 240 ? 'Cancha_basquet' : 'Cancha_verde', basketball: 'Cancha_basquet', tennis: 'Cancha_palida'}[c.deporte];
       K.prisma(m, rect(l + 0.3, w + 0.3), 0, 0.146);
       if (c.deporte === 'basketball') { for (const s of [-1, 1]) cajaL(K, 'Cancha_llave', F, Math.min(s * (l - 0.2), s * (l - 6)), Math.max(s * (l - 0.2), s * (l - 6)), -2.45, 2.45, 0, 0.15); K.cilindro('Cancha_llave', ...c.centro, 1.8, 0, 0.15); }
+      if (c.deporte === 'soccer') { const mat = c.centro[0] > 240 ? 'Cancha_llave' : 'Cancha_basquet'; for (const s of [-1, 1]) K.prisma(mat, Array.from({length: 13}, (_, k) => { const t = Math.PI * k / 12; return F.P(s * (l - 0.3 - 3.4 * Math.sin(t)), 3.6 * Math.cos(t)); }), 0, 0.15); K.cilindro(mat, ...c.centro, 1.7, 0, 0.15); } // medios círculos verdeazules (vista satelital)
       if (c.deporte === 'tennis') cajaL(K, 'Cancha_tenis', F, -Math.min(11.9, l - 2), Math.min(11.9, l - 2), -Math.min(5.5, w - 1.2), Math.min(5.5, w - 1.2), 0, 0.15);
       if (c.deporte === 'soccer') { // Bordes redondeados con tablero bajo, como los dibuja el croquis.
         const r = 3, a = l + 0.25, b = w + 0.25, pts = []; for (const [su, sv, t0] of [[1, -1, -Math.PI / 2], [1, 1, 0], [-1, 1, Math.PI / 2], [-1, -1, Math.PI]]) for (let k = 0; k <= 4; k++) { const t = t0 + k * Math.PI / 8; pts.push(F.P(su * (a - r) + Math.cos(t) * r, sv * (b - r) + Math.sin(t) * r)); }

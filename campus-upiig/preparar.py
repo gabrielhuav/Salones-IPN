@@ -79,27 +79,31 @@ pistas[eid('5ff5')] = f"Cuerpo bajo de {medida(P['5ff5'])}, unos {ALT['5ff5']:g}
 pistas[eid('a9a5')] = f"Construcción de {medida(P['a9a5'])}, unos {ALT['a9a5']:g} m de alto, junto a las canchas."
 for k in P:
     if k not in PARTIDAS and k not in PLANAS and k not in MINIMAS and k not in CANCHAS and eid(k) not in pistas: pistas[eid(k)] = f'Construcción menor de {round(P[k].area)} m²; altura sin resolver a esta escala.'
+# Rótulos públicos de Google Maps consultados el 29 de diciembre de 2026, sólo como nombre; por confirmar en sitio.
+ROTULOS = {'bae6': ('Laboratorios Ligeros 1', 'LL1', 3), '9320': ('Aulas 2', 'A2', 3), '48a7': ('Aulas 1', 'A1', 3), '0459': ('Aulas 3', 'A3', 3), '072e': ('Aulas 4', 'A4', 3), '008e': ('Posgrado', 'POS', 3), '6b44': ('Laboratorios Pesados 1', 'LP1', 1), 'a9a5': ('Gimnasio', 'GIM', 1), 'frente-a': ('Edificio de Gobierno', 'G', 2)}
+NOTA_ROTULO = 'Nombre según el rótulo público de Google Maps, consultado el 29 de diciembre de 2026 sólo para mirar. Confirmar en sitio.'
+id_rotulo = lambda s: f'osm-derivado-{s}' if s == 'frente-a' else eid(s)
+for s in ROTULOS: pistas.pop(id_rotulo(s), None)
 excluir = [{'osm': ID[k], 'motivo': f'Se divide por altura en {v}.'} for k, v in PARTIDAS.items()]
 excluir += [{'osm': ID[k], 'motivo': f'La capa de alturas marca {ALT[k]:g} m: se dibuja como superficie ({v}), no como edificio.'} for k, v in PLANAS.items()]
 excluir += [{'osm': ID[k], 'motivo': f'Sin altura ({ALT[k]:g} m), de 31 × 17 m y color azul violeta en Sentinel-2: se dibuja como cancha ({v}).'} for k, v in CANCHAS.items()]
 excluir += [{'osm': ID[k], 'motivo': f'Detección automática descartada: {v}.'} for k, v in MINIMAS.items()]
 escribir('correspondencia.json', {
     'fuente': 'OpenStreetMap sólo traza aquí el contorno, las calles y el dren: las huellas son de Microsoft ML Buildings y Google Open Buildings vía Overture Maps, y la de la biblioteca sale de la capa de alturas. Los nombres se asignaron por forma en planta y altura, contrastadas con la descripción de Arkin y las memorias del IPN (FUENTES.md), más los puntos con nombre de Overture Maps. No hay plano oficial de por medio.',
-    'edificios': [{'id': a, 'nombre': b, 'corto': c, 'osm': [f'derivado/{d}'], 'pisos': n, 'pisosFuente': f, 'nota': t} for a, b, c, d, n, f, t in ident],
+    'edificios': [{'id': a, 'nombre': b, 'corto': c, 'osm': [f'derivado/{d}'], 'pisos': n, 'pisosFuente': f, 'nota': t} for a, b, c, d, n, f, t in ident] + [{'id': id_rotulo(s), 'nombre': n, 'corto': c, 'osm': [id_rotulo(s)[4:].replace('-', '/', 1)], 'pisos': q, 'pisosFuente': 'Aproximado, por la altura estimada.', 'nota': NOTA_ROTULO} for s, (n, c, q) in ROTULOS.items()],
     'excluir': excluir, 'pistas': pistas,
     'omitidos': [
-        {'id': 'gobierno', 'motivo': 'Posible: el cuerpo de 9 m frente al acceso surponiente (derivado/frente-a). Arkin lo sitúa en el acceso, sin plano.'},
         {'id': 'torre-agua', 'motivo': 'Arkin la describe junto a Gobierno. Ningún dato abierto muestra su lugar; no se dibuja.'},
-        {'id': 'pesados', 'motivo': 'Posibles: las dos naves de cubierta blanca de 45 × 37 m.'},
-        {'id': 'aulas-ligeros', 'motivo': 'Posibles: las ocho barras de 11 m de ancho. Falta saber cuál es cuál.'},
-        {'id': 'posgrado', 'motivo': 'Inaugurado en enero de 2017. Todos los volúmenes grandes ya aparecen en la capa de junio de 2016, así que la fecha no lo distingue.'},
+        {'id': 'pesados', 'motivo': 'Una de las dos naves de cubierta blanca lleva el rótulo Pesados 1 en Google Maps; falta confirmar el uso de la otra.'},
+        {'id': 'aulas-ligeros', 'motivo': 'Seis barras tienen rótulo en Google Maps; faltan por identificar la larga al oriente del canal y la del extremo nororiente.'},
     ]})
 
 # ---------------------------------------------------------------- arquitectura
 ROJA, GRIS, BLANCA, ROSA, MURO = '#a3675a', '#a9a298', '#f2f2ee', '#b58d82', '#ebe5d8'
 azoteas = {eid(k): ROJA for k in ('bae6', '9320', '48a7', '4e46', '008e', '5ff5')} | {eid(k): GRIS for k in ('0459', '072e')} | {eid('bbdc'): '#b09480'} | {eid(k): BLANCA for k in ('6b44', 'c76f', '5d33')}
 azoteas |= {eid('a9a5'): '#cfa99b', 'osm-derivado-frente-a': '#cbbcb0', 'osm-derivado-frente-b': ROJA, 'biblioteca': ROJA, 'cafeteria': ROJA, 'cafeteria-norte': ROJA, 'cafeteria-sur': ROJA, 'polifuncional': ROSA, 'polifuncional-poniente': ROJA, 'polifuncional-oriente': ROSA}
-for i in pistas: azoteas.setdefault(i, '#a79c8b')
+azoteas |= {'osm-overture-bae68c77-b5f3-4ee5-80e0-aa4ec3b7be82': '#a9776a', 'osm-overture-9320f08c-9f8f-4e3f-9d07-f34339515341': '#a9776a', 'osm-overture-48a757e5-8546-4eee-ba01-125bc8acd744': '#a9776a', 'osm-overture-4e460cd4-d991-404a-a9e5-ab9d499224de': '#a4675a', 'osm-overture-008ea6ba-07ca-40ca-8b59-3be54c75e3e2': '#a3655a', 'osm-overture-5ff5436c-6185-431d-82c8-8313b03f6c7b': '#9c5548', 'osm-overture-045974f1-2ec2-48e1-87ac-a33033b28c77': '#a0978d', 'osm-overture-072e232e-7f0c-4222-b94b-a3172bb04d4b': '#a59e96', 'osm-overture-bbdcc4e4-a18b-4988-8d24-30373cfbc108': '#a99e92', 'osm-overture-6b444f56-8051-4314-b7b6-69933ebc6d85': '#ebeae6', 'osm-overture-c76fae8a-af89-4de1-8ec6-ebfb98451e3a': '#ebeae6', 'osm-overture-5d33ed3f-c821-425a-8028-05425b81b79a': '#e8e5df', 'osm-overture-0ea2ac1d-57fb-4c8f-a922-c8fc14f79f5d': '#9d7b70', 'osm-overture-a9a52004-28a1-40b8-842b-189a8beb693c': '#a48d83', 'osm-derivado-frente-a': '#a5a19c', 'osm-derivado-frente-b': '#8f4d40', 'polifuncional': '#aa958c', 'polifuncional-poniente': '#9a5c4f', 'polifuncional-oriente': '#c9c3b8', 'cafeteria': '#9a6257', 'cafeteria-norte': '#97584b', 'cafeteria-sur': '#97584b'}  # tonos vistos en Google Maps el 29 de diciembre de 2026
+for i in list(pistas) + [id_rotulo(s) for s in ROTULOS]: azoteas.setdefault(i, '#a79c8b')
 FACH = 'La fachada es genérica: no hay foto con licencia abierta.'
 def barra(k):
     n = 3; ep = round((ALT[k] - .45) / n, 2)
@@ -135,9 +139,9 @@ piezas = [
     piso('patio-pavimentado', r1(PATIO), '#aaa7a0', 0.075, 'satelite', f'Superficie gris continua. {S2B} Uso no identificado.', 'estacionamiento'),
     piso('estacionamiento-oriente', r1(Polygon([xz(p) for p in anillo_ote['puntos']]).buffer(3.2).exterior.coords[:-1]), '#8f8d88', 0.07, 'huella', f"Circuito vial de OSM y superficie gris. {F['s2']}", 'estacionamiento'),
     piso('estacionamiento-surponiente', r1(Polygon([xz(p) for p in loop_pte['puntos']] ).buffer(2.4).exterior.coords[:-1]), '#8f8d88', 0.07, 'huella', f"Circuito con pasillo de estacionamiento (parking_aisle) en OSM. {F['osm']}", 'estacionamiento'),
-    piso('frente-sur', r1(SUR), '#a3a09a', 0.07, 'satelite', f'Superficie gris continua entre dos calles de OSM. {S2B} Puede ser estacionamiento.', 'estacionamiento'),
-    piso('frente-suroriente', r1(FRENTE), '#a3a09a', 0.07, 'satelite', f'Franja gris entre dos calles de OSM. {S2B}', 'estacionamiento'),
-    piso('terreno-despejado', r1(DESP), '#c4a583', 0.05, 'satelite', f'Terreno sin vegetación de unos 80 × 150 m con hileras de árboles a los lados. {S2B} Uso no identificado.', 'jardin'),
+    piso('frente-sur', r1(SUR), '#827e79', 0.07, 'satelite', f'Superficie gris continua entre dos calles de OSM. {S2B} Puede ser estacionamiento.', 'estacionamiento'),
+    piso('frente-suroriente', r1(FRENTE), '#827e79', 0.07, 'satelite', f'Franja gris entre dos calles de OSM. {S2B}', 'estacionamiento'),
+    piso('terreno-despejado', r1(DESP), '#8e7159', 0.05, 'satelite', f'Terreno sin vegetación de unos 80 × 150 m con hileras de árboles a los lados. {S2B} Uso no identificado.', 'jardin'),
     piso('patio-biblioteca', r1([(-168.5, -229.5), (-206.2, -199.6), (-187, -196), (-168, -210)]), '#d9d2c2', 0.08, 'aproximado', f"Mancha clara junto al lado largo de la biblioteca. {S2B} Coincide con el patio triangular que describe Arkin; el borde es aproximado."),
     piso('mancha-clara', circ(-207, -183, 6.6), '#efece2', 0.085, 'satelite', f'Superficie muy clara de unos 13 m, sin altura en Open Buildings. {S2B} Uso no identificado.'),
     piso('franja-rojiza-norte', huella('ab56'), '#a98468', 0.07, 'huella', f"{fuente_de('ab56')} Sin altura. Uso no identificado."),
@@ -145,15 +149,16 @@ piezas = [
     piso('cuadro-poniente', huella('4249'), '#c3b595', 0.07, 'huella', f"{fuente_de('4249')} Sin altura. Uso no identificado."),
     piso('cuadro-sur', huella('15c4'), '#b5a888', 0.07, 'huella', f"{fuente_de('15c4')} Sin altura. Uso no identificado."),
     piso('plancha-patio', huella('edeb'), '#b8b09f', 0.085, 'huella', f"{fuente_de('edeb')} Sin altura. Uso no identificado."),
-    dict(id='cajones-oriente', tipo='cajones', semilla=11, ocupacion=0.6, filas=[dict(a=[240.6, -46], b=[253.6, -141], hacia=1), dict(a=[240.6, -46], b=[253.6, -141], hacia=-1)], certeza='aproximado', fuente='Fila doble al centro del circuito de OSM. Las rayas y los autos son decorativos.'),
+    dict(id='cajones-oriente', tipo='cajones', semilla=11, ocupacion=0.92, filas=[dict(a=[240.6, -46], b=[253.6, -141], hacia=1), dict(a=[240.6, -46], b=[253.6, -141], hacia=-1)], certeza='aproximado', fuente='Fila doble al centro del circuito de OSM. Las rayas y los autos son decorativos.'),
     dict(id='cajones-surponiente', tipo='cajones', semilla=12, ocupacion=0.6, filas=[dict(a=[-109.8, 69.2], b=[-79.6, 73.4], hacia=1), dict(a=[-110.4, 86.2], b=[-80, 90.2], hacia=-1)], certeza='aproximado', fuente='Filas junto al pasillo de estacionamiento de OSM. Las rayas y los autos son decorativos.'),
+    {'id': 'cajones-frente', 'tipo': 'cajones', 'semilla': 13, 'ocupacion': 0.88, 'filas': [{'a': [41, -60.6], 'b': [156, -41.4], 'hacia': 1}, {'a': [38, -43.4], 'b': [159, -24.6], 'hacia': -1}, {'a': [186, -24.4], 'b': [331, -4.8], 'hacia': 1}], 'certeza': 'aproximado', 'fuente': 'Autos en batería en la vista satelital de Google Maps, vista el 29 de diciembre de 2026 sólo para mirar. Número y lugar estimados.'},
 ]
 def domo(i, x, z, base, lado, giro, fuente, n=3):
     return [dict(id=f'{i}-{j + 1}', tipo='volumen', p=[x, z], base=round(base + j * .55, 2), medidas=[round(lado * (1 - j / n * .72), 2)] * 2 + [.55], giro=giro, color=['#d7dde0', '#b9c7cd', '#9fb3bc'][j % 3], certeza='aproximado', fuente=fuente) for j in range(n)]
 for j, (x, z) in enumerate([(-198.6, -228.6), (-187.6, -228), (-200, -217.4)]): piezas += domo(f'domo-biblioteca-{j + 1}', x, z, 7.0, 4.6, .124, F['arkin'] + ' Domos piramidales; número, tamaño y lugar supuestos.')
 piezas += domo('domo-cafeteria', -199.6, -111.6, 5.4, 6.4, .09, F['arkin'] + ' Domos escalonados; número, tamaño y lugar supuestos.', 4)
 rot = lambda i, t, p, y, ancho, g: dict(id=i, tipo='rotulo', texto=t, p=p, y=y, ancho=ancho, giroY=g, color='#741d3c', certeza='aproximado', fuente='Rótulo de orientación; no reproduce ningún letrero.')
-piezas += [rot('rotulo-biblioteca', 'BIBLIOTECA', [-188.35, -216.35], 3.4, 5, .68), rot('rotulo-cafeteria', 'CAFETERÍA', [-181.9, -109.7], 3.1, 7, 1.49), rot('rotulo-polifuncional', 'POLIFUNCIONAL', [-141.05, -57.2], 8.2, 14, 1.47)]
+piezas += [rot('rotulo-biblioteca', 'BIBLIOTECA', [-188.35, -216.35], 3.4, 5, .68), rot('rotulo-cafeteria', 'CAFETERÍA', [-181.9, -109.7], 3.1, 7, 1.49), rot('rotulo-polifuncional', 'POLIFUNCIONAL', [-140.35, -60.6], 12.45, 6.5, 1.47)]
 gente = lambda i, pol, n, s: dict(id=i, tipo='personas', poligono=r1(pol), cuantas=n, semilla=s, certeza='decorativo', fuente='Personas decorativas.')
 piezas += [gente('personas-biblioteca', [(-176, -222), (-198, -203), (-188, -198), (-171, -211)], 12, 21), gente('personas-patio', PATIO, 22, 22), gente('personas-cafeteria', [(-180, -114), (-140, -110), (-141, -98), (-181, -102)], 14, 23), gente('personas-canchas', [(-137, 143), (-117, 141), (-116, 146), (-137, 148)], 6, 24)]
 escribir('arquitectura.json', {'nota': 'certeza: huella (dato vectorial), satelite (visto a 10 m), aproximado o decorativo.', 'fuentes': F, 'edificios': edificios, 'piezas': piezas})
@@ -185,19 +190,21 @@ sup = {p['id']: p['poligono'] for p in piezas if p['tipo'] == 'piso'}
 pon('estacionamiento-oriente', 'Estacionamiento oriente', 'estacionamiento', sup['estacionamiento-oriente'], 'Circuito al oriente del campus.', 'E')
 pon('estacionamiento-surponiente', 'Estacionamiento surponiente', 'estacionamiento', sup['estacionamiento-surponiente'], 'Junto al acceso surponiente.', 'E')
 pon('patio-pavimentado', 'Patio pavimentado', 'referencia', sup['patio-pavimentado'], 'Superficie pavimentada entre las barras de aulas. Su uso no está confirmado.')
-pon('frente-sur', 'Frente pavimentado', 'referencia', sup['frente-sur'], 'Superficie pavimentada frente a las naves. Su uso no está confirmado.')
-pon('terreno-despejado', 'Terreno despejado', 'referencia', sup['terreno-despejado'], 'Terreno sin vegetación al sur del campus. Su uso no está confirmado.')
+pon('frente-sur', 'Estacionamiento principal', 'referencia', sup['frente-sur'], 'Estacionamiento frente a las naves.')
+pon('terreno-despejado', 'Pista y campo', 'referencia', sup['terreno-despejado'], 'Pista de tierra con campo de pasto al sur del campus.')
 pon('canal', 'Canal', 'referencia', sup['canal'], 'Dren que cruza el campus de norte a sur.')
 pon('canchas', 'Canchas', 'referencia', r1(unary_union([P['98b1'], P['9016']]).convex_hull.exterior.coords[:-1]), 'Dos canchas de unos 31 × 17 m. El deporte se supone por la medida.', 'C')
 det = {'biblioteca': 'Edificio triangular al norponiente del campus.', 'cafeteria': 'Edificio en cruz al poniente, al sur de la biblioteca.', 'polifuncional': 'El volumen más alto del campus. Aquí está el auditorio.'}
 for a, b, c, d, n, *_ in ident: pon(a, b, 'edificio', r1(Q[d].exterior.coords[:-1]), det.get(a, 'Parte del mismo edificio.'), c, n * 3)
+for s, (n, c, q) in ROTULOS.items():
+    g = Q[s] if s == 'frente-a' else P[s]; pon(id_rotulo(s), n, 'edificio', r1(g.exterior.coords[:-1]), NOTA_ROTULO, c, 6)
 for k, t in pistas.items():
     g = Q[k[13:]] if k.startswith('osm-derivado-') else P[k[13:17]]
     if g.area < 90: continue
     pon('sin-' + (k[13:] if k.startswith('osm-derivado-') else k[13:17]), 'Edificio sin identificar', 'edificio', r1(g.exterior.coords[:-1]), t, '', 6)
 (AQUI / 'mapa.js').write_text('window.MAPA_IPN = ' + json.dumps({
     'nombre': 'UPIIG Guanajuato', 'titulo': 'Unidad Profesional Interdisciplinaria de Ingeniería, Campus Guanajuato',
-    'descripcion': 'Ubica los edificios de la UPIIG en Guanajuato Puerto Interior, Silao. Tres están identificados; los demás esperan un plano oficial o una visita.',
+    'descripcion': 'Ubica los edificios de la UPIIG en Guanajuato Puerto Interior, Silao. Los nombres de aulas, laboratorios, Posgrado, Gimnasio y Gobierno salen de rótulos públicos y falta confirmarlos en sitio.',
     'fuente': 'https://docs.overturemaps.org/attribution/', 'atribucion': '© colaboradores de OpenStreetMap, Google y Microsoft vía Overture Maps', 'urlAtribucion': 'https://www.openstreetmap.org/copyright',
     'ancho': round((x1 - x0 + 24) * s), 'alto': round((z1 - z0 + 24) * s), 'elementos': ['@']}, ensure_ascii=False, indent=1).replace('"@"', ',\n  '.join(json.dumps(e, ensure_ascii=False) for e in el)) + ';\n', 'utf8')
 print(f'{len(ident)} cuerpos con nombre, {len(pistas)} sin identificar, {len(excluir)} huellas excluidas, {len(piezas)} piezas, {len(copas)} copas')

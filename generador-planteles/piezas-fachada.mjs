@@ -49,13 +49,15 @@ export const MATERIALES = {
   adoquin: {nombre: 'Andador_adoquin', color: '#a8604f', textura: 'loseta', sinSombra: true},
   guarnicion: {nombre: 'Guarnicion_andador', color: '#b9b4a8', sinSombra: true},
   suelo: {nombre: 'Suelo_anexo', color: '#b1be94', sinSombra: true},
+  losaRoja: {nombre: 'Cubierta_andador_roja', color: '#7f4036'},
   rojoTecho: {nombre: 'Cubierta_nave', color: '#9c5a4c'},
+  pardoTecho: {nombre: 'Cubierta_nave_parda', color: '#8d7e76'},
   rojoNervio: {nombre: 'Nervadura_cubierta', color: '#86483c'},
   cejaRoja: {nombre: 'Ceja_roja', color: '#8f3127'},
   techoGris: {nombre: 'Cubierta_gris', color: '#a7a49b'},
   lamina: {nombre: 'Cubierta_lamina', color: '#c9cdcf', roughness: 0.45, metalness: 0.25},
   laminaNervio: {nombre: 'Nervadura_lamina', color: '#b2b7ba', roughness: 0.45, metalness: 0.25},
-  techoAnexo: {nombre: 'Cubierta_anexo_roja', color: '#a06656'},
+  techoAnexo: {nombre: 'Cubierta_anexo_roja', color: '#8c5d51'},
   blanco: {nombre: 'Barandal_blanco', color: '#e8e8e4'},
   huella: {nombre: 'Huella_escalera', color: '#33363b'},
   concreto: {nombre: 'Concreto', color: '#c9c6bc'},
@@ -66,6 +68,21 @@ export const MATERIALES = {
   palma: {nombre: 'Palapa', color: '#b49a63'},
   emblema: {nombre: 'Emblema_verde', color: '#1f8a86', roughness: 0.5},
   metal: {nombre: 'Tubo_metal', color: '#aeb3b6', roughness: 0.4, metalness: 0.4},
+  carpa: {nombre: 'Carpa', color: '#f0eee8'},
+  pisoPatio: {nombre: 'plaza_patio', color: '#a5a298', sinSombra: true},
+  junta: {nombre: 'Junta_patio', color: '#7f7d75', sinSombra: true},
+  tejaRoja: {nombre: 'Cubierta_teja_roja', color: '#8a4a3e'},
+  laminaCrema: {nombre: 'Cubierta_lamina_crema', color: '#cfc7ae', roughness: 0.5},
+  rosaTecho: {nombre: 'Cubierta_rosada', color: '#a08072'},
+  concretoClaro: {nombre: 'Muro_concreto_claro', color: '#d9d5ca'},
+  dorado: {nombre: 'Banda_dorada', color: '#a78c4a', roughness: 0.5, metalness: 0.25},
+  losetaClara: {nombre: 'plaza_loseta_clara', color: '#c4bbab', sinSombra: true},
+  juntaRoja: {nombre: 'Junta_roja', color: '#9c5a4c', sinSombra: true},
+  precoladoGris: {nombre: 'Precolado_gris', color: '#968c85'},
+  muroMorado: {nombre: 'Muro_morado', color: '#5a3444'},
+  domoRosa: {nombre: 'Domo_andador', color: '#c9a095', roughness: 0.4},
+  asfaltoPatio: {nombre: 'Asfalto_patio', color: '#6f6f70', sinSombra: true},
+  tabiqueOscuro: {nombre: 'Testero_tabique_oscuro', color: '#6b4a3e', textura: 'ladrillo'},
   domo: {nombre: 'Domo', color: '#dfe7ea', roughness: 0.3},
 };
 
@@ -93,8 +110,13 @@ function puntos(p) {
 
 export async function abrirObra(slug) {
   const carpeta = path.join(raiz, `campus-${slug}`), base = await construir(slug, {soloBase: true});
-  const {cortes} = JSON.parse(await fs.readFile(path.join(carpeta, 'zonas-50.json'), 'utf8'));
-  const zonaDe = (x, z) => { const [c, s] = cortes.eje, u = x * c + z * s, v = (-x * s + z * c) * cortes.signoCelda, f = cortes.franjas.filter(k => u >= k).length; return 'Z' + String(f * 5 + cortes.celdas[f].filter(k => v >= k).length + 1).padStart(2, '0'); };
+  // Zacatenco reparte sus zonas en franjas (zonas-50.json); los demás planteles guardan los polígonos en zonas.json.
+  const leer = f => fs.readFile(path.join(carpeta, f), 'utf8').then(JSON.parse, () => null), zonas50 = await leer('zonas-50.json'), franjasZ = zonas50?.cortes ? zonas50 : null, zonasZ = franjasZ ? null : (await leer('zonas.json') ?? zonas50)?.zonas;
+  // Cada plantel guardó sus zonas con un nombre distinto: poligono, poligonos o contorno. Sin polígonos no se anota zona.
+  const poligonosZ = Array.isArray(zonasZ) ? zonasZ.filter(q => q.poligono ?? q.poligonos ?? q.contorno).map(q => ({id: q.id, centro: q.centro, poligonos: (q.poligono ? [q.poligono] : q.poligonos ?? [q.contorno]).map(p => p.exterior ?? p)})) : [];
+  const zonaDe = franjasZ
+    ? (x, z) => { const {cortes} = franjasZ, [c, s] = cortes.eje, u = x * c + z * s, v = (-x * s + z * c) * cortes.signoCelda, f = cortes.franjas.filter(k => u >= k).length; return 'Z' + String(f * 5 + cortes.celdas[f].filter(k => v >= k).length + 1).padStart(2, '0'); }
+    : (x, z) => (poligonosZ.find(q => q.poligonos.some(p => puntoEnAnillo([x, z], p))) ?? poligonosZ.reduce((m, q) => !m || dist([x, z], q.centro) < dist([x, z], m.centro) ? q : m, null))?.id;
   const grupos = [], claros = [], autos = [], propios = new Set(), materiales = {...MATERIALES}, enPredio = p => base.predio.some(a => puntoEnAnillo(p, a));
   const pr = proyeccion(base.unidad.origen);
   const obra = {slug, base, aModelo: p => pr.aModelo(p), corr: JSON.parse(await fs.readFile(path.join(carpeta, 'correspondencia.json'), 'utf8')), claros, autos, propios, materiales, ed: Object.fromEntries(base.edificios.map(e => [e.id, e]))};
@@ -102,7 +124,7 @@ export async function abrirObra(slug) {
   obra.grupo = (id, {marco = [0, 0, 0], edificio, clase, fuente, que}, piezas) => {
     if (!piezas.length) return;
     const cuenta = new Set();
-    for (const p of piezas) for (const [u, v] of puntos(p)) { const q = aMundo(marco, u, v); if (enPredio(q)) cuenta.add(zonaDe(...q)); }
+    for (const p of piezas) for (const [u, v] of puntos(p)) { const q = aMundo(marco, u, v); if (enPredio(q)) { const z = zonaDe(...q); if (z) cuenta.add(z); } }
     grupos.push({id, ...(edificio ? {edificio} : {}), clase, fuente: [fuente].flat().join(' · '), que, zonas: [...cuenta].sort(), marco: marco.map(v => Math.round(v * 1e5) / 1e5), piezas: piezas.map(r2)});
   };
 
@@ -150,9 +172,9 @@ export async function abrirObra(slug) {
     propios.add(e.id);
     if (!techo) { techo = `azotea_${e.id}`; materiales[techo] = {nombre: 'Azotea', color: tonoAzotea(e.azotea ?? '#b7b0a4'), azotea: true}; }
     const M = [...centroide(e.poligonos[0].exterior), 0], piezas = [];
-    for (const {exterior} of e.poligonos) {
-      const p = exterior.map(q => aLocal(M, q));
-      piezas.push(['s', muro, p, 0, alto], ['s', techo, p, alto, 0.05]);
+    for (const {exterior, interiores = []} of e.poligonos) {
+      const p = exterior.map(q => aLocal(M, q)), patios = interiores.map(h => h.map(q => aLocal(M, q))), h = patios.length ? [patios] : [];
+      piezas.push(['s', muro, p, 0, alto, ...h], ['s', techo, p, alto, 0.05, ...h], ...patios.flatMap(a => [['s', 'pisoPatio', a, 0.05, 0.06], ...a.map((q, i) => ['k', remate, ...q, alto, ...a[(i + 1) % a.length], alto, 0.2, 0.3])]));
       if (pretil) p.forEach((a, i) => { const b = p[(i + 1) % p.length]; if (dist(a, b) > 0.05) piezas.push(['k', remate, ...a, alto, ...b, alto, 0.26, pretil]); });
     }
     obra.grupo(`${e.id}-cuerpo`, {...meta, marco: M, edificio: e.id}, piezas);
@@ -211,6 +233,34 @@ export function cinta({u0, u1, v, d}, {y0 = 0, pisos = 1, piso = N, vano = 4.6, 
   if (travesano) s.push(['q', marco, c, e(0.07), y0 + travesano, L, 0.05, d, rep]);
   if (columna) s.push(['c', marco, u0, e(0.14), y0, columna, columna, pisos * piso, [n + 1, b]]);
   return s;
+}
+/** Muro liso de concreto con ventanas corridas remetidas, como los edificios de la ENCB Zacatenco. */
+export function franjas({u0, u1, v, d}, {y0 = 0, pisos = 1, piso = N, vano = 9, muro = 'concretoClaro', antepecho = 1.15, alto = 1.35} = {}) {
+  const L = u1 - u0, c = (u0 + u1) / 2, n = Math.max(1, Math.round(L / vano)), b = L / n, e = k => v + d * k, w = b - 1.5, m = Math.max(1, Math.round(w / 1.6)), s = [['q', muro, c, e(0.03), y0, L, pisos * piso, d]];
+  if (w > 1) s.push(['c', 'vidrio', u0 + b / 2, e(0.02), y0 + antepecho, w, 0.1, alto, [n, b, pisos, piso]], ['l', 'junta', u0 + b / 2, e(0.12), y0 + antepecho - 0.1, w + 0.2, 0.2, 0.1, [n, b, pisos, piso]], ['l', 'junta', u0 + b / 2, e(0.12), y0 + antepecho + alto, w + 0.2, 0.2, 0.1, [n, b, pisos, piso]]);
+  for (let i = 1; w > 1 && i < m; i++) s.push(['q', 'acero', u0 + (b - w) / 2 + w * i / m, e(0.09), y0 + antepecho, 0.06, alto, d, [n, b, pisos, piso]]);
+  return s;
+}
+/** Escalera abierta entre dos muros altos inclinados, como en la ESCA Santo Tomás. Sale de v = 0 hacia +v. */
+export function torreEscalera({u = 0, ancho = 6.4, fondo = 7, tope = 4.8, pisos = 3, extra = 1.6, muro = 'muroMorado', techo = 'tejaRoja'} = {}) {
+  const H = pisos * N + extra, g = 0.55, a = u - ancho / 2, s = [['p', muro, [[-0.4, 0], [fondo, 0], [tope, H], [-0.4, H]], a - g, a, [2, ancho + g]], ['c', techo, u, tope / 2 - 0.4, H - 0.5, ancho, tope - 0.2, 0.18]];
+  for (let k = 0; k < pisos; k++) { const y = k * N, m = tope - 1.1; s.push(['c', 'panelBlanco', u, 0.6, y + N - 0.2, ancho, 1.8, 0.2], ['k', 'panelBlanco', u - ancho / 4, m + 0.5, y + N / 2, u - ancho / 4, 1.2, y + 0.1, ancho / 2 - 0.2, 0.22], ['k', 'panelBlanco', u + ancho / 4, m + 0.5, y + N / 2, u + ancho / 4, 1.2, y + N - 0.05, ancho / 2 - 0.2, 0.22], ['c', 'panelBlanco', u, m + 0.6, y + N / 2 - 0.15, ancho, 1.2, 0.2], ['c', 'panelBlanco', u, m + 1.15, y + N / 2 + 0.05, ancho, 0.08, 0.9]); }
+  return s;
+}
+/** Fachada de precolado: columnas anchas salientes y antepechos inclinados, con la ventana oscura al fondo. */
+export function precolados({u0, u1, v, d}, {pisos = 4, vano = 5.1, muro = 'precoladoGris'} = {}) {
+  const L = u1 - u0, n = Math.max(1, Math.round(L / vano)), b = L / n, c = (u0 + u1) / 2, w = k => v + d * k;
+  return [['c', 'vidrio', c, w(0.04), 1.25, L, 0.08, N - 1.7, [1, 0, pisos, N]], ['p', muro, [[w(0), 0.1], [w(0.75), 0.35], [w(0.75), 0.6], [w(0.12), 1.3], [w(0), 1.3]], u0, u1, [1, 0, pisos, N]],
+    ['c', muro, u0, w(0.4), 0, 0.95, 0.85, pisos * N, [n + 1, b]], ['c', muro, c, w(0.35), N - 0.4, L, 0.7, 0.4, [1, 0, pisos, N]], ['c', 'acero', u0 + b / 3, w(0.12), 1.25, 0.07, 0.08, N - 1.7, [n * 3 - 1, b / 3, pisos, N]]];
+}
+/** Refuerzo de tubos blancos frente a una fachada, como en la ENCB Santo Tomás. Sale de v = 0 hacia +v en módulos triangulares. */
+export function celosiaTubos({L, n = 10, fondo = 8, pisos = 3, m = 'panelBlanco', d = 0.24} = {}) {
+  const p = L / n, S = [], fuera = k => fondo * (1 - 0.2 * k), t = (a, b) => S.push(['k', m, ...a, ...b, d, d]);
+  for (let i = 0; i < n; i++) {
+    const u = i * p, c = u + p / 2, O = rango(pisos + 1, k => [c, fuera(k), k * N]), A = rango(pisos + 1, k => [u, 0.3, k * N]), B = rango(pisos + 1, k => [u + p, 0.3, k * N]);
+    for (let k = 0; k <= pisos; k++) { if (k) { t(O[k - 1], O[k]); t(A[k], O[k]); t(B[k], O[k]); t(A[k - 1], O[k]); t(B[k - 1], O[k]); if (i) t([u - p / 2, fuera(k), k * N], O[k]); } }
+  }
+  return S;
 }
 /** Paño ciego entre perfiles, con juntas claras por piso. */
 export function ciego({u0, u1, v, d}, {y0 = 0, pisos = 1, piso = N, muro = 'ladrillo', marco = 'acero', cortes = []} = {}) {
@@ -323,7 +373,7 @@ export const palapa = (u, v, {r = 1.7, techo = 'palma'} = {}) => [['t', 'tronco'
 
 // ---------- conjunto Zacatenco: edificios de aulas y edificio Z ----------
 /** Edificio de aulas de planta baja y tres pisos: barra, núcleos al norte y anexo bajo al sur, como los 1 a 5 de ESIME. */
-export function pabellon(obra, e, {numero, testero = 'ladrillo', siglas = null, fuente}) {
+export function pabellon(obra, e, {numero, testero = 'ladrillo', siglas = null, fuente, patios = [[0.24, 0.33]], inicioPatio = 3.2}) {
   const p = e.poligonos[0].exterior, eid = e.id, H = 4 * N; obra.propios.add(eid);
   let best = 0, ia = 0; p.forEach((a, i) => { const l = dist(a, p[(i + 1) % p.length]); if (l > best) { best = l; ia = i; } });
   let [a, b] = [p[ia], p[(ia + 1) % p.length]]; if (a[0] > b[0]) [a, b] = [b, a];
@@ -347,7 +397,9 @@ export function pabellon(obra, e, {numero, testero = 'ladrillo', siglas = null, 
     for (const v of [0.1, 2.7, W - 0.1]) s.push(['c', 'acero', E(0.12), v, N, 0.3, 0.34, 3 * N]);
     for (let f = 0; f <= 3; f++) s.push(['c', 'acero', E(0.11), W / 2, N + f * N - (f === 3 ? 0.34 : f ? 0.17 : 0), 0.28, W + 0.1, 0.34]);
     s.push(['r', String(numero), E(0.32), W - 1.7, H - 1.75, 1.3, 1.3, d < 0 ? Math.PI : 0, testero === 'vidriado' ? '#5d6468' : '#e4e5e2'], ['c', 'negro', E(-0.1), 1.2, H + 0.4, 0.45, 0.6, 0.12, [1, 0, 1, 0, 2, W - 2.3]]);
-    if (siglas) s.push(...rango(12, i => ['c', 'emblema', E(0.2), W * 0.42 + Math.cos(i * Math.PI / 6) * 1.05, H - 1.75 + Math.sin(i * Math.PI / 6) * 1.05 - 0.14, 0.08, 0.3, 0.3]), ...rango(10, i => { const y = (i - 4.5) * 0.18, h = Math.sqrt(0.99 - y * y); return ['c', 'emblema', E(0.2), W * 0.42 + y, H - 1.75 - h, 0.07, 0.19, 2 * h]; }), ['r', siglas, E(0.27), W * 0.42, H - 1.98, 1.75, 0.46, d < 0 ? Math.PI : 0, '#f2f2ee']);
+    s.push(['c', 'negro', E(0.2), W - 1.7, H - 1.96 + 0.0, 0.06, 1.5, 0.05, [1, 0, 2, 1.5]], ['c', 'negro', E(0.2), W - 2.45, H - 1.96, 0.06, 0.05, 1.5, [1, 0, 1, 0, 2, 1.5]]); // recuadro del número
+    if (siglas) s.push(['c', 'emblema', E(0.18), 1.4, H - 2.6, 0.06, 1.5, 1.95], ['c', 'panelBlanco', E(0.21), 1.4, H - 2.5, 0.06, 1.3, 1.75], ['c', 'emblema', E(0.25), 1.4, H - 2.0, 0.05, 0.24, 1.0, [1, 0, 1, 0, 3, 0.36]], ['r', siglas, E(0.29), 1.4, H - 2.25, 1.2, 0.32, d < 0 ? Math.PI : 0, '#3a4a8c']);
+    if (siglas && d > 0) s.push(['c', testero, E(-0.02), (2.9 + W) / 2, 0, 0.14, W - 2.9, N - 0.1], ['c', 'negro', E(0.24), (2.9 + W) / 2, 1.0, 0.16, W - 4.2, 1.5], ['c', 'panelBlanco', E(0.34), (2.9 + W) / 2, 1.1, 0.04, W - 4.5, 1.3], ['c', 'acero', E(0.24), 3.7, 0, 0.12, 0.12, 1.1, [1, 0, 1, 0, 2, W - 4.6]]); // planta baja cerrada con vitrina de avisos
     s.push(['c', 'vidrio', E(-bv + 0.05), W / 2, 0.15, 0.08, W - 0.4, N - 0.45], ['c', 'acero', E(-bv + 0.1), 0.4, 0.15, 0.08, 0.08, N - 0.4, [1, 0, 1, 0, 9, (W - 0.8) / 8]], ['c', 'acero', E(-bv + 0.1), W / 2, 2.35, 0.08, W - 0.4, 0.1], ['c', 'puerta', E(-bv + 0.12), 1.9, 0.15, 0.06, 1.7, 2.2]);
     obra.grupo(`${eid}-testero-${rumbo}`, {...base, ...(siglas ? {clase: 'observado', fuente} : como), que: `Testero ${rumbo} de tabique${testero === 'vidriado' ? ' claro vidriado' : ''} entre perfiles de acero, con el número ${numero}${siglas ? ` y el emblema de ${siglas}` : ''}`}, s);
   }
@@ -359,14 +411,14 @@ export function pabellon(obra, e, {numero, testero = 'ladrillo', siglas = null, 
       ['c', 'vidrioClaro', (a1 + md) / 2, -fn, N, md - a1 - 0.3, 0.06, 3 * N - 0.1], ['q', 'acero', a1 + (md - a1) / 4, -fn - 0.05, N, 0.07, 3 * N, -1, [3, (md - a1) / 4]], ['c', 'vidrio', (md + b1) / 2, -fn - 0.02, 2.2, b1 - md - 1.4, 0.1, 0.6, [1, 0, 4, N]], ['c', 'puerta', b1 + 0.03, -1.6, 0.15, 0.08, 1, 2.15],
       ...escalera({u0: a1 + 0.25, u1: md - 0.1, v0: -fn + 0.2, v1: -0.1, pisos: 3})]);
   });
-  const [x0, x1] = [Math.min(...sur.map(x => x[0])), Math.max(...sur.map(x => x[0]))], y1 = prom(sur.map(x => x[1])), h = 4.2, P = [0.24, 0.33].map(t => x0 + (x1 - x0) * t), hueco = [[P[0], W + 3.2], [P[1], W + 3.2], [P[1], y1 - 2.4], [P[0], y1 - 2.4]];
+  const [x0, x1] = [Math.min(...sur.map(x => x[0])), Math.max(...sur.map(x => x[0]))], y1 = prom(sur.map(x => x[1])), h = 4.2, huecos = patios.map(t => t.map(k => x0 + (x1 - x0) * k)).map(P => [[P[0], W + inicioPatio], [P[1], W + inicioPatio], [P[1], y1 - 2.4], [P[0], y1 - 2.4]]);
   obra.grupo(`${eid}-anexo`, {...base, ...como, que: 'Anexo sur de un nivel alto con patio interior, muros de tabique y ventana alta corrida'}, [
-    ['s', 'techoAnexo', [[x0, W], [x1, W], [x1, y1], [x0, y1]], 0, h, [hueco]], ['s', 'suelo', hueco, 0.05, 0.08], ['t', 'tronco', (P[0] + P[1]) / 2, (W + y1) / 2, 0, 0.12, 0.08, 3.4, 6], ['t', 'seto', (P[0] + P[1]) / 2, (W + y1) / 2, 3, 1.3, 0.5, 2.2, 7],
-    ...hueco.map((q, i) => ['k', 'remate', ...q, h, ...hueco[(i + 1) % 4], h, 0.2, 0.3]), ...muroNave({u0: x0, u1: x1, v: y1, d: 1}, {alto: h, vano: 4.65, muro: testero, pilastra: 'acero', ventana: [2.35, 1.1], porton: 0.5}),
+    ['s', 'techoAnexo', [[x0, W], [x1, W], [x1, y1], [x0, y1]], 0, h, huecos], ...huecos.flatMap(hueco => [['s', 'suelo', hueco, 0.05, 0.08], ['t', 'tronco', (hueco[0][0] + hueco[1][0]) / 2, (W + y1) / 2, 0, 0.12, 0.08, 3.4, 6], ['t', 'seto', (hueco[0][0] + hueco[1][0]) / 2, (W + y1) / 2, 3, 1.3, 0.5, 2.2, 7]]),
+    ...huecos.flatMap(hueco => hueco.map((q, i) => ['k', 'remate', ...q, h, ...hueco[(i + 1) % 4], h, 0.2, 0.3])), ...muroNave({u0: x0, u1: x1, v: y1, d: 1}, {alto: h, vano: 4.65, muro: testero, pilastra: 'acero', ventana: [2.35, 1.1], porton: 0.5}),
     ...[[x0, -1], [x1, 1]].flatMap(([u, d]) => [['c', testero, u + d * 0.04, (W + y1) / 2, 0, 0.1, y1 - W, h], ['c', 'vidrio', u + d * 0.08, (W + y1) / 2, 2.35, 0.08, y1 - W - 0.4, 1.1], ['c', 'acero', u + d * 0.12, W + (y1 - W) / 3, 0, 0.28, 0.3, h, [1, 0, 1, 0, 3, (y1 - W) / 3]], ['c', 'acero', u + d * 0.1, (W + y1) / 2, h - 0.3, 0.2, y1 - W + 0.3, 0.42]])]);
   obra.grupo(`${eid}-azotea`, {...base, clase: 'ilustrativo', fuente: 'Equipo habitual de azotea; las fuentes no lo muestran', que: 'Tinacos sobre los núcleos, extractores y registros'}, [
     ...nucleos.flatMap(([a1, b1]) => { const u = (a1 + b1 * 3) / 4; return [['c', 'concreto', u, -fn * 0.55, H + 0.1, 4, 1.6, 0.25], ['t', 'negro', u - 1.2, -fn * 0.55, H + 0.35, 0.6, 0.6, 1.3, 10, [3, 1.2]]]; }), ['t', 'metal', L * 0.2, W * 0.35, H + 0.1, 0.22, 0.28, 0.7, 8, [6, L * 0.12]], ['c', 'concreto', L * 0.14, W * 0.7, H + 0.1, 1.1, 1.1, 0.35, [5, L * 0.18]]]);
-  return {M, L, W, H, fn, nucleos};
+  return {M, L, W, H, fn, nucleos, anexo: {x0, x1, y1, h}};
 }
 
 /** Tramo del edificio Z: cuerpo de cuatro niveles, cancelería al poniente y parasoles inclinados al oriente. `anillo` es la huella completa. */
@@ -393,11 +445,18 @@ export function tramoZ(obra, e, {letra, saliente, fuente, remate = false}) {
 }
 
 /** Pasos techados del conjunto: `completos` se techan enteros; de `testeros`, sólo los primeros 15 m desde el edificio. */
-export function pasosTechados(obra, completos, testeros, fuente) {
+export function pasosTechados(obra, completos, testeros, fuente, {losa = 'losaTecho', clase = 'analogia', ancho = 2.6, domos = false} = {}) {
+  const tono = losa === 'losaRoja' ? 'cubierta roja' : 'losa clara';
   const de = id => obra.base.caminos.find(c => c.osm === id)?.puntos, lista = completos.map(id => [id, de(id)]);
   for (const id of testeros) { const p = de(id); if (p) lista.push([id, [p[0], (() => { const b = p[1], l = dist(p[0], b), t = Math.min(1, 15 / l); return [p[0][0] + (b[0] - p[0][0]) * t, p[0][1] + (b[1] - p[0][1]) * t]; })()]]); }
-  for (const [id, p] of lista) if (p) { obra.grupo(`paso-techado-${id.split('/')[1]}`, {clase: 'analogia', fuente, que: 'Paso techado de losa clara sobre postes, como los de ESIME Zacatenco'}, techado(p, {ancho: 2.6, y: 2.7})); obra.despejar(p); }
+  for (const [id, p] of lista) if (p) { obra.grupo(`paso-techado-${id.split('/')[1]}`, {clase, fuente, que: `Paso techado de ${tono} sobre postes, como los de ESIME Zacatenco`}, [...techado(p, {ancho, y: 2.7, losa}), ...(domos ? domosEnFila(p, ancho) : [])]); obra.despejar(p); }
 }
+
+/** Domos redondos en dos hileras sobre la cubierta de un andador. */
+const domosEnFila = (p, ancho) => p.slice(1).flatMap((b, i) => {
+  const a = p[i], L = dist(a, b), t = [(b[0] - a[0]) / L, (b[1] - a[1]) / L], k = ancho / 4;
+  return rango(Math.floor(L / 2.4), j => [-k, k].map(n => ['t', 'domoRosa', a[0] + t[0] * (j + 0.5) * 2.4 - t[1] * n, a[1] + t[1] * (j + 0.5) * 2.4 + t[0] * n, 2.9, 0.34, 0.24, 0.12, 8])).flat();
+});
 
 /** Construcción baja de servicio (cafetería): ventana corrida, toldo y mesas con sombrilla al frente. */
 export function cafeteria(obra, e, meta, {mesas = 4, alto = 3.4, techo = 'toldo'} = {}) {
@@ -405,4 +464,30 @@ export function cafeteria(obra, e, meta, {mesas = 4, alto = 3.4, techo = 'toldo'
   obra.cuerpo(e, {...meta, que: 'Volumen bajo de la cafetería'}, {alto, muro: 'panel', pretil: 0.35});
   obra.fachadas(e, {...meta, que: 'Antepecho, ventana corrida y toldo alrededor'}, f => [...cinta(f, {piso: alto, vano: 3.6, mod: 3, travesano: 0, columna: 0.2}), ...toldos(f, {piso: alto - 0.1, vano: 3.6, vuelo: 1.3})], {minimo: 1.8, corto: tramoCorto({pisos: 1})});
   if (mesas) { const v = d > 0 ? R.W + 3.4 : -3.4, p = rango(mesas, i => aMundo(R.M, R.L * (i + 0.5) / mesas, v)); obra.grupo(`${e.id}-mesas`, {...meta, marco: R.M, que: 'Mesas con sombrilla'}, rango(mesas, i => palapa(R.L * (i + 0.5) / mesas, v, {r: 1.3, techo})).flat()); for (const q of p) obra.despejar([q, [q[0] + 0.1, q[1]]], 1.6); }
+}
+
+/** Techo de cuatro aguas sobre planta casi cuadrada: faldón en el marco M y cono de cuatro lados en uno girado 45° para que queden alineados. */
+export function cuatroAguas(obra, id, M, {u, v, lado, y, alto = 1.8, mat = 'carpa'}, meta) {
+  const G = [M[0], M[1], M[2] + Math.PI / 4], [a, b] = aLocal(G, aMundo(M, u, v)), h = lado / 2;
+  obra.grupo(`${id}-faldon`, {...meta, marco: M}, [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([p, q], i, e) => { const [r, s] = e[(i + 1) % 4]; return ['k', mat, u + p * h, v + q * h, y - 0.25, u + r * h, v + s * h, y - 0.25, 0.06, 0.25]; }));
+  obra.grupo(id, {...meta, marco: G}, [['t', mat, a, b, y, lado * Math.SQRT1_2, 0.1, alto, 4]]);
+}
+
+/** Piso de concreto de un patio, con juntas opcionales, y sin troncos encima. `caja` = [u0, u1, v0, v1] en el marco M. */
+export function patio(obra, id, M, [a, b, c, d], meta, {juntas = 0, mat = 'pisoPatio', libre = true} = {}) {
+  const s = [['s', mat, [[a, c], [b, c], [b, d], [a, d]], 0.05, 0.06]];
+  if (juntas) s.push(['c', 'junta', (a + b) / 2, c + juntas / 2, 0.07, b - a, 0.05, 0.05, [1, 0, 1, 0, Math.floor((d - c) / juntas), juntas]], ['c', 'junta', a + juntas / 2, (c + d) / 2, 0.07, 0.05, d - c, 0.05, [Math.floor((b - a) / juntas), juntas]]);
+  obra.grupo(id, {...meta, marco: M}, s);
+  if (libre) for (let u = a + 3; u < b - 2; u += 6) for (let v = c + 3; v < d - 2; v += 6) { const [x, z] = aMundo(M, u, v); obra.claros.push([x - 3.2, z - 3.2, x + 3.2, z + 3.2]); }
+}
+
+/** Letras de bloque para plazas (E S T I P N M): trazos rectos de grueso g que miran hacia `d` sobre el eje dado ('u' o 'v'). */
+export function letrasBloque(texto, {u = 0, v = 0, y = 0.1, alto = 1.8, ancho = 1.1, paso = 1.45, g = 0.32, fondo = 0.4, eje = 'u', sentido = 1, material = 'blanco'} = {}) {
+  const T = {I: [[0, 0, 0, 1]], P: [[0, 0, 0, 1], [0, 1, 1, 1], [0, 0.45, 1, 0.45], [1, 0.45, 1, 1]], M: [[0, 0, 0, 1], [1, 0, 1, 1], [0, 1, 0.5, 0.4], [0.5, 0.4, 1, 1]], N: [[0, 0, 0, 1], [1, 0, 1, 1], [0, 1, 1, 0]], E: [[0, 0, 0, 1], [0, 0, 1, 0], [0, 0.5, 0.85, 0.5], [0, 1, 1, 1]], S: [[0, 0, 1, 0], [1, 0, 1, 0.5], [0, 0.5, 1, 0.5], [0, 0.5, 0, 1], [0, 1, 1, 1]], T: [[0, 1, 1, 1], [0.5, 0, 0.5, 1]]}, w = ancho - g, h = alto - g;
+  return [...texto].flatMap((c, i) => (T[c] ?? []).map(([a, b, p, q]) => {
+    const s = t => sentido * (i * paso + (c === 'I' ? 0.5 : t) * w), P = (t, k) => eje === 'u' ? [u + s(t), v, y + k * h] : [u, v + s(t), y + k * h], A = P(a, b), B = P(p, q);
+    if (a === p) return eje === 'u' ? ['c', material, A[0], v, y + b * h, g, fondo, (q - b) * h + g] : ['c', material, u, A[1], y + b * h, fondo, g, (q - b) * h + g];
+    if (b === q) return eje === 'u' ? ['c', material, (A[0] + B[0]) / 2, v, y + b * h, Math.abs(B[0] - A[0]) + g, fondo, g] : ['c', material, u, (A[1] + B[1]) / 2, y + b * h, fondo, Math.abs(B[1] - A[1]) + g, g];
+    return ['k', material, ...A, ...B, fondo, g];
+  }));
 }

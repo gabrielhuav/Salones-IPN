@@ -4,6 +4,7 @@
 // Uso: node generador-planteles/construir-maqueta.mjs <slug>   (o «todos»)
 import fs from 'node:fs/promises';
 import path from 'node:path';
+import {ALTO_REJA, REJA_IPN, colocarPuertas} from './puertas-ipn.mjs';
 import vm from 'node:vm';
 import {fileURLToPath, pathToFileURL} from 'node:url';
 import {proyeccion, anillosDe, area, centroide, puntoEnAnillo, recortarZ, recortarPolilinea} from './geometria.mjs';
@@ -251,8 +252,12 @@ export async function construir(slug, {soloBase = false, inventario} = {}) {
     if (poligono) superficies.push({tipo: sc.tipo, osm: `croquis/${sc.id}`, delCroquis: true, poligonos: [poligono]});
   }
 
+  // Tono visto de una superficie concreta (correspondencia.json, tonosSuperficies: {id: color}).
+  for (const s of superficies) if (corr.tonosSuperficies?.[s.osm]) s.color = corr.tonosSuperficies[s.osm];
+
   // Encuadre del plano: el predio y las construcciones identificadas, con margen, en múltiplos de 5 m.
-  const puntosEncuadre = [...predio.flat(), ...edificios.filter(e => e.identificado && !e.aproximado).flatMap(e => e.poligonos.flatMap(p => p.exterior))];
+  const puntosEncuadre = [...predio.flat(), ...edificios.filter(e => e.identificado && !e.aproximado).flatMap(e => e.poligonos.flatMap(p => p.exterior)),
+    ...(plantel.encuadre ?? []).map(aModelo)];
   const xs = puntosEncuadre.map(p => p[0]), zs = puntosEncuadre.map(p => p[1]);
   const abajo = v => Math.floor(v / 5) * 5, arriba = v => Math.ceil(v / 5) * 5;
   const plano = {xMin: abajo(Math.min(...xs) - MARGEN), xMax: arriba(Math.max(...xs) + MARGEN), zMin: abajo(Math.min(...zs) - MARGEN), zMax: arriba(Math.max(...zs) + MARGEN)};
@@ -411,7 +416,7 @@ export async function construir(slug, {soloBase = false, inventario} = {}) {
 
   const maqueta = {
     version: 2,
-    unidad: {nombre: plantel.nombre, titulo: croquis.titulo, slug, glb: plantel.glb, acento: ACENTO_IPN, origen, plano},
+    unidad: {nombre: plantel.nombre, titulo: croquis.titulo, slug, glb: plantel.glb, acento: ACENTO_IPN, origen, plano, ...(corr.tonos ? {tonos: corr.tonos} : {})},
     ...(plantel.opciones ? {opciones: plantel.opciones} : {}),
     alturaPiso: ALTURA_PISO,
     fuentes: {
@@ -431,9 +436,10 @@ export async function construir(slug, {soloBase = false, inventario} = {}) {
     ...(fino ? {detalleFino: {nota: fino.nota, cuerpoPropio: fino.cuerpoPropio, materiales: fino.materiales, grupos: fino.grupos}} : {}),
   };
   if (soloBase) return maqueta;
+  let recintos = predio;
   if (plantel.rejasZacatenco) {
     const {colocarRejas} = await import('../campus-zacatenco/rejas.mjs');
-    colocarRejas(maqueta);
+    recintos = colocarRejas(maqueta);
   }
 
   // Arquitectura propia del plantel, si tiene campus-<slug>/arquitectura.mjs. Recibe la maqueta terminada y puede completarla.
@@ -452,6 +458,16 @@ export async function construir(slug, {soloBase = false, inventario} = {}) {
   const detalle50 = path.join(carpeta, 'detalle-50-zonas.mjs');
   // Zacatenco tiene un archivo con el mismo nombre que es un script (escribe detalle-50-zonas.json): sólo se importa el que exporta aplicar().
   if (/export function aplicar\b/.test(await fs.readFile(detalle50, 'utf8').catch(() => ''))) (await import(pathToFileURL(detalle50))).aplicar(maqueta);
+
+  // Reja institucional, puertas y vigilancia (puertas-ipn.mjs). Va al final para respetar lo que cada plantel ajustó en su lindero.
+  if (entorno.barda) {
+    if (!plantel.rejasZacatenco) Object.assign(entorno.barda, {alto: ALTO_REJA, grueso: 0.3, reja: REJA_IPN, supuesto: entorno.barda.supuesto.replace('con 2.4 m de alto estimados', 'con altura estimada')});
+    entorno.barda.recintos = plantel.rejasZacatenco && slug === 'zacatenco' ? recintos.map(a => a.map(p => p.map(v => Math.round(v * 100) / 100))) : undefined;
+    colocarPuertas(maqueta, {recintos, propias: maqueta.entorno.barda.propias, soloVehicular: slug === 'zacatenco', obstaculos: JSON.parse(await fs.readFile(path.join(aqui, 'puertas-obstaculos.json'), 'utf8'))[slug]});
+    delete maqueta.entorno.barda.cruces; delete maqueta.entorno.barda.propias;
+  }
+  // Trolebús Línea 8 y Metro Politécnico, donde el recorrido oficial entra al mapa.
+  if (plantel.rejasZacatenco) (await import('../campus-zacatenco/trolebus.mjs')).colocarTransporte(maqueta);
 
   const esquina = (x, z) => pr.aGrados([x, z]).map(v => Number(v.toFixed(10)));
   const georreferencia = {

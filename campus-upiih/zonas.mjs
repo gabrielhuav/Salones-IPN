@@ -14,7 +14,7 @@ export const NOMBRES_ZONAS = [
   ['Monte del extremo noreste', 'Suelo natural con matorral ilustrativo. Ninguna fuente consultada muestra construcciones aquí.'],
   // Fila 2
   ['Explanada poniente y punto de reunión', 'Explanada a espaldas de los laboratorios, con dos puntos de reunión y un puesto de primeros auxilios del croquis.'],
-  ['Entre Laboratorios Ligeros y Pesados', 'Cuerpo saliente sur del Edificio 7, andador propio, paso a la explanada poniente y azotea del Edificio 6 con lucernarios.'],
+  ['Entre Laboratorios Ligeros y Pesados', 'Cuerpo saliente sur del Edificio 7, andador propio, paso a la explanada poniente y azotea del Edificio 6 con membrana blanca.'],
   ['Explanada de laboratorios y pórtico del Edificio 6', 'Pórtico de esquina con pilar y trabes, pérgola de columnas redondas, arcotecho, yucas y agaves de la foto.'],
   ['Edificio 4, mitad poniente', 'Tres niveles con faldones inclinados al norte y galería al sur; andador con franjas rojas.'],
   ['Edificio 4, mitad oriente, y jardín', 'Testero oriente, jardín de tezontle con árboles jóvenes y llegada al anillo de la plaza.'],

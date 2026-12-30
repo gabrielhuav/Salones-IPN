@@ -1,0 +1,382 @@
+{
+ "edificios": {
+  "anexo-gimnasio": [
+   "Techo rojo visto en satélite.",
+   "El techo tenía otro color; se ajustó al rojo del satélite."
+  ],
+  "cobertizo-36": [
+   "Cubierta ligera de lámina gris.",
+   ""
+  ],
+  "cobertizo-37": [
+   "Cubierta ligera de lámina gris.",
+   ""
+  ],
+  "cobertizo-52-1": [
+   "Cubierta ligera de lámina gris.",
+   ""
+  ],
+  "cobertizo-52-2": [
+   "Cubierta ligera de lámina gris.",
+   ""
+  ],
+  "cuerpo-1-9": [
+   "Cuerpo de techo rojo con una estructura blanca de tubos inclinados frente a la fachada sur (satélite y fotos).",
+   "Se añadió la estructura blanca de tubos y se ajustó el techo rojo; medidas estimadas."
+  ],
+  "cuerpo-circular": [
+   "Desde arriba parece un quiosco redondo y claro dentro del patio, con bancas alrededor.",
+   "Pendiente: el modelo lo pone de tres niveles; falta confirmar su altura."
+  ],
+  "edificio-1": [
+   "Cuerpo de techo rojo con una estructura blanca de tubos inclinados frente a la fachada sur (satélite y fotos).",
+   "Se añadió la estructura blanca de tubos y se ajustó el techo rojo; medidas estimadas."
+  ],
+  "edificio-2": [
+   "Construcción pequeña, vista en parte entre los árboles.",
+   ""
+  ],
+  "edificio-3": [
+   "Construcción pequeña, vista en parte entre los árboles.",
+   ""
+  ],
+  "edificio-4": [
+   "Techo rojo con costillas a lo ancho; muros claros con remates coral (fotos del patio).",
+   "Se añadieron las costillas y los remates coral. Pendiente: en una foto parece tener dos niveles y no tres."
+  ],
+  "edificio-5": [
+   "Techo rojo oscuro en medio del patio; una rampa o escalera gris lo cruza en diagonal.",
+   "El techo tenía otro color; se ajustó al rojo del satélite. Pendiente: la rampa diagonal no tiene medida."
+  ],
+  "edificio-6": [
+   "Techo rojo con costillas a lo ancho; muros claros con remates coral (fotos del patio).",
+   "Se añadieron las costillas y los remates coral. Pendiente: en una foto parece tener dos niveles y no tres."
+  ],
+  "edificio-7": [
+   "Cuerpo de techo rojo con una estructura blanca de tubos inclinados frente a la fachada sur (satélite y fotos).",
+   "Se añadió la estructura blanca de tubos y se ajustó el techo rojo; medidas estimadas."
+  ],
+  "edificio-9": [
+   "Barra de techo rojo con tinacos.",
+   "El techo tenía otro color; se ajustó al rojo del satélite."
+  ],
+  "edificio-10": [
+   "Construcción pequeña, vista en parte entre los árboles.",
+   ""
+  ],
+  "edificio-11": [
+   "Techo rojo inclinado respecto al resto, con un hueco oscuro al centro.",
+   "El techo tenía otro color; se ajustó al rojo del satélite."
+  ],
+  "edificio-12": [
+   "Dos cuerpos de techo rojo; el poniente tiene un muro blanco curvo.",
+   "Se ajustaron techo y remates. Pendiente: el muro curvo no tiene medida."
+  ],
+  "edificio-13-1": [
+   "Construcción pequeña, vista en parte entre los árboles.",
+   ""
+  ],
+  "edificio-13-2": [
+   "Construcción pequeña, vista en parte entre los árboles.",
+   ""
+  ],
+  "edificio-13-3": [
+   "Construcción pequeña, vista en parte entre los árboles.",
+   ""
+  ],
+  "edificio-13-4": [
+   "Construcción pequeña, vista en parte entre los árboles.",
+   ""
+  ],
+  "edificio-14": [
+   "Techo rojo.",
+   "El techo y los remates tenían otro color; se ajustaron."
+  ],
+  "edificio-15": [
+   "Barra larga de techo rojo, con tubos blancos en la fachada poniente y muro blanco al sur.",
+   "Se añadió la estructura blanca de tubos y se ajustó el techo rojo; medidas estimadas."
+  ],
+  "edificio-16": [
+   "Techo rojo con costillas en la punta poniente, junto al estacionamiento.",
+   "El techo tenía otro color; se ajustó al rojo del satélite."
+  ],
+  "edificio-17": [
+   "Construcción pequeña, vista en parte entre los árboles.",
+   ""
+  ],
+  "edificio-18": [
+   "Techo blanco pequeño junto al edificio 19.",
+   ""
+  ],
+  "edificio-19": [
+   "Techo rojizo largo junto a la calle Ferrocarril de Cuernavaca, tapado en parte por árboles.",
+   "El techo tenía otro color; se ajustó al rojo del satélite."
+  ],
+  "edificio-20": [
+   "Construcción pequeña, vista en parte entre los árboles.",
+   ""
+  ],
+  "edificio-21": [
+   "Construcción pequeña, vista en parte entre los árboles.",
+   ""
+  ],
+  "edificio-22": [
+   "Franja junto a la calle Ferrocarril de Cuernavaca.",
+   "Pendiente: en satélite se ve aquí una losa clara y larga con autos; falta saber qué es."
+  ],
+  "edificio-23": [
+   "Franja junto a la calle Ferrocarril de Cuernavaca.",
+   "Pendiente: en satélite se ve aquí una losa clara y larga con autos; falta saber qué es."
+  ],
+  "edificio-24": [
+   "Franja junto a la calle Ferrocarril de Cuernavaca.",
+   "Pendiente: en satélite se ve aquí una losa clara y larga con autos; falta saber qué es."
+  ],
+  "edificio-25": [
+   "Construcción pequeña, vista en parte entre los árboles.",
+   ""
+  ],
+  "edificio-26": [
+   "Techo rojo visto en satélite.",
+   "El techo tenía otro color; se ajustó al rojo del satélite."
+  ],
+  "edificio-27": [
+   "Techo rojo visto en satélite.",
+   "El techo tenía otro color; se ajustó al rojo del satélite."
+  ],
+  "edificio-28": [
+   "Techo rojo visto en satélite.",
+   "El techo tenía otro color; se ajustó al rojo del satélite."
+  ],
+  "edificio-29": [
+   "Techo rojo visto en satélite.",
+   "El techo tenía otro color; se ajustó al rojo del satélite."
+  ],
+  "edificio-30": [
+   "Construcción pequeña, vista en parte entre los árboles.",
+   ""
+  ],
+  "edificio-31": [
+   "Construcción pequeña, vista en parte entre los árboles.",
+   ""
+  ],
+  "edificio-32": [
+   "Techo rojo visto en satélite.",
+   "El techo tenía otro color; se ajustó al rojo del satélite."
+  ],
+  "edificio-33": [
+   "Construcción pequeña, vista en parte entre los árboles.",
+   ""
+  ],
+  "edificio-34": [
+   "Construcción pequeña, vista en parte entre los árboles.",
+   ""
+  ],
+  "edificio-35": [
+   "Construcción pequeña, vista en parte entre los árboles.",
+   ""
+  ],
+  "edificio-36": [
+   "Techo rojo visto en satélite.",
+   "El techo tenía otro color; se ajustó al rojo del satélite."
+  ],
+  "edificio-37": [
+   "Biblioteca de techo rojo con un pretil interior.",
+   "El techo tenía otro color; se ajustó al rojo del satélite."
+  ],
+  "edificio-39": [
+   "Construcción pequeña, vista en parte entre los árboles.",
+   ""
+  ],
+  "edificio-40": [
+   "Techo beige rosado, plano y grande.",
+   "El techo salía naranja; se ajustó al beige rosado."
+  ],
+  "edificio-41": [
+   "Techo beige rosado, plano y grande.",
+   "El techo salía naranja; se ajustó al beige rosado."
+  ],
+  "edificio-42-1": [
+   "Construcción pequeña, vista en parte entre los árboles.",
+   ""
+  ],
+  "edificio-43-1": [
+   "Construcción pequeña, vista en parte entre los árboles.",
+   ""
+  ],
+  "edificio-43-2": [
+   "Construcción pequeña, vista en parte entre los árboles.",
+   ""
+  ],
+  "edificio-44": [
+   "Construcción pequeña, vista en parte entre los árboles.",
+   ""
+  ],
+  "edificio-45": [
+   "Construcción pequeña, vista en parte entre los árboles.",
+   ""
+  ],
+  "edificio-46": [
+   "Construcción pequeña, vista en parte entre los árboles.",
+   ""
+  ],
+  "edificio-47": [
+   "Construcción pequeña, vista en parte entre los árboles.",
+   ""
+  ],
+  "edificio-48": [
+   "Techo de teja a dos aguas, con autos al norte.",
+   "El techo era plano y café; se rehízo a dos aguas."
+  ],
+  "edificio-49": [
+   "Construcción pequeña, vista en parte entre los árboles.",
+   ""
+  ],
+  "edificio-50": [
+   "Techo blanco grande con un anexo rojizo al oriente.",
+   "El techo tenía otro color y se añadió el techo rojizo del anexo."
+  ],
+  "edificio-51": [
+   "Construcción pequeña, vista en parte entre los árboles.",
+   ""
+  ],
+  "edificio-52": [
+   "Techo beige rosado con un cubo rojo.",
+   "Se añadió el cubo rojo y se ajustó el techo; medidas estimadas."
+  ],
+  "escalera-caracol": [
+   "Construcción pequeña, vista en parte entre los árboles.",
+   ""
+  ],
+  "gimnasio": [
+   "Techo rojo visto en satélite.",
+   "El techo tenía otro color; se ajustó al rojo del satélite."
+  ],
+  "mini-muro": [
+   "Construcción pequeña, vista en parte entre los árboles.",
+   ""
+  ],
+  "muro-escalada": [
+   "Construcción pequeña, vista en parte entre los árboles.",
+   ""
+  ],
+  "osm-overture-9fcb5743-e2c6-41a8-a509-e54f2a8a78e9": [
+   "Construcción pequeña, vista en parte entre los árboles.",
+   ""
+  ],
+  "osm-overture-10a838e7-c10a-4ea1-af4d-392fcd104af9": [
+   "Construcción pequeña, vista en parte entre los árboles.",
+   ""
+  ],
+  "osm-overture-02091a91-1f5d-4765-ba80-337362abba1e": [
+   "Construcción pequeña, vista en parte entre los árboles.",
+   ""
+  ],
+  "osm-overture-10005d23-a027-4431-9bf7-12bbc75cd348": [
+   "Construcción pequeña, vista en parte entre los árboles.",
+   ""
+  ],
+  "osm-overture-db47abc4-7783-442e-8218-d7d5b7067b3d": [
+   "Construcción pequeña, vista en parte entre los árboles.",
+   ""
+  ],
+  "osm-overture-ef1fe1ff-d3c5-4463-a892-c3ad520ca55e": [
+   "Construcción pequeña, vista en parte entre los árboles.",
+   ""
+  ],
+  "osm-overture-f522fc0a-6988-4a60-853c-864edeb81d4e": [
+   "Construcción pequeña, vista en parte entre los árboles.",
+   ""
+  ]
+ },
+ "arbolado": "Copas densas: el suelo casi no se ve desde arriba.",
+ "arboles": "Árboles sueltos sobre pasto o tierra.",
+ "claro": "Suelo despejado: pasto, andador o pavimento, sin construcciones.",
+ "lugares": [
+  {
+   "punto": [
+    -83,
+    118
+   ],
+   "poligono": [
+    [
+     -93,
+     113
+    ],
+    [
+     -73,
+     116
+    ],
+    [
+     -73,
+     122
+    ],
+    [
+     -93,
+     120
+    ]
+   ],
+   "nota": [
+    "Entrada principal: cubierta blanca con faldón guinda, nombre de la escuela en letras plateadas y reja blanca con las siglas IPN (fotos).",
+    "Se añadió la entrada completa; tamaño estimado."
+   ]
+  },
+  {
+   "punto": [
+    -95,
+    80
+   ],
+   "poligono": [
+    [
+     -125,
+     72
+    ],
+    [
+     -48,
+     83
+    ],
+    [
+     -49,
+     90
+    ],
+    [
+     -126,
+     79
+    ]
+   ],
+   "nota": [
+    "Explanada de piso claro entre la estructura blanca y los árboles, con una carpa.",
+    ""
+   ]
+  },
+  {
+   "punto": [
+    -186,
+    86
+   ],
+   "poligono": [
+    [
+     -200,
+     78
+    ],
+    [
+     -170,
+     82
+    ],
+    [
+     -171,
+     92
+    ],
+    [
+     -201,
+     88
+    ]
+   ],
+   "nota": [
+    "Estacionamiento con autos en la punta poniente.",
+    ""
+   ]
+  }
+ ],
+ "zonas": {}
+}

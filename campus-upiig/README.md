@@ -10,6 +10,8 @@ Mapa de la Unidad Profesional Interdisciplinaria de Ingeniería, Campus Guanajua
 | [arquitectura.json](arquitectura.json) | Edificios y piezas con forma propia, cada una con su certeza y su fuente. |
 | [observar.py](observar.py) y [preparar.py](preparar.py) | Reproducen las medidas y los datos. |
 
+La [revisión de 118 zonas](../revision-100-zonas/upg/registro.csv) del 29 de diciembre de 2026 comparó el modelo con la vista satelital de Google Maps y con Street View donde lo hay, sólo para mirar.
+
 ## Volver a generarlo
 
 ```sh

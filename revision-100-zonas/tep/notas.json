@@ -1,0 +1,341 @@
+{
+ "edificios": {
+  "gobierno": [
+   "Gobierno: techo rosado pardo con lucernario oscuro de cinco bandas y un tinaco redondo; dos niveles de cristal con marcos claros (foto).",
+   "Salía rojo anaranjado; el tono se ajustó."
+  ],
+  "edificio-a": [
+   "Edificio A: techo rosado pardo con pretil blanco; fachada sur blanca, ventanas corridas con equis blancas detrás del cristal (Street View).",
+   "Salía sin los contravientos y con techo anaranjado; se añadieron las equis blancas y el tono se ajustó. Pendiente: en qué entre-ejes están las equis."
+  ],
+  "edificio-b": [
+   "Edificio B: techo rosado pardo con pretil blanco; dos volúmenes al sur y una torre de escalera abierta.",
+   "Salía sin los contravientos y con techo anaranjado; se añadieron las equis blancas y el tono se ajustó. Pendiente: en qué entre-ejes están las equis."
+  ],
+  "edificio-c": [
+   "Edificio C: techo rosado pardo con pretil blanco y dos volúmenes al sur.",
+   "Salía sin los contravientos y con techo anaranjado; se añadieron las equis blancas y el tono se ajustó. Pendiente: en qué entre-ejes están las equis."
+  ],
+  "cafeteria": [
+   "Cafetería: cascarón rojo ladrillo con pliegues en punta en los dos lados cortos.",
+   "El tono se ajustó. Pendiente: las puntas del cascarón son más marcadas que en el modelo."
+  ],
+  "gimnasio": [
+   "Gimnasio: techo pardo rojizo con filas de tragaluces chicos y un cuerpo bajo al oriente.",
+   "Salía rojo anaranjado; el tono se ajustó."
+  ],
+  "andador-gobierno-a": [
+   "Andador con techo rojizo pardo, casi todo bajo árboles.",
+   "Salía rojo anaranjado; el tono se ajustó."
+  ],
+  "andador-a-b": [
+   "Andador con techo rojizo pardo, casi todo bajo árboles.",
+   "Salía rojo anaranjado; el tono se ajustó."
+  ],
+  "andador-periferico": [
+   "Andador con techo rojizo pardo, casi todo bajo árboles.",
+   "Salía rojo anaranjado; el tono se ajustó."
+  ]
+ },
+ "caminos": [],
+ "superficies": {
+  "estacionamiento": [
+   "Estacionamiento de asfalto gris oscuro con camellones y árboles grandes.",
+   "El asfalto salía claro; el tono se ajustó."
+  ]
+ },
+ "lugares": [
+  {
+   "punto": [
+    -91,
+    -66
+   ],
+   "poligono": [
+    [
+     -110,
+     -94
+    ],
+    [
+     -72,
+     -85
+    ],
+    [
+     -82,
+     -45
+    ],
+    [
+     -100,
+     -47
+    ],
+    [
+     -101,
+     -37
+    ],
+    [
+     -117,
+     -41
+    ],
+    [
+     -117,
+     -48
+    ],
+    [
+     -111,
+     -76
+    ]
+   ],
+   "nota": [
+    "Plaza Cívica de adoquín gris pardo con dos dibujos claros y rayas (satélite y foto).",
+    "Salía beige claro; el tono se ajustó."
+   ]
+  },
+  {
+   "punto": [
+    -95,
+    -39
+   ],
+   "poligono": [
+    [
+     -100,
+     -45
+    ],
+    [
+     -85,
+     -42
+    ],
+    [
+     -85,
+     -34
+    ],
+    [
+     -101,
+     -36
+    ]
+   ],
+   "nota": [
+    "Jardín chico con la escultura en forma de gota.",
+    "Sin cambio."
+   ]
+  },
+  {
+   "punto": [
+    -180,
+    -90
+   ],
+   "poligono": [
+    [
+     -157,
+     -119
+    ],
+    [
+     -150,
+     -112
+    ],
+    [
+     -194,
+     -56
+    ],
+    [
+     -203,
+     -62
+    ]
+   ],
+   "nota": [
+    "Cubierta larga del límite poniente en tramos claros, grises y rosados.",
+    "Sin cambio. Pendiente: su uso."
+   ]
+  },
+  {
+   "punto": [
+    -10,
+    40
+   ],
+   "poligono": [
+    [
+     -36,
+     22
+    ],
+    [
+     28,
+     34
+    ],
+    [
+     24,
+     66
+    ],
+    [
+     -36,
+     64
+    ]
+   ],
+   "nota": [
+    "Aulas de techo claro junto a árboles muy grandes en el estacionamiento de Av. Arenal.",
+    "Sin cambio."
+   ]
+  },
+  {
+   "punto": [
+    163,
+    58
+   ],
+   "poligono": [
+    [
+     150,
+     42
+    ],
+    [
+     178,
+     46
+    ],
+    [
+     176,
+     74
+    ],
+    [
+     148,
+     70
+    ]
+   ],
+   "nota": [
+    "Cancha poniente: parda con franjas azules gastadas.",
+    "Salía roja y azul vivo; el tono se ajustó."
+   ]
+  },
+  {
+   "punto": [
+    182,
+    62
+   ],
+   "poligono": [
+    [
+     177,
+     46
+    ],
+    [
+     196,
+     50
+    ],
+    [
+     192,
+     78
+    ],
+    [
+     172,
+     74
+    ]
+   ],
+   "nota": [
+    "Cancha oriente: azul grisáceo con contorno verde azulado.",
+    "Salía azul vivo; el tono se ajustó."
+   ]
+  },
+  {
+   "punto": [
+    116,
+    94
+   ],
+   "poligono": [
+    [
+     96,
+     84
+    ],
+    [
+     138,
+     92
+    ],
+    [
+     134,
+     112
+    ],
+    [
+     92,
+     104
+    ]
+   ],
+   "nota": [
+    "Alberca de agua verde azulado oscuro con andén claro; al oriente, cuerpo angosto de techo rojizo.",
+    "El agua salía turquesa; el tono se ajustó."
+   ]
+  },
+  {
+   "punto": [
+    96,
+    43
+   ],
+   "poligono": [
+    [
+     40,
+     14
+    ],
+    [
+     150,
+     30
+    ],
+    [
+     146,
+     72
+    ],
+    [
+     40,
+     64
+    ]
+   ],
+   "nota": [
+    "Campo de futbol de pasto con manchas secas frente a las porterías.",
+    "Sin cambio."
+   ]
+  },
+  {
+   "punto": [
+    -100,
+    34
+   ],
+   "nota": [
+    "Reja de barrotes rojo oscuro sobre murete blanco en Av. Arenal, con un cobertizo de techo oxidado detrás (Street View).",
+    "Sin cambio."
+   ]
+  }
+ ],
+ "arbolado": "Copas densas: el suelo casi no se ve desde arriba.",
+ "arboles": "Árboles sueltos sobre pasto o tierra.",
+ "claro": "Suelo despejado: pasto, andador o pavimento, sin construcciones.",
+ "calle": [
+  {
+   "punto": [
+    -120,
+    12
+   ],
+   "radio": 16,
+   "vista": "C1",
+   "estado": "visible"
+  },
+  {
+   "punto": [
+    -95,
+    24
+   ],
+   "radio": 16,
+   "vista": "C1",
+   "estado": "visible"
+  },
+  {
+   "punto": [
+    -140,
+    24
+   ],
+   "radio": 14,
+   "vista": "C1",
+   "estado": "parcial"
+  },
+  {
+   "punto": [
+    -72,
+    30
+   ],
+   "radio": 14,
+   "vista": "C1",
+   "estado": "parcial"
+  }
+ ],
+ "zonas": {}
+}

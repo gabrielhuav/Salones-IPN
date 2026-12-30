@@ -4,6 +4,8 @@ Mapa de la Escuela Superior de Comercio y Administración, Unidad Tepepan, del I
 
 La [revisión por 50 zonas](REVISION_50_ZONAS_2026-12-24.md) dice qué se dibujó en cada parte del predio, con qué fuente y qué falta. Las fuentes y sus licencias están en [FUENTES.md](FUENTES.md).
 
+La [revisión de 135 zonas](../revision-100-zonas/tep/registro.csv) del 29 de diciembre de 2026 comparó el modelo con la vista satelital de Google Maps y con Street View donde lo hay, sólo para mirar.
+
 ## Referencias del plano
 
 | Clave | Lugar | Cómo reconocerlo |

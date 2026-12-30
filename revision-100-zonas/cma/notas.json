@@ -1,0 +1,570 @@
+{
+ "edificios": {
+  "edificio-gobierno": [
+   "Gobierno: rectángulo largo de techo rosado junto a la carretera, con lucernarios en hilera y una cuadrícula de domos.",
+   "Se movió a su lugar real con una huella de datos abiertos. Pendiente: su altura y fachadas."
+  ],
+  "edificio-clinicas": [
+   "Clínicas: cuerpo casi cuadrado con patio chico, unido por pasos a Laboratorios y a Morfología.",
+   "Se movió a su lugar real con una huella de datos abiertos. Pendiente: su altura y fachadas."
+  ],
+  "edificio-laboratorios": [
+   "Laboratorios: cuerpo casi cuadrado con patio chico, al norte, junto a las canchas.",
+   "Se movió a su lugar real con una huella de datos abiertos. Pendiente: su altura y fachadas."
+  ],
+  "edificio-morfologia": [
+   "Morfología: cuerpo casi cuadrado con parasoles blancos al sur.",
+   "Se movió a su lugar real con una huella de datos abiertos. Pendiente: su altura y fachadas."
+  ],
+  "edificio-metrologia": [
+   "Metrología: cuerpo casi cuadrado, solo, entre los árboles del sur.",
+   "Se movió a su lugar real con una huella de datos abiertos. Pendiente: su altura y fachadas."
+  ],
+  "biblioteca": [
+   "Biblioteca: construcción baja de techo rosado al oriente.",
+   "Se añadió en su lugar con una huella de datos abiertos. Pendiente: su altura y fachadas."
+  ],
+  "quirofanos": [
+   "Quirófanos: construcción baja y larga de techo rojizo con tragaluz al centro.",
+   "Se añadió en su lugar con una huella de datos abiertos. Pendiente: su altura y fachadas."
+  ],
+  "construccion-oriente": [
+   "Construcción chica de techo rojizo junto a Quirófanos.",
+   "Se añadió en su lugar con una huella de datos abiertos. Pendiente: su uso."
+  ],
+  "sanitarios": [
+   "Sanitarios: construcción chica entre los árboles.",
+   "Se añadió en su lugar con una huella de datos abiertos."
+  ],
+  "puesto-de-comida": [
+   "Puesto de comida junto al estacionamiento de alumnos.",
+   "Se añadió en su lugar con una huella de datos abiertos. Pendiente: su forma."
+  ],
+  "nave-norponiente": [
+   "Construcción larga cerca de la carretera.",
+   "Se añadió en su lugar con una huella de datos abiertos. Pendiente: su uso."
+  ]
+ },
+ "caminos": [],
+ "superficies": {},
+ "lugares": [
+  {
+   "punto": [
+    -89.5,
+    -64
+   ],
+   "poligono": [
+    [
+     -106,
+     -78
+    ],
+    [
+     -73,
+     -78
+    ],
+    [
+     -73,
+     -50
+    ],
+    [
+     -106,
+     -50
+    ]
+   ],
+   "nota": [
+    "Explanada de concreto al sur de Gobierno.",
+    "Se movió junto a Gobierno; medidas a ojo. Pendiente: la escalinata, el muro y el asta, vistos en fotos sin lugar conocido."
+   ]
+  },
+  {
+   "punto": [
+    -19,
+    -126
+   ],
+   "poligono": [
+    [
+     -32,
+     -140
+    ],
+    [
+     -6,
+     -140
+    ],
+    [
+     -6,
+     -111
+    ],
+    [
+     -32,
+     -111
+    ]
+   ],
+   "nota": [
+    "Patio claro al norte de Clínicas, con paso techado.",
+    "Se añadió el patio; la fuente es una suposición. Pendiente: confirmar la fuente."
+   ]
+  },
+  {
+   "punto": [
+    -29,
+    -51
+   ],
+   "poligono": [
+    [
+     -50,
+     -56
+    ],
+    [
+     -8,
+     -56
+    ],
+    [
+     -8,
+     -46
+    ],
+    [
+     -50,
+     -46
+    ]
+   ],
+   "nota": [
+    "Franja de concreto entre Clínicas y Morfología.",
+    "Se añadió a ojo."
+   ]
+  },
+  {
+   "punto": [
+    -132,
+    -50
+   ],
+   "poligono": [
+    [
+     -151,
+     -60
+    ],
+    [
+     -113,
+     -60
+    ],
+    [
+     -113,
+     -41
+    ],
+    [
+     -151,
+     -41
+    ]
+   ],
+   "nota": [
+    "Árboles junto a la carretera.",
+    "Las letras CICS se ven en fotos y se dibujan aquí por suposición. Pendiente: su lugar real."
+   ]
+  },
+  {
+   "punto": [
+    -89,
+    2
+   ],
+   "poligono": [
+    [
+     -122,
+     -15
+    ],
+    [
+     -56,
+     -15
+    ],
+    [
+     -56,
+     18
+    ],
+    [
+     -122,
+     18
+    ]
+   ],
+   "nota": [
+    "Estacionamiento de autobuses, de asfalto, rodeado de árboles.",
+    "Se añadió en lugar del estacionamiento supuesto. Pendiente: contorno exacto."
+   ]
+  },
+  {
+   "punto": [
+    -129,
+    -125
+   ],
+   "poligono": [
+    [
+     -148,
+     -134
+    ],
+    [
+     -110,
+     -134
+    ],
+    [
+     -110,
+     -115
+    ],
+    [
+     -148,
+     -115
+    ]
+   ],
+   "nota": [
+    "Estacionamiento de docentes junto a Gobierno.",
+    "Se añadió a ojo. Pendiente: contorno exacto."
+   ]
+  },
+  {
+   "punto": [
+    36,
+    -152
+   ],
+   "poligono": [
+    [
+     18,
+     -170
+    ],
+    [
+     54,
+     -170
+    ],
+    [
+     54,
+     -135
+    ],
+    [
+     18,
+     -135
+    ]
+   ],
+   "nota": [
+    "Estacionamiento de alumnos al norte de Laboratorios.",
+    "Se añadió a ojo. Pendiente: contorno exacto."
+   ]
+  },
+  {
+   "punto": [
+    -30,
+    80
+   ],
+   "poligono": [
+    [
+     -44,
+     66
+    ],
+    [
+     -16,
+     66
+    ],
+    [
+     -16,
+     94
+    ],
+    [
+     -44,
+     94
+    ]
+   ],
+   "nota": [
+    "Autos estacionados en un claro al norte de Metrología.",
+    "Se añadió a ojo. Pendiente: contorno exacto."
+   ]
+  },
+  {
+   "punto": [
+    85,
+    -145
+   ],
+   "poligono": [
+    [
+     79,
+     -165
+    ],
+    [
+     92,
+     -165
+    ],
+    [
+     92,
+     -125
+    ],
+    [
+     79,
+     -125
+    ]
+   ],
+   "nota": [
+    "Cancha de futbol rápido de pasto con malla.",
+    "Se movió junto a Laboratorios. Pendiente: contorno exacto."
+   ]
+  },
+  {
+   "punto": [
+    67,
+    -145
+   ],
+   "poligono": [
+    [
+     59,
+     -159
+    ],
+    [
+     75,
+     -159
+    ],
+    [
+     75,
+     -131
+    ],
+    [
+     59,
+     -131
+    ]
+   ],
+   "nota": [
+    "Cancha de basquetbol rojiza con malla.",
+    "Se movió junto a Laboratorios. Pendiente: contorno exacto."
+   ]
+  },
+  {
+   "punto": [
+    -26,
+    17
+   ],
+   "poligono": [
+    [
+     -43,
+     -4
+    ],
+    [
+     -10,
+     -4
+    ],
+    [
+     -10,
+     38
+    ],
+    [
+     -43,
+     38
+    ]
+   ],
+   "nota": [
+    "Jardín etnobotánico con seto alrededor.",
+    "Se movió al surponiente de Morfología. Pendiente: contorno exacto."
+   ]
+  },
+  {
+   "punto": [
+    77,
+    -43
+   ],
+   "poligono": [
+    [
+     58,
+     -58
+    ],
+    [
+     100,
+     -58
+    ],
+    [
+     100,
+     -12
+    ],
+    [
+     58,
+     -12
+    ]
+   ],
+   "nota": [
+    "Prado con un círculo claro en el pasto.",
+    "Se añadió el círculo a ojo."
+   ]
+  },
+  {
+   "punto": [
+    80,
+    -90
+   ],
+   "poligono": [
+    [
+     64,
+     -116
+    ],
+    [
+     98,
+     -116
+    ],
+    [
+     98,
+     -62
+    ],
+    [
+     64,
+     -62
+    ]
+   ],
+   "nota": [
+    "Prado al oriente de Laboratorios.",
+    "Se añadió el prado."
+   ]
+  },
+  {
+   "punto": [
+    12,
+    20
+   ],
+   "poligono": [
+    [
+     -6,
+     -4
+    ],
+    [
+     33,
+     -4
+    ],
+    [
+     33,
+     40
+    ],
+    [
+     -6,
+     40
+    ]
+   ],
+   "nota": [
+    "Prado al sur de Morfología con un andador de concreto.",
+    "Se añadieron el prado y el andador."
+   ]
+  },
+  {
+   "punto": [
+    70,
+    20
+   ],
+   "poligono": [
+    [
+     33,
+     -5
+    ],
+    [
+     104,
+     -5
+    ],
+    [
+     104,
+     40
+    ],
+    [
+     33,
+     40
+    ]
+   ],
+   "nota": [
+    "Prado alrededor de Quirófanos.",
+    "Se añadió el prado."
+   ]
+  },
+  {
+   "punto": [
+    -160,
+    -60
+   ],
+   "poligono": [
+    [
+     -170,
+     -178
+    ],
+    [
+     -152,
+     -178
+    ],
+    [
+     -152,
+     56
+    ],
+    [
+     -170,
+     56
+    ]
+   ],
+   "nota": [
+    "Carretera de entrada con autos en la orilla.",
+    "Se añadió la carretera con el trazo de OpenStreetMap."
+   ]
+  },
+  {
+   "punto": [
+    140,
+    30
+   ],
+   "poligono": [
+    [
+     100,
+     -60
+    ],
+    [
+     162,
+     -60
+    ],
+    [
+     162,
+     60
+    ],
+    [
+     100,
+     60
+    ]
+   ],
+   "nota": [
+    "Camino de tierra y claros entre los árboles.",
+    "El circuito se movió a ojo. Pendiente: su recorrido real."
+   ]
+  },
+  {
+   "punto": [
+    160,
+    -160
+   ],
+   "poligono": [
+    [
+     152,
+     -168
+    ],
+    [
+     168,
+     -168
+    ],
+    [
+     168,
+     -152
+    ],
+    [
+     152,
+     -152
+    ]
+   ],
+   "nota": [
+    "Bosque denso.",
+    "La torre de telefonía sigue en un lugar supuesto. Pendiente: su lugar."
+   ]
+  }
+ ],
+ "arbolado": [
+  "Bosque denso: el suelo no se ve desde arriba.",
+  "Sin cambio."
+ ],
+ "arboles": [
+  "Árboles sueltos y pasto seco.",
+  "Sin cambio."
+ ],
+ "claro": [
+  "Bosque de pinos y suelo de tierra.",
+  "Se añadieron árboles ilustrativos."
+ ],
+ "calle": [],
+ "zonas": {}
+}

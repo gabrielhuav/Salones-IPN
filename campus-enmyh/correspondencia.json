@@ -388,16 +388,11 @@
    "id": "cancha-basquet",
    "en": [-42, -50],
    "motivo": "El plano dibuja basquetbol donde OSM marca tenis; se conserva OSM."
-  },
-  {
-   "id": "techumbre-cancha",
-   "en": [-42, -50],
-   "motivo": "Microsoft detecta 415 m² techados sobre esa cancha: confirmar en sitio."
-  },
-  {
-   "id": "fachada-a",
-   "en": [50, 50],
-   "motivo": "Sin foto de la fachada del edificio A."
   }
- ]
+ ],
+ "tonosSuperficies": {
+  "way/363530340": "#a8a194",
+  "way/418851025": "#77736f",
+  "way/418851026": "#75716e"
+ }
 }

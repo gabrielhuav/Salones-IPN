@@ -2,6 +2,8 @@
 
 Mapa de la Escuela Superior de Ingeniería Textil, al oriente del edificio Z de la Unidad Adolfo López Mateos.
 
+La [revisión de 139 zonas](../revision-100-zonas/eit/registro.csv) del 29 de diciembre de 2026 comparó el modelo con la vista satelital de Google Maps y con Street View donde lo hay, sólo para mirar. De ahí salen los tonos de techos y naves.
+
 ## De dónde sale cada cosa
 
 | Elemento | Fuente |

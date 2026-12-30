@@ -54,6 +54,13 @@ export async function componer() {
     return {...s, centro: [cx, cz], medidas, poligono: [[cx - w, cz - d], [cx + w, cz - d], [cx + w, cz + d], [cx - w, cz + d]].map(p => p.map(r2))};
   });
   const lineas = L.LINEAS.map(l => ({...l, puntos: l.puntos.map(M)}));
+  // El portón ocupa todo el vano entre los dos tramos de reja, con hojas corredizas recogidas, pluma y vigilantes ilustrativos.
+  {
+    const de = id => lineas.find(l => l.id === id), a = de('reja-acceso').puntos.at(-1), b = de('reja-acceso-sur').puntos[0], porton = de('porton-vehicular');
+    porton.puntos = [a, b]; const P = (x, z, giro) => [r2(a[0] - x), r2(a[1] + z), giro];
+    porton.puertas = [{id: 'P01', centro: [a[0], r2((a[1] + b[1]) / 2)], a, b, dentro: [-1, 0], tipo: 'vehicular', hojas: 'corrediza', caseta: null, certeza: porton.certeza, piso: 0.1,
+      pluma: {x: r2(a[0] - 4.6), z: r2(a[1] + 0.5), giro: 1.5708, largo: 7}, vigilantes: [P(1.5, 0.75, -1.5708), P(5.7, -1.2, 0)]}];
+  }
   const isletas = L.ISLETAS.map(i => ({...i, poligono: i.poligono.map(M), jardineras: i.jardineras.map(x => M([x, 584]))}));
 
   // Cajones: filas del croquis con la inclinación que dibuja (unos 70°); el módulo de 2.6 m es un supuesto.

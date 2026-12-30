@@ -3,11 +3,12 @@
  "resumen": "Las 189 copas candidatas y su altura salen de los mapas de altura de dosel de 1 m de Meta y World Resources Institute (CC BY 4.0), con imagen del 10 de abril de 2020. Las manchas de pasto y pavimento se estiman con Esri. Esri World Imagery (Esri, Vantor, Earthstar Geographics, GIS User Community), z19, consulta del 2026-12-27. Se midió el tono de 21 azoteas. Las demás conservan el acabado anterior. Las sombras y las copas limitan la lectura.",
  "fuenteCopas": "altura de dosel de Meta/WRI, 1 m",
  "notaEntorno": "Derivado de OpenStreetMap, de los planos oficiales del IPN y de la altura de dosel de Meta/WRI, sin visita: las líneas de juego, los cajones y las superficies añadidas a mano son aproximaciones.",
+ "notaAzoteas": "Tonos ajustados el 2026-12-29 a ojo, con la vista satelital de Google Maps sólo para mirar.",
  "azoteas": {
-  "edificio-33": "#b9846f",
-  "edificio-15": "#b88b76",
-  "edificio-14": "#b7856f",
-  "edificio-7": "#b6846f",
+  "edificio-33": "#8f7b73",
+  "edificio-15": "#8f7b73",
+  "edificio-14": "#8f7b73",
+  "edificio-7": "#8f7b73",
   "servicios-8-13": "#c5bca8",
   "cafeteria-3": "#f6f3e3",
   "cae-19": "#fbf7e5",
@@ -25,8 +26,6 @@
   "osm-overture-92538017": "#8c8779",
   "osm-overture-e0add7d1": "#e3e2d6",
   "osm-overture-f08cebe4": "#c9c1b2",
-  "osm-overture-87e5141e": "#c39277",
-  "osm-overture-49b6c9a2": "#9f9370",
   "osm-overture-bc954f92": "#c9c1b2"
  },
  "copas": [[-147.1,118.3,5.5,20],
@@ -1696,8 +1695,6 @@
    "gradas",
    "servicios-8-13",
    "sseis-20",
-   "osm-overture-49b6c9a2",
-   "osm-overture-87e5141e",
    "osm-overture-92538017",
    "osm-overture-e0add7d1"
   ]

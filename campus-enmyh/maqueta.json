@@ -192,7 +192,7 @@
      "interiores": []
     }
    ],
-   "azotea": "#c18d7b"
+   "azotea": "#8a4243"
   },
   {
    "id": "aulas-24-25",
@@ -228,7 +228,7 @@
      "interiores": []
     }
    ],
-   "azotea": "#ba6b56"
+   "azotea": "#8a4243"
   },
   {
    "id": "aulas-26-27",
@@ -264,7 +264,7 @@
      "interiores": []
     }
    ],
-   "azotea": "#a96451"
+   "azotea": "#8a4243"
   },
   {
    "id": "aulas-28-29",
@@ -300,7 +300,7 @@
      "interiores": []
     }
    ],
-   "azotea": "#745b3a"
+   "azotea": "#7f4040"
   },
   {
    "id": "aulas-30",
@@ -335,7 +335,8 @@
      ],
      "interiores": []
     }
-   ]
+   ],
+   "azotea": "#8a4243"
   },
   {
    "id": "aulas-31",
@@ -371,7 +372,7 @@
      "interiores": []
     }
    ],
-   "azotea": "#c27562"
+   "azotea": "#8a4243"
   },
   {
    "id": "aulas-32",
@@ -407,7 +408,7 @@
      "interiores": []
     }
    ],
-   "azotea": "#b4715e"
+   "azotea": "#8a4243"
   },
   {
    "id": "biblioteca",
@@ -443,7 +444,7 @@
      "interiores": []
     }
    ],
-   "azotea": "#be806c"
+   "azotea": "#8c746d"
   },
   {
    "id": "bioterio",
@@ -554,7 +555,7 @@
      "interiores": []
     }
    ],
-   "azotea": "#ccc0a8"
+   "azotea": "#cdc5b2"
   },
   {
    "id": "caseta-1",
@@ -710,7 +711,7 @@
      "interiores": []
     }
    ],
-   "azotea": "#745d49"
+   "azotea": "#8d7670"
   },
   {
    "id": "farmacia",
@@ -746,7 +747,7 @@
      "interiores": []
     }
    ],
-   "azotea": "#7c6351"
+   "azotea": "#7d3f40"
   },
   {
    "id": "gimnasio",
@@ -810,7 +811,7 @@
      "interiores": []
     }
    ],
-   "azotea": "#a46b5d"
+   "azotea": "#9a837b"
   },
   {
    "id": "gobierno",
@@ -868,7 +869,7 @@
      "interiores": []
     }
    ],
-   "azotea": "#c07d6a"
+   "azotea": "#8a7069"
   },
   {
    "id": "laboratorios",
@@ -937,7 +938,7 @@
      "interiores": []
     }
    ],
-   "azotea": "#b5735e"
+   "azotea": "#7f6660"
   },
   {
    "id": "mantenimiento",
@@ -1008,7 +1009,7 @@
      "interiores": []
     }
    ],
-   "azotea": "#bb7b60"
+   "azotea": "#85504a"
   },
   {
    "id": "policia-2",
@@ -1044,7 +1045,7 @@
      "interiores": []
     }
    ],
-   "azotea": "#c07360"
+   "azotea": "#85504a"
   },
   {
    "id": "policia-3",
@@ -1092,7 +1093,7 @@
      "interiores": []
     }
    ],
-   "azotea": "#a1846a"
+   "azotea": "#85504a"
   },
   {
    "id": "posgrado",
@@ -1144,7 +1145,7 @@
      "interiores": []
     }
    ],
-   "azotea": "#b37560"
+   "azotea": "#856c66"
   }
  ],
  "superficies": [
@@ -1223,7 +1224,8 @@
      ],
      "interiores": []
     }
-   ]
+   ],
+   "color": "#a8a194"
   },
   {
    "tipo": "estacionamiento",
@@ -1258,7 +1260,8 @@
      ],
      "interiores": []
     }
-   ]
+   ],
+   "color": "#77736f"
   },
   {
    "tipo": "estacionamiento",
@@ -1369,7 +1372,8 @@
      ],
      "interiores": []
     }
-   ]
+   ],
+   "color": "#75716e"
   },
   {
    "tipo": "jardin",
@@ -2283,8 +2287,8 @@
  "entorno": {
   "nota": "Derivado de la geometría de OSM con reglas fijas y de observaciones de imagen aérea (arbolado, pasto, pavimento, tono de azotea y revisión por 50 zonas), sin visita: la barda, las líneas de juego y los cajones son aproximaciones.",
   "barda": {
-   "alto": 2.4,
-   "grueso": 0.25,
+   "alto": 3,
+   "grueso": 0.3,
    "tramos": [
     [
      [
@@ -2454,7 +2458,14 @@
      "contorno": 0
     }
    ],
-   "supuesto": "Aproximación: sigue el contorno del predio de OSM, con 2.4 m de alto estimados. Se abre donde un camino de OSM cruza el contorno o llega a menos de 3 m. Sin imagen aérea ni visita."
+   "supuesto": "Aproximación: sigue el contorno del predio de OSM, con altura estimada. Se abre donde un camino de OSM cruza el contorno o llega a menos de 3 m. Sin imagen aérea ni visita.",
+   "reja": {
+    "estilo": "ipn",
+    "murete": 0.55,
+    "color": "#75242b",
+    "colorMurete": "#e8e6df",
+    "fuente": "Foto «Rejas remodeladas» del IPN enviada por Gabriel el 28 de diciembre de 2026; medidas estimadas en la foto."
+   }
   },
   "arbolesIlustrativos": [],
   "arbolesObservados": [
@@ -3181,11 +3192,6 @@
    [
     35.5,
     23.5,
-    2.6
-   ],
-   [
-    87.5,
-    27.5,
     2.6
    ],
    [
@@ -6935,6 +6941,7 @@
      "id": "plaza-cafeteria",
      "tipo": "plaza",
      "nombre": "Plazoleta de la cafetería",
+     "color": "#7d7a79",
      "nota": "plano oficial de la ENMyH",
      "poligono": [
       [
@@ -7766,12 +7773,12 @@
      "forma": "caja",
      "x": -58.99,
      "z": 66.21,
-     "ancho": 1.6,
+     "ancho": 0.8,
      "fondo": 23.93,
      "base": 6.8,
-     "alto": 1.5,
+     "alto": 0.9,
      "giro": 0.6209416964671566,
-     "color": "#8d2f2c",
+     "color": "#6b5a55",
      "fuente": "Foto oficial: cuatro remates sobre la cubierta del gimnasio"
     },
     {
@@ -7779,12 +7786,12 @@
      "forma": "caja",
      "x": -53.18,
      "z": 70.36,
-     "ancho": 1.6,
+     "ancho": 0.8,
      "fondo": 23.93,
      "base": 6.8,
-     "alto": 1.5,
+     "alto": 0.9,
      "giro": 0.6209416964671566,
-     "color": "#8d2f2c",
+     "color": "#6b5a55",
      "fuente": "Foto oficial: cuatro remates sobre la cubierta del gimnasio"
     },
     {
@@ -7792,12 +7799,12 @@
      "forma": "caja",
      "x": -47.38,
      "z": 74.52,
-     "ancho": 1.6,
+     "ancho": 0.8,
      "fondo": 23.93,
      "base": 6.8,
-     "alto": 1.5,
+     "alto": 0.9,
      "giro": 0.6209416964671566,
-     "color": "#8d2f2c",
+     "color": "#6b5a55",
      "fuente": "Foto oficial: cuatro remates sobre la cubierta del gimnasio"
     },
     {
@@ -7805,12 +7812,12 @@
      "forma": "caja",
      "x": -41.57,
      "z": 78.67,
-     "ancho": 1.6,
+     "ancho": 0.8,
      "fondo": 23.93,
      "base": 6.8,
-     "alto": 1.5,
+     "alto": 0.9,
      "giro": 0.6209416964671566,
-     "color": "#8d2f2c",
+     "color": "#6b5a55",
      "fuente": "Foto oficial: cuatro remates sobre la cubierta del gimnasio"
     }
    ]
@@ -10841,18 +10848,6 @@
     }
    ]
   },
-  "casetas": [
-   {
-    "x": -110.75,
-    "z": 139.51,
-    "giro": 0.6312,
-    "pluma": {
-     "x": -113.36,
-     "z": 138.84,
-     "largo": 6.2
-    }
-   }
-  ],
   "azoteas": [
    {
     "id": "gobierno",
@@ -10935,28 +10930,6 @@
      63.3
     ],
     "giro": 0.6209
-   },
-   {
-    "id": "edificio-a",
-    "tinacos": [
-     [
-      72.09,
-      72.78
-     ],
-     [
-      73.61,
-      73.92
-     ],
-     [
-      75.13,
-      75.05
-     ]
-    ],
-    "escalera": [
-     28.3,
-     33.22
-    ],
-    "giro": 0.6406
    },
    {
     "id": "cafeteria",
@@ -23751,7 +23724,203 @@
      ]
     }
    ]
-  }
+  },
+  "puertas": [
+   {
+    "id": "P01",
+    "centro": [
+     -54.92,
+     -181.02
+    ],
+    "a": [
+     -55.84,
+     -179.53
+    ],
+    "b": [
+     -54,
+     -182.51
+    ],
+    "dentro": [
+     0.8509,
+     0.5254
+    ],
+    "tipo": "peatonal",
+    "hojas": "abatible",
+    "caseta": {
+     "x": -50.19,
+     "z": -182.39,
+     "giro": 2.1239,
+     "lado": 1.8
+    },
+    "pluma": null,
+    "vigilantes": [
+     [
+      -54.96,
+      -182.38,
+      2.3739
+     ]
+    ],
+    "certeza": "aproximada",
+    "fuente": "Vano donde un camino de OSM o del croquis cruza la reja. Hojas, caseta y vigilantes ilustrativos."
+   },
+   {
+    "id": "P02",
+    "centro": [
+     -86.59,
+     -15.91
+    ],
+    "a": [
+     -85.66,
+     -17.39
+    ],
+    "b": [
+     -87.53,
+     -14.43
+    ],
+    "dentro": [
+     0.8454,
+     0.5341
+    ],
+    "tipo": "peatonal",
+    "hojas": "abatible",
+    "caseta": {
+     "x": -85.75,
+     "z": -11.06,
+     "giro": 2.1342,
+     "lado": 1.8
+    },
+    "pluma": null,
+    "vigilantes": [
+     [
+      -87.83,
+      -15.35,
+      2.3842
+     ]
+    ],
+    "certeza": "aproximada",
+    "fuente": "Vano donde un camino de OSM o del croquis cruza la reja. Hojas, caseta y vigilantes ilustrativos."
+   },
+   {
+    "id": "P03",
+    "centro": [
+     -117.42,
+     138.98
+    ],
+    "a": [
+     -120.25,
+     136.91
+    ],
+    "b": [
+     -114.6,
+     141.04
+    ],
+    "dentro": [
+     0.5901,
+     -0.8073
+    ],
+    "tipo": "vehicular",
+    "hojas": "abatible",
+    "columnas": [
+     false,
+     true
+    ],
+    "lados": [
+     -1
+    ],
+    "caseta": null,
+    "pluma": {
+     "x": -112.34,
+     "z": 137.18,
+     "giro": -2.5104,
+     "largo": 5.8
+    },
+    "vigilantes": [
+     [
+      -115.54,
+      141.28,
+      0.8812
+     ]
+    ],
+    "certeza": "aproximada",
+    "fuente": "Vano donde un camino de OSM o del croquis cruza la reja. Hojas, caseta y vigilantes ilustrativos."
+   },
+   {
+    "id": "P04",
+    "centro": [
+     -89.48,
+     159.4
+    ],
+    "a": [
+     -90.89,
+     158.37
+    ],
+    "b": [
+     -88.07,
+     160.43
+    ],
+    "dentro": [
+     0.5899,
+     -0.8075
+    ],
+    "tipo": "peatonal",
+    "hojas": "abatible",
+    "columnas": [
+     true,
+     false
+    ],
+    "lados": [
+     1
+    ],
+    "caseta": {
+     "x": -82.65,
+     "z": 160.3,
+     "giro": 0.6309,
+     "lado": 1.8
+    },
+    "pluma": null,
+    "vigilantes": [
+     [
+      -89.01,
+      160.67,
+      0.8809
+     ]
+    ],
+    "certeza": "aproximada",
+    "fuente": "Vano donde un camino de OSM o del croquis cruza la reja. Hojas, caseta y vigilantes ilustrativos."
+   },
+   {
+    "id": "P05",
+    "centro": [
+     -46.99,
+     190.46
+    ],
+    "a": [
+     -49.82,
+     188.39
+    ],
+    "b": [
+     -44.17,
+     192.52
+    ],
+    "dentro": [
+     0.5901,
+     -0.8073
+    ],
+    "tipo": "vehicular",
+    "hojas": "corrediza",
+    "caseta": null,
+    "pluma": null,
+    "vigilantes": [
+     [
+      -45.11,
+      192.76,
+      0.8812
+     ]
+    ],
+    "certeza": "aproximada",
+    "fuente": "Vano donde un camino de OSM o del croquis cruza la reja. Hojas, caseta y vigilantes ilustrativos."
+   }
+  ]
  },
  "excluidos": [
   {
@@ -23794,5 +23963,1978 @@
    "osm": "overture/7f6be036-bcf5-43ad-8afd-c36e1d48d4f8",
    "motivo": "Detección automática sin correspondencia en el croquis oficial ni en OSM; queda por confirmar en sitio."
   }
- ]
+ ],
+ "detalleFino": {
+  "nota": "Detalle de la ENMyH: Edificio A con bandas y torres redondas, Biblioteca, Gimnasio, módulos blancos y entrada.",
+  "cuerpoPropio": [
+   "edificio-a"
+  ],
+  "materiales": {
+   "remate": {
+    "nombre": "Remate",
+    "color": "#dedcd5"
+   },
+   "panelBlanco": {
+    "nombre": "Panel_blanco",
+    "color": "#ecebe6"
+   },
+   "vidrio": {
+    "nombre": "Ventanas",
+    "color": "#5a6b76",
+    "roughness": 0.3
+   },
+   "negro": {
+    "nombre": "Letrero_negro",
+    "color": "#1f2022",
+    "roughness": 0.5
+   },
+   "puerta": {
+    "nombre": "Puerta",
+    "color": "#8f959a"
+   },
+   "dorado": {
+    "nombre": "Emblema_dorado",
+    "color": "#a78c4a",
+    "roughness": 0.5
+   },
+   "beige": {
+    "nombre": "Concreto_beige",
+    "color": "#cdc2ad"
+   },
+   "beigeSombra": {
+    "nombre": "Concreto_junta",
+    "color": "#a79b88"
+   },
+   "morado": {
+    "nombre": "Planta_baja_morada",
+    "color": "#4d3f86"
+   },
+   "azoteaRoja": {
+    "nombre": "Azotea_roja",
+    "color": "#8d4244"
+   },
+   "juntaTecho": {
+    "nombre": "Junta_azotea",
+    "color": "#594541"
+   },
+   "cumbrera": {
+    "nombre": "Cumbrera",
+    "color": "#6d5650"
+   },
+   "techoBib": {
+    "nombre": "Cubierta_biblioteca",
+    "color": "#8c746d"
+   },
+   "muroBlanco": {
+    "nombre": "Muro_blanco",
+    "color": "#eeece6"
+   },
+   "moduloTecho": {
+    "nombre": "Techo_modulo",
+    "color": "#e4dfd2"
+   },
+   "azotea_edificio-a": {
+    "nombre": "Azotea",
+    "color": "#967d77",
+    "azotea": true
+   }
+  },
+  "grupos": [
+   {
+    "id": "edificio-a-cuerpo",
+    "edificio": "edificio-a",
+    "clase": "observado",
+    "fuente": "Fotos de la ENMyH vistas en Bing Imágenes, sólo para mirar · Vista satelital de Google Maps, sólo para mirar, diciembre de 2026 · huella de OpenStreetMap · medidas estimadas",
+    "que": "Cuerpo de tres niveles de concreto beige",
+    "zonas": [
+     "Z27",
+     "Z28",
+     "Z31",
+     "Z32",
+     "Z33",
+     "Z36"
+    ],
+    "marco": [
+     54.40299,
+     55.83714,
+     0
+    ],
+    "piezas": [
+     [
+      "s",
+      "beige",
+      [
+       [
+        -40.06,
+        -32.44
+       ],
+       [
+        -42.29,
+        -26.77
+       ],
+       [
+        -19.02,
+        -6.34
+       ],
+       [
+        -4.26,
+        7.29
+       ],
+       [
+        8.63,
+        16.9
+       ],
+       [
+        28.91,
+        31.79
+       ],
+       [
+        38.95,
+        20.14
+       ],
+       [
+        23.99,
+        8.49
+       ],
+       [
+        16.72,
+        1.97
+       ],
+       [
+        12.44,
+        0.1
+       ],
+       [
+        0.63,
+        -8.89
+       ],
+       [
+        -6.6,
+        -13.48
+       ],
+       [
+        -13.6,
+        -19.35
+       ],
+       [
+        -17.12,
+        -22.1
+       ],
+       [
+        -25.06,
+        -27.82
+       ],
+       [
+        -32.56,
+        -30.14
+       ]
+      ],
+      0,
+      10.2
+     ],
+     [
+      "s",
+      "azotea_edificio-a",
+      [
+       [
+        -40.06,
+        -32.44
+       ],
+       [
+        -42.29,
+        -26.77
+       ],
+       [
+        -19.02,
+        -6.34
+       ],
+       [
+        -4.26,
+        7.29
+       ],
+       [
+        8.63,
+        16.9
+       ],
+       [
+        28.91,
+        31.79
+       ],
+       [
+        38.95,
+        20.14
+       ],
+       [
+        23.99,
+        8.49
+       ],
+       [
+        16.72,
+        1.97
+       ],
+       [
+        12.44,
+        0.1
+       ],
+       [
+        0.63,
+        -8.89
+       ],
+       [
+        -6.6,
+        -13.48
+       ],
+       [
+        -13.6,
+        -19.35
+       ],
+       [
+        -17.12,
+        -22.1
+       ],
+       [
+        -25.06,
+        -27.82
+       ],
+       [
+        -32.56,
+        -30.14
+       ]
+      ],
+      10.2,
+      0.05
+     ],
+     [
+      "k",
+      "beige",
+      -40.06,
+      -32.44,
+      10.2,
+      -42.29,
+      -26.77,
+      10.2,
+      0.26,
+      0.4
+     ],
+     [
+      "k",
+      "beige",
+      -42.29,
+      -26.77,
+      10.2,
+      -19.02,
+      -6.34,
+      10.2,
+      0.26,
+      0.4
+     ],
+     [
+      "k",
+      "beige",
+      -19.02,
+      -6.34,
+      10.2,
+      -4.26,
+      7.29,
+      10.2,
+      0.26,
+      0.4
+     ],
+     [
+      "k",
+      "beige",
+      -4.26,
+      7.29,
+      10.2,
+      8.63,
+      16.9,
+      10.2,
+      0.26,
+      0.4
+     ],
+     [
+      "k",
+      "beige",
+      8.63,
+      16.9,
+      10.2,
+      28.91,
+      31.79,
+      10.2,
+      0.26,
+      0.4
+     ],
+     [
+      "k",
+      "beige",
+      28.91,
+      31.79,
+      10.2,
+      38.95,
+      20.14,
+      10.2,
+      0.26,
+      0.4
+     ],
+     [
+      "k",
+      "beige",
+      38.95,
+      20.14,
+      10.2,
+      23.99,
+      8.49,
+      10.2,
+      0.26,
+      0.4
+     ],
+     [
+      "k",
+      "beige",
+      23.99,
+      8.49,
+      10.2,
+      16.72,
+      1.97,
+      10.2,
+      0.26,
+      0.4
+     ],
+     [
+      "k",
+      "beige",
+      16.72,
+      1.97,
+      10.2,
+      12.44,
+      0.1,
+      10.2,
+      0.26,
+      0.4
+     ],
+     [
+      "k",
+      "beige",
+      12.44,
+      0.1,
+      10.2,
+      0.63,
+      -8.89,
+      10.2,
+      0.26,
+      0.4
+     ],
+     [
+      "k",
+      "beige",
+      0.63,
+      -8.89,
+      10.2,
+      -6.6,
+      -13.48,
+      10.2,
+      0.26,
+      0.4
+     ],
+     [
+      "k",
+      "beige",
+      -6.6,
+      -13.48,
+      10.2,
+      -13.6,
+      -19.35,
+      10.2,
+      0.26,
+      0.4
+     ],
+     [
+      "k",
+      "beige",
+      -13.6,
+      -19.35,
+      10.2,
+      -17.12,
+      -22.1,
+      10.2,
+      0.26,
+      0.4
+     ],
+     [
+      "k",
+      "beige",
+      -17.12,
+      -22.1,
+      10.2,
+      -25.06,
+      -27.82,
+      10.2,
+      0.26,
+      0.4
+     ],
+     [
+      "k",
+      "beige",
+      -25.06,
+      -27.82,
+      10.2,
+      -32.56,
+      -30.14,
+      10.2,
+      0.26,
+      0.4
+     ],
+     [
+      "k",
+      "beige",
+      -32.56,
+      -30.14,
+      10.2,
+      -40.06,
+      -32.44,
+      10.2,
+      0.26,
+      0.4
+     ]
+    ]
+   },
+   {
+    "id": "edificio-a-bandas",
+    "edificio": "edificio-a",
+    "clase": "observado",
+    "fuente": "Fotos de la ENMyH vistas en Bing Imágenes, sólo para mirar · Vista satelital de Google Maps, sólo para mirar, diciembre de 2026 · huella de OpenStreetMap · medidas estimadas",
+    "que": "Bandas voladas, ventanas remetidas y planta baja morada",
+    "zonas": [
+     "Z23",
+     "Z27",
+     "Z28",
+     "Z31",
+     "Z32",
+     "Z33",
+     "Z36"
+    ],
+    "marco": [
+     18.13601,
+     18.30836,
+     0.64064
+    ],
+    "piezas": [
+     [
+      "k",
+      "morado",
+      2,
+      2.15,
+      0.1,
+      93.6,
+      1.15,
+      0.1,
+      0.3,
+      2.5
+     ],
+     [
+      "k",
+      "vidrio",
+      2,
+      1.98,
+      0.9,
+      93.6,
+      0.98,
+      0.9,
+      0.1,
+      1.2
+     ],
+     [
+      "k",
+      "vidrio",
+      2,
+      2.1,
+      4.2,
+      93.6,
+      1.1,
+      4.2,
+      0.3,
+      1.9
+     ],
+     [
+      "k",
+      "beige",
+      2,
+      1.4,
+      2.85,
+      93.6,
+      0.4,
+      2.85,
+      1.9,
+      1.45
+     ],
+     [
+      "k",
+      "beigeSombra",
+      2,
+      0.44,
+      2.85,
+      93.6,
+      -0.56,
+      2.85,
+      0.06,
+      0.12
+     ],
+     [
+      "k",
+      "vidrio",
+      2,
+      2.1,
+      7.6,
+      93.6,
+      1.1,
+      7.6,
+      0.3,
+      1.9
+     ],
+     [
+      "k",
+      "beige",
+      2,
+      1.4,
+      6.25,
+      93.6,
+      0.4,
+      6.25,
+      1.9,
+      1.45
+     ],
+     [
+      "k",
+      "beigeSombra",
+      2,
+      0.44,
+      6.25,
+      93.6,
+      -0.56,
+      6.25,
+      0.06,
+      0.12
+     ],
+     [
+      "k",
+      "beige",
+      2,
+      1.4,
+      9.6,
+      93.6,
+      0.4,
+      9.6,
+      1.9,
+      1.3
+     ],
+     [
+      "k",
+      "beigeSombra",
+      2,
+      0.44,
+      9.6,
+      93.6,
+      -0.56,
+      9.6,
+      0.06,
+      0.12
+     ],
+     [
+      "c",
+      "beigeSombra",
+      5.5,
+      1.61,
+      0,
+      0.45,
+      1.1,
+      9.7
+     ],
+     [
+      "c",
+      "beigeSombra",
+      10.9,
+      1.55,
+      0,
+      0.45,
+      1.1,
+      9.7
+     ],
+     [
+      "c",
+      "beigeSombra",
+      16.3,
+      1.49,
+      0,
+      0.45,
+      1.1,
+      9.7
+     ],
+     [
+      "c",
+      "beigeSombra",
+      21.7,
+      1.43,
+      0,
+      0.45,
+      1.1,
+      9.7
+     ],
+     [
+      "c",
+      "beigeSombra",
+      27.1,
+      1.38,
+      0,
+      0.45,
+      1.1,
+      9.7
+     ],
+     [
+      "c",
+      "beigeSombra",
+      32.5,
+      1.32,
+      0,
+      0.45,
+      1.1,
+      9.7
+     ],
+     [
+      "c",
+      "beigeSombra",
+      37.9,
+      1.26,
+      0,
+      0.45,
+      1.1,
+      9.7
+     ],
+     [
+      "c",
+      "beigeSombra",
+      43.3,
+      1.2,
+      0,
+      0.45,
+      1.1,
+      9.7
+     ],
+     [
+      "c",
+      "beigeSombra",
+      48.7,
+      1.14,
+      0,
+      0.45,
+      1.1,
+      9.7
+     ],
+     [
+      "c",
+      "beigeSombra",
+      54.1,
+      1.08,
+      0,
+      0.45,
+      1.1,
+      9.7
+     ],
+     [
+      "c",
+      "beigeSombra",
+      59.5,
+      1.02,
+      0,
+      0.45,
+      1.1,
+      9.7
+     ],
+     [
+      "c",
+      "beigeSombra",
+      64.9,
+      0.96,
+      0,
+      0.45,
+      1.1,
+      9.7
+     ],
+     [
+      "c",
+      "beigeSombra",
+      70.3,
+      0.9,
+      0,
+      0.45,
+      1.1,
+      9.7
+     ],
+     [
+      "c",
+      "beigeSombra",
+      75.7,
+      0.85,
+      0,
+      0.45,
+      1.1,
+      9.7
+     ],
+     [
+      "c",
+      "beigeSombra",
+      81.1,
+      0.79,
+      0,
+      0.45,
+      1.1,
+      9.7
+     ],
+     [
+      "c",
+      "beigeSombra",
+      86.5,
+      0.73,
+      0,
+      0.45,
+      1.1,
+      9.7
+     ],
+     [
+      "c",
+      "beigeSombra",
+      91.9,
+      0.67,
+      0,
+      0.45,
+      1.1,
+      9.7
+     ],
+     [
+      "k",
+      "morado",
+      2,
+      14.45,
+      0.1,
+      93,
+      17,
+      0.1,
+      0.3,
+      2.5
+     ],
+     [
+      "k",
+      "vidrio",
+      2,
+      14.62,
+      0.9,
+      93,
+      17.17,
+      0.9,
+      0.1,
+      1.2
+     ],
+     [
+      "k",
+      "vidrio",
+      2,
+      14.5,
+      4.2,
+      93,
+      17.05,
+      4.2,
+      0.3,
+      1.9
+     ],
+     [
+      "k",
+      "beige",
+      2,
+      15.2,
+      2.85,
+      93,
+      17.75,
+      2.85,
+      1.9,
+      1.45
+     ],
+     [
+      "k",
+      "beigeSombra",
+      2,
+      16.16,
+      2.85,
+      93,
+      18.71,
+      2.85,
+      0.06,
+      0.12
+     ],
+     [
+      "k",
+      "vidrio",
+      2,
+      14.5,
+      7.6,
+      93,
+      17.05,
+      7.6,
+      0.3,
+      1.9
+     ],
+     [
+      "k",
+      "beige",
+      2,
+      15.2,
+      6.25,
+      93,
+      17.75,
+      6.25,
+      1.9,
+      1.45
+     ],
+     [
+      "k",
+      "beigeSombra",
+      2,
+      16.16,
+      6.25,
+      93,
+      18.71,
+      6.25,
+      0.06,
+      0.12
+     ],
+     [
+      "k",
+      "beige",
+      2,
+      15.2,
+      9.6,
+      93,
+      17.75,
+      9.6,
+      1.9,
+      1.3
+     ],
+     [
+      "k",
+      "beigeSombra",
+      2,
+      16.16,
+      9.6,
+      93,
+      18.71,
+      9.6,
+      0.06,
+      0.12
+     ],
+     [
+      "c",
+      "beigeSombra",
+      5.5,
+      15.05,
+      0,
+      0.45,
+      1.1,
+      9.7
+     ],
+     [
+      "c",
+      "beigeSombra",
+      10.9,
+      15.2,
+      0,
+      0.45,
+      1.1,
+      9.7
+     ],
+     [
+      "c",
+      "beigeSombra",
+      16.3,
+      15.35,
+      0,
+      0.45,
+      1.1,
+      9.7
+     ],
+     [
+      "c",
+      "beigeSombra",
+      21.7,
+      15.5,
+      0,
+      0.45,
+      1.1,
+      9.7
+     ],
+     [
+      "c",
+      "beigeSombra",
+      27.1,
+      15.65,
+      0,
+      0.45,
+      1.1,
+      9.7
+     ],
+     [
+      "c",
+      "beigeSombra",
+      32.5,
+      15.8,
+      0,
+      0.45,
+      1.1,
+      9.7
+     ],
+     [
+      "c",
+      "beigeSombra",
+      37.9,
+      15.96,
+      0,
+      0.45,
+      1.1,
+      9.7
+     ],
+     [
+      "c",
+      "beigeSombra",
+      43.3,
+      16.11,
+      0,
+      0.45,
+      1.1,
+      9.7
+     ],
+     [
+      "c",
+      "beigeSombra",
+      48.7,
+      16.26,
+      0,
+      0.45,
+      1.1,
+      9.7
+     ],
+     [
+      "c",
+      "beigeSombra",
+      54.1,
+      16.41,
+      0,
+      0.45,
+      1.1,
+      9.7
+     ],
+     [
+      "c",
+      "beigeSombra",
+      59.5,
+      16.56,
+      0,
+      0.45,
+      1.1,
+      9.7
+     ],
+     [
+      "c",
+      "beigeSombra",
+      64.9,
+      16.71,
+      0,
+      0.45,
+      1.1,
+      9.7
+     ],
+     [
+      "c",
+      "beigeSombra",
+      70.3,
+      16.86,
+      0,
+      0.45,
+      1.1,
+      9.7
+     ],
+     [
+      "c",
+      "beigeSombra",
+      75.7,
+      17.02,
+      0,
+      0.45,
+      1.1,
+      9.7
+     ],
+     [
+      "c",
+      "beigeSombra",
+      81.1,
+      17.17,
+      0,
+      0.45,
+      1.1,
+      9.7
+     ],
+     [
+      "c",
+      "beigeSombra",
+      86.5,
+      17.32,
+      0,
+      0.45,
+      1.1,
+      9.7
+     ],
+     [
+      "c",
+      "beigeSombra",
+      91.9,
+      17.47,
+      0,
+      0.45,
+      1.1,
+      9.7
+     ]
+    ]
+   },
+   {
+    "id": "edificio-a-torres",
+    "edificio": "edificio-a",
+    "clase": "observado",
+    "fuente": "Fotos de la ENMyH vistas en Bing Imágenes, sólo para mirar · Vista satelital de Google Maps, sólo para mirar, diciembre de 2026 · huella de OpenStreetMap · medidas estimadas",
+    "que": "Dos torres redondas con platos volados al norte",
+    "zonas": [
+     "Z27",
+     "Z32"
+    ],
+    "marco": [
+     18.13601,
+     18.30836,
+     0.64064
+    ],
+    "piezas": [
+     [
+      "t",
+      "beige",
+      26.6,
+      -1.2,
+      0,
+      2.3,
+      2.3,
+      11.6,
+      20
+     ],
+     [
+      "t",
+      "beige",
+      26.6,
+      -1.2,
+      2.3,
+      2.3,
+      3.7,
+      0.7,
+      24
+     ],
+     [
+      "t",
+      "beige",
+      26.6,
+      -1.2,
+      3,
+      3.7,
+      3.7,
+      1.3,
+      24
+     ],
+     [
+      "t",
+      "beige",
+      26.6,
+      -1.2,
+      5.7,
+      2.3,
+      3.7,
+      0.7,
+      24
+     ],
+     [
+      "t",
+      "beige",
+      26.6,
+      -1.2,
+      6.4,
+      3.7,
+      3.7,
+      1.3,
+      24
+     ],
+     [
+      "t",
+      "beige",
+      26.6,
+      -1.2,
+      9.3,
+      2.3,
+      3.4,
+      0.7,
+      24
+     ],
+     [
+      "t",
+      "beige",
+      26.6,
+      -1.2,
+      10,
+      3.4,
+      3.4,
+      1.1,
+      24
+     ],
+     [
+      "t",
+      "beige",
+      70,
+      -1.2,
+      0,
+      2.3,
+      2.3,
+      11.6,
+      20
+     ],
+     [
+      "t",
+      "beige",
+      70,
+      -1.2,
+      2.3,
+      2.3,
+      3.7,
+      0.7,
+      24
+     ],
+     [
+      "t",
+      "beige",
+      70,
+      -1.2,
+      3,
+      3.7,
+      3.7,
+      1.3,
+      24
+     ],
+     [
+      "t",
+      "beige",
+      70,
+      -1.2,
+      5.7,
+      2.3,
+      3.7,
+      0.7,
+      24
+     ],
+     [
+      "t",
+      "beige",
+      70,
+      -1.2,
+      6.4,
+      3.7,
+      3.7,
+      1.3,
+      24
+     ],
+     [
+      "t",
+      "beige",
+      70,
+      -1.2,
+      9.3,
+      2.3,
+      3.4,
+      0.7,
+      24
+     ],
+     [
+      "t",
+      "beige",
+      70,
+      -1.2,
+      10,
+      3.4,
+      3.4,
+      1.1,
+      24
+     ]
+    ]
+   },
+   {
+    "id": "edificio-a-azotea",
+    "edificio": "edificio-a",
+    "clase": "observado",
+    "fuente": "Vista satelital de Google Maps, sólo para mirar, diciembre de 2026 · medidas estimadas",
+    "que": "Mitad oriente de la azotea en rojo y junta entre las dos mitades",
+    "zonas": [
+     "Z27",
+     "Z28",
+     "Z31",
+     "Z32",
+     "Z33",
+     "Z36"
+    ],
+    "marco": [
+     18.13601,
+     18.30836,
+     0.64064
+    ],
+    "piezas": [
+     [
+      "s",
+      "azoteaRoja",
+      [
+       [
+        49.4,
+        1.2
+       ],
+       [
+        61.54,
+        1.06
+       ],
+       [
+        66.09,
+        0
+       ],
+       [
+        75.81,
+        0.88
+       ],
+       [
+        94.77,
+        1.28
+       ],
+       [
+        93.69,
+        16.62
+       ],
+       [
+        68.53,
+        16.81
+       ],
+       [
+        52.45,
+        16.81
+       ],
+       [
+        49.4,
+        16.5
+       ]
+      ],
+      10.26,
+      0.04
+     ],
+     [
+      "c",
+      "juntaTecho",
+      49.4,
+      8.8,
+      10.25,
+      0.35,
+      15.2,
+      0.3
+     ],
+     [
+      "c",
+      "panelBlanco",
+      4.5,
+      7,
+      10.25,
+      1,
+      2.4,
+      0.9
+     ],
+     [
+      "c",
+      "panelBlanco",
+      47,
+      6,
+      10.25,
+      1.2,
+      1.2,
+      0.8
+     ],
+     [
+      "c",
+      "panelBlanco",
+      60,
+      8,
+      10.25,
+      1.6,
+      1.6,
+      0.7,
+      [
+       2,
+       14
+      ]
+     ]
+    ]
+   },
+   {
+    "id": "biblioteca-cubierta",
+    "edificio": "biblioteca",
+    "clase": "observado",
+    "fuente": "Vista satelital de Google Maps, sólo para mirar, diciembre de 2026 · medidas estimadas",
+    "que": "Cubierta baja de cuatro aguas al centro",
+    "zonas": [
+     "Z36",
+     "Z37"
+    ],
+    "marco": [
+     -15.96,
+     73.93,
+     0.59104
+    ],
+    "piezas": [
+     [
+      "c",
+      "cumbrera",
+      14.14,
+      13.35,
+      3.5,
+      17.9,
+      17.9,
+      0.35
+     ],
+     [
+      "k",
+      "cumbrera",
+      5.54,
+      4.75,
+      3.95,
+      14.14,
+      13.35,
+      5.7,
+      0.35,
+      0.2
+     ],
+     [
+      "k",
+      "cumbrera",
+      22.74,
+      4.75,
+      3.95,
+      14.14,
+      13.35,
+      5.7,
+      0.35,
+      0.2
+     ],
+     [
+      "k",
+      "cumbrera",
+      22.74,
+      21.95,
+      3.95,
+      14.14,
+      13.35,
+      5.7,
+      0.35,
+      0.2
+     ],
+     [
+      "k",
+      "cumbrera",
+      5.54,
+      21.95,
+      3.95,
+      14.14,
+      13.35,
+      5.7,
+      0.35,
+      0.2
+     ]
+    ]
+   },
+   {
+    "id": "biblioteca-faldones",
+    "edificio": "biblioteca",
+    "clase": "observado",
+    "fuente": "Vista satelital de Google Maps, sólo para mirar, diciembre de 2026 · medidas estimadas",
+    "que": "Faldones de la cubierta",
+    "zonas": [
+     "Z37"
+    ],
+    "marco": [
+     -11.66,
+     92.89,
+     1.37644
+    ],
+    "piezas": [
+     [
+      "t",
+      "techoBib",
+      0,
+      0,
+      3.85,
+      12.16,
+      0.05,
+      1.8,
+      4
+     ]
+    ]
+   },
+   {
+    "id": "gimnasio-techo",
+    "edificio": "gimnasio",
+    "clase": "observado",
+    "fuente": "Vista satelital de Google Maps, sólo para mirar, diciembre de 2026 · medidas estimadas",
+    "que": "Cinco pliegues con extractores en cuadrícula",
+    "zonas": [
+     "Z35",
+     "Z38",
+     "Z39"
+    ],
+    "marco": [
+     -53.74792,
+     51.46016,
+     0.62094
+    ],
+    "piezas": [
+     [
+      "c",
+      "cumbrera",
+      6.6,
+      14.82,
+      6.86,
+      0.35,
+      28.24,
+      0.4,
+      [
+       4,
+       6.45
+      ]
+     ],
+     [
+      "c",
+      "negro",
+      8.6,
+      5,
+      6.86,
+      0.55,
+      0.55,
+      0.4,
+      [
+       3,
+       1.75,
+       1,
+       0,
+       5,
+       3.2
+      ]
+     ],
+     [
+      "c",
+      "negro",
+      15.05,
+      5,
+      6.86,
+      0.55,
+      0.55,
+      0.4,
+      [
+       3,
+       1.75,
+       1,
+       0,
+       5,
+       3.2
+      ]
+     ],
+     [
+      "c",
+      "negro",
+      21.5,
+      5,
+      6.86,
+      0.55,
+      0.55,
+      0.4,
+      [
+       3,
+       1.75,
+       1,
+       0,
+       5,
+       3.2
+      ]
+     ]
+    ]
+   },
+   {
+    "id": "gobierno-azotea",
+    "edificio": "gobierno",
+    "clase": "observado",
+    "fuente": "Vista satelital de Google Maps, sólo para mirar, diciembre de 2026 · medidas estimadas · el patio se marca sobre la azotea",
+    "que": "Patio cuadrado y parte roja de la azotea",
+    "zonas": [
+     "Z43",
+     "Z48"
+    ],
+    "marco": [
+     -60.03,
+     118.92,
+     0.62599
+    ],
+    "piezas": [
+     [
+      "c",
+      "juntaTecho",
+      15.8,
+      15.2,
+      6.85,
+      6.6,
+      6.2,
+      0.05
+     ],
+     [
+      "k",
+      "remate",
+      12.4,
+      12,
+      6.85,
+      19.2,
+      12,
+      6.85,
+      0.25,
+      0.5
+     ],
+     [
+      "k",
+      "remate",
+      12.4,
+      18.4,
+      6.85,
+      19.2,
+      18.4,
+      6.85,
+      0.25,
+      0.5
+     ],
+     [
+      "k",
+      "remate",
+      12.4,
+      12,
+      6.85,
+      12.4,
+      18.4,
+      6.85,
+      0.25,
+      0.5
+     ],
+     [
+      "k",
+      "remate",
+      19.2,
+      12,
+      6.85,
+      19.2,
+      18.4,
+      6.85,
+      0.25,
+      0.5
+     ],
+     [
+      "c",
+      "azoteaRoja",
+      7.6,
+      4,
+      6.85,
+      12.6,
+      6.6,
+      0.06
+     ]
+    ]
+   },
+   {
+    "id": "modulos-blancos",
+    "clase": "observado",
+    "fuente": "Vista satelital de Google Maps, sólo para mirar, diciembre de 2026 · uso por confirmar · medidas estimadas",
+    "que": "Módulos blancos de un nivel entre la cafetería y el Edificio A",
+    "zonas": [
+     "Z21",
+     "Z22",
+     "Z26",
+     "Z27"
+    ],
+    "marco": [
+     65.2,
+     46.3,
+     0.64064
+    ],
+    "piezas": [
+     [
+      "c",
+      "muroBlanco",
+      0,
+      0,
+      0,
+      8.2,
+      8,
+      2.8
+     ],
+     [
+      "c",
+      "moduloTecho",
+      0,
+      0,
+      2.8,
+      8.6,
+      8.4,
+      0.22
+     ],
+     [
+      "c",
+      "vidrio",
+      0,
+      -4.02,
+      1,
+      6,
+      0.08,
+      1.1
+     ],
+     [
+      "c",
+      "vidrio",
+      0,
+      4.02,
+      1,
+      6,
+      0.08,
+      1.1
+     ],
+     [
+      "c",
+      "puerta",
+      -4.12,
+      0,
+      0.05,
+      0.06,
+      1,
+      2.1
+     ],
+     [
+      "c",
+      "muroBlanco",
+      0,
+      -9.2,
+      0,
+      8.2,
+      8,
+      2.8
+     ],
+     [
+      "c",
+      "moduloTecho",
+      0,
+      -9.2,
+      2.8,
+      8.6,
+      8.4,
+      0.22
+     ],
+     [
+      "c",
+      "vidrio",
+      0,
+      -13.22,
+      1,
+      6,
+      0.08,
+      1.1
+     ],
+     [
+      "c",
+      "vidrio",
+      0,
+      -5.18,
+      1,
+      6,
+      0.08,
+      1.1
+     ],
+     [
+      "c",
+      "puerta",
+      -4.12,
+      -9.2,
+      0.05,
+      0.06,
+      1,
+      2.1
+     ],
+     [
+      "c",
+      "muroBlanco",
+      0,
+      -18.2,
+      0,
+      8.2,
+      8,
+      2.8
+     ],
+     [
+      "c",
+      "moduloTecho",
+      0,
+      -18.2,
+      2.8,
+      8.6,
+      8.4,
+      0.22
+     ],
+     [
+      "c",
+      "vidrio",
+      0,
+      -22.22,
+      1,
+      6,
+      0.08,
+      1.1
+     ],
+     [
+      "c",
+      "vidrio",
+      0,
+      -14.18,
+      1,
+      6,
+      0.08,
+      1.1
+     ],
+     [
+      "c",
+      "puerta",
+      -4.12,
+      -18.2,
+      0.05,
+      0.06,
+      1,
+      2.1
+     ],
+     [
+      "c",
+      "muroBlanco",
+      9.4,
+      -5.8,
+      0,
+      8.2,
+      8,
+      2.8
+     ],
+     [
+      "c",
+      "moduloTecho",
+      9.4,
+      -5.8,
+      2.8,
+      8.6,
+      8.4,
+      0.22
+     ],
+     [
+      "c",
+      "vidrio",
+      9.4,
+      -9.82,
+      1,
+      6,
+      0.08,
+      1.1
+     ],
+     [
+      "c",
+      "vidrio",
+      9.4,
+      -1.78,
+      1,
+      6,
+      0.08,
+      1.1
+     ],
+     [
+      "c",
+      "puerta",
+      5.28,
+      -5.8,
+      0.05,
+      0.06,
+      1,
+      2.1
+     ],
+     [
+      "c",
+      "muroBlanco",
+      9.4,
+      -14.8,
+      0,
+      8.2,
+      8,
+      2.8
+     ],
+     [
+      "c",
+      "moduloTecho",
+      9.4,
+      -14.8,
+      2.8,
+      8.6,
+      8.4,
+      0.22
+     ],
+     [
+      "c",
+      "vidrio",
+      9.4,
+      -18.82,
+      1,
+      6,
+      0.08,
+      1.1
+     ],
+     [
+      "c",
+      "vidrio",
+      9.4,
+      -10.78,
+      1,
+      6,
+      0.08,
+      1.1
+     ],
+     [
+      "c",
+      "puerta",
+      5.28,
+      -14.8,
+      0.05,
+      0.06,
+      1,
+      2.1
+     ],
+     [
+      "c",
+      "muroBlanco",
+      9.4,
+      -23.9,
+      0,
+      8.2,
+      8,
+      2.8
+     ],
+     [
+      "c",
+      "moduloTecho",
+      9.4,
+      -23.9,
+      2.8,
+      8.6,
+      8.4,
+      0.22
+     ],
+     [
+      "c",
+      "vidrio",
+      9.4,
+      -27.92,
+      1,
+      6,
+      0.08,
+      1.1
+     ],
+     [
+      "c",
+      "vidrio",
+      9.4,
+      -19.88,
+      1,
+      6,
+      0.08,
+      1.1
+     ],
+     [
+      "c",
+      "puerta",
+      5.28,
+      -23.9,
+      0.05,
+      0.06,
+      1,
+      2.1
+     ]
+    ]
+   },
+   {
+    "id": "entrada-muro",
+    "clase": "observado",
+    "fuente": "Street View de Google Maps, avenida Guillermo Massieu, enero de 2025, sólo para mirar · Fotos de la ENMyH vistas en Bing Imágenes, sólo para mirar · lugar aproximado · medidas estimadas",
+    "que": "Muro blanco con el nombre de la escuela junto a la entrada",
+    "zonas": [],
+    "marco": [
+     -88.5,
+     160.2,
+     0.63124
+    ],
+    "piezas": [
+     [
+      "c",
+      "muroBlanco",
+      -7.4,
+      0.45,
+      0,
+      7.6,
+      0.35,
+      2.7
+     ],
+     [
+      "r",
+      "ESCUELA NACIONAL DE",
+      -8.1,
+      0.65,
+      1.95,
+      4.8,
+      0.36,
+      1.57,
+      "#3a3030"
+     ],
+     [
+      "r",
+      "MEDICINA Y HOMEOPATÍA",
+      -8.1,
+      0.65,
+      1.5,
+      5.2,
+      0.36,
+      1.57,
+      "#3a3030"
+     ],
+     [
+      "c",
+      "dorado",
+      -4.7,
+      0.66,
+      1.05,
+      0.9,
+      0.06,
+      1.2
+     ]
+    ]
+   }
+  ]
+ }
 }

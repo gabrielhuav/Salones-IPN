@@ -11,6 +11,7 @@ La app muestra ESIME Zacatenco en las vistas Mapa, 2D y 3D, sin rutas ni cámara
 - **Alturas.** Entrepiso estimado de 3.4 m, el mismo que ESCOM. Cada construcción indica de dónde sale su número de niveles.
 - **Georreferencia.** Proyección local equirectangular con origen en 19.49865, -99.134165. El plano y el GLB comparten el mismo encuadre. El contraste aéreo permite estimar acabados y vegetación. La precisión de las huellas depende de la cartografía de origen y falta comprobarla en campo.
 - **Cerramiento.** 7 tramos de reja con murete. [Trazos, vanos y límites de la estimación](../campus-zacatenco/FUENTES.md).
+- **Puertas.** 6 accesos con reja abierta, 6 casetas y 9 vigilantes ilustrativos; 1 accesos tienen fuente y el resto es aproximado. [Criterio](../generador-planteles/README.md#rejas-puertas-y-vigilancia).
 - **Predio.** ESIME Zacatenco no tiene contorno propio en OSM: forma parte de la Unidad Profesional Adolfo López Mateos. El polígono encierra los edificios 1 a 5, el Z, los Laboratorios Pesados y sus patios.
 
 [Revisión por zonas y pendientes de campo](../generador-planteles/REVISION_50_ZONAS_2026-12-27.md)

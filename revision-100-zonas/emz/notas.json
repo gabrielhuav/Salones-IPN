@@ -1,0 +1,258 @@
+{
+ "edificios": {
+  "edificio-2": [
+   "Edificio 2: techo rojo vino oscuro, con cuerpos salientes del mismo tono al norte. En fotos de Bing, el ladrillo de los testeros es ocre y las persianas son pardas.",
+   "Salía beige; se puso rojo vino. También se corrigió el tono del ladrillo y de las persianas."
+  ],
+  "edificio-3": [
+   "Edificio 3: techo rojo vino oscuro, con cuerpos salientes del mismo tono al norte. En fotos de Bing, el ladrillo de los testeros es ocre y las persianas son pardas.",
+   "Salía beige; se puso rojo vino. También se corrigió el tono del ladrillo y de las persianas."
+  ],
+  "edificio-4": [
+   "Edificio 4: techo rojo vino oscuro, con cuerpos salientes del mismo tono al norte. En fotos de Bing, el ladrillo de los testeros es ocre y las persianas son pardas.",
+   "Salía beige; se puso rojo vino. También se corrigió el tono del ladrillo y de las persianas."
+  ],
+  "edificio-5": [
+   "Edificio 5: techo rojo vino oscuro, con cuerpos salientes del mismo tono al norte.",
+   "Salía anaranjado; se puso rojo vino."
+  ],
+  "edificio-1": [
+   "Edificio 1: techo rojo vino oscuro con paneles solares en la mitad poniente. En fotos de Bing, el ladrillo de los testeros es ocre y las persianas son pardas.",
+   "Salía anaranjado; se puso rojo vino. También se corrigió el tono del ladrillo y de las persianas."
+  ],
+  "edificio-z1": [
+   "Edificio Z, tramo 1: azotea gris rosada con una franja rojiza, un domo blanco y mástiles.",
+   "Se cambió el tono y se añadieron el domo, la franja y los mástiles."
+  ],
+  "edificio-z2": [
+   "Edificio Z: azotea gris rosada, con tramos rojizos donde llegan los pasos techados.",
+   "El techo salía salmón o beige; se cambió a gris rosado."
+  ],
+  "edificio-z3": [
+   "Edificio Z: azotea gris rosada, con tramos rojizos donde llegan los pasos techados.",
+   "El techo salía salmón o beige; se cambió a gris rosado."
+  ],
+  "edificio-z4": [
+   "Edificio Z: azotea gris rosada, con tramos rojizos donde llegan los pasos techados.",
+   "El techo salía salmón o beige; se cambió a gris rosado."
+  ],
+  "pesados": "Nave de Laboratorios Pesados en dientes de sierra: roja al norte y gris parda en el tramo de Pesados 2.",
+  "pesados-1": [
+   "Pesados 1: nave en dientes de sierra gris parda.",
+   "El modelo la tenía roja; se cambió a gris pardo."
+  ],
+  "udi": "Unidad de Informática: techo rojizo con retícula. El modelo ya coincide.",
+  "dae": [
+   "DAE: techo rojo oscuro, en dos cuerpos.",
+   "Salía anaranjado; se oscureció."
+  ],
+  "cafeteria-2": [
+   "Cafetería 2: techo rojo con una velaria blanca encima, cobertizo azulado al poniente, toldo claro al sur y una carpa pequeña al oriente, sobre piso de concreto.",
+   "Tenía una plancha roja en el suelo; se quitó y se añadieron la velaria, los toldos, la carpa y el piso."
+  ],
+  "cafeteria-3": [
+   "Cafetería 3: techo rojo grande y plano con una velaria blanca encima, sobre piso de concreto con luminarias blancas.",
+   "Tenía una plancha roja en el suelo; se quitó y se añadieron el techo, la velaria y el piso."
+  ],
+  "cafeteria-4": [
+   "Cafetería 4: techo rojo pardo con bordes blancos.",
+   "Salía anaranjada; se oscureció."
+  ]
+ },
+ "caminos": [
+  [
+   [
+    "way/293890213"
+   ],
+   [
+    "Andador largo con cubierta roja junto a los testeros.",
+    "La cubierta era clara; se puso roja."
+   ]
+  ],
+  [
+   [
+    "way/293885747",
+    "way/293885748",
+    "way/293885749",
+    "way/293884336"
+   ],
+   [
+    "Paso con cubierta roja hacia el Edificio Z.",
+    "La cubierta del paso era clara; se puso roja."
+   ]
+  ],
+  [
+   [
+    "way/293885752"
+   ],
+   [
+    "Paso con cubierta roja del Edificio 1 al extremo sur del Edificio Z.",
+    "No estaba techado; se añadió la cubierta sobre el andador de OSM."
+   ]
+  ],
+  [
+   [
+    "way/868861803"
+   ],
+   [
+    "Calle interior de asfalto oscuro con autos a los lados.",
+    "El piso salía claro; se cambió a asfalto."
+   ]
+  ]
+ ],
+ "lugares": [
+  {
+   "punto": [
+    52,
+    -20
+   ],
+   "poligono": [
+    [
+     45,
+     45
+    ],
+    [
+     88,
+     52
+    ],
+    [
+     78,
+     95
+    ],
+    [
+     40,
+     88
+    ]
+   ],
+   "nota": [
+    "Tramo de Pesados 2 de color gris pardo.",
+    "Salía rojo; se cambió a gris pardo."
+   ]
+  },
+  {
+   "punto": [
+    44,
+    3
+   ],
+   "nota": [
+    "LaNTA: techo rojo oscuro.",
+    "Salía anaranjado; se oscureció."
+   ]
+  },
+  {
+   "punto": [
+    -65,
+    150
+   ],
+   "poligono": [
+    [
+     -86.8,
+     133.71
+    ],
+    [
+     -41.32,
+     140.58
+    ],
+    [
+     -45.2,
+     166.29
+    ],
+    [
+     -90.68,
+     159.42
+    ]
+   ],
+   "nota": [
+    "Patio de losas de concreto con juntas, una caseta blanca de agua, un seto y, según fotos de Bing, un monolito blanco con marco de mosaico verde y el escudo.",
+    "No son canchas. Se añadieron las juntas, la caseta, el seto y el monolito, de lugar y medidas estimados."
+   ]
+  },
+  {
+   "punto": [
+    70,
+    97
+   ],
+   "nota": [
+    "Hay techos claros pequeños entre Pesados 1 y Pesados 2.",
+    "Pendiente: esos techos no se dibujan."
+   ]
+  },
+  {
+   "punto": [
+    106,
+    140.5
+   ],
+   "nota": [
+    "Paso con cubierta blanca que sale de Pesados 1 hacia la DAE.",
+    "Se añadió sobre el andador de OSM."
+   ]
+  },
+  {
+   "punto": [
+    -18,
+    -142
+   ],
+   "nota": [
+    "Seis módulos blancos con techo de lámina a dos aguas junto al Edificio 5.",
+    "Eran carpas en punta; se rehicieron como módulos con dos aguas."
+   ],
+   "poligono": [
+    [
+     -37,
+     -155
+    ],
+    [
+     0,
+     -149
+    ],
+    [
+     -3,
+     -128
+    ],
+    [
+     -38,
+     -133
+    ]
+   ]
+  },
+  {
+   "punto": [
+    -40,
+    95
+   ],
+   "nota": [
+    "En fotos de Bing hay un letrero blanco con las letras ESIME en verde y las letras #YO ❤ ESIME sobre un montículo. No se ve en qué jardín están.",
+    "Pendiente: saber dónde están las letras para dibujarlas."
+   ]
+  }
+ ],
+ "arbolado": "Copas densas: el suelo casi no se ve desde arriba.",
+ "arboles": "Árboles sueltos sobre pasto o tierra.",
+ "claro": "Suelo despejado: pasto, andador o pavimento, sin construcciones.",
+ "zonas": {
+  "EMZ-098b": {
+   "street_view": "visible",
+   "vista_calle": "C1",
+   "observado": "Puerta con reja guinda y siglas IPN en blanco, caseta pequeña roja y blanca y una torre gris angosta junto a ella.",
+   "cambio": "Pendiente: la torre gris junto a la caseta no se dibuja."
+  },
+  "EMZ-098a": {
+   "street_view": "parcial",
+   "vista_calle": "C1"
+  },
+  "EMZ-093": {
+   "street_view": "parcial",
+   "vista_calle": "C1"
+  },
+  "EMZ-048": {
+   "street_view": "visible",
+   "vista_calle": "C2",
+   "observado": "Entrada de autos con reja guinda sobre murete blanco y placas con las siglas IPN. Un letrero la señala como Puerta 5. Detrás hay pasto con árboles sueltos.",
+   "cambio": "Pendiente: el nombre Puerta 5 no aparece en el modelo."
+  },
+  "EMZ-050": {
+   "street_view": "parcial",
+   "vista_calle": "C2"
+  }
+ }
+}

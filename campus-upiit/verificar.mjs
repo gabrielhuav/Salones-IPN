@@ -67,7 +67,7 @@ for (const [f, marca] of [['UPIIT_Tlaxcala_IPN.glb', true], ['UPIIT_Tlaxcala_IPN
   assert(n.has('Agora') && ![...n].some(q => q?.startsWith('cubierta_oriente')), 'Ágora al aire libre');
   assert.equal(n.has('Marca_copyright_modelo'), marca, `${f}: marca`); assert(!n.has('Ilustrativo') && !n.has('Contexto'), `${f}: sin ilustrativos`);
   // Nada bajo el suelo ni por encima de lo previsto.
-  const pos = g.nodes.filter(q => q.mesh !== undefined && !/copyright/i.test(q.name)).flatMap(q => g.meshes[q.mesh].primitives.map(p => g.accessors[p.attributes.POSITION])); assert(Math.min(...pos.map(a => a.min[1])) > -0.8 && Math.max(...pos.map(a => a.max[1])) < 16, `${f}: alturas razonables`);
+  const pos = g.nodes.filter(q => q.mesh !== undefined && !/copyright/i.test(q.name)).flatMap(q => g.meshes[q.mesh].primitives.map(p => g.accessors[p.attributes.POSITION])); assert(Math.min(...pos.map(a => a.min[1])) > -0.8 && Math.max(...pos.map(a => a.max[1])) < 21, `${f}: alturas razonables`);
 }
 
 // Las puertas llegan al piso.

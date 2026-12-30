@@ -1,0 +1,131 @@
+zona,satelite,vista_satelite,street_view,vista_calle,observado,cambio
+CMA-001,visible,S2,sin cobertura,,Carretera de entrada con autos en la orilla.,Se añadió la carretera con el trazo de OpenStreetMap.
+CMA-002,visible,S2,sin cobertura,,Construcción larga cerca de la carretera. Estacionamiento de docentes junto a Gobierno. Carretera de entrada con autos en la orilla.,Se añadió en su lugar con una huella de datos abiertos. Pendiente: su uso. Se añadió a ojo. Pendiente: contorno exacto. Se añadió la carretera con el trazo de OpenStreetMap.
+CMA-003,visible,S2,sin cobertura,,Estacionamiento de docentes junto a Gobierno. Carretera de entrada con autos en la orilla. Árboles sueltos y pasto seco.,Se añadió a ojo. Pendiente: contorno exacto. Se añadió la carretera con el trazo de OpenStreetMap. Sin cambio.
+CMA-004,visible,S2,sin cobertura,,Árboles sueltos y pasto seco.,Sin cambio.
+CMA-005,visible,S2,sin cobertura,,"Gobierno: rectángulo largo de techo rosado junto a la carretera, con lucernarios en hilera y una cuadrícula de domos. Construcción larga cerca de la carretera. Estacionamiento de docentes junto a Gobierno. Árboles sueltos y pasto seco.",Se movió a su lugar real con una huella de datos abiertos. Pendiente: su altura y fachadas. Se añadió en su lugar con una huella de datos abiertos. Pendiente: su uso. Se añadió a ojo. Pendiente: contorno exacto. Sin cambio.
+CMA-006a,visible,S2,sin cobertura,,Estacionamiento de docentes junto a Gobierno. Árboles sueltos y pasto seco.,Se añadió a ojo. Pendiente: contorno exacto. Sin cambio.
+CMA-006b,visible,S2,sin cobertura,,"Gobierno: rectángulo largo de techo rosado junto a la carretera, con lucernarios en hilera y una cuadrícula de domos. Bosque denso: el suelo no se ve desde arriba.",Se movió a su lugar real con una huella de datos abiertos. Pendiente: su altura y fachadas. Sin cambio.
+CMA-006c,visible,S2,sin cobertura,,Árboles sueltos y pasto seco.,Sin cambio.
+CMA-006d,visible,S2,sin cobertura,,"Gobierno: rectángulo largo de techo rosado junto a la carretera, con lucernarios en hilera y una cuadrícula de domos. Bosque denso: el suelo no se ve desde arriba.",Se movió a su lugar real con una huella de datos abiertos. Pendiente: su altura y fachadas. Sin cambio.
+CMA-007,visible,S2,sin cobertura,,Carretera de entrada con autos en la orilla. Árboles sueltos y pasto seco.,Se añadió la carretera con el trazo de OpenStreetMap. Sin cambio.
+CMA-008,visible,S2,sin cobertura,,Árboles junto a la carretera. Árboles sueltos y pasto seco.,Las letras CICS se ven en fotos y se dibujan aquí por suposición. Pendiente: su lugar real. Sin cambio.
+CMA-009a,parcial,S2,sin cobertura,,"Gobierno: rectángulo largo de techo rosado junto a la carretera, con lucernarios en hilera y una cuadrícula de domos. Bosque denso: el suelo no se ve desde arriba.",Se movió a su lugar real con una huella de datos abiertos. Pendiente: su altura y fachadas. Sin cambio.
+CMA-009b,visible,S2,sin cobertura,,"Gobierno: rectángulo largo de techo rosado junto a la carretera, con lucernarios en hilera y una cuadrícula de domos. Explanada de concreto al sur de Gobierno. Árboles sueltos y pasto seco.","Se movió a su lugar real con una huella de datos abiertos. Pendiente: su altura y fachadas. Se movió junto a Gobierno; medidas a ojo. Pendiente: la escalinata, el muro y el asta, vistos en fotos sin lugar conocido. Sin cambio."
+CMA-009c,parcial,S2,sin cobertura,,Explanada de concreto al sur de Gobierno. Árboles junto a la carretera. Bosque denso: el suelo no se ve desde arriba.,"Se movió junto a Gobierno; medidas a ojo. Pendiente: la escalinata, el muro y el asta, vistos en fotos sin lugar conocido. Las letras CICS se ven en fotos y se dibujan aquí por suposición. Pendiente: su lugar real. Sin cambio."
+CMA-009d,visible,S2,sin cobertura,,Explanada de concreto al sur de Gobierno. Árboles sueltos y pasto seco.,"Se movió junto a Gobierno; medidas a ojo. Pendiente: la escalinata, el muro y el asta, vistos en fotos sin lugar conocido. Sin cambio."
+CMA-010,parcial,S2,sin cobertura,,Carretera de entrada con autos en la orilla. Bosque denso: el suelo no se ve desde arriba.,Se añadió la carretera con el trazo de OpenStreetMap. Sin cambio.
+CMA-011,parcial,S2,sin cobertura,,Árboles junto a la carretera. Bosque denso: el suelo no se ve desde arriba.,Las letras CICS se ven en fotos y se dibujan aquí por suposición. Pendiente: su lugar real. Sin cambio.
+CMA-012,visible,S2,sin cobertura,,"Estacionamiento de autobuses, de asfalto, rodeado de árboles. Árboles sueltos y pasto seco.",Se añadió en lugar del estacionamiento supuesto. Pendiente: contorno exacto. Sin cambio.
+CMA-013,visible,S2,sin cobertura,,Árboles sueltos y pasto seco.,Sin cambio.
+CMA-014,visible,S2,sin cobertura,,"Gobierno: rectángulo largo de techo rosado junto a la carretera, con lucernarios en hilera y una cuadrícula de domos. Árboles sueltos y pasto seco.",Se movió a su lugar real con una huella de datos abiertos. Pendiente: su altura y fachadas. Sin cambio.
+CMA-015a,visible,S2,sin cobertura,,"Gobierno: rectángulo largo de techo rosado junto a la carretera, con lucernarios en hilera y una cuadrícula de domos.",Se movió a su lugar real con una huella de datos abiertos. Pendiente: su altura y fachadas.
+CMA-015b,visible,S2,sin cobertura,,Bosque de pinos y suelo de tierra.,Se añadieron árboles ilustrativos.
+CMA-015c,visible,S2,sin cobertura,,"Gobierno: rectángulo largo de techo rosado junto a la carretera, con lucernarios en hilera y una cuadrícula de domos.",Se movió a su lugar real con una huella de datos abiertos. Pendiente: su altura y fachadas.
+CMA-015d,visible,S2,sin cobertura,,Árboles sueltos y pasto seco.,Sin cambio.
+CMA-016,visible,S2,sin cobertura,,Bosque de pinos y suelo de tierra.,Se añadieron árboles ilustrativos.
+CMA-017,visible,S2,sin cobertura,,"Patio claro al norte de Clínicas, con paso techado. Árboles sueltos y pasto seco.",Se añadió el patio; la fuente es una suposición. Pendiente: confirmar la fuente. Sin cambio.
+CMA-018,visible,S2,sin cobertura,,"Patio claro al norte de Clínicas, con paso techado. Árboles sueltos y pasto seco.",Se añadió el patio; la fuente es una suposición. Pendiente: confirmar la fuente. Sin cambio.
+CMA-019a,visible,S2,sin cobertura,,"Gobierno: rectángulo largo de techo rosado junto a la carretera, con lucernarios en hilera y una cuadrícula de domos.",Se movió a su lugar real con una huella de datos abiertos. Pendiente: su altura y fachadas.
+CMA-019b,visible,S2,sin cobertura,,Bosque de pinos y suelo de tierra.,Se añadieron árboles ilustrativos.
+CMA-019c,visible,S2,sin cobertura,,Explanada de concreto al sur de Gobierno.,"Se movió junto a Gobierno; medidas a ojo. Pendiente: la escalinata, el muro y el asta, vistos en fotos sin lugar conocido."
+CMA-019d,visible,S2,sin cobertura,,Árboles sueltos y pasto seco.,Sin cambio.
+CMA-020,visible,S2,sin cobertura,,Bosque de pinos y suelo de tierra.,Se añadieron árboles ilustrativos.
+CMA-021a,visible,S2,sin cobertura,,"Clínicas: cuerpo casi cuadrado con patio chico, unido por pasos a Laboratorios y a Morfología. Árboles sueltos y pasto seco.",Se movió a su lugar real con una huella de datos abiertos. Pendiente: su altura y fachadas. Sin cambio.
+CMA-021b,visible,S2,sin cobertura,,"Clínicas: cuerpo casi cuadrado con patio chico, unido por pasos a Laboratorios y a Morfología. Bosque denso: el suelo no se ve desde arriba.",Se movió a su lugar real con una huella de datos abiertos. Pendiente: su altura y fachadas. Sin cambio.
+CMA-021c,visible,S2,sin cobertura,,"Clínicas: cuerpo casi cuadrado con patio chico, unido por pasos a Laboratorios y a Morfología. Árboles sueltos y pasto seco.",Se movió a su lugar real con una huella de datos abiertos. Pendiente: su altura y fachadas. Sin cambio.
+CMA-021d,visible,S2,sin cobertura,,"Clínicas: cuerpo casi cuadrado con patio chico, unido por pasos a Laboratorios y a Morfología. Bosque denso: el suelo no se ve desde arriba.",Se movió a su lugar real con una huella de datos abiertos. Pendiente: su altura y fachadas. Sin cambio.
+CMA-022,visible,S2,sin cobertura,,Árboles sueltos y pasto seco.,Sin cambio.
+CMA-023,visible,S1,sin cobertura,,"Estacionamiento de autobuses, de asfalto, rodeado de árboles. Árboles sueltos y pasto seco.",Se añadió en lugar del estacionamiento supuesto. Pendiente: contorno exacto. Sin cambio.
+CMA-024,visible,S2,sin cobertura,,Morfología: cuerpo casi cuadrado con parasoles blancos al sur. Franja de concreto entre Clínicas y Morfología.,Se movió a su lugar real con una huella de datos abiertos. Pendiente: su altura y fachadas. Se añadió a ojo.
+CMA-025,visible,S1,sin cobertura,,Morfología: cuerpo casi cuadrado con parasoles blancos al sur. Árboles sueltos y pasto seco.,Se movió a su lugar real con una huella de datos abiertos. Pendiente: su altura y fachadas. Sin cambio.
+CMA-026,visible,S2,sin cobertura,,Estacionamiento de alumnos al norte de Laboratorios.,Se añadió a ojo. Pendiente: contorno exacto.
+CMA-027,visible,S2,sin cobertura,,Estacionamiento de alumnos al norte de Laboratorios. Árboles sueltos y pasto seco.,Se añadió a ojo. Pendiente: contorno exacto. Sin cambio.
+CMA-028,visible,S2,sin cobertura,,Cancha de futbol rápido de pasto con malla. Cancha de basquetbol rojiza con malla. Árboles sueltos y pasto seco.,Se movió junto a Laboratorios. Pendiente: contorno exacto. Sin cambio.
+CMA-029a,visible,S2,sin cobertura,,Árboles sueltos y pasto seco.,Sin cambio.
+CMA-029b,visible,S2,sin cobertura,,Puesto de comida junto al estacionamiento de alumnos.,Se añadió en su lugar con una huella de datos abiertos. Pendiente: su forma.
+CMA-029c,visible,S2,sin cobertura,,Árboles sueltos y pasto seco.,Sin cambio.
+CMA-029d,visible,S2,sin cobertura,,"Laboratorios: cuerpo casi cuadrado con patio chico, al norte, junto a las canchas.",Se movió a su lugar real con una huella de datos abiertos. Pendiente: su altura y fachadas.
+CMA-030,visible,S2,sin cobertura,,"Laboratorios: cuerpo casi cuadrado con patio chico, al norte, junto a las canchas. Árboles sueltos y pasto seco.",Se movió a su lugar real con una huella de datos abiertos. Pendiente: su altura y fachadas. Sin cambio.
+CMA-031,parcial,S2,sin cobertura,,Prado al oriente de Laboratorios. Bosque denso: el suelo no se ve desde arriba.,Se añadió el prado. Sin cambio.
+CMA-032,visible,S2,sin cobertura,,Árboles sueltos y pasto seco.,Sin cambio.
+CMA-033,visible,S2,sin cobertura,,Árboles sueltos y pasto seco.,Sin cambio.
+CMA-034,visible,S2,sin cobertura,,Bosque denso. Árboles sueltos y pasto seco.,La torre de telefonía sigue en un lugar supuesto. Pendiente: su lugar. Sin cambio.
+CMA-035,parcial,S2,sin cobertura,,Prado al oriente de Laboratorios. Bosque denso: el suelo no se ve desde arriba.,Se añadió el prado. Sin cambio.
+CMA-036,parcial,S2,sin cobertura,,Bosque denso: el suelo no se ve desde arriba.,Sin cambio.
+CMA-037,parcial,S3,sin cobertura,,Bosque denso: el suelo no se ve desde arriba.,Sin cambio.
+CMA-038a,parcial,S2,sin cobertura,,Bosque denso: el suelo no se ve desde arriba.,Sin cambio.
+CMA-038b,visible,S2,sin cobertura,,"Laboratorios: cuerpo casi cuadrado con patio chico, al norte, junto a las canchas. Árboles sueltos y pasto seco.",Se movió a su lugar real con una huella de datos abiertos. Pendiente: su altura y fachadas. Sin cambio.
+CMA-038c,visible,S2,sin cobertura,,Árboles sueltos y pasto seco.,Sin cambio.
+CMA-038d,visible,S2,sin cobertura,,Árboles sueltos y pasto seco.,Sin cambio.
+CMA-039,visible,S2,sin cobertura,,"Laboratorios: cuerpo casi cuadrado con patio chico, al norte, junto a las canchas. Árboles sueltos y pasto seco.",Se movió a su lugar real con una huella de datos abiertos. Pendiente: su altura y fachadas. Sin cambio.
+CMA-040,visible,S1,sin cobertura,,Prado con un círculo claro en el pasto. Prado al oriente de Laboratorios.,Se añadió el círculo a ojo. Se añadió el prado.
+CMA-041a,visible,S1,sin cobertura,,Morfología: cuerpo casi cuadrado con parasoles blancos al sur. Árboles sueltos y pasto seco.,Se movió a su lugar real con una huella de datos abiertos. Pendiente: su altura y fachadas. Sin cambio.
+CMA-041b,visible,S1,sin cobertura,,Morfología: cuerpo casi cuadrado con parasoles blancos al sur.,Se movió a su lugar real con una huella de datos abiertos. Pendiente: su altura y fachadas.
+CMA-041c,visible,S1,sin cobertura,,Morfología: cuerpo casi cuadrado con parasoles blancos al sur. Prado al sur de Morfología con un andador de concreto. Árboles sueltos y pasto seco.,Se movió a su lugar real con una huella de datos abiertos. Pendiente: su altura y fachadas. Se añadieron el prado y el andador. Sin cambio.
+CMA-041d,visible,S1,sin cobertura,,Morfología: cuerpo casi cuadrado con parasoles blancos al sur. Prado al sur de Morfología con un andador de concreto. Árboles sueltos y pasto seco.,Se movió a su lugar real con una huella de datos abiertos. Pendiente: su altura y fachadas. Se añadieron el prado y el andador. Sin cambio.
+CMA-042,visible,S1,sin cobertura,,Árboles sueltos y pasto seco.,Sin cambio.
+CMA-043,parcial,S3,sin cobertura,,Quirófanos: construcción baja y larga de techo rojizo con tragaluz al centro. Prado con un círculo claro en el pasto. Prado alrededor de Quirófanos. Bosque denso: el suelo no se ve desde arriba.,Se añadió en su lugar con una huella de datos abiertos. Pendiente: su altura y fachadas. Se añadió el círculo a ojo. Se añadió el prado. Sin cambio.
+CMA-044,parcial,S3,sin cobertura,,Prado al oriente de Laboratorios. Bosque denso: el suelo no se ve desde arriba.,Se añadió el prado. Sin cambio.
+CMA-045,visible,S3,sin cobertura,,Prado con un círculo claro en el pasto. Camino de tierra y claros entre los árboles. Árboles sueltos y pasto seco.,Se añadió el círculo a ojo. El circuito se movió a ojo. Pendiente: su recorrido real. Sin cambio.
+CMA-046a,visible,S3,sin cobertura,,Prado con un círculo claro en el pasto. Árboles sueltos y pasto seco.,Se añadió el círculo a ojo. Sin cambio.
+CMA-046b,visible,S3,sin cobertura,,Biblioteca: construcción baja de techo rosado al oriente. Camino de tierra y claros entre los árboles. Bosque denso: el suelo no se ve desde arriba.,Se añadió en su lugar con una huella de datos abiertos. Pendiente: su altura y fachadas. El circuito se movió a ojo. Pendiente: su recorrido real. Sin cambio.
+CMA-046c,visible,S3,sin cobertura,,Quirófanos: construcción baja y larga de techo rojizo con tragaluz al centro. Prado alrededor de Quirófanos. Árboles sueltos y pasto seco.,Se añadió en su lugar con una huella de datos abiertos. Pendiente: su altura y fachadas. Se añadió el prado. Sin cambio.
+CMA-046d,parcial,S3,sin cobertura,,Biblioteca: construcción baja de techo rosado al oriente. Camino de tierra y claros entre los árboles. Bosque denso: el suelo no se ve desde arriba.,Se añadió en su lugar con una huella de datos abiertos. Pendiente: su altura y fachadas. El circuito se movió a ojo. Pendiente: su recorrido real. Sin cambio.
+CMA-047,visible,S3,sin cobertura,,Camino de tierra y claros entre los árboles. Árboles sueltos y pasto seco.,El circuito se movió a ojo. Pendiente: su recorrido real. Sin cambio.
+CMA-048,visible,S3,sin cobertura,,Camino de tierra y claros entre los árboles. Árboles sueltos y pasto seco.,El circuito se movió a ojo. Pendiente: su recorrido real. Sin cambio.
+CMA-049,visible,S3,sin cobertura,,Biblioteca: construcción baja de techo rosado al oriente. Camino de tierra y claros entre los árboles. Árboles sueltos y pasto seco.,Se añadió en su lugar con una huella de datos abiertos. Pendiente: su altura y fachadas. El circuito se movió a ojo. Pendiente: su recorrido real. Sin cambio.
+CMA-050,visible,S3,sin cobertura,,Camino de tierra y claros entre los árboles. Árboles sueltos y pasto seco.,El circuito se movió a ojo. Pendiente: su recorrido real. Sin cambio.
+CMA-051,parcial,S2,sin cobertura,,Carretera de entrada con autos en la orilla. Bosque denso: el suelo no se ve desde arriba.,Se añadió la carretera con el trazo de OpenStreetMap. Sin cambio.
+CMA-052,parcial,S1,sin cobertura,,Carretera de entrada con autos en la orilla. Bosque denso: el suelo no se ve desde arriba.,Se añadió la carretera con el trazo de OpenStreetMap. Sin cambio.
+CMA-053,parcial,S1,sin cobertura,,Bosque denso: el suelo no se ve desde arriba.,Sin cambio.
+CMA-054,visible,S1,sin cobertura,,"Estacionamiento de autobuses, de asfalto, rodeado de árboles. Árboles sueltos y pasto seco.",Se añadió en lugar del estacionamiento supuesto. Pendiente: contorno exacto. Sin cambio.
+CMA-055,parcial,S1,sin cobertura,,Bosque denso: el suelo no se ve desde arriba.,Sin cambio.
+CMA-056,parcial,S1,sin cobertura,,Bosque denso: el suelo no se ve desde arriba.,Sin cambio.
+CMA-057,visible,S1,sin cobertura,,"Estacionamiento de autobuses, de asfalto, rodeado de árboles. Árboles sueltos y pasto seco.",Se añadió en lugar del estacionamiento supuesto. Pendiente: contorno exacto. Sin cambio.
+CMA-058,visible,S1,sin cobertura,,Árboles sueltos y pasto seco.,Sin cambio.
+CMA-059,visible,S1,sin cobertura,,Árboles sueltos y pasto seco.,Sin cambio.
+CMA-060,visible,S1,sin cobertura,,Jardín etnobotánico con seto alrededor. Prado al sur de Morfología con un andador de concreto. Árboles sueltos y pasto seco.,Se movió al surponiente de Morfología. Pendiente: contorno exacto. Se añadieron el prado y el andador. Sin cambio.
+CMA-061,visible,S1,sin cobertura,,Jardín etnobotánico con seto alrededor. Árboles sueltos y pasto seco.,Se movió al surponiente de Morfología. Pendiente: contorno exacto. Sin cambio.
+CMA-062,visible,S3,sin cobertura,,Autos estacionados en un claro al norte de Metrología. Árboles sueltos y pasto seco.,Se añadió a ojo. Pendiente: contorno exacto. Sin cambio.
+CMA-063,parcial,S1,sin cobertura,,Bosque denso: el suelo no se ve desde arriba.,Sin cambio.
+CMA-064,parcial,S1,sin cobertura,,Bosque denso: el suelo no se ve desde arriba.,Sin cambio.
+CMA-065,parcial,S1,sin cobertura,,Bosque denso: el suelo no se ve desde arriba.,Sin cambio.
+CMA-066,visible,S1,sin cobertura,,Árboles sueltos y pasto seco.,Sin cambio.
+CMA-067,visible,S1,sin cobertura,,Árboles sueltos y pasto seco.,Sin cambio.
+CMA-068,visible,S1,sin cobertura,,Árboles sueltos y pasto seco.,Sin cambio.
+CMA-069,visible,S1,sin cobertura,,Árboles sueltos y pasto seco.,Sin cambio.
+CMA-070,visible,S3,sin cobertura,,Árboles sueltos y pasto seco.,Sin cambio.
+CMA-071,parcial,S3,sin cobertura,,"Metrología: cuerpo casi cuadrado, solo, entre los árboles del sur. Autos estacionados en un claro al norte de Metrología. Bosque denso: el suelo no se ve desde arriba.",Se movió a su lugar real con una huella de datos abiertos. Pendiente: su altura y fachadas. Se añadió a ojo. Pendiente: contorno exacto. Sin cambio.
+CMA-072,parcial,S3,sin cobertura,,Bosque denso: el suelo no se ve desde arriba.,Sin cambio.
+CMA-073,visible,S3,sin cobertura,,Árboles sueltos y pasto seco.,Sin cambio.
+CMA-074,parcial,S3,sin cobertura,,"Metrología: cuerpo casi cuadrado, solo, entre los árboles del sur. Bosque denso: el suelo no se ve desde arriba.",Se movió a su lugar real con una huella de datos abiertos. Pendiente: su altura y fachadas. Sin cambio.
+CMA-075,visible,S3,sin cobertura,,Árboles sueltos y pasto seco.,Sin cambio.
+CMA-076,visible,S3,sin cobertura,,Prado al sur de Morfología con un andador de concreto. Árboles sueltos y pasto seco.,Se añadieron el prado y el andador. Sin cambio.
+CMA-077,visible,S3,sin cobertura,,Construcción chica de techo rojizo junto a Quirófanos. Prado al sur de Morfología con un andador de concreto. Prado alrededor de Quirófanos. Árboles sueltos y pasto seco.,Se añadió en su lugar con una huella de datos abiertos. Pendiente: su uso. Se añadieron el prado y el andador. Se añadió el prado. Sin cambio.
+CMA-078,parcial,S3,sin cobertura,,Quirófanos: construcción baja y larga de techo rojizo con tragaluz al centro. Prado alrededor de Quirófanos. Bosque denso: el suelo no se ve desde arriba.,Se añadió en su lugar con una huella de datos abiertos. Pendiente: su altura y fachadas. Se añadió el prado. Sin cambio.
+CMA-079,parcial,S3,sin cobertura,,Bosque denso: el suelo no se ve desde arriba.,Sin cambio.
+CMA-080,parcial,S3,sin cobertura,,Bosque denso: el suelo no se ve desde arriba.,Sin cambio.
+CMA-081,parcial,S3,sin cobertura,,Bosque denso: el suelo no se ve desde arriba.,Sin cambio.
+CMA-082,parcial,S3,sin cobertura,,Bosque denso: el suelo no se ve desde arriba.,Sin cambio.
+CMA-083,parcial,S3,sin cobertura,,Bosque denso: el suelo no se ve desde arriba.,Sin cambio.
+CMA-084,parcial,S3,sin cobertura,,Bosque denso: el suelo no se ve desde arriba.,Sin cambio.
+CMA-085,visible,S3,sin cobertura,,Árboles sueltos y pasto seco.,Sin cambio.
+CMA-086,visible,S3,sin cobertura,,Árboles sueltos y pasto seco.,Sin cambio.
+CMA-087,visible,S3,sin cobertura,,Árboles sueltos y pasto seco.,Sin cambio.
+CMA-088a,parcial,S3,sin cobertura,,Quirófanos: construcción baja y larga de techo rojizo con tragaluz al centro. Prado alrededor de Quirófanos. Camino de tierra y claros entre los árboles. Bosque denso: el suelo no se ve desde arriba.,Se añadió en su lugar con una huella de datos abiertos. Pendiente: su altura y fachadas. Se añadió el prado. El circuito se movió a ojo. Pendiente: su recorrido real. Sin cambio.
+CMA-088b,parcial,S3,sin cobertura,,Camino de tierra y claros entre los árboles. Bosque denso: el suelo no se ve desde arriba.,El circuito se movió a ojo. Pendiente: su recorrido real. Sin cambio.
+CMA-088c,parcial,S3,sin cobertura,,Quirófanos: construcción baja y larga de techo rojizo con tragaluz al centro. Prado alrededor de Quirófanos. Camino de tierra y claros entre los árboles. Bosque denso: el suelo no se ve desde arriba.,Se añadió en su lugar con una huella de datos abiertos. Pendiente: su altura y fachadas. Se añadió el prado. El circuito se movió a ojo. Pendiente: su recorrido real. Sin cambio.
+CMA-088d,parcial,S3,sin cobertura,,Camino de tierra y claros entre los árboles. Bosque denso: el suelo no se ve desde arriba.,El circuito se movió a ojo. Pendiente: su recorrido real. Sin cambio.
+CMA-089,parcial,S3,sin cobertura,,Prado alrededor de Quirófanos. Camino de tierra y claros entre los árboles. Bosque denso: el suelo no se ve desde arriba.,Se añadió el prado. El circuito se movió a ojo. Pendiente: su recorrido real. Sin cambio.
+CMA-090,parcial,S3,sin cobertura,,Bosque denso: el suelo no se ve desde arriba.,Sin cambio.
+CMA-091,visible,S3,sin cobertura,,Camino de tierra y claros entre los árboles. Árboles sueltos y pasto seco.,El circuito se movió a ojo. Pendiente: su recorrido real. Sin cambio.
+CMA-092,parcial,S3,sin cobertura,,Camino de tierra y claros entre los árboles. Bosque denso: el suelo no se ve desde arriba.,El circuito se movió a ojo. Pendiente: su recorrido real. Sin cambio.
+CMA-093,parcial,S3,sin cobertura,,Bosque denso: el suelo no se ve desde arriba.,Sin cambio.
+CMA-094,parcial,S3,sin cobertura,,Bosque denso: el suelo no se ve desde arriba.,Sin cambio.
+CMA-095,parcial,S3,sin cobertura,,Bosque denso: el suelo no se ve desde arriba.,Sin cambio.
+CMA-096,visible,S3,sin cobertura,,Árboles sueltos y pasto seco.,Sin cambio.
+CMA-097,parcial,S3,sin cobertura,,Bosque denso: el suelo no se ve desde arriba.,Sin cambio.
+CMA-098,parcial,S3,sin cobertura,,Bosque denso: el suelo no se ve desde arriba.,Sin cambio.
+CMA-099,visible,S3,sin cobertura,,Árboles sueltos y pasto seco.,Sin cambio.
+CMA-100,visible,S3,sin cobertura,,Árboles sueltos y pasto seco.,Sin cambio.

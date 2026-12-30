@@ -1,0 +1,125 @@
+zona,satelite,vista_satelite,street_view,vista_calle,observado,cambio
+UPB-001a,visible,S5,sin cobertura,,"Entrada de avenida Acueducto: muros blancos curvos con UPIBI IPN, reja guinda, pluma amarilla y paso peatonal amarillo (Street View). Estacionamiento norte con cajones de raya amarilla. Árboles sueltos sobre pasto o tierra.","Se añadieron los muros, el paso y la guarnición amarilla. Pendiente: la curva de los muros. Sin cambio. Pendiente: sus rayas, que son amarillas."
+UPB-001b,visible,S5,visible,C1,"Entrada de avenida Acueducto: muros blancos curvos con UPIBI IPN, reja guinda, pluma amarilla y paso peatonal amarillo (Street View).","Se añadieron los muros, el paso y la guarnición amarilla. Pendiente: la curva de los muros."
+UPB-001c,visible,S5,parcial,C1,Estacionamiento norte con cajones de raya amarilla.,"Sin cambio. Pendiente: sus rayas, que son amarillas."
+UPB-001d,visible,S5,sin cobertura,,Estacionamiento norte con cajones de raya amarilla. Árboles sueltos sobre pasto o tierra.,"Sin cambio. Pendiente: sus rayas, que son amarillas."
+UPB-002,visible,S5,sin cobertura,,Estacionamiento norte con cajones de raya amarilla.,"Sin cambio. Pendiente: sus rayas, que son amarillas."
+UPB-003,visible,S5,sin cobertura,,"Gobierno: techo guinda pardo con un paño rojo más vivo al sur y una cubierta oscura de cristal al centro; frente con columnas, marquesina guinda y vestíbulo de cristal (fotos). Pasto verde oscuro con claros secos. Estacionamiento norte con cajones de raya amarilla. Árboles sueltos sobre pasto o tierra.","Se añadió el paño más vivo; el tono se ajustó. El tono se ajustó. Sin cambio. Pendiente: sus rayas, que son amarillas."
+UPB-004,visible,S5,sin cobertura,,Hilera de cipreses junto a la reja de Acueducto (Street View). Árboles sueltos sobre pasto o tierra.,Se añadieron siete cipreses. Pendiente: su número y lugar exactos.
+UPB-005a,visible,S5,parcial,C1,"Gobierno: techo guinda pardo con un paño rojo más vivo al sur y una cubierta oscura de cristal al centro; frente con columnas, marquesina guinda y vestíbulo de cristal (fotos).",Se añadió el paño más vivo; el tono se ajustó.
+UPB-005b,visible,S5,parcial,C1,"Gobierno: techo guinda pardo con un paño rojo más vivo al sur y una cubierta oscura de cristal al centro; frente con columnas, marquesina guinda y vestíbulo de cristal (fotos).",Se añadió el paño más vivo; el tono se ajustó.
+UPB-005c,visible,S5,sin cobertura,,"Gobierno: techo guinda pardo con un paño rojo más vivo al sur y una cubierta oscura de cristal al centro; frente con columnas, marquesina guinda y vestíbulo de cristal (fotos). Pasto verde oscuro con claros secos.",Se añadió el paño más vivo; el tono se ajustó. El tono se ajustó.
+UPB-005d,visible,S5,sin cobertura,,"Gobierno: techo guinda pardo con un paño rojo más vivo al sur y una cubierta oscura de cristal al centro; frente con columnas, marquesina guinda y vestíbulo de cristal (fotos). Pasto verde oscuro con claros secos.",Se añadió el paño más vivo; el tono se ajustó. El tono se ajustó.
+UPB-006a,visible,S5,sin cobertura,,"Gobierno: techo guinda pardo con un paño rojo más vivo al sur y una cubierta oscura de cristal al centro; frente con columnas, marquesina guinda y vestíbulo de cristal (fotos).",Se añadió el paño más vivo; el tono se ajustó.
+UPB-006b,visible,S5,sin cobertura,,Pasto verde oscuro con claros secos. Andador con cubierta gris entre Gobierno y Aulas.,El tono se ajustó. La cubierta salía blanca; el tono se ajustó.
+UPB-006c,visible,S5,sin cobertura,,"Gobierno: techo guinda pardo con un paño rojo más vivo al sur y una cubierta oscura de cristal al centro; frente con columnas, marquesina guinda y vestíbulo de cristal (fotos). Pasto verde oscuro con claros secos.",Se añadió el paño más vivo; el tono se ajustó. El tono se ajustó.
+UPB-006d,visible,S5,sin cobertura,,Pasto verde oscuro con claros secos. Andador con cubierta gris entre Gobierno y Aulas.,El tono se ajustó. La cubierta salía blanca; el tono se ajustó.
+UPB-007,visible,S5,sin cobertura,,Pasto verde oscuro con claros secos. Estacionamiento norte con cajones de raya amarilla. Árboles sueltos sobre pasto o tierra.,"El tono se ajustó. Sin cambio. Pendiente: sus rayas, que son amarillas."
+UPB-008,visible,S1,sin cobertura,,Árboles sueltos sobre pasto o tierra.,
+UPB-009a,visible,S1,sin cobertura,,Laboratorios de Ciencia Básica: techo guinda pardo. Pasto verde oscuro con claros secos. Árboles sueltos sobre pasto o tierra.,El techo salía naranja; el tono se ajustó. El tono se ajustó.
+UPB-009b,visible,S1,sin cobertura,,Laboratorios de Ciencia Básica: techo guinda pardo. Pasto verde oscuro con claros secos. Patio de mesas con sombrillas blancas entre árboles.,El techo salía naranja; el tono se ajustó. El tono se ajustó. Sin cambio.
+UPB-009c,visible,S1,sin cobertura,,Pasto verde oscuro con claros secos. Árboles sueltos sobre pasto o tierra.,El tono se ajustó.
+UPB-009d,visible,S1,sin cobertura,,Pasto verde oscuro con claros secos. Patio de mesas con sombrillas blancas entre árboles.,El tono se ajustó. Sin cambio.
+UPB-010,visible,S5,sin cobertura,,Pasto verde oscuro con claros secos. Árboles sueltos sobre pasto o tierra.,El tono se ajustó.
+UPB-011,visible,S1,sin cobertura,,Laboratorios de Ciencia Básica: techo guinda pardo. Pasto verde oscuro con claros secos. Patio de mesas con sombrillas blancas entre árboles. Árboles sueltos sobre pasto o tierra.,El techo salía naranja; el tono se ajustó. El tono se ajustó. Sin cambio.
+UPB-012,visible,S1,sin cobertura,,Laboratorios de Ciencia Básica: techo guinda pardo. Pasto verde oscuro con claros secos. Árboles sueltos sobre pasto o tierra.,El techo salía naranja; el tono se ajustó. El tono se ajustó.
+UPB-013,visible,S1,sin cobertura,,Aulas 1 a 26: techo guinda pardo con patio.,El techo salía naranja; el tono se ajustó.
+UPB-014,visible,S4,sin cobertura,,Camino pardo de tezontle que rodea la Planta Piloto. Árboles sueltos sobre pasto o tierra.,Salía rosado; el tono se ajustó.
+UPB-015,visible,S4,sin cobertura,,Planta Piloto: nave de dos aguas con unas diecisiete franjas claras a cada lado y un respiradero gris en la cumbrera. Árboles sueltos sobre pasto o tierra.,Se añadieron las franjas claras en lugar de las nervaduras rojas; el tono se ajustó.
+UPB-016,visible,S1,sin cobertura,,Aulas 1 a 26: techo guinda pardo con patio.,El techo salía naranja; el tono se ajustó.
+UPB-017,visible,S4,sin cobertura,,Planta Piloto: nave de dos aguas con unas diecisiete franjas claras a cada lado y un respiradero gris en la cumbrera. Árboles sueltos sobre pasto o tierra.,Se añadieron las franjas claras en lugar de las nervaduras rojas; el tono se ajustó.
+UPB-018,visible,S4,sin cobertura,,Talleres y CAE: techo guinda pardo con tres franjas claras. Aulas 1 a 26: techo guinda pardo con patio. Árboles sueltos sobre pasto o tierra.,El techo salía naranja; el tono se ajustó.
+UPB-019a,visible,S4,sin cobertura,,Camino pardo de tezontle que rodea la Planta Piloto. Árboles sueltos sobre pasto o tierra.,Salía rosado; el tono se ajustó.
+UPB-019b,visible,S4,sin cobertura,,Planta Piloto: nave de dos aguas con unas diecisiete franjas claras a cada lado y un respiradero gris en la cumbrera.,Se añadieron las franjas claras en lugar de las nervaduras rojas; el tono se ajustó.
+UPB-019c,visible,S4,sin cobertura,,Camino pardo de tezontle que rodea la Planta Piloto.,Salía rosado; el tono se ajustó.
+UPB-019d,visible,S4,sin cobertura,,Planta Piloto: nave de dos aguas con unas diecisiete franjas claras a cada lado y un respiradero gris en la cumbrera.,Se añadieron las franjas claras en lugar de las nervaduras rojas; el tono se ajustó.
+UPB-020,visible,S4,sin cobertura,,Planta Piloto: nave de dos aguas con unas diecisiete franjas claras a cada lado y un respiradero gris en la cumbrera. Camino pardo de tezontle que rodea la Planta Piloto.,Se añadieron las franjas claras en lugar de las nervaduras rojas; el tono se ajustó. Salía rosado; el tono se ajustó.
+UPB-021,visible,S4,sin cobertura,,Camino pardo de tezontle que rodea la Planta Piloto.,Salía rosado; el tono se ajustó.
+UPB-022a,visible,S4,sin cobertura,,Planta Piloto: nave de dos aguas con unas diecisiete franjas claras a cada lado y un respiradero gris en la cumbrera.,Se añadieron las franjas claras en lugar de las nervaduras rojas; el tono se ajustó.
+UPB-022b,visible,S4,sin cobertura,,Árboles sueltos sobre pasto o tierra.,
+UPB-022c,visible,S4,sin cobertura,,Planta Piloto: nave de dos aguas con unas diecisiete franjas claras a cada lado y un respiradero gris en la cumbrera. Aulas provisionales: techo guinda pardo.,Se añadieron las franjas claras en lugar de las nervaduras rojas; el tono se ajustó. El techo salía naranja; el tono se ajustó.
+UPB-022d,visible,S4,sin cobertura,,Aulas provisionales: techo guinda pardo.,El techo salía naranja; el tono se ajustó.
+UPB-023,visible,S4,sin cobertura,,Talleres y CAE: techo guinda pardo con tres franjas claras. Aulas provisionales: techo guinda pardo. Anexo y nave blanca al sur de Talleres.,El techo salía naranja; el tono se ajustó. El tono se ajustó.
+UPB-024,visible,S4,sin cobertura,,Planta Piloto: nave de dos aguas con unas diecisiete franjas claras a cada lado y un respiradero gris en la cumbrera. Árboles sueltos sobre pasto o tierra.,Se añadieron las franjas claras en lugar de las nervaduras rojas; el tono se ajustó.
+UPB-025,visible,S2,sin cobertura,,Árboles sueltos sobre pasto o tierra.,
+UPB-026,visible,S5,sin cobertura,,Pasto verde oscuro con claros secos. Jardín oriente con una pieza al centro y andadores angostos.,El tono se ajustó. Sin cambio.
+UPB-027,visible,S5,sin cobertura,,Pasto verde oscuro con claros secos. Jardín oriente con una pieza al centro y andadores angostos.,El tono se ajustó. Sin cambio.
+UPB-028,visible,S5,sin cobertura,,"Laboratorios de Ciencia Básica: techo guinda pardo. Pasto verde oscuro con claros secos. Emblema verde azulado en el piso, junto a los laboratorios.",El techo salía naranja; el tono se ajustó. El tono se ajustó.
+UPB-029,visible,S1,sin cobertura,,Laboratorios de Ciencia Básica: techo guinda pardo. Aulas 1 a 26: techo guinda pardo con patio. Pasto verde oscuro con claros secos.,El techo salía naranja; el tono se ajustó. El tono se ajustó.
+UPB-030,visible,S1,sin cobertura,,Aulas 1 a 26: techo guinda pardo con patio.,El techo salía naranja; el tono se ajustó.
+UPB-031,visible,S4,sin cobertura,,Árboles sueltos sobre pasto o tierra.,
+UPB-032,visible,S5,sin cobertura,,Pasto verde oscuro con claros secos.,El tono se ajustó.
+UPB-033,visible,S1,sin cobertura,,Laboratorios de Ciencia Básica: techo guinda pardo. Aulas 1 a 26: techo guinda pardo con patio.,El techo salía naranja; el tono se ajustó.
+UPB-034,visible,S1,sin cobertura,,Aulas 1 a 26: techo guinda pardo con patio. Árboles sueltos sobre pasto o tierra.,El techo salía naranja; el tono se ajustó.
+UPB-035,visible,S4,sin cobertura,,Gimnasio chico y andador de concreto hacia el campo. Campo de futbol de pasto verde con una vereda gastada al poniente.,Sin cambio. El tono se ajustó.
+UPB-036,visible,S2,sin cobertura,,Campo de futbol de pasto verde con una vereda gastada al poniente. Vestidores de techo guinda junto al lindero oriente.,El tono se ajustó.
+UPB-037,visible,S2,sin cobertura,,Campo de futbol de pasto verde con una vereda gastada al poniente.,El tono se ajustó.
+UPB-038,visible,S4,sin cobertura,,Talleres y CAE: techo guinda pardo con tres franjas claras.,El techo salía naranja; el tono se ajustó.
+UPB-039,visible,S2,sin cobertura,,"Suelo despejado: pasto, andador o pavimento, sin construcciones.",
+UPB-040,visible,S2,sin cobertura,,Terreno sin construir cubierto de matorral verde oscuro. Árboles sueltos sobre pasto o tierra.,Salía color arena; se añadieron matas y el tono se ajustó.
+UPB-041,visible,S2,sin cobertura,,Campo de futbol de pasto verde con una vereda gastada al poniente.,El tono se ajustó.
+UPB-042,visible,S2,sin cobertura,,Campo de futbol de pasto verde con una vereda gastada al poniente.,El tono se ajustó.
+UPB-043,visible,S2,sin cobertura,,Terreno sin construir cubierto de matorral verde oscuro. Árboles sueltos sobre pasto o tierra.,Salía color arena; se añadieron matas y el tono se ajustó.
+UPB-044,visible,S2,sin cobertura,,Campo de futbol de pasto verde con una vereda gastada al poniente.,El tono se ajustó.
+UPB-045,visible,S2,sin cobertura,,Campo de futbol de pasto verde con una vereda gastada al poniente.,El tono se ajustó.
+UPB-046,visible,S2,sin cobertura,,Campo de futbol de pasto verde con una vereda gastada al poniente. Tres canchas de frontenis moradas con muro al centro.,El tono se ajustó. Salían azules; el tono se ajustó.
+UPB-047,visible,S2,sin cobertura,,Campo de futbol de pasto verde con una vereda gastada al poniente.,El tono se ajustó.
+UPB-048,visible,S2,sin cobertura,,Tres canchas de frontenis moradas con muro al centro.,Salían azules; el tono se ajustó.
+UPB-049,visible,S2,sin cobertura,,Campo de futbol de pasto verde con una vereda gastada al poniente.,El tono se ajustó.
+UPB-050,visible,S2,sin cobertura,,Tres canchas de frontenis moradas con muro al centro.,Salían azules; el tono se ajustó.
+UPB-051,visible,S4,sin cobertura,,Explanada de concreto del CIIEMAD.,Sin cambio.
+UPB-052,visible,S2,sin cobertura,,Techos redondos rojizos entre los árboles del CIIEMAD. Árboles sueltos sobre pasto o tierra.,El tono se ajustó.
+UPB-053,visible,S2,sin cobertura,,CIIEMAD: techo guinda pardo con una franja clara al oriente. Árboles sueltos sobre pasto o tierra.,"El techo salía naranja; el tono se ajustó. Pendiente: sus fachadas, sin foto."
+UPB-054,visible,S2,sin cobertura,,Estacionamiento del CIIEMAD con isleta de árboles. Árboles sueltos sobre pasto o tierra.,Sin cambio.
+UPB-055,visible,S2,sin cobertura,,Estacionamiento del CIIEMAD con isleta de árboles. Árboles sueltos sobre pasto o tierra.,Sin cambio.
+UPB-056,visible,S2,sin cobertura,,CIIEMAD: techo guinda pardo con una franja clara al oriente.,"El techo salía naranja; el tono se ajustó. Pendiente: sus fachadas, sin foto."
+UPB-057,parcial,S2,sin cobertura,,Terreno sin construir cubierto de matorral verde oscuro. Copas densas: el suelo casi no se ve desde arriba.,Salía color arena; se añadieron matas y el tono se ajustó.
+UPB-058,visible,S2,sin cobertura,,Terreno sin construir cubierto de matorral verde oscuro. Árboles sueltos sobre pasto o tierra.,Salía color arena; se añadieron matas y el tono se ajustó.
+UPB-059,visible,S2,sin cobertura,,Terreno sin construir cubierto de matorral verde oscuro. Árboles sueltos sobre pasto o tierra.,Salía color arena; se añadieron matas y el tono se ajustó.
+UPB-060,visible,S2,sin cobertura,,Terreno sin construir cubierto de matorral verde oscuro. Árboles sueltos sobre pasto o tierra.,Salía color arena; se añadieron matas y el tono se ajustó.
+UPB-061,visible,S2,sin cobertura,,Terreno sin construir cubierto de matorral verde oscuro. Vereda rojiza de tierra hacia la pista.,Salía color arena; se añadieron matas y el tono se ajustó. Sin cambio.
+UPB-062,visible,S2,sin cobertura,,"Terreno sin construir cubierto de matorral verde oscuro. Campo de pasto seco dentro de la pista, con tres porterías chicas. Árboles sueltos sobre pasto o tierra.",Salía color arena; se añadieron matas y el tono se ajustó. El tono se ajustó.
+UPB-063,visible,S2,sin cobertura,,Estacionamiento del CIIEMAD con isleta de árboles. Árboles sueltos sobre pasto o tierra.,Sin cambio.
+UPB-064,visible,S2,sin cobertura,,Estacionamiento del CIIEMAD con isleta de árboles. Construcciones chicas al sur del CIIEMAD.,Sin cambio. El tono se ajustó. Pendiente: su uso.
+UPB-065,visible,S2,sin cobertura,,Terreno sin construir cubierto de matorral verde oscuro.,Salía color arena; se añadieron matas y el tono se ajustó.
+UPB-066,visible,S2,sin cobertura,,Terreno sin construir cubierto de matorral verde oscuro. Árboles sueltos sobre pasto o tierra.,Salía color arena; se añadieron matas y el tono se ajustó.
+UPB-067,visible,S2,sin cobertura,,Terreno sin construir cubierto de matorral verde oscuro.,Salía color arena; se añadieron matas y el tono se ajustó.
+UPB-068,visible,S2,sin cobertura,,Terreno sin construir cubierto de matorral verde oscuro.,Salía color arena; se añadieron matas y el tono se ajustó.
+UPB-069,visible,S2,sin cobertura,,Terreno sin construir cubierto de matorral verde oscuro. Árboles sueltos sobre pasto o tierra.,Salía color arena; se añadieron matas y el tono se ajustó.
+UPB-070,visible,S2,sin cobertura,,Terreno sin construir cubierto de matorral verde oscuro.,Salía color arena; se añadieron matas y el tono se ajustó.
+UPB-071,visible,S3,sin cobertura,,Terreno sin construir cubierto de matorral verde oscuro.,Salía color arena; se añadieron matas y el tono se ajustó.
+UPB-072,visible,S3,sin cobertura,,Terreno sin construir cubierto de matorral verde oscuro.,Salía color arena; se añadieron matas y el tono se ajustó.
+UPB-073,visible,S3,sin cobertura,,Terreno sin construir cubierto de matorral verde oscuro.,Salía color arena; se añadieron matas y el tono se ajustó.
+UPB-074,visible,S3,sin cobertura,,Terreno sin construir cubierto de matorral verde oscuro.,Salía color arena; se añadieron matas y el tono se ajustó.
+UPB-075,visible,S3,sin cobertura,,Terreno sin construir cubierto de matorral verde oscuro. Árboles sueltos sobre pasto o tierra.,Salía color arena; se añadieron matas y el tono se ajustó.
+UPB-076,visible,S2,sin cobertura,,Pista de tezontle parda. Terreno sin construir cubierto de matorral verde oscuro. Árboles sueltos sobre pasto o tierra.,Salía naranja; el tono se ajustó. Salía color arena; se añadieron matas y el tono se ajustó.
+UPB-077,visible,S2,sin cobertura,,Terreno sin construir cubierto de matorral verde oscuro. Tres canchas de basquetbol moradas con zonas verde azuladas y borde rojizo. Árboles sueltos sobre pasto o tierra.,Salía color arena; se añadieron matas y el tono se ajustó. Salían azules; el tono se ajustó.
+UPB-078,visible,S2,sin cobertura,,"Pista de tezontle parda. Campo de pasto seco dentro de la pista, con tres porterías chicas.",Salía naranja; el tono se ajustó. El tono se ajustó.
+UPB-079,visible,S2,sin cobertura,,"Pista de tezontle parda. Campo de pasto seco dentro de la pista, con tres porterías chicas.",Salía naranja; el tono se ajustó. El tono se ajustó.
+UPB-080,visible,S3,sin cobertura,,"Pista de tezontle parda. Campo de pasto seco dentro de la pista, con tres porterías chicas.",Salía naranja; el tono se ajustó. El tono se ajustó.
+UPB-081,visible,S3,sin cobertura,,"Pista de tezontle parda. Campo de pasto seco dentro de la pista, con tres porterías chicas.",Salía naranja; el tono se ajustó. El tono se ajustó.
+UPB-082,visible,S2,sin cobertura,,Tres canchas de basquetbol moradas con zonas verde azuladas y borde rojizo.,Salían azules; el tono se ajustó.
+UPB-083a,visible,S2,sin cobertura,,Dos canchas de voleibol moradas y verdes.,El tono se ajustó.
+UPB-083b,visible,S3,sin cobertura,,"Suelo despejado: pasto, andador o pavimento, sin construcciones.",
+UPB-083c,visible,S3,sin cobertura,,Dos canchas de voleibol moradas y verdes.,El tono se ajustó.
+UPB-083d,visible,S3,sin cobertura,,Dos canchas de voleibol moradas y verdes. Árboles sueltos sobre pasto o tierra.,El tono se ajustó.
+UPB-084a,visible,S3,sin cobertura,,Tres canchas de basquetbol moradas con zonas verde azuladas y borde rojizo. Dos canchas de voleibol moradas y verdes.,Salían azules; el tono se ajustó. El tono se ajustó.
+UPB-084b,visible,S3,sin cobertura,,Dos canchas de voleibol moradas y verdes. Árboles sueltos sobre pasto o tierra.,El tono se ajustó.
+UPB-084c,visible,S3,sin cobertura,,Tres canchas de basquetbol moradas con zonas verde azuladas y borde rojizo.,Salían azules; el tono se ajustó.
+UPB-084d,visible,S3,sin cobertura,,Dos canchas de voleibol moradas y verdes.,El tono se ajustó.
+UPB-085,visible,S3,sin cobertura,,"Pista de tezontle parda. Campo de pasto seco dentro de la pista, con tres porterías chicas.",Salía naranja; el tono se ajustó. El tono se ajustó.
+UPB-086,visible,S3,sin cobertura,,Pista de tezontle parda. Tres canchas de basquetbol moradas con zonas verde azuladas y borde rojizo. Árboles sueltos sobre pasto o tierra.,Salía naranja; el tono se ajustó. Salían azules; el tono se ajustó.
+UPB-087,visible,S3,sin cobertura,,Tres canchas de basquetbol moradas con zonas verde azuladas y borde rojizo. Árboles sueltos sobre pasto o tierra.,Salían azules; el tono se ajustó.
+UPB-088,visible,S3,sin cobertura,,"Pista de tezontle parda. Terreno sin construir cubierto de matorral verde oscuro. Campo de pasto seco dentro de la pista, con tres porterías chicas.",Salía naranja; el tono se ajustó. Salía color arena; se añadieron matas y el tono se ajustó. El tono se ajustó.
+UPB-089,visible,S3,sin cobertura,,"Pista de tezontle parda. Campo de pasto seco dentro de la pista, con tres porterías chicas.",Salía naranja; el tono se ajustó. El tono se ajustó.
+UPB-090,visible,S3,sin cobertura,,"Pista de tezontle parda. Campo de pasto seco dentro de la pista, con tres porterías chicas.",Salía naranja; el tono se ajustó. El tono se ajustó.
+UPB-091,visible,S3,sin cobertura,,Terreno sin construir cubierto de matorral verde oscuro. Árboles sueltos sobre pasto o tierra.,Salía color arena; se añadieron matas y el tono se ajustó.
+UPB-092,visible,S3,sin cobertura,,"Pista de tezontle parda. Terreno sin construir cubierto de matorral verde oscuro. Campo de pasto seco dentro de la pista, con tres porterías chicas. Árboles sueltos sobre pasto o tierra.",Salía naranja; el tono se ajustó. Salía color arena; se añadieron matas y el tono se ajustó. El tono se ajustó.
+UPB-093,visible,S3,sin cobertura,,Terreno sin construir cubierto de matorral verde oscuro. Árboles sueltos sobre pasto o tierra.,Salía color arena; se añadieron matas y el tono se ajustó.
+UPB-094,visible,S3,sin cobertura,,"Pista de tezontle parda. Campo de pasto seco dentro de la pista, con tres porterías chicas.",Salía naranja; el tono se ajustó. El tono se ajustó.
+UPB-095,visible,S3,sin cobertura,,"Pista de tezontle parda. Campo de pasto seco dentro de la pista, con tres porterías chicas.",Salía naranja; el tono se ajustó. El tono se ajustó.
+UPB-096,visible,S3,sin cobertura,,Árboles sueltos sobre pasto o tierra.,
+UPB-097,visible,S3,sin cobertura,,"Pista de tezontle parda. Campo de pasto seco dentro de la pista, con tres porterías chicas.",Salía naranja; el tono se ajustó. El tono se ajustó.
+UPB-098,visible,S3,sin cobertura,,Árboles sueltos sobre pasto o tierra.,
+UPB-099,visible,S3,sin cobertura,,Árboles sueltos sobre pasto o tierra.,
+UPB-100,visible,S3,sin cobertura,,Árboles sueltos sobre pasto o tierra.,

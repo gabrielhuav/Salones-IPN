@@ -1,0 +1,201 @@
+{
+ "edificios": {
+  "edificio-33": [
+   "Edificio 33: azotea gris rosada.",
+   "Se ajustó el tono."
+  ],
+  "edificio-15": [
+   "Edificio 15: dos barras paralelas de tres niveles, patio abierto al centro y una torre redondeada con domo en cada extremo.",
+   "Se rehízo la forma: se abrió el patio, se separaron las barras y se añadieron torres, domos y fachada de ventanas remetidas."
+  ],
+  "edificio-14": [
+   "Edificio 14: dos barras paralelas de tres niveles, patio abierto al centro con carpa y sombrillas y una torre redondeada con domo en cada extremo.",
+   "Se rehízo la forma: se abrió el patio, se separaron las barras y se añadieron torres, domos y fachada de ventanas remetidas."
+  ],
+  "edificio-7": [
+   "Farmacia: concreto claro, ventanas corridas remetidas y esquina redondeada ciega con el nombre y ventanas redondas.",
+   "Se rehízo la fachada y se redondeó la esquina. Pendiente: una escalera curva de color coral se ve en fotos, pero no se sabe en qué ala."
+  ],
+  "servicios-8-13": "Servicios: techos claros acanalados.",
+  "cafeteria-3": "Cafetería: cubierta blanca de cuatro aguas.",
+  "cae-19": "Aulas provisionales de techo crema, en hileras. El modelo ya coincide.",
+  "sseis-20": "Aulas provisionales de techo crema, en hileras. El modelo ya coincide.",
+  "aulas-21-23": "Aulas provisionales de techo crema, en hileras. El modelo ya coincide.",
+  "aula-24": "Aulas provisionales de techo crema, en hileras. El modelo ya coincide.",
+  "aula-25": "Aulas provisionales de techo crema, en hileras. El modelo ya coincide.",
+  "aula-26": "Aulas provisionales de techo crema, en hileras. El modelo ya coincide.",
+  "aula-27": "Aulas provisionales de techo crema, en hileras. El modelo ya coincide.",
+  "aula-28": "Aulas provisionales de techo crema, en hileras. El modelo ya coincide.",
+  "aula-29": "Aulas provisionales de techo crema, en hileras. El modelo ya coincide.",
+  "aula-30": "Aulas provisionales de techo crema, en hileras. El modelo ya coincide.",
+  "aula-31": "Aulas provisionales de techo crema, en hileras. El modelo ya coincide.",
+  "gradas": "Gradas metálicas a los lados de una cancha de tierra.",
+  "palapas-4": [
+   "Sombrillas color arena sobre placas claras.",
+   "Eran de palma; se cambió la forma y el tono de la sombrilla."
+  ],
+  "palapas-5": [
+   "Sombrillas blancas en el jardín poniente.",
+   "Eran de palma; se cambiaron por sombrillas blancas."
+  ],
+  "plancha-18": [
+   "Plancha con cubierta roja.",
+   "La cubierta salía gris; se puso roja."
+  ],
+  "portico-entrada": [
+   "Entrada: cubierta ondulada con banda dorada, columnas gruesas y muro curvo con el nombre en letras doradas.",
+   "Se rehízo la cubierta y se añadieron el muro con el nombre y el emblema."
+  ],
+  "osm-overture-92538017": "Construcción baja junto a la calle.",
+  "osm-overture-e0add7d1": "Construcción baja entre árboles.",
+  "osm-overture-f08cebe4": "Construcción baja junto a los servicios.",
+  "osm-overture-bc954f92": "Construcción pequeña cerca de la avenida."
+ },
+ "caminos": [
+  [
+   [
+    "way/424472065"
+   ],
+   [
+    "Andador techado muy largo, de orilla blanca, de la entrada al Edificio 33.",
+    "El modelo sólo tenía el piso; se puso la cubierta sobre el trazo de OSM."
+   ]
+  ],
+  [
+   [
+    "way/424472073"
+   ],
+   [
+    "Andador techado de orilla blanca hacia el Edificio 7.",
+    "El modelo sólo tenía el piso; se puso la cubierta."
+   ]
+  ]
+ ],
+ "superficies": {
+  "plaza": [
+   "Plaza de asfalto gris con un asta al centro.",
+   "El piso salía claro; se cambió a asfalto."
+  ],
+  "estacionamiento": [
+   "Estacionamiento de asfalto gris con camellones.",
+   "El piso salía claro; se oscureció."
+  ]
+ },
+ "lugares": [
+  {
+   "punto": [
+    125,
+    -60
+   ],
+   "poligono": [
+    [
+     85,
+     -95
+    ],
+    [
+     150,
+     -65
+    ],
+    [
+     125,
+     0
+    ],
+    [
+     62,
+     -35
+    ]
+   ],
+   "nota": [
+    "Terreno cubierto por vegetación densa.",
+    "El modelo lo mostraba como pasto; se añadió matorral, repartido a modo de ilustración."
+   ]
+  },
+  {
+   "punto": [
+    -48.5,
+    133
+   ],
+   "poligono": [
+    [
+     -62,
+     124
+    ],
+    [
+     -40,
+     133
+    ],
+    [
+     -37,
+     146
+    ],
+    [
+     -60,
+     138
+    ]
+   ],
+   "nota": [
+    "Piso de losetas claras con líneas rojas detrás de la entrada, con una escultura verde.",
+    "Se añadieron las losetas y la escultura, simplificada y con lugar estimado."
+   ]
+  },
+  {
+   "punto": [
+    -50,
+    90
+   ],
+   "poligono": [
+    [
+     -44,
+     30
+    ],
+    [
+     -75,
+     110
+    ],
+    [
+     -40,
+     125
+    ],
+    [
+     -2,
+     50
+    ]
+   ],
+   "nota": [
+    "Plaza grande de losas de concreto, con retícula clara.",
+    "El piso era liso; se añadió la retícula."
+   ]
+  }
+ ],
+ "arbolado": "Copas densas: el suelo casi no se ve desde arriba.",
+ "arboles": "Árboles sueltos sobre pasto o tierra.",
+ "claro": "Suelo despejado: pasto, andador o pavimento, sin construcciones.",
+ "zonas": {
+  "ENZ-075b": {
+   "street_view": "visible",
+   "vista_calle": "C1",
+   "observado": "Cubierta ondulada con banda dorada sobre columnas, reja y muro con el nombre de la escuela.",
+   "cambio": "Se rehízo la cubierta y se añadió el muro con el nombre."
+  },
+  "ENZ-075d": {
+   "street_view": "visible",
+   "vista_calle": "C1",
+   "observado": "Cubierta ondulada con banda dorada sobre columnas, reja y muro con el nombre de la escuela.",
+   "cambio": "Se rehízo la cubierta y se añadió el muro con el nombre."
+  },
+  "ENZ-075a": {
+   "street_view": "parcial",
+   "vista_calle": "C1"
+  },
+  "ENZ-091": {
+   "street_view": "visible",
+   "vista_calle": "C1",
+   "observado": "Jardinera con piedras y placa IPN junto a la entrada. Reja guinda y tres cipreses en la banqueta.",
+   "cambio": "Se añadieron los tres cipreses y la jardinera con placa; lugar estimado."
+  },
+  "ENZ-093": {
+   "street_view": "parcial",
+   "vista_calle": "C1"
+  }
+ }
+}

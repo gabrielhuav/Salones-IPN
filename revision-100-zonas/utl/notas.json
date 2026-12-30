@@ -1,0 +1,151 @@
+{
+ "edificios": {
+  "gobierno": [
+   "Gobierno: edificio blanco de fachada curva con cristal verde, tambor blanco alto al centro, torre y cilindro con remate redondo (fotos y satélite).",
+   "Se rehízo la fachada curva con su cristal verde; se añadieron el tambor, la torre, el cilindro y la escalinata. Pendiente: las alturas, y la huella, que sale unos 7 m al oriente de la imagen y no se movió."
+  ],
+  "norte": [
+   "Edificio norte de azotea clara, un nivel.",
+   "Sin cambio. Pendiente: su uso."
+  ],
+  "oriente": [
+   "Gradas claras en semicírculo.",
+   "Sin cambio. Pendiente: el número de gradas."
+  ],
+  "menor-noreste": [
+   "Construcción chica en el lindero norte.",
+   "Sin cambio. Pendiente: su uso."
+  ],
+  "nororiente": [
+   "Edificio de techo rojizo con tragaluz oscuro y frente blanco curvo (satélite y Street View).",
+   "Se añadió el edificio, que faltaba, con contorno estimado a ojo. Pendiente: su contorno exacto, altura y uso."
+  ]
+ },
+ "caminos": [],
+ "superficies": {},
+ "lugares": [
+  {
+   "punto": [
+    -22,
+    56
+   ],
+   "nota": [
+    "Entrada por el bulevar, con reja blanca de postes altos y letras IPN rojas (Street View).",
+    "Se rehízo la reja en blanco con sus letras rojas. Pendiente: el lugar exacto de la caseta."
+   ]
+  },
+  {
+   "punto": [
+    -34,
+    46
+   ],
+   "poligono": [
+    [
+     -75,
+     92
+    ],
+    [
+     24,
+     30
+    ],
+    [
+     21,
+     24
+    ],
+    [
+     -78,
+     86
+    ]
+   ],
+   "nota": [
+    "Reja blanca ondulada sobre murete gris, con letras IPN rojas (Street View).",
+    "Se rehízo la reja en blanco con sus letras rojas."
+   ]
+  },
+  {
+   "punto": [
+    -34,
+    38
+   ],
+   "nota": [
+    "Escalinata curva frente a la fachada principal.",
+    "Se añadió la escalinata."
+   ]
+  },
+  {
+   "punto": [
+    45,
+    -2
+   ],
+   "poligono": [
+    [
+     9,
+     5
+    ],
+    [
+     40,
+     -11
+    ],
+    [
+     80,
+     -10
+    ],
+    [
+     62,
+     4
+    ],
+    [
+     26,
+     27
+    ]
+   ],
+   "nota": [
+    "Explanada de concreto claro, casi sin autos.",
+    "Se cambió la malla de cajones por una sola hilera. Pendiente: los cajones reales."
+   ]
+  },
+  {
+   "punto": [
+    -100,
+    20
+   ],
+   "poligono": [
+    [
+     -136,
+     -9
+    ],
+    [
+     -93,
+     -32
+    ],
+    [
+     -66,
+     45
+    ],
+    [
+     -74,
+     89
+    ]
+   ],
+   "nota": [
+    "Patio poniente claro con dos franjas blancas.",
+    "Sin cambio."
+   ]
+  }
+ ],
+ "arbolado": "Copas densas: el suelo casi no se ve desde arriba.",
+ "arboles": "Árboles sueltos sobre pasto o tierra.",
+ "claro": "Suelo despejado: pasto, andador o pavimento, sin construcciones.",
+ "calle": [
+  {
+   "punto": [
+    -45,
+    52
+   ],
+   "radio": 36,
+   "vista": "C1",
+   "estado": "parcial"
+  }
+ ],
+ "zonas": {}
+}

@@ -140,7 +140,7 @@
      "tipo": "lamina",
      "alto": 0.9,
      "vuelo": 0.3,
-     "color": "#b7bab9"
+     "color": "#a5968c"
     },
     "fuente": "Fachada aproximada: no hallé foto exterior."
    }
@@ -268,7 +268,7 @@
      "tipo": "dosaguas",
      "alto": 0.5,
      "vuelo": 0.25,
-     "color": "#dcdedc"
+     "color": "#d3ccbd"
     },
     "fuente": "Módulo suelto del plano oficial. Fachada aproximada: no hallé foto exterior."
    }
@@ -303,7 +303,7 @@
      "tipo": "dosaguas",
      "alto": 0.5,
      "vuelo": 0.25,
-     "color": "#dcdedc"
+     "color": "#d3ccbd"
     },
     "fuente": "Módulo suelto del plano oficial. Fachada aproximada: no hallé foto exterior."
    }
@@ -338,7 +338,7 @@
      "tipo": "dosaguas",
      "alto": 0.5,
      "vuelo": 0.25,
-     "color": "#dcdedc"
+     "color": "#d3ccbd"
     },
     "fuente": "Módulo suelto del plano oficial. Fachada aproximada: no hallé foto exterior."
    }
@@ -373,7 +373,7 @@
      "tipo": "dosaguas",
      "alto": 0.5,
      "vuelo": 0.25,
-     "color": "#dcdedc"
+     "color": "#d3ccbd"
     },
     "fuente": "Módulo suelto del plano oficial. Fachada aproximada: no hallé foto exterior."
    }
@@ -408,7 +408,7 @@
      "tipo": "dosaguas",
      "alto": 0.5,
      "vuelo": 0.25,
-     "color": "#dcdedc"
+     "color": "#d3ccbd"
     },
     "fuente": "Módulo suelto del plano oficial. Fachada aproximada: no hallé foto exterior."
    }
@@ -443,7 +443,7 @@
      "tipo": "dosaguas",
      "alto": 0.5,
      "vuelo": 0.25,
-     "color": "#dcdedc"
+     "color": "#d3ccbd"
     },
     "fuente": "Módulo suelto del plano oficial. Fachada aproximada: no hallé foto exterior."
    }
@@ -478,7 +478,7 @@
      "tipo": "dosaguas",
      "alto": 0.5,
      "vuelo": 0.25,
-     "color": "#dcdedc"
+     "color": "#d3ccbd"
     },
     "fuente": "Módulo suelto del plano oficial. Fachada aproximada: no hallé foto exterior."
    }
@@ -513,7 +513,7 @@
      "tipo": "dosaguas",
      "alto": 0.5,
      "vuelo": 0.25,
-     "color": "#dcdedc"
+     "color": "#d3ccbd"
     },
     "fuente": "Módulo suelto del plano oficial. Fachada aproximada: no hallé foto exterior."
    }
@@ -548,7 +548,7 @@
      "tipo": "dosaguas",
      "alto": 0.5,
      "vuelo": 0.25,
-     "color": "#dcdedc"
+     "color": "#d3ccbd"
     },
     "fuente": "Módulo suelto del plano oficial. Fachada aproximada: no hallé foto exterior."
    }
@@ -583,7 +583,7 @@
      "tipo": "dosaguas",
      "alto": 0.5,
      "vuelo": 0.25,
-     "color": "#dcdedc"
+     "color": "#d3ccbd"
     },
     "fuente": "Módulo suelto del plano oficial. Fachada aproximada: no hallé foto exterior."
    }
@@ -618,7 +618,7 @@
      "tipo": "dosaguas",
      "alto": 0.5,
      "vuelo": 0.25,
-     "color": "#dcdedc"
+     "color": "#d3ccbd"
     },
     "fuente": "Módulo suelto del plano oficial. Fachada aproximada: no hallé foto exterior."
    }
@@ -700,5 +700,9 @@
    "murete": 0.6
   },
   "supuesto": "Reja sobre murete, aproximada: sigue el contorno y se abre donde un camino de OSM o un acceso del plano lo cruzan."
+ },
+ "tonos": {
+  "estacionamiento": "#7c7a78",
+  "servicio": "#807e7b"
  }
 }

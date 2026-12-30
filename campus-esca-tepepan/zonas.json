@@ -1148,7 +1148,7 @@
   },
   {
    "id": "explanada",
-   "hecho": "Plaza Cívica: explanada de concreto con rayas y símbolo de accesibilidad pintados",
+   "hecho": "Plaza Cívica: explanada de adoquín gris pardo con rayas y símbolo de accesibilidad pintados",
    "fuente": "IPN (nombre en el croquis) · ESRI (forma y pintura)",
    "falta": "medir la explanada"
   },
@@ -1214,13 +1214,13 @@
   },
   {
    "id": "cancha-poniente",
-   "hecho": "Cancha de basquetbol poniente, roja con franjas azules, con contorno verde",
+   "hecho": "Cancha de basquetbol poniente, parda con franjas azules, con contorno verde azulado",
    "fuente": "OSM (huella y deporte) · ESRI (colores)",
    "falta": null
   },
   {
    "id": "cancha-oriente",
-   "hecho": "Cancha de basquetbol oriente, azul, con contorno verde",
+   "hecho": "Cancha de basquetbol oriente, azul grisáceo, con contorno verde azulado",
    "fuente": "OSM (huella y deporte) · ESRI (colores)",
    "falta": null
   },

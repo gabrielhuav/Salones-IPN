@@ -77,6 +77,105 @@
    "pisos": 3,
    "pisosFuente": "Aproximado: 3 por una altura estimada de 10 m.",
    "nota": "Parte de la misma huella."
+  },
+  {
+   "id": "osm-overture-bae68c77-b5f3-4ee5-80e0-aa4ec3b7be82",
+   "nombre": "Laboratorios Ligeros 1",
+   "corto": "LL1",
+   "osm": [
+    "overture/bae68c77-b5f3-4ee5-80e0-aa4ec3b7be82"
+   ],
+   "pisos": 3,
+   "pisosFuente": "Aproximado, por la altura estimada.",
+   "nota": "Nombre según el rótulo público de Google Maps, consultado el 29 de diciembre de 2026 sólo para mirar. Confirmar en sitio."
+  },
+  {
+   "id": "osm-overture-9320f08c-9f8f-4e3f-9d07-f34339515341",
+   "nombre": "Aulas 2",
+   "corto": "A2",
+   "osm": [
+    "overture/9320f08c-9f8f-4e3f-9d07-f34339515341"
+   ],
+   "pisos": 3,
+   "pisosFuente": "Aproximado, por la altura estimada.",
+   "nota": "Nombre según el rótulo público de Google Maps, consultado el 29 de diciembre de 2026 sólo para mirar. Confirmar en sitio."
+  },
+  {
+   "id": "osm-overture-48a757e5-8546-4eee-ba01-125bc8acd744",
+   "nombre": "Aulas 1",
+   "corto": "A1",
+   "osm": [
+    "overture/48a757e5-8546-4eee-ba01-125bc8acd744"
+   ],
+   "pisos": 3,
+   "pisosFuente": "Aproximado, por la altura estimada.",
+   "nota": "Nombre según el rótulo público de Google Maps, consultado el 29 de diciembre de 2026 sólo para mirar. Confirmar en sitio."
+  },
+  {
+   "id": "osm-overture-045974f1-2ec2-48e1-87ac-a33033b28c77",
+   "nombre": "Aulas 3",
+   "corto": "A3",
+   "osm": [
+    "overture/045974f1-2ec2-48e1-87ac-a33033b28c77"
+   ],
+   "pisos": 3,
+   "pisosFuente": "Aproximado, por la altura estimada.",
+   "nota": "Nombre según el rótulo público de Google Maps, consultado el 29 de diciembre de 2026 sólo para mirar. Confirmar en sitio."
+  },
+  {
+   "id": "osm-overture-072e232e-7f0c-4222-b94b-a3172bb04d4b",
+   "nombre": "Aulas 4",
+   "corto": "A4",
+   "osm": [
+    "overture/072e232e-7f0c-4222-b94b-a3172bb04d4b"
+   ],
+   "pisos": 3,
+   "pisosFuente": "Aproximado, por la altura estimada.",
+   "nota": "Nombre según el rótulo público de Google Maps, consultado el 29 de diciembre de 2026 sólo para mirar. Confirmar en sitio."
+  },
+  {
+   "id": "osm-overture-008ea6ba-07ca-40ca-8b59-3be54c75e3e2",
+   "nombre": "Posgrado",
+   "corto": "POS",
+   "osm": [
+    "overture/008ea6ba-07ca-40ca-8b59-3be54c75e3e2"
+   ],
+   "pisos": 3,
+   "pisosFuente": "Aproximado, por la altura estimada.",
+   "nota": "Nombre según el rótulo público de Google Maps, consultado el 29 de diciembre de 2026 sólo para mirar. Confirmar en sitio."
+  },
+  {
+   "id": "osm-overture-6b444f56-8051-4314-b7b6-69933ebc6d85",
+   "nombre": "Laboratorios Pesados 1",
+   "corto": "LP1",
+   "osm": [
+    "overture/6b444f56-8051-4314-b7b6-69933ebc6d85"
+   ],
+   "pisos": 1,
+   "pisosFuente": "Aproximado, por la altura estimada.",
+   "nota": "Nombre según el rótulo público de Google Maps, consultado el 29 de diciembre de 2026 sólo para mirar. Confirmar en sitio."
+  },
+  {
+   "id": "osm-overture-a9a52004-28a1-40b8-842b-189a8beb693c",
+   "nombre": "Gimnasio",
+   "corto": "GIM",
+   "osm": [
+    "overture/a9a52004-28a1-40b8-842b-189a8beb693c"
+   ],
+   "pisos": 1,
+   "pisosFuente": "Aproximado, por la altura estimada.",
+   "nota": "Nombre según el rótulo público de Google Maps, consultado el 29 de diciembre de 2026 sólo para mirar. Confirmar en sitio."
+  },
+  {
+   "id": "osm-derivado-frente-a",
+   "nombre": "Edificio de Gobierno",
+   "corto": "G",
+   "osm": [
+    "derivado/frente-a"
+   ],
+   "pisos": 2,
+   "pisosFuente": "Aproximado, por la altura estimada.",
+   "nota": "Nombre según el rótulo público de Google Maps, consultado el 29 de diciembre de 2026 sólo para mirar. Confirmar en sitio."
   }
  ],
  "excluir": [
@@ -134,21 +233,12 @@
   }
  ],
  "pistas": {
-  "osm-overture-bae68c77-b5f3-4ee5-80e0-aa4ec3b7be82": "Barra de 90 × 11 m, unos 9.5 m de alto. Por su forma puede ser de aulas o laboratorios ligeros.",
-  "osm-overture-9320f08c-9f8f-4e3f-9d07-f34339515341": "Barra de 52 × 11 m, unos 9.5 m de alto. Por su forma puede ser de aulas o laboratorios ligeros.",
-  "osm-overture-48a757e5-8546-4eee-ba01-125bc8acd744": "Barra de 52 × 11 m, unos 11 m de alto. Por su forma puede ser de aulas o laboratorios ligeros.",
   "osm-overture-4e460cd4-d991-404a-a9e5-ab9d499224de": "Barra de 91 × 11 m, unos 8.5 m de alto. Por su forma puede ser de aulas o laboratorios ligeros.",
-  "osm-overture-045974f1-2ec2-48e1-87ac-a33033b28c77": "Barra de 51 × 11 m, unos 8.8 m de alto. Por su forma puede ser de aulas o laboratorios ligeros.",
-  "osm-overture-072e232e-7f0c-4222-b94b-a3172bb04d4b": "Barra de 52 × 12 m, unos 8.8 m de alto. Por su forma puede ser de aulas o laboratorios ligeros.",
   "osm-overture-bbdcc4e4-a18b-4988-8d24-30373cfbc108": "Barra de 53 × 12 m, unos 9.5 m de alto. Por su forma puede ser de aulas o laboratorios ligeros.",
-  "osm-overture-008ea6ba-07ca-40ca-8b59-3be54c75e3e2": "Barra de 90 × 11 m, unos 9.2 m de alto. Por su forma puede ser de aulas o laboratorios ligeros.",
-  "osm-overture-6b444f56-8051-4314-b7b6-69933ebc6d85": "Nave de cubierta blanca de 45 × 37 m, unos 10 m de alto. Posible laboratorio pesado.",
   "osm-overture-c76fae8a-af89-4de1-8ec6-ebfb98451e3a": "Nave de cubierta blanca de 45 × 36 m, unos 10 m de alto. Posible laboratorio pesado.",
   "osm-overture-5d33ed3f-c821-425a-8028-05425b81b79a": "Nave menor de cubierta blanca de 21 × 20 m, unos 6.5 m de alto.",
-  "osm-derivado-frente-a": "Cuerpo de 33 × 19 m, unos 9 m de alto, frente al acceso surponiente. Posible Edificio de Gobierno.",
   "osm-derivado-frente-b": "Saliente norte del mismo cuerpo.",
   "osm-overture-5ff5436c-6185-431d-82c8-8313b03f6c7b": "Cuerpo bajo de 16 × 13 m, unos 4.5 m de alto, unido al anterior.",
-  "osm-overture-a9a52004-28a1-40b8-842b-189a8beb693c": "Construcción de 17 × 12 m, unos 4.2 m de alto, junto a las canchas.",
   "osm-overture-086c85b6-703d-4945-9584-5dc64280d7dc": "Construcción menor de 58 m²; altura sin resolver a esta escala.",
   "osm-overture-0ea2ac1d-57fb-4c8f-a922-c8fc14f79f5d": "Construcción menor de 83 m²; altura sin resolver a esta escala.",
   "osm-overture-303f4b69-4913-4173-879b-d23107b85c90": "Construcción menor de 58 m²; altura sin resolver a esta escala.",
@@ -164,24 +254,16 @@
  },
  "omitidos": [
   {
-   "id": "gobierno",
-   "motivo": "Posible: el cuerpo de 9 m frente al acceso surponiente (derivado/frente-a). Arkin lo sitúa en el acceso, sin plano."
-  },
-  {
    "id": "torre-agua",
    "motivo": "Arkin la describe junto a Gobierno. Ningún dato abierto muestra su lugar; no se dibuja."
   },
   {
    "id": "pesados",
-   "motivo": "Posibles: las dos naves de cubierta blanca de 45 × 37 m."
+   "motivo": "Una de las dos naves de cubierta blanca lleva el rótulo Pesados 1 en Google Maps; falta confirmar el uso de la otra."
   },
   {
    "id": "aulas-ligeros",
-   "motivo": "Posibles: las ocho barras de 11 m de ancho. Falta saber cuál es cuál."
-  },
-  {
-   "id": "posgrado",
-   "motivo": "Inaugurado en enero de 2017. Todos los volúmenes grandes ya aparecen en la capa de junio de 2016, así que la fecha no lo distingue."
+   "motivo": "Seis barras tienen rótulo en Google Maps; faltan por identificar la larga al oriente del canal y la del extremo nororiente."
   }
  ]
 }

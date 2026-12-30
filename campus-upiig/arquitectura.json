@@ -1045,7 +1045,7 @@
      -43.2
     ]
    ],
-   "color": "#a3a09a",
+   "color": "#827e79",
    "y": 0.07,
    "certeza": "satelite",
    "fuente": "Superficie gris continua entre dos calles de OSM. Sentinel-2 de Copernicus, 10 m: promedio de fechas despejadas de 2026. Borde trazado sobre píxeles de 10 m: ±5 m. Puede ser estacionamiento."
@@ -1092,7 +1092,7 @@
      -20.2
     ]
    ],
-   "color": "#a3a09a",
+   "color": "#827e79",
    "y": 0.07,
    "certeza": "satelite",
    "fuente": "Franja gris entre dos calles de OSM. Sentinel-2 de Copernicus, 10 m: promedio de fechas despejadas de 2026. Borde trazado sobre píxeles de 10 m: ±5 m."
@@ -1119,7 +1119,7 @@
      232.0
     ]
    ],
-   "color": "#c4a583",
+   "color": "#8e7159",
    "y": 0.05,
    "certeza": "satelite",
    "fuente": "Terreno sin vegetación de unos 80 × 150 m con hileras de árboles a los lados. Sentinel-2 de Copernicus, 10 m: promedio de fechas despejadas de 2026. Borde trazado sobre píxeles de 10 m: ±5 m. Uso no identificado."
@@ -1405,7 +1405,7 @@
    "id": "cajones-oriente",
    "tipo": "cajones",
    "semilla": 11,
-   "ocupacion": 0.6,
+   "ocupacion": 0.92,
    "filas": [
     {
      "a": [
@@ -1464,6 +1464,49 @@
    ],
    "certeza": "aproximado",
    "fuente": "Filas junto al pasillo de estacionamiento de OSM. Las rayas y los autos son decorativos."
+  },
+  {
+   "id": "cajones-frente",
+   "tipo": "cajones",
+   "semilla": 13,
+   "ocupacion": 0.88,
+   "filas": [
+    {
+     "a": [
+      41,
+      -60.6
+     ],
+     "b": [
+      156,
+      -41.4
+     ],
+     "hacia": 1
+    },
+    {
+     "a": [
+      38,
+      -43.4
+     ],
+     "b": [
+      159,
+      -24.6
+     ],
+     "hacia": -1
+    },
+    {
+     "a": [
+      186,
+      -24.4
+     ],
+     "b": [
+      331,
+      -4.8
+     ],
+     "hacia": 1
+    }
+   ],
+   "certeza": "aproximado",
+   "fuente": "Autos en batería en la vista satelital de Google Maps, vista el 29 de diciembre de 2026 sólo para mirar. Número y lugar estimados."
   },
   {
    "id": "domo-biblioteca-1-1",
@@ -1734,11 +1777,11 @@
    "tipo": "rotulo",
    "texto": "POLIFUNCIONAL",
    "p": [
-    -141.05,
-    -57.2
+    -140.35,
+    -60.6
    ],
-   "y": 8.2,
-   "ancho": 14,
+   "y": 12.45,
+   "ancho": 6.5,
    "giroY": 1.47,
    "color": "#741d3c",
    "certeza": "aproximado",

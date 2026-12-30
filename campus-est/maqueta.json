@@ -136,7 +136,7 @@
      "interiores": []
     }
    ],
-   "azotea": "#3b4961"
+   "azotea": "#4a4c55"
   },
   {
    "id": "bicentenario",
@@ -175,7 +175,7 @@
      "interiores": []
     }
    ],
-   "azotea": "#c47d6a"
+   "azotea": "#86393a"
   },
   {
    "id": "bicentenario-oriente",
@@ -212,7 +212,8 @@
      ],
      "interiores": []
     }
-   ]
+   ],
+   "azotea": "#7f3a3b"
   },
   {
    "id": "bicentenario-poniente",
@@ -247,7 +248,8 @@
      ],
      "interiores": []
     }
-   ]
+   ],
+   "azotea": "#7f3a3b"
   },
   {
    "id": "cafeteria",
@@ -282,7 +284,8 @@
      ],
      "interiores": []
     }
-   ]
+   ],
+   "azotea": "#7d3c3c"
   },
   {
    "id": "deportes",
@@ -317,7 +320,8 @@
      ],
      "interiores": []
     }
-   ]
+   ],
+   "azotea": "#7d5c57"
   },
   {
    "id": "edificio-a",
@@ -391,7 +395,7 @@
      "interiores": []
     }
    ],
-   "azotea": "#c48a76"
+   "azotea": "#803a3b"
   },
   {
    "id": "edificio-b",
@@ -441,7 +445,7 @@
      "interiores": []
     }
    ],
-   "azotea": "#b89787"
+   "azotea": "#9a857f"
   },
   {
    "id": "gobierno",
@@ -513,7 +517,7 @@
      ]
     }
    ],
-   "azotea": "#af8e7c"
+   "azotea": "#857069"
   },
   {
    "id": "subestacion-1",
@@ -619,7 +623,8 @@
      ],
      "interiores": []
     }
-   ]
+   ],
+   "azotea": "#7d3f40"
   },
   {
    "id": "osm-overture-a143d572-6cbd-4f7b-9b3b-bbbd0eb56907",
@@ -654,7 +659,8 @@
      ],
      "interiores": []
     }
-   ]
+   ],
+   "azotea": "#b5aea2"
   },
   {
    "id": "osm-overture-ef05cc29-3252-4ace-951e-65ab227294d1",
@@ -689,7 +695,8 @@
      ],
      "interiores": []
     }
-   ]
+   ],
+   "azotea": "#8d8a88"
   },
   {
    "id": "osm-overture-fefdf21a-2395-43be-93d5-646fce0f8132",
@@ -724,7 +731,8 @@
      ],
      "interiores": []
     }
-   ]
+   ],
+   "azotea": "#7d3f40"
   }
  ],
  "superficies": [
@@ -872,8 +880,8 @@
  "entorno": {
   "nota": "Derivado de la geometría de OSM con reglas fijas y de observaciones de imagen aérea (arbolado, pasto, pavimento, tono de azotea y revisión por 50 zonas), sin visita: la barda, las líneas de juego y los cajones son aproximaciones.",
   "barda": {
-   "alto": 2.4,
-   "grueso": 0.25,
+   "alto": 3,
+   "grueso": 0.3,
    "tramos": [
     [
      [
@@ -985,7 +993,14 @@
      "contorno": 0
     }
    ],
-   "supuesto": "Aproximación: sigue el contorno del predio de OSM, con 2.4 m de alto estimados. Se abre donde un camino de OSM cruza el contorno o llega a menos de 3 m. Sin imagen aérea ni visita."
+   "supuesto": "Aproximación: sigue el contorno del predio de OSM, con altura estimada. Se abre donde un camino de OSM cruza el contorno o llega a menos de 3 m. Sin imagen aérea ni visita.",
+   "reja": {
+    "estilo": "ipn",
+    "murete": 0.55,
+    "color": "#75242b",
+    "colorMurete": "#e8e6df",
+    "fuente": "Foto «Rejas remodeladas» del IPN enviada por Gabriel el 28 de diciembre de 2026; medidas estimadas en la foto."
+   }
   },
   "arbolesIlustrativos": [],
   "arbolesObservados": [
@@ -1090,16 +1105,6 @@
     4.6
    ],
    [
-    -99.5,
-    12.5,
-    4.6
-   ],
-   [
-    -117.5,
-    25.5,
-    4.6
-   ],
-   [
     -2.5,
     -111.5,
     4.6
@@ -1182,11 +1187,6 @@
    [
     45.5,
     -1.5,
-    4.4
-   ],
-   [
-    -105.5,
-    18.5,
     4.4
    ],
    [
@@ -1535,18 +1535,8 @@
     3
    ],
    [
-    -92.5,
-    8.5,
-    3
-   ],
-   [
     -81.5,
     16.5,
-    3
-   ],
-   [
-    -111.5,
-    23.5,
     3
    ],
    [
@@ -1805,8 +1795,8 @@
     2.6
    ],
    [
-    -122.5,
-    28.5,
+    -122.38,
+    30.62,
     2.6
    ],
    [
@@ -4216,7 +4206,7 @@
      "id": "plaza-civica",
      "tipo": "plaza",
      "nombre": "10 · Plaza cívica",
-     "color": "#c7b3a5",
+     "color": "#85807d",
      "nota": "plano oficial EST 2024",
      "poligono": [
       [
@@ -4241,7 +4231,7 @@
      "id": "plaza-kiosco",
      "tipo": "plaza",
      "nombre": "Plazoleta del kiosco",
-     "color": "#bfd3da",
+     "color": "#99948f",
      "nota": "plano oficial EST 2024",
      "poligono": [
       [
@@ -4263,35 +4253,10 @@
      ]
     },
     {
-     "id": "punto-reunion-plaza",
-     "tipo": "plaza",
-     "nombre": "Punto de reunión",
-     "color": "#3f9d5a",
-     "y": 0.115,
-     "nota": "plano oficial EST 2024",
-     "poligono": [
-      [
-       -55.17,
-       26.23
-      ],
-      [
-       -47.58,
-       16.22
-      ],
-      [
-       -37.8,
-       21.65
-      ],
-      [
-       -44.65,
-       31.19
-      ]
-     ]
-    },
-    {
      "id": "estacionamiento-a",
      "tipo": "estacionamiento",
      "nombre": "9 · Estacionamiento A, alumnos",
+     "color": "#77716c",
      "cajones": true,
      "nota": "plano oficial EST 2024",
      "poligono": [
@@ -4372,6 +4337,7 @@
     {
      "id": "vialidad-a",
      "tipo": "estacionamiento",
+     "color": "#6d6a69",
      "y": 0.07,
      "nota": "plano oficial EST 2024",
      "poligono": [
@@ -4473,6 +4439,7 @@
      "id": "estacionamiento-b",
      "tipo": "estacionamiento",
      "nombre": "8 · Estacionamiento B, personal",
+     "color": "#77736f",
      "cajones": true,
      "nota": "plano oficial EST 2024",
      "poligono": [
@@ -4501,6 +4468,7 @@
     {
      "id": "vialidad-b",
      "tipo": "estacionamiento",
+     "color": "#6d6a69",
      "y": 0.07,
      "nota": "plano oficial EST 2024",
      "poligono": [
@@ -4555,7 +4523,7 @@
      "id": "deportivo-base",
      "tipo": "plaza",
      "nombre": "11 · Canchas deportivas",
-     "color": "#3f7fc0",
+     "color": "#4f5680",
      "nota": "plano oficial EST 2024",
      "poligono": [
       [
@@ -4582,24 +4550,24 @@
      "nombre": "Cancha de basquetbol 1",
      "deporte": "basketball",
      "cesped": false,
-     "color": "#4f93d6",
+     "color": "#59618c",
      "nota": "plano oficial EST 2024",
      "poligono": [
       [
-       -3.36,
-       -105.28
+       24.3,
+       -151.9
       ],
       [
-       20.19,
-       -90.91
+       47.9,
+       -137.5
       ],
       [
-       14.7,
-       -81.91
+       40.2,
+       -124.9
       ],
       [
-       -8.85,
-       -96.29
+       16.6,
+       -139.3
       ]
      ]
     },
@@ -4609,24 +4577,24 @@
      "nombre": "Cancha de basquetbol 2",
      "deporte": "basketball",
      "cesped": false,
-     "color": "#4f93d6",
+     "color": "#59618c",
      "nota": "plano oficial EST 2024",
      "poligono": [
       [
-       3.05,
-       -116.17
+       15.6,
+       -137.7
       ],
       [
-       26.46,
-       -101.89
+       39.2,
+       -123.3
       ],
       [
-       20.93,
-       -92.83
+       31.5,
+       -110.7
       ],
       [
-       -2.48,
-       -107.12
+       7.9,
+       -125.1
       ]
      ]
     },
@@ -4636,51 +4604,51 @@
      "nombre": "Cancha de basquetbol 3",
      "deporte": "basketball",
      "cesped": false,
-     "color": "#4f93d6",
+     "color": "#59618c",
      "nota": "plano oficial EST 2024",
      "poligono": [
       [
-       12.76,
-       -132.57
+       7,
+       -123.5
       ],
       [
-       35.29,
-       -118.82
+       30.5,
+       -109.1
       ],
       [
-       27.74,
-       -106.45
+       22.8,
+       -96.5
       ],
       [
-       5.21,
-       -120.2
+       -0.7,
+       -110.8
       ]
      ]
     },
     {
-     "id": "red-1",
+     "id": "basquetbol-4",
      "tipo": "cancha",
-     "nombre": "Cancha con red",
-     "deporte": "volleyball",
+     "nombre": "Cancha de basquetbol 4",
+     "deporte": "basketball",
      "cesped": false,
-     "color": "#4f93d6",
+     "color": "#59618c",
      "nota": "plano oficial EST 2024",
      "poligono": [
       [
-       25.26,
-       -147.73
+       -1.7,
+       -109.2
       ],
       [
-       38.97,
-       -139.36
+       21.9,
+       -94.9
       ],
       [
-       32.1,
-       -128.1
+       14.1,
+       -82.2
       ],
       [
-       18.39,
-       -136.47
+       -9.4,
+       -96.6
       ]
      ]
     },
@@ -5290,24 +5258,7 @@
    "anexosObservados": [],
    "equiposAzoteaExtra": [],
    "singulares": [],
-   "rotulosExtra": [
-    {
-     "edificioId": "gobierno",
-     "texto": "INSTITUTO\nPOLITÉCNICO\nNACIONAL",
-     "color": "#f1efe9",
-     "ancho": 5.4,
-     "bajada": 1.7,
-     "placa": {
-      "ancho": 9.6,
-      "alto": 3.4,
-      "color": "#6d1f36"
-     },
-     "x": -20.68,
-     "z": 30.5,
-     "giroY": -2.1065473269019663,
-     "fuente": "Foto oficial del acceso principal: letras blancas sobre un paño guinda sin ventanas, a la izquierda de la fachada que da a la plaza; medida estimada"
-    }
-   ],
+   "rotulosExtra": [],
    "arbolesCroquis": [
     [
      -89.45,
@@ -5756,7 +5707,7 @@
      "base": 3,
      "alto": 0.25,
      "giro": 0.55,
-     "color": "#2f9d93",
+     "color": "#8f8a84",
      "fuente": "Número 15 del plano oficial 2024; altura estimada"
     },
     {
@@ -5769,7 +5720,7 @@
      "base": 3.25,
      "alto": 0.35,
      "giro": 0.55,
-     "color": "#2f9d93",
+     "color": "#8f8a84",
      "fuente": "Número 15 del plano oficial 2024; altura estimada"
     },
     {
@@ -5782,7 +5733,7 @@
      "base": 3.6,
      "alto": 0.35,
      "giro": 0.55,
-     "color": "#2f9d93",
+     "color": "#8f8a84",
      "fuente": "Número 15 del plano oficial 2024; altura estimada"
     },
     {
@@ -7024,48 +6975,48 @@
     "deporte": "basketball",
     "rectangular": true,
     "centro": [
-     5.67,
-     -93.6
+     32.25,
+     -138.4
     ],
-    "largo": 27.59,
-    "ancho": 10.54,
-    "angulo": -2.5934
+    "largo": 27.66,
+    "ancho": 14.77,
+    "angulo": 0.5479
    },
    {
     "osm": "zona/basquetbol-2",
     "deporte": "basketball",
     "rectangular": true,
     "centro": [
-     11.99,
-     -104.5
+     23.55,
+     -124.2
     ],
-    "largo": 27.43,
-    "ancho": 10.61,
-    "angulo": 3.6896
+    "largo": 27.66,
+    "ancho": 14.77,
+    "angulo": 0.5479
    },
    {
     "osm": "zona/basquetbol-3",
     "deporte": "basketball",
     "rectangular": true,
     "centro": [
-     20.25,
-     -119.51
+     14.89,
+     -109.98
     ],
-    "largo": 26.39,
-    "ancho": 14.49,
-    "angulo": -2.5936
+    "largo": 27.56,
+    "ancho": 14.85,
+    "angulo": 3.6901
    },
    {
-    "osm": "zona/red-1",
-    "deporte": "volleyball",
+    "osm": "zona/basquetbol-4",
+    "deporte": "basketball",
     "rectangular": true,
     "centro": [
-     28.68,
-     -137.92
+     6.24,
+     -95.75
     ],
-    "largo": 16.07,
-    "ancho": 13.19,
-    "angulo": 0.5481
+    "largo": 27.59,
+    "ancho": 14.9,
+    "angulo": -2.5918
    }
   ],
   "cajones": [
@@ -8442,28 +8393,6 @@
    "bancas": [],
    "botes": []
   },
-  "casetas": [
-   {
-    "x": 6.93,
-    "z": 103.51,
-    "giro": -1.0048,
-    "pluma": {
-     "x": 6.44,
-     "z": 106.16,
-     "largo": 6.2
-    }
-   },
-   {
-    "x": -124,
-    "z": 33.8,
-    "giro": 1.0412,
-    "pluma": {
-     "x": -126.13,
-     "z": 32.15,
-     "largo": 6.2
-    }
-   }
-  ],
   "azoteas": [
    {
     "id": "gobierno",
@@ -8482,50 +8411,6 @@
      54.73
     ],
     "giro": -2.6057
-   },
-   {
-    "id": "edificio-a",
-    "tinacos": [
-     [
-      -17.51,
-      -21.04
-     ],
-     [
-      -19.12,
-      -22.05
-     ],
-     [
-      -20.73,
-      -23.07
-     ],
-     [
-      -22.34,
-      -24.08
-     ],
-     [
-      -23.94,
-      -25.09
-     ]
-    ],
-    "escalera": [
-     21.09,
-     16.05
-    ],
-    "giro": -2.5791
-   },
-   {
-    "id": "edificio-b",
-    "tinacos": [
-     [
-      48.26,
-      -13.44
-     ]
-    ],
-    "escalera": [
-     23.97,
-     -34.99
-    ],
-    "giro": 0.5161
    },
    {
     "id": "bicentenario",
@@ -17628,7 +17513,147 @@
      ]
     }
    ]
-  }
+  },
+  "puertas": [
+   {
+    "id": "P01",
+    "centro": [
+     6.84,
+     110.2
+    ],
+    "a": [
+     8.71,
+     107.24
+    ],
+    "b": [
+     4.96,
+     113.15
+    ],
+    "dentro": [
+     -0.8444,
+     -0.5358
+    ],
+    "tipo": "vehicular",
+    "hojas": "corrediza",
+    "caseta": {
+     "x": 6.93,
+     "z": 103.51,
+     "giro": -1.0054,
+     "lado": 2.6
+    },
+    "pluma": {
+     "x": 4.71,
+     "z": 105.24,
+     "giro": 2.1362,
+     "largo": 5.8
+    },
+    "vigilantes": [
+     [
+      5.93,
+      113.03,
+      -0.7554
+     ],
+     [
+      8.88,
+      104.27,
+      -1.0054
+     ]
+    ],
+    "certeza": "aproximada",
+    "fuente": "Vano donde un camino de OSM o del croquis cruza la reja. Hojas, caseta y vigilantes ilustrativos."
+   },
+   {
+    "id": "P02",
+    "centro": [
+     -129.89,
+     30.65
+    ],
+    "a": [
+     -131.66,
+     27.63
+    ],
+    "b": [
+     -128.13,
+     33.67
+    ],
+    "dentro": [
+     0.8634,
+     -0.5046
+    ],
+    "tipo": "vehicular",
+    "hojas": "abatible",
+    "caseta": {
+     "x": -124,
+     "z": 33.8,
+     "giro": 1.0419,
+     "lado": 2.6
+    },
+    "pluma": {
+     "x": -124.52,
+     "z": 31.04,
+     "giro": -2.0997,
+     "largo": 5.8
+    },
+    "vigilantes": [
+     [
+      -129.09,
+      33.51,
+      1.2919
+     ],
+     [
+      -122.97,
+      35.57,
+      1.0419
+     ]
+    ],
+    "certeza": "aproximada",
+    "fuente": "Vano donde un camino de OSM o del croquis cruza la reja. Hojas, caseta y vigilantes ilustrativos."
+   },
+   {
+    "id": "P03",
+    "centro": [
+     -45.19,
+     179.02
+    ],
+    "a": [
+     -47.87,
+     176.83
+    ],
+    "b": [
+     -42.52,
+     181.21
+    ],
+    "dentro": [
+     0.6335,
+     -0.7738
+    ],
+    "tipo": "peatonal",
+    "hojas": "abatible",
+    "columnas": [
+     true,
+     false
+    ],
+    "lados": [
+     1
+    ],
+    "caseta": {
+     "x": -35.86,
+     "z": 182.39,
+     "giro": 0.686,
+     "lado": 1.8
+    },
+    "pluma": null,
+    "vigilantes": [
+     [
+      -43.47,
+      181.4,
+      0.936
+     ]
+    ],
+    "certeza": "aproximada",
+    "fuente": "Vano donde un camino de OSM o del croquis cruza la reja. Hojas, caseta y vigilantes ilustrativos."
+   }
+  ]
  },
  "excluidos": [
   {
@@ -17659,5 +17684,4855 @@
    "osm": "overture/cfd6f001-d7af-4aa8-a671-c35268908fde",
    "motivo": "Detección automática sin correspondencia en el croquis oficial ni en OSM; queda por confirmar en sitio."
   }
- ]
+ ],
+ "detalleFino": {
+  "nota": "Detalle de la EST: Edificio A con sus dos patios, frente de Gobierno, plaza, canchas y paso de la entrada.",
+  "cuerpoPropio": [
+   "edificio-a",
+   "edificio-b"
+  ],
+  "materiales": {
+   "acero": {
+    "nombre": "Estructura_oscura",
+    "color": "#434b5a",
+    "roughness": 0.7
+   },
+   "remate": {
+    "nombre": "Remate",
+    "color": "#dedcd5"
+   },
+   "panelBlanco": {
+    "nombre": "Panel_blanco",
+    "color": "#ecebe6"
+   },
+   "vidrio": {
+    "nombre": "Ventanas",
+    "color": "#5a6b76",
+    "roughness": 0.3
+   },
+   "posteBlanco": {
+    "nombre": "Columna_blanca",
+    "color": "#eceae4",
+    "roughness": 0.55
+   },
+   "lamina": {
+    "nombre": "Cubierta_lamina",
+    "color": "#c9cdcf",
+    "roughness": 0.45,
+    "metalness": 0.25
+   },
+   "blanco": {
+    "nombre": "Barandal_blanco",
+    "color": "#e8e8e4"
+   },
+   "concreto": {
+    "nombre": "Concreto",
+    "color": "#c9c6bc"
+   },
+   "negro": {
+    "nombre": "Letrero_negro",
+    "color": "#1f2022",
+    "roughness": 0.5
+   },
+   "metal": {
+    "nombre": "Tubo_metal",
+    "color": "#aeb3b6",
+    "roughness": 0.4,
+    "metalness": 0.4
+   },
+   "domo": {
+    "nombre": "Domo",
+    "color": "#dfe7ea",
+    "roughness": 0.3
+   },
+   "crema": {
+    "nombre": "Muro_crema",
+    "color": "#d8ceb8"
+   },
+   "marcoClaro": {
+    "nombre": "Herreria_clara",
+    "color": "#b9b2a2"
+   },
+   "rojo": {
+    "nombre": "Remate_rojo",
+    "color": "#8a3f3b"
+   },
+   "guinda": {
+    "nombre": "Piso_guinda",
+    "color": "#6d1f36"
+   },
+   "juntaTecho": {
+    "nombre": "Junta_azotea",
+    "color": "#5a2829"
+   },
+   "ventanal": {
+    "nombre": "Ventanas",
+    "color": "#7d929b",
+    "roughness": 0.2
+   },
+   "verdePunto": {
+    "nombre": "Punto_de_reunion",
+    "color": "#2f5f4d",
+    "sinSombra": true
+   },
+   "blancoPiso": {
+    "nombre": "Pintura_blanca",
+    "color": "#dedfda",
+    "sinSombra": true
+   },
+   "terracota": {
+    "nombre": "Piso_terracota",
+    "color": "#824543",
+    "sinSombra": true
+   },
+   "naranja": {
+    "nombre": "Circulo_cancha",
+    "color": "#8a5a52",
+    "sinSombra": true
+   },
+   "sombrilla": {
+    "nombre": "Sombrilla",
+    "color": "#b9c3cf"
+   },
+   "toldoVerde": {
+    "nombre": "Paso_techado_verde",
+    "color": "#4a5650",
+    "roughness": 0.6
+   },
+   "azotea_edificio-a": {
+    "nombre": "Azotea",
+    "color": "#8c393a",
+    "azotea": true
+   },
+   "azotea_edificio-b": {
+    "nombre": "Azotea",
+    "color": "#a38d87",
+    "azotea": true
+   }
+  },
+  "grupos": [
+   {
+    "id": "edificio-a-cuerpo",
+    "edificio": "edificio-a",
+    "clase": "observado",
+    "fuente": "Vista satelital de Google Maps, sólo para mirar, diciembre de 2026 · Fotos de la EST vistas en Bing Imágenes, sólo para mirar · huella del plano oficial · largo de los patios estimado",
+    "que": "Dos barras de cuatro niveles unidas al centro",
+    "zonas": [
+     "Z21",
+     "Z26",
+     "Z28",
+     "Z29",
+     "Z31",
+     "Z34"
+    ],
+    "marco": [
+     1.18581,
+     -2.90194,
+     0
+    ],
+    "piezas": [
+     [
+      "s",
+      "crema",
+      [
+       [
+        -42.41,
+        -17.31
+       ],
+       [
+        -47.15,
+        -9.78
+       ],
+       [
+        27.25,
+        37.01
+       ],
+       [
+        33.12,
+        27.7
+       ],
+       [
+        1.06,
+        7.49
+       ],
+       [
+        4.74,
+        1.65
+       ],
+       [
+        36.29,
+        21.55
+       ],
+       [
+        44.13,
+        9.11
+       ],
+       [
+        -29.21,
+        -37.13
+       ],
+       [
+        -36.46,
+        -25.62
+       ],
+       [
+        -9.05,
+        -8.34
+       ],
+       [
+        -14.49,
+        0.29
+       ]
+      ],
+      0,
+      13.6
+     ],
+     [
+      "s",
+      "azotea_edificio-a",
+      [
+       [
+        -42.41,
+        -17.31
+       ],
+       [
+        -47.15,
+        -9.78
+       ],
+       [
+        27.25,
+        37.01
+       ],
+       [
+        33.12,
+        27.7
+       ],
+       [
+        1.06,
+        7.49
+       ],
+       [
+        4.74,
+        1.65
+       ],
+       [
+        36.29,
+        21.55
+       ],
+       [
+        44.13,
+        9.11
+       ],
+       [
+        -29.21,
+        -37.13
+       ],
+       [
+        -36.46,
+        -25.62
+       ],
+       [
+        -9.05,
+        -8.34
+       ],
+       [
+        -14.49,
+        0.29
+       ]
+      ],
+      13.6,
+      0.05
+     ],
+     [
+      "k",
+      "rojo",
+      -42.41,
+      -17.31,
+      13.6,
+      -47.15,
+      -9.78,
+      13.6,
+      0.26,
+      0.6
+     ],
+     [
+      "k",
+      "rojo",
+      -47.15,
+      -9.78,
+      13.6,
+      27.25,
+      37.01,
+      13.6,
+      0.26,
+      0.6
+     ],
+     [
+      "k",
+      "rojo",
+      27.25,
+      37.01,
+      13.6,
+      33.12,
+      27.7,
+      13.6,
+      0.26,
+      0.6
+     ],
+     [
+      "k",
+      "rojo",
+      33.12,
+      27.7,
+      13.6,
+      1.06,
+      7.49,
+      13.6,
+      0.26,
+      0.6
+     ],
+     [
+      "k",
+      "rojo",
+      1.06,
+      7.49,
+      13.6,
+      4.74,
+      1.65,
+      13.6,
+      0.26,
+      0.6
+     ],
+     [
+      "k",
+      "rojo",
+      4.74,
+      1.65,
+      13.6,
+      36.29,
+      21.55,
+      13.6,
+      0.26,
+      0.6
+     ],
+     [
+      "k",
+      "rojo",
+      36.29,
+      21.55,
+      13.6,
+      44.13,
+      9.11,
+      13.6,
+      0.26,
+      0.6
+     ],
+     [
+      "k",
+      "rojo",
+      44.13,
+      9.11,
+      13.6,
+      -29.21,
+      -37.13,
+      13.6,
+      0.26,
+      0.6
+     ],
+     [
+      "k",
+      "rojo",
+      -29.21,
+      -37.13,
+      13.6,
+      -36.46,
+      -25.62,
+      13.6,
+      0.26,
+      0.6
+     ],
+     [
+      "k",
+      "rojo",
+      -36.46,
+      -25.62,
+      13.6,
+      -9.05,
+      -8.34,
+      13.6,
+      0.26,
+      0.6
+     ],
+     [
+      "k",
+      "rojo",
+      -9.05,
+      -8.34,
+      13.6,
+      -14.49,
+      0.29,
+      13.6,
+      0.26,
+      0.6
+     ],
+     [
+      "k",
+      "rojo",
+      -14.49,
+      0.29,
+      13.6,
+      -42.41,
+      -17.31,
+      13.6,
+      0.26,
+      0.6
+     ]
+    ]
+   },
+   {
+    "id": "edificio-a-fachada-1",
+    "edificio": "edificio-a",
+    "clase": "observado",
+    "fuente": "Fotos de la EST vistas en Bing Imágenes, sólo para mirar · la foto sólo muestra un lado",
+    "que": "Ventana corrida entre antepechos crema y remate rojo",
+    "zonas": [
+     "Z21",
+     "Z26",
+     "Z28",
+     "Z29",
+     "Z31",
+     "Z34"
+    ],
+    "marco": [
+     1.18581,
+     -2.90194,
+     -1.00829
+    ],
+    "piezas": [
+     [
+      "c",
+      "crema",
+      -12.42,
+      -45.14,
+      0,
+      8.9,
+      0.12,
+      13.6
+     ],
+     [
+      "c",
+      "crema",
+      -16.87,
+      -45.21,
+      0,
+      0.32,
+      0.3,
+      13.6
+     ],
+     [
+      "c",
+      "crema",
+      -7.97,
+      -45.21,
+      0,
+      0.32,
+      0.3,
+      13.6
+     ],
+     [
+      "c",
+      "crema",
+      -12.42,
+      -45.2,
+      3.1,
+      8.9,
+      0.26,
+      0.32,
+      [
+       1,
+       0,
+       4,
+       3.4
+      ]
+     ],
+     [
+      "l",
+      "remate",
+      -12.42,
+      -45.23,
+      3.02,
+      8.9,
+      0.12,
+      0.06,
+      [
+       1,
+       0,
+       4,
+       3.4
+      ]
+     ],
+     [
+      "c",
+      "crema",
+      -11.27,
+      42.82,
+      0,
+      11,
+      0.12,
+      13.6
+     ],
+     [
+      "c",
+      "crema",
+      -16.77,
+      42.89,
+      0,
+      0.32,
+      0.3,
+      13.6
+     ],
+     [
+      "c",
+      "crema",
+      -5.77,
+      42.89,
+      0,
+      0.32,
+      0.3,
+      13.6
+     ],
+     [
+      "c",
+      "crema",
+      -11.27,
+      42.88,
+      3.1,
+      11,
+      0.26,
+      0.32,
+      [
+       1,
+       0,
+       4,
+       3.4
+      ]
+     ],
+     [
+      "l",
+      "remate",
+      -11.27,
+      42.91,
+      3.02,
+      11,
+      0.12,
+      0.06,
+      [
+       1,
+       0,
+       4,
+       3.4
+      ]
+     ],
+     [
+      "c",
+      "crema",
+      -2.32,
+      4.92,
+      0,
+      6.9,
+      0.12,
+      13.6
+     ],
+     [
+      "c",
+      "crema",
+      -5.77,
+      4.99,
+      0,
+      0.32,
+      0.3,
+      13.6
+     ],
+     [
+      "c",
+      "crema",
+      1.13,
+      4.99,
+      0,
+      0.32,
+      0.3,
+      13.6
+     ],
+     [
+      "c",
+      "crema",
+      -2.32,
+      4.98,
+      3.1,
+      6.9,
+      0.26,
+      0.32,
+      [
+       1,
+       0,
+       4,
+       3.4
+      ]
+     ],
+     [
+      "l",
+      "remate",
+      -2.32,
+      5.01,
+      3.02,
+      6.9,
+      0.12,
+      0.06,
+      [
+       1,
+       0,
+       4,
+       3.4
+      ]
+     ],
+     [
+      "c",
+      "crema",
+      8.48,
+      42.22,
+      0,
+      14.7,
+      0.12,
+      13.6
+     ],
+     [
+      "c",
+      "crema",
+      1.13,
+      42.29,
+      0,
+      0.32,
+      0.3,
+      13.6
+     ],
+     [
+      "c",
+      "crema",
+      15.83,
+      42.29,
+      0,
+      0.32,
+      0.3,
+      13.6
+     ],
+     [
+      "c",
+      "crema",
+      8.48,
+      42.28,
+      3.1,
+      14.7,
+      0.26,
+      0.32,
+      [
+       1,
+       0,
+       4,
+       3.4
+      ]
+     ],
+     [
+      "l",
+      "remate",
+      8.48,
+      42.31,
+      3.02,
+      14.7,
+      0.12,
+      0.06,
+      [
+       1,
+       0,
+       4,
+       3.4
+      ]
+     ],
+     [
+      "c",
+      "crema",
+      9.03,
+      -44.54,
+      0,
+      13.6,
+      0.12,
+      13.6
+     ],
+     [
+      "c",
+      "crema",
+      2.23,
+      -44.61,
+      0,
+      0.32,
+      0.3,
+      13.6
+     ],
+     [
+      "c",
+      "crema",
+      15.83,
+      -44.61,
+      0,
+      0.32,
+      0.3,
+      13.6
+     ],
+     [
+      "c",
+      "crema",
+      9.03,
+      -44.6,
+      3.1,
+      13.6,
+      0.26,
+      0.32,
+      [
+       1,
+       0,
+       4,
+       3.4
+      ]
+     ],
+     [
+      "l",
+      "remate",
+      9.03,
+      -44.63,
+      3.02,
+      13.6,
+      0.12,
+      0.06,
+      [
+       1,
+       0,
+       4,
+       3.4
+      ]
+     ],
+     [
+      "c",
+      "crema",
+      -2.87,
+      -12.14,
+      0,
+      10.2,
+      0.12,
+      13.6
+     ],
+     [
+      "c",
+      "crema",
+      -7.97,
+      -12.21,
+      0,
+      0.32,
+      0.3,
+      13.6
+     ],
+     [
+      "c",
+      "crema",
+      2.23,
+      -12.21,
+      0,
+      0.32,
+      0.3,
+      13.6
+     ],
+     [
+      "c",
+      "crema",
+      -2.87,
+      -12.2,
+      3.1,
+      10.2,
+      0.26,
+      0.32,
+      [
+       1,
+       0,
+       4,
+       3.4
+      ]
+     ],
+     [
+      "l",
+      "remate",
+      -2.87,
+      -12.23,
+      3.02,
+      10.2,
+      0.12,
+      0.06,
+      [
+       1,
+       0,
+       4,
+       3.4
+      ]
+     ]
+    ]
+   },
+   {
+    "id": "edificio-a-fachada-2",
+    "edificio": "edificio-a",
+    "clase": "observado",
+    "fuente": "Fotos de la EST vistas en Bing Imágenes, sólo para mirar · la foto sólo muestra un lado",
+    "que": "Ventana corrida entre antepechos crema y remate rojo",
+    "zonas": [
+     "Z21",
+     "Z22",
+     "Z23",
+     "Z26",
+     "Z27",
+     "Z28",
+     "Z29",
+     "Z31",
+     "Z32",
+     "Z33",
+     "Z34"
+    ],
+    "marco": [
+     1.18581,
+     -2.90194,
+     0.56137
+    ],
+    "piezas": [
+     [
+      "q",
+      "crema",
+      -1.18,
+      16.86,
+      0.12,
+      87.9,
+      0.88,
+      1,
+      [
+       1,
+       0,
+       4,
+       3.4
+      ]
+     ],
+     [
+      "q",
+      "vidrio",
+      -1.18,
+      16.86,
+      1,
+      87.9,
+      2.08,
+      1,
+      [
+       1,
+       0,
+       4,
+       3.4
+      ]
+     ],
+     [
+      "l",
+      "marcoClaro",
+      -1.18,
+      16.87,
+      0.96,
+      87.9,
+      0.1,
+      0.08,
+      [
+       1,
+       0,
+       4,
+       3.4
+      ]
+     ],
+     [
+      "l",
+      "crema",
+      -1.18,
+      16.89,
+      3.08,
+      87.9,
+      0.14,
+      0.1,
+      [
+       1,
+       0,
+       4,
+       3.4
+      ]
+     ],
+     [
+      "l",
+      "marcoClaro",
+      -1.18,
+      16.9,
+      3.18,
+      87.9,
+      0.16,
+      0.32,
+      [
+       1,
+       0,
+       4,
+       3.4
+      ]
+     ],
+     [
+      "q",
+      "marcoClaro",
+      -43.97,
+      16.9,
+      0.12,
+      0.07,
+      2.96,
+      1,
+      [
+       75,
+       1.16,
+       4,
+       3.4
+      ]
+     ],
+     [
+      "q",
+      "marcoClaro",
+      -1.18,
+      16.89,
+      2.12,
+      87.9,
+      0.05,
+      1,
+      [
+       1,
+       0,
+       4,
+       3.4
+      ]
+     ],
+     [
+      "c",
+      "marcoClaro",
+      -45.13,
+      16.96,
+      0,
+      0.4,
+      0.4,
+      13.6,
+      [
+       20,
+       4.63
+      ]
+     ],
+     [
+      "q",
+      "crema",
+      23.84,
+      5.76,
+      0.12,
+      37.9,
+      0.88,
+      -1,
+      [
+       1,
+       0,
+       4,
+       3.4
+      ]
+     ],
+     [
+      "q",
+      "vidrio",
+      23.84,
+      5.76,
+      1,
+      37.9,
+      2.08,
+      -1,
+      [
+       1,
+       0,
+       4,
+       3.4
+      ]
+     ],
+     [
+      "l",
+      "marcoClaro",
+      23.84,
+      5.75,
+      0.96,
+      37.9,
+      0.1,
+      0.08,
+      [
+       1,
+       0,
+       4,
+       3.4
+      ]
+     ],
+     [
+      "l",
+      "crema",
+      23.84,
+      5.73,
+      3.08,
+      37.9,
+      0.14,
+      0.1,
+      [
+       1,
+       0,
+       4,
+       3.4
+      ]
+     ],
+     [
+      "l",
+      "marcoClaro",
+      23.84,
+      5.72,
+      3.18,
+      37.9,
+      0.16,
+      0.32,
+      [
+       1,
+       0,
+       4,
+       3.4
+      ]
+     ],
+     [
+      "q",
+      "marcoClaro",
+      6.07,
+      5.72,
+      0.12,
+      0.07,
+      2.96,
+      -1,
+      [
+       31,
+       1.18,
+       4,
+       3.4
+      ]
+     ],
+     [
+      "q",
+      "marcoClaro",
+      23.84,
+      5.73,
+      2.12,
+      37.9,
+      0.05,
+      -1,
+      [
+       1,
+       0,
+       4,
+       3.4
+      ]
+     ],
+     [
+      "c",
+      "marcoClaro",
+      4.89,
+      5.66,
+      0,
+      0.4,
+      0.4,
+      13.6,
+      [
+       9,
+       4.74
+      ]
+     ],
+     [
+      "q",
+      "crema",
+      23.54,
+      -1.06,
+      0.12,
+      37.3,
+      0.88,
+      1,
+      [
+       1,
+       0,
+       4,
+       3.4
+      ]
+     ],
+     [
+      "q",
+      "vidrio",
+      23.54,
+      -1.06,
+      1,
+      37.3,
+      2.08,
+      1,
+      [
+       1,
+       0,
+       4,
+       3.4
+      ]
+     ],
+     [
+      "l",
+      "marcoClaro",
+      23.54,
+      -1.05,
+      0.96,
+      37.3,
+      0.1,
+      0.08,
+      [
+       1,
+       0,
+       4,
+       3.4
+      ]
+     ],
+     [
+      "l",
+      "crema",
+      23.54,
+      -1.03,
+      3.08,
+      37.3,
+      0.14,
+      0.1,
+      [
+       1,
+       0,
+       4,
+       3.4
+      ]
+     ],
+     [
+      "l",
+      "marcoClaro",
+      23.54,
+      -1.02,
+      3.18,
+      37.3,
+      0.16,
+      0.32,
+      [
+       1,
+       0,
+       4,
+       3.4
+      ]
+     ],
+     [
+      "q",
+      "marcoClaro",
+      6.06,
+      -1.03,
+      0.12,
+      0.07,
+      2.96,
+      1,
+      [
+       31,
+       1.17,
+       4,
+       3.4
+      ]
+     ],
+     [
+      "q",
+      "marcoClaro",
+      23.54,
+      -1.03,
+      2.12,
+      37.3,
+      0.05,
+      1,
+      [
+       1,
+       0,
+       4,
+       3.4
+      ]
+     ],
+     [
+      "c",
+      "marcoClaro",
+      4.89,
+      -0.96,
+      0,
+      0.4,
+      0.4,
+      13.6,
+      [
+       9,
+       4.66
+      ]
+     ],
+     [
+      "q",
+      "crema",
+      -1.14,
+      -15.87,
+      0.12,
+      86.7,
+      0.88,
+      -1,
+      [
+       1,
+       0,
+       4,
+       3.4
+      ]
+     ],
+     [
+      "q",
+      "vidrio",
+      -1.14,
+      -15.87,
+      1,
+      86.7,
+      2.08,
+      -1,
+      [
+       1,
+       0,
+       4,
+       3.4
+      ]
+     ],
+     [
+      "l",
+      "marcoClaro",
+      -1.14,
+      -15.88,
+      0.96,
+      86.7,
+      0.1,
+      0.08,
+      [
+       1,
+       0,
+       4,
+       3.4
+      ]
+     ],
+     [
+      "l",
+      "crema",
+      -1.14,
+      -15.9,
+      3.08,
+      86.7,
+      0.14,
+      0.1,
+      [
+       1,
+       0,
+       4,
+       3.4
+      ]
+     ],
+     [
+      "l",
+      "marcoClaro",
+      -1.14,
+      -15.91,
+      3.18,
+      86.7,
+      0.16,
+      0.32,
+      [
+       1,
+       0,
+       4,
+       3.4
+      ]
+     ],
+     [
+      "q",
+      "marcoClaro",
+      -43.35,
+      -15.9,
+      0.12,
+      0.07,
+      2.96,
+      -1,
+      [
+       75,
+       1.14,
+       4,
+       3.4
+      ]
+     ],
+     [
+      "q",
+      "marcoClaro",
+      -1.14,
+      -15.9,
+      2.12,
+      86.7,
+      0.05,
+      -1,
+      [
+       1,
+       0,
+       4,
+       3.4
+      ]
+     ],
+     [
+      "c",
+      "marcoClaro",
+      -44.49,
+      -15.97,
+      0,
+      0.4,
+      0.4,
+      13.6,
+      [
+       20,
+       4.56
+      ]
+     ],
+     [
+      "q",
+      "crema",
+      -28.3,
+      -2.22,
+      0.12,
+      32.4,
+      0.88,
+      1,
+      [
+       1,
+       0,
+       4,
+       3.4
+      ]
+     ],
+     [
+      "q",
+      "vidrio",
+      -28.3,
+      -2.22,
+      1,
+      32.4,
+      2.08,
+      1,
+      [
+       1,
+       0,
+       4,
+       3.4
+      ]
+     ],
+     [
+      "l",
+      "marcoClaro",
+      -28.3,
+      -2.21,
+      0.96,
+      32.4,
+      0.1,
+      0.08,
+      [
+       1,
+       0,
+       4,
+       3.4
+      ]
+     ],
+     [
+      "l",
+      "crema",
+      -28.3,
+      -2.19,
+      3.08,
+      32.4,
+      0.14,
+      0.1,
+      [
+       1,
+       0,
+       4,
+       3.4
+      ]
+     ],
+     [
+      "l",
+      "marcoClaro",
+      -28.3,
+      -2.18,
+      3.18,
+      32.4,
+      0.16,
+      0.32,
+      [
+       1,
+       0,
+       4,
+       3.4
+      ]
+     ],
+     [
+      "q",
+      "marcoClaro",
+      -43.35,
+      -2.19,
+      0.12,
+      0.07,
+      2.96,
+      1,
+      [
+       27,
+       1.16,
+       4,
+       3.4
+      ]
+     ],
+     [
+      "q",
+      "marcoClaro",
+      -28.3,
+      -2.19,
+      2.12,
+      32.4,
+      0.05,
+      1,
+      [
+       1,
+       0,
+       4,
+       3.4
+      ]
+     ],
+     [
+      "c",
+      "marcoClaro",
+      -44.5,
+      -2.12,
+      0,
+      0.4,
+      0.4,
+      13.6,
+      [
+       8,
+       4.63
+      ]
+     ],
+     [
+      "q",
+      "crema",
+      -28.62,
+      7.9,
+      0.12,
+      33,
+      0.88,
+      -1,
+      [
+       1,
+       0,
+       4,
+       3.4
+      ]
+     ],
+     [
+      "q",
+      "vidrio",
+      -28.62,
+      7.9,
+      1,
+      33,
+      2.08,
+      -1,
+      [
+       1,
+       0,
+       4,
+       3.4
+      ]
+     ],
+     [
+      "l",
+      "marcoClaro",
+      -28.62,
+      7.89,
+      0.96,
+      33,
+      0.1,
+      0.08,
+      [
+       1,
+       0,
+       4,
+       3.4
+      ]
+     ],
+     [
+      "l",
+      "crema",
+      -28.62,
+      7.87,
+      3.08,
+      33,
+      0.14,
+      0.1,
+      [
+       1,
+       0,
+       4,
+       3.4
+      ]
+     ],
+     [
+      "l",
+      "marcoClaro",
+      -28.62,
+      7.86,
+      3.18,
+      33,
+      0.16,
+      0.32,
+      [
+       1,
+       0,
+       4,
+       3.4
+      ]
+     ],
+     [
+      "q",
+      "marcoClaro",
+      -43.94,
+      7.86,
+      0.12,
+      0.07,
+      2.96,
+      -1,
+      [
+       27,
+       1.18,
+       4,
+       3.4
+      ]
+     ],
+     [
+      "q",
+      "marcoClaro",
+      -28.62,
+      7.87,
+      2.12,
+      33,
+      0.05,
+      -1,
+      [
+       1,
+       0,
+       4,
+       3.4
+      ]
+     ],
+     [
+      "c",
+      "marcoClaro",
+      -45.12,
+      7.8,
+      0,
+      0.4,
+      0.4,
+      13.6,
+      [
+       8,
+       4.71
+      ]
+     ]
+    ]
+   },
+   {
+    "id": "edificio-a-patios",
+    "edificio": "edificio-a",
+    "clase": "observado",
+    "fuente": "Vista satelital de Google Maps, sólo para mirar, diciembre de 2026 · medidas estimadas",
+    "que": "Escaleras que cruzan los dos patios",
+    "zonas": [
+     "Z27",
+     "Z29",
+     "Z34"
+    ],
+    "marco": [
+     -28.52954,
+     -40.34754,
+     0.56251
+    ],
+    "piezas": [
+     [
+      "c",
+      "crema",
+      17.6,
+      18.7,
+      0,
+      5.4,
+      10.2,
+      14.8
+     ],
+     [
+      "c",
+      "rojo",
+      17.6,
+      18.7,
+      14.8,
+      5.8,
+      10.6,
+      0.2
+     ],
+     [
+      "c",
+      "vidrio",
+      14.88,
+      18.7,
+      1.2,
+      0.06,
+      8.2,
+      1.4,
+      [
+       1,
+       0,
+       4,
+       3.4
+      ]
+     ],
+     [
+      "c",
+      "vidrio",
+      20.32,
+      18.7,
+      1.2,
+      0.06,
+      8.2,
+      1.4,
+      [
+       1,
+       0,
+       4,
+       3.4
+      ]
+     ],
+     [
+      "c",
+      "crema",
+      66.5,
+      18.15,
+      0,
+      5.4,
+      6.9,
+      14.8
+     ],
+     [
+      "c",
+      "rojo",
+      66.5,
+      18.15,
+      14.8,
+      5.8,
+      7.3,
+      0.2
+     ],
+     [
+      "c",
+      "vidrio",
+      63.78,
+      18.15,
+      1.2,
+      0.06,
+      4.9,
+      1.4,
+      [
+       1,
+       0,
+       4,
+       3.4
+      ]
+     ],
+     [
+      "c",
+      "vidrio",
+      69.22,
+      18.15,
+      1.2,
+      0.06,
+      4.9,
+      1.4,
+      [
+       1,
+       0,
+       4,
+       3.4
+      ]
+     ]
+    ]
+   },
+   {
+    "id": "edificio-a-azotea",
+    "edificio": "edificio-a",
+    "clase": "observado",
+    "fuente": "Vista satelital de Google Maps, sólo para mirar, diciembre de 2026 · medidas estimadas",
+    "que": "Juntas de la azotea roja, tinacos en fila y equipos",
+    "zonas": [
+     "Z27",
+     "Z28",
+     "Z33",
+     "Z34"
+    ],
+    "marco": [
+     -28.52954,
+     -40.34754,
+     0.56251
+    ],
+    "piezas": [
+     [
+      "c",
+      "juntaTecho",
+      33,
+      7,
+      13.66,
+      0.3,
+      13,
+      0.14,
+      [
+       2,
+       17
+      ]
+     ],
+     [
+      "c",
+      "juntaTecho",
+      33,
+      28,
+      13.66,
+      0.3,
+      8,
+      0.14,
+      [
+       2,
+       17
+      ]
+     ],
+     [
+      "t",
+      "negro",
+      41,
+      16.4,
+      13.7,
+      0.6,
+      0.6,
+      1.3,
+      10,
+      [
+       1,
+       0,
+       1,
+       0,
+       5,
+       1.6
+      ]
+     ],
+     [
+      "c",
+      "panelBlanco",
+      4,
+      28,
+      13.66,
+      1.1,
+      5,
+      1,
+      [
+       1,
+       0
+      ]
+     ],
+     [
+      "c",
+      "panelBlanco",
+      60,
+      6,
+      13.66,
+      3,
+      2.2,
+      1,
+      [
+       2,
+       14
+      ]
+     ]
+    ]
+   },
+   {
+    "id": "edificio-b-cuerpo",
+    "edificio": "edificio-b",
+    "clase": "analogia",
+    "fuente": "Color supuesto como el del Edificio A · huella de OpenStreetMap",
+    "que": "Cuerpo de cuatro niveles",
+    "zonas": [
+     "Z16",
+     "Z17",
+     "Z18",
+     "Z21",
+     "Z22",
+     "Z23"
+    ],
+    "marco": [
+     32.46915,
+     -24.14841,
+     0
+    ],
+    "piezas": [
+     [
+      "s",
+      "crema",
+      [
+       [
+        2.53,
+        -12.82
+       ],
+       [
+        -12.73,
+        -21.48
+       ],
+       [
+        -22.83,
+        -3.68
+       ],
+       [
+        20.33,
+        20.81
+       ],
+       [
+        26.31,
+        10.27
+       ],
+       [
+        -1.58,
+        -5.57
+       ]
+      ],
+      0,
+      13.6
+     ],
+     [
+      "s",
+      "azotea_edificio-b",
+      [
+       [
+        2.53,
+        -12.82
+       ],
+       [
+        -12.73,
+        -21.48
+       ],
+       [
+        -22.83,
+        -3.68
+       ],
+       [
+        20.33,
+        20.81
+       ],
+       [
+        26.31,
+        10.27
+       ],
+       [
+        -1.58,
+        -5.57
+       ]
+      ],
+      13.6,
+      0.05
+     ],
+     [
+      "k",
+      "crema",
+      2.53,
+      -12.82,
+      13.6,
+      -12.73,
+      -21.48,
+      13.6,
+      0.26,
+      0.6
+     ],
+     [
+      "k",
+      "crema",
+      -12.73,
+      -21.48,
+      13.6,
+      -22.83,
+      -3.68,
+      13.6,
+      0.26,
+      0.6
+     ],
+     [
+      "k",
+      "crema",
+      -22.83,
+      -3.68,
+      13.6,
+      20.33,
+      20.81,
+      13.6,
+      0.26,
+      0.6
+     ],
+     [
+      "k",
+      "crema",
+      20.33,
+      20.81,
+      13.6,
+      26.31,
+      10.27,
+      13.6,
+      0.26,
+      0.6
+     ],
+     [
+      "k",
+      "crema",
+      26.31,
+      10.27,
+      13.6,
+      -1.58,
+      -5.57,
+      13.6,
+      0.26,
+      0.6
+     ],
+     [
+      "k",
+      "crema",
+      -1.58,
+      -5.57,
+      13.6,
+      2.53,
+      -12.82,
+      13.6,
+      0.26,
+      0.6
+     ]
+    ]
+   },
+   {
+    "id": "edificio-b-fachada-1",
+    "edificio": "edificio-b",
+    "clase": "analogia",
+    "fuente": "Color supuesto como el del Edificio A · huella de OpenStreetMap",
+    "que": "Ventana corrida entre antepechos crema",
+    "zonas": [
+     "Z16",
+     "Z17",
+     "Z18",
+     "Z21",
+     "Z22",
+     "Z23"
+    ],
+    "marco": [
+     32.46915,
+     -24.14841,
+     0.51618
+    ],
+    "piezas": [
+     [
+      "q",
+      "crema",
+      -12.9,
+      -12.44,
+      0.12,
+      17.55,
+      0.88,
+      -1,
+      [
+       1,
+       0,
+       4,
+       3.4
+      ]
+     ],
+     [
+      "q",
+      "vidrio",
+      -12.9,
+      -12.44,
+      1,
+      17.55,
+      2.08,
+      -1,
+      [
+       1,
+       0,
+       4,
+       3.4
+      ]
+     ],
+     [
+      "l",
+      "marcoClaro",
+      -12.9,
+      -12.45,
+      0.96,
+      17.55,
+      0.1,
+      0.08,
+      [
+       1,
+       0,
+       4,
+       3.4
+      ]
+     ],
+     [
+      "l",
+      "crema",
+      -12.9,
+      -12.47,
+      3.08,
+      17.55,
+      0.14,
+      0.1,
+      [
+       1,
+       0,
+       4,
+       3.4
+      ]
+     ],
+     [
+      "l",
+      "marcoClaro",
+      -12.9,
+      -12.48,
+      3.18,
+      17.55,
+      0.16,
+      0.32,
+      [
+       1,
+       0,
+       4,
+       3.4
+      ]
+     ],
+     [
+      "q",
+      "marcoClaro",
+      -20.58,
+      -12.48,
+      0.12,
+      0.07,
+      2.96,
+      -1,
+      [
+       15,
+       1.1,
+       4,
+       3.4
+      ]
+     ],
+     [
+      "q",
+      "marcoClaro",
+      -12.9,
+      -12.47,
+      2.12,
+      17.55,
+      0.05,
+      -1,
+      [
+       1,
+       0,
+       4,
+       3.4
+      ]
+     ],
+     [
+      "c",
+      "marcoClaro",
+      -21.67,
+      -12.54,
+      0,
+      0.4,
+      0.4,
+      13.6,
+      [
+       5,
+       4.39
+      ]
+     ],
+     [
+      "q",
+      "crema",
+      3.14,
+      8.1,
+      0.12,
+      49.62,
+      0.88,
+      1,
+      [
+       1,
+       0,
+       4,
+       3.4
+      ]
+     ],
+     [
+      "q",
+      "vidrio",
+      3.14,
+      8.1,
+      1,
+      49.62,
+      2.08,
+      1,
+      [
+       1,
+       0,
+       4,
+       3.4
+      ]
+     ],
+     [
+      "l",
+      "marcoClaro",
+      3.14,
+      8.11,
+      0.96,
+      49.62,
+      0.1,
+      0.08,
+      [
+       1,
+       0,
+       4,
+       3.4
+      ]
+     ],
+     [
+      "l",
+      "crema",
+      3.14,
+      8.13,
+      3.08,
+      49.62,
+      0.14,
+      0.1,
+      [
+       1,
+       0,
+       4,
+       3.4
+      ]
+     ],
+     [
+      "l",
+      "marcoClaro",
+      3.14,
+      8.14,
+      3.18,
+      49.62,
+      0.16,
+      0.32,
+      [
+       1,
+       0,
+       4,
+       3.4
+      ]
+     ],
+     [
+      "q",
+      "marcoClaro",
+      -20.54,
+      8.14,
+      0.12,
+      0.07,
+      2.96,
+      1,
+      [
+       43,
+       1.13,
+       4,
+       3.4
+      ]
+     ],
+     [
+      "q",
+      "marcoClaro",
+      3.14,
+      8.13,
+      2.12,
+      49.62,
+      0.05,
+      1,
+      [
+       1,
+       0,
+       4,
+       3.4
+      ]
+     ],
+     [
+      "c",
+      "marcoClaro",
+      -21.67,
+      8.2,
+      0,
+      0.4,
+      0.4,
+      13.6,
+      [
+       12,
+       4.51
+      ]
+     ],
+     [
+      "q",
+      "crema",
+      11.91,
+      -4.1,
+      0.12,
+      32.07,
+      0.88,
+      -1,
+      [
+       1,
+       0,
+       4,
+       3.4
+      ]
+     ],
+     [
+      "q",
+      "vidrio",
+      11.91,
+      -4.1,
+      1,
+      32.07,
+      2.08,
+      -1,
+      [
+       1,
+       0,
+       4,
+       3.4
+      ]
+     ],
+     [
+      "l",
+      "marcoClaro",
+      11.91,
+      -4.11,
+      0.96,
+      32.07,
+      0.1,
+      0.08,
+      [
+       1,
+       0,
+       4,
+       3.4
+      ]
+     ],
+     [
+      "l",
+      "crema",
+      11.91,
+      -4.13,
+      3.08,
+      32.07,
+      0.14,
+      0.1,
+      [
+       1,
+       0,
+       4,
+       3.4
+      ]
+     ],
+     [
+      "l",
+      "marcoClaro",
+      11.91,
+      -4.14,
+      3.18,
+      32.07,
+      0.16,
+      0.32,
+      [
+       1,
+       0,
+       4,
+       3.4
+      ]
+     ],
+     [
+      "q",
+      "marcoClaro",
+      -2.98,
+      -4.14,
+      0.12,
+      0.07,
+      2.96,
+      -1,
+      [
+       27,
+       1.15,
+       4,
+       3.4
+      ]
+     ],
+     [
+      "q",
+      "marcoClaro",
+      11.91,
+      -4.13,
+      2.12,
+      32.07,
+      0.05,
+      -1,
+      [
+       1,
+       0,
+       4,
+       3.4
+      ]
+     ],
+     [
+      "c",
+      "marcoClaro",
+      -4.12,
+      -4.2,
+      0,
+      0.4,
+      0.4,
+      13.6,
+      [
+       8,
+       4.58
+      ]
+     ]
+    ]
+   },
+   {
+    "id": "edificio-b-fachada-2",
+    "edificio": "edificio-b",
+    "clase": "analogia",
+    "fuente": "Color supuesto como el del Edificio A · huella de OpenStreetMap",
+    "que": "Ventana corrida entre antepechos crema",
+    "zonas": [
+     "Z16",
+     "Z17",
+     "Z18",
+     "Z21",
+     "Z22",
+     "Z23"
+    ],
+    "marco": [
+     32.46915,
+     -24.14841,
+     -1.05468
+    ],
+    "piezas": [
+     [
+      "q",
+      "crema",
+      2.17,
+      -21.71,
+      0.12,
+      20.47,
+      0.88,
+      -1,
+      [
+       1,
+       0,
+       4,
+       3.4
+      ]
+     ],
+     [
+      "q",
+      "vidrio",
+      2.17,
+      -21.71,
+      1,
+      20.47,
+      2.08,
+      -1,
+      [
+       1,
+       0,
+       4,
+       3.4
+      ]
+     ],
+     [
+      "l",
+      "marcoClaro",
+      2.17,
+      -21.72,
+      0.96,
+      20.47,
+      0.1,
+      0.08,
+      [
+       1,
+       0,
+       4,
+       3.4
+      ]
+     ],
+     [
+      "l",
+      "crema",
+      2.17,
+      -21.74,
+      3.08,
+      20.47,
+      0.14,
+      0.1,
+      [
+       1,
+       0,
+       4,
+       3.4
+      ]
+     ],
+     [
+      "l",
+      "marcoClaro",
+      2.17,
+      -21.75,
+      3.18,
+      20.47,
+      0.16,
+      0.32,
+      [
+       1,
+       0,
+       4,
+       3.4
+      ]
+     ],
+     [
+      "q",
+      "marcoClaro",
+      -6.79,
+      -21.75,
+      0.12,
+      0.07,
+      2.96,
+      -1,
+      [
+       15,
+       1.28,
+       4,
+       3.4
+      ]
+     ],
+     [
+      "q",
+      "marcoClaro",
+      2.17,
+      -21.74,
+      2.12,
+      20.47,
+      0.05,
+      -1,
+      [
+       1,
+       0,
+       4,
+       3.4
+      ]
+     ],
+     [
+      "c",
+      "marcoClaro",
+      -8.06,
+      -21.81,
+      0,
+      0.4,
+      0.4,
+      13.6,
+      [
+       5,
+       5.12
+      ]
+     ],
+     [
+      "c",
+      "crema",
+      -2.01,
+      27.98,
+      0,
+      12.12,
+      0.12,
+      13.6
+     ],
+     [
+      "c",
+      "crema",
+      -8.06,
+      28.05,
+      0,
+      0.32,
+      0.3,
+      13.6
+     ],
+     [
+      "c",
+      "crema",
+      4.05,
+      28.05,
+      0,
+      0.32,
+      0.3,
+      13.6
+     ],
+     [
+      "c",
+      "crema",
+      -2.01,
+      28.04,
+      3.1,
+      12.12,
+      0.26,
+      0.32,
+      [
+       1,
+       0,
+       4,
+       3.4
+      ]
+     ],
+     [
+      "l",
+      "remate",
+      -2.01,
+      28.07,
+      3.02,
+      12.12,
+      0.12,
+      0.06,
+      [
+       1,
+       0,
+       4,
+       3.4
+      ]
+     ],
+     [
+      "c",
+      "crema",
+      8.23,
+      -4.09,
+      0,
+      8.33,
+      0.12,
+      13.6
+     ],
+     [
+      "c",
+      "crema",
+      4.07,
+      -4.02,
+      0,
+      0.32,
+      0.3,
+      13.6
+     ],
+     [
+      "c",
+      "crema",
+      12.4,
+      -4.02,
+      0,
+      0.32,
+      0.3,
+      13.6
+     ],
+     [
+      "c",
+      "crema",
+      8.23,
+      -4.03,
+      3.1,
+      8.33,
+      0.26,
+      0.32,
+      [
+       1,
+       0,
+       4,
+       3.4
+      ]
+     ],
+     [
+      "l",
+      "remate",
+      8.23,
+      -4,
+      3.02,
+      8.33,
+      0.12,
+      0.06,
+      [
+       1,
+       0,
+       4,
+       3.4
+      ]
+     ]
+    ]
+   },
+   {
+    "id": "edificio-b-azotea",
+    "edificio": "edificio-b",
+    "clase": "observado",
+    "fuente": "Vista satelital de Google Maps, sólo para mirar, diciembre de 2026 · medidas estimadas",
+    "que": "Equipos claros en la azotea",
+    "zonas": [
+     "Z22",
+     "Z23"
+    ],
+    "marco": [
+     19.74,
+     -45.63,
+     0.51612
+    ],
+    "piezas": [
+     [
+      "c",
+      "panelBlanco",
+      3,
+      2.6,
+      13.66,
+      2,
+      2,
+      1.5,
+      [
+       2,
+       3
+      ]
+     ],
+     [
+      "c",
+      "concreto",
+      27,
+      12,
+      13.66,
+      3,
+      2.4,
+      1.2
+     ],
+     [
+      "c",
+      "lamina",
+      33,
+      13.6,
+      13.66,
+      1.6,
+      1.6,
+      0.7,
+      [
+       2,
+       5
+      ]
+     ]
+    ]
+   },
+   {
+    "id": "gobierno-frente",
+    "edificio": "gobierno",
+    "clase": "observado",
+    "fuente": "Fotos de la EST vistas en Bing Imágenes, sólo para mirar · medidas estimadas",
+    "que": "Franja guinda con ventanal al centro y planta baja de cristal remetida entre columnas",
+    "zonas": [
+     "Z33",
+     "Z38",
+     "Z43"
+    ],
+    "marco": [
+     -16.33,
+     24,
+     0.53593
+    ],
+    "piezas": [
+     [
+      "c",
+      "guinda",
+      -0.3,
+      4.3,
+      3.3,
+      0.5,
+      8.6,
+      3.9
+     ],
+     [
+      "c",
+      "guinda",
+      -0.3,
+      27.02,
+      3.3,
+      0.5,
+      8.43,
+      3.9
+     ],
+     [
+      "c",
+      "guinda",
+      -0.3,
+      15.7,
+      3.3,
+      0.5,
+      14.2,
+      0.75
+     ],
+     [
+      "c",
+      "guinda",
+      -0.3,
+      15.7,
+      6.45,
+      0.5,
+      14.2,
+      0.75
+     ],
+     [
+      "c",
+      "ventanal",
+      -0.22,
+      15.7,
+      4.05,
+      0.16,
+      14.2,
+      2.4
+     ],
+     [
+      "c",
+      "posteBlanco",
+      -0.34,
+      8.6,
+      4.05,
+      0.14,
+      0.09,
+      2.4,
+      [
+       1,
+       0,
+       1,
+       0,
+       13,
+       1.18
+      ]
+     ],
+     [
+      "c",
+      "posteBlanco",
+      -0.34,
+      15.7,
+      4.05,
+      0.14,
+      14.2,
+      0.09,
+      [
+       1,
+       0,
+       3,
+       1.15
+      ]
+     ],
+     [
+      "c",
+      "ventanal",
+      -0.22,
+      15.62,
+      0.25,
+      0.1,
+      30.23,
+      2.9
+     ],
+     [
+      "c",
+      "acero",
+      -0.3,
+      0.9,
+      0.2,
+      0.08,
+      0.07,
+      3,
+      [
+       1,
+       0,
+       1,
+       0,
+       20,
+       1.55
+      ]
+     ],
+     [
+      "c",
+      "concreto",
+      -1.1,
+      15.62,
+      0,
+      2.2,
+      31.23,
+      0.16
+     ],
+     [
+      "c",
+      "panelBlanco",
+      -0.5,
+      0.6,
+      0,
+      0.5,
+      0.6,
+      3.3,
+      [
+       1,
+       0,
+       1,
+       0,
+       6,
+       6.01
+      ]
+     ]
+    ]
+   },
+   {
+    "id": "gobierno-rotulos",
+    "edificio": "gobierno",
+    "clase": "observado",
+    "fuente": "Fotos de la EST vistas en Bing Imágenes, sólo para mirar · sin copiar los emblemas · medidas estimadas",
+    "que": "Rótulos blancos del Instituto y de la Escuela, y letras EST e IPN en la plaza",
+    "zonas": [
+     "Z33",
+     "Z38"
+    ],
+    "marco": [
+     -16.33,
+     24,
+     0.53593
+    ],
+    "piezas": [
+     [
+      "r",
+      "INSTITUTO",
+      -0.57,
+      5.4,
+      5.9,
+      4.4,
+      0.6,
+      3.14,
+      "#f3f1ec"
+     ],
+     [
+      "r",
+      "POLITÉCNICO",
+      -0.57,
+      5.4,
+      5.18,
+      4.4,
+      0.6,
+      3.14,
+      "#f3f1ec"
+     ],
+     [
+      "r",
+      "NACIONAL",
+      -0.57,
+      5.4,
+      4.46,
+      4.4,
+      0.6,
+      3.14,
+      "#f3f1ec"
+     ],
+     [
+      "c",
+      "panelBlanco",
+      -0.57,
+      2.85,
+      4.15,
+      0.05,
+      0.07,
+      2.2
+     ],
+     [
+      "r",
+      "ESCUELA",
+      -0.57,
+      28.2,
+      5.9,
+      4.4,
+      0.6,
+      3.14,
+      "#f3f1ec"
+     ],
+     [
+      "r",
+      "SUPERIOR DE",
+      -0.57,
+      28.2,
+      5.18,
+      4.4,
+      0.6,
+      3.14,
+      "#f3f1ec"
+     ],
+     [
+      "r",
+      "TURISMO",
+      -0.57,
+      28.2,
+      4.46,
+      4.4,
+      0.6,
+      3.14,
+      "#f3f1ec"
+     ],
+     [
+      "c",
+      "panelBlanco",
+      -0.57,
+      25.7,
+      4.15,
+      0.05,
+      0.07,
+      2.2
+     ],
+     [
+      "c",
+      "blanco",
+      -5,
+      6.5,
+      0.1,
+      0.4,
+      0.32,
+      1.8
+     ],
+     [
+      "c",
+      "blanco",
+      -5,
+      6.89,
+      0.1,
+      0.4,
+      1.1,
+      0.32
+     ],
+     [
+      "c",
+      "blanco",
+      -5,
+      6.83,
+      0.84,
+      0.4,
+      0.98,
+      0.32
+     ],
+     [
+      "c",
+      "blanco",
+      -5,
+      6.89,
+      1.58,
+      0.4,
+      1.1,
+      0.32
+     ],
+     [
+      "c",
+      "blanco",
+      -5,
+      8.34,
+      0.1,
+      0.4,
+      1.1,
+      0.32
+     ],
+     [
+      "c",
+      "blanco",
+      -5,
+      8.73,
+      0.1,
+      0.4,
+      0.32,
+      1.06
+     ],
+     [
+      "c",
+      "blanco",
+      -5,
+      8.34,
+      0.84,
+      0.4,
+      1.1,
+      0.32
+     ],
+     [
+      "c",
+      "blanco",
+      -5,
+      7.95,
+      0.84,
+      0.4,
+      0.32,
+      1.06
+     ],
+     [
+      "c",
+      "blanco",
+      -5,
+      8.34,
+      1.58,
+      0.4,
+      1.1,
+      0.32
+     ],
+     [
+      "c",
+      "blanco",
+      -5,
+      9.79,
+      1.58,
+      0.4,
+      1.1,
+      0.32
+     ],
+     [
+      "c",
+      "blanco",
+      -5,
+      9.79,
+      0.1,
+      0.4,
+      0.32,
+      1.8
+     ],
+     [
+      "c",
+      "blanco",
+      -6.5,
+      21.49,
+      0.1,
+      0.4,
+      0.32,
+      2.2
+     ],
+     [
+      "c",
+      "blanco",
+      -6.5,
+      22.7,
+      0.1,
+      0.4,
+      0.32,
+      2.2
+     ],
+     [
+      "c",
+      "blanco",
+      -6.5,
+      23.19,
+      1.98,
+      0.4,
+      1.3,
+      0.32
+     ],
+     [
+      "c",
+      "blanco",
+      -6.5,
+      23.19,
+      0.95,
+      0.4,
+      1.3,
+      0.32
+     ],
+     [
+      "c",
+      "blanco",
+      -6.5,
+      23.68,
+      0.95,
+      0.4,
+      0.32,
+      1.35
+     ],
+     [
+      "c",
+      "blanco",
+      -6.5,
+      24.4,
+      0.1,
+      0.4,
+      0.32,
+      2.2
+     ],
+     [
+      "c",
+      "blanco",
+      -6.5,
+      25.38,
+      0.1,
+      0.4,
+      0.32,
+      2.2
+     ],
+     [
+      "k",
+      "blanco",
+      -6.5,
+      24.4,
+      1.98,
+      -6.5,
+      25.38,
+      0.1,
+      0.4,
+      0.32
+     ]
+    ]
+   },
+   {
+    "id": "punto-reunion-1",
+    "clase": "observado",
+    "fuente": "Vista satelital de Google Maps, sólo para mirar, diciembre de 2026 · medidas estimadas",
+    "que": "Cuadro verde de punto de reunión con flechas blancas",
+    "zonas": [
+     "Z39"
+    ],
+    "marco": [
+     -59.8,
+     16.2,
+     0.54
+    ],
+    "piezas": [
+     [
+      "c",
+      "verdePunto",
+      0,
+      0,
+      0.13,
+      4.6,
+      4.6,
+      0.02
+     ],
+     [
+      "c",
+      "blancoPiso",
+      0,
+      0,
+      0.15,
+      3.4,
+      0.55,
+      0.01
+     ],
+     [
+      "c",
+      "blancoPiso",
+      0,
+      0,
+      0.15,
+      0.55,
+      3.4,
+      0.01
+     ],
+     [
+      "c",
+      "verdePunto",
+      0,
+      0,
+      0.16,
+      1.1,
+      1.1,
+      0.01
+     ],
+     [
+      "c",
+      "blancoPiso",
+      0,
+      0,
+      0.17,
+      0.6,
+      0.6,
+      0.01
+     ]
+    ]
+   },
+   {
+    "id": "punto-reunion-2",
+    "clase": "observado",
+    "fuente": "Vista satelital de Google Maps, sólo para mirar, diciembre de 2026 · medidas estimadas",
+    "que": "Cuadro verde de punto de reunión con flechas blancas",
+    "zonas": [
+     "Z38",
+     "Z39"
+    ],
+    "marco": [
+     -47.4,
+     23.8,
+     0.54
+    ],
+    "piezas": [
+     [
+      "c",
+      "verdePunto",
+      0,
+      0,
+      0.13,
+      4.6,
+      4.6,
+      0.02
+     ],
+     [
+      "c",
+      "blancoPiso",
+      0,
+      0,
+      0.15,
+      3.4,
+      0.55,
+      0.01
+     ],
+     [
+      "c",
+      "blancoPiso",
+      0,
+      0,
+      0.15,
+      0.55,
+      3.4,
+      0.01
+     ],
+     [
+      "c",
+      "verdePunto",
+      0,
+      0,
+      0.16,
+      1.1,
+      1.1,
+      0.01
+     ],
+     [
+      "c",
+      "blancoPiso",
+      0,
+      0,
+      0.17,
+      0.6,
+      0.6,
+      0.01
+     ]
+    ]
+   },
+   {
+    "id": "plaza-linea",
+    "clase": "observado",
+    "fuente": "Vista satelital de Google Maps, sólo para mirar, diciembre de 2026 · Fotos de la EST vistas en Bing Imágenes, sólo para mirar · medidas estimadas",
+    "que": "Línea blanca en el borde sur de la plaza",
+    "zonas": [
+     "Z43",
+     "Z44"
+    ],
+    "marco": [
+     0,
+     0,
+     0
+    ],
+    "piezas": [
+     [
+      "w",
+      "blancoPiso",
+      [
+       [
+        -66,
+        34
+       ],
+       [
+        -64.6,
+        32.2
+       ],
+       [
+        -43.8,
+        44.8
+       ]
+      ],
+      0.3,
+      0.14
+     ]
+    ]
+   },
+   {
+    "id": "canchas-basquetbol",
+    "clase": "observado",
+    "fuente": "Vista satelital de Google Maps, sólo para mirar, diciembre de 2026 · cuatro canchas contadas desde arriba · medidas estimadas",
+    "que": "Zonas de tiro y círculos rojizos en cuatro canchas, con franja gris entre ellas",
+    "zonas": [
+     "Z09",
+     "Z10",
+     "Z14",
+     "Z15",
+     "Z20"
+    ],
+    "marco": [
+     24.1,
+     -153.1,
+     0.54806
+    ],
+    "piezas": [
+     [
+      "s",
+      "naranja",
+      [
+       [
+        16.4,
+        8.3
+       ],
+       [
+        16.34,
+        8.77
+       ],
+       [
+        16.16,
+        9.2
+       ],
+       [
+        15.87,
+        9.57
+       ],
+       [
+        15.5,
+        9.86
+       ],
+       [
+        15.07,
+        10.04
+       ],
+       [
+        14.6,
+        10.1
+       ],
+       [
+        14.13,
+        10.04
+       ],
+       [
+        13.7,
+        9.86
+       ],
+       [
+        13.33,
+        9.57
+       ],
+       [
+        13.04,
+        9.2
+       ],
+       [
+        12.86,
+        8.77
+       ],
+       [
+        12.8,
+        8.3
+       ],
+       [
+        12.86,
+        7.83
+       ],
+       [
+        13.04,
+        7.4
+       ],
+       [
+        13.33,
+        7.03
+       ],
+       [
+        13.7,
+        6.74
+       ],
+       [
+        14.13,
+        6.56
+       ],
+       [
+        14.6,
+        6.5
+       ],
+       [
+        15.07,
+        6.56
+       ],
+       [
+        15.5,
+        6.74
+       ],
+       [
+        15.87,
+        7.03
+       ],
+       [
+        16.16,
+        7.4
+       ],
+       [
+        16.34,
+        7.83
+       ]
+      ],
+      0.15,
+      0.01
+     ],
+     [
+      "s",
+      "naranja",
+      [
+       [
+        0.9,
+        5.85
+       ],
+       [
+        6.7,
+        5.85
+       ],
+       [
+        6.7,
+        10.75
+       ],
+       [
+        0.9,
+        10.75
+       ]
+      ],
+      0.15,
+      0.01
+     ],
+     [
+      "s",
+      "naranja",
+      [
+       [
+        6.7,
+        6.5
+       ],
+       [
+        7.17,
+        6.56
+       ],
+       [
+        7.6,
+        6.74
+       ],
+       [
+        7.97,
+        7.03
+       ],
+       [
+        8.26,
+        7.4
+       ],
+       [
+        8.44,
+        7.83
+       ],
+       [
+        8.5,
+        8.3
+       ],
+       [
+        8.44,
+        8.77
+       ],
+       [
+        8.26,
+        9.2
+       ],
+       [
+        7.97,
+        9.57
+       ],
+       [
+        7.6,
+        9.86
+       ],
+       [
+        7.17,
+        10.04
+       ],
+       [
+        6.7,
+        10.1
+       ]
+      ],
+      0.15,
+      0.01
+     ],
+     [
+      "s",
+      "naranja",
+      [
+       [
+        28.3,
+        5.85
+       ],
+       [
+        22.5,
+        5.85
+       ],
+       [
+        22.5,
+        10.75
+       ],
+       [
+        28.3,
+        10.75
+       ]
+      ],
+      0.15,
+      0.01
+     ],
+     [
+      "s",
+      "naranja",
+      [
+       [
+        22.5,
+        6.5
+       ],
+       [
+        22.03,
+        6.56
+       ],
+       [
+        21.6,
+        6.74
+       ],
+       [
+        21.23,
+        7.03
+       ],
+       [
+        20.94,
+        7.4
+       ],
+       [
+        20.76,
+        7.83
+       ],
+       [
+        20.7,
+        8.3
+       ],
+       [
+        20.76,
+        8.77
+       ],
+       [
+        20.94,
+        9.2
+       ],
+       [
+        21.23,
+        9.57
+       ],
+       [
+        21.6,
+        9.86
+       ],
+       [
+        22.03,
+        10.04
+       ],
+       [
+        22.5,
+        10.1
+       ]
+      ],
+      0.15,
+      0.01
+     ],
+     [
+      "c",
+      "concreto",
+      14.6,
+      16.63,
+      0.1,
+      28,
+      0.9,
+      0.06
+     ],
+     [
+      "s",
+      "naranja",
+      [
+       [
+        16.4,
+        24.96
+       ],
+       [
+        16.34,
+        25.43
+       ],
+       [
+        16.16,
+        25.86
+       ],
+       [
+        15.87,
+        26.23
+       ],
+       [
+        15.5,
+        26.52
+       ],
+       [
+        15.07,
+        26.7
+       ],
+       [
+        14.6,
+        26.76
+       ],
+       [
+        14.13,
+        26.7
+       ],
+       [
+        13.7,
+        26.52
+       ],
+       [
+        13.33,
+        26.23
+       ],
+       [
+        13.04,
+        25.86
+       ],
+       [
+        12.86,
+        25.43
+       ],
+       [
+        12.8,
+        24.96
+       ],
+       [
+        12.86,
+        24.49
+       ],
+       [
+        13.04,
+        24.06
+       ],
+       [
+        13.33,
+        23.69
+       ],
+       [
+        13.7,
+        23.4
+       ],
+       [
+        14.13,
+        23.22
+       ],
+       [
+        14.6,
+        23.16
+       ],
+       [
+        15.07,
+        23.22
+       ],
+       [
+        15.5,
+        23.4
+       ],
+       [
+        15.87,
+        23.69
+       ],
+       [
+        16.16,
+        24.06
+       ],
+       [
+        16.34,
+        24.49
+       ]
+      ],
+      0.15,
+      0.01
+     ],
+     [
+      "s",
+      "naranja",
+      [
+       [
+        0.9,
+        22.51
+       ],
+       [
+        6.7,
+        22.51
+       ],
+       [
+        6.7,
+        27.41
+       ],
+       [
+        0.9,
+        27.41
+       ]
+      ],
+      0.15,
+      0.01
+     ],
+     [
+      "s",
+      "naranja",
+      [
+       [
+        6.7,
+        23.16
+       ],
+       [
+        7.17,
+        23.22
+       ],
+       [
+        7.6,
+        23.4
+       ],
+       [
+        7.97,
+        23.69
+       ],
+       [
+        8.26,
+        24.06
+       ],
+       [
+        8.44,
+        24.49
+       ],
+       [
+        8.5,
+        24.96
+       ],
+       [
+        8.44,
+        25.43
+       ],
+       [
+        8.26,
+        25.86
+       ],
+       [
+        7.97,
+        26.23
+       ],
+       [
+        7.6,
+        26.52
+       ],
+       [
+        7.17,
+        26.7
+       ],
+       [
+        6.7,
+        26.76
+       ]
+      ],
+      0.15,
+      0.01
+     ],
+     [
+      "s",
+      "naranja",
+      [
+       [
+        28.3,
+        22.51
+       ],
+       [
+        22.5,
+        22.51
+       ],
+       [
+        22.5,
+        27.41
+       ],
+       [
+        28.3,
+        27.41
+       ]
+      ],
+      0.15,
+      0.01
+     ],
+     [
+      "s",
+      "naranja",
+      [
+       [
+        22.5,
+        23.16
+       ],
+       [
+        22.03,
+        23.22
+       ],
+       [
+        21.6,
+        23.4
+       ],
+       [
+        21.23,
+        23.69
+       ],
+       [
+        20.94,
+        24.06
+       ],
+       [
+        20.76,
+        24.49
+       ],
+       [
+        20.7,
+        24.96
+       ],
+       [
+        20.76,
+        25.43
+       ],
+       [
+        20.94,
+        25.86
+       ],
+       [
+        21.23,
+        26.23
+       ],
+       [
+        21.6,
+        26.52
+       ],
+       [
+        22.03,
+        26.7
+       ],
+       [
+        22.5,
+        26.76
+       ]
+      ],
+      0.15,
+      0.01
+     ],
+     [
+      "c",
+      "concreto",
+      14.6,
+      33.29,
+      0.1,
+      28,
+      0.9,
+      0.06
+     ],
+     [
+      "s",
+      "naranja",
+      [
+       [
+        16.4,
+        41.62
+       ],
+       [
+        16.34,
+        42.09
+       ],
+       [
+        16.16,
+        42.52
+       ],
+       [
+        15.87,
+        42.89
+       ],
+       [
+        15.5,
+        43.18
+       ],
+       [
+        15.07,
+        43.36
+       ],
+       [
+        14.6,
+        43.42
+       ],
+       [
+        14.13,
+        43.36
+       ],
+       [
+        13.7,
+        43.18
+       ],
+       [
+        13.33,
+        42.89
+       ],
+       [
+        13.04,
+        42.52
+       ],
+       [
+        12.86,
+        42.09
+       ],
+       [
+        12.8,
+        41.62
+       ],
+       [
+        12.86,
+        41.15
+       ],
+       [
+        13.04,
+        40.72
+       ],
+       [
+        13.33,
+        40.35
+       ],
+       [
+        13.7,
+        40.06
+       ],
+       [
+        14.13,
+        39.88
+       ],
+       [
+        14.6,
+        39.82
+       ],
+       [
+        15.07,
+        39.88
+       ],
+       [
+        15.5,
+        40.06
+       ],
+       [
+        15.87,
+        40.35
+       ],
+       [
+        16.16,
+        40.72
+       ],
+       [
+        16.34,
+        41.15
+       ]
+      ],
+      0.15,
+      0.01
+     ],
+     [
+      "s",
+      "naranja",
+      [
+       [
+        0.9,
+        39.17
+       ],
+       [
+        6.7,
+        39.17
+       ],
+       [
+        6.7,
+        44.07
+       ],
+       [
+        0.9,
+        44.07
+       ]
+      ],
+      0.15,
+      0.01
+     ],
+     [
+      "s",
+      "naranja",
+      [
+       [
+        6.7,
+        39.82
+       ],
+       [
+        7.17,
+        39.88
+       ],
+       [
+        7.6,
+        40.06
+       ],
+       [
+        7.97,
+        40.35
+       ],
+       [
+        8.26,
+        40.72
+       ],
+       [
+        8.44,
+        41.15
+       ],
+       [
+        8.5,
+        41.62
+       ],
+       [
+        8.44,
+        42.09
+       ],
+       [
+        8.26,
+        42.52
+       ],
+       [
+        7.97,
+        42.89
+       ],
+       [
+        7.6,
+        43.18
+       ],
+       [
+        7.17,
+        43.36
+       ],
+       [
+        6.7,
+        43.42
+       ]
+      ],
+      0.15,
+      0.01
+     ],
+     [
+      "s",
+      "naranja",
+      [
+       [
+        28.3,
+        39.17
+       ],
+       [
+        22.5,
+        39.17
+       ],
+       [
+        22.5,
+        44.07
+       ],
+       [
+        28.3,
+        44.07
+       ]
+      ],
+      0.15,
+      0.01
+     ],
+     [
+      "s",
+      "naranja",
+      [
+       [
+        22.5,
+        39.82
+       ],
+       [
+        22.03,
+        39.88
+       ],
+       [
+        21.6,
+        40.06
+       ],
+       [
+        21.23,
+        40.35
+       ],
+       [
+        20.94,
+        40.72
+       ],
+       [
+        20.76,
+        41.15
+       ],
+       [
+        20.7,
+        41.62
+       ],
+       [
+        20.76,
+        42.09
+       ],
+       [
+        20.94,
+        42.52
+       ],
+       [
+        21.23,
+        42.89
+       ],
+       [
+        21.6,
+        43.18
+       ],
+       [
+        22.03,
+        43.36
+       ],
+       [
+        22.5,
+        43.42
+       ]
+      ],
+      0.15,
+      0.01
+     ],
+     [
+      "c",
+      "concreto",
+      14.6,
+      49.95,
+      0.1,
+      28,
+      0.9,
+      0.06
+     ],
+     [
+      "s",
+      "naranja",
+      [
+       [
+        16.4,
+        58.28
+       ],
+       [
+        16.34,
+        58.75
+       ],
+       [
+        16.16,
+        59.18
+       ],
+       [
+        15.87,
+        59.55
+       ],
+       [
+        15.5,
+        59.84
+       ],
+       [
+        15.07,
+        60.02
+       ],
+       [
+        14.6,
+        60.08
+       ],
+       [
+        14.13,
+        60.02
+       ],
+       [
+        13.7,
+        59.84
+       ],
+       [
+        13.33,
+        59.55
+       ],
+       [
+        13.04,
+        59.18
+       ],
+       [
+        12.86,
+        58.75
+       ],
+       [
+        12.8,
+        58.28
+       ],
+       [
+        12.86,
+        57.81
+       ],
+       [
+        13.04,
+        57.38
+       ],
+       [
+        13.33,
+        57.01
+       ],
+       [
+        13.7,
+        56.72
+       ],
+       [
+        14.13,
+        56.54
+       ],
+       [
+        14.6,
+        56.48
+       ],
+       [
+        15.07,
+        56.54
+       ],
+       [
+        15.5,
+        56.72
+       ],
+       [
+        15.87,
+        57.01
+       ],
+       [
+        16.16,
+        57.38
+       ],
+       [
+        16.34,
+        57.81
+       ]
+      ],
+      0.15,
+      0.01
+     ],
+     [
+      "s",
+      "naranja",
+      [
+       [
+        0.9,
+        55.83
+       ],
+       [
+        6.7,
+        55.83
+       ],
+       [
+        6.7,
+        60.73
+       ],
+       [
+        0.9,
+        60.73
+       ]
+      ],
+      0.15,
+      0.01
+     ],
+     [
+      "s",
+      "naranja",
+      [
+       [
+        6.7,
+        56.48
+       ],
+       [
+        7.17,
+        56.54
+       ],
+       [
+        7.6,
+        56.72
+       ],
+       [
+        7.97,
+        57.01
+       ],
+       [
+        8.26,
+        57.38
+       ],
+       [
+        8.44,
+        57.81
+       ],
+       [
+        8.5,
+        58.28
+       ],
+       [
+        8.44,
+        58.75
+       ],
+       [
+        8.26,
+        59.18
+       ],
+       [
+        7.97,
+        59.55
+       ],
+       [
+        7.6,
+        59.84
+       ],
+       [
+        7.17,
+        60.02
+       ],
+       [
+        6.7,
+        60.08
+       ]
+      ],
+      0.15,
+      0.01
+     ],
+     [
+      "s",
+      "naranja",
+      [
+       [
+        28.3,
+        55.83
+       ],
+       [
+        22.5,
+        55.83
+       ],
+       [
+        22.5,
+        60.73
+       ],
+       [
+        28.3,
+        60.73
+       ]
+      ],
+      0.15,
+      0.01
+     ],
+     [
+      "s",
+      "naranja",
+      [
+       [
+        22.5,
+        56.48
+       ],
+       [
+        22.03,
+        56.54
+       ],
+       [
+        21.6,
+        56.72
+       ],
+       [
+        21.23,
+        57.01
+       ],
+       [
+        20.94,
+        57.38
+       ],
+       [
+        20.76,
+        57.81
+       ],
+       [
+        20.7,
+        58.28
+       ],
+       [
+        20.76,
+        58.75
+       ],
+       [
+        20.94,
+        59.18
+       ],
+       [
+        21.23,
+        59.55
+       ],
+       [
+        21.6,
+        59.84
+       ],
+       [
+        22.03,
+        60.02
+       ],
+       [
+        22.5,
+        60.08
+       ]
+      ],
+      0.15,
+      0.01
+     ]
+    ]
+   },
+   {
+    "id": "piso-terracota",
+    "clase": "observado",
+    "fuente": "Vista satelital de Google Maps, sólo para mirar, diciembre de 2026 · contorno aproximado · uso por confirmar",
+    "que": "Piso terracota entre los árboles, junto a las canchas",
+    "zonas": [
+     "Z19",
+     "Z20"
+    ],
+    "marco": [
+     0,
+     0,
+     0
+    ],
+    "piezas": [
+     [
+      "s",
+      "terracota",
+      [
+       [
+        -3.5,
+        -85
+       ],
+       [
+        -0.5,
+        -85.3
+       ],
+       [
+        5.5,
+        -75.3
+       ],
+       [
+        10,
+        -73.8
+       ],
+       [
+        8.5,
+        -69.3
+       ],
+       [
+        4,
+        -70
+       ],
+       [
+        -2,
+        -78.2
+       ]
+      ],
+      0.1,
+      0.05
+     ]
+    ]
+   },
+   {
+    "id": "deportes-tragaluces",
+    "edificio": "deportes",
+    "clase": "observado",
+    "fuente": "Vista satelital de Google Maps, sólo para mirar, diciembre de 2026 · medidas estimadas",
+    "que": "Tragaluces claros en la azotea",
+    "zonas": [
+     "Z20"
+    ],
+    "marco": [
+     -31.42225,
+     -84.06838,
+     -0.99635
+    ],
+    "piezas": [
+     [
+      "c",
+      "domo",
+      3.19,
+      3.35,
+      3.45,
+      0.9,
+      0.9,
+      0.35,
+      [
+       4,
+       3.72,
+       1,
+       0,
+       3,
+       5.03
+      ]
+     ]
+    ]
+   },
+   {
+    "id": "mesas-campo",
+    "clase": "observado",
+    "fuente": "Vista satelital de Google Maps, sólo para mirar, diciembre de 2026 · número y lugar aproximados",
+    "que": "Mesas con sombrilla junto al campo",
+    "zonas": [
+     "Z16",
+     "Z17"
+    ],
+    "marco": [
+     39,
+     -34.6,
+     0.6
+    ],
+    "piezas": [
+     [
+      "t",
+      "concreto",
+      0,
+      0,
+      0.1,
+      0.12,
+      0.12,
+      0.65,
+      8,
+      [
+       8,
+       4.6
+      ]
+     ],
+     [
+      "t",
+      "concreto",
+      0,
+      0,
+      0.75,
+      0.6,
+      0.6,
+      0.07,
+      12,
+      [
+       8,
+       4.6
+      ]
+     ],
+     [
+      "t",
+      "metal",
+      0,
+      0,
+      0.8,
+      0.04,
+      0.04,
+      1.5,
+      6,
+      [
+       8,
+       4.6
+      ]
+     ],
+     [
+      "t",
+      "sombrilla",
+      0,
+      0,
+      2.15,
+      1.25,
+      0.05,
+      0.45,
+      8,
+      [
+       8,
+       4.6
+      ]
+     ],
+     [
+      "c",
+      "concreto",
+      0,
+      -1.05,
+      0.1,
+      1.2,
+      0.35,
+      0.42,
+      [
+       8,
+       4.6,
+       1,
+       0,
+       2,
+       2.1
+      ]
+     ]
+    ]
+   },
+   {
+    "id": "paso-entrada-1",
+    "clase": "observado",
+    "fuente": "Street View de Google Maps, Miguel Bernard, mayo de 2026, sólo para mirar · trazo tierra adentro supuesto · medidas estimadas",
+    "que": "Paso con techo curvo verde oscuro desde la puerta de Miguel Bernard",
+    "zonas": [
+     "Z45",
+     "Z50"
+    ],
+    "marco": [
+     -127.5,
+     32,
+     -0.57559
+    ],
+    "piezas": [
+     [
+      "p",
+      "toldoVerde",
+      [
+       [
+        -1.6,
+        2.5
+       ],
+       [
+        -1.39,
+        2.88
+       ],
+       [
+        -0.8,
+        3.15
+       ],
+       [
+        0,
+        3.25
+       ],
+       [
+        0.8,
+        3.15
+       ],
+       [
+        1.39,
+        2.88
+       ],
+       [
+        1.6,
+        2.5
+       ],
+       [
+        1.55,
+        2.42
+       ],
+       [
+        1.34,
+        2.8
+       ],
+       [
+        0.78,
+        3.07
+       ],
+       [
+        0,
+        3.17
+       ],
+       [
+        -0.78,
+        3.07
+       ],
+       [
+        -1.34,
+        2.8
+       ],
+       [
+        -1.55,
+        2.42
+       ]
+      ],
+      0,
+      26.82
+     ],
+     [
+      "c",
+      "acero",
+      0.2,
+      -1.5,
+      0,
+      0.1,
+      0.1,
+      2.6,
+      [
+       9,
+       3.3,
+       1,
+       0,
+       2,
+       3
+      ]
+     ],
+     [
+      "c",
+      "concreto",
+      13.41,
+      0,
+      0.05,
+      26.82,
+      3,
+      0.1
+     ]
+    ]
+   },
+   {
+    "id": "paso-entrada-2",
+    "clase": "observado",
+    "fuente": "Street View de Google Maps, Miguel Bernard, mayo de 2026, sólo para mirar · trazo tierra adentro supuesto · medidas estimadas",
+    "que": "Paso con techo curvo verde oscuro desde la puerta de Miguel Bernard",
+    "zonas": [
+     "Z45"
+    ],
+    "marco": [
+     -105,
+     17.4,
+     -0.61073
+    ],
+    "piezas": [
+     [
+      "p",
+      "toldoVerde",
+      [
+       [
+        -1.6,
+        2.5
+       ],
+       [
+        -1.39,
+        2.88
+       ],
+       [
+        -0.8,
+        3.15
+       ],
+       [
+        0,
+        3.25
+       ],
+       [
+        0.8,
+        3.15
+       ],
+       [
+        1.39,
+        2.88
+       ],
+       [
+        1.6,
+        2.5
+       ],
+       [
+        1.55,
+        2.42
+       ],
+       [
+        1.34,
+        2.8
+       ],
+       [
+        0.78,
+        3.07
+       ],
+       [
+        0,
+        3.17
+       ],
+       [
+        -0.78,
+        3.07
+       ],
+       [
+        -1.34,
+        2.8
+       ],
+       [
+        -1.55,
+        2.42
+       ]
+      ],
+      0,
+      17.09
+     ],
+     [
+      "c",
+      "acero",
+      0.2,
+      -1.5,
+      0,
+      0.1,
+      0.1,
+      2.6,
+      [
+       6,
+       3.34,
+       1,
+       0,
+       2,
+       3
+      ]
+     ],
+     [
+      "c",
+      "concreto",
+      8.54,
+      0,
+      0.05,
+      17.09,
+      3,
+      0.1
+     ]
+    ]
+   }
+  ]
+ }
 }

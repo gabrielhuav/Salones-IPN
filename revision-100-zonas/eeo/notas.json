@@ -1,0 +1,140 @@
+{
+ "edificios": {
+  "000": [
+   "Quiosco de teja, casi tapado por un árbol.",
+   ""
+  ],
+  "002": [
+   "Techo de teja rojiza.",
+   "El tono se ajustó."
+  ],
+  "014": [
+   "Cafetería de techo café rojizo.",
+   ""
+  ],
+  "017": [
+   "Gimnasio de techo gris.",
+   "El tono se ajustó."
+  ],
+  "024": [
+   "Construcción pequeña, vista en parte entre los árboles.",
+   ""
+  ],
+  "025": [
+   "Construcción pequeña, vista en parte entre los árboles.",
+   ""
+  ],
+  "036": [
+   "Construcción pequeña, vista en parte entre los árboles.",
+   ""
+  ],
+  "040": [
+   "Construcción pequeña, vista en parte entre los árboles.",
+   ""
+  ],
+  "046": [
+   "Construcción pequeña, vista en parte entre los árboles.",
+   ""
+  ],
+  "050": [
+   "Aulas: al norte, azotea clara con una pista para trotar; al centro, un tejado rojo; al sur, techo rosado. Fachada de precolado gris.",
+   "Fachada rehecha y azotea repartida en tres: se añadieron la pista y el tejado rojo; medidas estimadas."
+  ],
+  "060": [
+   "Gobierno: techo rojo; fachada de precolado gris con columnas salientes, nombre en lo alto y mural de colores al poniente (fotos).",
+   "Fachada rehecha: se añadieron columnas, antepechos inclinados, nombre, palmeras y manchas de color en lugar del mural."
+  ],
+  "070": [
+   "Auditorio en abanico de techo gris pardo.",
+   "El techo salía naranja; se ajustó al tono del satélite."
+  ],
+  "080": [
+   "Biblioteca de vidrio pegada al norte de Aulas.",
+   "Pendiente: desde arriba no se distingue su cubierta."
+  ],
+  "cuerpo-poniente-040": [
+   "Construcción pequeña, vista en parte entre los árboles.",
+   ""
+  ],
+  "techumbre-estacionamiento": [
+   "Cubierta clara del estacionamiento delantero.",
+   ""
+  ],
+  "osm-overture-6b2a3606-6fc2-476c-8df9-f6bb4fa19c19": [
+   "Construcción pequeña, vista en parte entre los árboles.",
+   ""
+  ],
+  "osm-overture-cf6e4c9a-9ae7-4add-8558-7dd9acb4cdc6": [
+   "Construcción pequeña, vista en parte entre los árboles.",
+   ""
+  ]
+ },
+ "arbolado": "Copas densas: el suelo casi no se ve desde arriba.",
+ "arboles": "Árboles sueltos sobre pasto o tierra.",
+ "claro": "Suelo despejado: pasto, andador o pavimento, sin construcciones.",
+ "superficies": {
+  "cancha": [
+   "Cancha azul con líneas blancas.",
+   "Pendiente: la cancha chica se ve con borde rojizo."
+  ]
+ },
+ "lugares": [
+  {
+   "punto": [
+    -34,
+    26
+   ],
+   "poligono": [
+    [
+     -42,
+     15
+    ],
+    [
+     -28,
+     17
+    ],
+    [
+     -28,
+     36
+    ],
+    [
+     -42,
+     34
+    ]
+   ],
+   "nota": [
+    "Plaza clara junto al mural.",
+    ""
+   ]
+  },
+  {
+   "punto": [
+    5,
+    42
+   ],
+   "poligono": [
+    [
+     -20,
+     36
+    ],
+    [
+     30,
+     42
+    ],
+    [
+     30,
+     50
+    ],
+    [
+     -20,
+     46
+    ]
+   ],
+   "nota": [
+    "Estacionamiento frente a Gobierno, con autos.",
+    ""
+   ]
+  }
+ ],
+ "zonas": {}
+}

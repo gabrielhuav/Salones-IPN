@@ -228,7 +228,7 @@
      "interiores": []
     }
    ],
-   "azotea": "#cdb5a3"
+   "azotea": "#93645a"
   },
   {
    "id": "aulas-pf",
@@ -380,7 +380,7 @@
      "interiores": []
     }
    ],
-   "azotea": "#c96f5b"
+   "azotea": "#a4503f"
   },
   {
    "id": "caseta-norte",
@@ -488,7 +488,7 @@
      "interiores": []
     }
    ],
-   "azotea": "#b9745c"
+   "azotea": "#aa877f"
   },
   {
    "id": "edificio-2",
@@ -528,7 +528,7 @@
      "interiores": []
     }
    ],
-   "azotea": "#c1775f"
+   "azotea": "#aa877f"
   },
   {
    "id": "edificio-3",
@@ -567,7 +567,7 @@
      "interiores": []
     }
    ],
-   "azotea": "#605d51"
+   "azotea": "#7c463c"
   },
   {
    "id": "gimnasio",
@@ -647,7 +647,7 @@
      "interiores": []
     }
    ],
-   "azotea": "#b79785"
+   "azotea": "#a5573f"
   },
   {
    "id": "laboratorios",
@@ -683,7 +683,7 @@
      "interiores": []
     }
    ],
-   "azotea": "#8f8776"
+   "azotea": "#918c88"
   },
   {
    "id": "salon-pf-1",
@@ -835,7 +835,7 @@
      "interiores": []
     }
    ],
-   "azotea": "#7e7a6a"
+   "azotea": "#7a7571"
   },
   {
    "id": "osm-overture-9267852d-0ba1-4aa9-9e24-d256d4787107",
@@ -1205,8 +1205,8 @@
  "entorno": {
   "nota": "Derivado de huellas de OSM, del plano oficial del IPN, de fotografías y de la altura de dosel de Meta/WRI, sin visita: la barda, las líneas de juego, los cajones y las fachadas menores son aproximaciones. Cada pieza de arquitectura.json declara su certeza.",
   "barda": {
-   "alto": 2.4,
-   "grueso": 0.25,
+   "alto": 3,
+   "grueso": 0.3,
    "tramos": [
     [
      [
@@ -1435,7 +1435,14 @@
      "contorno": 0
     }
    ],
-   "supuesto": "Aproximación: sigue el contorno del predio de OSM, con 2.4 m de alto estimados. Se abre donde un camino de OSM cruza el contorno o llega a menos de 3 m. Sin imagen aérea ni visita."
+   "supuesto": "Aproximación: sigue el contorno del predio de OSM, con altura estimada. Se abre donde un camino de OSM cruza el contorno o llega a menos de 3 m. Sin imagen aérea ni visita.",
+   "reja": {
+    "estilo": "ipn",
+    "murete": 0.55,
+    "color": "#75242b",
+    "colorMurete": "#e8e6df",
+    "fuente": "Foto «Rejas remodeladas» del IPN enviada por Gabriel el 28 de diciembre de 2026; medidas estimadas en la foto."
+   }
   },
   "arbolesIlustrativos": [],
   "arbolesObservados": [
@@ -6707,7 +6714,7 @@
     },
     "cafeteria": {
      "tipo": "hojas",
-     "color": "#c96f5b",
+     "color": "#a4503f",
      "altoCresta": 7.6,
      "altoBorde": 5.6,
      "arranqueBorde": 2.3,
@@ -6945,7 +6952,7 @@
        -13.4
       ]
      ],
-     "color": "#8f867c",
+     "color": "#7f7a75",
      "y": 0.105,
      "certeza": "plano",
      "fuente": "Plano oficial de la escuela (esiatec.ipn.mx, Instalaciones), georreferenciado con seis edificios de OSM: residuo medio de 1.0 m. Fotografías de la explanada en .135 Mag, 13 feb 2020 (entrevista a Gerardo Buendía). Adoquín oscuro."
@@ -7191,7 +7198,7 @@
        86.5
       ]
      ],
-     "color": "#8d8a84",
+     "color": "#75726d",
      "y": 0.08,
      "certeza": "plano",
      "fuente": "Plano oficial de la escuela (esiatec.ipn.mx, Instalaciones), georreferenciado con seis edificios de OSM: residuo medio de 1.0 m. Circuito vial de OSM."
@@ -7238,7 +7245,7 @@
        -7
       ]
      ],
-     "color": "#8d8a84",
+     "color": "#75726d",
      "y": 0.08,
      "certeza": "plano",
      "fuente": "Plano oficial de la escuela (esiatec.ipn.mx, Instalaciones), georreferenciado con seis edificios de OSM: residuo medio de 1.0 m. Circuito vial de OSM."
@@ -7289,7 +7296,7 @@
        -70
       ]
      ],
-     "color": "#8d8a84",
+     "color": "#75726d",
      "y": 0.08,
      "certeza": "plano",
      "fuente": "Plano oficial de la escuela (esiatec.ipn.mx, Instalaciones), georreferenciado con seis edificios de OSM: residuo medio de 1.0 m. Circuito vial de OSM."
@@ -7360,12 +7367,12 @@
      "id": "marca-explanada",
      "tipo": "cuadro",
      "p": [
-      -19.6,
-      6.4
+      -23.6,
+      7.8
      ],
      "lado": 9.2,
      "giro": -0.194,
-     "color": "#3f9f6b",
+     "color": "#5f8c90",
      "certeza": "plano",
      "fuente": "Plano oficial de la escuela (esiatec.ipn.mx, Instalaciones), georreferenciado con seis edificios de OSM: residuo medio de 1.0 m. Fotografías de la explanada en .135 Mag, 13 feb 2020 (entrevista a Gerardo Buendía). Cuadro verde con borde blanco y centro claro."
     },
@@ -8038,8 +8045,8 @@
        -49.9
       ]
      ],
-     "color": "#1f6fc4",
-     "borde": "#c4553f",
+     "color": "#64668a",
+     "borde": "#857a86",
      "certeza": "huella",
      "fuente": "Huella de OpenStreetMap (ODbL 1.0). Fotografías oficiales de la escuela (esiatec.ipn.mx: Instalaciones, Historia e Inicio). Azul con margen terracota, zonas grises, líneas amarillas y porterías. El trazo de las líneas es aproximado."
     },
@@ -8441,28 +8448,6 @@
     }
    ]
   },
-  "casetas": [
-   {
-    "x": 72.68,
-    "z": -98.14,
-    "giro": 2.3723,
-    "pluma": {
-     "x": 73.78,
-     "z": -100.6,
-     "largo": 6.2
-    }
-   },
-   {
-    "x": -136.15,
-    "z": 10.85,
-    "giro": 2.4416,
-    "pluma": {
-     "x": -134.89,
-     "z": 8.47,
-     "largo": 6.2
-    }
-   }
-  ],
   "azoteas": [],
   "guarniciones": {
    "estacionamientos": [],
@@ -9117,7 +9102,167 @@
   "banquetas": {
    "ancho": 1.8,
    "nota": "Banqueta de concreto de 1.8 m alrededor de cada construcción: supuesto, como en los planteles de la UAM."
-  }
+  },
+  "puertas": [
+   {
+    "id": "P01",
+    "centro": [
+     74.34,
+     -104.62
+    ],
+    "a": [
+     71.83,
+     -102.19
+    ],
+    "b": [
+     76.85,
+     -107.06
+    ],
+    "dentro": [
+     0.6963,
+     0.7177
+    ],
+    "tipo": "vehicular",
+    "hojas": "corrediza",
+    "caseta": null,
+    "pluma": {
+     "x": 79.62,
+     "z": -103.55,
+     "giro": 2.3714,
+     "largo": 5.79
+    },
+    "vigilantes": [
+     [
+      75.88,
+      -107.17,
+      2.6214
+     ]
+    ],
+    "certeza": "aproximada",
+    "fuente": "Vano donde un camino de OSM o del croquis cruza la reja. Hojas, caseta y vigilantes ilustrativos."
+   },
+   {
+    "id": "P02",
+    "centro": [
+     -4.17,
+     -29.39
+    ],
+    "a": [
+     -2.47,
+     -29.77
+    ],
+    "b": [
+     -5.88,
+     -29.01
+    ],
+    "dentro": [
+     0.2175,
+     0.9761
+    ],
+    "tipo": "peatonal",
+    "hojas": "abatible",
+    "caseta": {
+     "x": -7.02,
+     "z": -25.38,
+     "giro": 2.9223,
+     "lado": 1.8
+    },
+    "pluma": null,
+    "vigilantes": [
+     [
+      -5.44,
+      -29.88,
+      3.1723
+     ]
+    ],
+    "certeza": "aproximada",
+    "fuente": "Vano donde un camino de OSM o del croquis cruza la reja. Hojas, caseta y vigilantes ilustrativos."
+   },
+   {
+    "id": "P03",
+    "centro": [
+     -71.73,
+     -19.59
+    ],
+    "a": [
+     -70.01,
+     -19.92
+    ],
+    "b": [
+     -73.45,
+     -19.27
+    ],
+    "dentro": [
+     0.1857,
+     0.9826
+    ],
+    "tipo": "peatonal",
+    "hojas": "corrediza",
+    "caseta": {
+     "x": -74.7,
+     "z": -15.67,
+     "giro": 2.9548,
+     "lado": 1.8
+    },
+    "pluma": null,
+    "vigilantes": [
+     [
+      -72.98,
+      -20.12,
+      3.2048
+     ]
+    ],
+    "certeza": "aproximada",
+    "fuente": "Vano donde un camino de OSM o del croquis cruza la reja. Hojas, caseta y vigilantes ilustrativos."
+   },
+   {
+    "id": "P04",
+    "centro": [
+     -134.05,
+     4.5
+    ],
+    "a": [
+     -131.37,
+     2.24
+    ],
+    "b": [
+     -136.72,
+     6.75
+    ],
+    "dentro": [
+     0.6445,
+     0.7646
+    ],
+    "tipo": "vehicular",
+    "hojas": "corrediza",
+    "caseta": {
+     "x": -136.15,
+     "z": 10.85,
+     "giro": 2.4412,
+     "lado": 2.6
+    },
+    "pluma": {
+     "x": -133.51,
+     "z": 9.86,
+     "giro": -0.7004,
+     "largo": 5.8
+    },
+    "vigilantes": [
+     [
+      -136.73,
+      5.78,
+      2.6912
+     ],
+     [
+      -137.72,
+      12.17,
+      2.4412
+     ]
+    ],
+    "certeza": "aproximada",
+    "fuente": "Vano donde un camino de OSM o del croquis cruza la reja. Hojas, caseta y vigilantes ilustrativos."
+   }
+  ]
  },
  "excluidos": [
   {
@@ -9140,5 +9285,334 @@
    "osm": "overture/c9916d04-30e7-4de1-8546-fcf0b0fae780",
    "motivo": "Detección automática sobre la explanada y sus pasos a cubierto; el plano oficial y las fotos muestran ahí la plaza abierta."
   }
- ]
+ ],
+ "detalleFino": {
+  "nota": "Detalle de la ESIA Tecamachalco: cubos de luz de Gobierno e hilera de árboles de la explanada.",
+  "cuerpoPropio": [],
+  "materiales": {
+   "tronco": {
+    "nombre": "Tronco",
+    "color": "#6b5443"
+   },
+   "hueco": {
+    "nombre": "Cubo_de_luz",
+    "color": "#39342f",
+    "roughness": 0.6
+   },
+   "marcoHueco": {
+    "nombre": "Borde_cubo_de_luz",
+    "color": "#8f4a37"
+   },
+   "copa": {
+    "nombre": "Copa_recortada",
+    "color": "#47703a"
+   },
+   "cajete": {
+    "nombre": "Cajete",
+    "color": "#5d4d40",
+    "sinSombra": true
+   }
+  },
+  "grupos": [
+   {
+    "id": "gobierno-cubos-de-luz",
+    "edificio": "gobierno",
+    "clase": "observado",
+    "fuente": "Vista satelital de Google Maps, sólo para mirar, diciembre de 2026 · medidas y lugar estimados",
+    "que": "Dos cubos de luz oscuros en la azotea de Gobierno, con un volumen rojizo entre los dos",
+    "zonas": [],
+    "marco": [
+     -54,
+     23.4,
+     -0.194
+    ],
+    "piezas": [
+     [
+      "c",
+      "marcoHueco",
+      0,
+      -3.9,
+      7.75,
+      6.2,
+      4.6,
+      0.5
+     ],
+     [
+      "c",
+      "hueco",
+      0,
+      -3.9,
+      8.25,
+      5.4,
+      3.8,
+      0.04
+     ],
+     [
+      "c",
+      "marcoHueco",
+      0,
+      3.6,
+      7.75,
+      6.2,
+      4.6,
+      0.5
+     ],
+     [
+      "c",
+      "hueco",
+      0,
+      3.6,
+      8.25,
+      5.4,
+      3.8,
+      0.04
+     ],
+     [
+      "c",
+      "marcoHueco",
+      0,
+      -0.1,
+      7.75,
+      6.2,
+      2.9,
+      0.9
+     ]
+    ]
+   },
+   {
+    "id": "explanada-arboles",
+    "clase": "observado",
+    "fuente": "Vista satelital de Google Maps, sólo para mirar, diciembre de 2026 · medidas y lugar estimados",
+    "que": "Hilera de cinco árboles chicos de copa redonda en la explanada, frente al Edificio 2",
+    "zonas": [],
+    "marco": [
+     0,
+     0,
+     0
+    ],
+    "piezas": [
+     [
+      "t",
+      "cajete",
+      -13.4,
+      -0.6,
+      0.1,
+      0.9,
+      0.9,
+      0.06,
+      12
+     ],
+     [
+      "t",
+      "tronco",
+      -13.4,
+      -0.6,
+      0.1,
+      0.12,
+      0.1,
+      1.9,
+      6
+     ],
+     [
+      "t",
+      "copa",
+      -13.4,
+      -0.6,
+      1.7,
+      0.75,
+      1.25,
+      0.9,
+      9
+     ],
+     [
+      "t",
+      "copa",
+      -13.4,
+      -0.6,
+      2.6,
+      1.25,
+      0.55,
+      1.1,
+      9
+     ],
+     [
+      "t",
+      "cajete",
+      -12.6,
+      4.4,
+      0.1,
+      0.9,
+      0.9,
+      0.06,
+      12
+     ],
+     [
+      "t",
+      "tronco",
+      -12.6,
+      4.4,
+      0.1,
+      0.12,
+      0.1,
+      1.9,
+      6
+     ],
+     [
+      "t",
+      "copa",
+      -12.6,
+      4.4,
+      1.7,
+      0.75,
+      1.25,
+      0.9,
+      9
+     ],
+     [
+      "t",
+      "copa",
+      -12.6,
+      4.4,
+      2.6,
+      1.25,
+      0.55,
+      1.1,
+      9
+     ],
+     [
+      "t",
+      "cajete",
+      -12,
+      9.4,
+      0.1,
+      0.9,
+      0.9,
+      0.06,
+      12
+     ],
+     [
+      "t",
+      "tronco",
+      -12,
+      9.4,
+      0.1,
+      0.12,
+      0.1,
+      1.9,
+      6
+     ],
+     [
+      "t",
+      "copa",
+      -12,
+      9.4,
+      1.7,
+      0.75,
+      1.25,
+      0.9,
+      9
+     ],
+     [
+      "t",
+      "copa",
+      -12,
+      9.4,
+      2.6,
+      1.25,
+      0.55,
+      1.1,
+      9
+     ],
+     [
+      "t",
+      "cajete",
+      -11.4,
+      14,
+      0.1,
+      0.9,
+      0.9,
+      0.06,
+      12
+     ],
+     [
+      "t",
+      "tronco",
+      -11.4,
+      14,
+      0.1,
+      0.12,
+      0.1,
+      1.9,
+      6
+     ],
+     [
+      "t",
+      "copa",
+      -11.4,
+      14,
+      1.7,
+      0.75,
+      1.25,
+      0.9,
+      9
+     ],
+     [
+      "t",
+      "copa",
+      -11.4,
+      14,
+      2.6,
+      1.25,
+      0.55,
+      1.1,
+      9
+     ],
+     [
+      "t",
+      "cajete",
+      -10.8,
+      18.6,
+      0.1,
+      0.9,
+      0.9,
+      0.06,
+      12
+     ],
+     [
+      "t",
+      "tronco",
+      -10.8,
+      18.6,
+      0.1,
+      0.12,
+      0.1,
+      1.9,
+      6
+     ],
+     [
+      "t",
+      "copa",
+      -10.8,
+      18.6,
+      1.7,
+      0.75,
+      1.25,
+      0.9,
+      9
+     ],
+     [
+      "t",
+      "copa",
+      -10.8,
+      18.6,
+      2.6,
+      1.25,
+      0.55,
+      1.1,
+      9
+     ]
+    ]
+   }
+  ]
+ }
 }

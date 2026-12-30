@@ -117,7 +117,7 @@
      "interiores": []
     }
    ],
-   "azotea": "#82604e"
+   "azotea": "#8f4a43"
   },
   {
    "id": "edificio-2",
@@ -432,7 +432,7 @@
      ]
     }
    ],
-   "azotea": "#bc6a51"
+   "azotea": "#8f4a43"
   },
   {
    "id": "osm-way-352202060",
@@ -503,7 +503,8 @@
      ],
      "interiores": []
     }
-   ]
+   ],
+   "azotea": "#8f4a43"
   }
  ],
  "superficies": [
@@ -1207,13 +1208,17 @@
  "entorno": {
   "nota": "Derivado de la geometría de OSM con reglas fijas y de observaciones de imagen aérea (arbolado, pasto, pavimento, tono de azotea y revisión por 50 zonas), sin visita: la barda, las líneas de juego y los cajones son aproximaciones.",
   "barda": {
-   "alto": 2.4,
-   "grueso": 0.25,
+   "alto": 3,
+   "grueso": 0.3,
    "tramos": [
     [
      [
       41.34,
       60.52
+     ],
+     [
+      44.97,
+      30.13
      ],
      [
       54.76,
@@ -1224,6 +1229,10 @@
      [
       55.6,
       -58.65
+     ],
+     [
+      57.89,
+      -77.77
      ],
      [
       66.66,
@@ -1258,8 +1267,8 @@
       -119.45
      ],
      [
-      -148.01,
-      29.66
+      -133.86,
+      -77.77
      ]
     ],
     [
@@ -1298,12 +1307,28 @@
       -172.45
      ],
      [
+      133.49,
+      -77.77
+     ],
+     [
+      105.2,
+      30.13
+     ],
+     [
       67.88,
       172.45
      ],
      [
       55.78,
       170.17
+     ],
+     [
+      73.11,
+      30.13
+     ],
+     [
+      86.46,
+      -77.77
      ],
      [
       87.4,
@@ -1355,7 +1380,26 @@
      "contorno": 1
     }
    ],
-   "supuesto": "Aproximación: sigue el contorno del predio de OSM, con 2.4 m de alto estimados. Se abre donde un camino de OSM cruza el contorno o llega a menos de 3 m. Sin imagen aérea ni visita."
+   "supuesto": "Aproximación: sigue el contorno del predio de OSM, con altura estimada. Se abre donde un camino de OSM cruza el contorno o llega a menos de 3 m. Sin imagen aérea ni visita.",
+   "muros": [
+    [
+     [
+      -133.86,
+      -77.77
+     ],
+     [
+      -148.01,
+      29.66
+     ]
+    ]
+   ],
+   "reja": {
+    "estilo": "ipn",
+    "murete": 0.55,
+    "color": "#75242b",
+    "colorMurete": "#e8e6df",
+    "fuente": "Foto «Rejas remodeladas» del IPN enviada por Gabriel el 28 de diciembre de 2026; medidas estimadas en la foto."
+   }
   },
   "arbolesIlustrativos": [],
   "arbolesObservados": [
@@ -1562,6 +1606,11 @@
    [
     96.5,
     -131.5,
+    4
+   ],
+   [
+    -62.5,
+    -130.5,
     4
    ],
    [
@@ -7498,48 +7547,6 @@
     }
    ]
   },
-  "casetas": [
-   {
-    "x": 38.12,
-    "z": 57.92,
-    "giro": -1.4517,
-    "pluma": {
-     "x": 38.82,
-     "z": 60.53,
-     "largo": 6.2
-    }
-   },
-   {
-    "x": -56.25,
-    "z": -131.63,
-    "giro": 2.9264,
-    "pluma": {
-     "x": -54.02,
-     "z": -133.14,
-     "largo": 6.2
-    }
-   },
-   {
-    "x": -145.74,
-    "z": 39.24,
-    "giro": 1.7018,
-    "pluma": {
-     "x": -146.41,
-     "z": 36.63,
-     "largo": 6.2
-    }
-   },
-   {
-    "x": 92,
-    "z": -94.1,
-    "giro": -1.4477,
-    "pluma": {
-     "x": 90.7,
-     "z": -91.74,
-     "largo": 6.2
-    }
-   }
-  ],
   "azoteas": [
    {
     "id": "osm-way-353889874",
@@ -24210,25 +24217,25 @@
     },
     {
      "id": "motos",
-     "tipo": "azul",
-     "nota": "Estacionamiento de motocicletas de la lámina, sobre pavimento observado en Esri.",
-     "color": "#5f7fae",
+     "tipo": "asfalto",
+     "nota": "Patio de asfalto oscuro entre la nave norte y la torre (Google Maps, sólo para mirar, diciembre de 2026); el uso para motocicletas es de la lámina.",
+     "color": "#6a6663",
      "poligono": [
       [
-       -73.5,
-       -129.4
+       -73.9,
+       -121.8
       ],
       [
-       -58.5,
-       -132.6
+       -67.6,
+       -122.3
       ],
       [
-       -57.6,
-       -121
+       -67.4,
+       -109
       ],
       [
-       -72.6,
-       -117.8
+       -73.9,
+       -108.6
       ]
      ]
     }
@@ -24383,43 +24390,6 @@
     ],
     "zPosgrado": -78
    },
-   "letrasReja": [
-    {
-     "texto": "IPN",
-     "punto": [
-      47.14,
-      12
-     ]
-    },
-    {
-     "texto": "IPN",
-     "punto": [
-      53.13,
-      -38
-     ]
-    },
-    {
-     "texto": "IPN",
-     "punto": [
-      59.59,
-      -92
-     ]
-    },
-    {
-     "texto": "ESIME",
-     "punto": [
-      -62.2,
-      -133.92
-     ]
-    },
-    {
-     "texto": "IPN",
-     "punto": [
-      -152.27,
-      62
-     ]
-    }
-   ],
    "accesos": {
     "principal": [
      -36.1,
@@ -24438,7 +24408,810 @@
      33.13
     ]
    }
-  }
+  },
+  "puertas": [
+   {
+    "id": "P01",
+    "centro": [
+     40.92,
+     64
+    ],
+    "a": [
+     41.34,
+     60.52
+    ],
+    "b": [
+     40.51,
+     67.48
+    ],
+    "dentro": [
+     -0.993,
+     -0.1184
+    ],
+    "tipo": "vehicular",
+    "hojas": "abatible",
+    "caseta": {
+     "x": 38.12,
+     "z": 57.92,
+     "giro": -1.4521,
+     "lado": 2.6
+    },
+    "pluma": {
+     "x": 36.86,
+     "z": 60.44,
+     "giro": 1.6895,
+     "largo": 5.81
+    },
+    "vigilantes": [
+     [
+      41.33,
+      66.95,
+      -1.2021
+     ],
+     [
+      40.2,
+      57.77,
+      -1.4521
+     ]
+    ],
+    "certeza": "aproximada",
+    "fuente": "Vano donde un camino de OSM o del croquis cruza la reja. Hojas, caseta y vigilantes ilustrativos."
+   },
+   {
+    "id": "P02",
+    "centro": [
+     55.18,
+     -55.17
+    ],
+    "a": [
+     54.76,
+     -51.69
+    ],
+    "b": [
+     55.6,
+     -58.65
+    ],
+    "dentro": [
+     -0.9928,
+     -0.1198
+    ],
+    "tipo": "vehicular",
+    "hojas": "abatible",
+    "caseta": {
+     "x": 50.75,
+     "z": -47.64,
+     "giro": -1.4507,
+     "lado": 2.2
+    },
+    "pluma": {
+     "x": 50.39,
+     "z": -52.67,
+     "giro": -1.4507,
+     "largo": 5.81
+    },
+    "vigilantes": [
+     [
+      56.27,
+      -57.94,
+      -1.2007
+     ],
+     [
+      52.63,
+      -47.82,
+      -1.4507
+     ]
+    ],
+    "certeza": "aproximada",
+    "fuente": "Vano donde un camino de OSM o del croquis cruza la reja. Hojas, caseta y vigilantes ilustrativos."
+   },
+   {
+    "id": "P03",
+    "centro": [
+     -36.1,
+     -139.61
+    ],
+    "a": [
+     -32.68,
+     -140.36
+    ],
+    "b": [
+     -39.52,
+     -138.87
+    ],
+    "dentro": [
+     0.2128,
+     0.9771
+    ],
+    "tipo": "peatonal",
+    "hojas": "corrediza",
+    "caseta": null,
+    "pluma": null,
+    "vigilantes": [
+     [
+      -39.07,
+      -139.73,
+      3.1771
+     ]
+    ],
+    "certeza": "aproximada",
+    "fuente": "Vano donde un camino de OSM o del croquis cruza la reja. Hojas, caseta y vigilantes ilustrativos."
+   },
+   {
+    "id": "P04",
+    "centro": [
+     -51.43,
+     -136.27
+    ],
+    "a": [
+     -48.01,
+     -137.02
+    ],
+    "b": [
+     -54.85,
+     -135.52
+    ],
+    "dentro": [
+     0.2142,
+     0.9768
+    ],
+    "tipo": "vehicular",
+    "hojas": "abatible",
+    "caseta": {
+     "x": -56.25,
+     "z": -131.63,
+     "giro": 2.9257,
+     "lado": 2.6
+    },
+    "pluma": {
+     "x": -53.46,
+     "z": -131.27,
+     "giro": -0.2159,
+     "largo": 5.8
+    },
+    "vigilantes": [
+     [
+      -54.41,
+      -136.39,
+      3.1757
+     ],
+     [
+      -57.08,
+      -133.55,
+      2.9257
+     ]
+    ],
+    "certeza": "aproximada",
+    "fuente": "Vano donde un camino de OSM o del croquis cruza la reja. Hojas, caseta y vigilantes ilustrativos."
+   },
+   {
+    "id": "P05",
+    "centro": [
+     -148.47,
+     33.13
+    ],
+    "a": [
+     -148.93,
+     36.6
+    ],
+    "b": [
+     -148.01,
+     29.66
+    ],
+    "dentro": [
+     0.9913,
+     0.1314
+    ],
+    "tipo": "vehicular",
+    "hojas": "abatible",
+    "caseta": null,
+    "pluma": {
+     "x": -143.66,
+     "z": 30.69,
+     "giro": 1.7026,
+     "largo": 5.8
+    },
+    "vigilantes": [
+     [
+      -148.83,
+      30.18,
+      1.9526
+     ]
+    ],
+    "certeza": "aproximada",
+    "fuente": "Vano donde un camino de OSM o del croquis cruza la reja. Hojas, caseta y vigilantes ilustrativos."
+   },
+   {
+    "id": "P06",
+    "centro": [
+     87.83,
+     -88.86
+    ],
+    "a": [
+     88.26,
+     -92.34
+    ],
+    "b": [
+     87.4,
+     -85.39
+    ],
+    "dentro": [
+     0.9924,
+     0.1228
+    ],
+    "tipo": "vehicular",
+    "hojas": "corrediza",
+    "caseta": {
+     "x": 92,
+     "z": -94.1,
+     "giro": 1.6939,
+     "lado": 2.6
+    },
+    "pluma": {
+     "x": 92.62,
+     "z": -91.35,
+     "giro": 1.6939,
+     "largo": 5.8
+    },
+    "vigilantes": [
+     [
+      86.73,
+      -86.1,
+      1.9439
+     ],
+     [
+      89.92,
+      -93.95,
+      1.6939
+     ]
+    ],
+    "certeza": "aproximada",
+    "fuente": "Vano donde un camino de OSM o del croquis cruza la reja. Hojas, caseta y vigilantes ilustrativos."
+   }
+  ]
  },
- "excluidos": []
+ "excluidos": [],
+ "detalleFino": {
+  "nota": "Detalle de la ESIME Azcapotzalco: andadores lavanda, letras de la escuela, mural del Edificio 10 y cruce amarillo.",
+  "cuerpoPropio": [],
+  "materiales": {
+   "lavanda": {
+    "nombre": "Piso_lavanda",
+    "color": "#8b8aa3",
+    "sinSombra": true
+   },
+   "letra": {
+    "nombre": "Letras_blancas",
+    "color": "#f1f0ec"
+   },
+   "corazon": {
+    "nombre": "Corazon_rojo",
+    "color": "#b3262b"
+   },
+   "base": {
+    "nombre": "Base_letras",
+    "color": "#a9a49a"
+   },
+   "muralFondo": {
+    "nombre": "Mural_fondo",
+    "color": "#8a4a3a"
+   },
+   "muralOcre": {
+    "nombre": "Mural_ocre",
+    "color": "#c08f45"
+   },
+   "muralAzul": {
+    "nombre": "Mural_azul",
+    "color": "#4a7686"
+   },
+   "muralClaro": {
+    "nombre": "Mural_claro",
+    "color": "#d3c6ab"
+   },
+   "amarillo": {
+    "nombre": "Pintura_amarilla",
+    "color": "#c9a23c",
+    "sinSombra": true
+   }
+  },
+  "grupos": [
+   {
+    "id": "andadores-lavanda",
+    "clase": "observado",
+    "fuente": "Vista satelital de Google Maps, sólo para mirar, diciembre de 2026 · medidas estimadas",
+    "que": "Andadores color lavanda alrededor del patio, junto a la torre",
+    "zonas": [],
+    "marco": [
+     0,
+     0,
+     0
+    ],
+    "piezas": [
+     [
+      "w",
+      "lavanda",
+      [
+       [
+        -95,
+        -122.6
+       ],
+       [
+        -83,
+        -124.2
+       ],
+       [
+        -75.4,
+        -123.4
+       ]
+      ],
+      2.4,
+      0.13
+     ],
+     [
+      "w",
+      "lavanda",
+      [
+       [
+        -75.4,
+        -127.6
+       ],
+       [
+        -75.6,
+        -104.4
+       ]
+      ],
+      2.3,
+      0.14
+     ],
+     [
+      "w",
+      "lavanda",
+      [
+       [
+        -74.6,
+        -103.4
+       ],
+       [
+        -60.4,
+        -101.9
+       ]
+      ],
+      2.6,
+      0.13
+     ]
+    ]
+   },
+   {
+    "id": "letras-esime",
+    "clase": "observado",
+    "fuente": "Fotos de la escuela vistas en Bing Imágenes, sólo para mirar · lugar aproximado: la foto sólo muestra las palmas y el Edificio 1 detrás · medidas estimadas",
+    "que": "Letras blancas ESIME con un corazón rojo en el jardín del Edificio 1",
+    "zonas": [],
+    "marco": [
+     11.65,
+     -72.67,
+     -1.43694
+    ],
+    "piezas": [
+     [
+      "c",
+      "base",
+      25.4,
+      27,
+      0,
+      12.4,
+      1.1,
+      0.35
+     ],
+     [
+      "c",
+      "letra",
+      21.6,
+      27,
+      0.35,
+      0.32,
+      0.4,
+      1.7
+     ],
+     [
+      "c",
+      "letra",
+      22.02,
+      27,
+      0.35,
+      1.15,
+      0.4,
+      0.32
+     ],
+     [
+      "c",
+      "letra",
+      21.95,
+      27,
+      1.04,
+      1.03,
+      0.4,
+      0.32
+     ],
+     [
+      "c",
+      "letra",
+      22.02,
+      27,
+      1.73,
+      1.15,
+      0.4,
+      0.32
+     ],
+     [
+      "c",
+      "letra",
+      23.77,
+      27,
+      0.35,
+      1.15,
+      0.4,
+      0.32
+     ],
+     [
+      "c",
+      "letra",
+      24.18,
+      27,
+      0.35,
+      0.32,
+      0.4,
+      1.01
+     ],
+     [
+      "c",
+      "letra",
+      23.77,
+      27,
+      1.04,
+      1.15,
+      0.4,
+      0.32
+     ],
+     [
+      "c",
+      "letra",
+      23.35,
+      27,
+      1.04,
+      0.32,
+      0.4,
+      1.01
+     ],
+     [
+      "c",
+      "letra",
+      23.77,
+      27,
+      1.73,
+      1.15,
+      0.4,
+      0.32
+     ],
+     [
+      "c",
+      "letra",
+      25.52,
+      27,
+      0.35,
+      0.32,
+      0.4,
+      1.7
+     ],
+     [
+      "c",
+      "letra",
+      26.85,
+      27,
+      0.35,
+      0.32,
+      0.4,
+      1.7
+     ],
+     [
+      "c",
+      "letra",
+      27.68,
+      27,
+      0.35,
+      0.32,
+      0.4,
+      1.7
+     ],
+     [
+      "k",
+      "letra",
+      26.85,
+      27,
+      1.73,
+      27.27,
+      27,
+      0.9,
+      0.4,
+      0.32
+     ],
+     [
+      "k",
+      "letra",
+      27.27,
+      27,
+      0.9,
+      27.68,
+      27,
+      1.73,
+      0.4,
+      0.32
+     ],
+     [
+      "c",
+      "letra",
+      28.6,
+      27,
+      0.35,
+      0.32,
+      0.4,
+      1.7
+     ],
+     [
+      "c",
+      "letra",
+      29.02,
+      27,
+      0.35,
+      1.15,
+      0.4,
+      0.32
+     ],
+     [
+      "c",
+      "letra",
+      28.95,
+      27,
+      1.04,
+      1.03,
+      0.4,
+      0.32
+     ],
+     [
+      "c",
+      "letra",
+      29.02,
+      27,
+      1.73,
+      1.15,
+      0.4,
+      0.32
+     ]
+    ]
+   },
+   {
+    "id": "letras-corazon",
+    "clase": "observado",
+    "fuente": "Fotos de la escuela vistas en Bing Imágenes, sólo para mirar · medidas estimadas",
+    "que": "Corazón rojo junto a las letras",
+    "zonas": [],
+    "marco": [
+     41.07768,
+     -88.88763,
+     0.13386
+    ],
+    "piezas": [
+     [
+      "p",
+      "corazon",
+      [
+       [
+        0,
+        1.63
+       ],
+       [
+        0.02,
+        1.7
+       ],
+       [
+        0.11,
+        1.86
+       ],
+       [
+        0.31,
+        1.99
+       ],
+       [
+        0.57,
+        1.98
+       ],
+       [
+        0.79,
+        1.82
+       ],
+       [
+        0.88,
+        1.57
+       ],
+       [
+        0.79,
+        1.3
+       ],
+       [
+        0.57,
+        1.05
+       ],
+       [
+        0.31,
+        0.82
+       ],
+       [
+        0.11,
+        0.62
+       ],
+       [
+        0.02,
+        0.47
+       ],
+       [
+        0,
+        0.42
+       ],
+       [
+        -0.02,
+        0.47
+       ],
+       [
+        -0.11,
+        0.62
+       ],
+       [
+        -0.31,
+        0.82
+       ],
+       [
+        -0.57,
+        1.05
+       ],
+       [
+        -0.79,
+        1.3
+       ],
+       [
+        -0.88,
+        1.57
+       ],
+       [
+        -0.79,
+        1.82
+       ],
+       [
+        -0.57,
+        1.98
+       ],
+       [
+        -0.31,
+        1.99
+       ],
+       [
+        -0.11,
+        1.86
+       ],
+       [
+        -0.02,
+        1.7
+       ]
+      ],
+      -0.2,
+      0.2
+     ]
+    ]
+   },
+   {
+    "id": "edificio-10-mural",
+    "clase": "observado",
+    "fuente": "Fotos de la escuela vistas en Bing Imágenes, sólo para mirar · sin copiar el mural: sólo manchas de color · medidas estimadas",
+    "que": "Mural de colores en el costado norte del Edificio 10",
+    "zonas": [],
+    "marco": [
+     -94.37009,
+     103.43065,
+     -1.43673
+    ],
+    "piezas": [
+     [
+      "c",
+      "muralFondo",
+      66.21,
+      5.46,
+      0,
+      0.3,
+      9.32,
+      12.6
+     ],
+     [
+      "c",
+      "muralOcre",
+      66.35,
+      3.86,
+      1.2,
+      0.08,
+      3.4,
+      3.2
+     ],
+     [
+      "c",
+      "muralAzul",
+      66.35,
+      7.46,
+      3.6,
+      0.08,
+      3,
+      4.6
+     ],
+     [
+      "c",
+      "muralClaro",
+      66.35,
+      4.26,
+      5.6,
+      0.08,
+      2.6,
+      5
+     ],
+     [
+      "c",
+      "muralOcre",
+      66.35,
+      7.26,
+      9.2,
+      0.08,
+      3.6,
+      2.4
+     ],
+     [
+      "c",
+      "muralAzul",
+      66.35,
+      2.56,
+      9.6,
+      0.08,
+      1.8,
+      2
+     ]
+    ]
+   },
+   {
+    "id": "edificio-10-cruce",
+    "clase": "observado",
+    "fuente": "Fotos de la escuela vistas en Bing Imágenes, sólo para mirar · medidas estimadas",
+    "que": "Franjas amarillas del cruce frente al mural",
+    "zonas": [],
+    "marco": [
+     -94.37009,
+     103.43065,
+     -1.43673
+    ],
+    "piezas": [
+     [
+      "c",
+      "amarillo",
+      72.11,
+      -1.2,
+      0.13,
+      3,
+      0.5,
+      0.01,
+      [
+       1,
+       0,
+       1,
+       0,
+       9,
+       1.4
+      ]
+     ]
+    ]
+   }
+  ]
+ }
 }

@@ -29,7 +29,7 @@ const linea = id => via(id).puntos.map(M);
 
 // ───────────── Piezas ─────────────
 const H = 3.4; // entrepiso estimado, el del generador
-const BLANCO = '#f3f0e8', MURO = '#e9e4d8', VIDRIO = '#56707e', ROJO = '#b9604d', ACERO = '#a5402f', CONCRETO = '#cfcabd';
+const BLANCO = '#f3f0e8', MURO = '#e9e4d8', VIDRIO = '#56707e', ROJO = '#9d6f66', ACERO = '#a5402f', CONCRETO = '#cfcabd';
 const grupos = new Map();
 /** Malla del modelo: un nombre, un color y todas sus figuras. */
 function g(nombre, color, extra = {}) {
@@ -76,6 +76,11 @@ function barra(letra, NO, NE, SO, torres, metalica) {
       m.caja(ante, L / 2, v + s * 0.17, L - 0.8, 0.34, y + 2.55, 0.14);
       const np = Math.round((L - 1) / 2);
       for (let k = 0; k <= np; k++) m.caja(par, 0.5 + k * (L - 1) / np, v + s * 0.09, 0.09, 0.18, y + 0.95, 1.6);
+    }
+    // Contravientos blancos en equis que se ven tras los cristales del lado sur (Street View): dos entre-ejes por piso, lugar estimado.
+    if (s > 0) for (let f = 1; f < 4; f++) for (const q of [0.3, 0.62]) {
+      const ct = g(n('Contravientos'), '#f4f1ea', {...e, doble: true}), vv = v + 0.095, y0 = f * H + 0.97, y1 = f * H + 2.53, X = (u, y) => { const [x, z] = m.P(u, vv); return [x, y, z]; };
+      for (const [a, b] of [[L * q - 2.6, L * q], [L * q + 2.6, L * q]]) cuad(ct, X(a - 0.14, y0), X(a + 0.14, y0), X(b + 0.14, y1), X(b - 0.14, y1));
     }
     // Planta baja remetida: ventanas entre columnas y una puerta cada cuatro entre-ejes.
     const vi = v === 0 ? 1.7 : W - 1.7;
@@ -186,7 +191,7 @@ barra('C', C[11], C[0], C[10], [{p: [C[5], C[2], C[3], C[4]], fuente: 'OSM (huel
   m.caja(g('Puertas_gimnasio', '#33424c', e), -0.05, W / 2, 0.1, 3.4, 0, 2.7);
   const b = marco(h[2], h[3]), Lb = b.L, Wb = Math.hypot(h[4][0] - h[3][0], h[4][1] - h[3][1]), ab = 3.6;
   mu.prismas.push({p: b.rect(0, Lb, 0, Wb), base: 0, alto: ab});
-  g('Azotea_cuerpo_bajo_gimnasio', '#c4604c', e).prismas.push({p: b.rect(-0.3, Lb + 0.3, -0.3, Wb + 0.3), base: ab, alto: 0.25});
+  g('Azotea_cuerpo_bajo_gimnasio', '#a1665b', e).prismas.push({p: b.rect(-0.3, Lb + 0.3, -0.3, Wb + 0.3), base: ab, alto: 0.25});
   for (const u of [6.2, 8.4, 10.6]) g('Domos_cuerpo_bajo', '#e9e6dd', e).cilindros.push([...b.P(u, 9.6), 0.45, ab + 0.25, 0.4]);
   for (let k = 0; k < 6; k++) b.caja(vid, 1.6 + k * 2.95, -0.04, 1.9, 0.08, 2, 0.9);
   b.caja(g('Puertas_gimnasio', '#33424c', e), Lb + 0.05, Wb * 0.4, 0.1, 1.8, 0, 2.3);
@@ -255,12 +260,12 @@ cubierta('toldo-azul', [[-97.6, -92.6], [-81.8, -89.4], [-82.4, -86.6], [-98.2, 
 // ───────────── Pisos: explanada, patios, plazoleta y superficies ─────────────
 const plano = (nombre, color, p, y) => g(nombre, color).planos.push({p: p.map(q => q.map(r2)), y});
 const plaza = [[-110.4, -93.6], [-72.2, -84.6], [-82, -44.6], [-100.4, -47.6], [-101.6, -37.2], [-117, -41.4], [-117.4, -47.6], [-111.4, -75.6]];
-plano('Explanada_civica', '#d3cec0', plaza, 0.1);
+plano('Explanada_civica', '#8b8178', plaza, 0.1);
 {
   const ra = g('Rayas_explanada', '#efe6c4');
   for (const [a, b] of [[[-102.4, -74], [-108.2, -43]], [[-108.2, -43], [-101.6, -41.6]]]) { const m = marco(a, b); ra.planos.push({p: m.rect(0, m.L, -0.09, 0.09), y: 0.115}); }
   const m = centrado([-87.4, -63.8], 0.23); g('Simbolo_accesibilidad', '#cfe4ec').planos.push({p: m.rect(-1.5, 1.5, -1.5, 1.5), y: 0.115}); g('Simbolo_accesibilidad_figura', '#3f7fa8').planos.push({p: m.rect(-0.9, 0.9, -0.25, 0.25), y: 0.125}, {p: m.rect(-0.25, 0.25, -0.9, 0.9), y: 0.125});
-  objeto('explanada', plaza, 'Plaza Cívica: explanada de concreto con rayas y símbolo de accesibilidad pintados', 'IPN (nombre en el croquis) · ESRI (forma y pintura)', 'medir la explanada');
+  objeto('explanada', plaza, 'Plaza Cívica: explanada de adoquín gris pardo con rayas y símbolo de accesibilidad pintados', 'IPN (nombre en el croquis) · ESRI (forma y pintura)', 'medir la explanada');
 }
 { // Astas y monumento
   const as = g('Astas_bandera', '#d9dcdf', {metal: 0.4}), ba = g('Base_astas', '#d8d3c6'), m = centrado([-80.4, -66], 1.8);
@@ -293,7 +298,7 @@ patio('acceso-c-oriente', [[103.6, -36], [118.6, -32.4], [113.2, -14], [102, -16
 // ───────────── Zona deportiva ─────────────
 { // Alberca: agua, carriles, andén, gradas y cubierta oriente
   const m = marco([103.6, 90.2], [129, 96.2]), and = huella(452332432), L = 25, W = 11.4;
-  plano('Anden_alberca', '#dcd7ca', and, 0.1); const borde = g('Borde_alberca', '#f2f0e9'), ag = g('Agua_alberca', '#3fb3b8', {rugosidad: 0.15}), ca = g('Carriles_alberca', '#1f6f86'), cor = g('Corcheras_alberca', '#e8e2d2');
+  plano('Anden_alberca', '#dcd7ca', and, 0.1); const borde = g('Borde_alberca', '#f2f0e9'), ag = g('Agua_alberca', '#2f5f66', {rugosidad: 0.15}), ca = g('Carriles_alberca', '#1f444e'), cor = g('Corcheras_alberca', '#e8e2d2');
   borde.prismas.push({p: m.rect(-0.5, L + 0.5, -0.5, 0), base: 0, alto: 0.32}, {p: m.rect(-0.5, L + 0.5, W, W + 0.5), base: 0, alto: 0.32}, {p: m.rect(-0.5, 0, 0, W), base: 0, alto: 0.32}, {p: m.rect(L, L + 0.5, 0, W), base: 0, alto: 0.32});
   ag.planos.push({p: m.rect(0, L, 0, W), y: 0.2});
   for (let k = 0; k < 5; k++) ca.planos.push({p: m.rect(1.5, L - 1.5, W * (k + 0.5) / 5 - 0.12, W * (k + 0.5) / 5 + 0.12), y: 0.21});
@@ -301,15 +306,15 @@ patio('acceso-c-oriente', [[103.6, -36], [118.6, -32.4], [113.2, -14], [102, -16
   for (let k = 0; k < 5; k++) m.caja(borde, -0.2, W * (k + 0.5) / 5, 0.6, 0.6, 0.32, 0.45);
   for (let k = 0; k < 4; k++) m.caja(g('Gradas_alberca', '#c9c4b6'), L / 2 - 4.5, W + 2.2 + k * 0.8, 24, 0.8, 0, 0.35 * (k + 1));
   objeto('alberca', m.rect(0, L, 0, W), 'Alberca al aire libre con cinco carriles, andén, bancos de salida y gradas al sur', 'OSM (recinto) · IPN (nombre y fotografías) · ESRI (lámina de agua) · ILUST (número de carriles y lugar de las gradas)', 'contar los carriles de la alberca y ubicar las gradas'); bloqueos.push(and);
-  prefabricada('cuerpo-alberca', [129.4, 102.2], 6.4, 20.6, 0.23, 'Cuerpo alargado de techo rojo al oriente de la alberca', {alto: 3.2, techo: '#bf5946', muro: '#ece7dc', falta: 'confirmar si el cuerpo de la alberca son vestidores'});
+  prefabricada('cuerpo-alberca', [129.4, 102.2], 6.4, 20.6, 0.23, 'Cuerpo alargado de techo rojo al oriente de la alberca', {alto: 3.2, techo: '#a05f52', muro: '#ece7dc', falta: 'confirmar si el cuerpo de la alberca son vestidores'});
 }
-for (const [id, wid, base, zona, bandas] of [['cancha-poniente', 452332424, '#3f8172', '#b0505a', true], ['cancha-oriente', 452332425, '#3f8172', '#7fb4dc', false]]) {
+for (const [id, wid, base, zona, bandas] of [['cancha-poniente', 452332424, '#5f7d80', '#a08a80', true], ['cancha-oriente', 452332425, '#5f7d80', '#9fa6bd', false]]) {
   const h = huella(wid), m = marco(h[0], h[1]), L = m.L, W = Math.hypot(h[3][0] - h[0][0], h[3][1] - h[0][1]);
   plano('Pintura_canchas_' + base.slice(1), base, h, 0.143); plano('Pintura_canchas_' + zona.slice(1), zona, m.rect(1.1, L - 1.1, 1, W - 1), 0.147);
-  if (bandas) { plano('Pintura_canchas_azul', '#a9c9e8', m.rect(1.1, L - 1.1, W / 2 - 2.6, W / 2 + 2.6), 0.15); plano('Pintura_canchas_azul', '#a9c9e8', m.rect(1.1, L - 1.1, 1, 3), 0.15); }
+  if (bandas) { plano('Pintura_canchas_azul', '#8fa3c4', m.rect(1.1, L - 1.1, W / 2 - 2.6, W / 2 + 2.6), 0.15); plano('Pintura_canchas_azul', '#8fa3c4', m.rect(1.1, L - 1.1, 1, 3), 0.15); }
   // Líneas de tres puntos, visibles en la imagen; el resto de la cancha lo dibuja el generador.
   for (const [v, s] of [[1.1, 1], [W - 1.1, -1]]) { const c = [L / 2, v + s * 1.6], ra = Math.min(6.7, L / 2 - 1.4), p = []; for (const rr of [ra, ra - 0.1]) { const t = []; for (let i = 0; i <= 24; i++) { const a = Math.PI * i / 24; t.push(m.P(c[0] + rr * Math.cos(a), c[1] + s * rr * Math.sin(a))); } p.push(...(rr === ra ? t : t.reverse())); } plano('Lineas_tres_puntos', '#f4f1e6', p, 0.158); }
-  objeto(id, h, `Cancha de basquetbol ${bandas ? 'poniente, roja con franjas azules' : 'oriente, azul'}, con contorno verde`, 'OSM (huella y deporte) · ESRI (colores)', null); bloqueos.push(h);
+  objeto(id, h, `Cancha de basquetbol ${bandas ? 'poniente, parda con franjas azules' : 'oriente, azul grisáceo'}, con contorno verde azulado`, 'OSM (huella y deporte) · ESRI (colores)', null); bloqueos.push(h);
 }
 objeto('campo-futbol', huella(452332423), 'Campo de futbol de pasto con porterías y líneas', 'OSM (huella y deporte) · IPN (nombre) · ILUST (líneas reglamentarias)', 'confirmar las medidas y las líneas del campo'); bloqueos.push(huella(452332423));
 

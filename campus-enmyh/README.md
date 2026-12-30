@@ -2,6 +2,8 @@
 
 Croquis de la Escuela Nacional de Medicina y Homeopatía, en Guillermo Massieu Helguera 239, Gustavo A. Madero, 07320, Ciudad de México. Abrir [index.html](index.html) para consultar cada lugar en planta o en relieve, o el [visor de maquetas](../generador-planteles/Visor_planteles_autonomo.html) para verlo en 3D.
 
+La [revisión de 123 zonas](../revision-100-zonas/emh/registro.csv) del 29 de diciembre de 2026 comparó el modelo con la vista satelital de Google Maps y con Street View donde lo hay, sólo para mirar. Se rehizo el Edificio A y se añadieron la cubierta de la Biblioteca, seis módulos blancos y el muro de la entrada.
+
 ## Fuentes
 
 - **Identificación, niveles y colores:** la página [Instalaciones de la ENMyH](https://www.enmh.ipn.mx/conocenos/instalaciones.html): plano oficial con claves y foto de Posgrado, Gimnasio y Gobierno. Consulta del 24 de diciembre de 2026. Las imágenes no se guardan en el repositorio.

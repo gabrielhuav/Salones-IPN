@@ -1,0 +1,48 @@
+{
+ "consulta": "2026-12-29",
+ "satelite": {
+  "imagen": "Airbus y Maxar, 2026, en Google Maps",
+  "alto_m": 253,
+  "vistas": {
+   "S1": [
+    19.39642,
+    -99.093547
+   ],
+   "S2": [
+    19.395504,
+    -99.091004
+   ],
+   "S3": [
+    19.395899,
+    -99.091347
+   ],
+   "S4": [
+    19.395648,
+    -99.090052
+   ]
+  },
+  "nota": "S1 y S2 abarcan 253 m; S3, Actividades Culturales, y S4, las canchas, 127 m."
+ },
+ "calle": {
+  "C1": {
+   "punto": [
+    19.3951825,
+    -99.0921662
+   ],
+   "rumbo": 20,
+   "fecha": "2024-12",
+   "tipo": "Street View"
+  }
+ },
+ "sin_cobertura": [],
+ "nota": "Street View desde avenida Té (Eje 4 Sur).",
+ "fotos": [
+  {
+   "sitio": "Bing Imágenes",
+   "busqueda": "UPIICSA IPN explanada edificio gobierno culturales letras",
+   "fecha": "2026-12-29",
+   "se_vio": "Explanada y Gobierno desde el aire, y testero de Ingeniería",
+   "uso": "sólo para mirar; no se guardan"
+  }
+ ]
+}

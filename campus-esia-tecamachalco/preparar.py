@@ -88,7 +88,7 @@ edificios = {
                  'fuente': f"{F['135']} {F['foto']} Volumen alto de piedra clara, ciego hacia la explanada, sobre pilotis; planta baja acristalada con mural y vestíbulo. Los dos cubos de azotea están en el plano oficial. El largo del paño ciego norte y la posición del mural son aproximados."},
     'edificio-3': {'tipo': 'bovedas', 'planta': 3, 'alto': 3.4, 'franjas': 8, 'flecha': 0.8, 'muro': '#ddd8cc', 'nucleo': {'largo': 0.72, 'color': '#8b5e4c'}, 'pilotis': {'ejesU': 5, 'ejesV': 3, 'color': '#e4e2da', 'seccion': [0.7, 0.45]},
                    'fuente': F['foto'] + ' La foto del jardín muestra el volumen sobre pilotis. ' + F['plano'] + ' Las franjas longitudinales de la cubierta se ven en el plano; su perfil abovedado y su número son aproximados.'},
-    'cafeteria': {'tipo': 'hojas', 'color': '#c96f5b', 'altoCresta': 7.6, 'altoBorde': 5.6, 'arranqueBorde': 2.3, 'sinBanqueta': True,
+    'cafeteria': {'tipo': 'hojas', 'color': '#a4503f', 'altoCresta': 7.6, 'altoBorde': 5.6, 'arranqueBorde': 2.3, 'sinBanqueta': True,
                   'crestas': [[[19, -9.8], [51.4, -15.5]], [[20.8, -3.8], [53, -10.6]], [[21, 0], [54.2, -5.8]]],
                   'bordes': [[[24, -12.6], [43.8, -16.3]], [[24.8, -7.2], [47, -11.2]], [[27.6, -1], [48, -6.2]], [[26.6, 3.4], [48.8, -1.2]]],
                   'cuerpo': [[29.6, -11.3], [42.8, -13.7], [44.9, -2.3], [31.7, 0.1]],
@@ -113,18 +113,18 @@ rng = np.random.default_rng(20261224)
 macetas = r1([(8.8 - .9 * 0 + 1.2 * math.sin(i) * .3 + (-3.2), 4 - i * 3.6 + 3) for i in range(0)] + [(3.2 - i * .62, 4.6 - i * 3.7) for i in range(5)] + [(-2.8 - i * 5.8, 21.4 + i * 1.47) for i in range(5)])
 piezas = [
     # suelos
-    dict(id='explanada', tipo='piso', poligono=EXPL, color='#8f867c', y=0.105, certeza='plano', fuente=F['plano'] + ' ' + F['135'] + ' Adoquín oscuro.'),
+    dict(id='explanada', tipo='piso', poligono=EXPL, color='#7f7a75', y=0.105, certeza='plano', fuente=F['plano'] + ' ' + F['135'] + ' Adoquín oscuro.'),
     dict(id='jardin-norte', tipo='piso', capa='jardin', poligono=JN, color='#8fb865', y=0.06, certeza='plano', fuente=F['plano']),
     dict(id='patio-cafeteria', tipo='piso', poligono=PATIO, color='#b9aea1', y=0.09, certeza='plano', fuente=F['plano']),
     dict(id='jardin-edificio-3', tipo='piso', capa='jardin', poligono=J3, color='#8fb865', y=0.06, certeza='plano', fuente=F['plano'] + ' ' + F['foto']),
     dict(id='jardin-entre-1-y-2', tipo='piso', capa='jardin', poligono=[[2, 27], [7.4, 36], [14.6, 34.8], [17.4, 50], [-58, 64.6], [-80, 47], [-36, 38], [-34.5, 36.2]], color='#7fa85a', y=0.055, certeza='plano', fuente=F['plano']),
-    dict(id='estacionamiento-sur', tipo='piso', capa='estacionamiento', poligono=EST_S, color='#8d8a84', y=0.08, certeza='plano', fuente=F['plano'] + ' Circuito vial de OSM.'),
-    dict(id='estacionamiento-poniente', tipo='piso', capa='estacionamiento', poligono=EST_O, color='#8d8a84', y=0.08, certeza='plano', fuente=F['plano'] + ' Circuito vial de OSM.'),
-    dict(id='estacionamiento-norte', tipo='piso', capa='estacionamiento', poligono=EST_N, color='#8d8a84', y=0.08, certeza='plano', fuente=F['plano'] + ' Circuito vial de OSM.'),
+    dict(id='estacionamiento-sur', tipo='piso', capa='estacionamiento', poligono=EST_S, color='#75726d', y=0.08, certeza='plano', fuente=F['plano'] + ' Circuito vial de OSM.'),
+    dict(id='estacionamiento-poniente', tipo='piso', capa='estacionamiento', poligono=EST_O, color='#75726d', y=0.08, certeza='plano', fuente=F['plano'] + ' Circuito vial de OSM.'),
+    dict(id='estacionamiento-norte', tipo='piso', capa='estacionamiento', poligono=EST_N, color='#75726d', y=0.08, certeza='plano', fuente=F['plano'] + ' Circuito vial de OSM.'),
     dict(id='isleta-o1', tipo='piso', capa='jardin', poligono=[[-108.6, 0], [-104.4, 0], [-99.6, 34], [-104.6, 41], [-110.6, 42], [-113.6, 8]], color='#8fb865', y=0.1, certeza='plano', fuente=F['plano'] + ' Isleta arbolada entre los carriles.'),
     dict(id='isleta-n1', tipo='piso', capa='jardin', poligono=[[87.6, -63], [93.4, -64], [89.4, -93], [82.2, -92.4]], color='#9fae7c', y=0.1, certeza='aproximado', fuente='Isleta central del circuito vial de OSM. Su borde es aproximado.'),
     # explanada
-    dict(id='marca-explanada', tipo='cuadro', p=[-19.6, 6.4], lado=9.2, giro=-0.194, color='#3f9f6b', certeza='plano', fuente=F['plano'] + ' ' + F['135'] + ' Cuadro verde con borde blanco y centro claro.'),
+    dict(id='marca-explanada', tipo='cuadro', p=[-23.6, 7.8], lado=9.2, giro=-0.194, color='#5f8c90', certeza='plano', fuente=F['plano'] + ' ' + F['135'] + ' Cuadro verde con borde blanco y centro claro.'),
     dict(id='raya-explanada', tipo='raya', eje=[[-34, 27], [3.2, 17.8]], color='#8fc3de', ancho=0.16, certeza='foto', fuente=F['135'] + ' Posición aproximada.'),
     dict(id='pabellon', tipo='piramide', p=[-28.6, 24.6], lado=5.4, alto=5.2, giro=-0.24, certeza='foto', fuente=F['135'] + ' Pabellón del arq. Alejandro Sánchez Aragón, frente al Edificio 1. Medidas y punto exacto aproximados.'),
     dict(id='paso-oriente', tipo='paso', eje=[[7.4, 19.4], [1.5, -25.6]], ancho=4.6, cada=4.6, certeza='huella', fuente=F['ob'] + ' ' + F['135']),
@@ -155,7 +155,7 @@ piezas = [
     dict(id='andador-canchas', tipo='sendero', eje=[[66, -13], [67.8, -26], [65.6, -40], [66.6, -54], [76, -58.5]], ancho=2.6, certeza='plano', fuente=F['plano'] + ' Franja pavimentada entre el jardín y la cancha.'),
     dict(id='seto-cafeteria', tipo='seto', recto=True, eje=[[18, -16.6], [40, -20.9]], ancho=0.8, alto=0.7, certeza='aproximado', fuente='Borde entre el patio y el jardín; aproximado.'),
     # canchas
-    dict(id='multicancha', tipo='multicancha', poligono=r1(list(P(W(1539101292)).exterior.coords)[:-1]), color='#1f6fc4', borde='#c4553f', certeza='huella', fuente=F['osm'] + ' ' + F['foto'] + ' Azul con margen terracota, zonas grises, líneas amarillas y porterías. El trazo de las líneas es aproximado.'),
+    dict(id='multicancha', tipo='multicancha', poligono=r1(list(P(W(1539101292)).exterior.coords)[:-1]), color='#64668a', borde='#857a86', certeza='huella', fuente=F['osm'] + ' ' + F['foto'] + ' Azul con margen terracota, zonas grises, líneas amarillas y porterías. El trazo de las líneas es aproximado.'),
     dict(id='contenedor', tipo='volumen', p=[84.6, -11.4], medidas=[6.1, 2.4, 2.6], giro=-0.176, color='#eceef0', certeza='foto', fuente=F['foto'] + ' Contenedor blanco al sur de la cancha. Punto aproximado.'),
     # estacionamientos
     dict(id='cajones-poniente', tipo='cajones', semilla=11, filas=[dict(a=[-94.4, -2], b=[-87.6, 40], hacia=-1), dict(a=[-121.6, 3], b=[-117, 42], hacia=1), dict(a=[-134.6, 14], b=[-131.8, 46], hacia=1)], certeza='plano', fuente=F['plano'] + ' Hileras de autos en el plano. Las rayas y la ocupación son decorativas.'),
@@ -203,8 +203,8 @@ escribir('referencia-aerea.json', {
     'resumen': f'Sin Esri World Imagery en este plantel. Las {len(copas)} copas candidatas y su altura salen de los mapas de altura de dosel de 1 m de Meta y World Resources Institute (CC BY 4.0). Marcan masas arboladas reales; cada tronco es una estimación. Los tonos de cubierta son aproximados y siguen las fotos y el plano oficial.',
     'fuenteCopas': 'altura de dosel de Meta/WRI, 1 m',
     'notaEntorno': 'Derivado de huellas de OSM, del plano oficial del IPN, de fotografías y de la altura de dosel de Meta/WRI, sin visita: la barda, las líneas de juego, los cajones y las fachadas menores son aproximaciones. Cada pieza de arquitectura.json declara su certeza.',
-    'azoteas': {'gobierno': '#a0635a', 'edificio-1': '#a4675e', 'edificio-2': '#a4675e', 'edificio-3': '#8f4f43', 'laboratorios': '#a9a49b', 'gimnasio': '#d9d6cd', 'ute': '#a39d94', 'anexo-norte': '#efeeea', 'aulas-pf': '#c9c5bb', 'cae': '#d2cdc2',
-                'salon-pf-1': '#e9e7e1', 'salon-pf-2': '#e9e7e1', 'salon-pf-3': '#e9e7e1', 'cafeteria': '#c96f5b', 'caseta-norte': '#cfcac0', 'caseta-sur': '#cfcac0', **{'osm-' + i.replace('/', '-'): '#cfcac0' for i in sobran if i not in {x['osm'] for x in excluir}}},
+    'azoteas': {'gobierno': '#a5573f', 'edificio-1': '#aa877f', 'edificio-2': '#aa877f', 'edificio-3': '#7c463c', 'laboratorios': '#918c88', 'gimnasio': '#d9d6cd', 'ute': '#7a7571', 'anexo-norte': '#93645a', 'aulas-pf': '#c9c5bb', 'cae': '#d2cdc2',
+                'salon-pf-1': '#e9e7e1', 'salon-pf-2': '#e9e7e1', 'salon-pf-3': '#e9e7e1', 'cafeteria': '#a4503f', 'caseta-norte': '#cfcac0', 'caseta-sur': '#cfcac0', **{'osm-' + i.replace('/', '-'): '#cfcac0' for i in sobran if i not in {x['osm'] for x in excluir}}},
     'copas': copas, 'pasto': [], 'pavimento': []})
 
 # ---------------------------------------------------------------- 50 zonas dentro del predio

@@ -1,0 +1,222 @@
+{
+ "edificios": {
+  "aulas": [
+   "Aulas: techo malva partido en dos mitades, con tragaluces.",
+   "Se añadieron la junta y los tragaluces y se ajustó el tono."
+  ],
+  "laboratorios": [
+   "Laboratorios: techo rojo oscuro con una junta.",
+   "Se añadieron la junta y los equipos; el tono se ajustó."
+  ],
+  "gobierno": [
+   "Gobierno: muros crema con ventanas chicas salteadas, muro cortina azul curvo entre pilastras, techo rojo y auditorio redondo atrás (fotos y satélite).",
+   "Frente rehecho con el muro cortina, las pilastras, el remate y las ventanas; azotea roja con juntas. Pendiente: la fachada de atrás no se ha visto."
+  ],
+  "museo": [
+   "Museo: techo rojo en escuadra, junto a la calzada.",
+   "El tono se ajustó. Pendiente: falta saber en qué fachada está el mural."
+  ],
+  "posgrado": [
+   "Posgrado y auditorio: nave larga de techo crema a dos aguas.",
+   "Techo rehecho a dos aguas con la cumbrera a lo largo; antes salía plano. Pendiente: no hay foto de su fachada."
+  ],
+  "cafeteria": [
+   "Cafetería: techo rojizo con una lona gris azulada.",
+   "Se añadió la lona. Pendiente: medida exacta."
+  ],
+  "caseta-norte": [
+   "Caseta bajo los árboles, apenas visible.",
+   "Sin cambio."
+  ],
+  "caseta-sur": [
+   "Caseta junto a la entrada de autos, apenas visible.",
+   "Sin cambio."
+  ],
+  "osm-way-1164918672": [
+   "Techo rojo chico junto al Museo.",
+   "El tono se ajustó. Pendiente: su uso no se sabe."
+  ],
+  "osm-way-1164918674": [
+   "Techo rojo junto a la calzada.",
+   "El tono se ajustó. Pendiente: su uso no se sabe."
+  ],
+  "osm-way-1164918675": [
+   "Techo pardo chico junto al auditorio.",
+   "El tono se ajustó. Pendiente: su uso no se sabe."
+  ],
+  "osm-way-1164918676": [
+   "Techo de lámina gris junto al auditorio.",
+   "El tono se ajustó. Pendiente: su uso no se sabe."
+  ],
+  "osm-way-1164918677": [
+   "Cubierta ligera entre árboles, no se distingue.",
+   "Sin cambio."
+  ],
+  "osm-way-1176705428": [
+   "Techo rojo alargado entre árboles.",
+   "El tono se ajustó. Pendiente: su uso no se sabe."
+  ],
+  "osm-way-1176705430": [
+   "Cubierta ligera, no se distingue.",
+   "Sin cambio."
+  ],
+  "osm-way-1176705432": [
+   "Lámina gris entre Aulas y Laboratorios.",
+   "Sin cambio."
+  ]
+ },
+ "caminos": [],
+ "superficies": {
+  "estacionamiento": [
+   "Asfalto gris con cajones y árboles.",
+   "El piso salía claro; se puso gris asfalto."
+  ]
+ },
+ "lugares": [
+  {
+   "punto": [
+    -0.3,
+    -41
+   ],
+   "nota": [
+    "Torre de agua clara con anillo y letras azules, sobre seis patas inclinadas (foto aérea).",
+    "Rehecha con el tanque redondo, el anillo, las patas y las letras. Pendiente: altura exacta."
+   ]
+  },
+  {
+   "punto": [
+    2,
+    -3
+   ],
+   "poligono": [
+    [
+     -8.9,
+     -25
+    ],
+    [
+     -25.4,
+     0.7
+    ],
+    [
+     13.9,
+     26
+    ],
+    [
+     27.6,
+     7.2
+    ],
+    [
+     28.5,
+     -6.4
+    ],
+    [
+     -5.3,
+     -26.7
+    ]
+   ],
+   "nota": [
+    "Plaza gris con franjas rojizas en cuadrícula y una base redonda al centro.",
+    "Se añadieron la cuadrícula, la base con asta y el emblema; el tono se ajustó."
+   ]
+  },
+  {
+   "punto": [
+    40,
+    -10
+   ],
+   "nota": [
+    "Entrada peatonal con dos muros curvos blancos y altos, y reja roja (Street View).",
+    "Los muros se rehicieron más altos y blancos. Pendiente: el piso de la banqueta no se dibuja."
+   ]
+  },
+  {
+   "punto": [
+    57,
+    79
+   ],
+   "poligono": [
+    [
+     49.6,
+     54.1
+    ],
+    [
+     31.4,
+     82
+    ],
+    [
+     65.9,
+     103.5
+    ],
+    [
+     83.8,
+     76.8
+    ]
+   ],
+   "nota": [
+    "Canchas de concreto claro con medias lunas azules.",
+    "Salían azules completas; se puso el concreto y se añadieron las medias lunas."
+   ]
+  },
+  {
+   "punto": [
+    93,
+    106
+   ],
+   "poligono": [
+    [
+     75.5,
+     87.5
+    ],
+    [
+     79.5,
+     84.5
+    ],
+    [
+     110.5,
+     125.5
+    ],
+    [
+     106.5,
+     128.5
+    ]
+   ],
+   "nota": [
+    "Andador con arcos al sur de las canchas.",
+    "Se añadieron los arcos en su lugar aproximado."
+   ]
+  },
+  {
+   "punto": [
+    -91.5,
+    -94
+   ],
+   "nota": [
+    "Nave crema del auditorio.",
+    "Techo rehecho a dos aguas."
+   ]
+  }
+ ],
+ "arbolado": "Copas densas: el suelo casi no se ve desde arriba.",
+ "arboles": "Árboles sueltos sobre pasto o tierra.",
+ "claro": "Suelo despejado: pasto, andador o pavimento, sin construcciones.",
+ "zonas": {},
+ "calle": [
+  {
+   "punto": [
+    41,
+    -11
+   ],
+   "radio": 9,
+   "vista": "C1",
+   "estado": "visible"
+  },
+  {
+   "punto": [
+    25,
+    -6
+   ],
+   "radio": 10,
+   "vista": "C1"
+  }
+ ]
+}

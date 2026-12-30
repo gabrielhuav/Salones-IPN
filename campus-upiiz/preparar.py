@@ -128,19 +128,19 @@ PATIO = [[111.4, -67], [125.2, -67], [125.2, -43], [111.4, -43]]
 blancos = [H(W(847719741)), H(W(847719742)), PATIO]
 # Los techos blancos deslumbran a los píxeles vecinos: el suelo claro no se cuenta a menos de 12 m de ellos.
 verdes = manchas('V', 250); claros = manchas('C', 250, [(a, 12) for a in blancos] + [(EXPLANADA, 0)])
-piezas = [dict(id=f'suelo-base-{k}', tipo='piso', poligono=a, huecos=h, color='#bfb28e', y=0.055, certeza='satelite', fuente=F['s2'] + ' Color general del terreno sin vegetación densa; el contorno exterior es el de OSM.')
+piezas = [dict(id=f'suelo-base-{k}', tipo='piso', poligono=a, huecos=h, color='#a8926d', y=0.055, certeza='satelite', fuente=F['s2'] + ' Color general del terreno sin vegetación densa; el contorno exterior es el de OSM.')
           for k, (a, h) in enumerate(base(verdes + claros + [(EXPLANADA, [])]), 1)]
 for k, (a, h) in enumerate(verdes, 1):
-    piezas.append(dict(id=f'vegetacion-{k}', tipo='piso', capa='jardin', poligono=a, huecos=h, color='#a3aa74', y=0.062, certeza='satelite', fuente=F['s2'] + ' Matorral o pastizal que reverdece con la lluvia. No hay árboles de 3 m o más en el mapa de dosel de Meta y WRI.'))
+    piezas.append(dict(id=f'vegetacion-{k}', tipo='piso', capa='jardin', poligono=a, huecos=h, color='#93835f', y=0.062, certeza='satelite', fuente=F['s2'] + ' Matorral o pastizal que reverdece con la lluvia. No hay árboles de 3 m o más en el mapa de dosel de Meta y WRI.'))
 for k, (a, h) in enumerate(claros, 1):
-    piezas.append(dict(id=f'suelo-claro-{k}', tipo='piso', poligono=a, huecos=h, color='#d9c6a2', y=0.068, certeza='satelite', fuente=F['s2'] + ' Suelo descubierto o pavimento claro en las dos fechas.'))
+    piezas.append(dict(id=f'suelo-claro-{k}', tipo='piso', poligono=a, huecos=h, color='#c2a883', y=0.068, certeza='satelite', fuente=F['s2'] + ' Suelo descubierto o pavimento claro en las dos fechas.'))
 piezas += [
-    dict(id='explanada-central', tipo='piso', poligono=EXPLANADA, color='#dfcfaf', y=0.074, certeza='satelite', fuente=F['s2'] + ' Superficie clara y despejada entre Aulas y Laboratorios. Su borde sigue los andadores de OSM. No se sabe si es tierra, grava o pavimento.'),
+    dict(id='explanada-central', tipo='piso', poligono=EXPLANADA, color='#b7a183', y=0.074, certeza='satelite', fuente=F['s2'] + ' Superficie clara y despejada entre Aulas y Laboratorios. Su borde sigue los andadores de OSM. No se sabe si es tierra, grava o pavimento.'),
     dict(id='patio-laboratorios', tipo='piso', poligono=PATIO, color='#f3f1ea', y=0.14, certeza='satelite', fuente=F['s2'] + ' Superficie muy clara entre los dos edificios de laboratorios ligeros, tan brillante como los techos blancos. Puede ser una cubierta o un piso; se dibuja al ras.'),
 ]
 piezas += [
     dict(id='piso-basquetbol', tipo='piso', poligono=H(W(1335185508)), color='#e4d9c8', y=0.147, certeza='satelite', fuente=F['osm'] + ' ' + F['s2'] + ' Piso muy claro en las dos fechas, como concreto sin pintar.'),
-    dict(id='cesped-futbol', tipo='piso', poligono=H(W(847719751)), color='#7a9a63', y=0.147, certeza='satelite', fuente=F['osm'] + ' ' + F['s2'] + ' Verde oscuro también en temporada seca.'),
+    dict(id='cesped-futbol', tipo='piso', poligono=H(W(847719751)), color='#4f7a45', y=0.147, certeza='satelite', fuente=F['osm'] + ' ' + F['s2'] + ' Verde oscuro también en temporada seca.'),
 ]
 for i, t, x, z, y, a, g in (('aulas-1', 'AULAS 1', -73, -62.8, 9.0, 11, 0), ('aulas-2', 'AULAS 2', -73, -104.2, 9.0, 11, 0), ('gobierno', 'GOBIERNO', -190.3, -94.6, 5.8, 10, -.838),
                             ('ligeros-1', 'LIGEROS I', 92.4, -47.2, 5.8, 10, 0), ('ligeros-2', 'LIGEROS II', 143.4, -47.2, 5.8, 10, 0), ('pesados-1', 'PESADOS I', 93.8, 12.2, 3.2, 12, 0),
@@ -150,7 +150,7 @@ for i, t, x, z, y, a, g in (('aulas-1', 'AULAS 1', -73, -62.8, 9.0, 11, 0), ('au
 # ---------------------------------------------------------------- cuerpos
 FA = ' La fachada es aproximada: no se consultó ninguna fotografía.'
 nave = {'tipo': 'bloque', 'niveles': 1, 'entrepiso': 7.2, 'sill': 5.0, 'modulo': 3.2, 'muro': '#e6e3da', 'lados': {}, 'fuente': F['osm'] + ' ' + F['s2'] + ' Techo blanco en las dos fechas. Altura de nave de 7.2 m y ventanas altas supuestas por su uso de laboratorio pesado.' + FA}
-ligero = {'tipo': 'bloque', 'niveles': 2, 'entrepiso': 3.4, 'muro': '#e9e2d3', 'lados': {}, 'modulo': 1.8, 'fuente': F['osm'] + ' ' + F['s2'] + ' Techo terracota.' + FA}
+ligero = {'tipo': 'bloque', 'niveles': 2, 'entrepiso': 3.4, 'muro': '#d6bfb3', 'lados': {}, 'modulo': 1.8, 'fuente': F['osm'] + ' ' + F['s2'] + ' Techo terracota.' + FA}
 edificios = {'ligeros-1': ligero, 'ligeros-2': ligero, 'pesados-1': nave, 'pesados-2': {**nave, 'fuente': nave['fuente'] + ' En la imagen, el tercio poniente del techo es menos brillante.'},
              'cafeteria': {**ligero, 'niveles': 1}}
 escribir('arquitectura.json', {'nota': 'Cuerpos y piezas propias de la UPIIZ. certeza: huella (dato vectorial), satelite (se distingue en Sentinel-2, con borde de unos 10 m) o aproximado.', 'fuentes': F, 'edificios': edificios, 'piezas': piezas})

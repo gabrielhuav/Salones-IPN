@@ -1,0 +1,352 @@
+{
+ "edificios": {
+  "edificio-1": [
+   "Edificio 1: techo rojo oscuro con una fila de tragaluces y dos domos al norte; dos pisos claros con remate guinda (foto).",
+   "El tono se ajustó."
+  ],
+  "edificio-2": [
+   "Edificio 2: techo en diente de sierra al poniente y franja plana al oriente con dos hileras de domos.",
+   "Sin cambio."
+  ],
+  "edificio-3": [
+   "Edificio 3: techo en diente de sierra al poniente y franja plana al oriente.",
+   "Sin cambio."
+  ],
+  "edificio-4": [
+   "Edificio 4, Biblioteca: techo rojo con un grupo de respiraderos.",
+   "Sin cambio."
+  ],
+  "edificio-5": [
+   "Edificio 5: techo en diente de sierra al poniente y franja plana al oriente.",
+   "Sin cambio."
+  ],
+  "edificio-6": [
+   "Edificio 6: techo rojo plano, medio tapado por árboles.",
+   "Sin cambio."
+  ],
+  "edificio-8": [
+   "Edificio 8: techo rojo con manchas de equipos.",
+   "Sin cambio."
+  ],
+  "edificio-10": [
+   "Edificio 10: azotea gris dividida en celdas y cubo rojo al centro; cuatro pisos blancos y mural en el costado norte (foto).",
+   "Se añadió el mural como manchas de color, sin copiarlo."
+  ],
+  "posgrado": [
+   "Posgrado: techo rojo oscuro con patio cuadrado al centro.",
+   "El techo salía naranja; el tono se ajustó."
+  ],
+  "osm-way-352202060": [
+   "Laboratorios: techo largo color rosa pardo.",
+   "Sin cambio."
+  ],
+  "osm-way-353889874": [
+   "Lugar cubierto por árboles muy densos: no se distingue ningún techo.",
+   "El tono se ajustó. Pendiente: confirmar si esta construcción de dos pisos existe; sólo la marca OpenStreetMap."
+  ]
+ },
+ "caminos": [],
+ "superficies": {
+  "estacionamiento": [
+   "Estacionamiento de asfalto con rayas amarillas.",
+   "Sin cambio."
+  ],
+  "cancha": [
+   "Cancha en el predio de posgrado.",
+   "Sin cambio. Pendiente: no se vio de cerca."
+  ]
+ },
+ "lugares": [
+  {
+   "punto": [
+    -36,
+    -128
+   ],
+   "poligono": [
+    [
+     -48,
+     -135
+    ],
+    [
+     -25,
+     -140
+    ],
+    [
+     -23,
+     -118
+    ],
+    [
+     -44,
+     -114
+    ]
+   ],
+   "nota": [
+    "Entrada peatonal: portada blanca corrida con el nombre completo sobre el vano, torniquetes y escalones (foto); cubierta clara detrás.",
+    "Se rehízo la portada, con el nombre completo sobre el vano y la cubierta clara."
+   ]
+  },
+  {
+   "punto": [
+    -71,
+    -115
+   ],
+   "poligono": [
+    [
+     -82,
+     -124
+    ],
+    [
+     -66,
+     -124
+    ],
+    [
+     -66,
+     -106
+    ],
+    [
+     -82,
+     -106
+    ]
+   ],
+   "nota": [
+    "Patio de asfalto oscuro con jardineras redondas, junto a la torre.",
+    "El piso salía azul y corrido hacia la calle; se rehízo en su lugar. Pendiente: confirmar si ahí se estacionan motos."
+   ]
+  },
+  {
+   "punto": [
+    -86,
+    -124
+   ],
+   "nota": [
+    "Andador color lavanda por el borde norte del patio.",
+    "Se añadió el andador."
+   ]
+  },
+  {
+   "punto": [
+    -67,
+    -102
+   ],
+   "nota": [
+    "Andador color lavanda al sur de la torre.",
+    "Se añadió el andador."
+   ]
+  },
+  {
+   "punto": [
+    -65,
+    -108
+   ],
+   "nota": [
+    "Torre cilíndrica con mural (Street View y satélite).",
+    "Sin cambio. Pendiente: su base se ve unos 10 metros más al sur."
+   ]
+  },
+  {
+   "punto": [
+    -96,
+    -118
+   ],
+   "poligono": [
+    [
+     -110,
+     -125
+    ],
+    [
+     -83,
+     -125
+    ],
+    [
+     -79,
+     -95
+    ],
+    [
+     -113,
+     -99
+    ]
+   ],
+   "nota": [
+    "Aulas de techo rojo en forma de U.",
+    "Sin cambio."
+   ]
+  },
+  {
+   "punto": [
+    -20,
+    -108
+   ],
+   "nota": [
+    "Subestación: techo rojo con un tramo claro al norte.",
+    "Sin cambio."
+   ]
+  },
+  {
+   "punto": [
+    38,
+    -95
+   ],
+   "poligono": [
+    [
+     27,
+     -108
+    ],
+    [
+     46,
+     -106
+    ],
+    [
+     48,
+     -84
+    ],
+    [
+     29,
+     -84
+    ]
+   ],
+   "nota": [
+    "Jardín del Edificio 1 con palmas y letras blancas de la escuela con un corazón rojo (foto).",
+    "Se añadieron las letras y el corazón. Pendiente: su lugar exacto."
+   ]
+  },
+  {
+   "punto": [
+    -83,
+    31
+   ],
+   "nota": [
+    "Cruce con franjas amarillas frente al mural del Edificio 10 (foto).",
+    "Se añadieron las franjas."
+   ]
+  },
+  {
+   "punto": [
+    -20,
+    68
+   ],
+   "poligono": [
+    [
+     -31,
+     57
+    ],
+    [
+     -6,
+     61
+    ],
+    [
+     -7,
+     80
+    ],
+    [
+     -33,
+     77
+    ]
+   ],
+   "nota": [
+    "Patio de losetas claras entre los edificios 5 y 6.",
+    "Sin cambio."
+   ]
+  },
+  {
+   "punto": [
+    4,
+    52
+   ],
+   "nota": [
+    "Construcción de techo rojo entre los edificios 8 y 6.",
+    "Sin cambio."
+   ]
+  },
+  {
+   "punto": [
+    110,
+    -84
+   ],
+   "nota": [
+    "Estacionamiento de posgrado con cipreses.",
+    "Sin cambio."
+   ]
+  },
+  {
+   "punto": [
+    112,
+    -55
+   ],
+   "poligono": [
+    [
+     95,
+     -72
+    ],
+    [
+     125,
+     -72
+    ],
+    [
+     115,
+     -22
+    ],
+    [
+     88,
+     -22
+    ]
+   ],
+   "nota": [
+    "Patio de concreto con construcciones claras y paneles solares al sur del estacionamiento de posgrado.",
+    "Sin cambio. Pendiente: de quién son esas construcciones."
+   ]
+  },
+  {
+   "punto": [
+    92,
+    -40
+   ],
+   "nota": [
+    "Cubierta larga parda pegada a la avenida.",
+    "Sin cambio."
+   ]
+  },
+  {
+   "punto": [
+    -115,
+    28
+   ],
+   "nota": [
+    "Patio de servicio con vehículos y un módulo rojo.",
+    "Sin cambio."
+   ]
+  }
+ ],
+ "arbolado": "Copas densas: el suelo casi no se ve desde arriba.",
+ "arboles": "Árboles sueltos sobre pasto o tierra.",
+ "claro": "Suelo despejado: pasto, andador o pavimento, sin construcciones.",
+ "calle": [
+  {
+   "punto": [
+    -36,
+    -137
+   ],
+   "radio": 12,
+   "vista": "C2",
+   "estado": "parcial"
+  },
+  {
+   "punto": [
+    -62,
+    -131
+   ],
+   "radio": 12,
+   "vista": "C2",
+   "estado": "visible"
+  },
+  {
+   "punto": [
+    -12,
+    -138
+   ],
+   "radio": 14,
+   "vista": "C1",
+   "estado": "parcial"
+  }
+ ],
+ "zonas": {}
+}

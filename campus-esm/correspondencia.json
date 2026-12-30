@@ -185,7 +185,7 @@
      "n": 5,
      "alto": 1.3,
      "vuelo": 0.1,
-     "color": "#c5c0b5"
+     "color": "#9a877a"
     },
     "fuente": "Un nivel en el mapa 2026. Cubierta y fachada aproximadas."
    }
@@ -232,7 +232,7 @@
      "tipo": "dosaguas",
      "alto": 0.7,
      "vuelo": 0.3,
-     "color": "#d5d7d6"
+     "color": "#8f4a40"
     },
     "fuente": "Nave angosta de aulas prefabricadas en el mapa 2026. Fachada aproximada: no hallé foto exterior."
    }
@@ -285,7 +285,7 @@
      "tipo": "lamina",
      "alto": 0.7,
      "vuelo": 0.3,
-     "color": "#b9bcbb"
+     "color": "#94483f"
     },
     "fuente": "Conjunto de cuartos en el croquis oficial. Fachada aproximada: no hallé foto exterior."
    }

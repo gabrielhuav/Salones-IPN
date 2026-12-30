@@ -15,8 +15,8 @@ http.createServer(async(req,res)=>{try{
   await fs.writeFile(path.join(root,name),Buffer.concat(chunks));res.end(JSON.stringify({saved:name}));return;
  }
  const rel=decodeURIComponent(new URL(req.url,'http://localhost').pathname);const p=path.resolve(root,'.'+(rel==='/'?'/index.html':rel));
- if(rel==='/generador-planteles/control-zonas.js'){
-  const modulo=await fs.readFile(new URL('../generador-planteles/control-zonas.js',import.meta.url));
+ if(['/generador-planteles/control-zonas.js','/generador-planteles/accesos-ipn.js'].includes(rel)){
+  const modulo=await fs.readFile(new URL('..'+rel,import.meta.url));
   res.setHeader('Content-Type','text/javascript');res.end(modulo);return;
  }
  if(!p.startsWith(root+path.sep)){res.writeHead(403);res.end();return;}

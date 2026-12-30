@@ -4,6 +4,8 @@ El [visor de la UPIICSA](index.html) sitúa nueve edificios de la Unidad Profesi
 
 El [contraste de 100 zonas](CONTRASTE_MAPS_100_ZONAS.md) ubica espacios por edificio y piso y recoge las diferencias entre los tres destinos de Google Maps, las fotos institucionales y los planos del IPN. Para los auditorios de Culturales, el plano y el manual de la UPIICSA identifican el A como Víctor Bravo Ahuja y el B como Generalísimo Morelos.
 
+La [revisión de 136 zonas](../revision-100-zonas/upc/registro.csv) del 29 de diciembre de 2026 comparó el modelo con la vista satelital de Google Maps y con Street View donde lo hay, sólo para mirar.
+
 ## Cómo orientarse
 
 El plano conserva el encuadre del croquis de la Sección de Estudios de Posgrado e Investigación (SEPI). El norte geográfico apunta hacia Canela, a la izquierda. El mapa móvil sí está orientado al norte. Azafrán queda arriba, Resina a la derecha, avenida Té abajo y Canela a la izquierda. Básicas, Ingeniería y Sociales se distinguen por sus barras escalonadas alrededor de la Plaza Techada. Gobierno se distingue por su planta cuadrada girada junto al asta bandera. En Canela, el trazado llega a Culturales y enlaza con el andador del asta.

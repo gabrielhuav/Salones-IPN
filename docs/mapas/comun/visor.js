@@ -95,6 +95,10 @@
     leyenda.className = 'leyenda-rejas';
     leyenda.textContent = 'Rejas de trazo aproximado';
     porId('fuente').before(leyenda);
+    const transporte = document.createElement('p');
+    transporte.className = 'leyenda-transporte';
+    transporte.textContent = 'Trolebús Línea 8 y sus paradas; en amarillo, Metro Politécnico';
+    porId('fuente').before(transporte);
   }
   const elementos = mapa.elementos;
   const zoomMaximo = mapa.fondo ? 20 : 5;
@@ -220,8 +224,16 @@
     // El contexto es sólo visual. El contorno y los destinos definen el encuadre.
     if (mapa.fondo) {
       const fondo = nodo('g', {class:'fondo', 'pointer-events':'none', 'aria-hidden':'true'});
-      for (const {tipo, poligono} of mapa.fondo) {
-        fondo.append(nodo('polygon', {class:tipo, points:poligono.map(p => proyectar(p)).join(' ')}));
+      for (const {tipo, poligono, texto, encuadre} of mapa.fondo) {
+        const puntos = poligono.map(p => proyectar(p));
+        fondo.append(nodo('polygon', {class:tipo, points:puntos.join(' ')}));
+        if (encuadre) todos.push(...puntos);
+        if (texto) {
+          const [x, y] = [0, 1].map(i => puntos.reduce((s, p) => s + p[i], 0) / puntos.length);
+          const rotulo = nodo('text', {x, y, class:'rotulo-contexto', 'text-anchor':'middle', 'dominant-baseline':'middle'});
+          rotulo.textContent = texto;
+          fondo.append(rotulo);
+        }
       }
       svg.append(fondo);
     }

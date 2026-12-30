@@ -137,7 +137,7 @@
      "interiores": []
     }
    ],
-   "azotea": "#bb9281"
+   "azotea": "#8a7476"
   },
   {
    "id": "cafeteria",
@@ -385,7 +385,7 @@
      "interiores": []
     }
    ],
-   "azotea": "#c46c57"
+   "azotea": "#7b3a3b"
   },
   {
    "id": "laboratorios",
@@ -434,7 +434,7 @@
      "interiores": []
     }
    ],
-   "azotea": "#a8614d"
+   "azotea": "#7c3f3f"
   },
   {
    "id": "museo",
@@ -487,7 +487,7 @@
      "interiores": []
     }
    ],
-   "azotea": "#955b47"
+   "azotea": "#7f4640"
   },
   {
    "id": "posgrado",
@@ -536,7 +536,7 @@
      "interiores": []
     }
    ],
-   "azotea": "#fefef4"
+   "azotea": "#d3c9b8"
   },
   {
    "id": "osm-way-1164918672",
@@ -572,7 +572,7 @@
      "interiores": []
     }
    ],
-   "azotea": "#b0664f"
+   "azotea": "#7d4540"
   },
   {
    "id": "osm-way-1164918674",
@@ -620,7 +620,7 @@
      "interiores": []
     }
    ],
-   "azotea": "#7d6450"
+   "azotea": "#7b4039"
   },
   {
    "id": "osm-way-1164918675",
@@ -660,7 +660,7 @@
      "interiores": []
     }
    ],
-   "azotea": "#6b5447"
+   "azotea": "#5a3b3a"
   },
   {
    "id": "osm-way-1164918676",
@@ -704,7 +704,7 @@
      "interiores": []
     }
    ],
-   "azotea": "#bcb7a7"
+   "azotea": "#a5a19e"
   },
   {
    "id": "osm-way-1164918677",
@@ -775,7 +775,7 @@
      "interiores": []
     }
    ],
-   "azotea": "#835540"
+   "azotea": "#7f3a35"
   },
   {
    "id": "osm-way-1176705430",
@@ -890,7 +890,8 @@
      ],
      "interiores": []
     }
-   ]
+   ],
+   "color": "#6f6e70"
   },
   {
    "tipo": "estacionamiento",
@@ -961,7 +962,8 @@
      ],
      "interiores": []
     }
-   ]
+   ],
+   "color": "#6a696c"
   },
   {
    "tipo": "plaza",
@@ -1000,7 +1002,8 @@
      ],
      "interiores": []
     }
-   ]
+   ],
+   "color": "#8d8a8a"
   },
   {
    "tipo": "jardin",
@@ -1549,7 +1552,8 @@
      ],
      "interiores": []
     }
-   ]
+   ],
+   "color": "#b5a792"
   },
   {
    "tipo": "cancha",
@@ -1585,7 +1589,8 @@
      ],
      "interiores": []
     }
-   ]
+   ],
+   "color": "#b5a792"
   },
   {
    "tipo": "estacionamiento",
@@ -2201,8 +2206,8 @@
  "entorno": {
   "nota": "Derivado de la geometría de OSM con reglas fijas y de observaciones de imagen aérea (arbolado, pasto, pavimento, tono de azotea y revisión por 50 zonas), sin visita: la barda, las líneas de juego y los cajones son aproximaciones.",
   "barda": {
-   "alto": 2.4,
-   "grueso": 0.25,
+   "alto": 3,
+   "grueso": 0.3,
    "tramos": [
     [
      [
@@ -2344,7 +2349,14 @@
      "contorno": 0
     }
    ],
-   "supuesto": "Aproximación: sigue el contorno del predio de OSM, con 2.4 m de alto estimados. Se abre donde un camino de OSM cruza el contorno o llega a menos de 3 m. Sin imagen aérea ni visita."
+   "supuesto": "Aproximación: sigue el contorno del predio de OSM, con altura estimada. Se abre donde un camino de OSM cruza el contorno o llega a menos de 3 m. Sin imagen aérea ni visita.",
+   "reja": {
+    "estilo": "ipn",
+    "murete": 0.55,
+    "color": "#75242b",
+    "colorMurete": "#e8e6df",
+    "fuente": "Foto «Rejas remodeladas» del IPN enviada por Gabriel el 28 de diciembre de 2026; medidas estimadas en la foto."
+   }
   },
   "arbolesIlustrativos": [],
   "arbolesObservados": [
@@ -7439,78 +7451,6 @@
    "arbolesCroquis": [],
    "piezas": [
     {
-     "grupo": "torre-de-agua",
-     "forma": "cilindro",
-     "x": -0.3,
-     "z": -41,
-     "radio": 3.3,
-     "base": 0,
-     "alto": 0.4,
-     "color": "#cfcabd",
-     "giro": 0,
-     "fuente": "OSM way/1034620559 (man_made=water_tower); forma según foto oficial, altura estimada"
-    },
-    {
-     "grupo": "torre-de-agua",
-     "forma": "cilindro",
-     "x": -0.3,
-     "z": -41,
-     "radio": 1.15,
-     "base": 0.4,
-     "alto": 7,
-     "color": "#ecebe6",
-     "giro": 0,
-     "fuente": "OSM way/1034620559 (man_made=water_tower); forma según foto oficial, altura estimada"
-    },
-    {
-     "grupo": "torre-de-agua",
-     "forma": "cilindro",
-     "x": -0.3,
-     "z": -41,
-     "radio": 2.4,
-     "base": 7.4,
-     "alto": 0.5,
-     "color": "#ecebe6",
-     "giro": 0,
-     "fuente": "OSM way/1034620559 (man_made=water_tower); forma según foto oficial, altura estimada"
-    },
-    {
-     "grupo": "torre-de-agua",
-     "forma": "cilindro",
-     "x": -0.3,
-     "z": -41,
-     "radio": 3.2,
-     "base": 7.9,
-     "alto": 2.4,
-     "color": "#f2f1ec",
-     "giro": 0,
-     "fuente": "OSM way/1034620559 (man_made=water_tower); forma según foto oficial, altura estimada"
-    },
-    {
-     "grupo": "torre-de-agua",
-     "forma": "cilindro",
-     "x": -0.3,
-     "z": -41,
-     "radio": 3.24,
-     "base": 8.9,
-     "alto": 0.35,
-     "color": "#1f4a94",
-     "giro": 0,
-     "fuente": "OSM way/1034620559 (man_made=water_tower); forma según foto oficial, altura estimada"
-    },
-    {
-     "grupo": "torre-de-agua",
-     "forma": "cilindro",
-     "x": -0.3,
-     "z": -41,
-     "radio": 2.3,
-     "base": 10.3,
-     "alto": 0.55,
-     "color": "#ecebe6",
-     "giro": 0,
-     "fuente": "OSM way/1034620559 (man_made=water_tower); forma según foto oficial, altura estimada"
-    },
-    {
      "grupo": "portico-acceso",
      "forma": "caja",
      "x": 39.05,
@@ -7518,10 +7458,10 @@
      "ancho": 3.61,
      "fondo": 0.4,
      "base": 0,
-     "alto": 2.85,
+     "alto": 3.55,
      "giro": 3.0509,
-     "color": "#e4e1d8",
-     "fuente": "Dos muros curvos en el acceso peatonal del croquis oficial; tamaño estimado"
+     "color": "#f0efea",
+     "fuente": "Dos muros curvos en el acceso peatonal del croquis oficial; blancos y altos en Street View; tamaño estimado"
     },
     {
      "grupo": "portico-acceso",
@@ -7531,10 +7471,10 @@
      "ancho": 3.8,
      "fondo": 0.4,
      "base": 0,
-     "alto": 3.2,
+     "alto": 3.9,
      "giro": 2.6012,
-     "color": "#e4e1d8",
-     "fuente": "Dos muros curvos en el acceso peatonal del croquis oficial; tamaño estimado"
+     "color": "#f0efea",
+     "fuente": "Dos muros curvos en el acceso peatonal del croquis oficial; blancos y altos en Street View; tamaño estimado"
     },
     {
      "grupo": "portico-acceso",
@@ -7544,10 +7484,10 @@
      "ancho": 3.8,
      "fondo": 0.4,
      "base": 0,
-     "alto": 2.85,
+     "alto": 3.55,
      "giro": 2.1112,
-     "color": "#e4e1d8",
-     "fuente": "Dos muros curvos en el acceso peatonal del croquis oficial; tamaño estimado"
+     "color": "#f0efea",
+     "fuente": "Dos muros curvos en el acceso peatonal del croquis oficial; blancos y altos en Street View; tamaño estimado"
     },
     {
      "grupo": "portico-acceso-b",
@@ -7557,10 +7497,10 @@
      "ancho": 3.77,
      "fondo": 0.4,
      "base": 0,
-     "alto": 2.85,
+     "alto": 3.55,
      "giro": 2.295,
-     "color": "#e4e1d8",
-     "fuente": "Dos muros curvos en el acceso peatonal del croquis oficial; tamaño estimado"
+     "color": "#f0efea",
+     "fuente": "Dos muros curvos en el acceso peatonal del croquis oficial; blancos y altos en Street View; tamaño estimado"
     },
     {
      "grupo": "portico-acceso-b",
@@ -7570,10 +7510,10 @@
      "ancho": 3.85,
      "fondo": 0.4,
      "base": 0,
-     "alto": 3.2,
+     "alto": 3.9,
      "giro": 2.7662999999999998,
-     "color": "#e4e1d8",
-     "fuente": "Dos muros curvos en el acceso peatonal del croquis oficial; tamaño estimado"
+     "color": "#f0efea",
+     "fuente": "Dos muros curvos en el acceso peatonal del croquis oficial; blancos y altos en Street View; tamaño estimado"
     },
     {
      "grupo": "portico-acceso-b",
@@ -7583,10 +7523,10 @@
      "ancho": 3.72,
      "fondo": 0.4,
      "base": 0,
-     "alto": 2.85,
+     "alto": 3.55,
      "giro": -3.0244999999999997,
-     "color": "#e4e1d8",
-     "fuente": "Dos muros curvos en el acceso peatonal del croquis oficial; tamaño estimado"
+     "color": "#f0efea",
+     "fuente": "Dos muros curvos en el acceso peatonal del croquis oficial; blancos y altos en Street View; tamaño estimado"
     },
     {
      "grupo": "subestacion",
@@ -12134,18 +12074,6 @@
     }
    ]
   },
-  "casetas": [
-   {
-    "x": 70.06,
-    "z": 33.57,
-    "giro": -2.1279,
-    "pluma": {
-     "x": 72.23,
-     "z": 35.17,
-     "largo": 6.2
-    }
-   }
-  ],
   "azoteas": [
    {
     "id": "laboratorios",
@@ -12178,50 +12106,6 @@
      -16.81
     ],
     "giro": 3.6683
-   },
-   {
-    "id": "gobierno",
-    "tinacos": [
-     [
-      -28.45,
-      13.44
-     ],
-     [
-      -30.02,
-      12.37
-     ]
-    ],
-    "escalera": [
-     -34.25,
-     20.22
-    ],
-    "giro": 3.7428
-   },
-   {
-    "id": "posgrado",
-    "tinacos": [
-     [
-      -108.38,
-      -119.73
-     ],
-     [
-      -110.01,
-      -120.71
-     ],
-     [
-      -111.64,
-      -121.68
-     ],
-     [
-      -113.27,
-      -122.66
-     ]
-    ],
-    "escalera": [
-     -74.24,
-     -88.68
-    ],
-    "giro": -2.6018
    },
    {
     "id": "museo",
@@ -23900,7 +23784,231 @@
      ]
     }
    ]
-  }
+  },
+  "puertas": [
+   {
+    "id": "P01",
+    "centro": [
+     159.5,
+     170.52
+    ],
+    "a": [
+     158.57,
+     169.04
+    ],
+    "b": [
+     160.42,
+     172.01
+    ],
+    "dentro": [
+     -0.8488,
+     0.5287
+    ],
+    "tipo": "peatonal",
+    "hojas": "abatible",
+    "caseta": {
+     "x": 158.62,
+     "z": 175.37,
+     "giro": -2.1279,
+     "lado": 1.8
+    },
+    "pluma": null,
+    "vigilantes": [
+     [
+      160.73,
+      171.09,
+      -1.8779
+     ]
+    ],
+    "certeza": "aproximada",
+    "fuente": "Vano donde un camino de OSM o del croquis cruza la reja. Hojas, caseta y vigilantes ilustrativos."
+   },
+   {
+    "id": "P02",
+    "centro": [
+     76.04,
+     36.56
+    ],
+    "a": [
+     77.89,
+     39.53
+    ],
+    "b": [
+     74.18,
+     33.59
+    ],
+    "dentro": [
+     -0.8482,
+     0.5297
+    ],
+    "tipo": "vehicular",
+    "hojas": "abatible",
+    "caseta": {
+     "x": 70.06,
+     "z": 33.57,
+     "giro": -2.1291,
+     "lado": 2.6
+    },
+    "pluma": {
+     "x": 70.64,
+     "z": 36.33,
+     "giro": 1.0125,
+     "largo": 5.8
+    },
+    "vigilantes": [
+     [
+      75.14,
+      33.72,
+      -1.8791
+     ],
+     [
+      71.59,
+      32.14,
+      -2.1291
+     ]
+    ],
+    "certeza": "aproximada",
+    "fuente": "Vano donde un camino de OSM o del croquis cruza la reja. Hojas, caseta y vigilantes ilustrativos."
+   },
+   {
+    "id": "P03",
+    "centro": [
+     44.49,
+     -14.08
+    ],
+    "a": [
+     45.42,
+     -12.6
+    ],
+    "b": [
+     43.56,
+     -15.57
+    ],
+    "dentro": [
+     -0.8475,
+     0.5308
+    ],
+    "tipo": "peatonal",
+    "hojas": "abatible",
+    "caseta": {
+     "x": 39.75,
+     "z": -15.43,
+     "giro": -2.1303,
+     "lado": 1.8
+    },
+    "pluma": null,
+    "vigilantes": [
+     [
+      44.52,
+      -15.44,
+      -1.8803
+     ]
+    ],
+    "certeza": "aproximada",
+    "fuente": "Vano donde un camino de OSM o del croquis cruza la reja. Hojas, caseta y vigilantes ilustrativos."
+   },
+   {
+    "id": "P04",
+    "centro": [
+     13.23,
+     -64.26
+    ],
+    "a": [
+     15.08,
+     -61.29
+    ],
+    "b": [
+     11.38,
+     -67.23
+    ],
+    "dentro": [
+     -0.8488,
+     0.5287
+    ],
+    "tipo": "vehicular",
+    "hojas": "abatible",
+    "caseta": {
+     "x": 13.22,
+     "z": -57.66,
+     "giro": -2.1279,
+     "lado": 2.2
+    },
+    "pluma": {
+     "x": 11.07,
+     "z": -59.32,
+     "giro": -2.1279,
+     "largo": 5.8
+    },
+    "vigilantes": [
+     [
+      12.34,
+      -67.1,
+      -1.8779
+     ],
+     [
+      14.58,
+      -58.98,
+      -2.1279
+     ]
+    ],
+    "certeza": "aproximada",
+    "fuente": "Vano donde un camino de OSM o del croquis cruza la reja. Hojas, caseta y vigilantes ilustrativos."
+   },
+   {
+    "id": "P05",
+    "centro": [
+     -140.99,
+     -104.59
+    ],
+    "a": [
+     -137.93,
+     -110.03
+    ],
+    "b": [
+     -144.04,
+     -99.15
+    ],
+    "dentro": [
+     0.8719,
+     0.4897
+    ],
+    "tipo": "vehicular",
+    "hojas": null,
+    "columnas": [
+     true,
+     false
+    ],
+    "lados": [
+     1
+    ],
+    "caseta": {
+     "x": -143.19,
+     "z": -93.51,
+     "giro": 2.0825,
+     "lado": 2.2
+    },
+    "pluma": {
+     "x": -139.46,
+     "z": -97.09,
+     "giro": -1.0591,
+     "largo": 6
+    },
+    "vigilantes": [
+     [
+      -144.39,
+      -100.06,
+      2.3325
+     ],
+     [
+      -145,
+      -94.07,
+      2.0825
+     ]
+    ],
+    "certeza": "aproximada",
+    "fuente": "Vano donde un camino de OSM o del croquis cruza la reja. Hojas, caseta y vigilantes ilustrativos."
+   }
+  ]
  },
  "excluidos": [
   {
@@ -23935,5 +24043,5644 @@
    "osm": "overture/fe39ba45-e94b-4275-8f9c-68b8d90739b4",
    "motivo": "Detección automática sin correspondencia en el croquis oficial ni en OSM; queda por confirmar en sitio."
   }
- ]
+ ],
+ "detalleFino": {
+  "nota": "Detalle de la ESIA Ticomán: Gobierno con muro cortina, plaza, torre de agua, nave de Posgrado, canchas y arcos.",
+  "cuerpoPropio": [
+   "gobierno",
+   "posgrado"
+  ],
+  "materiales": {
+   "acero": {
+    "nombre": "Estructura_oscura",
+    "color": "#434b5a",
+    "roughness": 0.7
+   },
+   "remate": {
+    "nombre": "Remate",
+    "color": "#dedcd5"
+   },
+   "panelBlanco": {
+    "nombre": "Panel_blanco",
+    "color": "#ecebe6"
+   },
+   "vidrio": {
+    "nombre": "Ventanas",
+    "color": "#5a6b76",
+    "roughness": 0.3
+   },
+   "posteBlanco": {
+    "nombre": "Columna_blanca",
+    "color": "#eceae4",
+    "roughness": 0.55
+   },
+   "blanco": {
+    "nombre": "Barandal_blanco",
+    "color": "#e8e8e4"
+   },
+   "concreto": {
+    "nombre": "Concreto",
+    "color": "#c9c6bc"
+   },
+   "negro": {
+    "nombre": "Letrero_negro",
+    "color": "#1f2022",
+    "roughness": 0.5
+   },
+   "metal": {
+    "nombre": "Tubo_metal",
+    "color": "#aeb3b6",
+    "roughness": 0.4,
+    "metalness": 0.4
+   },
+   "junta": {
+    "nombre": "Junta_patio",
+    "color": "#7f7d75",
+    "sinSombra": true
+   },
+   "tejaRoja": {
+    "nombre": "Cubierta_teja_roja",
+    "color": "#8a4a3e"
+   },
+   "losetaClara": {
+    "nombre": "plaza_loseta_clara",
+    "color": "#c4bbab",
+    "sinSombra": true
+   },
+   "domo": {
+    "nombre": "Domo",
+    "color": "#dfe7ea",
+    "roughness": 0.3
+   },
+   "crema": {
+    "nombre": "Precolado_gobierno",
+    "color": "#e3ddcf"
+   },
+   "cremaJunta": {
+    "nombre": "Junta_gobierno",
+    "color": "#c6bfb0"
+   },
+   "cristal": {
+    "nombre": "Muro_cortina_azul",
+    "color": "#1f5577",
+    "roughness": 0.18,
+    "metalness": 0.2
+   },
+   "montante": {
+    "nombre": "Montante_azul",
+    "color": "#6f9db4",
+    "roughness": 0.4
+   },
+   "oscuro": {
+    "nombre": "Ventanas",
+    "color": "#33424c",
+    "roughness": 0.3
+   },
+   "juntaTecho": {
+    "nombre": "Junta_azotea",
+    "color": "#4d2425"
+   },
+   "setoAmarillo": {
+    "nombre": "Setos_amarillos",
+    "color": "#9c9a38"
+   },
+   "tanque": {
+    "nombre": "Torre_de_agua",
+    "color": "#e6e5df"
+   },
+   "azulIpn": {
+    "nombre": "Franja_azul",
+    "color": "#1f4a94"
+   },
+   "techoNave": {
+    "nombre": "Cubierta_nave_crema",
+    "color": "#cfc4b1",
+    "roughness": 0.6
+   },
+   "nervioNave": {
+    "nombre": "Nervadura_nave_crema",
+    "color": "#b4a996"
+   },
+   "zonaAzul": {
+    "nombre": "Zona_azul_cancha",
+    "color": "#5a6b93",
+    "sinSombra": true
+   },
+   "plazaRoja": {
+    "nombre": "Junta_plaza_roja",
+    "color": "#83706a",
+    "sinSombra": true
+   },
+   "plazaVerde": {
+    "nombre": "Emblema_plaza",
+    "color": "#6f9a80",
+    "sinSombra": true
+   },
+   "lona": {
+    "nombre": "Lona_gris_azul",
+    "color": "#6f7f8c"
+   },
+   "follaje": {
+    "nombre": "Setos_arco",
+    "color": "#55783f"
+   },
+   "azotea_gobierno": {
+    "nombre": "Azotea",
+    "color": "#87393b",
+    "azotea": true
+   },
+   "azotea_posgrado": {
+    "nombre": "Azotea",
+    "color": "#d9cfbf",
+    "azotea": true
+   }
+  },
+  "grupos": [
+   {
+    "id": "gobierno-cuerpo",
+    "edificio": "gobierno",
+    "clase": "observado",
+    "fuente": "Fotos de la ESIA Ticomán vistas en Bing Imágenes, sólo para mirar · Vista satelital de Google Maps, sólo para mirar, diciembre de 2026 · huella de OpenStreetMap · medidas estimadas",
+    "que": "Muros de precolado crema",
+    "zonas": [
+     "Z29",
+     "Z33",
+     "Z34",
+     "Z35",
+     "Z39"
+    ],
+    "marco": [
+     -18.88554,
+     24.4425,
+     0
+    ],
+    "piezas": [
+     [
+      "s",
+      "crema",
+      [
+       [
+        -0.93,
+        -10.75
+       ],
+       [
+        -14.62,
+        -20.43
+       ],
+       [
+        -23.66,
+        -7.25
+       ],
+       [
+        -8.64,
+        3.28
+       ],
+       [
+        -9.36,
+        5.15
+       ],
+       [
+        -9.66,
+        6.79
+       ],
+       [
+        -9.38,
+        8.74
+       ],
+       [
+        -8.48,
+        10.71
+       ],
+       [
+        -6.85,
+        12.82
+       ],
+       [
+        -4.52,
+        14.61
+       ],
+       [
+        -2.43,
+        14.93
+       ],
+       [
+        0.57,
+        14.77
+       ],
+       [
+        2.67,
+        13.55
+       ],
+       [
+        4.55,
+        11.22
+       ],
+       [
+        16.49,
+        18.28
+       ],
+       [
+        24.09,
+        5.44
+       ],
+       [
+        12.52,
+        -1.42
+       ],
+       [
+        13.59,
+        -3.23
+       ],
+       [
+        11.53,
+        -4.46
+       ],
+       [
+        10.97,
+        -6.34
+       ],
+       [
+        8.83,
+        -8.81
+       ],
+       [
+        6.19,
+        -10.01
+       ],
+       [
+        4.4,
+        -10.46
+       ],
+       [
+        2.59,
+        -9.94
+       ],
+       [
+        -0.26,
+        -11.79
+       ]
+      ],
+      0,
+      10.2
+     ],
+     [
+      "s",
+      "azotea_gobierno",
+      [
+       [
+        -0.93,
+        -10.75
+       ],
+       [
+        -14.62,
+        -20.43
+       ],
+       [
+        -23.66,
+        -7.25
+       ],
+       [
+        -8.64,
+        3.28
+       ],
+       [
+        -9.36,
+        5.15
+       ],
+       [
+        -9.66,
+        6.79
+       ],
+       [
+        -9.38,
+        8.74
+       ],
+       [
+        -8.48,
+        10.71
+       ],
+       [
+        -6.85,
+        12.82
+       ],
+       [
+        -4.52,
+        14.61
+       ],
+       [
+        -2.43,
+        14.93
+       ],
+       [
+        0.57,
+        14.77
+       ],
+       [
+        2.67,
+        13.55
+       ],
+       [
+        4.55,
+        11.22
+       ],
+       [
+        16.49,
+        18.28
+       ],
+       [
+        24.09,
+        5.44
+       ],
+       [
+        12.52,
+        -1.42
+       ],
+       [
+        13.59,
+        -3.23
+       ],
+       [
+        11.53,
+        -4.46
+       ],
+       [
+        10.97,
+        -6.34
+       ],
+       [
+        8.83,
+        -8.81
+       ],
+       [
+        6.19,
+        -10.01
+       ],
+       [
+        4.4,
+        -10.46
+       ],
+       [
+        2.59,
+        -9.94
+       ],
+       [
+        -0.26,
+        -11.79
+       ]
+      ],
+      10.2,
+      0.05
+     ],
+     [
+      "k",
+      "crema",
+      -0.93,
+      -10.75,
+      10.2,
+      -14.62,
+      -20.43,
+      10.2,
+      0.26,
+      0.6
+     ],
+     [
+      "k",
+      "crema",
+      -14.62,
+      -20.43,
+      10.2,
+      -23.66,
+      -7.25,
+      10.2,
+      0.26,
+      0.6
+     ],
+     [
+      "k",
+      "crema",
+      -23.66,
+      -7.25,
+      10.2,
+      -8.64,
+      3.28,
+      10.2,
+      0.26,
+      0.6
+     ],
+     [
+      "k",
+      "crema",
+      -8.64,
+      3.28,
+      10.2,
+      -9.36,
+      5.15,
+      10.2,
+      0.26,
+      0.6
+     ],
+     [
+      "k",
+      "crema",
+      -9.36,
+      5.15,
+      10.2,
+      -9.66,
+      6.79,
+      10.2,
+      0.26,
+      0.6
+     ],
+     [
+      "k",
+      "crema",
+      -9.66,
+      6.79,
+      10.2,
+      -9.38,
+      8.74,
+      10.2,
+      0.26,
+      0.6
+     ],
+     [
+      "k",
+      "crema",
+      -9.38,
+      8.74,
+      10.2,
+      -8.48,
+      10.71,
+      10.2,
+      0.26,
+      0.6
+     ],
+     [
+      "k",
+      "crema",
+      -8.48,
+      10.71,
+      10.2,
+      -6.85,
+      12.82,
+      10.2,
+      0.26,
+      0.6
+     ],
+     [
+      "k",
+      "crema",
+      -6.85,
+      12.82,
+      10.2,
+      -4.52,
+      14.61,
+      10.2,
+      0.26,
+      0.6
+     ],
+     [
+      "k",
+      "crema",
+      -4.52,
+      14.61,
+      10.2,
+      -2.43,
+      14.93,
+      10.2,
+      0.26,
+      0.6
+     ],
+     [
+      "k",
+      "crema",
+      -2.43,
+      14.93,
+      10.2,
+      0.57,
+      14.77,
+      10.2,
+      0.26,
+      0.6
+     ],
+     [
+      "k",
+      "crema",
+      0.57,
+      14.77,
+      10.2,
+      2.67,
+      13.55,
+      10.2,
+      0.26,
+      0.6
+     ],
+     [
+      "k",
+      "crema",
+      2.67,
+      13.55,
+      10.2,
+      4.55,
+      11.22,
+      10.2,
+      0.26,
+      0.6
+     ],
+     [
+      "k",
+      "crema",
+      4.55,
+      11.22,
+      10.2,
+      16.49,
+      18.28,
+      10.2,
+      0.26,
+      0.6
+     ],
+     [
+      "k",
+      "crema",
+      16.49,
+      18.28,
+      10.2,
+      24.09,
+      5.44,
+      10.2,
+      0.26,
+      0.6
+     ],
+     [
+      "k",
+      "crema",
+      24.09,
+      5.44,
+      10.2,
+      12.52,
+      -1.42,
+      10.2,
+      0.26,
+      0.6
+     ],
+     [
+      "k",
+      "crema",
+      12.52,
+      -1.42,
+      10.2,
+      13.59,
+      -3.23,
+      10.2,
+      0.26,
+      0.6
+     ],
+     [
+      "k",
+      "crema",
+      13.59,
+      -3.23,
+      10.2,
+      11.53,
+      -4.46,
+      10.2,
+      0.26,
+      0.6
+     ],
+     [
+      "k",
+      "crema",
+      11.53,
+      -4.46,
+      10.2,
+      10.97,
+      -6.34,
+      10.2,
+      0.26,
+      0.6
+     ],
+     [
+      "k",
+      "crema",
+      10.97,
+      -6.34,
+      10.2,
+      8.83,
+      -8.81,
+      10.2,
+      0.26,
+      0.6
+     ],
+     [
+      "k",
+      "crema",
+      8.83,
+      -8.81,
+      10.2,
+      6.19,
+      -10.01,
+      10.2,
+      0.26,
+      0.6
+     ],
+     [
+      "k",
+      "crema",
+      6.19,
+      -10.01,
+      10.2,
+      4.4,
+      -10.46,
+      10.2,
+      0.26,
+      0.6
+     ],
+     [
+      "k",
+      "crema",
+      4.4,
+      -10.46,
+      10.2,
+      2.59,
+      -9.94,
+      10.2,
+      0.26,
+      0.6
+     ],
+     [
+      "k",
+      "crema",
+      2.59,
+      -9.94,
+      10.2,
+      -0.26,
+      -11.79,
+      10.2,
+      0.26,
+      0.6
+     ],
+     [
+      "k",
+      "crema",
+      -0.26,
+      -11.79,
+      10.2,
+      -0.93,
+      -10.75,
+      10.2,
+      0.26,
+      0.6
+     ]
+    ]
+   },
+   {
+    "id": "gobierno-fachada-1",
+    "edificio": "gobierno",
+    "clase": "analogia",
+    "fuente": "Costados y espalda supuestos como el frente; las fotos sólo muestran el frente",
+    "que": "Precolado con ventanas chicas",
+    "zonas": [
+     "Z29",
+     "Z34",
+     "Z35"
+    ],
+    "marco": [
+     -18.88554,
+     24.4425,
+     0.61547
+    ],
+    "piezas": [
+     [
+      "q",
+      "crema",
+      -14.34,
+      7.73,
+      0,
+      18.34,
+      10.2,
+      1
+     ],
+     [
+      "c",
+      "vidrio",
+      -20.45,
+      7.72,
+      1.15,
+      4.61,
+      0.1,
+      1.35,
+      [
+       3,
+       6.11,
+       3,
+       3.4
+      ]
+     ],
+     [
+      "l",
+      "junta",
+      -20.45,
+      7.82,
+      1.05,
+      4.81,
+      0.2,
+      0.1,
+      [
+       3,
+       6.11,
+       3,
+       3.4
+      ]
+     ],
+     [
+      "l",
+      "junta",
+      -20.45,
+      7.82,
+      2.5,
+      4.81,
+      0.2,
+      0.1,
+      [
+       3,
+       6.11,
+       3,
+       3.4
+      ]
+     ],
+     [
+      "q",
+      "acero",
+      -21.22,
+      7.79,
+      1.15,
+      0.06,
+      1.35,
+      1,
+      [
+       3,
+       6.11,
+       3,
+       3.4
+      ]
+     ],
+     [
+      "q",
+      "acero",
+      -19.68,
+      7.79,
+      1.15,
+      0.06,
+      1.35,
+      1,
+      [
+       3,
+       6.11,
+       3,
+       3.4
+      ]
+     ],
+     [
+      "c",
+      "cremaJunta",
+      3.27,
+      14.5,
+      3.36,
+      2.94,
+      0.06,
+      0.06,
+      [
+       1,
+       0,
+       2,
+       3.4
+      ]
+     ]
+    ]
+   },
+   {
+    "id": "gobierno-fachada-2",
+    "edificio": "gobierno",
+    "clase": "analogia",
+    "fuente": "Costados y espalda supuestos como el frente; las fotos sólo muestran el frente",
+    "que": "Precolado con ventanas chicas",
+    "zonas": [
+     "Z29"
+    ],
+    "marco": [
+     -18.88554,
+     24.4425,
+     -0.9696
+    ],
+    "piezas": [
+     [
+      "c",
+      "oscuro",
+      -5.4,
+      -23.64,
+      1.8,
+      0.42,
+      0.12,
+      0.42,
+      [
+       1,
+       0,
+       3,
+       3.4
+      ]
+     ],
+     [
+      "c",
+      "oscuro",
+      -3.5,
+      -23.64,
+      1.1,
+      0.42,
+      0.12,
+      0.42,
+      [
+       1,
+       0,
+       3,
+       3.4
+      ]
+     ],
+     [
+      "c",
+      "oscuro",
+      -1.6,
+      -23.64,
+      1.8,
+      0.42,
+      0.12,
+      0.42,
+      [
+       1,
+       0,
+       3,
+       3.4
+      ]
+     ],
+     [
+      "c",
+      "oscuro",
+      0.3,
+      -23.64,
+      1.1,
+      0.42,
+      0.12,
+      0.42,
+      [
+       1,
+       0,
+       3,
+       3.4
+      ]
+     ],
+     [
+      "c",
+      "oscuro",
+      0.88,
+      -23.64,
+      1.8,
+      0.42,
+      0.12,
+      0.42,
+      [
+       1,
+       0,
+       3,
+       3.4
+      ]
+     ],
+     [
+      "c",
+      "oscuro",
+      2.78,
+      -23.64,
+      1.1,
+      0.42,
+      0.12,
+      0.42,
+      [
+       1,
+       0,
+       3,
+       3.4
+      ]
+     ],
+     [
+      "c",
+      "oscuro",
+      4.68,
+      -23.64,
+      1.8,
+      0.42,
+      0.12,
+      0.42,
+      [
+       1,
+       0,
+       3,
+       3.4
+      ]
+     ],
+     [
+      "c",
+      "oscuro",
+      6.58,
+      -23.64,
+      1.1,
+      0.42,
+      0.12,
+      0.42,
+      [
+       1,
+       0,
+       3,
+       3.4
+      ]
+     ],
+     [
+      "c",
+      "cremaJunta",
+      0.59,
+      -23.64,
+      3.36,
+      15.98,
+      0.06,
+      0.06,
+      [
+       1,
+       0,
+       2,
+       3.4
+      ]
+     ]
+    ]
+   },
+   {
+    "id": "gobierno-fachada-3",
+    "edificio": "gobierno",
+    "clase": "analogia",
+    "fuente": "Costados y espalda supuestos como el frente; las fotos sólo muestran el frente",
+    "que": "Precolado con ventanas chicas",
+    "zonas": [
+     "Z33",
+     "Z35"
+    ],
+    "marco": [
+     -18.88554,
+     24.4425,
+     0.91304
+    ],
+    "piezas": [
+     [
+      "c",
+      "cremaJunta",
+      4.62,
+      13.28,
+      3.36,
+      2.67,
+      0.06,
+      0.06,
+      [
+       1,
+       0,
+       2,
+       3.4
+      ]
+     ],
+     [
+      "c",
+      "cremaJunta",
+      0.05,
+      -12.48,
+      3.36,
+      3.27,
+      0.06,
+      0.06,
+      [
+       1,
+       0,
+       2,
+       3.4
+      ]
+     ]
+    ]
+   },
+   {
+    "id": "gobierno-fachada-4",
+    "edificio": "gobierno",
+    "clase": "analogia",
+    "fuente": "Costados y espalda supuestos como el frente; las fotos sólo muestran el frente",
+    "que": "Precolado con ventanas chicas",
+    "zonas": [
+     "Z34"
+    ],
+    "marco": [
+     -18.88554,
+     24.4425,
+     -0.05328
+    ],
+    "piezas": [
+     [
+      "c",
+      "cremaJunta",
+      -1.72,
+      14.8,
+      3.36,
+      3,
+      0.06,
+      0.06,
+      [
+       1,
+       0,
+       2,
+       3.4
+      ]
+     ]
+    ]
+   },
+   {
+    "id": "gobierno-fachada-5",
+    "edificio": "gobierno",
+    "clase": "analogia",
+    "fuente": "Costados y espalda supuestos como el frente; las fotos sólo muestran el frente",
+    "que": "Precolado con ventanas chicas",
+    "zonas": [
+     "Z34"
+    ],
+    "marco": [
+     -18.88554,
+     24.4425,
+     -0.5263
+    ],
+    "piezas": [
+     [
+      "c",
+      "cremaJunta",
+      -5.71,
+      13.07,
+      3.36,
+      2.43,
+      0.06,
+      0.06,
+      [
+       1,
+       0,
+       2,
+       3.4
+      ]
+     ]
+    ]
+   },
+   {
+    "id": "gobierno-fachada-6",
+    "edificio": "gobierno",
+    "clase": "analogia",
+    "fuente": "Costados y espalda supuestos como el frente; las fotos sólo muestran el frente",
+    "que": "Precolado con ventanas chicas",
+    "zonas": [
+     "Z34"
+    ],
+    "marco": [
+     -18.88554,
+     24.4425,
+     -0.89188
+    ],
+    "piezas": [
+     [
+      "c",
+      "cremaJunta",
+      -7.37,
+      10.6,
+      3.36,
+      2.99,
+      0.06,
+      0.06,
+      [
+       1,
+       0,
+       2,
+       3.4
+      ]
+     ]
+    ]
+   },
+   {
+    "id": "gobierno-fachada-7",
+    "edificio": "gobierno",
+    "clase": "analogia",
+    "fuente": "Costados y espalda supuestos como el frente; las fotos sólo muestran el frente",
+    "que": "Precolado con ventanas chicas",
+    "zonas": [
+     "Z34",
+     "Z39",
+     "Z40"
+    ],
+    "marco": [
+     -18.88554,
+     24.4425,
+     0.53399
+    ],
+    "piezas": [
+     [
+      "q",
+      "crema",
+      16.56,
+      7.37,
+      0,
+      13.87,
+      10.2,
+      1
+     ],
+     [
+      "c",
+      "vidrio",
+      13.09,
+      7.36,
+      1.15,
+      5.44,
+      0.1,
+      1.35,
+      [
+       2,
+       6.94,
+       3,
+       3.4
+      ]
+     ],
+     [
+      "l",
+      "junta",
+      13.09,
+      7.46,
+      1.05,
+      5.64,
+      0.2,
+      0.1,
+      [
+       2,
+       6.94,
+       3,
+       3.4
+      ]
+     ],
+     [
+      "l",
+      "junta",
+      13.09,
+      7.46,
+      2.5,
+      5.64,
+      0.2,
+      0.1,
+      [
+       2,
+       6.94,
+       3,
+       3.4
+      ]
+     ],
+     [
+      "q",
+      "acero",
+      12.18,
+      7.43,
+      1.15,
+      0.06,
+      1.35,
+      1,
+      [
+       2,
+       6.94,
+       3,
+       3.4
+      ]
+     ],
+     [
+      "q",
+      "acero",
+      14,
+      7.43,
+      1.15,
+      0.06,
+      1.35,
+      1,
+      [
+       2,
+       6.94,
+       3,
+       3.4
+      ]
+     ]
+    ]
+   },
+   {
+    "id": "gobierno-fachada-8",
+    "edificio": "gobierno",
+    "clase": "analogia",
+    "fuente": "Costados y espalda supuestos como el frente; las fotos sólo muestran el frente",
+    "que": "Precolado con ventanas chicas",
+    "zonas": [
+     "Z33",
+     "Z39"
+    ],
+    "marco": [
+     -18.88554,
+     24.4425,
+     -1.03635
+    ],
+    "piezas": [
+     [
+      "c",
+      "oscuro",
+      -5.33,
+      23.52,
+      1.8,
+      0.42,
+      0.12,
+      0.42,
+      [
+       1,
+       0,
+       3,
+       3.4
+      ]
+     ],
+     [
+      "c",
+      "oscuro",
+      -3.43,
+      23.52,
+      1.1,
+      0.42,
+      0.12,
+      0.42,
+      [
+       1,
+       0,
+       3,
+       3.4
+      ]
+     ],
+     [
+      "c",
+      "oscuro",
+      -1.53,
+      23.52,
+      1.8,
+      0.42,
+      0.12,
+      0.42,
+      [
+       1,
+       0,
+       3,
+       3.4
+      ]
+     ],
+     [
+      "c",
+      "oscuro",
+      0.37,
+      23.52,
+      1.1,
+      0.42,
+      0.12,
+      0.42,
+      [
+       1,
+       0,
+       3,
+       3.4
+      ]
+     ],
+     [
+      "c",
+      "oscuro",
+      -0.11,
+      23.52,
+      1.8,
+      0.42,
+      0.12,
+      0.42,
+      [
+       1,
+       0,
+       3,
+       3.4
+      ]
+     ],
+     [
+      "c",
+      "oscuro",
+      1.79,
+      23.52,
+      1.1,
+      0.42,
+      0.12,
+      0.42,
+      [
+       1,
+       0,
+       3,
+       3.4
+      ]
+     ],
+     [
+      "c",
+      "oscuro",
+      3.69,
+      23.52,
+      1.8,
+      0.42,
+      0.12,
+      0.42,
+      [
+       1,
+       0,
+       3,
+       3.4
+      ]
+     ],
+     [
+      "c",
+      "oscuro",
+      5.59,
+      23.52,
+      1.1,
+      0.42,
+      0.12,
+      0.42,
+      [
+       1,
+       0,
+       3,
+       3.4
+      ]
+     ],
+     [
+      "c",
+      "cremaJunta",
+      0.13,
+      23.52,
+      3.36,
+      14.92,
+      0.06,
+      0.06,
+      [
+       1,
+       0,
+       2,
+       3.4
+      ]
+     ]
+    ]
+   },
+   {
+    "id": "gobierno-frente",
+    "edificio": "gobierno",
+    "clase": "observado",
+    "fuente": "Fotos de la ESIA Ticomán vistas en Bing Imágenes, sólo para mirar · Vista satelital de Google Maps, sólo para mirar, diciembre de 2026 · huella de OpenStreetMap · medidas estimadas",
+    "que": "Frente: ventanas chicas salteadas y ventanas largas junto al muro cortina",
+    "zonas": [
+     "Z28",
+     "Z29",
+     "Z33",
+     "Z34"
+    ],
+    "marco": [
+     -31.42774,
+     0.97413,
+     0.60119
+    ],
+    "piezas": [
+     [
+      "c",
+      "oscuro",
+      1.6,
+      3.73,
+      1.8,
+      0.42,
+      0.12,
+      0.42,
+      [
+       1,
+       0,
+       3,
+       3.4
+      ]
+     ],
+     [
+      "c",
+      "oscuro",
+      3.5,
+      3.73,
+      1.1,
+      0.42,
+      0.12,
+      0.42,
+      [
+       1,
+       0,
+       3,
+       3.4
+      ]
+     ],
+     [
+      "c",
+      "oscuro",
+      5.4,
+      3.73,
+      1.8,
+      0.42,
+      0.12,
+      0.42,
+      [
+       1,
+       0,
+       3,
+       3.4
+      ]
+     ],
+     [
+      "c",
+      "oscuro",
+      7.3,
+      3.73,
+      1.1,
+      0.42,
+      0.12,
+      0.42,
+      [
+       1,
+       0,
+       3,
+       3.4
+      ]
+     ],
+     [
+      "c",
+      "oscuro",
+      40.8,
+      3.4,
+      1.8,
+      0.42,
+      0.12,
+      0.42,
+      [
+       1,
+       0,
+       3,
+       3.4
+      ]
+     ],
+     [
+      "c",
+      "oscuro",
+      42.7,
+      3.4,
+      1.1,
+      0.42,
+      0.12,
+      0.42,
+      [
+       1,
+       0,
+       3,
+       3.4
+      ]
+     ],
+     [
+      "c",
+      "oscuro",
+      44.6,
+      3.4,
+      1.8,
+      0.42,
+      0.12,
+      0.42,
+      [
+       1,
+       0,
+       3,
+       3.4
+      ]
+     ],
+     [
+      "c",
+      "cremaJunta",
+      13.2,
+      3.73,
+      4.35,
+      6.3,
+      0.14,
+      1.5,
+      [
+       1,
+       0,
+       2,
+       3.4
+      ]
+     ],
+     [
+      "c",
+      "oscuro",
+      13.2,
+      3.67,
+      4.6,
+      5.6,
+      0.1,
+      0.95,
+      [
+       1,
+       0,
+       2,
+       3.4
+      ]
+     ],
+     [
+      "c",
+      "posteBlanco",
+      11.33,
+      3.61,
+      4.6,
+      0.06,
+      0.05,
+      0.95,
+      [
+       5,
+       0.93,
+       2,
+       3.4
+      ]
+     ],
+     [
+      "c",
+      "oscuro",
+      13.2,
+      3.67,
+      0.15,
+      5.6,
+      0.1,
+      2.5
+     ],
+     [
+      "c",
+      "posteBlanco",
+      11.33,
+      3.61,
+      0.15,
+      0.08,
+      0.05,
+      2.5,
+      [
+       5,
+       0.93
+      ]
+     ],
+     [
+      "c",
+      "concreto",
+      13.2,
+      2.85,
+      0,
+      7.6,
+      1.8,
+      0.15
+     ],
+     [
+      "c",
+      "cremaJunta",
+      36.9,
+      3.73,
+      4.35,
+      6.3,
+      0.14,
+      1.5,
+      [
+       1,
+       0,
+       2,
+       3.4
+      ]
+     ],
+     [
+      "c",
+      "oscuro",
+      36.9,
+      3.67,
+      4.6,
+      5.6,
+      0.1,
+      0.95,
+      [
+       1,
+       0,
+       2,
+       3.4
+      ]
+     ],
+     [
+      "c",
+      "posteBlanco",
+      35.03,
+      3.61,
+      4.6,
+      0.06,
+      0.05,
+      0.95,
+      [
+       5,
+       0.93,
+       2,
+       3.4
+      ]
+     ],
+     [
+      "c",
+      "oscuro",
+      36.9,
+      3.67,
+      0.15,
+      5.6,
+      0.1,
+      2.5
+     ],
+     [
+      "c",
+      "posteBlanco",
+      35.03,
+      3.61,
+      0.15,
+      0.08,
+      0.05,
+      2.5,
+      [
+       5,
+       0.93
+      ]
+     ],
+     [
+      "c",
+      "concreto",
+      36.9,
+      2.85,
+      0,
+      7.6,
+      1.8,
+      0.15
+     ],
+     [
+      "c",
+      "cremaJunta",
+      5,
+      3.76,
+      3.36,
+      10,
+      0.06,
+      0.05
+     ],
+     [
+      "c",
+      "cremaJunta",
+      43,
+      3.4,
+      3.36,
+      6.6,
+      0.06,
+      0.05
+     ],
+     [
+      "c",
+      "cremaJunta",
+      5,
+      3.76,
+      6.76,
+      10,
+      0.06,
+      0.05
+     ],
+     [
+      "c",
+      "cremaJunta",
+      43,
+      3.4,
+      6.76,
+      6.6,
+      0.06,
+      0.05
+     ],
+     [
+      "c",
+      "cremaJunta",
+      2.5,
+      3.76,
+      0.2,
+      0.05,
+      0.06,
+      10,
+      [
+       4,
+       2.5
+      ]
+     ],
+     [
+      "c",
+      "cremaJunta",
+      40.6,
+      3.42,
+      0.2,
+      0.05,
+      0.06,
+      10,
+      [
+       3,
+       2.5
+      ]
+     ],
+     [
+      "k",
+      "metal",
+      0.6,
+      2.35,
+      0.9,
+      9.6,
+      2.35,
+      0.9,
+      0.05,
+      0.05
+     ],
+     [
+      "c",
+      "metal",
+      0.6,
+      2.35,
+      0,
+      0.05,
+      0.05,
+      0.9,
+      [
+       7,
+       1.5
+      ]
+     ]
+    ]
+   },
+   {
+    "id": "gobierno-cristal",
+    "edificio": "gobierno",
+    "clase": "observado",
+    "fuente": "Fotos de la ESIA Ticomán vistas en Bing Imágenes, sólo para mirar · Vista satelital de Google Maps, sólo para mirar, diciembre de 2026 · huella de OpenStreetMap · medidas estimadas",
+    "que": "Muro cortina azul curvo, pilastras claras, tubo de remate y seto",
+    "zonas": [
+     "Z33",
+     "Z34"
+    ],
+    "marco": [
+     -31.42774,
+     0.97413,
+     0.60119
+    ],
+    "piezas": [
+     [
+      "k",
+      "cristal",
+      18.09,
+      2.28,
+      0.3,
+      19.28,
+      1.31,
+      0.3,
+      0.1,
+      10.4
+     ],
+     [
+      "k",
+      "montante",
+      18.09,
+      2.28,
+      1.9,
+      19.28,
+      1.31,
+      1.9,
+      0.16,
+      0.05
+     ],
+     [
+      "k",
+      "montante",
+      18.09,
+      2.28,
+      3.4,
+      19.28,
+      1.31,
+      3.4,
+      0.16,
+      0.05
+     ],
+     [
+      "k",
+      "montante",
+      18.09,
+      2.28,
+      4.9,
+      19.28,
+      1.31,
+      4.9,
+      0.16,
+      0.05
+     ],
+     [
+      "k",
+      "montante",
+      18.09,
+      2.28,
+      6.4,
+      19.28,
+      1.31,
+      6.4,
+      0.16,
+      0.05
+     ],
+     [
+      "k",
+      "montante",
+      18.09,
+      2.28,
+      7.9,
+      19.28,
+      1.31,
+      7.9,
+      0.16,
+      0.05
+     ],
+     [
+      "k",
+      "montante",
+      18.09,
+      2.28,
+      9.4,
+      19.28,
+      1.31,
+      9.4,
+      0.16,
+      0.05
+     ],
+     [
+      "k",
+      "cristal",
+      19.28,
+      1.31,
+      0.3,
+      20.6,
+      0.53,
+      0.3,
+      0.1,
+      10.4
+     ],
+     [
+      "k",
+      "montante",
+      19.28,
+      1.31,
+      1.9,
+      20.6,
+      0.53,
+      1.9,
+      0.16,
+      0.05
+     ],
+     [
+      "k",
+      "montante",
+      19.28,
+      1.31,
+      3.4,
+      20.6,
+      0.53,
+      3.4,
+      0.16,
+      0.05
+     ],
+     [
+      "k",
+      "montante",
+      19.28,
+      1.31,
+      4.9,
+      20.6,
+      0.53,
+      4.9,
+      0.16,
+      0.05
+     ],
+     [
+      "k",
+      "montante",
+      19.28,
+      1.31,
+      6.4,
+      20.6,
+      0.53,
+      6.4,
+      0.16,
+      0.05
+     ],
+     [
+      "k",
+      "montante",
+      19.28,
+      1.31,
+      7.9,
+      20.6,
+      0.53,
+      7.9,
+      0.16,
+      0.05
+     ],
+     [
+      "k",
+      "montante",
+      19.28,
+      1.31,
+      9.4,
+      20.6,
+      0.53,
+      9.4,
+      0.16,
+      0.05
+     ],
+     [
+      "k",
+      "cristal",
+      20.6,
+      0.53,
+      0.3,
+      22.03,
+      -0.04,
+      0.3,
+      0.1,
+      10.4
+     ],
+     [
+      "k",
+      "montante",
+      20.6,
+      0.53,
+      1.9,
+      22.03,
+      -0.04,
+      1.9,
+      0.16,
+      0.05
+     ],
+     [
+      "k",
+      "montante",
+      20.6,
+      0.53,
+      3.4,
+      22.03,
+      -0.04,
+      3.4,
+      0.16,
+      0.05
+     ],
+     [
+      "k",
+      "montante",
+      20.6,
+      0.53,
+      4.9,
+      22.03,
+      -0.04,
+      4.9,
+      0.16,
+      0.05
+     ],
+     [
+      "k",
+      "montante",
+      20.6,
+      0.53,
+      6.4,
+      22.03,
+      -0.04,
+      6.4,
+      0.16,
+      0.05
+     ],
+     [
+      "k",
+      "montante",
+      20.6,
+      0.53,
+      7.9,
+      22.03,
+      -0.04,
+      7.9,
+      0.16,
+      0.05
+     ],
+     [
+      "k",
+      "montante",
+      20.6,
+      0.53,
+      9.4,
+      22.03,
+      -0.04,
+      9.4,
+      0.16,
+      0.05
+     ],
+     [
+      "k",
+      "cristal",
+      22.03,
+      -0.04,
+      0.3,
+      23.52,
+      -0.38,
+      0.3,
+      0.1,
+      10.4
+     ],
+     [
+      "k",
+      "montante",
+      22.03,
+      -0.04,
+      1.9,
+      23.52,
+      -0.38,
+      1.9,
+      0.16,
+      0.05
+     ],
+     [
+      "k",
+      "montante",
+      22.03,
+      -0.04,
+      3.4,
+      23.52,
+      -0.38,
+      3.4,
+      0.16,
+      0.05
+     ],
+     [
+      "k",
+      "montante",
+      22.03,
+      -0.04,
+      4.9,
+      23.52,
+      -0.38,
+      4.9,
+      0.16,
+      0.05
+     ],
+     [
+      "k",
+      "montante",
+      22.03,
+      -0.04,
+      6.4,
+      23.52,
+      -0.38,
+      6.4,
+      0.16,
+      0.05
+     ],
+     [
+      "k",
+      "montante",
+      22.03,
+      -0.04,
+      7.9,
+      23.52,
+      -0.38,
+      7.9,
+      0.16,
+      0.05
+     ],
+     [
+      "k",
+      "montante",
+      22.03,
+      -0.04,
+      9.4,
+      23.52,
+      -0.38,
+      9.4,
+      0.16,
+      0.05
+     ],
+     [
+      "k",
+      "cristal",
+      23.52,
+      -0.38,
+      0.3,
+      25.05,
+      -0.5,
+      0.3,
+      0.1,
+      10.4
+     ],
+     [
+      "k",
+      "montante",
+      23.52,
+      -0.38,
+      1.9,
+      25.05,
+      -0.5,
+      1.9,
+      0.16,
+      0.05
+     ],
+     [
+      "k",
+      "montante",
+      23.52,
+      -0.38,
+      3.4,
+      25.05,
+      -0.5,
+      3.4,
+      0.16,
+      0.05
+     ],
+     [
+      "k",
+      "montante",
+      23.52,
+      -0.38,
+      4.9,
+      25.05,
+      -0.5,
+      4.9,
+      0.16,
+      0.05
+     ],
+     [
+      "k",
+      "montante",
+      23.52,
+      -0.38,
+      6.4,
+      25.05,
+      -0.5,
+      6.4,
+      0.16,
+      0.05
+     ],
+     [
+      "k",
+      "montante",
+      23.52,
+      -0.38,
+      7.9,
+      25.05,
+      -0.5,
+      7.9,
+      0.16,
+      0.05
+     ],
+     [
+      "k",
+      "montante",
+      23.52,
+      -0.38,
+      9.4,
+      25.05,
+      -0.5,
+      9.4,
+      0.16,
+      0.05
+     ],
+     [
+      "k",
+      "cristal",
+      25.05,
+      -0.5,
+      0.3,
+      26.58,
+      -0.38,
+      0.3,
+      0.1,
+      10.4
+     ],
+     [
+      "k",
+      "montante",
+      25.05,
+      -0.5,
+      1.9,
+      26.58,
+      -0.38,
+      1.9,
+      0.16,
+      0.05
+     ],
+     [
+      "k",
+      "montante",
+      25.05,
+      -0.5,
+      3.4,
+      26.58,
+      -0.38,
+      3.4,
+      0.16,
+      0.05
+     ],
+     [
+      "k",
+      "montante",
+      25.05,
+      -0.5,
+      4.9,
+      26.58,
+      -0.38,
+      4.9,
+      0.16,
+      0.05
+     ],
+     [
+      "k",
+      "montante",
+      25.05,
+      -0.5,
+      6.4,
+      26.58,
+      -0.38,
+      6.4,
+      0.16,
+      0.05
+     ],
+     [
+      "k",
+      "montante",
+      25.05,
+      -0.5,
+      7.9,
+      26.58,
+      -0.38,
+      7.9,
+      0.16,
+      0.05
+     ],
+     [
+      "k",
+      "montante",
+      25.05,
+      -0.5,
+      9.4,
+      26.58,
+      -0.38,
+      9.4,
+      0.16,
+      0.05
+     ],
+     [
+      "k",
+      "cristal",
+      26.58,
+      -0.38,
+      0.3,
+      28.07,
+      -0.04,
+      0.3,
+      0.1,
+      10.4
+     ],
+     [
+      "k",
+      "montante",
+      26.58,
+      -0.38,
+      1.9,
+      28.07,
+      -0.04,
+      1.9,
+      0.16,
+      0.05
+     ],
+     [
+      "k",
+      "montante",
+      26.58,
+      -0.38,
+      3.4,
+      28.07,
+      -0.04,
+      3.4,
+      0.16,
+      0.05
+     ],
+     [
+      "k",
+      "montante",
+      26.58,
+      -0.38,
+      4.9,
+      28.07,
+      -0.04,
+      4.9,
+      0.16,
+      0.05
+     ],
+     [
+      "k",
+      "montante",
+      26.58,
+      -0.38,
+      6.4,
+      28.07,
+      -0.04,
+      6.4,
+      0.16,
+      0.05
+     ],
+     [
+      "k",
+      "montante",
+      26.58,
+      -0.38,
+      7.9,
+      28.07,
+      -0.04,
+      7.9,
+      0.16,
+      0.05
+     ],
+     [
+      "k",
+      "montante",
+      26.58,
+      -0.38,
+      9.4,
+      28.07,
+      -0.04,
+      9.4,
+      0.16,
+      0.05
+     ],
+     [
+      "k",
+      "cristal",
+      28.07,
+      -0.04,
+      0.3,
+      29.5,
+      0.53,
+      0.3,
+      0.1,
+      10.4
+     ],
+     [
+      "k",
+      "montante",
+      28.07,
+      -0.04,
+      1.9,
+      29.5,
+      0.53,
+      1.9,
+      0.16,
+      0.05
+     ],
+     [
+      "k",
+      "montante",
+      28.07,
+      -0.04,
+      3.4,
+      29.5,
+      0.53,
+      3.4,
+      0.16,
+      0.05
+     ],
+     [
+      "k",
+      "montante",
+      28.07,
+      -0.04,
+      4.9,
+      29.5,
+      0.53,
+      4.9,
+      0.16,
+      0.05
+     ],
+     [
+      "k",
+      "montante",
+      28.07,
+      -0.04,
+      6.4,
+      29.5,
+      0.53,
+      6.4,
+      0.16,
+      0.05
+     ],
+     [
+      "k",
+      "montante",
+      28.07,
+      -0.04,
+      7.9,
+      29.5,
+      0.53,
+      7.9,
+      0.16,
+      0.05
+     ],
+     [
+      "k",
+      "montante",
+      28.07,
+      -0.04,
+      9.4,
+      29.5,
+      0.53,
+      9.4,
+      0.16,
+      0.05
+     ],
+     [
+      "k",
+      "cristal",
+      29.5,
+      0.53,
+      0.3,
+      30.82,
+      1.31,
+      0.3,
+      0.1,
+      10.4
+     ],
+     [
+      "k",
+      "montante",
+      29.5,
+      0.53,
+      1.9,
+      30.82,
+      1.31,
+      1.9,
+      0.16,
+      0.05
+     ],
+     [
+      "k",
+      "montante",
+      29.5,
+      0.53,
+      3.4,
+      30.82,
+      1.31,
+      3.4,
+      0.16,
+      0.05
+     ],
+     [
+      "k",
+      "montante",
+      29.5,
+      0.53,
+      4.9,
+      30.82,
+      1.31,
+      4.9,
+      0.16,
+      0.05
+     ],
+     [
+      "k",
+      "montante",
+      29.5,
+      0.53,
+      6.4,
+      30.82,
+      1.31,
+      6.4,
+      0.16,
+      0.05
+     ],
+     [
+      "k",
+      "montante",
+      29.5,
+      0.53,
+      7.9,
+      30.82,
+      1.31,
+      7.9,
+      0.16,
+      0.05
+     ],
+     [
+      "k",
+      "montante",
+      29.5,
+      0.53,
+      9.4,
+      30.82,
+      1.31,
+      9.4,
+      0.16,
+      0.05
+     ],
+     [
+      "k",
+      "cristal",
+      30.82,
+      1.31,
+      0.3,
+      32.01,
+      2.28,
+      0.3,
+      0.1,
+      10.4
+     ],
+     [
+      "k",
+      "montante",
+      30.82,
+      1.31,
+      1.9,
+      32.01,
+      2.28,
+      1.9,
+      0.16,
+      0.05
+     ],
+     [
+      "k",
+      "montante",
+      30.82,
+      1.31,
+      3.4,
+      32.01,
+      2.28,
+      3.4,
+      0.16,
+      0.05
+     ],
+     [
+      "k",
+      "montante",
+      30.82,
+      1.31,
+      4.9,
+      32.01,
+      2.28,
+      4.9,
+      0.16,
+      0.05
+     ],
+     [
+      "k",
+      "montante",
+      30.82,
+      1.31,
+      6.4,
+      32.01,
+      2.28,
+      6.4,
+      0.16,
+      0.05
+     ],
+     [
+      "k",
+      "montante",
+      30.82,
+      1.31,
+      7.9,
+      32.01,
+      2.28,
+      7.9,
+      0.16,
+      0.05
+     ],
+     [
+      "k",
+      "montante",
+      30.82,
+      1.31,
+      9.4,
+      32.01,
+      2.28,
+      9.4,
+      0.16,
+      0.05
+     ],
+     [
+      "c",
+      "montante",
+      18.09,
+      2.28,
+      0.3,
+      0.13,
+      0.2,
+      10.4
+     ],
+     [
+      "c",
+      "montante",
+      19.28,
+      1.31,
+      0.3,
+      0.13,
+      0.2,
+      10.4
+     ],
+     [
+      "c",
+      "montante",
+      20.6,
+      0.53,
+      0.3,
+      0.13,
+      0.2,
+      10.4
+     ],
+     [
+      "c",
+      "montante",
+      22.03,
+      -0.04,
+      0.3,
+      0.13,
+      0.2,
+      10.4
+     ],
+     [
+      "c",
+      "montante",
+      23.52,
+      -0.38,
+      0.3,
+      0.13,
+      0.2,
+      10.4
+     ],
+     [
+      "c",
+      "montante",
+      25.05,
+      -0.5,
+      0.3,
+      0.13,
+      0.2,
+      10.4
+     ],
+     [
+      "c",
+      "montante",
+      26.58,
+      -0.38,
+      0.3,
+      0.13,
+      0.2,
+      10.4
+     ],
+     [
+      "c",
+      "montante",
+      28.07,
+      -0.04,
+      0.3,
+      0.13,
+      0.2,
+      10.4
+     ],
+     [
+      "c",
+      "montante",
+      29.5,
+      0.53,
+      0.3,
+      0.13,
+      0.2,
+      10.4
+     ],
+     [
+      "c",
+      "montante",
+      30.82,
+      1.31,
+      0.3,
+      0.13,
+      0.2,
+      10.4
+     ],
+     [
+      "c",
+      "montante",
+      32.01,
+      2.28,
+      0.3,
+      0.13,
+      0.2,
+      10.4
+     ],
+     [
+      "c",
+      "crema",
+      17,
+      2.2,
+      0,
+      1.7,
+      1.6,
+      10.8
+     ],
+     [
+      "c",
+      "crema",
+      33.1,
+      2.2,
+      0,
+      1.7,
+      1.6,
+      10.8
+     ],
+     [
+      "c",
+      "cremaJunta",
+      17,
+      2.2,
+      1.7,
+      1.72,
+      1.62,
+      0.04,
+      [
+       1,
+       0,
+       6,
+       1.6
+      ]
+     ],
+     [
+      "c",
+      "cremaJunta",
+      33.1,
+      2.2,
+      1.7,
+      1.72,
+      1.62,
+      0.04,
+      [
+       1,
+       0,
+       6,
+       1.6
+      ]
+     ],
+     [
+      "k",
+      "crema",
+      15.8,
+      2,
+      10.7,
+      17.95,
+      2.13,
+      10.7,
+      1.1,
+      0.75
+     ],
+     [
+      "k",
+      "crema",
+      15.8,
+      2,
+      10.56,
+      17.95,
+      2.13,
+      10.56,
+      0.7,
+      1.03
+     ],
+     [
+      "k",
+      "crema",
+      17.95,
+      2.13,
+      10.7,
+      19.17,
+      1.15,
+      10.7,
+      1.1,
+      0.75
+     ],
+     [
+      "k",
+      "crema",
+      17.95,
+      2.13,
+      10.56,
+      19.17,
+      1.15,
+      10.56,
+      0.7,
+      1.03
+     ],
+     [
+      "k",
+      "crema",
+      19.17,
+      1.15,
+      10.7,
+      20.51,
+      0.35,
+      10.7,
+      1.1,
+      0.75
+     ],
+     [
+      "k",
+      "crema",
+      19.17,
+      1.15,
+      10.56,
+      20.51,
+      0.35,
+      10.56,
+      0.7,
+      1.03
+     ],
+     [
+      "k",
+      "crema",
+      20.51,
+      0.35,
+      10.7,
+      21.97,
+      -0.23,
+      10.7,
+      1.1,
+      0.75
+     ],
+     [
+      "k",
+      "crema",
+      20.51,
+      0.35,
+      10.56,
+      21.97,
+      -0.23,
+      10.56,
+      0.7,
+      1.03
+     ],
+     [
+      "k",
+      "crema",
+      21.97,
+      -0.23,
+      10.7,
+      23.49,
+      -0.58,
+      10.7,
+      1.1,
+      0.75
+     ],
+     [
+      "k",
+      "crema",
+      21.97,
+      -0.23,
+      10.56,
+      23.49,
+      -0.58,
+      10.56,
+      0.7,
+      1.03
+     ],
+     [
+      "k",
+      "crema",
+      23.49,
+      -0.58,
+      10.7,
+      25.05,
+      -0.7,
+      10.7,
+      1.1,
+      0.75
+     ],
+     [
+      "k",
+      "crema",
+      23.49,
+      -0.58,
+      10.56,
+      25.05,
+      -0.7,
+      10.56,
+      0.7,
+      1.03
+     ],
+     [
+      "k",
+      "crema",
+      25.05,
+      -0.7,
+      10.7,
+      26.61,
+      -0.58,
+      10.7,
+      1.1,
+      0.75
+     ],
+     [
+      "k",
+      "crema",
+      25.05,
+      -0.7,
+      10.56,
+      26.61,
+      -0.58,
+      10.56,
+      0.7,
+      1.03
+     ],
+     [
+      "k",
+      "crema",
+      26.61,
+      -0.58,
+      10.7,
+      28.13,
+      -0.23,
+      10.7,
+      1.1,
+      0.75
+     ],
+     [
+      "k",
+      "crema",
+      26.61,
+      -0.58,
+      10.56,
+      28.13,
+      -0.23,
+      10.56,
+      0.7,
+      1.03
+     ],
+     [
+      "k",
+      "crema",
+      28.13,
+      -0.23,
+      10.7,
+      29.59,
+      0.35,
+      10.7,
+      1.1,
+      0.75
+     ],
+     [
+      "k",
+      "crema",
+      28.13,
+      -0.23,
+      10.56,
+      29.59,
+      0.35,
+      10.56,
+      0.7,
+      1.03
+     ],
+     [
+      "k",
+      "crema",
+      29.59,
+      0.35,
+      10.7,
+      30.93,
+      1.15,
+      10.7,
+      1.1,
+      0.75
+     ],
+     [
+      "k",
+      "crema",
+      29.59,
+      0.35,
+      10.56,
+      30.93,
+      1.15,
+      10.56,
+      0.7,
+      1.03
+     ],
+     [
+      "k",
+      "crema",
+      30.93,
+      1.15,
+      10.7,
+      32.15,
+      2.13,
+      10.7,
+      1.1,
+      0.75
+     ],
+     [
+      "k",
+      "crema",
+      30.93,
+      1.15,
+      10.56,
+      32.15,
+      2.13,
+      10.56,
+      0.7,
+      1.03
+     ],
+     [
+      "k",
+      "crema",
+      32.15,
+      2.13,
+      10.7,
+      34.3,
+      2,
+      10.7,
+      1.1,
+      0.75
+     ],
+     [
+      "k",
+      "crema",
+      32.15,
+      2.13,
+      10.56,
+      34.3,
+      2,
+      10.56,
+      0.7,
+      1.03
+     ],
+     [
+      "k",
+      "setoAmarillo",
+      17.71,
+      0.88,
+      0.1,
+      19.34,
+      -0.26,
+      0.1,
+      1,
+      0.85
+     ],
+     [
+      "k",
+      "setoAmarillo",
+      19.34,
+      -0.26,
+      0.1,
+      21.14,
+      -1.11,
+      0.1,
+      1,
+      0.85
+     ],
+     [
+      "k",
+      "setoAmarillo",
+      21.14,
+      -1.11,
+      0.1,
+      23.07,
+      -1.63,
+      0.1,
+      1,
+      0.85
+     ],
+     [
+      "k",
+      "setoAmarillo",
+      23.07,
+      -1.63,
+      0.1,
+      25.05,
+      -1.8,
+      0.1,
+      1,
+      0.85
+     ],
+     [
+      "k",
+      "setoAmarillo",
+      25.05,
+      -1.8,
+      0.1,
+      27.03,
+      -1.63,
+      0.1,
+      1,
+      0.85
+     ],
+     [
+      "k",
+      "setoAmarillo",
+      27.03,
+      -1.63,
+      0.1,
+      28.96,
+      -1.11,
+      0.1,
+      1,
+      0.85
+     ],
+     [
+      "k",
+      "setoAmarillo",
+      28.96,
+      -1.11,
+      0.1,
+      30.76,
+      -0.26,
+      0.1,
+      1,
+      0.85
+     ],
+     [
+      "k",
+      "setoAmarillo",
+      30.76,
+      -0.26,
+      0.1,
+      32.39,
+      0.88,
+      0.1,
+      1,
+      0.85
+     ]
+    ]
+   },
+   {
+    "id": "gobierno-azotea",
+    "edificio": "gobierno",
+    "clase": "observado",
+    "fuente": "Vista satelital de Google Maps, sólo para mirar, diciembre de 2026 · medidas estimadas",
+    "que": "Volumen claro con ranuras tras el muro cortina y juntas de la azotea roja",
+    "zonas": [
+     "Z29",
+     "Z33",
+     "Z34",
+     "Z35"
+    ],
+    "marco": [
+     -31.42774,
+     0.97413,
+     0.60119
+    ],
+    "piezas": [
+     [
+      "c",
+      "crema",
+      25,
+      5.9,
+      10.2,
+      15.4,
+      6.4,
+      0.95
+     ],
+     [
+      "c",
+      "negro",
+      22.6,
+      6.1,
+      11.13,
+      0.35,
+      4.6,
+      0.05,
+      [
+       3,
+       2.4
+      ]
+     ],
+     [
+      "c",
+      "juntaTecho",
+      8.2,
+      11.6,
+      10.25,
+      0.3,
+      15,
+      0.12,
+      [
+       2,
+       31.2
+      ]
+     ],
+     [
+      "c",
+      "juntaTecho",
+      24.6,
+      14,
+      10.25,
+      0.3,
+      9.4,
+      0.12
+     ],
+     [
+      "c",
+      "juntaTecho",
+      23.8,
+      9.4,
+      10.25,
+      31,
+      0.3,
+      0.12
+     ],
+     [
+      "c",
+      "panelBlanco",
+      6,
+      6,
+      10.25,
+      0.9,
+      0.9,
+      0.6,
+      [
+       2,
+       34
+      ]
+     ],
+     [
+      "c",
+      "panelBlanco",
+      20.4,
+      18.2,
+      10.25,
+      1.2,
+      0.8,
+      0.7,
+      [
+       2,
+       5
+      ]
+     ]
+    ]
+   },
+   {
+    "id": "letras-ipn",
+    "edificio": "gobierno",
+    "clase": "observado",
+    "fuente": "Fotos de la ESIA Ticomán vistas en Bing Imágenes, sólo para mirar · lugar aproximado · medidas estimadas",
+    "que": "Letras IPN al pie del muro cortina",
+    "zonas": [
+     "Z33"
+    ],
+    "marco": [
+     -31.42774,
+     0.97413,
+     0.60119
+    ],
+    "piezas": [
+     [
+      "c",
+      "blanco",
+      22.26,
+      -2.7,
+      0.1,
+      0.32,
+      0.4,
+      1.7
+     ],
+     [
+      "c",
+      "blanco",
+      21.25,
+      -2.7,
+      0.1,
+      0.32,
+      0.4,
+      1.7
+     ],
+     [
+      "c",
+      "blanco",
+      20.91,
+      -2.7,
+      1.48,
+      1,
+      0.4,
+      0.32
+     ],
+     [
+      "c",
+      "blanco",
+      20.91,
+      -2.7,
+      0.72,
+      1,
+      0.4,
+      0.32
+     ],
+     [
+      "c",
+      "blanco",
+      20.57,
+      -2.7,
+      0.72,
+      0.32,
+      0.4,
+      1.08
+     ],
+     [
+      "c",
+      "blanco",
+      19.9,
+      -2.7,
+      0.1,
+      0.32,
+      0.4,
+      1.7
+     ],
+     [
+      "c",
+      "blanco",
+      19.22,
+      -2.7,
+      0.1,
+      0.32,
+      0.4,
+      1.7
+     ],
+     [
+      "k",
+      "blanco",
+      19.9,
+      -2.7,
+      1.48,
+      19.22,
+      -2.7,
+      0.1,
+      0.4,
+      0.32
+     ]
+    ]
+   },
+   {
+    "id": "plaza-pavimento",
+    "clase": "observado",
+    "fuente": "Fotos de la ESIA Ticomán vistas en Bing Imágenes, sólo para mirar · Vista satelital de Google Maps, sólo para mirar, diciembre de 2026 · paso de la cuadrícula estimado",
+    "que": "Pavimento gris con franjas rojizas en cuadrícula",
+    "zonas": [
+     "Z27",
+     "Z28",
+     "Z31",
+     "Z32",
+     "Z33"
+    ],
+    "marco": [
+     -31.42774,
+     0.97413,
+     0.60119
+    ],
+    "piezas": [
+     [
+      "w",
+      "plazaRoja",
+      [
+       [
+        6.3,
+        -37.45
+       ],
+       [
+        6.3,
+        -3.93
+       ]
+      ],
+      0.4,
+      0.16
+     ],
+     [
+      "w",
+      "plazaRoja",
+      [
+       [
+        11.1,
+        -37.73
+       ],
+       [
+        11.1,
+        -4.07
+       ]
+      ],
+      0.4,
+      0.16
+     ],
+     [
+      "w",
+      "plazaRoja",
+      [
+       [
+        15.9,
+        -38.02
+       ],
+       [
+        15.9,
+        -4.2
+       ]
+      ],
+      0.4,
+      0.16
+     ],
+     [
+      "w",
+      "plazaRoja",
+      [
+       [
+        20.7,
+        -38.3
+       ],
+       [
+        20.7,
+        -4.34
+       ]
+      ],
+      0.4,
+      0.16
+     ],
+     [
+      "w",
+      "plazaRoja",
+      [
+       [
+        25.5,
+        -38.58
+       ],
+       [
+        25.5,
+        -4.47
+       ]
+      ],
+      0.4,
+      0.16
+     ],
+     [
+      "w",
+      "plazaRoja",
+      [
+       [
+        30.3,
+        -38.86
+       ],
+       [
+        30.3,
+        -4.61
+       ]
+      ],
+      0.4,
+      0.16
+     ],
+     [
+      "w",
+      "plazaRoja",
+      [
+       [
+        35.1,
+        -39.15
+       ],
+       [
+        35.1,
+        -4.75
+       ]
+      ],
+      0.4,
+      0.16
+     ],
+     [
+      "w",
+      "plazaRoja",
+      [
+       [
+        39.9,
+        -39.43
+       ],
+       [
+        39.9,
+        -4.88
+       ]
+      ],
+      0.4,
+      0.16
+     ],
+     [
+      "w",
+      "plazaRoja",
+      [
+       [
+        44.7,
+        -39.71
+       ],
+       [
+        44.7,
+        -5.02
+       ]
+      ],
+      0.4,
+      0.16
+     ],
+     [
+      "w",
+      "plazaRoja",
+      [
+       [
+        49.5,
+        -32.52
+       ],
+       [
+        49.5,
+        -5.15
+       ]
+      ],
+      0.4,
+      0.16
+     ],
+     [
+      "w",
+      "plazaRoja",
+      [
+       [
+        6.05,
+        -37.54
+       ],
+       [
+        46.44,
+        -37.54
+       ]
+      ],
+      0.4,
+      0.16
+     ],
+     [
+      "w",
+      "plazaRoja",
+      [
+       [
+        4.14,
+        -32.74
+       ],
+       [
+        49.28,
+        -32.74
+       ]
+      ],
+      0.4,
+      0.16
+     ],
+     [
+      "w",
+      "plazaRoja",
+      [
+       [
+        4.28,
+        -27.94
+       ],
+       [
+        51.97,
+        -27.94
+       ]
+      ],
+      0.4,
+      0.16
+     ],
+     [
+      "w",
+      "plazaRoja",
+      [
+       [
+        4.42,
+        -23.14
+       ],
+       [
+        51.84,
+        -23.14
+       ]
+      ],
+      0.4,
+      0.16
+     ],
+     [
+      "w",
+      "plazaRoja",
+      [
+       [
+        4.57,
+        -18.34
+       ],
+       [
+        51.71,
+        -18.34
+       ]
+      ],
+      0.4,
+      0.16
+     ],
+     [
+      "w",
+      "plazaRoja",
+      [
+       [
+        4.71,
+        -13.54
+       ],
+       [
+        51.58,
+        -13.54
+       ]
+      ],
+      0.4,
+      0.16
+     ],
+     [
+      "w",
+      "plazaRoja",
+      [
+       [
+        4.85,
+        -8.74
+       ],
+       [
+        51.45,
+        -8.74
+       ]
+      ],
+      0.4,
+      0.16
+     ]
+    ]
+   },
+   {
+    "id": "plaza-asta",
+    "clase": "observado",
+    "fuente": "Vista satelital de Google Maps, sólo para mirar, diciembre de 2026 · Fotos de la ESIA Ticomán vistas en Bing Imágenes, sólo para mirar · medidas estimadas",
+    "que": "Base redonda con el asta y emblema verde en el piso de la plaza",
+    "zonas": [
+     "Z32",
+     "Z33"
+    ],
+    "marco": [
+     0,
+     0,
+     0
+    ],
+    "piezas": [
+     [
+      "t",
+      "concreto",
+      1,
+      -5.8,
+      0.1,
+      1.5,
+      1.5,
+      0.35,
+      20
+     ],
+     [
+      "t",
+      "panelBlanco",
+      1,
+      -5.8,
+      0.45,
+      0.9,
+      0.9,
+      0.3,
+      16
+     ],
+     [
+      "t",
+      "metal",
+      1,
+      -5.8,
+      0.7,
+      0.09,
+      0.05,
+      13,
+      8
+     ],
+     [
+      "s",
+      "plazaVerde",
+      [
+       [
+        -0.8,
+        5.6
+       ],
+       [
+        -0.88,
+        6.22
+       ],
+       [
+        -1.12,
+        6.8
+       ],
+       [
+        -1.5,
+        7.3
+       ],
+       [
+        -2,
+        7.68
+       ],
+       [
+        -2.58,
+        7.92
+       ],
+       [
+        -3.2,
+        8
+       ],
+       [
+        -3.82,
+        7.92
+       ],
+       [
+        -4.4,
+        7.68
+       ],
+       [
+        -4.9,
+        7.3
+       ],
+       [
+        -5.28,
+        6.8
+       ],
+       [
+        -5.52,
+        6.22
+       ],
+       [
+        -5.6,
+        5.6
+       ],
+       [
+        -5.52,
+        4.98
+       ],
+       [
+        -5.28,
+        4.4
+       ],
+       [
+        -4.9,
+        3.9
+       ],
+       [
+        -4.4,
+        3.52
+       ],
+       [
+        -3.82,
+        3.28
+       ],
+       [
+        -3.2,
+        3.2
+       ],
+       [
+        -2.58,
+        3.28
+       ],
+       [
+        -2,
+        3.52
+       ],
+       [
+        -1.5,
+        3.9
+       ],
+       [
+        -1.12,
+        4.4
+       ],
+       [
+        -0.88,
+        4.98
+       ]
+      ],
+      0.17,
+      0.01
+     ],
+     [
+      "w",
+      "losetaClara",
+      [
+       [
+        -1.7,
+        5.6
+       ],
+       [
+        -1.75,
+        5.99
+       ],
+       [
+        -1.9,
+        6.35
+       ],
+       [
+        -2.14,
+        6.66
+       ],
+       [
+        -2.45,
+        6.9
+       ],
+       [
+        -2.81,
+        7.05
+       ],
+       [
+        -3.2,
+        7.1
+       ],
+       [
+        -3.59,
+        7.05
+       ],
+       [
+        -3.95,
+        6.9
+       ],
+       [
+        -4.26,
+        6.66
+       ],
+       [
+        -4.5,
+        6.35
+       ],
+       [
+        -4.65,
+        5.99
+       ],
+       [
+        -4.7,
+        5.6
+       ],
+       [
+        -4.65,
+        5.21
+       ],
+       [
+        -4.5,
+        4.85
+       ],
+       [
+        -4.26,
+        4.54
+       ],
+       [
+        -3.95,
+        4.3
+       ],
+       [
+        -3.59,
+        4.15
+       ],
+       [
+        -3.2,
+        4.1
+       ],
+       [
+        -2.81,
+        4.15
+       ],
+       [
+        -2.45,
+        4.3
+       ],
+       [
+        -2.14,
+        4.54
+       ],
+       [
+        -1.9,
+        4.85
+       ],
+       [
+        -1.75,
+        5.21
+       ],
+       [
+        -1.7,
+        5.6
+       ]
+      ],
+      0.35,
+      0.18
+     ]
+    ]
+   },
+   {
+    "id": "torre-de-agua",
+    "clase": "observado",
+    "fuente": "Lugar: OSM way/1034620559 · Fotos de la ESIA Ticomán vistas en Bing Imágenes, sólo para mirar · altura estimada al comparar con Gobierno en la foto aérea",
+    "que": "Tanque claro con anillo y cúpula sobre seis patas inclinadas",
+    "zonas": [
+     "Z26",
+     "Z27"
+    ],
+    "marco": [
+     0,
+     0,
+     0
+    ],
+    "piezas": [
+     [
+      "k",
+      "tanque",
+      3.52,
+      -39.82,
+      0,
+      1.95,
+      -40.31,
+      15.7,
+      0.5,
+      0.5
+     ],
+     [
+      "c",
+      "concreto",
+      3.52,
+      -39.82,
+      0,
+      1.1,
+      1.1,
+      0.35
+     ],
+     [
+      "k",
+      "tanque",
+      0.59,
+      -37.1,
+      0,
+      0.22,
+      -38.71,
+      15.7,
+      0.5,
+      0.5
+     ],
+     [
+      "c",
+      "concreto",
+      0.59,
+      -37.1,
+      0,
+      1.1,
+      1.1,
+      0.35
+     ],
+     [
+      "k",
+      "tanque",
+      -3.23,
+      -38.28,
+      0,
+      -2.02,
+      -39.4,
+      15.7,
+      0.5,
+      0.5
+     ],
+     [
+      "c",
+      "concreto",
+      -3.23,
+      -38.28,
+      0,
+      1.1,
+      1.1,
+      0.35
+     ],
+     [
+      "k",
+      "tanque",
+      -4.12,
+      -42.18,
+      0,
+      -2.55,
+      -41.69,
+      15.7,
+      0.5,
+      0.5
+     ],
+     [
+      "c",
+      "concreto",
+      -4.12,
+      -42.18,
+      0,
+      1.1,
+      1.1,
+      0.35
+     ],
+     [
+      "k",
+      "tanque",
+      -1.19,
+      -44.9,
+      0,
+      -0.82,
+      -43.29,
+      15.7,
+      0.5,
+      0.5
+     ],
+     [
+      "c",
+      "concreto",
+      -1.19,
+      -44.9,
+      0,
+      1.1,
+      1.1,
+      0.35
+     ],
+     [
+      "k",
+      "tanque",
+      2.63,
+      -43.72,
+      0,
+      1.42,
+      -42.6,
+      15.7,
+      0.5,
+      0.5
+     ],
+     [
+      "c",
+      "concreto",
+      2.63,
+      -43.72,
+      0,
+      1.1,
+      1.1,
+      0.35
+     ],
+     [
+      "k",
+      "tanque",
+      3,
+      -39.98,
+      5,
+      0.47,
+      -37.64,
+      5,
+      0.3,
+      0.35
+     ],
+     [
+      "k",
+      "tanque",
+      0.47,
+      -37.64,
+      5,
+      -2.83,
+      -38.66,
+      5,
+      0.3,
+      0.35
+     ],
+     [
+      "k",
+      "tanque",
+      -2.83,
+      -38.66,
+      5,
+      -3.6,
+      -42.02,
+      5,
+      0.3,
+      0.35
+     ],
+     [
+      "k",
+      "tanque",
+      -3.6,
+      -42.02,
+      5,
+      -1.07,
+      -44.36,
+      5,
+      0.3,
+      0.35
+     ],
+     [
+      "k",
+      "tanque",
+      -1.07,
+      -44.36,
+      5,
+      2.23,
+      -43.34,
+      5,
+      0.3,
+      0.35
+     ],
+     [
+      "k",
+      "tanque",
+      2.23,
+      -43.34,
+      5,
+      3,
+      -39.98,
+      5,
+      0.3,
+      0.35
+     ],
+     [
+      "t",
+      "tanque",
+      -0.3,
+      -41,
+      0,
+      0.22,
+      0.22,
+      14,
+      10
+     ],
+     [
+      "t",
+      "tanque",
+      -0.3,
+      -41,
+      13.4,
+      0.7,
+      1.9,
+      0.9,
+      24
+     ],
+     [
+      "t",
+      "tanque",
+      -0.3,
+      -41,
+      14.3,
+      1.9,
+      2.5,
+      1.3,
+      24
+     ],
+     [
+      "t",
+      "concreto",
+      -0.3,
+      -41,
+      15.6,
+      3,
+      3,
+      0.18,
+      24
+     ],
+     [
+      "t",
+      "tanque",
+      -0.3,
+      -41,
+      15.7,
+      2.6,
+      2.6,
+      1.7,
+      28
+     ],
+     [
+      "t",
+      "tanque",
+      -0.3,
+      -41,
+      17.4,
+      2.6,
+      1.9,
+      0.9,
+      28
+     ],
+     [
+      "t",
+      "tanque",
+      -0.3,
+      -41,
+      18.3,
+      1.9,
+      0.5,
+      0.6,
+      28
+     ],
+     [
+      "t",
+      "metal",
+      -0.3,
+      -41,
+      18.9,
+      0.35,
+      0.35,
+      0.2,
+      10
+     ],
+     [
+      "k",
+      "metal",
+      -1.5,
+      -37.5,
+      0.3,
+      -1.25,
+      -38.21,
+      15.7,
+      0.45,
+      0.08
+     ],
+     [
+      "r",
+      "ESIA UNIDAD TICOMÁN",
+      2.2,
+      -40.09,
+      16.75,
+      3.2,
+      0.42,
+      0.35,
+      "#2c7fa3"
+     ],
+     [
+      "r",
+      "CIENCIAS DE LA TIERRA",
+      2.2,
+      -40.09,
+      16.2,
+      3.2,
+      0.42,
+      0.35,
+      "#2c7fa3"
+     ],
+     [
+      "r",
+      "ESIA UNIDAD TICOMÁN",
+      -2.79,
+      -41.93,
+      16.75,
+      3.2,
+      0.42,
+      3.5,
+      "#2c7fa3"
+     ],
+     [
+      "r",
+      "CIENCIAS DE LA TIERRA",
+      -2.79,
+      -41.93,
+      16.2,
+      3.2,
+      0.42,
+      3.5,
+      "#2c7fa3"
+     ]
+    ]
+   },
+   {
+    "id": "posgrado-cuerpo",
+    "edificio": "posgrado",
+    "clase": "analogia",
+    "fuente": "Vista satelital de Google Maps, sólo para mirar, diciembre de 2026 · huella de OpenStreetMap · medidas estimadas",
+    "que": "Nave de muros blancos",
+    "zonas": [
+     "Z04",
+     "Z05",
+     "Z07",
+     "Z12",
+     "Z13"
+    ],
+    "marco": [
+     -92.75167,
+     -104.58431,
+     0
+    ],
+    "piezas": [
+     [
+      "s",
+      "panelBlanco",
+      [
+       [
+        13.47,
+        -7.99
+       ],
+       [
+        -25.15,
+        -31.13
+       ],
+       [
+        -39.31,
+        -7.5
+       ],
+       [
+        25.15,
+        31.12
+       ],
+       [
+        39.31,
+        7.5
+       ],
+       [
+        18.65,
+        -4.88
+       ]
+      ],
+      0,
+      4.4
+     ],
+     [
+      "s",
+      "azotea_posgrado",
+      [
+       [
+        13.47,
+        -7.99
+       ],
+       [
+        -25.15,
+        -31.13
+       ],
+       [
+        -39.31,
+        -7.5
+       ],
+       [
+        25.15,
+        31.12
+       ],
+       [
+        39.31,
+        7.5
+       ],
+       [
+        18.65,
+        -4.88
+       ]
+      ],
+      4.4,
+      0.05
+     ]
+    ]
+   },
+   {
+    "id": "posgrado-fachada-1",
+    "edificio": "posgrado",
+    "clase": "analogia",
+    "fuente": "Fachada supuesta con ventana corrida y franja azul, como Aulas y Laboratorios",
+    "que": "Ventana corrida y franja azul",
+    "zonas": [
+     "Z03",
+     "Z04",
+     "Z05",
+     "Z07",
+     "Z08",
+     "Z12",
+     "Z13"
+    ],
+    "marco": [
+     -92.75167,
+     -104.58431,
+     0.53981
+    ],
+    "piezas": [
+     [
+      "q",
+      "panelBlanco",
+      -15.06,
+      -13.81,
+      0.12,
+      45.02,
+      1.18,
+      -1,
+      [
+       1,
+       0,
+       1,
+       3.9
+      ]
+     ],
+     [
+      "q",
+      "vidrio",
+      -15.06,
+      -13.81,
+      1.3,
+      45.02,
+      2.28,
+      -1,
+      [
+       1,
+       0,
+       1,
+       3.9
+      ]
+     ],
+     [
+      "l",
+      "acero",
+      -15.06,
+      -13.82,
+      1.26,
+      45.02,
+      0.1,
+      0.08,
+      [
+       1,
+       0,
+       1,
+       3.9
+      ]
+     ],
+     [
+      "l",
+      "remate",
+      -15.06,
+      -13.84,
+      3.58,
+      45.02,
+      0.14,
+      0.1,
+      [
+       1,
+       0,
+       1,
+       3.9
+      ]
+     ],
+     [
+      "l",
+      "acero",
+      -15.06,
+      -13.85,
+      3.68,
+      45.02,
+      0.16,
+      0.32,
+      [
+       1,
+       0,
+       1,
+       3.9
+      ]
+     ],
+     [
+      "q",
+      "acero",
+      -36.44,
+      -13.85,
+      0.12,
+      0.07,
+      3.46,
+      -1,
+      [
+       39,
+       1.13,
+       1,
+       3.9
+      ]
+     ],
+     [
+      "c",
+      "acero",
+      -37.57,
+      -13.91,
+      0,
+      0.32,
+      0.32,
+      3.9,
+      [
+       11,
+       4.5
+      ]
+     ],
+     [
+      "c",
+      "azulIpn",
+      -15.06,
+      -13.85,
+      3.9,
+      45.02,
+      0.2,
+      0.5
+     ],
+     [
+      "q",
+      "panelBlanco",
+      0,
+      13.81,
+      0.12,
+      75.14,
+      1.18,
+      1,
+      [
+       1,
+       0,
+       1,
+       3.9
+      ]
+     ],
+     [
+      "q",
+      "vidrio",
+      0,
+      13.81,
+      1.3,
+      75.14,
+      2.28,
+      1,
+      [
+       1,
+       0,
+       1,
+       3.9
+      ]
+     ],
+     [
+      "l",
+      "acero",
+      0,
+      13.82,
+      1.26,
+      75.14,
+      0.1,
+      0.08,
+      [
+       1,
+       0,
+       1,
+       3.9
+      ]
+     ],
+     [
+      "l",
+      "remate",
+      0,
+      13.84,
+      3.58,
+      75.14,
+      0.14,
+      0.1,
+      [
+       1,
+       0,
+       1,
+       3.9
+      ]
+     ],
+     [
+      "l",
+      "acero",
+      0,
+      13.85,
+      3.68,
+      75.14,
+      0.16,
+      0.32,
+      [
+       1,
+       0,
+       1,
+       3.9
+      ]
+     ],
+     [
+      "q",
+      "acero",
+      -36.4,
+      13.85,
+      0.12,
+      0.07,
+      3.46,
+      1,
+      [
+       63,
+       1.17,
+       1,
+       3.9
+      ]
+     ],
+     [
+      "c",
+      "acero",
+      -37.57,
+      13.91,
+      0,
+      0.32,
+      0.32,
+      3.9,
+      [
+       17,
+       4.7
+      ]
+     ],
+     [
+      "c",
+      "azulIpn",
+      0,
+      13.85,
+      3.9,
+      75.14,
+      0.2,
+      0.5
+     ],
+     [
+      "c",
+      "panelBlanco",
+      25.54,
+      -13.8,
+      0,
+      24.09,
+      0.12,
+      3.9
+     ],
+     [
+      "c",
+      "remate",
+      13.49,
+      -13.87,
+      0,
+      0.32,
+      0.3,
+      3.9
+     ],
+     [
+      "c",
+      "remate",
+      37.58,
+      -13.87,
+      0,
+      0.32,
+      0.3,
+      3.9
+     ],
+     [
+      "c",
+      "remate",
+      25.54,
+      -13.86,
+      3.6,
+      24.09,
+      0.26,
+      0.32,
+      [
+       1,
+       0,
+       1,
+       3.9
+      ]
+     ],
+     [
+      "l",
+      "remate",
+      25.54,
+      -13.89,
+      3.52,
+      24.09,
+      0.12,
+      0.06,
+      [
+       1,
+       0,
+       1,
+       3.9
+      ]
+     ],
+     [
+      "c",
+      "azulIpn",
+      25.54,
+      -13.85,
+      3.9,
+      24.09,
+      0.2,
+      0.5
+     ]
+    ]
+   },
+   {
+    "id": "posgrado-fachada-2",
+    "edificio": "posgrado",
+    "clase": "analogia",
+    "fuente": "Fachada supuesta con ventana corrida y franja azul, como Aulas y Laboratorios",
+    "que": "Ventana corrida y franja azul",
+    "zonas": [
+     "Z04",
+     "Z05",
+     "Z12",
+     "Z13"
+    ],
+    "marco": [
+     -92.75167,
+     -104.58431,
+     -1.03094
+    ],
+    "piezas": [
+     [
+      "c",
+      "panelBlanco",
+      0,
+      -37.6,
+      0,
+      27.55,
+      0.12,
+      3.9
+     ],
+     [
+      "c",
+      "remate",
+      -13.78,
+      -37.67,
+      0,
+      0.32,
+      0.3,
+      3.9
+     ],
+     [
+      "c",
+      "remate",
+      13.77,
+      -37.67,
+      0,
+      0.32,
+      0.3,
+      3.9
+     ],
+     [
+      "c",
+      "remate",
+      0,
+      -37.66,
+      3.6,
+      27.55,
+      0.26,
+      0.32,
+      [
+       1,
+       0,
+       1,
+       3.9
+      ]
+     ],
+     [
+      "l",
+      "remate",
+      0,
+      -37.69,
+      3.52,
+      27.55,
+      0.12,
+      0.06,
+      [
+       1,
+       0,
+       1,
+       3.9
+      ]
+     ],
+     [
+      "c",
+      "azulIpn",
+      0,
+      -37.65,
+      3.9,
+      27.55,
+      0.2,
+      0.5
+     ],
+     [
+      "c",
+      "panelBlanco",
+      0,
+      37.61,
+      0,
+      27.54,
+      0.12,
+      3.9
+     ],
+     [
+      "c",
+      "remate",
+      -13.77,
+      37.68,
+      0,
+      0.32,
+      0.3,
+      3.9
+     ],
+     [
+      "c",
+      "remate",
+      13.77,
+      37.68,
+      0,
+      0.32,
+      0.3,
+      3.9
+     ],
+     [
+      "c",
+      "remate",
+      0,
+      37.67,
+      3.6,
+      27.54,
+      0.26,
+      0.32,
+      [
+       1,
+       0,
+       1,
+       3.9
+      ]
+     ],
+     [
+      "l",
+      "remate",
+      0,
+      37.7,
+      3.52,
+      27.54,
+      0.12,
+      0.06,
+      [
+       1,
+       0,
+       1,
+       3.9
+      ]
+     ],
+     [
+      "c",
+      "azulIpn",
+      0,
+      37.66,
+      3.9,
+      27.54,
+      0.2,
+      0.5
+     ]
+    ]
+   },
+   {
+    "id": "posgrado-techo",
+    "edificio": "posgrado",
+    "clase": "observado",
+    "fuente": "Vista satelital de Google Maps, sólo para mirar, diciembre de 2026 · huella de OpenStreetMap · medidas estimadas",
+    "que": "Techo crema a dos aguas con la cumbrera a lo largo",
+    "zonas": [
+     "Z03",
+     "Z04",
+     "Z05",
+     "Z07",
+     "Z08",
+     "Z12",
+     "Z13"
+    ],
+    "marco": [
+     -117.90116,
+     -135.7107,
+     0.53981
+    ],
+    "piezas": [
+     [
+      "p",
+      "panelBlanco",
+      [
+       [
+        0,
+        4.4
+       ],
+       [
+        13.77,
+        6.1
+       ],
+       [
+        27.55,
+        4.4
+       ]
+      ],
+      0,
+      75.15,
+      [
+       1,
+       0,
+       1,
+       0,
+       1,
+       27.55
+      ]
+     ],
+     [
+      "p",
+      "techoNave",
+      [
+       [
+        -0.3,
+        4.4
+       ],
+       [
+        13.77,
+        6.12
+       ],
+       [
+        27.85,
+        4.4
+       ],
+       [
+        27.85,
+        4.5
+       ],
+       [
+        13.77,
+        6.24
+       ],
+       [
+        -0.3,
+        4.5
+       ]
+      ],
+      -0.3,
+      75.45,
+      [
+       1,
+       0,
+       1,
+       0,
+       1,
+       27.55
+      ]
+     ],
+     [
+      "k",
+      "nervioNave",
+      1.88,
+      0,
+      4.5,
+      1.88,
+      13.77,
+      6.24,
+      0.07,
+      0.07,
+      [
+       20,
+       3.76
+      ]
+     ],
+     [
+      "k",
+      "nervioNave",
+      1.88,
+      27.55,
+      4.5,
+      1.88,
+      13.77,
+      6.24,
+      0.07,
+      0.07,
+      [
+       20,
+       3.76
+      ]
+     ],
+     [
+      "c",
+      "nervioNave",
+      37.58,
+      13.77,
+      6.22,
+      75.75,
+      0.4,
+      0.1
+     ],
+     [
+      "k",
+      "nervioNave",
+      24.8,
+      0,
+      4.52,
+      24.8,
+      13.77,
+      6.26,
+      0.35,
+      0.12
+     ],
+     [
+      "k",
+      "nervioNave",
+      24.8,
+      27.55,
+      4.52,
+      24.8,
+      13.77,
+      6.26,
+      0.35,
+      0.12
+     ],
+     [
+      "k",
+      "nervioNave",
+      54.11,
+      0,
+      4.52,
+      54.11,
+      13.77,
+      6.26,
+      0.35,
+      0.12
+     ],
+     [
+      "k",
+      "nervioNave",
+      54.11,
+      27.55,
+      4.52,
+      54.11,
+      13.77,
+      6.26,
+      0.35,
+      0.12
+     ]
+    ]
+   },
+   {
+    "id": "aulas-azotea",
+    "edificio": "aulas",
+    "clase": "observado",
+    "fuente": "Vista satelital de Google Maps, sólo para mirar, diciembre de 2026 · medidas estimadas",
+    "que": "Junta que parte la azotea en dos y tragaluces",
+    "zonas": [
+     "Z15",
+     "Z20"
+    ],
+    "marco": [
+     -146.71811,
+     -49.79325,
+     0.52668
+    ],
+    "piezas": [
+     [
+      "c",
+      "negro",
+      26.4,
+      9.3,
+      13.66,
+      0.4,
+      18.01,
+      0.16
+     ],
+     [
+      "c",
+      "domo",
+      31,
+      7,
+      13.66,
+      0.8,
+      5,
+      0.55,
+      [
+       6,
+       1.05
+      ]
+     ],
+     [
+      "t",
+      "metal",
+      12,
+      6,
+      13.66,
+      0.5,
+      0.5,
+      0.8,
+      12
+     ]
+    ]
+   },
+   {
+    "id": "laboratorios-azotea",
+    "edificio": "laboratorios",
+    "clase": "observado",
+    "fuente": "Vista satelital de Google Maps, sólo para mirar, diciembre de 2026 · medidas estimadas",
+    "que": "Junta de la azotea y equipos",
+    "zonas": [
+     "Z25",
+     "Z30"
+    ],
+    "marco": [
+     -88.0409,
+     -12.46052,
+     0.52641
+    ],
+    "piezas": [
+     [
+      "c",
+      "juntaTecho",
+      28.4,
+      8.3,
+      13.66,
+      0.35,
+      16,
+      0.16
+     ],
+     [
+      "c",
+      "panelBlanco",
+      5.5,
+      5,
+      13.66,
+      2.6,
+      1.6,
+      0.9
+     ],
+     [
+      "c",
+      "panelBlanco",
+      17,
+      4.6,
+      13.66,
+      2.8,
+      2.6,
+      0.7
+     ]
+    ]
+   },
+   {
+    "id": "cafeteria-lona",
+    "edificio": "cafeteria",
+    "clase": "observado",
+    "fuente": "Vista satelital de Google Maps, sólo para mirar, diciembre de 2026 · medidas estimadas",
+    "que": "Lona gris azulada sobre la mitad norte y techo rojizo en la otra",
+    "zonas": [
+     "Z17"
+    ],
+    "marco": [
+     -55.56943,
+     -78.66763,
+     0.56639
+    ],
+    "piezas": [
+     [
+      "c",
+      "lona",
+      7.03,
+      2.89,
+      4.15,
+      12.1,
+      5.35,
+      0.12
+     ],
+     [
+      "c",
+      "posteBlanco",
+      1.13,
+      0.3,
+      3.4,
+      0.12,
+      0.12,
+      0.8,
+      [
+       5,
+       2.95
+      ]
+     ],
+     [
+      "c",
+      "tejaRoja",
+      7.03,
+      8.24,
+      3.9,
+      13.78,
+      4.71,
+      0.14
+     ]
+    ]
+   },
+   {
+    "id": "canchas-zonas",
+    "clase": "observado",
+    "fuente": "Vista satelital de Google Maps, sólo para mirar, diciembre de 2026 · medidas estimadas",
+    "que": "Medias lunas azules en las zonas de tiro, sobre concreto",
+    "zonas": [
+     "Z42",
+     "Z43",
+     "Z44",
+     "Z45"
+    ],
+    "marco": [
+     0,
+     0,
+     0
+    ],
+    "piezas": [
+     [
+      "s",
+      "zonaAzul",
+      [
+       [
+        62.43,
+        63.18
+       ],
+       [
+        61.69,
+        64.09
+       ],
+       [
+        60.79,
+        64.85
+       ],
+       [
+        59.76,
+        65.42
+       ],
+       [
+        58.64,
+        65.77
+       ],
+       [
+        57.47,
+        65.9
+       ],
+       [
+        56.3,
+        65.8
+       ],
+       [
+        55.17,
+        65.47
+       ],
+       [
+        54.12,
+        64.93
+       ],
+       [
+        53.21,
+        64.19
+       ],
+       [
+        52.45,
+        63.29
+       ],
+       [
+        51.88,
+        62.26
+       ],
+       [
+        51.53,
+        61.14
+       ],
+       [
+        51.4,
+        59.97
+       ],
+       [
+        51.5,
+        58.8
+       ],
+       [
+        51.83,
+        57.67
+       ],
+       [
+        52.37,
+        56.62
+       ]
+      ],
+      0.15,
+      0.01
+     ],
+     [
+      "s",
+      "zonaAzul",
+      [
+       [
+        34.67,
+        83.42
+       ],
+       [
+        35.41,
+        82.51
+       ],
+       [
+        36.31,
+        81.75
+       ],
+       [
+        37.34,
+        81.18
+       ],
+       [
+        38.46,
+        80.83
+       ],
+       [
+        39.63,
+        80.7
+       ],
+       [
+        40.8,
+        80.8
+       ],
+       [
+        41.93,
+        81.13
+       ],
+       [
+        42.98,
+        81.67
+       ],
+       [
+        43.89,
+        82.41
+       ],
+       [
+        44.65,
+        83.31
+       ],
+       [
+        45.22,
+        84.34
+       ],
+       [
+        45.57,
+        85.46
+       ],
+       [
+        45.7,
+        86.63
+       ],
+       [
+        45.6,
+        87.8
+       ],
+       [
+        45.27,
+        88.93
+       ],
+       [
+        44.73,
+        89.98
+       ]
+      ],
+      0.15,
+      0.01
+     ],
+     [
+      "s",
+      "zonaAzul",
+      [
+       [
+        79.43,
+        74.48
+       ],
+       [
+        78.69,
+        75.39
+       ],
+       [
+        77.79,
+        76.15
+       ],
+       [
+        76.76,
+        76.72
+       ],
+       [
+        75.64,
+        77.07
+       ],
+       [
+        74.47,
+        77.2
+       ],
+       [
+        73.3,
+        77.1
+       ],
+       [
+        72.17,
+        76.77
+       ],
+       [
+        71.12,
+        76.23
+       ],
+       [
+        70.21,
+        75.49
+       ],
+       [
+        69.45,
+        74.59
+       ],
+       [
+        68.88,
+        73.56
+       ],
+       [
+        68.53,
+        72.44
+       ],
+       [
+        68.4,
+        71.27
+       ],
+       [
+        68.5,
+        70.1
+       ],
+       [
+        68.83,
+        68.97
+       ],
+       [
+        69.37,
+        67.92
+       ]
+      ],
+      0.15,
+      0.01
+     ],
+     [
+      "s",
+      "zonaAzul",
+      [
+       [
+        51.97,
+        94.22
+       ],
+       [
+        52.71,
+        93.31
+       ],
+       [
+        53.61,
+        92.55
+       ],
+       [
+        54.64,
+        91.98
+       ],
+       [
+        55.76,
+        91.63
+       ],
+       [
+        56.93,
+        91.5
+       ],
+       [
+        58.1,
+        91.6
+       ],
+       [
+        59.23,
+        91.93
+       ],
+       [
+        60.28,
+        92.47
+       ],
+       [
+        61.19,
+        93.21
+       ],
+       [
+        61.95,
+        94.11
+       ],
+       [
+        62.52,
+        95.14
+       ],
+       [
+        62.87,
+        96.26
+       ],
+       [
+        63,
+        97.43
+       ],
+       [
+        62.9,
+        98.6
+       ],
+       [
+        62.57,
+        99.73
+       ],
+       [
+        62.03,
+        100.78
+       ]
+      ],
+      0.15,
+      0.01
+     ]
+    ]
+   },
+   {
+    "id": "andador-arcos",
+    "clase": "observado",
+    "fuente": "Página de Instalaciones de la escuela: andador con arcos de follaje · Vista satelital de Google Maps, sólo para mirar, diciembre de 2026 · lugar aproximado · medidas estimadas",
+    "que": "Arcos sobre el andador al sur de las canchas",
+    "zonas": [
+     "Z42",
+     "Z43",
+     "Z48"
+    ],
+    "marco": [
+     77.6,
+     86,
+     0.92534
+    ],
+    "piezas": [
+     [
+      "c",
+      "follaje",
+      0,
+      -1.5,
+      0,
+      0.3,
+      0.3,
+      2.1,
+      [
+       17,
+       3.2,
+       1,
+       0,
+       2,
+       3
+      ]
+     ],
+     [
+      "k",
+      "follaje",
+      0,
+      -1.5,
+      2,
+      0,
+      -0.82,
+      2.75,
+      0.3,
+      0.3,
+      [
+       17,
+       3.2
+      ]
+     ],
+     [
+      "k",
+      "follaje",
+      0,
+      -0.82,
+      2.75,
+      0,
+      0.83,
+      2.75,
+      0.3,
+      0.3,
+      [
+       17,
+       3.2
+      ]
+     ],
+     [
+      "k",
+      "follaje",
+      0,
+      0.83,
+      2.75,
+      0,
+      1.5,
+      2,
+      0.3,
+      0.3,
+      [
+       17,
+       3.2
+      ]
+     ]
+    ]
+   }
+  ]
+ }
 }

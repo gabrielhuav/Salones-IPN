@@ -10,6 +10,8 @@ Mapa de la Escuela Superior de Ingeniería y Arquitectura, Unidad Tecamachalco, 
 | [arquitectura.json](arquitectura.json) | Edificios y piezas con forma propia, cada una con su certeza y su fuente. |
 | [preparar.py](preparar.py) y [registro_zonas.py](registro_zonas.py) | Reproducen los datos y el registro. |
 
+La [revisión de 130 zonas](../revision-100-zonas/etc/registro.csv) del 29 de diciembre de 2026 comparó el modelo con la vista satelital de Google Maps y con Street View donde lo hay, sólo para mirar.
+
 ## Volver a generarlo
 
 ```sh

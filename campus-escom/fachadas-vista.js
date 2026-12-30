@@ -23,8 +23,8 @@ const OBSERVADO = {
   LAB: {
     giro: YAW_ESCOM,
     piezas: [
-      // Z33: arreglo fotovoltaico de 6 filas inclinadas al sur en la mitad oriente de Laboratorios (despejado de lucernarios)
-      ['fila', 'panel', -14.5, 22.5, -22.2, 38.7, 6, 10.0, 1.5, 0, YAW_ESCOM],
+      // Arreglo fotovoltaico de ocho filas mirando al sur, en la mitad sur de Laboratorios y cargado al poniente (revisión de 100 zonas)
+      ['fila', 'panel', -22.5, 22.9, -27.5, 41.6, 8, 14.5, 1.6, 0, 0],
       // Z28: equipos y ducto central visibles en el eje de Laboratorios
       ['ducto', -11.5, 5.5, 2.2, 16.0, 0, YAW_ESCOM],
       ['aire', -16.5, 13.0, 2.4, 2.0, 0, YAW_ESCOM],

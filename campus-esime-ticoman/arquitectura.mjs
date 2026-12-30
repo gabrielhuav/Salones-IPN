@@ -15,15 +15,15 @@ export const MATERIALES = {
   concreto: {c: '#dedacf', n: 'Concreto'}, concretoOscuro: {c: '#a9a599', n: 'Concreto_oscuro'}, precolado: {c: '#f1efe8', n: 'Precolado_blanco'},
   junta: {c: '#b9b7af', n: 'Juntas_precolado', plano: 1}, olivo: {c: '#8d9142', n: 'Franja_portada_olivo'}, durazno: {c: '#dcbc98', n: 'Muro_durazno'},
   crema: {c: '#ece3cd', n: 'Muro_crema'}, antepecho: {c: '#d8c9a4', n: 'Antepecho_crema'}, piedra: {c: '#aaa595', n: 'Muro_de_piedra'},
-  lamina: {c: '#e8eae5', r: 0.55, n: 'Lamina_clara'}, laminaRoja: {c: '#b5574a', r: 0.6, n: 'Techo_lamina_roja'}, laminaRojaCanto: {c: '#9c473c', r: 0.6, n: 'Techo_nervaduras'},
+  lamina: {c: '#e8eae5', r: 0.55, n: 'Lamina_clara'}, laminaRoja: {c: '#9a4844', r: 0.6, n: 'Techo_lamina_roja'}, laminaRojaCanto: {c: '#7f3a37', r: 0.6, n: 'Techo_nervaduras'},
   laminaBlanca: {c: '#dcd9cf', r: 0.6, n: 'Techo_lamina_clara'}, translucida: {c: '#e6dfca', r: 0.35, n: 'Techo_lamina_translucida'}, dorada: {c: '#c4a872', r: 0.4, n: 'Alero_boveda'},
   verde: {c: '#1f5c46', r: 0.6, n: 'Franja_herreria'}, azul: {c: '#2c3f68', r: 0.6, n: 'Faldon_azul'}, guinda: {c: '#7a2230', r: 0.6, n: 'Reja_guinda'},
-  azotea: {c: '#a8695a', n: 'Azotea_impermeabilizada'}, azoteaC: {c: '#a3a091', n: 'Azotea_gris'}, azoteaB: {c: '#bc9785', n: 'Azotea_rosada'},
+  azotea: {c: '#8c4a46', n: 'Azotea_impermeabilizada'}, azoteaC: {c: '#8b8580', n: 'Azotea_gris'}, azoteaMalva: {c: '#8d7b75', n: 'Azotea_malva'}, azoteaMalvaJunta: {c: '#75645f', n: 'Azotea_malva_juntas'}, azoteaB: {c: '#8f7a6e', n: 'Azotea_rosada'},
   vidrio: {c: '#4f6878', r: 0.2, m: 0.1, n: 'Ventanas', plano: 1}, canceleria: {c: '#3c4248', r: 0.5, m: 0.3, n: 'Marco_canceleria', plano: 1}, puerta: {c: '#3d4b55', r: 0.35, n: 'Puertas', plano: 1},
   beige: {c: '#d9c48c', r: 0.7, n: 'Caseta_beige'}, interior: {c: '#6e6a62', n: 'Interior_muro'}, pisoNave: {c: '#c9ccca', r: 0.4, n: 'Piso_nave'}, pisoFranja: {c: '#4f7f6a', r: 0.4, n: 'Piso_franja'},
   acero: {c: '#4a5055', r: 0.5, m: 0.4, n: 'Estructura_de_acero'}, tubo: {c: '#2d3134', r: 0.5, m: 0.4, n: 'Barandal_tubo'}, tuboGuinda: {c: '#7a2230', r: 0.5, m: 0.3, n: 'Barandal_guinda'},
-  adoquin: {c: '#cbbfae', n: 'Superficie_adoquin'}, adoquinRojo: {c: '#b0705c', n: 'Superficie_cenefa'}, losaConcreto: {c: '#dad6ca', n: 'Superficie_concreto'}, amarillo: {c: '#e3b92f', r: 0.7, n: 'Guarnicion_amarilla'},
-  verdeCancha: {c: '#2f8a80', r: 0.8, n: 'Superficie_deportiva_verde'}, zonaCancha: {c: '#256a78', r: 0.8, n: 'Superficie_deportiva_area'}, lineaCancha: {c: '#f1efe6', n: 'Linea_deportiva', plano: 1},
+  adoquin: {c: '#cbbfae', n: 'Superficie_adoquin'}, pisoOscuro: {c: '#625c58', n: 'Superficie_piso_oscuro'}, tezontle: {c: '#84564b', n: 'Superficie_tezontle'}, sombra: {c: '#e8dcae', r: 0.7, n: 'Sombra_crema'}, adoquinRojo: {c: '#b0705c', n: 'Superficie_cenefa'}, losaConcreto: {c: '#dad6ca', n: 'Superficie_concreto'}, amarillo: {c: '#e3b92f', r: 0.7, n: 'Guarnicion_amarilla'},
+  moradoCancha: {c: '#50507c', r: 0.8, n: 'Superficie_deportiva_morada'}, pastoCancha: {c: '#2f5b45', r: 0.95, n: 'Superficie_deportiva_pasto'}, zonaCancha: {c: '#3f8f88', r: 0.8, n: 'Superficie_deportiva_area'}, lineaCancha: {c: '#f1efe6', n: 'Linea_deportiva', plano: 1},
   seto: {c: '#4d7a45', n: 'Seto'}, tierra: {c: '#8a735a', n: 'Tierra_jardinera'}, malla: {c: '#9aa3a5', r: 0.5, m: 0.3, n: 'Malla_ciclonica'},
   avion: {c: '#eceeef', r: 0.35, m: 0.1, n: 'Aviones_blanco'}, avionGris: {c: '#aeb3b7', r: 0.4, m: 0.25, n: 'Aviones_gris'}, avionLinea: {c: '#22282d', r: 0.5, n: 'Aviones_linea'}, llanta: {c: '#1d1f21', n: 'Aviones_llanta'},
   avionRojo: {c: '#b3392f', r: 0.45, n: 'Aviones_rojo'}, avionVerde: {c: '#3c7a58', r: 0.45, n: 'Aviones_verde'}, avionAzul: {c: '#2f5a93', r: 0.45, n: 'Aviones_azul'},
@@ -56,6 +56,12 @@ function pretil(L, mat, anillo, y, alto, grueso = 0.28) {
 /** Unidades de aire, registros y domos repartidos sobre una azotea (ilustrativos). */
 function equipos(L, F, lista, y) {
   for (const [t, d, an = 1.6, fo = 1.1, al = 0.8] of lista) { F.caja('concretoOscuro', t - an / 2, t + an / 2, y, y + 0.12, -d - fo / 2, -d + fo / 2); F.caja('equipo', t - an / 2 + 0.05, t + an / 2 - 0.05, y + 0.12, y + 0.12 + al, -d - fo / 2 + 0.05, -d + fo / 2 - 0.05); }
+}
+
+/** Nervaduras a lo largo de una azotea de cuatro esquinas (0-1 es el lado largo). */
+function nervar(L, [a, b, c, d], y, paso = 1.15, mat = 'azoteaMalvaJunta') {
+  const n = Math.round(Math.hypot(d[0] - a[0], d[1] - a[1]) / paso), en = (p, q, t) => [p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t];
+  for (let k = 1; k < n; k++) { const p = en(a, d, k / n), q = en(b, c, k / n); L.barra(mat, [...en(p, q, 0.01)].toSpliced(1, 0, y + 0.03), [...en(p, q, 0.99)].toSpliced(1, 0, y + 0.03), 0.12, 0.05); }
 }
 
 /** Mesa redonda de concreto con cuatro bancos guinda (SEPI, M23). */
@@ -165,7 +171,7 @@ function modulo(L, F, t0, t1, fondo, {alto = 3, techo = 'laminaBlanca', muro = '
 function gobierno(L, e) {
   // Orden de OSM: 0 e, 2 sur, 3 suroeste, 5 noroeste-norte, 7 esquina del bloque, 8 quiebre.
   const [b, sE, , sO, , nO, , bE, q] = e, c = media(e);
-  L.grupo('gobierno', {edificio: 'edificio-a', nota: 'GOB: bloque de dos niveles con siete vanos, tres de doble altura, faldón ancho de concreto, costado con ventanas chicas, ala con galería, mástil guinda y antenas. AER: banda de ventanas en dos niveles al sur y azotea roja. Interior y medidas de vanos, estimados.'});
+  L.grupo('gobierno', {edificio: 'edificio-a', nota: 'GOB: bloque de dos niveles con siete vanos, tres de doble altura, faldón ancho de concreto, costado con ventanas chicas, ala con galería, mástil guinda y antenas. AER: banda de ventanas en dos niveles al sur. Google Maps, sólo para mirar, diciembre de 2026: azotea parda con nervaduras a lo largo. Interior y medidas de vanos, estimados.'});
   const N = L.cara(nO, bE, c), S = L.cara(sO, sE, c), O = L.cara(sO, nO, c), A = L.cara(q, b, c), X = L.cara(b, sE, c), Q = L.cara(bE, q, [bE[0] - 5, bE[1]]);
   const B = N.largo, D = O.largo, h1 = 3.55, top = 8.2, falda = 6.65, paso = B / 7;
   // Bloque: cuerpo atrás, crujías laterales al frente y pórtico abierto en los tres vanos del centro.
@@ -187,7 +193,7 @@ function gobierno(L, e) {
   for (const s of [0, 1]) N.caja('losaConcreto', 1.6 * paso, 5.4 * paso, 0, 0.1 - s * 0.05, 1.6 + s * 0.35, 1.95 + s * 0.35);
   // Faldón y azotea del bloque.
   const bloque = [N.p(-0.25, 0.3), N.p(B + 0.25, 0.3), N.p(B + 0.25, -D - 0.1), N.p(-0.25, -D - 0.1)];
-  pretil(L, 'precolado', bloque, falda, top - falda, 0.34); L.losa('azotea', bloque, 7.62);
+  pretil(L, 'precolado', bloque, falda, top - falda, 0.34); L.losa('azoteaMalva', bloque, 7.62); nervar(L, bloque, 7.62);
   // Costado poniente del bloque: cuatro ventanas chicas (GOB).
   for (const t of [3.2, 6]) for (const y of [1.2, 4.6]) O.ventanal(D - t - 0.6, D - t + 0.6, y, y + 1.2, {paso: 0.6});
   for (const t of [4, 9]) for (const y of [1.2, 4.6]) O.ventanal(t - 1, t + 1, y, y + 1.2, {paso: 1});
@@ -199,7 +205,7 @@ function gobierno(L, e) {
   for (let k = 0; k <= 8; k++) { const t = 0.2 + (W - 0.4) * k / 8; A.caja('precolado', t - 0.16, t + 0.16, 0, 6.3, -0.3, 0.12); }
   for (let k = 0; k < 8; k++) { const p = W / 8, t = k * p; if (k === 2 || k === 6) A.puerta(t + p / 2, 1.8, 2.3); else A.ventanal(t + 0.45, t + p - 0.45, 1, 2.5, {paso: 1.1}); A.puerta(t + 1, 0.95, 2.2 + 0, {d: 0.01, hojas: 1}) ; A.ventanal(t + 1.8, t + p - 0.3, 4.5, 5.9, {d: -2.08, paso: 0.9}); }
   const ala = [A.p(0.1, 0.35), A.p(W + 0.2, 0.35), A.p(W + 0.2, -dA - 0.1), A.p(0.1, -dA - 0.1)];
-  pretil(L, 'precolado', ala, 6.35, yA - 6.35 + 0.25, 0.26); L.losa('azotea', ala, 6.5);
+  pretil(L, 'precolado', ala, 6.35, yA - 6.35 + 0.25, 0.26); L.losa('azoteaMalva', ala, 6.5); nervar(L, ala, 6.5);
   X.ventanal(2, dA - 2, 1, 2.4, {paso: 1.2}); X.ventanal(2, dA - 2, 4.4, 5.8, {paso: 1.2});
   // Fachada sur: dos bandas corridas entre columnas y acceso a un tercio del poniente (AER).
   const G = S.largo;
@@ -451,36 +457,31 @@ function guarnicion(L, mat, pts, cruces = [], abre = 1.9, alto = 0.24) {
   }
 }
 
-/** Plaza circular entre dos edificios, con andadores en arco, jardinera central, mesas y guarnición amarilla (LAM y M23). */
+/** Plaza entre dos edificios: franja de concreto que los une y, a los lados, medias lunas de piso oscuro con líneas claras, bancas en arco y jardinera. */
 function plaza(L, id, [x, z], giro, radio, cruces) {
-  L.grupo(id, {nota: 'LAM: plaza circular con andadores en arco a los lados. M23, lámina 50: jardinera redonda, guarnición amarilla curva y mesas con bancos guinda. Despiece del piso, supuesto.'});
-  const P = (r, a) => [x + Math.cos(giro + a) * r, z + Math.sin(giro + a) * r], disco = r => Array.from({length: 40}, (_, k) => P(r, k / 40 * Math.PI * 2));
-  L.losa('adoquin', disco(radio), 0.145); 
-  for (const r of [radio - 0.35, radio * 0.58]) for (let k = 0; k < 40; k++) L.losa('adoquinRojo', [P(r - 0.18, k / 40 * 6.2832), P(r - 0.18, (k + 1) / 40 * 6.2832), P(r + 0.18, (k + 1) / 40 * 6.2832), P(r + 0.18, k / 40 * 6.2832)], 0.155);
-  for (let k = 0; k < 8; k++) { const a = k * Math.PI / 4, w = 0.14; const p = P(2, a), q = P(radio - 0.5, a), n = [-Math.sin(giro + a) * w, Math.cos(giro + a) * w]; L.losa('adoquinRojo', [[p[0] - n[0], p[1] - n[1]], [q[0] - n[0], q[1] - n[1]], [q[0] + n[0], q[1] + n[1]], [p[0] + n[0], p[1] + n[1]]], 0.155); }
-  jardinera(L, x, z, 1.7);
-  for (const lado of [0, Math.PI]) {
-    const arco = r => Array.from({length: 13}, (_, k) => P(r, lado + (k / 12 - 0.5) * 1.5)); // andador en arco
-    tira(L, 'losaConcreto', arco(radio + 3.6), 2.6, 0.142); for (const r of [radio + 2.2, radio + 5.0]) guarnicion(L, 'amarillo', arco(r), r < radio + 3 ? [...cruces, [P(radio, lado), P(radio + 2.6, lado)]] : cruces);
-    for (const a of [-0.5, 0, 0.5]) mesa(L, ...P(radio * 0.76, lado + a), a);
-    L.losa('losaConcreto', [P(radio - 0.4, lado - 0.12), P(radio + 2.6, lado - 0.09), P(radio + 2.6, lado + 0.09), P(radio - 0.4, lado + 0.12)], 0.143);
-  }
-}
-
-/** Reja guinda sobre base de concreto (M23). */
-function reja(L, pts) {
-  for (let i = 1; i < pts.length; i++) {
-    const F = L.cara(pts[i - 1], pts[i], [0, 0]), G = F.largo; if (G < 0.5) continue;
-    F.caja('concreto', 0, G, 0, 0.45, -0.12, 0.12); for (const y of [0.65, 2.55]) F.caja('guinda', 0, G, y, y + 0.07, -0.03, 0.03);
-    for (let t = 0.12; t < G; t += 0.36) F.lamina('guinda', t - 0.06, t + 0.06, 0.45, 2.8, 0);
-    const n = Math.max(1, Math.round(G / 7)); for (let k = 0; k <= n; k++) { const t = G * k / n; F.caja('guinda', t - 0.08, t + 0.08, 0, 2.95, -0.08, 0.08); }
+  L.grupo(id, {nota: 'Google Maps, sólo para mirar, diciembre de 2026: franja clara de concreto entre los dos edificios, piso oscuro en cuadros a los lados, bancas y jardineras en arco. M23, lámina 50: guarnición amarilla curva y mesas con bancos guinda. Medidas estimadas.'});
+  const co = Math.cos(giro), si = Math.sin(giro), Q = (u, v) => [x + co * u - si * v, z + si * u + co * v], medio = 5.2, f = 3.3, borde = v => Math.sqrt(radio * radio - v * v);
+  L.losa('losaConcreto', [Q(-f, -6), Q(f, -6), Q(f, 6), Q(-f, 6)], 0.146);
+  for (const s of [-1, 1]) {
+    const arco = (r, t0, t1, n = 14) => Array.from({length: n + 1}, (_, k) => { const a = t0 + (t1 - t0) * k / n; return Q(s * Math.cos(a) * r, Math.sin(a) * r); });
+    const curva = Array.from({length: 13}, (_, k) => { const v = medio * (k / 6 - 1); return Q(s * borde(v), v); });
+    L.losa('pisoOscuro', [Q(s * f, -medio), ...curva, Q(s * f, medio)], 0.145);
+    for (let v = -2.6; v < 3; v += 2.6) tira(L, 'losaConcreto', [Q(s * f, v), Q(s * borde(v), v)], 0.12, 0.151);
+    for (let u = f + 2.1; u < radio; u += 2.1) { const v = Math.min(medio, Math.sqrt(radio * radio - u * u)); tira(L, 'losaConcreto', [Q(s * u, -v), Q(s * u, v)], 0.12, 0.151); }
+    const banca = arco(radio + 0.9, -0.6, 0.6); // banca corrida de concreto
+    for (let k = 1; k < banca.length; k++) L.barra('concreto', [banca[k - 1][0], 0.27, banca[k - 1][1]], [banca[k][0], 0.27, banca[k][1]], 0.45, 0.45);
+    if (s > 0) { // jardinera en arco del lado oriente
+      tira(L, 'tierra', arco(radio + 2.6, -0.75, 0.75), 2.6, 0.142); guarnicion(L, 'amarillo', arco(radio + 4.1, -0.75, 0.75), cruces);
+      for (const a of [-0.55, -0.2, 0.2, 0.55]) { const p = Q(Math.cos(a) * (radio + 2.6), Math.sin(a) * (radio + 2.6)); L.cilindro('seto', p[0], p[1], 0.75, 0.3, 0.12, 0.9, 9); }
+    }
+    mesa(L, ...Q(s * 5.4, -2.4), 0.3); mesa(L, ...Q(s * 5.4, 2.6), 0.8);
   }
 }
 
 function canchaBasquet(L, c) {
-  L.grupo('cancha-basquetbol', {nota: 'M23: superficie verde azulada con líneas blancas y luminarias instaladas en 2023, junto a la cola del 727. Huella de OSM. Áreas y posición de los postes, supuestas.'});
+  L.grupo('cancha-basquetbol', {nota: 'Google Maps, sólo para mirar, diciembre de 2026: piso azul morado con áreas y círculo verde azulado (en M23 se veía verde azulada). M23: luminarias instaladas en 2023. Huella de OSM. Áreas y posición de los postes, supuestas.'});
   const co = Math.cos(c.angulo), si = Math.sin(c.angulo), P = (u, v) => [c.centro[0] + u * co - v * si, c.centro[1] + u * si + v * co], l = c.largo / 2, w = c.ancho / 2;
-  L.losa('verdeCancha', [P(-l, -w), P(l, -w), P(l, w), P(-l, w)], 0.147);
+  L.losa('moradoCancha', [P(-l, -w), P(l, -w), P(l, w), P(-l, w)], 0.147);
   for (const s of [-1, 1]) L.losa('zonaCancha', [P(s * (l - 0.6), -2.45), P(s * (l - 6.4), -2.45), P(s * (l - 6.4), 2.45), P(s * (l - 0.6), 2.45)], 0.15);
   L.losa('zonaCancha', Array.from({length: 24}, (_, k) => P(Math.cos(k / 24 * 6.2832) * 1.8, Math.sin(k / 24 * 6.2832) * 1.8)), 0.15);
   luminariasCancha(L, [P(-l * 0.55, -w - 1.4), P(l * 0.55, -w - 1.4), P(-l * 0.55, w + 1.4), P(l * 0.55, w + 1.4)], c.centro);
@@ -492,8 +493,9 @@ function luminariasCancha(L, puntos, centro) {
   }
 }
 function canchaFutbol(L, c) {
-  L.grupo('cancha-futbol', {nota: 'M23: luminarias instaladas en 2023. Informe 2022: la cancha tiene techumbre, sin foto, por eso no se dibuja. Malla y postes, supuestos.'});
+  L.grupo('cancha-futbol', {nota: 'M23: luminarias instaladas en 2023. Informe 2022: la cancha tiene techumbre, pero desde arriba se ve descubierta. Google Maps, sólo para mirar: pasto sintético verde oscuro. Malla y postes, supuestos.'});
   const co = Math.cos(c.angulo), si = Math.sin(c.angulo), P = (u, v) => [c.centro[0] + u * co - v * si, c.centro[1] + u * si + v * co], l = c.largo / 2 + 1, w = c.ancho / 2 + 1, H = 4;
+  L.losa('pastoCancha', [P(1 - l, 1 - w), P(l - 1, 1 - w), P(l - 1, w - 1), P(1 - l, w - 1)], 0.147);
   const lado = (a, b, hueco) => { const G = Math.hypot(b[0] - a[0], b[1] - a[1]), n = Math.round(G / 4), q = k => [a[0] + (b[0] - a[0]) * k / n, a[1] + (b[1] - a[1]) * k / n];
     for (let k = 0; k <= n; k++) { const p = q(k); L.cilindro('malla', p[0], p[1], 0.05, 0.05, 0, H, 6); if (k === n || k === hueco) continue; const s = q(k + 1); for (const y of [0.1, 1.4, 2.7, H - 0.05]) L.barra('malla', [p[0], y, p[1]], [s[0], y, s[1]], 0.04); for (let j = 0; j < 4; j++) { const t0 = j / 4, t1 = (j + 1) / 4, X = t => [p[0] + (s[0] - p[0]) * t, p[1] + (s[1] - p[1]) * t]; L.barra('malla', [X(t0)[0], 0.1, X(t0)[1]], [X(t1)[0], H, X(t1)[1]], 0.018); L.barra('malla', [X(t1)[0], 0.1, X(t1)[1]], [X(t0)[0], H, X(t0)[1]], 0.018); } } };
   lado(P(-l, -w), P(l, -w), -1); lado(P(l, -w), P(l, w), 2); lado(P(l, w), P(-l, w), -1); lado(P(-l, w), P(-l, -w), -1);
@@ -550,30 +552,35 @@ function despejar(maqueta, grupos, {base, canchas, plazas}) {
 
 // ───────────────────────────── Conjunto ─────────────────────────────
 
+/** Centros de las plazas D-E y C-B, estimados. */
+const PLAZAS = [[34.3, 109.6], [-14.8, 80.4]], TOPE_AULAS = 7.02; // altura de la losa de azotea en B y E
+
 export function arquitectura(maqueta) {
   const L = crearLapiz(MATERIALES), por = Object.fromEntries(maqueta.edificios.map(e => [e.id, e.poligonos[0].exterior])), osm = id => maqueta.caminos.filter(c => c.osm === `way/${id}`).map(c => c.puntos);
 
   hangar(L, por['pesados-hangar']);
   gobierno(L, por['edificio-a']);
-  aulas(L, 'edificio-b', por['edificio-b'], {edificio: 'edificio-b', techo: 'azotea', nota: 'AER: dos niveles, corredor abierto con antepecho corrido al sur, testeros claros y azotea roja. Ritmo de puertas y ventanas, estimado.'});
+  aulas(L, 'edificio-b', por['edificio-b'], {edificio: 'edificio-b', techo: 'azoteaMalva', nota: 'AER: dos niveles, corredor abierto con antepecho corrido al sur y testeros claros. Google Maps, sólo para mirar: azotea parda con nervaduras. Bing Imágenes, sólo para mirar: línea verde en los antepechos (la foto no dice de cuál edificio es). Ritmo de puertas y ventanas, estimado.'});
   const E = por['edificio-e'];
-  aulas(L, 'edificio-e', E, {edificio: 'edificio-e', barandal: true, techo: 'azotea', nota: 'LAM: mismo tipo que B. Memoria 2024: barandal metálico repintado; su color no se vio. ESRI: azotea roja. El resto se toma de B.'});
+  aulas(L, 'edificio-e', E, {edificio: 'edificio-e', barandal: true, techo: 'azotea', nota: 'LAM: mismo tipo que B. Google Maps, sólo para mirar: junta en la azotea cerca del extremo oriente. Memoria 2024: barandal metálico repintado; su color no se vio. ESRI: azotea roja. El resto se toma de B.'});
+  { const e = por['edificio-b'], S = L.cara(e[0], e[3], media(e)); L.grupo('edificio-b'); nervar(L, [e[1], e[2], e[3], e[0]], TOPE_AULAS); S.caja('verde', 0.2, S.largo - 0.2, 4.0, 4.14, 0.05, 0.07); }
+  { const F = L.cara(E[1], E[2], media(E)); L.grupo('edificio-e'); F.caja('precolado', F.largo - 4.3, F.largo - 4.0, TOPE_AULAS, TOPE_AULAS + 0.3, -11.7, -0.3); }
   const C = por['edificio-c'], D = por.posgrado;
   curvo(L, 'edificio-d', D, {edificio: 'posgrado', sO: D[0], nO: D[9], nE: D[8], sE: D[7], portada: 'olivo', techo: 'azotea', nota: 'SEPI: precolado blanco, esquinas curvas, dos franjas de vidrio, portada olivo, rampa con barandal, mesas y luminaria solar. Fachada sur y cuerpo curvo, por LAM y OSM; su cancelería es supuesta.'});
   curvo(L, 'edificio-c', C, {edificio: 'edificio-c', sO: C[0], nO: C[1], nE: C[3], sE: C[4], portada: 'concretoOscuro', techo: 'azoteaC', nota: 'LAM y OSM: misma forma que D. ESRI: azotea gris. La fachada repite la de D porque no hay foto de C; la portada va en gris para no inventar su color.'});
   biblioteca(L, por.biblioteca);
   ligeros(L, por['laboratorios-ligeros']);
   const g = por['edificio-g'], cg = media(g);
-  L.grupo('edificio-g', {edificio: 'edificio-g', nota: 'AER: nave angosta de un nivel con techo claro, perpendicular a Ligeros. Posición y largo de LAM. Fachada supuesta.'});
+  L.grupo('edificio-g', {edificio: 'edificio-g', nota: 'AER: nave angosta de un nivel, perpendicular a Ligeros. Google Maps, sólo para mirar: techo rojo en dos tramos. Posición y largo de LAM. Fachada supuesta.'});
   const gN = L.cara(g[0], g[1], cg);
-  naveLarga(L, {N: gN, S: L.cara(g[3], g[2], cg), O: L.cara(g[0], g[3], cg), E: L.cara(g[1], g[2], cg)}, {h: 3.1, cumbrera: 4.3, techo: 'laminaBlanca', canto: 'concretoOscuro', faldon: 'azul', puertasN: [6, 20, 38], puertasS: [], setos: gN});
+  naveLarga(L, {N: gN, S: L.cara(g[3], g[2], cg), O: L.cara(g[0], g[3], cg), E: L.cara(g[1], g[2], cg)}, {h: 3.1, cumbrera: 4.3, techo: 'laminaRoja', canto: 'laminaRojaCanto', faldon: 'azul', puertasN: [6, 20, 38], puertasS: [], setos: gN});
   const F = sencillo(L, 'edificio-f', por['edificio-f'], {edificio: 'edificio-f', frente: 2, puertas: [0.17, 0.5, 0.83], nota: 'LAM: edificio de un nivel al sur de C. M23: reflectores exteriores. Muros y techo, supuestos.'});
   for (let k = 0; k < 4; k++) F.caja('foco', F.largo * (k + 0.5) / 4 - 0.2, F.largo * (k + 0.5) / 4 + 0.2, 2.75, 2.95, 0.05, 0.25);
   sencillo(L, 'edificio-h', por['edificio-h'], {edificio: 'edificio-h', frente: 0, puertas: [0.3, 0.7], techo: 'laminaBlanca', nota: 'LAM: Edif. H, de un nivel. Sin foto: fachada supuesta.'});
-  const caseta = (id, e, edificio, nota) => sencillo(L, id, e, {edificio, muro: 'beige', techo: 'laminaBlanca', alto: 2.7, puertas: [0.75], frente: 3, nota});
+  const caseta = (id, e, edificio, nota, techo = 'laminaBlanca') => sencillo(L, id, e, {edificio, muro: 'beige', techo, alto: 2.7, puertas: [0.75], frente: 3, nota});
   const M = 'M23, lámina 50: casetas prefabricadas beige con alero para actividades académicas y deportivas. LAM: posición.';
-  caseta('fomento-deportivo', por['fomento-deportivo'], 'fomento-deportivo', M); caseta('salon-espejos', por['salon-espejos'], 'salon-espejos', M);
-  caseta('caseta-deportiva-1', [[-122.96, 27.49], [-129.69, 23.3], [-125.52, 16.26], [-118.8, 20.44]], undefined, M + ' Sin rótulo en la lámina.');
+  const R = ' Google Maps, sólo para mirar: techo rojo.'; caseta('fomento-deportivo', por['fomento-deportivo'], 'fomento-deportivo', M + R, 'laminaRoja'); caseta('salon-espejos', por['salon-espejos'], 'salon-espejos', M);
+  caseta('caseta-deportiva-1', [[-122.96, 27.49], [-129.69, 23.3], [-125.52, 16.26], [-118.8, 20.44]], undefined, M + ' Sin rótulo en la lámina.' + R, 'laminaRoja');
   caseta('caseta-deportiva-2', [[-118.1, 18.42], [-125.16, 14.02], [-121.4, 7.63], [-114.34, 12.03]], undefined, M + ' Sin rótulo en la lámina.');
   sencillo(L, 'anexo-f', [[-59.9, 100.6], [-73.35, 92.23], [-68.85, 84.63], [-55.4, 93.0]], {frente: 2, techo: 'laminaRoja', nota: 'LAM: construcción de un nivel junto al Edificio F, sin rótulo. Fachada supuesta.'});
   sencillo(L, 'nave-poniente', [[-105.2, -16.9], [-110.2, -20.0], [-95.6, -44.9], [-90.6, -41.8]], {frente: 3, alto: 3.4, muro: 'piedra', puertas: [0.3, 0.7], nota: 'LAM: construcción parda junto al lindero poniente, sin rótulo. Muros y techo supuestos.'});
@@ -594,11 +601,11 @@ export function arquitectura(maqueta) {
   for (let k = 1; k < 10; k++) { const t = k / 10, a = [-65.2 + 42 * t, -11.6 + 25.9 * t], b = [-60.5 + 49.6 * t, -21.6 + 29.8 * t]; L.barra('concretoOscuro', [a[0], 0.14, a[1]], [b[0], 0.14, b[1]], 0.06, 0.02); }
   L.grupo('plataforma-727', {nota: 'B727 y LAM: plataforma de concreto bajo el avión.'});
   L.losa('losaConcreto', [[-85.12, 80.23], [-121, 57.91], [-112.5, 43.6], [-100.5, 44.2], [-75.5, 59.6]], 0.137);
-  L.grupo('explanada-biblioteca', {nota: 'LAM: explanada al poniente de la Biblioteca. Despiece supuesto.'});
-  L.losa('adoquin', [[46.46, 65.61], [31.4, 56.3], [45.63, 31.2], [55.05, 35.53], [57.29, 36.93], [49.9, 49.42], [49.82, 67.7]], 0.143);
-  for (const [a, b] of [[[34.6, 51.2], [50.2, 60.5]], [[39.4, 42.8], [50.5, 49.6]], [[38.6, 60.6], [52.2, 38.6]]]) tira(L, 'adoquinRojo', [a, b], 0.4, 0.152);
+  L.grupo('explanada-biblioteca', {nota: 'LAM: explanada al poniente de la Biblioteca. Google Maps, sólo para mirar: piso oscuro con líneas claras.'});
+  L.losa('pisoOscuro', [[46.46, 65.61], [31.4, 56.3], [45.63, 31.2], [55.05, 35.53], [57.29, 36.93], [49.9, 49.42], [49.82, 67.7]], 0.143);
+  for (const [a, b] of [[[34.6, 51.2], [50.2, 60.5]], [[39.4, 42.8], [50.5, 49.6]], [[38.6, 60.6], [52.2, 38.6]]]) tira(L, 'losaConcreto', [a, b], 0.3, 0.152);
   jardinera(L, 40.2, 52.6, 1.6); for (const [x, z] of [[44.6, 45.2], [43, 60]]) mesa(L, x, z, 0.4);
-  plaza(L, 'plaza-d-e', [37.0, 113.2], N(D[9], D[8]), 8.4, andadores); plaza(L, 'plaza-c-b', [-11.6, 82.9], N(C[1], C[3]), 8.0, andadores);
+  plaza(L, 'plaza-d-e', PLAZAS[0], N(D[9], D[8]), 8.4, andadores); plaza(L, 'plaza-c-b', PLAZAS[1], N(C[1], C[3]), 8.0, andadores);
   L.grupo('andador-principal', {nota: 'M23, lámina 50: andador de concreto arbolado con guarnición amarilla. AER: une el acceso con la Biblioteca. Trazo de OSM; ancho estimado.'});
   for (const pts of osm(180074275)) { tira(L, 'losaConcreto', pts, 3.4, 0.136); for (const d of [1.8, -1.8]) guarnicion(L, 'amarillo', offset(pts, d).slice(2), otros(180074275)); }
   L.grupo('andador-edificios', {nota: 'LAM: andador que une D, E, C y B con el hangar. Trazo de OSM; ancho estimado.'});
@@ -607,8 +614,7 @@ export function arquitectura(maqueta) {
   const cb = maqueta.entorno.canchas.find(c => c.osm === 'way/1176705425'), cf = maqueta.entorno.canchas.find(c => c.osm === 'way/1088053651');
   canchaBasquet(L, cb); canchaFutbol(L, cf);
 
-  // Lindero: reja guinda hacia Calzada Ticomán (M23) y barda en lo demás; rodea al Edificio G, que OSM deja fuera del contorno.
-  L.grupo('reja-calzada', {nota: 'M23: reja guinda de barrotes con base. Se dibuja en todo el frente de Calzada Ticomán; su largo exacto no se comprobó.'});
+  // Lindero: reja guinda hacia Calzada Ticomán (M23); la aproximada de lo demás rodea al Edificio G, que OSM deja fuera del contorno.
   const norte = [39.45, -179.71], fin = [155.26, 8.94], barda = maqueta.entorno.barda, igual = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]) < 0.05, resto = [], rejas = [];
   for (const t of barda.tramos) {
     const i = t.findIndex(p => igual(p, norte)), j = t.findIndex(p => igual(p, fin));
@@ -617,16 +623,19 @@ export function arquitectura(maqueta) {
     else resto.push(t);
   }
   if (rejas.length !== 2) throw new Error('El lindero de OSM cambió: revisa el frente de Calzada Ticomán en arquitectura.mjs');
-  for (const r of rejas) reja(L, r);
+  L.grupo('suelo-edificio-g', {nota: 'Suelo del Edificio G, fuera del contorno de OSM.'});
   L.losa('losaConcreto', [fin, [161.6, 23.6], [137.0, 64.9], [120.36, 60.72]], 0.02); // suelo del Edificio G, fuera del contorno de OSM
-  barda.tramos = resto; barda.supuesto += ' En el frente de Calzada Ticomán va una reja (arquitectura.mjs) y la barda rodea al Edificio G.';
+  barda.tramos = [...rejas, ...resto]; barda.supuesto += ' El frente de Calzada Ticomán lleva reja según la memoria 2023; el lindero rodea al Edificio G.';
   L.grupo('acceso', {nota: 'LAM: pórtico de acceso peatonal al inicio del andador. Forma y colores, supuestos; sin letrero porque no se vio.'});
   const pa = [96.6, -68.8], dir = Math.atan2(47.29, -30.61), ux = Math.cos(dir), uz = Math.sin(dir), A = L.cara([pa[0] - uz * 4.6, pa[1] + ux * 4.6], [pa[0] + uz * 4.6, pa[1] - ux * 4.6], [pa[0] + ux * 9, pa[1] + uz * 9]), ga = A.largo;
   for (const [a, b] of [[0, 1.9], [ga - 1.9, ga]]) { A.caja('precolado', a, b, 0, 3.4, -1.6, 1.6); A.caja('guinda', a - 0.05, b + 0.05, 2.8, 3.1, -1.65, 1.65); A.ventanal(a + 0.3, b - 0.3, 1.1, 2.2, {d: 1.6, paso: 0.7}); }
   A.caja('precolado', -0.2, ga + 0.2, 3.4, 4.1, -1.8, 1.8);
   for (let k = 0; k < 4; k++) { const t = 2.6 + k * (ga - 5.2) / 3; A.caja('acero', t - 0.15, t + 0.15, 0, 1.05, -0.6, 0.6); }
 
-  despejar(maqueta, L.lista(), {base: por, canchas: [cb, cf], plazas: [[37.0, 113.2, 8.4], [-11.6, 82.9, 8.0]]});
+  despejar(maqueta, L.lista(), {base: por, canchas: [cb, cf], plazas: PLAZAS.map(p => [...p, 8])});
+
+  // Avioneta chica junto al 727 y su base (Google Maps, sólo para mirar; tipo y color supuestos).
+  L.grupo('avioneta-sur', {nota: 'Google Maps, sólo para mirar, diciembre de 2026: aeronave pequeña al sur del 727. Modelo, colores y tren, supuestos; lugar estimado.'}); avioneta(L, -93.4, 70.2, -1.4, {largo: 7, enverga: 7.6, ala: 'alta', franja: 'avionAzul'});
 
   return {
     nota: 'Detalle propio de ESIME Ticomán. Cada grupo dice qué se vio en una fuente y qué es supuesto; las siglas están en campus-esime-ticoman/arquitectura.mjs. No es un levantamiento.',

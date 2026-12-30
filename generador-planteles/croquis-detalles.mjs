@@ -121,7 +121,8 @@ export async function convertir(slug) {
       ...(fuenteHuella ? {fuenteHuella} : {}), ...(aproximado || poligono ? {aproximado: true} : {}), ...(patiosPx ? {patios: patiosPx.map(a => a.map(P))} : {})};
   });
   const anilloDe = e => e.poligono ?? (e.vertices ? e.vertices.map(i => huella.get(e.osm[0])[i]) : huella.get(e.osm[0]));
-  const correspondencia = {fuente: cro.identificacion, edificios, excluir: cro.excluir ?? [], omitidos: cro.pendientes ?? []};
+  const correspondencia = {fuente: cro.identificacion, edificios, excluir: cro.excluir ?? [], omitidos: cro.pendientes ?? [],
+    ...(cro.tonos ? {tonos: cro.tonos} : {}), ...(cro.tonosSuperficies ? {tonosSuperficies: cro.tonosSuperficies} : {})};
 
   const superficiesExtra = (cro.superficies ?? []).map(s => ({id: s.id, tipo: s.tipo, nombre: s.nombre, ...(s.deporte ? {deporte: s.deporte} : {}), ...(s.cesped !== undefined ? {cesped: s.cesped} : {}), ...(s.color ? {color: s.color} : {}), ...(s.borde ? {borde: s.borde} : {}), ...(s.y !== undefined ? {y: s.y} : {}), ...(s.cajones ? {cajones: true} : {}), ...(s.arbolado ? {arbolado: true} : {}), nota: s.fuente ?? cro.fuenteCorta, poligono: dentroDelPredio(s.rect ? enderezar(geo(s), s.rect) : geo(s), predio, Boolean(s.rect))}));
   const piezas = [];

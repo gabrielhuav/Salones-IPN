@@ -1,0 +1,30 @@
+{
+ "consulta": "2026-12-29",
+ "satelite": {
+  "imagen": "Airbus, 2026, en Google Maps",
+  "alto_m": 127,
+  "vistas": {
+   "S1": [
+    19.455555,
+    -99.167638
+   ],
+   "S2": [
+    19.45456,
+    -99.167638
+   ]
+  },
+  "nota": "Cada vista abarca 127 m; las entradas se vieron también a 63 m."
+ },
+ "calle": {},
+ "sin_cobertura": [],
+ "nota": "Street View no se usó aquí: los árboles y la reja tapan la escuela. Las fachadas se vieron en fotos.",
+ "fotos": [
+  {
+   "sitio": "Bing Imágenes",
+   "busqueda": "Escuela Superior de Economía IPN fachada entrada edificio",
+   "fecha": "2026-12-29",
+   "se_vio": "Gobierno con vanos triangulares, nombre dorado y fuente; edificio D; Posgrado con rampa azul",
+   "uso": "sólo para mirar; no se guardan"
+  }
+ ]
+}

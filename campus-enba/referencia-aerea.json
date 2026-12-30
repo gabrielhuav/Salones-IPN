@@ -2,16 +2,9 @@
  "fuente": "Esri World Imagery (Esri, Vantor, Earthstar Geographics, GIS User Community), z19, consulta del 2026-12-27",
  "nota": "Estimaciones visuales derivadas de la imagen con muestreo-aereo.js; no son un levantamiento ni un inventario. La imagen no se guarda.",
  "desfaseOsmImagen": [0.5, -1.5],
- "azoteas": {
-  "almacen": "#c36d55",
-  "aulas": "#cb6952",
-  "biblioteca": "#c8705a",
-  "gobierno": "#c96b55"
- },
- "sinTono": [
-  "deporte",
-  "vigilancia"
- ],
+ "notaAzoteas": "Tonos ajustados el 2026-12-29 a ojo, con la vista satelital de Google Maps sólo para mirar.",
+ "azoteas": {"almacen": "#8a5650", "aulas": "#8a645e", "biblioteca": "#8a635e", "gobierno": "#875a54"},
+ "sinTono": ["deporte", "vigilancia"],
  "copas": [
   [-37.5, 39.5, 4.6],
   [16.5, -36.5, 4],

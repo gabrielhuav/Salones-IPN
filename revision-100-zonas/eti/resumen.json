@@ -1,0 +1,21 @@
+{
+  "escuela": "ESIA Ticomán",
+  "base": 100,
+  "zonas": 130,
+  "satelite": {
+    "visible": 124,
+    "parcial": 6,
+    "dudosa": 0,
+    "sin cobertura": 0
+  },
+  "street_view": {
+    "visible": 3,
+    "parcial": 2,
+    "dudosa": 0,
+    "sin cobertura": 125
+  },
+  "corregidas": 101,
+  "corregidas_forma": 66,
+  "corregidas_solo_tono": 35,
+  "pendientes": 35
+}

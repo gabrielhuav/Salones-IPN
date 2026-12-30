@@ -47,6 +47,8 @@ Los edificios se elevan en unidades visuales. Las láminas distinguen tres nivel
 
 La app Android muestra UPIITA en las vistas Mapa, 2D y 3D con las mismas huellas de OpenStreetMap de la tabla anterior. [Fuentes, identificación y pendientes del mapa móvil](MAPA_MOVIL.md)
 
+La [revisión de 145 zonas](../revision-100-zonas/uta/registro.csv) del 29 de diciembre de 2026 comparó el modelo con la vista satelital de Google Maps y dos fotos de prensa, sólo para mirar.
+
 El detalle de fachadas, pasillos, azoteas, patios y accesos se registra zona por zona, con su fuente y lo que es ilustrativo. [Detalle por 50 zonas](DETALLE_50_ZONAS.md)
 
 ## Taller Baja SAE · 27 de diciembre de 2026

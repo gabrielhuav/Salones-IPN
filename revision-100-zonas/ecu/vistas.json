@@ -1,0 +1,44 @@
+{
+ "consulta": "2026-12-29",
+ "satelite": {
+  "imagen": "Airbus y Maxar, 2026, en Google Maps",
+  "alto_m": 253,
+  "vistas": {
+   "S1": [
+    19.33173,
+    -99.111726
+   ],
+   "S2": [
+    19.329439,
+    -99.111726
+   ],
+   "S3": [
+    19.330023,
+    -99.111821
+   ]
+  },
+  "nota": "Las vistas S1 y S2 abarcan 253 m y S3, la Biblioteca y su jardín, 127 m."
+ },
+ "calle": {
+  "C1": {
+   "punto": [
+    19.3283083,
+    -99.1112149
+   ],
+   "rumbo": 10,
+   "fecha": "2026-06",
+   "tipo": "Street View"
+  }
+ },
+ "sin_cobertura": [],
+ "nota": "Street View desde avenida Santa Ana.",
+ "fotos": [
+  {
+   "sitio": "Bing Imágenes",
+   "busqueda": "ESIME Culhuacán IPN edificio gobierno entrada explanada",
+   "fecha": "2026-12-29",
+   "se_vio": "Gobierno y su plaza, letras metálicas y testero del Edificio 1",
+   "uso": "sólo para mirar; no se guardan"
+  }
+ ]
+}

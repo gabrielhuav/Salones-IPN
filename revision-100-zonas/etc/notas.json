@@ -1,0 +1,438 @@
+{
+ "edificios": {
+  "gobierno": [
+   "Gobierno: techo rojo ladrillo con dos cubos de luz oscuros y tinacos blancos.",
+   "Se añadieron los dos cubos de luz; el tono, que estaba cambiado con el de los edificios 1 y 2, se ajustó."
+  ],
+  "edificio-1": [
+   "Edificio 1: techo rosado pardo.",
+   "Salía naranja; el tono se ajustó."
+  ],
+  "edificio-2": [
+   "Edificio 2: techo rosado pardo; al sur, antepechos blancos corridos.",
+   "Salía naranja; el tono se ajustó."
+  ],
+  "edificio-3": [
+   "Edificio 3 y Biblioteca: cubierta de bóvedas rojo oscuro.",
+   "Salía gris; el tono se ajustó."
+  ],
+  "cafeteria": [
+   "Cafetería: cubierta de hojas rojo ladrillo, medio tapada por árboles.",
+   "El tono se ajustó."
+  ],
+  "laboratorios": [
+   "Laboratorios: techo gris con equipos oscuros en la esquina norponiente.",
+   "El tono se ajustó. Pendiente: los equipos."
+  ],
+  "ute": [
+   "Unidad de Tecnología Educativa: techo gris alargado.",
+   "El tono se ajustó."
+  ],
+  "anexo-norte": [
+   "Anexo: techo pardo rojizo con borde claro.",
+   "El tono se ajustó."
+  ],
+  "aulas-pf": [
+   "Aulas PF: techo blanco.",
+   "Sin cambio."
+  ],
+  "cae": [
+   "Centro de Apoyo a Estudiantes, medio tapado por árboles.",
+   "Sin cambio. Pendiente: el color de su techo."
+  ],
+  "gimnasio": [
+   "Gimnasio chico de techo crema.",
+   "Sin cambio."
+  ],
+  "salon-pf-1": [
+   "Salón PF de techo blanco entre árboles.",
+   "Sin cambio."
+  ],
+  "salon-pf-2": [
+   "Salón PF de techo blanco entre árboles.",
+   "Sin cambio."
+  ],
+  "salon-pf-3": [
+   "Salón PF de techo blanco entre árboles.",
+   "Sin cambio."
+  ],
+  "caseta-norte": [
+   "Caseta del acceso norte.",
+   "Sin cambio."
+  ],
+  "caseta-sur": [
+   "Construcción chica junto al estacionamiento sur.",
+   "Sin cambio. Pendiente: su uso."
+  ],
+  "osm-overture-9267852d-0ba1-4aa9-9e24-d256d4787107": [
+   "Construcción chica, casi tapada por árboles.",
+   "Sin cambio. Pendiente: su uso."
+  ],
+  "osm-overture-b085eebe-8815-4329-b06d-4a744bc2f84d": [
+   "Construcción chica, casi tapada por árboles.",
+   "Sin cambio. Pendiente: su uso."
+  ],
+  "osm-overture-de6954ec-b052-42f4-91ef-802ec46478dd": [
+   "Construcción chica, casi tapada por árboles.",
+   "Sin cambio. Pendiente: su uso."
+  ]
+ },
+ "caminos": [],
+ "superficies": {},
+ "lugares": [
+  {
+   "punto": [
+    -18,
+    8
+   ],
+   "poligono": [
+    [
+     -40,
+     -4
+    ],
+    [
+     1,
+     -13
+    ],
+    [
+     7,
+     18
+    ],
+    [
+     -35,
+     31
+    ]
+   ],
+   "nota": [
+    "Explanada gris con un cuadro verde azulado y una hilera de árboles chicos de copa redonda.",
+    "Se añadieron cinco árboles y el cuadro se corrió unos cuatro metros al poniente; el tono se ajustó."
+   ]
+  },
+  {
+   "punto": [
+    -4,
+    -26
+   ],
+   "nota": [
+    "Entrada de Prolongación Agua Caliente con losa blanca larga sobre columnas y reja guinda (Street View).",
+    "Sin cambio."
+   ]
+  },
+  {
+   "punto": [
+    2,
+    3
+   ],
+   "poligono": [
+    [
+     -14,
+     -26
+    ],
+    [
+     2,
+     -27
+    ],
+    [
+     9,
+     17
+    ],
+    [
+     3,
+     20
+    ]
+   ],
+   "nota": [
+    "Andador techado rojo del acceso al Edificio 2.",
+    "Sin cambio."
+   ]
+  },
+  {
+   "punto": [
+    -15,
+    26
+   ],
+   "poligono": [
+    [
+     -35,
+     30
+    ],
+    [
+     4,
+     21
+    ],
+    [
+     5,
+     26
+    ],
+    [
+     -34,
+     36
+    ]
+   ],
+   "nota": [
+    "Andador techado rojo entre Gobierno y el Edificio 2.",
+    "Sin cambio."
+   ]
+  },
+  {
+   "punto": [
+    -15,
+    48
+   ],
+   "poligono": [
+    [
+     2,
+     30
+    ],
+    [
+     17,
+     50
+    ],
+    [
+     -58,
+     64
+    ],
+    [
+     -80,
+     47
+    ]
+   ],
+   "nota": [
+    "Franja de árboles densos entre los edificios 1 y 2.",
+    "Sin cambio."
+   ]
+  },
+  {
+   "punto": [
+    36,
+    33
+   ],
+   "poligono": [
+    [
+     14,
+     36
+    ],
+    [
+     64,
+     24
+    ],
+    [
+     66,
+     44
+    ],
+    [
+     56,
+     44
+    ],
+    [
+     52,
+     34
+    ],
+    [
+     22,
+     40
+    ]
+   ],
+   "nota": [
+    "Jardín con senderos curvos de borde claro entre los edificios 2 y 3.",
+    "Sin cambio."
+   ]
+  },
+  {
+   "punto": [
+    87,
+    -42
+   ],
+   "poligono": [
+    [
+     68,
+     -56
+    ],
+    [
+     104,
+     -64
+    ],
+    [
+     110,
+     -30
+    ],
+    [
+     74,
+     -22
+    ]
+   ],
+   "nota": [
+    "Dos canchas de basquetbol gris moradas con círculos anaranjados.",
+    "Salían azul vivo con borde rojo; el tono se ajustó."
+   ]
+  },
+  {
+   "punto": [
+    -105,
+    20
+   ],
+   "poligono": [
+    [
+     -130,
+     -10
+    ],
+    [
+     -90,
+     -16
+    ],
+    [
+     -86,
+     46
+    ],
+    [
+     -126,
+     50
+    ]
+   ],
+   "nota": [
+    "Estacionamiento poniente con isleta arbolada.",
+    "El asfalto salía claro; el tono se ajustó."
+   ]
+  },
+  {
+   "punto": [
+    20,
+    96
+   ],
+   "poligono": [
+    [
+     -30,
+     84
+    ],
+    [
+     44,
+     80
+    ],
+    [
+     40,
+     120
+    ],
+    [
+     0,
+     122
+    ]
+   ],
+   "nota": [
+    "Estacionamiento sur con hileras de autos.",
+    "El asfalto salía claro; el tono se ajustó."
+   ]
+  },
+  {
+   "punto": [
+    86,
+    -78
+   ],
+   "poligono": [
+    [
+     76,
+     -104
+    ],
+    [
+     96,
+     -100
+    ],
+    [
+     100,
+     -60
+    ],
+    [
+     80,
+     -58
+    ]
+   ],
+   "nota": [
+    "Estacionamiento norte con autos en batería.",
+    "El asfalto salía claro; el tono se ajustó."
+   ]
+  },
+  {
+   "punto": [
+    30,
+    -30
+   ],
+   "poligono": [
+    [
+     0,
+     -28
+    ],
+    [
+     62,
+     -88
+    ],
+    [
+     72,
+     -60
+    ],
+    [
+     60,
+     -24
+    ],
+    [
+     8,
+     -14
+    ]
+   ],
+   "nota": [
+    "Jardín norte con arriates y árboles.",
+    "Sin cambio."
+   ]
+  },
+  {
+   "punto": [
+    -58,
+    88
+   ],
+   "nota": [
+    "Rampa de salida al surponiente.",
+    "Sin cambio."
+   ]
+  }
+ ],
+ "arbolado": "Copas densas: el suelo casi no se ve desde arriba.",
+ "arboles": "Árboles sueltos sobre pasto o tierra.",
+ "claro": "Suelo despejado: pasto, andador o pavimento, sin construcciones.",
+ "calle": [
+  {
+   "punto": [
+    -4,
+    -28
+   ],
+   "radio": 16,
+   "vista": "C1",
+   "estado": "visible"
+  },
+  {
+   "punto": [
+    -20,
+    -22
+   ],
+   "radio": 14,
+   "vista": "C1",
+   "estado": "visible"
+  },
+  {
+   "punto": [
+    -30,
+    -8
+   ],
+   "radio": 16,
+   "vista": "C1",
+   "estado": "parcial"
+  },
+  {
+   "punto": [
+    14,
+    -22
+   ],
+   "radio": 14,
+   "vista": "C1",
+   "estado": "parcial"
+  }
+ ],
+ "zonas": {}
+}

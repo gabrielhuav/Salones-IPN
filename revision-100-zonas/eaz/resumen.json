@@ -1,0 +1,21 @@
+{
+  "escuela": "ESIME Azcapotzalco",
+  "base": 100,
+  "zonas": 118,
+  "satelite": {
+    "visible": 115,
+    "parcial": 3,
+    "dudosa": 0,
+    "sin cobertura": 0
+  },
+  "street_view": {
+    "visible": 2,
+    "parcial": 4,
+    "dudosa": 0,
+    "sin cobertura": 112
+  },
+  "corregidas": 28,
+  "corregidas_forma": 12,
+  "corregidas_solo_tono": 16,
+  "pendientes": 13
+}

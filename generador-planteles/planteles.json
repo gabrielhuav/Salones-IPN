@@ -87,7 +87,7 @@
     "nombre": "CICS Milpa Alta",
     "glb": "CICS_Milpa_Alta_IPN.glb",
     "propio": "campus-cics-milpa-alta/construir.mjs",
-    "nota": "Traza esquemática. El contraste con OSM y Esri z18 sólo permite situar parte del entorno. La ubicación de los cinco edificios sigue siendo aproximada.",
+    "nota": "Edificios con huellas de Google Open Buildings v3 (CC BY 4.0). Los exteriores están colocados a ojo.",
     "areas": [
       "way/673034514"
     ]
@@ -389,6 +389,7 @@
     "nombre": "Zacatenco · Plano general",
     "glb": "Zacatenco_IPN.glb",
     "areas": ["way/81453020"],
+    "encuadre": [[19.5006, -99.14985]],
     "avenidas": true,
     "sinBarda": true,
     "opciones": {"pretilDentro": true},
