@@ -1,0 +1,23 @@
+id,capa,lat,lon,zoom,ancho,alto,izq,arriba,der,abajo,observacion
+M01,Mapa,19.4557382,-99.1655891,21,1707,906,126,80,114,112,"Av. de los Maestros (""Movilidad"") al oeste; tres bloques grises alargados casi verticales en paralelo (izquierdo con saliente SE y birrete)."
+M02,Mapa,19.4557382,-99.1654429,21,1707,906,126,80,114,112,"Calz. de los Gallos y vialidad en T al este; bloques grises paralelos con pequeño anexo NO, rectángulo gris aislado y bloque alargado este."
+M03,Mapa,19.4557154,-99.1654429,21,1707,906,126,80,114,112,Encuadre similar a M02 algo más al SO: remates sur de los tres bloques principales y rectángulo gris aislado al norte.
+M04,Mapa,19.4557154,-99.1655891,21,1707,906,126,80,114,112,"Intermedio entre M01 y M03 (Av. de los Maestros al oeste, curva al este): bloque izquierdo con conexión sur, central, derecho y rectángulo pequeño."
+M05,Mapa,19.4553181,-99.1655891,21,1707,906,126,80,114,112,"Av. de los Maestros al oeste; dos bloques grises horizontales, pin ""Auditorio del CICS Sto. Tomás"" y edificio beige ""Centro De Atención Y Prevención Psicológica""."
+M06,Mapa,19.4553181,-99.1654429,21,1707,906,126,80,114,112,"Desplazado al este de M05: dos bloques grises horizontales, pin Auditorio CICS, pin Psicología en bloque beige e inicio de área verde a la derecha."
+M07,Mapa,19.4549209,-99.1654429,21,1707,906,126,80,114,112,"Bloque beige de Psicología al norte; dos bloques beige grandes separados por pasillo (""Sacamuelitas"" y birrete), ""Auditorio CICS"" al NO y franja verde al este."
+M08,Mapa,19.4549209,-99.1655891,21,1707,906,126,80,114,112,"Desplazado al oeste de M07 con Av. de los Maestros: Auditorio CICS arriba, Psicología al NE, ""Sacamuelitas"" y bloque beige ""Las Famosas (Cerrado temporalmente)""."
+M09,Mapa,19.4545236,-99.1655891,21,1707,906,126,80,114,112,"Av. de los Maestros al oeste; bloque beige ""Las Famosas""; al sur vialidad curva desde Av. de los Maestros que gira al norte junto a franja beige vertical."
+M10,Mapa,19.4545236,-99.1654429,21,1707,906,126,80,114,112,"Desplazado al este de M09: ""Las Famosas"", curva de calle gris girando al norte con remate redondeado, bloque gris al sur y gran área verde a la derecha."
+M11,Mapa,19.4543080,-99.1652111,21,1707,906,126,80,114,112,"Esquina SE: codo de calle gris junto a edificio beige vertical, bloque gris al SO, gran área verde curva al este y pin ""Infinitum Movil""."
+S01,Satélite,19.4557382,-99.1655891,21,1707,906,126,80,114,112,"Sector norte: tres edificios largos N-S de techo terracota; azotea gris rectangular al norte, patio/volumen terracota con dos toldos claros y árboles."
+S02,Satélite,19.4557382,-99.1654429,21,1707,906,126,80,114,112,Sector norte desplazado al este: borde de Calz. de los Gallos y parte del estacionamiento pavimentado al este del edificio oriental con autos.
+S03,Satélite,19.4557154,-99.1654429,21,1707,906,126,80,114,112,"Encuadre similar a S02: edificios central y este, azotea gris con patio terracota y estacionamiento noreste."
+S04,Satélite,19.4557154,-99.1655891,21,1707,906,126,80,114,112,"Encuadre prácticamente idéntico a S01: tres bloques N-S paralelos, Av. de los Maestros arbolada, azotea gris y patio terracota."
+S05,Satélite,19.4553181,-99.1655891,21,1707,906,126,80,114,112,"Sector centro-norte: dos edificios E-O beige separados por paso/techado claro, inicio de cancha azul, árbol grande y pines Auditorio CICS y Psicología."
+S06,Satélite,19.4553181,-99.1654429,21,1707,906,126,80,114,112,"Misma franja desplazada al este: extremo oriental del edificio E-O largo, anexo terracota bajo esquina SE y pista de atletismo curva."
+S07,Satélite,19.4549209,-99.1654429,21,1707,906,126,80,114,112,"Sector centro-sur: dos techos acanalados E-O (""Sacamuelitas"" al oeste), cancha oscura con círculo blanco/verde y toldo blanco al norte; pista al este."
+S08,Satélite,19.4549209,-99.1655891,21,1707,906,126,80,114,112,"Misma franja desplazada al oeste: Av. de los Maestros, corredor/techo terracota occidental, cancha azul, ""Sacamuelitas"", cancha oscura y ""Las Famosas""."
+S09,Satélite,19.4545236,-99.1655891,21,1707,906,126,80,114,112,Sector sur: gran edificio E-O acanalado; estacionamiento sur con pérgolas claras reticulares y círculo blanco/verde; edificio N-S angosto terracota junto a pista.
+S10,Satélite,19.4545236,-99.1654429,21,1707,906,126,80,114,112,"Misma franja desplazada al este: patio/terraza con sombrillas entre edificio acanalado sur y edificio N-S angosto, árboles y campo de futbol americano."
+S11,Satélite,19.4543080,-99.1652111,21,1707,906,126,80,114,112,"Esquina SE y entorno: extremo este de estacionamiento sur, techo vecino sur, hilera de árboles, pista curva y zona de anotación IPN invertida."

@@ -1,0 +1,33 @@
+id,capa,lat,lon,zoom,ancho,alto,izq,arriba,der,abajo,observacion
+M01,Mapa,19.4521826,-99.1682419,21,1707,906,126,80,114,112,"Esquina NO: Plan de San Luis y Manuel Carpio; ""Chilliamigos"", ""Coordinación Académica CELEX"" y parte de edificio gris."
+M02,Mapa,19.4521826,-99.1673763,21,1707,906,126,80,114,112,"Borde N por Manuel Carpio; ""Centro de Acopio IPN Casco de Santo Tomás"", ""DONKEYS TACOS"", ""Fracreps"" y huella gris al sur."
+M03,Mapa,19.4521826,-99.1670769,21,1707,906,126,80,114,112,Tramo NE de Manuel Carpio al cruce con Av. de los Maestros (semáforo y paso peatonal); locales comerciales al norte y sur.
+M04,Mapa,19.4519463,-99.1670769,21,1707,906,126,80,114,112,"Esquina NE en Av. de los Maestros (parada, paso peatonal, semáforo); huellas grises grandes al oeste y bloques menores al este."
+M05,Mapa,19.4519463,-99.1673763,21,1707,906,126,80,114,112,"Interior N-central: gran huella gris alargada con saliente sur y ""Jagus Emi"", bloque rectangular separado al este."
+M06,Mapa,19.4519463,-99.1682419,21,1707,906,126,80,114,112,"Borde O por Plan de San Luis: ""Laboratorio de Base de Cráneo"", vialidad interior semicircular al norte y edificios al este."
+M07,Mapa,19.4515490,-99.1682419,21,1707,906,126,80,114,112,"Borde SO por Plan de San Luis donde entra la vialidad interior hacia NE; ""Laboratorio de Base de Cráneo"" y ""Lima limón""."
+M08,Mapa,19.4515490,-99.1673763,21,1707,906,126,80,114,112,"Interior central-E: polígono irregular grande al oeste, bloques rectangulares adosados con anexo horizontal sur y huellas grises al este."
+M09,Mapa,19.4515490,-99.1670769,21,1707,906,126,80,114,112,Interior/borde E junto a Av. de los Maestros (camellón verde); bloques grises del centro y rectángulos pequeños arriba.
+M10,Mapa,19.4511518,-99.1670769,21,1707,906,126,80,114,112,"Borde SE junto a Av. de los Maestros (camellón verde y parada); ""Gallineros ESM"" y curva de vialidad interior."
+M11,Mapa,19.4511518,-99.1673763,21,1707,906,126,80,114,112,"Interior S: ""Gallineros ESM"" en esquina SE de edificio grande, vialidad interior curva e ícono escolar al oeste."
+M12,Mapa,19.4511518,-99.1682419,21,1707,906,126,80,114,112,"Esquina SO en Plan de San Luis con vialidad interior curvándose al este; ""ESM - Escuela Superior de Medicina - IPN"" y comercios."
+M13,Mapa,19.4507545,-99.1682419,21,1707,906,126,80,114,112,"Borde S sobre Calle Salvador Díaz Mirón (dos cuerpos con camellón, paradas y pasos peatonales) en cruce con Plan de San Luis."
+M14,Mapa,19.4507545,-99.1673763,21,1707,906,126,80,114,112,"Borde S sobre Calle Salvador Díaz Mirón: remate redondeado de vialidad interior con dos bloques cuadrados y ""Monumento al ciclista""."
+M15,Mapa,19.4507545,-99.1670769,21,1707,906,126,80,114,112,"Tramo SE de Calle Salvador Díaz Mirón hacia Av. de los Maestros: ""UNIDAD DE COORDINACION..."", ""Maestro Rural"" y ""Monumento al ciclista""."
+M16,Mapa,19.4505389,-99.1667756,21,1707,906,126,80,114,112,"Cruce SE de Salvador Díaz Mirón / Maestro Rural con Av. de los Maestros (semáforo, glorieta ""Monumento al ciclista"" y comercios)."
+S01,Satélite,19.4521826,-99.1682419,21,1707,906,126,80,114,112,Pantalla de carga de Google Maps (sin imagen satelital aún); pendiente recaptura puntual al finalizar Fase 2B.
+S02,Satélite,19.4521826,-99.1673763,21,1707,906,126,80,114,112,"Borde NE junto a Manuel Carpio: Centro de Acopio IPN (techo gris oscuro/azulado), árboles, área verde y mitad este de nave norte café."
+S03,Satélite,19.4521826,-99.1670769,21,1707,906,126,80,114,112,"Vista NE desplazada al este sobre Manuel Carpio: Centro de Acopio IPN, área verde extensa al sur y esquina NE de nave norte."
+S04,Satélite,19.4519463,-99.1670769,21,1707,906,126,80,114,112,"Extremo este de nave norte café (""Jagus Emi""), edificio rectangular N-S café independiente al este y retícula de techos claros/crema."
+S05,Satélite,19.4519463,-99.1673763,21,1707,906,126,80,114,112,"Cuerpo principal de nave norte café con línea de quiebre central, equipos/ductos blancos en azotea y vegetación."
+S06,Satélite,19.4519463,-99.1682419,21,1707,906,126,80,114,112,"Esquina NO sobre Plan de San Luis: ""Laboratorio de Base de Cráneo"" (café con dos volúmenes), estacionamiento con autos y edificio vecino."
+S07,Satélite,19.4515490,-99.1682419,21,1707,906,126,80,114,112,Zona oeste-central: estacionamiento con autos y parte superior de edificio SO con cuerpo curvo convexo NE envolviendo tragaluz diagonal.
+S08,Satélite,19.4515490,-99.1673763,21,1707,906,126,80,114,112,"Zona central: auditorio con techo en abanico terracota/café, franja roja angosta N-S, edificio beige N-S y edificio café con techo rojo."
+S09,Satélite,19.4515490,-99.1670769,21,1707,906,126,80,114,112,"Zona centro-este: nave beige plana, edificio café con cubierta roja inclinada N-S y columnas de techos cuadrados crema/blancos al NE."
+S10,Satélite,19.4511518,-99.1670769,21,1707,906,126,80,114,112,"Zona SE/este: remate sur de edificio centro-este con equipos, ""Gallineros ESM"", explanada/cancha gris claro y arbolado."
+S11,Satélite,19.4511518,-99.1673763,21,1707,906,126,80,114,112,"Zona sur-central (""Gallineros ESM""): techo café-gris con volumen central y equipos; cancha/plaza gris claro al este y autos al sur."
+S12,Satélite,19.4511518,-99.1682419,21,1707,906,126,80,114,112,"Edificio SO (""ESM""): tragaluz grande de vidrio en diamante, ala curva convexa NE, sección nervada N-S y franja blanca escalonada sur."
+S13,Satélite,19.4507545,-99.1682419,21,1707,906,126,80,114,112,Esquina SO sobre Calle Salvador Díaz Mirón cubierta casi totalmente por copas densas de árboles.
+S14,Satélite,19.4507545,-99.1673763,21,1707,906,126,80,114,112,Borde sur-central: retícula de techos cuadrados crema/blancos con cubierta horizontal café-rojiza al este y autos estacionados.
+S15,Satélite,19.4507545,-99.1670769,21,1707,906,126,80,114,112,"Extremo SE junto a Av. de los Maestros y Salvador Díaz Mirón: cubierta café-rojiza, ""UNIDAD DE COORDINACION..."" y rotonda."
+S16,Satélite,19.4505389,-99.1667756,21,1707,906,126,80,114,112,Fuera del plantel ESM: intersección Salvador Díaz Mirón / Maestro Rural / Av. de los Maestros con Monumento al ciclista y comercios.

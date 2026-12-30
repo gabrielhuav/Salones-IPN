@@ -268,3 +268,14 @@ Portado de Salones UAM (`docs/revision-2500/azc/cotejo_xyz.py` y `streetview_bar
 
 Las otras **24 escuelas** tienen ya su `zonas-xyz.csv` base validado y quedan listas para Fase 2 (Santo Tomás + Ticomán) y Fase 3 (unidades restantes).
 
+### Fase 2A completada · Casco de Santo Tomás (100.0000 % en `Mapa` y `Satélite`)
+
+| Escuela | Código | `Mapa` | `Satélite` | Zonas | Cobertura | Hallazgos |
+|---|---|---:|---:|---:|---|---|
+| CICS Santo Tomás | `CST` | 11 | 11 | 130 | **100.0000 %** | `revision-100-zonas/cst/hallazgos-xyz.md` |
+| ESCA Santo Tomás | `ECS` | 17 | 17 | 148 | **100.0000 %** | `revision-100-zonas/ecs/hallazgos-xyz.md` |
+| ESEO Santo Tomás | `EEO` | 6 | 6 | 175 | **100.0000 %** | `revision-100-zonas/eeo/hallazgos-xyz.md` |
+| ESM Santo Tomás | `EME` | 16 | 16 | 133 | **100.0000 %** *(S01 pendiente recaptura)* | `revision-100-zonas/eme/hallazgos-xyz.md` |
+| ENCB Santo Tomás | `ENS` | 25 | 25 | 124 | **100.0000 %** | `revision-100-zonas/ens/hallazgos-xyz.md` |
+| ESE Santo Tomás | `ESN` | 13 | 13 | 127 | **100.0000 %** | `revision-100-zonas/esn/hallazgos-xyz.md` |
+
