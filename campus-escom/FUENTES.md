@@ -151,7 +151,7 @@ Segunda revisión de ESCOM que pidió Gabriel. El satélite de Google Maps (2026
 | Paso peatonal de la avenida | Visto junto al acceso; sin fuente de posición exacta | Lugar y ancho |
 | Sombrillas | Áreas de estudio de OSM; giradas y al tresbolillo, como en el satélite | Número y separación |
 | Barra de café | Techo rojizo visto en el satélite | Tono |
-| Autos | 108 diseños propios y tres taxis, con las proporciones de los autos comunes en México por clase y época. Sin marcas, emblemas ni nombres comerciales; ninguno copia un modelo concreto | Mezcla de tipos y colores |
+| Autos | 220 diseños propios y cinco taxis que evocan autos comunes en México ([lista con el auto real de cada uno](AUTOS_DE_REFERENCIA.md)). En el mapa van sin marcas, emblemas ni nombres comerciales. Taxis: colores y rótulos del [manual de SEMOVI](https://www.semovi.cdmx.gob.mx/storage/app/media/CDMX_MANUAL_TAXIS_1.pdf) | Medidas y años aproximados, formas simplificadas, mezcla de tipos y colores |
 | Tráfico y peatones | Sentidos de OSM y Línea 8 del trolebús | Todo lo demás: no representa aforos ni horarios |
 
 ### Reja de la avenida

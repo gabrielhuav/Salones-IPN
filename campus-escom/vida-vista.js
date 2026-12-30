@@ -180,29 +180,28 @@ export function crearVida({scene, vestir = null}) {
     // Fila junto al camellón y otros autos fijos de la calle: [x, z, giro].
     const enCajon = lista.length;
     for (const [x, z, giro] of calle) { const r = [azar(), azar(), azar(), azar()]; if (r[0] <= Math.min(.95, ocupacion)) lista.push({x, z, giro, a: r, calle: true}); }
-    const m = new THREE.Matrix4(), q = new THREE.Quaternion(), eje = new THREE.Vector3(0, 1, 0), s = new THREE.Vector3(), p = new THREE.Vector3(), c = new THREE.Color(), porTipo = new Map();
-    for (const auto of lista) { const tipo = auto.tipo = tipoAlAzar(auto.a[3], auto.calle ? MEZCLA_AVENIDA : MEZCLA); if (!porTipo.has(tipo)) porTipo.set(tipo, []); porTipo.get(tipo).push(auto); }
-    for (const [tipo, grupoTipo] of porTipo) {
-      const malla = carros.malla(tipo, grupoTipo.length, 'Autos', false); malla.userData.pedirLigera = () => carros.geometria(tipo, false);
-      grupoTipo.forEach((auto, i) => {
-        const frente = auto.calle ? 0 : (auto.a[2] - .5) * .5, e = .985 + auto.a[1] * .03;                // no todos quedan igual de metidos
-        q.setFromAxisAngle(eje, auto.giro);
-        m.compose(p.set(auto.x + Math.sin(auto.giro) * frente, auto.calle ? COTA_CALLE : COTA_CAJON, auto.z + Math.cos(auto.giro) * frente), q, s.set(e, e, e));
-        malla.setMatrixAt(i, m); malla.setColorAt(i, c.set(pinturaDe(tipo, auto.a[1] * 97 % 1)));
-      });
-      malla.instanceMatrix.needsUpdate = malla.instanceColor.needsUpdate = true; autos.add(malla);
+    // Los autos se juntan por manzanas de 30 m: una malla sencilla cada una, que de cerca se cambia por la detallada.
+    const q = new THREE.Quaternion(), eje = new THREE.Vector3(0, 1, 0), s = new THREE.Vector3(), p = new THREE.Vector3(), porZona = new Map(), disenos = new Set(); soltar();
+    for (const auto of lista) {
+      const tipo = auto.tipo = tipoAlAzar(auto.a[3], auto.calle ? MEZCLA_AVENIDA : MEZCLA), frente = auto.calle ? 0 : (auto.a[2] - .5) * .5, e = .985 + auto.a[1] * .03;      // no todos quedan igual de metidos
+      q.setFromAxisAngle(eje, auto.giro); const matriz = new THREE.Matrix4().compose(p.set(auto.x + Math.sin(auto.giro) * frente, auto.calle ? COTA_CALLE : COTA_CAJON, auto.z + Math.cos(auto.giro) * frente), q, s.set(e, e, e));
+      const k = Math.floor(auto.x / 30) + ',' + Math.floor(auto.z / 30); if (!porZona.has(k)) porZona.set(k, []); porZona.get(k).push({tipo, matriz, color: new THREE.Color(pinturaDe(tipo, auto.a[1] * 97 % 1)), x: auto.x, z: auto.z}); disenos.add(tipo);
     }
-    puestos = lista; fina = false; porCambiar = []; cuenta.disenos = porTipo.size;
+    for (const [k, l] of porZona) { const malla = new THREE.Mesh(carros.unir(l), carros.mat); malla.name = 'Autos_zona_' + k; malla.castShadow = malla.receiveShadow = true; autos.add(malla); zonasAutos.push({malla, lista: l, sencilla: malla.geometry, fina: null}); }
+    cuenta.disenos = disenos.size;
     cuenta.autos = lista.length; cuenta.enCajon = enCajon; cuenta.libres = libres; cuenta.rayas = rayas.length; cuenta.filas = filas.length;
     return [...todos.map(a => [a.x, a.z, a.corto ? 2.1 : 3.2]), ...calle.map(a => [a[0], a[1], 3.2])];
   }
 
-  /** Los autos estacionados usan su geometría fina sólo cuando la cámara está cerca de alguno. Son muchos diseños: se cambian de a poco, 6 ms por cuadro, salvo con `todos`. */
-  let fina = false, puestos = [], porCambiar = [];
+  /** Cada zona de autos usa sus mallas detalladas sólo con la cámara a menos de 45 m de alguno. Se arman de a poco (6 ms por cuadro), salvo con `todos`, y se sueltan al alejarse. */
+  const zonasAutos = [], soltar = () => { for (const z of zonasAutos) { z.fina?.dispose(); z.sencilla.dispose(); } zonasAutos.length = 0; };
   function detalle(camara, todos = false) {
-    if (camara && !puestos.length) return; const c = camara?.isPerspectiveCamera ? camara.position : null, cerca = !!c && c.y < 60 && puestos.some(a => (a.x - c.x) ** 2 + (a.z - c.z) ** 2 + c.y * c.y < 3600);
-    if (cerca !== fina) { fina = cerca; porCambiar = [...autos.children]; } if (!porCambiar.length) return;
-    const limite = performance.now() + 6; do { const m = porCambiar.pop(); m.geometry = carros.geometria(m.userData.tipo, fina); } while (porCambiar.length && (todos || !fina || performance.now() < limite));
+    const c = camara?.isPerspectiveCamera ? camara.position : null, limite = performance.now() + 6;
+    for (const z of zonasAutos) {
+      const d = c && c.y < 45 ? Math.min(...z.lista.map(a => (a.x - c.x) ** 2 + (a.z - c.z) ** 2)) + c.y * c.y : Infinity;
+      if (d < 2025) { if (!z.fina && (todos || performance.now() < limite)) { if (todos || z.lista.every(a => { if (performance.now() > limite) return false; carros.geometria(a.tipo, true); return true; })) z.fina = carros.unir(z.lista, true); } if (z.fina) z.malla.geometry = z.fina; }
+      else if (z.fina && d > 3600) { z.malla.geometry = z.sencilla; z.fina.dispose(); z.fina = null; }
+    }
   }
 
   return {grupo, arboles, autos, plantar, estacionar, detalle, get cuenta() { return {...cuenta}; }};

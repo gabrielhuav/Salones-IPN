@@ -1,7 +1,7 @@
 // carros-escom.js · Dibuja los autos del catálogo (catalogo-carros.js) para el estacionamiento y el tráfico.
-// Son diseños genéricos: sin marca, emblema, nombre ni copia de un modelo concreto.
+// Son formas propias inspiradas en autos comunes en México (AUTOS_DE_REFERENCIA.md): sin marca, emblema ni nombre, y sin ser réplicas.
 //
-// Ejes locales: +z es el frente, x el ancho, y la altura desde el piso; medidas en metros. Cada diseño es una sola malla con color por vértice
+// Ejes locales: +z es el frente, x el ancho, y la altura desde el piso; medidas en metros. Cada diseño es una sola malla, en versión fina y sencilla, con color por vértice
 // y un atributo `acabado`: 1 = pintura (la instancia pone el color), 2 = vidrio, 0 = llantas, luces, parrilla y juntas con su propio color.
 import * as THREE from 'three';
 import {CATALOGO} from 'catalogo-carros';
@@ -46,130 +46,146 @@ function unirPartes(P, V, R) {
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); g.setAttribute('acabado', new THREE.Float32BufferAttribute(aca, 1)); g.setIndex(idx); g.computeBoundingSphere(); return g;
 }
 
-/** Geometría de un diseño. `fino` = vista web; sin él, la versión ligera que se hornea en el GLB. */
+const mezclar = (a, b, t) => a + (b - a) * t, LETRAS = {T: [[0, 4, 2, 4], [1, 0, 1, 4]], A: [[0, 0, 0, 4], [2, 0, 2, 4], [0, 4, 2, 4], [0, 2, 2, 2]], X: [[0, 0, 2, 4], [0, 4, 2, 0]], I: [[1, 0, 1, 4]], C: [[0, 0, 0, 4], [0, 4, 2, 4], [0, 0, 2, 0]], D: [[0, 0, 0, 4], [0, 4, 1.6, 4], [2, .5, 2, 3.5], [0, 0, 1.6, 0]], M: [[0, 0, 0, 4], [2, 0, 2, 4], [0, 4, 1, 2], [2, 4, 1, 2]]};
+
+/** Contorno de una punta visto desde arriba: superelipse de fondo D y exponente n. `en(q)` recorre desde el centro hasta el costado y sigue por él. */
+function contorno(M, A, D, n) {
+  const p = [], N = 40; let l = 0; for (let k = 0; k <= N; k++) { const a = k / N * Math.PI / 2, x = A * Math.sin(a) ** (2 / n), z = M - D + D * Math.cos(a) ** (2 / n); if (k) l += Math.hypot(x - p[k - 1][0], z - p[k - 1][1]); p.push([x, z, l]); }
+  const en = q => { if (q >= l) return [A, M - D - (q - l), 1, 0]; let i = 1; while (i < N && p[i][2] < q) i++; const [a, b] = [p[i - 1], p[i]], t = (q - a[2]) / (b[2] - a[2] || 1), dx = b[0] - a[0], dz = b[1] - a[1], r = Math.hypot(dx, dz) || 1; return [mezclar(a[0], b[0], t), mezclar(a[1], b[1], t), -dz / r, dx / r]; };
+  const deZ = z => { if (z <= M - D) return l + M - D - z; let i = 1; while (i < N && p[i][1] > z) i++; const [a, b] = [p[i - 1], p[i]]; return mezclar(a[2], b[2], Math.max(0, Math.min(1, (z - a[1]) / (b[1] - a[1] || -1)))); };
+  return {en, deZ, largo: l, esquina: (() => { let i = 1; while (i < N && p[i][0] < A * .93) i++; return p[i][2]; })()};
+}
+
+/** Geometría de un diseño. `fino` = de cerca; sin él, la versión sencilla para lo lejano y el GLB. */
 export function geometriasDeCarro(nombre, fino = true) {
-  const e = CATALOGO[nombre], tipo = e.base, q9 = e.cuadrado ?? 0, M = e.largo / 2, A = e.ancho / 2, P = new Tela(), V = new Tela(30), R = new Tela(30);
-  const [cb, ct, cf, cp] = e.cabina, arriba = z => interpolar(e.perfil, z), arco = e.rueda * 1.17, [bajoTono, altoTono] = e.tonos ?? (e.techoNegro ? [undefined, C.techo] : []);
-  // Planta: los extremos se cierran con una curva suave. Sección: panza a media altura, estribo y hombro remetidos.
-  const planta = z => 1 - .14 * (1 - .72 * q9) * suave((Math.abs(z) - M * .66) / (M * .34)) ** 1.5;
-  const ancho = (z, y) => { const t = Math.max(0, Math.min(1, (y - e.claro) / (arriba(z) - e.claro || 1))); return A * planta(z) * (t < .45 ? .955 + .045 * suave(t / .45) : 1 - .055 * (1 - .5 * q9) * ((t - .45) / .55) ** 2); };
-  const piso = z => { for (const q of e.ejes) { const d = Math.abs(z - q); if (d < arco) return Math.max(e.claro, e.rueda + Math.sqrt(arco * arco - d * d) * .98); } return e.claro + .05 * suave((Math.abs(z) - M * .86) / (M * .14)); };
-  const cortes = new Set(e.perfil.map(p => p[0])), paso = fino ? .3 : .62, gajos = fino ? 10 : 6;
-  for (const q of e.ejes) for (let k = 0; k <= gajos; k++) cortes.add(q - arco * Math.cos(k / gajos * Math.PI));
-  for (let z = -M; z < M; z += paso) if (![...cortes].some(c => Math.abs(c - z) < paso * .45)) cortes.add(z);
-  const zs = [...cortes].map(z => +z.toFixed(4)).sort((a, b) => a - b).filter((z, i, l) => !i || z - l[i - 1] > .004), filas = fino ? [0, .22, .45, .7, .9, 1] : [0, .45, .88, 1];
-  const nariz = (x, w) => .09 * (1 - .8 * q9) * (1 - (x / w) ** 2);                                   // frente y cola abombados
-  const lado = (z, t, s) => { const y0 = piso(z), y = y0 + (arriba(z) - y0) * t; return [s * ancho(z, y), y, z]; };
-  for (let i = 1; i < zs.length; i++) for (let k = 1; k < filas.length; k++) for (const s of [1, -1]) {
-    const q = [lado(zs[i], filas[k - 1], s), lado(zs[i - 1], filas[k - 1], s), lado(zs[i - 1], filas[k], s), lado(zs[i], filas[k], s)]; P.cuad(...(s > 0 ? q : q.reverse()), bajoTono);
-  }
-  // Cofre, cajuela y cofia: tira transversal con algo de comba. Se omite bajo la cabina y en la batea.
-  const tiras = fino ? [-1, -.6, 0, .6, 1] : [-1, 0, 1], tapa = (z, u) => { const w = ancho(z, arriba(z)); return [u * w, arriba(z) + .028 * (1 - .6 * q9) * (1 - u * u), z]; };
-  for (let i = 1; i < zs.length; i++) { const zm = (zs[i] + zs[i - 1]) / 2; if ((zm > cb + .12 && zm < cp - .12) || (e.caja && zm > e.caja[0] && zm < e.caja[1])) continue;
-    for (let k = 1; k < tiras.length; k++) P.cuad(tapa(zs[i], tiras[k - 1]), tapa(zs[i], tiras[k]), tapa(zs[i - 1], tiras[k]), tapa(zs[i - 1], tiras[k - 1]), bajoTono); }
-  // Frente y cola.
-  const punta = (s, u, t) => { const [w, y] = lado(s * M, t, 1); return [u * w, y + (t === 1 ? .028 * (1 - .6 * q9) * (1 - u * u) : 0), s * (M + nariz(u, 1) * (t === 1 ? 0 : t === 0 ? .55 : 1))]; };
-  for (const s of [1, -1]) for (let k = 1; k < tiras.length; k++) for (let j = 1; j < filas.length; j++) { const q = [punta(s, tiras[k - 1], filas[j - 1]), punta(s, tiras[k], filas[j - 1]), punta(s, tiras[k], filas[j]), punta(s, tiras[k - 1], filas[j])]; P.cuad(...(s > 0 ? q : q.reverse()), bajoTono); }
-  // Batea de la pickup.
-  if (e.caja) { const [a, b] = e.caja, w = A * .84, y = e.claro + .3, h = arriba(b) - .015; for (const s of [1, -1]) { R.cuad([s * w, y, s > 0 ? a : b], [s * w, y, s > 0 ? b : a], [s * w, h, s > 0 ? b : a], [s * w, h, s > 0 ? a : b], C.caja); const q = [[s * w, h, a], [s * w, h, b], [s * ancho(b, h), h + .02, b], [s * ancho(a, h), h + .02, a]]; P.cuad(...(s > 0 ? q : q.reverse())); }
+  const e = CATALOGO[nombre], tipo = e.base, c = e.cuadrado ?? 0, M = e.largo / 2, A = e.ancho / 2, P = new Tela(40), V = new Tela(34), R = new Tela(30), [, ct, cf, cp] = e.cabina, taxi = !!e.taxi;
+  const alta = tipo === 'pickup' || tipo === 'suv' || tipo === 'van', arriba = z => interpolar(e.perfil, z), arco = e.rueda * 1.15, tonoAlto = taxi ? '#d4147a' : e.techoNegro ? C.techo : undefined, tonoBajo = taxi ? '#f3f3f0' : undefined;
+  /** Dibuja en los dos lados una cara dada para el lado +x. */
+  const par = (T, pts, color) => { const cara = q => { T.tri(q[0], q[1], q[2], color); if (q[3]) T.tri(q[0], q[2], q[3], color); }; cara(pts); cara(pts.map(([x, y, z]) => [-x, y, z]).reverse()); };
+
+  // ── Carrocería ── un anillo de estaciones de la punta delantera a la trasera, con panza a media altura, hombro remetido y extremos en curva.
+  const DF = mezclar(e.punta ?? .62, .2, c), DR = e.colaCurva ?? mezclar(.46, .15, c), F = contorno(M, A, DF, mezclar(2.7, 6, c)), B = contorno(M, A, DR, mezclar(2.9, 6.5, c)), hombro = mezclar(.05, .022, c), inclina = mezclar(alta ? .1 : .17, .05, c), atrasada = mezclar(.07, .03, c);
+  const cb = e.cabina[0] < -M + .16 ? -M + atrasada + hombro * .8 + .012 : e.cabina[0];
+  const piso = z => { for (const q of e.ejes) { const d = Math.abs(z - q); if (d < arco) return Math.max(e.claro, e.rueda + Math.sqrt(arco * arco - d * d) * .97); } return e.claro + .06 * suave((Math.abs(z) - M * .84) / (M * .16)); };
+  const metido = (y, z, nz, v) => { const t = Math.max(0, Math.min(1, (y - e.claro) / (arriba(z) - e.claro))), lado = t < .5 ? .05 * ((.5 - t) / .5) ** 1.6 : .055 * (1 - .4 * c) * ((t - .5) / .5) ** 2, p = v > 0 ? (t < .3 ? .09 * ((.3 - t) / .3) ** 1.5 : t > .42 ? inclina * ((t - .42) / .58) ** 1.6 : 0) : (t < .3 ? .1 * ((.3 - t) / .3) ** 1.5 : t > .5 ? atrasada * ((t - .5) / .5) ** 1.6 : 0); return mezclar(lado, p, nz * nz); };
+  const punto = (v, q, y, d = 0) => { const [x, z, nx, nz] = (v > 0 ? F : B).en(q), k = metido(y, v * z, nz, v) - d; return [x - nx * k, y, v * (z - nz * k)]; }, zDe = (v, q) => v * (v > 0 ? F : B).en(q)[1];
+  const est = []; for (const v of [1, -1]) { const K = v > 0 ? F : B, l = new Set((fino ? [0, .3, .52, .68, .8, .9, 1] : [0, .62, .9]).map(t => t * K.largo)), pon = z => l.add(K.deZ(v * z)), gajos = fino ? 9 : 4;
+    const ej = e.ejes[v > 0 ? 1 : 0]; for (let k = 0; k <= gajos; k++) pon(ej - arco * .998 * Math.cos(k / gajos * Math.PI)); for (const [z] of e.perfil) if (z * v > .02 && Math.abs(z) < M - .1) pon(z); pon(0); if (fino) for (let z = .5; z < M; z += .5) pon(v * z);
+    const orden = [...l].sort((a, b) => a - b).filter((q, i, w) => !i || q - w[i - 1] > (fino ? .012 : .03)); (v > 0 ? orden : orden.reverse()).forEach((q, i) => { if (v > 0 || i) est.push([v, q, zDe(v, q)]); }); }
+  const corte = taxi ? .2 : null, niveles = fino ? [0, .2, .42, .62, .8, 1] : [0, .5, 1];
+  const fila = ([v, q, z]) => { const y0 = piso(z), y1 = arriba(z) - (fino ? hombro : 0), ys = niveles.map(t => corte && t > (fino ? .7 : .4) && t < 1 ? Math.max(y0 + .02, arriba(z) - corte) : y0 + (y1 - y0) * t), l = ys.map(y => punto(v, q, y)); if (fino) l.push(punto(v, q, arriba(z), -hombro * .8)); return l; };
+  const filas = est.map(fila), nk = filas[0].length, kc = nk - (fino ? 2 : 1);
+  for (let i = 1; i < est.length; i++) for (let k = 1; k < nk; k++) { const frente = est[i][0] > 0 && Math.max(est[i][1], est[i - 1][1]) < F.esquina + .02; par(P, [filas[i - 1][k - 1], filas[i][k - 1], filas[i][k], filas[i - 1][k]], k >= kc && !(frente && k === kc) && taxi ? tonoAlto : tonoBajo); }
+  const xBorde = z => { const v = z > 0 ? 1 : -1, K = v > 0 ? F : B; return punto(v, K.deZ(Math.abs(z)), arriba(z), fino ? -hombro * .8 : 0)[0]; };
+  // Cofre y cajuela, con algo de comba.
+  const curvaR = mezclar(.14, .03, c), esquinaP = cp - .2 * (1 - .7 * c), hueco = /hatch|suv|van/.test(tipo), esquinaR = cb + (hueco ? DR * .62 : .07), us = fino ? [0, .5, .85, 1] : [0, 1], comba = mezclar(.045, .018, c);
+  const tapa = (i, u) => { const [x, y, z] = filas[i][nk - 1], w = Math.max(0, 1 - u * u); return [x * u, y + comba * w * Math.min(1, x / (A * .7)), z]; };
+  for (let i = 1; i < est.length; i++) { const zm = (est[i][2] + est[i - 1][2]) / 2; if (e.caja && zm > e.caja[0] && zm < e.caja[1]) continue;
+    if (zm < esquinaP - .3 && zm > esquinaR + .1) continue;
+    for (let k = 1; k < us.length; k++) par(P, [tapa(i - 1, us[k - 1]), tapa(i - 1, us[k]), tapa(i, us[k]), tapa(i, us[k - 1])], taxi ? tonoAlto : undefined); }
+  if (e.caja) { const [a, b] = e.caja, w = A * .84, y = e.claro + .3, h = arriba(b); par(R, [[w, y, b], [w, y, a], [w, h, a], [w, h, b]].reverse(), C.caja); par(P, [[w, h, a], [w, h, b], [xBorde(b), h, b], [xBorde(a), h, a]].reverse());
     R.cuad([-w, y, b], [w, y, b], [w, y, a], [-w, y, a], C.caja); R.cuad([-w, y, a], [w, y, a], [w, h, a], [-w, h, a], C.caja); R.cuad([w, y, b], [-w, y, b], [-w, h, b], [w, h, b], C.caja); }
 
   // ── Cabina ──
-  const techo = [[cb, arriba(cb) - .02], [ct, e.alto - .035], [ct + (cf - ct) * .22, e.alto - .004 - .01 * (1 - q9)], [ct + (cf - ct) * .6, e.alto], [cf, e.alto - .05], [cp, arriba(cp) - .02]], yt = z => interpolar(techo, z), caida = (tipo === 'van' ? .13 : .24) * (1 - .5 * q9);
-  const vx = (z, y) => { const yb = arriba(z), w = ancho(z, yb) - .012; return w - caida * Math.max(0, y - yb) / (e.alto - yb || 1) * (1 + .35 * Math.max(0, (y - yb) / (e.alto - yb) - .6)); };
-  const zc = [...new Set([cb, ...techo.map(t => t[0]), ...e.postes, ...(fino ? [(cb + ct) / 2, (cf + cp) / 2, (ct + cf) / 2] : [])])].sort((a, b) => a - b), us = fino ? [-1, -.72, 0, .72, 1] : [-1, 0, 1];
-  const domo = (z, u) => { const y = yt(z); return [u * vx(z, y), y + .035 * (1 - u * u) * (z > cb && z < cp ? 1 : 0), z]; };
-  for (let i = 1; i < zc.length; i++) { const [a, b] = [zc[i - 1], zc[i]], m = (a + b) / 2;
-    for (const s of [1, -1]) { const base = z => [s * vx(z, arriba(z) - .02), arriba(z) - .02, z], alto = z => [s * vx(z, yt(z)), yt(z), z], q = [base(b), base(a), alto(a), alto(b)]; (e.ciego !== undefined && m < e.ciego ? P : V).cuad(...(s > 0 ? q : q.reverse())); }
-    const esTecho = m > ct && m < cf, tela = esTecho || (e.ciego !== undefined && m < ct) ? P : V;
-    for (let k = 1; k < us.length; k++) tela.cuad(domo(b, us[k - 1]), domo(b, us[k]), domo(a, us[k]), domo(a, us[k - 1]), esTecho ? altoTono : undefined); }
-  // Postes, marco de las ventanillas y larguero del techo: láminas de pintura apoyadas en el costado de la cabina.
-  const lamina = (tela, puntos, color, d = .008) => { for (const s of [1, -1]) { const q = puntos.map(([z, y]) => [s * (vx(z, y) + d), y, z]); if (s > 0) q.reverse(); for (let k = 2; k < q.length; k++) tela.tri(q[0], q[k - 1], q[k], color); } };
-  const y0 = z => arriba(z) - .02, tono = altoTono, g = .075;
-  lamina(P, [[cp + .02, y0(cp)], [cf + .02, yt(cf) + .004], [cf - g * .8, yt(cf - g * .8) + .004], [cp - g * 2.1, y0(cp - g * 2.1)]], tono);
-  const atras = {sedan: .3, hatchback: .42, suv: .28, pickup: .14, van: .12}[tipo];
-  { const n = fino ? 5 : 2, punto = (k, i) => { const t = k / n, z = i ? cb + atras + (ct - cb) * .55 + (ct + atras * .6 - cb - atras - (ct - cb) * .55) * t : cb - .02 + (ct - cb + .01) * t, ya = y0(i ? cb + atras + (ct - cb) * .55 : cb), yb = yt(i ? ct + atras * .6 : ct) + .004; return [z, ya + (yb - ya) * t]; };
-    for (let k = 0; k < n; k++) lamina(P, [punto(k, 0), punto(k, 1), punto(k + 1, 1), punto(k + 1, 0)], tono); }
-  for (const p of e.postes) lamina(P, [[p - .045, y0(p)], [p + .045, y0(p)], [p + .03, yt(p) + .002], [p - .06, yt(p) + .002]], tono);
-  const larguero = zc.filter(z => z >= ct && z <= cf); for (let i = 1; i < larguero.length; i++) { const [a, b] = [larguero[i - 1], larguero[i]]; lamina(P, [[a, yt(a) - .075], [b, yt(b) - .075], [b, yt(b) + .004], [a, yt(a) + .004]], tono); }
-  for (let z = cb + atras, d = .5; z < cp - .2; z += d) { const b = Math.min(cp - .2, z + d); lamina(R, [[z, y0(z) + .018], [b, y0(b) + .018], [b, y0(b) + .045], [z, y0(z) + .045]], C.plastico, .012); }
-  if (e.barras) for (const s of [1, -1]) { const x = s * (vx(0, e.alto) - .06); R.caja(x - .018, x + .018, e.alto + .03, e.alto + .062, ct + .15, cf - .12, C.cromo); }
-  if (e.copete) { R.caja(-.3, .3, e.alto + .02, e.alto + .17, -.34, -.18, C.copete); R.caja(-.31, .31, e.alto + .02, e.alto + .045, -.35, -.17, C.plastico); }
-  // Limpiaparabrisas insinuado y espejos.
-  for (const s of [1, -1]) { const z = cp - .3, y = arriba(z) + .1, x = s * (ancho(z, arriba(z)) + .005); P.caja(Math.min(x, x + s * .17), Math.max(x, x + s * .17), y - .055, y + .075, z - .07, z + .04, bajoTono); R.caja(Math.min(x, x + s * .16) + .01, Math.max(x, x + s * .16) - .01, y - .045, y + .065, z - .078, z - .069, C.faroAro); }
+  const caeT = e.techoCae ?? {sedan: .05, hatchback: .05, suv: .03, pickup: .035, van: .015}[tipo], zAlto = cf - (cf - ct) * .32, techoY = z => e.alto - (z > zAlto ? .045 : caeT) * Math.min(1.2, Math.abs(z - zAlto) / (Math.abs((z > zAlto ? cf : ct) - zAlto) || 1)) ** 1.8;
+  const tumba = e.tumba ?? {sedan: .235, hatchback: .22, suv: .2, pickup: .16, van: .13}[tipo], anchoT = z => A - tumba - .035 * suave((zAlto - z) / 2), orilla = mezclar(.075, .05, c), yBase = z => arriba(z) - .015, yOrilla = z => techoY(z) - orilla, repisa = fino ? .012 : 0, anchoB = z => xBorde(z) - repisa, panza = fino ? .02 : 0;
+  const topeP = cf - .08, topeR = ct + (hueco ? .08 : .05), zF = t => mezclar(esquinaP, topeP, t), zR = t => mezclar(esquinaR, topeR, t);
+  const flanco = (z, t, d = 0) => { const y = mezclar(yBase(z), yOrilla(z), t), zz = Math.max(esquinaR, Math.min(esquinaP, z)); return [mezclar(anchoB(zz), anchoT(z), t) + panza * Math.sin(Math.PI * t) + d, y, z]; };
+  const enFlanco = (a, t, d) => flanco(mezclar(zR(t), zF(t), a), t, d), as = fino ? [0, .12, .25, .4, .55, .7, .85, 1] : [0, .35, .7, 1], ts = fino ? [0, .5, 1] : [0, 1];
+  for (let i = 1; i < as.length; i++) for (let k = 1; k < ts.length; k++) par(P, [enFlanco(as[i], ts[k - 1]), enFlanco(as[i - 1], ts[k - 1]), enFlanco(as[i - 1], ts[k]), enFlanco(as[i], ts[k])], tonoAlto);
+  if (fino) for (let i = 1; i < est.length; i++) { const [a, b] = [est[i - 1][2], est[i][2]]; if (a > esquinaP + .3 || b < esquinaR - .02) continue; par(P, [filas[i - 1][nk - 1], filas[i][nk - 1], [anchoB(b), yBase(b) - .01, b], [anchoB(a), yBase(a) - .01, a]], taxi ? tonoAlto : undefined); }
+  // Techo con orilla redonda; parabrisas y medallón curvos.
+  const bordeT = fino ? [[1, orilla, 0], [1, orilla * .48, .02], [1, orilla * .24, .065]] : [[1, orilla, 0]], seccion = z => { const w = anchoT(z), l = bordeT.map(([, b, d]) => [w - d, techoY(z) - b]); for (const u of fino ? [.5, 0] : [0]) l.push([(w - .065) * u, techoY(z) - orilla * .24 * u * u]); return l; }, ns = seccion(ct).length, abre = k => k / (ns - 1);
+  const zt = (r, k) => { const u = 1 - abre(k); return mezclar(topeR - (topeR - (ct - .03)) * (1 - u * u), topeP + (cf + .03 - topeP) * (1 - u * u), r); }, tejas = fino ? 6 : 2, techoP = (r, k) => { const z = zt(r, k), [x, y] = seccion(z)[k]; return [x, y, z]; };
+  for (let r = 0; r < tejas; r++) for (let k = 1; k < ns; k++) par(P, [techoP((r + 1) / tejas, k), techoP((r + 1) / tejas, k - 1), techoP(r / tejas, k - 1), techoP(r / tejas, k)], tonoAlto);
+  const kv = fino ? 2 : 0, ventana = v => { // v = 1 parabrisas, -1 medallón. La columna exterior es el poste.
+    const cols = []; for (let k = 0; k < ns; k++) cols.push(k); const zb = u => v > 0 ? esquinaP + (cp + .03 - esquinaP) * (1 - u * u) : esquinaR + (cb - .01 - esquinaR) * (1 - u * u), wB = anchoB(v > 0 ? esquinaP : esquinaR), n = fino ? 4 : 1, sube = v < 0 && hueco ? .1 : v < 0 ? .05 : .03;
+    const p = (k, t) => { const alto = techoP(v > 0 ? 1 : 0, k), u = k <= kv ? 1 : 1 - (k - kv) / (ns - 1 - kv), x = k <= kv ? wB - .06 * (kv ? k / kv : 0) : (wB - .06) * u, z = k <= kv ? (v > 0 ? esquinaP : esquinaR) + v * .012 * k : zb(u), y = yBase(z) + (fino ? comba * (1 - u * u) : 0), f = fino ? Math.sin(Math.PI * t) * .028 : 0; const q = [mezclar(x, alto[0], t), mezclar(y, alto[1], t) + f * .6, mezclar(z, alto[2], t) + v * f * .8]; if (k > 1 || (k && !kv)) return q; const b = flanco((v > 0 ? zF : zR)(t), t); return k ? q.map((n, i) => (n + b[i]) / 2) : b; };
+    const filasV = fino ? [0, sube, .35, .7, .97, 1] : [0, 1];
+    for (let j = 1; j < filasV.length; j++) for (let k = 1; k < ns; k++) { const [a, b] = [filasV[j - 1], filasV[j]], marco = k <= kv || (fino && (j === 1 || j === filasV.length - 1)) || (v < 0 && e.ciego !== undefined), q = [p(k, a), p(k - 1, a), p(k - 1, b), p(k, b)]; par(marco ? P : V, v > 0 ? q : q.reverse(), marco ? tonoAlto : undefined); }
+    return p; };
+  ventana(1); const med = ventana(-1);
+  // Ventanillas sobre el costado, con postes negros en los autos recientes.
+  const grueso = e.pilar ?? {sedan: .3, hatchback: .4, suv: .3, pickup: .15, van: .13}[tipo], moderno = c < .6, d1 = fino ? .007 : .009;
+  { const ini = t => mezclar(esquinaP - .15, topeP - .1, t), fin = t => mezclar(esquinaR + grueso, topeR + grueso * .62, t), y0 = .035, y1 = .93, cortes = e.postes.filter(z => z > fin(.5) + .12 && z < ini(.5) - .3).sort((a, b) => b - a), bordes = [ini, ...cortes.flatMap(z => [t => z + .035 - .03 * t, t => z - .035 - .03 * t]), fin];
+    const paño = (a, b, T, color, d, n) => { const v = k => { const s = k / n; return [y0, ...(fino ? [.5] : []), y1].map(t => flanco(mezclar(a(t), b(t), s), t, d)); }; for (let k = 0; k < n; k++) { const [p, q] = [v(k), v(k + 1)]; for (let j = 1; j < p.length; j++) par(T, [p[j - 1], q[j - 1], q[j], p[j]], color); } };
+    for (let i = 0; i < bordes.length - 1; i++) { if (e.ciego !== undefined && i > 0) break; const vidrio = i % 2 === 0; if (vidrio) paño(bordes[i], bordes[i + 1], V, undefined, d1, fino ? 3 : 1); else if (moderno && fino) paño(bordes[i], bordes[i + 1], R, C.plastico, d1 - .002, 1); }
+    if (e.flotante) paño(fin, t => mezclar(esquinaR + .06, topeR + .05, t), R, C.techo, d1 - .001, 1);
+    if (fino) { const n = 6, a = ini(0), b = e.ciego !== undefined ? bordes[1](0) : fin(0); for (let k = 0; k < n; k++) { const z = mezclar(a, b, k / n), w = mezclar(a, b, (k + 1) / n); par(R, [flanco(z, 0, .011), flanco(w, 0, .011), flanco(w, .05, .011), flanco(z, .05, .011)], e.rejilla === 'marco' && !moderno === false ? C.cromo : C.plastico); } } }
+  if (e.barras) for (const s of [1, -1]) { const x = s * (anchoT((ct + cf) / 2) - .05), y = e.alto - .03; if (fino) R.caja(x - .016, x + .016, y + .03, y + .06, ct + .15, cf - .15, C.cromo); for (const z of fino ? [ct + .15, cf - .2] : []) R.caja(x - .016, x + .016, y - .03, y + .032, z, z + .06, C.cromo); }
+  // Espejos.
+  { const z = esquinaP - .1, y = yBase(z) + .1, x = anchoB(z) - .02; for (const s of [1, -1]) { const [a, b] = [s * x, s * (x + .2)]; P.caja(Math.min(a, b), Math.max(a, b), y - .055, y + (alta ? .1 : .07), z - .05, z + .05, e.defensa === 'negra' ? C.plastico : tonoBajo); } }
 
-  // ── Costado: juntas de puertas, manijas, estribo y molduras de los arcos ──
-  const placaLateral = (puntos, color, d) => { for (const s of [1, -1]) { const q = puntos.map(([z, y]) => [s * (ancho(z, y) + d), y, z]); if (s > 0) q.reverse(); for (let k = 2; k < q.length; k++) R.tri(q[0], q[k - 1], q[k], color); } };
-  const tramo = (z, ya, yb, w, color, d) => { const n = fino ? 4 : 2; for (let k = 0; k < n; k++) { const a = ya + (yb - ya) * k / n, b = ya + (yb - ya) * (k + 1) / n; placaLateral([[z - w, a], [z + w, a], [z + w, b], [z - w, b]], color, d); } };
-  for (const z of e.puertas) tramo(z, Math.max(piso(z) + .02, e.claro + .1), arriba(z) - .02, .007, C.junta, .004);
-  for (const z of e.puertas.slice(0, -1)) { const h = z + (e.puertas[1] - e.puertas[0]) * .16; placaLateral([[h, arriba(h) - .17], [h + .16, arriba(h) - .17], [h + .16, arriba(h) - .135], [h, arriba(h) - .135]], e.faldon ? C.plastico : C.cromo, .014); }
-  const [ea, eb] = [e.ejes[0] + arco, e.ejes[1] - arco]; for (let k = 0; k < 3; k++) { const a = ea + (eb - ea) * k / 3, b = ea + (eb - ea) * (k + 1) / 3, h = e.faldon ? .13 : .05; placaLateral([[a, e.claro - .01], [b, e.claro - .01], [b, e.claro + h], [a, e.claro + h]], C.plastico, .006); }
-  if (e.moldura) { const [a, b] = [ea + .04, eb - .04], h = (e.claro + arriba((a + b) / 2)) / 2 + .02; for (let k = 0; k < 4; k++) { const u = a + (b - a) * k / 4, v = a + (b - a) * (k + 1) / 4; placaLateral([[u, h], [v, h], [v, h + .065], [u, h + .065]], C.plastico, .014); } }
-  const ceja = e.faldon ? .06 : .018; for (const q of e.ejes) for (let k = 0; k < gajos; k++) { const p = (i, r) => { const a = i / gajos * Math.PI; return [q - Math.cos(a) * r, Math.max(e.claro, e.rueda + Math.sin(a) * r * .98)]; }; placaLateral([p(k, arco), p(k, arco + ceja), p(k + 1, arco + ceja), p(k + 1, arco)].reverse(), C.plastico, .007); }
+  // ── Costado ── juntas de puertas, manijas, estribo, molduras y arcos.
+  const costado = (z, y, d) => { const v = z > 0 ? 1 : -1; return punto(v, (v > 0 ? F : B).deZ(Math.abs(z)), y, d); }, placa = (pts, color, d, T = R) => { const q = pts.map(([z, y]) => costado(z, y, d)); par(T, q, color); };
+  if (fino) { for (const z of e.puertas) { const a = Math.max(piso(z) + .02, e.claro + .1), b = arriba(z) - hombro * .6; for (let k = 0; k < 4; k++) { const [p, q] = [mezclar(a, b, k / 4), mezclar(a, b, (k + 1) / 4)]; placa([[z + .006, p], [z - .006, p], [z - .006, q], [z + .006, q]], C.junta, .003); } }
+    for (const z of e.puertas.slice(0, -1)) { const h = z + (e.puertas[1] - e.puertas[0]) * .2, y = arriba(h) - .15; placa([[h + .15, y], [h, y], [h, y + .032], [h + .15, y + .032]], moderno && !taxi ? null : C.plastico, .016, moderno && !taxi ? P : R); } }
+  const [ea, eb] = [e.ejes[0] + arco, e.ejes[1] - arco]; { const h = e.faldon ? .13 : .045, n = fino ? 3 : 1; for (let k = 0; k < n; k++) { const a = mezclar(eb, ea, k / n), b = mezclar(eb, ea, (k + 1) / n); placa([[a, e.claro - .005], [b, e.claro - .005], [b, e.claro + h], [a, e.claro + h]], C.plastico, .008); } }
+  if (e.moldura) { const [a, b] = [eb - .04, ea + .04], h = (e.claro + arriba((a + b) / 2)) / 2 + .02, n = fino ? 4 : 1; for (let k = 0; k < n; k++) { const u = mezclar(a, b, k / n), v = mezclar(a, b, (k + 1) / n); placa([[u, h], [v, h], [v, h + .06], [u, h + .06]], C.plastico, .014); } }
+  { const g = fino ? 9 : 4, ceja = e.faldon ? .055 : .012; for (const q of e.ejes) for (let k = 0; k < g; k++) { const p = (i, r) => { const a = i / g * Math.PI; return [q + Math.cos(a) * r, Math.max(e.claro, e.rueda + Math.sin(a) * r * .97)]; }; if (fino || e.faldon) placa([p(k, arco), p(k + 1, arco), p(k + 1, arco + ceja), p(k, arco + ceja)].reverse(), C.plastico, .007);
+    if (fino) { const [a, b] = [p(k, arco), p(k + 1, arco)].map(([z, y]) => costado(z, y, 0)), w = A - .3; par(R, [a, b, [w, b[1], b[2]], [w, a[1], a[2]]].reverse(), C.bajo); } } }
 
-  // ── Frente y cola: láminas en coordenadas (x, y) apoyadas en la punta ──
-  const [yn, yc] = [arriba(M), arriba(-M)], profundidad = (s, x, y) => { const w = ancho(s * M, y), u = Math.min(1, Math.abs(x) / w), t = (y - piso(M)) / (arriba(s * M) - piso(M)); return s * (M + nariz(u, 1) * Math.min(1, .55 + Math.max(0, t) * 2) * (t > .9 ? Math.max(0, (1 - t) * 10) : 1)); };
-  const cara = (s, puntos, color, d = .012) => { const q = puntos.map(([x, y]) => [x, y, profundidad(s, x, y) + s * d]); if (s < 0) q.reverse(); for (let k = 2; k < q.length; k++) R.tri(q[0], q[k - 1], q[k], color); };
-  const panel = (s, x0, x1, ya, yb, color, d) => { const n = Math.max(1, Math.round((x1 - x0) / .3)); for (let k = 0; k < n; k++) { const a = x0 + (x1 - x0) * k / n, b = x0 + (x1 - x0) * (k + 1) / n; cara(s, [[a, ya], [b, ya], [b, yb], [a, yb]], color, d); } };
-  /** Trapecio centrado, partido en tramos para que siga la curva de la punta: semiancho abajo y arriba. */
-  const trapecio = (s, x0, x1, ya, yb, color, d) => { const n = fino ? 6 : 4, X = (i, j) => (x0 + (x1 - x0) * j / 2) * (2 * i / n - 1), Y = j => ya + (yb - ya) * j / 2; for (let i = 0; i < n; i++) for (let j = 0; j < 2; j++) cara(s, [[X(i, j), Y(j)], [X(i + 1, j), Y(j)], [X(i + 1, j + 1), Y(j + 1)], [X(i, j + 1), Y(j + 1)]], color, d); };
-  const wf = ancho(M, yn - .1), wt = ancho(-M, yc - .12), alta = tipo === 'pickup' || tipo === 'suv' || tipo === 'van';
-  // Defensas negras o cromadas, con vuelta por el costado.
-  const alturaDefensa = e.claro + (alta ? .34 : .3);
-  if (e.defensa) { const k = e.defensa === 'cromo' ? C.cromo : C.plastico, a = e.claro + (alta ? .12 : .08); panel(1, -wf * .97, wf * .97, a, alturaDefensa, k, .03); panel(-1, -wt * .97, wt * .97, a, alturaDefensa, k, .03);
-    for (const v of [1, -1]) { const u = v * (M - .005), w = v * (M - Math.min(.34, M - Math.abs(e.ejes[v > 0 ? 1 : 0]) - arco - .03)), q = [[u, a], [w, a], [w, alturaDefensa], [u, alturaDefensa]]; placaLateral(v > 0 ? q.reverse() : q, k, .014); } }
-  // Parrilla bajo la línea del cofre, según el estilo del diseño; toma de aire inferior y placa.
-  const [gw, gh, nb] = e.parrilla, gy = yn - gh, est = e.rejilla, gx = wf * gw, sup = yn - .055;
-  if (est !== 'lisa' && gh > .05) {
-    if (est === 'marco') trapecio(1, gx * .84 + .025, gx + .03, gy - .022, sup + .022, C.cromo, .008);
-    trapecio(1, gx * .84, gx, gy, sup, C.plastico, .011);
-    if (est === 'vertical') { const n = Math.max(6, Math.round(gx * 2 / .075)); for (let k = 1; k < n; k++) { const x = -gx * .86 + 2 * gx * .86 * k / n; cara(1, [[x - .007, gy + .012], [x + .007, gy + .012], [x + .007, sup - .012], [x - .007, sup - .012]], C.cromo, .016); } }
-    else if (est === 'panal') { const n = fino ? 9 : 4, h = sup - gy; for (let k = 1; k < 3 && fino; k++) panel(1, -gx * .84, gx * .84, gy + h * k / 3 - .003, gy + h * k / 3 + .003, C.rinOscuro, .015); for (let k = 1; k < n; k++) { const x = -gx * .84 + 2 * gx * .84 * k / n; cara(1, [[x - .003, gy + .01], [x + .003, gy + .01], [x + .003, sup - .01], [x - .003, sup - .01]], C.rinOscuro, .015); } }
-    else if (est === 'partida') { const y = (gy + sup) / 2 + .02; panel(1, -gx * 1.0, gx * 1.0, y - .028, y + .028, bajoTono ?? null, .016); }
-    else for (let k = 1; k <= nb; k++) { const y = sup - k * (sup - gy) / (nb + 1); panel(1, -gx * .9, gx * .9, y - .006, y + .006, est === 'marco' ? C.cromo : C.faroAro, .015); }
-  }
-  const tope = e.toma ? .26 : alta ? .2 : .155; if (!e.defensa) { trapecio(1, wf * (e.toma ? .78 : .5), wf * (e.toma ? .7 : .62), e.claro + .06, e.claro + tope, C.plastico, .012); panel(-1, -wt * .78, wt * .78, e.claro + .05, e.claro + .17, C.plastico, .01); }
-  { const y = e.defensa ? (e.claro + alturaDefensa) / 2 - .03 : Math.max(e.claro + .1, (gy + e.claro + tope) / 2 - .05); panel(1, -.17, .17, y, y + .1, C.placaBorde, .034); panel(1, -.16, .16, y + .008, y + .092, C.placa, .038); }
-  const pl = tipo === 'pickup' ? e.claro + .2 : e.refaccion ? e.claro + .1 : Math.max(e.defensa ? alturaDefensa + .03 : 0, (e.claro + yc) / 2 - .02); panel(-1, -.18, .18, pl, pl + .12, C.placaBorde, .034); panel(-1, -.168, .168, pl + .008, pl + .112, C.placa, .038);
-  // ── Luces ── cada estilo es un polígono apoyado en la punta; las que doblan siguen por el costado.
-  const elipse = (x, y, a, b, n = fino ? 12 : 7) => Array.from({length: n}, (_, k) => [x + Math.cos(k / n * 6.2832) * a, y + Math.sin(k / n * 6.2832) * b]), rect = (x0, x1, y0, y1) => [[x0, y0], [x1, y0], [x1, y1], [x0, y1]];
-  const luz = (v, puntos, color, d) => { for (const s of [1, -1]) { const q = puntos.map(([x, y]) => [s * x, y]); cara(v, s > 0 ? q : q.reverse(), color, d); } }, chica = (p, k = .86) => { const c = p.reduce((a, q) => [a[0] + q[0] / p.length, a[1] + q[1] / p.length], [0, 0]); return p.map(q => [c[0] + (q[0] - c[0]) * k, c[1] + (q[1] - c[1]) * k]); };
-  const vuelta = (z0, z1, [a0, b0], [a1, b1], color, d) => { const n = fino ? 4 : 2, y = (p, q, t) => p + (q - p) * t; for (let k = 0; k < n; k++) { const [t, u] = [k / n, (k + 1) / n], q = [[y(z0, z1, t), y(a0, a1, t)], [y(z0, z1, u), y(a0, a1, u)], [y(z0, z1, u), y(b0, b1, u)], [y(z0, z1, t), y(b0, b1, t)]]; placaLateral(z1 < z0 ? q.reverse() : q, color, d); } };
-  { const top = yn - .045, xi = Math.min(wf * .72, est === 'lisa' ? wf * .5 : gx + .035), xo = wf * .975, anchoF = xo - xi, F = e.faro, largoV = {rect: .1, cuadro: .2, almendra: .3, rasgado: .42, delgado: .34, gota: .4, alto: .12, doble: .08}[F] ?? 0;
-    const pon = (p, k = .88) => { luz(1, p, C.rinOscuro, .013); luz(1, chica(p, k), C.faro, .019); }, foco = (x, y, r) => { luz(1, elipse(x, y, r, r), C.cromo, .014); luz(1, elipse(x, y, r * .84, r * .84), C.faro, .02); };
-    let y0 = top - .12, y1 = top;
-    if (F === 'rect') { y0 = top - .125; pon(rect(xi, xo - .07, y0, y1), .93); luz(1, rect(xo - .065, xo, y0, y1), C.direccional, .016); }
-    else if (F === 'cuadro') { y0 = top - .17; const x0 = Math.max(xi, xo - .34); pon([[x0, y0 + .015], [xo, y0], [xo, y1], [x0 + .02, y1 - .005]], .9); }
-    else if (F === 'doble') { y0 = top - .14; const x0 = Math.max(xi, xo - .42), m = (x0 + xo) / 2; luz(1, rect(x0, xo, y0, y1), C.rinOscuro, .012); foco(x0 + (m - x0) * .5, (y0 + y1) / 2, .062); foco(m + (xo - m) * .46, (y0 + y1) / 2, .062); }
-    else if (F === 'redondo') { y0 = top - .19; foco(xo - .13, top - .095, .092); luz(1, elipse(Math.max(xi + .03, xo - .28), top - .1, .03, .03), C.direccional, .016); }
-    else if (F === 'redondo2') { y0 = top - .19; pon([[xo - .3, top - .15], [xo - .2, y0], [xo - .02, y0 + .02], [xo, top - .05], [xo - .06, y1], [xo - .24, y1 - .01]], .92); luz(1, elipse(xo - .12, top - .095, .055, .055), C.cromo, .024); }
-    else if (F === 'almendra') { y0 = top - .17; const x0 = Math.max(xi, xo - .38); pon([[x0, top - .09], [x0 + .1, top - .155], [xo - .08, y0], [xo, top - .12], [xo, top - .01], [xo - .12, y1 + .01], [x0 + .06, top - .035]], .88); luz(1, elipse(x0 + .13, top - .095, .042, .042), C.cromo, .024); }
-    else if (F === 'gota') { y0 = top - .19; const x0 = Math.max(xi, xo - .32); pon([[x0, y0 + .02], [x0 + .14, y0], [xo, top - .1], [xo, top + .015], [xo - .1, top - .01], [x0 + .03, top - .08]], .88); luz(1, elipse(x0 + .12, y0 + .07, .04, .04), C.cromo, .024); }
-    else if (F === 'alto') { y0 = top - .27; const x0 = Math.max(xi, xo - .2); pon(rect(x0, xo, y0, y1), .9); luz(1, rect(x0 + .02, xo - .02, y0 + .115, y0 + .14), C.rinOscuro, .022); }
-    else if (F === 'delgado') { y0 = top - .075; pon([[xi, top - .06], [xo, y0], [xo, top], [xi + .02, top - .012]], .9); const yb = Math.max(e.claro + .2, top - .27); luz(1, rect(xo - .17, xo - .05, yb, yb + .07), C.rinOscuro, .012); luz(1, rect(xo - .155, xo - .065, yb + .014, yb + .056), C.faro, .018); }
-    else { y0 = top - .13; pon([[xi, top - .085], [xo, y0], [xo, top + .005], [xi + .05, top - .03]], .88); }                                  // rasgado
-    if (!['delgado', 'alto', 'redondo', 'doble'].includes(F) && !e.defensa) luz(1, elipse(wf * .8, e.claro + .12, .045, .03, 8), C.faroAro, .016);
-    if (largoV) { const z1 = M - Math.min(largoV, M - e.ejes[1] - arco * .55), h = arriba(z1), sube = Math.min(h - .085, y1 + .05), cierra = ['rect', 'cuadro', 'alto'].includes(F) ? [y0 + .01, y1 - .005] : [sube - .035, sube]; vuelta(M - .005, z1, [y0, y1], cierra, C.rinOscuro, .009); vuelta(M - .005, z1 + .04, [y0 + .016, y1 - .014], [cierra[0] + .012, cierra[1] - .008], F === 'rect' ? C.direccional : C.faro, .014); } }
-  { const top = yc - .03, xo = wt * .985, T = e.trasera, base = Math.max(e.claro + .3, top - .6); let y0 = top - .2, dobla = .2, x0 = xo - .3; const roja = (p, d = .013) => { luz(-1, chica(p, 1.09), C.rinOscuro, d - .005); luz(-1, p, C.calavera, d); }, reversa = (p, c = C.faro) => luz(-1, p, c, .019);
-    if (T === 'ancha') { y0 = top - .15; x0 = xo - .4; dobla = .1; roja(rect(x0, xo, y0, top)); reversa(rect(x0 + .02, x0 + .13, y0 + .02, top - .02)); reversa(rect(xo - .1, xo - .015, y0 + .02, top - .02), C.direccional); }
-    else if (T === 'cuadro') { y0 = top - .21; x0 = xo - .27; roja(rect(x0, xo, y0, top)); reversa(rect(x0 + .03, xo - .08, y0 + .03, y0 + .075)); }
-    else if (T === 'triangulo') { y0 = top - .17; x0 = xo - .36; dobla = .3; roja([[x0, top - .02], [xo - .06, y0], [xo, y0 + .03], [xo, top], [x0 + .03, top]]); reversa([[xo - .19, top - .07], [xo - .08, top - .12], [xo - .06, top - .07]]); }
-    else if (T === 'vertical' || T === 'vertical2') { y0 = Math.max(base, top - (T === 'vertical' ? .38 : .3)); x0 = xo - (T === 'vertical' ? .15 : .19); dobla = .06; roja(rect(x0, xo, y0, top)); const h = top - y0; reversa(rect(x0 + .02, xo - .02, y0 + h * .34, y0 + h * .55)); if (T === 'vertical2') reversa(rect(x0 + .02, xo - .02, y0 + .02, y0 + h * .28), C.direccional); }
-    else if (T === 'alta') { y0 = Math.max(base, top - .2); x0 = xo - .2; dobla = .12; roja(rect(x0, xo, y0, top)); reversa(rect(x0 + .02, xo - .04, y0 + .02, y0 + .07)); lamina(R, [[cb - .012, arriba(cb) - .01], [cb + .13, arriba(cb) - .01], [cb + (ct - cb) * .62 + .1, yt(cb + (ct - cb) * .62)], [cb + (ct - cb) * .62 - .01, yt(cb + (ct - cb) * .62)]], C.calavera, .016); }
-    else if (T === 'redonda' || T === 'redonda2') { y0 = top - .2; dobla = 0; luz(-1, elipse(xo - .11, top - .105, .1, .1), C.rinOscuro, .012); roja(elipse(xo - .11, top - .105, .086, .086), .017); reversa(elipse(xo - .11, top - .105, .034, .034), T === 'redonda' ? C.faro : C.calavera); if (T === 'redonda2') { luz(-1, elipse(xo - .32, top - .105, .085, .085), C.rinOscuro, .012); roja(elipse(xo - .32, top - .105, .07, .07), .017); } }
-    else if (T === 'delgada') { y0 = top - .11; x0 = xo - .42; dobla = .26; roja([[x0, top - .075], [xo, y0], [xo, top], [x0 + .02, top - .015]]); reversa(rect(xo - .2, xo - .08, y0 + .035, y0 + .055)); }
-    else if (T === 'barra') { y0 = top - .1; dobla = .2; panel(-1, -xo, xo, top - .055, top - .02, C.calavera, .015); roja(rect(xo - .24, xo, y0, top), .013); reversa(rect(xo - .16, xo - .05, y0 + .02, y0 + .04)); }
-    else if (T === 'ele') { y0 = top - .22; dobla = .22; roja(rect(xo - .13, xo, y0, top)); roja([[xo - .38, top - .075], [xo - .12, top - .1], [xo - .12, top], [xo - .36, top - .01]]); reversa(rect(xo - .27, xo - .16, top - .07, top - .035)); }
-    else if (T === 'ce') { y0 = Math.max(base, top - .25); dobla = .16; x0 = xo - .24; roja([[x0, top - .06], [xo, top - .075], [xo, top], [x0 + .02, top]]); roja(rect(xo - .085, xo, y0, top)); roja([[x0 + .05, y0], [xo, y0], [xo, y0 + .07], [x0 + .03, y0 + .06]]); reversa(rect(x0 + .06, xo - .1, y0 + .085, y0 + .13)); }
-    else { y0 = top - .2; x0 = xo - .3; dobla = .26; roja([[x0, top - .07], [x0 + .1, top - .16], [xo - .05, y0], [xo, y0 + .05], [xo, top], [x0 + .08, top]]); reversa(elipse(x0 + .13, top - .085, .04, .03, 8)); }                                  // gota
-    if (dobla) { const z1 = -M + Math.min(dobla, M + e.ejes[0] - arco * .75, e.caja ? .07 : 1), h = arriba(z1); vuelta(-M + .005, z1, [y0, top], [Math.max(y0 + (top - y0) * .25, h - .2), h - .035], C.calavera, .01); } }
-  // Detalles: alerón, llanta de refacción atrás.
-  if (e.aleron) { if (tipo === 'sedan') { const y = arriba(-M + .16); for (const s of [1, -1]) P.caja(s * A * .55 - .03, s * A * .55 + .03, y, y + .13, -M + .1, -M + .22); P.caja(-A * .78, A * .78, y + .13, y + .16, -M + .03, -M + .26); } else P.caja(-A * .66, A * .66, e.alto - .05, e.alto - .015, ct - .24, ct + .02, altoTono); }
-  if (e.refaccion) { const r = e.rueda * .84, n = fino ? 16 : 9, y = e.claro + .36 + r, z = -M - .07, f = (i, q, d) => { const a = i / n * 6.2832; return [Math.cos(a) * q, y + Math.sin(a) * q, z - d]; }; for (let k = 0; k < n; k++) { R.cuad(f(k, r, 0), f(k, r, .15), f(k + 1, r, .15), f(k + 1, r, 0), C.llanta); R.cuad(f(k, r, .15), f(k, r * .6, .16), f(k + 1, r * .6, .16), f(k + 1, r, .15), C.llanta); R.tri(f(k, r * .6, .16), [0, y, z - .13], f(k + 1, r * .6, .16), k % 3 ? C.rin : C.rinOscuro); } R.caja(-.12, .12, y - .1, y + .1, -M - .08, -M + .02, C.plastico); }
+  if (e.salpicaderas) { const g = fino ? 10 : 5; for (const q of e.ejes) for (let k = 0; k < g; k++) { const p = (i, r, d) => { const a = -.12 + (Math.PI + .24) * i / g; return costado(q + Math.cos(a) * r, Math.max(e.claro + .02, e.rueda + Math.sin(a) * r), d); }; for (const [r0, d0, r1, d1] of [[arco - .01, .05, arco + .04, .1], [arco + .04, .1, arco + .13, .085], [arco + .13, .085, arco + .2, -.01]].slice(fino ? 0 : 1)) par(P, [p(k, r0, d0), p(k + 1, r0, d0), p(k + 1, r1, d1), p(k, r1, d1)].reverse()); }
+    placa([[eb + .02, e.claro + .02], [ea - .02, e.claro + .02], [ea - .02, e.claro + .06], [eb + .02, e.claro + .06]], C.plastico, .1); par(R, [costado(eb + .02, e.claro + .06, .1), costado(ea - .02, e.claro + .06, .1), costado(ea - .02, e.claro + .06, 0), costado(eb + .02, e.claro + .06, 0)], C.plastico); }
+
+  // ── Frente y cola ── cintas que siguen la curva de la punta. s0..s1 = recorrido desde el centro; bajo y alto = distancia bajo el filo del cofre o de la cajuela.
+  const filo = (v, q) => arriba(zDe(v, q)), nq = fino ? 5 : 2, cinta = (v, forma, color, d, T = R, tramo = .11) => { for (let i = 1; i < forma.length; i++) { const [a, b] = [forma[i - 1], forma[i]], n = Math.max(1, Math.round((b[0] - a[0]) / (fino ? tramo : .4))), f = k => { const t = k / n, q = mezclar(a[0], b[0], t); return [punto(v, q, mezclar(a[1], b[1], t), d), punto(v, q, mezclar(a[2], b[2], t), d)]; }; for (let k = 0; k < n; k++) { const [p, r] = [f(k), f(k + 1)], q = [p[0], r[0], r[1], p[1]]; par(T, v > 0 ? q : q.reverse(), color); } } };
+  const colgada = (v, forma) => forma.map(([q, bajo, alto]) => [q, filo(v, q) - bajo, filo(v, q) - alto]), encoge = (forma, k) => { const q0 = forma[0][0], q1 = forma.at(-1)[0], m = (q0 + q1) / 2, B0 = forma.map(f => [f[0], f[1]]), A0 = forma.map(f => [f[0], f[2]]), g = Math.max(...forma.map(f => f[2] - f[1])) * (1 - k) / 2; return forma.map(([q]) => { const x = m + (q - m) * k, y = k < 1 ? x : q, a = interpolar(B0, y) + g, b = interpolar(A0, y) - g; return b > a || k > 1 ? [x, a, b] : [x, (a + b) / 2, (a + b) / 2]; }); };
+  const topF = F.deZ(e.ejes[1] + arco + .015), topB = B.deZ(-e.ejes[0] + arco + .015), yn = arriba(M), yc = arriba(-M), eF = F.esquina, eB = B.esquina, base = e.claro + .02;
+  const altoD = e.claro + (alta ? .33 : .29);
+  if (e.defensa) { const k = e.defensa === 'cromo' ? C.cromo : C.plastico, a = e.claro + (alta ? .1 : .06); for (const [v, t] of [[1, topF], [-1, topB]]) { cinta(v, [[0, a, altoD], [t, a, altoD]], k, .035); if (fino) { const n = 6; for (let i = 0; i < n; i++) { const [p, q] = [t * i / n, t * (i + 1) / n], w = [punto(v, p, altoD, .035), punto(v, q, altoD, .035), punto(v, q, altoD), punto(v, p, altoD)]; par(R, v > 0 ? w : w.reverse(), k); } } } }
+  else { cinta(1, [[0, base, base + .05], [eF, base, base + .04]], C.plastico, .008); cinta(-1, [[0, base, base + .13], [eB * .85, base, base + .1]], C.plastico, .008); }
+  const [gw, gh, nb] = e.parrilla, rej = e.rejilla, gq = A * gw, gs = yn - .055, gy = yn - gh;
+  if (rej !== 'lisa' && gh > .05) {
+    if (rej === 'marco' && fino) cinta(1, [[0, gy - .022, gs + .02], [gq * .86, gy - .022, gs + .02], [gq + .03, gs - .02, gs + .02]], C.cromo, .006);
+    cinta(1, [[0, gy, gs], [gq * .86, gy, gs], [gq, gs - .03, gs]], C.plastico, .01, R, .07);
+    if (fino) { if (rej === 'vertical') { const n = Math.max(3, Math.round(gq / .075)); for (let k = 0; k < n; k++) { const q = gq * .86 * (k + .5) / n; cinta(1, [[q - .007, gy + .012, gs - .012], [q + .007, gy + .012, gs - .012]], C.cromo, .015); } }
+      else if (rej === 'panal') { for (let k = 1; k < 4; k++) { const y = mezclar(gy, gs, k / 4); cinta(1, [[0, y - .003, y + .003], [gq * .85, y - .003, y + .003]], C.rinOscuro, .014); } for (let k = 0; k < 5; k++) { const q = gq * .85 * (k + .5) / 5; cinta(1, [[q - .003, gy, gs], [q + .003, gy, gs]], C.rinOscuro, .014); } }
+      else if (rej === 'partida') { const y = (gy + gs) / 2 + .02; cinta(1, [[0, y - .026, y + .026], [gq * .97, y - .026, y + .026]], taxi ? tonoBajo : null, .016, P); }
+      else for (let k = 1; k <= nb; k++) { const y = gs - k * (gs - gy) / (nb + 1); cinta(1, [[0, y - .006, y + .006], [gq * .84, y - .006, y + .006]], rej === 'marco' ? C.cromo : C.faroAro, .015); } } }
+  if (!e.defensa) { const a = e.claro + .09, b = Math.min(gy - .04, e.claro + (e.toma ? .27 : alta ? .24 : .2)); if (b - a > .03) { cinta(1, [[0, a, b], [gq * .8, a, b], [gq * 1.05, a, b - .03]], C.plastico, .01, R, .07); if (fino) cinta(1, [[eF * .82, a + .01, b - .01], [eF * .96, a + .01, b]], C.plastico, .01); if (fino && e.niebla !== false) cinta(1, [[eF * .855, a + .035, a + .085], [eF * .925, a + .035, a + .085]], C.faro, .016); } }
+  if (fino) { const y = e.defensa ? (e.claro + altoD) / 2 - .02 : Math.max(e.claro + .1, gy - .13), d = e.defensa ? .045 : .02; cinta(1, [[0, y, y + .1], [.15, y, y + .1]], C.placa, d); }
+  { const h = tipo === 'pickup' ? e.claro + .19 : e.refaccion ? e.claro + .1 : Math.max(e.defensa ? altoD + .03 : 0, (e.claro + yc) / 2 - .02); if (fino) cinta(-1, [[0, h - .012, h + .122], [.18, h - .012, h + .122]], C.placaBorde, .008); cinta(-1, [[0, h, h + .11], [.165, h, h + .11]], C.placa, .014); }
+
+  // ── Luces ──
+  { const T = e.faro, qi = Math.max(gq + .02, eF - .4), lente = (forma, k = .87) => { const f = colgada(1, forma); cinta(1, f, C.rinOscuro, .008, R, .055); cinta(1, fino ? encoge(f, k) : f, C.faro, fino ? .016 : .012, R, .055); }, foco = (q, b, r, color = C.faro) => { const n = fino ? 8 : 4, l = []; for (let k = 0; k <= n; k++) { const x = -1 + 2 * k / n, h = Math.sqrt(1 - x * x); l.push([q + x * r, b + h * r, b - h * r]); } const f = colgada(1, l); if (fino) cinta(1, encoge(f, 1.16), C.cromo, .009); cinta(1, f, color, .016); };
+    const x0 = (w, ext = 0) => [Math.max(gq + .015, eF + .05 - w), eF + ext], naranja = (a, b, bajo, alto) => cinta(1, colgada(1, [[a, bajo, alto], [b, bajo, alto]]), C.direccional, .017);
+    if (T === 'rect') { const [a, b] = x0(.44, .02); lente([[a, .17, .045], [b - .09, .17, .045]], .93); naranja(b - .085, b + .03, .17, .045); }
+    else if (T === 'cuadro') { const [a, b] = x0(.36, .06); lente([[a, .2, .04], [b, .21, .04]], .9); }
+    else if (T === 'doble') { const [a, b] = x0(.42, -.02); cinta(1, colgada(1, [[a, .19, .035], [b, .19, .035]]), C.rinOscuro, .008); foco(a + (b - a) * .26, .112, .062); foco(a + (b - a) * .74, .112, .062); }
+    else if (T === 'redondo') { foco(eF - .15, .14, .095); if (fino) foco(eF - .02 + .03, .2, .028, C.direccional); }
+    else if (T === 'redondo2') { const [a, b] = x0(.33, .08); lente([[a, .17, .09], [a + .09, .23, .035], [b - .1, .23, .015], [b, .15, .02]], .92); if (fino) foco(eF - .08, .125, .055); }
+    else if (T === 'almendra') { const [a, b] = x0(.4, .2); lente([[a, .13, .08], [a + .12, .19, .045], [eF - .02, .2, .015], [b, .1, .03]], .88); if (fino) foco(eF - .14, .12, .042, C.cromo); }
+    else if (T === 'gota') { const [a, b] = x0(.34, .3); lente([[a, .2, .13], [a + .12, .225, .07], [eF, .185, .025], [b, .11, .03]], .88); if (fino) foco(eF - .15, .145, .042, C.cromo); }
+    else if (T === 'alto') { const [a, b] = x0(.24, .05); lente([[a, .33, .045], [b, .33, .045]], .9); if (fino) cinta(1, colgada(1, [[a + .02, .2, .175], [b - .02, .2, .175]]), C.rinOscuro, .017); }
+    else if (T === 'delgado') { const [a, b] = x0(.5, .24); lente([[a, .115, .085], [eF - .08, .14, .045], [b, .075, .035]], .9); if (fino) cinta(1, colgada(1, [[a + .03, .098, .088], [eF, .07, .055]]), C.placa, .018); }
+    else if (T === 'partido') { const [a, b] = x0(.42, .12); lente([[a, .075, .045], [b, .07, .03]], .9); const y = Math.min(.36, yn - e.claro - .2); lente([[eF - .2, y, y - .13], [eF + .02, y, y - .15]], .88); }
+    else { const [a, b] = x0(.46, .3); lente([[a, .12, .08], [a + .16, .17, .06], [eF, .17, .03], [b, .06, .03]], .88); if (fino) foco(eF - .16, .11, .035, C.cromo); } }
+  { const T = e.trasera, roja = f => { const g = colgada(-1, f); if (fino) cinta(-1, encoge(g, 1.07), C.rinOscuro, .007, R, .07); cinta(-1, g, C.calavera, .015, R, .07); }, clara = (f, color = C.faro) => { if (fino) cinta(-1, colgada(-1, f), color, .02); }, q = eB, maxA = yc - e.claro - .3, h = v => Math.min(v, maxA);
+    if (T === 'ancha') { roja([[q - .42, .19, .05], [q + .06, .19, .05]]); clara([[q - .4, .18, .06], [q - .3, .18, .06]]); clara([[q - .1, .18, .06], [q + .01, .18, .06]], C.direccional); }
+    else if (T === 'cuadro') { roja([[q - .28, h(.27), .045], [q + .16, h(.25), .05]]); clara([[q - .25, h(.27) - .02, h(.27) - .075], [q - .04, h(.27) - .02, h(.27) - .075]]); }
+    else if (T === 'triangulo') { roja([[q - .4, .11, .05], [q - .08, .23, .045], [q + .24, .12, .05]]); clara([[q - .26, .125, .09], [q - .1, .17, .09]]); }
+    else if (T === 'vertical' || T === 'vertical2') { const a = h(T === 'vertical' ? .42 : .34); roja([[q - .15, a, .04], [q + .05, a, .04]]); clara([[q - .13, a * .7, a * .5], [q + .03, a * .7, a * .5]]); if (T === 'vertical2') clara([[q - .13, a - .02, a * .76], [q + .03, a - .02, a * .76]], C.direccional); }
+    else if (T === 'alta') { roja([[q - .18, h(.24), .04], [q + .1, h(.2), .04]]); clara([[q - .15, h(.24) - .02, h(.24) - .07], [q, h(.24) - .02, h(.24) - .07]]); const f = (k, t, d) => { const p = med(k, t); return [p[0] + d, p[1], p[2] - d]; }, g = fino ? 1 : 0; for (let j = 0; j < 2; j++) { const [a, b] = [.02 + j * .3, .32 + j * .3]; if (fino) par(R, [f(2, a, .008), f(0, a, .008), f(0, b, .008), f(2, b, .008)].reverse(), C.calavera); } }
+    else if (T === 'redonda' || T === 'redonda2') { const ojo = (qq, r) => { const l = [], n = fino ? 8 : 4; for (let k = 0; k <= n; k++) { const x = -1 + 2 * k / n, y = Math.sqrt(1 - x * x) * r; l.push([qq + x * r, .16 + y, .16 - y]); } return l; }; roja(ojo(q - .06, .095)); clara(ojo(q - .06, .034)); if (T === 'redonda2') { roja(ojo(q - .28, .08)); } }
+    else if (T === 'delgada') { roja([[q - .42, .1, .07], [q, .15, .045], [q + .28, .11, .055]]); clara([[q - .24, .115, .095], [q - .08, .125, .1]]); }
+    else if (T === 'barra') { roja([[0, .085, .055], [q - .22, .085, .055], [q - .2, .14, .04], [q + .2, .11, .045]]); clara([[q - .16, .125, .1], [q - .03, .125, .1]]); }
+    else if (T === 'ele') { roja([[q - .4, .11, .045], [q - .13, .115, .045], [q - .12, h(.27), .045], [q + .12, h(.24), .05]]); clara([[q - .3, .1, .065], [q - .16, .1, .065]]); }
+    else if (T === 'ce') { const a = h(.29); roja([[q - .24, a, a - .07], [q - .04, a, a - .06]]); roja([[q - .24, .11, .045], [q - .04, .105, .045]]); roja([[q - .04, a, .045], [q + .12, a - .03, .055]]); clara([[q - .2, a - .085, .125], [q - .06, a - .085, .125]]); }
+    else { roja([[q - .34, .12, .07], [q - .16, .22, .045], [q + .04, .24, .04], [q + .28, .13, .05]]); clara([[q - .16, .16, .1], [q - .02, .16, .1]]); } }                 // gota
+  // ── Detalles ── alerón, refacción, copete y rótulos del taxi.
+  if (e.aleron) { if (tipo === 'sedan') { const y = arriba(-M + .2) + .01; for (const s of [1, -1]) P.caja(s * A * .55 - .025, s * A * .55 + .025, y, y + .12, -M + .12, -M + .2); P.caja(-A * .76, A * .76, y + .12, y + .145, -M + .05, -M + .25); } else P.caja(-A * .62, A * .62, e.alto - .075, e.alto - .04, ct - .2, ct + .03, tonoAlto); }
+  if (e.refaccion) { const r = e.rueda * .84, n = fino ? 16 : 8, y = e.claro + .36 + r, z = -M - .07, f = (i, q, d) => { const a = i / n * 6.2832; return [Math.cos(a) * q, y + Math.sin(a) * q, z - d]; }; for (let k = 0; k < n; k++) { R.cuad(f(k, r, 0), f(k, r, .15), f(k + 1, r, .15), f(k + 1, r, 0), C.llanta); R.cuad(f(k, r, .15), f(k, r * .6, .16), f(k + 1, r * .6, .16), f(k + 1, r, .15), C.llanta); R.tri(f(k, r * .6, .16), [0, y, z - .13], f(k + 1, r * .6, .16), k % 3 ? C.rin : C.rinOscuro); } R.caja(-.12, .12, y - .1, y + .1, -M - .08, -M + .02, C.plastico); }
+  if (taxi) { const y = e.alto, z = (cf + ct) / 2 + .15, a = .33, t = fino ? .02 : 0; R.caja(-a, a, y - .01, y + .025, z - .075, z + .075, C.plastico); const h = .15, q = (x, yy, zz) => [x, y + .025 + yy, z + zz]; for (const s of [1, -1]) { const w = [q(-a, 0, s * .07), q(a, 0, s * .07), q(a - .03, h, s * .03), q(-a + .03, h, s * .03)]; R.cuad(...(s > 0 ? w : w.reverse()), C.copete); } par(R, [q(a, 0, .07), q(a, 0, -.07), q(a - .03, h, -.03), q(a - .03, h, .03)], C.copete); R.cuad(q(-a + .03, h, .03), q(a - .03, h, .03), q(a - .03, h, -.03), q(-a + .03, h, -.03), C.copete);
+    if (fino) { /** Letras de trazo: pos(u, v) lleva la cuadrícula del rótulo a la superficie. */
+      const rotulo = (texto, alto, pos, color) => { const g = alto / 4, an = g * 2.1, paso = an + g * 1.25, total = texto.length * paso - g * 1.25, tr = g * .36; [...texto].forEach((l, i) => { for (const [x0, y0, x1, y1] of LETRAS[l]) { const a = [i * paso - total / 2 + x0 / 2 * an, y0 * g], b = [i * paso - total / 2 + x1 / 2 * an, y1 * g], n = Math.hypot(b[0] - a[0], b[1] - a[1]), nx = -(b[1] - a[1]) / n * tr, ny = (b[0] - a[0]) / n * tr, q = [[a[0] - nx, a[1] - ny], [b[0] - nx, b[1] - ny], [b[0] + nx, b[1] + ny], [a[0] + nx, a[1] + ny]].map(([u, v]) => pos(u, v)); R.cuad(...q, color); } }); };
+      const [p0, p1, p2] = e.puertas, yl = arriba((p0 + p2) / 2) - .2 - .19; for (const s of [1, -1]) for (const [t, zc, h] of [['TAXI', (p1 + p2) / 2, .13], ['CDMX', (p0 + p1) / 2 + .06, .115]]) rotulo(t, h, (u, v) => { const [x, yy, zz] = costado(zc - s * u, yl + v, .006); return [s * x, yy, zz]; }, C.techo);
+      for (const s of [1, -1]) rotulo('TAXI', .085, (u, v) => { const k = (.033 + v) / h; return [s * u, y + .025 + .033 + v, z + s * (.07 - .04 * k + .004)]; }, C.techo);
+      const z0 = (cp + M) / 2 - .12, enTapa = (x, z) => arriba(z) + comba * (1 - (x / A) ** 2) + .006; rotulo('CDMX', .2, (u, v) => { const z = z0 - v; return [u, enTapa(u, z), z]; }, C.placa); if (tipo === 'sedan') rotulo('CDMX', .12, (u, v) => { const z = -M + .1 + v; return [-u, enTapa(u, z), z]; }, C.placa); } }
 
   // ── Bajos y ruedas ──
-  R.caja(-A * .74, A * .74, e.claro - .06, e.claro + .3, -M * .93, M * .93, C.bajo);
-  const seg = fino ? 20 : 10, an = tipo === 'pickup' ? .24 : .2;
+  R.caja(-A + .28, A - .28, e.claro - .04, e.claro + .46, -M + .22, M - .5, C.bajo); R.caja(-A + .07, A - .07, e.claro - .01, e.claro + .05, e.ejes[0] + arco, e.ejes[1] - arco, C.bajo);
+  const seg = fino ? 18 : 8, an = tipo === 'pickup' ? .24 : .2;
   for (const q of e.ejes) for (const s of [1, -1]) { const xo = s * (A * .985), xi = xo - s * an, r = e.rueda, p = (k, rr, x) => { const a = k / seg * 2 * Math.PI; return [x, r + Math.sin(a) * rr, q + Math.cos(a) * rr]; };
     for (let k = 0; k < seg; k++) { const tri = (a, b, c, d, color) => R.cuad(...(s > 0 ? [a, b, c, d] : [d, c, b, a]), color);
       tri(p(k + 1, r, xi), p(k, r, xi), p(k, r, xo), p(k + 1, r, xo), C.llanta); tri(p(k + 1, r, xo), p(k, r, xo), p(k, r * .66, xo + s * .006), p(k + 1, r * .66, xo + s * .006), C.llanta);
@@ -203,7 +219,16 @@ export function tallerDeCarros() {
     s.fragmentShader = 'varying float vAcabado;\n' + s.fragmentShader.replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\n if (vAcabado > 1.5 && vAcabado < 2.5) roughnessFactor = 0.14; else if (vAcabado > 0.5) roughnessFactor = 0.32;').replace('#include <metalnessmap_fragment>', '#include <metalnessmap_fragment>\n if (vAcabado > 0.5) metalnessFactor = 0.22;');
   };
   mat.customProgramCacheKey = () => 'auto-escom';
-  /** Una malla instanciada por diseño. nombre: prefijo. fino = false usa la geometría ligera. */
-  const malla = (tipo, cupo, nombre, fino = true) => { const m = new THREE.InstancedMesh(pedir(tipo, fino), mat, cupo); m.name = `${nombre}_${tipo}`; m.userData.tipo = tipo; m.castShadow = m.receiveShadow = true; m.frustumCulled = false; return m; };
-  return guardado = {malla, mat, geometria: pedir};
+  /** Junta autos quietos en una sola geometría: [{tipo, matriz, color}]. Así un estacionamiento entero cuesta una llamada de dibujo. */
+  const unir = (autos, fino = false) => {
+    const gs = autos.map(a => pedir(a.tipo, fino)), v = gs.reduce((s, g) => s + g.attributes.position.count, 0), pos = new Float32Array(v * 3), nor = new Float32Array(v * 3), col = new Float32Array(v * 3), aca = new Float32Array(v), idx = new Uint32Array(gs.reduce((s, g) => s + g.index.count, 0)); let a = 0, b = 0;
+    autos.forEach(({matriz, color}, n) => { const g = gs[n], m = matriz.elements, P = g.attributes.position.array, N = g.attributes.normal.array, K = g.attributes.color.array, A = g.attributes.acabado.array, e = 1 / Math.hypot(m[0], m[1], m[2]);
+      for (let i = 0, k = a * 3; i < A.length; i++, k += 3) { const j = i * 3, [x, y, z, p, q, r] = [P[j], P[j + 1], P[j + 2], N[j], N[j + 1], N[j + 2]], t = A[i] === 1;
+        pos[k] = m[0] * x + m[4] * y + m[8] * z + m[12]; pos[k + 1] = m[1] * x + m[5] * y + m[9] * z + m[13]; pos[k + 2] = m[2] * x + m[6] * y + m[10] * z + m[14];
+        nor[k] = (m[0] * p + m[4] * q + m[8] * r) * e; nor[k + 1] = (m[1] * p + m[5] * q + m[9] * r) * e; nor[k + 2] = (m[2] * p + m[6] * q + m[10] * r) * e;
+        col[k] = K[j] * (t ? color.r : 1); col[k + 1] = K[j + 1] * (t ? color.g : 1); col[k + 2] = K[j + 2] * (t ? color.b : 1); aca[a + i] = A[i]; }
+      const I = g.index.array; for (let i = 0; i < I.length; i++) idx[b + i] = I[i] + a; a += A.length; b += I.length; });
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.BufferAttribute(nor, 3)); g.setAttribute('color', new THREE.BufferAttribute(col, 3)); g.setAttribute('acabado', new THREE.BufferAttribute(aca, 1)); g.setIndex(new THREE.BufferAttribute(idx, 1)); g.computeBoundingSphere(); return g;
+  };
+  return guardado = {mat, geometria: pedir, unir};
 }

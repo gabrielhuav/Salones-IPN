@@ -9,7 +9,7 @@ import {CATALOGO, tipoAlAzar, pinturaDe, MEZCLA_AVENIDA} from 'catalogo-carros';
 import {crearSimulacion, SEMAFOROS, luz, CUPO, PASO_TROLEBUS} from 'trafico-escom';
 import {crearMetro} from 'transporte-visor';
 
-const CERCA = 75;
+const CERCA = 55;
 const PIEL = ['#c99a78', '#b98562', '#a8734f', '#d6ab8b', '#96643f'], ROPA = ['#3d4a5c', '#7b2f33', '#2f4f46', '#c9c5bb', '#4a5d7a', '#93744f', '#1f2328', '#a8483e', '#d8d4cc', '#5d6f52'], PANTALON = ['#27303d', '#1d1f24', '#3a4658', '#5b5142', '#2d3a4f'], MOCHILA = ['#1c1d20', '#2b3340', '#5a2326', '#33402f'];
 const de = (l, u) => l[Math.floor(u * l.length) % l.length];
 
