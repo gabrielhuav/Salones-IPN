@@ -287,3 +287,13 @@ Petición de Gabriel: revisar cada escuela del IPN en 100 zonas, con más zonas 
 - **Exportación.** `campus-escom/exportar-nodo.mjs` genera los GLB, los planos y capturas sin navegador.
 - **Apps.** Android toma los mismos archivos. No se probó en teléfono.
 - **Alcance en Salones UAM:** ninguno. De ahí sólo se tomó el método.
+
+## Metodología XYZ + Edge + Google Maps (Fase 1: 32 bases + ESCOM y Zacatenco) · 30 de diciembre de 2026
+
+Petición de Gabriel: implementar en Salones IPN la nueva metodología de revisión por zonas XYZ con Google Maps y Microsoft Edge de Salones UAM (`navegacion-uam-equipo-00`, rama `trabajo/revision-2500-zonas`) y dejar todo verificado para la app móvil (manteniendo los carros/tráfico animados de ESCOM sólo en web).
+
+- **Herramientas portadas (`revision-100-zonas/`):** `geometria_xyz.py` (triangulación pura para polígonos convexos y cóncavos, recorte exacto en Mercator web, teselas `z=21`, huecos y plan de rejilla) y `cotejo_xyz.py` (soportando las 32 escuelas: `maqueta.json`, `campus_editado.json` y `trazo.mjs` de UPIIP/UPIIT).
+- **Auditoría de texturas/copyright sobre `f5a79b1`:** 0 de los 32 `.glb` y `Zacatenco_IPN.glb` tienen texturas vacías (`nonTrans == 0`), y 0 de los 32 `plano_2d.png` perdieron las marcas interiores.
+- **Fase 1 al 100.0000 % (`Mapa` y `Satélite`, zoom 21, `1707×906`, sin guardar imágenes de Maps en el repo):** **382 capturas** reales en Microsoft Edge (perfil efímero por escuela, 0 bloqueos/CAPTCHAs) para `ESC` (48), `EMZ` (84), `EQE` (50), `EIT` (12), `EFM` (40), `EIA` (74), `ENZ` (68) y `UPM` (6), con `encuadres-xyz.csv`, `zonas-xyz.csv` y `hallazgos-xyz.md` por escuela. Las otras 24 escuelas ya tienen su `zonas-xyz.csv` base validado (4,206 zonas totales).
+- **Hallazgos sin modificar huellas base:** registrados en `hallazgos-xyz.md` de cada escuela; no se revirtió ningún cambio aprobado de PRs #26–#33 (explanada de ESCOM, estacionamiento lleno, rejas IPN, Trolebús/Metro, tráfico web sólo en navegador).
+- **Alcance en Salones UAM:** ninguno (no se modificó su repositorio). `geometria_xyz.py` y `cotejo_xyz.py` generalizan su cotejo XYZ a polígonos cóncavos y múltiples estados.

@@ -242,3 +242,29 @@ Resuelto con la palabra de Gabriel el 29 de diciembre de 2026: el puente del Edi
 - UPIIP: fachadas del conjunto sur, sin foto; siguen marcadas como supuestas.
 - UPIIT: contorno del edificio nororiente, alturas, y la huella de Gobierno, que sale unos 7 m al oriente de la imagen.
 - Estos tres planteles tienen motor propio: `malla.mjs` los lee con `modelo(carpeta)`, que da la misma forma que `maqueta.json`.
+
+## Cotejo XYZ con Microsoft Edge y Google Maps a zoom 21 (30 de diciembre de 2026)
+
+Portado de Salones UAM (`docs/revision-2500/azc/cotejo_xyz.py` y `streetview_barrido.py`) sobre las mallas de `revision-100-zonas/<cod>/malla.json` (4,206 zonas en 32 escuelas):
+
+- **`revision-100-zonas/geometria_xyz.py`**: triangulación pura en Python (polígonos simples convexos y cóncavos), recorte exacto en Web Mercator, proyección afín `georreferencia.json` (`< 1e-6 px`), teselas `z=21`, agrupación de huecos y cálculo de rejilla mínima (`--planear`).
+- **`revision-100-zonas/cotejo_xyz.py`**: genera/verifica `zonas-xyz.csv` y `encuadres-xyz.csv` (capas `Mapa` y `Satélite`, ventana `1707×906`, márgenes `126,80,114,112`, sin guardar imágenes de Maps en el repositorio).
+  - `python -B revision-100-zonas/cotejo_xyz.py --todas` verifica las 32 escuelas.
+  - `python -B revision-100-zonas/cotejo_xyz.py --escuela ESC --planear` calcula los encuadres necesarios.
+  - `python -B revision-100-zonas/cotejo_xyz.py --escuela ESC --avance` reporta cobertura y huecos exactos en m².
+
+### Fase 1 completada (100.0000 % en `Mapa` y `Satélite`)
+
+| Escuela | Código | `Mapa` | `Satélite` | Zonas | Cobertura | Hallazgos |
+|---|---|---:|---:|---:|---|---|
+| ESCOM | `ESC` | 24 | 24 | 130 | **100.0000 %** | `revision-100-zonas/esc/hallazgos-xyz.md` |
+| ESIME Zacatenco | `EMZ` | 42 | 42 | 121 | **100.0000 %** | `revision-100-zonas/emz/hallazgos-xyz.md` |
+| ESIQIE | `EQE` | 25 | 25 | 127 | **100.0000 %** | `revision-100-zonas/eqe/hallazgos-xyz.md` |
+| ESIT | `EIT` | 6 | 6 | 139 | **100.0000 %** | `revision-100-zonas/eit/hallazgos-xyz.md` |
+| ESFM | `EFM` | 20 | 20 | 124 | **100.0000 %** | `revision-100-zonas/efm/hallazgos-xyz.md` |
+| ESIA Zacatenco | `EIA` | 37 | 37 | 124 | **100.0000 %** | `revision-100-zonas/eia/hallazgos-xyz.md` |
+| ENCB Zacatenco | `ENZ` | 34 | 34 | 124 | **100.0000 %** | `revision-100-zonas/enz/hallazgos-xyz.md` |
+| UPIEM | `UPM` | 3 | 3 | 124 | **100.0000 %** | `revision-100-zonas/upm/hallazgos-xyz.md` |
+
+Las otras **24 escuelas** tienen ya su `zonas-xyz.csv` base validado y quedan listas para Fase 2 (Santo Tomás + Ticomán) y Fase 3 (unidades restantes).
+
