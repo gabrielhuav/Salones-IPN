@@ -7,7 +7,7 @@ import {EJE, ORIENTE as O, PONIENTE as P, INTERNA, AVANCE as A, ENTRADA, COTA, c
 export const NIVELES = {apagado: null, bajo: [4.5, 1.8, 1, 1.2], medio: [9, 3.4, 1.8, 2], alto: [13, 4.4, 2.4, 2.6]};
 export const PEATONES = {bajo: 26, medio: 52, alto: 96};
 export const CUPO = {vehiculos: 170, peatones: 96};
-const LARGO = {sedan: 4.5, hatchback: 3.95, compacto: 3.65, sedangrande: 4.95, cupe: 4.4, suv: 4.6, crossover: 4.2, suvgrande: 5, minivan: 5.15, pickup: 5.3, cabinachica: 5.1, van: 5.2, carga: 5.4, taxi: 4.5, moto: 2.1, trolebus: 12};
+const LARGO = {moto: 2.1, trolebus: 12};
 const CICLO = 62;
 /** Segundos entre trolebuses de cada sentido. Ilustrativo: no hay horario oficial en el modelo. */
 export const PASO_TROLEBUS = {min: 30, max: 180, inicial: 60};
@@ -115,10 +115,10 @@ function caminoMinimo(red, de, a) {
 }
 
 /**
- * cajones: lugares libres del estacionamiento [{x, z, dx, dz}] (rumbo del cajón). tipoDe(u): tipo de carrocería.
+ * cajones: lugares libres del estacionamiento [{x, z, dx, dz}] (rumbo del cajón). tipoDe(u): diseño del auto; largoDe(tipo): su largo en metros.
  * paradas: [{x, z}] del trolebús. rutas: red peatonal del campus.
  */
-export function crearSimulacion({cajones = [], tipoDe = () => 'sedan', paradas = [], rutas = null, camino = [], semilla = 20261229} = {}) {
+export function crearSimulacion({cajones = [], tipoDe = () => 'sedan', largoDe = () => 4.5, paradas = [], rutas = null, camino = [], semilla = 20261229} = {}) {
   const azar = azarDe(semilla), ajustes = {nivel: 'bajo', motos: true, maniobras: true, peatones: true, nivelPeatones: 'bajo', trolebus: true, cadaTrole: PASO_TROLEBUS.inicial};
   const enTramo = Object.fromEntries(Object.keys(TRAMOS).map(k => [k, []])), vehiculos = [], gente = [], cruce = {O: {dentro: 0, espera: 0, desde: -99}, P: {dentro: 0, espera: 0, desde: -99}};
   let t = 0, numero = 0; const fuentes = RUTAS.map(() => azar() * 6), sigTrole = {ET: 4, WT: 30};
@@ -129,7 +129,7 @@ export function crearSimulacion({cajones = [], tipoDe = () => 'sedan', paradas =
   const trole = {}; for (const id of ['ET', 'WT']) trole[id] = paradas.map(p => { const s = TRAMOS[id].c.cerca(p.x, p.z), q = TRAMOS[id].c.en(s); return Math.hypot(q[0] - p.x, q[1] - p.z) < 5 ? s : null; }).filter(s => s !== null).sort((a, b) => a - b);
 
   function nacer(ruta, tipo, v0) {
-    const id = ruta[0], L = LARGO[tipo] ?? 4.6, ultimo = enTramo[id].reduce((m, v) => Math.min(m, v.s - v.L / 2), Infinity);
+    const id = ruta[0], L = LARGO[tipo] ?? largoDe(tipo) ?? 4.6, ultimo = enTramo[id].reduce((m, v) => Math.min(m, v.s - v.L / 2), Infinity);
     if (vehiculos.length >= CUPO.vehiculos || ultimo < L + 7) return null;
     const v = {n: ++numero, tipo, L, ruta, i: 0, s: L / 2, v: Math.min(v0, ultimo < 40 ? 7 : v0), deseo: .9 + azar() * .18, tono: azar(), lado: tipo === 'moto' ? (azar() - .5) * 1.1 : (azar() - .5) * .24, edad: 0, estado: 'rueda', parada: 0, u: 0};
     if (ruta.includes('PL') && azar() < .75) { const l = lugares.filter(q => q.libre); if (l.length) { v.lugar = l[Math.floor(azar() * l.length)]; v.lugar.libre = false; } }
@@ -163,6 +163,8 @@ export function crearSimulacion({cajones = [], tipoDe = () => 'sedan', paradas =
     } }
     // Quien va por la avenida abre lugar al que ya sale de la calle interna.
     if (v.ruta[v.i] === 'E1a' || v.ruta[v.i] === 'E1b') { const falta = tr.largo - v.s + (v.ruta[v.i] === 'E1a' ? (v.ruta[v.i + 1] === 'E1b' ? TRAMOS.E1b.largo : NaN) : 0); for (const q of enTramo.CNg) { const g = falta - (TRAMOS.CNg.largo - q.s) - (v.L + q.L) / 2; if (g > 0 && g < 60) inter = Math.max(inter, frenada(v, g, q.v)); } }
+    // Cortesía: si el primero de la fila lleva más de medio minuto detenido para salir de la calle interna, el siguiente de la avenida le da el paso.
+    if (v.ruta[v.i] === 'E1a' && v.ruta[v.i + 1] === 'E1b' && enTramo.CNc.some(q => q.aguarda > 35 && TRAMOS.CNc.largo - q.s < 9)) alto(tr.largo - 7 - frente, false);
     // Semáforos y cruce peatonal.
     { let base = 0; for (let k = v.i; k < v.ruta.length && base - frente < 60; k++) { const id = v.ruta[k];
       for (const a of ALTOS) { if (a.id !== id) continue; const g = base + a.s - frente; if (g < -1.2 || g > 60) continue; const cr = cruce[a.control];
@@ -172,6 +174,7 @@ export function crearSimulacion({cajones = [], tipoDe = () => 'sedan', paradas =
       base += TRAMOS[id].largo; } }
     // Ceda el paso al final de los próximos dos tramos.
     { let base = tr.largo; for (let k = v.i; k < Math.min(v.i + 2, v.ruta.length - 1); k++) { const l = cedaDe.get(v.ruta[k] + '>' + v.ruta[k + 1]), g = base - frente; if (l && g > -.6 && g < 30 && ocupado(l, v)) alto(g - .4, true); base += TRAMOS[v.ruta[k + 1]].largo; } }
+    v.aguarda = v.ruta[v.i] === 'CNc' ? (v.aguarda ?? 0) + (v.v < .5 ? dt : 0) : 0;
     // Paradas del trolebús.
     if (v.tipo === 'trolebus') { const l = trole[v.ruta[0]], s = l[v.parada]; if (s !== undefined) { const g = s + 4 - frente; if (g < -6) v.parada++; else { if (g < 60) alto(g, true); if (v.v < .15 && g < 2) { v.espera = (v.espera ?? 0) + dt; if (v.espera > 9) { v.espera = 0; v.parada++; } } } } }
     if (v.lugar && v.ruta[v.i] === 'PL') { const g = v.lugar.s - v.s; if (g < 14) v0 = Math.min(v0, Math.max(1.4, Math.sqrt(2 + 2 * Math.max(0, g)))); if (g <= .15) { v.s = v.lugar.s; v.estado = 'entra'; v.u = 0; return; } }

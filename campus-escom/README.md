@@ -19,7 +19,9 @@ En **Transporte** se ajusta cada cuánto pasan el trolebús y el Metro, y se eli
 | `generar-calles.mjs` → `calles-escom.js` | Ejes de las calles y superficies vecinas, de OpenStreetMap. Lo ejecuta `build.mjs` |
 | `trazo-calles.js` | Anchos, carriles y lugares de la avenida |
 | `vialidades-escom.js` | Dibujo de calzadas, rayas, camellón y banquetas |
-| `carros-escom.js` | Catorce carrocerías genéricas y una moto, con una versión fina y otra ligera |
+| `catalogo-carros.js` | 220 diseños de autos sin marca y cinco taxis: medidas, forma, luces, parrilla y qué tan comunes son |
+| `AUTOS_DE_REFERENCIA.md` | En qué auto real se inspira cada diseño, con sus años y medidas aproximadas |
+| `carros-escom.js` | Dibuja cada diseño del catálogo y una moto, con una versión fina y otra ligera |
 | `trafico-escom.js` | Simulación, sin three |
 | `trafico-visor.js` | Dibujo del tráfico y controles |
 | `entorno-metro.js` | CIC, gasolinera, agencias y calles hasta el Metro, y la línea de la ruta |
@@ -50,7 +52,7 @@ Los contornos aproximados se calculan por proximidad a los 50 centros documentad
 | Archivo | Uso |
 |---|---|
 | `campus_editado.json` | Estado editable, geometría, niveles, posiciones y bandera `showCopyright` |
-| `ESCOM_IPN.glb` | Maqueta 3D exportada (~17,3 MB) con el detalle de las 50 zonas, reja guinda con las siglas IPN, puertas con vigilantes, trolebús, azoteas observadas, equipos/paneles solares de `LAB`, arbolado/setos, autos, personas y marca azul integrada en `Marca_copyright_modelo` |
+| `ESCOM_IPN.glb` | Maqueta 3D exportada (~18,9 MB) con el detalle de las 50 zonas, reja guinda con las siglas IPN, puertas con vigilantes, trolebús, azoteas observadas, equipos/paneles solares de `LAB`, arbolado/setos, autos, personas y marca azul integrada en `Marca_copyright_modelo` |
 | `ESCOM_IPN_sin_marca.glb` | Mismo campus (~17,2 MB) sin el grupo de copyright |
 | `plano_2d.png` | Vista superior transparente con marca, 1220×1420 (incluye las capas observadas y vida del campus) |
 | `plano_2d_sin_marca.png` | Mismo encuadre y resolución, sin marca |

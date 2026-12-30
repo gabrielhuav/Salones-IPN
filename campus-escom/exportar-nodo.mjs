@@ -20,7 +20,7 @@ const APP = pathToFileURL(path.join(aqui, 'app.js')).href;
 registerHooks({
   resolve: (n, ctx, sig) => (mapa[n] ? {url: pathToFileURL(path.resolve(aqui, mapa[n])).href, format: 'module', shortCircuit: true} : sig(n, ctx)),
   // El módulo no exporta nada: se le añade una línea que deja a la mano la escena y las funciones de guardado.
-  load: (url, ctx, sig) => (url === APP ? {format: 'module', shortCircuit: true, source: readFileSync(new URL(url), 'utf8') + '\n;globalThis.__escom={THREE,scene,renderer,efectos,lotes,saveEditorChanges,get world(){return world;},get trafico(){return trafico;},get camera(){return camera;},set camera(c){camera=c;},get listo(){return !!routeEditor;},renderViewport};'} : sig(url, ctx)),
+  load: (url, ctx, sig) => (url === APP ? {format: 'module', shortCircuit: true, source: readFileSync(new URL(url), 'utf8') + '\n;globalThis.__escom={THREE,vida,scene,renderer,efectos,lotes,saveEditorChanges,get world(){return world;},get trafico(){return trafico;},get camera(){return camera;},set camera(c){camera=c;},get listo(){return !!routeEditor;},renderViewport};'} : sig(url, ctx)),
 });
 
 // ── Lo mínimo del navegador ──
@@ -97,7 +97,7 @@ if (orden === 'exportar') {
     else { cam = new THREE.PerspectiveCamera(v.fov ?? 50, w / h, .3, 3000); cam.position.set(...v.camara); cam.lookAt(...v.objetivo); }
     cam.updateProjectionMatrix(); cam.updateMatrixWorld(); e.lotes.actualizar(); e.renderer.shadowMap.needsUpdate = true; e.renderer.setRenderTarget(null); e.camera = cam;
     if (v.trafico) { for (const [id, valor] of Object.entries(v.trafico)) document.getElementById(id)[typeof valor === 'boolean' ? 'checked' : 'value'] = valor; for (const id of new Set(['nivelTrafico', ...Object.keys(v.trafico)])) document.getElementById(id).onchange?.(); }
-    for (let k = 0; k < (v.segundos ?? 0) * 10; k++) e.trafico?.paso(.1, cam); e.trafico?.paso(0, cam); e.renderViewport();
+    for (let k = 0; k < (v.segundos ?? 0) * 10; k++) e.trafico?.paso(.1, cam); e.trafico?.paso(0, cam); e.vida.detalle(cam, true); e.renderViewport();
     await fs.writeFile(path.join(salida, v.nombre + '.jpg'), Lienzo.prototype.toBuffer.call(foto(e.renderer.domElement), 'image/jpeg', 90)); console.log(v.nombre, e.renderer.info.render.triangles, 'triángulos');
   }
 }
