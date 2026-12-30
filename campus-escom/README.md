@@ -20,8 +20,10 @@ En **Transporte** se ajusta cada cuánto pasan el trolebús y el Metro, y se eli
 | `trazo-calles.js` | Anchos, carriles y lugares de la avenida |
 | `vialidades-escom.js` | Dibujo de calzadas, rayas, camellón y banquetas |
 | `catalogo-carros.js` | 220 diseños de autos sin marca y cinco taxis: medidas, forma, luces, parrilla y qué tan comunes son |
-| `AUTOS_DE_REFERENCIA.md` | En qué auto real se inspira cada diseño, con sus años y medidas aproximadas |
-| `carros-escom.js` | Dibuja cada diseño del catálogo y una moto, con una versión fina y otra ligera |
+| `catalogo-vehiculos.js` | 30 diseños sin marca de micros, autobuses, motos, camiones de carga y tráileres, y qué circula por cada vía |
+| `AUTOS_DE_REFERENCIA.md` | En qué vehículo real se inspira cada diseño, con sus años y medidas aproximadas |
+| `carros-escom.js` | Dibuja cada auto del catálogo, con una versión fina y otra ligera |
+| `vehiculos-escom.js` | Dibuja micros, autobuses, motos, camiones y tráileres (tractor y remolque por separado) |
 | `trafico-escom.js` | Simulación, sin three |
 | `trafico-visor.js` | Dibujo del tráfico y controles |
 | `entorno-metro.js` | CIC, gasolinera, agencias y calles hasta el Metro, y la línea de la ruta |

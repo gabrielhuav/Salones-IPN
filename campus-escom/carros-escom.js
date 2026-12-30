@@ -6,7 +6,7 @@
 import * as THREE from 'three';
 import {CATALOGO} from 'catalogo-carros';
 
-const C = {llanta: '#17181a', rin: '#b9bec3', acero: '#43474b', vidrio: '#33424a', techo: '#16181a', rinOscuro: '#3a3e43', plastico: '#202326', junta: '#2a2d30', faro: '#eef3f6', faroAro: '#8d959b', calavera: '#a3141c', direccional: '#d9822b',
+export const C = {llanta: '#17181a', rin: '#b9bec3', acero: '#43474b', vidrio: '#33424a', techo: '#16181a', rinOscuro: '#3a3e43', plastico: '#202326', junta: '#2a2d30', faro: '#eef3f6', faroAro: '#8d959b', calavera: '#a3141c', direccional: '#d9822b',
   placa: '#e9ebe8', placaBorde: '#6d7376', cromo: '#a9b0b5', caja: '#2a2c2f', copete: '#f4f1e6', bajo: '#121314'};
 
 const interpolar = (l, z) => { if (z <= l[0][0]) return l[0][1]; for (let i = 1; i < l.length; i++) if (z <= l[i][0]) { const [a, b] = [l[i - 1], l[i]]; return a[1] + (b[1] - a[1]) * (z - a[0]) / (b[0] - a[0] || 1); } return l.at(-1)[1]; };
@@ -14,7 +14,7 @@ const suave = t => { t = Math.max(0, Math.min(1, t)); return t * t * (3 - 2 * t)
 
 /** Acumula triángulos y suaviza las normales salvo en las aristas marcadas (más de `arista` grados). */
 const tintes = new Map(), tinte = c => { let k = tintes.get(c); if (!k) { k = new THREE.Color(c); tintes.set(c, k = {r: k.r, g: k.g, b: k.b, id: tintes.size}); } return k; };
-class Tela {
+export class Tela {
   constructor(arista = 38) { this.p = []; this.c = []; this.limite = Math.cos(arista * Math.PI / 180); }
   tri(a, b, c, color) { this.p.push(a, b, c); const k = tinte(color ?? '#ffffff'); this.c.push(k, k, k); }
   cuad(a, b, c, d, color) { this.tri(a, b, c, color); this.tri(a, c, d, color); }
@@ -38,7 +38,7 @@ class Tela {
 }
 
 /** Une las partes en una geometría con color por vértice y el atributo `acabado` (1 pintura, 2 vidrio, 0 lo demás). Un tono fijo en la pintura (taxi, techo negro) no se tiñe. */
-function unirPartes(P, V, R) {
+export function unirPartes(P, V, R) {
   const pos = [], nor = [], col = [], aca = [], idx = [], c = new THREE.Color(C.vidrio);
   for (const [tela, n] of [[P, 1], [V, 2], [R, 0]]) { const g = tela.geometria(), b = pos.length / 3;
     for (let i = 0; i < g.pos.length; i += 3) { const blanco = g.col[i] > .999 && g.col[i + 1] > .999 && g.col[i + 2] > .999; pos.push(g.pos[i], g.pos[i + 1], g.pos[i + 2]); nor.push(g.nor[i], g.nor[i + 1], g.nor[i + 2]); if (n === 2) col.push(c.r, c.g, c.b); else col.push(g.col[i], g.col[i + 1], g.col[i + 2]); aca.push(n === 2 ? 2 : blanco ? 1 : n ? 3 : 0); }
@@ -195,23 +195,11 @@ export function geometriasDeCarro(nombre, fino = true) {
   return unirPartes(P, V, R);
 }
 
-/** Motocicleta de trabajo con conductor: `pintura` es la moto y `resto` lleva llantas, ropa y casco. */
-export function geometriasDeMoto() {
-  const P = new Tela(), R = new Tela(50), V = new Tela();
-  P.caja(-.13, .13, .72, .95, .02, .42, null); P.caja(-.11, .11, .62, .74, -.7, -.3, null); P.caja(-.1, .1, .5, .62, .58, .86, null);
-  R.caja(-.15, .15, .82, .9, -.62, .04, C.llanta); R.caja(-.12, .12, .3, .66, -.14, .28, C.rinOscuro); R.caja(-.36, .36, 1.02, 1.05, .44, .48, C.llanta); R.caja(-.09, .09, .84, .98, .56, .66, C.faro); R.caja(-.08, .08, .68, .76, -.8, -.74, C.calavera); R.caja(-.2, .2, .92, 1.26, -.86, -.5, '#b8322c');
-  for (const s of [1, -1]) { R.caja(s * .07 - .02, s * .07 + .02, .3, .98, .5, .55, C.cromo); R.caja(s * .17 - .07, s * .17 + .07, .84, .98, -.32, .14, '#2b3444'); R.caja(s * .19 - .055, s * .19 + .055, .34, .88, .04, .17, '#2b3444'); R.caja(s * .19 - .05, s * .19 + .05, .28, .36, .02, .28, C.llanta); }
-  R.caja(-.2, .2, .92, 1.44, -.3, -.06, '#39424e'); for (const s of [1, -1]) R.caja(s * .25 - .05, s * .25 + .05, 1.06, 1.36, -.2, .44, '#39424e');
-  for (const [z, r] of [[-.62, .3], [.66, .3]]) for (let k = 0; k < 14; k++) for (const s of [1, -1]) { const p = (i, q, x) => [x, r + Math.sin(i / 14 * 6.2832) * q, z + Math.cos(i / 14 * 6.2832) * q]; const t = [p(k + 1, r, s * .055), p(k, r, s * .055), [s * .03, r, z]]; R.tri(...(s > 0 ? t : t.reverse()), k % 7 === 3 ? C.rin : C.llanta); if (s > 0) R.cuad(p(k + 1, r, -.055), p(k, r, -.055), p(k, r, .055), p(k + 1, r, .055), C.llanta); }
-  const casco = new THREE.SphereGeometry(.15, 10, 7).toNonIndexed().attributes.position; for (let i = 0; i < casco.count; i += 3) { const v = k => [casco.getX(i + k), casco.getY(i + k) * 1.08 + 1.6, casco.getZ(i + k) - .14]; R.tri(v(0), v(1), v(2), casco.getZ(i) > .08 && casco.getY(i) > -.03 && casco.getY(i) < .09 ? '#101418' : '#d8dadb'); }
-  return unirPartes(P, V, R);
-}
-
 let guardado = null;
 /** Geometrías y material compartidos por los autos estacionados y el tráfico. Cada geometría se arma la primera vez que se pide. */
 export function tallerDeCarros() {
   if (guardado) return guardado;
-  const geos = new Map(), pedir = (tipo, fino = true) => { const k = tipo === 'moto' ? tipo : tipo + fino; if (!geos.has(k)) geos.set(k, tipo === 'moto' ? geometriasDeMoto() : geometriasDeCarro(tipo, fino)); return geos.get(k); };
+  const geos = new Map(), pedir = (tipo, fino = true) => { const k = tipo + fino; if (!geos.has(k)) geos.set(k, geometriasDeCarro(tipo, fino)); return geos.get(k); };
   const mat = new THREE.MeshStandardMaterial({color: '#ffffff', roughness: .6, metalness: .05, vertexColors: true});
   // El color de la instancia sólo tiñe la pintura; pintura y vidrio brillan más que el resto.
   mat.onBeforeCompile = s => {

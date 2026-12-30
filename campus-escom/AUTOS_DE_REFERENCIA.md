@@ -1,14 +1,17 @@
-# En qué auto real se inspira cada diseño
+# En qué vehículo real se inspira cada diseño
 
-Lista de los 220 diseños de autos del mapa de ESCOM y sus cinco taxis. Los diseños están en `catalogo-carros.js` y los dibuja `carros-escom.js`.
+Lista de los 220 diseños de autos del mapa de ESCOM, sus cinco taxis y los 30 micros, autobuses, motos, camiones y tráileres. Los datos están en `catalogo-carros.js` y `catalogo-vehiculos.js`; los dibujan `carros-escom.js` y `vehiculos-escom.js`. La misma nota va como comentario junto a cada diseño en el código.
 
-- Son formas propias que evocan la silueta y las proporciones del auto de referencia; no son réplicas ni copian piezas, emblemas o parrillas de marca.
-- En el mapa no aparece ninguna marca ni nombre comercial. Esta lista es sólo documentación: el visor no la carga. Las marcas son de sus dueños.
+- Son formas propias que evocan la silueta y las proporciones del vehículo de referencia; no son réplicas ni copian piezas, emblemas o parrillas de marca.
+- En el mapa no aparece ninguna marca, nombre comercial, empresa, placa ni número de unidad. Esta lista es sólo documentación. Las marcas son de sus dueños.
 - Las medidas y los años son aproximados, puestos de conocimiento general; sólo las del primer sedán se cotejaron con una fuente ([Nissan Tsuru, Wikipedia](https://en.wikipedia.org/wiki/Nissan_Tsuru)).
 - Los primeros 108 (d001 a d108) se habían hecho con las proporciones de autos conocidos, pero sin anotarlo. Al escribir la lista, los que no correspondían bien a un auto concreto se ajustaron al que aquí se indica.
+- Todos los autos pueden salir en cualquiera de los colores del catálogo. Sólo tienen color fijo los taxis y los dos micros.
 - Los taxis siguen la cromática de la Ciudad de México: rosa arriba, blanco abajo, TAXI y CDMX en las puertas y copete blanco ([manual de SEMOVI](https://www.semovi.cdmx.gob.mx/storage/app/media/CDMX_MANUAL_TAXIS_1.pdf)). No llevan el escudo oficial ni número de placa.
+- Los micros v01 y v02, el volteo v17 y el tráiler v25 se hicieron viendo fotos que mandó Gabriel, que no se guardan en el repositorio. «Probable» quiere decir que el modelo se dedujo de la foto y no está confirmado.
+- Los camiones de carga y los tráileres (v17 a v30) sólo circulan por el Eje Central, la avenida del Metro Politécnico. Micros y autobuses urbanos pasan también por Av. Juan de Dios Bátiz; los foráneos, sólo por el Eje Central.
 
-| Id | Diseño | Auto de referencia | Largo × ancho × alto (m) |
+| Id | Diseño | Vehículo de referencia | Largo × ancho × alto (m) |
 |---|---|---|---|
 | d001 | Sedán cuadrado de los noventa | Nissan Tsuru (B13), 1992 a 2017 | 4.33 × 1.65 × 1.38 |
 | d002 | Sedán japonés de los noventa | Nissan Sentra (B14), 1995 a 1999 | 4.34 × 1.69 × 1.39 |
@@ -235,3 +238,33 @@ Lista de los 220 diseños de autos del mapa de ESCOM y sus cinco taxis. Los dise
 | taxi3 | Taxi · sedán subcompacto 2010 | Chevrolet Aveo, 2008 a 2017 | 4.31 × 1.71 × 1.50 |
 | taxi4 | Taxi · sedán citadino coreano | Hyundai Grand i10 sedán, desde 2015 | 4.00 × 1.66 × 1.51 |
 | taxi5 | Taxi · sedán económico angosto 2016 | Dodge Attitude, 2015 a 2023 | 4.25 × 1.67 × 1.51 |
+| v01 | Autobús urbano amarillo | Marcopolo Torino, años dos mil (probable, por la foto) | 11.60 × 2.50 × 3.15 |
+| v02 | Microbús blanco y verde | Microbús con carrocería Caretta sobre chasis Chevrolet, años ochenta y noventa (probable, por la foto) | 6.90 × 2.20 × 2.75 |
+| v03 | Autobús urbano recto | Mercedes-Benz Boxer OF, desde 2005 | 11.20 × 2.50 × 3.10 |
+| v04 | Autobús urbano mediano | Volkswagen Volksbus 9.160, desde 2008 | 8.60 × 2.30 × 2.95 |
+| v05 | Autobús foráneo alto | Volvo 9700, desde 2008 | 13.20 × 2.60 × 3.70 |
+| v06 | Autobús foráneo clásico | DINA Olímpico, años setenta y ochenta | 12.00 × 2.50 × 3.20 |
+| v07 | Autobús foráneo de dos pisos | Marcopolo Paradiso 1800 DD, desde 2011 | 14.00 × 2.60 × 4.10 |
+| v08 | Autobús de cofre para personal | Blue Bird Vision, desde 2004 | 10.60 × 2.44 × 3.10 |
+| v09 | Moto de trabajo con caja | Italika FT150, desde 2008 | 2.03 × 0.78 |
+| v10 | Motoneta deportiva | Italika DS150, desde 2010 | 1.87 × 0.78 |
+| v11 | Motoneta clásica redonda | Vespa Primavera 150, desde 2014 | 1.86 × 0.78 |
+| v12 | Moto semiautomática | Honda Wave 110, desde 2010 | 1.92 × 0.78 |
+| v13 | Moto urbana sin carenado | Bajaj Pulsar NS200, desde 2012 | 2.02 × 0.78 |
+| v14 | Moto deportiva carenada | Kawasaki Ninja 400, 2018 a 2023 | 1.99 × 0.78 |
+| v15 | Moto de doble propósito | Honda XR150L, desde 2015 | 2.10 × 0.78 |
+| v16 | Moto custom baja | Harley-Davidson Softail Standard, desde 2020 | 2.33 × 0.78 |
+| v17 | Volteo pesado de tres ejes | International WorkStar 7600, 2008 a 2018 (probable, por la foto) | 8.60 × 2.50 × 3.25 |
+| v18 | Volteo mediano ochentero | Ford F-600, 1980 a 1991 | 6.60 × 2.40 × 2.75 |
+| v19 | Camión chato de caja chica | Isuzu ELF 400, desde 2008 | 6.00 × 2.10 × 2.95 |
+| v20 | Camión chato de caja larga | Hino Serie 500, desde 2008 | 9.40 × 2.45 × 3.60 |
+| v21 | Camión de redilas | Chevrolet Kodiak, 1990 a 2002 | 7.20 × 2.35 × 2.95 |
+| v22 | Pipa de agua | Freightliner M2 106, desde 2003 | 8.40 × 2.45 × 3.00 |
+| v23 | Revolvedora de concreto | Mack Granite, desde 2002 | 8.80 × 2.50 × 3.75 |
+| v24 | Recolector de basura | International DuraStar 4300, 2002 a 2018 | 8.60 × 2.50 × 3.30 |
+| v25 | Tráiler de góndola con lona | Kenworth T800, 1986 a 2020 (probable, por la foto) | 16.95 × 2.50 × 3.75 |
+| v26 | Tráiler clásico de cofre largo | Kenworth W900, desde 1990 | 19.90 × 2.50 × 4.00 |
+| v27 | Tráiler aerodinámico | Freightliner Cascadia, desde 2008 | 20.13 × 2.50 × 4.05 |
+| v28 | Tráiler con contenedor | International ProStar, 2007 a 2017 | 17.75 × 2.50 × 3.95 |
+| v29 | Tráiler de tanque | Kenworth T680, desde 2012 | 18.25 × 2.50 × 3.55 |
+| v30 | Tráiler chato de plataforma | Scania Serie R, desde 2004 | 17.00 × 2.50 × 3.70 |
