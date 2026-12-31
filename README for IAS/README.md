@@ -131,7 +131,7 @@ La lista completa está en [ci.yml](../.github/workflows/ci.yml).
 
 ### Calles y tráfico (ESCOM)
 
-ESCOM es la primera escuela con calles y tráfico. Para llevarlo a otra:
+ESCOM tiene las calles de alrededor y su propia simulación. Las demás escuelas usan una más sencilla (ver abajo). Para llevar a otra las calles de alrededor:
 
 1. Los ejes salen de OSM con un generador como `campus-escom/generar-calles.mjs`. Anchos y carriles se observan y se declaran aproximados.
 2. Lo que cae en el plano va en la maqueta. Lo de fuera sólo en la vista, para que la calle no termine en seco.
@@ -144,6 +144,19 @@ ESCOM es la primera escuela con calles y tráfico. Para llevarlo a otra:
    - Fluidez: cada diseño tiene una versión fina y otra sencilla. Los estacionados se juntan por zonas de 30 m en una sola malla sencilla, que de cerca se cambia por la fina: así muchos diseños cuestan casi lo mismo que los 14 primeros. Además, cada visita usa un grupo de unos 180 diseños (uno de cada tres autos es clásico) y sólo ésos se dibujan. Los tráileres son dos piezas que siguen el carril por separado.
    Al cambiar tipos o largos de autos hay que probar el tráfico con varias semillas: una fila puede quedarse sin turno aunque no haya choques.
 7. Si piden llegar a una estación cercana, el camino sale de las vías peatonales de OSM y las construcciones de Overture Maps. Los negocios van con nombre genérico. Ese tramo va sólo en la vista, para que el plano y el GLB no crezcan.
+
+### Tráfico en las demás escuelas
+
+Las otras 31 escuelas y el plano general de Zacatenco usan los mismos vehículos de [`carros/`](../carros/README.md). Sólo existe en el visor web: ni el GLB, ni los planos, ni las apps cambian.
+
+- [`generador-planteles/red-escuela.js`](../generador-planteles/red-escuela.js) arma la red con los caminos de servicio y avenidas que ya tiene `maqueta.json`, y mueve los autos. No depende de three.
+- [`generador-planteles/trafico-escuela.js`](../generador-planteles/trafico-escuela.js) los dibuja y pone el selector **Tráfico** (sólo estacionados, poco, normal o mucho). Tapa los autos sencillos de la maqueta y los devuelve al exportar el plano.
+- UPIIH, UPIIP y UPIIT dicen por dónde se circula en su `trafico.js`: pasillos del estacionamiento, carretera 199 y calles vecinas.
+- Los sentidos son supuestos: cada camino se recorre en los dos. ENBA y ESIT no tienen caminos para autos en su maqueta y sólo muestran estacionados. No se inventaron calles.
+- Un auto estacionado que la maqueta dibujaba a media vía no se muestra. En el plano general se ocupan dos de cada cinco cajones.
+- En Hidalgo, Palenque, Tlaxcala, Guanajuato y Zacatecas no salen taxis, patrullas ni micros del Valle de México.
+- `node generador-planteles/verificar-trafico-escuelas.mjs [slug]` busca autos que atraviesen edificios, se encimen o se atoren. Lo corre `verificar-planteles-ipn.mjs`, que también revisa que cada visor lleve completa la carpeta `carros/`: si falta un archivo, el mapa 3D no abre.
+- Para verlo sin navegador: `VISTAS=vistas.json NODO_GL=… xvfb-run -a node generador-planteles/exportar-nodo.mjs <slug> capturas <carpeta>`.
 
 ### Pendientes de ESCOM
 

@@ -7,6 +7,8 @@ import {construirMundo, materiales, rotulos as calcularRotulos, COLOR_CERTEZA, C
 import {crearRecorrido} from 'zonas-propias';
 import {createEfectos} from 'efectos';
 import {crearAcabado} from 'acabado-planteles';
+import {crearTraficoEscuela} from 'trafico-escuela';
+import {datosDeTrafico} from 'trafico-datos';
 
 const $ = id => document.getElementById(id);
 // Copia publicada (sitio-web/construir.mjs): sin exportación y con la marca siempre visible.
@@ -43,6 +45,9 @@ const mundo = construirMundo(maqueta);
 escena.add(mundo);
 for (const m of materiales()) acabado.vestir(m, m.userData.clase);
 const marca = mundo.getObjectByName('Marca_copyright_modelo');
+const sencillos = []; mundo.getObjectByName('Autos_ilustrativos')?.traverse(o => { if (o.isMesh) sencillos.push(o); });
+const trafico = crearTraficoEscuela({escena, control: $('conVida').closest('label')});
+trafico.construir(datosDeTrafico(maqueta), {ocultar: sencillos, yQuietos: .066, fuera: true});
 
 // ── Certeza: cambia el material de cada malla por el color de su letra y lo devuelve al quitar la casilla ──
 const originales = new Map(), planos = Object.fromEntries(Object.entries(COLOR_CERTEZA).map(([k, c]) => [k, new THREE.MeshStandardMaterial({color: c, roughness: 0.95, side: THREE.DoubleSide})]));
@@ -114,12 +119,13 @@ function colocar(lista, ver) {
   for (const r of lista) { r.elemento.hidden = !ver; if (!ver) continue; v.copy(r.posicion).project(camara); const fuera = v.z >= 1 || Math.abs(v.x) > 1.05 || Math.abs(v.y) > 1.05; r.elemento.style.visibility = fuera ? 'hidden' : 'visible'; r.elemento.style.left = `${(v.x + 1) / 2 * w}px`; r.elemento.style.top = `${(1 - v.y) / 2 * h}px`; }
 }
 function cuadro() { if (controles.enabled) controles.update(); efectos.render(); colocar(deEdificios, $('conRotulos').checked); recorrido.dibujar(camara); }
-function dibujar() { requestAnimationFrame(dibujar); cuadro(); }
+let anterior = performance.now();
+function dibujar() { requestAnimationFrame(dibujar); const ahora = performance.now(); trafico.paso((ahora - anterior) / 1000, camara); anterior = ahora; cuadro(); }
 
 // ── Exportación: mismo contrato que los demás planteles ──
 async function planoPng(conMarca) {
   const w = (xMax - xMin) * pxPorMetro, h = (zMax - zMin) * pxPorMetro, salir = efectos.modoPlano(), niebla = escena.fog;
-  acabado.activar(false); escena.fog = null;
+  acabado.activar(false); escena.fog = null; trafico.plano(true);
   try {
     const r = new THREE.WebGLRenderer({antialias: true, alpha: true, preserveDrawingBuffer: true});
     r.setPixelRatio(1); r.setSize(w, h, false); r.setClearColor(0, 0); r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFSoftShadowMap; r.outputColorSpace = renderer.outputColorSpace; r.toneMapping = renderer.toneMapping; r.toneMappingExposure = renderer.toneMappingExposure;
@@ -129,7 +135,7 @@ async function planoPng(conMarca) {
     if (conMarca) { const t = 'copyright @gabrielhuav'; x.font = '600 16px "Segoe UI",Arial,sans-serif'; const a = x.measureText(t).width + 12; x.fillStyle = 'rgba(255,255,255,.88)'; x.fillRect(w - a - 6, h - 32, a, 26); x.fillStyle = maqueta.unidad.acento; x.textBaseline = 'middle'; x.fillText(t, w - a, h - 19); }
     r.dispose(); r.forceContextLoss();
     return await new Promise((si, no) => c.toBlob(b => (b ? si(b) : no(Error('No se pudo crear el PNG'))), 'image/png'));
-  } finally { salir(); acabado.activar(true); escena.fog = niebla; }
+  } finally { salir(); acabado.activar(true); escena.fog = niebla; trafico.plano(false); }
 }
 async function guardar(blob, nombre) {
   if (!window.UPIIH_EMBEBIDA) { const r = await fetch('/guardar?archivo=' + encodeURIComponent(nombre), {method: 'POST', body: blob}); if (!r.ok) throw Error(`${nombre}: ${await r.text()}`); return; }
@@ -149,7 +155,7 @@ async function exportar() {
 
 $('vista3d').onclick = () => modo(true); $('planta').onclick = () => modo(false);
 $('conCerteza').onchange = () => verCerteza($('conCerteza').checked);
-$('conVida').onchange = () => { for (const n of ['Autos_ilustrativos', 'Personas_ilustrativas']) mundo.getObjectByName(n).visible = $('conVida').checked; };
+$('conVida').onchange = () => { for (const n of ['Autos_ilustrativos', 'Personas_ilustrativas']) mundo.getObjectByName(n).visible = $('conVida').checked; trafico.ver($('conVida').checked); };
 $('conMatorral').onchange = () => { mundo.getObjectByName('Matorral_ilustrativo').visible = $('conMatorral').checked; };
 $('hora').oninput = () => { const h = Number($('hora').value); efectos.setHora(h); $('horaTexto').textContent = `${Math.floor(h)}:${String(Math.round(h % 1 * 60)).padStart(2, '0')}`; };
 if (PUBLICADO) { $('exportar')?.remove(); $('conMarca')?.closest('label')?.remove(); } else { $('exportar').onclick = exportar; $('conMarca').onchange = () => { marca.visible = $('conMarca').checked; }; }

@@ -15,6 +15,7 @@ Diseños de vehículos para mapas 3D hechos con three.js: los autos más vistos 
 | `construir.js` | Convierte un renglón en medidas completas. Ahí están las familias por época y qué significa cada letra |
 | `carros-dibujo.js`, `modernos-dibujo.js`, `antiguos-dibujo.js`, `vehiculos-dibujo.js`, `pasaje-dibujo.js`, `motos-dibujo.js`, `carga-dibujo.js`, `piezas.js` | Hacen la malla: una fina para de cerca y otra sencilla para de lejos |
 | `flotilla.js` | Escoge el grupo de cada visita |
+| `empaquetar.mjs` | Da los módulos listos para un mapa de un solo archivo. Un módulo nuevo se agrega a `MODULOS`: si falta, la construcción falla, porque el mapa no abriría. `paqueteCompleto(html)` lo revisa en el archivo ya hecho |
 | `AUTOS_DE_REFERENCIA.md` | En qué vehículo real se inspira cada diseño (lo escribe `referencias.mjs`) |
 | `ejemplo.html` | Ejemplo mínimo |
 

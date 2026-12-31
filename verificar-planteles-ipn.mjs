@@ -5,6 +5,8 @@ import vm from 'node:vm';
 import assert from 'node:assert/strict';
 import {distAnillo} from './generador-planteles/entorno.mjs';
 import {comprobar} from './generador-planteles/zonas.mjs';
+import {verificarTrafico} from './generador-planteles/verificar-trafico-escuelas.mjs';
+import {paqueteCompleto} from './carros/empaquetar.mjs';
 import {leerGlb, verificarPlanos} from './generador-planteles/verificar-exportaciones.mjs';
 import {proyeccion, puntoEnAnillo} from './generador-planteles/geometria.mjs';
 
@@ -190,5 +192,8 @@ for (const [slug, nombre] of Object.entries(propios)) {
   await revisarExportaciones(slug, nombre, await leerJson(`campus-${slug}/georreferencia.json`));
 }
 console.table(resumen);
+const trafico = await verificarTrafico();
+for (const archivo of ['generador-planteles/Visor_planteles_autonomo.html', 'campus-upiih/Visor_UPIIH_autonomo.html', 'campus-upiip/Visor_UPIIP_autonomo.html', 'campus-upiit/Visor_UPIIT_autonomo.html', 'campus-escom/Visor_ESCOM_autonomo.html']) paqueteCompleto((await leer(archivo)).toString('utf8'), archivo);
+console.log(`ok: tráfico revisado en ${trafico.length} mapas y paquete de carros completo en los cinco visores.`);
 console.log(`ok: ${texturas} texturas y marcas 2D en ${resumen.length + Object.keys(propios).length} mapas, ambas variantes comprobadas.`);
 console.log(`ok: ${resumen.length} planteles cumplen el contrato de georreferencia, PNG y GLB, y el visor autónomo está al día.`);

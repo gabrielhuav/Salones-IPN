@@ -9,6 +9,8 @@ import {construirMundo, rotulos as calcularRotulos} from 'escena';
 import {createEfectos} from 'efectos';
 import {crearAcabado} from 'acabado-planteles';
 import {crearControlZonas} from 'control-zonas';
+import {crearTraficoEscuela} from 'trafico-escuela';
+import {datosDeMaqueta} from 'red-escuela';
 
 const EMBEBIDOS = window.PLANTELES_EMBEBIDOS ?? null;
 // Copia publicada (sitio-web/construir.mjs): sin exportación y con la marca siempre visible.
@@ -49,6 +51,8 @@ const efectos = createEfectos({renderer, scene: escena, getCamera: () => camara,
   opciones: {exposicion: 0.8, ambiente: 0.72, exposicionNoche: 1.9, ambienteNoche: 2.6, entornoIntensidad: 0.2}});
 controles.enableDamping = true;
 controles.maxPolarAngle = THREE.MathUtils.degToRad(80);
+
+const trafico = crearTraficoEscuela({escena, control: $('conOsm').closest('label')});
 
 let maqueta = null, mundo = null, rotulos = [];
 let rotulosIntegrados, planoGeneral = false;
@@ -126,6 +130,7 @@ async function cargar(slug) {
     maqueta.unidad.plano,
   );
   acabado.aplicar(mundo);
+  trafico.construir(datosDeMaqueta(maqueta), {ocultar: ['Autos_carroceria', 'Autos_cristales', 'Autos_llantas'].map(n => mundo.getObjectByName(n)), tope: slug === 'zacatenco' ? 120 : 46, fuera: ['upiig', 'upiiz'].includes(slug)});
   const {xMin, xMax, zMin, zMax} = maqueta.unidad.plano;
   const lado = Math.max(xMax - xMin, zMax - zMin);
   planoGeneral = slug === 'zacatenco';
@@ -255,8 +260,10 @@ function verPlanta() {
 
 const v = new THREE.Vector3();
 controles.addEventListener('change', () => { vistaPendiente = true; });
+let anterior = performance.now();
 function dibujar() {
   requestAnimationFrame(dibujar);
+  const ahora = performance.now(); trafico.paso((ahora - anterior) / 1000, camara); anterior = ahora;
   if (controles.enabled) controles.update();
   efectos.render();
   if (vistaPendiente) {
@@ -281,7 +288,7 @@ async function planoPng(conMarca) {
   // El plano conserva los colores planos y la luz de referencia: sin cielo, niebla ni acabados.
   const salirPlano = efectos.modoPlano(), niebla = escena.fog;
   if (planoGeneral) sol.position.setLength(Math.max(xMax - xMin, zMax - zMin));
-  acabado.activar(false); escena.fog = null;
+  acabado.activar(false); escena.fog = null; trafico.plano(true);
   try {
   const r = new THREE.WebGLRenderer({antialias: true, alpha: true, preserveDrawingBuffer: true});
   r.setPixelRatio(1);
@@ -316,7 +323,7 @@ async function planoPng(conMarca) {
   r.dispose();
   r.forceContextLoss();
   return await new Promise((listo, falla) => c.toBlob(b => (b ? listo(b) : falla(new Error('No se pudo crear el PNG'))), 'image/png'));
-  } finally { salirPlano(); acabado.activar(true); escena.fog = niebla; }
+  } finally { salirPlano(); acabado.activar(true); escena.fog = niebla; trafico.plano(false); }
 }
 
 async function glb() {
@@ -398,7 +405,7 @@ window.generador = {
   exportar, cargar, verPlanta, ver3d, enfocar, seleccionarZona: zonas.seleccionar,
   get maqueta() { return maqueta; }, get plantel() { return maqueta?.unidad.slug; },
   get camara() { return camara; }, get mundo() { return mundo; }, get zonas() { return zonas.datos; },
-  escena, lienzo, controles,
+  escena, lienzo, controles, trafico,
 };
 ajustar();
 await cargar($('plantel').value).catch(e => estado(e.message));

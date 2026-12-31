@@ -2,6 +2,7 @@
 // Uso: node campus-upiip/construir.mjs     El GLB y los PNG salen del navegador: ver «Regenerar» en README.md.
 import fs from 'node:fs/promises';
 import {fileURLToPath} from 'node:url';
+import {importaciones} from '../carros/empaquetar.mjs';
 import {PLANO, ORIGEN, NOMBRE} from './trazo.mjs';
 import {proyeccion} from './geometria.mjs';
 import {construirZonas} from './dividir-zonas.mjs';
@@ -33,7 +34,7 @@ export function tabla(zonas) {
 export async function visorAutonomo(zonas) {
   const html = await leer('index.html'), mapa = JSON.parse(html.match(/<script type="importmap">(.*?)<\/script>/s)[1]).imports, imports = {};
   for (const [nombre, ruta] of Object.entries(mapa)) imports[nombre] = uri((await leer(ruta)).replace(/'\.\/(?:\.\.\/utils\/)?TextureUtils\.js'/, "'texture-utils'"));
-  imports['texture-utils'] = uri(await leer('../campus-escom/vendor/TextureUtils.js'));
+  imports['texture-utils'] = uri(await leer('../campus-escom/vendor/TextureUtils.js')); Object.assign(imports, importaciones(uri)); // carros/
   const texturas = {}; for (const t of ['asfalto', 'concreto', 'pasto']) texturas[t] = 'data:image/jpeg;base64,' + (await fs.readFile(new URL(`../campus-escom/texturas/${t}.jpg`, import.meta.url))).toString('base64');
   const datos = JSON.stringify({vegetacion: JSON.parse(await leer('vegetacion.json')), zonas: {zonas}}).replaceAll('<', '\\u003c'), app = (await leer('app.js')).replace(/\r\n/g, '\n');
   const salida = html.replace(/\r\n/g, '\n').replace(/<!-- Abierto como archivo[\s\S]*?<\/script>\n/, () => '').replace(/<script type="importmap">[\s\S]*?<\/script>/, () => `<script type="importmap">${JSON.stringify({imports})}</script>`)

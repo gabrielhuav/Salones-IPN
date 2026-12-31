@@ -6,6 +6,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {zonasVisor} from './zonas-visor.mjs';
+import {importaciones} from '../carros/empaquetar.mjs';
 
 const aqui = path.dirname(fileURLToPath(import.meta.url));
 const raiz = path.resolve(aqui, '..');
@@ -30,6 +31,7 @@ export async function construirVisor({escribir = true} = {}) {
     'texture-utils': modulo(await leer('../campus-escom/vendor/TextureUtils.js')),
     escena: modulo(await leer('escena.js')),
     'acabado-planteles': modulo(await leer('acabado-planteles.js')),
+    ...importaciones(modulo),   // carros/: la misma carpeta de ESCOM y de Salones UAM
   };
   // Capa de vista de ESCOM (cielo, sol y postproceso) y los add-ons de three r160 que usa: los mismos nombres que en index.html.
   const vista = JSON.parse((await leer('index.html')).match(/<script type="importmap">(.*?)<\/script>/s)[1]).imports;
