@@ -13,3 +13,16 @@
 4. **Estacionamientos y vehículos pesados (`S01`, `S02`, `S07`, `S08`, `S11`, `S31`, `S36–S40`):** `Graduados` presenta cajones azules de discapacidad en su fila sur; `Est. Ingeniería` muestra asfalto oscuro, 4 marcas circulares verdes con cruz blanca, toldo gris norte y caseta en Av. Té; en `Lab. Pesados` se observan 5 autobuses/camiones junto a autos y un cobertizo gris-azul adosado al este.
 5. **Plaza de Av. Té y canchas (`S20`, `S23`, `S27–S30`, `S34`):** las 5 canchas, el pasillo techado terracota en L y la brújula circular verde coinciden bien; destacan una jardinera cuadrada verde junto a Av. Té, carpa naranja temporal en la plaza y mayor cobertura arbórea sobre `Barras UPIICSA`, Av. Té y Resina.
 6. **Nota de encuadre:** `M46`/`S46` comparten la misma coordenada exacta que `M45`/`S45` en la esquina SO (`19.3965494, -99.0951622`); la cobertura geométrica queda verificada al 100.0000 %.
+
+## Aplicación al mapa (30 de diciembre de 2026)
+
+Cada punto se volvió a mirar en el satélite de Google Maps antes de tocar el modelo. Google sólo se miró: lugar y tamaño van a ojo.
+
+| Punto | Resultado | Detalle |
+|---|---|---|
+| 1 | Aplicado | Ductos en Graduados y Gobierno, dos cubos en Laboratorios Ligeros, tinacos sobre las torres y paneles al norte de Ola Verde. La lona ovalada no se distinguió; la cúpula de Culturales ya estaba. |
+| 2 | Aplicado | Árboles grandes en los patios de Gobierno y de Culturales. |
+| 3 | Aplicado | Ola Verde sin yardas pintadas, con pasto gastado y portería poniente; anexo curvo gris junto a la nave beige. Lo demás ya estaba. |
+| 4 | Aplicado en parte | Cajones azules, tres círculos verdes más, cinco camiones y cobertizo gris azulado. El toldo gris del norte no se distinguió. |
+| 5 | Aplicado en parte | Más árboles junto a Av. Té, Resina y Barras. La carpa naranja no se dibuja porque es temporal. |
+| 6 | Sin cambio | Nota sobre el encuadre. |

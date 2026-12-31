@@ -81,6 +81,19 @@ function caja(giro, m) {
     autobus: ([x, z], eje = 'u', mat = 'blanco') => { const [u, v] = L(x, z), [a, b] = eje === 'u' ? [10.5, 2.5] : [2.5, 10.5]; return [['c', mat, u, v, 0.55, a, b, 2.6], ['c', 'vidrio', u, v, 1.7, a + 0.04, b + 0.04, 0.8], ['c', 'oscuro', u, v, 0.1, a * 0.8, b * 0.96, 0.5]]; },
     /** Copas nuevas: [x, z, radio]. */
     arboles: ps => { c.copas.push(...ps); return []; },
+    /** Más copas dentro de un polígono, en malla desplazada; salta edificios, límites, caminos y árboles que ya están. */
+    arboleda: (poly, paso = 6.5, r = 2.7) => {
+      const X = poly.map(p => p[0]), Z = poly.map(p => p[1]), e = m.entorno, hay = [...m.arboles, ...(e.arbolesObservados ?? []), ...(e.arbolesIlustrativos ?? []), ...(e.arbolesCroquis ?? [])].map(a => [a.x ?? a[0], a.z ?? a[1]]);
+      const orilla = (p, q, d) => q.some((b, i) => lejos(p, b, q[(i + 1) % q.length]) < d);
+      for (let i = 0, z = Math.min(...Z); z <= Math.max(...Z); z += paso, i++) for (let j = 0, x = Math.min(...X); x <= Math.max(...X); x += paso, j++) {
+        const k = Math.sin(i * 12.9 + j * 78.2) * 43758.5, f = k - Math.floor(k), p = [+(x + (i % 2) * paso / 2 + (f - 0.5) * paso * 0.6).toFixed(2), +(z + ((f * 7) % 1 - 0.5) * paso * 0.6).toFixed(2)];
+        if (!dentro(p, poly) || !m.predio.some(a => dentro(p, a) && !orilla(p, a, 1.2))) continue;
+        if (m.edificios.some(q => q.poligonos.some(g => dentro(p, g.exterior) || orilla(p, g.exterior, 1.6)))) continue;
+        if ([...hay, ...c.copas].some(q => Math.hypot(q[0] - p[0], q[1] - p[1]) < paso * 0.62) || m.caminos.some(w => w.puntos.slice(1).some((q, n) => lejos(p, w.puntos[n], q) < 2.2))) continue;
+        c.copas.push([...p, +(r * (0.8 + f * 0.45)).toFixed(2)]);
+      }
+      return [];
+    },
     /** Rectángulo de un edificio: centro, largo L por el eje u del giro, ancho W por v y at(a, b) para ir a un punto con a y b de -1 a 1. */
     ed: id => { const e = m.edificios.find(q => q.id === id); if (!e) throw new Error(`cotejo ${m.unidad.slug}: no existe ${id}`); const P = e.poligonos.flatMap(q => q.exterior.map(p => L(...p))), U = P.map(p => p[0]), V = P.map(p => p[1]), u = (Math.min(...U) + Math.max(...U)) / 2, v = (Math.min(...V) + Math.max(...V)) / 2, l = Math.max(...U) - Math.min(...U), w = Math.max(...V) - Math.min(...V), at = (a, b, du = 0, dv = 0) => { const p = u + a * l / 2 + du, q = v + b * w / 2 + dv; return [p * C - q * S, p * S + q * C]; }; return {L: l, W: w, at, centro: at(0, 0)}; },
     /** Retícula de juntas recortada a un polígono. */
@@ -97,6 +110,7 @@ function caja(giro, m) {
 }
 
 const dentro = ([x, z], a) => { let v = false; for (let i = 0, j = a.length - 1; i < a.length; j = i++) if ((a[i][1] > z) !== (a[j][1] > z) && x < (a[j][0] - a[i][0]) * (z - a[i][1]) / (a[j][1] - a[i][1]) + a[i][0]) v = !v; return v; };
+const lejos = ([x, z], [a, b], [d, e]) => { const l = (d - a) ** 2 + (e - b) ** 2, t = l ? Math.max(0, Math.min(1, ((x - a) * (d - a) + (z - b) * (e - b)) / l)) : 0; return Math.hypot(x - a - t * (d - a), z - b - t * (e - b)); };
 const redondo = v => (typeof v === 'number' ? Math.round(v * 100) / 100 : Array.isArray(v) ? v.map(redondo) : v);
 
 export function aplicarCotejo(maqueta, {giro = 0, ajustar, grupos}) {
@@ -141,4 +155,14 @@ export function tono(maqueta, cual, color) {
   const ver = (v, s) => { if (Array.isArray(v)) v.forEach(q => ver(q, s)); else if (v && typeof v === 'object') { if (cual.test(v.osm ?? v.id ?? '') && (s || v.color)) { v.color = color; n++; } Object.entries(v).forEach(([k, q]) => ver(q, k === 'superficies')); } };
   ver(maqueta, false);
   if (!n) throw new Error(`cotejo ${maqueta.unidad.slug}: ninguna superficie cumple ${cual}`);
+}
+/** Piezas de una zona del detalle propio (entorno.detallePropio.zonas): material → {tipo: datos}. */
+export const piezasZona = (maqueta, numero) => { const z = maqueta.entorno.detallePropio.zonas.find(q => q.numero === numero); if (!z) throw new Error(`cotejo ${maqueta.unidad.slug}: no hay zona ${numero}`); return z.piezas; };
+/** Corre todas las piezas de una zona dx, dz metros. En «q» y «v» los puntos son x,y,z; en los demás tipos la pieza empieza con x,z. */
+export function correrZona(maqueta, numero, dx, dz) {
+  const n = v => Math.round(v * 100) / 100;
+  for (const t of Object.values(piezasZona(maqueta, numero))) for (const [k, s] of Object.entries(t)) {
+    if (typeof s === 'string') t[k] = s.split(';').map(p => { const v = p.split(',').map(Number); if (k === 'q' || k === 'v') for (let i = 0; i + 2 < v.length; i += 3) { v[i] = n(v[i] + dx); v[i + 2] = n(v[i + 2] + dz); } else { v[0] = n(v[0] + dx); v[1] = n(v[1] + dz); } return v.join(','); }).join(';');
+    else for (const p of s) { p.e = p.e.map(([x, z]) => [n(x + dx), n(z + dz)]); if (p.h) p.h = p.h.map(a => a.map(([x, z]) => [n(x + dx), n(z + dz)])); }
+  }
 }

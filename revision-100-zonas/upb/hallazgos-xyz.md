@@ -13,3 +13,16 @@
 4. **Canchas deportivas del sureste (`S35–S38`, `S45`, `S48`):** frente al arreglo **3+2+1** de `plano_2d.png`, en satélite se observa una disposición **4+2** (arriba: 1 básquet + 3 frontenis paralelas con sombras de frontones; abajo: 1 básquet + 1 cancha chica verde/azul/roja), patio con 6 bancas cuadradas, caseta en «L» roja en el muro NE y techito blanco junto a la pista.
 5. **Pista `Campo UPIITA-UPIBI` y `Desierto UPIBIITA` (`S29`, `S33`, `S34`, `S39`, `S40`, `S44`, `S49`, `S52`):** pista de tierra terracota sin carriles marcados e infield seco con 3 marcas rectangulares (fosos/bancas); en `Desierto UPIBIITA` predomina matorral seco atravesado por un camino recto de terracería NO–SE.
 6. **Sector poniente y colindancias (`S16–S18`, `S20–S24`, `S30–S33`, `S46–S47`, `S50–S51`, `S53–S55`):** `CIIEMAD`, `Fovissste`, `Grupo Vasana`, `Estación Base` (UPIITA) y un campo de fútbol verde externo con líneas blancas rodean el predio; el arbolado real en todo el campus es mucho más denso y oscuro que en `plano_2d.png`.
+
+## Aplicación al mapa (30 de diciembre de 2026)
+
+Cada punto se volvió a mirar en el satélite de Google Maps antes de tocar el modelo. Google sólo se miró: lugar y tamaño van a ojo.
+
+| Punto | Resultado | Detalle |
+|---|---|---|
+| 1 | Ya estaba | La cuadrícula oscura de Gobierno, los ductos y las formas circulares del jardín ya estaban. |
+| 2 | Aplicado en parte | Camellón verde entre el estacionamiento y la plancha. Las sombrillas y carpas ya estaban. |
+| 3 | Aplicado | Cumbrera elevada en Laboratorios pesados; campo norte sin líneas y con manchas de tierra. Las porterías y la nave roja ya estaban. |
+| 4 | Aplicado en parte | Seis bancas y techito blanco junto a la pista. Las canchas se quedan: el satélite muestra las ocho del modelo, el conteo 4+2 corresponde a una parte de ellas. |
+| 5 | Ya estaba | La pista sin carriles, las marcas del centro y el camino de terracería ya estaban. |
+| 6 | Aplicado en parte | Más árboles al oriente de las canchas y al sur de la pista. Lo demás queda fuera del predio. |
