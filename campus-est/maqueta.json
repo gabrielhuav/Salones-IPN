@@ -22534,5 +22534,375 @@
     ]
    }
   ]
+ },
+ "cotejo": {
+  "nota": "Lo que Gabriel anotó en su cotejo XYZ del 30 de diciembre de 2026.",
+  "cuerpoPropio": [],
+  "materiales": {
+   "equipo": {
+    "nombre": "Equipo_azotea",
+    "color": "#d9dbd6",
+    "roughness": 0.6
+   },
+   "rejilla": {
+    "nombre": "Rejilla_equipo",
+    "color": "#5b6266"
+   },
+   "gris": {
+    "nombre": "Lamina_gris",
+    "color": "#a3a8a8",
+    "roughness": 0.55
+   },
+   "blanco": {
+    "nombre": "Cubierta_blanca",
+    "color": "#efede6",
+    "roughness": 0.6
+   },
+   "crema": {
+    "nombre": "Cubierta_crema",
+    "color": "#d8cfb6"
+   },
+   "rojo": {
+    "nombre": "Cubierta_teja",
+    "color": "#8a4a3e"
+   },
+   "oscuro": {
+    "nombre": "Pieza_oscura",
+    "color": "#3b4043"
+   },
+   "poste": {
+    "nombre": "Poste",
+    "color": "#8b9194",
+    "roughness": 0.5,
+    "metalness": 0.3
+   }
+  },
+  "grupos": [
+   {
+    "id": "cotejo-gobierno-equipos",
+    "clase": "observado",
+    "fuente": "Cotejo XYZ de Gabriel, 30 dic 2026; lugar y tamaño a ojo",
+    "que": "Cuatro equipos blancos en fila junto al patio del edificio cuadrado",
+    "zonas": [],
+    "marco": [
+     0,
+     0,
+     0.54
+    ],
+    "piezas": [
+     [
+      "c",
+      "equipo",
+      6.76,
+      42,
+      6.92,
+      1.5,
+      1.1,
+      1
+     ],
+     [
+      "c",
+      "equipo",
+      6.77,
+      43.98,
+      6.92,
+      1.5,
+      1.1,
+      1
+     ],
+     [
+      "c",
+      "equipo",
+      6.79,
+      45.95,
+      6.92,
+      1.5,
+      1.1,
+      1
+     ],
+     [
+      "c",
+      "equipo",
+      6.81,
+      47.92,
+      6.92,
+      1.5,
+      1.1,
+      1
+     ]
+    ]
+   },
+   {
+    "id": "cotejo-edificio-b-equipos",
+    "clase": "observado",
+    "fuente": "Cotejo XYZ de Gabriel, 30 dic 2026; lugar y tamaño a ojo",
+    "que": "Equipos en la azotea del Edificio B",
+    "zonas": [],
+    "marco": [
+     0,
+     0,
+     0.54
+    ],
+    "piezas": [
+     [
+      "c",
+      "equipo",
+      9.75,
+      -38.22,
+      13.7,
+      1.8,
+      1.4,
+      1
+     ],
+     [
+      "c",
+      "rejilla",
+      9.75,
+      -38.22,
+      14.7,
+      1.12,
+      0.87,
+      0.05
+     ],
+     [
+      "c",
+      "equipo",
+      12.26,
+      -38.22,
+      13.7,
+      1.8,
+      1.4,
+      1
+     ],
+     [
+      "c",
+      "rejilla",
+      12.26,
+      -38.22,
+      14.7,
+      1.12,
+      0.87,
+      0.05
+     ],
+     [
+      "c",
+      "equipo",
+      34.05,
+      -40.31,
+      13.7,
+      1.8,
+      1.4,
+      1
+     ],
+     [
+      "c",
+      "rejilla",
+      34.05,
+      -40.31,
+      14.7,
+      1.12,
+      0.87,
+      0.05
+     ]
+    ]
+   },
+   {
+    "id": "cotejo-bancas-campo",
+    "clase": "observado",
+    "fuente": "Cotejo XYZ de Gabriel, 30 dic 2026; lugar y tamaño a ojo",
+    "que": "Dos bancas techadas blancas en las orillas del campo de pasto",
+    "zonas": [],
+    "marco": [
+     0,
+     0,
+     0.54
+    ],
+    "piezas": [
+     [
+      "c",
+      "blanco",
+      14.98,
+      -150.05,
+      2.3,
+      7,
+      1.6,
+      0.14
+     ],
+     [
+      "c",
+      "poste",
+      11.68,
+      -150.65,
+      0.1,
+      0.12,
+      0.12,
+      2.2,
+      [
+       3,
+       3.3,
+       1,
+       0,
+       2,
+       1.2
+      ]
+     ],
+     [
+      "c",
+      "blanco",
+      35.18,
+      -61.9,
+      2.3,
+      7,
+      1.6,
+      0.14
+     ],
+     [
+      "c",
+      "poste",
+      31.88,
+      -62.5,
+      0.1,
+      0.12,
+      0.12,
+      2.2,
+      [
+       3,
+       3.3,
+       1,
+       0,
+       2,
+       1.2
+      ]
+     ]
+    ]
+   },
+   {
+    "id": "cotejo-quiosco",
+    "clase": "observado",
+    "fuente": "Cotejo XYZ de Gabriel, 30 dic 2026; lugar y tamaño a ojo",
+    "que": "Quiosco de techo piramidal entre los árboles",
+    "zonas": [],
+    "marco": [
+     0,
+     0,
+     0.54
+    ],
+    "piezas": [
+     [
+      "c",
+      "poste",
+      50.57,
+      50.58,
+      0.1,
+      0.25,
+      0.25,
+      2.6
+     ],
+     [
+      "c",
+      "poste",
+      56.57,
+      50.58,
+      0.1,
+      0.25,
+      0.25,
+      2.6
+     ],
+     [
+      "c",
+      "poste",
+      50.57,
+      56.58,
+      0.1,
+      0.25,
+      0.25,
+      2.6
+     ],
+     [
+      "c",
+      "poste",
+      56.57,
+      56.58,
+      0.1,
+      0.25,
+      0.25,
+      2.6
+     ],
+     [
+      "t",
+      "gris",
+      53.57,
+      53.58,
+      2.7,
+      5,
+      0.3,
+      1.7,
+      8
+     ]
+    ]
+   },
+   {
+    "id": "cotejo-patio-norte",
+    "clase": "observado",
+    "fuente": "Cotejo XYZ de Gabriel, 30 dic 2026; lugar y tamaño a ojo",
+    "que": "Remolque claro y cobertizo rojizo en el patio al norte de las canchas",
+    "zonas": [],
+    "marco": [
+     0,
+     0,
+     0.54
+    ],
+    "piezas": [
+     [
+      "c",
+      "crema",
+      -56.7,
+      -166.55,
+      0.55,
+      7,
+      2.4,
+      2.4
+     ],
+     [
+      "c",
+      "oscuro",
+      -56.7,
+      -166.55,
+      0.1,
+      5.2,
+      1.6,
+      0.5
+     ],
+     [
+      "c",
+      "rojo",
+      -33.37,
+      -166.54,
+      2.6,
+      4,
+      3,
+      0.14
+     ],
+     [
+      "c",
+      "poste",
+      -35.17,
+      -167.84,
+      0.1,
+      0.12,
+      0.12,
+      2.5,
+      [
+       2,
+       3.6,
+       1,
+       0,
+       2,
+       2.6
+      ]
+     ]
+    ]
+   }
+  ]
  }
 }

@@ -13,3 +13,16 @@
 4. **Techos de zona sur (`S22`) y `Edificio de Ligeros` (`S18`, `S19`):** el edificio al NE de la plaza semicircular es plano café/grisáceo y el del SO gris con borde claro (en `plano_2d.png` ambos rojos); `Edificio de Ligeros` tiene techo rojo sólido NO-SE con canaleta central oscura.
 5. **Colindancia NO / patio rojizo (`S06`, `S09`) y acceso (`S10`, `S11`):** anexo rojizo más bajo junto a `Aceros Ticoman`, patio rojizo abierto al norte de la cancha sintética verde y boca vehicular amplia hacia `Calz. Ticomán`.
 6. **Extremo E/SE fuera de recorte (`S26–S29`, `S32`):** `Auditorio Tiburcio Méndez López` y estacionamiento pertenecen al bloque colindante con ESIA Ticomán.
+
+## Aplicación al mapa (30 de diciembre de 2026)
+
+Cada punto se volvió a mirar en el satélite de Google Maps antes de tocar el modelo. Google sólo se miró: lugar y tamaño van a ojo.
+
+| Punto | Resultado | Detalle |
+|---|---|---|
+| 1 | Ya estaba | El edificio con saliente curvo (Edificio C) y el módulo beige de enfrente ya estaban. |
+| 2 | Aplicado | Dos fuselajes blancos: uno junto al hangar y otro al norte del ala del avión grande. Las avionetas ya estaban. |
+| 3 | Aplicado | Techo claro para motos en la orilla sur del estacionamiento norte. Los cobertizos rojos y el edificio beige ya estaban; el toldo no se distinguió. |
+| 4 | Aplicado | Techo de Ligeros en rojo sólido con canaleta oscura; los techos de los edificios B y C ya coincidían. |
+| 5 | Ya estaba | El anexo rojizo, el patio de tezontle y la entrada ancha ya estaban. |
+| 6 | Sin cambio | El auditorio y su estacionamiento quedan fuera del predio. |
