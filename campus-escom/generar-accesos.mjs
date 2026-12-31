@@ -12,7 +12,7 @@ export async function accesosEscom() {
   // Vano que dejan dos tramos vecinos del mismo lado, o los dos remetidos de la cafetería.
   const vanos = []; for (let i = 0; i < tramos.length; i++) for (let j = 0; j < tramos.length; j++) {
     const [a, b] = tramos[i], [p, q] = tramos[j], l = Math.hypot(p[0] - b[0], p[1] - b[1]), u = [(b[0] - a[0]), (b[1] - a[1])], n = Math.hypot(...u);
-    if (i !== j && l > 1.6 && l < 14.5 && ((p[0] - b[0]) * u[0] + (p[1] - b[1]) * u[1]) / n / l > 0.97) vanos.push({x: (b[0] + p[0]) / 2, z: (b[1] + p[1]) / 2, ancho: l, tipo: Math.hypot((b[0] + p[0]) / 2 - 109.8, (b[1] + p[1]) / 2 + 11.8) < 2 ? 'servicio' : 'peatonal'});
+    if (i !== j && l > 1.6 && l < 14.5 && ((p[0] - b[0]) * u[0] + (p[1] - b[1]) * u[1]) / n / l > 0.97) vanos.push({x: (b[0] + p[0]) / 2, z: (b[1] + p[1]) / 2, ancho: l, tipo: Math.hypot((b[0] + p[0]) / 2 - 56.4, (b[1] + p[1]) / 2 - 102.2) < 4 ? 'servicio' : 'peatonal'});
   }
   const caminos = d.walkways.map(w => ({tipo: 'peatonal', puntos: w.map(M)})), poligonos = l => (l ?? []).map(p => ({exterior: (p.polygon ?? p).map(M)}));
   const m = {unidad: {plano: d.unit.plan}, predio: [sitio], caminos, arboles: d.explicitTrees.map(M), edificios: d.buildings.map(b => ({poligonos: poligonos(b.polygons)})),

@@ -6,16 +6,34 @@ import {RECORTES} from './recortes-reja.js';
 // Entre esa puerta y las esquinas el trazo es aproximado. Gabriel pidió recorrerla el 29 de diciembre de 2026.
 const REMETIDOS = [
   [0, [-8.5, 11.1], [28, 9.9], [146, 9.9], [174.6, 5.2]],
-  [1, [24.4, 3.2], [29.8, 3.2]],
-  // El hueco de 70 a 78 m es la entrada al estacionamiento (vía de servicio 83450088 de OSM).
-  [1, [35.4, 3.2], [70, 3.2]],
-  [1, [78, 3.2], [138.4, 3.2], [139.1, 0]],
-  [3, [3, 3.4], [58.2, 3.4]],
-  [3, [68.2, 3.4], [84.6, 3.4]],
 ];
 
-/** Tramos del lindero sin reja porque la sustituye una remetida: [lado, inicio, fin]; negativo = desde el final. */
-const SIN_REJA = [[0, -1, 999], [6, -14, 999]];
+/** Tramos del lindero sin reja porque la sustituye una remetida o el nuevo trazo real: [lado, inicio, fin]; negativo = desde el final. */
+const SIN_REJA = [[0, -1, 999], [1, 0, 999], [2, 0, 999], [3, 0, 999], [6, -14, 999]];
+
+/** Perímetro real corregido por Gabriel (31 dic 2026): separa ESCOM del estacionamiento oriente (EST_E),
+ * enmarca el camino al subterráneo (2 pasos peatonales), separa el terreno de tierra exterior (entrada vehicular oriente)
+ * y cierra el lindero sur continuo (2 pasos peatonales). */
+const TRAMOS_PERIMETRO_ESCOM = [
+  // Reja interna poniente de EST_E (vano en Acceso principal)
+  [[103.5, -93.0], [68.0, -40.5]],
+  [[61.2, -29.0], [19.5, 65.5]],
+  // Reja norte del camino al subterráneo (vano peatonal Morado 3 ~3.4 m)
+  [[19.5, 65.5], [42.0, 76.0]],
+  [[45.1, 77.5], [63.8, 86.2]],
+  // Reja sur del camino al subterráneo (vano peatonal Morado 4 ~3.4 m)
+  [[16.8, 72.0], [39.5, 82.4]],
+  [[42.6, 83.8], [61.2, 92.3]],
+  // Reja poniente del estacionamiento de tierra (cierra exacto sobre la línea sur en [-22.64, 141.24])
+  [[16.8, 72.0], [-22.64, 141.24]],
+  // Reja oriente del estacionamiento de tierra (vano vehicular Verde ~7.4 m)
+  [[61.2, 92.3], [58.0, 98.8]],
+  [[54.8, 105.5], [30.5, 166.0]],
+  // Reja sur continua (vanos peatonales Morado 1 SO/Cafetería y Morado 2 paso sur)
+  [[-135.8, 88.5], [-118.8, 96.4]],
+  [[-114.6, 98.4], [-4.8, 149.6]],
+  [[-0.6, 151.5], [30.5, 166.0]],
+];
 /** Contorno del predio que se dibuja (px del modelo): la punta norte se recorta para dejar pasar la calzada de OSM. `data.site` no cambia. */
 export function contornoDibujado(data) {
   const s = data.site, k = 1 / data.metersPerPixel, a = s[0], corte = (q, m) => { const l = Math.hypot(q[0] - a[0], q[1] - a[1]); return [a[0] + (q[0] - a[0]) / l * m * k, a[1] + (q[1] - a[1]) / l * m * k]; };
@@ -62,5 +80,6 @@ export function tramosReja(data) {
     const linea = puntos.map(([t,r]) => [a[0]+u[0]*t-u[1]*r, a[1]+u[1]*t+u[0]*r]);
     for (let k=1;k<linea.length;k++) tramos.push([linea[k-1],linea[k]]);
   }
+  for (const tramo of TRAMOS_PERIMETRO_ESCOM) tramos.push(tramo);
   return tramos;
 }

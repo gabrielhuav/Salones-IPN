@@ -74,31 +74,61 @@ export function createEscomArchitecture({data,world,X,Z,box,material,meshPoly,li
   const {frame,width}=facadeFrame(g,lab?'Portada_Laboratorios':'Frente_Gobierno_explanada',...edge);
   const depth=lab?1.9:1.35,base=.25;
   if(lab){
-   // Muro ciego de paneles con un hueco central de piso a casi el último nivel, abierto a las galerías; sin letras en el dintel (fotos 2019-2026).
-   const claro='#cbcbc5',junta='#9c9d98',v0=width*.36,v1=width*.645,alto=h*.785,tope=base+h+.55;
+   // Muro ciego de paneles con atrio central abierto de 4.4 m de profundidad en PB, P1 y P2 (fotos #1–#18 del corpus).
+   const claro='#cbcbc5',junta='#9c9d98',v0=width*.36,v1=width*.645,vw=v1-v0,vc=(v0+v1)/2,alto=h*.785,tope=base+h+.55,depthVest=4.4;
    for(const [x0,x1]of [[0,v0],[v1,width]])box(frame,'Muro_ciego_de_paneles',(x0+x1)/2,(base+tope)/2,depth/2,x1-x0,tope-base,depth,claro);
-   box(frame,'Dintel_sobre_vano',(v0+v1)/2,(base+alto+tope)/2,depth/2,v1-v0,tope-base-alto,depth,claro);
-   box(frame,'Fondo_de_galerias',(v0+v1)/2,base+alto/2,depth-.06,v1-v0,alto,.1,'#4a4340');
-   for(const [y,k]of [[.98*H,.34],[1.98*H,.34]]){box(frame,'Losa_de_galeria',(v0+v1)/2,base+y,depth/2+.2,v1-v0,k,depth-.4,'#b4b3ad');box(frame,'Antepecho_de_galeria',(v0+v1)/2,base+y+.62,.52,v1-v0,1.5,.14,'#c4c4be');}
+   box(frame,'Dintel_sobre_vano',vc,(base+alto+tope)/2,depth/2,vw,tope-base-alto,depth,claro);
+   // Muros laterales del atrio remetido.
+   for(const sx of [v0+.06,v1-.06])box(frame,'Costado_atrio_LAB',sx,base+alto/2,depthVest/2,.12,alto,depthVest,'#bcbcb5');
+   // Fondo diferenciado por nivel: muro malva PB, escalera diagonal + muro claro P1, acento mural P2.
+   box(frame,'Fondo_atrio_PB',vc,base+H*.5,depthVest-.05,vw,H,.1,'#9d7f89');
+   box(frame,'Fondo_atrio_P1',vc,base+H*1.5,depthVest-.05,vw,H,.1,'#b9b5ac');
+   box(frame,'Fondo_atrio_P2',vc,base+H*2.4,depthVest-.05,vw,alto-H*1.8,.1,'#1b2944');
+   box(frame,'Acento_mural_atrio',vc,base+H*2.28,depthVest-.12,vw*.6,H*.42,.04,'#c86d28');
+   // Losas, plafones reticulares con LED, antepechos y escalera diagonal con pasamanos amarillo.
+   for(const k of [0,1,2]){
+    const yk=base+k*H;
+    if(k>0){
+     box(frame,'Losa_de_galeria',vc,yk-.1,depthVest/2,vw,.22,depthVest,'#b4b3ad');
+     box(frame,'Antepecho_de_galeria',vc,yk+.55,.52,vw,1.18,.14,'#c8c8c2');
+    }
+    if(k<2){
+     const st=box(frame,'Escalera_atrio_LAB',vc-vw*.12,yk+H*.42,depthVest-.95,vw*.36,.18,2.6,'#cbc8be');st.rotation.x=-.48;
+     const rl=box(frame,'Pasamanos_atrio_LAB',vc-vw*.12,yk+H*.58,depthVest-.95,vw*.36,.07,.08,'#d79a2b');rl.rotation.x=-.48;
+    }
+    const yLed=k<2?yk+H-.24:base+alto-.1;
+    box(frame,'Plafon_atrio_LAB',vc,yLed+.05,depthVest/2,vw,.08,depthVest,'#ecebe6');
+    for(const dx of [-vw*.22,vw*.22])box(frame,'Luminaria_atrio_LAB',vc+dx,yLed,depthVest*.42,1.1,.04,.42,'#fff4cf');
+   }
    for(let k=1;k<9;k++){const y=base+(tope-base)*k/9;for(const [x0,x1]of y>base+alto?[[0,width]]:[[0,v0],[v1,width]])box(frame,'Junta_horizontal_de_panel',(x0+x1)/2,y,-.008,x1-x0,.045,.02,junta);}
    for(const x of [width*.135,width*.865])box(frame,'Junta_vertical_de_panel',x,(base+tope)/2,-.008,.045,tope-base,.02,junta);
    for(const x of [v0,v1])box(frame,'Junta_vertical_de_panel',x,(base+alto+tope)/2,-.008,.045,tope-base-alto,.02,junta);
-   for(const x of [width*.26,width*.8]){box(frame,'Brazo_de_reflector',x,tope+.22,.3,.06,.44,.06,'#6d7272');box(frame,'Reflector_de_azotea',x,tope+.48,.1,.5,.32,.2,'#4b5052');}
+   for(const x of [width*.26,width*.8]){box(frame,'Brazo_de_reflector',x,tope+.22,.3,.06,.44,.06,'#6d7272');box(frame,'Reflector_de_azotea',x,tope+.48,.1,.5,.32,.2,'#26489a');}
+   // Rampa peatonal de concreto en el costado noreste (foto #6 del corpus).
+   const rp=box(frame,'Rampa_acceso_LAB',width-1.2,base+.16,-.85,2.2,.24,2.4,'#c4c1b7');rp.rotation.x=.14;
    // La plataforma con mástiles del frente LAB está en detalle-exteriores.js (zona 21).
   }else{
-   for(const y of [base+h*.52,base+h*.90])box(frame,'Banda_de_concreto_frente_plaza',width/2,y,depth/2,width,h*.19,depth,'#d2d2c8');
-   box(frame,'Galeria_acristalada_alta',width/2,base+h*.72,depth-.12,width,h*.22,.20,'#607371');
+   // Fase 3: bandas de concreto tono gris pizarra/índigo, tramo central abierto en P1 con spots LED, claristorio continuo en PB.
+   for(const y of [base+h*.52,base+h*.90])box(frame,'Banda_de_concreto_frente_plaza',width/2,y,depth/2,width,h*.19,depth,'#7a7c88');
+   for(let k=1;k<6;k++)box(frame,'Junta_banda_GOB',width*k/6,base+h*.71,-.008,.05,h*.56,.02,'#50525c');
+   const c0=width*.32,c1=width*.68;
+   box(frame,'Galeria_acristalada_alta',c0/2,base+h*.72,depth-.12,c0,h*.22,.20,'#46585c');
+   box(frame,'Galeria_acristalada_alta',(c1+width)/2,base+h*.72,depth-.12,width-c1,h*.22,.20,'#46585c');
+   box(frame,'Plafon_central_GOB',width/2,base+h*.82,depth*.55,c1-c0,.08,depth*1.1,'#ecebe6');
+   for(const sx of [width*.4,width*.5,width*.6]){const sp=new THREE.Mesh(new THREE.CylinderGeometry(.15,.15,.04,10),material('#fff4cf'));sp.position.set(sx,base+h*.815,depth*.45);frame.add(sp);}
+   for(const sx of [c0+.2,c1-.2])box(frame,'Columna_P1_GOB',sx,base+h*.71,depth*.4,.36,h*.24,.36,'#e4e2da');
    const landing=width*.49,stairWidth=Math.min(4,width*.15);
    for(const x of [landing/2,(landing+width)/2]){
     const w=(x<landing?landing:width-landing)-stairWidth/2;
-    box(frame,'Paño_claro_planta_baja',x+(x<landing?-1:1)*stairWidth/4,base+h*.20,depth-.10,w,h*.4,.2,'#d8d5c8');
+    box(frame,'Paño_claro_planta_baja',x+(x<landing?-1:1)*stairWidth/4,base+h*.17,depth-.10,w,h*.34,.2,'#d8d5c8');
+    box(frame,'Claristorio_PB_GOB',x+(x<landing?-1:1)*stairWidth/4,base+h*.37,depth-.12,w,h*.09,.16,'#2f3c40');
    }
    for(const x of [width*.16,width*.79]){
-    box(frame,'Cancel_de_planta_baja',x,base+h*.16,depth-.23,2.4,h*.32,.06,'#596f6e');
+    box(frame,'Cancel_de_planta_baja',x,base+h*.16,depth-.23,2.4,h*.32,.06,'#3d5052');
     box(frame,'Travesaño_del_cancel',x,base+h*.23,depth-.27,2.4,.085,.06,'#c3c8be');
     box(frame,'Parteluz_de_la_puerta',x,base+h*.16,depth-.27,.08,h*.32,.06,'#c3c8be');
    }
-   for(let k=1;k<13;k++)box(frame,'Parteluz_del_piso_alto',width*k/13,base+h*.72,depth-.24,.10,h*.22,.08,'#c4c8be');
+   for(let k=1;k<13;k++){const px=width*k/13;if(px>c0&&px<c1)continue;box(frame,'Parteluz_del_piso_alto',px,base+h*.72,depth-.24,.10,h*.22,.08,'#c4c8be');}
    for(let i=0;i<7;i++)box(frame,'Arranque_escalera_explanada',landing,base+.07+i*.063,.11+i*.18,stairWidth,.14+i*.126,.19,'#bcb9aa');
   }
  }
@@ -143,22 +173,17 @@ export function createEscomArchitecture({data,world,X,Z,box,material,meshPoly,li
   const p=area.polygon,xs=p.map(q=>X(q[0])),zs=p.map(q=>Z(q[1]));meshPoly(world,p,.28,south?'#a3a79a':'#7f985d','Área_de_estudio');
   for(const [x,z,giro]of mesasDeEstudio(p.map(q=>[X(q[0]),Z(q[1])]),data.walkways.map(w=>w.map(q=>[X(q[0]),Z(q[1])])),south)){
    const g=new THREE.Group();g.name='Mesa_exterior';g.position.set(x,0,z);g.rotation.y=-giro;world.add(g);
-   if(south){
-    const concrete=material('#d1d4cb');
-    function disk(name,r,y,height){const m=new THREE.Mesh(new THREE.CylinderGeometry(r,r,height,24),concrete);m.name=name;m.position.y=y;m.receiveShadow=true;g.add(m);}
-    disk('Mesa_redonda_de_concreto',.66,.79,.14);disk('Pedestal_redondo_de_mesa',.18,.42,.68);
-    for(const x of [-1.15,1.15]){
-     const seat=new THREE.Mesh(new THREE.RingGeometry(1.00,1.35,20,1,x<0?-.65:Math.PI-.65,1.30),concrete);
-     seat.name='Asiento_curvo_de_concreto';seat.rotation.x=-Math.PI/2;seat.position.y=.48;seat.receiveShadow=true;g.add(seat);
-     box(g,'Base_del_asiento_curvo',x,.23,0,.25,.48,.36,'#c6cac1');
-    }
-    sombrilla(g);
-    box(g,'Mástil',0,1.4,0,.07,2.8,.07,'#737d77');
-    continue;
+   // Fases 4 y 10: tanto el Área Norte como la Sur tienen mesas redondas de concreto blanco con bancas curvas y sombrillas azules.
+   const concrete=material('#d8dad2');
+   function disk(name,r,y,height){const m=new THREE.Mesh(new THREE.CylinderGeometry(r,r,height,24),concrete);m.name=name;m.position.y=y;m.receiveShadow=true;g.add(m);}
+   disk('Mesa_redonda_de_concreto',.66,.79,.14);disk('Pedestal_redondo_de_mesa',.18,.42,.68);
+   for(const dx of [-1.15,1.15]){
+    const seat=new THREE.Mesh(new THREE.RingGeometry(1.00,1.35,20,1,dx<0?-.65:Math.PI-.65,1.30),concrete);
+    seat.name='Asiento_curvo_de_concreto';seat.rotation.x=-Math.PI/2;seat.position.y=.48;seat.receiveShadow=true;g.add(seat);
+    box(g,'Base_del_asiento_curvo',dx,.23,0,.25,.48,.36,'#c6cac1');
    }
-   box(g,'Mesa',0,.8,0,1.6,.12,1.4,'#cbcbc0');box(g,'Pie',0,.4,0,.15,.8,.15,'#687a76');
-   for(const dx of [-1.2,1.2]){box(g,'Banca',dx,.48,0,.5,.15,1.7,'#b9bbb0');for(const dz of [-.6,.6])box(g,'Apoyo_de_banca',dx,.2,dz,.36,.4,.12,'#9fa294');}
-   sombrilla(g);box(g,'Mástil',0,1.4,0,.07,2.8,.07,'#737d77');
+   sombrilla(g);
+   box(g,'Mástil',0,1.4,0,.07,2.8,.07,'#737d77');
   }
  }
  function paintCourt(points,color,width=.095){
@@ -197,7 +222,7 @@ export function createEscomArchitecture({data,world,X,Z,box,material,meshPoly,li
   for(const [i,p]of data.explicitTrees.entries())tree(...p,.85,false,0,JARDINERAS[i]);
   for(const area of data.studyAreas)studyArea(area);
   for(const [i,p]of data.courts.entries()){
-   meshPoly(world,p,.3,['#3d4a61','#8795ab','#7d8676'][i],'Cancha_'+i);
+   meshPoly(world,p,.3,['#3d4a61','#8795ab','#4c6352'][i],'Cancha_'+i);
    const pts=p.map(q=>[X(q[0]),Z(q[1])]);
    if(i===2){paintCourt([...pts,pts[0]],'#ede7d0',.13);courtMarkings(p);}
    else{
@@ -224,14 +249,23 @@ export function createEscomArchitecture({data,world,X,Z,box,material,meshPoly,li
   }
   for(const b of data.bridges)for(const level of [1,2]){
    const a=[X(b.a[0]),Z(b.a[1])],p=[X(b.b[0]),Z(b.b[1])],dx=p[0]-a[0],dz=p[1]-a[1],len=Math.hypot(dx,dz),g=new THREE.Group();g.name='Puente_entre_edificios_P'+level;g.position.set((a[0]+p[0])/2,level*H+.2,(a[1]+p[1])/2);g.rotation.y=Math.atan2(dx,dz);world.add(g);
-   box(g,'Losa_puente',0,0,0,b.width,.22,len,'#d6d5c8');
+   box(g,'Losa_puente',0,0,0,b.width,.22,len,'#b89b8d');
+   for(let q=-len/2+1.2;q<len/2-.5;q+=1.2)box(g,'Junta_losa_puente',0,.116,q,b.width-.18,.01,.04,'#8f776c');
+   for(const zt of [-len/2+.3,len/2-.3])box(g,'Franja_umbral_puente',0,.118,zt,b.width-.2,.012,.14,'#d9a92e');
+   // Fases 4 y 5: puentes techados con plafón reticular blanco, luminarias LED y columnas de apoyo en P2.
+   if(level===2){
+    box(g,'Cubierta_puente',0,H-.05,0,b.width+.24,.28,len,'#cbcac2');
+    for(const sx of [-1,1])for(let q=-len/2+1.0;q<=len/2-1.0;q+=Math.max(4.0,(len-2)/Math.max(1,Math.round((len-2)/4.8))))box(g,'Columna_cubierta_puente',sx*(b.width/2-.06),(1.08+H-.18)/2,q,.18,H-1.26,.18,'#e4e2da');
+   }
+   box(g,'Plafon_puente',0,H-.2,0,b.width-.12,.06,len-.1,'#ecebe6');
+   for(let q=-len/2+2.0;q<len/2-1.2;q+=3.2)box(g,'Luminaria_puente',0,H-.24,q,.45,.04,1.1,'#fff4cf');
    const lados=ladosDePuente(b,data.bridges);
    for(const s of [-1,1])for(const [z0,z1]of lados[s]){
-    box(g,'Antepecho_opaco_del_puente',s*b.width/2,.54,(z0+z1)/2,.09,.88,z1-z0,'#d4d5ce');
-    box(g,'Remate_superior_del_puente',s*b.width/2,1.09,(z0+z1)/2,.09,.22,z1-z0,'#b4bbb6');
+    box(g,'Antepecho_opaco_del_puente',s*b.width/2,.54,(z0+z1)/2,.12,1.12,z1-z0,'#cbcac2');
+    box(g,'Junta_banda_puente',s*(b.width/2+.065),.54,(z0+z1)/2,.02,.04,z1-z0,'#98968d');
    }
    // El puente que dobla se cierra en la punta: el paso sigue por el ramal.
-   if(lados.cierre)for(const [n,y,h,c]of [['Antepecho_opaco_del_puente',.54,.88,'#d4d5ce'],['Remate_superior_del_puente',1.09,.22,'#b4bbb6']])box(g,n,-lados.cierre*.0225,y,len/2,b.width+.045,h,.09,c);
+   if(lados.cierre)box(g,'Antepecho_opaco_del_puente',-lados.cierre*.0225,.54,len/2,b.width+.045,1.12,.12,'#cbcac2');
   }
   for(const m of data.landmarks)marker(m);
   for(const gate of data.gates){const x=X(gate.point[0]),z=Z(gate.point[1]);accesoAbierto(gate,x,z);label(gate.name,x,4,z,'pedestrian');}

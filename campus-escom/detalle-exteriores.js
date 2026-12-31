@@ -2,10 +2,12 @@
 // Fuentes: Plan integral de regreso 2020 (pp. 22–31), Memoria IPN 2023 (p. 49), croquis ICPC 2026, comunicado IPN 066/2022, arbolado y
 // cancha de concreto observados en la revisión aérea del 17 dic 2026 (referencia-aerea.js y referencia-zona-1.js), y fotos públicas de Flickr
 // consultadas sin copiarlas. Lo que esas fuentes no ubican (posición de luminarias, botes, bancas, setos…) es ilustrativo y así queda en `userData`.
+import * as THREE from 'three';
 import {BASE_ROUTES} from 'route-data';
 import {normalFuera} from 'detalle-edificios';
 import {construirExplanada} from 'explanada-escom';
 import {contornoDibujado, juntoALaAvenida, tramosReja} from 'reja-escom';
+import {vehiculo} from 'vehiculos-dibujo';
 
 const NEGRO = '#2b2f31', CONCRETO = '#c9c6bb', CLARO = '#dedbd0', MADERA = '#94673f', BLANCO = '#f2f0e8', AMARILLO = '#d9a92e', AZUL = '#1f5f86', GUINDA = '#7a1f3d', OCRE = '#dbbc68', ROJO = '#b04a3c', GUINDA_REJA = '#741d3c', TIERRA = '#7b6549';
 const VERDES = ['#3f6b3b', '#4c7a43', '#5d8a4c', '#376138'], FLOR = ['#c2417c', '#e0b13a', '#efe9dc', '#b8433d'];
@@ -120,12 +122,39 @@ export function crearDetalleExteriores({taller, data, world, X, Z}) {
     for (const s of [0, 1]) if (!sinLado.includes(s)) { const x = (s ? 1 : -1) * (w / 2 + e); tramo(x, -l / 2 - e, x, l / 2 + e); } tramo(-w / 2 - e, -l / 2 - e, w / 2 + e * .2, -l / 2 - e);
   }
   function multicancha() {
-    const z = zona('45', 'Multicancha', 'documentada', 'Memoria IPN 2023, p. 49 (asfalto verde, líneas blancas, ocres y rojas, soportes blancos de celosía); Plan 2020, p. 31'), p = [canchas[2][0], canchas[2][2], canchas[2][3], canchas[2][4]], {w, l} = marcoCancha(z, p);
-    z.losa('Banda_perimetral', 0, .3035, 0, w - .5, l - .5, 'pintura', '#7f887a'); z.losa('Campo_de_juego', 0, .3045, 0, w - 1.6, l - 1.6, 'pintura', '#747f70'); lineasBasquet(z, w - .9, l - .9, .3135, BLANCO, '#828b7d', .07); const a = w / 2 - 1.5, b = l / 2 - 3; trazo(z, [[-a, -b], [a, -b], [a, b], [-a, b], [-a, -b]], .312, .06, ROJO);
-    for (const s of [-1, 1]) { canasta(z, 0, s * (l / 2 - .2), s); for (const e of [-1.5, 1.5]) z.cilindro('Poste_de_porteria', e, 1.3, s * (l / 2 - .75), .045, .045, 2.05, 'metal', '#f5f3ec', 7); z.caja('Travesano_de_porteria', 0, 2.33, s * (l / 2 - .75), 3.09, .09, .09, 'metal', '#f5f3ec', null, true); for (let k = -3; k <= 3; k++) z.caja('Red_de_porteria', k * .45, 1.4, s * (l / 2 - .3), .015, 1.95, .015, 'pintura', BLANCO, [s * .25, 0, 0], true); }
+    const z = zona('45', 'Multicancha', 'documentada', 'Google Maps f2m3TjKwjoKXcQAs9 y foto de Gabriel (31 dic 2026): cancha hundida con taludes de pasto, adoquín rojo perimetral, escalinatas de adoquín rojo con barandal gris oscuro, huellas cuadradas de piedra y muro bajo de contención; Memoria IPN 2023, p. 49; Plan 2020, p. 31'), p = [canchas[2][0], canchas[2][2], canchas[2][3], canchas[2][4]], {w, l} = marcoCancha(z, p);
+    // Andador perimetral continuo de adoquín rojo al mismo nivel que la cancha (y = .18).
+    const ap = 2.4;
+    z.caja('Andador_adoquin_cancha', 0, .18, 0, w + ap * 2, .12, l + ap * 2, 'concreto', '#9b5b52', null, true);
+    for (let x = -w / 2 - ap; x <= w / 2 + ap; x += 2.2) z.losa('Junta_adoquin_cancha', x, .245, 0, .04, l + ap * 2, 'concreto', '#73423b');
+    for (let zz = -l / 2 - ap; zz <= l / 2 + ap; zz += 2.2) z.losa('Junta_adoquin_cancha', 0, .245, zz, w + ap * 2, .04, 'concreto', '#73423b');
+    // Cancha verde oscura deportiva con líneas blancas reglamentarias, canastas blancas y postes de voleibol.
+    z.losa('Banda_perimetral', 0, .26, 0, w - .4, l - .4, 'pintura', '#4c6352');
+    z.losa('Campo_de_juego', 0, .265, 0, w - 1.5, l - 1.5, 'pintura', '#4c6352');
+    lineasBasquet(z, w - .9, l - .9, .275, BLANCO, '#56705d', .07);
+    const a = w / 2 - 1.5, b = l / 2 - 3; trazo(z, [[-a, -b], [a, -b], [a, b], [-a, b], [-a, -b]], .274, .06, ROJO);
+    for (const s of [-1, 1]) { canasta(z, 0, s * (l / 2 - .2), s); z.cilindro('Poste_voleibol_cancha', s * (w / 2 - 1.2), 1.4, 0, .05, .05, 2.3, 'metal', '#2a2d30', 6); for (const e of [-1.5, 1.5]) z.cilindro('Poste_de_porteria', e, 1.25, s * (l / 2 - .75), .045, .045, 2.05, 'metal', '#f5f3ec', 7); z.caja('Travesano_de_porteria', 0, 2.28, s * (l / 2 - .75), 3.09, .09, .09, 'metal', '#f5f3ec', null, true); for (let k = -3; k <= 3; k++) z.caja('Red_de_porteria', k * .45, 1.35, s * (l / 2 - .3), .015, 1.95, .015, 'pintura', BLANCO, [s * .25, 0, 0], true); }
+    // Desnivel perimetral (y = .18 -> .95): taludes de pasto y muro de contención bajo de concreto gris oscuro.
+    const tw = 2.2, th = .78, yc = .56, ang = Math.atan2(th, tw);
+    for (const s of [-1, 1]) {
+      z.caja('Talud_cancha', s * (w / 2 + ap + tw / 2), yc, 0, Math.hypot(tw, th), .16, l + ap * 2 + tw * 2, 'pasto', '#6e8c50', [0, 0, s * ang], true);
+      z.caja('Talud_cancha', 0, yc, s * (l / 2 + ap + tw / 2), w + ap * 2 + tw * 2, .16, Math.hypot(tw, th), 'pasto', '#6e8c50', [-s * ang, 0, 0], true);
+    }
+    z.caja('Muro_contencion_cancha', w / 2 + ap + tw + .16, .66, 0, .32, .86, l + ap * 2 + tw * 2, 'concreto', '#4f5456', null, true);
+    z.caja('Muro_contencion_cancha', 0, .66, l / 2 + ap + tw + .16, w + ap * 2 + tw * 2, .86, .32, 'concreto', '#4f5456', null, true);
+    // Escalinatas de adoquín rojo con barandales metálicos gris oscuro + descanso + huellas cuadradas de piedra (foto de Gabriel).
+    for (const ex of [-2.4, 2.4]) {
+      for (let st = 0; st < 4; st++) z.caja('Escalera_cancha', ex, .26 + st * .19, -l / 2 - ap - 1.55 - st * .55, 1.9, .2, .56, 'concreto', '#9b5b52');
+      z.caja('Descanso_escalera_cancha', ex, .22, -l / 2 - ap - .95, 2.1, .14, 1.1, 'concreto', '#9b5b52');
+      for (const sx of [-.9, .9]) z.caja('Barandal_cancha', ex + sx, .96, -l / 2 - ap - 2.35, .05, .05, 2.2, 'metal', '#43494d', [.32, 0, 0]);
+      for (let hi = 0; hi < 3; hi++) for (const hx of [-.34, .34]) z.caja('Huella_cancha', ex + hx, .25, -l / 2 - ap + .25 - hi * .58, .44, .06, .44, 'piedra', '#8c837a');
+    }
+    z.caja('Banca_cancha', -w / 2 - ap - .5, .52, 0, .55, .45, 2.4, 'concreto', '#e6e4dc');
     z.marco(); const [q0, q1] = [canchas[2][2], canchas[2][0]], nf = normalFuera(p, 0); // borde poniente
-    for (const t of [.3, .62]) { const x = q0[0] + (q1[0] - q0[0]) * t + nf[0] * 1.9, q = q0[1] + (q1[1] - q0[1]) * t + nf[1] * 1.9; if (libre(x, q, 1.4)) gradas(z, x, q, Math.atan2(-nf[0], -nf[1]), 5.2); }
-    for (const [x, q] of [[-105, 83], [-80.4, 98.6], [-71.6, 66.4]]) reflector(x, q, yaw, 6.8)(z); botes(-84, 101.4, yaw)(z); for (const [x, q] of [[-93.6, 63.6], [-95.4, 67.4], [-97.2, 71.2]]) cipres(x, q, 5.4)(z); bebedero(-73.2, 64.4, yaw)(z); banca(-70.6, 74.5, yaw - Math.PI / 2)(z); banca(-73, 79.6, yaw - Math.PI / 2)(z);
+    for (const t of [.3, .62]) { const x = q0[0] + (q1[0] - q0[0]) * t + nf[0] * 3.8, q = q0[1] + (q1[1] - q0[1]) * t + nf[1] * 3.8; if (libre(x, q, 1.4)) gradas(z, x, q, Math.atan2(-nf[0], -nf[1]), 5.2); }
+    for (const [x, q] of [[-105, 83], [-80.4, 98.6], [-71.6, 66.4]]) reflector(x, q, yaw, 6.8)(z); botes(-84, 101.4, yaw)(z);
+    for (const [x, q] of [[-93.6, 63.6], [-95.4, 67.4], [-97.2, 71.2], [-99.2, 75.0]]) cipres(x, q, 5.4)(z);
+    bebedero(-73.2, 64.4, yaw)(z); banca(-70.6, 74.5, yaw - Math.PI / 2)(z); banca(-73, 79.6, yaw - Math.PI / 2)(z);
   }
 
   // ───── Reja, barda y punta norte ─────
@@ -219,7 +248,15 @@ export function crearDetalleExteriores({taller, data, world, X, Z}) {
     l.forEach((a, i) => { const b = l[(i + 1) % l.length], nf = normalFuera(l, i), d = -.5; seto(z, [a[0] + nf[0] * d, a[1] + nf[1] * d], [b[0] + nf[0] * d, b[1] + nf[1] * d], {h: .7}); }); for (const [x, q] of [[52, -66], [57, -72.6], [64, -70.6]]) flores(x, q, 1.3)(z); for (const [x, q, s] of [[54.6, -62, 1.3], [56.4, -60.4, 1], [53.6, -59.6, 1.1], [62, -66, 1.2]]) maguey(x, q, s)(z); for (const [x, q] of [[55.2, -60.8], [61, -67.6]]) piedra(x, q, 1.3)(z); for (const [x, q] of [[49, -60], [58.4, -76], [66.4, -68.2]]) topiario(x, q, 3)(z); for (const [x, q] of [[51, -57], [63.6, -72.4]]) farol(x, q)(z); banca(58.6, -57.4, yaw)(z); banca(54, -70, yaw + 1.57)(z);
     for (let k = 0; k < 9; k++) poner(z, 50.6 + k * 1.35, -63.4 + k * .5, .3, k, () => z.cilindro('Huella_de_piedra', 0, .31, 0, .42, .44, .06, 'piedra', k % 2 ? '#a49d8f' : '#b3ab9b', 9));
     // Bardín bajo tras el rótulo existente «ESCOM · IPN».
-    const [sx, sz] = m(data.landmarks.find(l => l.id === 'identidad').point); z.marco(sx, 0, sz, yaw); z.caja('Base_del_rotulo_ESCOM', 0, .42, 0, 9.4, .6, .5, 'concreto', '#d2cebc'); z.caja('Marco_del_rotulo_ESCOM', 0, 3.8, 0, 9.3, .1, .16, 'metal', NEGRO, null, true); z.caja('Marco_del_rotulo_ESCOM', 0, 2, 0, 9.3, .1, .16, 'metal', NEGRO, null, true); z.marco();
+    const [sx, sz] = m(data.landmarks.find(l => l.id === 'identidad').point); z.marco(sx, 0, sz, yaw); z.caja('Base_del_rotulo_ESCOM', 0, .42, 0, 9.4, .6, .5, 'concreto', '#d2cebc'); z.caja('Marco_del_rotulo_ESCOM', 0, 3.8, 0, 9.3, .1, .16, 'metal', NEGRO, null, true); z.caja('Marco_del_rotulo_ESCOM', 0, 2, 0, 9.3, .1, .16, 'metal', NEGRO, null, true);
+    // Fase 3: Monumento de letras volumétricas «IPN 90» frente al acceso peatonal de Biblioteca oriente.
+    z.marco(58, 0, -56, yaw + Math.PI / 2);
+    z.caja('Base_IPN90', 0, .34, 0, 4.4, .32, .85, 'concreto', '#3a3d40');
+    z.texto('Letras_IPN_monumento', 'IPN', -.85, .95, 0, .92, 'pintura', '#6d1f35');
+    z.texto('Letras_90_monumento', '90', 1.15, .95, 0, .92, 'pintura', '#1f4fa3');
+    // Postes guinda de alumbrado en el andador hacia el Auditorio (Fase 7).
+    for (const [gx, gz] of [[42.6, -94], [48.2, -88]]) { z.marco(gx, 0, gz, yaw); z.caja('Dado_guinda_AUD', 0, .3, 0, .38, .3, .38, 'concreto', CONCRETO); z.cilindro('Poste_guinda_AUD', 0, 2.2, 0, .055, .075, 3.8, 'metal', GUINDA_REJA, 7); z.caja('Brazo_guinda_AUD', 0, 4.1, 0, 1.3, .08, .12, 'metal', GUINDA_REJA); }
+    z.marco();
   }
   function estacionamientoGobierno() {
     const z = zona('10', 'Estacionamiento_de_Gobierno', 'documentada', 'Huella y cajones del modelo base (OSM y Esri); Plan 2020, pp. 26–28 (guarnición amarilla y cajones azules); topes, numeración y alumbrado ilustrativos'), p = autos[1], r = data.parkingStalls.EST_N.map(poli);
@@ -249,10 +286,10 @@ export function crearDetalleExteriores({taller, data, world, X, Z}) {
     z.marco();
   }
   function vestir(z, w, L, y, lados) {
+    // Fases 4 y 5: bandas macizas techadas sin pasamanos ni montantes metálicos encima.
     for (const s of [-1, 1]) { z.caja('Trabe_de_puente', s * (w / 2 - .12), y - .27, 0, .24, .34, L, 'concreto', '#bfbdb4', null, true);
-      for (const [z0, z1] of lados[s]) { z.caja('Pasamanos_de_puente', s * (w / 2), y + 1.28, (z0 + z1) / 2, .07, .07, z1 - z0, 'metal', '#7a6d70', null, true); for (let q = z0 + .6; q < z1; q += 1.5) { z.lamina('Junta_de_antepecho', s * (w / 2 + .05), y + .5, q, .04, .84, 'concreto', '#94928a', [0, s * Math.PI / 2, 0]); z.caja('Montante_de_puente', s * w / 2, y + 1.12, q, .05, .3, .05, 'metal', '#7a6d70', null, true); } } }
-    if (lados.cierre) z.caja('Pasamanos_de_puente', -lados.cierre * .0175, y + 1.28, L / 2, w + .035, .07, .07, 'metal', '#7a6d70', null, true);
-    for (let q = -L / 2 + 2; q < L / 2; q += 3.4) z.caja('Luminaria_de_puente', 0, y - .14, q, .24, .05, .7, 'pintura', '#fff4cf', null, true);
+      for (const [z0, z1] of lados[s]) { for (let q = z0 + .6; q < z1; q += 1.5) z.lamina('Junta_de_antepecho', s * (w / 2 + .065), y + .5, q, .04, .92, 'concreto', '#94928a', [0, s * Math.PI / 2, 0]); } }
+    for (let q = -L / 2 + 2; q < L / 2; q += 3.4) z.caja('Luminaria_de_puente', 0, y - .14, q, .34, .05, 1.0, 'pintura', '#fff4cf', null, true);
   }
 
   function patios() {
@@ -264,6 +301,24 @@ export function crearDetalleExteriores({taller, data, world, X, Z}) {
       for (let d = 0, k = 0; d < 36; d += 4.6, k++) for (const s of [0, -7.2]) { const x = o[0] + e[0] * d + f[0] * s, q = o[1] + e[1] * d + f[1] * s, i = (k + (s ? 1 : 0)) % 3; if (i === 0) poner(z, x, q, 1.15, yaw, () => { z.caja('Jardinera_de_patio', 0, .5, 0, 1.5, .5, 2.2, 'concreto', CLARO); z.caja('Tierra_de_jardinera', 0, .76, 0, 1.24, .05, 1.94, 'terracota', TIERRA); for (const [a, b] of [[-.3, -.6], [.25, 0], [-.2, .6]]) z.bola('Arbusto', a, 1.08, b, .46, .44, .46, 'follaje', VERDES[k % 4], a + x); z.caja('Asiento_de_jardinera', .92, .68, 0, .4, .08, 2, 'terracota', MADERA); z.caja('Apoyo_de_asiento', .92, .45, 0, .1, .4, 1.6, 'metal', NEGRO); }); else if (i === 1) farol(x, q, .2)(z); else banca(x, q, yaw + (s ? 1.57 : -1.57), .22)(z); }
       const [x, q] = P(.5, .97); botes(x, q, yaw + Math.PI, .25)(z); }
     for (const [x, q] of [[-49, 2], [-52, 8.6], [-55, 15]]) flores(x, q, .9, .12)(z); for (const [x, q] of [[-46.8, 14.4], [-50, 21.4], [-53.4, 28.6], [-56.8, 35.6]]) topiario(x, q, 2, .12)(z);
+    // Alebrije de 5 cabezas sin pedestal en Edificio 4 / Posgrado PB mirando hacia Patio oriente (Google Maps 6KL7LWrT8bETqXLh7, Jaime Loza, nov 2019).
+    z.marco(-4.5, 0, 62.5, yaw - Math.PI / 2);
+    z.losa('Loseta_alebrije', 0, .252, 0, 4.4, 3.2, 'concreto', '#d9d8d3');
+    for (const [px, pz] of [[-.38, .42], [.38, .42], [-.34, -.42], [.34, -.42]]) z.caja('Pata_alebrije', px, .58, pz, .18, .66, .2, 'pintura', '#3f3530');
+    z.bola('Cuerpo_alebrije', 0, 1.05, 0, .44, .36, .62, 'pintura', '#4ab598');
+    z.bola('Mancha_alebrije', -.26, 1.08, .12, .16, .16, .16, 'pintura', '#e86f2c');
+    z.bola('Mancha_alebrije', .24, 1.12, -.1, .15, .15, .15, 'pintura', '#6d3ba8');
+    z.bola('Mancha_alebrije', .06, 1.24, -.28, .14, .14, .14, 'pintura', '#1f5fd6');
+    z.caja('Cola_alebrije', .28, 1.22, -.68, .14, .58, .14, 'pintura', '#e0a714', [.55, 0, 0]);
+    for (const [hx, hy, hz, col] of [[-.44, 1.48, .46, '#e0a714'], [0, 1.46, .58, '#c93855'], [.44, 1.48, .46, '#238c7e'], [-.28, 1.88, .28, '#e86f2c'], [.28, 1.88, .28, '#4ab598']]) {
+      z.bola('Cabeza_alebrije', hx, hy, hz, .2, .18, .24, 'pintura', col);
+      z.caja('Cuerno_alebrije', hx, hy + .22, hz - .04, .06, .22, .06, 'pintura', '#f0cf4a', [-.3, 0, 0]);
+    }
+    // Mesa de ping-pong verde-azul al costado del alebrije.
+    z.caja('Mesa_ping_pong', 2.6, 1.0, 0, 1.52, .06, 2.74, 'pintura', '#2a7a78', null, true);
+    z.caja('Red_ping_pong', 2.6, 1.12, 0, 1.58, .16, .03, 'pintura', '#f2f2ee');
+    for (const [tx, tz] of [[2.0, -1.0], [3.2, -1.0], [2.0, 1.0], [3.2, 1.0]]) z.caja('Pata_ping_pong', tx, .62, tz, .06, .74, .06, 'metal', '#2a2d30');
+    z.marco();
   }
 
   // ───── Cafetería y andador techado ─────
@@ -272,19 +327,19 @@ export function crearDetalleExteriores({taller, data, world, X, Z}) {
     // Cocina: hiladas de tabique, puerta, campana y barra de servicio.
     for (let y = .5; y < H; y += .22) { for (const [q, g] of [[-.012, Math.PI], [K + .012, 0]]) z.lamina('Hilada_de_tabique', c / 2, y, q, c, .025, 'terracota', '#7c4a3a', [0, g, 0]); z.lamina('Hilada_de_tabique', -.012, y, K / 2, K, .025, 'terracota', '#7c4a3a', [0, -Math.PI / 2, 0]); } z.caja('Puerta_de_cocina', c * .5, 1.35, K + .05, 1.1, 2.1, .08, 'pintura', '#5b6063'); z.caja('Campana_de_cocina', c * .35, H + 1.75, K * .3, .8, .9, .8, 'metal', '#b5bab8'); z.cilindro('Chimenea_de_cocina', c * .35, H + 2.5, K * .3, .2, .2, .9, 'metal', '#b5bab8', 9); z.caja('Tanque_de_gas', c * .7, H + 1.45, K * .7, 1.7, .6, .6, 'pintura', '#e8e9e4', null, true);
     z.caja('Vitrina_de_servicio', c + .62, .98, K * .5, .7, .95, 5.2, 'metal', '#cfd4d2'); z.caja('Cristal_de_vitrina', c + .62, 1.62, K * .5, .6, .34, 5, 'vidrio', '#a9c3c6'); z.lamina('Tablero_de_menu', c + .06, 2.72, K * .5, 5.4, .62, 'pintura', '#23302b', [0, Math.PI / 2, 0]); z.texto('Rotulo_de_menu', 'COMIDA CORRIDA', c + .08, 2.72, K * .5, .26, 'pintura', '#f3e3c3', [0, Math.PI / 2, 0]);
-    // Murete morado y cortinas magenta en los costados; el frente al andador queda abierto.
-    for (const q of [.06, D - .06]) { z.caja('Murete_morado', (c + W) / 2, .62, q, W - c - .3, .7, .16, 'pintura', '#6d4a7c'); for (let k = 0; k < 4; k++) { const w = (W - c - .3) / 4, x = c + .15 + (k + .5) * w; z.caja('Cortina_magenta', x, 2.02, q, w - .06, 2.1, .04, 'pintura', '#b53a74', null, true); for (const s of [-1, 1]) z.lamina('Ventana_de_cortina', x, 2.1, q + s * .026, w * .68, 1.2, 'vidrio', '#c9d6d6', [0, s > 0 ? 0 : Math.PI, 0]); } }
-    { const l = D - K - .2, m = K + .1 + l / 2; z.caja('Murete_morado', c + .1, .62, m, .16, .7, l, 'pintura', '#6d4a7c'); for (let k = 0; k < 5; k++) z.caja('Cortina_magenta', c + .1, 2.02, K + .1 + (k + .5) * l / 5, .04, 2.1, l / 5 - .06, 'pintura', '#b53a74', null, true); }
-    for (let k = 0; k < 7; k++) { const w = D / 7, q = (k + .5) * w; z.caja('Cenefa_magenta', W + .02, H - .22, q, .04, .5, w - .04, 'pintura', '#b53a74', null, true); if (k !== 3 && k !== 5) z.caja('Murete_morado', W - .1, .62, q, .16, .7, w - .02, 'pintura', '#6d4a7c'); } z.texto('Rotulo_de_cafeteria', 'CAFETERÍA', W + .05, H - .2, D / 2, .34, 'pintura', '#ffffff', [0, Math.PI / 2, 0]);
-    for (let i = 0; i < 2; i++) for (let k = 0; k < 8; k++) { const x = c + 2.5 + i * 2.35, q = 1.5 + k * (D - 3) / 7; z.caja('Mesa_de_comedor', x, 1.02, q, .85, .05, .85, 'pintura', '#e9e6da', null, true); z.cilindro('Pie_de_mesa', x, .65, q, .035, .035, .72, 'metal', NEGRO, 6); for (const [dx, dz] of [[-.68, 0], [.68, 0]]) { z.caja('Asiento_azul', x + dx, .72, q + dz, .4, .05, .4, 'pintura', '#2f63a3', null, true); z.caja('Respaldo_azul', x + dx * 1.3, 1, q + dz, .04, .3, .38, 'pintura', '#2f63a3', null, true); for (const s of [-.17, .17]) for (const e of [-.17, .17]) z.caja('Pata_de_silla', x + dx + s, .5, q + dz + e, .025, .43, .025, 'metal', '#8d9391'); } } for (const q of [D * .2, D * .5, D * .8]) z.caja('Luminaria_de_comedor', (c + W) / 2, H + .15, q, 3.6, .06, .16, 'pintura', '#fff4cf', null, true);
+    // Murete morado y cortinas guinda (Fase 7) en los costados; el frente al andador queda abierto.
+    for (const q of [.06, D - .06]) { z.caja('Murete_morado', (c + W) / 2, .62, q, W - c - .3, .7, .16, 'pintura', '#6d4a7c'); for (let k = 0; k < 4; k++) { const w = (W - c - .3) / 4, x = c + .15 + (k + .5) * w; z.caja('Cortina_guinda', x, 2.02, q, w - .06, 2.1, .04, 'pintura', '#7b223a', null, true); for (const s of [-1, 1]) z.lamina('Ventana_de_cortina', x, 2.1, q + s * .026, w * .68, 1.2, 'vidrio', '#c9d6d6', [0, s > 0 ? 0 : Math.PI, 0]); } }
+    { const l = D - K - .2, m = K + .1 + l / 2; z.caja('Murete_morado', c + .1, .62, m, .16, .7, l, 'pintura', '#6d4a7c'); for (let k = 0; k < 5; k++) z.caja('Cortina_guinda', c + .1, 2.02, K + .1 + (k + .5) * l / 5, .04, 2.1, l / 5 - .06, 'pintura', '#7b223a', null, true); }
+    for (let k = 0; k < 7; k++) { const w = D / 7, q = (k + .5) * w; z.caja('Cenefa_guinda', W + .02, H - .22, q, .04, .5, w - .04, 'pintura', '#7b223a', null, true); if (k !== 3 && k !== 5) z.caja('Murete_morado', W - .1, .62, q, .16, .7, w - .02, 'pintura', '#6d4a7c'); } z.texto('Rotulo_de_cafeteria', 'CAFETERÍA', W + .05, H - .2, D / 2, .34, 'pintura', '#ffffff', [0, Math.PI / 2, 0]);
+    for (let i = 0; i < 2; i++) for (let k = 0; k < 8; k++) { const x = c + 2.5 + i * 2.35, q = 1.5 + k * (D - 3) / 7, colS = (i + k) % 2 ? '#2f63a3' : '#a83232'; z.caja('Mesa_de_comedor', x, 1.02, q, .85, .05, .85, 'pintura', '#e9e6da', null, true); z.cilindro('Pie_de_mesa', x, .65, q, .035, .035, .72, 'metal', NEGRO, 6); for (const [dx, dz] of [[-.68, 0], [.68, 0]]) { z.caja('Asiento_comedor', x + dx, .72, q + dz, .4, .05, .4, 'pintura', colS, null, true); z.caja('Respaldo_comedor', x + dx * 1.3, 1, q + dz, .04, .3, .38, 'pintura', colS, null, true); for (const s of [-.17, .17]) for (const e of [-.17, .17]) z.caja('Pata_de_silla', x + dx + s, .5, q + dz + e, .025, .43, .025, 'metal', '#8d9391'); } } for (const q of [D * .2, D * .5, D * .8]) z.caja('Luminaria_de_comedor', (c + W) / 2, H + .15, q, 3.6, .06, .16, 'pintura', '#fff4cf', null, true);
     for (let k = 1; k < 9; k++) z.losa('Junta_de_piso_de_comedor', (c + W) / 2, .295, k * D / 9, W - c, .035, 'concreto', '#8f8b7c'); z.marco();
     botes(-110.8, 70, yaw + 1.57)(z); farol(-116.8, 59.4)(z); farol(-119.6, 88.6)(z); bebedero(-113.2, 81.6, yaw + 1.57)(z); for (const [x, q] of [[-132.6, 57.8], [-137.4, 70]]) maguey(x, q, 1.1, .12)(z); for (const [x, q] of [[-126.4, 57], [-121.4, 58.6]]) topiario(x, q, 2, .12)(z);
   }
   function andadorTechado() {
-    const z = zona('47', 'Andador_techado', 'documentada', 'Plan integral de regreso 2020, pp. 22–23 (cubierta translúcida sobre postes de acero marrón entre cafetería y cancha, setos recortados y cipreses); largo y separación de postes ilustrativos'), l = andadores[13].slice(0, 3);
+    const z = zona('47', 'Andador_techado', 'documentada', 'Fase 7: cubierta translúcida oscura sobre postes de acero guinda entre cafetería y cancha, setos recortados y cipreses'), l = andadores[13].slice(0, 3);
     for (let i = 1; i < l.length; i++) { const [a, b] = [l[i - 1], l[i]], L = Math.hypot(b[0] - a[0], b[1] - a[1]), g = Math.atan2(b[0] - a[0], b[1] - a[1]), n = Math.round(L / 2.9); z.marco((a[0] + b[0]) / 2, 0, (a[1] + b[1]) / 2, g);
-      for (let k = 0; k <= n; k++) { const q = -L / 2 + .25 + k * (L - .5) / n; for (const s of [-1, 1]) { const x = (a[0] + b[0]) / 2 + Math.cos(g) * s * 1.5 + Math.sin(g) * q, y = (a[1] + b[1]) / 2 - Math.sin(g) * s * 1.5 + Math.cos(g) * q; if (aRuta(x, y) < .8 || andadores.some((o, j) => j !== 13 && aLinea(x, y, o) < 1.4)) continue; z.cilindro('Poste_marron', s * 1.5, 1.6, q, .05, .06, 2.7, 'metal', '#5e4334', 7); } z.caja('Travesano_marron', 0, 2.98, q, 3.5, .1, .08, 'metal', '#5e4334', [0, 0, .05], true); }
-      for (const s of [-1.6, 0, 1.6]) z.caja('Larguero_marron', s, 3.02 + s * .05, 0, .07, .08, L, 'metal', '#5e4334', null, true); for (let k = 0; k < Math.round(L / 1.1); k++) { const w = L / Math.round(L / 1.1); z.caja('Lamina_translucida', 0, 3.12, -L / 2 + (k + .5) * w, 3.7, .035, w - .05, 'vidrio', k % 2 ? '#c7d9d3' : '#d6e4dd', [0, 0, .05], true); } }
+      for (let k = 0; k <= n; k++) { const q = -L / 2 + .25 + k * (L - .5) / n; for (const s of [-1, 1]) { const x = (a[0] + b[0]) / 2 + Math.cos(g) * s * 1.5 + Math.sin(g) * q, y = (a[1] + b[1]) / 2 - Math.sin(g) * s * 1.5 + Math.cos(g) * q; if (aRuta(x, y) < .8 || andadores.some((o, j) => j !== 13 && aLinea(x, y, o) < 1.4)) continue; z.cilindro('Poste_guinda', s * 1.5, 1.6, q, .05, .06, 2.7, 'metal', '#741d3c', 7); } z.caja('Travesano_guinda', 0, 2.98, q, 3.5, .1, .08, 'metal', '#741d3c', [0, 0, .05], true); }
+      for (const s of [-1.6, 0, 1.6]) z.caja('Larguero_guinda', s, 3.02 + s * .05, 0, .07, .08, L, 'metal', '#741d3c', null, true); for (let k = 0; k < Math.round(L / 1.1); k++) { const w = L / Math.round(L / 1.1); z.caja('Lamina_translucida', 0, 3.12, -L / 2 + (k + .5) * w, 3.7, .035, w - .05, 'vidrio', k % 2 ? '#5d6b6e' : '#6c7a7e', [0, 0, .05], true); } }
     z.marco(); seto(z, [-112.6, 89.4], [-111.9, 76], {h: .9}); seto(z, [-108.2, 88.6], [-107.5, 76], {h: .9}); seto(z, [-111.6, 73.6], [-109.9, 62.6], {h: .9}); seto(z, [-106.9, 73.6], [-105.2, 63], {h: .9}); for (const [x, q] of [[-104.8, 88.4], [-104.6, 83.4], [-104.2, 73.4], [-103.6, 68]]) cipres(x, q, 5.8, .12)(z); for (const [x, q] of [[-114.4, 90.4], [-105, 91 - 1.8]]) farol(x, q)(z); letrero(-113.6, 93.6 + 2.6, yaw + 2.6, ['CAFETERÍA', 'CANCHA'])(z);
   }
 
@@ -303,10 +358,90 @@ export function crearDetalleExteriores({taller, data, world, X, Z}) {
     for (const [x, q] of [[100, -18.4 + 8], [90.6, -30.4], [111, -22]]) reflector(x, q)(z); for (const [x, q] of [[88.4, 24], [78.4, 44], [30, 70.6], [60.4, 78]]) reflector(x, q)(s);
     // Cuatro cajones azules en fila junto a la techumbre blanca, por el oriente (p. 28 y cotejo XYZ, S10); antes iban 25 m más al sur.
     for (let k = 0; k < 4; k++) { const v = -5.2 + k * 2.8, x = 71.6 + 5.2 * Math.cos(yaw) + v * Math.sin(yaw), q = -57.4 - 5.2 * Math.sin(yaw) + v * Math.cos(yaw); z.marco(x, 0, q, yaw); z.caja('Firme_de_cajon_azul', 0, .18, 0, 5.4, .17, 2.82, 'concreto', '#a9a79d', null, true); z.marco(x, 0, q, yaw + 1.5708); simbolo(z, 0, 2.6, 4.8); } z.marco(); letrero(71, -29.2, yaw + 1.57, ['SALIDA PEATONAL'], {color: '#2b5f3c'})(z, {auto: true});
-    // Terreno sureste: tierra compactada con orillas de pasto, sin jardinería (satélite de 2026); contorno aproximado.
-    s.marco(); s.poligono('Terreno_de_tierra', [[13, 76], [30, 80], [53, 95.6], [48, 108], [40, 126], [31, 139], [12, 138], [6, 128], [9, 112], [4, 98]], .13, 'terracota', '#84786a'); s.poligono('Terreno_de_tierra_clara', [[20, 88], [40, 96], [36, 114], [27, 130], [15, 130], [16, 110]], .134, 'terracota', '#928673'); s.marco(2.6, 0, 132.5, yaw); s.caja('Losa_suelta', 0, .17, 0, 4.2, .12, 9, 'concreto', '#c9c4b8', null, true);
-    // Remolque blanco largo y cobertizo azul en el terreno (cotejo XYZ, S20 y S23); lugar y medidas a ojo.
-    s.marco(15, 0, 87.6, yaw); s.caja('Remolque_blanco', 0, 1.75, 0, 11.4, 2.5, 2.4, 'pintura', '#eceae2', null, true); s.caja('Base_de_remolque', 0, .42, 0, 11, .14, 1.9, 'metal', NEGRO); for (const x of [-4.2, 4.2]) for (const q of [-.85, .85]) s.caja('Apoyo_de_remolque', x, .24, q, .5, .3, .3, 'metal', NEGRO); s.marco(7.8, 0, 88.4, yaw); s.caja('Cobertizo_azul', 0, 2.1, 0, 3.6, .1, 2.2, 'metal', '#6f93b5', null, true); for (const x of [-1.6, 1.6]) for (const q of [-.9, .9]) s.cilindro('Poste_de_cobertizo', x, 1.1, q, .04, .04, 2, 'metal', '#8d9391', 6); s.marco(); seto(s, [21, 68.4], [66, 89.6], {y: .1});
+    // Terreno sureste: tierra compactada ajustada para no encimarse con el camino al estacionamiento subterráneo.
+    s.marco(); s.poligono('Terreno_de_tierra', [[13, 80], [26, 84], [50, 97.5], [48, 108], [40, 126], [31, 139], [12, 138], [6, 128], [9, 112], [4, 98]], .13, 'terracota', '#84786a'); s.poligono('Terreno_de_tierra_clara', [[20, 89], [40, 97], [36, 114], [27, 130], [15, 130], [16, 110]], .134, 'terracota', '#928673'); s.marco(2.6, 0, 132.5, yaw); s.caja('Losa_suelta', 0, .17, 0, 4.2, .12, 9, 'concreto', '#c9c4b8', null, true);
+    // Zona roja · Camino pavimentado y rampa descendente hacia el estacionamiento subterráneo bajo Edificio 4 / LAB / Edificio 5.
+    {
+      const rA = [62.2, 89.4], rB = [21.8, 70.6], rC = [5.6, 63.1];
+      const lenR = Math.hypot(rB[0] - rA[0], rB[1] - rA[1]), gR = -Math.atan2(rB[1] - rA[1], rB[0] - rA[0]), wR = 5.4;
+      s.marco((rA[0] + rB[0]) / 2, 0, (rA[1] + rB[1]) / 2, gR);
+      s.caja('Camino_estacionamiento_subterraneo', 0, .16, 0, lenR, .12, wR, 'concreto', '#5b605e', null, true);
+      for (const sz of [-1, 1]) s.caja('Guarnicion_camino_subterraneo', 0, .24, sz * (wR / 2 + .18), lenR, .22, .32, 'pintura', sz < 0 ? '#e0b93a' : CONCRETO);
+      for (let rx = -lenR / 2 + 2; rx < lenR / 2 - 2; rx += 4.2) s.losa('Linea_camino_subterraneo', rx, .225, 0, 2.2, .14, 'pintura', '#e0b93a');
+      for (const rx of [-12, 4, 15]) { s.losa('Flecha_camino_subterraneo', rx, .226, -1.25, 2.1, .2, 'pintura', BLANCO); s.losa('Flecha_camino_subterraneo', rx, .226, 1.25, 2.1, .2, 'pintura', BLANCO); }
+      // Tope y marco de portón vehicular junto a la reja oriente.
+      s.caja('Tope_acceso_subterraneo', -lenR / 2 + 2.8, .25, 0, .45, .08, wR - .5, 'pintura', '#e0b93a');
+      for (const sz of [-1, 1]) s.caja('Pilar_porton_subterraneo', -lenR / 2 + .4, 1.45, sz * (wR / 2 + .35), .42, 2.7, .42, 'concreto', '#c8c6be');
+      // Rampa descendente sobre rasante desde [21.8, 70.6] hasta [5.6, 63.1] (al ras de la fachada oriente del Edificio 4).
+      const lenD = Math.hypot(rC[0] - rB[0], rC[1] - rB[1]), gD = -Math.atan2(rC[1] - rB[1], rC[0] - rB[0]);
+      s.marco((rB[0] + rC[0]) / 2, 0, (rB[1] + rC[1]) / 2, gD);
+      s.caja('Rampa_estacionamiento_subterraneo', 0, .14, 0, lenD, .08, wR, 'concreto', '#3a3f42', null, true);
+      const tonosRampa = ['#505554', '#454a4a', '#3b4041', '#313538', '#262a2d', '#1c1f22'];
+      for (let ti = 0; ti < tonosRampa.length; ti++) { const tLen = lenD / tonosRampa.length; s.caja('Tramo_rampa_subterranea', -lenD / 2 + (ti + .5) * tLen, .184, 0, tLen + .02, .016, wR - .08, 'concreto', tonosRampa[ti]); }
+      for (let rx = -lenD / 2 + 1.1; rx < lenD / 2 - .8; rx += 1.2) s.caja('Estria_rampa_subterranea', rx, .19, 0, .1, .02, wR - .35, 'concreto', '#6d7372');
+      // Rejilla pluvial metálica a ras del piso frente al portón.
+      s.caja('Rejilla_pluvial_subterraneo', lenD / 2 - .45, .192, 0, .34, .03, wR - .2, 'metal', '#6d7372');
+      for (const sz of [-1, 1]) {
+        s.caja('Muro_contencion_rampa', 0, .95, sz * (wR / 2 + .18), lenD, 1.6, .32, 'concreto', '#b9b7ae', null, true);
+        s.caja('Franja_precaucion_rampa', -lenD / 2 + .12, .85, sz * (wR / 2 + .18), .22, 1.3, .36, 'pintura', '#e0b93a');
+        s.caja('Pasamanos_rampa', 0, 2.02, sz * (wR / 2 + .18), lenD, .06, .06, 'metal', '#7a7e80');
+        for (let px = -lenD / 2 + .8; px <= lenD / 2 - .4; px += 2.2) s.caja('Poste_barandal_rampa', px, 1.88, sz * (wR / 2 + .18), .05, .32, .05, 'metal', '#7a7e80');
+      }
+      // Detalles reales de la foto del sótano bajo Edificio 4 (Antonio Martínez, feb 2022):
+      // muro bajo de piedra braza oscura en el costado izquierdo/norte, isleta curva amarilla y 2 columnas blancas con base amarilla.
+      s.caja('Muro_piedra_braza_rampa', lenD / 2 - 2.6, .78, -wR / 2 - .36, 4.6, 1.32, .42, 'piedra', '#56524b', null, true);
+      s.caja('Isleta_columnas_rampa', lenD / 2 - 2.2, .18, -wR / 2 - 1.55, 5.2, .12, 2.1, 'concreto', '#d9d7cf', null, true);
+      s.caja('Guarnicion_isleta_rampa', lenD / 2 - 2.2, .26, -wR / 2 - 2.6, 5.2, .16, .18, 'pintura', '#e0b93a');
+      s.caja('Guarnicion_isleta_rampa', lenD / 2 - 4.8, .26, -wR / 2 - 1.55, .18, .16, 2.1, 'pintura', '#e0b93a');
+      for (const cx of [lenD / 2 - 1.2, lenD / 2 - 3.3]) {
+        s.caja('Columna_volado_rampa', cx, 1.65, -wR / 2 - 1.55, .36, 2.9, .36, 'concreto', '#ecebe6');
+        s.caja('Base_amarilla_rampa', cx, .32, -wR / 2 - 1.55, .48, .2, .48, 'pintura', '#e0b93a');
+      }
+      // Espejo convexo vial en la entrada de la rampa (referencia real de Fase 2, foto #4).
+      s.cilindro('Poste_espejo_rampa', -lenD / 2 + .6, 1.95, wR / 2 + .42, .045, .045, 2.2, 'metal', '#8d9391', 7);
+      s.cilindro('Espejo_convexo_rampa', -lenD / 2 + .6, 2.95, wR / 2 + .35, .38, .38, .08, 'metal', '#d4d8d9', 14);
+      // Boca / portal del estacionamiento subterráneo con portón doble de malla/cuadrícula negra y letrero rojo/blanco.
+      s.caja('Boca_estacionamiento_subterraneo', lenD / 2 + .18, .92, 0, .4, 1.6, wR, 'pintura', '#14171a');
+      s.caja('Porton_subterraneo', lenD / 2 - .12, .88, 0, .06, 1.48, wR - .2, 'metal', '#1f2326');
+      for (let gz = -wR / 2 + .32; gz < wR / 2 - .2; gz += .32) s.caja('Barrote_porton_subterraneo', lenD / 2 - .16, .88, gz, .04, 1.46, .04, 'metal', '#0e1012');
+      for (let gy = .32; gy < 1.56; gy += .28) s.caja('Travesano_porton_subterraneo', lenD / 2 - .16, gy, 0, .04, .04, wR - .24, 'metal', '#0e1012');
+      s.lamina('Placa_porton_subterraneo', lenD / 2 - .22, 1.05, 0, 1.8, .72, 'pintura', '#a61f2c', [0, -Math.PI / 2, 0]);
+      s.texto('Texto_porton_subterraneo', 'FAVOR DE', lenD / 2 - .24, 1.24, 0, .1, 'pintura', '#ffffff', [0, -Math.PI / 2, 0]);
+      s.texto('Texto_porton_subterraneo', 'MANTENER LA PUERTA', lenD / 2 - .24, 1.05, 0, .09, 'pintura', '#ffffff', [0, -Math.PI / 2, 0]);
+      s.texto('Texto_porton_subterraneo', 'CERRADA', lenD / 2 - .24, .86, 0, .1, 'pintura', '#ffffff', [0, -Math.PI / 2, 0]);
+      s.caja('Dintel_subterraneo', lenD / 2 - .12, 2.08, 0, .6, .95, wR + .72, 'concreto', '#c8c6be', null, true);
+      s.caja('Barra_altura_subterraneo', lenD / 2 - 2.2, 2.02, 0, .14, .16, wR - .1, 'pintura', '#e0b93a');
+      s.lamina('Fondo_letrero_subterraneo', lenD / 2 - .43, 2.08, 0, 4.4, .58, 'pintura', '#1f5f86', [0, -Math.PI / 2, 0]);
+      s.texto('Letrero_subterraneo', 'ESTACIONAMIENTO SUBTERRANEO', lenD / 2 - .45, 2.08, 0, .2, 'pintura', '#ffffff', [0, -Math.PI / 2, 0]);
+      for (const lz of [-1.4, 1.4]) s.caja('Luminaria_tunel_subterraneo', lenD / 2 - .4, 1.6, lz, .5, .06, .18, 'pintura', '#fff4cf', null, true);
+      // Fases 5 y 6: rampa peatonal accesible con doble barandal negro y escalinata en la cabeza sur del Edificio 5 + postes solares.
+      s.marco(-46.5, 0, 120.2, yaw);
+      s.caja('Rampa_sur_ed5', 0, .28, 0, 8.5, .2, 1.6, 'concreto', '#c7c5bc', [0, 0, -.05], true);
+      for (const sz of [-.75, .75]) { s.caja('Pasamanos_rampa_ed5', 0, 1.15, sz, 8.5, .05, .05, 'metal', '#1f2326'); for (let px = -4; px <= 4; px += 2) s.caja('Poste_rampa_ed5', px, .7, sz, .05, .9, .05, 'metal', '#1f2326'); }
+      for (const [sx, sz] of [[-78, 76], [-72, 92], [-28, 108]]) { s.marco(sx, 0, sz, yaw); s.cilindro('Poste_solar', 0, 2.4, 0, .055, .08, 4.4, 'metal', '#1f2326', 7); s.caja('Panel_solar_poste', 0, 4.75, 0, .85, .06, .58, 'metal', '#1d324d', [.35, 0, 0]); s.caja('Luminaria_solar', .48, 4.35, 0, .45, .08, .22, 'metal', '#d8dad6'); }
+      s.marco();
+    }
+    // Zona azul · Camión blanco real tomado del catálogo carros/ (v03 · Autobús urbano recto, 11.2 × 2.5 × 3.1 m) + cobertizo azul.
+    {
+      const geoBus = vehiculo('v03', true).clone();
+      const colBus = geoBus.attributes.color, acaBus = geoBus.attributes.acabado;
+      if (colBus && acaBus) {
+        const blanco = new THREE.Color('#f2f2ee');
+        for (let i = 0; i < acaBus.count; i++) {
+          if (acaBus.getX(i) === 1) colBus.setXYZ(i, colBus.getX(i) * blanco.r, colBus.getY(i) * blanco.g, colBus.getZ(i) * blanco.b);
+        }
+        colBus.needsUpdate = true;
+        geoBus.deleteAttribute('acabado');
+      }
+      const camion = new THREE.Mesh(geoBus, new THREE.MeshStandardMaterial({color: '#ffffff', roughness: .42, metalness: .08, vertexColors: true}));
+      camion.name = 'Camion_blanco';
+      camion.castShadow = camion.receiveShadow = true;
+      camion.userData.disposeMaterial = true;
+      camion.position.set(15.0, .14, 87.6);
+      camion.rotation.y = yaw + Math.PI / 2;
+      s.grupo.add(camion);
+    }
+    s.marco(7.8, 0, 88.4, yaw); s.caja('Cobertizo_azul', 0, 2.1, 0, 3.6, .1, 2.2, 'metal', '#6f93b5', null, true); for (const x of [-1.6, 1.6]) for (const q of [-.9, .9]) s.cilindro('Poste_de_cobertizo', x, 1.1, q, .04, .04, 2, 'metal', '#8d9391', 6); s.marco();
   }
   /** Manzana de estacionamiento: q son los ejes de los carriles; el lado 1-2 ya trae los cajones del modelo base. */
   function manzana(z, q) {
@@ -334,7 +469,7 @@ export function crearDetalleExteriores({taller, data, world, X, Z}) {
     const pg = data.buildings.find(b => b.id === 'GOB').polygons.map(poli); alPie(zona('11', 'Gobierno_poniente_jardin', 'ilustrativa', 'Jardinera al pie de fachada, del repertorio visible en el Plan 2020'), pg[3], 0); alPie(zona('13', 'Gobierno_oriente_jardin', 'ilustrativa', 'Jardinera al pie de fachada, del repertorio visible en el Plan 2020'), pg[1], 0); const zn = zona('12', 'Gobierno_norte_jardin', 'ilustrativa', 'Jardinera al pie de fachada y jardín de acceso al Auditorio, del repertorio visible en el Plan 2020'); alPie(zn, pg[0], 0);
     seto(zn, [51.4, -88], [56.4, -77.6], {y: .1, h: .7}); for (const [x, q] of [[53.6, -77.2], [50.4, -84.6]]) topiario(x, q, 3, .12)(zn); for (const [x, q] of [[52.6, -80.4], [49.4, -87.6]]) flores(x, q, 1.1, .12)(zn); farol(54.6, -83.6, .12)(zn); banca(53.4, -86, yaw + 1.57, .12)(zn); for (const [x, q] of [[58, -81], [57, -86.4]]) maguey(x, q, 1.2, .12)(zn);
     // Franja entre el Edificio 4 y el estacionamiento.
-    const zc = abiertas['37']; seto(zc, [27.6, 28], [18.4, 47.4], {y: .1}); seto(zc, [16.6, 51], [8.4, 68.4], {y: .1}); for (const [x, q] of [[23.6, 32], [18.6, 42.6], [13.6, 53], [9, 63]]) { topiario(x, q, 3, .12)(zc); flores(x - 1, q + 3.4, 1, .12)(zc); } for (const [x, q] of [[21.4, 37.2], [11.6, 58]]) { farol(x, q, .12)(zc); banca(x - .6, q + 2, yaw + 1.57, .12)(zc); } for (const [x, q] of [[16, 47.8], [20.4, 66], [15.4, 68], [17.6, 70.4]]) maguey(x, q, 1.2, .12)(zc);
+    const zc = abiertas['37']; seto(zc, [27.6, 28], [18.4, 47.4], {y: .1}); seto(zc, [16.6, 51], [11.7, 61.4], {y: .1}); for (const [x, q] of [[23.6, 32], [18.6, 42.6], [13.6, 53]]) { topiario(x, q, 3, .12)(zc); flores(x - 1, q + 3.4, 1, .12)(zc); } for (const [x, q] of [[21.4, 37.2], [11.6, 58]]) { farol(x, q, .12)(zc); banca(x - .6, q + 2, yaw + 1.57, .12)(zc); } for (const [x, q] of [[16, 47.8]]) maguey(x, q, 1.2, .12)(zc);
   }
   function alPie(z, p, i) { const a = p[i], b = p[(i + 1) % p.length], nf = normalFuera(p, i), L = Math.hypot(b[0] - a[0], b[1] - a[1]), ux = (b[0] - a[0]) / L, uz = (b[1] - a[1]) / L, g = -Math.atan2(uz, ux); for (let s = 1.6, k = 0; s < L - 1; s += 1.55, k++) { const x = a[0] + ux * s + nf[0] * 1.25, q = a[1] + uz * s + nf[1] * 1.25; if (!libre(x, q, .6, {auto: true, ruta: .7})) continue; if (en(x, q, autos)) continue; z.marco(x, 0, q, g); z.caja('Cama_de_tierra', 0, .15, 0, 1.56, .14, 1.1, 'terracota', '#7d6b50'); z.caja('Borde_de_jardinera', 0, .2, (nf[0] * -Math.sin(-g) + nf[1] * Math.cos(-g)) > 0 ? .58 : -.58, 1.56, .24, .1, 'concreto', '#d6d2c5'); const t = k % 6; if (t === 0) { z.bola('Arbusto_alto', 0, .95, 0, .55, .75, .5, 'follaje', VERDES[k % 4], k); } else if (t < 4) z.caja('Seto_recortado', 0, .52, 0, 1.5, .62 + (k % 3) * .04, .62, 'follaje', VERDES[k % 4]); else { for (const e of [-.4, .1, .5]) z.bola('Flor_de_jardinera', e, .42, 0, .26, .22, .26, 'follaje', t === 4 ? '#8c5a7c' : '#6d8a45', e + k); } } z.marco(); }
 

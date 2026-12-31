@@ -342,3 +342,26 @@ Petición de Gabriel: aplicar a los mapas lo que salió en su cotejo XYZ y dejar
 - **Índice de sectores:** `generador-planteles/zonas-moviles.json` se regeneró. Cambian sectores de la ESIME Culhuacán, el CICS Milpa Alta y la UPIIT; la app lo lee al compilar.
 - **App móvil (`app-kmp`, `app-flutter`, `release/0.2.0`):** no se tocó. Al empaquetar de nuevo los GLB, los PNG y las maquetas, la app tomará estos cambios; los identificadores de edificios no cambian.
 - **Para regresar:** `1a8b5fb` es el último commit sin nada de esto.
+
+## Estado ESCOM · revisión corpus 10 fases y Google Maps (31 dic 2026)
+
+- **Corpus estudiantil (`C:\dev\corpus-campus\escom\revisar.html`):** se revisaron las **10/10 fases (`196/196` fotos)** sin copiar ninguna imagen al repositorio. Incluye: `laboratorios` (23), `edificio_2` (25), `gobierno`+`biblioteca` (24), `edificio_1` (16), `edificio_3`+`edificio_4` (17), `edificio_5` (9), `auditorio`+`cafeteria`+`otro` (18), `entrenamiento-escom-dia` lotes A y B (42) y `escom_teoria_20261022`+`letras_escom_adicionales` (22).
+- **Enlaces de Google Maps y foto del sótano revisados (sólo observados, sin guardar imágenes en el repo):**
+  - `https://maps.app.goo.gl/f2m3TjKwjoKXcQAs9` — **Cancha hundida**: losa verde multiusos rodeada por andador perimetral de adoquín rojo (`y = .18`), taludes de pasto y muro de contención bajo gris oscuro hacia el desnivel (`y = .18 → .95`), 2 escalinatas con barandales metálicos gris oscuro, cipreses, bebedero y banca (`detalle-exteriores.js`, `multicancha()`).
+  - `https://maps.app.goo.gl/tGfs4R9uzdBy8N427` — **Galería exterior ESCOM**: confirmación visual de la reja perimetral oscura con murete y siglas `IPN`, fachadas con paneles claros y detalles guinda, y estacionamiento superficial con cajones azules.
+  - `https://maps.app.goo.gl/6KL7LWrT8bETqXLh7` — **Alebrije de 5 cabezas**: ubicado en **Edificio 4 / Posgrado PB** (`[-4.5, 62.5]`) sin pedestal sobre loseta gris claro, patas oscuras, cuerpo menta/turquesa con manchas multicolores, cola curva y mesa de ping-pong verde-azul al costado (`detalle-exteriores.js`, `patios()`).
+  - `https://maps.app.goo.gl/DkUzq8hkPSiwFBUa7` — **Mirador interior de Laboratorios hacia el asta bandera**: vano rectangular amplio abierto sin vidrios, antepecho sólido gris-beige con letrero `RUTA DE EVACUACION ->`, muros laterales interiores vino/guinda con pasamanos de madera natural, bocina en jamba izquierda, dintel oscuro y loseta beige/terracota (`detalle-edificios.js`, `interioresLab()`).
+  - **Estacionamiento subterráneo bajo Edificio 4** (foto compartida por Gabriel, Antonio Martínez / feb 2022): paso de sótano real en PB (`PASOS[4]` en `detalle-edificios.js`, `Sotano_bajo_Edificio_4`) con asfalto oscuro, columnas blancas con base amarilla y zócalo oscuro visible bajo la escuela; rampa extendida a `[5.6, 63.1]` con muro bajo de piedra braza oscura, isleta curva amarilla con 2 columnas blancas, rejilla pluvial, portón doble de cuadrícula negra y letrero rojo/blanco **`FAVOR DE MANTENER LA PUERTA CERRADA`** (`detalle-exteriores.js`).
+- **Nuevo perímetro de rejas reales (`campus-escom/reja-escom.js`, sin modificar `ORIGINAL.site`):** se eliminó la barda azul sobre el lado oriente de `EST_E`, se trazó la reja interna que separa ESCOM de `EST_E`, las rejas norte y sur del camino al subterráneo (con 2 accesos peatonales), la separación poniente y oriente del estacionamiento de tierra exterior (con acceso vehicular oriente de ~7.4 m reconocido como `servicio` en `generar-accesos.mjs`) y la barda sur continua (con 2 accesos peatonales). Se retiró la antigua malla baja amarilla de Fase 2 en `EST_E`.
+- **Ramas:** `main` contiene esta versión de ESCOM y la reconstrucción de `docs/mapas/` (GitHub Pages). `release/0.2.0` / app Android y compilación del AAB firmado para Play Store quedan pendientes hasta la aprobación final de Gabriel.
+
+### Siguiente fase pendiente · CIC, camino a Metro Politécnico e interiores conectados
+
+- **Video recorrido completo ESCOM:** `https://www.youtube.com/watch?v=GvpDno0XRAg` (*Recorrido de ESCOM IPN | El ultimo |*).
+- **Video camino Metro Politécnico → ESCOM:** `https://www.youtube.com/watch?v=LXvXCkf7pTA` (*De Metro Poli a ESCOM*; en **1:20–1:25** se ven claramente el **CIC** y el **Edificio 5** de la ESCOM).
+- **Pendientes explícitos de Gabriel:**
+  1. Rehacer el **CIC** (actualmente no se parece al real) y mejorar el camino completo desde Metro Politécnico hasta ESCOM usando las referencias anteriores.
+  2. Confirmar el ajuste visual del **Edificio 5** visto desde el CIC con la foto compartida por Gabriel (31 dic 2026).
+  3. Hacer que **todos los edificios de ESCOM sean accesibles por dentro y estén conectados** entre sí.
+
+

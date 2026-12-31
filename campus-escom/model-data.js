@@ -1213,6 +1213,14 @@ export const ORIGINAL={
       361.268
     ],
     [
+      885.22,
+      352.378
+    ],
+    [
+      883.975,
+      356.243
+    ],
+    [
       888.491,
       280.878
     ],
@@ -1299,10 +1307,11 @@ export const ORIGINAL={
         399.335
       ],
       "b": [
-        905.138,
-        404.353
+        907.618,
+        405.546
       ],
-      "width": 2.4
+      "width": 2.4,
+      "conexion": "Llega al Edificio 2: corregido por indicación de Gabriel el 31 dic 2026 (antes quedaba ~2.8 m corto)."
     },
     {
       "a": [
