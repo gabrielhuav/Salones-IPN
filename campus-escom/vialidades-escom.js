@@ -99,7 +99,8 @@ export function crearVialidades({plano}) {
   for (const l of [-1, 1]) { borde(mp, l * 5, 0, mp.largo - (l < 0 ? 40 : 14), C.guarnicion); banqueta(mp, l < 0 ? -6.8 : 5.09, l < 0 ? -5.09 : 6.8, 0, mp.largo - (l < 0 ? 40 : 14)); }
   // Calle interna: a la derecha queda ESCOM. La banqueta se angosta donde la reja llega a la calle.
   const angosto = s => { const [x, z] = c.en(s); return Math.hypot(x + 61.6, z - 129.3) < 13; }, boca = s => cerca(s, sEntrada, 5.4);
-  const tramos = [[12, sEntrada - 5.4], [sEntrada + 5.4, esquina - 9], [esquina + 9, c.largo]];
+  // Entre la calle y el andador techado hay cajones, no banqueta (video del camino al Metro).
+  const tramos = [[12, sEntrada - 5.4], [sEntrada + 5.4, esquina - 9], [esquina + 9, c.cerca(-157, 139)], [c.cerca(-186, 201), c.largo]];
   for (const [s0, s1] of tramos) { L.franja('banqueta', c, s => MEDIA_INTERNA(s), s => MEDIA_INTERNA(s) + .18, s0, s1, .2, C.amarillo, {canto: -.4}); L.franja('banqueta', c, s => MEDIA_INTERNA(s) + .18, s => MEDIA_INTERNA(s) + 1.7, s0, s1, COTA.banqueta, C.banqueta, {canto: -.4, saltar: angosto}); }
   for (const [s0, s1] of [[12, esquina - 4], [esquina + 4, c.largo]]) { L.franja('banqueta', c, s => -MEDIA_INTERNA(s) - .18, s => -MEDIA_INTERNA(s), s0, s1, .2, C.amarillo, {canto: -.4}); L.franja('banqueta', c, s => -MEDIA_INTERNA(s) - 1.6, s => -MEDIA_INTERNA(s) - .18, s0, s1, COTA.banqueta, C.banqueta, {canto: -.4}); }
   // Franja de pasto entre la banqueta oriente y la reja.

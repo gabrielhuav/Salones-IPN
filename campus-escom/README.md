@@ -22,7 +22,8 @@ En **Transporte** se ajusta cada cuánto pasan el trolebús y el Metro, y se eli
 | [`../carros/`](../carros/README.md) | Los mil diseños de vehículos, su dibujo, en qué vehículo real se inspira cada uno y sus pruebas. Carpeta compartida con Salones UAM |
 | `trafico-escom.js` | Simulación, sin three |
 | `trafico-visor.js` | Dibujo del tráfico y controles |
-| `entorno-metro.js` | CIC, gasolinera, agencias y calles hasta el Metro, y la línea de la ruta |
+| `cic-escom.js` | CIC, su estacionamiento y el andador techado. Sólo en el visor |
+| `entorno-metro.js` | CIDETEC, gasolinera, agencias y calles hasta el Metro, y la línea de la ruta |
 | `trenes-metro.js`, `transporte-visor.js` | Movimiento y dibujo de los trenes |
 | `entorno-overture.json` | Huellas y calles vecinas, recorte de Overture Maps |
 | `verificar-trafico.mjs` | Pruebas: choques, rojos, peatones y controles |

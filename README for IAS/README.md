@@ -355,12 +355,18 @@ Petición de Gabriel: aplicar a los mapas lo que salió en su cotejo XYZ y dejar
 - **Nuevo perímetro de rejas reales (`campus-escom/reja-escom.js`, sin modificar `ORIGINAL.site`):** se eliminó la barda azul sobre el lado oriente de `EST_E`, se trazó la reja interna que separa ESCOM de `EST_E`, las rejas norte y sur del camino al subterráneo (con 2 accesos peatonales), la separación poniente y oriente del estacionamiento de tierra exterior (con acceso vehicular oriente de ~7.4 m reconocido como `servicio` en `generar-accesos.mjs`) y la barda sur continua (con 2 accesos peatonales). Se retiró la antigua malla baja amarilla de Fase 2 en `EST_E`.
 - **Ramas:** `main` contiene esta versión de ESCOM y la reconstrucción de `docs/mapas/` (GitHub Pages). `release/0.2.0` / app Android y compilación del AAB firmado para Play Store quedan pendientes hasta la aprobación final de Gabriel.
 
+### Comprobaciones con Node 20 y rejas nuevas
+
+- Con Node 20, `node --experimental-detect-module verificar-campus-escom.mjs` pasa del import de `carros/`, pero la prueba de `carros/` y `verificar-planteles-ipn.mjs` piden `registerHooks` (Node 22). El CI usa Node 22.
+- El CI de `main` falló en 581782f porque `verificar-trafico.mjs` esperaba la puerta vehicular de la barda oriente, que ya no existe, y la P05 en la cafetería. Las dos pruebas ya no dependen de esa puerta ni del número.
+- **Pendiente de Gabriel:** la reja sur y la del camino al subterráneo cruzan caminos de OSM que usa la red de Zacatenco (`z453/z454`, `z479/z480`, `z481/z482` y `z494/z487`), así que `campus-zacatenco/verificar-rutas.mjs` falla con «Invade reja de escuela». Hay que decidir si se abre la reja o se desvía la red.
+
 ### Siguiente fase pendiente · CIC, camino a Metro Politécnico e interiores conectados
 
 - **Video recorrido completo ESCOM:** `https://www.youtube.com/watch?v=GvpDno0XRAg` (*Recorrido de ESCOM IPN | El ultimo |*).
-- **Video camino Metro Politécnico → ESCOM:** `https://www.youtube.com/watch?v=LXvXCkf7pTA` (*De Metro Poli a ESCOM*; en **1:20–1:25** se ven claramente el **CIC** y el **Edificio 5** de la ESCOM).
+- **Video camino Metro Politécnico → ESCOM:** `https://www.youtube.com/watch?v=LXvXCkf7pTA` (*De Metro Poli a ESCOM*; el **CIC** sale en **1:01–1:03**; en **1:20–1:25** ya se ven el **Edificio 5**, su rampa y la multicancha, dentro de la ESCOM).
 - **Pendientes explícitos de Gabriel:**
-  1. Rehacer el **CIC** (actualmente no se parece al real) y mejorar el camino completo desde Metro Politécnico hasta ESCOM usando las referencias anteriores.
+  1. ~~Rehacer el **CIC** y el camino al Metro~~ **Hecho (Fase 1, 31 dic 2026)** en `campus-escom/cic-escom.js`: dos alas rosadas de tres niveles con vestíbulo de cristal, estacionamiento con techumbres azules y andador techado. Sólo existe en el visor web; GLB, plano y rutas no cambian. Falta ver el costado sur y el frente oriente del CIC.
   2. Confirmar el ajuste visual del **Edificio 5** visto desde el CIC con la foto compartida por Gabriel (31 dic 2026).
   3. Hacer que **todos los edificios de ESCOM sean accesibles por dentro y estén conectados** entre sí.
 

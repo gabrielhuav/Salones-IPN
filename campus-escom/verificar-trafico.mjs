@@ -29,7 +29,8 @@ function encimados(a, b) { const P = esquinas(a), Q = esquinas(b); for (const g 
 const M = ([u, v]) => [(u - 895) * ORIGINAL.metersPerPixel, (v - 390) * ORIGINAL.metersPerPixel], aSeg = (p, a, b) => { const dx = b[0] - a[0], dz = b[1] - a[1], t = Math.max(0, Math.min(1, ((p[0] - a[0]) * dx + (p[1] - a[1]) * dz) / (dx * dx + dz * dz || 1))); return Math.hypot(p[0] - a[0] - t * dx, p[1] - a[1] - t * dz); };
 const muros = [...tramosReja(ORIGINAL), ...ORIGINAL.buildings.flatMap(b => b.polygons.flatMap(p => p.map((q, i) => [M(q), M(p[(i + 1) % p.length])])))];
 for (const [id, t] of Object.entries(TRAMOS)) for (let s = 0; s <= t.largo; s += 1) { const p = t.c.en(s), d = Math.min(...muros.map(([a, b]) => aSeg(p, a, b))); assert(d > (/T$/.test(id) ? 1.4 : 1.1), `El carril ${id} pasa a ${d.toFixed(2)} m de una reja o edificio en ${p.slice(0, 2).map(n => n.toFixed(1))}`); }
-assert(PUERTAS.some(p => p.tipo === 'vehicular' && Math.hypot(p.centro[0] - 109.8, p.centro[1] + 11.8) < 1), 'La reja se abre en la entrada al estacionamiento');
+// Desde el 31 de diciembre de 2026 el lado oriente de EST_E no lleva reja: basta con que ninguna cierre la entrada de OSM.
+assert(Math.min(...tramosReja(ORIGINAL).map(([a, b]) => aSeg([109.8, -11.8], a, b))) > 3.5, 'Una reja cierra la entrada al estacionamiento');
 
 // Cajones libres de muestra a los dos lados del circuito.
 const cajones = ORIGINAL.parkingStalls.EST_E.map(r => r.map(M)).filter((_, i) => i % 5 === 0).map(([a, b]) => { const l = Math.hypot(b[0] - a[0], b[1] - a[1]), u = [(b[0] - a[0]) / l, (b[1] - a[1]) / l]; return {x: (a[0] + b[0]) / 2 - u[1] * 1.3, z: (a[1] + b[1]) / 2 + u[0] * 1.3, dx: u[0], dz: u[1]}; });
@@ -55,7 +56,7 @@ const sim = nueva(); sim.ajustar({nivel: 'medio'}); sim.ajustar({motos: false, t
 sim.ajustar({nivel: 'apagado', peatones: false}); sim.preparar(20); assert.equal(sim.vehiculos.length, 0); assert.equal(sim.gente.length, 0); assert.equal(NIVELES.apagado, null); sim.ajustar({nivel: 'bajo'}); assert(sim.vehiculos.length > 5, 'Al volver a encenderlo la calle no empieza vacía');
 await carros;
 // ── Camino al Metro ── continuo, por fuera de las construcciones y de la puerta de la cafetería a la entrada de la estación.
-{ const p = CAMINO.puntos, largo = p.slice(1).reduce((s, b, i) => s + Math.hypot(b[0] - p[i][0], b[1] - p[i][1]), 0), puerta = PUERTAS.find(q => q.id === 'P05').centro, fin = METRO.entradas.find(e => e.id === 'oriente');
+{ const p = CAMINO.puntos, largo = p.slice(1).reduce((s, b, i) => s + Math.hypot(b[0] - p[i][0], b[1] - p[i][1]), 0), puerta = PUERTAS.filter(q => q.tipo === 'peatonal').map(q => q.centro).sort((a, b) => Math.hypot(a[0] - p[0][0], a[1] - p[0][1]) - Math.hypot(b[0] - p[0][0], b[1] - p[0][1]))[0], fin = METRO.entradas.find(e => e.id === 'oriente');
   assert(largo > 380 && largo < 560, 'Largo del camino al Metro: ' + largo); assert(Math.hypot(p[0][0] - puerta[0], p[0][1] - puerta[1]) < 6 && Math.hypot(p.at(-1)[0] - fin.x, p.at(-1)[1] - fin.z) < 1, 'El camino une el acceso de la cafetería con la entrada del Metro');
   const cerca = (q, e) => { let v = false, d = Infinity; e.puntos.forEach((a, i) => { const b = e.puntos.at(i - 1); if ((a[1] > q[1]) !== (b[1] > q[1]) && q[0] < (b[0] - a[0]) * (q[1] - a[1]) / (b[1] - a[1]) + a[0]) v = !v; d = Math.min(d, aSeg(q, a, b)); }); return v ? -d : d; };
   for (let i = 1; i < p.length; i++) for (let k = 0; k <= 20; k++) { const q = [0, 1].map(j => p[i - 1][j] + (p[i][j] - p[i - 1][j]) * k / 20); for (const e of ENTORNO) assert(cerca(q, e) > .5, `El andador choca con ${e.id} en ${q}`); }

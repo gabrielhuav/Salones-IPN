@@ -169,13 +169,23 @@ Gabriel pidió que el mapa llegue a la estación por el andador que rodea al CIC
 
 | Elemento | Fuente de la posición | Qué es aproximado |
 |---|---|---|
-| Andador | Vía 1063749090 de OSM, desde el acceso de la cafetería hasta Cerrada Venus | Ancho |
+| Andador | Vía 1063749090 de OSM, desde el acceso de la cafetería hasta Cerrada Venus | Ancho, techo, barandal y hiedra |
 | Banqueta del Eje Central | A 4,3 m del eje de la lateral de OSM | Todo el tramo entre Venus y Diana, con sus dos cruces |
 | Estación, vías y entrada oriente | OSM; vías 217900648, 535042566 y 535042569 | Forma, letreros y trenes |
+| Estacionamiento del CIC | Pasillos 83450075, 83450076, 83450078 y 421189802 de OSM; tres techumbres en huellas de Google Open Buildings | Cajones, islas, autos, árboles y luminarias |
 | CIC, CIDETEC, centro infantil, gasolinera, agencias y naves | Huellas de Overture Maps `2026-12-16.0` en `entorno-overture.json` | Alturas, colores y equipo. Los negocios van con nombre genérico |
 | Calle Diana, Poniente 152 y Wilfrido Massieu | Overture Maps (OSM) | Ancho |
 
 © colaboradores de OpenStreetMap y Overture Maps Foundation; Microsoft ML Buildings (ODbL 1.0) y Google Open Buildings (CC BY 4.0). [Atribución de Overture](https://docs.overturemaps.org/attribution/).
+
+**CIC y andador techado, 31 de diciembre de 2026.** Gabriel avisó que el CIC no se parecía. Se miraron, sin copiar cuadros, el video [De Metro Poli a ESCOM](https://www.youtube.com/watch?v=LXvXCkf7pTA) y fotos públicas del CIC. En el video el CIC sale en **1:01–1:03**, desde el andador; de 1:20 a 1:25 ya se está dentro de ESCOM y se ven los edificios 3, 5 y Laboratorios. Lo que se vio y ahora se dibuja en [cic-escom.js](cic-escom.js):
+
+- Dos alas de concreto rosado de tres niveles, con ventanas cuadradas en PB y P2 y ventana corrida en P1. Antes tenía dos niveles. Entre ellas, vestíbulo de cristal inclinado, trabe azul y dos machones. El nombre va en el ala norte, sin escudo.
+- Azotea guinda con paneles solares y tramo vertical de cristal en el costado norte.
+- Andador con postes y arcos cafés, lámina translúcida, guarnición amarilla, barandal del lado de los autos y malla con hiedra del otro. Entre el andador y la calle hay cajones, no banqueta.
+- Señal redonda del sendero en Cerrada Venus, barda blanca y cactos antes del portón.
+
+Altura (11,6 m), número de vanos, paneles y autos son aproximados. El costado sur y el frente oriente del CIC no se vieron: repiten el norte y el poniente.
 
 La ruta sale por el acceso de la cafetería. No está comprobado en campo que siempre esté abierto. El tiempo a pie supone 1,2 m/s. Los pasos del trolebús y del Metro son ilustrativos: no se encontró un horario oficial legible.
 
