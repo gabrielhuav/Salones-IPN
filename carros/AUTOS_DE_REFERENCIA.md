@@ -1,10 +1,10 @@
 # En qué vehículo real se inspira cada diseño
 
-Son **1224 diseños**, cada uno de un vehículo distinto (otra marca, otro modelo, otra generación u otra carrocería; cambiar de color no cuenta). Es sólo una nota de trabajo: las formas son propias, hechas con medidas y proporciones generales, y en el mapa no aparece ninguna marca, emblema ni nombre comercial.
+Son **1272 diseños**, cada uno de un vehículo distinto (otra marca, otro modelo, otra generación u otra carrocería; cambiar de color no cuenta). Es sólo una nota de trabajo: las formas son propias, hechas con medidas y proporciones generales, y en el mapa no aparece ninguna marca, emblema ni nombre comercial.
 
 Esta lista sale de los comentarios del código con `node carros/referencias.mjs`; no la edites a mano. «probable» marca los 21 casos en que no se pudo confirmar la versión, la carrocería o los años: d470, d656, d716, d981, v01, v02, v17, v25, v54, v55, v57, v59, v60, v63, v71, v84, v85, v92, v125, v154, v183. Medidas y años son aproximados en todos.
 
-## Dibujados viendo fotos reales (229)
+## Dibujados viendo fotos reales (277)
 
 Las fotos sólo se miraron para sacar rasgos (silueta, faros, parrilla, calaveras): no se calcaron ni están en el proyecto.
 
@@ -239,6 +239,54 @@ Las fotos sólo se miraron para sacar rasgos (silueta, faros, parrilla, calavera
 | d1038 | Sedán de 2016 · 1038 | Subaru WRX STI | 2015 a 2021 | [foto](https://commons.wikimedia.org/wiki/File:2018_Subaru_WRX_STI_Type-RA_in_World_Rally_Blue_Pearl,_Front_Left,_07-13-2022.jpg), [foto](https://commons.wikimedia.org/wiki/File:2018_Subaru_WRX_STI_Type-RA_in_World_Rally_Blue_Pearl,_Rear_Left,_07-13-2022.jpg) |
 | d1039 | Auto de cinco puertas de 2022 · 1039 | Volkswagen Golf R | desde 2022 | [foto](https://commons.wikimedia.org/wiki/File:2023_Volkswagen_Golf_R_in_Deep_Black_Pearl,_Front_Right,_05-14-2023.jpg), [foto](https://commons.wikimedia.org/wiki/File:2024_Volkswagen_Golf_R_in_Lapiz_Blue_Metallic,_front_right,_2024-12-31.jpg) |
 | d1040 | Auto de cinco puertas de 2019 · 1040 | MINI John Cooper Works F56 | 2014 a 2024 | [foto](https://commons.wikimedia.org/wiki/File:2020_Mini_John_Cooper_Works_grey_front.jpg), [foto](https://commons.wikimedia.org/wiki/File:Mini_Hatch_%28F56%29_John_Cooper_Works_rear_2025-08.jpg) |
+| d1041 | Camioneta de 2019 · 1041 | Mercedes-Benz Clase G | desde 2018 | [foto](https://commons.wikimedia.org/wiki/File:2022_Mercedes-Benz_G550_in_G_MANUFAKTUR_Night_Black_MAGNO_%28matte%29,_Front_Left,_01-21-2023.jpg), [foto](https://commons.wikimedia.org/wiki/File:2022_Mercedes-Benz_G550_in_G_MANUFAKTUR_Night_Black_MAGNO_%28matte%29,_Rear_Left,_01-21-2023.jpg) |
+| d1042 | Sedán de 2020 · 1042 | Mercedes-Benz CLA | desde 2020 | [foto](https://commons.wikimedia.org/wiki/File:2025_Mercedes-Benz_CLA_250_4MATIC_in_Polar_White,_front_left,_07-04-2026.jpg), [foto](https://commons.wikimedia.org/wiki/File:2025_Mercedes-Benz_CLA_250_4MATIC_in_Polar_White,_rear_left,_07-04-2026.jpg) |
+| d1043 | Camioneta de 2020 · 1043 | Mercedes-Benz GLE | desde 2020 | [foto](https://commons.wikimedia.org/wiki/File:2026_Mercedes-Benz_GLE_350_4MATIC,_front_left,_08-15-2026.jpg) |
+| d1044 | Camioneta de 2020 · 1044 | Mercedes-Benz GLS | desde 2020 | [foto](https://commons.wikimedia.org/wiki/File:2021_Mercedes-Benz_GLS_580_4MATIC_in_Obsidian_Black_Metallic,_front_right_side.jpg), [foto](https://commons.wikimedia.org/wiki/File:2021_Mercedes-Benz_GLS_450_4Matic_in_Obsidian_Black_Metallic,_rear_right.jpg) |
+| d1045 | Cupé de 2021 · 1045 | BMW Serie 4 | desde 2021 | [foto](https://commons.wikimedia.org/wiki/File:2021_BMW_430i_xDrive_Coupe_in_BMW_Individual_Dravit_Grey_metallic,_Front_Left,_08-02-2023.jpg), [foto](https://commons.wikimedia.org/wiki/File:2021_BMW_430i_xDrive_Coupe_in_BMW_Individual_Dravit_Grey_metallic,_Rear_Left,_08-02-2023.jpg) |
+| d1046 | Sedán de 2020 · 1046 | BMW Serie 7 | 2016 a 2022 | [foto](https://commons.wikimedia.org/wiki/File:2022_BMW_730i_in_Alpine_White,_front_left.jpg), [foto](https://commons.wikimedia.org/wiki/File:2022_BMW_730i_in_Alpine_White,_rear_left.jpg) |
+| d1047 | Sedán de 2023 · 1047 | BMW Serie 7 | desde 2023 | [foto](https://commons.wikimedia.org/wiki/File:2023_BMW_735i_G70_Pure_Excellence,_front_right.jpg), [foto](https://commons.wikimedia.org/wiki/File:2023_BMW_760i_xDrive_in_Brooklyn_Gray,_rear_left.jpg) |
+| d1048 | Camioneta de 2016 · 1048 | BMW X6 | 2015 a 2019 | [foto](https://commons.wikimedia.org/wiki/File:2018_BMW_X6_F16_xDrive30d,_front_left,_06-08-2024.jpg), [foto](https://commons.wikimedia.org/wiki/File:2018_BMW_X6_xDrive30d,_rear_left,_06-08-2024.jpg) |
+| d1049 | Camioneta de 2019 · 1049 | BMW X7 | desde 2019 | [foto](https://commons.wikimedia.org/wiki/File:2019_BMW_X7_xDrive40i_in_white,_front_left.jpg), [foto](https://commons.wikimedia.org/wiki/File:2019_BMW_X7_xDrive40i_in_white,_rear_left.jpg) |
+| d1050 | Sedán de 2018 · 1050 | Audi A5 | desde 2017 | [foto](https://commons.wikimedia.org/wiki/File:2020_Audi_A5_45_TFSI_Sportback_Prestige_quattro,_front_right,_10-28-2022.jpg), [foto](https://commons.wikimedia.org/wiki/File:2018_Audi_A5_Premium_Plus,_Rear_Left,_06-02-2021.jpg) |
+| d1051 | Sedán de 2019 · 1051 | Audi A7 | desde 2018 | [foto](https://commons.wikimedia.org/wiki/File:2019_Audi_A7_3.0_quattro_Premium_Plus_in_Brilliant_Black,_front_left.jpg), [foto](https://commons.wikimedia.org/wiki/File:2019_Audi_A7_3.0_quattro_Premium_Plus_in_Brilliant_Black,_rear_left.jpg) |
+| d1052 | Sedán de 2019 · 1052 | Audi A6 | desde 2019 | [foto](https://commons.wikimedia.org/wiki/File:2019_Audi_A6_55_TFSI_Quattro_Progressiv_Quattro_S-Line_in_Daytona_Grey_Pearlescent,_Front_Left,_11-25-2022.jpg), [foto](https://commons.wikimedia.org/wiki/File:2019_Audi_A6_55_TFSI_Quattro_Progressiv_Quattro_S-Line_in_Daytona_Grey_Pearlescent,_Rear_Right,_11-25-2022.jpg) |
+| d1053 | Sedán de 2019 · 1053 | Audi A8 | desde 2018 | [foto](https://commons.wikimedia.org/wiki/File:2019_Audi_A8L_55_quattro_in_Glacier_White,_front_left.jpg), [foto](https://commons.wikimedia.org/wiki/File:2019_Audi_A8L_55_quattro_in_Glacier_White,_rear_left.jpg) |
+| d1054 | Camioneta de 2020 · 1054 | Audi Q7 | desde 2016 | [foto](https://commons.wikimedia.org/wiki/File:2020_Audi_Q7_4M_quattro_in_Pure_White,_front_right,_07-13-2024.jpg), [foto](https://commons.wikimedia.org/wiki/File:2020_Audi_Q7_4M_quattro_in_Pure_White,_rear_right,_07-13-2024.jpg) |
+| d1055 | Camioneta de 2019 · 1055 | Audi Q8 | desde 2019 | [foto](https://commons.wikimedia.org/wiki/File:2019_Audi_Q8_quattro_3.0T_Premium_Plus_S_line_in_Silver,_front_left.jpg), [foto](https://commons.wikimedia.org/wiki/File:2019_Audi_Q8_quattro_3.0T_Premium_Plus_S_line_in_Silver,_rear_left.jpg) |
+| d1056 | Camioneta de 2019 · 1056 | Porsche Cayenne | desde 2018 | [foto](https://commons.wikimedia.org/wiki/File:2018_Porsche_Cayenne_front_4.2.18.jpg), [foto](https://commons.wikimedia.org/wiki/File:2018_Porsche_Cayenne_rear_4.2.18.jpg) |
+| d1057 | Camioneta de 2019 · 1057 | Porsche Macan | desde 2014 | [foto](https://commons.wikimedia.org/wiki/File:2019_Porsche_Macan_S_S-A_facelift_3.0_Rear.jpg), [foto](https://commons.wikimedia.org/wiki/File:2018_Porsche_Macan_2.0_Front.jpg) |
+| d1058 | Sedán de 2018 · 1058 | Porsche Panamera | desde 2017 | [foto](https://commons.wikimedia.org/wiki/File:2025_Porsche_Panamera_in_Lugano_Blue,_front_left.jpg), [foto](https://commons.wikimedia.org/wiki/File:2018_Porsche_Panamera_%28971%29_Turbo_Sport_Turismo,_rear_right.jpg) |
+| d1059 | Camioneta de 2016 · 1059 | Land Rover Range Rover | 2013 a 2021 | [foto](https://commons.wikimedia.org/wiki/File:2016_Range_Rover_Autobiography_in_Loire_Blue,_front_left.jpg), [foto](https://commons.wikimedia.org/wiki/File:2021_Range_Rover_SV_Autobiography_LWB_in_Yulong_White,_rear_left.jpg) |
+| d1060 | Camioneta de 2020 · 1060 | Land Rover Range Rover Evoque | desde 2020 | [foto](https://commons.wikimedia.org/wiki/File:2020_Land_Rover_Range_Rover_Evoque_P250_S_in_Fuji_White,_Front_Right,_03-17-2023.jpg), [foto](https://commons.wikimedia.org/wiki/File:2020_Land_Rover_Range_Rover_Evoque_P250_S_in_Fuji_White,_Rear_Right,_03-17-2023.jpg) |
+| d1061 | Camioneta de 2018 · 1061 | Land Rover Range Rover Velar | desde 2017 | [foto](https://commons.wikimedia.org/wiki/File:2023_Land_Rover_Range_Rover_Velar_S_in_Varesine_Blue_Metallic,_front_right.jpg) |
+| d1062 | Camioneta de 2020 · 1062 | Land Rover Defender | desde 2020 | [foto](https://commons.wikimedia.org/wiki/File:2021_Land_Rover_Defender_110_P300_in_Fuji_White,_front_right.jpg), [foto](https://commons.wikimedia.org/wiki/File:2021_Land_Rover_Defender_110,_Rear_Left,_07-29-2021.jpg) |
+| d1063 | Camioneta de 2023 · 1063 | Lexus RX | desde 2023 | [foto](https://commons.wikimedia.org/wiki/File:2023_Lexus_RX_350_Premium_Plus_in_Matador_Red_Mica,_front_left.jpg), [foto](https://commons.wikimedia.org/wiki/File:2023_Lexus_RX_350_Premium_Plus_in_Matador_Red_Mica,_rear_left.jpg) |
+| d1064 | Camioneta de 2022 · 1064 | Lexus NX | desde 2022 | [foto](https://commons.wikimedia.org/wiki/File:2022_Lexus_NX_350,_front_3.7.22.jpg), [foto](https://commons.wikimedia.org/wiki/File:2022_Lexus_NX_350,_rear_3.7.22.jpg) |
+| d1065 | Camioneta de 2022 · 1065 | Lexus LX | desde 2022 | [foto](https://commons.wikimedia.org/wiki/File:2023_Lexus_LX_600,_front_6.13.24.jpg), [foto](https://commons.wikimedia.org/wiki/File:2023_Lexus_LX_600,_rear_6.14.24.jpg) |
+| d1066 | Camioneta de 2020 · 1066 | Lexus GX | 2010 a 2023 | [foto](https://commons.wikimedia.org/wiki/File:2020_Lexus_GX_460_in_Sonic_Titanium,_front_right.jpg), [foto](https://commons.wikimedia.org/wiki/File:2020_Lexus_GX_460_in_Sonic_Titanium,_rear_right.jpg) |
+| d1067 | Camioneta de 2020 · 1067 | Volvo XC90 | desde 2015 | [foto](https://commons.wikimedia.org/wiki/File:2024_Volvo_XC90_B6_Inscription_AWD_MHEV_in_Crystal_White_Pearl,_front_left,_06-21-2024.jpg), [foto](https://commons.wikimedia.org/wiki/File:2024_Volvo_XC90_B6_Inscription_AWD_MHEV_in_Crystal_White_Pearl,_rear_left,_06-21-2024.jpg) |
+| d1068 | Sedán de 2019 · 1068 | Volvo S60 | desde 2019 | [foto](https://commons.wikimedia.org/wiki/File:2019_Volvo_S60_T6_Momentum_in_Fusion_Red_Metallic,_Front_Left,_04-29-2023.jpg), [foto](https://commons.wikimedia.org/wiki/File:2019_Volvo_S60_T6_Momentum_in_Fusion_Red_Metallic,_Rear_Left,_04-29-2023.jpg) |
+| d1069 | Sedán de 2017 · 1069 | Volvo S90 | desde 2017 | [foto](https://commons.wikimedia.org/wiki/File:2018_Volvo_S90_T5_Momentum_front_4.6.18.jpg), [foto](https://commons.wikimedia.org/wiki/File:2018_Volvo_S90_T5_Momentum_rear_4.6.18.jpg) |
+| d1070 | Camioneta de 2018 · 1070 | Infiniti QX80 | 2018 a 2024 | [foto](https://commons.wikimedia.org/wiki/File:2019_Infiniti_QX80_Luxe_in_Champagne_Quartz,_front_right,_2025-11-02.jpg), [foto](https://commons.wikimedia.org/wiki/File:2019_Infiniti_QX80_Luxe_in_Champagne_Quartz,_rear_right,_2025-11-02.jpg) |
+| d1071 | Sedán de 2015 · 1071 | Infiniti Q50 | 2014 a 2024 | [foto](https://commons.wikimedia.org/wiki/File:2014_Infiniti_Q50_3.7_AWD,_Front_Left,_02-11-2021.jpg), [foto](https://commons.wikimedia.org/wiki/File:2015_Infiniti_Q50_3.7_AWD_in_Graphite_Shadow,_Rear_Left,_05-29-2022.jpg) |
+| d1072 | Cupé de 2017 · 1072 | Infiniti Q60 | 2017 a 2022 | [foto](https://commons.wikimedia.org/wiki/File:2018_Infiniti_Q60_3.0t_Luxe_in_Pure_White,_Front_Right,_08-06-2022.jpg), [foto](https://commons.wikimedia.org/wiki/File:2018_Infiniti_Q60_3.0t_Luxe_in_Pure_White,_Rear_Right,_08-06-2022.jpg) |
+| d1073 | Sedán de 2021 · 1073 | Acura TLX | desde 2021 | [foto](https://commons.wikimedia.org/wiki/File:2022_Acura_TLX_A-Spec_in_Platinum_White_Pearl,_front_left,_2025-05-17.jpg), [foto](https://commons.wikimedia.org/wiki/File:2022_Acura_TLX_A-Spec_in_Platinum_White_Pearl,_rear_left,_2025-05-17.jpg) |
+| d1074 | Sedán de 2023 · 1074 | Acura Integra | desde 2023 | [foto](https://commons.wikimedia.org/wiki/File:2023_Acura_Integra_%28base%29_in_Lunar_Silver_Metallic,_front_left.jpg), [foto](https://commons.wikimedia.org/wiki/File:2023_Acura_Integra,_rear_7.1.22.jpg) |
+| d1075 | Camioneta de 2020 · 1075 | Lincoln Aviator | desde 2020 | [foto](https://commons.wikimedia.org/wiki/File:2020_Lincoln_Aviator_Reserve_in_Infinite_Black,_front_left.jpg), [foto](https://commons.wikimedia.org/wiki/File:2024_Lincoln_Aviator_Black_Label_in_Flight_Blue,_rear_left.jpg) |
+| d1076 | Camioneta de 2019 · 1076 | Lincoln Nautilus | 2019 a 2023 | [foto](https://commons.wikimedia.org/wiki/File:2019_Lincoln_Nautilus_Reserve_AWD_in_Ingot_Silver_Metallic,_front_right.jpg), [foto](https://commons.wikimedia.org/wiki/File:2019_Lincoln_Nautilus_Reserve_AWD_in_Ingot_Silver_Metallic,_rear_right.jpg) |
+| d1077 | Camioneta de 2018 · 1077 | Cadillac XT5 | desde 2017 | [foto](https://commons.wikimedia.org/wiki/File:2019_Cadillac_XT5_Luxury,_front_left,_09-10-2023.jpg), [foto](https://commons.wikimedia.org/wiki/File:2021_Cadillac_XT5_Premium_Luxury_in_Satin_Steel_Metallic,_rear_left.jpg) |
+| d1078 | Camioneta de 2020 · 1078 | Cadillac XT6 | desde 2020 | [foto](https://commons.wikimedia.org/wiki/File:2022_Cadillac_XT6_Premium_Luxury_in_Satin_Steel_Metallic,_Front_Left,_06-26-2022.jpg), [foto](https://commons.wikimedia.org/wiki/File:2020_Cadillac_XT6_Premium,_rear_3.2.20.jpg) |
+| d1079 | Sedán de 2020 · 1079 | Cadillac CT5 | desde 2020 | [foto](https://commons.wikimedia.org/wiki/File:2021_Cadillac_CT5_Sport_350T_AWD_in_Black_Raven,_Front_Right,_12-25-2021.jpg), [foto](https://commons.wikimedia.org/wiki/File:2021_Cadillac_CT5_Sport_350T_AWD_in_Black_Raven,_Rear_Left,_12-25-2021.jpg) |
+| d1080 | Sedán de 2016 · 1080 | Cadillac CTS | 2014 a 2019 | [foto](https://commons.wikimedia.org/wiki/File:2018_Cadillac_CTS_3.6_Luxury_AWD_in_Dark_Adriadic_Blue_Metallic,_Front_Right,_08-22-2023.jpg), [foto](https://commons.wikimedia.org/wiki/File:2018_Cadillac_CTS_3.6_Luxury_AWD_in_Dark_Adriadic_Blue_Metallic,_Rear_Left,_08-22-2023.jpg) |
+| d1081 | Camioneta de 2017 · 1081 | Jaguar F-Pace | desde 2016 | [foto](https://commons.wikimedia.org/wiki/File:2018_Jaguar_F-PACE_Portfolio,_front_left,_06-14-2026.jpg), [foto](https://commons.wikimedia.org/wiki/File:2017_Jaguar_F-Pace_2.5t_Premium_rear_3.25.18.jpg) |
+| d1082 | Camioneta de 2021 · 1082 | Jaguar E-Pace | desde 2018 | [foto](https://commons.wikimedia.org/wiki/File:2022_Jaguar_E-Pace_P250_SE_front_left.jpg), [foto](https://commons.wikimedia.org/wiki/File:2022_Jaguar_E-Pace_P250_SE_rear_left.jpg) |
+| d1083 | Camioneta de 2018 · 1083 | Alfa Romeo Stelvio | desde 2017 | [foto](https://commons.wikimedia.org/wiki/File:2023_Alfa_Romeo_Stelvio_Sprint_in_Anodized_Blue_Metallic,_front_left,_05-16-2026.jpg), [foto](https://commons.wikimedia.org/wiki/File:2020_Alfa_Romeo_Stelvio_Q4,_Rear_Left,_09-04-2021.jpg) |
+| d1084 | Camioneta de 2018 · 1084 | Maserati Levante | desde 2016 | [foto](https://commons.wikimedia.org/wiki/File:2023_Maserati_Levante_Q4_GranSport,_front_left,_05-05-2024.jpg), [foto](https://commons.wikimedia.org/wiki/File:2023_Maserati_Levante_Q4_GranSport,_rear_right,_05-05-2024.jpg) |
+| d1085 | Sedán de 2015 · 1085 | Maserati Ghibli | desde 2014 | [foto](https://commons.wikimedia.org/wiki/File:2015_Maserati_Ghibli,_front_left,_05-07-2023.jpg), [foto](https://commons.wikimedia.org/wiki/File:2015_Maserati_Ghibli,_rear_left,_05-07-2023.jpg) |
+| d1086 | Sedán de 2017 · 1086 | Maserati Quattroporte | desde 2013 | [foto](https://commons.wikimedia.org/wiki/File:2022_Maserati_Quattroporte_Modena_Q4_in_Nero_Ribelle,_Front_Left,_08-14-2022.jpg), [foto](https://commons.wikimedia.org/wiki/File:2022_Maserati_Quattroporte_Modena_Q4_in_Nero_Ribelle,_Rear_Left,_08-14-2022.jpg) |
+| d1087 | Camioneta de 2022 · 1087 | Genesis GV70 | desde 2021 | [foto](https://commons.wikimedia.org/wiki/File:2023_Genesis_GV70_Advance_2.5T_in_Vik_Black,_Front_Right,_09-04-2022.jpg), [foto](https://commons.wikimedia.org/wiki/File:2022_Genesis_GV70_AWD,_rear_12.15.21.jpg) |
+| d1088 | Camioneta de 2021 · 1088 | Genesis GV80 | desde 2021 | [foto](https://commons.wikimedia.org/wiki/File:2021_Genesis_GV80_3.5T_Advanced,_front_left,_09-09-2023.jpg), [foto](https://commons.wikimedia.org/wiki/File:2021_Genesis_GV80_3.5T_Advanced,_rear_left,_09-09-2023.jpg) |
 
 ## Autos y camionetas que ya estaban (220)
 
@@ -1314,7 +1362,7 @@ Las fotos sólo se miraron para sacar rasgos (silueta, faros, parrilla, calavera
 | v188 | Cama baja con excavadora | Kenworth C500 con cama baja | 1980 a 2020 |
 | v189 | Tráiler liso de caja larga | Kenworth T660 | 2007 a 2017 |
 
-## Los más vistos en México: qué diseño cubre cada lugar (333 de 399)
+## Los más vistos en México: qué diseño cubre cada lugar (364 de 399)
 
 Listas de Gabriel del 30 de diciembre de 2026 (lugares 1 a 400; el 100 no venía). El orden manda en el tráfico. «falta» se dibuja en una fase siguiente.
 
@@ -1649,40 +1697,40 @@ Listas de Gabriel del 30 de diciembre de 2026 (lugares 1 a 400; el 100 no venía
 | 328 | Subaru WRX STI: d1038 |
 | 329 | Volkswagen Golf R: d1039 |
 | 330 | MINI John Cooper Works: d1040 |
-| 331 | Mercedes-Benz Clase G: **falta** |
+| 331 | Mercedes-Benz Clase G: d1041 |
 | 332 | Mercedes-Benz Clase E: d749 |
 | 333 | Mercedes-Benz Clase S: d577 |
-| 334 | Mercedes-Benz CLA: **falta** |
-| 335 | Mercedes-Benz GLE: **falta**; Mercedes-Benz GLS: **falta** |
-| 336 | BMW Serie 4: **falta** |
-| 337 | BMW Serie 5: d020; BMW Serie 7: **falta** |
-| 338 | BMW X4: d081; BMW X6: **falta** |
-| 339 | BMW X7: **falta** |
-| 340 | Audi A5: **falta**; Audi A7: **falta** |
-| 341 | Audi A6: **falta**; Audi A8: **falta** |
-| 342 | Audi Q7: **falta**; Audi Q8: **falta** |
-| 343 | Porsche Cayenne: **falta** |
-| 344 | Porsche Macan: **falta** |
-| 345 | Porsche Panamera: **falta** |
-| 346 | Land Rover Range Rover: **falta** |
-| 347 | Land Rover Range Rover Evoque: **falta**; Land Rover Range Rover Velar: **falta** |
-| 348 | Land Rover Defender: **falta** |
-| 349 | Lexus RX: **falta**; Lexus NX: **falta** |
-| 350 | Lexus LX: **falta**; Lexus GX: **falta** |
-| 351 | Volvo XC90: **falta** |
-| 352 | Volvo S60: **falta**; Volvo S90: **falta** |
-| 353 | Infiniti QX80: **falta** |
-| 354 | Infiniti Q50: **falta**; Infiniti Q60: **falta** |
-| 355 | Acura TLX: **falta**; Acura Integra: **falta** |
+| 334 | Mercedes-Benz CLA: d1042 |
+| 335 | Mercedes-Benz GLE: d1043; Mercedes-Benz GLS: d1044 |
+| 336 | BMW Serie 4: d1045 |
+| 337 | BMW Serie 5: d020; BMW Serie 7: d1046, d1047 |
+| 338 | BMW X4: d081; BMW X6: d1048 |
+| 339 | BMW X7: d1049 |
+| 340 | Audi A5: d1050; Audi A7: d1051 |
+| 341 | Audi A6: d1052; Audi A8: d1053 |
+| 342 | Audi Q7: d1054; Audi Q8: d1055 |
+| 343 | Porsche Cayenne: d1056 |
+| 344 | Porsche Macan: d1057 |
+| 345 | Porsche Panamera: d1058 |
+| 346 | Land Rover Range Rover: d1059 |
+| 347 | Land Rover Range Rover Evoque: d1060; Land Rover Range Rover Velar: d1061 |
+| 348 | Land Rover Defender: d1062 |
+| 349 | Lexus RX: d1063; Lexus NX: d1064 |
+| 350 | Lexus LX: d1065; Lexus GX: d1066 |
+| 351 | Volvo XC90: d1067 |
+| 352 | Volvo S60: d1068; Volvo S90: d1069 |
+| 353 | Infiniti QX80: d1070 |
+| 354 | Infiniti Q50: d1071; Infiniti Q60: d1072 |
+| 355 | Acura TLX: d1073; Acura Integra: d1074 |
 | 356 | Lincoln Navigator: d865 |
-| 357 | Lincoln Aviator: **falta**; Lincoln Nautilus: **falta** |
-| 358 | Cadillac XT5: **falta**; Cadillac XT6: **falta** |
-| 359 | Cadillac CT5: **falta**; Cadillac CTS: **falta** |
-| 360 | Jaguar F-Pace: **falta**; Jaguar E-Pace: **falta** |
-| 361 | Alfa Romeo Giulia: d435, d453; Alfa Romeo Stelvio: **falta** |
-| 362 | Maserati Levante: **falta** |
-| 363 | Maserati Ghibli: **falta**; Maserati Quattroporte: **falta** |
-| 364 | Genesis GV70: **falta**; Genesis GV80: **falta** |
+| 357 | Lincoln Aviator: d1075; Lincoln Nautilus: d1076 |
+| 358 | Cadillac XT5: d1077; Cadillac XT6: d1078 |
+| 359 | Cadillac CT5: d1079; Cadillac CTS: d1080 |
+| 360 | Jaguar F-Pace: d1081; Jaguar E-Pace: d1082 |
+| 361 | Alfa Romeo Giulia: d435, d453; Alfa Romeo Stelvio: d1083 |
+| 362 | Maserati Levante: d1084 |
+| 363 | Maserati Ghibli: d1085; Maserati Quattroporte: d1086 |
+| 364 | Genesis GV70: d1087; Genesis GV80: d1088 |
 | 365 | Tesla Model 3: d028; Tesla Model Y: d082 |
 | 366 | Porsche 911 Carrera: **falta**; Porsche 911 Turbo: **falta**; Porsche 911 GT3: **falta** |
 | 367 | Porsche 718 Cayman: **falta**; Porsche 718 Boxster: **falta** |
