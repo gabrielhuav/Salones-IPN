@@ -101,8 +101,8 @@ Cada fila conserva la numeración del registro original. Se cuentan los centros 
 | Z32 | — | 8 | — |
 | Z33 | edificio-a | 9 | — |
 | Z34 | — | 9 | — |
-| Z35 | — | 2 | — |
-| Z36 | — | 5 | — |
+| Z35 | — | 0 | — |
+| Z36 | — | 3 | — |
 | Z37 | — | 2 | — |
 | Z38 | — | 2 | — |
 | Z39 | — | 1 | — |
@@ -111,7 +111,7 @@ Cada fila conserva la numeración del registro original. Se cuentan los centros 
 | Z42 | — | 6 | — |
 | Z43 | — | 10 | — |
 | Z44 | — | 16 | — |
-| Z45 | — | 15 | — |
+| Z45 | — | 11 | — |
 | Z46 | — | 16 | — |
 | Z47 | gimnasio | 6 | — |
 | Z48 | — | 6 | — |

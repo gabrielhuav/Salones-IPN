@@ -13,3 +13,16 @@
 4. **Cuadrícula de techos blancos/crema (`S18`, `S23`):** módulos cuadrados/rectangulares bastante más grandes y alineados alrededor de un carril asfaltado junto a `JoFers Papelería`, además de un pasillo cubierto paralelo al sur del edificio largo oriente (`S18`, `S19`).
 5. **Alberca y cancha de futbol (`S16`, `S17`, `S24`, `S25`, `S27`):** la alberca muestra agua verde oscura sin carriles marcados (deck terracota con borde blanco) y anexo oeste liso; el campo de futbol tiene pasto natural desgastado con porterías blancas visibles. El gimnasio (`S28`) y las 2 canchas de básquet (`S25`) coinciden bien.
 6. **Arbolado y estacionamientos (`S08`, `S11`, `S13`, `S20`, `S23`):** la cobertura arbórea real es mucho más densa y oculta casi por completo el estacionamiento norte y gran parte de los cajones diagonales SO.
+
+## Aplicación al mapa (30 de diciembre de 2026)
+
+Cada punto se volvió a mirar en el satélite de Google Maps antes de tocar el modelo. Google sólo se miró: lugar y tamaño van a ojo.
+
+| Punto | Resultado | Detalle |
+|---|---|---|
+| 1 | Aplicado | El Auditorio lleva techo plegado con seis picos y una fuente al norte; antes era un casco ovalado. Su planta no cambia. |
+| 2 | Aplicado | Domo oscuro, pretiles blancos y franja acanalada. La rejilla y los pasillos cubiertos ya estaban. |
+| 3 | Aplicado | Techumbre diagonal blanca con un tramo café. La cruz y la fuente ya estaban. |
+| 4 | Aplicado | Cuatro módulos blancos grandes en lugar de los chicos. |
+| 5 | Aplicado | Alberca verde oscura sin carriles, andador terracota, porterías y pasto gastado. |
+| 6 | Aplicado | Más árboles en los dos estacionamientos y los jardines. |
