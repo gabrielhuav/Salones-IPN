@@ -9,7 +9,8 @@ Diseños de vehículos para mapas 3D hechos con three.js: los autos más vistos 
 | `catalogo-carros.js` | Todos los autos por clave (`d001`…), taxis (`taxi1`…, `tz01`…), pinturas y qué tan seguido sale cada uno |
 | `catalogo-vehiculos.js` | Micros, trolebuses, autobuses, motos, camiones y tráileres (`v01`…) y qué circula por cada vía (`tipoEnVia`) |
 | `autos-base.js`, `autos-clasicos.js`, `autos-recientes.js`, `vehiculos-pasaje.js`, `vehiculos-motos.js`, `vehiculos-carga.js` | Los datos: un renglón por diseño, con el vehículo original anotado al final |
-| `autos-modernos.js` | Autos hechos mirando fotos reales: silueta, faros, parrilla y calaveras de cada uno. El comentario dice qué fotos se vieron |
+| `autos-modernos.js` | Autos hechos mirando fotos reales: silueta, faros, parrilla y calaveras de cada uno. El comentario dice qué fotos se vieron. En `autos-recientes.js`, los renglones que empiezan con `sedan`, `hatch` o `suv` se hicieron igual |
+| `autos-servicio.js`, `servicio-dibujo.js` | Patrullas de la Ciudad de México y del Estado de México, CUSAEM, Guardia Nacional, ambulancias, bomberos, CFE y otros: sólo colores y equipo, sin escudos ni letreros |
 | `mas-vistos.mjs`, `frecuencia.js` | Las listas de los más vistos en México (lugares 1 a 400), qué diseño cubre cada uno y el peso que da eso en el tráfico |
 | `construir.js` | Convierte un renglón en medidas completas. Ahí están las familias por época y qué significa cada letra |
 | `carros-dibujo.js`, `modernos-dibujo.js`, `antiguos-dibujo.js`, `vehiculos-dibujo.js`, `pasaje-dibujo.js`, `motos-dibujo.js`, `carga-dibujo.js`, `piezas.js` | Hacen la malla: una fina para de cerca y otra sencilla para de lejos |
@@ -47,7 +48,7 @@ Cada visita usa un grupo de unos 180 diseños y sólo ésos se dibujan, cuando h
 3. `node carros/mas-vistos.mjs`, `node carros/referencias.mjs`, `node carros/huella.mjs` y `node carros/verificar.mjs`.
 4. Copia la carpeta completa al otro repositorio y compara: `node carros/verificar.mjs ../otro-repo/carros`.
 
-La prueba falla si un diseño no dice su vehículo original, si dos son iguales o casi iguales, si cambia alguno de los 250 primeros, si falta un auto de la lista ya cubierta, si aparece una marca fuera de los comentarios o si la carpeta cambió sin actualizar `HUELLA.json`.
+La prueba falla si un diseño no dice su vehículo original, si dos son iguales o casi iguales, si cambia alguno de los 250 primeros, si falta un auto de la lista o la versión que la lista describe, si aparece una marca fuera de los comentarios o si la carpeta cambió sin actualizar `HUELLA.json`.
 
 ## Reglas
 

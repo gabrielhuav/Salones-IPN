@@ -15,7 +15,7 @@ const armados = new Map(), pedir = (id, armar) => { let e = armados.get(id); if 
 const clave = n => 'd' + String(n).padStart(3, '0'), pesos = new Map(), viejos = new Set(CLASICOS_DE_BASE.split(' '));
 DISENOS.forEach((d, n) => { const id = clave(n + 1), o = d.at(-1); perezoso(id, () => construir(d)); pesos.set(id, [o.peso ?? {sedan: 1.4, hatch: 1.3, suv: 1.1, vagon: .5, cupe: .35, minivan: .5, pickup: .8, van: .35}[d[1]], d[1] === 'van' ? 'van' : d[1] === 'pickup' ? 'pickup' : '', viejos.has(id)]); });
 const sumar = (filas, desde, clasico, leer = desdeRenglon) => filas.forEach((f, n) => { if (!f) return; const id = clave(desde + n), peso = +(/ peso:([\d.]+)/.exec(f)?.[1] ?? 1); perezoso(id, () => leer(f, desde + n)); pesos.set(id, [peso, /^v[n0]/.test(f) ? 'van' : /^p[ik0-9]/.test(f) ? 'pickup' : '', clasico]); });
-sumar(CLASICOS, DISENOS.length + 1, true); sumar(RECIENTES, DISENOS.length + CLASICOS.length + 1, false); sumar(MODERNOS, DISENOS.length + CLASICOS.length + RECIENTES.length + 1, false, desdeFoto);
+sumar(CLASICOS, DISENOS.length + 1, true); sumar(RECIENTES, DISENOS.length + CLASICOS.length + 1, false, (f, n) => (/^(sedan|hatch|suv) /.test(f) ? desdeFoto : desdeRenglon)(f, n)); sumar(MODERNOS, DISENOS.length + CLASICOS.length + RECIENTES.length + 1, false, desdeFoto);
 export const CUANTOS = {base: DISENOS.length, clasicos: CLASICOS.filter(Boolean).length, recientes: RECIENTES.length, modernos: MODERNOS.length, servicio: SERVICIO.filter(s => !s[3].v).length, hasta: DISENOS.length + CLASICOS.length + RECIENTES.length};
 /** ¿Es un auto que se dejó de hacer antes de 1995? */
 export const esClasico = id => !!pesos.get(id)?.[2];

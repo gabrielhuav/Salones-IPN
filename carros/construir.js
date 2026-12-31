@@ -146,6 +146,7 @@ export const estiloDe = texto => texto.trim().split(/\s+/)[0];
  * s: silueta de perfil, nariz/parabrisas/techo adelante/techo atrás/medallón/cola. Cada punto es recorrido.altura en % del largo (desde la punta) y del alto; nariz y cola sólo llevan altura.
  * m altura de la cintura a la mitad (%) · vd voladizo delantero · r radio de rueda · cl altura libre · pf y pt qué tan curvas son en planta la punta y la cola (cm) · c 0 redondo … 1 recto · kc forma del cofre
  * v poste trasero (cm) · w rines · d piezas del frente y la cola (modernos-dibujo.js) · pl altura de las placas, frente.cola (%). Marcas: dos, tres, hardtop, flotante, techo, barras, abierto, aleron, refaccion, moldura, cromo, negra, y las de RASGOS.
+ * tt color del techo · bi segundo color · fr franjas sobre el cofre · ma costados de madera · fijo color único (los que sólo existieron en uno)
  */
 export function desdeFoto(texto, numero) {
   const [clase, L, W, H, b, ...resto] = texto.trim().split(/\s+/), o = {}, x = new Set(); for (const t of resto) { const i = t.indexOf(':'); if (i < 0) x.add(t); else { const v = t.slice(i + 1); o[t.slice(0, i)] = NUMERO.test(v) ? +v : v; } }
