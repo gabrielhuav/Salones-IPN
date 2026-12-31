@@ -10,8 +10,9 @@ Diseños de vehículos para mapas 3D hechos con three.js: los autos más vistos 
 | `catalogo-vehiculos.js` | Micros, trolebuses, autobuses, motos, camiones y tráileres (`v01`…) y qué circula por cada vía (`tipoEnVia`) |
 | `autos-base.js`, `autos-clasicos.js`, `autos-recientes.js`, `vehiculos-pasaje.js`, `vehiculos-motos.js`, `vehiculos-carga.js` | Los datos: un renglón por diseño, con el vehículo original anotado al final |
 | `autos-modernos.js` | Autos hechos mirando fotos reales: silueta, faros, parrilla y calaveras de cada uno. El comentario dice qué fotos se vieron. En `autos-recientes.js`, los renglones que empiezan con `sedan`, `hatch` o `suv` se hicieron igual |
+| `autos-rehechos.js` | Autos que ya existían y se volvieron a dibujar mirando fotos reales. La clave y el lugar en el tráfico son los de siempre; su renglón manda sobre el original |
 | `autos-servicio.js`, `servicio-dibujo.js` | Patrullas de la Ciudad de México y del Estado de México, CUSAEM, Guardia Nacional, ambulancias, bomberos, CFE y otros: sólo colores y equipo, sin escudos ni letreros |
-| `mas-vistos.mjs`, `frecuencia.js` | Las listas de los más vistos en México (lugares 1 a 400), qué diseño cubre cada uno y el peso que da eso en el tráfico |
+| `mas-vistos.mjs`, `frecuencia.js` | Las listas de los más vistos en México (lugares 1 a 400), qué diseño cubre cada uno y qué parte del tráfico le toca (`partes()`) |
 | `construir.js` | Convierte un renglón en medidas completas. Ahí están las familias por época y qué significa cada letra |
 | `carros-dibujo.js`, `modernos-dibujo.js`, `antiguos-dibujo.js`, `vehiculos-dibujo.js`, `pasaje-dibujo.js`, `motos-dibujo.js`, `carga-dibujo.js`, `piezas.js` | Hacen la malla: una fina para de cerca y otra sencilla para de lejos |
 | `flotilla.js` | Escoge el grupo de cada visita |
@@ -39,7 +40,14 @@ auto.setColorAt(0, new THREE.Color(VEHICULOS[id] ? pinturaDeVehiculo(id, .4) : p
 
 ## Por qué no pesa
 
-Cada visita usa un grupo de unos 180 diseños y sólo ésos se dibujan, cuando hacen falta; al recargar salen otros. Manda la lista de los más vistos: nueve de cada diez son del 2004 en adelante, los de antes de 1970 casi no salen y los de lujo, rara vez. Se ajusta antes de cargar los módulos: `globalThis.CARROS = {semilla: 7, autos: 130, motos: 14, pasaje: 14, pesados: 12}`.
+Cada visita usa un grupo de unos 180 diseños y sólo ésos se dibujan, cuando hacen falta; al recargar salen otros. Se ajusta antes de cargar los módulos: `globalThis.CARROS = {semilla: 7, autos: 130, motos: 14, pasaje: 14, pesados: 12}`.
+
+## Qué tan seguido sale cada auto
+
+- **Sólo circulan y se estacionan los autos de las listas de Gabriel** (lugares 1 a 400). Los demás dibujos se conservan con su clave, pero no salen. Taxis, servicio, motos, pasaje y carga van aparte.
+- Mientras más arriba en la lista, más sale (`porLugar`). El peso de cada renglón se reparte entre sus versiones según el último año en que se hicieron (`porEdad`); si un diseño cubre dos renglones, suma los dos. No es un conteo de placas: es el orden de sus listas.
+- Cada visita toma unos 130 autos. `muestra()` corrige el peso de cada uno para que el promedio de muchas visitas dé justo la parte que le toca; la prueba lo mide.
+- Para cambiar el orden se edita la lista en `mas-vistos.mjs` y se corre; `frecuencia.js` no se toca a mano.
 
 ## Agregar o cambiar un diseño
 
@@ -49,7 +57,7 @@ Cada visita usa un grupo de unos 180 diseños y sólo ésos se dibujan, cuando h
 3. `node carros/mas-vistos.mjs`, `node carros/referencias.mjs`, `node carros/huella.mjs` y `node carros/verificar.mjs`.
 4. Copia la carpeta completa al otro repositorio y compara: `node carros/verificar.mjs ../otro-repo/carros`.
 
-La prueba falla si un diseño no dice su vehículo original, si dos son iguales o casi iguales, si cambia alguno de los 250 primeros, si falta un auto de la lista o la versión que la lista describe, si aparece una marca fuera de los comentarios o si la carpeta cambió sin actualizar `HUELLA.json`.
+La prueba falla si un diseño no dice su vehículo original, si dos son iguales o casi iguales, si cambia sin querer alguno de los primeros (`ORIGINALES.json` guarda su huella; sólo se actualizó la de los que se rehicieron con fotos), si circula un auto que no está en las listas, si el promedio de las visitas no sigue el orden, si falta un auto de la lista o la versión que la lista describe, si aparece una marca fuera de los comentarios o si la carpeta cambió sin actualizar `HUELLA.json`.
 
 ## Reglas
 

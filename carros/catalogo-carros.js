@@ -1,13 +1,14 @@
-// catalogo-carros.js · Todos los autos: los 220 de autos-base.js, los clásicos de autos-clasicos.js, los de autos-recientes.js y los hechos con fotos de autos-modernos.js. Sin three: lo usan el dibujo, el tráfico y las pruebas.
+// catalogo-carros.js · Todos los autos: los 220 de autos-base.js, los clásicos de autos-clasicos.js, los de autos-recientes.js y los hechos con fotos de autos-modernos.js; autos-rehechos.js trae la forma nueva de los que se volvieron a dibujar viendo fotos. Sin three: lo usan el dibujo, el tráfico y las pruebas.
 // En el mapa van sin marca, emblema ni nombre comercial. En qué auto real se inspira cada uno se anota sólo en los comentarios de esos archivos, en AUTOS_DE_REFERENCIA.md y en las láminas.
 import {DISENOS} from './autos-base.js';
 import {CLASICOS, CLASICOS_DE_BASE} from './autos-clasicos.js';
 import {RECIENTES} from './autos-recientes.js';
 import {MODERNOS} from './autos-modernos.js';
+import {REHECHOS} from './autos-rehechos.js';
 import {SERVICIO} from './autos-servicio.js';
 import {construir, desdeRenglon, desdeFoto} from './construir.js';
-import {AJUSTES, escoger, mezclar} from './flotilla.js';
-import {LUGARES, HASTA_1969, DE_1970_A_1989, DE_1990_A_2003} from './frecuencia.js';
+import {AJUSTES, escoger, mezclar, muestra} from './flotilla.js';
+import {PARTES} from './frecuencia.js';
 
 /** Todos los diseños por su clave. Cada uno se arma la primera vez que se pide. */
 export const CATALOGO = {};
@@ -16,7 +17,8 @@ const clave = n => 'd' + String(n).padStart(3, '0'), pesos = new Map(), viejos =
 DISENOS.forEach((d, n) => { const id = clave(n + 1), o = d.at(-1); perezoso(id, () => construir(d)); pesos.set(id, [o.peso ?? {sedan: 1.4, hatch: 1.3, suv: 1.1, vagon: .5, cupe: .35, minivan: .5, pickup: .8, van: .35}[d[1]], d[1] === 'van' ? 'van' : d[1] === 'pickup' ? 'pickup' : '', viejos.has(id)]); });
 const sumar = (filas, desde, clasico, leer = desdeRenglon) => filas.forEach((f, n) => { if (!f) return; const id = clave(desde + n), peso = +(/ peso:([\d.]+)/.exec(f)?.[1] ?? 1); perezoso(id, () => leer(f, desde + n)); pesos.set(id, [peso, /^v[n0]/.test(f) ? 'van' : /^p[ik0-9]/.test(f) ? 'pickup' : '', clasico]); });
 sumar(CLASICOS, DISENOS.length + 1, true); sumar(RECIENTES, DISENOS.length + CLASICOS.length + 1, false, (f, n) => (/^(sedan|hatch|suv) /.test(f) ? desdeFoto : desdeRenglon)(f, n)); sumar(MODERNOS, DISENOS.length + CLASICOS.length + RECIENTES.length + 1, false, desdeFoto);
-export const CUANTOS = {base: DISENOS.length, clasicos: CLASICOS.filter(Boolean).length, recientes: RECIENTES.length, modernos: MODERNOS.length, servicio: SERVICIO.filter(s => !s[3].v).length, hasta: DISENOS.length + CLASICOS.length + RECIENTES.length};
+for (const [id, f] of Object.entries(REHECHOS)) perezoso(id, () => desdeFoto(f, +id.slice(1)));   // los que se volvieron a dibujar viendo fotos: conservan clave, peso y pintura
+export const CUANTOS = {rehechos: Object.keys(REHECHOS).length, base: DISENOS.length, clasicos: CLASICOS.filter(Boolean).length, recientes: RECIENTES.length, modernos: MODERNOS.length, servicio: SERVICIO.filter(s => !s[3].v).length, hasta: DISENOS.length + CLASICOS.length + RECIENTES.length};
 /** ¿Es un auto que se dejó de hacer antes de 1995? */
 export const esClasico = id => !!pesos.get(id)?.[2];
 
@@ -39,18 +41,15 @@ for (const [id, [base, nombre, librea]] of Object.entries(TAXIS_DE_EPOCA)) perez
 SERVICIO.forEach(([f, nombre, fijo, s], n) => { const id = 's' + String(n + 1).padStart(2, '0'); perezoso(id, () => ({...desdeFoto(f, id), nombre, fijo, servicio: s, variante: !!s.v})); });
 /** Los de servicio de esta visita, unos cuantos. */
 const deServicio = escoger(SERVICIO.map((s, n) => ['s' + String(n + 1).padStart(2, '0'), s[3].p]), Math.max(2, Math.round(AJUSTES.autos * .07)), 6);
-// Qué tan seguido sale cada uno: manda el lugar en la lista de los más vistos en México; luego, qué tan viejo es. Los de lujo y los exóticos casi no salen y los anteriores a 1970, rara vez.
-const LUGAR = new Map(LUGARES.split(' ').map(t => { const [id, l] = t.split('.'); return ['d' + id, +l]; })), claves = t => new Set(t.split(' ').map(id => 'd' + id)), muyViejos = claves(HASTA_1969), ochenteros = claves(DE_1970_A_1989), noventeros = claves(DE_1990_A_2003);
-const porLugar = l => l > 365 ? .04 : l > 330 ? .16 : l > 300 ? .2 : .6 + 10 * Math.exp(-l / 55), porEdad = id => muyViejos.has(id) ? .03 : ochenteros.has(id) ? .14 : noventeros.has(id) ? .6 : 1, cuantosHay = new Map(); for (const l of LUGAR.values()) cuantosHay.set(l, (cuantosHay.get(l) ?? 0) + 1);
-/** Peso de un auto en el tráfico y en los estacionamientos. */
-export const frecuenciaDe = id => LUGAR.has(id) ? porLugar(LUGAR.get(id)) / Math.sqrt(cuantosHay.get(LUGAR.get(id))) * porEdad(id) : .5 * (pesos.get(id)?.[0] ?? 0);
-const grupoDe = id => LUGAR.has(id) ? 0 : muyViejos.has(id) ? 3 : ochenteros.has(id) || noventeros.has(id) ? 2 : 1, listaDe = g => [...pesos.keys()].filter(id => grupoDe(id) === g).map(id => [id, frecuenciaDe(id)]);
-const mezclaDe = (cuales, tipo) => cuales.map(id => { const t = pesos.get(id)[1]; return [id, frecuenciaDe(id) * (tipo === 'avenida' ? (t === 'van' ? 2 : t === 'pickup' ? 1.2 : 1) : t === 'van' ? .5 : 1)]; });
-const na = AJUSTES.autos, [vistos, otros, viejitos, reliquia] = [.8, .14, .05, .01].map((p, g) => escoger(listaDe(g), Math.max(1, Math.round(na * p)), g + 1).map(p => p[0])), modernos = Object.keys(TAXIS).map(id => [id, 1]);
+// Qué tan seguido sale cada uno: sólo circulan los de las listas de los más vistos en México, y mientras más común, más sale. La regla está en mas-vistos.mjs. Los demás dibujos se conservan, pero no circulan ni se estacionan.
+const PARTE = new Map(PARTES.split(' ').map(t => { const [id, x] = t.split('.'); return ['d' + id, x / 1e7]; }));
+/** Parte del tráfico particular que le toca a un auto (0 si no está en las listas). */
+export const frecuenciaDe = id => PARTE.get(id) ?? 0;
+const particulares = muestra([...PARTE], AJUSTES.autos, 1), modernos = Object.keys(TAXIS).map(id => [id, 1]);
 const deEpoca = escoger(Object.keys(TAXIS_DE_EPOCA).map(id => [id, /^tz1[2-6]$/.test(id) ? 1 : .15]), 3, 5);
-const armarMezcla = (tipo, taxis, viejosTaxis, servicio) => mezclar([[mezclaDe(vistos, tipo), .868 - taxis - viejosTaxis - servicio], [deServicio, servicio], [mezclaDe(otros, tipo), .09], [mezclaDe(viejitos, tipo), .039], [mezclaDe(reliquia, tipo), .003], [modernos, taxis], [deEpoca, viejosTaxis]]);
-/** Reparto aproximado del parque en esta visita: [diseño, probabilidad]. En la avenida hay taxis y más vehículos de trabajo. */
-export const MEZCLA = armarMezcla('calle', .008, .004, .004), MEZCLA_AVENIDA = armarMezcla('avenida', .12, .012, .022);
+const armarMezcla = (taxis, viejosTaxis, servicio) => mezclar([[particulares, 1 - taxis - viejosTaxis - servicio], [deServicio, servicio], [modernos, taxis], [deEpoca, viejosTaxis]]);
+/** Reparto aproximado del parque en esta visita: [diseño, probabilidad]. En la avenida hay más taxis y vehículos de servicio. */
+export const MEZCLA = armarMezcla(.008, .004, .004), MEZCLA_AVENIDA = armarMezcla(.12, .012, .022);
 export function tipoAlAzar(u, lista = MEZCLA) { for (const [tipo, peso] of lista) if ((u -= peso) < 0) return tipo; return lista[0][0]; }
 
 /** Pinturas más comunes, repetidas según se ven en la calle (blancos, platas, grises y negros), y otras menos frecuentes. */

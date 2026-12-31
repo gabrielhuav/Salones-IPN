@@ -9,6 +9,12 @@ export function azarDe(s) { let a = (s * 2654435761 + 12345) >>> 0; return () =>
 export function escoger(lista, n, sal = 0, semilla = SEMILLA) {
   const u = azarDe(semilla + sal * 7919); return lista.filter(p => p[1] > 0).map(([id, w]) => [id, w, -Math.log(u() + 1e-12) / Math.sqrt(w)]).sort((a, b) => a[2] - b[2]).slice(0, n).map(([id, w]) => [id, w]);
 }
+/** Muestra para el tráfico: toma n con escoger() y le da a cada uno su peso entre la probabilidad de haber salido. Así, en el promedio de muchas visitas, cada diseño aparece justo lo que dice su peso. */
+export function muestra(lista, n, sal = 0, semilla = SEMILLA) {
+  const l = lista.filter(p => p[1] > 0); if (l.length <= n) return l; const cuantos = t => l.reduce((s, p) => s + 1 - Math.exp(-t * Math.sqrt(p[1])), 0);
+  let a = 0, b = 1; while (cuantos(b) < n) b *= 2; for (let i = 0; i < 40; i++) { const t = (a + b) / 2; if (cuantos(t) < n) a = t; else b = t; }
+  return escoger(l, n, sal, semilla).map(([id, w]) => [id, w / (1 - Math.exp(-b * Math.sqrt(w)))]);
+}
 /** Junta grupos [[lista, parte]…] en una sola mezcla [[id, probabilidad]…] que suma 1. */
 export function mezclar(grupos) {
   const con = grupos.filter(([l, p]) => l.length && p > 0), total = con.reduce((s, g) => s + g[1], 0); return con.flatMap(([l, parte]) => { const s = l.reduce((t, p) => t + p[1], 0); return l.map(([id, w]) => [id, w / s * parte / total]); });

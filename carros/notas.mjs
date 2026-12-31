@@ -16,5 +16,6 @@ export {CATALOGO, VEHICULOS, CUANTOS, TAXIS, TAXIS_DE_EPOCA};
 /** Fotos que se miraron para cada diseño de autos-modernos.js, en el orden del archivo: páginas de Wikimedia Commons. */
 const fotosDe = f => fs.readFileSync(new URL(f, import.meta.url), 'utf8').split('\n').map(l => /^\s*'.*',\s+\/\/ (.+)$/.exec(l)?.[1]).filter(Boolean).map(l => l.split(' | ').slice(1).map(x => x.trim()));
 export const FOTOS = new Map(fotosDe('./autos-modernos.js').map((l, i) => ['d' + String(CUANTOS.hasta + i + 1).padStart(3, '0'), l]));
+for (const [, id, f] of fs.readFileSync(new URL('./autos-rehechos.js', import.meta.url), 'utf8').matchAll(/^\s*(d\d+): '.*',\s+\/\/ (.+)$/gm)) FOTOS.set(id, f.split(' | ').map(x => x.trim()));
 /** Clásicos que se quitaron por parecerse demasiado a otro: [clave, qué era y a cuál se parecía]. */
 export const RETIRADOS = [...fs.readFileSync(new URL('./autos-clasicos.js', import.meta.url), 'utf8').matchAll(/\/\/ retirado (d\d+): (.+)$/gm)].map(m => [m[1], m[2]]);
