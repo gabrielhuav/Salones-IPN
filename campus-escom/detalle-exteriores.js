@@ -19,12 +19,14 @@ export function ladosDePuente(b, puentes) {
     sal[s] = sal[s].flatMap(([p, c]) => [[p, Math.min(c, h[0])], [Math.max(p, h[1]), c]].filter(t => t[1] - t[0] > .1)); if (h[1] > L / 2 - .1) { sal.cierre = s; sal[-s].at(-1)[1] = L / 2 - .045; } }
   return sal;
 }
-/** Mesas con sombrilla de un área de estudio: tres hileras al tresbolillo a lo largo del área, como se ven en el satélite de 2026. [x, z, giro]; ninguna sobre un andador. */
-export function mesasDeEstudio(p, andadores) {
+/** Mesas con sombrilla de un área de estudio: tres hileras al tresbolillo a lo largo del área, como se ven en el satélite de 2026. [x, z, giro]; ninguna sobre un andador.
+ *  `quince`: el área sur lleva seis, tres y seis mesas por hilera (cotejo XYZ, S20 y S23). */
+export function mesasDeEstudio(p, andadores, quince = false) {
   let k = 0, L = 0; p.forEach((a, i) => { const b = p[(i + 1) % p.length], l = Math.hypot(b[0] - a[0], b[1] - a[1]); if (l > L) { L = l; k = i; } });
   const a = p[k], b = p[(k + 1) % p.length], u = [(b[0] - a[0]) / L, (b[1] - a[1]) / L], c = p.reduce((s, q) => [s[0] + q[0] / p.length, s[1] + q[1] / p.length], [0, 0]), lados = p.map((q, i) => [q, p[(i + 1) % p.length]]);
   const d = ([x, z], [q, r]) => { const dx = r[0] - q[0], dz = r[1] - q[1], t = Math.max(0, Math.min(1, ((x - q[0]) * dx + (z - q[1]) * dz) / (dx * dx + dz * dz || 1))); return Math.hypot(x - q[0] - t * dx, z - q[1] - t * dz); };
   const dentro = ([x, z]) => lados.reduce((v, [q, r]) => (q[1] > z) !== (r[1] > z) && x < (r[0] - q[0]) * (z - q[1]) / (r[1] - q[1]) + q[0] ? !v : v, false), mesas = [];
+  if (quince) return [-1, 0, 1].flatMap(f => (f ? [-2.5, -1.5, -.5, .5, 1.5, 2.5] : [-2, 0, 2]).map(n => [c[0] + u[0] * n * 4.95 - u[1] * f * 5.1, c[1] + u[1] * n * 4.95 + u[0] * f * 5.1, Math.atan2(u[1], u[0])]));
   for (const [i, f] of [-1, 0, 1].entries()) for (let n = -4; n <= 4; n++) { const s = (n + (i === 1 ? .5 : 0)) * 6.4, q = [c[0] + u[0] * s - u[1] * f * 4.4, c[1] + u[1] * s + u[0] * f * 4.4]; if (dentro(q) && lados.every(l => d(q, l) > 1.85) && !andadores.some(w => w.slice(1).some((r, j) => d(q, [w[j], r]) < 2.9))) mesas.push([...q, Math.atan2(u[1], u[0])]); }
   return mesas;
 }
@@ -160,7 +162,7 @@ export function crearDetalleExteriores({taller, data, world, X, Z}) {
   function areaEstudio(n, nombre, k, evidencia, fuente, extra) {
     const z = zona(n, nombre, evidencia, fuente), p = estudio[k], xs = p.map(q => q[0]), zs = p.map(q => q[1]), norte = k === 0;
     // Las mismas mesas que dibuja architecture.js: apoyos, contactos y sombra.
-    for (const [x, q, giro] of mesasDeEstudio(p, andadores)) { z.marco(x, 0, q, -giro); z.reservar(0, 0, 2.2);
+    for (const [x, q, giro] of mesasDeEstudio(p, andadores, !norte)) { z.marco(x, 0, q, -giro); z.reservar(0, 0, 2.2);
       z.caja('Contactos_en_mesa', 0, norte ? .9 : .9, .3, .3, .09, .12, 'pintura', AMARILLO, null, true); if ((Math.round(x + q) & 1) === 0) { z.caja('Computadora', -.2, .885, -.25, .34, .025, .24, 'pintura', '#4b5052', null, true); z.caja('Pantalla', -.2, 1, -.38, .34, .22, .02, 'pintura', '#7fa7bd', [-.25, 0, 0], true); } z.cilindro('Base_de_mastil', 0, .34, 0, .3, .34, .1, 'concreto', CONCRETO, 10); }
     z.marco(); const c = p.reduce((s, q) => [s[0] + q[0] / p.length, s[1] + q[1] / p.length], [0, 0]);
     p.forEach((a, i) => { const b = p[(i + 1) % p.length], nf = normalFuera(p, i), d = .55; seto(z, [a[0] + nf[0] * d, a[1] + nf[1] * d], [b[0] + nf[0] * d, b[1] + nf[1] * d], {h: .7}); const l = Math.hypot(b[0] - a[0], b[1] - a[1]); for (let s = 5; s < l - 2; s += 9) { const t = s / l; farol(a[0] + (b[0] - a[0]) * t + nf[0] * 1.35, a[1] + (b[1] - a[1]) * t + nf[1] * 1.35)(z); } });
@@ -301,10 +303,12 @@ export function crearDetalleExteriores({taller, data, world, X, Z}) {
     const p = autos[0]; p.forEach((a, i) => { const b = p[(i + 1) % p.length], nf = normalFuera(p, i), c = (a[1] + b[1]) / 2; guarnicion(c < 14 && i !== 1 ? z : s, a, b, nf); });
     for (const [x, q, g] of [[66.2, -13, yaw], [96, -9 + 7, yaw + Math.PI], [96, -44 - 7.6, yaw + 1.57], [87, -21.3, yaw - 1.57]]) flecha(z, x, q, g, 1.2); for (const [x, q, g] of [[53, 16, yaw], [40.2, 43, yaw], [82, 28.6, yaw + Math.PI], [48, 65, yaw + 1.57]]) flecha(s, x, q, g, 1.2);
     for (const [x, q] of [[100, -18.4 + 8], [90.6, -30.4], [111, -22]]) reflector(x, q)(z); for (const [x, q] of [[88.4, 24], [78.4, 44], [30, 70.6], [60.4, 78]]) reflector(x, q)(s);
-    // Cajones azules junto a la salida peatonal (p. 28).
-    for (const [k, e] of [[-1, 0], [0, 1], [1, 2]]) { const x = 66.6 + e * 2.9 * -.435 - 1.2, q = -26 + e * 2.9 * .9; if (en(x, q, autos)) { z.marco(x, 0, q, yaw + 1.5708); simbolo(z, 0, 2.6, 4.8); } } z.marco(); letrero(71, -29.2, yaw + 1.57, ['SALIDA PEATONAL'], {color: '#2b5f3c'})(z, {auto: true});
+    // Cuatro cajones azules en fila junto a la techumbre blanca, por el oriente (p. 28 y cotejo XYZ, S10); antes iban 25 m más al sur.
+    for (let k = 0; k < 4; k++) { const v = -5.2 + k * 2.8, x = 71.6 + 5.2 * Math.cos(yaw) + v * Math.sin(yaw), q = -57.4 - 5.2 * Math.sin(yaw) + v * Math.cos(yaw); z.marco(x, 0, q, yaw); z.caja('Firme_de_cajon_azul', 0, .18, 0, 5.4, .17, 2.82, 'concreto', '#a9a79d', null, true); z.marco(x, 0, q, yaw + 1.5708); simbolo(z, 0, 2.6, 4.8); } z.marco(); letrero(71, -29.2, yaw + 1.57, ['SALIDA PEATONAL'], {color: '#2b5f3c'})(z, {auto: true});
     // Terreno sureste: tierra compactada con orillas de pasto, sin jardinería (satélite de 2026); contorno aproximado.
-    s.marco(); s.poligono('Terreno_de_tierra', [[13, 76], [30, 80], [53, 95.6], [48, 108], [40, 126], [31, 139], [12, 138], [6, 128], [9, 112], [4, 98]], .13, 'terracota', '#84786a'); s.poligono('Terreno_de_tierra_clara', [[20, 88], [40, 96], [36, 114], [27, 130], [15, 130], [16, 110]], .134, 'terracota', '#928673'); s.marco(2.6, 0, 132.5, yaw); s.caja('Losa_suelta', 0, .17, 0, 4.2, .12, 9, 'concreto', '#c9c4b8', null, true); s.marco(); seto(s, [21, 68.4], [66, 89.6], {y: .1});
+    s.marco(); s.poligono('Terreno_de_tierra', [[13, 76], [30, 80], [53, 95.6], [48, 108], [40, 126], [31, 139], [12, 138], [6, 128], [9, 112], [4, 98]], .13, 'terracota', '#84786a'); s.poligono('Terreno_de_tierra_clara', [[20, 88], [40, 96], [36, 114], [27, 130], [15, 130], [16, 110]], .134, 'terracota', '#928673'); s.marco(2.6, 0, 132.5, yaw); s.caja('Losa_suelta', 0, .17, 0, 4.2, .12, 9, 'concreto', '#c9c4b8', null, true);
+    // Remolque blanco largo y cobertizo azul en el terreno (cotejo XYZ, S20 y S23); lugar y medidas a ojo.
+    s.marco(15, 0, 87.6, yaw); s.caja('Remolque_blanco', 0, 1.75, 0, 11.4, 2.5, 2.4, 'pintura', '#eceae2', null, true); s.caja('Base_de_remolque', 0, .42, 0, 11, .14, 1.9, 'metal', NEGRO); for (const x of [-4.2, 4.2]) for (const q of [-.85, .85]) s.caja('Apoyo_de_remolque', x, .24, q, .5, .3, .3, 'metal', NEGRO); s.marco(7.8, 0, 88.4, yaw); s.caja('Cobertizo_azul', 0, 2.1, 0, 3.6, .1, 2.2, 'metal', '#6f93b5', null, true); for (const x of [-1.6, 1.6]) for (const q of [-.9, .9]) s.cilindro('Poste_de_cobertizo', x, 1.1, q, .04, .04, 2, 'metal', '#8d9391', 6); s.marco(); seto(s, [21, 68.4], [66, 89.6], {y: .1});
   }
   /** Manzana de estacionamiento: q son los ejes de los carriles; el lado 1-2 ya trae los cajones del modelo base. */
   function manzana(z, q) {

@@ -180,3 +180,14 @@ Gabriel pidió que el mapa llegue a la estación por el andador que rodea al CIC
 La ruta sale por el acceso de la cafetería. No está comprobado en campo que siempre esté abierto. El tiempo a pie supone 1,2 m/s. Los pasos del trolebús y del Metro son ilustrativos: no se encontró un horario oficial legible.
 
 El plano 2D, el GLB y la app terminan donde siempre: el tramo hasta el Metro sólo existe en el visor web.
+
+## Cotejo XYZ aplicado, 30 de diciembre de 2026
+
+Gabriel cotejó las 130 zonas con Google Maps a zoom 21 y pidió pasar el resultado al mapa. El satélite sólo se miró: lugar y tamaño van a ojo.
+
+- Azotea de Laboratorios: ocho filas de paneles, ducto en L, equipos y ventilas.
+- Azoteas de 1 a 5, Gobierno y Auditorio: equipos donde se ven y sin tinacos donde no hay.
+- Área de estudio sur: 15 sombrillas.
+- Cajones azules junto a la techumbre blanca, y remolque con cobertizo en el terreno sureste.
+
+Qué se aplicó de cada punto y qué no está en [sus hallazgos](../revision-100-zonas/esc/hallazgos-xyz.md).

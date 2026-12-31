@@ -16,78 +16,76 @@ import * as THREE from 'three';
 //  marco    tubería en cuadro sobre soportes, con un equipo al centro (extra = 0: sólo la tubería)
 //  cubo     cubo de escalera o cuarto (extra = altura)     registro  caja baja de concreto        ducto   ducto o tubería gruesa
 //  tanque   tanque horizontal                              boveda  tragaluz de cañón             tragaluz  tragaluz plano
-// Equipos observados en Esri World Imagery z19 (revisión de 50 zonas, 23 dic 2026). Estimaciones visuales ±2 m.
+// Equipos anotados en Esri World Imagery z19 (50 zonas, 23 dic 2026) y en el cotejo XYZ de Gabriel (30 dic 2026; las claves S08 a S24 son sus encuadres).
+// Google Maps sólo se miró: el lugar y el tamaño de cada equipo son a ojo, no medidos.
 // Orientación principal de ESCOM: campusYaw ≈ −0.4502 rad (−25.8°).
 const YAW_ESCOM = -0.4502;
 const OBSERVADO = {
   LAB: {
     giro: YAW_ESCOM,
     piezas: [
-      // Arreglo fotovoltaico de ocho filas mirando al sur, en la mitad sur de Laboratorios y cargado al poniente (revisión de 100 zonas)
-      ['fila', 'panel', -22.5, 22.9, -27.5, 41.6, 8, 14.5, 1.6, 0, 0],
-      // Z28: equipos y ducto central visibles en el eje de Laboratorios
-      ['ducto', -11.5, 5.5, 2.2, 16.0, 0, YAW_ESCOM],
-      ['aire', -16.5, 13.0, 2.4, 2.0, 0, YAW_ESCOM],
-      ['aire', -12.0, 14.5, 2.0, 1.8, 0, YAW_ESCOM],
-      ['registro', -15.0, -2.5, 2.2, 1.6, 0, YAW_ESCOM],
+      // Ocho filas de paneles al sur: la primera y las dos de los extremos son más cortas (cotejo XYZ, S17; se contaron de nuevo el 30 dic 2026).
+      ...[[-27.4, 8], [-25.8, 14], [-25.2, 17.5], [-26.4, 17.5], [-27.6, 17.5], [-28.8, 17.5], [-30, 17.5], [-27.6, 11.5]].map(([x, w], k) => ['panel', x, 21.8 + k * 2.75, w, 1.8, 0, 0]),
+      // Ducto blanco en L al norte de los paneles, con sus equipos, y ventilas al poniente (S17)
+      ['ducto', -10.4, 11.8, 1, 9.5, 0, YAW_ESCOM], ['ducto', -13.4, 11.2, .9, 8, 0, YAW_ESCOM], ['ducto', -15.6, 17.2, 4.4, .9, 0, YAW_ESCOM],
+      ['aire', -15.6, 12.6, 1.8, 3, 0, YAW_ESCOM], ['aire', -10.6, 5.4, 2.4, 2, 0, YAW_ESCOM],
+      ...[[-26.4, 15.2], [-24.6, 14.2], [-22.8, 15], [-25.2, 17.4], [-23.4, 17], [-21.4, 17.4], [-20.6, 14.4], [-28, 17.2]].map(([x, z]) => ['domo', x, z, .7, .7, 0, YAW_ESCOM]),
     ],
   },
   '1': {
     giro: YAW_ESCOM,
     piezas: [
-      // Z22: registro claro y unidad de equipo en el extremo sur de Edificio 1
-      ['registro', -40.5, -30.5, 2.4, 1.8, 0, YAW_ESCOM],
-      ['aire', -45.0, -15.5, 3.0, 2.2, 0, YAW_ESCOM],
-      ['domo', -31.0, -51.0, 1.8, 1.8, 0, YAW_ESCOM],
+      // Grupo de equipos en el extremo sur y domo blanco (S17)
+      ['aire', -42.6, -17.4, 1.6, 1.2, 0, YAW_ESCOM], ['aire', -40.4, -16.4, 2.4, 1.1, 0, YAW_ESCOM], ['aire', -41.8, -14.6, 1, 1.4, 0, YAW_ESCOM],
+      ['domo', -38.4, -24.6, 1.6, 1.6, 0, YAW_ESCOM],
     ],
   },
   '2': {
     giro: YAW_ESCOM,
     piezas: [
-      // Z29/Z34: equipos en extremo sur y registro en ala norte de Edificio 2
-      ['aire', 21.5, 15.5, 3.2, 2.2, 0, YAW_ESCOM],
-      ['registro', 38.0, -28.0, 2.5, 1.8, 0, YAW_ESCOM],
-      ['domo', 26.5, -8.5, 1.8, 1.8, 0, YAW_ESCOM],
+      // Dos equipos juntos en el extremo sur (S17)
+      ['aire', 17.6, 16, 1.4, 1.2, 0, YAW_ESCOM], ['aire', 19.8, 16.6, 2.4, 1.2, 0, YAW_ESCOM], ['aire', 18.4, 18.2, 1.2, 1, 0, YAW_ESCOM],
     ],
   },
   '3': {
     giro: YAW_ESCOM,
     piezas: [
-      // Z27/Z32: ventilas/registros en eje de Edificio 3
-      ['domo', -54.0, 16.0, 1.8, 1.8, 0, YAW_ESCOM],
-      ['registro', -61.5, 32.0, 2.2, 1.6, 0, YAW_ESCOM],
+      // Grupo de equipos en el extremo sur (S17)
+      ['aire', -70.4, 41.4, 1.6, 1.4, 0, YAW_ESCOM], ['aire', -68.2, 42.6, 2.4, 1.2, 0, YAW_ESCOM], ['aire', -69.2, 44.6, 1.2, 1.2, 0, YAW_ESCOM],
+      ['domo', -61.2, 21, .8, .8, 0, YAW_ESCOM],
     ],
   },
   '4': {
     giro: YAW_ESCOM,
     piezas: [
-      // Z33/Z38: registro claro y unidad de equipo en Edificio 4
-      ['registro', 15.5, 32.5, 2.6, 1.8, 0, YAW_ESCOM],
-      ['aire', -3.0, 68.0, 2.6, 2.0, 0, YAW_ESCOM],
+      // Tres equipos chicos en fila y un registro claro en el extremo sur (S20)
+      ['equipo', -11.4, 74, 1, 1, 0, YAW_ESCOM], ['equipo', -9.8, 74.8, 1, 1, 0, YAW_ESCOM], ['equipo', -8.2, 75.4, 1, 1, 0, YAW_ESCOM], ['registro', -6, 77.6, 1.4, 1, 0, YAW_ESCOM],
     ],
   },
   '5': {
     giro: YAW_ESCOM,
     piezas: [
-      // Z37/Z42: registros claros sobre la cubierta terracota de Edificio 5
-      ['registro', -48.0, 96.0, 2.6, 2.0, 0, YAW_ESCOM],
-      ['domo', -38.0, 68.0, 1.8, 1.8, 0, YAW_ESCOM],
+      // Tres ventilas sueltas al norte y dos grupos de equipos blancos al sur (S18 a S20, S23)
+      ['equipo', -39.8, 49.8, 1.1, .9, 0, YAW_ESCOM], ['equipo', -42.4, 54.4, 1, .8, 0, YAW_ESCOM], ['equipo', -30.4, 60.4, 1, .8, 0, YAW_ESCOM],
+      ...[[-63, 95], [-61.6, 95.2], [-60.4, 96.4], [-59.2, 97.2]].map(([x, z]) => ['aire', x, z, 1, .8, 0, YAW_ESCOM]),
+      ...[[-50.2, 101.6], [-48.8, 100.8], [-48.6, 102.6], [-47.2, 102]].map(([x, z]) => ['aire', x, z, 1, .8, 0, YAW_ESCOM]),
     ],
   },
   GOB: {
     giro: YAW_ESCOM,
     piezas: [
-      // Z13/Z18/Z19: cubo de escalera/cuarto, equipo y tragaluz en Gobierno
-      ['cubo', 1.5, -59.0, 3.4, 2.6, 2.4, YAW_ESCOM],
-      ['registro', 38.5, -62.5, 2.6, 2.0, 0, YAW_ESCOM],
-      ['aire', 18.0, -78.0, 2.8, 2.0, 0, YAW_ESCOM],
+      // Caseta y tubería al norte, equipos en las alas oriente y sur, cubo al poniente y ventilas blancas alrededor del patio (S08)
+      ['cubo', 2.4, -60, 2.4, 2, 1.6, YAW_ESCOM], ['aire', 36.6, -76.2, 3.4, 2, 0, YAW_ESCOM], ['aire', 37.4, -72.8, 2, 1.4, 0, YAW_ESCOM],
+      ['ducto', 9.2, -78.4, 3.2, .8, 0, YAW_ESCOM], ['ducto', 39, -64.4, .8, 3.6, 0, YAW_ESCOM], ['aire', 37.4, -52.4, 2.4, 1.4, 0, YAW_ESCOM], ['aire', 31.8, -47.4, 2.4, 1.6, 0, YAW_ESCOM],
+      ...[[12.8, -88.4], [19.8, -84.6], [19.4, -79.6], [27, -80.2], [31.6, -72], [3.4, -74], [12.6, -47.4], [25.4, -37]].map(([x, z]) => ['domo', x, z, .9, .9, 0, YAW_ESCOM]),
     ],
   },
   AUD: {
-    giro: YAW_ESCOM,
+    giro: YAW_ESCOM, cota: 3.83,   // su cubierta no se deja medir con rayos: una planta de 3.4 m sobre el suelo
     piezas: [
-      // Z19: equipo de aire sobre Auditorio
-      ['aire', 31.0, -87.0, 2.8, 2.2, 0, YAW_ESCOM],
+      // Dos grupos de equipos, uno en cada extremo (S08)
+      ['aire', 24.4, -96.6, 1.4, 1.4, 0, YAW_ESCOM], ['aire', 26.4, -95.8, 1.8, 1.4, 0, YAW_ESCOM],
+      ['aire', 40.2, -89.4, 1.8, 1.4, 0, YAW_ESCOM], ['aire', 42.4, -88.4, 1.8, 1.4, 0, YAW_ESCOM], ['ducto', 41, -87, 4, .7, 0, YAW_ESCOM],
     ],
   },
 };
@@ -301,11 +299,11 @@ export function crearFachadas({scene, acabado}) {
       for (const [tipo, x, z, w0, d0, extra, giro] of sueltas) {
         const w = w0 ?? 1, d = d0 ?? w;
         giroActual = giro ?? obs.giro ?? 0;
-        const r = Math.hypot(w, d) / 2 + .4;
-        const k = edificio.poligonos.findIndex((p, i) => planos[i] !== null && dentroDe(x, z, p) && aBorde(x, z, p) > r);
-        const H = k < 0 ? null : planos[k];
+        const r = tipo === 'panel' ? .8 : Math.hypot(w, d) / 2 + .4;   // las cuatro esquinas se revisan abajo
+        const k = edificio.poligonos.findIndex((p, i) => (planos[i] ?? obs.cota ?? null) !== null && dentroDe(x, z, p) && aBorde(x, z, p) > r);
+        const H = k < 0 ? null : planos[k] ?? obs.cota;
         // La pieza debe apoyar entera en la losa: ni sobre algo que el modelo ya tiene ahí, ni volando sobre un patio.
-        const libre = H !== null && [[0, 0], [-1, -1], [1, -1], [-1, 1], [1, 1]].every(([i, j]) => { const [a, b] = enMundo(x, z, i * w * .48, j * d * .48); return Math.abs(altura(a, b) - H) < .1; });
+        const libre = H !== null && (planos[k] === null || [[0, 0], [-1, -1], [1, -1], [-1, 1], [1, 1]].every(([i, j]) => { const [a, b] = enMundo(x, z, i * w * .48, j * d * .48); return Math.abs(altura(a, b) - H) < .1; }));
         if (!libre) { cuenta.omitidos++; continue; }
         cuenta.equipos++;
         PIEZAS[tipo](x, H, z, w, d, extra);
