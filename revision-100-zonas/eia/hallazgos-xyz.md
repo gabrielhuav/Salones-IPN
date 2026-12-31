@@ -24,3 +24,19 @@
 
 ### Notas de alcance
 - Vialidades perimetrales (`Av. Luis Enrique Erro`, `Av. Miguel Bernard` con carril de Metrobús línea 6, retornos/cebras de `Av. Juan de Dios Bátiz`) quedan fuera del recorte de `plano_2d.png`. No se mueven huellas base sin aprobación de Gabriel.
+
+## Aplicación al mapa (30 de diciembre de 2026)
+
+Cada punto se volvió a mirar en el satélite de Google Maps antes de tocar el modelo. Google sólo se miró: lugar y tamaño van a ojo.
+
+| Punto | Resultado | Detalle |
+|---|---|---|
+| 1 | Aplicado | Banda morada que une las dos canchas. |
+| 2 | Aplicado | Retícula en el patio de Posgrado y jardineras curvas en la glorieta. El remate semicircular ya estaba. |
+| 3 | Aplicado | Costillas claras, domos y anexo blanco en Marítima; toldo azul en Hidráulica; seis tragaluces en Pavimentos y Estructuras. Las láminas amarilla y azul ya estaban. |
+| 4 | Ya estaba | La cafetería ya lleva su techo claro de cuatro aguas. |
+| 5 | Ya estaba | Tragaluces, patio, salientes, remate rojo oriental y cubierta azulada ya estaban en su lugar. |
+| 6 | Aplicado | Quiosco café rojizo, recuadro central y losa blanca en la explanada. Las sombrillas ya estaban. |
+| 7 | Aplicado | Cajones en diagonal, una lona morada y dos azul verdoso. |
+| 8 | Aplicado | Dos toldos blancos al poniente del C.A.E. |
+| 9 | Aplicado | Techo blanco curvo al poniente de Marítima. El anexo gris azulado ya estaba. |

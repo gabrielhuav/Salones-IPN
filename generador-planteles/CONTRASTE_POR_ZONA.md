@@ -201,7 +201,7 @@ Cada fila conserva la numeración del registro original. Se cuentan los centros 
 | Z18 | aulas-21-23, cae-19, sseis-20 | 0 | 0 |
 | Z19 | aula-25, aula-26 | 0 | 0 |
 | Z20 | — | 0 | 33 |
-| Z21 | osm-overture-92538017 | 13 | 4 |
+| Z21 | osm-overture-92538017 | 12 | 4 |
 | Z22 | — | 0 | 0 |
 | Z23 | — | 0 | 0 |
 | Z24 | edificio-15 | 0 | 0 |

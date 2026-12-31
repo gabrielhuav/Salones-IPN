@@ -19,7 +19,7 @@ export const MATERIALES = {
 const rango = (n, f) => Array.from({length: Math.max(0, n)}, (_, i) => f(i));
 
 /** Piezas en el marco local del plantel. Las posiciones entran en metros del modelo. */
-function caja(giro) {
+function caja(giro, m) {
   const C = Math.cos(giro), S = Math.sin(giro), L = (x, z) => [x * C + z * S, -x * S + z * C], rect = (u, v, a, b) => [[u - a / 2, v - b / 2], [u + a / 2, v - b / 2], [u + a / 2, v + b / 2], [u - a / 2, v + b / 2]];
   const c = {
     L, rango,
@@ -81,6 +81,14 @@ function caja(giro) {
     autobus: ([x, z], eje = 'u', mat = 'blanco') => { const [u, v] = L(x, z), [a, b] = eje === 'u' ? [10.5, 2.5] : [2.5, 10.5]; return [['c', mat, u, v, 0.55, a, b, 2.6], ['c', 'vidrio', u, v, 1.7, a + 0.04, b + 0.04, 0.8], ['c', 'oscuro', u, v, 0.1, a * 0.8, b * 0.96, 0.5]]; },
     /** Copas nuevas: [x, z, radio]. */
     arboles: ps => { c.copas.push(...ps); return []; },
+    /** Rectángulo de un edificio: centro, largo L por el eje u del giro, ancho W por v y at(a, b) para ir a un punto con a y b de -1 a 1. */
+    ed: id => { const e = m.edificios.find(q => q.id === id); if (!e) throw new Error(`cotejo ${m.unidad.slug}: no existe ${id}`); const P = e.poligonos.flatMap(q => q.exterior.map(p => L(...p))), U = P.map(p => p[0]), V = P.map(p => p[1]), u = (Math.min(...U) + Math.max(...U)) / 2, v = (Math.min(...V) + Math.max(...V)) / 2, l = Math.max(...U) - Math.min(...U), w = Math.max(...V) - Math.min(...V), at = (a, b, du = 0, dv = 0) => { const p = u + a * l / 2 + du, q = v + b * w / 2 + dv; return [p * C - q * S, p * S + q * C]; }; return {L: l, W: w, at, centro: at(0, 0)}; },
+    /** Retícula de juntas recortada a un polígono. */
+    cuadricula: (pts, paso = 4, mat = 'concretoClaro', w = 0.18, y = 0.17) => { const P = pts.map(p => L(...p)), s = []; for (const k of [0, 1]) { const a0 = Math.min(...P.map(p => p[k])), a1 = Math.max(...P.map(p => p[k])); for (let a = a0 + paso / 2; a < a1; a += paso) { const X = []; P.forEach((p, i) => { const q = P[(i + 1) % P.length]; if ((p[k] > a) !== (q[k] > a)) X.push(p[1 - k] + (q[1 - k] - p[1 - k]) * (a - p[k]) / (q[k] - p[k])); }); X.sort((x, z) => x - z); for (let i = 0; i + 1 < X.length; i += 2) s.push(['w', mat, k ? [[X[i], a], [X[i + 1], a]] : [[a, X[i]], [a, X[i + 1]]], w, y + k * 0.004]); } } return s; },
+    /** Tanque cilíndrico acostado de p a q. */
+    tanque: (p, q, r = 1.1, y = 0.4, mat = 'blanco') => { const a = L(...p), b = L(...q); return [[2, 1.4], [1.4, 2], [1.8, 1.8]].map(([w, h]) => ['k', mat, ...a, y + r, ...b, y + r, w * r, h * r]).concat([['c', 'muro', ...L((p[0] + q[0]) / 2, (p[1] + q[1]) / 2), 0.1, r * 1.6, r * 1.6, y]]); },
+    /** Cerca de postes con alambre. */
+    cerca: (pts, alto = 1.8, mat = 'poste') => pts.slice(1).flatMap((q, i) => { const p = pts[i], n = Math.max(2, Math.round(Math.hypot(q[0] - p[0], q[1] - p[1]) / 3) + 1); return [...c.fila(p, q, n).flatMap(z => c.bloque(z, 0.1, 0.1, 0.1, alto, mat)), ...[0.6, 1].flatMap(f => { const a = L(...p), b = L(...q); return [['k', mat, a[0], a[1], alto * f, b[0], b[1], alto * f, 0.03, 0.03]]; })]; }),
     autos: [], copas: [],
   };
   return c;
@@ -91,7 +99,7 @@ const redondo = v => (typeof v === 'number' ? Math.round(v * 100) / 100 : Array.
 
 export function aplicarCotejo(maqueta, {giro = 0, ajustar, grupos}) {
   ajustar?.(maqueta);
-  const c = caja(giro), lista = grupos?.(c) ?? [], usados = new Set(), ent = maqueta.entorno;
+  const c = caja(giro, maqueta), lista = grupos?.(c) ?? [], usados = new Set(), ent = maqueta.entorno;
   const salida = lista.filter(([, , piezas]) => piezas.length).map(([id, que, piezas]) => { for (const p of piezas) if (p[0] !== 'r') { if (!MATERIALES[p[1]]) throw new Error(`cotejo ${maqueta.unidad.slug}: falta el material ${p[1]} en ${id}`); usados.add(p[1]); } return {id: 'cotejo-' + id, clase: 'observado', fuente: 'Cotejo XYZ de Gabriel, 30 dic 2026; lugar y tamaño a ojo', que, zonas: [], marco: [0, 0, Math.round(giro * 1e5) / 1e5], piezas: piezas.map(redondo)}; });
   const ids = salida.map(g => g.id), rep = ids.find((x, i) => ids.indexOf(x) !== i); if (rep) throw new Error(`cotejo ${maqueta.unidad.slug}: grupo repetido ${rep}`);
   if (salida.length) maqueta.cotejo = {nota: 'Lo que Gabriel anotó en su cotejo XYZ del 30 de diciembre de 2026.', cuerpoPropio: [], materiales: Object.fromEntries(Object.entries(MATERIALES).filter(([k]) => usados.has(k))), grupos: salida};
