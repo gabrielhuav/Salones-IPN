@@ -7,7 +7,7 @@
 import {C, interpolar} from './piezas.js';
 const NEGRO = '#17191b', CROMO = '#c9cfd3', LUZ = '#f8fcff', GRIS = '#8d959b', mz = (a, b, t) => a + (b - a) * t;
 
-export function modernos({e, x, fino, P, V, R, par, cinta, F, B, eF, eB, arriba, M, A, tira, placa, costado, techoY, anchoT, yn, ct, cf, esquinaP, tonoAlto, alta, arco, tapaY}) {
+export function modernos({e, x, fino, P, V, R, par, cinta, F, B, eF, eB, arriba, M, A, tira, placa, costado, techoY, anchoT, posteR, yn, ct, cf, esquinaP, tonoAlto, alta, arco, tapaY}) {
   const b0 = e.claro + .02, yb = arriba(-M), n0 = {};
   for (const pieza of (x.d ?? '').split(';').filter(Boolean)) {
     const v = pieza[0] === '-' ? -1 : 1, [tipo, ...pts] = pieza.replace(/^-/, '').split(','), top = v > 0 ? yn : yb, l = pts.map(p => p.split('.').map(Number)).map(([q, a, b]) => [q / 100 * A, mz(b0, top, a / 100), mz(b0, top, b / 100)]), i = n0[v] = (n0[v] ?? 0) + 1, d = .009 + i * .0035, pinta = (forma, col, dd = d, T = R, paso = .12) => { const m = fino ? Math.min(3, Math.ceil(Math.max(...forma.map(p => p[2] - p[1])) / .22)) : 1; for (let j = 0; j < m; j++) cinta(v, m > 1 ? forma.map(([q, a, b]) => [q, mz(a, b, j / m), mz(a, b, (j + 1) / m)]) : forma, col, dd, T, m > 1 ? .16 : paso); };
@@ -25,7 +25,7 @@ export function modernos({e, x, fino, P, V, R, par, cinta, F, B, eF, eB, arriba,
 
   { const [a, b] = String(x.pl ?? '30.40').split('.').map(Number); for (const [v, q, top] of [[1, a, yn], [-1, b, yb]]) { if (v > 0 && !fino) continue; const y = mz(b0, top, q / 100) - .055, d = .009 + ((n0[v] ?? 0) + 1) * .0035 + .017; if (fino) cinta(v, [[0, y - .012, y + .122], [.18, y - .012, y + .122]], C.placaBorde, d - .003); cinta(v, [[0, y, y + .11], [.165, y, y + .11]], C.placa, d); } }
 
-  if (x.pil) { const cb = e.cabina[0], y0 = arriba(cb) - .02, y1 = techoY(ct) - .03, k = x.pil / 100, n = fino ? 3 : 1; for (const s of [1, -1]) for (let j = 0; j < n; j++) { const punto = (t, dentro, dz) => [s * (mz(A, anchoT(ct), t) + .012 - dentro), mz(y0, y1, t), mz(cb, ct, t) - .035 + dz], a = k * j / n, b = k * (j + 1) / n, q = [punto(a, .1, 0), punto(a, 0, 0), punto(b, 0, 0), punto(b, .1, 0)], r = [punto(a, 0, 0), punto(a, 0, .1), punto(b, 0, .1), punto(b, 0, 0)]; for (const c of [q, r]) R.cuad(...(s > 0 ? c : [...c].reverse()), C.calavera); } }
+  if (x.pil) { const k = x.pil / 100, n = fino ? 3 : 1; for (const s of [1, -1]) for (let j = 0; j < n; j++) { const punto = (t, dentro, dz) => { const [a, y, z] = posteR(t); return [s * (a + .02 - dentro), y, z - .05 + dz]; }, a = k * j / n, b = k * (j + 1) / n, q = [punto(a, .1, 0), punto(a, 0, 0), punto(b, 0, 0), punto(b, .1, 0)], r = [punto(a, 0, 0), punto(a, 0, .1), punto(b, 0, .1), punto(b, 0, 0)]; for (const c of [q, r]) R.cuad(...(s > 0 ? c : [...c].reverse()), C.calavera); } }
 
   // ── Costado ── pliegue con relieve, vestidura negra, cromos y estribo.
   const ea = e.ejes[0], eb = e.ejes[1], n = fino ? 9 : 3, pliegue = (g, z0, z1, a = .055, sale = .02) => { if (!fino) return; for (let k = 0; k < n; k++) { const u = mz(z0, z1, k / n), v = mz(z0, z1, (k + 1) / n), q = (z, y, d) => costado(z, y, d); par(P, [q(v, g(v), sale), q(u, g(u), sale), q(u, g(u) + a, .001), q(v, g(v) + a, .001)], undefined); par(P, [q(v, g(v) - .012, .001), q(u, g(u) - .012, .001), q(u, g(u), sale), q(v, g(v), sale)], undefined); } };

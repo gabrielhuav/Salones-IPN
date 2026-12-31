@@ -1,10 +1,10 @@
 # En qué vehículo real se inspira cada diseño
 
-Son **1095 diseños**, cada uno de un vehículo distinto (otra marca, otro modelo, otra generación u otra carrocería; cambiar de color no cuenta). Es sólo una nota de trabajo: las formas son propias, hechas con medidas y proporciones generales, y en el mapa no aparece ninguna marca, emblema ni nombre comercial.
+Son **1136 diseños**, cada uno de un vehículo distinto (otra marca, otro modelo, otra generación u otra carrocería; cambiar de color no cuenta). Es sólo una nota de trabajo: las formas son propias, hechas con medidas y proporciones generales, y en el mapa no aparece ninguna marca, emblema ni nombre comercial.
 
-Esta lista sale de los comentarios del código con `node carros/referencias.mjs`; no la edites a mano. «probable» marca los 20 casos en que no se pudo confirmar la versión, la carrocería o los años: d470, d656, d716, v01, v02, v17, v25, v54, v55, v57, v59, v60, v63, v71, v84, v85, v92, v125, v154, v183. Medidas y años son aproximados en todos.
+Esta lista sale de los comentarios del código con `node carros/referencias.mjs`; no la edites a mano. «probable» marca los 21 casos en que no se pudo confirmar la versión, la carrocería o los años: d470, d656, d716, d981, v01, v02, v17, v25, v54, v55, v57, v59, v60, v63, v71, v84, v85, v92, v125, v154, v183. Medidas y años son aproximados en todos.
 
-## Dibujados viendo fotos reales (129)
+## Dibujados viendo fotos reales (170)
 
 Las fotos sólo se miraron para sacar rasgos (silueta, faros, parrilla, calaveras): no se calcaron ni están en el proyecto.
 
@@ -139,6 +139,47 @@ Las fotos sólo se miraron para sacar rasgos (silueta, faros, parrilla, calavera
 | d938 | Cupé de 1993 · 938 | Honda Civic del Sol | 1993 a 1997 | [foto](https://commons.wikimedia.org/wiki/File:1993_Honda_Civic_del_Sol_Si,_front_right,_08-13-2023.jpg), [foto](https://commons.wikimedia.org/wiki/File:Honda_CR-X_Del_Sol_SiR_%28E-EG2%29_rear.jpg) |
 | d939 | Auto de cinco puertas de 1990 · 939 | Geo Metro | 1989 a 1994 | [foto](https://commons.wikimedia.org/wiki/File:1992_Geo_Metro_2-door_hatchback_in_Bright_Red,_front_right,_07-30-2023.jpg), [foto](https://commons.wikimedia.org/wiki/File:1992_Geo_Metro_2-door_hatchback_in_Bright_Red,_rear_right,_07-30-2023.jpg) |
 | d940 | Camioneta de 1989 · 940 | Geo Tracker | 1989 a 1998 | [foto](https://commons.wikimedia.org/wiki/File:1995_Geo_Tracker_LSi_in_Bright_Red,_front_left,_08-25-2023.jpg), [foto](https://commons.wikimedia.org/wiki/File:1994_Geo_Tracker_Convertible_2_Door_1.6L_rear_6.15.19.jpg) |
+| d941 | Camioneta de 2017 · 941 | Renault Koleos | desde 2017 | [foto](https://commons.wikimedia.org/wiki/File:2017_Renault_Koleos_SIG_NAV_DCi_4X4_CV_2.0_Front.jpg), [foto](https://commons.wikimedia.org/wiki/File:2017_Renault_Koleos_SIG_NAV_DCi_4X4_CV_2.0_Rear.jpg) |
+| d942 | Camioneta cerrada de 2004 · 942 | Renault Kangoo | 2004 a 2009 | [foto](https://commons.wikimedia.org/wiki/File:Renault_Kangoo_Gen1_Phase_II_2003-2005_FIRST_MAIL_frontleft_2008-03-31_A.jpg), [foto](https://commons.wikimedia.org/wiki/File:2004_Renault_Kangoo_SL19_DCi_70_1.5_Rear.jpg) |
+| d943 | Pickup de 2016 · 943 | Renault Oroch | desde 2016 | [foto](https://commons.wikimedia.org/wiki/File:Renault_Duster_Oroch_2016_in_Punta_del_Este_01.JPG), [foto](https://commons.wikimedia.org/wiki/File:Renault_Duster_Oroch_2016_in_Punta_del_Este_02.JPG) |
+| d944 | Camioneta de 2024 · 944 | Renault Kardian | desde 2024 | [foto](https://commons.wikimedia.org/wiki/File:2024_Renault_Kardian_1.0_200_EDC_Premiere_Edition,_front.jpg), [foto](https://commons.wikimedia.org/wiki/File:2024_Renault_Kardian_1.0_200_EDC_Premiere_Edition,_rear.jpg) |
+| d945 | Camioneta de 2018 · 945 | SEAT Arona | desde 2018 | [foto](https://commons.wikimedia.org/wiki/File:2017_SEAT_Arona_FR_TSi_1.0_Front.jpg), [foto](https://commons.wikimedia.org/wiki/File:2017_SEAT_Arona_FR_TSi_1.0_Rear.jpg) |
+| d946 | Camioneta de 2017 · 946 | SEAT Ateca | desde 2017 | [foto](https://commons.wikimedia.org/wiki/File:2017_SEAT_Ateca_Xcellence_1.4_Front.jpg), [foto](https://commons.wikimedia.org/wiki/File:2017_SEAT_Ateca_Xcellence_1.4_Rear.jpg) |
+| d947 | Sedán de 2013 · 947 | Peugeot 301 | 2013 a 2021 | [foto](https://commons.wikimedia.org/wiki/File:2017_Peugeot_301_%28facelift,_front%29.jpg), [foto](https://commons.wikimedia.org/wiki/File:2017_Peugeot_301_%28facelift,_rear%29.jpg) |
+| d948 | Camioneta de 2014 · 948 | Peugeot 2008 | 2014 a 2019 | [foto](https://commons.wikimedia.org/wiki/File:2017_Peugeot_2008_Allure_Blue_HDi_facelift_1.6_Front.jpg), [foto](https://commons.wikimedia.org/wiki/File:2017_Peugeot_2008_Allure_Blue_HDi_facelift_1.6_Rear.jpg) |
+| d949 | Camioneta de 2020 · 949 | Peugeot 2008 | desde 2020 | [foto](https://commons.wikimedia.org/wiki/File:2020_Peugeot_2008_Allure_Front.jpg), [foto](https://commons.wikimedia.org/wiki/File:2020_Peugeot_2008_Allure_Rear.jpg) |
+| d950 | Camioneta de 2017 · 950 | Peugeot 3008 | 2017 a 2023 | [foto](https://commons.wikimedia.org/wiki/File:2018_Peugeot_3008_in_Nera_Black,_front_right,_06-05-2025.jpg), [foto](https://commons.wikimedia.org/wiki/File:2018_Peugeot_3008_in_Nera_Black,_rear_right,_06-05-2025.jpg) |
+| d951 | Camioneta cerrada de 2008 · 951 | Peugeot Manager | 2008 a 2014 (hermana de la Ducato) | [foto](https://commons.wikimedia.org/wiki/File:2008_Fiat_Ducato_33_120_Multijet_MWB_2.3_Front.jpg), [foto](https://commons.wikimedia.org/wiki/File:2008_Fiat_Ducato_33_120_Multijet_MWB_2.3_Rear.jpg) |
+| d952 | Camioneta cerrada de 2017 · 952 | Peugeot Expert | desde 2017 | [foto](https://commons.wikimedia.org/wiki/File:2017_Peugeot_Expert_Pro_2.0_Front.jpg) |
+| d953 | Vagoneta de 1998 · 953 | Fiat Palio Weekend | 1998 a 2008 | [foto](https://commons.wikimedia.org/wiki/File:Fiat_Palio_Weekend_front_20080220.jpg), [foto](https://commons.wikimedia.org/wiki/File:Fiat_Palio_Weekend_rear_20080220.jpg) |
+| d954 | Pickup de 2005 · 954 | Fiat Strada | 2005 a 2013 | [foto](https://commons.wikimedia.org/wiki/File:Fiat_Strada_1.8_Adventure_2006_%2814246120149%29.jpg) |
+| d955 | Auto de cinco puertas de 2020 · 955 | Fiat Argo | desde 2020 | [foto](https://commons.wikimedia.org/wiki/File:Fiat_Argo_2017a.jpg), [foto](https://commons.wikimedia.org/wiki/File:Fiat_Argo_2017b.jpg) |
+| d956 | Sedán de 2023 · 956 | Fiat Cronos | desde 2023 | [foto](https://commons.wikimedia.org/wiki/File:Fiat_Cronos_1.8_Precision_2022_%28frente%29.jpg), [foto](https://commons.wikimedia.org/wiki/File:Fiat_Cronos_1.8_Precision_2022_%28trasera%29.jpg) |
+| d957 | Camioneta cerrada de 2008 · 957 | Fiat Ducato | desde 2008 | [foto](https://commons.wikimedia.org/wiki/File:2008_Fiat_Ducato_33_120_Multijet_MWB_2.3_Front.jpg), [foto](https://commons.wikimedia.org/wiki/File:2008_Fiat_Ducato_33_120_Multijet_MWB_2.3_Rear.jpg) |
+| d958 | Auto de cinco puertas de 2008 · 958 | smart fortwo | 2008 a 2014 | [foto](https://commons.wikimedia.org/wiki/File:2011_Smart_Fortwo_Passion_MHD_Automatic_1.0_Front.jpg), [foto](https://commons.wikimedia.org/wiki/File:2011_Smart_Fortwo_Passion_MHD_Automatic_1.0_Rear.jpg) |
+| d959 | Auto de cinco puertas de 2016 · 959 | smart fortwo | 2015 a 2019 | [foto](https://commons.wikimedia.org/wiki/File:2016_Smart_Fortwo_Passion_Automatic_1.0_Front.jpg), [foto](https://commons.wikimedia.org/wiki/File:2016_Smart_Fortwo_Passion_Automatic_1.0_Rear.jpg) |
+| d960 | Camioneta de 2021 · 960 | Cupra Formentor | desde 2021 | [foto](https://commons.wikimedia.org/wiki/File:2020_Cupra_Formentor_VZ2_TSi_4Drive_S-A_2.0_Front.jpg), [foto](https://commons.wikimedia.org/wiki/File:2020_Cupra_Formentor_VZ2_TSi_4Drive_S-A_2.0_Rear.jpg) |
+| d961 | Auto de cinco puertas de 2020 · 961 | Cupra León | desde 2020 | [foto](https://commons.wikimedia.org/wiki/File:2023_CUPRA_Le%C3%B3n_ST_1.4_TSI_e-Hybrid_VZ2_in_Desire_Red_%28Front%29.jpg), [foto](https://commons.wikimedia.org/wiki/File:2023_CUPRA_Le%C3%B3n_ST_1.4_TSI_e-Hybrid_VZ2_in_Desire_Red_%28Rear_1%29.jpg) |
+| d962 | Auto de cinco puertas de 2019 · 962 | Mercedes-Benz Clase A | desde 2019 | [foto](https://commons.wikimedia.org/wiki/File:2018_Mercedes-Benz_A200_AMG_Line_Premium_Automatic_1.3_Front.jpg), [foto](https://commons.wikimedia.org/wiki/File:2018_Mercedes-Benz_A200_AMG_Line_Premium_Automatic_1.3_Rear.jpg) |
+| d963 | Camioneta de 2015 · 963 | Mercedes-Benz GLA | 2015 a 2019 | [foto](https://commons.wikimedia.org/wiki/File:2015_Mercedes-Benz_GLA_200_AMG_Line_CDi_4MATIC_2.1_Front.jpg), [foto](https://commons.wikimedia.org/wiki/File:2015_Mercedes-Benz_GLA_200_AMG_Line_CDi_4MATIC_2.1_Rear.jpg) |
+| d964 | Camioneta de 2016 · 964 | Mercedes-Benz GLC | 2016 a 2022 | [foto](https://commons.wikimedia.org/wiki/File:2018_Mercedes-Benz_GLC_250_Urban_Edition_4MATIC_2.0_Front.jpg) |
+| d965 | Auto de cinco puertas de 2007 · 965 | BMW Serie 1 | 2004 a 2011 | [foto](https://commons.wikimedia.org/wiki/File:2007_BMW_118d_SE_2.0_Front.jpg), [foto](https://commons.wikimedia.org/wiki/File:2007_BMW_118d_SE_2.0_Rear.jpg) |
+| d966 | Auto de cinco puertas de 2020 · 966 | BMW Serie 1 | desde 2020 | [foto](https://commons.wikimedia.org/wiki/File:2019_BMW_118i_M_Sport_1.5_Rear.jpg) |
+| d967 | Camioneta de 2016 · 967 | BMW X1 | 2016 a 2022 | [foto](https://commons.wikimedia.org/wiki/File:2018_BMW_X1_sDrive18i_xLine_1.5_Front.jpg) |
+| d968 | Camioneta de 2018 · 968 | BMW X3 | 2018 a 2024 | [foto](https://commons.wikimedia.org/wiki/File:2018_BMW_X3_xDrive20d_SE_Automatic_2.0_Front.jpg), [foto](https://commons.wikimedia.org/wiki/File:2018_BMW_X3_xDrive20d_SE_Automatic_2.0_Rear.jpg) |
+| d969 | Camioneta de 2000 · 969 | BMW X5 | 2000 a 2006 | [foto](https://commons.wikimedia.org/wiki/File:2002_BMW_X5_Sport_Automatic_4.4_Rear.jpg) |
+| d970 | Camioneta de 2019 · 970 | BMW X5 | desde 2019 | [foto](https://commons.wikimedia.org/wiki/File:2019_BMW_X5_xDrive30d_M_Sport_Automatic_3.0_Front.jpg), [foto](https://commons.wikimedia.org/wiki/File:2019_BMW_X5_M50d_3.0_Rear.jpg) |
+| d971 | Sedán de 2014 · 971 | Audi A3 sedán | desde 2014 | [foto](https://commons.wikimedia.org/wiki/File:2020_Audi_A3_S_Line_35_TFSi_Saloon_1.5_Front.jpg) |
+| d972 | Auto de cinco puertas de 2013 · 972 | Audi A3 | 2004 a 2020 | [foto](https://commons.wikimedia.org/wiki/File:2016_Audi_A3_Sport_TDi_1.6_Rear.jpg) |
+| d973 | Camioneta de 2012 · 973 | Audi Q3 | 2012 a 2018 | [foto](https://commons.wikimedia.org/wiki/File:2015_Audi_Q3_S_Line_TDi_Quattro_S-A_2.0_Rear.jpg) |
+| d974 | Camioneta de 2019 · 974 | Audi Q3 | desde 2019 | [foto](https://commons.wikimedia.org/wiki/File:2020_Audi_Q3_S_Line_35_TFSi_MHEV_S-A_1.5_Rear.jpg) |
+| d975 | Camioneta de 2018 · 975 | Audi Q5 | desde 2018 | [foto](https://commons.wikimedia.org/wiki/File:2018_Audi_Q5_S_Line_TDi_Quattro_S-A_2.0_Front.jpg), [foto](https://commons.wikimedia.org/wiki/File:2018_Audi_Q5_S_Line_TDi_Quattro_S-A_2.0_Rear.jpg) |
+| d976 | Camioneta de 2018 · 976 | Volvo XC40 | desde 2018 | [foto](https://commons.wikimedia.org/wiki/File:2018_Volvo_XC40_Momentum_PRO_D3_AWD_2.0_Front.jpg), [foto](https://commons.wikimedia.org/wiki/File:2018_Volvo_XC40_Momentum_PRO_D3_AWD_2.0_Rear.jpg) |
+| d977 | Camioneta de 2009 · 977 | Volvo XC60 | 2009 a 2017 | [foto](https://commons.wikimedia.org/wiki/File:2017_Volvo_XC60_R-Design_NAV_D4_Automatic_2.0_Front.jpg), [foto](https://commons.wikimedia.org/wiki/File:2016_Volvo_XC60_SE_Lux_NAV_D4_Automatic_2.0_Rear.jpg) |
+| d978 | Camioneta de 2018 · 978 | Volvo XC60 | desde 2018 | [foto](https://commons.wikimedia.org/wiki/File:2018_Volvo_XC60_R-Design_D5_P-Pulse_2.0_Rear.jpg) |
+| d979 | Camioneta de 2017 · 979 | MINI Countryman | desde 2017 | [foto](https://commons.wikimedia.org/wiki/File:2018_Mini_Countryman_Cooper_S_2.0_Front.jpg) |
+| d980 | Camioneta cerrada de 2010 · 980 | Volkswagen Caddy furgoneta | 2004 a 2020 | [foto](https://commons.wikimedia.org/wiki/File:2013_Volkswagen_Caddy_Maxi_C20_TDi_1.6_Front.jpg), [foto](https://commons.wikimedia.org/wiki/File:2008-2010_Volkswagen_Caddy_Maxi_%282KN%29_1.6_van_%282011-11-18%29_02.jpg) |
+| d981 | Camioneta cerrada de 1990 · 981 | Nissan Ichi Van (C22) | 1987 a 1993 (probable) | [foto](https://commons.wikimedia.org/wiki/File:1990_Nissan_Vanette_%28ERC22%29_Window_van_%2826180202376%29.jpg), [foto](https://commons.wikimedia.org/wiki/File:Nissan_Vanette_C22_02_China_2017-03-20.jpg) |
 
 ## Autos y camionetas que ya estaban (220)
 
@@ -1170,7 +1211,7 @@ Las fotos sólo se miraron para sacar rasgos (silueta, faros, parrilla, calavera
 | v188 | Cama baja con excavadora | Kenworth C500 con cama baja | 1980 a 2020 |
 | v189 | Tráiler liso de caja larga | Kenworth T660 | 2007 a 2017 |
 
-## Los más vistos en México: qué diseño cubre cada lugar (268 de 399)
+## Los más vistos en México: qué diseño cubre cada lugar (290 de 399)
 
 Listas de Gabriel del 30 de diciembre de 2026 (lugares 1 a 400; el 100 no venía). El orden manda en el tráfico. «falta» se dibuja en una fase siguiente.
 
@@ -1311,7 +1352,7 @@ Listas de Gabriel del 30 de diciembre de 2026 (lugares 1 a 400; el 100 no venía
 | 134 | Volkswagen Atlantic: d114 |
 | 135 | Volkswagen Combi: d216, d708, d709, d710 |
 | 136 | Volkswagen Eurovan: d217; Volkswagen Transporter: d218 |
-| 137 | Volkswagen Caddy: d707 |
+| 137 | Volkswagen Caddy furgoneta: d980 |
 | 138 | Volkswagen Saveiro: d205 |
 | 139 | Volkswagen CrossFox: d874 |
 | 140 | Volkswagen Lupo: d153 |
@@ -1374,23 +1415,23 @@ Listas de Gabriel del 30 de diciembre de 2026 (lugares 1 a 400; el 100 no venía
 | 197 | Renault Sandero: d769; Renault Stepway: d059 |
 | 198 | Renault Clio: d164 |
 | 199 | Renault Meégane: d767 |
-| 200 | Renault Koleos: **falta** |
-| 201 | Renault Kangoo: **falta** |
-| 202 | Renault Oroch: **falta** |
-| 203 | Renault Kardian: **falta** |
+| 200 | Renault Koleos: d941 |
+| 201 | Renault Kangoo: d942 |
+| 202 | Renault Oroch: d943 |
+| 203 | Renault Kardian: d944 |
 | 204 | SEAT León: d757, d758, d759 |
 | 205 | SEAT Toledo: d033 |
-| 206 | SEAT Arona: **falta** |
-| 207 | SEAT Ateca: **falta** |
+| 206 | SEAT Arona: d945 |
+| 207 | SEAT Ateca: d946 |
 | 208 | SEAT Córdoba: d756 |
 | 209 | Peugeot 206: d762; Peugeot 207: d029, d058; Peugeot 208: d766 |
-| 210 | Peugeot 301: **falta** |
-| 211 | Peugeot 2008: **falta**; Peugeot 3008: **falta** |
-| 212 | Peugeot Manager: **falta**; Peugeot Expert: **falta** |
-| 213 | Fiat Palio: **falta**; Fiat Strada: **falta** |
+| 210 | Peugeot 301: d947 |
+| 211 | Peugeot 2008: d948, d949; Peugeot 3008: d950 |
+| 212 | Peugeot Manager: d951; Peugeot Expert: d952 |
+| 213 | Fiat Palio: d953; Fiat Strada: d954 |
 | 214 | Fiat 500: d049, d333 |
-| 215 | Fiat Argo: **falta**; Fiat Cronos: **falta** |
-| 216 | Fiat Ducato: **falta** |
+| 215 | Fiat Argo: d955; Fiat Cronos: d956 |
+| 216 | Fiat Ducato: d957 |
 | 217 | Mitsubishi Mirage: d922; Mitsubishi Mirage G4: d923 |
 | 218 | Mitsubishi Outlander: d779 |
 | 219 | Mitsubishi ASX: d778 |
@@ -1407,17 +1448,17 @@ Listas de Gabriel del 30 de diciembre de 2026 (lugares 1 a 400; el 100 no venía
 | 230 | Buick Envision: d855 |
 | 231 | Buick Verano: d856; Buick Regal: d534, d857 |
 | 232 | Mercedes-Benz Clase C: d022, d748 |
-| 233 | Mercedes-Benz Clase A: **falta** |
-| 234 | Mercedes-Benz GLA: **falta**; Mercedes-Benz GLC: **falta** |
+| 233 | Mercedes-Benz Clase A: d962 |
+| 234 | Mercedes-Benz GLA: d963; Mercedes-Benz GLC: d964 |
 | 235 | Mercedes-Benz Sprinter: d107 |
 | 236 | BMW Serie 3: d003, d021, d750, d751 |
-| 237 | BMW Serie 1: **falta** |
-| 238 | BMW X1: **falta**; BMW X3: **falta**; BMW X5: **falta** |
-| 239 | Audi A3: **falta** |
+| 237 | BMW Serie 1: d965, d966 |
+| 238 | BMW X1: d967; BMW X3: d968; BMW X5: d969, d970 |
+| 239 | Audi A3: d971, d972 |
 | 240 | Audi A4: d752 |
-| 241 | Audi Q3: **falta**; Audi Q5: **falta** |
+| 241 | Audi Q3: d973, d974; Audi Q5: d975 |
 | 242 | MINI Cooper: d050 |
-| 243 | Volvo XC40: **falta**; Volvo XC60: **falta** |
+| 243 | Volvo XC40: d976; Volvo XC60: d977, d978 |
 | 244 | Acura RDX: d932, d933; Acura MDX: d934, d935 |
 | 245 | Infiniti QX50: d897; Infiniti QX60: d898 |
 | 246 | Lincoln MKZ: d863; Lincoln Corsair: d864; Lincoln Navigator: d865 |
@@ -1463,7 +1504,7 @@ Listas de Gabriel del 30 de diciembre de 2026 (lugares 1 a 400; el 100 no venía
 | 286 | Oldsmobile Cutlass: d533, d602 |
 | 287 | Dodge o Chrysler Spirit: d596; Dodge o Chrysler Shadow: d595 |
 | 288 | Volkswagen Golf A2: d040; Volkswagen Golf A3: d155; Volkswagen Golf A4: d041; Volkswagen Golf GTI A7: d042 |
-| 289 | Nissan Ichi Van: d716 |
+| 289 | Nissan Ichi Van: d716, d981 |
 | 290 | Nissan o DatsunD21 o Estaquitas: d671, d698 |
 | 291 | Toyota Celica: d573; Toyota Paseo: d936 |
 | 292 | Honda CR-X: d937; Honda Civic del Sol: d938 |
@@ -1472,9 +1513,9 @@ Listas de Gabriel del 30 de diciembre de 2026 (lugares 1 a 400; el 100 no venía
 | 295 | Datsun 160J: d548, d641; Datsun Bluebird: d418, d419, d548, d549, d552, d641; DatsunPpick: d695, d696, d697 |
 | 296 | Renault 12: d556, d639; Renault Alliance: d558 |
 | 297 | Smart Fortwo: **falta** |
-| 298 | MINI Countryman: **falta** |
-| 299 | Cupra Formentor: **falta** |
-| 300 | Cupra León: **falta** |
+| 298 | MINI Countryman: d979 |
+| 299 | Cupra Formentor: d960 |
+| 300 | Cupra León: d961 |
 | 301 | Chevrolet Camaro: d199, d389, d390, d468, d518, d519, d613 |
 | 302 | Chevrolet Corvette: d406, d459, d461, d619 |
 | 303 | Dodge Challenger: d087, d512 |
