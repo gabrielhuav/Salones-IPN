@@ -1124,13 +1124,13 @@ Las fotos sólo se miraron para sacar rasgos (silueta, faros, parrilla, calavera
 | d767 | Auto de cinco puertas de 2005 · 767 | Renault Mégane II | 2003 a 2009 |
 | d768 | Sedán de 2012 · 768 | Renault Fluence | 2010 a 2017 |
 | d769 | Auto de cinco puertas de 2010 · 769 | Renault Sandero | 2009 a 2015 |
-| d770 | Auto de cinco puertas de 2015 · 770 | Renault Kwid | desde 2019 |
+| d770 | Auto de cinco puertas de 2019 · 770 | Renault Kwid | desde 2019 |
 | d771 | Sedán de 2018 · 771 | Suzuki Ciaz | 2015 a 2024 |
 | d772 | Auto de cinco puertas de 2018 · 772 | Suzuki Swift | 2018 a 2023 |
 | d773 | Auto de cinco puertas de 2008 · 773 | Suzuki SX4 | 2007 a 2013 |
 | d774 | Camioneta de 2016 · 774 | Suzuki Vitara | desde 2015 |
 | d775 | Camioneta de 2008 · 775 | Suzuki Grand Vitara | 2006 a 2015 |
-| d776 | Sedán de 2010 · 776 | Mitsubishi Lancer | 2002 a 2007 |
+| d776 | Sedán de 2004 · 776 | Mitsubishi Lancer | 2002 a 2007 |
 | d777 | Sedán de 2011 · 777 | Mitsubishi Lancer | 2008 a 2017 |
 | d778 | Camioneta de 2014 · 778 | Mitsubishi ASX | 2011 a 2022 |
 | d779 | Camioneta de 2019 · 779 | Mitsubishi Outlander | 2016 a 2021 |
@@ -1138,18 +1138,18 @@ Las fotos sólo se miraron para sacar rasgos (silueta, faros, parrilla, calavera
 | d781 | Camioneta de 2009 · 781 | Mazda CX-7 | 2007 a 2012 |
 | d782 | Camioneta de 2011 · 782 | Mazda CX-9 | 2007 a 2015 |
 | d783 | Camioneta de 2019 · 783 | Mazda CX-9 | 2016 a 2023 |
-| d784 | Sedán de 2007 · 784 | Honda City | 2009 a 2013 |
+| d784 | Sedán de 2009 · 784 | Honda City | 2009 a 2013 |
 | d785 | Sedán de 2021 · 785 | Honda City | desde 2020 |
 | d786 | Sedán de 2022 · 786 | Honda Civic | desde 2022 |
 | d787 | Camioneta de 2023 · 787 | Honda HR-V | desde 2023 |
 | d788 | Sedán de 2010 · 788 | Toyota Corolla | 2009 a 2013 |
-| d789 | Sedán de 2008 · 789 | Toyota Yaris sedán | 2006 a 2016 |
+| d789 | Sedán de 2007 · 789 | Toyota Yaris sedán | 2006 a 2016 |
 | d790 | Sedán de 2008 · 790 | Toyota Camry | 2007 a 2011 |
 | d791 | Camioneta de 2008 · 791 | Toyota RAV4 | 2006 a 2012 |
 | d792 | Camioneta de 2015 · 792 | Toyota RAV4 | 2013 a 2018 |
 | d793 | Camioneta de 2023 · 793 | Toyota Raize | desde 2021 |
-| d794 | Camioneta de 2009 · 794 | Toyota 4Runner | 2003 a 2009 |
-| d795 | Camioneta de 2017 · 795 | Toyota 4Runner | 2010 a 2023 |
+| d794 | Camioneta de 2006 · 794 | Toyota 4Runner | 2003 a 2009 |
+| d795 | Camioneta de 2016 · 795 | Toyota 4Runner | 2010 a 2023 |
 | d796 | Sedán de 2003 · 796 | Nissan Almera | 2001 a 2006 |
 | d797 | Sedán de 2004 · 797 | Nissan Altima | 2002 a 2006 |
 | d798 | Sedán de 2020 · 798 | Nissan Altima | desde 2019 |
