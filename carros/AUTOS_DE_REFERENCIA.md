@@ -1,10 +1,10 @@
 # En qué vehículo real se inspira cada diseño
 
-Son **1201 diseños**, cada uno de un vehículo distinto (otra marca, otro modelo, otra generación u otra carrocería; cambiar de color no cuenta). Es sólo una nota de trabajo: las formas son propias, hechas con medidas y proporciones generales, y en el mapa no aparece ninguna marca, emblema ni nombre comercial.
+Son **1224 diseños**, cada uno de un vehículo distinto (otra marca, otro modelo, otra generación u otra carrocería; cambiar de color no cuenta). Es sólo una nota de trabajo: las formas son propias, hechas con medidas y proporciones generales, y en el mapa no aparece ninguna marca, emblema ni nombre comercial.
 
 Esta lista sale de los comentarios del código con `node carros/referencias.mjs`; no la edites a mano. «probable» marca los 21 casos en que no se pudo confirmar la versión, la carrocería o los años: d470, d656, d716, d981, v01, v02, v17, v25, v54, v55, v57, v59, v60, v63, v71, v84, v85, v92, v125, v154, v183. Medidas y años son aproximados en todos.
 
-## Dibujados viendo fotos reales (206)
+## Dibujados viendo fotos reales (229)
 
 Las fotos sólo se miraron para sacar rasgos (silueta, faros, parrilla, calaveras): no se calcaron ni están en el proyecto.
 
@@ -216,6 +216,29 @@ Las fotos sólo se miraron para sacar rasgos (silueta, faros, parrilla, calavera
 | d1015 | Pickup de 2018 · 1015 | DFSK K01 | desde 2018 | [foto](https://commons.wikimedia.org/wiki/File:DFSK_K01H_DSC_8410.jpg) |
 | d1016 | Pickup de 2013 · 1016 | Foton Tunland | desde 2013 | [foto](https://commons.wikimedia.org/wiki/File:Foton_Tunland_%2852438590406%29.jpg), [foto](https://commons.wikimedia.org/wiki/File:Foton_Tunland_G7_4x4_in_Arequipa,_Per%C3%BA_%28rear_right_quarter%29.jpg) |
 | d1017 | Camioneta cerrada de 2015 · 1017 | Foton View | desde 2015 | [foto](https://commons.wikimedia.org/wiki/File:Foton_Commuter_%28Foton_View%29_%2853503394859%29.jpg), [foto](https://commons.wikimedia.org/wiki/File:Foton_Commuter_%28Foton_View%29_%2853503238073%29.jpg) |
+| d1018 | Pickup de 2021 · 1018 | Ford F-150 Raptor | desde 2021 | [foto](https://commons.wikimedia.org/wiki/File:2018_Ford_F-150_Raptor_Super_Crew_Cab_in_Lead_Foot,_front_right.jpg), [foto](https://commons.wikimedia.org/wiki/File:2021_Ford_F-150_Raptor,_rear.jpg) |
+| d1019 | Pickup de 2023 · 1019 | Ford Ranger Raptor | desde 2023 | [foto](https://commons.wikimedia.org/wiki/File:2023_Ford_Ranger_Raptor_front.jpg) |
+| d1020 | Pickup de 2021 · 1020 | RAM 1500 TRX | 2021 a 2024 | [foto](https://commons.wikimedia.org/wiki/File:2023_Ram_1500_TRX_Havoc_Edition_in_Baja_Yellow_Clearcoat,_Front_Left,_04-30-2023.jpg) |
+| d1021 | Pickup de 2019 · 1021 | RAM 1500 Rebel | desde 2019 | [foto](https://commons.wikimedia.org/wiki/File:2019_RAM_1500_Rebel,_front_6.3.22.jpg), [foto](https://commons.wikimedia.org/wiki/File:2020_Ram_1500_Rebel_Crew_Cab_4x4,_rear_left.jpg) |
+| d1022 | Sedán de 2015 · 1022 | Volkswagen Jetta GLI | 2012 a 2018 | [foto](https://commons.wikimedia.org/wiki/File:Volkswagen_Jetta_GLI_2017_Side_Front_01.jpg), [foto](https://commons.wikimedia.org/wiki/File:2014_Volkswagen_Jetta_GLI_Edition_30_in_Tornado_Red,_Front_Left,_07-12-2023.jpg) |
+| d1023 | Pickup de 1977 · 1023 | Volkswagen Hormiga | 1977 a 1979 | [foto](https://commons.wikimedia.org/wiki/File:VW_Hormiga_front_left.jpg) |
+| d1024 | Cupé de 2006 · 1024 | Nissan 350Z | 2003 a 2008 | [foto](https://commons.wikimedia.org/wiki/File:2007_Nissan_350Z_in_Twilight_Blue_Pearl,_front_right.jpg), [foto](https://commons.wikimedia.org/wiki/File:2007_Nissan_350Z_in_Twilight_Blue_Pearl,_rear_right.jpg) |
+| d1025 | Cupé de 2010 · 1025 | Nissan 370Z | 2009 a 2020 | [foto](https://commons.wikimedia.org/wiki/File:Nissan_370Z_front_20100718.jpg), [foto](https://commons.wikimedia.org/wiki/File:Nissan_370Z_rear_20100718.jpg) |
+| d1026 | Cupé de 1995 · 1026 | Toyota Supra A80 | 1993 a 2002 | [foto](https://commons.wikimedia.org/wiki/File:Toyota_Supra_A80_Turbo_yellow,_front_left,_01-27-2024.jpg), [foto](https://commons.wikimedia.org/wiki/File:Toyota_Supra_A80_Turbo_yellow,_rear_left,_01-27-2024.jpg) |
+| d1027 | Cupé de 2020 · 1027 | Toyota GR Supra | desde 2019 | [foto](https://commons.wikimedia.org/wiki/File:2021_Toyota_GR_Supra_3.0_front.jpg), [foto](https://commons.wikimedia.org/wiki/File:2023_Toyota_GR_Supra_3.0_in_Cu_Later,_Rear_Left,_04-23-2023.jpg) |
+| d1028 | Camioneta de 2014 · 1028 | Toyota Land Cruiser Prado | 2010 a 2023 | [foto](https://commons.wikimedia.org/wiki/File:2013_Toyota_Land_Cruiser_Prado_5-Door_Wagon_VX-L_%28Rear%29.jpg) |
+| d1029 | Camioneta de 2024 · 1029 | Toyota Land Cruiser Prado | desde 2024 | [foto](https://commons.wikimedia.org/wiki/File:2025_Toyota_Land_Cruiser_Prado_2.4_TXL_%28Colombia%29_front_view.png), [foto](https://commons.wikimedia.org/wiki/File:2025_Toyota_Land_Cruiser_Prado_2.4_TXL_%28Colombia%29_rear_view_01.png) |
+| d1030 | Auto de cinco puertas de 2018 · 1030 | Honda Civic Type R FK8 | 2017 a 2021 | [foto](https://commons.wikimedia.org/wiki/File:2018_Honda_Civic_Type_R_GT_i-VTEC_Turbo_2.0_Front.jpg), [foto](https://commons.wikimedia.org/wiki/File:2018_Honda_Civic_Type_R_GT_i-VTEC_Turbo_2.0_Rear.jpg) |
+| d1031 | Auto de cinco puertas de 2023 · 1031 | Honda Civic Type R FL5 | desde 2023 | [foto](https://commons.wikimedia.org/wiki/File:2023_Honda_Civic_Type_R,_front_4.18.25.jpg), [foto](https://commons.wikimedia.org/wiki/File:2024_Honda_Civic_Type_R_FL5_in_Championship_White,_rear_left,_06-30-2024.jpg) |
+| d1032 | Camioneta de 1988 · 1032 | Jeep Grand Wagoneer | 1984 a 1991 | [foto](https://commons.wikimedia.org/wiki/File:1988_Jeep_Grand_Wagoneer_in_Buff_Yellow,_rear_right.jpg) |
+| d1033 | Camioneta de 2022 · 1033 | Jeep Grand Wagoneer | desde 2022 | [foto](https://commons.wikimedia.org/wiki/File:2023_Jeep_Grand_Wagoneer_L_Series_III_in_Bright_White_Clearcoat,_Front_Left,_02-18-2023.jpg), [foto](https://commons.wikimedia.org/wiki/File:2026_Jeep_Grand_Wagoneer_85th_Anniversary_Edition_in_High_Gloss_Black,_rear_left,_2026-06-06.jpg) |
+| d1034 | Pickup de 2020 · 1034 | Jeep Gladiator | desde 2020 | [foto](https://commons.wikimedia.org/wiki/File:2020_Jeep_Gladiator_Rubicon,_front_10.25.20.jpg), [foto](https://commons.wikimedia.org/wiki/File:2020_Jeep_Gladiator_Rubicon,_rear_2.1.20.jpg) |
+| d1035 | Sedán de 2004 · 1035 | Mitsubishi Lancer Evolution VII a IX | 2001 a 2007 | [foto](https://commons.wikimedia.org/wiki/File:2002_Mitsubishi_Lancer_Evolution_VII_in_Palmer_Red,_Rear_Left,_07-25-2023.jpg) |
+| d1036 | Sedán de 2010 · 1036 | Mitsubishi Lancer Evolution X | 2008 a 2016 | [foto](https://commons.wikimedia.org/wiki/File:2010_Mitsubishi_Lancer_Evolution_GSR_in_Apex_Silver_Metallic,_Rear_Right,_10-10-2022.jpg), [foto](https://commons.wikimedia.org/wiki/File:20071001_Lancer_Evolution_X-rear.jpg) |
+| d1037 | Sedán de 2005 · 1037 | Subaru Impreza WRX STI | 2003 a 2007 | [foto](https://commons.wikimedia.org/wiki/File:2005_Subaru_Impreza_WRX_STI,_Front_Left,_06-20-2020.jpg), [foto](https://commons.wikimedia.org/wiki/File:Subaru_Impreza_WRX_STI_2006_rear_left.jpg) |
+| d1038 | Sedán de 2016 · 1038 | Subaru WRX STI | 2015 a 2021 | [foto](https://commons.wikimedia.org/wiki/File:2018_Subaru_WRX_STI_Type-RA_in_World_Rally_Blue_Pearl,_Front_Left,_07-13-2022.jpg), [foto](https://commons.wikimedia.org/wiki/File:2018_Subaru_WRX_STI_Type-RA_in_World_Rally_Blue_Pearl,_Rear_Left,_07-13-2022.jpg) |
+| d1039 | Auto de cinco puertas de 2022 · 1039 | Volkswagen Golf R | desde 2022 | [foto](https://commons.wikimedia.org/wiki/File:2023_Volkswagen_Golf_R_in_Deep_Black_Pearl,_Front_Right,_05-14-2023.jpg), [foto](https://commons.wikimedia.org/wiki/File:2024_Volkswagen_Golf_R_in_Lapiz_Blue_Metallic,_front_right,_2024-12-31.jpg) |
+| d1040 | Auto de cinco puertas de 2019 · 1040 | MINI John Cooper Works F56 | 2014 a 2024 | [foto](https://commons.wikimedia.org/wiki/File:2020_Mini_John_Cooper_Works_grey_front.jpg), [foto](https://commons.wikimedia.org/wiki/File:Mini_Hatch_%28F56%29_John_Cooper_Works_rear_2025-08.jpg) |
 
 ## Autos y camionetas que ya estaban (220)
 
@@ -1291,7 +1314,7 @@ Las fotos sólo se miraron para sacar rasgos (silueta, faros, parrilla, calavera
 | v188 | Cama baja con excavadora | Kenworth C500 con cama baja | 1980 a 2020 |
 | v189 | Tráiler liso de caja larga | Kenworth T660 | 2007 a 2017 |
 
-## Los más vistos en México: qué diseño cubre cada lugar (319 de 399)
+## Los más vistos en México: qué diseño cubre cada lugar (333 de 399)
 
 Listas de Gabriel del 30 de diciembre de 2026 (lugares 1 a 400; el 100 no venía). El orden manda en el tráfico. «falta» se dibuja en una fase siguiente.
 
@@ -1302,7 +1325,7 @@ Listas de Gabriel del 30 de diciembre de 2026 (lugares 1 a 400; el 100 no venía
 | 3 | Chevrolet Aveo: d015, d121 |
 | 4 | Nissan NP300 o Frontier: d096, d097, d207 |
 | 5 | Nissan March: d052, d871 |
-| 6 | Volkswagen Jetta: d004, d005, d007, d008, d112 |
+| 6 | Volkswagen Jetta: d004, d005, d007, d008, d112, d1022 |
 | 7 | Kia Rio: d026, d808 |
 | 8 | Kia K3: d809 |
 | 9 | Chevrolet Beat o Spark: d047, d123 |
@@ -1325,7 +1348,7 @@ Listas de Gabriel del 30 de diciembre de 2026 (lugares 1 a 400; el 100 no venía
 | 26 | Nissan Urvan: d105, d718 |
 | 27 | Toyota Yaris: d051, d143, d789 |
 | 28 | Suzuki Swift: d162, d772 |
-| 29 | Honda Civic: d135, d136, d137, d138, d575, d628, d743, d786, d938 |
+| 29 | Honda Civic: d135, d136, d137, d138, d575, d628, d743, d786, d938, d1030, d1031 |
 | 30 | Toyota Avanza: d203 |
 | 31 | Volkswagen Polo: d037, d038, d039 |
 | 32 | SEAT Ibiza: d035, d036, d625, d755 |
@@ -1336,7 +1359,7 @@ Listas de Gabriel del 30 de diciembre de 2026 (lugares 1 a 400; el 100 no venía
 | 37 | Kia Sportage: d193, d811 |
 | 38 | Toyota RAV4: d072, d791, d792 |
 | 39 | Chevrolet Trax: d064; Chevrolet Tracker: d065 |
-| 40 | Ford Ranger: d211, d702 |
+| 40 | Ford Ranger: d211, d702, d1019 |
 | 41 | Mitsubishi L200: d098 |
 | 42 | Honda City: d139, d784, d785 |
 | 43 | Volkswagen Taos: d165 |
@@ -1359,7 +1382,7 @@ Listas de Gabriel del 30 de diciembre de 2026 (lugares 1 a 400; el 100 no venía
 | 60 | RAM 1200: d839 |
 | 61 | Toyota Tacoma: d215 |
 | 62 | Chevrolet Silverado: d103, d209; Chevrolet Cheyenne: d103, d209, d681, d682 |
-| 63 | Ford F-150: d687, d688, d689; Ford Lobo: d101, d213, d689 |
+| 63 | Ford F-150: d687, d688, d689, d1018; Ford Lobo: d101, d213, d689 |
 | 64 | Toyota Prius: d144 |
 | 65 | Toyota Corolla Cross: d189 |
 | 66 | Toyota Raize: d793 |
@@ -1463,7 +1486,7 @@ Listas de Gabriel del 30 de diciembre de 2026 (lugares 1 a 400; el 100 no venía
 | 165 | Chrysler Cirrus: d885; Chrysler Sebring: d886 |
 | 166 | Chrysler PT Cruiser: d889 |
 | 167 | Chrysler 300: d887, d888 |
-| 168 | RAM 1500: d102; RAM 2500: d890; RAM 4000: d891 |
+| 168 | RAM 1500: d102, d1020, d1021; RAM 2500: d890; RAM 4000: d891 |
 | 169 | RAM ProMaster: d892, d893; RAM ProMaster Rapid: d893 |
 | 170 | Honda Fit: d053 |
 | 171 | Honda Pilot: d187 |
@@ -1545,7 +1568,7 @@ Listas de Gabriel del 30 de diciembre de 2026 (lugares 1 a 400; el 100 no venía
 | 247 | Cadillac Escalade: d858 |
 | 248 | Subaru Crosstrek: d926 |
 | 249 | Subaru Forester: d927, d928; Subaru Outback: d929, d930 |
-| 250 | Subaru Impreza: d931; Subaru WRX: d032 |
+| 250 | Subaru Impreza: d931, d1037; Subaru WRX: d032, d1038 |
 | 251 | MG HS: d982 |
 | 252 | MG RX5: d983; MG RX8: d984 |
 | 253 | MG GT: d985 |
@@ -1601,18 +1624,18 @@ Listas de Gabriel del 30 de diciembre de 2026 (lugares 1 a 400; el 100 no venía
 | 303 | Dodge Challenger: d087, d512 |
 | 304 | Dodge Charger: d019 |
 | 305 | Ford Bronco: d653, d661; Ford Bronco: d182 |
-| 306 | Ford F-150 Raptor: **falta**; Ford Ranger Raptor: **falta** |
-| 307 | RAM 1500 TRX: **falta**; RAM 1500 Rebel: **falta** |
-| 308 | Volkswagen Golf GTI: d042; Volkswagen Jetta GLI: **falta** |
+| 306 | Ford F-150 Raptor: d1018; Ford Ranger Raptor: d1019 |
+| 307 | RAM 1500 TRX: d1020; RAM 1500 Rebel: d1021 |
+| 308 | Volkswagen Golf GTI: d042; Volkswagen Jetta GLI: d1022 |
 | 309 | Volkswagen Brasilia: d542 |
 | 310 | Volkswagen Safari: d567 |
-| 311 | Volkswagen Hormiga: **falta** |
+| 311 | Volkswagen Hormiga: d1023 |
 | 312 | Nissan Hikari: d554 |
-| 313 | Nissan 350Z: **falta**; Nissan 370Z: **falta** |
+| 313 | Nissan 350Z: d1024; Nissan 370Z: d1025 |
 | 314 | Mazda MX-5: d090 |
-| 315 | Toyota Supra: **falta** |
-| 316 | Toyota Land Cruiser: d652; Toyota Land Cruiser Prado: **falta** |
-| 317 | Honda Civic Type R: **falta** |
+| 315 | Toyota Supra: d1026 |
+| 316 | Toyota Land Cruiser: d652; Toyota Land Cruiser Prado: d1028, d1029 |
+| 317 | Honda Civic Type R: d1030, d1031 |
 | 318 | Chevrolet Cavalier Z24: d618 |
 | 319 | Ford Maverick: d501, d514 |
 | 320 | Super Bee: d510; Valiant Duster: d510 |
@@ -1620,12 +1643,12 @@ Listas de Gabriel del 30 de diciembre de 2026 (lugares 1 a 400; el 100 no venía
 | 322 | Chrysler New Yorker: d480, d594, d597 |
 | 323 | Renault 5: d541, d624 |
 | 324 | Ford Econoline: d220, d712, d723 |
-| 325 | Jeep Grand Wagoneer: **falta**; Jeep Grand Wagoneer: **falta** |
-| 326 | Jeep Gladiator: **falta** |
-| 327 | Mitsubishi Lancer Evolution: **falta** |
-| 328 | Subaru WRX STI: **falta** |
-| 329 | Volkswagen Golf R: **falta** |
-| 330 | MINI John Cooper Works: **falta** |
+| 325 | Jeep Grand Wagoneer: d1032; Jeep Grand Wagoneer: d1033 |
+| 326 | Jeep Gladiator: d1034 |
+| 327 | Mitsubishi Lancer Evolution: d1035, d1036 |
+| 328 | Subaru WRX STI: d1038 |
+| 329 | Volkswagen Golf R: d1039 |
+| 330 | MINI John Cooper Works: d1040 |
 | 331 | Mercedes-Benz Clase G: **falta** |
 | 332 | Mercedes-Benz Clase E: d749 |
 | 333 | Mercedes-Benz Clase S: d577 |
