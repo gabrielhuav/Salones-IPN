@@ -1,10 +1,10 @@
 # En qué vehículo real se inspira cada diseño
 
-Son **1053 diseños**, cada uno de un vehículo distinto (otra marca, otro modelo, otra generación u otra carrocería; cambiar de color no cuenta). Es sólo una nota de trabajo: las formas son propias, hechas con medidas y proporciones generales, y en el mapa no aparece ninguna marca, emblema ni nombre comercial.
+Son **1095 diseños**, cada uno de un vehículo distinto (otra marca, otro modelo, otra generación u otra carrocería; cambiar de color no cuenta). Es sólo una nota de trabajo: las formas son propias, hechas con medidas y proporciones generales, y en el mapa no aparece ninguna marca, emblema ni nombre comercial.
 
 Esta lista sale de los comentarios del código con `node carros/referencias.mjs`; no la edites a mano. «probable» marca los 20 casos en que no se pudo confirmar la versión, la carrocería o los años: d470, d656, d716, v01, v02, v17, v25, v54, v55, v57, v59, v60, v63, v71, v84, v85, v92, v125, v154, v183. Medidas y años son aproximados en todos.
 
-## Dibujados viendo fotos reales (87)
+## Dibujados viendo fotos reales (129)
 
 Las fotos sólo se miraron para sacar rasgos (silueta, faros, parrilla, calaveras): no se calcaron ni están en el proyecto.
 
@@ -97,6 +97,48 @@ Las fotos sólo se miraron para sacar rasgos (silueta, faros, parrilla, calavera
 | d896 | Camioneta de 2008 · 896 | Jeep Liberty | 2008 a 2012 | [foto](https://commons.wikimedia.org/wiki/File:2008_Jeep_Liberty_Sport_in_Red_Rock_Crystal_Pearlcoat,_front_left,_2020-10-24.jpg) |
 | d897 | Camioneta de 2019 · 897 | Infiniti QX50 | desde 2019 | [foto](https://commons.wikimedia.org/wiki/File:2019_Infiniti_QX50_AWD,_front_8.25.19.jpg), [foto](https://commons.wikimedia.org/wiki/File:2019_Infiniti_QX50_Pure_AWD_in_Lunar_White,_rear_right.jpg) |
 | d898 | Camioneta de 2013 · 898 | Infiniti QX60 | 2013 a 2020 | [foto](https://commons.wikimedia.org/wiki/File:2018_Infiniti_QX60_in_Hermosa_Blue,_front_left.jpg), [foto](https://commons.wikimedia.org/wiki/File:2018_Infiniti_QX60_in_Hermosa_Blue,_rear_left.jpg) |
+| d899 | Pickup de 2006 · 899 | Honda Ridgeline | 2006 a 2014 | [foto](https://commons.wikimedia.org/wiki/File:2011_Honda_Ridgeline_4X4,_Rear_Left,_10-18-2020.jpg), [foto](https://commons.wikimedia.org/wiki/File:2011_Honda_Ridgeline,_Rear_Right,_06-02-2021.jpg) |
+| d900 | Pickup de 2017 · 900 | Honda Ridgeline | desde 2017 | [foto](https://commons.wikimedia.org/wiki/File:2017_Honda_Ridgeline_RTL-E,_front_right_%28Hershey_2019%29.jpg) |
+| d901 | Camioneta de 2001 · 901 | Toyota Sequoia | 2001 a 2007 | [foto](https://commons.wikimedia.org/wiki/File:2006_Toyota_Sequoia_Limited,_Front_left,_06-13-2020.jpg), [foto](https://commons.wikimedia.org/wiki/File:2006_Toyota_Sequoia_Limited_4x4,_rear_right,_08-07-2022.jpg) |
+| d902 | Pickup de 2014 · 902 | Toyota Tundra | 2014 a 2021 | [foto](https://commons.wikimedia.org/wiki/File:2021_Toyota_Tundra_SR5_Pro_Double_Cab_in_Lunar_Rock,_front_left.jpg) |
+| d903 | Pickup de 2022 · 903 | Toyota Tundra | desde 2022 | [foto](https://commons.wikimedia.org/wiki/File:2022_Toyota_Tundra_Limited_CrewMax_Short_Bed_4x4_with_TRD_Off-Road_Package,_front_left.jpg), [foto](https://commons.wikimedia.org/wiki/File:2022_Toyota_Tundra_1794_Edition_TRD_Crew_Cab_4X4_in_Celestial_Silver,_rear_left.jpg) |
+| d904 | Camioneta de 2023 · 904 | Toyota Sequoia | desde 2023 | [foto](https://commons.wikimedia.org/wiki/File:2023_Toyota_Sequoia_Capstone,_rear_NYIAS_2022.jpg) |
+| d905 | Sedán de 2011 · 905 | Hyundai Sonata | 2011 a 2014 | [foto](https://commons.wikimedia.org/wiki/File:2012_Hyundai_Sonata_Limited,_front_left,_05-16-2023.jpg) |
+| d906 | Sedán de 2006 · 906 | Hyundai Sonata | 2006 a 2010 | [foto](https://commons.wikimedia.org/wiki/File:2010_Hyundai_Sonata_GLS_in_Medium_Silver_Blue,_rear_right,_04-26-2025.jpg) |
+| d907 | Sedán de 2020 · 907 | Hyundai Sonata | desde 2020 | [foto](https://commons.wikimedia.org/wiki/File:2020_Hyundai_Sonata_SEL_%28Quartz_White%29,_front_right.jpg), [foto](https://commons.wikimedia.org/wiki/File:2021_Hyundai_Sonata_1.6T_Luxury,_Front_Right,_05-24-2021.jpg) |
+| d908 | Camioneta de 2019 · 908 | Hyundai Santa Fe | 2019 a 2023 | [foto](https://commons.wikimedia.org/wiki/File:2022_Hyundai_Santa_Fe_SEL_AWD,_front_left,_03-24-2023.jpg) |
+| d909 | Camioneta de 2024 · 909 | Hyundai Santa Fe | desde 2024 | [foto](https://commons.wikimedia.org/wiki/File:2024_Hyundai_Santa_Fe_Calligraphy_AWD_in_Rockwood_Green_Pearl,_front_right.jpg), [foto](https://commons.wikimedia.org/wiki/File:2024_Hyundai_Santa_Fe_2.5T_Calligraphy_AWD_in_Creamy_White_Pearl,_rear_right.jpg) |
+| d910 | Camioneta de 2022 · 910 | Hyundai Creta Grand | desde 2022 | [foto](https://commons.wikimedia.org/wiki/File:Hyundai_Creta_Grand_2.0_KSA_01.jpg), [foto](https://commons.wikimedia.org/wiki/File:Hyundai_Creta_Grand_2.0_KSA_02.jpg) |
+| d911 | Auto de cinco puertas de 2023 · 911 | Hyundai HB20 | desde 2021 | [foto](https://commons.wikimedia.org/wiki/File:2023_Hyundai_HB20_1.0_T-GDi_Platinum_Plus_%28Brazil%29_front_view.png), [foto](https://commons.wikimedia.org/wiki/File:2023_Hyundai_HB20_1.0_T-GDi_Platinum_Plus_%28Brazil%29_rear_view.png) |
+| d912 | Camioneta de 2017 · 912 | Kia Niro | 2017 a 2022 | [foto](https://commons.wikimedia.org/wiki/File:2017_Kia_Niro_SX_Touring_in_Snow_White_Pearl,_rear_right,_2024-03-31.jpg) |
+| d913 | Camioneta de 2023 · 913 | Kia Niro | desde 2023 | [foto](https://commons.wikimedia.org/wiki/File:2023_Kia_Niro_EX,_front_1.2.23.jpg) |
+| d914 | Minivan de 2006 · 914 | Kia Sedona | 2006 a 2014 | [foto](https://commons.wikimedia.org/wiki/File:2007_Kia_Sedona,_rear_right.jpg) |
+| d915 | Minivan de 2015 · 915 | Kia Sedona | 2015 a 2021 | [foto](https://commons.wikimedia.org/wiki/File:2016_Kia_Sedona_EX,_California_%28front_right%29.jpg), [foto](https://commons.wikimedia.org/wiki/File:2016_Kia_Sedona_EX,_California_%28rear_right%29.jpg) |
+| d916 | Minivan de 2022 · 916 | Kia Carnival | desde 2022 | [foto](https://commons.wikimedia.org/wiki/File:2023_Kia_Carnival_LX,_front_right.jpg), [foto](https://commons.wikimedia.org/wiki/File:2023_Kia_Carnival_LX,_rear_right.jpg) |
+| d917 | Camioneta de 2024 · 917 | Mazda CX-90 | desde 2024 | [foto](https://commons.wikimedia.org/wiki/File:2024_Mazda_CX-90_PHEV_Premium_in_Rhodium_White_Metallic,_front_left.jpg), [foto](https://commons.wikimedia.org/wiki/File:2024_Mazda_CX-90_3.3_e-Skyactiv-G_AWD_HEV_Turbo_Exclusive_in_Platinum_Quartz,_rear_left,_06-22-2024.jpg) |
+| d918 | Camioneta de 2023 · 918 | Mazda CX-50 | desde 2023 | [foto](https://commons.wikimedia.org/wiki/File:2024_Mazda_CX-50_Premium_4WD_in_Wind_Chill_Pearl,_front_left.jpg), [foto](https://commons.wikimedia.org/wiki/File:2023_Mazda_CX-50_GS-L_in_Wind_Chill_Pearl,_Rear_Left,_2023-12-20.jpg) |
+| d919 | Camioneta de 2014 · 919 | Suzuki S-Cross | 2014 a 2021 | [foto](https://commons.wikimedia.org/wiki/File:2017_Suzuki_SX4_S-Cross_%28Indonesia%29_front_view.jpg), [foto](https://commons.wikimedia.org/wiki/File:2018_Suzuki_SX4_S-Cross_SZ5_DDIS_Allgrip_1.6_Rear.jpg) |
+| d920 | Camioneta de 2022 · 920 | Suzuki S-Cross | desde 2022 | [foto](https://commons.wikimedia.org/wiki/File:Suzuki_S-Cross_%28third_generation%29.jpg), [foto](https://commons.wikimedia.org/wiki/File:Suzuki_S-Cross_%28third_generation%29-_rear_view.jpg) |
+| d921 | Minivan de 2020 · 921 | Suzuki XL7 | desde 2020 | [foto](https://commons.wikimedia.org/wiki/File:2022_Suzuki_XL7_Beta_%28front%29,_Pakuwon_Trade_Center,_West_Surabaya.jpg), [foto](https://commons.wikimedia.org/wiki/File:2020_Suzuki_XL7_GLX_%28Rear%29.jpg) |
+| d922 | Auto de cinco puertas de 2014 · 922 | Mitsubishi Mirage | 2014 a 2024 | [foto](https://commons.wikimedia.org/wiki/File:2017_Mitsubishi_Mirage_ES_in_Pearl_White,_Front_Right,_05-22-2022.jpg), [foto](https://commons.wikimedia.org/wiki/File:2021_Mitsubishi_Mirage_%28facelift%29,_rear_5.14.22.jpg) |
+| d923 | Sedán de 2016 · 923 | Mitsubishi Mirage G4 | desde 2016 | [foto](https://commons.wikimedia.org/wiki/File:2017_Mitsubishi_Mirage_G4_ES,_front_left_%28Silver%29.jpg), [foto](https://commons.wikimedia.org/wiki/File:2017_Mitsubishi_Mirage_G4_ES,_rear_left_%28Silver%29.jpg) |
+| d924 | Camioneta de 2001 · 924 | Mitsubishi Montero | 2001 a 2006 | [foto](https://commons.wikimedia.org/wiki/File:2003_Mitsubishi_Montero_XLS,_Front_Left,_04-10-2021.jpg) |
+| d925 | Camioneta de 2016 · 925 | Mitsubishi Montero Sport | desde 2016 | [foto](https://commons.wikimedia.org/wiki/File:2016_Mitsubishi_Montero_Sport_2.4_GLS_2WD_in_Pyrenese_Black,_front_right.jpg), [foto](https://commons.wikimedia.org/wiki/File:2024_Mitsubishi_Montero_Sport_2.4_GLX_2WD_in_Blade_Silver_Metallic,_rear_left.jpg) |
+| d926 | Camioneta de 2018 · 926 | Subaru Crosstrek | desde 2018 | [foto](https://commons.wikimedia.org/wiki/File:2018_Subaru_Crosstrek_2.0i_Premium_in_Sunshine_Orange,_front_left,_07-10-2026.jpg), [foto](https://commons.wikimedia.org/wiki/File:2024_Subaru_Crosstrek_Wilderness,_rear_NYIAS_2023.jpg) |
+| d927 | Camioneta de 2014 · 927 | Subaru Forester | 2014 a 2018 | [foto](https://commons.wikimedia.org/wiki/File:2018_Subaru_Forester_2.5i_Touring_in_Dark_Gray_Metallic,_front_left,_07-04-2026.jpg), [foto](https://commons.wikimedia.org/wiki/File:2015-2018_Subaru_Forester_XT_rear.jpg) |
+| d928 | Camioneta de 2019 · 928 | Subaru Forester | desde 2019 | [foto](https://commons.wikimedia.org/wiki/File:2020_Subaru_Forester_%28base%29_in_Crystal_White,_front_right.jpg), [foto](https://commons.wikimedia.org/wiki/File:2023_Subaru_Forester_Sport,_rear_3.24.23.jpg) |
+| d929 | Vagoneta de 2015 · 929 | Subaru Outback | 2015 a 2019 | [foto](https://commons.wikimedia.org/wiki/File:2016_Subaru_Outback_2.6i_Limited_in_Crystal_Black_Silica,_front_right,_07-07-2026.jpg) |
+| d930 | Vagoneta de 2020 · 930 | Subaru Outback | desde 2020 | [foto](https://commons.wikimedia.org/wiki/File:2023_Subaru_Outback_Wilderness,_rear_left,_09-12-2026.jpg), [foto](https://commons.wikimedia.org/wiki/File:2020_Subaru_Outback_Touring_in_Tungsten_Metallic,_Front_Left,_05-21-2022.jpg) |
+| d931 | Auto de cinco puertas de 2012 · 931 | Subaru Impreza | 2012 a 2016 | [foto](https://commons.wikimedia.org/wiki/File:2012_Subaru_Impreza,_Front.jpg), [foto](https://commons.wikimedia.org/wiki/File:2015_Subaru_Impreza_Pzev_Premium,_Rear_Left,_06-11-2021.jpg) |
+| d932 | Camioneta de 2013 · 932 | Acura RDX | 2013 a 2018 | [foto](https://commons.wikimedia.org/wiki/File:2016_Acura_RDX,_Slate_Silver_Met.,_front_right.jpg) |
+| d933 | Camioneta de 2019 · 933 | Acura RDX | desde 2019 | [foto](https://commons.wikimedia.org/wiki/File:2021_Acura_RDX_A-Spec,_front_3.31.23.jpg), [foto](https://commons.wikimedia.org/wiki/File:2021_Acura_RDX_A-Spec,_rear_3.31.23.jpg) |
+| d934 | Camioneta de 2014 · 934 | Acura MDX | 2014 a 2020 | [foto](https://commons.wikimedia.org/wiki/File:2014_Acura_MDX_Gwich_rear.jpg) |
+| d935 | Camioneta de 2022 · 935 | Acura MDX | desde 2022 | [foto](https://commons.wikimedia.org/wiki/File:2022_Acura_MDX_Technology,_front_7.2.22.jpg), [foto](https://commons.wikimedia.org/wiki/File:2023_Acura_MDX_SH-AWD_in_Lunar_Silver_Metallic,_rear_left.jpg) |
+| d936 | Cupé de 1995 · 936 | Toyota Paseo | 1992 a 1999 | [foto](https://commons.wikimedia.org/wiki/File:1996_Toyota_Paseo_ST_%28front%29.jpg), [foto](https://commons.wikimedia.org/wiki/File:1996_Toyota_Paseo_ST_%28rear%29.jpg) |
+| d937 | Cupé de 1988 · 937 | Honda CR-X | 1988 a 1991 | [foto](https://commons.wikimedia.org/wiki/File:Honda_CR-X_SiR_%28E-EF8%29_front.JPG), [foto](https://commons.wikimedia.org/wiki/File:Honda_CR-X_SiR_%28E-EF8%29_rear.JPG) |
+| d938 | Cupé de 1993 · 938 | Honda Civic del Sol | 1993 a 1997 | [foto](https://commons.wikimedia.org/wiki/File:1993_Honda_Civic_del_Sol_Si,_front_right,_08-13-2023.jpg), [foto](https://commons.wikimedia.org/wiki/File:Honda_CR-X_Del_Sol_SiR_%28E-EG2%29_rear.jpg) |
+| d939 | Auto de cinco puertas de 1990 · 939 | Geo Metro | 1989 a 1994 | [foto](https://commons.wikimedia.org/wiki/File:1992_Geo_Metro_2-door_hatchback_in_Bright_Red,_front_right,_07-30-2023.jpg), [foto](https://commons.wikimedia.org/wiki/File:1992_Geo_Metro_2-door_hatchback_in_Bright_Red,_rear_right,_07-30-2023.jpg) |
+| d940 | Camioneta de 1989 · 940 | Geo Tracker | 1989 a 1998 | [foto](https://commons.wikimedia.org/wiki/File:1995_Geo_Tracker_LSi_in_Bright_Red,_front_left,_08-25-2023.jpg), [foto](https://commons.wikimedia.org/wiki/File:1994_Geo_Tracker_Convertible_2_Door_1.6L_rear_6.15.19.jpg) |
 
 ## Autos y camionetas que ya estaban (220)
 
@@ -1128,7 +1170,7 @@ Las fotos sólo se miraron para sacar rasgos (silueta, faros, parrilla, calavera
 | v188 | Cama baja con excavadora | Kenworth C500 con cama baja | 1980 a 2020 |
 | v189 | Tráiler liso de caja larga | Kenworth T660 | 2007 a 2017 |
 
-## Los más vistos en México: qué diseño cubre cada lugar (246 de 399)
+## Los más vistos en México: qué diseño cubre cada lugar (268 de 399)
 
 Listas de Gabriel del 30 de diciembre de 2026 (lugares 1 a 400; el 100 no venía). El orden manda en el tráfico. «falta» se dibuja en una fase siguiente.
 
@@ -1162,7 +1204,7 @@ Listas de Gabriel del 30 de diciembre de 2026 (lugares 1 a 400; el 100 no venía
 | 26 | Nissan Urvan: d105, d718 |
 | 27 | Toyota Yaris: d051, d143, d789 |
 | 28 | Suzuki Swift: d162, d772 |
-| 29 | Honda Civic: d135, d136, d137, d138, d575, d628, d743, d786 |
+| 29 | Honda Civic: d135, d136, d137, d138, d575, d628, d743, d786, d938 |
 | 30 | Toyota Avanza: d203 |
 | 31 | Volkswagen Polo: d037, d038, d039 |
 | 32 | SEAT Ibiza: d035, d036, d625, d755 |
@@ -1177,7 +1219,7 @@ Listas de Gabriel del 30 de diciembre de 2026 (lugares 1 a 400; el 100 no venía
 | 41 | Mitsubishi L200: d098 |
 | 42 | Honda City: d139, d784, d785 |
 | 43 | Volkswagen Taos: d165 |
-| 44 | Hyundai Creta: d067, d806 |
+| 44 | Hyundai Creta: d067, d806, d910 |
 | 45 | Suzuki Ignis: d163 |
 | 46 | Renault Kwid: d770 |
 | 47 | Ford Fiesta: d056, d129, d130, d544 |
@@ -1304,30 +1346,30 @@ Listas de Gabriel del 30 de diciembre de 2026 (lugares 1 a 400; el 100 no venía
 | 169 | RAM ProMaster: d892, d893; RAM ProMaster Rapid: d893 |
 | 170 | Honda Fit: d053 |
 | 171 | Honda Pilot: d187 |
-| 172 | Honda Ridgeline: **falta** |
+| 172 | Honda Ridgeline: d899, d900 |
 | 173 | Toyota Highlander: d079 |
 | 174 | Toyota 4Runner: d794, d795 |
-| 175 | Toyota Sequoia: **falta** |
-| 176 | Toyota Tundra: **falta** |
+| 175 | Toyota Sequoia: d901, d904 |
+| 176 | Toyota Tundra: d902, d903 |
 | 177 | Toyota C-HR: d188 |
 | 178 | Hyundai Accent: d803, d804 |
 | 179 | Hyundai Elantra: d025, d805 |
-| 180 | Hyundai Sonata: **falta** |
-| 181 | Hyundai Santa Fe: **falta** |
-| 182 | Hyundai Creta Grand: **falta** |
-| 183 | Hyundai HB20: **falta** |
+| 180 | Hyundai Sonata: d905, d906, d907 |
+| 181 | Hyundai Santa Fe: d908, d909 |
+| 182 | Hyundai Creta Grand: d910 |
+| 183 | Hyundai HB20: d911 |
 | 184 | Kia Soul: d194 |
-| 185 | Kia Niro: **falta** |
+| 185 | Kia Niro: d912, d913 |
 | 186 | Kia Sorento: d810 |
-| 187 | Kia Sedona: **falta**; Kia Carnival: **falta** |
+| 187 | Kia Sedona: d914, d915; Kia Carnival: d916 |
 | 188 | Mazda 6: d147 |
-| 189 | Mazda CX-9: d782, d783; Mazda CX-90: **falta** |
+| 189 | Mazda CX-9: d782, d783; Mazda CX-90: d917 |
 | 190 | Mazda CX-7: d781 |
-| 191 | Mazda CX-50: **falta** |
+| 191 | Mazda CX-50: d918 |
 | 192 | Suzuki Ciaz: d771 |
-| 193 | Suzuki S-Cross: **falta** |
+| 193 | Suzuki S-Cross: d919, d920 |
 | 194 | Suzuki Vitara: d774; Suzuki Grand Vitara: d775 |
-| 195 | Suzuki XL7: **falta** |
+| 195 | Suzuki XL7: d921 |
 | 196 | Renault Logan: d030 |
 | 197 | Renault Sandero: d769; Renault Stepway: d059 |
 | 198 | Renault Clio: d164 |
@@ -1349,10 +1391,10 @@ Listas de Gabriel del 30 de diciembre de 2026 (lugares 1 a 400; el 100 no venía
 | 214 | Fiat 500: d049, d333 |
 | 215 | Fiat Argo: **falta**; Fiat Cronos: **falta** |
 | 216 | Fiat Ducato: **falta** |
-| 217 | Mitsubishi Mirage: **falta**; Mitsubishi Mirage G4: **falta** |
+| 217 | Mitsubishi Mirage: d922; Mitsubishi Mirage G4: d923 |
 | 218 | Mitsubishi Outlander: d779 |
 | 219 | Mitsubishi ASX: d778 |
-| 220 | Mitsubishi Montero: **falta**; Mitsubishi Montero Sport: **falta** |
+| 220 | Mitsubishi Montero: d924; Mitsubishi Montero Sport: d925 |
 | 221 | Jeep Patriot: d894 |
 | 222 | Jeep Liberty: d895, d896 |
 | 223 | Jeep Grand Cherokee: d078 |
@@ -1376,13 +1418,13 @@ Listas de Gabriel del 30 de diciembre de 2026 (lugares 1 a 400; el 100 no venía
 | 241 | Audi Q3: **falta**; Audi Q5: **falta** |
 | 242 | MINI Cooper: d050 |
 | 243 | Volvo XC40: **falta**; Volvo XC60: **falta** |
-| 244 | Acura RDX: **falta**; Acura MDX: **falta** |
+| 244 | Acura RDX: d932, d933; Acura MDX: d934, d935 |
 | 245 | Infiniti QX50: d897; Infiniti QX60: d898 |
 | 246 | Lincoln MKZ: d863; Lincoln Corsair: d864; Lincoln Navigator: d865 |
 | 247 | Cadillac Escalade: d858 |
-| 248 | Subaru Crosstrek: **falta** |
-| 249 | Subaru Forester: **falta**; Subaru Outback: **falta** |
-| 250 | Subaru Impreza: **falta**; Subaru WRX: d032 |
+| 248 | Subaru Crosstrek: d926 |
+| 249 | Subaru Forester: d927, d928; Subaru Outback: d929, d930 |
+| 250 | Subaru Impreza: d931; Subaru WRX: d032 |
 | 251 | MG HS: **falta** |
 | 252 | MG RX5: **falta**; MG RX8: **falta** |
 | 253 | MG GT: **falta** |
@@ -1423,10 +1465,10 @@ Listas de Gabriel del 30 de diciembre de 2026 (lugares 1 a 400; el 100 no venía
 | 288 | Volkswagen Golf A2: d040; Volkswagen Golf A3: d155; Volkswagen Golf A4: d041; Volkswagen Golf GTI A7: d042 |
 | 289 | Nissan Ichi Van: d716 |
 | 290 | Nissan o DatsunD21 o Estaquitas: d671, d698 |
-| 291 | Toyota Celica: d573; Toyota Paseo: **falta** |
-| 292 | Honda CR-X: **falta**; Honda Civic del Sol: **falta** |
+| 291 | Toyota Celica: d573; Toyota Paseo: d936 |
+| 292 | Honda CR-X: d937; Honda Civic del Sol: d938 |
 | 293 | Suzuki Samurai: d673; Suzuki Sidekick: d672 |
-| 294 | Geo Metro: **falta**; Geo Tracker: **falta** |
+| 294 | Geo Metro: d939; Geo Tracker: d940 |
 | 295 | Datsun 160J: d548, d641; Datsun Bluebird: d418, d419, d548, d549, d552, d641; DatsunPpick: d695, d696, d697 |
 | 296 | Renault 12: d556, d639; Renault Alliance: d558 |
 | 297 | Smart Fortwo: **falta** |
