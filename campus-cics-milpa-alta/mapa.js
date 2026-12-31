@@ -48,33 +48,35 @@ window.MAPA_IPN = {
    "detalle": "Vía 861038641 de OpenStreetMap. No se conoce si está abierta al público."
   },
   {
-   "id": "circuito-biologico",
-   "nombre": "Circuito biológico",
+   "id": "veredas-de-terraceria",
+   "nombre": "Veredas de terracería",
    "tipo": "andador",
    "corto": "",
    "poligono": [
-    [482,121],
-    [543.8,120.5],
-    [573,164.7],
-    [557.6,238.5],
-    [641.7,286.6],
-    [661.2,406.7],
-    [596.5,463.2],
-    [466.7,467],
-    [424.7,439.8],
-    [419.3,448.2],
-    [465.3,477],
-    [599.5,472.8],
-    [670.8,409.3],
-    [650.3,281.4],
-    [566.4,233.5],
-    [583,163.3],
-    [548.2,111.5],
-    [482,111]
+    [587.6,61.9],
+    [586.6,99.7],
+    [578.6,127.6],
+    [574.6,163.7],
+    [571.6,191.9],
+    [572.9,222.9],
+    [550.1,232.7],
+    [526.8,232.6],
+    [496.9,242.9],
+    [480.5,256.1],
+    [483.5,259.9],
+    [499.1,247.1],
+    [527.6,237.4],
+    [551.1,237.3],
+    [577.1,225.1],
+    [576.4,192.1],
+    [579.4,164.3],
+    [583.4,128.4],
+    [591.4,100.3],
+    [592.4,62.1]
    ],
    "altura": 0,
-   "etiqueta": [574.2,327],
-   "detalle": "El comité ambiental lo usa para senderismo y para identificar flora y fauna. Trazo estimado a ojo."
+   "etiqueta": [560.4,178.5],
+   "detalle": "Entre las canchas, el prado de Laboratorios y la Biblioteca. Trazo a ojo, según el satélite."
   },
   {
    "id": "explanada",
@@ -474,21 +476,6 @@ window.MAPA_IPN = {
    "altura": 4,
    "etiqueta": [288,412],
    "detalle": "Palapa de teja con postes de madera, vista en fotos oficiales. Lugar a ojo, según el satélite."
-  },
-  {
-   "id": "jardin-de-acceso",
-   "nombre": "Jardín con las letras CICS",
-   "tipo": "jardin",
-   "corto": "",
-   "poligono": [
-    [48,236],
-    [124,236],
-    [124,274],
-    [48,274]
-   ],
-   "altura": 0,
-   "etiqueta": [86,255],
-   "detalle": "Letras de seto recortado vistas en fotos oficiales. Posición supuesta, junto a la carretera."
   },
   {
    "id": "torre-telefonia",

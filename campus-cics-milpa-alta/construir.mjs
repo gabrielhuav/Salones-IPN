@@ -200,24 +200,16 @@ function jardinera(x, z, y, arbol = true) {
 for (const [x, z] of [[-103, -74], [-103, -64], [-103, -54], [-76, -74], [-76, -64], [-76, -54]]) jardinera(x, z, YX);
 for (const [x, z] of [[-9, -114], [-9, -137], [-46, -51], [-12, -51]]) jardinera(x, z, 0, false);
 for (let x = -120; x <= -58; x += 5.8) pieza(jard, 'Seto_esfera', '#4f7f45', 'esferas', [[x, 0.77, -20, 0.77]]);
-// Jardín de acceso con las letras CICS en seto.
-const letras = grupo('Letras_CICS_de_seto', 'foto', 'fotos-oficiales', 'Jardín de acceso con «CICS» en seto recortado; tamaño y lugar estimados.');
-const GL = {C: ['0111', '1000', '1000', '1000', '1000', '1000', '0111'], I: ['111', '010', '010', '010', '010', '010', '111'], S: ['0111', '1000', '1000', '0110', '0001', '0001', '1110']};
-const LT = [-151, -41];   // esquina surponiente del jardín de letras
-pieza(letras, 'Pasto_letras', '#9cc07a', 'losas', [{p: rect(LT[0], LT[1] - 19, LT[0] + 38, LT[1]), y: 0.09}]);
-{ let x = LT[0] + 5; for (const k of 'CICS') { GL[k].forEach((f, j) => [...f].forEach((v, i) => { if (v === '1') pieza(letras, 'Seto_letra', '#3f7038', 'cajas', [[x + i * 1.55, LT[1] - 15.4 + j * 1.95, 1.6, 2, 0, 0.75]]); })); x += (GL[k][0].length + 1) * 1.55; } }
-for (let i = 0; i < 60; i++) pieza(letras, `Geranios_acceso_${i % 2}`, i % 2 ? '#c8323f' : '#e58a97', 'esferas', [[LT[0] + 1 + azar() * 36, 0.25, LT[1] - 1.6 + azar() * 1.1, 0.24]]);
-
 // ── Suelo a nivel de calle ──────────────────────────────────────────────────────────────────────────────────────────
 const sup = (tipo, id, ext, extra = {}) => ({tipo, osm: `trazo/${id}`, ...extra, poligonos: [{exterior: ext, interiores: []}]});
 const superficies = [
   sup('estacionamiento', 'estacionamiento-autobuses', rect(-122, -15, -56, 18), {color: '#5d5a58'}), sup('estacionamiento', 'estacionamiento-docentes', rect(-148, -134, -110, -115), {color: '#6d6863'}),
   sup('estacionamiento', 'estacionamiento-alumnos', rect(18, -170, 54, -135), {color: '#6d6863'}), sup('estacionamiento', 'estacionamiento-metrologia', rect(-44, 66, -16, 94), {color: '#a3937c'}),
   sup('cancha', 'futbol-rapido', rect(79, -165, 92, -125), {deporte: 'soccer', cesped: true}), sup('cancha', 'basquetbol', rect(59.5, -159, 74.5, -131), {deporte: 'basketball', color: '#a65f5c'}),
-  sup('jardin', 'jardin-etnobotanico', rect(-43, -4, -10, 38)), sup('jardin', 'jardin-de-acceso', rect(-154, -62, -110, -39)), sup('jardin', 'prado-sur-de-morfologia', rect(-6, -4, 27, 40)),
+  sup('jardin', 'jardin-etnobotanico', rect(-43, -4, -10, 38)), sup('jardin', 'prado-sur-de-morfologia', rect(-6, -4, 27, 40)),
   sup('jardin', 'prado-de-laboratorios', rect(64, -116, 98, -62)), sup('jardin', 'area-de-recreacion', rect(58, -58, 100, -12)), sup('jardin', 'prado-de-quirofanos', rect(33, -5, 104, 40)),
 ];
-const CIRC = [[66, -120], [98, -120], [114, -96], [106, -60], [148, -36], [158, 26], [124, 56], [58, 58], [36, 44]];
+const VEREDA = [[120, -147], [119.5, -128], [115.5, -114], [113.5, -96], [112, -82], [112.5, -66], [100.3, -60.5], [88.6, -60.5], [74, -55.5], [66, -49]];
 // La carretera de entrada y su ramal son de OSM; se cortan en el límite de trabajo.
 const via = id => osm.elementos.find(e => e.osm === id).puntos.map(pr.aModelo), LZ = -HZ + 3;
 const entrada = via('way/673035268').map(p => p.map(r2)), kE = entrada.findIndex(p => p[1] > LZ), [eA, eB] = [entrada[kE - 1], entrada[kE]];
@@ -226,13 +218,14 @@ const ramal = via('way/861038641').map(p => p.map(r2)), XC = z => { for (let i =
 const caminos = [
   {tipo: 'servicio', osm: 'way/673035268', puntos: carretera}, {tipo: 'servicio', osm: 'way/861038641', puntos: ramal},
   {tipo: 'servicio', osm: 'trazo/entrada-docentes', puntos: [[r2(XC(-125)), -125], [-148, -125]]}, {tipo: 'servicio', osm: 'trazo/entrada-alumnos', puntos: [[36, LZ], [36, -170]]},
-  {tipo: 'servicio', osm: 'trazo/entrada-metrologia', puntos: [ramal[1], [-50, 44], [-38, 66]]}, {tipo: 'servicio', osm: 'trazo/circuito-biologico', puntos: CIRC},
+  {tipo: 'servicio', osm: 'trazo/entrada-metrologia', puntos: [ramal[1], [-50, 44], [-38, 66]]}, {tipo: 'peatonal', osm: 'trazo/veredas-de-terraceria', puntos: VEREDA},
   {tipo: 'peatonal', osm: 'trazo/andador-explanada', puntos: [[-89.5, -46], [-89.5, -38], [-54, -42], [-50, -50]]}, {tipo: 'peatonal', osm: 'trazo/andador-gobierno', puntos: [[-68, -100], [-46, -98], [-32, -112]]},
   {tipo: 'peatonal', osm: 'trazo/andador-carretera', puntos: [[r2(XC(-34) + 3), -34], [-104, -34], [-89.5, -38]]}, {tipo: 'peatonal', osm: 'trazo/andador-metrologia', puntos: [[31.5, -7.5], [31.5, 24], [12, 70], [-9, 104]]},
   {tipo: 'peatonal', osm: 'trazo/andador-quirofanos', puntos: [[30, -8.5], [105, -8.5]]}, {tipo: 'peatonal', osm: 'trazo/andador-laboratorios', puntos: [[-6, -126], [14, -124], [20, -118.5]]},
 ];
-const vial = grupo('Senalamiento_vial', 'foto', 'fotos-oficiales', 'Circuito de asfalto con línea blanca, visto en fotos; trazo estimado a ojo.');
-for (let i = 1; i < CIRC.length; i++) { pieza(vial, 'Asfalto_circuito', '#8d8c88', 'cintas', [[...CIRC[i - 1], ...CIRC[i], 5, 0.115]]); pieza(vial, 'Asfalto_curva', '#8d8c88', 'cilindros', [[...CIRC[i], 2.5, 0, 0.117]]); pieza(vial, 'Linea_circuito', '#f4f1e6', 'cintas', [[...CIRC[i - 1], ...CIRC[i], 0.14, 0.13]]); }
+const vial = grupo('Senalamiento_vial', 'foto', 'fotos-oficiales', 'Línea y paso peatonal de la carretera de entrada; trazo estimado a ojo.');
+const veredas = grupo('Veredas_de_terraceria', 'ilustrativo', null, 'Veredas de tierra al oriente de Laboratorios y al norte de la Biblioteca, vistas en el satélite; trazo a ojo.');
+for (const v of [VEREDA, [[112.5, -66], [118.5, -56], [120.5, -45.5]]]) for (let i = 1; i < v.length; i++) { pieza(veredas, 'Vereda_tierra', '#b59c7c', 'cintas', [[...v[i - 1], ...v[i], 2.4, 0.15]]); pieza(veredas, 'Vereda_curva', '#b59c7c', 'cilindros', [[...v[i], 1.2, 0, 0.152]]); }
 for (let z = LZ + 4; z < 48; z += 6) pieza(vial, 'Linea_calle', '#e0b43a', 'cintas', [[r2(XC(z)), z, r2(XC(z + 3)), z + 3, 0.12, 0.125]]);
 for (let i = 0; i < 7; i++) pieza(vial, 'Raya_paso_peatonal', '#f4f1e6', 'cintas', [[r2(XC(-34) - 2.3), -37 + i, r2(XC(-34) + 2.3), -37 + i, 0.5, 0.135]]);
 const brecha = grupo('Brecha_cortafuego', 'documentado', 'memoria-2022', 'Las memorias citan brechas cortafuego en el predio; esta franja es una muestra y su lugar está por confirmar.');
@@ -381,7 +374,7 @@ const andador = (id, nombre, pts, w, det) => { const n = pts.length, lado = s =>
 const elementos = [
   andador('carretera-de-entrada', 'Carretera de entrada', carretera, 5, 'Vía 673035268 de OpenStreetMap, recortada al área de trabajo.'),
   andador('ramal-estacionamiento', 'Ramal al estacionamiento de autobuses', ramal, 5, 'Vía 861038641 de OpenStreetMap. No se conoce si está abierta al público.'),
-  andador('circuito-biologico', 'Circuito biológico', CIRC, 5, 'El comité ambiental lo usa para senderismo y para identificar flora y fauna. Trazo estimado a ojo.'),
+  andador('veredas-de-terraceria', 'Veredas de terracería', VEREDA, 2.4, 'Entre las canchas, el prado de Laboratorios y la Biblioteca. Trazo a ojo, según el satélite.'),
   el('explanada', 'Explanada de Gobierno', 'andador', '', rect(...EX), 0, 'Las memorias de 2018 y 2019 citan actividades en la explanada principal. Está al sur de Gobierno; medidas estimadas.'),
   ...edificios.map(e => el(e.id, e.nombre, 'edificio', e.pisos > 1 ? e.nombre : '', e.poligonos[0].exterior, e.pisos > 1 ? 30 : 7, e.nota + cita(e))),
   ...T.puentes.map((p, i) => el(`puente-${i + 1}`, `Paso ${p.entre.map(k => porId.get(k).nombre).join(' – ')}`, 'andador', '', franja(p.de, p.a, 3.6), 14, 'La memoria de 2019 cita los puentes que unen a los edificios. Su lugar sale de las huellas abiertas; la altura es estimada.')),
@@ -395,7 +388,6 @@ const elementos = [
   el('cancha-basquetbol', 'Cancha de basquetbol', 'referencia', '', rect(59.5, -159, 74.5, -131), 0, 'Junto a la de futbol rápido. Malla ciclónica en 2024. Medidas y posición aproximadas.'),
   el('area-de-recreacion', 'Área de recreación', 'jardin', '', rect(58, -58, 100, -12), 0, 'La memoria de 2018 cita la creación de un área de recreación. Se supone en el prado del círculo claro.'),
   el('jardin-etnobotanico', 'Jardín etnobotánico', 'jardin', '', rect(-43, -4, -10, 38), 0, 'Al surponiente de Morfología, rodeado de seto. El comité ambiental reporta 30 magueyes y 50 plantas medicinales plantados en julio de 2026. Contorno aproximado.'), el('palapa', 'Palapa', 'referencia', '', circ(...PA, 3), 4, 'Palapa de teja con postes de madera, vista en fotos oficiales. Lugar a ojo, según el satélite.'),
-  el('jardin-de-acceso', 'Jardín con las letras CICS', 'jardin', '', rect(LT[0], LT[1] - 19, LT[0] + 38, LT[1]), 0, 'Letras de seto recortado vistas en fotos oficiales. Posición supuesta, junto a la carretera.'),
   el('torre-telefonia', 'Torre de telefonía', 'referencia', '', rect(155.5, -164.5, 164.5, -155.5), 30, 'Radio base celular instalada en octubre y noviembre de 2025. Posición y altura supuestas.'),
 ];
 const mapa = {nombre: plantel.nombre, titulo: maqueta.unidad.titulo, descripcion: T.aviso, fuente: F.fuentes.manual.url, atribucion: 'Huellas: Google Open Buildings (CC BY 4.0). Carretera © colaboradores de OpenStreetMap', urlAtribucion: 'https://www.openstreetmap.org/copyright', ancho: HX * 4, alto: HZ * 4, contorno: rect(-HX, -HZ, HX, HZ).map(px), elementos};
@@ -409,10 +401,10 @@ const enZona = ([a, b, c, d], [x, z]) => x >= a && x < c && z >= b && z < d;
 /** Parte de una muestra de 1 m de la zona que cae en un anillo. */
 const parte = ([a, b, c, d], anillo) => { let n = 0, t = 0; for (let u = a + .5; u < c; u++) for (let v = b + .5; v < d; v++) { t++; if (puntoEnAnillo([u, v], anillo)) n++; } return n / t; };
 const lista = v => v.length < 2 ? v.join('') : `${v.slice(0, -1).join(', ')} y ${v.at(-1)}`;
-const LUGARES = [['Explanada de Gobierno', rect(...EX)], ['Patio de concreto al norte de Clínicas', rect(...PATIOS[0])], ['Patio de concreto entre Clínicas y Morfología', rect(...PATIOS[1])], ['Jardín con las letras CICS', rect(LT[0], LT[1] - 19, LT[0] + 38, LT[1])],
+const LUGARES = [['Explanada de Gobierno', rect(...EX)], ['Patio de concreto al norte de Clínicas', rect(...PATIOS[0])], ['Patio de concreto entre Clínicas y Morfología', rect(...PATIOS[1])],
   ['Estacionamiento de autobuses', rect(-122, -15, -56, 18)], ['Estacionamiento de docentes', rect(-148, -134, -110, -115)], ['Estacionamiento de alumnos', rect(18, -170, 54, -135)], ['Estacionamiento de Metrología', rect(-44, 66, -16, 94)],
   ['Cancha de futbol rápido', rect(79, -165, 92, -125)], ['Cancha de basquetbol', rect(59.5, -159, 74.5, -131)], ['Jardín etnobotánico', rect(-43, -4, -10, 38)], ['Prado del círculo claro', rect(58, -58, 100, -12)], ['Prado de Laboratorios', rect(64, -116, 98, -62)], ['Prado de Quirófanos', rect(33, -5, 104, 40)], ['Torre de telefonía', rect(155.5, -164.5, 164.5, -155.5)]];
-const PASO = {'way/673035268': 'Carretera de entrada', 'way/861038641': 'Ramal al estacionamiento de autobuses', 'trazo/circuito-biologico': 'Circuito biológico', 'trazo/andador-metrologia': 'Andador a Metrología', 'trazo/andador-quirofanos': 'Andador a Quirófanos y Biblioteca'};
+const PASO = {'way/673035268': 'Carretera de entrada', 'way/861038641': 'Ramal al estacionamiento de autobuses', 'trazo/veredas-de-terraceria': 'Veredas de terracería', 'trazo/andador-metrologia': 'Andador a Metrología', 'trazo/andador-quirofanos': 'Andador a Quirófanos y Biblioteca'};
 const filas = Array.from({length: 50}, (_, i) => {
   const lim = limites(i), arboles = [...coniferas, ...frondosas].filter(p => enZona(lim, p)).length;
   const ed = edificios.filter(e => parte(lim, e.poligonos[0].exterior) > .004);

@@ -12,7 +12,7 @@ La [revisión por zonas](../revision-100-zonas/cma/registro.csv) comparó el mod
 | --- | --- | --- |
 | Edificios | Son cinco: Gobierno, Laboratorios, Clínicas, Metrología y Morfología. Su huella es de datos abiertos y coincide con las cinco cubiertas vistas en Esri. | Niveles: se dibujan planta baja y cuatro, como en las fotos. El nombre de cada huella falta confirmarlo en el plantel. |
 | Fachadas | Paneles con nervios, ventanas de esquinas achaflanadas y columnas guinda o blancas, vistos en fotos oficiales. | Qué edificio tiene cada color de columna. |
-| Exteriores | Pasos entre edificios, explanada, fuente, asta, rampas, canchas con malla, cinco captadores de lluvia, lámparas solares, torre de telefonía, jardín etnobotánico y circuito biológico. | Lugar y medidas de casi todos. Los pasos entre edificios sí tienen huella. |
+| Exteriores | Pasos entre edificios, explanada, asta con cuatro pedestales, rampas, canchas con malla, cinco captadores de lluvia, lámparas solares, torre de telefonía, jardín etnobotánico y veredas de terracería. | Lugar y medidas de casi todos. Los pasos entre edificios sí tienen huella. |
 | Límite y vías | El contorno de OSM, la carretera de entrada y su ramal. | El rectángulo de 350 × 356 m es de trabajo. No hay una barda documentada: la reja del frente poniente y su puerta son aproximadas. |
 | Arbolado y cubiertas | Bosque de pinos y cipreses. Hay 532 copas estimadas a partir de Esri y un tono de referencia para las azoteas. | Las arboledas entre edificios, la jardinería, las alturas y las especies son ilustrativas. |
 
@@ -29,6 +29,7 @@ Cada pieza de `maqueta.json` lleva su `certeza`: **documentado**, **foto** o **i
 | `osm.json`, `referencia-aerea.json` | Contorno y caminos de OSM, referencias de cubiertas, copas y contraste por zona. |
 | [MAPA_MOVIL.md](MAPA_MOVIL.md) | Encuadre, revisión, discrepancias y límites de uso. |
 | `construir.mjs` | Genera todo lo demás. |
+| `cotejo-xyz.mjs` | Lo que Gabriel anotó en su cotejo XYZ; lo aplica `construir.mjs`. |
 | `verificar-traza.mjs` | Revisa que nada flote y que no haya árboles sobre canchas, calles ni edificios. |
 | `maqueta.json`, `georreferencia.json`, `correspondencia.json`, `mapa.js` | Generados. |
 | `CICS_Milpa_Alta_IPN.glb`, `plano_2d.png` | Exportados con la marca «copyright @gabrielhuav» y en variante sin marca. |
@@ -55,5 +56,6 @@ node sitio-web/verificar.mjs
 
 - El nombre de cada edificio y sus niveles, en el plantel.
 - Dónde están el Auditorio Dr. Luis López Antúnez, el anfiteatro, el bioterio, el taller mecánico, las aulas prefabricadas, el cuarto de bombas y la planta de emergencia. Tienen fuente, pero no lugar, y ya no se dibujan.
-- Lugar real de la fuente, el asta, la escalinata con muro de piedra, las letras CICS y la torre de telefonía. Se ven en fotos o memorias y se dibujan donde parece probable.
+- Lugar real de la escalinata con muro de piedra y la torre de telefonía. Se ven en fotos o memorias y se dibujan donde parece probable.
+- Lugar de la fuente, de las letras CICS en seto y del circuito biológico. Tienen fuente, pero el satélite no los muestra donde se dibujaban: desde el cotejo XYZ del 30 de diciembre de 2026 ya no se dibujan.
 - Contorno de patios, canchas y estacionamientos, y el perímetro oficial.

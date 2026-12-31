@@ -9,7 +9,7 @@
         "osm",
         "fotos-oficiales"
       ],
-      "hecho": "Huella de datos abiertos; vía de OpenStreetMap; exteriores colocados a ojo; 2 árboles.",
+      "hecho": "Huella de datos abiertos; vía de OpenStreetMap; exteriores colocados a ojo; 3 árboles.",
       "pendiente": "Uso de la construcción sin nombre; Alturas y fachadas; Contorno real de los exteriores."
     },
     {
@@ -19,7 +19,7 @@
         "open-buildings",
         "fotos-oficiales"
       ],
-      "hecho": "Huella de datos abiertos; exteriores colocados a ojo; 1 árboles.",
+      "hecho": "Huella de datos abiertos; exteriores colocados a ojo.",
       "pendiente": "Uso de la construcción sin nombre; Alturas y fachadas; Contorno real de los exteriores."
     },
     {
@@ -49,7 +49,7 @@
       "fuentes": [
         "fotos-oficiales"
       ],
-      "hecho": "Exteriores colocados a ojo; 10 árboles.",
+      "hecho": "Exteriores colocados a ojo; 14 árboles.",
       "pendiente": "Contorno real de los exteriores."
     },
     {
@@ -62,11 +62,11 @@
         "open-buildings",
         "memoria-2024"
       ],
-      "hecho": "Huella de datos abiertos; exteriores colocados a ojo; 9 árboles.",
+      "hecho": "Huella de datos abiertos; exteriores colocados a ojo; 8 árboles.",
       "pendiente": "Alturas y fachadas; Contorno real de los exteriores."
     },
     {
-      "hay": "Laboratorios, Estacionamiento de alumnos, Cancha de basquetbol, Prado de Laboratorios y Circuito biológico",
+      "hay": "Laboratorios, Estacionamiento de alumnos, Cancha de basquetbol y Prado de Laboratorios",
       "sustento": "Documento",
       "fuentes": [
         "manual",
@@ -77,19 +77,19 @@
       "pendiente": "Alturas y fachadas; Contorno real de los exteriores."
     },
     {
-      "hay": "Cancha de futbol rápido, Cancha de basquetbol, Prado de Laboratorios y Circuito biológico",
+      "hay": "Cancha de futbol rápido, Cancha de basquetbol y Prado de Laboratorios",
       "sustento": "Foto",
       "fuentes": [
         "fotos-oficiales"
       ],
-      "hecho": "Exteriores colocados a ojo; 1 árboles.",
+      "hecho": "Exteriores colocados a ojo; 2 árboles.",
       "pendiente": "Contorno real de los exteriores."
     },
     {
-      "hay": "Circuito biológico",
+      "hay": "Veredas de terracería",
       "sustento": "Foto",
       "fuentes": [],
-      "hecho": "Exteriores colocados a ojo; 23 árboles.",
+      "hecho": "Exteriores colocados a ojo; 25 árboles.",
       "pendiente": "."
     },
     {
@@ -98,21 +98,20 @@
       "fuentes": [
         "fotos-oficiales"
       ],
-      "hecho": "Exteriores colocados a ojo; 22 árboles.",
+      "hecho": "Exteriores colocados a ojo; 24 árboles.",
       "pendiente": "Contorno real de los exteriores."
     },
     {
-      "hay": "Jardín con las letras CICS y Carretera de entrada",
+      "hay": "Carretera de entrada",
       "sustento": "Documento",
       "fuentes": [
-        "osm",
-        "fotos-oficiales"
+        "osm"
       ],
-      "hecho": "Vía de OpenStreetMap; exteriores colocados a ojo; 8 árboles.",
-      "pendiente": "Contorno real de los exteriores."
+      "hecho": "Vía de OpenStreetMap; 11 árboles.",
+      "pendiente": "."
     },
     {
-      "hay": "Gobierno, Explanada de Gobierno y Jardín con las letras CICS",
+      "hay": "Gobierno y Explanada de Gobierno",
       "sustento": "Documento",
       "fuentes": [
         "memoria-2019-2021",
@@ -120,7 +119,7 @@
         "memoria-2017",
         "fotos-oficiales"
       ],
-      "hecho": "Huella de datos abiertos; exteriores colocados a ojo; 18 árboles.",
+      "hecho": "Huella de datos abiertos; exteriores colocados a ojo; 24 árboles.",
       "pendiente": "Alturas y fachadas; Contorno real de los exteriores."
     },
     {
@@ -141,7 +140,7 @@
       "fuentes": [
         "fotos-oficiales"
       ],
-      "hecho": "Exteriores colocados a ojo; 23 árboles.",
+      "hecho": "Exteriores colocados a ojo; 18 árboles.",
       "pendiente": "Contorno real de los exteriores."
     },
     {
@@ -168,11 +167,11 @@
         "fotos-oficiales",
         "memoria-2019-2021"
       ],
-      "hecho": "Huella de datos abiertos; 15 árboles.",
+      "hecho": "Huella de datos abiertos; 17 árboles.",
       "pendiente": "Alturas y fachadas."
     },
     {
-      "hay": "Laboratorios, Sanitarios, Prado del círculo claro y Prado de Laboratorios",
+      "hay": "Laboratorios, Sanitarios, Prado del círculo claro, Prado de Laboratorios y Veredas de terracería",
       "sustento": "Documento",
       "fuentes": [
         "manual",
@@ -180,31 +179,34 @@
         "fotos-oficiales",
         "open-buildings"
       ],
-      "hecho": "Huella de datos abiertos; exteriores colocados a ojo; 11 árboles.",
+      "hecho": "Huella de datos abiertos; exteriores colocados a ojo; 12 árboles.",
       "pendiente": "Alturas y fachadas; Contorno real de los exteriores."
     },
     {
-      "hay": "Prado del círculo claro y Prado de Laboratorios",
+      "hay": "Prado del círculo claro, Prado de Laboratorios y Veredas de terracería",
       "sustento": "Foto",
       "fuentes": [
         "fotos-oficiales"
       ],
-      "hecho": "Exteriores colocados a ojo; 2 árboles.",
+      "hecho": "Exteriores colocados a ojo; 4 árboles.",
       "pendiente": "Contorno real de los exteriores."
     },
     {
-      "hay": "Circuito biológico",
+      "hay": "Veredas de terracería",
       "sustento": "Foto",
       "fuentes": [],
       "hecho": "Exteriores colocados a ojo; 21 árboles.",
       "pendiente": "."
     },
     {
-      "hay": "Circuito biológico",
-      "sustento": "Foto",
-      "fuentes": [],
-      "hecho": "Exteriores colocados a ojo; 29 árboles.",
-      "pendiente": "."
+      "hay": "Bosque de pinos al centro oriente, columna 10",
+      "sustento": "Supuesto",
+      "fuentes": [
+        "esri",
+        "memoria-2022"
+      ],
+      "hecho": "31 árboles.",
+      "pendiente": "Límite del predio."
     },
     {
       "hay": "Carretera de entrada y Ramal al estacionamiento de autobuses",
@@ -212,7 +214,7 @@
       "fuentes": [
         "osm"
       ],
-      "hecho": "Vía de OpenStreetMap; 8 árboles.",
+      "hecho": "Vía de OpenStreetMap; 9 árboles.",
       "pendiente": "."
     },
     {
@@ -232,7 +234,7 @@
         "osm",
         "fotos-oficiales"
       ],
-      "hecho": "Vía de OpenStreetMap; exteriores colocados a ojo; 5 árboles.",
+      "hecho": "Vía de OpenStreetMap; exteriores colocados a ojo; 6 árboles.",
       "pendiente": "Contorno real de los exteriores."
     },
     {
@@ -242,7 +244,7 @@
         "osm",
         "fotos-oficiales"
       ],
-      "hecho": "Vía de OpenStreetMap; exteriores colocados a ojo; 10 árboles.",
+      "hecho": "Vía de OpenStreetMap; exteriores colocados a ojo; 11 árboles.",
       "pendiente": "Contorno real de los exteriores."
     },
     {
@@ -274,7 +276,7 @@
         "open-buildings",
         "fotos-oficiales"
       ],
-      "hecho": "Huella de datos abiertos; exteriores colocados a ojo; 9 árboles.",
+      "hecho": "Huella de datos abiertos; exteriores colocados a ojo; 11 árboles.",
       "pendiente": "Uso de la construcción sin nombre; Alturas y fachadas; Contorno real de los exteriores."
     },
     {
@@ -295,15 +297,18 @@
         "open-buildings",
         "manual"
       ],
-      "hecho": "Huella de datos abiertos; 9 árboles.",
+      "hecho": "Huella de datos abiertos; 11 árboles.",
       "pendiente": "Alturas y fachadas."
     },
     {
-      "hay": "Circuito biológico",
-      "sustento": "Foto",
-      "fuentes": [],
-      "hecho": "Exteriores colocados a ojo; 17 árboles.",
-      "pendiente": "."
+      "hay": "Bosque de pinos al centro oriente, columna 10",
+      "sustento": "Supuesto",
+      "fuentes": [
+        "esri",
+        "memoria-2022"
+      ],
+      "hecho": "26 árboles.",
+      "pendiente": "Límite del predio."
     },
     {
       "hay": "Carretera de entrada",
@@ -311,7 +316,7 @@
       "fuentes": [
         "osm"
       ],
-      "hecho": "Vía de OpenStreetMap; 24 árboles.",
+      "hecho": "Vía de OpenStreetMap; 25 árboles.",
       "pendiente": "."
     },
     {
@@ -321,7 +326,7 @@
         "esri",
         "memoria-2022"
       ],
-      "hecho": "34 árboles.",
+      "hecho": "31 árboles.",
       "pendiente": "Límite del predio."
     },
     {
@@ -331,7 +336,7 @@
         "esri",
         "memoria-2022"
       ],
-      "hecho": "35 árboles.",
+      "hecho": "31 árboles.",
       "pendiente": "Límite del predio."
     },
     {
@@ -340,7 +345,7 @@
       "fuentes": [
         "fotos-oficiales"
       ],
-      "hecho": "Exteriores colocados a ojo; 21 árboles.",
+      "hecho": "Exteriores colocados a ojo; 23 árboles.",
       "pendiente": "Contorno real de los exteriores."
     },
     {
@@ -349,47 +354,53 @@
       "fuentes": [
         "fotos-oficiales"
       ],
-      "hecho": "Exteriores colocados a ojo; 15 árboles.",
+      "hecho": "Exteriores colocados a ojo; 12 árboles.",
       "pendiente": "Contorno real de los exteriores."
     },
     {
       "hay": "Andador a Metrología",
       "sustento": "Foto",
       "fuentes": [],
-      "hecho": "Exteriores colocados a ojo; 16 árboles.",
+      "hecho": "Exteriores colocados a ojo; 20 árboles.",
       "pendiente": "."
     },
     {
-      "hay": "Prado de Quirófanos y Circuito biológico",
+      "hay": "Prado de Quirófanos",
       "sustento": "Foto",
       "fuentes": [
         "fotos-oficiales"
       ],
-      "hecho": "Exteriores colocados a ojo; 24 árboles.",
+      "hecho": "Exteriores colocados a ojo; 29 árboles.",
       "pendiente": "Contorno real de los exteriores."
     },
     {
-      "hay": "Prado de Quirófanos y Circuito biológico",
+      "hay": "Prado de Quirófanos",
       "sustento": "Foto",
       "fuentes": [
         "fotos-oficiales"
       ],
-      "hecho": "Exteriores colocados a ojo; 26 árboles.",
+      "hecho": "Exteriores colocados a ojo; 33 árboles.",
       "pendiente": "Contorno real de los exteriores."
     },
     {
-      "hay": "Circuito biológico",
-      "sustento": "Foto",
-      "fuentes": [],
-      "hecho": "Exteriores colocados a ojo; 27 árboles.",
-      "pendiente": "."
+      "hay": "Bosque de pinos al centro oriente, columna 9",
+      "sustento": "Supuesto",
+      "fuentes": [
+        "esri",
+        "memoria-2022"
+      ],
+      "hecho": "32 árboles.",
+      "pendiente": "Límite del predio."
     },
     {
-      "hay": "Circuito biológico",
-      "sustento": "Foto",
-      "fuentes": [],
-      "hecho": "Exteriores colocados a ojo; 31 árboles.",
-      "pendiente": "."
+      "hay": "Bosque de pinos al centro oriente, columna 10",
+      "sustento": "Supuesto",
+      "fuentes": [
+        "esri",
+        "memoria-2022"
+      ],
+      "hecho": "33 árboles.",
+      "pendiente": "Límite del predio."
     },
     {
       "hay": "Bosque de pinos al surponiente, columna 1",
@@ -398,7 +409,7 @@
         "esri",
         "memoria-2022"
       ],
-      "hecho": "23 árboles.",
+      "hecho": "24 árboles.",
       "pendiente": "Límite del predio."
     },
     {
@@ -428,7 +439,7 @@
         "esri",
         "memoria-2022"
       ],
-      "hecho": "20 árboles.",
+      "hecho": "17 árboles.",
       "pendiente": "Límite del predio."
     },
     {
@@ -450,7 +461,7 @@
         "esri",
         "memoria-2022"
       ],
-      "hecho": "20 árboles.",
+      "hecho": "21 árboles.",
       "pendiente": "Límite del predio."
     },
     {
@@ -460,7 +471,7 @@
         "esri",
         "memoria-2022"
       ],
-      "hecho": "20 árboles.",
+      "hecho": "22 árboles.",
       "pendiente": "Límite del predio."
     },
     {
@@ -480,7 +491,7 @@
         "esri",
         "memoria-2022"
       ],
-      "hecho": "22 árboles.",
+      "hecho": "20 árboles.",
       "pendiente": "Límite del predio."
     },
     {
@@ -490,7 +501,7 @@
         "esri",
         "memoria-2022"
       ],
-      "hecho": "24 árboles.",
+      "hecho": "18 árboles.",
       "pendiente": "Límite del predio."
     }
   ]
