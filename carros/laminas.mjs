@@ -11,7 +11,7 @@ registerHooks({resolve: (n, ctx, sig) => n === 'three' ? {url: pathToFileURL(tre
 const pedir = createRequire(path.join(process.env.NODO_GL || aqui, 'x.js')), crearGL = pedir('gl'), {createCanvas, ImageData} = pedir('@napi-rs/canvas');
 const THREE = await import('three'), {todos, datoDe, notaDe, geometriaDe, materialDe, pinturaDeTipo, parteDe} = await import('./muestrario.mjs');
 const [salida, prefijo, cuales, columnas = '6', titulo = ''] = process.argv.slice(2), lista = todos(), ids = cuales.includes('-') ? lista.slice(lista.indexOf(cuales.split('-')[0]), lista.indexOf(cuales.split('-')[1]) + 1) : cuales.split(',');
-const W = 300, H = 190, PIE = 44, SS = 2, nc = +columnas, POR = nc * 9;
+const G = +(process.env.ESCALA ?? 1), W = Math.round(300 * G), H = Math.round(190 * G), PIE = 44, SS = 2, nc = +columnas, POR = nc * 9;
 const lienzo = {width: W * SS, height: H * SS, style: {}, addEventListener() {}, removeEventListener() {}}, gl = crearGL(W * SS, H * SS, {preserveDrawingBuffer: true, antialias: true});
 const r = new THREE.WebGLRenderer({canvas: lienzo, context: gl}); r.setSize(W * SS, H * SS, false); r.setClearColor('#cdcdca'); r.outputColorSpace = THREE.SRGBColorSpace;
 const escena = new THREE.Scene(); escena.add(new THREE.HemisphereLight('#ffffff', '#8c8c86', 1.9)); const sol = new THREE.DirectionalLight('#ffffff', 2.4); sol.position.set(3, 6, 4); escena.add(sol);

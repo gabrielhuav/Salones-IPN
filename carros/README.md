@@ -1,6 +1,6 @@
 # carros/
 
-Mil diseños de vehículos para mapas 3D hechos con three.js: autos, taxis de varias épocas, trolebuses, micros, autobuses, motos, camiones y tráileres, con muchos clásicos de la Ciudad de México. La carpeta no depende de ningún campus: se copia completa a otro proyecto y sólo necesita `three`.
+Diseños de vehículos para mapas 3D hechos con three.js: los autos más vistos en México, taxis de varias épocas, trolebuses, micros, autobuses, motos, camiones y tráileres, y clásicos de la Ciudad de México. `node carros/verificar.mjs` dice cuántos van. La carpeta no depende de ningún campus: se copia completa a otro proyecto y sólo necesita `three`.
 
 **Es la misma carpeta en Salones UAM y en Salones IPN.** Se cambia en uno y se copia completa al otro. Si las copias se separan, `node carros/verificar.mjs` avisa (ver abajo).
 
@@ -9,8 +9,10 @@ Mil diseños de vehículos para mapas 3D hechos con three.js: autos, taxis de va
 | `catalogo-carros.js` | Todos los autos por clave (`d001`…), taxis (`taxi1`…, `tz01`…), pinturas y qué tan seguido sale cada uno |
 | `catalogo-vehiculos.js` | Micros, trolebuses, autobuses, motos, camiones y tráileres (`v01`…) y qué circula por cada vía (`tipoEnVia`) |
 | `autos-base.js`, `autos-clasicos.js`, `autos-recientes.js`, `vehiculos-pasaje.js`, `vehiculos-motos.js`, `vehiculos-carga.js` | Los datos: un renglón por diseño, con el vehículo original anotado al final |
+| `autos-modernos.js` | Autos hechos mirando fotos reales: silueta, faros, parrilla y calaveras de cada uno. El comentario dice qué fotos se vieron |
+| `mas-vistos.mjs`, `frecuencia.js` | Las listas de los más vistos en México (lugares 1 a 400), qué diseño cubre cada uno y el peso que da eso en el tráfico |
 | `construir.js` | Convierte un renglón en medidas completas. Ahí están las familias por época y qué significa cada letra |
-| `carros-dibujo.js`, `antiguos-dibujo.js`, `vehiculos-dibujo.js`, `pasaje-dibujo.js`, `motos-dibujo.js`, `carga-dibujo.js`, `piezas.js` | Hacen la malla: una fina para de cerca y otra sencilla para de lejos |
+| `carros-dibujo.js`, `modernos-dibujo.js`, `antiguos-dibujo.js`, `vehiculos-dibujo.js`, `pasaje-dibujo.js`, `motos-dibujo.js`, `carga-dibujo.js`, `piezas.js` | Hacen la malla: una fina para de cerca y otra sencilla para de lejos |
 | `flotilla.js` | Escoge el grupo de cada visita |
 | `AUTOS_DE_REFERENCIA.md` | En qué vehículo real se inspira cada diseño (lo escribe `referencias.mjs`) |
 | `ejemplo.html` | Ejemplo mínimo |
@@ -35,18 +37,20 @@ auto.setColorAt(0, new THREE.Color(VEHICULOS[id] ? pinturaDeVehiculo(id, .4) : p
 
 ## Por qué no pesa
 
-Cada visita usa un grupo de unos 180 diseños y sólo ésos se dibujan, cuando hacen falta; al recargar salen otros. Uno de cada tres autos es clásico. Se ajusta antes de cargar los módulos: `globalThis.CARROS = {semilla: 7, autos: 130, clasicos: .34, motos: 14, pasaje: 14, pesados: 12}`.
+Cada visita usa un grupo de unos 180 diseños y sólo ésos se dibujan, cuando hacen falta; al recargar salen otros. Manda la lista de los más vistos: nueve de cada diez son del 2004 en adelante, los de antes de 1970 casi no salen y los de lujo, rara vez. Se ajusta antes de cargar los módulos: `globalThis.CARROS = {semilla: 7, autos: 130, motos: 14, pasaje: 14, pesados: 12}`.
 
 ## Agregar o cambiar un diseño
 
 1. Agrega el renglón al final de su archivo (la clave sale del orden: no metas renglones en medio) y anota al final `// Marca Modelo versión, años`. Si algo no está confirmado, agrega `(probable)`.
 2. `node carros/laminas.mjs` hace la lámina para verlo (necesita `gl` y `@napi-rs/canvas`; el uso está en su encabezado).
-3. `node carros/referencias.mjs`, `node carros/huella.mjs` y `node carros/verificar.mjs`.
+   Un auto nuevo se hace mirando fotos reales de frente y de atrás (van anotadas en el renglón) y se compara la lámina con ellas; si no se parece, no entra.
+3. `node carros/mas-vistos.mjs`, `node carros/referencias.mjs`, `node carros/huella.mjs` y `node carros/verificar.mjs`.
 4. Copia la carpeta completa al otro repositorio y compara: `node carros/verificar.mjs ../otro-repo/carros`.
 
-La prueba falla si un diseño no dice su vehículo original, si dos son iguales o casi iguales, si cambia alguno de los 250 primeros, si aparece una marca fuera de los comentarios o si la carpeta cambió sin actualizar `HUELLA.json`.
+La prueba falla si un diseño no dice su vehículo original, si dos son iguales o casi iguales, si cambia alguno de los 250 primeros, si falta un auto de la lista ya cubierta, si aparece una marca fuera de los comentarios o si la carpeta cambió sin actualizar `HUELLA.json`.
 
 ## Reglas
 
 - Formas propias. Nada de marcas, emblemas, nombres de empresa, placas ni modelos o planos de terceros. El vehículo real va sólo como nota en el código, en `AUTOS_DE_REFERENCIA.md` y en las láminas. `empaquetar.mjs` quita esas notas al publicar.
+- Si un diseño se quita, su renglón queda como `0,  // retirado …`: así las claves de los demás no cambian.
 - Los micros `v01` y `v02` llevan siempre sus colores.

@@ -1,5 +1,5 @@
 // verificar.mjs · Prueba de la carpeta: node carros/verificar.mjs [ruta de la otra copia]. No necesita instalar nada: usa el three.js que ya trae el mapa.
-// Revisa que haya mil diseños distintos, que cada uno diga en qué vehículo real se inspira, que los 250 primeros no cambien, medidas, geometría, colores, mezcla y qué circula por cada vía.
+// Revisa que los diseños sean distintos, que estén los autos de las listas de los más vistos en México, que cada uno diga en qué vehículo real se inspira, que los 250 primeros no cambien, medidas, geometría, colores, mezcla y qué circula por cada vía.
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -9,17 +9,21 @@ import {registerHooks} from 'node:module';
 import {fileURLToPath, pathToFileURL} from 'node:url';
 const aqui = path.dirname(fileURLToPath(import.meta.url)), tres = process.env.THREE_JS || ['../campus/vendor/three.module.min.js', '../campus-escom/vendor/three.module.js'].map(r => path.join(aqui, r)).find(existsSync); assert(tres, 'Falta three.js: pásalo en THREE_JS');
 registerHooks({resolve: (n, c, s) => n === 'three' ? {url: pathToFileURL(tres).href, format: 'module', shortCircuit: true} : s(n, c)});
-const m = await import('./muestrario.mjs'), {CATALOGO, VEHICULOS, CUANTOS, ANOTADOS, geometriaDe, notaCompleta, pinturaDeTipo} = m, {MEZCLA, MEZCLA_AVENIDA, esClasico} = await import('./catalogo-carros.js'), {tipoEnVia, soloCentral, esPesado, esMoto, enUso, MOTOS, motoAlAzar} = await import('./catalogo-vehiculos.js'), {huella} = await import('./huella.mjs');
-const ids = m.todos(), propios = ids.filter(id => !CATALOGO[id]?.taxi), dato = m.datoDe, TOTAL = 1000;
+const m = await import('./muestrario.mjs'), {CATALOGO, VEHICULOS, CUANTOS, ANOTADOS, geometriaDe, notaCompleta, pinturaDeTipo} = m, {MEZCLA, MEZCLA_AVENIDA} = await import('./catalogo-carros.js'), {tipoEnVia, soloCentral, esPesado, esMoto, enUso, MOTOS, motoAlAzar} = await import('./catalogo-vehiculos.js'), {huella} = await import('./huella.mjs');
+const ids = m.todos(), propios = ids.filter(id => !CATALOGO[id]?.taxi), dato = m.datoDe, {cobertura, frecuencia, ultimoAño, HASTA} = await import('./mas-vistos.mjs');
 
 // ── Cuántos y con qué referencia ──
-assert.equal(propios.length, TOTAL, 'Diseños: ' + propios.length); assert.equal(ANOTADOS.carros, CUANTOS.base + CUANTOS.clasicos + CUANTOS.recientes, 'Cada auto lleva su nota en el código'); assert.equal(ANOTADOS.vehiculos, Object.keys(VEHICULOS).length, 'Cada micro, moto y camión lleva su nota en el código');
+const autosHoy = CUANTOS.base + CUANTOS.clasicos + CUANTOS.recientes + CUANTOS.modernos; assert.equal(propios.length, autosHoy + Object.keys(VEHICULOS).length, 'Diseños: ' + propios.length); assert(propios.length >= 950); assert.equal(ANOTADOS.carros, autosHoy, 'Cada auto lleva su nota en el código'); assert.equal(ANOTADOS.vehiculos, Object.keys(VEHICULOS).length, 'Cada micro, moto y camión lleva su nota en el código');
 const lista = new Map(fs.readFileSync(path.join(aqui, 'AUTOS_DE_REFERENCIA.md'), 'utf8').split('\n').map(r => r.split('|').map(x => x.trim())).filter(r => r.length > 5 && dato(r[1])).map(r => [r[1], r])), AÑOS = /(\b(19|20)\d\d\b|años (treinta|cuarenta|cincuenta|sesenta|setenta|ochenta|noventa|dos mil))/, vistas = new Map();
 for (const id of ids) {
   const nota = notaCompleta(id), r = lista.get(id); assert(nota && nota.length > 8 && AÑOS.test(nota) && /^\S+ \S/.test(nota.split(/,| \(/)[0].trim()), `${id} no dice marca, modelo y años del vehículo original: ${nota}`);
   assert(r && r[2] === dato(id).nombre && `${r[3]}, ${r[4]}` === m.notaDe(id).join(', '), `AUTOS_DE_REFERENCIA.md no coincide en ${id}; corre: node carros/referencias.mjs`);
   if (!CATALOGO[id]?.taxi) { assert(!vistas.has(nota), `${id} y ${vistas.get(nota)} dicen inspirarse en el mismo vehículo: ${nota}`); vistas.set(nota, id); } }
 assert.equal(lista.size, ids.length, 'La lista de referencia trae renglones de más');
+
+// ── Las listas de los más vistos ── cada modelo de cada renglón tiene su diseño, los hechos con fotos dicen cuáles se miraron y frecuencia.js está al día.
+const cubren = cobertura(), sinHacer = cubren.filter(r => r.lugar <= HASTA).flatMap(r => r.modelos.filter(x => !x.disenos.length).map(x => `${r.lugar} ${x.nombre}`)); assert.equal(cubren.length, 399); assert.equal(sinHacer.length, 0, 'Faltan de la lista: ' + sinHacer.join(', ')); assert.equal(fs.readFileSync(path.join(aqui, 'frecuencia.js'), 'utf8'), frecuencia(), 'frecuencia.js no está al día: node carros/mas-vistos.mjs');
+for (const r of fs.readFileSync(path.join(aqui, 'autos-modernos.js'), 'utf8').split('\n').filter(r => /^ {2}'/.test(r))) assert(/ \| [^|]+\.(jpe?g|png|JPG)/.test(r), 'Falta la foto consultada: ' + r.slice(-120));
 
 // ── Sin marcas fuera de los comentarios ──
 const MARCAS = new RegExp('\\b(' + [...new Set([...vistas.keys()].map(n => n.split(' ')[0].toLowerCase().replace(/[^a-záéíóúëö-]/g, '')))].filter(p => p.length > 2 && !['camión', 'trolebús', 'autobús', 'microbús', 'metrobús', 'foráneo', 'rural', 'ram', 'transporte', 'pierce', 'man', 'eagle', 'triumph'].includes(p)).join('|') + '|vocho|tsuru|kenworth|marcopolo|turib[uú]s|combi t1|mustang|impala|datsun)\\b', 'i');
@@ -50,10 +54,11 @@ const cerca = []; for (let i = 0; i < F.length; i++) for (let j = i + 1; j < F.l
 if (process.env.PARECIDOS) for (const [d, a, b] of cerca.slice(0, +process.env.PARECIDOS)) console.log(d.toFixed(2), a, notaCompleta(a), '|', b, notaCompleta(b));
 const LIMITE = .62, iguales = cerca.filter(c => c[0] < LIMITE && !(originales[c[1]] && originales[c[2]])); assert.equal(iguales.length, 0, 'Diseños casi iguales: ' + iguales.map(c => c.join(' ')).join('; '));
 
-// ── Qué circula ── clásicos seguidos, sin tapar a los de hoy; lo pesado y lo largo sólo por la avenida grande.
+// ── Qué circula ── dominan los autos de hoy y los de la lista; los anteriores a 1970 casi no salen; lo pesado y lo largo sólo por la avenida grande.
 for (const x of [MEZCLA, MEZCLA_AVENIDA]) assert(Math.abs(x.reduce((s, p) => s + p[1], 0) - 1) < 1e-9 && Math.max(...x.map(p => p[1])) < .08, 'Ningún diseño domina la calle');
-const cuenta = {}; for (const via of ['central', 'avenida', 'calle']) { let c = 0, hoy = 0, otros = 0; const N = 20000; for (let i = 0; i < N; i++) { const t = tipoEnVia((i + .5) / N, via); assert(dato(t), 'No existe ' + t); if (via !== 'central') assert(!soloCentral(t) && !esPesado(t), `${t} no debe circular por ${via}`); if (via === 'calle') assert(CATALOGO[t], `${t} no debe circular por una calle`); if (!CATALOGO[t]) otros++; else if (esClasico(t) || /^tz/.test(t)) c++; else hoy++; } cuenta[via] = {clasicos: +(c / (c + hoy)).toFixed(2), otros: +(otros / N).toFixed(2)}; assert(c / (c + hoy) > .25 && c / (c + hoy) < .5, 'Clásicos en ' + via + ': ' + c / (c + hoy)); }
-for (let i = 0; i < 500; i++) assert(esMoto(motoAlAzar(i / 500))); assert(enUso().length < 200, 'Cada visita usa un grupo, no los mil'); for (const id of ['v01', 'v02']) assert(enUso().includes(id), 'Los micros de las fotos siempre salen');
+const año = new Map(ids.map(id => [id, ultimoAño(notaCompleta(id))])), enLista = new Set(cubren.flatMap(r => r.modelos.flatMap(x => x.disenos))), cuenta = {}; for (const via of ['central', 'avenida', 'calle']) { const c = {hoy: 0, noventas: 0, setentas: 0, antiguos: 0, deLista: 0}; let otros = 0; const N = 20000; for (let i = 0; i < N; i++) { const t = tipoEnVia((i + .5) / N, via); assert(dato(t), 'No existe ' + t); if (via !== 'central') assert(!soloCentral(t) && !esPesado(t), `${t} no debe circular por ${via}`); if (via === 'calle') assert(CATALOGO[t], `${t} no debe circular por una calle`); if (!CATALOGO[t]) { otros++; continue; } const y = año.get(t); c[y >= 2004 ? 'hoy' : y >= 1990 ? 'noventas' : y >= 1970 ? 'setentas' : 'antiguos']++; if (enLista.has(CATALOGO[t].de ?? t)) c.deLista++; }
+  const n = N - otros; cuenta[via] = Object.fromEntries([...Object.entries(c).map(([k, v]) => [k, +(v / n).toFixed(3)]), ['otros', +(otros / N).toFixed(2)]]); assert(c.hoy / n > .8 && c.antiguos / n < .01 && c.setentas / n < .08 && c.deLista / n > .75, 'Dominan los de hoy en ' + via + ': ' + JSON.stringify(cuenta[via])); }
+for (let i = 0; i < 500; i++) assert(esMoto(motoAlAzar(i / 500))); assert(enUso().length < 200, 'Cada visita usa un grupo, no todos'); for (const id of ['v01', 'v02']) assert(enUso().includes(id), 'Los micros de las fotos siempre salen');
 const {escoger} = await import('./flotilla.js'), salidos = new Set(), todosW = propios.filter(id => CATALOGO[id]).map(id => [id, 1]); for (let s = 1; s < 80; s++) for (const [id] of escoger(todosW, 130, 1, s)) salidos.add(id); assert(salidos.size > todosW.length * .97, 'Con las visitas van saliendo todos');
 
 // ── Una sola fuente ── la huella dice si alguien cambió la carpeta sin actualizarla, y compara con la copia del otro proyecto.

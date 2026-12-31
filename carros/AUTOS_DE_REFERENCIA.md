@@ -1,8 +1,43 @@
 # En qué vehículo real se inspira cada diseño
 
-Son **1000 diseños**, cada uno de un vehículo distinto (otra marca, otro modelo, otra generación u otra carrocería; cambiar de color no cuenta). Es sólo una nota de trabajo: las formas son propias, hechas con medidas y proporciones generales, y en el mapa no aparece ninguna marca, emblema ni nombre comercial.
+Son **994 diseños**, cada uno de un vehículo distinto (otra marca, otro modelo, otra generación u otra carrocería; cambiar de color no cuenta). Es sólo una nota de trabajo: las formas son propias, hechas con medidas y proporciones generales, y en el mapa no aparece ninguna marca, emblema ni nombre comercial.
 
 Esta lista sale de los comentarios del código con `node carros/referencias.mjs`; no la edites a mano. «probable» marca los 20 casos en que no se pudo confirmar la versión, la carrocería o los años: d470, d656, d716, v01, v02, v17, v25, v54, v55, v57, v59, v60, v63, v71, v84, v85, v92, v125, v154, v183. Medidas y años son aproximados en todos.
+
+## Dibujados viendo fotos reales (28)
+
+Las fotos sólo se miraron para sacar rasgos (silueta, faros, parrilla, calaveras): no se calcaron ni están en el proyecto.
+
+| Clave | Nombre en el código | Vehículo original en que se inspira | Años | Fotos consultadas |
+|---|---|---|---|---|
+| d812 | Sedán de 2025 · 812 | Kia K4 | desde 2025 | [foto](https://commons.wikimedia.org/wiki/File:Kia_K4_LXS_CL4_Aurora_Black_Pearl_Test_Vehicle_%2817%29.jpg), [foto](https://commons.wikimedia.org/wiki/File:2025_Kia_K4_EX_Sedan_%28blue%29_rear_left.jpg) |
+| d813 | Camioneta de 2024 · 813 | Kia Sonet | desde 2024 | [foto](https://commons.wikimedia.org/wiki/File:2024_Kia_Sonet_Zenith_%28Colombia%29_front_view.png), [foto](https://commons.wikimedia.org/wiki/File:2024_Kia_Sonet_Zenith_%28Colombia%29_rear_view_01.png) |
+| d814 | Minivan de 2020 · 814 | Mitsubishi Xpander | desde 2019 | [foto](https://commons.wikimedia.org/wiki/File:2020_Mitsubishi_Xpander_Ultimate_1.5_%28Indonesia%29_front_view.jpg), [foto](https://commons.wikimedia.org/wiki/File:2022_Mitsubishi_Xpander_Exceed_%28rear%29.jpg) |
+| d815 | Camioneta de 2010 · 815 | Dodge Journey | 2009 a 2020 | [foto](https://commons.wikimedia.org/wiki/File:2010_Dodge_Journey_RT_CRD_2.0_Front.jpg), [foto](https://commons.wikimedia.org/wiki/File:2010_Dodge_Journey_RT_CRD_2.0_Rear.jpg) |
+| d816 | Camioneta de 2022 · 816 | Dodge Journey | desde 2022 (hermana de la GAC GS5) | [foto](https://commons.wikimedia.org/wiki/File:2019_GAC_Trumpchi_GS5_%28front%29.jpg), [foto](https://commons.wikimedia.org/wiki/File:2019_GAC_Trumpchi_GS5_%28rear%29.jpg) |
+| d817 | Camioneta de 2008 · 817 | Jeep Compass | 2007 a 2016 | [foto](https://commons.wikimedia.org/wiki/File:2007_Jeep_Compass_--_NHTSA_01.jpg), [foto](https://commons.wikimedia.org/wiki/File:2007_Jeep_Compass_Limited_in_Marine_Blue_Pearlcoat,_rear_right,_07-02-2026.jpg) |
+| d818 | Camioneta de 2018 · 818 | Jeep Compass | desde 2017 | [foto](https://commons.wikimedia.org/wiki/File:2018_Jeep_Compass_Latitude_2.4L_front_4.20.19.jpg), [foto](https://commons.wikimedia.org/wiki/File:2019_Jeep_Compass_Limited_2.4L,_rear_7.6.19.jpg) |
+| d819 | Camioneta de 2023 · 819 | Volkswagen Taigun | desde 2023 | [foto](https://commons.wikimedia.org/wiki/File:2021_Volkswagen_Taigun_1.5_TSI_GT_%28India%29_front_view_01.png), [foto](https://commons.wikimedia.org/wiki/File:2021_Volkswagen_Taigun_1.5_TSI_GT_%28India%29_rear_view.png) |
+| d820 | Camioneta de 2021 · 820 | Volkswagen Cross Sport | desde 2020 | [foto](https://commons.wikimedia.org/wiki/File:2020_Volkswagen_Atlas_Cross_Sport,_front_10.1.20.jpg), [foto](https://commons.wikimedia.org/wiki/File:2020_Volkswagen_Atlas_Cross_Sport,_rear_10.1.20.jpg) |
+| d821 | Minivan de 2020 · 821 | Peugeot Rifter | desde 2019 | [foto](https://commons.wikimedia.org/wiki/File:Peugeot_Rifter_Allure_%282019%29_%2853983365392%29.jpg), [foto](https://commons.wikimedia.org/wiki/File:Peugeot_RIFTER_LONG_GT_%283DA-K9PYH01L%29_rear.jpg) |
+| d822 | Auto de cinco puertas de 2017 · 822 | Suzuki Baleno | 2016 a 2021 | [foto](https://commons.wikimedia.org/wiki/File:2017_Suzuki_Baleno_SZ3_Dualjet_1.2_Front.jpg), [foto](https://commons.wikimedia.org/wiki/File:2017_Suzuki_Baleno_SZ3_Dualjet_1.2_Rear.jpg) |
+| d823 | Camioneta de 2024 · 823 | Suzuki Fronx | desde 2023 | [foto](https://commons.wikimedia.org/wiki/File:Suzuki_Fronx_%28front%29.jpg), [foto](https://commons.wikimedia.org/wiki/File:Suzuki_Fronx_%28rear%29.jpg) |
+| d824 | Sedán de 2016 · 824 | Geely Emgrand | 2014 a 2021 | [foto](https://commons.wikimedia.org/wiki/File:Emgrand_EC7_Sanming_01_2022-08-11.jpg), [foto](https://commons.wikimedia.org/wiki/File:Geely_Emgrand_-_Front_View.jpg) |
+| d825 | Sedán de 2023 · 825 | Geely Emgrand | desde 2023 | [foto](https://commons.wikimedia.org/wiki/File:Geely_Emgrand_2023_%285%29.jpg), [foto](https://commons.wikimedia.org/wiki/File:Geely_Emgrand_IV_rear_quarter.jpg) |
+| d826 | Pickup de 2018 · 826 | JAC Frison T6 | desde 2017 | [foto](https://commons.wikimedia.org/wiki/File:2018_JAC_Shuailing_T6,_front_8.7.18.jpg), [foto](https://commons.wikimedia.org/wiki/File:2017_JAC_Shuailing_T6,_front_8.11.18.jpg) |
+| d827 | Pickup de 2021 · 827 | JAC Frison T8 | desde 2020 | [foto](https://commons.wikimedia.org/wiki/File:JAC_Shuailing_T8_IMG001.jpg) |
+| d828 | Auto de cinco puertas de 2014 · 828 | MG 3 | 2013 a 2023 | [foto](https://commons.wikimedia.org/wiki/File:2015_MG_3_Style_VTi-Tech_1.5_Front.jpg), [foto](https://commons.wikimedia.org/wiki/File:2015_MG_3_Style_VTi-Tech_1.5_Rear.jpg) |
+| d829 | Auto de cinco puertas de 2024 · 829 | MG 3 | desde 2024 | [foto](https://commons.wikimedia.org/wiki/File:2025_MG_MG3_Excite_front.jpg), [foto](https://commons.wikimedia.org/wiki/File:2025_MG_MG3_Excite_rear.jpg) |
+| d830 | Camioneta de 2023 · 830 | Haval Jolion | desde 2023 | [foto](https://commons.wikimedia.org/wiki/File:2020_Great_Wall_Haval_Jolion_%28front%29.jpg), [foto](https://commons.wikimedia.org/wiki/File:Parked_Haval_Jolion_rear.jpg) |
+| d831 | Camioneta de 2023 · 831 | Changan CS55 Plus | desde 2022 | [foto](https://commons.wikimedia.org/wiki/File:2023_Changan_CS55_Plus_red_front.jpg), [foto](https://commons.wikimedia.org/wiki/File:Moscow,_Changan_CS55plus,_Aug_2025_01.jpg) |
+| d832 | Auto de cinco puertas de 2024 · 832 | BYD Dolphin Mini | desde 2024 | [foto](https://commons.wikimedia.org/wiki/File:2023_BYD_Seagull_%28front%29.jpg), [foto](https://commons.wikimedia.org/wiki/File:BYD_Seagull_EV_Sprout_Green_-_rear.jpg) |
+| d833 | Camioneta de 2024 · 833 | BYD Song Plus | desde 2023 | [foto](https://commons.wikimedia.org/wiki/File:2023_BYD_Song_Plus_DM-i_%28front%29.jpg), [foto](https://commons.wikimedia.org/wiki/File:BYD_Song_Plus_EV_Champion_Edition_002.jpg) |
+| d834 | Camioneta de 2024 · 834 | BYD Song Pro | desde 2024 | [foto](https://commons.wikimedia.org/wiki/File:BYD_Song_Pro_DM-i_facelift_007.jpg), [foto](https://commons.wikimedia.org/wiki/File:2022_BYD_Song_Pro_DM-i_%28front%29.jpg) |
+| d835 | Camioneta de 2022 · 835 | Chirey Tiggo 2 Pro | desde 2022 (hermana de la Tiggo 3x) | [foto](https://commons.wikimedia.org/wiki/File:Chery_Tiggo_3x_Plus_001.jpg), [foto](https://commons.wikimedia.org/wiki/File:Chery_Tiggo_3X_Plus_Shishi_02_2022-05-25.jpg) |
+| d836 | Camioneta de 2023 · 836 | Chirey Tiggo 4 Pro | desde 2022 | [foto](https://commons.wikimedia.org/wiki/File:Chery_Tiggo_4_Pro_1.5T_Elite_%282022%29_%2852722209894%29.jpg), [foto](https://commons.wikimedia.org/wiki/File:2024_Chery_Tiggo_4_rear_view.png) |
+| d837 | Sedán de 2021 · 837 | Changan Alsvin | desde 2020 | [foto](https://commons.wikimedia.org/wiki/File:Changan_Alsvin_%E2%80%94_Front.jpg), [foto](https://commons.wikimedia.org/wiki/File:2023_Changan_Alsvin_silver_rear.jpg) |
+| d838 | Auto de cinco puertas de 2018 · 838 | Fiat Mobi | desde 2016 | [foto](https://commons.wikimedia.org/wiki/File:Fiat_Mobi,_Mexico.jpg), [foto](https://commons.wikimedia.org/wiki/File:Fiat_Mobi_Trekking_1.0_2021_in_Montevideo_%28back%29.jpg) |
+| d839 | Pickup de 2018 · 839 | RAM 1200 | 2017 a 2024 (hermana de la L200) | [foto](https://commons.wikimedia.org/wiki/File:RAM_1200_pick-up.jpg), [foto](https://commons.wikimedia.org/wiki/File:2017_Fiat_Fullback_LX_4X4_Automatic_2.4_Rear.jpg) |
 
 ## Autos y camionetas que ya estaban (220)
 
@@ -229,7 +264,7 @@ Esta lista sale de los comentarios del código con `node carros/referencias.mjs`
 | d219 | Van americana de techo alto | Ford Transit | desde 2014 |
 | d220 | Van americana de cofre largo | Ford Econoline | 1992 a 2014 |
 
-## Clásicos (508)
+## Clásicos (474)
 
 | Clave | Nombre en el código | Vehículo original en que se inspira | Años |
 |---|---|---|---|
@@ -285,7 +320,6 @@ Esta lista sale de los comentarios del código con `node carros/referencias.mjs`
 | d270 | Sedán de 1950 · 270 | Chevrolet Bel Air | 1953 y 1954 |
 | d271 | Sedán de 1950 · 271 | Plymouth Cranbrook | 1951 a 1953 |
 | d272 | Sedán de 1950 · 272 | Dodge Coronet | 1949 a 1952 |
-| d273 | Sedán de 1950 · 273 | Buick Special | 1950 a 1953 |
 | d274 | Sedán de 1951 · 274 | Studebaker Champion | 1950 y 1951 |
 | d275 | Sedán de 1950 · 275 | Hudson Commodore | 1948 a 1952 |
 | d276 | Sedán de 1950 · 276 | Nash Ambassador Airflyte | 1949 a 1951 |
@@ -293,11 +327,9 @@ Esta lista sale de los comentarios del código con `node carros/referencias.mjs`
 | d278 | Sedán de 1950 · 278 | Lincoln Cosmopolitan | 1949 a 1951 |
 | d279 | Sedán de 1950 · 279 | Mercury Eight | 1949 a 1951 |
 | d280 | Sedán de 1955 · 280 | Chevrolet Bel Air | 1955 |
-| d281 | Sedán de 1955 · 281 | Chevrolet 210 | 1956 |
 | d282 | Sedán de 1955 · 282 | Chevrolet Bel Air | 1957 |
 | d283 | Sedán de 1955 · 283 | Ford Fairlane | 1955 y 1956 |
 | d284 | Sedán de 1955 · 284 | Ford Fairlane 500 | 1957 |
-| d285 | Sedán de 1959 · 285 | Ford Fairlane 500 | 1958 |
 | d286 | Sedán de 1955 · 286 | Plymouth Belvedere | 1955 y 1956 |
 | d287 | Sedán de 1959 · 287 | Plymouth Belvedere y Savoy | 1957 y 1958 |
 | d288 | Sedán de 1955 · 288 | Dodge Coronet y Royal | 1955 y 1956 |
@@ -349,12 +381,9 @@ Esta lista sale de los comentarios del código con `node carros/referencias.mjs`
 | d334 | Auto de cinco puertas de 1958 · 334 | Fiat 600 | 1955 a 1969 |
 | d335 | Sedán de 1962 · 335 | Chevrolet Bel Air y Biscayne | 1961 y 1962 |
 | d336 | Sedán de 1962 · 336 | Chevrolet Impala | 1963 |
-| d337 | Sedán de 1964 · 337 | Chevrolet Bel Air | 1964 |
 | d338 | Sedán de 1965 · 338 | Chevrolet Impala | 1965 |
 | d339 | Sedán de 1967 · 339 | Chevrolet Biscayne | 1966 y 1967 |
 | d340 | Sedán de 1968 · 340 | Chevrolet Caprice | 1968 |
-| d341 | Sedán de 1962 · 341 | Ford Galaxie 500 | 1961 y 1962 |
-| d342 | Sedán de 1964 · 342 | Ford Galaxie 500 | 1963 y 1964 |
 | d343 | Sedán de 1966 · 343 | Ford Galaxie 500 | 1965 y 1966 |
 | d344 | Sedán de 1968 · 344 | Ford Galaxie 500 y LTD | 1967 y 1968 |
 | d345 | Sedán de 1962 · 345 | Dodge Dart y Polara | 1961 y 1962 |
@@ -364,7 +393,6 @@ Esta lista sale de los comentarios del código con `node carros/referencias.mjs`
 | d349 | Sedán de 1966 · 349 | Chrysler Newport y New Yorker | 1965 y 1966 |
 | d350 | Sedán de 1962 · 350 | Pontiac Catalina | 1961 y 1962 |
 | d351 | Sedán de 1965 · 351 | Pontiac Catalina y Parisienne | 1965 y 1966 |
-| d352 | Sedán de 1966 · 352 | Buick LeSabre | 1965 a 1968 |
 | d353 | Sedán de 1962 · 353 | Oldsmobile Dynamic 88 | 1961 a 1964 |
 | d354 | Sedán de 1962 · 354 | Cadillac Sedan de Ville | 1961 a 1964 |
 | d355 | Sedán de 1966 · 355 | Cadillac Sedan de Ville | 1965 a 1968 |
@@ -372,24 +400,18 @@ Esta lista sale de los comentarios del código con `node carros/referencias.mjs`
 | d357 | Sedán de 1962 · 357 | Rambler Classic | 1963 a 1966 |
 | d358 | Sedán de 1964 · 358 | Rambler American | 1964 a 1969 |
 | d359 | Sedán de 1961 · 359 | Rambler American | 1961 a 1963 |
-| d360 | Sedán de 1962 · 360 | Ford Falcon | 1960 a 1963 |
 | d361 | Sedán de 1964 · 361 | Ford Falcon | 1964 y 1965 |
 | d362 | Sedán de 1967 · 362 | Ford Falcon | 1966 a 1970 |
 | d363 | Sedán de 1961 · 363 | Plymouth Valiant V-200 | 1960 a 1962 |
 | d364 | Sedán de 1964 · 364 | Chrysler Valiant V200 | 1963 a 1966 |
-| d365 | Sedán de 1968 · 365 | Chrysler Valiant V200 | 1967 a 1969 |
 | d366 | Sedán de 1964 · 366 | Dodge Dart | 1963 a 1966 |
-| d367 | Sedán de 1968 · 367 | Dodge Dart | 1967 a 1969 |
 | d368 | Sedán de 1962 · 368 | Chevrolet Corvair | 1960 a 1964 |
 | d369 | Sedán de 1963 · 369 | Chevrolet Chevy II 100 y 300 | 1962 a 1965 |
 | d370 | Sedán de 1966 · 370 | Chevrolet Chevelle Malibu | 1964 y 1965 |
 | d371 | Sedán de 1967 · 371 | Chevrolet Chevelle Malibu | 1966 y 1967 |
 | d372 | Sedán de 1969 · 372 | Chevrolet Chevelle Malibu | 1968 a 1970 |
-| d373 | Sedán de 1966 · 373 | Ford Fairlane 500 | 1966 y 1967 |
 | d374 | Sedán de 1962 · 374 | Ford Fairlane | 1962 a 1965 |
 | d375 | Sedán de 1966 · 375 | Dodge Coronet | 1965 a 1967 |
-| d376 | Sedán de 1969 · 376 | Dodge Coronet | 1968 a 1970 |
-| d377 | Sedán de 1966 · 377 | Rambler Rebel y Classic | 1967 a 1970 |
 | d378 | Sedán de 1963 · 378 | Pontiac Tempest | 1961 a 1963 |
 | d379 | Cupé de 1963 · 379 | Chevrolet Impala SS | 1961 a 1964 |
 | d380 | Cupé de 1966 · 380 | Chevrolet Impala de techo rápido | 1965 a 1968 |
@@ -434,24 +456,19 @@ Esta lista sale de los comentarios del código con `node carros/referencias.mjs`
 | d419 | Sedán de 1969 · 419 | Datsun Bluebird 510 | 1968 a 1973 |
 | d420 | Sedán de 1967 · 420 | Datsun Sunny B10 | 1966 a 1970 |
 | d421 | Sedán de 1965 · 421 | Fiat 124 | 1966 a 1974 |
-| d422 | Sedán de 1965 · 422 | Fiat 1500 y 1300 | 1961 a 1967 |
 | d423 | Sedán de 1964 · 423 | Opel Rekord A y B | 1963 a 1966 |
 | d424 | Sedán de 1968 · 424 | Opel Rekord C | 1967 a 1971 |
 | d425 | Sedán de 1968 · 425 | Opel Kadett B | 1965 a 1973 |
-| d426 | Sedán de 1967 · 426 | Opel Kapitän | 1964 a 1968 |
 | d427 | Sedán de 1963 · 427 | Mercedes-Benz 190 y 220 «Fintail» | 1959 a 1968 |
 | d428 | Sedán de 1967 · 428 | Mercedes-Benz 250 S W108 | 1965 a 1972 |
 | d429 | Sedán de 1970 · 429 | Mercedes-Benz 200 a 280 W114 y W115 | 1968 a 1976 |
-| d430 | Sedán de 1965 · 430 | BMW 1500 a 2000 | 1962 a 1972 |
 | d431 | Sedán de 1969 · 431 | BMW 1602 y 2002 | 1966 a 1977 |
 | d432 | Sedán de 1965 · 432 | Peugeot 404 | 1960 a 1975 |
-| d433 | Sedán de 1965 · 433 | Ford Cortina Mk I | 1962 a 1966 |
 | d434 | Sedán de 1968 · 434 | Ford Cortina Mk II | 1966 a 1970 |
 | d435 | Sedán de 1965 · 435 | Alfa Romeo Giulia | 1962 a 1978 |
 | d436 | Sedán de 1963 · 436 | Simca 1000 | 1961 a 1978 |
 | d437 | Sedán de 1968 · 437 | Toyota Crown S50 | 1967 a 1971 |
 | d438 | Sedán de 1969 · 438 | Toyota Corolla E10 | 1966 a 1970 |
-| d439 | Sedán de 1966 · 439 | Toyota Corona T40 | 1964 a 1970 |
 | d440 | Sedán de 1967 · 440 | Volkswagen 1600 Fastback | 1965 a 1973 |
 | d441 | Sedán de 1964 · 441 | Volkswagen 1500 Notchback | 1961 a 1969 |
 | d442 | Auto de cinco puertas de 1962 · 442 | Austin y Morris Mini | 1959 a 1969 |
@@ -489,13 +506,10 @@ Esta lista sale de los comentarios del código con `node carros/referencias.mjs`
 | d474 | Sedán de 1970 · 474 | Ford LTD | 1969 y 1970 |
 | d475 | Sedán de 1972 · 475 | Ford Galaxie 500 | 1971 a 1973 |
 | d476 | Sedán de 1975 · 476 | Ford LTD | 1974 a 1978 |
-| d477 | Sedán de 1970 · 477 | Dodge Monaco | 1969 a 1973 |
 | d478 | Sedán de 1976 · 478 | Dodge Royal Monaco | 1974 a 1977 |
-| d479 | Sedán de 1970 · 479 | Plymouth Fury III | 1969 a 1973 |
 | d480 | Sedán de 1975 · 480 | Chrysler New Yorker Brougham | 1974 a 1978 |
 | d481 | Sedán de 1975 · 481 | Cadillac Sedan de Ville | 1971 a 1976 |
 | d482 | Sedán de 1976 · 482 | Lincoln Continental Town Car | 1975 a 1979 |
-| d483 | Sedán de 1974 · 483 | Buick LeSabre | 1971 a 1976 |
 | d484 | Sedán de 1978 · 484 | Chevrolet Caprice Classic | 1977 a 1990 |
 | d485 | Sedán de 1981 · 485 | Ford LTD y Crown Victoria | 1979 a 1991 |
 | d486 | Sedán de 1986 · 486 | Ford y Mercury Grand Marquis | 1983 a 1991 |
@@ -510,18 +524,15 @@ Esta lista sale de los comentarios del código con `node carros/referencias.mjs`
 | d495 | Sedán de 1971 · 495 | Dodge Dart | 1970 a 1973 |
 | d496 | Sedán de 1975 · 496 | Dodge Dart y Valiant Volaré | 1974 a 1976 |
 | d497 | Sedán de 1970 · 497 | Chrysler Valiant Acapulco | 1970 a 1973 |
-| d498 | Sedán de 1977 · 498 | Valiant Volaré de carrocería F | 1976 a 1980 |
 | d499 | Sedán de 1980 · 499 | Chrysler LeBaron y Dodge Diplomat | 1977 a 1989 |
 | d500 | Sedán de 1981 · 500 | Dodge Dart de carrocería M | 1980 a 1982 |
 | d501 | Sedán de 1973 · 501 | Ford Maverick de cuatro puertas | 1971 a 1977 |
 | d502 | Sedán de 1973 · 502 | Ford Gran Torino | 1972 a 1976 |
-| d503 | Sedán de 1976 · 503 | Ford Granada | 1975 a 1980 |
 | d504 | Sedán de 1980 · 504 | Ford Fairmont | 1978 a 1983 |
 | d505 | Sedán de 1982 · 505 | Ford Elite II | 1981 a 1983 |
 | d506 | Sedán de 1972 · 506 | AMC Hornet y VAM American | 1970 a 1977 |
 | d507 | Sedán de 1980 · 507 | AMC Concord y VAM American | 1978 a 1983 |
 | d508 | Sedán de 1974 · 508 | AMC Matador y VAM Classic | 1971 a 1977 |
-| d509 | Cupé de 1971 · 509 | Dodge Dart Swinger | 1970 a 1973 |
 | d510 | Cupé de 1971 · 510 | Valiant Duster y Super Bee | 1970 a 1976 |
 | d511 | Cupé de 1972 · 511 | Dodge Charger | 1971 a 1974 |
 | d512 | Cupé de 1970 · 512 | Dodge Challenger | 1970 a 1974 |
@@ -541,7 +552,6 @@ Esta lista sale de los comentarios del código con `node carros/referencias.mjs`
 | d526 | Cupé de 1974 · 526 | AMC Matador Coupé y VAM Classic AMX | 1974 a 1978 |
 | d527 | Cupé de 1976 · 527 | Chrysler Cordoba | 1975 a 1979 |
 | d528 | Cupé de 1978 · 528 | Ford Thunderbird | 1977 a 1979 |
-| d529 | Cupé de 1977 · 529 | Mercury Cougar XR-7 | 1974 a 1979 |
 | d530 | Cupé de 1977 · 530 | Lincoln Continental Mark V | 1972 a 1979 |
 | d531 | Cupé de 1978 · 531 | Cadillac Eldorado | 1971 a 1978 |
 | d532 | Cupé de 1981 · 532 | Chevrolet Monte Carlo | 1978 a 1988 |
@@ -555,7 +565,6 @@ Esta lista sale de los comentarios del código con `node carros/referencias.mjs`
 | d540 | Cupé de 1973 · 540 | Chevrolet Vega | 1971 a 1977 |
 | d541 | Auto de cinco puertas de 1975 · 541 | Renault 5 | 1972 a 1984 |
 | d542 | Auto de cinco puertas de 1978 · 542 | Volkswagen Brasilia | 1974 a 1982 |
-| d543 | Auto de cinco puertas de 1975 · 543 | Chevrolet Chevette de tres puertas | 1976 a 1987 |
 | d544 | Auto de cinco puertas de 1977 · 544 | Ford Fiesta Mk I | 1976 a 1983 |
 | d545 | Auto de cinco puertas de 1976 · 545 | Datsun Cherry F-II | 1974 a 1978 |
 | d546 | Auto de cinco puertas de 1980 · 546 | Datsun Samurai (A10 hatchback) | 1978 a 1983 |
@@ -574,15 +583,12 @@ Esta lista sale de los comentarios del código con `node carros/referencias.mjs`
 | d559 | Auto de cinco puertas de 1986 · 559 | Renault Encore | 1984 a 1987 |
 | d560 | Cupé de 1977 · 560 | Renault 17 | 1971 a 1979 |
 | d561 | Sedán de 1973 · 561 | Opel Rekord D | 1972 a 1977 |
-| d562 | Sedán de 1976 · 562 | Opel Kadett C | 1973 a 1979 |
-| d563 | Sedán de 1972 · 563 | Opel Ascona A | 1970 a 1975 |
 | d564 | Cupé de 1973 · 564 | Opel Manta A | 1970 a 1975 |
 | d565 | Sedán de 1975 · 565 | Volkswagen Passat B1 | 1973 a 1981 |
 | d566 | Sedán de 1971 · 566 | Volkswagen 411 y 412 | 1968 a 1974 |
 | d567 | Convertible de 1975 · 567 | Volkswagen Safari | 1970 a 1980 |
 | d568 | Sedán de 1974 · 568 | Fiat 128 | 1969 a 1985 |
 | d569 | Sedán de 1977 · 569 | Ford Cortina y Taunus | 1976 a 1982 |
-| d570 | Sedán de 1971 · 570 | Ford Escort Mk I | 1968 a 1974 |
 | d571 | Cupé de 1971 · 571 | Ford Capri | 1969 a 1974 |
 | d572 | Sedán de 1973 · 572 | Toyota Corolla E20 | 1970 a 1978 |
 | d573 | Cupé de 1973 · 573 | Toyota Celica A20 | 1970 a 1977 |
@@ -595,7 +601,6 @@ Esta lista sale de los comentarios del código con `node carros/referencias.mjs`
 | d580 | Sedán de 1990 · 580 | Mercedes-Benz 300 E W124 | 1984 a 1996 |
 | d581 | Sedán de 1979 · 581 | BMW 320i E21 | 1975 a 1983 |
 | d582 | Sedán de 1982 · 582 | BMW 528i E28 | 1981 a 1988 |
-| d583 | Sedán de 1982 · 583 | Audi 80 y 4000 B2 | 1978 a 1986 |
 | d584 | Sedán de 1986 · 584 | Audi 100 y 5000 | 1982 a 1991 |
 | d585 | Sedán de 1978 · 585 | Volvo 244 | 1974 a 1993 |
 | d586 | Sedán de 1985 · 586 | Volvo 740 y 760 | 1982 a 1992 |
@@ -604,7 +609,6 @@ Esta lista sale de los comentarios del código con `node carros/referencias.mjs`
 | d589 | Sedán de 1982 · 589 | Jaguar XJ6 | 1968 a 1992 |
 | d590 | Sedán de 1972 · 590 | Rolls-Royce Silver Shadow | 1965 a 1980 |
 | d591 | Sedán de 1982 · 591 | Dodge Dart K y Valiant Volaré K | 1982 a 1988 |
-| d592 | Sedán de 1986 · 592 | Dodge Dart E y Dodge 600 | 1983 a 1988 |
 | d593 | Sedán de 1985 · 593 | Chrysler LeBaron K | 1982 a 1988 |
 | d594 | Sedán de 1987 · 594 | Chrysler New Yorker | 1983 a 1988 |
 | d595 | Sedán de 1989 · 595 | Chrysler Shadow | 1987 a 1994 |
@@ -615,7 +619,6 @@ Esta lista sale de los comentarios del código con `node carros/referencias.mjs`
 | d600 | Sedán de 1985 · 600 | Chevrolet Celebrity | 1982 a 1990 |
 | d601 | Sedán de 1988 · 601 | Buick Century | 1982 a 1996 |
 | d602 | Sedán de 1990 · 602 | Oldsmobile Cutlass Ciera | 1982 a 1996 |
-| d603 | Sedán de 1989 · 603 | Pontiac Sunbird | 1984 a 1994 |
 | d604 | Sedán de 1992 · 604 | Pontiac Grand Am | 1992 a 1998 |
 | d605 | Sedán de 1991 · 605 | Chevrolet Lumina | 1990 a 1994 |
 | d606 | Sedán de 1988 · 606 | Ford Taurus | 1986 a 1991 |
@@ -626,7 +629,6 @@ Esta lista sale de los comentarios del código con `node carros/referencias.mjs`
 | d611 | Cupé de 1985 · 611 | Ford Thunderbird | 1983 a 1988 |
 | d612 | Cupé de 1986 · 612 | Mercury Cougar | 1983 a 1988 |
 | d613 | Cupé de 1987 · 613 | Chevrolet Camaro IROC-Z | 1982 a 1992 |
-| d614 | Cupé de 1986 · 614 | Pontiac Firebird Trans Am | 1982 a 1992 |
 | d615 | Cupé de 1987 · 615 | Dodge Daytona y Chrysler Phantom | 1984 a 1993 |
 | d616 | Cupé de 1983 · 616 | Dodge Magnum 400 | 1983 a 1985 |
 | d617 | Cupé de 1989 · 617 | Chrysler LeBaron Coupé y Phantom R/T | 1987 a 1993 |
@@ -711,7 +713,6 @@ Esta lista sale de los comentarios del código con `node carros/referencias.mjs`
 | d696 | Pickup de 1975 · 696 | Datsun 620 Pick Up | 1972 a 1979 |
 | d697 | Pickup de 1982 · 697 | Datsun y Nissan 720 Pick Up | 1980 a 1986 |
 | d698 | Pickup de 1989 · 698 | Nissan Pick Up D21 | 1986 a 1993 |
-| d699 | Pickup de 1977 · 699 | Chevrolet LUV | 1972 a 1980 |
 | d700 | Pickup de 1976 · 700 | Toyota Hilux | 1972 a 1978 |
 | d701 | Pickup de 1986 · 701 | Toyota Hilux | 1984 a 1988 |
 | d702 | Pickup de 1987 · 702 | Ford Ranger | 1983 a 1992 |
@@ -1067,3 +1068,450 @@ Esta lista sale de los comentarios del código con `node carros/referencias.mjs`
 | v187 | Tráiler de dos contenedores | International LT625 | desde 2017 |
 | v188 | Cama baja con excavadora | Kenworth C500 con cama baja | 1980 a 2020 |
 | v189 | Tráiler liso de caja larga | Kenworth T660 | 2007 a 2017 |
+
+## Los más vistos en México: qué diseño cubre cada lugar (208 de 399)
+
+Listas de Gabriel del 30 de diciembre de 2026 (lugares 1 a 400; el 100 no venía). El orden manda en el tráfico. «falta» se dibuja en una fase siguiente.
+
+| Lugar | Modelo y diseños |
+|---|---|
+| 1 | Nissan Versa: d013, d014 |
+| 2 | Nissan Tsuru: d001, d120, d553 |
+| 3 | Chevrolet Aveo: d015, d121 |
+| 4 | Nissan NP300 o Frontier: d096, d097, d207 |
+| 5 | Nissan March: d052 |
+| 6 | Volkswagen Jetta: d004, d005, d007, d008, d112 |
+| 7 | Kia Rio: d026, d808 |
+| 8 | Kia K3: d809 |
+| 9 | Chevrolet Beat o Spark: d047, d123 |
+| 10 | Nissan Sentra: d002, d009, d010, d011, d012 |
+| 11 | Volkswagen Vento: d109 |
+| 12 | Nissan Tiida: d117, d157 |
+| 13 | Chevrolet Chevy: d016, d044, d045, d369, d714 |
+| 14 | Mazda 3: d055, d145, d146, d780 |
+| 15 | Mazda CX-30: d191 |
+| 16 | Nissan Kicks: d062, d799 |
+| 17 | Volkswagen Virtus: d110 |
+| 18 | Mazda 2: d054 |
+| 19 | Hyundai Grand i10: d048, d150 |
+| 20 | Toyota Hilux: d214, d700, d701 |
+| 21 | MG 5: d027 |
+| 22 | Honda CR-V: d071, d185, d186 |
+| 23 | Toyota Corolla: d140, d141, d142, d438, d572, d747, d788 |
+| 24 | Chevrolet Onix: d122 |
+| 25 | Volkswagen Sedán: d197, d469 |
+| 26 | Nissan Urvan: d105, d718 |
+| 27 | Toyota Yaris: d051, d143, d789 |
+| 28 | Suzuki Swift: d162, d772 |
+| 29 | Honda Civic: d135, d136, d137, d138, d575, d628, d743, d786 |
+| 30 | Toyota Avanza: d203 |
+| 31 | Volkswagen Polo: d037, d038, d039 |
+| 32 | SEAT Ibiza: d035, d036, d625, d755 |
+| 33 | Ford Figo: d158; Ford Fiesta Ikon: d129 |
+| 34 | Dodge Attitude: d148, d149 |
+| 35 | Honda HR-V: d183, d787 |
+| 36 | Kia Seltos: d068 |
+| 37 | Kia Sportage: d193, d811 |
+| 38 | Toyota RAV4: d072, d791, d792 |
+| 39 | Chevrolet Trax: d064; Chevrolet Tracker: d065 |
+| 40 | Ford Ranger: d211, d702 |
+| 41 | Mitsubishi L200: d098 |
+| 42 | Honda City: d139, d784, d785 |
+| 43 | Volkswagen Taos: d165 |
+| 44 | Hyundai Creta: d067, d806 |
+| 45 | Suzuki Ignis: d163 |
+| 46 | Renault Kwid: d770 |
+| 47 | Ford Fiesta: d056, d129, d130, d544 |
+| 48 | Chevrolet Cavalier: d127, d128, d598, d599, d618 |
+| 49 | Toyota Hiace: d106, d717 |
+| 50 | Kia K4: d812 |
+| 51 | Kia Forte: d151 |
+| 52 | Mazda CX-5: d074 |
+| 53 | Mazda CX-3: d190 |
+| 54 | Nissan X-Trail: d073, d171, d800 |
+| 55 | Volkswagen Tiguan: d075 |
+| 56 | Renault Duster: d196 |
+| 57 | Volkswagen Nivus: d167; Volkswagen Taigun: d819 |
+| 58 | Kia Sonet: d813 |
+| 59 | RAM 700: d099 |
+| 60 | RAM 1200: d839 |
+| 61 | Toyota Tacoma: d215 |
+| 62 | Chevrolet Silverado: d103, d209; Chevrolet Cheyenne: d103, d209, d681, d682 |
+| 63 | Ford F-150: d687, d688, d689; Ford Lobo: d101, d213, d689 |
+| 64 | Toyota Prius: d144 |
+| 65 | Toyota Corolla Cross: d189 |
+| 66 | Toyota Raize: d793 |
+| 67 | Hyundai Tucson: d192, d807 |
+| 68 | Dodge Journey: d815, d816 |
+| 69 | Suzuki Ertiga: d095 |
+| 70 | Geely Emgrand: d824, d825 |
+| 71 | Chirey Tiggo 2: d835; Chirey Tiggo 4: d836 |
+| 72 | MG ZS: d070 |
+| 73 | JAC Frison: d826, d827 |
+| 74 | Volkswagen Gol: d043 |
+| 75 | Ford Focus: d017, d160 |
+| 76 | Chevrolet Tornado: d208 |
+| 77 | Peugeot Partner: d108; Peugeot Rifter: d821 |
+| 78 | Ford Transit: d219, v52 |
+| 79 | Suzuki Baleno: d822; Suzuki Fronx: d823 |
+| 80 | Toyota Sienna: d204 |
+| 81 | Honda Odyssey: d092 |
+| 82 | Nissan Altima: d118, d797, d798 |
+| 83 | Toyota Camry: d024, d790 |
+| 84 | Honda Accord: d023, d744, d745, d746 |
+| 85 | Jeep Compass: d817, d818 |
+| 86 | Jeep Renegade: d076 |
+| 87 | Volkswagen Teramont: d166; Volkswagen Cross Sport: d820 |
+| 88 | Ford Escape: d177, d178 |
+| 89 | Ford Explorer: d179, d180, d670 |
+| 90 | Chevrolet Captiva: d173 |
+| 91 | Chevrolet Groove: d172 |
+| 92 | MG 3: d828, d829 |
+| 93 | Haval Jolion: d830 |
+| 94 | Suzuki Jimny: d195 |
+| 95 | Honda BR-V: d184 |
+| 96 | Mitsubishi Xpander: d814 |
+| 97 | Changan CS55: d831; Changan Alsvin: d837 |
+| 98 | BYD Dolphin Mini: d832; BYD Song: d833, d834 |
+| 99 | Fiat Uno: d627; Fiat Mobi: d838 |
+| 101 | Chevrolet Sonic: d057 |
+| 102 | Chevrolet Cruze: d018 |
+| 103 | Chevrolet Matiz: d046 |
+| 104 | Chevrolet Corsa: d125 |
+| 105 | Chevrolet Astra: d124 |
+| 106 | Chevrolet Meriva: d201 |
+| 107 | Chevrolet Zafira: d202 |
+| 108 | Chevrolet Optra: **falta** |
+| 109 | Chevrolet Vectra: **falta** |
+| 110 | Chevrolet Malibu: d126, d490, d491, d633, d737, d738, d739 |
+| 111 | Chevrolet Impala: d298, d336, d338, d379, d380, d463, d464, d471, d472, d741 |
+| 112 | Chevrolet S-10: d210, d703 |
+| 113 | Chevrolet Colorado: d104 |
+| 114 | Chevrolet Suburban: d175, d263, d664, d665, d666, d667 |
+| 115 | Chevrolet Tahoe: d080 |
+| 116 | Chevrolet Traverse: **falta** |
+| 117 | Chevrolet Equinox: d174 |
+| 118 | Chevrolet Blazer: d176, d657, d658, d669 |
+| 119 | Nissan Platina: d115 |
+| 120 | Nissan Aprio: d116 |
+| 121 | Nissan Tsuru II: d120; Nissan Hikari: d554 |
+| 122 | Nissan Lucino: d088 |
+| 123 | Nissan Maxima: d119 |
+| 124 | Nissan Pathfinder: d170, d671, d802 |
+| 125 | Nissan Murano: d169, d801 |
+| 126 | Nissan Juke: d063 |
+| 127 | Nissan Note: d061 |
+| 128 | Nissan March Active: **falta**; Nissan V-Drive: d013 |
+| 129 | Nissan Magnite: d083 |
+| 130 | Nissan Titan: **falta** |
+| 131 | Volkswagen Bora: d006, d085 |
+| 132 | Volkswagen Clásico: d005 |
+| 133 | Volkswagen Caribe: d156 |
+| 134 | Volkswagen Atlantic: d114 |
+| 135 | Volkswagen Combi: d216, d708, d709, d710 |
+| 136 | Volkswagen Eurovan: d217; Volkswagen Transporter: d218 |
+| 137 | Volkswagen Caddy: d707 |
+| 138 | Volkswagen Saveiro: d205 |
+| 139 | Volkswagen CrossFox: **falta** |
+| 140 | Volkswagen Lupo: d153 |
+| 141 | Volkswagen SportVan: **falta** |
+| 142 | Volkswagen Beetle: d198; Volkswagen New Beetle: **falta** |
+| 143 | Volkswagen Passat: d111, d565, d753, d754 |
+| 144 | Volkswagen Touareg: d168 |
+| 145 | Volkswagen Amarok: d206 |
+| 146 | Ford Ka: d159 |
+| 147 | Ford Courier: d212 |
+| 148 | Ford EcoSport: d066 |
+| 149 | Ford Fusion: d131 |
+| 150 | Ford Edge: d181 |
+| 151 | Ford Expedition: **falta** |
+| 152 | Ford Mustang: d200, d384, d385, d386, d387, d462, d515, d516, d517, d609, d610 |
+| 153 | Ford Topaz: d133; Ford Ghia: d608 |
+| 154 | Ford Contour: d736; Mystique: d736 |
+| 155 | Ford Windstar: **falta**; Ford Freestar: **falta** |
+| 156 | Dodge Stratus: d732, d733, d734 |
+| 157 | Dodge Neon: d730, d731 |
+| 158 | Dodge Atos: d161 |
+| 159 | Dodge i10: **falta** |
+| 160 | Dodge Avenger: **falta** |
+| 161 | Dodge Caliber: **falta** |
+| 162 | Dodge Dart: **falta** |
+| 163 | Dodge Durango: **falta** |
+| 164 | Dodge Grand Caravan: d091; Chrysler Voyager: d093; Chrysler Town: **falta** |
+| 165 | Chrysler Cirrus: **falta**; Chrysler Sebring: **falta** |
+| 166 | Chrysler PT Cruiser: **falta** |
+| 167 | Chrysler 300: **falta** |
+| 168 | RAM 1500: d102; RAM 2500: **falta**; RAM 4000: **falta** |
+| 169 | RAM ProMaster: **falta**; RAM ProMaster Rapid: **falta** |
+| 170 | Honda Fit: d053 |
+| 171 | Honda Pilot: d187 |
+| 172 | Honda Ridgeline: **falta** |
+| 173 | Toyota Highlander: d079 |
+| 174 | Toyota 4Runner: d794, d795 |
+| 175 | Toyota Sequoia: **falta** |
+| 176 | Toyota Tundra: **falta** |
+| 177 | Toyota C-HR: d188 |
+| 178 | Hyundai Accent: d803, d804 |
+| 179 | Hyundai Elantra: d025, d805 |
+| 180 | Hyundai Sonata: **falta** |
+| 181 | Hyundai Santa Fe: **falta** |
+| 182 | Hyundai Creta Grand: **falta** |
+| 183 | Hyundai HB20: **falta** |
+| 184 | Kia Soul: d194 |
+| 185 | Kia Niro: **falta** |
+| 186 | Kia Sorento: d810 |
+| 187 | Kia Sedona: **falta**; Kia Carnival: **falta** |
+| 188 | Mazda 6: d147 |
+| 189 | Mazda CX-9: d782, d783; Mazda CX-90: **falta** |
+| 190 | Mazda CX-7: d781 |
+| 191 | Mazda CX-50: **falta** |
+| 192 | Suzuki Ciaz: d771 |
+| 193 | Suzuki S-Cross: **falta** |
+| 194 | Suzuki Vitara: d774; Suzuki Grand Vitara: d775 |
+| 195 | Suzuki XL7: **falta** |
+| 196 | Renault Logan: d030 |
+| 197 | Renault Sandero: d769; Renault Stepway: d059 |
+| 198 | Renault Clio: d164 |
+| 199 | Renault Meégane: d767 |
+| 200 | Renault Koleos: **falta** |
+| 201 | Renault Kangoo: **falta** |
+| 202 | Renault Oroch: **falta** |
+| 203 | Renault Kardian: **falta** |
+| 204 | SEAT León: d757, d758, d759 |
+| 205 | SEAT Toledo: d033 |
+| 206 | SEAT Arona: **falta** |
+| 207 | SEAT Ateca: **falta** |
+| 208 | SEAT Córdoba: d756 |
+| 209 | Peugeot 206: d762; Peugeot 207: d029, d058; Peugeot 208: d766 |
+| 210 | Peugeot 301: **falta** |
+| 211 | Peugeot 2008: **falta**; Peugeot 3008: **falta** |
+| 212 | Peugeot Manager: **falta**; Peugeot Expert: **falta** |
+| 213 | Fiat Palio: **falta**; Fiat Strada: **falta** |
+| 214 | Fiat 500: d049, d333 |
+| 215 | Fiat Argo: **falta**; Fiat Cronos: **falta** |
+| 216 | Fiat Ducato: **falta** |
+| 217 | Mitsubishi Mirage: **falta**; Mitsubishi Mirage G4: **falta** |
+| 218 | Mitsubishi Outlander: d779 |
+| 219 | Mitsubishi ASX: d778 |
+| 220 | Mitsubishi Montero: **falta**; Mitsubishi Montero Sport: **falta** |
+| 221 | Jeep Patriot: **falta** |
+| 222 | Jeep Liberty: **falta** |
+| 223 | Jeep Grand Cherokee: d078 |
+| 224 | Jeep Wrangler: d077, d648 |
+| 225 | GMC Sierra: **falta** |
+| 226 | GMC Terrain: **falta** |
+| 227 | GMC Acadia: **falta** |
+| 228 | GMC Yukon: **falta** |
+| 229 | Buick Encore: **falta**; Buick Encore GX: **falta** |
+| 230 | Buick Envision: **falta** |
+| 231 | Buick Verano: **falta**; Buick Regal: d534 |
+| 232 | Mercedes-Benz Clase C: d022, d748 |
+| 233 | Mercedes-Benz Clase A: **falta** |
+| 234 | Mercedes-Benz GLA: **falta**; Mercedes-Benz GLC: **falta** |
+| 235 | Mercedes-Benz Sprinter: d107 |
+| 236 | BMW Serie 3: d003, d021, d750, d751 |
+| 237 | BMW Serie 1: **falta** |
+| 238 | BMW X1: **falta**; BMW X3: **falta**; BMW X5: **falta** |
+| 239 | Audi A3: **falta** |
+| 240 | Audi A4: d752 |
+| 241 | Audi Q3: **falta**; Audi Q5: **falta** |
+| 242 | MINI Cooper: d050 |
+| 243 | Volvo XC40: **falta**; Volvo XC60: **falta** |
+| 244 | Acura RDX: **falta**; Acura MDX: **falta** |
+| 245 | Infiniti QX50: **falta**; Infiniti QX60: **falta** |
+| 246 | Lincoln MKZ: **falta**; Lincoln Corsair: **falta**; Lincoln Navigator: **falta** |
+| 247 | Cadillac Escalade: **falta** |
+| 248 | Subaru Crosstrek: **falta** |
+| 249 | Subaru Forester: **falta**; Subaru Outback: **falta** |
+| 250 | Subaru Impreza: **falta**; Subaru WRX: d032 |
+| 251 | MG HS: **falta** |
+| 252 | MG RX5: **falta**; MG RX8: **falta** |
+| 253 | MG GT: **falta** |
+| 254 | Chirey Tiggo 7: **falta** |
+| 255 | Chirey Tiggo 8: **falta** |
+| 256 | Omoda C5: **falta** |
+| 257 | Omoda O5: **falta** |
+| 258 | Jaecoo 7: **falta** |
+| 259 | JAC Sei 2: **falta**; JAC Sei 3: **falta**; JAC Sei 4: **falta** |
+| 260 | JAC J7: **falta** |
+| 261 | JAC E10X: **falta** |
+| 262 | JAC Sunray: **falta** |
+| 263 | Changan CS35: **falta** |
+| 264 | Changan UNI-T: **falta**; Changan UNI-K: **falta** |
+| 265 | Changan Hunter: **falta** |
+| 266 | BYD King: **falta** |
+| 267 | BYD Yuan Plus: **falta**; BYD Yuan Pro: **falta** |
+| 268 | BYD Shark: **falta** |
+| 269 | Geely Coolray: **falta** |
+| 270 | Geely Starray: **falta**; Geely GX3: **falta** |
+| 271 | GWM Ora 03: **falta** |
+| 272 | GWM Poer: **falta** |
+| 273 | Haval H6: **falta** |
+| 274 | BAIC X35: **falta**; BAIC X55: **falta** |
+| 275 | BAIC BJ40: **falta** |
+| 276 | DFSK 5: **falta**; DFSK Seres 500: **falta**; DFSK K01: **falta** |
+| 277 | Foton Tunland: **falta** |
+| 278 | Foton View: **falta** |
+| 279 | Isuzu ELF: v19 |
+| 280 | Hino Serie 300: v164 |
+| 281 | Pontiac Matiz: **falta**; Pontiac G3: **falta** |
+| 282 | Pontiac Sunfire: d742; Pontiac Grand Am: d604 |
+| 283 | Pontiac Torrent: **falta** |
+| 284 | Saturn Vue: **falta** |
+| 285 | Mercury Sable: **falta**; Grand Marquis: d134, d486 |
+| 286 | Oldsmobile Cutlass: d533, d602 |
+| 287 | Dodge o Chrysler Spirit: d596; Dodge o Chrysler Shadow: d595 |
+| 288 | Volkswagen Golf A2: d040; Volkswagen Golf A3: d155; Volkswagen Golf A4: d041; Volkswagen Golf GTI A7: d042 |
+| 289 | Nissan Ichi Van: d716 |
+| 290 | Nissan o DatsunD21 o Estaquitas: d671, d698 |
+| 291 | Toyota Celica: d573; Toyota Paseo: **falta** |
+| 292 | Honda CR-X: **falta**; Honda Civic del Sol: **falta** |
+| 293 | Suzuki Samurai: d673; Suzuki Sidekick: d672 |
+| 294 | Geo Metro: **falta**; Geo Tracker: **falta** |
+| 295 | Datsun 160J: d548, d641; Datsun Bluebird: d418, d419, d548, d549, d552, d641; DatsunPpick: d695, d696, d697 |
+| 296 | Renault 12: d556, d639; Renault Alliance: d558 |
+| 297 | Smart Fortwo: **falta** |
+| 298 | MINI Countryman: **falta** |
+| 299 | Cupra Formentor: **falta** |
+| 300 | Cupra León: **falta** |
+| 301 | Chevrolet Camaro: d199, d389, d390, d468, d518, d519, d613 |
+| 302 | Chevrolet Corvette: d406, d459, d461, d619 |
+| 303 | Dodge Challenger: d087, d512 |
+| 304 | Dodge Charger: d019 |
+| 305 | Ford Bronco: d653, d661; Ford Bronco: d182 |
+| 306 | Ford F-150 Raptor: **falta**; Ford Ranger Raptor: **falta** |
+| 307 | RAM 1500 TRX: **falta**; RAM 1500 Rebel: **falta** |
+| 308 | Volkswagen Golf GTI: d042; Volkswagen Jetta GLI: **falta** |
+| 309 | Volkswagen Brasilia: d542 |
+| 310 | Volkswagen Safari: d567 |
+| 311 | Volkswagen Hormiga: **falta** |
+| 312 | Nissan Hikari: d554 |
+| 313 | Nissan 350Z: **falta**; Nissan 370Z: **falta** |
+| 314 | Mazda MX-5: d090 |
+| 315 | Toyota Supra: **falta** |
+| 316 | Toyota Land Cruiser: d652; Toyota Land Cruiser Prado: **falta** |
+| 317 | Honda Civic Type R: **falta** |
+| 318 | Chevrolet Cavalier Z24: d618 |
+| 319 | Ford Maverick: d501, d514 |
+| 320 | Super Bee: d510; Valiant Duster: d510 |
+| 321 | Phantom: d615, d617; Chrysler LeBaron: d499, d593, d617, d636 |
+| 322 | Chrysler New Yorker: d480, d594, d597 |
+| 323 | Renault 5: d541, d624 |
+| 324 | Ford Econoline: d220, d712, d723 |
+| 325 | Jeep Grand Wagoneer: **falta**; Jeep Grand Wagoneer: **falta** |
+| 326 | Jeep Gladiator: **falta** |
+| 327 | Mitsubishi Lancer Evolution: **falta** |
+| 328 | Subaru WRX STI: **falta** |
+| 329 | Volkswagen Golf R: **falta** |
+| 330 | MINI John Cooper Works: **falta** |
+| 331 | Mercedes-Benz Clase G: **falta** |
+| 332 | Mercedes-Benz Clase E: d749 |
+| 333 | Mercedes-Benz Clase S: d577 |
+| 334 | Mercedes-Benz CLA: **falta** |
+| 335 | Mercedes-Benz GLE: **falta**; Mercedes-Benz GLS: **falta** |
+| 336 | BMW Serie 4: **falta** |
+| 337 | BMW Serie 5: d020; BMW Serie 7: **falta** |
+| 338 | BMW X4: d081; BMW X6: **falta** |
+| 339 | BMW X7: **falta** |
+| 340 | Audi A5: **falta**; Audi A7: **falta** |
+| 341 | Audi A6: **falta**; Audi A8: **falta** |
+| 342 | Audi Q7: **falta**; Audi Q8: **falta** |
+| 343 | Porsche Cayenne: **falta** |
+| 344 | Porsche Macan: **falta** |
+| 345 | Porsche Panamera: **falta** |
+| 346 | Land Rover Range Rover: **falta** |
+| 347 | Land Rover Range Rover Evoque: **falta**; Land Rover Range Rover Velar: **falta** |
+| 348 | Land Rover Defender: **falta** |
+| 349 | Lexus RX: **falta**; Lexus NX: **falta** |
+| 350 | Lexus LX: **falta**; Lexus GX: **falta** |
+| 351 | Volvo XC90: **falta** |
+| 352 | Volvo S60: **falta**; Volvo S90: **falta** |
+| 353 | Infiniti QX80: **falta** |
+| 354 | Infiniti Q50: **falta**; Infiniti Q60: **falta** |
+| 355 | Acura TLX: **falta**; Acura Integra: **falta** |
+| 356 | Lincoln Navigator: **falta** |
+| 357 | Lincoln Aviator: **falta**; Lincoln Nautilus: **falta** |
+| 358 | Cadillac XT5: **falta**; Cadillac XT6: **falta** |
+| 359 | Cadillac CT5: **falta**; Cadillac CTS: **falta** |
+| 360 | Jaguar F-Pace: **falta**; Jaguar E-Pace: **falta** |
+| 361 | Alfa Romeo Giulia: d435, d453; Alfa Romeo Stelvio: **falta** |
+| 362 | Maserati Levante: **falta** |
+| 363 | Maserati Ghibli: **falta**; Maserati Quattroporte: **falta** |
+| 364 | Genesis GV70: **falta**; Genesis GV80: **falta** |
+| 365 | Tesla Model 3: d028; Tesla Model Y: d082 |
+| 366 | Porsche 911 Carrera: **falta**; Porsche 911 Turbo: **falta**; Porsche 911 GT3: **falta** |
+| 367 | Porsche 718 Cayman: **falta**; Porsche 718 Boxster: **falta** |
+| 368 | Porsche Taycan: **falta** |
+| 369 | Audi TT: **falta** |
+| 370 | Audi R8: **falta** |
+| 371 | Audi RS 3: **falta**; Audi RS 5: **falta**; Audi RS 6: **falta** |
+| 372 | BMW M2: **falta**; BMW M3: **falta**; BMW M4: **falta** |
+| 373 | BMW M5: **falta**; BMW X5 M: **falta**; BMW X6 M: **falta** |
+| 374 | BMW Z4: **falta** |
+| 375 | Mercedes-AMG C 63: **falta**; Mercedes-AMG E 63: **falta** |
+| 376 | Mercedes-AMG GT: **falta** |
+| 377 | Nissan GT-R: **falta** |
+| 378 | Toyota GR Yaris: **falta** |
+| 379 | Jaguar F-Type: **falta** |
+| 380 | Lotus Emira: **falta**; Lotus Elise: **falta** |
+| 381 | Dodge Viper: **falta** |
+| 382 | Ford Mustang Shelby GT350: **falta**; Ford Mustang Shelby GT500: **falta** |
+| 383 | Chevrolet Camaro ZL1: **falta**; Chevrolet Corvette Z06: **falta** |
+| 384 | Cadillac CTS-V: **falta**; Cadillac CT5-V: **falta** |
+| 385 | Lamborghini Urus: **falta** |
+| 386 | Lamborghini Huracán: **falta** |
+| 387 | Lamborghini Aventador: **falta**; Lamborghini Revuelto: **falta** |
+| 388 | Ferrari 488: **falta**; Ferrari F8: **falta** |
+| 389 | Ferrari Roma: **falta**; Ferrari Portofino: **falta** |
+| 390 | Ferrari 296: **falta**; Ferrari SF90: **falta** |
+| 391 | Ferrari Purosangue: **falta** |
+| 392 | McLaren 570S: **falta**; McLaren 720S: **falta**; McLaren Artura: **falta** |
+| 393 | Aston Martin Vantage: **falta**; Aston Martin DB11: **falta**; Aston Martin DBX: **falta** |
+| 394 | Bentley Continental GT: **falta** |
+| 395 | Bentley Bentayga: **falta** |
+| 396 | Rolls-Royce Ghost: **falta**; Rolls-Royce Phantom: **falta** |
+| 397 | Rolls-Royce Cullinan: **falta** |
+| 398 | Tesla Model S: **falta**; Tesla Cybertruck: **falta** |
+| 399 | MG Cyberster: **falta** |
+| 400 | BYD Seal: **falta** |
+
+## Clásicos que se quitaron por parecerse a otro (34)
+
+Se midió la silueta, el frente y la cola; de cada par casi igual se quedó uno. Su clave no se vuelve a usar y el dibujo sigue en el historial de git. Se conservaron, aunque se parecen, los de las listas y algunos muy de aquí (Magnum, Ramcharger, Javelin de VAM, A10 y Sunny).
+
+| Clave | Qué era y a cuál se parecía |
+|---|---|
+| d273 | Buick Special, 1950 a 1953; se parecía a d279, Mercury Eight, 1949 a 1951 (0.98) |
+| d281 | Chevrolet 210, 1956; se parecía a d283, Ford Fairlane, 1955 y 1956 (0.79) |
+| d285 | Ford Fairlane 500, 1958; se parecía a d299, Ford Galaxie, 1959 (0.67) |
+| d337 | Chevrolet Bel Air, 1964; se parecía a d335, Chevrolet Bel Air y Biscayne, 1961 y 1962 (0.97) |
+| d341 | Ford Galaxie 500, 1961 y 1962; se parecía a d335, Chevrolet Bel Air y Biscayne, 1961 y 1962 (0.82) |
+| d342 | Ford Galaxie 500, 1963 y 1964; se parecía a d335, Chevrolet Bel Air y Biscayne, 1961 y 1962 (0.63) |
+| d352 | Buick LeSabre, 1965 a 1968; se parecía a d351, Pontiac Catalina y Parisienne, 1965 y 1966 (0.93) |
+| d360 | Ford Falcon, 1960 a 1963; se parecía a d369, Chevrolet Chevy II 100 y 300, 1962 a 1965 (0.78) |
+| d365 | Chrysler Valiant V200, 1967 a 1969; se parecía a d495, Dodge Dart, 1970 a 1973 (0.97) |
+| d367 | Dodge Dart, 1967 a 1969; se parecía a d495, Dodge Dart, 1970 a 1973 (0.93) |
+| d373 | Ford Fairlane 500, 1966 y 1967; se parecía a d371, Chevrolet Chevelle Malibu, 1966 y 1967 (0.85) |
+| d376 | Dodge Coronet, 1968 a 1970; se parecía a d375, Dodge Coronet, 1965 a 1967 (0.66) |
+| d377 | Rambler Rebel y Classic, 1967 a 1970; se parecía a d375, Dodge Coronet, 1965 a 1967 (0.92) |
+| d422 | Fiat 1500 y 1300, 1961 a 1967; se parecía a d435, Alfa Romeo Giulia, 1962 a 1978 (0.99) |
+| d426 | Opel Kapitän, 1964 a 1968; se parecía a d437, Toyota Crown S50, 1967 a 1971 (0.90) |
+| d430 | BMW 1500 a 2000, 1962 a 1972; se parecía a d423, Opel Rekord A y B, 1963 a 1966 (0.98) |
+| d433 | Ford Cortina Mk I, 1962 a 1966; se parecía a d431, BMW 1602 y 2002, 1966 a 1977 (0.70) |
+| d439 | Toyota Corona T40, 1964 a 1970; se parecía a d418, Datsun Bluebird 410 y 411, 1963 a 1967 (0.73) |
+| d477 | Dodge Monaco, 1969 a 1973; se parecía a d472, Chevrolet Impala, 1971 a 1973 (0.79) |
+| d479 | Plymouth Fury III, 1969 a 1973; se parecía a d472, Chevrolet Impala, 1971 a 1973 (0.68) |
+| d483 | Buick LeSabre, 1971 a 1976; se parecía a d478, Dodge Royal Monaco, 1974 a 1977 (0.79) |
+| d498 | Valiant Volaré de carrocería F, 1976 a 1980; se parecía a d500, Dodge Dart de carrocería M, 1980 a 1982 (0.99) |
+| d503 | Ford Granada, 1975 a 1980; se parecía a d491, Chevrolet Malibu, 1978 a 1983 (0.85) |
+| d509 | Dodge Dart Swinger, 1970 a 1973; se parecía a d510, Valiant Duster y Super Bee, 1970 a 1976 (0.78) |
+| d529 | Mercury Cougar XR-7, 1974 a 1979; se parecía a d527, Chrysler Cordoba, 1975 a 1979 (0.89) |
+| d543 | Chevrolet Chevette de tres puertas, 1976 a 1987; se parecía a d545, Datsun Cherry F-II, 1974 a 1978 (0.88) |
+| d562 | Opel Kadett C, 1973 a 1979; se parecía a d548, Datsun Bluebird 160J, 1973 a 1977 (0.98) |
+| d563 | Opel Ascona A, 1970 a 1975; se parecía a d549, Datsun Bluebird 610, 1971 a 1976 (0.81) |
+| d570 | Ford Escort Mk I, 1968 a 1974; se parecía a d572, Toyota Corolla E20, 1970 a 1978 (0.99) |
+| d583 | Audi 80 y 4000 B2, 1978 a 1986; se parecía a d579, Mercedes-Benz 190 E, 1982 a 1993 (0.93) |
+| d592 | Dodge Dart E y Dodge 600, 1983 a 1988; se parecía a d600, Chevrolet Celebrity, 1982 a 1990 (0.92) |
+| d603 | Pontiac Sunbird, 1984 a 1994; se parecía a d599, Chevrolet Cavalier, 1988 a 1994 (0.74) |
+| d614 | Pontiac Firebird Trans Am, 1982 a 1992; se parecía a d613, Chevrolet Camaro IROC-Z, 1982 a 1992 (0.85) |
+| d699 | Chevrolet LUV, 1972 a 1980; se parecía a d696, Datsun 620 Pick Up, 1972 a 1979 (0.64) |
