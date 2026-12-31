@@ -1,6 +1,6 @@
 // mas-vistos.mjs · Las tres listas de Gabriel (30 de diciembre de 2026) con los autos más vistos en México, lugares 1 a 400, y qué diseños cubren cada uno. El lugar 100 no venía en la lista.
 // Cada renglón: lugar|modelo, modelo… Cada modelo se busca al inicio de la nota del vehículo real («=» distingue un año o una versión con una expresión regular). La prueba falla si alguno queda sin diseño.
-//   node carros/mas-vistos.mjs           dice qué falta y escribe frecuencia.js (pesos por diseño para el tráfico, sin nombres)
+//   node carros/mas-vistos.mjs           dice qué falta y escribe frecuencia.js (qué parte del tráfico le toca a cada diseño, sin nombres)
 import fs from 'node:fs';
 import {fileURLToPath} from 'node:url';
 import {todos, notaCompleta} from './notas.mjs';
@@ -412,17 +412,20 @@ export function cobertura() { const ids = todos().filter(id => !/^[ts]/.test(id)
 const DECADAS = {treinta: 1939, cuarenta: 1949, cincuenta: 1959, sesenta: 1969, setenta: 1979, ochenta: 1989, noventa: 1999, 'dos mil': 2009};
 /** Último año en que se hizo el vehículo de una nota. */
 export const ultimoAño = n => /, desde /.test(n) ? 2026 : Math.max(0, ...[...n.replace(/^[^,(]*/, '').matchAll(/\b(?:19|20)\d\d\b/g)].map(m => +m[0]), ...Object.entries(DECADAS).filter(([d]) => n.includes('años ' + d)).map(d => d[1]));
-/** Texto de frecuencia.js: lugar en la lista de cada diseño y los que ya no se ven casi en la calle, sólo por clave. */
-export function frecuencia() {
-  const lugar = new Map(); for (const r of cobertura()) for (const m of r.modelos) for (const id of m.disenos) if (/^d/.test(id) && !(lugar.get(id) <= r.lugar)) lugar.set(id, r.lugar);
-  const autos = todos().filter(id => /^d/.test(id)), c = ids => ids.map(id => id.slice(1)).join(' '), en = (a, b) => c(autos.filter(id => { const y = ultimoAño(notaCompleta(id)); return y >= a && y < b; }));
-  return `// frecuencia.js · Qué tan seguido se ve cada auto en la calle. Lo escribe mas-vistos.mjs a partir de las listas de Gabriel; no se edita a mano. Sólo claves, sin nombres.
-/** «diseño.lugar» en la lista de los más vistos (1 a 400). */
-export const LUGARES = '${[...lugar].sort((a, b) => a[1] - b[1] || (a[0] < b[0] ? -1 : 1)).map(([id, l]) => id.slice(1) + '.' + l).join(' ')}';
-/** Diseños según el último año en que se hicieron. */
-export const HASTA_1969 = '${en(0, 1970)}', DE_1970_A_1989 = '${en(1970, 1990)}', DE_1990_A_2003 = '${en(1990, 2004)}';
-`;
+/** Qué tanto se ve un renglón según su lugar: baja poco a poco del 1 al 300; los clásicos de colección, los de lujo y los exóticos (301 en adelante) casi no salen. */
+export const porLugar = l => l > 365 ? .04 : l > 330 ? .16 : l > 300 ? .2 : .6 + 10 * Math.exp(-l / 55);
+/** Qué tanto queda en la calle de una versión según el último año en que se hizo. */
+export const porEdad = y => y >= 2015 ? 1 : y >= 2008 ? .7 : y >= 2000 ? .35 : y >= 1990 ? .12 : y >= 1970 ? .03 : .01;
+/** Map diseño → parte del tráfico particular (suma 1). El peso de cada renglón se reparte entre sus versiones según su edad; el diseño que cubre dos renglones suma los dos. El que no está en las listas no aparece: Gabriel pidió que sólo circulen los de sus listas (31 de diciembre de 2026). */
+export function partes() {
+  const w = new Map(); for (const r of cobertura()) { const ids = [...new Set(r.modelos.flatMap(m => m.disenos))].filter(id => /^d/.test(id)), edad = ids.map(id => porEdad(ultimoAño(notaCompleta(id)))), s = edad.reduce((a, b) => a + b, 0); ids.forEach((id, i) => w.set(id, (w.get(id) ?? 0) + porLugar(r.lugar) * edad[i] / s)); }
+  const total = [...w.values()].reduce((a, b) => a + b, 0); return new Map([...w].map(([id, x]) => [id, x / total]).sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1)));
 }
+/** Texto de frecuencia.js: la parte de cada diseño en diezmillonésimas, sólo por clave. */
+export const frecuencia = () => `// frecuencia.js · Qué tan seguido se ve cada auto en la calle. Lo escribe mas-vistos.mjs a partir de las listas de Gabriel; no se edita a mano. Sólo claves, sin nombres.
+/** «diseño.parte» en diezmillonésimas del tráfico particular, del más común al más raro. Los que no están aquí no circulan. */
+export const PARTES = '${[...partes()].map(([id, x]) => id.slice(1) + '.' + Math.max(1, Math.round(x * 1e7))).join(' ')}';
+`;
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   fs.writeFileSync(new URL('./frecuencia.js', import.meta.url), frecuencia());
   const c = cobertura(), faltan = c.flatMap(r => r.modelos.filter(m => !m.disenos.length).map(m => `${r.lugar} ${m.nombre}`)); console.log(`Renglones: ${c.length} · completos: ${c.filter(r => r.modelos.every(m => m.disenos.length)).length} · modelos que faltan: ${faltan.length}`); console.log(faltan.join(' · '));

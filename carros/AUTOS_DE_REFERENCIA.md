@@ -4,12 +4,208 @@ Son **1359 diseños**, cada uno de un vehículo distinto (otra marca, otro model
 
 Esta lista sale de los comentarios del código con `node carros/referencias.mjs`; no la edites a mano. «probable» marca los 21 casos en que no se pudo confirmar la versión, la carrocería o los años: d470, d656, d716, d981, v01, v02, v17, v25, v54, v55, v57, v59, v60, v63, v71, v84, v85, v92, v125, v154, v183. Medidas y años son aproximados en todos.
 
-## Dibujados viendo fotos reales (364)
+## Dibujados viendo fotos reales (560)
 
 Las fotos sólo se miraron para sacar rasgos (silueta, faros, parrilla, calaveras): no se calcaron ni están en el proyecto.
 
 | Clave | Nombre en el código | Vehículo original en que se inspira | Años | Fotos consultadas |
 |---|---|---|---|---|
+| d006 | Sedán de 2007 · 6 | Volkswagen Bora | 2005 a 2010 | [foto](https://commons.wikimedia.org/wiki/File:2007_Volkswagen_Jetta_2.5_in_Blue_Graphite,_front_left,_09-03-2023.jpg), [foto](https://commons.wikimedia.org/wiki/File:2007_Volkswagen_Jetta_2.5_in_Blue_Graphite,_rear_left,_09-03-2023.jpg) |
+| d007 | Sedán de 2016 · 7 | Volkswagen Jetta A6 | 2011 a 2018 | [foto](https://commons.wikimedia.org/wiki/File:2016_Volkswagen_Jetta_S_TSI,_front_right,_09-02-2022.jpg), [foto](https://commons.wikimedia.org/wiki/File:2015_Volkswagen_Jetta_Hybrid_SEL_in_Pure_White,_rear_right.jpg) |
+| d008 | Sedán de 2019 · 8 | Volkswagen Jetta A7 | desde 2019 | [foto](https://commons.wikimedia.org/wiki/File:2019_Volkswagen_Jetta_1.4L_front_3.22.19.jpg), [foto](https://commons.wikimedia.org/wiki/File:2019_Volkswagen_Jetta_1.4L_rear_3.22.19.jpg) |
+| d009 | Sedán de 2002 · 9 | Nissan Sentra (B15) | 2001 a 2006 | [foto](https://commons.wikimedia.org/wiki/File:2002_Nissan_Sentra_GXE_in_Radium_Metallic,_front_left.jpg), [foto](https://commons.wikimedia.org/wiki/File:2002_Nissan_Sentra_GXE_in_Radium_Metallic,_rear_left.jpg) |
+| d010 | Sedán de 2008 · 10 | Nissan Sentra (B16) | 2007 a 2012 | [foto](https://commons.wikimedia.org/wiki/File:2008_Nissan_Sentra_S_in_Polished_Granite,_front_right,_04-26-2025.jpg), [foto](https://commons.wikimedia.org/wiki/File:2008_Nissan_Sentra_S_in_Polished_Granite,_rear_right,_04-26-2025.jpg) |
+| d011 | Sedán de 2014 · 11 | Nissan Sentra (B17) | 2013 a 2019 | [foto](https://commons.wikimedia.org/wiki/File:2013_Nissan_Sentra_SR_front_left.jpg), [foto](https://commons.wikimedia.org/wiki/File:2013_Nissan_Sentra_SR_rear_left.jpg) |
+| d012 | Sedán de 2020 · 12 | Nissan Sentra (B18) | desde 2020 | [foto](https://commons.wikimedia.org/wiki/File:2020_Nissan_Sentra_SV,_front_10.22.20.jpg), [foto](https://commons.wikimedia.org/wiki/File:2020_Nissan_Sentra_SV,_rear_10.22.20.jpg) |
+| d013 | Sedán de 2015 · 13 | Nissan Versa (N17) y V-Drive | 2012 a 2023 | [foto](https://commons.wikimedia.org/wiki/File:2015_Nissan_Versa_SV_%28facelift_model%29,_front_right.jpg) |
+| d014 | Sedán de 2021 · 14 | Nissan Versa (N18) | desde 2020 | [foto](https://commons.wikimedia.org/wiki/File:2021_Nissan_Versa_SR_%28United_States%29_front_view.png), [foto](https://commons.wikimedia.org/wiki/File:2021_Nissan_Versa_SR_%28United_States%29_rear_view.png) |
+| d015 | Sedán de 2010 · 15 | Chevrolet Aveo | 2008 a 2017 | [foto](https://commons.wikimedia.org/wiki/File:2010_Chevrolet_Aveo_LS_Sedan_in_Sport_Red,_rear_left,_09-06-2026.jpg) |
+| d017 | Sedán de 2004 · 17 | Ford Focus sedán | 2000 a 2007 | [foto](https://commons.wikimedia.org/wiki/File:2005_Ford_Focus_ZX4_SE_in_Arizona_Beige_Clearcoat_Metallic,_front_right,_2024-11-06.jpg), [foto](https://commons.wikimedia.org/wiki/File:2005_Ford_Focus_ZX4_SE_in_Arizona_Beige_Clearcoat_Metallic,_rear_right,_2024-11-06.jpg) |
+| d018 | Sedán de 2013 · 18 | Chevrolet Cruze | 2010 a 2016 | [foto](https://commons.wikimedia.org/wiki/File:2014_Chevrolet_Cruze_LTZ_in_Summit_White,_front_left,_11-21-2026.jpg), [foto](https://commons.wikimedia.org/wiki/File:2014_Chevrolet_Cruze_2LS_in_Silver_Ice_Metallic,_rear_right,_2026-10-03.jpg) |
+| d019 | Sedán de 2018 · 19 | Dodge Charger | 2011 a 2023 | [foto](https://commons.wikimedia.org/wiki/File:2018_Dodge_Charger_GT_AWD_in_TorRed,_front_left,_2026-05-03.jpg), [foto](https://commons.wikimedia.org/wiki/File:2017_Dodge_Charger_SXT_AWD_in_Bright_White,_rear_left,_2024-11-05.jpg) |
+| d021 | Sedán de 2020 · 21 | BMW Serie 3 (G20) | desde 2019 | [foto](https://commons.wikimedia.org/wiki/File:2019_BMW_330e_M_Sport_Automatic_2.0_Front.jpg), [foto](https://commons.wikimedia.org/wiki/File:2020_BMW_330i_xDrive_in_Mineral_White,_Rear_Right,_07-19-2022.jpg) |
+| d022 | Sedán de 2016 · 22 | Mercedes-Benz Clase C (W205) | 2015 a 2021 | [foto](https://commons.wikimedia.org/wiki/File:Mercedes-Benz_C300_%28W205%29_Washington_DC_Metro_Area,_USA_%286%29.jpg), [foto](https://commons.wikimedia.org/wiki/File:The_rearview_of_Mercedes-Benz_C180_Laureus_Edition_%28W205%29.jpg) |
+| d023 | Sedán de 2005 · 23 | Honda Accord | 2003 a 2007 | [foto](https://commons.wikimedia.org/wiki/File:2005_Honda_Accord_LX_in_Taffeta_White,_front_right,_07-06-2026.jpg), [foto](https://commons.wikimedia.org/wiki/File:2004_Honda_Accord_LX_in_Graphite_Pearl,_Rear_Right,_04-20-2022.jpg) |
+| d024 | Sedán de 2019 · 24 | Toyota Camry | desde 2018 | [foto](https://commons.wikimedia.org/wiki/File:2019_Toyota_Camry_LE_in_white,_front_left.jpg), [foto](https://commons.wikimedia.org/wiki/File:2021_Toyota_Camry_2.5AT_white_rear_view_in_Brunei.jpg) |
+| d025 | Sedán de 2013 · 25 | Hyundai Elantra | 2011 a 2016 | [foto](https://commons.wikimedia.org/wiki/File:2015_Hyundai_Elantra_SE_in_Monaco_White,_front_left,_11-21-2026.jpg), [foto](https://commons.wikimedia.org/wiki/File:2013_Hyundai_Elantra_Coupe_SE_in_Shimmering_Silver,_rear_right,_2024-11-20.jpg) |
+| d026 | Sedán de 2020 · 26 | Kia Rio sedán | 2017 a 2023 | [foto](https://commons.wikimedia.org/wiki/File:2022_Kia_Rio_Sedan.jpg), [foto](https://commons.wikimedia.org/wiki/File:2021_Kia_Rio_EX_Premium,_Front_Left,_08-01-2021.jpg) |
+| d027 | Sedán de 2021 · 27 | MG 5 | desde 2021 | [foto](https://commons.wikimedia.org/wiki/File:MG_5_II_011.jpg), [foto](https://commons.wikimedia.org/wiki/File:MG_5_II_008.jpg) |
+| d028 | Sedán de 2019 · 28 | Tesla Model 3 | desde 2017 | [foto](https://commons.wikimedia.org/wiki/File:2019_Tesla_Model_3_Long_Range_Dual_Motor_in_Red_Multi-Coat,_front_left,_2021-05-30.jpg) |
+| d029 | Sedán de 2010 · 29 | Peugeot 207 Compact sedán | 2009 a 2013 | [foto](https://commons.wikimedia.org/wiki/File:Peugeot_207_Compact_1.4_One_Line_Sedan_2009_%2816481635747%29.jpg) |
+| d030 | Sedán de 2019 · 30 | Renault Logan | 2015 a 2024 | [foto](https://commons.wikimedia.org/wiki/File:2020_Renault_Logan_Intens_%28Colombia%29_front_view_02.png) |
+| d032 | Sedán de 2016 · 32 | Subaru WRX | 2015 a 2021 | [foto](https://commons.wikimedia.org/wiki/File:2015_Subaru_WRX_Limited,_Front_Right,_04-10-2021.jpg) |
+| d033 | Sedán de 2015 · 33 | SEAT Toledo | 2013 a 2018 | [foto](https://commons.wikimedia.org/wiki/File:2014_Seat_Toledo_1.6_TDI_front_view.jpg), [foto](https://commons.wikimedia.org/wiki/File:Seat_Toledo_IV_%282016%29_%2853939321470%29.jpg) |
+| d035 | Auto de cinco puertas de 2019 · 35 | SEAT Ibiza | desde 2018 | [foto](https://commons.wikimedia.org/wiki/File:2018_SEAT_Ibiza_FR.jpg) |
+| d036 | Auto de cinco puertas de 2005 · 36 | SEAT Ibiza | 2002 a 2008 | [foto](https://commons.wikimedia.org/wiki/File:2005_SEAT_Ibiza_Sport_-_1.4_16V_%2875PS%29_petrol_manual_-_2025-04-05,_front_left.jpg), [foto](https://commons.wikimedia.org/wiki/File:2005_SEAT_Ibiza_Sport_-_1.4_16V_%2875PS%29_petrol_manual_-_2025-04-05,_rear_left.jpg) |
+| d037 | Auto de cinco puertas de 2003 · 37 | Volkswagen Polo | 2003 a 2007 | [foto](https://commons.wikimedia.org/wiki/File:2001-2005_Volkswagen_Polo_rear.jpg) |
+| d038 | Auto de cinco puertas de 2019 · 38 | Volkswagen Polo | 2013 a 2022 | [foto](https://commons.wikimedia.org/wiki/File:2020_Volkswagen_Polo_GT_TSI_%28India%29_front_view.png) |
+| d039 | Auto de cinco puertas de 2023 · 39 | Volkswagen Polo | desde 2023 | [foto](https://commons.wikimedia.org/wiki/File:2023_Volkswagen_Polo_Track_%28Colombia%29_front_view.png), [foto](https://commons.wikimedia.org/wiki/File:2024_Volkswagen_Polo_Track_1.6_MSi_%28rear%29.jpg) |
+| d042 | Auto de cinco puertas de 2016 · 42 | Volkswagen Golf GTI A7 | 2014 a 2021 | [foto](https://commons.wikimedia.org/wiki/File:2013_Volkswagen_Golf_SE_BlueMotion_Tech_1.6_Front.jpg), [foto](https://commons.wikimedia.org/wiki/File:Volkswagen_Golf_VII_GTI_%28rear_quarter%29_white.JPG) |
+| d043 | Auto de cinco puertas de 2014 · 43 | Volkswagen Gol | 2009 a 2023 | [foto](https://commons.wikimedia.org/wiki/File:2015_Volkswagen_Gol_Trend_1.6_Pack_III,_I-Motion_%28front%29.jpg), [foto](https://commons.wikimedia.org/wiki/File:2015_Volkswagen_Gol_Trend_1.6_Pack_III,_I-Motion_%28rear%29.jpg) |
+| d045 | Auto de cinco puertas de 2010 · 45 | Chevrolet Chevy C2 de cinco puertas | 2004 a 2012 | [foto](https://commons.wikimedia.org/wiki/File:%2710-%2712_Chevrolet_Chevy_Sedan_--_Front.JPG) |
+| d046 | Auto de cinco puertas de 2006 · 46 | Chevrolet Matiz | 2003 a 2015 | [foto](https://commons.wikimedia.org/wiki/File:Chevrolet_Matiz_%28rear%29_-_Flickr_-_mick_-_Lumix.jpg) |
+| d047 | Auto de cinco puertas de 2013 · 47 | Chevrolet Spark | 2011 a 2017 | [foto](https://commons.wikimedia.org/wiki/File:2013_Chevrolet_Spark_in_Jalapeno,_front_left,_02-08-2026.jpg), [foto](https://commons.wikimedia.org/wiki/File:2014_Chevrolet_Spark_1LS_--_NHTSA_test_8466_-_rear.jpg) |
+| d048 | Auto de cinco puertas de 2016 · 48 | Hyundai Grand i10 hatchback | 2014 a 2023 | [foto](https://commons.wikimedia.org/wiki/File:2015_Hyundai_Grand_i10_GLS_%28Indonesia%29_front_view.jpg) |
+| d049 | Auto de cinco puertas de 2011 · 49 | Fiat 500 | 2009 a 2019 | [foto](https://commons.wikimedia.org/wiki/File:2011_Fiat_500_Lounge_in_Volare_Blue,_front_left,_2024-05-10.jpg), [foto](https://commons.wikimedia.org/wiki/File:2016_Fiat_500_Sport_rear.jpg) |
+| d050 | Auto de cinco puertas de 2010 · 50 | MINI Cooper | 2007 a 2013 | [foto](https://commons.wikimedia.org/wiki/File:2008_MINI_Cooper_--_NHTSA_test_6291_-_front_left_three-quarter.jpg), [foto](https://commons.wikimedia.org/wiki/File:2012_Mini_Cooper_Hardtop_in_Laser_Blue_Metallic,_rear_left,_12-13-2026.jpg) |
+| d051 | Auto de cinco puertas de 2016 · 51 | Toyota Yaris hatchback | 2012 a 2018 | [foto](https://commons.wikimedia.org/wiki/File:2017_Toyota_Yaris_L_5-door,_front_right,_11-23-2023.jpg), [foto](https://commons.wikimedia.org/wiki/File:2016_Toyota_Yaris_LE,_rear_4.23.22.jpg) |
+| d052 | Auto de cinco puertas de 2021 · 52 | Nissan March | 2011 a 2024 | [foto](https://commons.wikimedia.org/wiki/File:2021_Nissan_March_Advance_%28Colombia%29_front_view_01.png), [foto](https://commons.wikimedia.org/wiki/File:2021_Nissan_March_Advance_%28Colombia%29_rear_view_02.png) |
+| d053 | Auto de cinco puertas de 2010 · 53 | Honda Fit | 2009 a 2014 | [foto](https://commons.wikimedia.org/wiki/File:2010_Honda_Fit_LX_in_Crystal_Black_Pearl,_front_right,_2024-11-20.jpg), [foto](https://commons.wikimedia.org/wiki/File:2009_Honda_Fit_rear.jpg) |
+| d054 | Auto de cinco puertas de 2019 · 54 | Mazda 2 | desde 2016 | [foto](https://commons.wikimedia.org/wiki/File:2019_Mazda_2_Hatchback_facelift_%28front%29,_Malang_City_Point.jpg) |
+| d055 | Auto de cinco puertas de 2020 · 55 | Mazda 3 hatchback | desde 2019 | [foto](https://commons.wikimedia.org/wiki/File:2020_Mazda3_Premium_Package_in_Deep_Crystal_Blue_Mica,_front_left.jpg), [foto](https://commons.wikimedia.org/wiki/File:2020_Mazda3_Premium,_rear_11.30.21.jpg) |
+| d056 | Auto de cinco puertas de 2015 · 56 | Ford Fiesta hatchback | 2011 a 2017 | [foto](https://commons.wikimedia.org/wiki/File:2018_Ford_Fiesta_SE_hatchback,_front_right,_09-28-2024.jpg), [foto](https://commons.wikimedia.org/wiki/File:2014_Ford_Fiesta_S_hatchback_in_Oxford_White,_rear_right,_08-08-2026.jpg) |
+| d057 | Auto de cinco puertas de 2013 · 57 | Chevrolet Sonic hatchback | 2012 a 2017 | [foto](https://commons.wikimedia.org/wiki/File:2013_Chevrolet_Sonic_LT_hatchback_in_Blue_Topaz_Metallic,_front_right,_04-26-2025.jpg), [foto](https://commons.wikimedia.org/wiki/File:2019_Chevrolet_Sonic_RS_in_%22Shock%22,_rear_left.jpg) |
+| d058 | Auto de cinco puertas de 2008 · 58 | Peugeot 207 | 2007 a 2012 | [foto](https://commons.wikimedia.org/wiki/File:2006_Peugeot_207_GT_-_1.6_HDi_%28110PS%29_diesel_manual_-_2025-29-07,_front_left.jpg), [foto](https://commons.wikimedia.org/wiki/File:2010_Peugeot_207_Urban_Move_white_2dr_rear_view_incl_LED_tail_lights.jpg) |
+| d059 | Auto de cinco puertas de 2017 · 59 | Renault Stepway | desde 2016 | [foto](https://commons.wikimedia.org/wiki/File:Renault-Sandero_Stepway_Brazil-2017.jpg) |
+| d061 | Auto de cinco puertas de 2015 · 61 | Nissan Note | 2014 a 2019 | [foto](https://commons.wikimedia.org/wiki/File:2014_Nissan_Note_Tekna_1.2_DIG-S_in_Force_Red,_front_right,_2024-05-10.jpg) |
+| d062 | Camioneta de 2018 · 62 | Nissan Kicks | 2017 a 2024 | [foto](https://commons.wikimedia.org/wiki/File:2020_Nissan_Kicks_SR,_front_right.jpg), [foto](https://commons.wikimedia.org/wiki/File:2020_Nissan_Kicks_SR,_rear_right.jpg) |
+| d063 | Camioneta de 2012 · 63 | Nissan Juke | 2011 a 2017 | [foto](https://commons.wikimedia.org/wiki/File:2012_Nissan_Juke_%28front%29,_Citraland,_West_Surabaya.jpg), [foto](https://commons.wikimedia.org/wiki/File:2012_Nissan_Juke_%28rear%29,_Citraland,_West_Surabaya.jpg) |
+| d064 | Camioneta de 2016 · 64 | Chevrolet Trax | 2013 a 2020 | [foto](https://commons.wikimedia.org/wiki/File:2016_Chevrolet_Trax_LTZ_in_Sable_Metallic,_front_left,_2025-08-24.jpg), [foto](https://commons.wikimedia.org/wiki/File:2018_Chevrolet_Trax_LT_1.4L_rear_3.15.19.jpg) |
+| d065 | Camioneta de 2022 · 65 | Chevrolet Tracker | desde 2021 | [foto](https://commons.wikimedia.org/wiki/File:2022_Chevrolet_Tracker_1.2_Turbo_LTZ,_front_%28Argentina%29.jpg), [foto](https://commons.wikimedia.org/wiki/File:2022_Chevrolet_Tracker_1.2_Turbo_LTZ,_rear_%28Argentina%29.jpg) |
+| d066 | Camioneta de 2015 · 66 | Ford EcoSport | 2013 a 2021 | [foto](https://commons.wikimedia.org/wiki/File:2015_Ford_EcoSport_%28BK%29_Ambiente_wagon_%282015-10-18%29.jpg), [foto](https://commons.wikimedia.org/wiki/File:2015_Ford_EcoSport_%28BK%29_Trend_wagon_%282015-07-03%29_02.jpg) |
+| d067 | Camioneta de 2018 · 67 | Hyundai Creta | 2016 a 2019 | [foto](https://commons.wikimedia.org/wiki/File:Hyundai_Creta_1.6_Executive_Auto_%282019%29_%2852721420977%29.jpg) |
+| d068 | Camioneta de 2021 · 68 | Kia Seltos | desde 2020 | [foto](https://commons.wikimedia.org/wiki/File:2021_Kia_Seltos_SX_%28United_States,_front%29.png), [foto](https://commons.wikimedia.org/wiki/File:2022_Kia_Seltos_SX,_rear_6.21.22.jpg) |
+| d069 | Camioneta de 2021 · 69 | Volkswagen T-Cross | desde 2020 | [foto](https://commons.wikimedia.org/wiki/File:Volkswagen_T-Cross_TSI_R-Line_%283BA-C1DKR%29_front.jpg), [foto](https://commons.wikimedia.org/wiki/File:2020_Volkswagen_T-Cross_1.0_TSi_in_Black,_rear_left.jpg) |
+| d070 | Camioneta de 2020 · 70 | MG ZS | desde 2020 | [foto](https://commons.wikimedia.org/wiki/File:2020_MG_ZS_SUV_bodykit_in_Brunei_%28front_view%29.jpg), [foto](https://commons.wikimedia.org/wiki/File:2021_MG_ZS_1.5_COM_Orange_rear_view_in_Brunei.jpg) |
+| d071 | Camioneta de 2008 · 71 | Honda CR-V | 2007 a 2011 | [foto](https://commons.wikimedia.org/wiki/File:2007_Honda_CR-V_%28front%29,_Candikuning.jpg) |
+| d072 | Camioneta de 2020 · 72 | Toyota RAV4 | desde 2019 | [foto](https://commons.wikimedia.org/wiki/File:2021_Toyota_RAV4_XLE_AWD,_front_right,_05-24-2026.jpg), [foto](https://commons.wikimedia.org/wiki/File:2019_Toyota_RAV4_XLE_AWD,_rear_12.31.19.jpg) |
+| d073 | Camioneta de 2018 · 73 | Nissan X-Trail | 2014 a 2022 | [foto](https://commons.wikimedia.org/wiki/File:2020_Nissan_X-Trail_VL_facelift_%28front%29,_West_Surabaya.jpg), [foto](https://commons.wikimedia.org/wiki/File:2015_Nissan_X-Trail_2.5_%28rear%29,_West_Surabaya.jpg) |
+| d074 | Camioneta de 2018 · 74 | Mazda CX-5 | desde 2017 | [foto](https://commons.wikimedia.org/wiki/File:2017_Mazda_CX-5_CDTi_2.2_Rear.jpg) |
+| d075 | Camioneta de 2010 · 75 | Volkswagen Tiguan | 2008 a 2017 | [foto](https://commons.wikimedia.org/wiki/File:2011_Volkswagen_Tiguan,_Front_Right,_10-21-2020.jpg), [foto](https://commons.wikimedia.org/wiki/File:2014_Volkswagen_Tiguan_Match_TDi_BMT_4motion_2.0_Rear.jpg) |
+| d076 | Camioneta de 2016 · 76 | Jeep Renegade | desde 2016 | [foto](https://commons.wikimedia.org/wiki/File:2017_Jeep_Renegade_Latitude_in_Black,_front_left,_06-23-2026.jpg), [foto](https://commons.wikimedia.org/wiki/File:2015_Jeep_Renegade_Latitude_%28Colorado_Red%29,_rear_right.jpg) |
+| d077 | Camioneta de 2014 · 77 | Jeep Wrangler de cuatro puertas | 2007 a 2018 | [foto](https://commons.wikimedia.org/wiki/File:2016_Jeep_Wrangler_Unlimited_Sahara_%2829146349484%29.jpg), [foto](https://commons.wikimedia.org/wiki/File:2015_Jeep_Wrangler_Unlimited_Sport.jpg) |
+| d079 | Camioneta de 2018 · 79 | Toyota Highlander | 2014 a 2019 | [foto](https://commons.wikimedia.org/wiki/File:2018_Toyota_Highlander_base_AWD,_rear_2.28.20.jpg) |
+| d080 | Camioneta de 2016 · 80 | Chevrolet Tahoe | 2015 a 2020 | [foto](https://commons.wikimedia.org/wiki/File:2015_Chevrolet_Tahoe_LT_5.3L_front_3.24.19.jpg), [foto](https://commons.wikimedia.org/wiki/File:2015_Chevrolet_Tahoe_LTZ_rear_%2821003376822%29.jpg) |
+| d081 | Camioneta de 2019 · 81 | BMW X4 | desde 2018 | [foto](https://commons.wikimedia.org/wiki/File:2018_BMW_X4_xDrive20d_M_Sport_Automatic_2.0_Front.jpg), [foto](https://commons.wikimedia.org/wiki/File:2018_BMW_X4_xDrive20d_M_Sport_Automatic_2.0_Rear.jpg) |
+| d082 | Camioneta de 2020 · 82 | Tesla Model Y | desde 2020 | [foto](https://commons.wikimedia.org/wiki/File:2020_Tesla_Model_Y,_front_8.1.20.jpg), [foto](https://commons.wikimedia.org/wiki/File:2020_Tesla_Model_Y,_rear_8.1.20.jpg) |
+| d083 | Camioneta de 2021 · 83 | Nissan Magnite | desde 2021 | [foto](https://commons.wikimedia.org/wiki/File:2020_Nissan_Magnite_front_view_%28India%29_02.png), [foto](https://commons.wikimedia.org/wiki/File:2021_Nissan_Magnite_Premium_%28Indonesia%29_rear_view.jpg) |
+| d085 | Auto de cinco puertas de 2009 · 85 | Volkswagen Bora Variant | 2008 a 2010 | [foto](https://commons.wikimedia.org/wiki/File:2010_Volkswagen_Jetta_wagon_front_--_10-31-2009.jpg), [foto](https://commons.wikimedia.org/wiki/File:2010_Volkswagen_Jetta_wagon_rear_--_10-31-2009.jpg) |
+| d086 | Auto de cinco puertas de 2005 · 86 | Toyota Matrix | 2003 a 2008 | [foto](https://commons.wikimedia.org/wiki/File:2006_Toyota_Matrix_1.8L_AWD,_front_10.6.19.jpg) |
+| d087 | Cupé de 2016 · 87 | Dodge Challenger | 2008 a 2023 | [foto](https://commons.wikimedia.org/wiki/File:2017_Dodge_Challenger_R_T_Scat_Pack,_front_right,_07-21-2024.jpg) |
+| d090 | Cupé de 2010 · 90 | Mazda MX-5 de techo duro | 2006 a 2015 | [foto](https://commons.wikimedia.org/wiki/File:2011_Mazda_MX-5_PRHT_--_04-28-2011_front_2.jpg) |
+| d091 | Minivan de 2015 · 91 | Dodge Grand Caravan | 2008 a 2020 | [foto](https://commons.wikimedia.org/wiki/File:2017_Dodge_Grand_Caravan_GT,_front_10.27.21.jpg), [foto](https://commons.wikimedia.org/wiki/File:2017_Dodge_Grand_Caravan_GT,_rear_10.27.21.jpg) |
+| d092 | Minivan de 2015 · 92 | Honda Odyssey | 2011 a 2017 | [foto](https://commons.wikimedia.org/wiki/File:2015_Honda_Odyssey_EX_in_Modern_Steel_Metallic,_front_left,_07-04-2026.jpg) |
+| d095 | Minivan de 2016 · 95 | Suzuki Ertiga | 2014 a 2024 | [foto](https://commons.wikimedia.org/wiki/File:2018_Suzuki_Ertiga_1.5_GL_in_Graphite_Gray_Pearl_Metallic,_front_left.jpg), [foto](https://commons.wikimedia.org/wiki/File:2019_Suzuki_Ertiga_GL_%28rear%29,_Central_Surabaya_%28cropped%29.jpg) |
+| d096 | Pickup de 2018 · 96 | Nissan NP300 Frontier | desde 2016 | [foto](https://commons.wikimedia.org/wiki/File:2020_Nissan_Navara_2.5_EL_4x2_Calibre_GMA_DZBB_crewcab,_front_right.jpg), [foto](https://commons.wikimedia.org/wiki/File:2024_Nissan_Navara_2.5_Calibre-X_4x2_in_Aspen_Pearl_White,_rear_right,_06-08-2024.jpg) |
+| d098 | Pickup de 2010 · 98 | Mitsubishi L200 | 2008 a 2015 | [foto](https://commons.wikimedia.org/wiki/File:Mitsubishi_L200_Katana_CRM_2009_%2835014071291%29.jpg), [foto](https://commons.wikimedia.org/wiki/File:Mitsubishi_L200_rear_20080722.jpg) |
+| d099 | Pickup de 2017 · 99 | RAM 700 | 2015 a 2020 | [foto](https://commons.wikimedia.org/wiki/File:RAM_700_1.6_Adventure_2018_%2845183605425%29.jpg) |
+| d101 | Pickup de 2017 · 101 | Ford Lobo y F-150 | 2015 a 2020 | [foto](https://commons.wikimedia.org/wiki/File:2017_Ford_F-150_front_5.19.18.jpg), [foto](https://commons.wikimedia.org/wiki/File:2015_Ford_F-150_rear.jpg) |
+| d102 | Pickup de 2020 · 102 | RAM 1500 | desde 2019 | [foto](https://commons.wikimedia.org/wiki/File:2019_Ram_1500_Laramie,_front_3.1.20.jpg), [foto](https://commons.wikimedia.org/wiki/File:2019_Ram_1500_Laramie,_rear_3.1.20.jpg) |
+| d104 | Pickup de 2017 · 104 | Chevrolet Colorado | 2015 a 2022 | [foto](https://commons.wikimedia.org/wiki/File:2017_Chevrolet_Colorado_2.8_LTZ_Z71_4x4_in_Orange_Crush,_front_right.jpg), [foto](https://commons.wikimedia.org/wiki/File:2020_Chevrolet_Colorado_rearview.jpg) |
+| d105 | Camioneta cerrada de 2008 · 105 | Nissan Urvan | 2001 a 2012 | [foto](https://commons.wikimedia.org/wiki/File:Nissan_Urvan_Coppel.jpg) |
+| d106 | Camioneta cerrada de 2015 · 106 | Toyota Hiace | 2008 a 2019 | [foto](https://commons.wikimedia.org/wiki/File:2016_Toyota_Hiace_3.0_GL_Grandia_in_Luxury_Pearl_Toning,_front_left_%281%29.jpg) |
+| d107 | Camioneta cerrada de 2012 · 107 | Mercedes-Benz Sprinter | 2007 a 2018 | [foto](https://commons.wikimedia.org/wiki/File:2014_Mercedes-Benz_Sprinter_%28short_panel_model%29_-_fl.jpg), [foto](https://commons.wikimedia.org/wiki/File:2010_Mercedes-Benz_Sprinter_2500_Cargo_Van_%28W906%29.jpg) |
+| d108 | Camioneta cerrada de 2012 · 108 | Peugeot Partner | 2009 a 2018 | [foto](https://commons.wikimedia.org/wiki/File:2012_Peugeot_Partner_1.6_HDI_panel_van.JPG) |
+| d109 | Sedán de 2020 · 109 | Volkswagen Vento | 2014 a 2022 | [foto](https://commons.wikimedia.org/wiki/File:2020_Volkswagen_Vento_%28Mexico%29_front_view.png), [foto](https://commons.wikimedia.org/wiki/File:2020_Volkswagen_Vento_%28Mexico%29_rear_view.png) |
+| d110 | Sedán de 2023 · 110 | Volkswagen Virtus | desde 2020 | [foto](https://commons.wikimedia.org/wiki/File:2022_Volkswagen_Virtus_1.5_GT_%28India%29_front_view_01.png), [foto](https://commons.wikimedia.org/wiki/File:2022_Volkswagen_Virtus_1.5_GT_%28India%29_front_view_02.png) |
+| d111 | Sedán de 2013 · 111 | Volkswagen Passat hecho para América | 2012 a 2019 | [foto](https://commons.wikimedia.org/wiki/File:2014_Volkswagen_Passat_NMS_front_view.jpg), [foto](https://commons.wikimedia.org/wiki/File:2014_Volkswagen_Passat_NMS_rear_view.jpg) |
+| d115 | Sedán de 2004 · 115 | Nissan Platina | 2002 a 2010 | [foto](https://commons.wikimedia.org/wiki/File:Nissan_Platina_02.jpg), [foto](https://commons.wikimedia.org/wiki/File:Nissan_Platina_%2852587002103%29.jpg), [foto](https://commons.wikimedia.org/wiki/File:Nissan_Platina_SIAM_2008.JPG) |
+| d116 | Sedán de 2008 · 116 | Nissan Aprio | 2008 a 2010 | [foto](https://commons.wikimedia.org/wiki/File:Dacia_Logan_1.6_2007_%2814692662443%29_%28cropped%29.jpg), [foto](https://commons.wikimedia.org/wiki/File:Renault_Logan_back_2007_Curitiba.jpg) |
+| d117 | Sedán de 2009 · 117 | Nissan Tiida sedán | 2007 a 2018 | [foto](https://commons.wikimedia.org/wiki/File:2008_Nissan_Versa_1.8_S_sedan,_rear_right,_09-09-2023.jpg), [foto](https://commons.wikimedia.org/wiki/File:2009_Nissan_Tiida_saloon_%28rear%29.jpg) |
+| d118 | Sedán de 2014 · 118 | Nissan Altima | 2013 a 2018 | [foto](https://commons.wikimedia.org/wiki/File:2015_Nissan_Altima_in_Java_Metallic,_front_left,_10-11-2025.jpg), [foto](https://commons.wikimedia.org/wiki/File:2017_Nissan_Altima_rear_3.17.18.jpg) |
+| d119 | Sedán de 2010 · 119 | Nissan Maxima | 2009 a 2014 | [foto](https://commons.wikimedia.org/wiki/File:2009_Nissan_Maxima_SLeeK_%283481396810%29.jpg), [foto](https://commons.wikimedia.org/wiki/File:2009_Nissan_Maxima_S,_Rear_Right,_01-02-2021.jpg) |
+| d121 | Sedán de 2019 · 121 | Chevrolet Aveo | 2018 a 2023 | [foto](https://commons.wikimedia.org/wiki/File:2020_Chevrolet_Aveo_in_Rojo_Scarlet,_front_right,_09-16-2023.jpg), [foto](https://commons.wikimedia.org/wiki/File:2020_Chevrolet_Aveo_in_Rojo_Scarlet,_rear_right,_09-16-2023.jpg) |
+| d122 | Sedán de 2022 · 122 | Chevrolet Onix | desde 2021 | [foto](https://commons.wikimedia.org/wiki/File:2022_Chevrolet_Onix_Turbo_LTZ_%28Chile%29_front_view.jpg), [foto](https://commons.wikimedia.org/wiki/File:2022_Chevrolet_Onix_Plus_1.0_Premier_%28side%29.jpg) |
+| d123 | Sedán de 2019 · 123 | Chevrolet Beat sedán | 2018 a 2021 | [foto](https://commons.wikimedia.org/wiki/File:Chevrolet_Beat_Sedan_Taxicab.png) |
+| d124 | Sedán de 2002 · 124 | Chevrolet Astra | 2000 a 2008 | [foto](https://commons.wikimedia.org/wiki/File:Chevrolet_Astra_GL_1.8_Sedan_2002_%2811360299135%29.jpg) |
+| d125 | Sedán de 2005 · 125 | Chevrolet Corsa | 2002 a 2008 | [foto](https://commons.wikimedia.org/wiki/File:2006-08_Chevrolet_Corsa_Sedan.jpg) |
+| d126 | Sedán de 2017 · 126 | Chevrolet Malibu | 2016 a 2023 | [foto](https://commons.wikimedia.org/wiki/File:2017_Chevrolet_Malibu_LT_front_3.27.18.jpg), [foto](https://commons.wikimedia.org/wiki/File:2017_Chevrolet_Malibu_Hybrid,_rear_right.jpg) |
+| d128 | Sedán de 2022 · 128 | Chevrolet Cavalier | desde 2018 | [foto](https://commons.wikimedia.org/wiki/File:2022_Chevrolet_Cavalier_Turbo_Premier_%28Mexico%29_front_view_01.png), [foto](https://commons.wikimedia.org/wiki/File:Chevrolet_Cavalier_CN_002_China_2019-03-20.jpg) |
+| d129 | Sedán de 2003 · 129 | Ford Fiesta Ikon | 2001 a 2007 | [foto](https://commons.wikimedia.org/wiki/File:Ford_Ikon_2001_Rojo_Bravio.JPG), [foto](https://commons.wikimedia.org/wiki/File:Ford_Fiesta_Ikon_--_Front_.jpg) |
+| d130 | Sedán de 2013 · 130 | Ford Fiesta sedán | 2011 a 2019 | [foto](https://commons.wikimedia.org/wiki/File:2011_Ford_Fiesta_S_sedan_front_--_07-10-2010.jpg), [foto](https://commons.wikimedia.org/wiki/File:2016_Ford_Fiesta_Sedan_1.4L_rear_6.15.18.jpg) |
+| d131 | Sedán de 2016 · 131 | Ford Fusion | 2013 a 2020 | [foto](https://commons.wikimedia.org/wiki/File:2013_Ford_Fusion_SE_in_Oxford_White,_Front_Right,_04-21-2023.jpg), [foto](https://commons.wikimedia.org/wiki/File:2019_Ford_Fusion_Hybrid_SE,_Blue,_rear_left.jpg) |
+| d136 | Sedán de 2003 · 136 | Honda Civic | 2001 a 2005 | [foto](https://commons.wikimedia.org/wiki/File:2002_Honda_Civic_DX_Sedan_in_Satin_Silver_Metallic,_front_left,_2024-10-04.jpg), [foto](https://commons.wikimedia.org/wiki/File:2004_Honda_Civic_VP_sedan_in_Galapagos_Green_Metallic,_rear_left,_06-13-2026.jpg) |
+| d137 | Sedán de 2009 · 137 | Honda Civic | 2006 a 2011 | [foto](https://commons.wikimedia.org/wiki/File:2009_Honda_Civic_DX-G_Sedan_in_Tango_Red_Pearl,_front_left,_2020-10-13.jpg) |
+| d138 | Sedán de 2017 · 138 | Honda Civic | 2016 a 2021 | [foto](https://commons.wikimedia.org/wiki/File:2016_Honda_Civic_EX-T_in_Modern_Steel_Metallic,_front_left,_04-26-2025.jpg) |
+| d139 | Sedán de 2018 · 139 | Honda City | 2014 a 2020 | [foto](https://commons.wikimedia.org/wiki/File:2019_Honda_City_E_%28Indonesia%29_front_view.jpg) |
+| d140 | Sedán de 2004 · 140 | Toyota Corolla | 2003 a 2008 | [foto](https://commons.wikimedia.org/wiki/File:2003_Toyota_Corolla_in_Lunar_Mist_Metallic,_front_left,_10-11-2025.jpg), [foto](https://commons.wikimedia.org/wiki/File:2007_Toyota_Corolla_LE,_rear_5.19.19.jpg) |
+| d141 | Sedán de 2017 · 141 | Toyota Corolla | 2014 a 2019 | [foto](https://commons.wikimedia.org/wiki/File:2017_Toyota_Corolla_LE_front_5.6.18.jpg), [foto](https://commons.wikimedia.org/wiki/File:2015_Toyota_Corolla_LE_in_Slate_Metallic,_rear_left,_2024-10-22.jpg) |
+| d142 | Sedán de 2020 · 142 | Toyota Corolla | desde 2020 | [foto](https://commons.wikimedia.org/wiki/File:2021_Toyota_Corolla_SE_front_view_2_%28United_States%29.jpg), [foto](https://commons.wikimedia.org/wiki/File:2020_Toyota_Corolla_LE_standard_rear,_5.25.19.jpg) |
+| d143 | Sedán de 2018 · 143 | Toyota Yaris sedán | 2018 a 2022 | [foto](https://commons.wikimedia.org/wiki/File:2019_Toyota_Yaris_LE_sedan,_front_right.jpg) |
+| d144 | Sedán de 2019 · 144 | Toyota Prius | 2016 a 2022 | [foto](https://commons.wikimedia.org/wiki/File:2019_Toyota_Prius_rear.jpg) |
+| d145 | Sedán de 2016 · 145 | Mazda 3 sedán | 2014 a 2018 | [foto](https://commons.wikimedia.org/wiki/File:2014-2018_Mazda3_Sedan_%28Front%29.jpg), [foto](https://commons.wikimedia.org/wiki/File:2018_Mazda3_Touring,_Rear_Right,_10-24-2020_%282%29.jpg) |
+| d146 | Sedán de 2006 · 146 | Mazda 3 sedán | 2004 a 2009 | [foto](https://commons.wikimedia.org/wiki/File:2008_Mazda3_I,_Front_Left,_02-19-2021.jpg), [foto](https://commons.wikimedia.org/wiki/File:2007_Mazda3_i,_Rear_Left,_10-13-2020.jpg) |
+| d147 | Sedán de 2016 · 147 | Mazda 6 | 2014 a 2023 | [foto](https://commons.wikimedia.org/wiki/File:2015_Mazda6_Grand_Touring,_front_left.jpg), [foto](https://commons.wikimedia.org/wiki/File:2019_Mazda6_2.5_Skyactiv-G_Turbo_sedan_in_Jet_Black,_front_left.jpg) |
+| d148 | Sedán de 2008 · 148 | Dodge Attitude | 2006 a 2011 | [foto](https://commons.wikimedia.org/wiki/File:2007-11_Dodge_Attitude.JPG) |
+| d149 | Sedán de 2017 · 149 | Dodge Attitude | 2015 a 2023 | [foto](https://commons.wikimedia.org/wiki/File:2017_Dodge_Attitude.png) |
+| d150 | Sedán de 2018 · 150 | Hyundai Grand i10 sedán | desde 2015 | [foto](https://commons.wikimedia.org/wiki/File:2021_Hyundai_Grand_i10_sedan_1.2AT_Base_blue_rear_view_in_Brunei.jpg), [foto](https://commons.wikimedia.org/wiki/File:2015_Hyundai_Grand_i10_GLS_%28Indonesia%29_front_view.jpg) |
+| d151 | Sedán de 2020 · 151 | Kia Forte | desde 2019 | [foto](https://commons.wikimedia.org/wiki/File:2019_Kia_Forte_EX,_front_5.19.20_%28cropped%29.jpg), [foto](https://commons.wikimedia.org/wiki/File:2019_Kia_Forte_EX,_rear_5.19.20.jpg) |
+| d153 | Auto de cinco puertas de 2007 · 153 | Volkswagen Lupo de México | 2004 a 2010 | [foto](https://commons.wikimedia.org/wiki/File:Volkswagen_Lupo_--_Front.JPG) |
+| d154 | Auto de cinco puertas de 2016 · 154 | Volkswagen up! | 2015 a 2018 | [foto](https://commons.wikimedia.org/wiki/File:2012_Volkswagen_up!_%28AA_MY13%29_5-door_hatchback_%282015-11-11%29_02.jpg), [foto](https://commons.wikimedia.org/wiki/File:2019_Volkswagen_up!_GTi_1.0_Front.jpg) |
+| d157 | Auto de cinco puertas de 2011 · 157 | Nissan Tiida hatchback | 2007 a 2013 | [foto](https://commons.wikimedia.org/wiki/File:2012_Nissan_Versa_1.8_SL_hatchback_in_Red_Alert_Metallic,_front_left,_09-06-2026.jpg) |
+| d158 | Auto de cinco puertas de 2017 · 158 | Ford Figo | 2016 a 2021 | [foto](https://commons.wikimedia.org/wiki/File:Ford_Figo_Second_Generation_%282016%29.jpg) |
+| d159 | Auto de cinco puertas de 2004 · 159 | Ford Ka | 2001 a 2008 | [foto](https://commons.wikimedia.org/wiki/File:2006_Ford_Ka_1.3_Petrol_Hatchback_Front.jpg) |
+| d160 | Auto de cinco puertas de 2013 · 160 | Ford Focus hatchback | 2012 a 2018 | [foto](https://commons.wikimedia.org/wiki/File:2012_Ford_Focus_Titanium_hatchback_--_07-09-2011_front.jpg), [foto](https://commons.wikimedia.org/wiki/File:2012_Ford_Focus_SE_hatch_rear_--_04-19-2011.jpg) |
+| d161 | Auto de cinco puertas de 2005 · 161 | Dodge Atos | 2000 a 2012 | [foto](https://commons.wikimedia.org/wiki/File:Dodge_Atos_Prime_Taxi.png) |
+| d162 | Auto de cinco puertas de 2013 · 162 | Suzuki Swift | 2011 a 2017 | [foto](https://commons.wikimedia.org/wiki/File:Suzuki_Swift_1.4_GL_2011_%2834739613011%29.jpg), [foto](https://commons.wikimedia.org/wiki/File:2010-2013_Suzuki_Swift_XG_rear.jpg) |
+| d163 | Auto de cinco puertas de 2019 · 163 | Suzuki Ignis | desde 2018 | [foto](https://commons.wikimedia.org/wiki/File:Suzuki_Ignis_1.2_GL_2017_%2852852384755%29.jpg), [foto](https://commons.wikimedia.org/wiki/File:2023_Suzuki_Ignis_in_Super_Black,_rear_left,_06-05-2025.jpg) |
+| d164 | Auto de cinco puertas de 2004 · 164 | Renault Clio | 2002 a 2010 | [foto](https://commons.wikimedia.org/wiki/File:Renault_Clio_II_Phase_II_F%C3%BCnft%C3%BCrer_16V.JPG), [foto](https://commons.wikimedia.org/wiki/File:2001_Renault_Clio_Alize_1.4_Rear.jpg) |
+| d165 | Camioneta de 2022 · 165 | Volkswagen Taos | desde 2021 | [foto](https://commons.wikimedia.org/wiki/File:2022_Volkswagen_Taos_S_in_Pure_White,_front_left.jpg), [foto](https://commons.wikimedia.org/wiki/File:2022_Volkswagen_Taos_SE,_rear.jpg) |
+| d166 | Camioneta de 2019 · 166 | Volkswagen Teramont | desde 2018 | [foto](https://commons.wikimedia.org/wiki/File:2019_Volkswagen_Atlas_SE_V6_E-Motion_3.6L,_front_10.11.19.jpg), [foto](https://commons.wikimedia.org/wiki/File:2019_Volkswagen_Atlas_SE_V6_E-Motion_3.6L,_rear_10.11.19.jpg) |
+| d167 | Camioneta de 2022 · 167 | Volkswagen Nivus | desde 2022 | [foto](https://commons.wikimedia.org/wiki/File:2022_Volkswagen_Nivus_Highline_200_TSi_%28front%29.jpg), [foto](https://commons.wikimedia.org/wiki/File:2022_Volkswagen_Nivus_Highline_200_TSi_%28rear%29.jpg) |
+| d168 | Camioneta de 2005 · 168 | Volkswagen Touareg | 2003 a 2010 | [foto](https://commons.wikimedia.org/wiki/File:2006_Volkswagen_Touareg_V8,_Front_Left,_11-21-2021.jpg), [foto](https://commons.wikimedia.org/wiki/File:2006_Volkswagen_Touareg_V8,_Rear_Right,_11-21-2021.jpg) |
+| d169 | Camioneta de 2005 · 169 | Nissan Murano | 2003 a 2008 | [foto](https://commons.wikimedia.org/wiki/File:Nissan_Murano_SL_2006_%2827087269388%29.jpg), [foto](https://commons.wikimedia.org/wiki/File:Nissan_Murano_%28Z50%29_152438.jpg) |
+| d170 | Camioneta de 2014 · 170 | Nissan Pathfinder | 2013 a 2020 | [foto](https://commons.wikimedia.org/wiki/File:Nissan_Pathfinder_3.5_Advance_4WD_2014_%2814566663230%29.jpg), [foto](https://commons.wikimedia.org/wiki/File:2014_Nissan_Pathfinder_%28R52_MY14%29_Ti_4WD_wagon_%282015-07-09%29_03.jpg) |
+| d171 | Camioneta de 2005 · 171 | Nissan X-Trail | 2001 a 2007 | [foto](https://commons.wikimedia.org/wiki/File:2005_Nissan_X-Trail_%28T30_II%29_ST_wagon_%282015-06-25%29_01.jpg), [foto](https://commons.wikimedia.org/wiki/File:2006_Nissan_X-Trail_%28T30_II%29_Ti-L_wagon_%28rear%29.jpg) |
+| d172 | Camioneta de 2022 · 172 | Chevrolet Groove | desde 2022 | [foto](https://commons.wikimedia.org/wiki/File:2022_Chevrolet_Groove_Premier_%28Mexico%29_front_view.png), [foto](https://commons.wikimedia.org/wiki/File:Chevrolet_Groove_1.5_Premier_2022.jpg) |
+| d173 | Camioneta de 2012 · 173 | Chevrolet Captiva Sport | 2008 a 2015 | [foto](https://commons.wikimedia.org/wiki/File:2014_Chevrolet_Captiva_LT_in_Silver_Ice_Metallic,_rear_left,_06-09-2021.jpg) |
+| d174 | Camioneta de 2018 · 174 | Chevrolet Equinox | 2018 a 2024 | [foto](https://commons.wikimedia.org/wiki/File:2017_Chevrolet_Equinox_front_5.27.18.jpg), [foto](https://commons.wikimedia.org/wiki/File:2018_Chevrolet_Equinox_LT,_rear_3.24.19.jpg) |
+| d175 | Camioneta de 2016 · 175 | Chevrolet Suburban | 2015 a 2020 | [foto](https://commons.wikimedia.org/wiki/File:2015_Chevrolet_Suburban_LT_in_black,_front_left_side_view.jpg) |
+| d177 | Camioneta de 2017 · 177 | Ford Escape | 2013 a 2019 | [foto](https://commons.wikimedia.org/wiki/File:2018_Ford_Escape_Titanium_2.0L_front_5.19.19.jpg), [foto](https://commons.wikimedia.org/wiki/File:2017_Ford_Escape_Ambiente_AWD_rear.jpg) |
+| d178 | Camioneta de 2004 · 178 | Ford Escape | 2001 a 2007 | [foto](https://commons.wikimedia.org/wiki/File:2006_Ford_Escape_%28ZC,_front%29.jpg), [foto](https://commons.wikimedia.org/wiki/File:2005_Ford_Escape_in_Silver_Metallic,_rear_right,_09-20-2025.jpg) |
+| d179 | Camioneta de 2014 · 179 | Ford Explorer | 2011 a 2019 | [foto](https://commons.wikimedia.org/wiki/File:2015_Ford_Explorer_XLT_4WD_in_Oxford_White,_front_right.jpg), [foto](https://commons.wikimedia.org/wiki/File:2015_Ford_Explorer_XLT_4WD_in_Oxford_White,_rear_right.jpg) |
+| d181 | Camioneta de 2009 · 181 | Ford Edge | 2007 a 2014 | [foto](https://commons.wikimedia.org/wiki/File:2008_Ford_Edge_SEL_in_Vapor_Silver_Metallic,_front_left,_12-13-2026.jpg) |
+| d182 | Camioneta de 2022 · 182 | Ford Bronco Sport | desde 2021 | [foto](https://commons.wikimedia.org/wiki/File:2021_Ford_Bronco_Sport_Big_Bend_in_Cactus_Gray,_front_right.jpg), [foto](https://commons.wikimedia.org/wiki/File:2021_Ford_Bronco_Sport_Big_Bend,_rear_3.15.21.jpg) |
+| d183 | Camioneta de 2016 · 183 | Honda HR-V | 2015 a 2022 | [foto](https://commons.wikimedia.org/wiki/File:2016_Honda_HR-V_EX-L_front_%2821028254132%29.jpg), [foto](https://commons.wikimedia.org/wiki/File:2016_Honda_HR-V_EX-L_rear_%2821028258762%29.jpg) |
+| d184 | Camioneta de 2018 · 184 | Honda BR-V | desde 2018 | [foto](https://commons.wikimedia.org/wiki/File:2017_Honda_BR-V_i-VTEC_front.jpg), [foto](https://commons.wikimedia.org/wiki/File:2018_Honda_BR-V_1.5_E_CVT_Prestige_pre-facelift_%28rear%29,_West_Surabaya.jpg) |
+| d186 | Camioneta de 2019 · 186 | Honda CR-V | 2017 a 2022 | [foto](https://commons.wikimedia.org/wiki/File:2021_Honda_CR-V_1.5T_Prestige_%28front%29,_Citraland,_West_Surabaya.jpg), [foto](https://commons.wikimedia.org/wiki/File:2017_Honda_CR-V_1.5_Turbo_Prestige_%28rear%29,_Batu_City.jpg) |
+| d187 | Camioneta de 2019 · 187 | Honda Pilot | 2016 a 2022 | [foto](https://commons.wikimedia.org/wiki/File:2019_Honda_Pilot_EX-L_3.5L_front_1.5.19.jpg), [foto](https://commons.wikimedia.org/wiki/File:2017_Honda_Pilot_AWD_rear_6.15.18.jpg) |
+| d188 | Camioneta de 2018 · 188 | Toyota C-HR | 2018 a 2022 | [foto](https://commons.wikimedia.org/wiki/File:2017_Toyota_C-HR_rear_4.27.18.jpg) |
+| d189 | Camioneta de 2022 · 189 | Toyota Corolla Cross | desde 2022 | [foto](https://commons.wikimedia.org/wiki/File:2023_Toyota_Corolla_Cross_XLE_4WD_in_Wind_Chill_Pearl,_front_left.jpg), [foto](https://commons.wikimedia.org/wiki/File:2022_Toyota_Corolla_Cross_LE,_rear_5.14.22.jpg) |
+| d190 | Camioneta de 2017 · 190 | Mazda CX-3 | 2016 a 2022 | [foto](https://commons.wikimedia.org/wiki/File:2017_Mazda_CX-3_GS_in_Dynamic_Blue_Mica,_front_left,_2024-10-12.jpg) |
+| d191 | Camioneta de 2021 · 191 | Mazda CX-30 | desde 2020 | [foto](https://commons.wikimedia.org/wiki/File:2020_Mazda_CX-30_AWD,_front_1.23.20.jpg), [foto](https://commons.wikimedia.org/wiki/File:2020_Mazda_CX-30_AWD,_rear_1.23.20.jpg) |
+| d192 | Camioneta de 2019 · 192 | Hyundai Tucson | 2016 a 2021 | [foto](https://commons.wikimedia.org/wiki/File:2018_Hyundai_Tucson_Elite_front.jpg), [foto](https://commons.wikimedia.org/wiki/File:2018_Hyundai_Tucson_Elite_rear.jpg) |
+| d193 | Camioneta de 2020 · 193 | Kia Sportage | 2016 a 2021 | [foto](https://commons.wikimedia.org/wiki/File:2021_Kia_Sportage_LX_AWD_in_Snow_White_Pearl,_front_left,_2025-07-06.jpg) |
+| d194 | Camioneta de 2016 · 194 | Kia Soul | 2014 a 2019 | [foto](https://commons.wikimedia.org/wiki/File:2016_Kia_Soul_EX_Energy_Edition_in_Onyx_Pearl,_front_right,_2024-03-31.jpg) |
+| d195 | Camioneta de 2021 · 195 | Suzuki Jimny | desde 2020 | [foto](https://commons.wikimedia.org/wiki/File:2018-2024_Suzuki_Jimny_Sierra_JC.jpg), [foto](https://commons.wikimedia.org/wiki/File:2018-2024_Suzuki_Jimny_Sierra_JC_rear.jpg) |
+| d196 | Camioneta de 2014 · 196 | Renault Duster | desde 2012 | [foto](https://commons.wikimedia.org/wiki/File:Renault_Duster_1.6_Expression_2013_%2814221778259%29.jpg), [foto](https://commons.wikimedia.org/wiki/File:Renault_Duster_2.0_Dynamique_4WD_2015_%2854168805756%29.jpg) |
+| d197 | Cupé de 2000 · 197 | Volkswagen Sedán, el Vocho | hasta 2003 | [foto](https://commons.wikimedia.org/wiki/File:2001_Volkswagen_Sedan_Clasico_%2828064872194%29.jpg), [foto](https://commons.wikimedia.org/wiki/File:Vocho_Mexico.jpg) |
+| d199 | Cupé de 2014 · 199 | Chevrolet Camaro | 2010 a 2015 | [foto](https://commons.wikimedia.org/wiki/File:2014_Chevrolet_Camaro_2LS,_front_left,_08-25-2023.jpg), [foto](https://commons.wikimedia.org/wiki/File:2015_Chevrolet_Camaro_2LT_RS_coupe,_rear_right,_03-15-2024.jpg) |
+| d200 | Cupé de 2017 · 200 | Ford Mustang | 2015 a 2023 | [foto](https://commons.wikimedia.org/wiki/File:2017_Ford_Mustang_EcoBoost_in_Ruby_Red_Metallic,_front_right.jpg) |
+| d201 | Minivan de 2005 · 201 | Chevrolet Meriva | 2003 a 2008 | [foto](https://commons.wikimedia.org/wiki/File:Chevrolet_Meriva_GL_1.8_2005_%2816521789960%29.jpg) |
+| d202 | Minivan de 2003 · 202 | Chevrolet Zafira | 2000 a 2006 | [foto](https://commons.wikimedia.org/wiki/File:Opel_Zafira_A_Elegance.jpg), [foto](https://commons.wikimedia.org/wiki/File:2004_Vauxhall_Zafira_Life_1.6_%28Front%29.jpg) |
+| d203 | Minivan de 2016 · 203 | Toyota Avanza | 2012 a 2021 | [foto](https://commons.wikimedia.org/wiki/File:2017_Toyota_Avanza_1.3_E_%28front_right%29,_Sawah_Besar,_Central_Jakarta.jpg), [foto](https://commons.wikimedia.org/wiki/File:2017_Toyota_Avanza_1.3_E_%28rear%29,_West_Surabaya.jpg) |
+| d204 | Minivan de 2016 · 204 | Toyota Sienna | 2011 a 2020 | [foto](https://commons.wikimedia.org/wiki/File:2016_Toyota_Sienna_LE,_front_left,_08-27-2023.jpg), [foto](https://commons.wikimedia.org/wiki/File:2016_Toyota_Sienna_LE,_rear_left.jpg) |
+| d205 | Pickup de 2024 · 205 | Volkswagen Saveiro | 2010 a 2024 | [foto](https://commons.wikimedia.org/wiki/File:2024_Volkswagen_Saveiro_1.6_MSi_Trendline_%28front%29.jpg), [foto](https://commons.wikimedia.org/wiki/File:2024_Volkswagen_Saveiro_1.6_MSi_Trendline_%28rear%29.jpg) |
+| d206 | Pickup de 2013 · 206 | Volkswagen Amarok | desde 2010 | [foto](https://commons.wikimedia.org/wiki/File:VW_Amarok_2.0_TDI_4MOTION_DC_Highline_%E2%80%93_Frontansicht,_24._August_2014,_D%C3%BCsseldorf.jpg), [foto](https://commons.wikimedia.org/wiki/File:VW_Amarok_2.0_TDI_4MOTION_DC_%E2%80%93_Heckansicht,_17._April_2011,_D%C3%BCsseldorf.jpg) |
+| d207 | Pickup de 2005 · 207 | Nissan Frontier D22 | 2001 a 2014 | [foto](https://commons.wikimedia.org/wiki/File:2012_Nissan_Frontier_2.7_S_Bravado_4x2,_front_left,_06-20-2024.jpg), [foto](https://commons.wikimedia.org/wiki/File:Nissan_Frontier_2.7_Titanium_4x2_2003.jpg), [foto](https://commons.wikimedia.org/wiki/File:2010_Nissan_NP300_rear.jpg) |
+| d208 | Pickup de 2009 · 208 | Chevrolet Tornado | 2004 a 2020 | [foto](https://commons.wikimedia.org/wiki/File:%2708-%2710_Chevrolet_Tornado.jpg) |
+| d209 | Pickup de 2020 · 209 | Chevrolet Silverado y Cheyenne | desde 2019 | [foto](https://commons.wikimedia.org/wiki/File:2019_Chevrolet_Silverado_1500_Crew_Cab_LT_%28front%29,_10.20.19.jpg) |
+| d211 | Pickup de 2018 · 211 | Ford Ranger | 2013 a 2022 | [foto](https://commons.wikimedia.org/wiki/File:2017_Ford_Ranger_2.2_XLS_4x2,_ABS-CBN_News_Crew_Cab,_front_right.jpg), [foto](https://commons.wikimedia.org/wiki/File:2019_Ford_Ranger_Wildtrak_T6_rear.jpg) |
+| d212 | Pickup de 2001 · 212 | Ford Courier | 2000 a 2012 | [foto](https://commons.wikimedia.org/wiki/File:Ford_Courier_2000.jpg) |
+| d214 | Pickup de 2018 · 214 | Toyota Hilux | desde 2016 | [foto](https://commons.wikimedia.org/wiki/File:2022_Toyota_Hilux_2.4_FX,_front_left.jpg), [foto](https://commons.wikimedia.org/wiki/File:2023_Toyota_Hilux_2.4_E_4x2_GMA_Integrated_News_crewcab,_front_right.jpg) |
+| d215 | Pickup de 2018 · 215 | Toyota Tacoma | 2016 a 2023 | [foto](https://commons.wikimedia.org/wiki/File:2019_Toyota_Tacoma_TRD_Sport_Double_Cab_in_Cement,_front_right.jpg), [foto](https://commons.wikimedia.org/wiki/File:2019_Toyota_Tacoma_SR5_4WD_Access_Cab,_rear_right,_09-03-2022.jpg) |
+| d216 | Camioneta cerrada de 1998 · 216 | Volkswagen Combi | hasta 2002 | [foto](https://commons.wikimedia.org/wiki/File:2013_Volkswagen_Kombi_Last_Edition_%28T2%29_%2840150463423%29.jpg) |
+| d218 | Camioneta cerrada de 2008 · 218 | Volkswagen Transporter T5 | 2005 a 2015 | [foto](https://commons.wikimedia.org/wiki/File:DSC06091_Volkswagen_T5,_KHD_Wien,_Front_Left,_2023-10.jpg) |
+| d219 | Camioneta cerrada de 2016 · 219 | Ford Transit | desde 2014 | [foto](https://commons.wikimedia.org/wiki/File:2023_Ford_Transit_250_Medium_Roof_130%22_WB_AWD_in_Oxford_White,_front_right,_2025-05-02.jpg), [foto](https://commons.wikimedia.org/wiki/File:2023_Ford_Transit_T-350HD_XL_high_roof_extended_length_passenger_van,_rear_left,_09-28-2024.jpg) |
+| d731 | Sedán de 2004 · 731 | Dodge Neon | 2000 a 2005 | [foto](https://commons.wikimedia.org/wiki/File:2003-2005_Dodge_Neon.jpg), [foto](https://commons.wikimedia.org/wiki/File:2005_Dodge_Neon_SXT_in_Black,_rear_left,_06-13-2026.jpg) |
+| d733 | Sedán de 2002 · 733 | Dodge Stratus | 2001 a 2006 | [foto](https://commons.wikimedia.org/wiki/File:2002_Dodge_Stratus.jpg), [foto](https://commons.wikimedia.org/wiki/File:2006_Dodge_Stratus_SXT_in_Inferno_Red,_rear_left,_09-25-2023.jpg) |
+| d734 | Cupé de 2004 · 734 | Dodge Stratus R/T cupé | 2001 a 2005 | [foto](https://commons.wikimedia.org/wiki/File:03-05_Dodge_Stratus_coupe.jpg) |
+| d738 | Sedán de 2006 · 738 | Chevrolet Malibu | 2004 a 2007 | [foto](https://commons.wikimedia.org/wiki/File:2007_Chevrolet_Malibu_in_Sport_Red_Metallic,_rear_left,_09-20-2025.jpg) |
+| d739 | Sedán de 2010 · 739 | Chevrolet Malibu | 2008 a 2012 | [foto](https://commons.wikimedia.org/wiki/File:2010_Chevrolet_Malibu_LS_in_Silver_Ice_Metallic,_front_right,_2024-11-14.jpg) |
+| d741 | Sedán de 2002 · 741 | Chevrolet Impala | 2000 a 2005 | [foto](https://commons.wikimedia.org/wiki/File:2002_Chevrolet_Impala_LS_in_Dark_Carmine_Red_Metallic,_rear_left,_07-22-2022.jpg) |
+| d746 | Sedán de 2010 · 746 | Honda Accord | 2008 a 2012 | [foto](https://commons.wikimedia.org/wiki/File:2012_Honda_Accord_in_Alabaster_Silver_Metallic,_front_left,_07-04-2026.jpg), [foto](https://commons.wikimedia.org/wiki/File:2010_Honda_Accord_LX,_rear_5.18.19.jpg) |
+| d748 | Sedán de 2002 · 748 | Mercedes-Benz Clase C W203 | 2000 a 2007 | [foto](https://commons.wikimedia.org/wiki/File:2001_Mercedes-Benz_W203_C200_Kompressor,_front_left,_06-29-2024.jpg) |
+| d754 | Sedán de 2008 · 754 | Volkswagen Passat B6 | 2005 a 2010 | [foto](https://commons.wikimedia.org/wiki/File:2010_Volkswagen_Passat_Highline_TDi_140_2.0_Front.jpg), [foto](https://commons.wikimedia.org/wiki/File:VW_Passat_B6_rear_20070926.jpg) |
+| d757 | Auto de cinco puertas de 2003 · 757 | SEAT León I | 2001 a 2005 | [foto](https://commons.wikimedia.org/wiki/File:2003_SEAT_Leon_20V_Turbo_Cupra_1.8_Front.jpg) |
+| d758 | Auto de cinco puertas de 2010 · 758 | SEAT León II | 2006 a 2012 | [foto](https://commons.wikimedia.org/wiki/File:Seat_Leon_TDI_%28II,_Facelift%29_%E2%80%93_Frontansicht,_26._April_2014,_D%C3%BCsseldorf.jpg), [foto](https://commons.wikimedia.org/wiki/File:Seat_Leon_1P_FR_Candywei%C3%9F_Heck.JPG) |
+| d759 | Auto de cinco puertas de 2018 · 759 | SEAT León III | 2013 a 2020 | [foto](https://commons.wikimedia.org/wiki/File:2019_SEAT_Le%C3%B3n_Style_1.0_EcoTSI_in_Foil_Silver_Metallic,_front_left.jpg), [foto](https://commons.wikimedia.org/wiki/File:2019_SEAT_Le%C3%B3n_Style_1.0_EcoTSI_in_Foil_Silver_Metallic,_rear_left.jpg) |
+| d760 | Auto de cinco puertas de 2006 · 760 | SEAT Altea | 2005 a 2015 | [foto](https://commons.wikimedia.org/wiki/File:Seat_Altea_front.jpg), [foto](https://commons.wikimedia.org/wiki/File:Seat_Altea_rear_20080215.jpg) |
+| d766 | Auto de cinco puertas de 2014 · 766 | Peugeot 208 | 2012 a 2019 | [foto](https://commons.wikimedia.org/wiki/File:2015_Peugeot_208_Allure_e-HDi_-_1560cc_1.6_%2892PS%29_Diesel_-_Virtual_Blue_-_03-2024,_Front.jpg) |
+| d767 | Auto de cinco puertas de 2006 · 767 | Renault Mégane II | 2003 a 2009 | [foto](https://commons.wikimedia.org/wiki/File:2008_Renault_Megane_Renaultsport_230_F1_R26_2.0.jpg) |
+| d775 | Camioneta de 2009 · 775 | Suzuki Grand Vitara | 2006 a 2015 | [foto](https://commons.wikimedia.org/wiki/File:Suzuki_Grand_Vitara_1.6_GLX_Sport_2007_%2815531194535%29.jpg) |
+| d796 | Sedán de 2004 · 796 | Nissan Almera | 2001 a 2006 | [foto](https://commons.wikimedia.org/wiki/File:2005_Nissan_Almera_saloon_in_Techno_Grey,_front_left,_06-06-2025.jpg) |
+| d803 | Sedán de 2009 · 803 | Hyundai Accent | 2006 a 2011 | [foto](https://commons.wikimedia.org/wiki/File:2009_Hyundai_Accent_GL_Hatchback_in_Tango_Red,_Front_Left,_11-10-2022.jpg), [foto](https://commons.wikimedia.org/wiki/File:2007-11_Dodge_Attitude.JPG) |
 | d812 | Sedán de 2025 · 812 | Kia K4 | desde 2025 | [foto](https://commons.wikimedia.org/wiki/File:Kia_K4_LXS_CL4_Aurora_Black_Pearl_Test_Vehicle_%2817%29.jpg), [foto](https://commons.wikimedia.org/wiki/File:2025_Kia_K4_EX_Sedan_%28blue%29_rear_left.jpg) |
 | d813 | Camioneta de 2024 · 813 | Kia Sonet | desde 2024 | [foto](https://commons.wikimedia.org/wiki/File:2024_Kia_Sonet_Zenith_%28Colombia%29_front_view.png), [foto](https://commons.wikimedia.org/wiki/File:2024_Kia_Sonet_Zenith_%28Colombia%29_rear_view_01.png) |
 | d814 | Minivan de 2020 · 814 | Mitsubishi Xpander | desde 2019 | [foto](https://commons.wikimedia.org/wiki/File:2020_Mitsubishi_Xpander_Ultimate_1.5_%28Indonesia%29_front_view.jpg), [foto](https://commons.wikimedia.org/wiki/File:2022_Mitsubishi_Xpander_Exceed_%28rear%29.jpg) |
@@ -384,220 +580,220 @@ Las fotos sólo se miraron para sacar rasgos (silueta, faros, parrilla, calavera
 | d003 | Sedán alemán compacto ochentero | BMW Serie 3 (E30) | 1983 a 1991 |
 | d004 | Sedán europeo de los noventa | Volkswagen Jetta A3 | 1993 a 1999 |
 | d005 | Sedán europeo redondeado 2000 | Volkswagen Jetta A4 y Clásico | 1999 a 2015 |
-| d006 | Sedán europeo mediano 2006 | Volkswagen Bora | 2005 a 2010 |
-| d007 | Sedán europeo recto 2012 | Volkswagen Jetta A6 | 2011 a 2018 |
-| d008 | Sedán europeo filoso 2020 | Volkswagen Jetta A7 | desde 2019 |
-| d009 | Sedán japonés suave 2002 | Nissan Sentra (B15) | 2001 a 2006 |
-| d010 | Sedán japonés alto 2008 | Nissan Sentra (B16) | 2007 a 2012 |
-| d011 | Sedán japonés cromado 2014 | Nissan Sentra (B17) | 2013 a 2019 |
-| d012 | Sedán japonés bajo 2021 | Nissan Sentra (B18) | desde 2020 |
-| d013 | Sedán económico alto | Nissan Versa (N17) y V-Drive | 2012 a 2023 |
-| d014 | Sedán económico 2019 | Nissan Versa (N18) | desde 2020 |
-| d015 | Sedán subcompacto 2010 | Chevrolet Aveo | 2008 a 2017 |
+| d006 | Sedán de 2007 · 6 | Volkswagen Bora | 2005 a 2010 |
+| d007 | Sedán de 2016 · 7 | Volkswagen Jetta A6 | 2011 a 2018 |
+| d008 | Sedán de 2019 · 8 | Volkswagen Jetta A7 | desde 2019 |
+| d009 | Sedán de 2002 · 9 | Nissan Sentra (B15) | 2001 a 2006 |
+| d010 | Sedán de 2008 · 10 | Nissan Sentra (B16) | 2007 a 2012 |
+| d011 | Sedán de 2014 · 11 | Nissan Sentra (B17) | 2013 a 2019 |
+| d012 | Sedán de 2020 · 12 | Nissan Sentra (B18) | desde 2020 |
+| d013 | Sedán de 2015 · 13 | Nissan Versa (N17) y V-Drive | 2012 a 2023 |
+| d014 | Sedán de 2021 · 14 | Nissan Versa (N18) | desde 2020 |
+| d015 | Sedán de 2010 · 15 | Chevrolet Aveo | 2008 a 2017 |
 | d016 | Sedán subcompacto de los noventa | Chevrolet Chevy Monza | 1996 a 2012 |
-| d017 | Sedán americano 2005 | Ford Focus sedán | 2000 a 2007 |
-| d018 | Sedán americano compacto 2012 | Chevrolet Cruze | 2010 a 2016 |
-| d019 | Sedán americano grande | Dodge Charger | 2011 a 2023 |
+| d017 | Sedán de 2004 · 17 | Ford Focus sedán | 2000 a 2007 |
+| d018 | Sedán de 2013 · 18 | Chevrolet Cruze | 2010 a 2016 |
+| d019 | Sedán de 2018 · 19 | Dodge Charger | 2011 a 2023 |
 | d020 | Sedán ejecutivo clásico | BMW Serie 5 (E34) | 1988 a 1996 |
-| d021 | Sedán ejecutivo moderno | BMW Serie 3 (G20) | desde 2019 |
-| d022 | Sedán de lujo redondeado | Mercedes-Benz Clase C (W205) | 2015 a 2021 |
-| d023 | Sedán familiar japonés 2005 | Honda Accord | 2003 a 2007 |
-| d024 | Sedán familiar japonés 2018 | Toyota Camry | desde 2018 |
-| d025 | Sedán coreano 2013 | Hyundai Elantra | 2011 a 2016 |
-| d026 | Sedán coreano chico | Kia Rio sedán | 2017 a 2023 |
-| d027 | Sedán chino reciente | MG 5 | desde 2021 |
-| d028 | Sedán eléctrico liso | Tesla Model 3 | desde 2017 |
-| d029 | Sedán francés 2008 | Peugeot 207 Compact sedán | 2009 a 2013 |
-| d030 | Sedán francés económico | Renault Logan | 2015 a 2024 |
+| d021 | Sedán de 2020 · 21 | BMW Serie 3 (G20) | desde 2019 |
+| d022 | Sedán de 2016 · 22 | Mercedes-Benz Clase C (W205) | 2015 a 2021 |
+| d023 | Sedán de 2005 · 23 | Honda Accord | 2003 a 2007 |
+| d024 | Sedán de 2019 · 24 | Toyota Camry | desde 2018 |
+| d025 | Sedán de 2013 · 25 | Hyundai Elantra | 2011 a 2016 |
+| d026 | Sedán de 2020 · 26 | Kia Rio sedán | 2017 a 2023 |
+| d027 | Sedán de 2021 · 27 | MG 5 | desde 2021 |
+| d028 | Sedán de 2019 · 28 | Tesla Model 3 | desde 2017 |
+| d029 | Sedán de 2010 · 29 | Peugeot 207 Compact sedán | 2009 a 2013 |
+| d030 | Sedán de 2019 · 30 | Renault Logan | 2015 a 2024 |
 | d031 | Sedán ochentero popular | Chevrolet Chevette sedán | 1976 a 1988 |
-| d032 | Sedán deportivo compacto | Subaru WRX | 2015 a 2021 |
-| d033 | Sedán liftback | SEAT Toledo | 2013 a 2018 |
+| d032 | Sedán de 2016 · 32 | Subaru WRX | 2015 a 2021 |
+| d033 | Sedán de 2015 · 33 | SEAT Toledo | 2013 a 2018 |
 | d034 | Sedán italiano chico | Fiat Albea | 2004 a 2009 |
-| d035 | Hatchback español anguloso | SEAT Ibiza | desde 2018 |
-| d036 | Hatchback español 2004 | SEAT Ibiza | 2002 a 2008 |
-| d037 | Hatchback alemán chico 2003 | Volkswagen Polo | 2003 a 2007 |
-| d038 | Hatchback alemán chico 2016 | Volkswagen Polo | 2013 a 2022 |
-| d039 | Hatchback alemán chico 2022 | Volkswagen Polo | desde 2023 |
+| d035 | Auto de cinco puertas de 2019 · 35 | SEAT Ibiza | desde 2018 |
+| d036 | Auto de cinco puertas de 2005 · 36 | SEAT Ibiza | 2002 a 2008 |
+| d037 | Auto de cinco puertas de 2003 · 37 | Volkswagen Polo | 2003 a 2007 |
+| d038 | Auto de cinco puertas de 2019 · 38 | Volkswagen Polo | 2013 a 2022 |
+| d039 | Auto de cinco puertas de 2023 · 39 | Volkswagen Polo | desde 2023 |
 | d040 | Hatchback alemán cuadrado | Volkswagen Golf A2 | 1987 a 1992 |
 | d041 | Hatchback alemán redondeado | Volkswagen Golf A4 | 1999 a 2007 |
-| d042 | Hatchback alemán deportivo | Volkswagen Golf GTI A7 | 2014 a 2021 |
-| d043 | Hatchback brasileño económico | Volkswagen Gol | 2009 a 2023 |
+| d042 | Auto de cinco puertas de 2016 · 42 | Volkswagen Golf GTI A7 | 2014 a 2021 |
+| d043 | Auto de cinco puertas de 2014 · 43 | Volkswagen Gol | 2009 a 2023 |
 | d044 | Hatchback de los noventa | Chevrolet Chevy de tres puertas | 1994 a 2003 |
-| d045 | Hatchback noventero de 5 puertas | Chevrolet Chevy C2 de cinco puertas | 2004 a 2012 |
-| d046 | Citadino de cinco puertas | Chevrolet Matiz | 2003 a 2015 |
-| d047 | Citadino americano 2014 | Chevrolet Spark | 2011 a 2017 |
-| d048 | Citadino económico coreano | Hyundai Grand i10 hatchback | 2014 a 2023 |
-| d049 | Citadino ovalado | Fiat 500 | 2009 a 2019 |
-| d050 | Hatchback chico de faro redondo | MINI Cooper | 2007 a 2013 |
-| d051 | Hatchback japonés 2012 | Toyota Yaris hatchback | 2012 a 2018 |
-| d052 | Hatchback japonés económico | Nissan March | 2011 a 2024 |
-| d053 | Hatchback japonés versátil | Honda Fit | 2009 a 2014 |
-| d054 | Hatchback japonés curvo | Mazda 2 | desde 2016 |
-| d055 | Hatchback compacto curvo | Mazda 3 hatchback | desde 2019 |
-| d056 | Hatchback americano 2011 | Ford Fiesta hatchback | 2011 a 2017 |
-| d057 | Hatchback americano 2013 | Chevrolet Sonic hatchback | 2012 a 2017 |
-| d058 | Hatchback francés 2010 | Peugeot 207 | 2007 a 2012 |
-| d059 | Hatchback francés cruzado | Renault Stepway | desde 2016 |
+| d045 | Auto de cinco puertas de 2010 · 45 | Chevrolet Chevy C2 de cinco puertas | 2004 a 2012 |
+| d046 | Auto de cinco puertas de 2006 · 46 | Chevrolet Matiz | 2003 a 2015 |
+| d047 | Auto de cinco puertas de 2013 · 47 | Chevrolet Spark | 2011 a 2017 |
+| d048 | Auto de cinco puertas de 2016 · 48 | Hyundai Grand i10 hatchback | 2014 a 2023 |
+| d049 | Auto de cinco puertas de 2011 · 49 | Fiat 500 | 2009 a 2019 |
+| d050 | Auto de cinco puertas de 2010 · 50 | MINI Cooper | 2007 a 2013 |
+| d051 | Auto de cinco puertas de 2016 · 51 | Toyota Yaris hatchback | 2012 a 2018 |
+| d052 | Auto de cinco puertas de 2021 · 52 | Nissan March | 2011 a 2024 |
+| d053 | Auto de cinco puertas de 2010 · 53 | Honda Fit | 2009 a 2014 |
+| d054 | Auto de cinco puertas de 2019 · 54 | Mazda 2 | desde 2016 |
+| d055 | Auto de cinco puertas de 2020 · 55 | Mazda 3 hatchback | desde 2019 |
+| d056 | Auto de cinco puertas de 2015 · 56 | Ford Fiesta hatchback | 2011 a 2017 |
+| d057 | Auto de cinco puertas de 2013 · 57 | Chevrolet Sonic hatchback | 2012 a 2017 |
+| d058 | Auto de cinco puertas de 2008 · 58 | Peugeot 207 | 2007 a 2012 |
+| d059 | Auto de cinco puertas de 2017 · 59 | Renault Stepway | desde 2016 |
 | d060 | Hatchback eléctrico | BYD Dolphin | desde 2023 |
-| d061 | Hatchback alto familiar | Nissan Note | 2014 a 2019 |
-| d062 | Crossover japonés chico | Nissan Kicks | 2017 a 2024 |
-| d063 | Crossover japonés con faro doble | Nissan Juke | 2011 a 2017 |
-| d064 | Crossover americano chico | Chevrolet Trax | 2013 a 2020 |
-| d065 | Crossover americano 2021 | Chevrolet Tracker | desde 2021 |
-| d066 | Crossover brasileño con llanta atrás | Ford EcoSport | 2013 a 2021 |
-| d067 | Crossover coreano 2017 | Hyundai Creta | 2016 a 2019 |
-| d068 | Crossover coreano 2022 | Kia Seltos | desde 2020 |
-| d069 | Crossover alemán chico | Volkswagen T-Cross | desde 2020 |
-| d070 | Crossover chino 2022 | MG ZS | desde 2020 |
-| d071 | SUV compacta japonesa 2008 | Honda CR-V | 2007 a 2011 |
-| d072 | SUV compacta japonesa 2019 | Toyota RAV4 | desde 2019 |
-| d073 | SUV compacta con cromo | Nissan X-Trail | 2014 a 2022 |
-| d074 | SUV compacta curva | Mazda CX-5 | desde 2017 |
-| d075 | SUV compacta alemana | Volkswagen Tiguan | 2008 a 2017 |
-| d076 | SUV cuadrada de caja | Jeep Renegade | desde 2016 |
-| d077 | Todo terreno de techo recto | Jeep Wrangler de cuatro puertas | 2007 a 2018 |
+| d061 | Auto de cinco puertas de 2015 · 61 | Nissan Note | 2014 a 2019 |
+| d062 | Camioneta de 2018 · 62 | Nissan Kicks | 2017 a 2024 |
+| d063 | Camioneta de 2012 · 63 | Nissan Juke | 2011 a 2017 |
+| d064 | Camioneta de 2016 · 64 | Chevrolet Trax | 2013 a 2020 |
+| d065 | Camioneta de 2022 · 65 | Chevrolet Tracker | desde 2021 |
+| d066 | Camioneta de 2015 · 66 | Ford EcoSport | 2013 a 2021 |
+| d067 | Camioneta de 2018 · 67 | Hyundai Creta | 2016 a 2019 |
+| d068 | Camioneta de 2021 · 68 | Kia Seltos | desde 2020 |
+| d069 | Camioneta de 2021 · 69 | Volkswagen T-Cross | desde 2020 |
+| d070 | Camioneta de 2020 · 70 | MG ZS | desde 2020 |
+| d071 | Camioneta de 2008 · 71 | Honda CR-V | 2007 a 2011 |
+| d072 | Camioneta de 2020 · 72 | Toyota RAV4 | desde 2019 |
+| d073 | Camioneta de 2018 · 73 | Nissan X-Trail | 2014 a 2022 |
+| d074 | Camioneta de 2018 · 74 | Mazda CX-5 | desde 2017 |
+| d075 | Camioneta de 2010 · 75 | Volkswagen Tiguan | 2008 a 2017 |
+| d076 | Camioneta de 2016 · 76 | Jeep Renegade | desde 2016 |
+| d077 | Camioneta de 2014 · 77 | Jeep Wrangler de cuatro puertas | 2007 a 2018 |
 | d078 | SUV de los noventa | Jeep Grand Cherokee | 1993 a 1998 |
-| d079 | SUV de siete plazas | Toyota Highlander | 2014 a 2019 |
-| d080 | SUV grande americana | Chevrolet Tahoe | 2015 a 2020 |
-| d081 | SUV de lujo cupé | BMW X4 | desde 2018 |
-| d082 | SUV eléctrica lisa | Tesla Model Y | desde 2020 |
-| d083 | SUV chica económica | Nissan Magnite | desde 2021 |
+| d079 | Camioneta de 2018 · 79 | Toyota Highlander | 2014 a 2019 |
+| d080 | Camioneta de 2016 · 80 | Chevrolet Tahoe | 2015 a 2020 |
+| d081 | Camioneta de 2019 · 81 | BMW X4 | desde 2018 |
+| d082 | Camioneta de 2020 · 82 | Tesla Model Y | desde 2020 |
+| d083 | Camioneta de 2021 · 83 | Nissan Magnite | desde 2021 |
 | d084 | Vagoneta cuadrada | Nissan Tsubame | 1984 a 1992 |
-| d085 | Vagoneta europea | Volkswagen Bora Variant | 2008 a 2010 |
-| d086 | Vagoneta alta | Toyota Matrix | 2003 a 2008 |
-| d087 | Cupé clásico americano | Dodge Challenger | 2008 a 2023 |
+| d085 | Auto de cinco puertas de 2009 · 85 | Volkswagen Bora Variant | 2008 a 2010 |
+| d086 | Auto de cinco puertas de 2005 · 86 | Toyota Matrix | 2003 a 2008 |
+| d087 | Cupé de 2016 · 87 | Dodge Challenger | 2008 a 2023 |
 | d088 | Cupé japonés | Nissan Lucino | 1995 a 1999 |
 | d089 | Cupé cuadrado ochentero | Dodge Magnum K | 1983 a 1988 |
-| d090 | Deportivo pequeño | Mazda MX-5 de techo duro | 2006 a 2015 |
-| d091 | Minivan americana | Dodge Grand Caravan | 2008 a 2020 |
-| d092 | Minivan japonesa | Honda Odyssey | 2011 a 2017 |
+| d090 | Cupé de 2010 · 90 | Mazda MX-5 de techo duro | 2006 a 2015 |
+| d091 | Minivan de 2015 · 91 | Dodge Grand Caravan | 2008 a 2020 |
+| d092 | Minivan de 2015 · 92 | Honda Odyssey | 2011 a 2017 |
 | d093 | Minivan de los noventa | Chrysler Voyager | 1991 a 1995 |
 | d094 | Monovolumen compacto | Renault Scénic II | 2004 a 2009 |
-| d095 | Monovolumen económico | Suzuki Ertiga | 2014 a 2024 |
-| d096 | Pickup japonesa doble cabina | Nissan NP300 Frontier | desde 2016 |
+| d095 | Minivan de 2016 · 95 | Suzuki Ertiga | 2014 a 2024 |
+| d096 | Pickup de 2018 · 96 | Nissan NP300 Frontier | desde 2016 |
 | d097 | Pickup de trabajo cabina sencilla | Nissan Pick Up y NP300 | 1994 a 2015 |
-| d098 | Pickup de trabajo doble cabina | Mitsubishi L200 | 2008 a 2015 |
-| d099 | Pickup chica italiana | RAM 700 | 2015 a 2020 |
+| d098 | Pickup de 2010 · 98 | Mitsubishi L200 | 2008 a 2015 |
+| d099 | Pickup de 2017 · 99 | RAM 700 | 2015 a 2020 |
 | d100 | Pickup urbana | Ford Maverick | desde 2022 |
-| d101 | Pickup americana grande | Ford Lobo y F-150 | 2015 a 2020 |
-| d102 | Pickup americana negra | RAM 1500 | desde 2019 |
+| d101 | Pickup de 2017 · 101 | Ford Lobo y F-150 | 2015 a 2020 |
+| d102 | Pickup de 2020 · 102 | RAM 1500 | desde 2019 |
 | d103 | Pickup americana de los noventa | Chevrolet Silverado y Cheyenne | 1992 a 1998 |
-| d104 | Pickup mediana americana | Chevrolet Colorado | 2015 a 2022 |
-| d105 | Van de pasajeros recta | Nissan Urvan | 2001 a 2012 |
-| d106 | Van de pasajeros larga | Toyota Hiace | 2008 a 2019 |
-| d107 | Van europea de carga | Mercedes-Benz Sprinter | 2007 a 2018 |
-| d108 | Furgoneta chica de reparto | Peugeot Partner | 2009 a 2018 |
-| d109 | Sedán económico alemán 2015 | Volkswagen Vento | 2014 a 2022 |
-| d110 | Sedán económico alemán 2020 | Volkswagen Virtus | desde 2020 |
-| d111 | Sedán alemán grande 2012 | Volkswagen Passat hecho para América | 2012 a 2019 |
+| d104 | Pickup de 2017 · 104 | Chevrolet Colorado | 2015 a 2022 |
+| d105 | Camioneta cerrada de 2008 · 105 | Nissan Urvan | 2001 a 2012 |
+| d106 | Camioneta cerrada de 2015 · 106 | Toyota Hiace | 2008 a 2019 |
+| d107 | Camioneta cerrada de 2012 · 107 | Mercedes-Benz Sprinter | 2007 a 2018 |
+| d108 | Camioneta cerrada de 2012 · 108 | Peugeot Partner | 2009 a 2018 |
+| d109 | Sedán de 2020 · 109 | Volkswagen Vento | 2014 a 2022 |
+| d110 | Sedán de 2023 · 110 | Volkswagen Virtus | desde 2020 |
+| d111 | Sedán de 2013 · 111 | Volkswagen Passat hecho para América | 2012 a 2019 |
 | d112 | Sedán alemán cuadrado de los ochenta | Volkswagen Jetta A2 | 1987 a 1992 |
 | d113 | Sedán chico europeo 2000 | Volkswagen Derby | 1995 a 2009 |
 | d114 | Sedán cuadrado con cajuela alta | Volkswagen Atlantic | 1981 a 1987 |
-| d115 | Sedán chico franco japonés | Nissan Platina | 2002 a 2010 |
-| d116 | Sedán chico de techo alto | Nissan Aprio | 2008 a 2010 |
-| d117 | Sedán compacto de techo alto | Nissan Tiida sedán | 2007 a 2018 |
-| d118 | Sedán familiar japonés cromado | Nissan Altima | 2013 a 2018 |
-| d119 | Sedán japonés deportivo grande | Nissan Maxima | 2009 a 2014 |
+| d115 | Sedán de 2004 · 115 | Nissan Platina | 2002 a 2010 |
+| d116 | Sedán de 2008 · 116 | Nissan Aprio | 2008 a 2010 |
+| d117 | Sedán de 2009 · 117 | Nissan Tiida sedán | 2007 a 2018 |
+| d118 | Sedán de 2014 · 118 | Nissan Altima | 2013 a 2018 |
+| d119 | Sedán de 2010 · 119 | Nissan Maxima | 2009 a 2014 |
 | d120 | Sedán cuadrado de fines de los ochenta | Nissan Tsuru II (B12) | 1988 a 1991 |
-| d121 | Sedán subcompacto 2019 | Chevrolet Aveo | 2018 a 2023 |
-| d122 | Sedán subcompacto 2021 | Chevrolet Onix | desde 2021 |
-| d123 | Sedán citadino 2018 | Chevrolet Beat sedán | 2018 a 2021 |
-| d124 | Sedán alemán americano 2003 | Chevrolet Astra | 2000 a 2008 |
-| d125 | Sedán chico americano 2004 | Chevrolet Corsa | 2002 a 2008 |
-| d126 | Sedán americano familiar 2016 | Chevrolet Malibu | 2016 a 2023 |
+| d121 | Sedán de 2019 · 121 | Chevrolet Aveo | 2018 a 2023 |
+| d122 | Sedán de 2022 · 122 | Chevrolet Onix | desde 2021 |
+| d123 | Sedán de 2019 · 123 | Chevrolet Beat sedán | 2018 a 2021 |
+| d124 | Sedán de 2002 · 124 | Chevrolet Astra | 2000 a 2008 |
+| d125 | Sedán de 2005 · 125 | Chevrolet Corsa | 2002 a 2008 |
+| d126 | Sedán de 2017 · 126 | Chevrolet Malibu | 2016 a 2023 |
 | d127 | Sedán americano de los noventa | Chevrolet Cavalier | 1995 a 2005 |
-| d128 | Sedán compacto 2018 | Chevrolet Cavalier | desde 2018 |
-| d129 | Sedán chico americano 2002 | Ford Fiesta Ikon | 2001 a 2007 |
-| d130 | Sedán chico americano 2012 | Ford Fiesta sedán | 2011 a 2019 |
-| d131 | Sedán americano elegante | Ford Fusion | 2013 a 2020 |
+| d128 | Sedán de 2022 · 128 | Chevrolet Cavalier | desde 2018 |
+| d129 | Sedán de 2003 · 129 | Ford Fiesta Ikon | 2001 a 2007 |
+| d130 | Sedán de 2013 · 130 | Ford Fiesta sedán | 2011 a 2019 |
+| d131 | Sedán de 2016 · 131 | Ford Fusion | 2013 a 2020 |
 | d132 | Sedán compacto ovalado | Ford Escort | 1997 a 2002 |
 | d133 | Sedán americano ochentero | Ford Topaz | 1984 a 1994 |
 | d134 | Sedán americano de lujo largo | Ford Grand Marquis | 1998 a 2011 |
 | d135 | Sedán japonés bajo de los noventa | Honda Civic | 1996 a 2000 |
-| d136 | Sedán japonés de cofre corto | Honda Civic | 2001 a 2005 |
-| d137 | Sedán japonés de cuña | Honda Civic | 2006 a 2011 |
-| d138 | Sedán japonés de caída larga | Honda Civic | 2016 a 2021 |
-| d139 | Sedán chico japonés 2015 | Honda City | 2014 a 2020 |
-| d140 | Sedán japonés clásico 2004 | Toyota Corolla | 2003 a 2008 |
-| d141 | Sedán japonés confiable 2015 | Toyota Corolla | 2014 a 2019 |
-| d142 | Sedán japonés híbrido 2020 | Toyota Corolla | desde 2020 |
-| d143 | Sedán chico japonés 2019 | Toyota Yaris sedán | 2018 a 2022 |
-| d144 | Híbrido de caída aerodinámica | Toyota Prius | 2016 a 2022 |
-| d145 | Sedán compacto de proa curva | Mazda 3 sedán | 2014 a 2018 |
-| d146 | Sedán compacto deportivo 2006 | Mazda 3 sedán | 2004 a 2009 |
-| d147 | Sedán familiar de proa curva | Mazda 6 | 2014 a 2023 |
-| d148 | Sedán económico coreano 2008 | Dodge Attitude | 2006 a 2011 |
-| d149 | Sedán económico angosto 2016 | Dodge Attitude | 2015 a 2023 |
-| d150 | Sedán citadino coreano | Hyundai Grand i10 sedán | desde 2015 |
-| d151 | Sedán coreano 2019 | Kia Forte | desde 2019 |
+| d136 | Sedán de 2003 · 136 | Honda Civic | 2001 a 2005 |
+| d137 | Sedán de 2009 · 137 | Honda Civic | 2006 a 2011 |
+| d138 | Sedán de 2017 · 138 | Honda Civic | 2016 a 2021 |
+| d139 | Sedán de 2018 · 139 | Honda City | 2014 a 2020 |
+| d140 | Sedán de 2004 · 140 | Toyota Corolla | 2003 a 2008 |
+| d141 | Sedán de 2017 · 141 | Toyota Corolla | 2014 a 2019 |
+| d142 | Sedán de 2020 · 142 | Toyota Corolla | desde 2020 |
+| d143 | Sedán de 2018 · 143 | Toyota Yaris sedán | 2018 a 2022 |
+| d144 | Sedán de 2019 · 144 | Toyota Prius | 2016 a 2022 |
+| d145 | Sedán de 2016 · 145 | Mazda 3 sedán | 2014 a 2018 |
+| d146 | Sedán de 2006 · 146 | Mazda 3 sedán | 2004 a 2009 |
+| d147 | Sedán de 2016 · 147 | Mazda 6 | 2014 a 2023 |
+| d148 | Sedán de 2008 · 148 | Dodge Attitude | 2006 a 2011 |
+| d149 | Sedán de 2017 · 149 | Dodge Attitude | 2015 a 2023 |
+| d150 | Sedán de 2018 · 150 | Hyundai Grand i10 sedán | desde 2015 |
+| d151 | Sedán de 2020 · 151 | Kia Forte | desde 2019 |
 | d152 | Hatchback brasileño redondeado | Volkswagen Pointer | 1998 a 2009 |
-| d153 | Citadino alto alemán | Volkswagen Lupo de México | 2004 a 2010 |
-| d154 | Citadino cuadrado alemán | Volkswagen up! | 2015 a 2018 |
+| d153 | Auto de cinco puertas de 2007 · 153 | Volkswagen Lupo de México | 2004 a 2010 |
+| d154 | Auto de cinco puertas de 2016 · 154 | Volkswagen up! | 2015 a 2018 |
 | d155 | Hatchback alemán de los noventa | Volkswagen Golf A3 | 1993 a 1999 |
 | d156 | Hatchback cuadrado de los ochenta | Volkswagen Caribe | 1977 a 1987 |
-| d157 | Hatchback compacto de techo alto | Nissan Tiida hatchback | 2007 a 2013 |
-| d158 | Hatchback económico indio | Ford Figo | 2016 a 2021 |
-| d159 | Citadino ovalado de los noventa | Ford Ka | 2001 a 2008 |
-| d160 | Hatchback compacto americano | Ford Focus hatchback | 2012 a 2018 |
-| d161 | Citadino alto coreano | Dodge Atos | 2000 a 2012 |
-| d162 | Hatchback japonés de techo flotante | Suzuki Swift | 2011 a 2017 |
-| d163 | Citadino cruzado japonés | Suzuki Ignis | desde 2018 |
-| d164 | Hatchback francés 2005 | Renault Clio | 2002 a 2010 |
-| d165 | SUV compacta alemana 2021 | Volkswagen Taos | desde 2021 |
-| d166 | SUV alemana de tres filas | Volkswagen Teramont | desde 2018 |
-| d167 | Crossover cupé brasileño | Volkswagen Nivus | desde 2022 |
-| d168 | SUV alemana de lujo | Volkswagen Touareg | 2003 a 2010 |
-| d169 | SUV japonesa curva | Nissan Murano | 2003 a 2008 |
-| d170 | SUV japonesa familiar | Nissan Pathfinder | 2013 a 2020 |
-| d171 | SUV cuadrada japonesa | Nissan X-Trail | 2001 a 2007 |
-| d172 | Crossover económico 2022 | Chevrolet Groove | desde 2022 |
-| d173 | SUV americana 2009 | Chevrolet Captiva Sport | 2008 a 2015 |
-| d174 | SUV americana compacta 2018 | Chevrolet Equinox | 2018 a 2024 |
-| d175 | SUV americana extralarga | Chevrolet Suburban | 2015 a 2020 |
+| d157 | Auto de cinco puertas de 2011 · 157 | Nissan Tiida hatchback | 2007 a 2013 |
+| d158 | Auto de cinco puertas de 2017 · 158 | Ford Figo | 2016 a 2021 |
+| d159 | Auto de cinco puertas de 2004 · 159 | Ford Ka | 2001 a 2008 |
+| d160 | Auto de cinco puertas de 2013 · 160 | Ford Focus hatchback | 2012 a 2018 |
+| d161 | Auto de cinco puertas de 2005 · 161 | Dodge Atos | 2000 a 2012 |
+| d162 | Auto de cinco puertas de 2013 · 162 | Suzuki Swift | 2011 a 2017 |
+| d163 | Auto de cinco puertas de 2019 · 163 | Suzuki Ignis | desde 2018 |
+| d164 | Auto de cinco puertas de 2004 · 164 | Renault Clio | 2002 a 2010 |
+| d165 | Camioneta de 2022 · 165 | Volkswagen Taos | desde 2021 |
+| d166 | Camioneta de 2019 · 166 | Volkswagen Teramont | desde 2018 |
+| d167 | Camioneta de 2022 · 167 | Volkswagen Nivus | desde 2022 |
+| d168 | Camioneta de 2005 · 168 | Volkswagen Touareg | 2003 a 2010 |
+| d169 | Camioneta de 2005 · 169 | Nissan Murano | 2003 a 2008 |
+| d170 | Camioneta de 2014 · 170 | Nissan Pathfinder | 2013 a 2020 |
+| d171 | Camioneta de 2005 · 171 | Nissan X-Trail | 2001 a 2007 |
+| d172 | Camioneta de 2022 · 172 | Chevrolet Groove | desde 2022 |
+| d173 | Camioneta de 2012 · 173 | Chevrolet Captiva Sport | 2008 a 2015 |
+| d174 | Camioneta de 2018 · 174 | Chevrolet Equinox | 2018 a 2024 |
+| d175 | Camioneta de 2016 · 175 | Chevrolet Suburban | 2015 a 2020 |
 | d176 | SUV americana de los noventa | Chevrolet Blazer | 1995 a 2004 |
-| d177 | SUV compacta americana 2014 | Ford Escape | 2013 a 2019 |
-| d178 | SUV compacta americana 2003 | Ford Escape | 2001 a 2007 |
-| d179 | SUV americana de tres filas | Ford Explorer | 2011 a 2019 |
+| d177 | Camioneta de 2017 · 177 | Ford Escape | 2013 a 2019 |
+| d178 | Camioneta de 2004 · 178 | Ford Escape | 2001 a 2007 |
+| d179 | Camioneta de 2014 · 179 | Ford Explorer | 2011 a 2019 |
 | d180 | SUV americana clásica | Ford Explorer | 1995 a 2001 |
-| d181 | SUV americana ancha | Ford Edge | 2007 a 2014 |
-| d182 | SUV recta de aventura | Ford Bronco Sport | desde 2021 |
-| d183 | Crossover japonés de cinco puertas | Honda HR-V | 2015 a 2022 |
-| d184 | Crossover familiar de tres filas | Honda BR-V | desde 2018 |
+| d181 | Camioneta de 2009 · 181 | Ford Edge | 2007 a 2014 |
+| d182 | Camioneta de 2022 · 182 | Ford Bronco Sport | desde 2021 |
+| d183 | Camioneta de 2016 · 183 | Honda HR-V | 2015 a 2022 |
+| d184 | Camioneta de 2018 · 184 | Honda BR-V | desde 2018 |
 | d185 | SUV japonesa de los noventa | Honda CR-V | 1997 a 2001 |
-| d186 | SUV japonesa 2018 | Honda CR-V | 2017 a 2022 |
-| d187 | SUV japonesa grande | Honda Pilot | 2016 a 2022 |
-| d188 | Crossover japonés de diamante | Toyota C-HR | 2018 a 2022 |
-| d189 | Crossover japonés híbrido | Toyota Corolla Cross | desde 2022 |
-| d190 | Crossover bajo de proa curva | Mazda CX-3 | 2016 a 2022 |
-| d191 | Crossover curvo 2020 | Mazda CX-30 | desde 2020 |
-| d192 | SUV coreana compacta | Hyundai Tucson | 2016 a 2021 |
-| d193 | SUV coreana redondeada | Kia Sportage | 2016 a 2021 |
-| d194 | Crossover cuadrado coreano | Kia Soul | 2014 a 2019 |
-| d195 | Todoterreno chico cuadrado | Suzuki Jimny | desde 2020 |
-| d196 | SUV francesa robusta | Renault Duster | desde 2012 |
-| d197 | Escarabajo clásico | Volkswagen Sedán, el Vocho | hasta 2003 |
+| d186 | Camioneta de 2019 · 186 | Honda CR-V | 2017 a 2022 |
+| d187 | Camioneta de 2019 · 187 | Honda Pilot | 2016 a 2022 |
+| d188 | Camioneta de 2018 · 188 | Toyota C-HR | 2018 a 2022 |
+| d189 | Camioneta de 2022 · 189 | Toyota Corolla Cross | desde 2022 |
+| d190 | Camioneta de 2017 · 190 | Mazda CX-3 | 2016 a 2022 |
+| d191 | Camioneta de 2021 · 191 | Mazda CX-30 | desde 2020 |
+| d192 | Camioneta de 2019 · 192 | Hyundai Tucson | 2016 a 2021 |
+| d193 | Camioneta de 2020 · 193 | Kia Sportage | 2016 a 2021 |
+| d194 | Camioneta de 2016 · 194 | Kia Soul | 2014 a 2019 |
+| d195 | Camioneta de 2021 · 195 | Suzuki Jimny | desde 2020 |
+| d196 | Camioneta de 2014 · 196 | Renault Duster | desde 2012 |
+| d197 | Cupé de 2000 · 197 | Volkswagen Sedán, el Vocho | hasta 2003 |
 | d198 | Escarabajo moderno | Volkswagen Beetle | 1998 a 2010 |
-| d199 | Cupé americano musculoso | Chevrolet Camaro | 2010 a 2015 |
-| d200 | Cupé americano reciente | Ford Mustang | 2015 a 2023 |
-| d201 | Monovolumen chico | Chevrolet Meriva | 2003 a 2008 |
-| d202 | Monovolumen de siete asientos | Chevrolet Zafira | 2000 a 2006 |
-| d203 | Monovolumen económico angosto | Toyota Avanza | 2012 a 2021 |
-| d204 | Minivan japonesa 2012 | Toyota Sienna | 2011 a 2020 |
-| d205 | Pickup chica alemana | Volkswagen Saveiro | 2010 a 2024 |
-| d206 | Pickup alemana doble cabina | Volkswagen Amarok | desde 2010 |
-| d207 | Pickup japonesa de los dosmil | Nissan Frontier D22 | 2001 a 2014 |
-| d208 | Pickup chica americana | Chevrolet Tornado | 2004 a 2020 |
-| d209 | Pickup americana 2020 | Chevrolet Silverado y Cheyenne | desde 2019 |
+| d199 | Cupé de 2014 · 199 | Chevrolet Camaro | 2010 a 2015 |
+| d200 | Cupé de 2017 · 200 | Ford Mustang | 2015 a 2023 |
+| d201 | Minivan de 2005 · 201 | Chevrolet Meriva | 2003 a 2008 |
+| d202 | Minivan de 2003 · 202 | Chevrolet Zafira | 2000 a 2006 |
+| d203 | Minivan de 2016 · 203 | Toyota Avanza | 2012 a 2021 |
+| d204 | Minivan de 2016 · 204 | Toyota Sienna | 2011 a 2020 |
+| d205 | Pickup de 2024 · 205 | Volkswagen Saveiro | 2010 a 2024 |
+| d206 | Pickup de 2013 · 206 | Volkswagen Amarok | desde 2010 |
+| d207 | Pickup de 2005 · 207 | Nissan Frontier D22 | 2001 a 2014 |
+| d208 | Pickup de 2009 · 208 | Chevrolet Tornado | 2004 a 2020 |
+| d209 | Pickup de 2020 · 209 | Chevrolet Silverado y Cheyenne | desde 2019 |
 | d210 | Pickup compacta de los noventa | Chevrolet S10 | 1996 a 2004 |
-| d211 | Pickup mediana doble cabina | Ford Ranger | 2013 a 2022 |
-| d212 | Pickup chica europea | Ford Courier | 2000 a 2012 |
+| d211 | Pickup de 2018 · 211 | Ford Ranger | 2013 a 2022 |
+| d212 | Pickup de 2001 · 212 | Ford Courier | 2000 a 2012 |
 | d213 | Pickup americana redondeada | Ford Lobo | 1997 a 2003 |
-| d214 | Pickup japonesa de trabajo 2017 | Toyota Hilux | desde 2016 |
-| d215 | Pickup japonesa de aventura | Toyota Tacoma | 2016 a 2023 |
-| d216 | Furgoneta clásica de los setenta | Volkswagen Combi | hasta 2002 |
+| d214 | Pickup de 2018 · 214 | Toyota Hilux | desde 2016 |
+| d215 | Pickup de 2018 · 215 | Toyota Tacoma | 2016 a 2023 |
+| d216 | Camioneta cerrada de 1998 · 216 | Volkswagen Combi | hasta 2002 |
 | d217 | Van alemana de los noventa | Volkswagen Eurovan | 1993 a 2004 |
-| d218 | Van alemana recta | Volkswagen Transporter T5 | 2005 a 2015 |
-| d219 | Van americana de techo alto | Ford Transit | desde 2014 |
+| d218 | Camioneta cerrada de 2008 · 218 | Volkswagen Transporter T5 | 2005 a 2015 |
+| d219 | Camioneta cerrada de 2016 · 219 | Ford Transit | desde 2014 |
 | d220 | Van americana de cofre largo | Ford Econoline | 1992 a 2014 |
 
 ## Clásicos (474)
@@ -1085,43 +1281,43 @@ Las fotos sólo se miraron para sacar rasgos (silueta, faros, parrilla, calavera
 |---|---|---|---|
 | d729 | Sedán de 1994 · 729 | Dodge Intrepid | 1993 a 1997 |
 | d730 | Sedán de 1996 · 730 | Dodge Neon | 1995 a 1999 |
-| d731 | Sedán de 2001 · 731 | Dodge Neon | 2000 a 2005 |
+| d731 | Sedán de 2004 · 731 | Dodge Neon | 2000 a 2005 |
 | d732 | Sedán de 1997 · 732 | Dodge Stratus | 1995 a 2000 |
-| d733 | Sedán de 2003 · 733 | Dodge Stratus | 2001 a 2006 |
-| d734 | Cupé de 2002 · 734 | Dodge Stratus R/T cupé | 2001 a 2005 |
+| d733 | Sedán de 2002 · 733 | Dodge Stratus | 2001 a 2006 |
+| d734 | Cupé de 2004 · 734 | Dodge Stratus R/T cupé | 2001 a 2005 |
 | d735 | Sedán de 1997 · 735 | Ford Taurus | 1996 a 1999 |
 | d736 | Sedán de 1996 · 736 | Ford Contour y Mercury Mystique | 1995 a 2000 |
 | d737 | Sedán de 1998 · 737 | Chevrolet Malibu | 1997 a 2003 |
-| d738 | Sedán de 2005 · 738 | Chevrolet Malibu | 2004 a 2007 |
-| d739 | Sedán de 2009 · 739 | Chevrolet Malibu | 2008 a 2012 |
+| d738 | Sedán de 2006 · 738 | Chevrolet Malibu | 2004 a 2007 |
+| d739 | Sedán de 2010 · 739 | Chevrolet Malibu | 2008 a 2012 |
 | d740 | Sedán de 1997 · 740 | Chevrolet Lumina | 1995 a 2001 |
-| d741 | Sedán de 2003 · 741 | Chevrolet Impala | 2000 a 2005 |
+| d741 | Sedán de 2002 · 741 | Chevrolet Impala | 2000 a 2005 |
 | d742 | Cupé de 1998 · 742 | Pontiac Sunfire GT | 1995 a 2005 |
 | d743 | Sedán de 1993 · 743 | Honda Civic | 1992 a 1995 |
 | d744 | Sedán de 1992 · 744 | Honda Accord | 1990 a 1993 |
 | d745 | Sedán de 2000 · 745 | Honda Accord | 1998 a 2002 |
 | d746 | Sedán de 2010 · 746 | Honda Accord | 2008 a 2012 |
 | d747 | Sedán de 1995 · 747 | Toyota Corolla E100 | 1993 a 1997 |
-| d748 | Sedán de 1999 · 748 | Mercedes-Benz Clase C W203 | 2000 a 2007 |
+| d748 | Sedán de 2002 · 748 | Mercedes-Benz Clase C W203 | 2000 a 2007 |
 | d749 | Sedán de 1999 · 749 | Mercedes-Benz Clase E W210 | 1995 a 2002 |
 | d750 | Sedán de 1994 · 750 | BMW Serie 3 E36 | 1991 a 1999 |
 | d751 | Sedán de 2001 · 751 | BMW Serie 3 E46 | 1998 a 2005 |
 | d752 | Sedán de 1997 · 752 | Audi A4 B5 | 1995 a 2001 |
 | d753 | Sedán de 2000 · 753 | Volkswagen Passat B5 | 1998 a 2005 |
-| d754 | Sedán de 2007 · 754 | Volkswagen Passat B6 | 2005 a 2010 |
+| d754 | Sedán de 2008 · 754 | Volkswagen Passat B6 | 2005 a 2010 |
 | d755 | Auto de cinco puertas de 1998 · 755 | SEAT Ibiza II | 1993 a 2002 |
 | d756 | Sedán de 1999 · 756 | SEAT Córdoba | 1993 a 2002 |
-| d757 | Auto de cinco puertas de 2002 · 757 | SEAT León I | 2001 a 2005 |
-| d758 | Auto de cinco puertas de 2008 · 758 | SEAT León II | 2006 a 2012 |
-| d759 | Auto de cinco puertas de 2015 · 759 | SEAT León III | 2013 a 2020 |
+| d757 | Auto de cinco puertas de 2003 · 757 | SEAT León I | 2001 a 2005 |
+| d758 | Auto de cinco puertas de 2010 · 758 | SEAT León II | 2006 a 2012 |
+| d759 | Auto de cinco puertas de 2018 · 759 | SEAT León III | 2013 a 2020 |
 | d760 | Auto de cinco puertas de 2006 · 760 | SEAT Altea | 2005 a 2015 |
 | d761 | Sedán de 2006 · 761 | Peugeot 307 sedán | 2005 a 2010 |
 | d762 | Auto de cinco puertas de 2003 · 762 | Peugeot 206 | 1999 a 2009 |
 | d763 | Auto de cinco puertas de 2004 · 763 | Peugeot 307 | 2002 a 2009 |
 | d764 | Sedán de 2000 · 764 | Peugeot 406 | 1996 a 2004 |
 | d765 | Sedán de 2006 · 765 | Peugeot 407 | 2004 a 2011 |
-| d766 | Auto de cinco puertas de 2016 · 766 | Peugeot 208 | 2012 a 2019 |
-| d767 | Auto de cinco puertas de 2005 · 767 | Renault Mégane II | 2003 a 2009 |
+| d766 | Auto de cinco puertas de 2014 · 766 | Peugeot 208 | 2012 a 2019 |
+| d767 | Auto de cinco puertas de 2006 · 767 | Renault Mégane II | 2003 a 2009 |
 | d768 | Sedán de 2012 · 768 | Renault Fluence | 2010 a 2017 |
 | d769 | Auto de cinco puertas de 2010 · 769 | Renault Sandero | 2009 a 2015 |
 | d770 | Auto de cinco puertas de 2019 · 770 | Renault Kwid | desde 2019 |
@@ -1129,7 +1325,7 @@ Las fotos sólo se miraron para sacar rasgos (silueta, faros, parrilla, calavera
 | d772 | Auto de cinco puertas de 2018 · 772 | Suzuki Swift | 2018 a 2023 |
 | d773 | Auto de cinco puertas de 2008 · 773 | Suzuki SX4 | 2007 a 2013 |
 | d774 | Camioneta de 2016 · 774 | Suzuki Vitara | desde 2015 |
-| d775 | Camioneta de 2008 · 775 | Suzuki Grand Vitara | 2006 a 2015 |
+| d775 | Camioneta de 2009 · 775 | Suzuki Grand Vitara | 2006 a 2015 |
 | d776 | Sedán de 2004 · 776 | Mitsubishi Lancer | 2002 a 2007 |
 | d777 | Sedán de 2011 · 777 | Mitsubishi Lancer | 2008 a 2017 |
 | d778 | Camioneta de 2014 · 778 | Mitsubishi ASX | 2011 a 2022 |
@@ -1150,14 +1346,14 @@ Las fotos sólo se miraron para sacar rasgos (silueta, faros, parrilla, calavera
 | d793 | Camioneta de 2023 · 793 | Toyota Raize | desde 2021 |
 | d794 | Camioneta de 2006 · 794 | Toyota 4Runner | 2003 a 2009 |
 | d795 | Camioneta de 2016 · 795 | Toyota 4Runner | 2010 a 2023 |
-| d796 | Sedán de 2003 · 796 | Nissan Almera | 2001 a 2006 |
+| d796 | Sedán de 2004 · 796 | Nissan Almera | 2001 a 2006 |
 | d797 | Sedán de 2004 · 797 | Nissan Altima | 2002 a 2006 |
 | d798 | Sedán de 2020 · 798 | Nissan Altima | desde 2019 |
 | d799 | Camioneta de 2025 · 799 | Nissan Kicks | desde 2025 |
 | d800 | Camioneta de 2022 · 800 | Nissan X-Trail | desde 2022 |
 | d801 | Camioneta de 2010 · 801 | Nissan Murano | 2009 a 2014 |
 | d802 | Camioneta de 2001 · 802 | Nissan Pathfinder R50 | 1996 a 2004 |
-| d803 | Sedán de 2010 · 803 | Hyundai Accent | 2006 a 2011 |
+| d803 | Sedán de 2009 · 803 | Hyundai Accent | 2006 a 2011 |
 | d804 | Sedán de 2019 · 804 | Hyundai Accent | desde 2018 |
 | d805 | Sedán de 2021 · 805 | Hyundai Elantra | desde 2021 |
 | d806 | Camioneta de 2021 · 806 | Hyundai Creta | desde 2020 |
