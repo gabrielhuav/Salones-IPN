@@ -607,7 +607,7 @@ function marca() {
 }
 
 /** Lo que no se ve en las fuentes: líneas de juego, porterías, bancas, luminarias y personas. Sólo en el visor. */
-export function construirIlustrativo() {
+export function construirIlustrativo({autosSencillos = true} = {}) {
   const g = nuevo('Ilustrativo'), L = new Lote(), A = azar(76), q = FUTBOL7.contorno, P = (u, v) => bilineal(q, v, u), y = 0.14;
   const linea = (p, r, w = 0.12) => L.prisma('linea', banda([p, r], w), y, y + 0.01, {sinLados: true});
   const rect = (u0, u1, v0, v1) => { linea(P(u0, v0), P(u1, v0)); linea(P(u1, v0), P(u1, v1)); linea(P(u1, v1), P(u0, v1)); linea(P(u0, v1), P(u0, v0)); };
@@ -633,10 +633,11 @@ export function construirIlustrativo() {
     }
   }
   // Autos: la explanada sur se usa de estacionamiento. Número y lugar ilustrativos.
-  const sur = SUPERFICIES.find(s => s.id === 'explanada-sur').contorno, S = [sur[0], sur[1], sur[2], sur.at(-1)], PINTURA = ['techoVagon', 'negro', 'aceroRojo', 'acero', 'linea', 'vidrio'];
+  const sur = SUPERFICIES.find(s => s.id === 'explanada-sur').contorno, S = [sur[0], sur[1], sur[2], sur.at(-1)], PINTURA = ['techoVagon', 'negro', 'aceroRojo', 'acero', 'linea', 'vidrio'], autos = [];
   for (const v of [0.24, 0.72]) for (let i = 0; i < 16; i++) {
     if (A() < 0.2) continue;
     const m = bilineal(S, 0.05 + i * 0.058, v), o = bilineal(S, 0.05 + i * 0.058, v + 0.05), l = distancia(m, o) || 1, f = [(o[0] - m[0]) / l, (o[1] - m[1]) / l], caja = (a, b, w) => [[a, -w], [b, -w], [b, w], [a, w]].map(([s, t]) => [m[0] + f[0] * s - f[1] * t, m[1] + f[1] * s + f[0] * t]), c = PINTURA[Math.floor(A() * PINTURA.length)];
+    autos.push([m[0], m[1], Math.atan2(f[1], f[0]), 0, 0.13]); if (!autosSencillos) continue; // el visor pone en su lugar los de carros/
     L.prisma(c, caja(-2.1, 2.1, 0.88), 0.4, 0.95); L.prisma('vidrio', caja(-1.3, 0.9, 0.78), 0.95, 1.45); L.prisma(c, caja(-1.2, 0.8, 0.76), 1.45, 1.5); for (const e of [-1.35, 1.35]) L.prisma('negro', caja(e - 0.32, e + 0.32, 0.9), 0.16, 0.6);
   }
   L.a(g, 'ilustrativo');
@@ -645,7 +646,7 @@ export function construirIlustrativo() {
   const N = 46, cuerpo = new THREE.InstancedMesh(geo, new THREE.MeshStandardMaterial({roughness: 0.9}), N), cabeza = new THREE.InstancedMesh(cab, new THREE.MeshStandardMaterial({color: '#a9744f', roughness: 0.9}), N), pierna = new THREE.InstancedMesh(pier, new THREE.MeshStandardMaterial({color: '#39404a', roughness: 0.9}), N), M = new THREE.Matrix4();
   for (let i = 0; i < N; i++) { const a = rutas[Math.floor(A() * rutas.length)], m = enPolilinea(lineaAndador(a), 0.05 + A() * 0.9), x = m[0] + (A() - 0.5) * a.ancho * 0.6, z = m[1] + (A() - 0.5) * a.ancho * 0.6, b = a.puente ? 0.5 : 0.12; cuerpo.setMatrixAt(i, M.makeTranslation(x, b + 1.15, z)); cuerpo.setColorAt(i, new THREE.Color(ropa[Math.floor(A() * ropa.length)])); cabeza.setMatrixAt(i, M.makeTranslation(x, b + 1.72, z)); pierna.setMatrixAt(i, M.makeTranslation(x, b + 0.44, z)); }
   for (const m of [cuerpo, cabeza, pierna]) { m.castShadow = true; m.frustumCulled = false; g.add(m); }
-  g.userData = {precision: 'ilustrativo'};
+  g.userData = {precision: 'ilustrativo', autos};
   return g;
 }
 

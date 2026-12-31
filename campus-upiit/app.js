@@ -8,6 +8,8 @@ import {ORIGEN, PLANO, EDIFICIOS, SUPERFICIES, DOMO, AGORA, CASETA, CALLE} from 
 import {centroide} from 'geometria';
 import {construirMundo, construirIlustrativo, construirContexto, alturaRotulo, iluminar, material} from 'escena';
 import {createEfectos, formatoHora} from 'efectos';
+import {crearTraficoEscuela} from 'trafico-escuela';
+import {datosDeTrafico} from 'trafico-datos';
 
 const $ = id => document.getElementById(id);
 const DATOS = window.UPIIT_EMBEBIDO ?? {vegetacion: await (await fetch('vegetacion.json')).json(), contexto: await (await fetch('contexto.json')).json(), zonas: await (await fetch('zonas.json')).json()};
@@ -44,6 +46,8 @@ controles.maxDistance = 620;
 
 const mundo = construirMundo(DATOS.vegetacion), ilustrativo = construirIlustrativo(ZONAS.map(z => z.aPie.ojo)), contexto = construirContexto(DATOS.contexto);
 escena.add(mundo, ilustrativo, contexto);
+const trafico = crearTraficoEscuela({escena, control: $('cIlustrativo').closest('label')});
+trafico.construir(datosDeTrafico(DATOS.contexto), {fuera: true});
 const efectos = createEfectos({renderer, scene: escena, getCamera: () => camara, getSun: () => sol, hemi, fog: escena.fog,
   opciones: {horaInicial: 10, exposicion: 0.86, ambiente: 0.8, exposicionNoche: 1.9, ambienteNoche: 2.6, entornoIntensidad: 0.24, sitio: {lat: ORIGEN[0], lon: ORIGEN[1]}}});
 
@@ -144,7 +148,7 @@ function pintarPrecision(si) {
 }
 $('cPrecision').onchange = () => pintarPrecision($('cPrecision').checked);
 $('cContexto').onchange = () => { contexto.visible = $('cContexto').checked; };
-$('cIlustrativo').onchange = () => { ilustrativo.visible = $('cIlustrativo').checked; };
+$('cIlustrativo').onchange = () => { ilustrativo.visible = $('cIlustrativo').checked; trafico.ver($('cIlustrativo').checked); };
 function ponerHora(h) { $('hora').value = h; efectos.setHora(+h); $('horaTxt').textContent = formatoHora(+h); encender(efectos.estado?.noche ?? 0); }
 $('dia').onclick = () => ponerHora(11);
 $('noche').onclick = () => ponerHora(20.5);
@@ -213,15 +217,15 @@ function cuadro() {
   if (vuelo) { const t = Math.min(1, (performance.now() - vuelo.t0) / vuelo.ms), k = t < 0.5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2; camara.position.lerpVectors(vuelo.p0, vuelo.p1, k); controles.target.lerpVectors(vuelo.m0, vuelo.m1, k); if (t >= 1) vuelo = null; }
   controles.update(); efectos.render(); acomodarRotulos(); recorrido.dibujar();
 }
-let animando = true;
-(function bucle() { requestAnimationFrame(bucle); if (animando) cuadro(); })();
+let animando = true, anterior = performance.now();
+(function bucle() { requestAnimationFrame(bucle); const ahora = performance.now(); if (animando) { trafico.paso((ahora - anterior) / 1000, camara); cuadro(); } anterior = ahora; })();
 addEventListener('resize', ajustar);
 
 // ── Exportación: GLB y plano 2D, con y sin marca. Colores planos, sin cielo, contexto ni elementos ilustrativos. ──
 async function planoPng(conMarca) {
   const {xMin, xMax, zMin, zMax, pxPorMetro} = PLANO, w = (xMax - xMin) * pxPorMetro, h = (zMax - zMin) * pxPorMetro;
   const salir = efectos.modoPlano(), niebla = escena.fog, vis = [ilustrativo.visible, contexto.visible];
-  escena.fog = null; ilustrativo.visible = contexto.visible = false; vestir(false);
+  escena.fog = null; ilustrativo.visible = contexto.visible = false; trafico.plano(true); vestir(false);
   const marca = mundo.getObjectByName('Marca_copyright_modelo'); marca.visible = conMarca;
   try {
     const r = new THREE.WebGLRenderer({antialias: true, alpha: true, preserveDrawingBuffer: true});
@@ -233,7 +237,7 @@ async function planoPng(conMarca) {
     if (conMarca) { x.font = '600 20px "Segoe UI",Arial,sans-serif'; const t = 'copyright @gabrielhuav', a = x.measureText(t).width + 16; x.fillStyle = 'rgba(255,255,255,.88)'; x.fillRect(w - a - 8, h - 38, a, 30); x.fillStyle = '#741d3c'; x.textBaseline = 'middle'; x.fillText(t, w - a, h - 23); }
     r.dispose(); r.forceContextLoss();
     return await new Promise(ok => c.toBlob(ok, 'image/png'));
-  } finally { salir(); escena.fog = niebla; [ilustrativo.visible, contexto.visible] = vis; marca.visible = true; vestir(true); }
+  } finally { salir(); escena.fog = niebla; [ilustrativo.visible, contexto.visible] = vis; trafico.plano(false); marca.visible = true; vestir(true); }
 }
 /** Une vértices iguales y descarta las UV sin textura: el GLB pesa cerca de la tercera parte. */
 function aligerar(g, conUv) {

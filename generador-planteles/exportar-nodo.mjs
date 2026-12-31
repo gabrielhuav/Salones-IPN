@@ -2,7 +2,7 @@
 // Necesita dos paquetes de npm que no se versionan: gl (WebGL por software) y @napi-rs/canvas. Instálalos fuera del repositorio
 // e indica su carpeta en NODO_GL. En Linux sin pantalla se ejecuta con xvfb-run.
 //   NODO_GL=/ruta/del/proyecto xvfb-run -a node generador-planteles/exportar-nodo.mjs <slug>                     GLB y PNG
-//   … exportar-nodo.mjs <slug> capturas <carpeta> [nombre,nombre…]     vistas de campus-<slug>/vistas.json
+//   … exportar-nodo.mjs <slug> capturas <carpeta> [nombre,nombre…]     vistas de campus-<slug>/vistas.json (o del archivo que diga VISTAS), con el tráfico
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import {createRequire, registerHooks} from 'node:module';
@@ -99,13 +99,16 @@ async function exportar() {
 /** vistas.json: [{nombre, camara, objetivo, fov} | {nombre, planta: [x0, z0, x1, z1], zonas}], con tamano opcional. */
 async function capturas(salida, filtro) {
   const {crearAcabado} = await import('acabado-planteles');
-  const vistas = JSON.parse(await fs.readFile(path.join(campus, 'vistas.json'), 'utf8')), mundo = construirMundo(maqueta);
+  const vistas = JSON.parse(await fs.readFile(process.env.VISTAS || path.join(campus, 'vistas.json'), 'utf8')), mundo = construirMundo(maqueta);
   mundo.getObjectByName('Marca_copyright_modelo').visible = false;
   globalThis.TEXTURAS_RUTA = path.join(escom, 'texturas') + path.sep;
   await fs.mkdir(salida, {recursive: true});
   const {s, hemi, sol} = escenaBase(mundo), acabado = crearAcabado({scene: s});
   acabado.azoteas(maqueta.edificios.filter(e => e.tipo !== 'cubierta').map(e => ({id: e.id, color: e.azotea || null, porDefecto: '#b9644f', poligonos: e.poligonos.map(p => p.exterior)})), maqueta.unidad.plano);
   acabado.aplicar(mundo);
+  const {crearTraficoEscuela} = await import('trafico-escuela'), {datosDeMaqueta} = await import('red-escuela'), trafico = crearTraficoEscuela({escena: s});
+  trafico.construir(datosDeMaqueta(maqueta), {ocultar: ['Autos_carroceria', 'Autos_cristales', 'Autos_llantas'].map(n => mundo.getObjectByName(n)), tope: slug === 'zacatenco' ? 120 : 46});
+  for (let i = 0; i < 300; i++) trafico.simulacion.avanzar(.066);
   mundo.traverse(o => { if (o.isMesh) for (const m of [o.material].flat()) if (m.isMeshStandardMaterial) m.extensions = {derivatives: true}; });
   await new Promise(l => setTimeout(l, 1500));
   sol.position.set(-210, 260, 190); sol.intensity = 2.9; hemi.intensity = 1.35; hemi.color.set('#dfeaf6'); hemi.groundColor.set('#a59a80');
@@ -116,7 +119,7 @@ async function capturas(salida, filtro) {
     let cam;
     if (v.planta) { const [x0, z0, x1, z1] = v.planta; cam = new THREE.OrthographicCamera(x0, x1, -z0, -z1, 1, 2000); cam.position.set(0, 900, 0); cam.up.set(0, 0, -1); cam.lookAt(0, 0, 0); }
     else { cam = new THREE.PerspectiveCamera(v.fov ?? 45, w / h, 0.5, 5000); cam.position.set(...v.camara); cam.lookAt(...v.objetivo); }
-    r.render(s, cam);
+    trafico.paso(.5, cam); r.render(s, cam);
     const c = leer(gl, w * f, h * f, f);
     if (v.zonas) {
       const x = c.getContext('2d'), [x0, z0, x1, z1] = v.planta, P = ([a, b]) => [(a - x0) / (x1 - x0) * w, (b - z0) / (z1 - z0) * h];

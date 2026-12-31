@@ -3,6 +3,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
+import {importaciones} from '../carros/empaquetar.mjs';
 
 const aqui = path.dirname(fileURLToPath(import.meta.url));
 const leer = async ruta => (await fs.readFile(path.resolve(aqui, ruta), 'utf8')).replace(/\r\n/g, '\n');
@@ -11,7 +12,7 @@ const modulo = texto => 'data:text/javascript;base64,' + Buffer.from(texto).toSt
 export async function armarVisor() {
   const fuente = await leer('index.html'), rutas = JSON.parse(fuente.match(/<script type="importmap">(.*?)<\/script>/s)[1]).imports, imports = {}, texturas = {};
   for (const [nombre, ruta] of Object.entries(rutas)) imports[nombre] = modulo((await leer(ruta)).replace("'./TextureUtils.js'", "'texture-utils'"));
-  imports['texture-utils'] = modulo(await leer('../campus-escom/vendor/TextureUtils.js'));
+  imports['texture-utils'] = modulo(await leer('../campus-escom/vendor/TextureUtils.js')); Object.assign(imports, importaciones(modulo)); // carros/
   for (const n of ['asfalto', 'concreto', 'pasto']) texturas[n] = 'data:image/jpeg;base64,' + (await fs.readFile(path.resolve(aqui, '../campus-escom/texturas', n + '.jpg'))).toString('base64');
   // «<» se escapa para que ningún texto de la maqueta cierre la etiqueta script.
   const datos = JSON.stringify(JSON.parse(await leer('maqueta.json'))).replaceAll('<', '\\u003c'), visor = await leer('visor.js');
