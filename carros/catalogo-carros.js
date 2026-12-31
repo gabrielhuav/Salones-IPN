@@ -4,6 +4,7 @@ import {DISENOS} from './autos-base.js';
 import {CLASICOS, CLASICOS_DE_BASE} from './autos-clasicos.js';
 import {RECIENTES} from './autos-recientes.js';
 import {MODERNOS} from './autos-modernos.js';
+import {SERVICIO} from './autos-servicio.js';
 import {construir, desdeRenglon, desdeFoto} from './construir.js';
 import {AJUSTES, escoger, mezclar} from './flotilla.js';
 import {LUGARES, HASTA_1969, DE_1970_A_1989, DE_1990_A_2003} from './frecuencia.js';
@@ -15,7 +16,7 @@ const clave = n => 'd' + String(n).padStart(3, '0'), pesos = new Map(), viejos =
 DISENOS.forEach((d, n) => { const id = clave(n + 1), o = d.at(-1); perezoso(id, () => construir(d)); pesos.set(id, [o.peso ?? {sedan: 1.4, hatch: 1.3, suv: 1.1, vagon: .5, cupe: .35, minivan: .5, pickup: .8, van: .35}[d[1]], d[1] === 'van' ? 'van' : d[1] === 'pickup' ? 'pickup' : '', viejos.has(id)]); });
 const sumar = (filas, desde, clasico, leer = desdeRenglon) => filas.forEach((f, n) => { if (!f) return; const id = clave(desde + n), peso = +(/ peso:([\d.]+)/.exec(f)?.[1] ?? 1); perezoso(id, () => leer(f, desde + n)); pesos.set(id, [peso, /^v[n0]/.test(f) ? 'van' : /^p[ik0-9]/.test(f) ? 'pickup' : '', clasico]); });
 sumar(CLASICOS, DISENOS.length + 1, true); sumar(RECIENTES, DISENOS.length + CLASICOS.length + 1, false); sumar(MODERNOS, DISENOS.length + CLASICOS.length + RECIENTES.length + 1, false, desdeFoto);
-export const CUANTOS = {base: DISENOS.length, clasicos: CLASICOS.filter(Boolean).length, recientes: RECIENTES.length, modernos: MODERNOS.length, hasta: DISENOS.length + CLASICOS.length + RECIENTES.length};
+export const CUANTOS = {base: DISENOS.length, clasicos: CLASICOS.filter(Boolean).length, recientes: RECIENTES.length, modernos: MODERNOS.length, servicio: SERVICIO.filter(s => !s[3].v).length, hasta: DISENOS.length + CLASICOS.length + RECIENTES.length};
 /** ¿Es un auto que se dejó de hacer antes de 1995? */
 export const esClasico = id => !!pesos.get(id)?.[2];
 
@@ -34,6 +35,10 @@ export const TAXIS_DE_EPOCA = {
   tz15: ['d001', 'Taxi rojo y dorado', dorado], tz16: ['d015', 'Taxi rojo y dorado alto', dorado], tz17: ['d492', 'Taxi de sitio', sitio],   // Nissan Tsuru (B13), 2008; Chevrolet Aveo, 2008 a 2017; Chevrolet Nova, 1968 a 1974
   tz18: ['d710', 'Combi pesera', pesera], tz19: ['d216', 'Combi pesera de los noventa', pesera]};   // Volkswagen Combi T2; Volkswagen Combi
 for (const [id, [base, nombre, librea]] of Object.entries(TAXIS_DE_EPOCA)) perezoso(id, () => taxi(CATALOGO[base], base, nombre, librea));
+// Patrullas, ambulancias y demás servicios: s01… Llevan siempre sus colores. Las variantes son el mismo cuerpo con los colores de otra corporación y no se cuentan.
+SERVICIO.forEach(([f, nombre, fijo, s], n) => { const id = 's' + String(n + 1).padStart(2, '0'); perezoso(id, () => ({...desdeFoto(f, id), nombre, fijo, servicio: s, variante: !!s.v})); });
+/** Los de servicio de esta visita, unos cuantos. */
+const deServicio = escoger(SERVICIO.map((s, n) => ['s' + String(n + 1).padStart(2, '0'), s[3].p]), Math.max(2, Math.round(AJUSTES.autos * .07)), 6);
 // Qué tan seguido sale cada uno: manda el lugar en la lista de los más vistos en México; luego, qué tan viejo es. Los de lujo y los exóticos casi no salen y los anteriores a 1970, rara vez.
 const LUGAR = new Map(LUGARES.split(' ').map(t => { const [id, l] = t.split('.'); return ['d' + id, +l]; })), claves = t => new Set(t.split(' ').map(id => 'd' + id)), muyViejos = claves(HASTA_1969), ochenteros = claves(DE_1970_A_1989), noventeros = claves(DE_1990_A_2003);
 const porLugar = l => l > 365 ? .04 : l > 330 ? .16 : l > 300 ? .2 : .6 + 10 * Math.exp(-l / 55), porEdad = id => muyViejos.has(id) ? .03 : ochenteros.has(id) ? .14 : noventeros.has(id) ? .6 : 1, cuantosHay = new Map(); for (const l of LUGAR.values()) cuantosHay.set(l, (cuantosHay.get(l) ?? 0) + 1);
@@ -43,9 +48,9 @@ const grupoDe = id => LUGAR.has(id) ? 0 : muyViejos.has(id) ? 3 : ochenteros.has
 const mezclaDe = (cuales, tipo) => cuales.map(id => { const t = pesos.get(id)[1]; return [id, frecuenciaDe(id) * (tipo === 'avenida' ? (t === 'van' ? 2 : t === 'pickup' ? 1.2 : 1) : t === 'van' ? .5 : 1)]; });
 const na = AJUSTES.autos, [vistos, otros, viejitos, reliquia] = [.8, .14, .05, .01].map((p, g) => escoger(listaDe(g), Math.max(1, Math.round(na * p)), g + 1).map(p => p[0])), modernos = Object.keys(TAXIS).map(id => [id, 1]);
 const deEpoca = escoger(Object.keys(TAXIS_DE_EPOCA).map(id => [id, /^tz1[2-6]$/.test(id) ? 1 : .15]), 3, 5);
-const armarMezcla = (tipo, taxis, viejosTaxis) => mezclar([[mezclaDe(vistos, tipo), .868 - taxis - viejosTaxis], [mezclaDe(otros, tipo), .09], [mezclaDe(viejitos, tipo), .039], [mezclaDe(reliquia, tipo), .003], [modernos, taxis], [deEpoca, viejosTaxis]]);
+const armarMezcla = (tipo, taxis, viejosTaxis, servicio) => mezclar([[mezclaDe(vistos, tipo), .868 - taxis - viejosTaxis - servicio], [deServicio, servicio], [mezclaDe(otros, tipo), .09], [mezclaDe(viejitos, tipo), .039], [mezclaDe(reliquia, tipo), .003], [modernos, taxis], [deEpoca, viejosTaxis]]);
 /** Reparto aproximado del parque en esta visita: [diseño, probabilidad]. En la avenida hay taxis y más vehículos de trabajo. */
-export const MEZCLA = armarMezcla('calle', .008, .004), MEZCLA_AVENIDA = armarMezcla('avenida', .12, .012);
+export const MEZCLA = armarMezcla('calle', .008, .004, .004), MEZCLA_AVENIDA = armarMezcla('avenida', .12, .012, .022);
 export function tipoAlAzar(u, lista = MEZCLA) { for (const [tipo, peso] of lista) if ((u -= peso) < 0) return tipo; return lista[0][0]; }
 
 /** Pinturas más comunes, repetidas según se ven en la calle (blancos, platas, grises y negros), y otras menos frecuentes. */
@@ -59,5 +64,5 @@ const DE_EPOCA = [
   [1980, ['#eceae0', '#d9a52e', '#c8622a', '#6f7a3a', '#a8c04a', '#2f62a0', '#8fb0cc', '#b3262b', '#6a4630', '#cbb994', '#a88a4a', '#17181a', '#b9bdbf', '#2f5a3f', '#efe3b0', '#5b2127']],
   [1992, ['#eceae4', '#cfc3a6', '#b4b9bd', '#70767b', '#243f6b', '#5b2127', '#b3262b', '#6b5442', '#b7a27c', '#17181a', '#7fa3bd', '#3f5a43', '#e4e5e3', '#8f1a1f']]];
 /** Color de un auto. Los de hoy pueden salir en cualquiera de los treinta tonos; las camionetas de pasajeros y de carga, cuatro de cada cinco veces en uno claro. Los clásicos usan los de su época y los taxis llevan el suyo. */
-const paletas = new Map(), paletaDe = tipo => { let p = paletas.get(tipo); if (p === undefined) { const e = CATALOGO[tipo]; paletas.set(tipo, p = e?.taxi ? ['#ffffff'] : e?.epoca < 1992 ? DE_EPOCA.find(d => e.epoca < d[0])[1] : e?.base === 'van' ? 'van' : null); } return p; };
+const paletas = new Map(), paletaDe = tipo => { let p = paletas.get(tipo); if (p === undefined) { const e = CATALOGO[tipo]; paletas.set(tipo, p = e?.fijo ? [e.fijo] : e?.taxi ? ['#ffffff'] : e?.epoca < 1992 ? DE_EPOCA.find(d => e.epoca < d[0])[1] : e?.base === 'van' ? 'van' : null); } return p; };
 export const pinturaDe = (tipo, u) => { const p = paletaDe(tipo); if (p === null) return elegirPintura(u, PINTURAS.length); if (p === 'van') return u < .8 ? elegirPintura(u / .8, CLARAS) : elegirPintura((u - .8) / .2, PINTURAS.length); return p[Math.floor(u * p.length) % p.length]; };
