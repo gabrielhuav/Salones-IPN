@@ -1,0 +1,53 @@
+id,capa,lat,lon,zoom,ancho,alto,izq,arriba,der,abajo,observacion
+M01,Mapa,19.5141472,-99.1386437,21,1707,906,126,80,114,112,"Cruce de Cerrada Plan de San Luis con calle transversal; ""EST 76 Valentin Gómez Farías"" y ""Colegio Las Rosas de México""."
+M02,Mapa,19.5141472,-99.1377780,21,1707,906,126,80,114,112,Área amarilla/beige arriba y vial interior en forma de U/retorno al sureste; bloques grises al oeste.
+M03,Mapa,19.5141472,-99.1372194,21,1707,906,126,80,114,112,"Intersección de Plan de Guadalupe con calle transversal; ""Taller Hojalatería"" y ""Meraki Event Planner""."
+M04,Mapa,19.5138690,-99.1372194,21,1707,906,126,80,114,112,"Calle transversal entre bloques grises; ""Meraki Event Planner"" y cruce Calle 5 / 2a Plan de Iguala / C. 4."
+M05,Mapa,19.5138690,-99.1377780,21,1707,906,126,80,114,112,Bloques grises y viales sin nombre (fondo de saco); al noreste punta del retorno en U y borde beige.
+M06,Mapa,19.5138690,-99.1386437,21,1707,906,126,80,114,112,"Cerrada Plan de San Luis: ""Colegio Las Rosas de México"", ""Botanas Gallo"" y ""Fábrica de Dulces Chicletín""."
+M07,Mapa,19.5134719,-99.1386437,21,1707,906,126,80,114,112,"Continuación de Cerrada Plan de San Luis: ""PuntoBarista"", ""Botanas Gallo"" y vial curvo al este."
+M08,Mapa,19.5134719,-99.1377780,21,1707,906,126,80,114,112,"Calles sin nombre (curva oeste y fondo de saco vertical) con bloques grises; ""Fam.Lara"" sobre Calle 5."
+M09,Mapa,19.5134719,-99.1372194,21,1707,906,126,80,114,112,"Tramo de Calle 5, C. 4 y C. 3 cruzando 2a Plan de Iguala; ""Papelería Fénix"", ""Central del Norte"" y ""Fam.Lara""."
+M10,Mapa,19.5130748,-99.1372194,21,1707,906,126,80,114,112,"Extremos cerrados en fondo de saco de Calle 5 y C. 4; ""Fam.Lara"" y esquina de área verde al SO."
+M11,Mapa,19.5130748,-99.1377780,21,1707,906,126,80,114,112,Gran área verde central y otra menor al NO separadas por calle curva; fondo de saco de Calle 5.
+M12,Mapa,19.5130748,-99.1386437,21,1707,906,126,80,114,112,"Calle en Y invertida al SO, franja central de bloques grises y rectángulo verde claro a la derecha."
+M13,Mapa,19.5126777,-99.1386437,21,1707,906,126,80,114,112,"""Herbario de la ENMH del IPN"" en área blanca; al SE área verde con ""CELEX-ENMH"" y bloques grises al oeste."
+M14,Mapa,19.5126777,-99.1377780,21,1707,906,126,80,114,112,"Gran área verde con ""Cancha de fútbol de la ENMH del IPN"" y ""CELEX-ENMH""; bloques al NE."
+M15,Mapa,19.5126777,-99.1372194,21,1707,906,126,80,114,112,"Borde del área verde, grandes polígonos grises al centro/NE y fondo de saco abajo a la derecha."
+M16,Mapa,19.5122805,-99.1372194,21,1707,906,126,80,114,112,"Complejo gris diagonal ""Edificio Nuevo de la ENMH del IPN"" (""celex""); vial cerrado al NE."
+M17,Mapa,19.5122805,-99.1377780,21,1707,906,126,80,114,112,"""Edificio Nuevo de la ENMH del IPN"" con retorno paralelo; área verde y ""Pasillo detrás del gimnasio"" junto a ENMyH."
+M18,Mapa,19.5122805,-99.1386437,21,1707,906,126,80,114,112,"""Ovmon A.C."", ""Nelson Vargas FamilyFitness"", ""Pasillo detrás del gimnasio"" y ""ENMyH""."
+M19,Mapa,19.5118834,-99.1386437,21,1707,906,126,80,114,112,"""Aquashop"", ""Instituto Ovalle Monday Preescolar"", estacionamiento rayado (P) y ""Pasillo detrás del gimnasio""."
+M20,Mapa,19.5118834,-99.1377780,21,1707,906,126,80,114,112,"""Biblioteca de la ENMH del IPN"", vial ancho en retorno, ""celex"" y ""Edificio Nuevo""."
+M21,Mapa,19.5118834,-99.1372194,21,1707,906,126,80,114,112,"Continuación de ""Edificio Nuevo de la ENMH del IPN"" (""celex""); retornos viales grises al SO y sur."
+M22,Mapa,19.5114863,-99.1372194,21,1707,906,126,80,114,112,Trazado vial interior en U/óvalo ancho rodeando edificios grises en H y bloque irregular al SO.
+M23,Mapa,19.5114863,-99.1377780,21,1707,906,126,80,114,112,Edificios grises con patios interiores (varios en H) entre calles interiores sin nombre.
+M24,Mapa,19.5114863,-99.1386437,21,1707,906,126,80,114,112,"Cruce de Av. Guillermo Massieu Helguera: ""jardines de la ENMH"" y ""Clínica De Homeopatía, ENMyH, IPN""."
+M25,Mapa,19.5110891,-99.1386437,21,1707,906,126,80,114,112,"Av. Guillermo Massieu Helguera con Arroyo Ahuehuetes: ""Clínica De Homeopatía"", ""Concretos Moctezuma"" y comercios."
+M26,Mapa,19.5110891,-99.1377780,21,1707,906,126,80,114,112,"Av. Guillermo Massieu Helguera y retorno NO: ""DINTEGRA"", ""Quintero's Social Club"", ""Vilchis Dental"" y comercios."
+S01,Satélite,19.5141472,-99.1386437,21,1707,906,126,80,114,112,Cerrada Plan de San Luis; EST 76 y Colegio Las Rosas al NO; nave en diente de sierra y terreno verde al SE.
+S02,Satélite,19.5141472,-99.1377780,21,1707,906,126,80,114,112,Estacionamiento asfaltado NO-SE lleno de autos; edificios grandes café-rojizos al NE y dos casetas terracota al SO.
+S03,Satélite,19.5141472,-99.1372194,21,1707,906,126,80,114,112,Remate SE del edificio café-rojizo y borde del estacionamiento; viviendas hacia Plan de Guadalupe.
+S04,Satélite,19.5138690,-99.1372194,21,1707,906,126,80,114,112,Calle SO-NE entre viviendas hasta Calle 5 / 2a Plan de Iguala / C. 4; borde SE del estacionamiento al NO.
+S05,Satélite,19.5138690,-99.1377780,21,1707,906,126,80,114,112,Terreno pastoso abierto con árboles entre S02 y S06; casetas pequeñas terracota con autos.
+S06,Satélite,19.5138690,-99.1386437,21,1707,906,126,80,114,112,Cerrada Plan de San Luis: Colegio Las Rosas al NO; naves industriales Botanas Gallo/Chicletín al SE.
+S07,Satélite,19.5134719,-99.1386437,21,1707,906,126,80,114,112,Cerrada Plan de San Luis: PuntoBarista al NO; grandes naves de lámina acanalada al SE.
+S08,Satélite,19.5134719,-99.1377780,21,1707,906,126,80,114,112,"Lote pastoso con árboles, esquina de estacionamiento asfaltado con cajones vacíos y calle residencial Calle 5."
+S09,Satélite,19.5134719,-99.1372194,21,1707,906,126,80,114,112,"Manzanas residenciales sobre Calle 5, C. 4, C. 3 y 2a Plan de Iguala."
+S10,Satélite,19.5130748,-99.1372194,21,1707,906,126,80,114,112,Viviendas sobre Calle 5 y C. 4; borde izquierdo con límite de campo verde y camino NO-SE.
+S11,Satélite,19.5130748,-99.1377780,21,1707,906,126,80,114,112,Borde norte/NE del campo verde de ENMyH; amplio estacionamiento de concreto con cajones pintados vacíos al NO.
+S12,Satélite,19.5130748,-99.1386437,21,1707,906,126,80,114,112,"Franja amarilla de nave industrial al norte; cajones pintados vacíos, edificio plano gris claro y techos rojos acanalados."
+S13,Satélite,19.5126777,-99.1386437,21,1707,906,126,80,114,112,"Macizo denso arbolado ""Herbario de la ENMH del IPN"", campo verde ""CELEX ENMH"" y cancha azul-gris al sur."
+S14,Satélite,19.5126777,-99.1377780,21,1707,906,126,80,114,112,"Cancha de futbol (pasto/tierra) ""CELEX ENMH""; franja estrecha larga (gradas/andador techado) al SE y kioscos café."
+S15,Satélite,19.5126777,-99.1372194,21,1707,906,126,80,114,112,"Borde este del andador/gradas, kioscos café/naranja y grupo de 3-4 edificios bajos de techo claro/beige."
+S16,Satélite,19.5122805,-99.1372194,21,1707,906,126,80,114,112,"""Edificio Nuevo de la ENMH del IPN"" (café NO, rojo/terracota con saliente semicircular NE); patio con 4 pabellones claros 2×2."
+S17,Satélite,19.5122805,-99.1377780,21,1707,906,126,80,114,112,"Esquina entre cancha, techos rojos ENMyH, ""Pasillo detrás del gimnasio"" y extremo NO de ""Edificio Nuevo""."
+S18,Satélite,19.5122805,-99.1386437,21,1707,906,126,80,114,112,"Dos canchas exteriores azul/verde (""Ovmon A.C""), techos rojos a dos aguas ENMyH y nave beige con tragaluces oscuros."
+S19,Satélite,19.5118834,-99.1386437,21,1707,906,126,80,114,112,"Límite SO: ""Aquashop"" / Preescolar (P), nave beige con tragaluces oscuros y techo cuadrado café con árboles."
+S20,Satélite,19.5118834,-99.1377780,21,1707,906,126,80,114,112,"""Biblioteca de la ENMH del IPN"" (cubierta cuadrada piramidal a cuatro aguas) y amplio estacionamiento lleno de autos al este."
+S21,Satélite,19.5118834,-99.1372194,21,1707,906,126,80,114,112,"Extremo SE de ""Edificio Nuevo"" (saliente semicircular NE) y estacionamiento principal lleno de autos en hileras."
+S22,Satélite,19.5114863,-99.1372194,21,1707,906,126,80,114,112,"Estacionamiento grande SE con numerosas hileras de autos, línea densa de árboles NE y calle con tope."
+S23,Satélite,19.5114863,-99.1377780,21,1707,906,126,80,114,112,Patio pavimentado con emblema circular y 4 camionetas blancas alineadas; calle con tope y edificios largos rojo/café.
+S24,Satélite,19.5114863,-99.1386437,21,1707,906,126,80,114,112,"Esquina SO en Av. Guillermo Massieu Helguera: ""jardines de la ENMH"", ""Clínica De Homeopatía"" y edificio cuadrado café con patio rectangular abierto."
+S25,Satélite,19.5110891,-99.1386437,21,1707,906,126,80,114,112,"Cruce Av. Guillermo Massieu Helguera con Arroyo Ahuehuetes: jardines, Clínica, camionetas blancas y comercios."
+S26,Satélite,19.5110891,-99.1377780,21,1707,906,126,80,114,112,"Zona externa al SE de Av. Guillermo Massieu Helguera (""DINTEGRA"", ""Quintero's Social Club"" y bloques habitacionales)."

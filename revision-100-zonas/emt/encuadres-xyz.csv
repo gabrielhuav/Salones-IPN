@@ -1,0 +1,65 @@
+id,capa,lat,lon,zoom,ancho,alto,izq,arriba,der,abajo,observacion
+M01,Mapa,19.5108218,-99.1338434,21,1707,906,126,80,114,112,"Edificio grande gris ""Aceros Ticoman"" arriba, franja gris sin salida a la izquierda y borde de calle/parada."
+M02,Mapa,19.5108218,-99.1329777,21,1707,906,126,80,114,112,"Calz. Ticomán (paradas, cruce peatonal); ""Hogar"", ""Zuani & Schiavon"", ""Mini Super"", ""SIX ROMI"" y ""LICONSA 20-0091""."
+M03,Mapa,19.5108218,-99.1327334,21,1707,906,126,80,114,112,"Calz. Ticomán a la izquierda; ""Mini Super"", ""SIX ROMI"", ""LICONSA 20-0091"" y ""Proyectos Finos de Madera""."
+M04,Mapa,19.5104270,-99.1327334,21,1707,906,126,80,114,112,"Calz. Ticomán (paradas, cruce); ""Desayunos y postres express"", ""LICONSA 20-0091"" y ""DGV PROYECCIÓN""."
+M05,Mapa,19.5104270,-99.1329777,21,1707,906,126,80,114,112,"Calz. Ticomán en diagonal (3 paradas, cruce) con estacionamiento rayado al SO; ""LICONSA 20-0091"" al este."
+M06,Mapa,19.5104270,-99.1338434,21,1707,906,126,80,114,112,Esquina de edificio grande gris con anexo; zona de estacionamiento/carriles rayados con dos rectángulos interiores.
+M07,Mapa,19.5104270,-99.1347091,21,1707,906,126,80,114,112,Edificios grandes grises paralelos a vía estrecha sin salida y bloques pequeños a la izquierda.
+M08,Mapa,19.5100299,-99.1347091,21,1707,906,126,80,114,112,Franja de vía y edificios grandes grises a la izquierda; zona blanca vacía a la derecha.
+M09,Mapa,19.5100299,-99.1338434,21,1707,906,126,80,114,112,Curva de vialidad gris junto a zona rayada de estacionamiento (P) y línea verde perimetral.
+M10,Mapa,19.5100299,-99.1329777,21,1707,906,126,80,114,112,"Estacionamiento rayado (P) y ""Estacionamiento para motocicletas""; Calz. Ticomán con paradas y almacén."
+M11,Mapa,19.5100299,-99.1327334,21,1707,906,126,80,114,112,"Calz. Ticomán (paradas); ""Estacionamiento para motocicletas"" (P), ""Almacén de Gobierno Ticomán"" y ""CAO Vallejo IMSS""."
+M12,Mapa,19.5096327,-99.1327334,21,1707,906,126,80,114,112,"Calz. Ticomán a la derecha con bifurcación; vialidad diagonal recta, bloque pequeño y esquina de edificio."
+M13,Mapa,19.5096327,-99.1329777,21,1707,906,126,80,114,112,"""Estacionamiento para motocicletas"" (P) con zona rayada; vía diagonal cruzando y borde de Calz. Ticomán."
+M14,Mapa,19.5096327,-99.1338434,21,1707,906,126,80,114,112,"Curva de vialidad en U abajo a la izquierda; línea verde perimetral con ""Microwave Sensing Mex""."
+M15,Mapa,19.5096327,-99.1347091,21,1707,906,126,80,114,112,"Edificio grande ""Antares Aerospace"", bloques rectangulares pequeños y curva de calle gris arriba a la derecha."
+M16,Mapa,19.5092356,-99.1347091,21,1707,906,126,80,114,112,"""Antares Aerospace"", vía recta sin salida, área verde rectangular y ""Hangar De ESIME Ticomán""."
+M17,Mapa,19.5092356,-99.1338434,21,1707,906,126,80,114,112,"""Hangar De ESIME Ticomán""; línea verde perimetral; edificio amarillo claro en L ""ESIME Ticoman""."
+M18,Mapa,19.5092356,-99.1329777,21,1707,906,126,80,114,112,"Edificio grande inclinado ""Edificio de Ligeros"" / ""Edificio de laboratorios ligeros""; línea verde y vía en V."
+M19,Mapa,19.5092356,-99.1327334,21,1707,906,126,80,114,112,"""Edificio de laboratorios ligeros""; bloque pequeño ""Kukulcán Aerodesign"" y borde de Calz. Ticomán."
+M20,Mapa,19.5088385,-99.1327334,21,1707,906,126,80,114,112,"Edificio con salientes; esquina de edificio amarillo claro, franja estrecha y línea verde perimetral."
+M21,Mapa,19.5088385,-99.1329777,21,1707,906,126,80,114,112,Edificio irregular con salientes en cuatro lados; bordes de edificios y línea verde perimetral.
+M22,Mapa,19.5088385,-99.1338434,21,1707,906,126,80,114,112,"Líneas verdes perimetrales, bloque gris rectangular al centro y esquina de calle/edificio redondeado."
+M23,Mapa,19.5088385,-99.1347091,21,1707,906,126,80,114,112,Av. Guillermo Massieu Helguera en diagonal con área verde; edificio grande con anexo y línea verde.
+M24,Mapa,19.5084413,-99.1347091,21,1707,906,126,80,114,112,Av. Guillermo Massieu Helguera en diagonal con dos incorporaciones/calles laterales y bloques pequeños.
+M25,Mapa,19.5084413,-99.1338434,21,1707,906,126,80,114,112,"Av. Guillermo Massieu Helguera; bloques grises alargados (uno semicircular) y ""Edificio D: SEPI (POSGRADO) ESIME""."
+M26,Mapa,19.5084413,-99.1329777,21,1707,906,126,80,114,112,"""Edificio D: SEPI"", bloque inclinado, estacionamiento rayado con camellones en I y ""Auditorio Tiburcio Méndez López""."
+M27,Mapa,19.5084413,-99.1327334,21,1707,906,126,80,114,112,"""Auditorio Tiburcio Méndez López"", estacionamiento rayado con camellones en I y borde de cafetería."
+M28,Mapa,19.5080442,-99.1327334,21,1707,906,126,80,114,112,Estacionamiento rayado con camellones verdes en I (P) y bloque gris grande abajo a la izquierda.
+M29,Mapa,19.5080442,-99.1329777,21,1707,906,126,80,114,112,Esquina de Av. Guillermo Massieu Helguera; bloque gris grande y estacionamiento rayado con camellones.
+M30,Mapa,19.5080442,-99.1338434,21,1707,906,126,80,114,112,"Av. Guillermo Massieu Helguera en diagonal; dos edificios grandes y esquina de ""Edificio D: SEPI""."
+M31,Mapa,19.5110576,-99.1333412,21,1707,906,126,80,114,112,"Calz. Ticomán (semáforo, cruce, parada) con ""C. 1857"", ""Aceros Ticoman"" y comercios al este."
+M32,Mapa,19.5078287,-99.1334053,21,1707,906,126,80,114,112,"Av. Guillermo Massieu Helguera en diagonal; área verde junto a curva ""Cda. Las Palmas"" y bloques grises."
+S01,Satélite,19.5108218,-99.1338434,21,1707,906,126,80,114,112,"Gran nave industrial de techo blanco reticulado (""Aceros Ticoman"") con patio oeste y arboleda SE."
+S02,Satélite,19.5108218,-99.1329777,21,1707,906,126,80,114,112,Calz. Ticomán (diagonal NO-SE) con viviendas y comercios al oriente; borde de nave blanca al oeste.
+S03,Satélite,19.5108218,-99.1327334,21,1707,906,126,80,114,112,"Zona urbana/comercial al oriente de Calz. Ticomán (""Mini Super"", ""SIX ROMI"", ""Proyectos Finos de Madera"")."
+S04,Satélite,19.5104270,-99.1327334,21,1707,906,126,80,114,112,"Calz. Ticomán al centro; esquina de estacionamiento arbolado al poniente y ""LICONSA 20-0091"" al oriente."
+S05,Satélite,19.5104270,-99.1329777,21,1707,906,126,80,114,112,"Borde NE del estacionamiento (islas angostas, pasto seco, pocos autos) junto a Calz. Ticomán."
+S06,Satélite,19.5104270,-99.1338434,21,1707,906,126,80,114,112,"Extremo SO de ""Aceros Ticoman"" con anexo rojizo adosado, patio rojizo abierto y estacionamiento poniente."
+S07,Satélite,19.5104270,-99.1347091,21,1707,906,126,80,114,112,"Gran nave industrial de techo oscuro acanalado con tragaluces blancos (exterior), bordeada de casas."
+S08,Satélite,19.5100299,-99.1347091,21,1707,906,126,80,114,112,Continuación sur de nave oscura con parches blancos; arboleda densa y esquina de techo rojizo al oriente.
+S09,Satélite,19.5100299,-99.1338434,21,1707,906,126,80,114,112,"Esquina sur de ""Aceros Ticoman"", patio rojizo al norte de cancha sintética verde, estacionamiento (P) y aeronave blanca parcial."
+S10,Satélite,19.5100299,-99.1329777,21,1707,906,126,80,114,112,"Estacionamiento norte (islas angostas, casi vacío), ""Estacionamiento para motocicletas"" (P), aeronave blanca y acceso amplio."
+S11,Satélite,19.5100299,-99.1327334,21,1707,906,126,80,114,112,Acceso vehicular ancho entre estacionamiento y Calz. Ticomán (paradas ambos lados) y almacenes al oriente.
+S12,Satélite,19.5096327,-99.1327334,21,1707,906,126,80,114,112,Fuselaje blanco grande (ala desprendida SO) entre arbolado denso al oeste de Calz. Ticomán.
+S13,Satélite,19.5096327,-99.1329777,21,1707,906,126,80,114,112,"Mismo fuselaje blanco junto a Calz. Ticomán rodeado de árboles; jardinera cuadrada y ""Estacionamiento para motocicletas""."
+S14,Satélite,19.5096327,-99.1338434,21,1707,906,126,80,114,112,Camino diagonal al sur de cancha verde; 3 avionetas blancas en fila al oeste (+ fuselaje junto al hangar) y 1 avión grande al este.
+S15,Satélite,19.5096327,-99.1347091,21,1707,906,126,80,114,112,"Borde oeste junto a ""Antares Aerospace""; arbolado denso, avioneta blanca, piezas y esquina de hangar rojo."
+S16,Satélite,19.5092356,-99.1347091,21,1707,906,126,80,114,112,"Cancha azul de basquetbol, 2 pequeños techos rojos contiguos, edificio beige/blanco, toldo y ""Hangar De ESIME Ticomán""."
+S17,Satélite,19.5092356,-99.1338434,21,1707,906,126,80,114,112,"Borde NE de ""Hangar De ESIME Ticomán"" (rojo con franjas blancas), pasillo y edificio café/grisáceo (""ESIME Ticoman"")."
+S18,Satélite,19.5092356,-99.1329777,21,1707,906,126,80,114,112,"""Edificio de laboratorios ligeros"" (techo rojo sólido NO-SE con canaleta central oscura) y terraza clara angular."
+S19,Satélite,19.5092356,-99.1327334,21,1707,906,126,80,114,112,"""Edificio de laboratorios ligeros"" completo; ""Kukulcán Aerodesign"" y edificio angosto rojo junto a Calz. Ticomán."
+S20,Satélite,19.5088385,-99.1327334,21,1707,906,126,80,114,112,Edificio abovedado/curvo beige claro (extremos oscuros acristalados) con patio de pasto y fuente/jardinera circular.
+S21,Satélite,19.5088385,-99.1329777,21,1707,906,126,80,114,112,Mismo edificio abovedado beige claro centrado con patios/plazas café-grisáceo al norte y al sur.
+S22,Satélite,19.5088385,-99.1338434,21,1707,906,126,80,114,112,"Zona sur-central: hangar rojo, edificio plano café/grisáceo NO-SE con plaza semicircular y edificio largo gris."
+S23,Satélite,19.5088385,-99.1347091,21,1707,906,126,80,114,112,"Esquina SO: cancha azul/morada, avión blanco grande, avioneta pequeña N-S y fuselaje blanco sin alas al norte del ala."
+S24,Satélite,19.5084413,-99.1347091,21,1707,906,126,80,114,112,"Exterior SO cruzando Av. Guillermo Massieu Helguera: viviendas rojas, bahía y esquina de techumbre roja baja."
+S25,Satélite,19.5084413,-99.1338434,21,1707,906,126,80,114,112,"""Edificio D: SEPI (POSGRADO)"" (techo rojo, saliente semicircular SO) y edificio largo gris/café al NO con cobertizo beige."
+S26,Satélite,19.5084413,-99.1329777,21,1707,906,126,80,114,112,"""Edificio D: SEPI"", edificio rojo menor al NE, estacionamiento con islas y extremo NO de ""Auditorio Tiburcio Méndez López""."
+S27,Satélite,19.5084413,-99.1327334,21,1707,906,126,80,114,112,"Techo largo blanco/beige de ""Auditorio Tiburcio Méndez López"", estacionamiento amplio con toldo azul y ""Cafetería Ze...""."
+S28,Satélite,19.5080442,-99.1327334,21,1707,906,126,80,114,112,Edificio grande de dos cuerpos plano café/gris con tragaluces junto al muro sur; estacionamiento e islas.
+S29,Satélite,19.5080442,-99.1329777,21,1707,906,126,80,114,112,"Esquina NO del edificio plano café/gris, techumbre gris clara y punta SE redondeada de ""Edificio D""."
+S30,Satélite,19.5080442,-99.1338434,21,1707,906,126,80,114,112,"Exterior SO cruzando Av. Guillermo Massieu Helguera: nave industrial con andenes y borde SO de ""Edificio D""."
+S31,Satélite,19.5110576,-99.1333412,21,1707,906,126,80,114,112,"Exterior sobre Calz. Ticomán: ""Aceros Ticoman"", parada, comercios y pequeña marca en cruz blanca al NE."
+S32,Satélite,19.5078287,-99.1334053,21,1707,906,126,80,114,112,Av. Guillermo Massieu Helguera (Pemex II / Cda. Las Palmas): lote verde cercado con dos estructuras blancas/grises.

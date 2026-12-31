@@ -266,5 +266,49 @@ Portado de Salones UAM (`docs/revision-2500/azc/cotejo_xyz.py` y `streetview_bar
 | ENCB Zacatenco | `ENZ` | 34 | 34 | 124 | **100.0000 %** | `revision-100-zonas/enz/hallazgos-xyz.md` |
 | UPIEM | `UPM` | 3 | 3 | 124 | **100.0000 %** | `revision-100-zonas/upm/hallazgos-xyz.md` |
 
-Las otras **24 escuelas** tienen ya su `zonas-xyz.csv` base validado y quedan listas para Fase 2 (Santo Tomás + Ticomán) y Fase 3 (unidades restantes).
+Las **32 escuelas de nivel superior (4,206 zonas)** quedaron verificadas al **100.0000 %** en `Mapa` y `Satélite` (**947 encuadres `Mapa` + 947 `Satélite` = 1,894 capturas reales en Microsoft Edge**, 0 CAPTCHAs y 0 imágenes de Google Maps guardadas en el repositorio).
+
+### Fase 2A completada · Casco de Santo Tomás (100.0000 % en `Mapa` y `Satélite`)
+
+| Escuela | Código | `Mapa` | `Satélite` | Zonas | Cobertura | Hallazgos |
+|---|---|---:|---:|---:|---|---|
+| CICS Santo Tomás | `CST` | 11 | 11 | 130 | **100.0000 %** | `revision-100-zonas/cst/hallazgos-xyz.md` |
+| ESCA Santo Tomás | `ECS` | 17 | 17 | 148 | **100.0000 %** | `revision-100-zonas/ecs/hallazgos-xyz.md` |
+| ESEO Santo Tomás | `EEO` | 6 | 6 | 175 | **100.0000 %** | `revision-100-zonas/eeo/hallazgos-xyz.md` |
+| ESM Santo Tomás | `EME` | 16 | 16 | 133 | **100.0000 %** | `revision-100-zonas/eme/hallazgos-xyz.md` |
+| ENCB Santo Tomás | `ENS` | 25 | 25 | 124 | **100.0000 %** | `revision-100-zonas/ens/hallazgos-xyz.md` |
+| ESE Santo Tomás | `ESN` | 13 | 13 | 127 | **100.0000 %** | `revision-100-zonas/esn/hallazgos-xyz.md` |
+
+### Fase 2B completada · Zona de Ticomán (100.0000 % en `Mapa` y `Satélite`)
+
+| Escuela | Código | `Mapa` | `Satélite` | Zonas | Cobertura | Hallazgos |
+|---|---|---:|---:|---:|---|---|
+| ENBA Ticomán | `EBA` | 11 | 11 | 130 | **100.0000 %** | `revision-100-zonas/eba/hallazgos-xyz.md` |
+| ENMyH Ticomán | `EMH` | 26 | 26 | 123 | **100.0000 %** | `revision-100-zonas/emh/hallazgos-xyz.md` |
+| ESIME Ticomán | `EMT` | 32 | 32 | 133 | **100.0000 %** | `revision-100-zonas/emt/hallazgos-xyz.md` |
+| ESIA Ticomán | `ETI` | 24 | 24 | 130 | **100.0000 %** | `revision-100-zonas/eti/hallazgos-xyz.md` |
+| EST Ticomán | `ETU` | 24 | 24 | 139 | **100.0000 %** | `revision-100-zonas/etu/hallazgos-xyz.md` |
+
+### Fase 3A completada · 7 planteles CDMX y Edomex (100.0000 % en `Mapa` y `Satélite`)
+
+| Escuela | Código | `Mapa` | `Satélite` | Zonas | Cobertura | Hallazgos |
+|---|---|---:|---:|---:|---|---|
+| ESIME Azcapotzalco | `EAZ` | 23 | 23 | 118 | **100.0000 %** | `revision-100-zonas/eaz/hallazgos-xyz.md` |
+| ESIME Culhuacán | `ECU` | 37 | 37 | 127 | **100.0000 %** | `revision-100-zonas/ecu/hallazgos-xyz.md` |
+| ESIA Tecamachalco | `ETC` | 22 | 22 | 130 | **100.0000 %** | `revision-100-zonas/etc/hallazgos-xyz.md` |
+| ESCA Tepepan | `TEP` | 28 | 28 | 135 | **100.0000 %** | `revision-100-zonas/tep/hallazgos-xyz.md` |
+| UPIITA | `UTA` | 23 | 23 | 145 | **100.0000 %** | `revision-100-zonas/uta/hallazgos-xyz.md` |
+| UPIICSA | `UPC` | 46 | 46 | 136 | **100.0000 %** | `revision-100-zonas/upc/hallazgos-xyz.md` |
+| UPIBI | `UPB` | 55 | 55 | 124 | **100.0000 %** | `revision-100-zonas/upb/hallazgos-xyz.md` |
+
+### Fase 3B completada · 6 planteles foráneos y CICS Milpa Alta (100.0000 % en `Mapa` y `Satélite`)
+
+| Escuela | Código | `Mapa` | `Satélite` | Zonas | Cobertura | Hallazgos |
+|---|---|---:|---:|---:|---|---|
+| UPIIT Tlaxcala | `UTL` | 12 | 12 | 157 | **100.0000 %** | `revision-100-zonas/utl/hallazgos-xyz.md` |
+| UPIIH Hidalgo (sólo auditoría visual) | `UPH` | 39 | 39 | 130 | **100.0000 %** | `revision-100-zonas/uph/hallazgos-xyz.md` |
+| UPIIP Palenque | `UPA` | 55 | 55 | 127 | **100.0000 %** | `revision-100-zonas/upa/hallazgos-xyz.md` |
+| UPIIZ Zacatecas | `UPZ` | 64 | 64 | 124 | **100.0000 %** | `revision-100-zonas/upz/hallazgos-xyz.md` |
+| UPIIG Guanajuato | `UPG` | 76 | 76 | 118 | **100.0000 %** | `revision-100-zonas/upg/hallazgos-xyz.md` |
+| CICS Milpa Alta | `CMA` | 71 | 71 | 130 | **100.0000 %** | `revision-100-zonas/cma/hallazgos-xyz.md` |
 

@@ -1,0 +1,27 @@
+id,capa,lat,lon,zoom,ancho,alto,izq,arriba,der,abajo,observacion
+M01,Mapa,19.4558532,-99.1678002,21,1707,906,126,80,114,112,"Edificio gris ""SEPI ESE"" a la izquierda, circuito vehicular rayado con pin P y bloque gris al sur, dos edificios arriba y Av. Plan de Agua Prieta."
+M02,Mapa,19.4558532,-99.1674838,21,1707,906,126,80,114,112,"Borde derecho de ""SEPI ESE"", circuito P con bloque gris conectado a Av. Plan de Agua Prieta; arriba ""Parque Triangulito""."
+M03,Mapa,19.4558306,-99.1674838,21,1707,906,126,80,114,112,"Similar a M02 desplazada al SE: borde este de ""SEPI ESE"", circuito P, salida a Av. Plan de Agua Prieta y bifurcación."
+M04,Mapa,19.4558306,-99.1678002,21,1707,906,126,80,114,112,"Muy similar a M01: ""SEPI ESE"" completo, circuito P con bloque gris y Av. Plan de Agua Prieta al margen derecho."
+M05,Mapa,19.4554334,-99.1678002,21,1707,906,126,80,114,112,"Dos edificios crema parcialmente visibles (""Cheet Cafetería""), bloque gris rectangular aislado arriba y esquina de Av. Plan de Agua Prieta."
+M06,Mapa,19.4554334,-99.1674838,21,1707,906,126,80,114,112,"Desplazada al este de M05: bloque gris arriba, ""Cheet Cafetería"", segundo edificio crema y Av. Plan de Agua Prieta al este."
+M07,Mapa,19.4550361,-99.1674838,21,1707,906,126,80,114,112,Dos edificios crema alargados sin etiquetas; Av. Plan de Agua Prieta a la derecha bordeada por predios grises.
+M08,Mapa,19.4550361,-99.1678002,21,1707,906,126,80,114,112,Únicamente dos tramos largos de edificios crema paralelos sin etiquetas ni calles visibles.
+M09,Mapa,19.4546388,-99.1678002,21,1707,906,126,80,114,112,"Extremos sur de edificios crema arriba; circuito P abajo y bloque gris a la izquierda; bordes de ""Auditorio Lenin"" y ESE."
+M10,Mapa,19.4546388,-99.1674838,21,1707,906,126,80,114,112,"Edificio crema con ""Auditorio Lenin"" y ""ESE - Escuela Superior de Economía - IPN"" conectado a ala paralela; Av. Plan de Agua Prieta con autobús."
+M11,Mapa,19.4542416,-99.1674838,21,1707,906,126,80,114,112,"Esquina sur de ESE, vialidades rayadas de estacionamiento, ""Salon De Usos Multiples"", ""Edificio E"" y Av. Plan de Agua Prieta."
+M12,Mapa,19.4542416,-99.1678002,21,1707,906,126,80,114,112,"Desplazada al oeste de M11: circuito P, tres bloques grises internos, ""Salon De Usos Multiples"", ""Edificio E"" y dos bloques verticales al oeste."
+M13,Mapa,19.4540260,-99.1669880,21,1707,906,126,80,114,112,"Cruce de Av. Plan de Agua Prieta con C. Eligio Ancona y Cruz Gálvez; salida de estacionamiento junto a ""Salon De Usos Multiples"" y comercios."
+S01,Satélite,19.4558532,-99.1678002,21,1707,906,126,80,114,112,"NO: edificio ""SEPI ESE"" (remate escalonado sur), canchas norte con caseta gris oeste, estacionamiento P (cajón discapacidad) y techo acanalado."
+S02,Satélite,19.4558532,-99.1674838,21,1707,906,126,80,114,112,"Norte-este: estacionamiento norte completo con cajón discapacidad, autos frente a techo acanalado y franja densa de árboles hasta Av. Plan de Agua Prieta."
+S03,Satélite,19.4558306,-99.1674838,21,1707,906,126,80,114,112,Norte-este casi idéntica a S02 desplazada al SO: borde de canchas y techo del edificio al sur del estacionamiento.
+S04,Satélite,19.4558306,-99.1678002,21,1707,906,126,80,114,112,NO casi idéntica a S01 desplazada al sur: más superficie de las dos canchas y borde del edificio bajo techo de lámina.
+S05,Satélite,19.4554334,-99.1678002,21,1707,906,126,80,114,112,"Centro-norte: mitad sur de canchas, edificio horizontal al este, cabecera norte de edificios centrales con pequeño anexo norte en ""Cheet Cafetería""."
+S06,Satélite,19.4554334,-99.1674838,21,1707,906,126,80,114,112,"Centro-norte desplazada al este: borde de canchas, edificio horizontal norte completo, ""Cheet Cafetería"" y arbolado hasta Av. Plan de Agua Prieta."
+S07,Satélite,19.4550361,-99.1674838,21,1707,906,126,80,114,112,"Centro-este: edificios centrales largos con juntas visibles, franja central tapada por árboles y vegetación densa al este."
+S08,Satélite,19.4550361,-99.1678002,21,1707,906,126,80,114,112,Centro: ambos edificios centrales paralelos largos (izquierdo más ancho que derecho) y vegetación muy densa en bordes y pasillo.
+S09,Satélite,19.4546388,-99.1678002,21,1707,906,126,80,114,112,"Centro-sur: extremos sur de edificios centrales, esquina NO de ESE y estacionamiento principal P con jardineras cuadradas en cruz."
+S10,Satélite,19.4546388,-99.1674838,21,1707,906,126,80,114,112,"Sur-este: extremo sur de edificio central derecho, ""Auditorio Lenin"" con cubierta curva/clara al norte del ala este de ESE y parada en avenida."
+S11,Satélite,19.4542416,-99.1674838,21,1707,906,126,80,114,112,"Sur: fila sur del estacionamiento principal, techo acanalado al oeste, ""Salón De Usos Múltiples"" y gran edificio terracota ""Edificio E""."
+S12,Satélite,19.4542416,-99.1678002,21,1707,906,126,80,114,112,"Sur-oeste: estacionamiento principal completo (P, jardineras en cruz), techo largo acanalado al oeste y ""Edificio E"" ocupando el límite sur."
+S13,Satélite,19.4540260,-99.1669880,21,1707,906,126,80,114,112,"Esquina SE / exterior: ""Salón De Usos Múltiples"", masa densa de árboles hasta Av. Plan de Agua Prieta / Cruz Gálvez / C. Eligio Ancona."

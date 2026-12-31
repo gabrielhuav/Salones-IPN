@@ -1,0 +1,13 @@
+id,capa,lat,lon,zoom,ancho,alto,izq,arriba,der,abajo,observacion
+M01,Mapa,19.4536688,-99.1708456,21,1707,906,126,80,114,112,"Calle Plan de Ayala diagonal al NO con Departamento de Biofísica, Puerta 7 y Puerta 6 ENCB Santo Tomás, ""Tacos de guisado El Gallo"" y punta norte de ESEO."
+M02,Mapa,19.4536688,-99.1705526,21,1707,906,126,80,114,112,"Mitad norte de ESEO: rectángulo gris N-S etiquetado ESEO con Puerta 6 en esquina NO, ""Tacos de guisado El Gallo"", Plan de Ayala y dos rectángulos aislados al este."
+M03,Mapa,19.4534350,-99.1705526,21,1707,906,126,80,114,112,"Sector central de ESEO: rectángulo N-S ESEO, bahía sin salida desde Plan de Ayala (icono autobús) al oeste y polígonos pequeños al este."
+M04,Mapa,19.4534350,-99.1708456,21,1707,906,126,80,114,112,Cruce oeste: Calle Plan de Ayala diagonal con rama hacia el sur y bahía sin salida hacia el este junto al costado oeste de ESEO.
+M05,Mapa,19.4530378,-99.1708456,21,1707,906,126,80,114,112,"Esquina SO sobre Manuel Carpio: vialidad al oeste de ESEO, cuña con ANGELILLOS PIZZA y Tamales GOGI, bahía horizontal paralela a Manuel Carpio."
+M06,Mapa,19.4530378,-99.1705526,21,1707,906,126,80,114,112,"Frente sur sobre Manuel Carpio: huella en bloque con saliente norte y borde SE curvo, bahía horizontal paralela a Manuel Carpio y acceso al este."
+S01,Satélite,19.4536688,-99.1708456,21,1707,906,126,80,114,112,"Satélite NO: Plan de Ayala arbolado, techo rojizo de Biofísica, techito beige en ""Tacos de guisado El Gallo"" junto a Puerta 6 y esquina NO de nave beige ESEO."
+S02,Satélite,19.4536688,-99.1705526,21,1707,906,126,80,114,112,"Satélite norte: nave central beige con contorno interior oscuro sinuoso; árboles y El Gallo al oeste; dos techitos blancos, techo café y cancha NE gris al este."
+S03,Satélite,19.4534350,-99.1705526,21,1707,906,126,80,114,112,Satélite central: transición de nave beige a parte sur rojiza con tres techos poligonales/hexagonales naranjas en cruz sobre terraza clara; estacionamiento diagonal y cancha gris-azulada con borde naranja.
+S04,Satélite,19.4534350,-99.1708456,21,1707,906,126,80,114,112,"Satélite oeste: arbolado denso sobre Plan de Ayala, acceso con icono autobús a estacionamiento diagonal (3 autos) al norte del ala roja occidental."
+S05,Satélite,19.4530378,-99.1708456,21,1707,906,126,80,114,112,"Satélite sur sobre Manuel Carpio: ala oeste roja, jardinera verde densa con palmeras, pérgola reticulada oscura frente al acceso y dos hileras de autos."
+S06,Satélite,19.4530378,-99.1705526,21,1707,906,126,80,114,112,"Satélite SE sobre Manuel Carpio: bloque central café separado de techo café-grisáceo este, árboles densos al sur, techo pequeño oxidado y losas claras."

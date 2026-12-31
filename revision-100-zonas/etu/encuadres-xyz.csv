@@ -1,0 +1,49 @@
+id,capa,lat,lon,zoom,ancho,alto,izq,arriba,der,abajo,observacion
+M01,Mapa,19.5159436,-99.1407910,21,1707,906,126,80,114,112,"Zona verde con circuito gris claro, calle diagonal, privada paralela (""Casa del Arqui Juve de Temu"") y huellas."
+M02,Mapa,19.5159436,-99.1400974,21,1707,906,126,80,114,112,"Borde este de zona verde con circuito, huellas sueltas al centro y calle curva al borde derecho."
+M03,Mapa,19.5159113,-99.1400974,21,1707,906,126,80,114,112,"Similar a M02 desplazada al SE: ""Taller mecánico de CUCO"" y ""Dra. Karla Calderon Manilla""."
+M04,Mapa,19.5159113,-99.1407910,21,1707,906,126,80,114,112,"Encuadre casi idéntico a M01: zona verde con circuito, calle diagonal y privada paralela."
+M05,Mapa,19.5155141,-99.1416567,21,1707,906,126,80,114,112,"Intersección de Sección D, Sección E y Sección C; ""PEC MotoLab"", ""La Andaluz"" y ""DENTALE""."
+M06,Mapa,19.5155141,-99.1407910,21,1707,906,126,80,114,112,Gran área verde rectangular centro-derecha bordeada por calle diagonal y huellas.
+M07,Mapa,19.5155141,-99.1400974,21,1707,906,126,80,114,112,"Borde este de zona verde, espacio blanco y tres huellas con ""Taller mecánico de CUCO"" y ""Dra. Karla""."
+M08,Mapa,19.5151170,-99.1400974,21,1707,906,126,80,114,112,Casi todo fondo blanco vacío con esquinas de huellas de edificios en bordes.
+M09,Mapa,19.5151170,-99.1407910,21,1707,906,126,80,114,112,"Calle diagonal, punta inferior de zona verde y pin ""EST - Escuela Superior de Turismo - IPN""."
+M10,Mapa,19.5151170,-99.1416567,21,1707,906,126,80,114,112,"Sección C con extremo redondeado, ""DENTALE"", calle curva con zona rayada y ""Chiapas es Café""."
+M11,Mapa,19.5147199,-99.1416567,21,1707,906,126,80,114,112,"Circuito ""Estacionamiento para alumnos EST"" y zona rayada junto a calle diagonal."
+M12,Mapa,19.5147199,-99.1407910,21,1707,906,126,80,114,112,"Huellas de EST: pin EST arriba, edificio con patio ""AGENCIA MAD 360"", gran nave y huella en L."
+M13,Mapa,19.5147199,-99.1400974,21,1707,906,126,80,114,112,"Continuación este de huellas EST, remate redondeado de calle y huellas menores."
+M14,Mapa,19.5143228,-99.1400974,21,1707,906,126,80,114,112,"Calle en U/gancho rodeada de huellas y pin ""Comité Estudiantil de la Escuela Superior de...""."
+M15,Mapa,19.5143228,-99.1407910,21,1707,906,126,80,114,112,"Huella central EST con patio interior (""AGENCIA MAD 360""), otra huella con patio y ""Comité Estudiantil""."
+M16,Mapa,19.5143228,-99.1416567,21,1707,906,126,80,114,112,Cruce de Miguel Bernard (camellón y paso peatonal) con calle diagonal hacia área rayada.
+M17,Mapa,19.5139257,-99.1416567,21,1707,906,126,80,114,112,Av. Miguel Bernard en diagonal NO-SE; pin azul escolar y cuatro huellas rectangulares.
+M18,Mapa,19.5139257,-99.1407910,21,1707,906,126,80,114,112,"Área rayada con circuito (P), ""Comité Estudiantil"" y curva hacia Cerrada Plan de San Luis."
+M19,Mapa,19.5139257,-99.1400974,21,1707,906,126,80,114,112,Codo en L de Cerrada Plan de San Luis subiendo hacia el norte rodeado de huellas.
+M20,Mapa,19.5135285,-99.1407910,21,1707,906,126,80,114,112,Salida sur de estacionamiento (P) hacia calle diagonal; cruce en T de Cerrada y Segunda Plan de San Luis.
+M21,Mapa,19.5135285,-99.1416567,21,1707,906,126,80,114,112,"Cruce de Miguel Bernard con camellón, pasos peatonales, semáforo y ""Escuela Primaria Profr. Laureano""."
+M22,Mapa,19.5131314,-99.1416567,21,1707,906,126,80,114,112,"Lado sur del cruce de Miguel Bernard con semáforo, paradas, ""Profr. Laureano"" y ""Tortillería San Miguel""."
+M23,Mapa,19.5131314,-99.1407910,21,1707,906,126,80,114,112,Cruce de Miguel Bernard con Segunda Plan de San Luis girando a Plan de Guadalupe.
+M24,Mapa,19.5154139,-99.1396015,21,1707,906,126,80,114,112,"Calle cerrada Plan de Tuxtepec; huellas rectangulares con ""Dra. Karla Calderon Manilla"" y huella inclinada."
+S01,Satélite,19.5159436,-99.1407910,21,1707,906,126,80,114,112,"Esquina NO: viviendas exteriores y extremo NO de canchas azules (2 completas + borde de 3a), patio oscuro con remolque."
+S02,Satélite,19.5159436,-99.1400974,21,1707,906,126,80,114,112,"Borde NE junto a canchas azules bajo sombra, patio oscuro con remolque, cobertizo rojizo y edificios en H exteriores."
+S03,Satélite,19.5159113,-99.1400974,21,1707,906,126,80,114,112,"Encuadre casi idéntico a S02 desplazado al SE (""La Purísima Ticomán"", ""Taller mecánico de CUCO"")."
+S04,Satélite,19.5159113,-99.1407910,21,1707,906,126,80,114,112,"Duplicado visual de S01 (mismo encuadre, remolque claro y canchas NO)."
+S05,Satélite,19.5155141,-99.1416567,21,1707,906,126,80,114,112,"Exterior oeste: intersección Sección D, E y C (""PEC MotoLab"", ""DENTALE"") y plaza arbolada."
+S06,Satélite,19.5155141,-99.1407910,21,1707,906,126,80,114,112,Canchas deportivas: 4 canchas azules orientadas NO-SE con áreas rojas y tableros (2 pares separados).
+S07,Satélite,19.5155141,-99.1400974,21,1707,906,126,80,114,112,Campo de pasto (zona norte/central): pasto desgastado y estructura rectangular blanca (portería/banca) NE.
+S08,Satélite,19.5151170,-99.1400974,21,1707,906,126,80,114,112,"Campo de pasto (zona este/SE): parches secos, muro claro SO y segunda estructura blanca (portería/banca)."
+S09,Satélite,19.5151170,-99.1407910,21,1707,906,126,80,114,112,"Transición zona arbolada / campo de pasto: explanada beige con autos y extremo NO del edificio gris/café (""EST"")."
+S10,Satélite,19.5151170,-99.1416567,21,1707,906,126,80,114,112,Exterior oeste: calle Sección C con autos y viviendas; borde del campus y explanada beige a la derecha.
+S11,Satélite,19.5147199,-99.1416567,21,1707,906,126,80,114,112,"Borde O/SO: ""Estacionamiento para alumnos EST"" con cajones en diagonal/rombo y esquina de edificio principal rojo."
+S12,Satélite,19.5147199,-99.1407910,21,1707,906,126,80,114,112,"Edificios principales (""EST"", ""AGENCIA MAD 360""): edificio rojo con patio arbolado y pasillo/puente; edificio en L gris/crema con equipos."
+S13,Satélite,19.5147199,-99.1400974,21,1707,906,126,80,114,112,Extremo NE de edificio largo café/gris con ~6-7 sombrillas blancas junto al campo; edificios de teja roja exteriores.
+S14,Satélite,19.5143228,-99.1400974,21,1707,906,126,80,114,112,"Estacionamiento grande rectangular NE-SO junto a ala roja (""Comité Estudiantil"") con autos y edificios externos."
+S15,Satélite,19.5143228,-99.1407910,21,1707,906,126,80,114,112,"Edificio principal rojo (""AGENCIA MAD 360"") con patio arbolado y corredor SW; edificio cuadrado plano café/gris con patio abierto y 4 equipos blancos."
+S16,Satélite,19.5143228,-99.1416567,21,1707,906,126,80,114,112,Explanada de concreto con 2 puntos de reunión verdes pintados y franja arbolada hacia Miguel Bernard.
+S17,Satélite,19.5139257,-99.1416567,21,1707,906,126,80,114,112,"Tramo de Miguel Bernard: cancha/techumbre azul-verdosa, dos techos claros a dos aguas y arbolado denso."
+S18,Satélite,19.5139257,-99.1407910,21,1707,906,126,80,114,112,"Esquina SO de edificio cuadrado café/gris (patio y 4 equipos blancos), estacionamiento diagonal P y pequeño quiosco piramidal."
+S19,Satélite,19.5139257,-99.1400974,21,1707,906,126,80,114,112,"Estacionamiento grande NE-SO flanqueado por ""Comité Estudiantil"" y entrada por Cerrada Plan de San Luis."
+S20,Satélite,19.5135285,-99.1407910,21,1707,906,126,80,114,112,Entorno urbano S/SE (Cerrada y Segunda Plan de San Luis) con icono P y techo rojo largo entre árboles.
+S21,Satélite,19.5135285,-99.1416567,21,1707,906,126,80,114,112,"Tramo de Miguel Bernard con paradas y cruces peatonales frente a ""Escuela Primaria Profr. Laureano""."
+S22,Satélite,19.5131314,-99.1416567,21,1707,906,126,80,114,112,"Continuación SE por Miguel Bernard (""La Salle"", paradas y viviendas/comercios)."
+S23,Satélite,19.5131314,-99.1407910,21,1707,906,126,80,114,112,Tejido urbano externo sobre Segunda Plan de San Luis y Plan de Guadalupe.
+S24,Satélite,19.5154139,-99.1396015,21,1707,906,126,80,114,112,"Borde oriente sobre Plan de Tuxtepec: campo verde, techo de teja roja a múltiples aguas y edificio en H exterior."
