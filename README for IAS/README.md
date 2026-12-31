@@ -289,3 +289,15 @@ Las otras **24 escuelas** tienen ya su `zonas-xyz.csv` base validado y quedan li
 | ESIA Ticomán | `ETI` | 24 | 24 | 130 | **100.0000 %** | `revision-100-zonas/eti/hallazgos-xyz.md` |
 | EST Ticomán | `ETU` | 24 | 24 | 139 | **100.0000 %** | `revision-100-zonas/etu/hallazgos-xyz.md` |
 
+### Fase 3A completada · 7 planteles CDMX y Edomex (100.0000 % en `Mapa` y `Satélite`)
+
+| Escuela | Código | `Mapa` | `Satélite` | Zonas | Cobertura | Hallazgos |
+|---|---|---:|---:|---:|---|---|
+| ESIME Azcapotzalco | `EAZ` | 23 | 23 | 118 | **100.0000 %** | `revision-100-zonas/eaz/hallazgos-xyz.md` |
+| ESIME Culhuacán | `ECU` | 37 | 37 | 127 | **100.0000 %** | `revision-100-zonas/ecu/hallazgos-xyz.md` |
+| ESIA Tecamachalco | `ETC` | 22 | 22 | 130 | **100.0000 %** | `revision-100-zonas/etc/hallazgos-xyz.md` |
+| ESCA Tepepan | `TEP` | 28 | 28 | 135 | **100.0000 %** | `revision-100-zonas/tep/hallazgos-xyz.md` |
+| UPIITA | `UTA` | 23 | 23 | 145 | **100.0000 %** | `revision-100-zonas/uta/hallazgos-xyz.md` |
+| UPIICSA | `UPC` | 46 | 46 | 136 | **100.0000 %** | `revision-100-zonas/upc/hallazgos-xyz.md` |
+| UPIBI | `UPB` | 55 | 55 | 124 | **100.0000 %** | `revision-100-zonas/upb/hallazgos-xyz.md` |
+

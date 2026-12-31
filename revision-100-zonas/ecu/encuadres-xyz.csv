@@ -1,0 +1,75 @@
+id,capa,lat,lon,zoom,ancho,alto,izq,arriba,der,abajo,observacion
+M01,Mapa,19.3325184,-99.1129115,21,1707,906,126,80,114,112,"Cruce Av. Carlota Armero (Eje 3, doble cuerpo) al O y Cafetales al NE; vértice verde al SE."
+M02,Mapa,19.3325184,-99.1120458,21,1707,906,126,80,114,112,Cafetales al SO y acceso curvo interno hacia el NE en zona verde con dos huellas de edificio al norte.
+M03,Mapa,19.3321629,-99.1120458,21,1707,906,126,80,114,112,Cafetales cruza en diagonal con entronque hacia el NE; áreas verdes a ambos lados.
+M04,Mapa,19.3321629,-99.1129115,21,1707,906,126,80,114,112,"Av. Carlota Armero (Eje 3) al O, borde de Cafetales al NE y extremo redondeado de zona verde al SE."
+M05,Mapa,19.3317653,-99.1129115,21,1707,906,126,80,114,112,Av. Carlota Armero (Eje 3) al O y amplia zona verde al E con etiqueta Campo de Futbol Americano al sur.
+M06,Mapa,19.3317653,-99.1120458,21,1707,906,126,80,114,112,Cafetales en diagonal hacia el SE; extensa zona verde al O separada por franja blanca.
+M07,Mapa,19.3313678,-99.1111802,21,1707,906,126,80,114,112,Cafetales al O con POI Centro Dermatológico (H roja) y amplia zona verde al E.
+M08,Mapa,19.3313678,-99.1120458,21,1707,906,126,80,114,112,"Cafetales al E con POI Centro Dermatológico (H roja), franja blanca central y zona verde al O."
+M09,Mapa,19.3313678,-99.1129115,21,1707,906,126,80,114,112,Av. Carlota Armero (Eje 3) y etiqueta Cahitas al O; área verde al E con Campo de Fútbol Americano.
+M10,Mapa,19.3309702,-99.1129115,21,1707,906,126,80,114,112,Av. Carlota Armero (Eje 3) al O; polígono verde de borde anguloso ocupando centro y E.
+M11,Mapa,19.3309702,-99.1120458,21,1707,906,126,80,114,112,"Área verde al O, huellas de edificios al S/SE y pequeño borde de Cafetales en esquina NE."
+M12,Mapa,19.3309702,-99.1111802,21,1707,906,126,80,114,112,Cafetales al centro-O con edificio adyacente; zona verde al E con pequeña estructura al SE.
+M13,Mapa,19.3305726,-99.1111802,21,1707,906,126,80,114,112,"Cafetales en diagonal, vialidad interna en escuadra al O y zona verde al E con Censodep puerta 3 y edificios."
+M14,Mapa,19.3305726,-99.1120458,21,1707,906,126,80,114,112,Vialidad interna E-O y edificios con Escucha (N) y Fundación Cheyennes Culhuacán (S).
+M15,Mapa,19.3305726,-99.1129115,21,1707,906,126,80,114,112,"Av. Carlota Armero (Eje 3) al O, acceso E-O a estacionamiento rayado, edificios y borde verde al N."
+M16,Mapa,19.3301751,-99.1129115,21,1707,906,126,80,114,112,"Av. Carlota Armero (Eje 3) al O, estacionamiento rayado al E y polígono amarillo con IPN Culhuacán Librería."
+M17,Mapa,19.3301751,-99.1120458,21,1707,906,126,80,114,112,"Estacionamiento rayado al O, edificio con Fundación Cheyennes Culhuacán al centro y Biblioteca al SE."
+M18,Mapa,19.3301751,-99.1111802,21,1707,906,126,80,114,112,"Cafetales al E con Censodep puerta 3, vialidad interna vertical al centro y edificio Biblioteca al O."
+M19,Mapa,19.3301751,-99.1105493,21,1707,906,126,80,114,112,"Cafetales al SO; zona verde al E con edificios, Censodep puerta 3 (N) y Estacionamiento proveedores puerta 2."
+M20,Mapa,19.3297775,-99.1105493,21,1707,906,126,80,114,112,Cafetales en diagonal; edificio y estacionamiento al O; al E Estacionamiento y Puerta 2 PROVEEDORES CENSODEP.
+M21,Mapa,19.3297775,-99.1111802,21,1707,906,126,80,114,112,"Cafetales al NE, vialidad vertical al O, edificios, punta amarilla (Cafetería) al S y estacionamiento al SE."
+M22,Mapa,19.3297775,-99.1120458,21,1707,906,126,80,114,112,"Estacionamiento rayado al O, edificio largo Edificio 3 al centro y esquina de Biblioteca al NE."
+M23,Mapa,19.3297775,-99.1129115,21,1707,906,126,80,114,112,"Av. Carlota Armero (Eje 3) al O, gran edificio al S, edificios menores al N y estacionamiento rayado al E."
+M24,Mapa,19.3293799,-99.1129115,21,1707,906,126,80,114,112,"Av. Carlota Armero (Eje 3) al O, gran edificio Nave de Laboratorios al centro y estacionamiento (P) al E."
+M25,Mapa,19.3293799,-99.1120458,21,1707,906,126,80,114,112,Estacionamiento rayado (P) al O y edificio largo horizontal con pequeño anexo al S.
+M26,Mapa,19.3293799,-99.1111802,21,1707,906,126,80,114,112,"Vialidad interna al O, polígono amarillo dentado Cafetería al centro, estacionamiento al E y edificio al SO."
+M27,Mapa,19.3293799,-99.1105493,21,1707,906,126,80,114,112,"Cafetales al centro-E, estacionamiento (P) al O, borde de Cafetería y zona verde con edificios al E."
+M28,Mapa,19.3289823,-99.1105493,21,1707,906,126,80,114,112,"Cafetales al E, salida S de estacionamiento al N, edificio en zona verde (NE) y edificio con patio al SO."
+M29,Mapa,19.3289823,-99.1111802,21,1707,906,126,80,114,112,"Remate S de vialidad interna con anexo, estacionamiento al NE, edificio con patio al SE y esquina amarilla al SO."
+M30,Mapa,19.3289823,-99.1120458,21,1707,906,126,80,114,112,"Estacionamiento rayado al O, borde de edificio al N y polígono amarillo al S con Cabañita y Edificio 1."
+M31,Mapa,19.3289823,-99.1129115,21,1707,906,126,80,114,112,"Av. Carlota Armero (Eje 3) al O, gran edificio con ESIME - Escuela Superior de Ingeniería y estacionamiento al E."
+M32,Mapa,19.3285848,-99.1129115,21,1707,906,126,80,114,112,"Av. Sta. Ana al S con pasos peatonales, KAFECIN 74, El Bar Esimio, CELEX y ESIME al N."
+M33,Mapa,19.3285848,-99.1120458,21,1707,906,126,80,114,112,"Av. Sta. Ana (doble cuerpo) al S; polígono amarillo al N con Edificio 1, Cabañita y anexo; rayado al O."
+M34,Mapa,19.3285848,-99.1111802,21,1707,906,126,80,114,112,"Av. Sta. Ana al S con parada de autobús; edificios al E/NE, esquina amarilla y remate de vialidad al NO."
+M35,Mapa,19.3285848,-99.1105493,21,1707,906,126,80,114,112,Av. Sta. Ana al S con dos paradas de autobús; edificios al centro/N y curva de Cafetales al NE.
+M36,Mapa,19.3285523,-99.1100534,21,1707,906,126,80,114,112,"Cruce Av. Sta. Ana y Cafetales con camellón triangular verde, pasos peatonales, parada de autobús y área verde al E."
+M37,Mapa,19.3285522,-99.1100534,21,1707,906,126,80,114,112,Cruce Av. Sta. Ana y Cafetales con camellón triangular verde y área verde al E (encuadre colindante idéntico a M36).
+S01,Satélite,19.3325184,-99.1129115,21,1707,906,126,80,114,112,"Vértice norte: pasto, malla/jaula rectangular oscura en tierra, árboles densos en bordes; sin azoteas ni canchas."
+S02,Satélite,19.3325184,-99.1120458,21,1707,906,126,80,114,112,"Exterior este (cruza Cafetales): azoteas blanca curva y café plana, árboles densos, plaza de tierra y borde de pista."
+S03,Satélite,19.3321629,-99.1120458,21,1707,906,126,80,114,112,"Cafetales al centro; ECU izq.: curva norte de pista, bulto café en zona oscura y árboles densos."
+S04,Satélite,19.3321629,-99.1129115,21,1707,906,126,80,114,112,"Av. Carlota Armero izq.: curva NO de pista (carriles 1-8), jaula oscura, borde de campo y árboles densos."
+S05,Satélite,19.3317653,-99.1129115,21,1707,906,126,80,114,112,"Av. Carlota Armero izq.: recta oeste de pista roja, árboles densos y mitad NO del campo de americano (10-40)."
+S06,Satélite,19.3317653,-99.1120458,21,1707,906,126,80,114,112,"Cafetales der.: mitad NE del campo de americano, curva de pista y 1 cancha azul/roja parcial bajo árboles densos."
+S07,Satélite,19.3313678,-99.1111802,21,1707,906,126,80,114,112,"Exterior este (cruza Cafetales): 3 canchas de tenis morado/verde, casetas azules y 3 bases cuadradas en borde ECU."
+S08,Satélite,19.3313678,-99.1120458,21,1707,906,126,80,114,112,"Este ECU: borde campo (10-50), pista, 3 canchas azul/terracota, 3 bases cuadradas en pasto y árboles densos."
+S09,Satélite,19.3313678,-99.1129115,21,1707,906,126,80,114,112,"Av. Carlota Armero izq.: recta oeste de pista roja, árboles densos y centro-SO del campo de americano."
+S10,Satélite,19.3309702,-99.1129115,21,1707,906,126,80,114,112,"Av. Carlota Armero izq.: curva sur de pista, extensión roja SO, portería, marca circular y árboles densos."
+S11,Satélite,19.3309702,-99.1120458,21,1707,906,126,80,114,112,"Pista SE, foso/alberca verde oscuro en plancha, 1 cancha azul/roja, árboles y 2 azoteas grises con domos y HVAC."
+S12,Satélite,19.3309702,-99.1111802,21,1707,906,126,80,114,112,"Cafetales centro; ECU izq.: cancha azul/roja, nave larga de lámina gris, azotea c/domos y árboles."
+S13,Satélite,19.3305726,-99.1111802,21,1707,906,126,80,114,112,"Borde SE zona norte: patio con 3-4 autos, nave gris, 2 toldos (blanco y azul), techos blancos y árboles."
+S14,Satélite,19.3305726,-99.1120458,21,1707,906,126,80,114,112,"Curva sur de pista, azotea gris con HVAC, Escucha con retícula de domos, cancha de pasto seco y arboleda."
+S15,Satélite,19.3305726,-99.1129115,21,1707,906,126,80,114,112,"Pista roja, azotea gris con extensión blanca y patio/tanques O, dos kioscos cafés, techos blancos y árboles."
+S16,Satélite,19.3301751,-99.1129115,21,1707,906,126,80,114,112,"Tres naves paralelas de azotea beige/gris lisa (Librería), Av. Carlota Armero y estac. lleno con árboles."
+S17,Satélite,19.3301751,-99.1120458,21,1707,906,126,80,114,112,"Estac. O, andador techado blanco, kiosco azul, cancha de pasto seco y Biblioteca con domos oscuros y curvas blancas."
+S18,Satélite,19.3301751,-99.1111802,21,1707,906,126,80,114,112,"Domo oscuro de Biblioteca, cuatro módulos de techo blanco junto a andador terracota, jardín arbolado y Cafetales."
+S19,Satélite,19.3301751,-99.1105493,21,1707,906,126,80,114,112,"Borde exterior (Censodep) al este de Cafetales: dos azoteas/canchas terracota, casetas blancas y arboleda."
+S20,Satélite,19.3297775,-99.1105493,21,1707,906,126,80,114,112,"Av. Cafetales al centro; al E Censodep; al O bahía de autos, arbustos y esquina de azotea."
+S21,Satélite,19.3297775,-99.1111802,21,1707,906,126,80,114,112,"Azotea café lisa con pérgolas N, extremo de Edificio 3, tres jardineras blancas, picos rojos y 4 autos."
+S22,Satélite,19.3297775,-99.1120458,21,1707,906,126,80,114,112,"Edificio 3 (azotea café, pretil blanco, antena/ducto), andador techado terracota sobre estac. lleno y arboleda S."
+S23,Satélite,19.3297775,-99.1129115,21,1707,906,126,80,114,112,"Norte de Nave de Laboratorios (dientes con tragaluces irregulares), anexo café/rojo, pérgola y andador terracota."
+S24,Satélite,19.3293799,-99.1129115,21,1707,906,126,80,114,112,"Nave de Laboratorios con naves paralelas y tragaluces irregulares, azotea plana con ventilas y estacionamiento."
+S25,Satélite,19.3293799,-99.1120458,21,1707,906,126,80,114,112,"Edificio sur (azotea café, pretil blanco, caseta roja S y puente blanco E), estac. O con andador y arboleda."
+S26,Satélite,19.3293799,-99.1111802,21,1707,906,126,80,114,112,"Cafetería con techo rojo plegado y anexo claro, extremo este de edificio blanco, sendero y estac. arbolado."
+S27,Satélite,19.3293799,-99.1105493,21,1707,906,126,80,114,112,Estac. este junto a Cafetales (4 hileras de autos con camellones arbolados) y orilla de cafetería.
+S28,Satélite,19.3289823,-99.1105493,21,1707,906,126,80,114,112,Esquina SE: azotea terracota plana con patio interior y varillas en V; corredor curvo hacia Cafetales y estac.
+S29,Satélite,19.3289823,-99.1111802,21,1707,906,126,80,114,112,"Plaza SE: andador terracota en T, jardinera arbolada, base/rejilla cuadrada, monumento cuadrado E y edificio SE."
+S30,Satélite,19.3289823,-99.1120458,21,1707,906,126,80,114,112,"Patio ajardinado entre Edificios 1 y 2 con arbolado denso, losas beige limpias, caseta blanca O y autos."
+S31,Satélite,19.3289823,-99.1129115,21,1707,906,126,80,114,112,"SO (Av. Carlota Armero): nave con rejilla de tragaluces claros, edificio café, plato parabólico blanco S y estac."
+S32,Satélite,19.3285848,-99.1129115,21,1707,906,126,80,114,112,"Acceso sur (Av. Sta. Ana): antena parabólica blanca, caseta CELEX, árboles O y estac. de motos/autos al E."
+S33,Satélite,19.3285848,-99.1120458,21,1707,906,126,80,114,112,"Frente sur Edificio 1 sobre Av. Sta. Ana: azotea plana lisa beige, cubo de escaleras, jardín y motos al O."
+S34,Satélite,19.3285848,-99.1111802,21,1707,906,126,80,114,112,"Plaza sur sobre Av. Sta. Ana: andador diagonal, jardineras y mosaico, edificio terracota NE y módulos blancos S."
+S35,Satélite,19.3285848,-99.1105493,21,1707,906,126,80,114,112,"Sur del edificio terracota: seis cubiertas blancas rectangulares (2+3+1 acanalada), árboles y borde de Cafetales."
+S36,Satélite,19.3285523,-99.1100534,21,1707,906,126,80,114,112,"Vértice SE en cruce Av. Sta. Ana–Cafetales: área verde arbolada densa, esquina de edificio NO y pasos peatonales."
+S37,Satélite,19.3285522,-99.1100534,21,1707,906,126,80,114,112,Vértice SE en cruce Av. Sta. Ana–Cafetales: área verde arbolada densa y pasos peatonales (idéntica a S36).

@@ -1,0 +1,57 @@
+id,capa,lat,lon,zoom,ancho,alto,izq,arriba,der,abajo,observacion
+M01,Mapa,19.2850898,-99.1505261,21,1707,906,126,80,114,112,"Vialidad interna curva, bloques al centro y zona amarilla NO; etiquetas DGDIF y Atm/Cajero BBVA (SE)."
+M02,Mapa,19.2850898,-99.1496604,21,1707,906,126,80,114,112,"Vialidad transversal con accesos al N y estacionamiento achurado SE; DGDIF, Burrito café y Atm/Cajero BBVA."
+M03,Mapa,19.2850898,-99.1487948,21,1707,906,126,80,114,112,"Vialidad al S, estacionamiento achurado y bloques centrales/E; Bom Pop (cerrado) y El pato chilango."
+M04,Mapa,19.2850898,-99.1479291,21,1707,906,126,80,114,112,"Periférico Sur (NE) y acceso lateral; Hospibus, UNIREM, AMLC, La Crepeta, GRUPO GUIA, Mariscos Atónito y puerta ESCA."
+M05,Mapa,19.2850898,-99.1472101,21,1707,906,126,80,114,112,"Anillo Perif./Periférico Sur multicarril y Osaka (NE); ESCA puerta periférico, La Crepeta y Torre Pine 4863."
+M06,Mapa,19.2849348,-99.1472101,21,1707,906,126,80,114,112,"Periférico Sur/Anillo Perif. diagonal; ESCA puerta periférico, Torre Pine 4863, Western Union y Aerosol Medical."
+M07,Mapa,19.2849348,-99.1479291,21,1707,906,126,80,114,112,"Periférico Sur (NE) y vialidad al S; AMLC Money Exchange, La Crepeta, GRUPO GUIA, Mariscos Atónito y ESCA puerta."
+M08,Mapa,19.2849348,-99.1487948,21,1707,906,126,80,114,112,"Vialidad transversal, estacionamiento achurado con P al S y edificios al N; El pato chilango."
+M09,Mapa,19.2849348,-99.1496604,21,1707,906,126,80,114,112,"Vialidad diagonal con accesos N y estacionamiento achurado SE; Burrito café, Atm/Cajero BBVA y edificios pequeños."
+M10,Mapa,19.2849348,-99.1505261,21,1707,906,126,80,114,112,"Vialidad diagonal entre edificios NO, gran bloque SE y área amarilla N; DGDIF y Atm/Cajero BBVA."
+M11,Mapa,19.2845372,-99.1505261,21,1707,906,126,80,114,112,Estacionamiento achurado con P y vialidad diagonal NO; borde O con Comisión Nacional de Bioética.
+M12,Mapa,19.2845372,-99.1496604,21,1707,906,126,80,114,112,"Polígono irregular central, estacionamiento achurado con P (NE) y bloques; ESCA - Escuela Superior de Comercio... (E)."
+M13,Mapa,19.2845372,-99.1487948,21,1707,906,126,80,114,112,Estacionamiento achurado con P (NO) y bloques S/E; ESCA - Escuela Superior de Comercio... y Esca TEPEPAN (SE).
+M14,Mapa,19.2845372,-99.1479291,21,1707,906,126,80,114,112,"Curva de vialidad interna (N), gran bloque SO y edificios agrupados SE; Esca TEPEPAN (SO)."
+M15,Mapa,19.2845372,-99.1472101,21,1707,906,126,80,114,112,"Periférico Sur/Anillo Perif. (NE) y bloques SO; Western Union, Aerosol Medical, Levas Para Tornos y El borreguito de oro."
+M16,Mapa,19.2841395,-99.1472101,21,1707,906,126,80,114,112,"Calle Río Buenaventura bifurcada E-SE entre edificios N y S; DYFIM, SA (O)."
+M17,Mapa,19.2841395,-99.1479291,21,1707,906,126,80,114,112,"Área abierta con bloques N/E y extremo de Río Buenaventura (E); Esca TEPEPAN, Escuela y DYFIM, SA."
+M18,Mapa,19.2841395,-99.1487948,21,1707,906,126,80,114,112,"Gran bloque longitudinal NO-SE, edificios centrales y estacionamiento achurado S; Esca TEPEPAN y Escuela."
+M19,Mapa,19.2841395,-99.1496604,21,1707,906,126,80,114,112,"Gran edificio transversal, polígono irregular N y estacionamiento achurado SE; Cafetería 1845 y Tacos La Esca (SO)."
+M20,Mapa,19.2841395,-99.1505261,21,1707,906,126,80,114,112,"Av. Arenal/Calz. Arenal diagonal, área verde S y estacionamiento achurado con P (N); Tacos La Esca."
+M21,Mapa,19.2837418,-99.1505261,21,1707,906,126,80,114,112,Amplia área verde al S de Av. Arenal/Calz. Arenal (borde NE) con predio amarillo; Tacos La Esca.
+M22,Mapa,19.2837418,-99.1496604,21,1707,906,126,80,114,112,"Av. Arenal/Calz. Arenal transversal, área verde S y estacionamiento achurado NE; Tacos La Esca (NO)."
+M23,Mapa,19.2837418,-99.1487948,21,1707,906,126,80,114,112,Estacionamiento achurado con P y edificios al N de Av. Arenal/Calz. Arenal; área verde SO y JoFers Papelería.
+M24,Mapa,19.2837418,-99.1479291,21,1707,906,126,80,114,112,Zona despejada del mapa base con esquinas de dos edificios al SO; sin etiquetas.
+M25,Mapa,19.2837418,-99.1472101,21,1707,906,126,80,114,112,"Tramo de Río Buenaventura (NE), bloques grandes al E y vialidad lateral diagonal SE; sin etiquetas de POI."
+M26,Mapa,19.2833441,-99.1472101,21,1707,906,126,80,114,112,"Bloques, predio amarillo y Av. Arenal/Calz. Arenal (SO); SEMINUEVOS TEPEPAN y Cintas y Empaques SAMA."
+M27,Mapa,19.2833441,-99.1479291,21,1707,906,126,80,114,112,"Av. Arenal/Calz. Arenal con P.º de las Tórtolas y La Malinche, área verde O; SEMINUEVOS TEPEPAN."
+M28,Mapa,19.2833441,-99.1487948,21,1707,906,126,80,114,112,Av. Arenal/Calz. Arenal con P.º de las Tórtolas y amplia área verde S; JoFers Papelería y Mudanzas (cerrado).
+S01,Satélite,19.2850898,-99.1505261,21,1707,906,126,80,114,112,"Azotea rojiza colindante al NO, techumbre blanca diagonal, arbolado denso, estac. exterior NE y esquina terracota SE."
+S02,Satélite,19.2850898,-99.1496604,21,1707,906,126,80,114,112,"Estac. y losa exterior N, barda con techumbre gris, azotea terracota SO, arbolado denso y explanada de concreto."
+S03,Satélite,19.2850898,-99.1487948,21,1707,906,126,80,114,112,"Exterior N: área verde, techo comercial blanco/rojo y losa beige con 3 autos; al S barda perimetral y árboles."
+S04,Satélite,19.2850898,-99.1479291,21,1707,906,126,80,114,112,"Periférico Sur al NE, estac. y losa con rampa al O, acceso Periférico con árboles y esquina rojiza al SE."
+S05,Satélite,19.2850898,-99.1472101,21,1707,906,126,80,114,112,Periférico Sur con tráfico y arbolado al NE; esquina de acceso Periférico y azotea vecina (Torre Pine) con celosía.
+S06,Satélite,19.2849348,-99.1472101,21,1707,906,126,80,114,112,"Periférico Sur arbolado al NE; azotea vecina (Torre Pine) con franjas terracota, domos/paneles y esquina de acceso."
+S07,Satélite,19.2849348,-99.1479291,21,1707,906,126,80,114,112,"Losa con rampa y estac. exterior O/N, lonas comerciales, acceso Periférico arbolado y azotea terracota vecina SE."
+S08,Satélite,19.2849348,-99.1487948,21,1707,906,126,80,114,112,"Exterior N (losa-estac. y techo rojo); en plantel: vialidad, techumbre gris y estac. (P) muy arbolado."
+S09,Satélite,19.2849348,-99.1496604,21,1707,906,126,80,114,112,"Azotea terracota SO con rejilla de tragaluces y domo circular; explanada central de concreto, techumbre gris y árboles."
+S10,Satélite,19.2849348,-99.1505261,21,1707,906,126,80,114,112,"Techumbre blanca segmentada al NO (tramo central café), arbolado denso y azotea terracota SE con tragaluces y domo."
+S11,Satélite,19.2845372,-99.1505261,21,1707,906,126,80,114,112,"Acceso y techumbre blanca NO, estac. (P) casi oculto por arbolado denso, borde de azotea terracota y pasillo techado E."
+S12,Satélite,19.2845372,-99.1496604,21,1707,906,126,80,114,112,"Explanada N, auditorio de techo terracota plegado con jardín y fuente, pasillo O y azotea SE."
+S13,Satélite,19.2845372,-99.1487948,21,1707,906,126,80,114,112,"Estac. (P) muy arbolado N, azoteas terracota con pretil blanco y franja acanalada, pasillo de conexión y árboles."
+S14,Satélite,19.2845372,-99.1479291,21,1707,906,126,80,114,112,"Extremo de edificio terracota con pretil blanco y rejilla SO, arbolado, techo blanco chico, Torre Pine y naves E."
+S15,Satélite,19.2845372,-99.1472101,21,1707,906,126,80,114,112,"Exterior NE (Periférico Sur): naves/azoteas blancas y terracota; esquina NO con borde de techo rojo, rejilla y 3 autos."
+S16,Satélite,19.2841395,-99.1472101,21,1707,906,126,80,114,112,Río Buenaventura (N) con bodegas/casas claras; copa arbórea densa al S cubriendo borde norte del campo de futbol.
+S17,Satélite,19.2841395,-99.1479291,21,1707,906,126,80,114,112,Borde norte (DYFIM SA): arbolado denso oculta franja norte del campo (porterías abajo); esquina terracota arriba izq.
+S18,Satélite,19.2841395,-99.1487948,21,1707,906,126,80,114,112,"Edificio largo oriente (azotea terracota lisa), pasillo cubierto paralelo al S con pasto y techos cuadrados blancos abajo."
+S19,Satélite,19.2841395,-99.1496604,21,1707,906,126,80,114,112,"Edificio largo central (azotea terracota, 4 tragaluces SE), Cafetería 1845 bajo árboles y Tacos La Esca al SO."
+S20,Satélite,19.2841395,-99.1505261,21,1707,906,126,80,114,112,"Estac. con cajones diagonales bajo arbolado denso (P), extremo oeste terracota y patio/techo gris (Tacos La Esca)."
+S21,Satélite,19.2837418,-99.1505261,21,1707,906,126,80,114,112,Exterior SO cruzando Av. Arenal: green y bunker del campo de golf con arbolado denso; borde terracota arriba der.
+S22,Satélite,19.2837418,-99.1496604,21,1707,906,126,80,114,112,"Tramo arbolado de Av./Calz. Arenal al S del plantel; golf al S, borde terracota arriba y techos blancos a la derecha."
+S23,Satélite,19.2837418,-99.1487948,21,1707,906,126,80,114,112,"Cuadrícula de techos blancos/crema (P) con arbolado denso, carril asfaltado, JoFers Papelería y gimnasio terracota."
+S24,Satélite,19.2837418,-99.1479291,21,1707,906,126,80,114,112,Cancha de futbol de pasto natural con parches secos y porterías; arbolado al N y techo terracota con rejillas al S.
+S25,Satélite,19.2837418,-99.1472101,21,1707,906,126,80,114,112,"Dos canchas de básquet (izq. terracota/gris, der. azul-gris), arbolado denso y bodegas blancas colindantes al N y E."
+S26,Satélite,19.2833441,-99.1472101,21,1707,906,126,80,114,112,"Exterior SE: naves blancas (Empaques SAMA) tras barda diagonal; borde este de alberca, canchas y árbol denso."
+S27,Satélite,19.2833441,-99.1479291,21,1707,906,126,80,114,112,"Alberca de agua verde oscura sin carriles visibles, deck terracota, dos anexos terracota y arbolado sobre Av. Arenal."
+S28,Satélite,19.2833441,-99.1487948,21,1707,906,126,80,114,112,"Gimnasio con azotea terracota y 4 filas de tragaluces oscuros, JoFers Papelería, Av. Arenal y P.º de las Tórtolas."

@@ -1,0 +1,45 @@
+id,capa,lat,lon,zoom,ancho,alto,izq,arriba,der,abajo,observacion
+M01,Mapa,19.4310701,-99.2310381,21,1707,906,126,80,114,112,"Prolongación Agua Caliente, Cda. de Agua Caliente (N), estacionamiento (P) y Centro de Apoyo A Estudiantes (cae)."
+M02,Mapa,19.4310701,-99.2307830,21,1707,906,126,80,114,112,"Prolongación Agua Caliente, Cda. de Agua Caliente (N), acceso y edificios del plantel, (P) y Centro de Apoyo A Estudiantes (cae)."
+M03,Mapa,19.4306760,-99.2307830,21,1707,906,126,80,114,112,"Prolongación Agua Caliente (NO), circuito de estacionamiento (P) rayado con 2 bloques, área verde (S) y 3 edificios (E)."
+M04,Mapa,19.4306760,-99.2310381,21,1707,906,126,80,114,112,"Prolongación Agua Caliente (NO), circuito de estacionamiento (P) rayado con 2 bloques, área verde (S) y 2 edificios (E)."
+M05,Mapa,19.4306760,-99.2319038,21,1707,906,126,80,114,112,"Curva de Prolongación Agua Caliente, zona comercial (Tramesa, PIXELIS ESIA, Arq-k-copy), IMP IMPRESIONES y TACOS EL PA."
+M06,Mapa,19.4302786,-99.2327694,21,1707,906,126,80,114,112,"Prolongación Agua Caliente (doble sentido), calle Belmont (NO), IMP IMPRESIONES y ESIA Tecamachalco - Escuela Superior."
+M07,Mapa,19.4302786,-99.2319038,21,1707,906,126,80,114,112,"Prolongación Agua Caliente con retorno (N), Tramesa, TACOS EL PA, borde de etiqueta ESIA (O), edificio e Infinitum Movil (SE)."
+M08,Mapa,19.4302786,-99.2310381,21,1707,906,126,80,114,112,"Borde de Prolongación Agua Caliente (NO), edificio dentado (O), área verde cuadrada (N-C), edificio grande (SE) y bloque menor (E)."
+M09,Mapa,19.4302786,-99.2307830,21,1707,906,126,80,114,112,"Área verde cuadrada (NO-C), franja rayada (N), extremo de edificio dentado (O) y edificios rectangulares al S y E."
+M10,Mapa,19.4298813,-99.2307830,21,1707,906,126,80,114,112,"Dos edificios rectangulares grandes (N y NO), bloque rectangular menor (C-E) y edificio con patios en el borde sur."
+M11,Mapa,19.4298813,-99.2310381,21,1707,906,126,80,114,112,"Borde dentado e Internet Gratis (NO), gran edificio diagonal (O-C), edificio grande (NE) y bloques en bordes SO y S."
+M12,Mapa,19.4298813,-99.2319038,21,1707,906,126,80,114,112,"Edificio con 2 patios interiores y pasillo (O), borde dentado con Infinitum Movil Wi-Fi (NE) y bloque (E-SE)."
+M13,Mapa,19.4298813,-99.2327694,21,1707,906,126,80,114,112,"Glorieta de Prolongación Agua Caliente con 2 paradas de bus (O), estacionamiento (P) rayado y edificio con 2 patios (E)."
+M14,Mapa,19.4294840,-99.2327694,21,1707,906,126,80,114,112,"Prolongación Agua Caliente (O), Av. Fuente de los Leones (S), estacionamiento (N) y Coordinación de Movilidad Académica (E)."
+M15,Mapa,19.4294840,-99.2319038,21,1707,906,126,80,114,112,"Gran edificio rectangular central, Coordinación de Movilidad Académica (O), vialidad y estacionamiento (P) rayado (S)."
+M16,Mapa,19.4294840,-99.2310381,21,1707,906,126,80,114,112,"Borde de edificio grande (NO), conjunto de bloques irregulares (C-E) y etiqueta Drifter Wellness Tecamachalco (SE)."
+M17,Mapa,19.4294840,-99.2307830,21,1707,906,126,80,114,112,Bloques de edificios en torno a Drifter Wellness Tecamachalco (C-S) y punta norte de Cda. Fuente de Adán al sur.
+M18,Mapa,19.4290867,-99.2307830,21,1707,906,126,80,114,112,Cda. Fuente de Adán (NO-SE) entre edificios/lotes residenciales y Drifter Wellness Tecamachalco en el borde superior.
+M19,Mapa,19.4290867,-99.2310381,21,1707,906,126,80,114,112,"Cda. Fuente de Adán (E), Drifter Wellness Tecamachalco (N), edificios residenciales (O) y esquina de zona rayada (NO)."
+M20,Mapa,19.4290867,-99.2319038,21,1707,906,126,80,114,112,"Av. Fuente de Los Leones (SO), IOC Yoga, circuito de estacionamiento (P) rayado (NE) y edificios sobre el borde SO."
+M21,Mapa,19.4290867,-99.2327694,21,1707,906,126,80,114,112,"Curva de Av. Fuente de Los Leones con desvío (N), Detailing Mexa (O), Shapir Store (C) y borde de IOC Yoga (E)."
+M22,Mapa,19.4313060,-99.2305413,21,1707,906,126,80,114,112,"Prolongación Agua Caliente con retorno (E), Cda. de Agua Caliente con calle lateral (N) y edificio rectangular (SO)."
+S01,Satélite,19.4310701,-99.2310381,21,1707,906,126,80,114,112,"Noreste (CAE): azotea terracota, nave blanca, franjas de domos/pérgola, estacionamiento parcial sur y arbolado denso; sin equipos grandes."
+S02,Satélite,19.4310701,-99.2307830,21,1707,906,126,80,114,112,"CAE centrado: azotea terracota, nave blanca con parches terracota/domos, estac. sur (P) y arbolado denso al este; sin equipos visibles."
+S03,Satélite,19.4306760,-99.2307830,21,1707,906,126,80,114,112,"Estac. NE (~22 autos, 3 filas), 3 casetas blancas, techo terracota con cubo blanco, nave gris acanalada, borde de canchas y árboles densos."
+S04,Satélite,19.4306760,-99.2310381,21,1707,906,126,80,114,112,"Como S03 al O: Prol. Agua Caliente con autos, 3 módulos blancos, estac. NE, nave terracota+blanca, nave gris y esquina de canchas dobles."
+S05,Satélite,19.4306760,-99.2319038,21,1707,906,126,80,114,112,Exterior NO (comercios en Agua Caliente): apenas toca borde norte con techo azul-gris oscuro y densa vegetación; sin canchas ni equipos.
+S06,Satélite,19.4302786,-99.2327694,21,1707,906,126,80,114,112,"Acceso O-N (ESIA Tecamachalco): copa arbórea densa sobre calle y plaza, techo angosto rojizo y autos en acceso; sin canchas ni equipos."
+S07,Satélite,19.4302786,-99.2319038,21,1707,906,126,80,114,112,"Norte-centro: pasillo en T/L de teja terracota con cubierta rosada, plaza con cuadro verde-azul, techo plegado al E y arbolado denso."
+S08,Satélite,19.4302786,-99.2310381,21,1707,906,126,80,114,112,"Centro-E: 2 canchas azul-morado (círculos naranjas), caseta y módulo blanco, techo plegado terracota, nave gris con equipos SO y árboles."
+S09,Satélite,19.4302786,-99.2307830,21,1707,906,126,80,114,112,"Como S08 al E: canchas dobles completas, módulo blanco E, hilera de arbustos, azotea gris estriada con equipos/bultos SO y árboles densos."
+S10,Satélite,19.4298813,-99.2307830,21,1707,906,126,80,114,112,"Sureste: unión de azotea larga terracota (equipos menores) y nave gris estriada (bultos/equipos SO); al sur, casa con paneles solares."
+S11,Satélite,19.4298813,-99.2310381,21,1707,906,126,80,114,112,"Sur-centro/E: azotea larga terracota (equipos/postes), borde blanco y jardín curvo, techo de franjas oscuras SO y nave gris con equipos E."
+S12,Satélite,19.4298813,-99.2319038,21,1707,906,126,80,114,112,Azotea oeste terracota con doble patio y equipos; explanada con monumento cuadrado y 4 árboles; pasillo rojo; techo largo este y nave acanalada.
+S13,Satélite,19.4298813,-99.2327694,21,1707,906,126,80,114,112,"Estacionamiento oeste (P) con isla muy arbolada y autos; azotea oeste terracota con pretil elevado, 2 equipos redondos y doble patio."
+S14,Satélite,19.4294840,-99.2327694,21,1707,906,126,80,114,112,"Esquina SO junto a vialidades; pasillo/rampa larga clara con caseta blanca al centro; borde del edificio sur, autos y vegetación densa."
+S15,Satélite,19.4294840,-99.2319038,21,1707,906,126,80,114,112,Edificio sur con azotea plana rosada-terracota lisa; filas densas de árboles al N y S; estacionamiento sur (P) con autos y nave acanalada.
+S16,Satélite,19.4294840,-99.2310381,21,1707,906,126,80,114,112,Nave acanalada terracota (6-7 franjas paralelas) a la izq.; franja arbolada densa; al este viviendas externas con teja roja y paneles solares.
+S17,Satélite,19.4294840,-99.2307830,21,1707,906,126,80,114,112,"Zona residencial externa (Drifter Wellness) con teja roja, domo, paneles solares y jardines; borde acanalado al oeste."
+S18,Satélite,19.4290867,-99.2307830,21,1707,906,126,80,114,112,"Zona residencial externa (Cda. Fuente de Adán) con teja roja y azoteas blancas/grises, paneles solares, tinacos y árboles al norte."
+S19,Satélite,19.4290867,-99.2310381,21,1707,906,126,80,114,112,"Zona residencial externa (Cda. Fuente de Adán) con azoteas blancas y terracota con equipos/tragaluces, jardines y arbolado al NO."
+S20,Satélite,19.4290867,-99.2319038,21,1707,906,126,80,114,112,Estacionamiento sur (P) con autos en 3 filas e isla arbolada; al SO calle y azoteas planas/teja (IOC Yoga).
+S21,Satélite,19.4290867,-99.2327694,21,1707,906,126,80,114,112,"Vialidad externa (Av. Fuente de Los Leones) con comercios/casas beige/blancas y teja roja, paneles solares y autos estacionados."
+S22,Satélite,19.4313060,-99.2305413,21,1707,906,126,80,114,112,Corredor de Prolongación y Cda. de Agua Caliente cubierto de arbolado denso; borde de techo terracota al sur y fila de autos a la derecha.
