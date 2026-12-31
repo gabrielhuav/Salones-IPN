@@ -1,10 +1,10 @@
 # En qué vehículo real se inspira cada diseño
 
-Son **994 diseños**, cada uno de un vehículo distinto (otra marca, otro modelo, otra generación u otra carrocería; cambiar de color no cuenta). Es sólo una nota de trabajo: las formas son propias, hechas con medidas y proporciones generales, y en el mapa no aparece ninguna marca, emblema ni nombre comercial.
+Son **1025 diseños**, cada uno de un vehículo distinto (otra marca, otro modelo, otra generación u otra carrocería; cambiar de color no cuenta). Es sólo una nota de trabajo: las formas son propias, hechas con medidas y proporciones generales, y en el mapa no aparece ninguna marca, emblema ni nombre comercial.
 
 Esta lista sale de los comentarios del código con `node carros/referencias.mjs`; no la edites a mano. «probable» marca los 20 casos en que no se pudo confirmar la versión, la carrocería o los años: d470, d656, d716, v01, v02, v17, v25, v54, v55, v57, v59, v60, v63, v71, v84, v85, v92, v125, v154, v183. Medidas y años son aproximados en todos.
 
-## Dibujados viendo fotos reales (28)
+## Dibujados viendo fotos reales (59)
 
 Las fotos sólo se miraron para sacar rasgos (silueta, faros, parrilla, calaveras): no se calcaron ni están en el proyecto.
 
@@ -38,6 +38,37 @@ Las fotos sólo se miraron para sacar rasgos (silueta, faros, parrilla, calavera
 | d837 | Sedán de 2021 · 837 | Changan Alsvin | desde 2020 | [foto](https://commons.wikimedia.org/wiki/File:Changan_Alsvin_%E2%80%94_Front.jpg), [foto](https://commons.wikimedia.org/wiki/File:2023_Changan_Alsvin_silver_rear.jpg) |
 | d838 | Auto de cinco puertas de 2018 · 838 | Fiat Mobi | desde 2016 | [foto](https://commons.wikimedia.org/wiki/File:Fiat_Mobi,_Mexico.jpg), [foto](https://commons.wikimedia.org/wiki/File:Fiat_Mobi_Trekking_1.0_2021_in_Montevideo_%28back%29.jpg) |
 | d839 | Pickup de 2018 · 839 | RAM 1200 | 2017 a 2024 (hermana de la L200) | [foto](https://commons.wikimedia.org/wiki/File:RAM_1200_pick-up.jpg), [foto](https://commons.wikimedia.org/wiki/File:2017_Fiat_Fullback_LX_4X4_Automatic_2.4_Rear.jpg) |
+| d840 | Sedán de 2012 · 840 | Chevrolet Sonic sedán | 2012 a 2017 | [foto](https://commons.wikimedia.org/wiki/File:2012_Chevrolet_Sonic_LT_sedan,_front_right,_09-07-2024.jpg), [foto](https://commons.wikimedia.org/wiki/File:2012_Chevrolet_Sonic_LT_sedan,_rear_right,_09-07-2024.jpg) |
+| d841 | Sedán de 2006 · 841 | Chevrolet Optra | 2006 a 2010 | [foto](https://commons.wikimedia.org/wiki/File:2005_Chevrolet_Optra_LS_Sedan_in_Melange_Beige,_Front_Right,_10-31-2022.jpg), [foto](https://commons.wikimedia.org/wiki/File:2005_Chevrolet_Optra_LS_Sedan_in_Melange_Beige,_Rear_Right,_10-31-2022.jpg) |
+| d842 | Sedán de 2003 · 842 | Chevrolet Vectra | 2003 a 2008 | [foto](https://commons.wikimedia.org/wiki/File:Opel_Vectra_C_GTS_front_20081127.jpg), [foto](https://commons.wikimedia.org/wiki/File:Opel_Vectra_C_Caravan_1.9_CDTI_Facelift_rear.JPG) |
+| d843 | Pickup de 2021 · 843 | Chevrolet S10 Max | desde 2021 | [foto](https://commons.wikimedia.org/wiki/File:2022_Chevrolet_S10_Max_Crew_Cab_2.4_4x2_%28Mexico%29_front_view.png), [foto](https://commons.wikimedia.org/wiki/File:Maxus_T60_rear_8.16.18.jpg) |
+| d844 | Camioneta de 2009 · 844 | Chevrolet Traverse | 2009 a 2017 | [foto](https://commons.wikimedia.org/wiki/File:2011_Chevrolet_Traverse_LT_in_White_Diamond_Tricoat,_front_left,_04-26-2025.jpg) |
+| d845 | Camioneta de 2018 · 845 | Chevrolet Traverse | 2018 a 2023 | [foto](https://commons.wikimedia.org/wiki/File:2019_Chevrolet_Traverse_LT_Cloth,_front_right,_08-21-2026.jpg) |
+| d846 | Pickup de 2007 · 846 | GMC Sierra | 2007 a 2013 | [foto](https://commons.wikimedia.org/wiki/File:2013_GMC_Sierra_1500_Nevada_Edition,_Front_Right,_04-13-2021.jpg) |
+| d847 | Pickup de 2019 · 847 | GMC Sierra | desde 2019 | [foto](https://commons.wikimedia.org/wiki/File:2021_GMC_Sierra_1500_AT4,_Front_Left,_03-26-2021.jpg), [foto](https://commons.wikimedia.org/wiki/File:2019_GMC_Sierra_AT4_5.3L_V8,_rear_12.31.19.jpg) |
+| d848 | Camioneta de 2010 · 848 | GMC Terrain | 2010 a 2017 | [foto](https://commons.wikimedia.org/wiki/File:2017_GMC_Terrain_SLT_AWD_in_Summit_White,_front_left.jpg) |
+| d849 | Camioneta de 2018 · 849 | GMC Terrain | 2018 a 2024 | [foto](https://commons.wikimedia.org/wiki/File:2019_GMC_Terrain_Denali,_front_2.29.20.jpg), [foto](https://commons.wikimedia.org/wiki/File:2018_GMC_Terrain_SLE_AWD,_Rear_Left,_10-11-2020.jpg) |
+| d850 | Camioneta de 2007 · 850 | GMC Acadia | 2007 a 2016 | [foto](https://commons.wikimedia.org/wiki/File:2017_GMC_Acadia_Limited,_front_9.30.19.jpg), [foto](https://commons.wikimedia.org/wiki/File:2017_GMC_Acadia_Limited,_rear_9.30.19.jpg) |
+| d851 | Camioneta de 2017 · 851 | GMC Acadia | 2017 a 2023 | [foto](https://commons.wikimedia.org/wiki/File:2022_GMC_Acadia_SLT_in_Ebony_Twilight_Metallic,_Front_Right,_06-26-2022.jpg), [foto](https://commons.wikimedia.org/wiki/File:2017_GMC_Acadia_rear_2.15.18.jpg) |
+| d852 | Camioneta de 2015 · 852 | GMC Yukon | 2015 a 2020 | [foto](https://commons.wikimedia.org/wiki/File:2015_GMC_Yukon_XL_SLT,_front_2.29.20.jpg), [foto](https://commons.wikimedia.org/wiki/File:2015_GMC_Yukon_XL_SLT,_rear_2.29.20.jpg) |
+| d853 | Camioneta de 2013 · 853 | Buick Encore | 2013 a 2021 | [foto](https://commons.wikimedia.org/wiki/File:2016_Buick_Encore,_Front_Left,_10-27-2020.jpg), [foto](https://commons.wikimedia.org/wiki/File:2019_Buick_Encore_AWD_rear_4.27.19.jpg) |
+| d854 | Camioneta de 2020 · 854 | Buick Encore GX | desde 2020 | [foto](https://commons.wikimedia.org/wiki/File:2020_Buick_Encore_GX_%27Essence%27_ST_AWD,_front_7.11.20.jpg), [foto](https://commons.wikimedia.org/wiki/File:2020_Buick_Encore_GX_%27Essence%27_ST_AWD,_rear_7.11.20.jpg) |
+| d855 | Camioneta de 2016 · 855 | Buick Envision | 2016 a 2020 | [foto](https://commons.wikimedia.org/wiki/File:2020_Buick_Envision_%27Essense%27_%28facelift%29,_front_7.2.22.jpg), [foto](https://commons.wikimedia.org/wiki/File:2020_Buick_Envision_%27Essense%27_%28facelift%29,_rear_7.2.22.jpg) |
+| d856 | Sedán de 2012 · 856 | Buick Verano | 2012 a 2016 | [foto](https://commons.wikimedia.org/wiki/File:2014_Buick_Verano,_Front_Left,_09-27-2020.jpg), [foto](https://commons.wikimedia.org/wiki/File:2013_Buick_Verano_2.4_rear.jpg) |
+| d857 | Sedán de 2011 · 857 | Buick Regal | 2011 a 2017 | [foto](https://commons.wikimedia.org/wiki/File:2011_Buick_Regal_CXL_1SB_in_Majestic_Blue_Metallic,_front_right,_2025-10-13.jpg), [foto](https://commons.wikimedia.org/wiki/File:2011_Buick_Regal_CXL_1SB_in_Majestic_Blue_Metallic,_rear_right,_2025-10-13.jpg) |
+| d858 | Camioneta de 2021 · 858 | Cadillac Escalade | desde 2021 | [foto](https://commons.wikimedia.org/wiki/File:2021_Cadillac_Escalade_ESV_4WD_Premium_Luxury_in_Satin_Steel_Metallic,_front_right.jpg), [foto](https://commons.wikimedia.org/wiki/File:2021_Cadillac_Escalade_Premium_Luxury,_rear_3.7.22.jpg) |
+| d859 | Minivan de 1999 · 859 | Ford Windstar | 1999 a 2003 | [foto](https://commons.wikimedia.org/wiki/File:2001_Ford_Windstar_Sport_in_CD_Silver_Metallic,_Front_Left,_10-27-2022.jpg), [foto](https://commons.wikimedia.org/wiki/File:Ford_Windstar_rear_20080820.jpg) |
+| d860 | Minivan de 2004 · 860 | Ford Freestar | 2004 a 2007 | [foto](https://commons.wikimedia.org/wiki/File:2005_Ford_Freestar_SEL_in_Arizona_Beige_Metallic,_front_left,_09-19-2026.jpg), [foto](https://commons.wikimedia.org/wiki/File:2005_Ford_Freestar_SE,_Rear_Right,_05-23-2021.jpg) |
+| d861 | Camioneta de 2003 · 861 | Ford Expedition | 2003 a 2017 | [foto](https://commons.wikimedia.org/wiki/File:2005_Ford_Expedition_XLT,_front_1.26.20.jpg), [foto](https://commons.wikimedia.org/wiki/File:2005_Ford_Expedition_XLT,_rear_1.26.20.jpg) |
+| d862 | Camioneta de 2018 · 862 | Ford Expedition | desde 2018 | [foto](https://commons.wikimedia.org/wiki/File:2019_Ford_Expedition_XLT,_front_1.21.20.jpg), [foto](https://commons.wikimedia.org/wiki/File:2019_Ford_Expedition_XLT,_rear_1.21.20.jpg) |
+| d863 | Sedán de 2013 · 863 | Lincoln MKZ | 2013 a 2020 | [foto](https://commons.wikimedia.org/wiki/File:2019_Lincoln_MKZ_Reserve_I_Plus_in_Blue_Diamond_Metallic,_front_right.jpg), [foto](https://commons.wikimedia.org/wiki/File:2017_Lincoln_MKZ_%27Select%27_2.0T_rear_5.19.19.jpg) |
+| d864 | Camioneta de 2020 · 864 | Lincoln Corsair | desde 2020 | [foto](https://commons.wikimedia.org/wiki/File:2020_Lincoln_Corsair_%27Signature%27_2.0L,_front_2.26.20.jpg), [foto](https://commons.wikimedia.org/wiki/File:2020_Lincoln_Corsair_%27Signature%27_2.0L_Ecoboost,_rear_2.20.20.jpg) |
+| d865 | Camioneta de 2018 · 865 | Lincoln Navigator | desde 2018 | [foto](https://commons.wikimedia.org/wiki/File:2019_Lincoln_Navigator_%27Reserve%27,_front_8.29.20.jpg), [foto](https://commons.wikimedia.org/wiki/File:2018_Lincoln_Navigator_Reserve,_rear_left,_03-15-2024.jpg) |
+| d866 | Auto de cinco puertas de 2003 · 866 | Pontiac Matiz | 2003 a 2005 (y Matiz G2, 2006 a 2010) | [foto](https://commons.wikimedia.org/wiki/File:%2703-%2705_Pontiac_Matiz.jpg), [foto](https://commons.wikimedia.org/wiki/File:Pontiac_Matiz_M150.JPG) |
+| d867 | Auto de cinco puertas de 2006 · 867 | Pontiac G3 | 2006 a 2009 | [foto](https://commons.wikimedia.org/wiki/File:2009_Pontiac_G3_Wave_Base_in_Imperial_Blue_Metallic,_Front_Left,_07-10-2022.jpg), [foto](https://commons.wikimedia.org/wiki/File:%2709_Pontiac_G3_Wave_Hatchback_%28Rear%29.JPG) |
+| d868 | Camioneta de 2006 · 868 | Pontiac Torrent | 2006 a 2009 | [foto](https://commons.wikimedia.org/wiki/File:2007_Pontiac_Torrent,_Front_Left,_09-25-2020.jpg), [foto](https://commons.wikimedia.org/wiki/File:2008_Pontiac_Torrent_AWD_Podium_Edition_in_Granite_Metallic,_Rear_Right,_07-17-2022.jpg) |
+| d869 | Camioneta de 2002 · 869 | Saturn Vue | 2002 a 2007 | [foto](https://commons.wikimedia.org/wiki/File:2005_Saturn_Vue_AWD_V6,_Front_left,_01-24-2026.jpg), [foto](https://commons.wikimedia.org/wiki/File:2006_Saturn_Vue_in_Cypress_Green,_rear_left,_12-13-2026.jpg) |
+| d870 | Sedán de 2000 · 870 | Mercury Sable | 2000 a 2005 | [foto](https://commons.wikimedia.org/wiki/File:2004_Mercury_Sable_LS_Premium_in_Merlot_Red_Metallic,_front_right,_07-10-2026.jpg), [foto](https://commons.wikimedia.org/wiki/File:2004_Mercury_Sable_LS_Premium,_Rear_Right,_07-22-2021.jpg) |
 
 ## Autos y camionetas que ya estaban (220)
 
@@ -1069,7 +1100,7 @@ Las fotos sólo se miraron para sacar rasgos (silueta, faros, parrilla, calavera
 | v188 | Cama baja con excavadora | Kenworth C500 con cama baja | 1980 a 2020 |
 | v189 | Tráiler liso de caja larga | Kenworth T660 | 2007 a 2017 |
 
-## Los más vistos en México: qué diseño cubre cada lugar (208 de 399)
+## Los más vistos en México: qué diseño cubre cada lugar (227 de 399)
 
 Listas de Gabriel del 30 de diciembre de 2026 (lugares 1 a 400; el 100 no venía). El orden manda en el tráfico. «falta» se dibuja en una fase siguiente.
 
@@ -1174,22 +1205,22 @@ Listas de Gabriel del 30 de diciembre de 2026 (lugares 1 a 400; el 100 no venía
 | 97 | Changan CS55: d831; Changan Alsvin: d837 |
 | 98 | BYD Dolphin Mini: d832; BYD Song: d833, d834 |
 | 99 | Fiat Uno: d627; Fiat Mobi: d838 |
-| 101 | Chevrolet Sonic: d057 |
+| 101 | Chevrolet Sonic: d057, d840 |
 | 102 | Chevrolet Cruze: d018 |
 | 103 | Chevrolet Matiz: d046 |
 | 104 | Chevrolet Corsa: d125 |
 | 105 | Chevrolet Astra: d124 |
 | 106 | Chevrolet Meriva: d201 |
 | 107 | Chevrolet Zafira: d202 |
-| 108 | Chevrolet Optra: **falta** |
-| 109 | Chevrolet Vectra: **falta** |
+| 108 | Chevrolet Optra: d841 |
+| 109 | Chevrolet Vectra: d842 |
 | 110 | Chevrolet Malibu: d126, d490, d491, d633, d737, d738, d739 |
 | 111 | Chevrolet Impala: d298, d336, d338, d379, d380, d463, d464, d471, d472, d741 |
-| 112 | Chevrolet S-10: d210, d703 |
+| 112 | Chevrolet S-10: d210, d703, d843 |
 | 113 | Chevrolet Colorado: d104 |
 | 114 | Chevrolet Suburban: d175, d263, d664, d665, d666, d667 |
 | 115 | Chevrolet Tahoe: d080 |
-| 116 | Chevrolet Traverse: **falta** |
+| 116 | Chevrolet Traverse: d844, d845 |
 | 117 | Chevrolet Equinox: d174 |
 | 118 | Chevrolet Blazer: d176, d657, d658, d669 |
 | 119 | Nissan Platina: d115 |
@@ -1224,11 +1255,11 @@ Listas de Gabriel del 30 de diciembre de 2026 (lugares 1 a 400; el 100 no venía
 | 148 | Ford EcoSport: d066 |
 | 149 | Ford Fusion: d131 |
 | 150 | Ford Edge: d181 |
-| 151 | Ford Expedition: **falta** |
+| 151 | Ford Expedition: d861, d862 |
 | 152 | Ford Mustang: d200, d384, d385, d386, d387, d462, d515, d516, d517, d609, d610 |
 | 153 | Ford Topaz: d133; Ford Ghia: d608 |
 | 154 | Ford Contour: d736; Mystique: d736 |
-| 155 | Ford Windstar: **falta**; Ford Freestar: **falta** |
+| 155 | Ford Windstar: d859; Ford Freestar: d860 |
 | 156 | Dodge Stratus: d732, d733, d734 |
 | 157 | Dodge Neon: d730, d731 |
 | 158 | Dodge Atos: d161 |
@@ -1298,13 +1329,13 @@ Listas de Gabriel del 30 de diciembre de 2026 (lugares 1 a 400; el 100 no venía
 | 222 | Jeep Liberty: **falta** |
 | 223 | Jeep Grand Cherokee: d078 |
 | 224 | Jeep Wrangler: d077, d648 |
-| 225 | GMC Sierra: **falta** |
-| 226 | GMC Terrain: **falta** |
-| 227 | GMC Acadia: **falta** |
-| 228 | GMC Yukon: **falta** |
-| 229 | Buick Encore: **falta**; Buick Encore GX: **falta** |
-| 230 | Buick Envision: **falta** |
-| 231 | Buick Verano: **falta**; Buick Regal: d534 |
+| 225 | GMC Sierra: d846, d847 |
+| 226 | GMC Terrain: d848, d849 |
+| 227 | GMC Acadia: d850, d851 |
+| 228 | GMC Yukon: d852 |
+| 229 | Buick Encore: d853; Buick Encore GX: d854 |
+| 230 | Buick Envision: d855 |
+| 231 | Buick Verano: d856; Buick Regal: d534, d857 |
 | 232 | Mercedes-Benz Clase C: d022, d748 |
 | 233 | Mercedes-Benz Clase A: **falta** |
 | 234 | Mercedes-Benz GLA: **falta**; Mercedes-Benz GLC: **falta** |
@@ -1319,8 +1350,8 @@ Listas de Gabriel del 30 de diciembre de 2026 (lugares 1 a 400; el 100 no venía
 | 243 | Volvo XC40: **falta**; Volvo XC60: **falta** |
 | 244 | Acura RDX: **falta**; Acura MDX: **falta** |
 | 245 | Infiniti QX50: **falta**; Infiniti QX60: **falta** |
-| 246 | Lincoln MKZ: **falta**; Lincoln Corsair: **falta**; Lincoln Navigator: **falta** |
-| 247 | Cadillac Escalade: **falta** |
+| 246 | Lincoln MKZ: d863; Lincoln Corsair: d864; Lincoln Navigator: d865 |
+| 247 | Cadillac Escalade: d858 |
 | 248 | Subaru Crosstrek: **falta** |
 | 249 | Subaru Forester: **falta**; Subaru Outback: **falta** |
 | 250 | Subaru Impreza: **falta**; Subaru WRX: d032 |
@@ -1354,11 +1385,11 @@ Listas de Gabriel del 30 de diciembre de 2026 (lugares 1 a 400; el 100 no venía
 | 278 | Foton View: **falta** |
 | 279 | Isuzu ELF: v19 |
 | 280 | Hino Serie 300: v164 |
-| 281 | Pontiac Matiz: **falta**; Pontiac G3: **falta** |
+| 281 | Pontiac Matiz: d866; Pontiac G3: d867 |
 | 282 | Pontiac Sunfire: d742; Pontiac Grand Am: d604 |
-| 283 | Pontiac Torrent: **falta** |
-| 284 | Saturn Vue: **falta** |
-| 285 | Mercury Sable: **falta**; Grand Marquis: d134, d486 |
+| 283 | Pontiac Torrent: d868 |
+| 284 | Saturn Vue: d869 |
+| 285 | Mercury Sable: d870; Grand Marquis: d134, d486 |
 | 286 | Oldsmobile Cutlass: d533, d602 |
 | 287 | Dodge o Chrysler Spirit: d596; Dodge o Chrysler Shadow: d595 |
 | 288 | Volkswagen Golf A2: d040; Volkswagen Golf A3: d155; Volkswagen Golf A4: d041; Volkswagen Golf GTI A7: d042 |
@@ -1429,7 +1460,7 @@ Listas de Gabriel del 30 de diciembre de 2026 (lugares 1 a 400; el 100 no venía
 | 353 | Infiniti QX80: **falta** |
 | 354 | Infiniti Q50: **falta**; Infiniti Q60: **falta** |
 | 355 | Acura TLX: **falta**; Acura Integra: **falta** |
-| 356 | Lincoln Navigator: **falta** |
+| 356 | Lincoln Navigator: d865 |
 | 357 | Lincoln Aviator: **falta**; Lincoln Nautilus: **falta** |
 | 358 | Cadillac XT5: **falta**; Cadillac XT6: **falta** |
 | 359 | Cadillac CT5: **falta**; Cadillac CTS: **falta** |
