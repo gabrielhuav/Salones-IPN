@@ -175,7 +175,7 @@ export function geometriasDeCarro(nombre, fino = true) {
       for (const s of [1, -1]) rotulo('TAXI', .085, (u, v) => { const k = (.033 + v) / h; return [s * u, y + .025 + .033 + v, z + s * (.07 - .04 * k + .004)]; }, C.techo);
       const z0 = (cp + M) / 2 - .12, enTapa = (x, z) => arriba(z) + comba * (1 - (x / A) ** 2) + .006; rotulo('CDMX', .2, (u, v) => { const z = z0 - v; return [u, enTapa(u, z), z]; }, C.placa); if (tipo === 'sedan') rotulo('CDMX', .12, (u, v) => { const z = -M + .1 + v; return [-u, enTapa(u, z), z]; }, C.placa); } }
 
-  if (e.rasgos) modernos({e, x: e.rasgos, fino, P, V, R, par, cinta, F, B, eF, eB, arriba, M, A, tira, placa, costado, techoY, anchoT, yn, ct, cf, esquinaP, tonoAlto, alta, arco, tapaY: (x, z) => arriba(z) + comba * Math.max(0, 1 - (x / A) ** 2)});
+  if (e.rasgos) modernos({e, x: e.rasgos, fino, P, V, R, par, cinta, F, B, eF, eB, arriba, M, A, tira, placa, costado, techoY, anchoT, posteR: t => flanco(zR(t), t), yn, ct, cf, esquinaP, tonoAlto, alta, arco, tapaY: (x, z) => arriba(z) + comba * Math.max(0, 1 - (x / A) ** 2)});
 
   // ── Bajos y ruedas ──
   R.caja(-A + .28, A - .28, e.claro - .04, e.claro + .46, -M + .22, M - .5, C.bajo); R.caja(-A + .07, A - .07, e.claro - .01, e.claro + .05, e.ejes[0] + arco, e.ejes[1] - arco, C.bajo);

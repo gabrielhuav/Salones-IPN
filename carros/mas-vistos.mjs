@@ -5,7 +5,7 @@ import fs from 'node:fs';
 import {fileURLToPath} from 'node:url';
 import {todos, notaCompleta} from './notas.mjs';
 /** Hasta qué lugar deben estar cubiertos los renglones: sube con cada fase. */
-export const HASTA = 199;
+export const HASTA = 250;
 const TEXTO = `
 1|Nissan Versa
 2|Nissan Tsuru
@@ -142,7 +142,7 @@ const TEXTO = `
 134|Volkswagen Atlantic
 135|Volkswagen Combi
 136|Volkswagen Eurovan, Volkswagen Transporter
-137|Volkswagen Caddy
+137|Volkswagen Caddy furgoneta
 138|Volkswagen Saveiro
 139|Volkswagen CrossFox
 140|Volkswagen Lupo
