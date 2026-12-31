@@ -36,7 +36,7 @@ Se miró la vista satelital de Google Maps y una foto publicada, sólo para comp
 
 ## Pendientes
 
-- Colocar el andador techado, el kiosco y los cajones azules con un plano o una imagen de uso libre.
+- Colocar el andador techado, el kiosco y los cajones azules con un plano o una imagen de uso libre. Buscados de nuevo el 31 de diciembre de 2026 sin encontrar plano, croquis ni foto con ubicación: memorias anuales de la UPIIH 2022, 2023 y 2024, mapas del IPN 2025, Wikimedia Commons, licitaciones y buscador web. Esa sesión no tuvo acceso a OpenStreetMap ni a Esri (F4 y F5). Serviría una foto propia con ubicación, o volver a mirar F4 y F5.
 
 - Deslinde legal del predio y conexión peatonal con la cafetería exterior.
 - Desniveles. El terreno se dibuja plano, aunque las fotos muestran terrazas.

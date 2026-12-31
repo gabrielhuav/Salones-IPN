@@ -10,7 +10,7 @@ import {createEfectos} from 'efectos';
 import {crearAcabado} from 'acabado-planteles';
 import {crearControlZonas} from 'control-zonas';
 import {crearTraficoEscuela} from 'trafico-escuela';
-import {datosDeMaqueta} from 'red-escuela';
+import {autosDeCajas, datosDeMaqueta} from 'red-escuela';
 
 const EMBEBIDOS = window.PLANTELES_EMBEBIDOS ?? null;
 // Copia publicada (sitio-web/construir.mjs): sin exportación y con la marca siempre visible.
@@ -130,7 +130,7 @@ async function cargar(slug) {
     maqueta.unidad.plano,
   );
   acabado.aplicar(mundo);
-  trafico.construir(datosDeMaqueta(maqueta), {ocultar: ['Autos_carroceria', 'Autos_cristales', 'Autos_llantas'].map(n => mundo.getObjectByName(n)), tope: slug === 'zacatenco' ? 120 : 46, fuera: ['upiig', 'upiiz'].includes(slug)});
+  trafico.construir(datosDeMaqueta(maqueta), {ocultar: autosDeCajas(mundo, slug), tope: slug === 'zacatenco' ? 120 : 46, fuera: ['upiig', 'upiiz'].includes(slug)});
   const {xMin, xMax, zMin, zMax} = maqueta.unidad.plano;
   const lado = Math.max(xMax - xMin, zMax - zMin);
   planoGeneral = slug === 'zacatenco';
