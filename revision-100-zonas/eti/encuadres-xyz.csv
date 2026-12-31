@@ -1,0 +1,49 @@
+id,capa,lat,lon,zoom,ancho,alto,izq,arriba,der,abajo,observacion
+M01,Mapa,19.5091272,-99.1327410,21,1707,906,126,80,114,112,"Gran bloque gris ""Edificio de laboratorios ligeros"", línea verde de borde y ""Kukulcán Aerodesign""."
+M02,Mapa,19.5091272,-99.1318754,21,1707,906,126,80,114,112,"Calz. Ticomán con parada; ""Biblioteca Central, CINVESTAV"", ""Doctorado Transdisciplinario"" y esquina crema."
+M03,Mapa,19.5089117,-99.1318754,21,1707,906,126,80,114,112,Calz. Ticomán con dos paradas de autobús; bloques grises a ambos lados y zona crema al este.
+M04,Mapa,19.5089117,-99.1327410,21,1707,906,126,80,114,112,"Borde sur de ""Edificio de laboratorios ligeros"" con línea verde de predio y polígono crema al sur."
+M05,Mapa,19.5085145,-99.1327410,21,1707,906,126,80,114,112,"""Auditorio Tiburcio Méndez López"" en borde SO de bloque crema y arranque de estacionamiento con camellones."
+M06,Mapa,19.5085145,-99.1318754,21,1707,906,126,80,114,112,"Calz. Ticomán con parada; ""Sociedad Astronómica"", ""Museo de Geología y Paleontología"" y ""ESIA""."
+M07,Mapa,19.5081174,-99.1310097,21,1707,906,126,80,114,112,"Cruce peatonal en Calz. Ticomán, ""CINVESTAV (Puerta 2, proveedores)"" y ""UPEAL""."
+M08,Mapa,19.5081174,-99.1318754,21,1707,906,126,80,114,112,"Cruce peatonal en Calz. Ticomán; Museo de Geología/ESIA, ""Cafetería ESIA Ticomán"" y estacionamiento P."
+M09,Mapa,19.5081174,-99.1327410,21,1707,906,126,80,114,112,Cuatro camellones verdes paralelos de estacionamiento P con viales rayados; edificio gris oeste.
+M10,Mapa,19.5077203,-99.1327410,21,1707,906,126,80,114,112,Av. Guillermo Massieu Helguera al SO junto a área verde; edificio grande escolar y borde de estacionamiento P.
+M11,Mapa,19.5077203,-99.1318754,21,1707,906,126,80,114,112,"Camellones verdes del estacionamiento; bloque crema ""Club de Fotografía"" y ""Edificio de Gobierno - ESIA Ticomán""."
+M12,Mapa,19.5077203,-99.1310097,21,1707,906,126,80,114,112,"Calz. Ticomán con dos paradas; ""UPEAL"", ""Genética y Biología"" e ""Infectómica""."
+M13,Mapa,19.5073231,-99.1304315,21,1707,906,126,80,114,112,"Calz. Ticomán al oeste con entronque; ""Infectómica"" y edificio gris alargado diagonal al este."
+M14,Mapa,19.5073231,-99.1310097,21,1707,906,126,80,114,112,Acceso de estacionamiento P con Calz. Ticomán y caseta gris pequeña; área verde al sur.
+M15,Mapa,19.5073231,-99.1318754,21,1707,906,126,80,114,112,"""Edificio de Gobierno - ESIA Ticomán"", ""Club de Fotografía"" y ""Auditorio Ing. Heriberto Palacios Salinas""."
+M16,Mapa,19.5073231,-99.1327410,21,1707,906,126,80,114,112,Av. Guillermo Massieu Helguera en diagonal entre área verde SO y edificios grises NE.
+M17,Mapa,19.5069260,-99.1318754,21,1707,906,126,80,114,112,"Cruce de avenida con C. 19 y Las Palmas; ""Universidad UCAD"", ""Montacargas Group Supplies"" y esquina P."
+M18,Mapa,19.5069260,-99.1310097,21,1707,906,126,80,114,112,Gran área verde cuadrada central entre estacionamiento y Calz. Ticomán.
+M19,Mapa,19.5069260,-99.1304315,21,1707,906,126,80,114,112,Calz. Ticomán cruzando en diagonal; esquina de área verde oeste y edificio gris NE.
+M20,Mapa,19.5065289,-99.1304315,21,1707,906,126,80,114,112,"Calz. Ticomán al este con pin ""Ticomán""; línea verde diagonal y rectángulo gris pequeño."
+M21,Mapa,19.5065289,-99.1310097,21,1707,906,126,80,114,112,"Vial diagonal principal; ""Finca Santa VeraCruz UCAD"", punta de área verde y esquina de Calz. Ticomán."
+M22,Mapa,19.5061317,-99.1310097,21,1707,906,126,80,114,112,"Vial diagonal al NE; ""Capilla de San José de los Alcanfores"", ""Riani Systems"" y ""LK MEX""."
+M23,Mapa,19.5061317,-99.1304315,21,1707,906,126,80,114,112,"Confluencia de vial diagonal con Calz. Ticomán (paso peatonal SE); pin ""Ticomán"" y paradas."
+M24,Mapa,19.5079884,-99.1332288,21,1707,906,126,80,114,112,Av. Guillermo Massieu Helguera al SO; edificios grises y esquina de estacionamiento con camellones NE.
+S01,Satélite,19.5091272,-99.1327410,21,1707,906,126,80,114,112,"Fuera del vértice norte de ESIA: techo largo rojo ""Edificio de laboratorios ligeros"" y techo abovedado claro."
+S02,Satélite,19.5091272,-99.1318754,21,1707,906,126,80,114,112,Calz. Ticomán en diagonal; CINVESTAV al este y techo rojo angosto al oeste.
+S03,Satélite,19.5089117,-99.1318754,21,1707,906,126,80,114,112,Calz. Ticomán al sur de S02; edificios de CINVESTAV y edificio rojo con equipos/ductos junto a la avenida.
+S04,Satélite,19.5089117,-99.1327410,21,1707,906,126,80,114,112,"Sur de S01: ""Edificio de laboratorios ligeros"", techo abovedado claro, jardín y esquina de ""Auditorio Tiburcio Méndez López""."
+S05,Satélite,19.5085145,-99.1327410,21,1707,906,126,80,114,112,"Techo claro amplio de ""Auditorio Tiburcio Méndez López"", cajones SO con toldo azul y árboles."
+S06,Satélite,19.5085145,-99.1318754,21,1707,906,126,80,114,112,"Calz. Ticomán con edificio largo rojo (""Sociedad Astronómica"", ""Museo de Geología"", ""ESIA"") con patio/hueco rectangular interno."
+S07,Satélite,19.5081174,-99.1310097,21,1707,906,126,80,114,112,"Calz. Ticomán (""CINVESTAV Puerta 2"") con paradas; arbolado denso al oeste y edificios de CINVESTAV al este."
+S08,Satélite,19.5081174,-99.1318754,21,1707,906,126,80,114,112,"Extremo sur de edificio rojo sobre Calz. Ticomán, quiosco octagonal blanco, ""Cafetería ESIA Ticomán"" y estacionamiento P con carpas blancas."
+S09,Satélite,19.5081174,-99.1327410,21,1707,906,126,80,114,112,"Sector oeste de estacionamiento P con isletas terrosas, cajones diagonales, carpas blancas y edificio gris claro al borde NO."
+S10,Satélite,19.5077203,-99.1327410,21,1707,906,126,80,114,112,Borde SO sobre Av. Guillermo Massieu Helguera: edificio café-beige de dos cuerpos con tragaluz claro SO y cobertizo gris claro.
+S11,Satélite,19.5077203,-99.1318754,21,1707,906,126,80,114,112,"""Club de Fotografía"", ala NO de ""Edificio de Gobierno - ESIA Ticomán"", explanada gris con anillo blanco, quiosco octagonal y caseta crema."
+S12,Satélite,19.5077203,-99.1310097,21,1707,906,126,80,114,112,"Calz. Ticomán en diagonal; borde NE de plaza (anillo blanco, caseta crema y andador curvo) y edificios de CINVESTAV."
+S13,Satélite,19.5073231,-99.1304315,21,1707,906,126,80,114,112,"Calz. Ticomán diagonal NO-SE; edificio largo rojizo ""Infectómica"" al NE y copa densa de árboles al SO."
+S14,Satélite,19.5073231,-99.1310097,21,1707,906,126,80,114,112,"Calz. Ticomán diagonal: extremo de techo rojizo, estacionamiento P, caseta pequeña entre árboles y esquina norte de cancha azul."
+S15,Satélite,19.5073231,-99.1318754,21,1707,906,126,80,114,112,"""Edificio de Gobierno - ESIA Ticomán"" (techo rojizo seccionado y Auditorio semicircular SO), marquesina NE, ""Club de Fotografía"" y estacionamiento P."
+S16,Satélite,19.5073231,-99.1327410,21,1707,906,126,80,114,112,Av. Guillermo Massieu Helguera diagonal y Cda. Las Palmas; lote verde baldío y pequeño vértice de techo rojizo NE.
+S17,Satélite,19.5069260,-99.1318754,21,1707,906,126,80,114,112,"Exterior en San José Ticomán: estacionamiento estrecho de dos filas y techo rojizo ""Universidad UCAD"" con tragaluces claros."
+S18,Satélite,19.5069260,-99.1310097,21,1707,906,126,80,114,112,Dos canchas de basquetbol paralelas de concreto desgastado con semicírculos azules orientadas NNE-SSO y arranque de estructura lineal con arcos.
+S19,Satélite,19.5069260,-99.1304315,21,1707,906,126,80,114,112,Calz. Ticomán diagonal; esquina de cancha y tramo de estructura lineal con arcos sobre césped arbolado.
+S20,Satélite,19.5065289,-99.1304315,21,1707,906,126,80,114,112,"Calz. Ticomán diagonal (""Ticomán""); estructura lineal con arcos hacia SE y pequeña marca rectangular blanca en pasto."
+S21,Satélite,19.5065289,-99.1310097,21,1707,906,126,80,114,112,"Área exterior (""Finca Santa VeraCruz UCAD""); área verde con marca rectangular blanca y estructura lineal con arcos."
+S22,Satélite,19.5061317,-99.1310097,21,1707,906,126,80,114,112,"Exterior en San José Ticomán: ""Capilla de San José de los Alcanfores"", ""Riani Systems"" y calle diagonal hacia ""LK MEX""."
+S23,Satélite,19.5061317,-99.1304315,21,1707,906,126,80,114,112,"Vértice SE donde la calle diagonal confluye con Calz. Ticomán (parada ""Ticomán"", cruce peatonal) y fin de estructura con arcos."
+S24,Satélite,19.5079884,-99.1332288,21,1707,906,126,80,114,112,"Av. Guillermo Massieu Helguera diagonal: techo rojizo con remate curvo, sendero curvo y nave café con tres tragaluces blancos."

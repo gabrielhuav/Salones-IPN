@@ -1,0 +1,23 @@
+id,capa,lat,lon,zoom,ancho,alto,izq,arriba,der,abajo,observacion
+M01,Mapa,19.5124939,-99.1327633,21,1707,906,126,80,114,112,"Intersección Av. Del País, Cda. 1 del País y La Nación; polígono de Biblioteca Francisco Orozco Muñoz y anexos al NO."
+M02,Mapa,19.5124939,-99.1326163,21,1707,906,126,80,114,112,Av. Del País y Cda. 1 del País; polígono completo de Biblioteca Francisco Orozco Muñoz y dos rectángulos pequeños al NE.
+M03,Mapa,19.5122422,-99.1326163,21,1707,906,126,80,114,112,"Borde sur de Biblioteca Francisco Orozco Muñoz, mitad norte de edificio central y callejón recto SE."
+M04,Mapa,19.5122422,-99.1327633,21,1707,906,126,80,114,112,Av. Del País con casas vecinas; borde sur de Biblioteca y parte alta de edificio central.
+M05,Mapa,19.5118451,-99.1327633,21,1707,906,126,80,114,112,"Av. Del País; edificio central ENBA, anexo NO, Unidad Politécnica de Integración Social y callejón SE."
+M06,Mapa,19.5118451,-99.1326163,21,1707,906,126,80,114,112,"Bordes SE de ENBA y Unidad Politécnica de Integración Social, callejón recto y bloques vecinos (Merika Studio)."
+M07,Mapa,19.5114480,-99.1326163,21,1707,906,126,80,114,112,"Extremo sur de Unidad Politécnica, callejón SE y complejo residencial crema vecino."
+M08,Mapa,19.5114480,-99.1327633,21,1707,906,126,80,114,112,"Av. Del País (parada), extremo sur de Unidad Politécnica, rectángulo gris menor y complejo vecino."
+M09,Mapa,19.5110508,-99.1327633,21,1707,906,126,80,114,112,"Esquina sur sobre Calz. Ticomán (parada): Hogar, vial curvo hacia estacionamiento y edificio chico gris."
+M10,Mapa,19.5110508,-99.1326163,21,1707,906,126,80,114,112,Desplazamiento al este desde Calz. Ticomán: complejo residencial crema y área Proyectos Finos de Madera.
+M11,Mapa,19.5127297,-99.1324372,21,1707,906,126,80,114,112,Extremo norte: curva en S de Av. Del País y borde norte de Biblioteca Francisco Orozco Muñoz.
+S01,Satélite,19.5124939,-99.1327633,21,1707,906,126,80,114,112,Techo café de Biblioteca con rectángulo central rojo oscuro y unidades blancas en esquina SO; viviendas oeste.
+S02,Satélite,19.5124939,-99.1326163,21,1707,906,126,80,114,112,"Biblioteca completa: recuadro rojo central, ~4-5 unidades blancas en esquina SO, marca circular clara oeste y árboles."
+S03,Satélite,19.5122422,-99.1326163,21,1707,906,126,80,114,112,"Borde sur de Biblioteca, trazo tenue de cancha bajo sombra y mitad NE de edificio central café con 2 unidades blancas."
+S04,Satélite,19.5122422,-99.1327633,21,1707,906,126,80,114,112,"Av. Del País con viviendas; borde sur de Biblioteca, patio/cancha tenue y techo café del edificio central."
+S05,Satélite,19.5118451,-99.1327633,21,1707,906,126,80,114,112,Edificio central ENBA y Unidad Politécnica con franja estriada longitudinal oscura y 3 unidades blancas circulares.
+S06,Satélite,19.5118451,-99.1326163,21,1707,906,126,80,114,112,"Unidad Politécnica (franja estriada y 3 unidades blancas), arbolado espeso en andador SE y bloques vecinos."
+S07,Satélite,19.5114480,-99.1326163,21,1707,906,126,80,114,112,"Extremo sur de Unidad Politécnica, estacionamiento con marca blanca en cruz, 3 autos y edificio café."
+S08,Satélite,19.5114480,-99.1327633,21,1707,906,126,80,114,112,"Av. Del País, extremo sur de Unidad Politécnica, edificio café y estacionamiento con 3 autos y marca en cruz."
+S09,Satélite,19.5110508,-99.1327633,21,1707,906,126,80,114,112,"Calz. Ticomán con paso peatonal y Hogar; estacionamiento con marca en cruz, nave crema/blanca larga y caseta piramidal terracota."
+S10,Satélite,19.5110508,-99.1326163,21,1707,906,126,80,114,112,"Nave crema/blanca y caseta piramidal terracota al borde izq., bloques residenciales vecinos y estacionamiento grande este."
+S11,Satélite,19.5127297,-99.1324372,21,1707,906,126,80,114,112,"Curva en S de Av. Del País al norte, terreno baldío al este y esquina norte de Biblioteca."

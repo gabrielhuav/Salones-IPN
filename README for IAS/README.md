@@ -275,7 +275,17 @@ Las otras **24 escuelas** tienen ya su `zonas-xyz.csv` base validado y quedan li
 | CICS Santo Tomás | `CST` | 11 | 11 | 130 | **100.0000 %** | `revision-100-zonas/cst/hallazgos-xyz.md` |
 | ESCA Santo Tomás | `ECS` | 17 | 17 | 148 | **100.0000 %** | `revision-100-zonas/ecs/hallazgos-xyz.md` |
 | ESEO Santo Tomás | `EEO` | 6 | 6 | 175 | **100.0000 %** | `revision-100-zonas/eeo/hallazgos-xyz.md` |
-| ESM Santo Tomás | `EME` | 16 | 16 | 133 | **100.0000 %** *(S01 pendiente recaptura)* | `revision-100-zonas/eme/hallazgos-xyz.md` |
+| ESM Santo Tomás | `EME` | 16 | 16 | 133 | **100.0000 %** | `revision-100-zonas/eme/hallazgos-xyz.md` |
 | ENCB Santo Tomás | `ENS` | 25 | 25 | 124 | **100.0000 %** | `revision-100-zonas/ens/hallazgos-xyz.md` |
 | ESE Santo Tomás | `ESN` | 13 | 13 | 127 | **100.0000 %** | `revision-100-zonas/esn/hallazgos-xyz.md` |
+
+### Fase 2B completada · Zona de Ticomán (100.0000 % en `Mapa` y `Satélite`)
+
+| Escuela | Código | `Mapa` | `Satélite` | Zonas | Cobertura | Hallazgos |
+|---|---|---:|---:|---:|---|---|
+| ENBA Ticomán | `EBA` | 11 | 11 | 130 | **100.0000 %** | `revision-100-zonas/eba/hallazgos-xyz.md` |
+| ENMyH Ticomán | `EMH` | 26 | 26 | 123 | **100.0000 %** | `revision-100-zonas/emh/hallazgos-xyz.md` |
+| ESIME Ticomán | `EMT` | 32 | 32 | 133 | **100.0000 %** | `revision-100-zonas/emt/hallazgos-xyz.md` |
+| ESIA Ticomán | `ETI` | 24 | 24 | 130 | **100.0000 %** | `revision-100-zonas/eti/hallazgos-xyz.md` |
+| EST Ticomán | `ETU` | 24 | 24 | 139 | **100.0000 %** | `revision-100-zonas/etu/hallazgos-xyz.md` |
 

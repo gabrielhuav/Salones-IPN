@@ -3,7 +3,7 @@
 - **Fecha:** 2026-12-30
 - **Cobertura geométrica verificada (`cotejo_xyz.py`):**
   - `Mapa`: **16 encuadres** (`M01–M16`) · **133/133 completas** · 0 parciales · 0 pendientes · **100.0000 % del predio**
-  - `Satélite`: **16 encuadres** (`S01–S16`) · **133/133 completas** · 0 parciales · 0 pendientes · **100.0000 % del predio** *(nota: `S01` quedó como pantalla de carga; pendiente recaptura puntual al cerrar Fase 2B)*
+  - `Satélite`: **16 encuadres** (`S01–S16`) · **133/133 completas** · 0 parciales · 0 pendientes · **100.0000 % del predio** *(con `S01` recapturada y verificada)*
 - **Imágenes:** consultadas sólo para observar y anotar; ninguna imagen de Google Maps se guardó en el repositorio.
 
 ## Diferencias principales frente a `campus-esm/plano_2d.png`
