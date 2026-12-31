@@ -90,7 +90,7 @@ const ESTILOS = {
 };
 
 /** Claves de modernos-dibujo.js que puede llevar un renglón. */
-const RASGOS = ['d', 'lin', 'clad', 'antena', 'quemacocos', 'nervios', 'estribo', 'tapa', 'rollbar', 'camper', 'pl', 'pil', 'redilas'];
+const RASGOS = ['d', 'lin', 'clad', 'antena', 'quemacocos', 'nervios', 'estribo', 'tapa', 'rollbar', 'camper', 'pl', 'pil', 'redilas', 'contra'];
 
 const r3 = v => +v.toFixed(3);
 /** Convierte los números de un diseño en contorno, cabina, puertas y ejes. */

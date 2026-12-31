@@ -5,7 +5,7 @@ import fs from 'node:fs';
 import {fileURLToPath} from 'node:url';
 import {todos, notaCompleta} from './notas.mjs';
 /** Hasta qué lugar deben estar cubiertos los renglones: sube con cada fase. */
-export const HASTA = 250;
+export const HASTA = 305;
 const TEXTO = `
 1|Nissan Versa
 2|Nissan Tsuru
@@ -281,7 +281,7 @@ const TEXTO = `
 273|Haval H6
 274|BAIC X35, BAIC X55
 275|BAIC BJ40
-276|DFSK 5, DFSK Seres 500, DFSK K01
+276|DFSK Seres 500, DFSK K01
 277|Foton Tunland
 278|Foton View
 279|Isuzu ELF
