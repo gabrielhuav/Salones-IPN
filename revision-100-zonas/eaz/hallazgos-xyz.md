@@ -13,3 +13,16 @@
 4. **Plaza y acceso norte (`S01`, `S02`, `S05`, `S06`):** se observa una plaza reticulada con trazos gris-azulados, un mástil/torre con sombra larga y un emblema circular pintado en el acceso vehicular.
 5. **Patio de maniobras y cubiertas sur (`S13`, `S20`, `S21`):** al sur de la nave oeste aparecen contenedores/tanques y una estructura oscura entre árboles; al sur del ala SE se distingue una franja/cubierta clara alargada.
 6. **Arbolado denso (`S02–S04`, `S09–S11`, `S16`, `S21`):** la cobertura arbórea real en Posgrado (norte), el corredor oriente y el jardín SE es más cerrada y continua que en `plano_2d.png`.
+
+## Aplicación al mapa (30 de diciembre de 2026)
+
+Cada punto se volvió a mirar en el satélite de Google Maps antes de tocar el modelo. Google sólo se miró: lugar y tamaño van a ojo.
+
+| Punto | Resultado | Detalle |
+|---|---|---|
+| 1 | Aplicado | Anexo rojo y techo claro al poniente de Subdirección. La nave escalonada con lucernarios ya estaba. |
+| 2 | Aplicado | Domo blanco, tinacos, respiraderos y fila doble de equipos en las azoteas. |
+| 3 | Aplicado en parte | Los cajones quedan rectos, alineados con las naves, y la franja oriente lleva más árboles. Sólo se distinguió una marca circular. |
+| 4 | Aplicado | Mástil alto y emblema circular en el acceso norte; los trazos de la plaza ya estaban. |
+| 5 | Aplicado | Contenedores y tanque al sur de la nave poniente y franja clara junto al lindero sur. |
+| 6 | Aplicado | Más árboles en Posgrado, el jardín norte, el corredor oriente y el sureste. |
