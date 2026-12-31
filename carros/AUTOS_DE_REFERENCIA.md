@@ -1,10 +1,10 @@
 # En qué vehículo real se inspira cada diseño
 
-Son **1136 diseños**, cada uno de un vehículo distinto (otra marca, otro modelo, otra generación u otra carrocería; cambiar de color no cuenta). Es sólo una nota de trabajo: las formas son propias, hechas con medidas y proporciones generales, y en el mapa no aparece ninguna marca, emblema ni nombre comercial.
+Son **1172 diseños**, cada uno de un vehículo distinto (otra marca, otro modelo, otra generación u otra carrocería; cambiar de color no cuenta). Es sólo una nota de trabajo: las formas son propias, hechas con medidas y proporciones generales, y en el mapa no aparece ninguna marca, emblema ni nombre comercial.
 
 Esta lista sale de los comentarios del código con `node carros/referencias.mjs`; no la edites a mano. «probable» marca los 21 casos en que no se pudo confirmar la versión, la carrocería o los años: d470, d656, d716, d981, v01, v02, v17, v25, v54, v55, v57, v59, v60, v63, v71, v84, v85, v92, v125, v154, v183. Medidas y años son aproximados en todos.
 
-## Dibujados viendo fotos reales (170)
+## Dibujados viendo fotos reales (206)
 
 Las fotos sólo se miraron para sacar rasgos (silueta, faros, parrilla, calaveras): no se calcaron ni están en el proyecto.
 
@@ -156,8 +156,8 @@ Las fotos sólo se miraron para sacar rasgos (silueta, faros, parrilla, calavera
 | d955 | Auto de cinco puertas de 2020 · 955 | Fiat Argo | desde 2020 | [foto](https://commons.wikimedia.org/wiki/File:Fiat_Argo_2017a.jpg), [foto](https://commons.wikimedia.org/wiki/File:Fiat_Argo_2017b.jpg) |
 | d956 | Sedán de 2023 · 956 | Fiat Cronos | desde 2023 | [foto](https://commons.wikimedia.org/wiki/File:Fiat_Cronos_1.8_Precision_2022_%28frente%29.jpg), [foto](https://commons.wikimedia.org/wiki/File:Fiat_Cronos_1.8_Precision_2022_%28trasera%29.jpg) |
 | d957 | Camioneta cerrada de 2008 · 957 | Fiat Ducato | desde 2008 | [foto](https://commons.wikimedia.org/wiki/File:2008_Fiat_Ducato_33_120_Multijet_MWB_2.3_Front.jpg), [foto](https://commons.wikimedia.org/wiki/File:2008_Fiat_Ducato_33_120_Multijet_MWB_2.3_Rear.jpg) |
-| d958 | Auto de cinco puertas de 2008 · 958 | smart fortwo | 2008 a 2014 | [foto](https://commons.wikimedia.org/wiki/File:2011_Smart_Fortwo_Passion_MHD_Automatic_1.0_Front.jpg), [foto](https://commons.wikimedia.org/wiki/File:2011_Smart_Fortwo_Passion_MHD_Automatic_1.0_Rear.jpg) |
-| d959 | Auto de cinco puertas de 2016 · 959 | smart fortwo | 2015 a 2019 | [foto](https://commons.wikimedia.org/wiki/File:2016_Smart_Fortwo_Passion_Automatic_1.0_Front.jpg), [foto](https://commons.wikimedia.org/wiki/File:2016_Smart_Fortwo_Passion_Automatic_1.0_Rear.jpg) |
+| d958 | Auto de cinco puertas de 2008 · 958 | Smart Fortwo | 2008 a 2014 | [foto](https://commons.wikimedia.org/wiki/File:2011_Smart_Fortwo_Passion_MHD_Automatic_1.0_Front.jpg), [foto](https://commons.wikimedia.org/wiki/File:2011_Smart_Fortwo_Passion_MHD_Automatic_1.0_Rear.jpg) |
+| d959 | Auto de cinco puertas de 2016 · 959 | Smart Fortwo | 2015 a 2019 | [foto](https://commons.wikimedia.org/wiki/File:2016_Smart_Fortwo_Passion_Automatic_1.0_Front.jpg), [foto](https://commons.wikimedia.org/wiki/File:2016_Smart_Fortwo_Passion_Automatic_1.0_Rear.jpg) |
 | d960 | Camioneta de 2021 · 960 | Cupra Formentor | desde 2021 | [foto](https://commons.wikimedia.org/wiki/File:2020_Cupra_Formentor_VZ2_TSi_4Drive_S-A_2.0_Front.jpg), [foto](https://commons.wikimedia.org/wiki/File:2020_Cupra_Formentor_VZ2_TSi_4Drive_S-A_2.0_Rear.jpg) |
 | d961 | Auto de cinco puertas de 2020 · 961 | Cupra León | desde 2020 | [foto](https://commons.wikimedia.org/wiki/File:2023_CUPRA_Le%C3%B3n_ST_1.4_TSI_e-Hybrid_VZ2_in_Desire_Red_%28Front%29.jpg), [foto](https://commons.wikimedia.org/wiki/File:2023_CUPRA_Le%C3%B3n_ST_1.4_TSI_e-Hybrid_VZ2_in_Desire_Red_%28Rear_1%29.jpg) |
 | d962 | Auto de cinco puertas de 2019 · 962 | Mercedes-Benz Clase A | desde 2019 | [foto](https://commons.wikimedia.org/wiki/File:2018_Mercedes-Benz_A200_AMG_Line_Premium_Automatic_1.3_Front.jpg), [foto](https://commons.wikimedia.org/wiki/File:2018_Mercedes-Benz_A200_AMG_Line_Premium_Automatic_1.3_Rear.jpg) |
@@ -180,6 +180,42 @@ Las fotos sólo se miraron para sacar rasgos (silueta, faros, parrilla, calavera
 | d979 | Camioneta de 2017 · 979 | MINI Countryman | desde 2017 | [foto](https://commons.wikimedia.org/wiki/File:2018_Mini_Countryman_Cooper_S_2.0_Front.jpg) |
 | d980 | Camioneta cerrada de 2010 · 980 | Volkswagen Caddy furgoneta | 2004 a 2020 | [foto](https://commons.wikimedia.org/wiki/File:2013_Volkswagen_Caddy_Maxi_C20_TDi_1.6_Front.jpg), [foto](https://commons.wikimedia.org/wiki/File:2008-2010_Volkswagen_Caddy_Maxi_%282KN%29_1.6_van_%282011-11-18%29_02.jpg) |
 | d981 | Camioneta cerrada de 1990 · 981 | Nissan Ichi Van (C22) | 1987 a 1993 (probable) | [foto](https://commons.wikimedia.org/wiki/File:1990_Nissan_Vanette_%28ERC22%29_Window_van_%2826180202376%29.jpg), [foto](https://commons.wikimedia.org/wiki/File:Nissan_Vanette_C22_02_China_2017-03-20.jpg) |
+| d982 | Camioneta de 2019 · 982 | MG HS | desde 2020 | [foto](https://commons.wikimedia.org/wiki/File:MG_HS_front.jpg), [foto](https://commons.wikimedia.org/wiki/File:2022_MG_HS_Essence_front.jpg), [foto](https://commons.wikimedia.org/wiki/File:2022_MG_HS_Essence_rear.jpg) |
+| d983 | Camioneta de 2018 · 983 | MG RX5 | desde 2021 (hermana de la Roewe RX5) | [foto](https://commons.wikimedia.org/wiki/File:Roewe_RX5_ePlus_2021022701.jpg), [foto](https://commons.wikimedia.org/wiki/File:Roewe_RX5.jpg), [foto](https://commons.wikimedia.org/wiki/File:Roewe_RX5_%283%29.jpg) |
+| d984 | Camioneta de 2020 · 984 | MG RX8 | desde 2022 (hermana de la Roewe RX8) | [foto](https://commons.wikimedia.org/wiki/File:Roewe_RX8_008.jpg), [foto](https://commons.wikimedia.org/wiki/File:Roewe_RX8_02_China_2019-03-20.jpg), [foto](https://commons.wikimedia.org/wiki/File:Roewe_RX8_012.jpg) |
+| d985 | Sedán de 2021 · 985 | MG GT | desde 2021 (hermana del MG 5) | [foto](https://commons.wikimedia.org/wiki/File:MG_GT_front.jpg), [foto](https://commons.wikimedia.org/wiki/File:2020_SAIC_MG_5_%28rear%29.jpg) |
+| d986 | Camioneta de 2021 · 986 | Chirey Tiggo 7 Pro | desde 2022 | [foto](https://commons.wikimedia.org/wiki/File:Chery_Tiggo_7_Plus_front_quarter_in_red_at_the_launch_event.jpg), [foto](https://commons.wikimedia.org/wiki/File:Chery_Tiggo_7_Plus_on_display_rear_quarter.jpg) |
+| d987 | Camioneta de 2022 · 987 | Chirey Tiggo 8 Pro | desde 2022 | [foto](https://commons.wikimedia.org/wiki/File:Chery_Tiggo_8_Pro,_front_right_20221028.jpg), [foto](https://commons.wikimedia.org/wiki/File:2022_Chery_Tiggo_8_Plus_%28rear%29.jpg) |
+| d988 | Camioneta de 2022 · 988 | Omoda C5 | desde 2022 | [foto](https://commons.wikimedia.org/wiki/File:2024_Omoda_C5_230T_%28LWW%29_front.jpg), [foto](https://commons.wikimedia.org/wiki/File:2024_Omoda_C5_230T_%28LWW%29_rear.jpg) |
+| d989 | Sedán de 2023 · 989 | Omoda O5 | desde 2023 | [foto](https://commons.wikimedia.org/wiki/File:2024_Omoda_S5_white_front.jpg), [foto](https://commons.wikimedia.org/wiki/File:2023_Omoda_S5_GT_%28LVV%29_silver_rear.jpg) |
+| d990 | Camioneta de 2023 · 990 | Jaecoo 7 | desde 2023 | [foto](https://commons.wikimedia.org/wiki/File:2025_Jaecoo_7_Luxury_-_1598cc_1.6_%28150PS%29_Petrol_-_Silver_-_02-2025,_Front.jpg), [foto](https://commons.wikimedia.org/wiki/File:Jaecoo_7_front_view_01.png) |
+| d991 | Camioneta de 2017 · 991 | JAC Sei2 | desde 2017 | [foto](https://commons.wikimedia.org/wiki/File:JAC_S2_2018_%2839247227594%29.jpg), [foto](https://commons.wikimedia.org/wiki/File:JAC_S2_2018_%2833036400778%29.jpg) |
+| d992 | Camioneta de 2019 · 992 | JAC Sei3 | desde 2017 | [foto](https://commons.wikimedia.org/wiki/File:JAC_Refine_S3_2019_facelift_005.jpg), [foto](https://commons.wikimedia.org/wiki/File:JAC_S3_2017_%2844394790401%29.jpg) |
+| d993 | Camioneta de 2020 · 993 | JAC Sei4 Pro | desde 2020 | [foto](https://commons.wikimedia.org/wiki/File:JAC_JS4_black_front.jpg), [foto](https://commons.wikimedia.org/wiki/File:JAC_Refine_S4_002.jpg) |
+| d994 | Sedán de 2021 · 994 | JAC J7 | desde 2021 | [foto](https://commons.wikimedia.org/wiki/File:JAC_Jiayue_A5_004.jpg), [foto](https://commons.wikimedia.org/wiki/File:JAC_Jiayue_A5_003.jpg), [foto](https://commons.wikimedia.org/wiki/File:Moscow,_JAC_J7_sedan_as_taxi,_July_2025_01.jpg) |
+| d995 | Auto de cinco puertas de 2021 · 995 | JAC E10X | desde 2021 | [foto](https://commons.wikimedia.org/wiki/File:JAC_e-JS1,_Auto_2024,_Zurich_%28PANA0126%29.jpg) |
+| d996 | Camioneta cerrada de 2018 · 996 | JAC Sunray | desde 2018 | [foto](https://commons.wikimedia.org/wiki/File:JAC_Sunray,_Chile%282%29.jpg), [foto](https://commons.wikimedia.org/wiki/File:JAC_Sunray_facelift_005.jpg) |
+| d997 | Camioneta de 2019 · 997 | Changan CS35 Plus | desde 2019 | [foto](https://commons.wikimedia.org/wiki/File:Changan_CS35_Plus_003.jpg), [foto](https://commons.wikimedia.org/wiki/File:Changan_CS35_Plus_002.jpg) |
+| d998 | Camioneta de 2021 · 998 | Changan UNI-T | desde 2021 | [foto](https://commons.wikimedia.org/wiki/File:Changan_UNI-T_006.jpg), [foto](https://commons.wikimedia.org/wiki/File:Changan_UNI-T_IMG004.jpg) |
+| d999 | Camioneta de 2021 · 999 | Changan UNI-K | desde 2021 | [foto](https://commons.wikimedia.org/wiki/File:Changan_UNI-K_iDD_IMG001.jpg), [foto](https://commons.wikimedia.org/wiki/File:Moscow,_Changan_Uni-K,_Aug_2025_05.jpg), [foto](https://commons.wikimedia.org/wiki/File:Moscow,_Borisa_Petrovskogo_Street,_Changan_UNI-K_AWD,_April_2025_06.jpg) |
+| d1000 | Pickup de 2021 · 1000 | Changan Hunter | desde 2021 | [foto](https://commons.wikimedia.org/wiki/File:Changan_Hunter_1.9_CRDi_Luxury_2021.jpg) |
+| d1001 | Sedán de 2024 · 1001 | BYD King | desde 2024 | [foto](https://commons.wikimedia.org/wiki/File:BYD_Destroyer_05_001.jpg), [foto](https://commons.wikimedia.org/wiki/File:BYD_Destroyer_05_003.jpg) |
+| d1002 | Camioneta de 2022 · 1002 | BYD Yuan Plus | desde 2022 | [foto](https://commons.wikimedia.org/wiki/File:2023_BYD_ATTO_3_Ultra_front.jpg), [foto](https://commons.wikimedia.org/wiki/File:2023_BYD_ATTO_3_Ultra_rear.jpg) |
+| d1003 | Camioneta de 2024 · 1003 | BYD Yuan Pro | desde 2024 | [foto](https://commons.wikimedia.org/wiki/File:BYD_Yuan_Up_001.jpg), [foto](https://commons.wikimedia.org/wiki/File:BYD_Yuan_Up_005.jpg) |
+| d1004 | Pickup de 2024 · 1004 | BYD Shark | desde 2024 | [foto](https://commons.wikimedia.org/wiki/File:2025_BYD_Shark_6_DMO_front_view_04.png), [foto](https://commons.wikimedia.org/wiki/File:2025_BYD_Shark_6_rear.jpg) |
+| d1005 | Camioneta de 2021 · 1005 | Geely Coolray | desde 2021 | [foto](https://commons.wikimedia.org/wiki/File:Geely_Coolray_1.5_Premium_2023_%282%29.jpg), [foto](https://commons.wikimedia.org/wiki/File:Geely_Coolray_14.jpg) |
+| d1006 | Camioneta de 2023 · 1006 | Geely Starray | desde 2023 | [foto](https://commons.wikimedia.org/wiki/File:Geely_Boyue_L_IMG001.jpg), [foto](https://commons.wikimedia.org/wiki/File:Geely_Starray_EM-i_Auto_Zuerich_2026_IMG_8743.jpg) |
+| d1007 | Camioneta de 2022 · 1007 | Geely GX3 Pro | desde 2022 | [foto](https://commons.wikimedia.org/wiki/File:Geely_Yuanjing_X3_02_%28cropped%29.jpg), [foto](https://commons.wikimedia.org/wiki/File:2018_Geely_Yuanjing_X3,_rear_8.9.18.jpg) |
+| d1008 | Auto de cinco puertas de 2022 · 1008 | GWM Ora 03 | desde 2023 | [foto](https://commons.wikimedia.org/wiki/File:2024_GWM_Ora_03_400_in_Hamilton_White,_06-29-2024.jpg), [foto](https://commons.wikimedia.org/wiki/File:2021_ORA_Good_Cat_400km_Pro_%28Rear%29.jpg) |
+| d1009 | Pickup de 2021 · 1009 | GWM Poer | desde 2021 | [foto](https://commons.wikimedia.org/wiki/File:2021_Great_Wall_Poer.jpg), [foto](https://commons.wikimedia.org/wiki/File:2019_Great_Wall_Pao_%28rear%29.jpg) |
+| d1010 | Camioneta de 2021 · 1010 | Haval H6 | desde 2021 | [foto](https://commons.wikimedia.org/wiki/File:Haval_H6_III_015.jpg), [foto](https://commons.wikimedia.org/wiki/File:Haval_H6_III_012.jpg) |
+| d1011 | Camioneta de 2021 · 1011 | BAIC X35 | desde 2021 | [foto](https://commons.wikimedia.org/wiki/File:Beijing_X35_DSC_9140.jpg), [foto](https://commons.wikimedia.org/wiki/File:Beijing_X3_Sanming_01_2022-11-11.jpg) |
+| d1012 | Camioneta de 2022 · 1012 | BAIC X55 | desde 2022 | [foto](https://commons.wikimedia.org/wiki/File:BAIC_Beijing_X55_in_Moscow,_March_2025_04.jpg), [foto](https://commons.wikimedia.org/wiki/File:Baic_X55_Automesse_Ludwigsburg_2023_1X7A0065.jpg) |
+| d1013 | Camioneta de 2018 · 1013 | BAIC BJ40 | desde 2018 | [foto](https://commons.wikimedia.org/wiki/File:Beijing_BJ40_Plus_IMG002.jpg), [foto](https://commons.wikimedia.org/wiki/File:BAIC_BJ40_-_Front_View.jpg), [foto](https://commons.wikimedia.org/wiki/File:BAIC_%28Beijing%29_BJ40L,_rear_8.14.18.jpg) |
+| d1014 | Camioneta de 2021 · 1014 | DFSK Seres 500 | desde 2021 (Fengon 500) | [foto](https://commons.wikimedia.org/wiki/File:Fengon_500_001.jpg), [foto](https://commons.wikimedia.org/wiki/File:DFSK_Fengon_500_Automesse_Ludwigsburg_2022_1X7A5922.jpg) |
+| d1015 | Pickup de 2018 · 1015 | DFSK K01 | desde 2018 | [foto](https://commons.wikimedia.org/wiki/File:DFSK_K01H_DSC_8410.jpg) |
+| d1016 | Pickup de 2013 · 1016 | Foton Tunland | desde 2013 | [foto](https://commons.wikimedia.org/wiki/File:Foton_Tunland_%2852438590406%29.jpg), [foto](https://commons.wikimedia.org/wiki/File:Foton_Tunland_G7_4x4_in_Arequipa,_Per%C3%BA_%28rear_right_quarter%29.jpg) |
+| d1017 | Camioneta cerrada de 2015 · 1017 | Foton View | desde 2015 | [foto](https://commons.wikimedia.org/wiki/File:Foton_Commuter_%28Foton_View%29_%2853503394859%29.jpg), [foto](https://commons.wikimedia.org/wiki/File:Foton_Commuter_%28Foton_View%29_%2853503238073%29.jpg) |
 
 ## Autos y camionetas que ya estaban (220)
 
@@ -1211,7 +1247,7 @@ Las fotos sólo se miraron para sacar rasgos (silueta, faros, parrilla, calavera
 | v188 | Cama baja con excavadora | Kenworth C500 con cama baja | 1980 a 2020 |
 | v189 | Tráiler liso de caja larga | Kenworth T660 | 2007 a 2017 |
 
-## Los más vistos en México: qué diseño cubre cada lugar (290 de 399)
+## Los más vistos en México: qué diseño cubre cada lugar (319 de 399)
 
 Listas de Gabriel del 30 de diciembre de 2026 (lugares 1 a 400; el 100 no venía). El orden manda en el tráfico. «falta» se dibuja en una fase siguiente.
 
@@ -1466,34 +1502,34 @@ Listas de Gabriel del 30 de diciembre de 2026 (lugares 1 a 400; el 100 no venía
 | 248 | Subaru Crosstrek: d926 |
 | 249 | Subaru Forester: d927, d928; Subaru Outback: d929, d930 |
 | 250 | Subaru Impreza: d931; Subaru WRX: d032 |
-| 251 | MG HS: **falta** |
-| 252 | MG RX5: **falta**; MG RX8: **falta** |
-| 253 | MG GT: **falta** |
-| 254 | Chirey Tiggo 7: **falta** |
-| 255 | Chirey Tiggo 8: **falta** |
-| 256 | Omoda C5: **falta** |
-| 257 | Omoda O5: **falta** |
-| 258 | Jaecoo 7: **falta** |
-| 259 | JAC Sei 2: **falta**; JAC Sei 3: **falta**; JAC Sei 4: **falta** |
-| 260 | JAC J7: **falta** |
-| 261 | JAC E10X: **falta** |
-| 262 | JAC Sunray: **falta** |
-| 263 | Changan CS35: **falta** |
-| 264 | Changan UNI-T: **falta**; Changan UNI-K: **falta** |
-| 265 | Changan Hunter: **falta** |
-| 266 | BYD King: **falta** |
-| 267 | BYD Yuan Plus: **falta**; BYD Yuan Pro: **falta** |
-| 268 | BYD Shark: **falta** |
-| 269 | Geely Coolray: **falta** |
-| 270 | Geely Starray: **falta**; Geely GX3: **falta** |
-| 271 | GWM Ora 03: **falta** |
-| 272 | GWM Poer: **falta** |
-| 273 | Haval H6: **falta** |
-| 274 | BAIC X35: **falta**; BAIC X55: **falta** |
-| 275 | BAIC BJ40: **falta** |
-| 276 | DFSK 5: **falta**; DFSK Seres 500: **falta**; DFSK K01: **falta** |
-| 277 | Foton Tunland: **falta** |
-| 278 | Foton View: **falta** |
+| 251 | MG HS: d982 |
+| 252 | MG RX5: d983; MG RX8: d984 |
+| 253 | MG GT: d985 |
+| 254 | Chirey Tiggo 7: d986 |
+| 255 | Chirey Tiggo 8: d987 |
+| 256 | Omoda C5: d988 |
+| 257 | Omoda O5: d989 |
+| 258 | Jaecoo 7: d990 |
+| 259 | JAC Sei 2: d991; JAC Sei 3: d992; JAC Sei 4: d993 |
+| 260 | JAC J7: d994 |
+| 261 | JAC E10X: d995 |
+| 262 | JAC Sunray: d996 |
+| 263 | Changan CS35: d997 |
+| 264 | Changan UNI-T: d998; Changan UNI-K: d999 |
+| 265 | Changan Hunter: d1000 |
+| 266 | BYD King: d1001 |
+| 267 | BYD Yuan Plus: d1002; BYD Yuan Pro: d1003 |
+| 268 | BYD Shark: d1004 |
+| 269 | Geely Coolray: d1005 |
+| 270 | Geely Starray: d1006; Geely GX3: d1007 |
+| 271 | GWM Ora 03: d1008 |
+| 272 | GWM Poer: d1009 |
+| 273 | Haval H6: d1010 |
+| 274 | BAIC X35: d1011; BAIC X55: d1012 |
+| 275 | BAIC BJ40: d1013 |
+| 276 | DFSK Seres 500: d1014; DFSK K01: d1015 |
+| 277 | Foton Tunland: d1016 |
+| 278 | Foton View: d1017 |
 | 279 | Isuzu ELF: v19 |
 | 280 | Hino Serie 300: v164 |
 | 281 | Pontiac Matiz: d866; Pontiac G3: d867 |
@@ -1512,7 +1548,7 @@ Listas de Gabriel del 30 de diciembre de 2026 (lugares 1 a 400; el 100 no venía
 | 294 | Geo Metro: d939; Geo Tracker: d940 |
 | 295 | Datsun 160J: d548, d641; Datsun Bluebird: d418, d419, d548, d549, d552, d641; DatsunPpick: d695, d696, d697 |
 | 296 | Renault 12: d556, d639; Renault Alliance: d558 |
-| 297 | Smart Fortwo: **falta** |
+| 297 | Smart Fortwo: d958, d959 |
 | 298 | MINI Countryman: d979 |
 | 299 | Cupra Formentor: d960 |
 | 300 | Cupra León: d961 |
