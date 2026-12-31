@@ -12,3 +12,15 @@
 3. **Estacionamientos y `Carr. A CICS-UMA` (`S01`, `S03`, `S08`, `S09`, `S16–S18`, `S23`, `S33–S38`, `S45–S51`, `S63–S66`, `S68`):** `Carr. A CICS-UMA` corre N–S por el poniente con bahías, cruces peatonales y paradas de autobús; `Estacionamiento de Docentes` es una bahía curva arbolada; `Estacionamiento de Alumnos` tiene acceso con recuadro amarillo; se observan estacionamientos informales sobre terracería al norte de `Metrología` (~12–13 autos) y bajo árboles al oeste de las canchas.
 4. **Canchas y entorno (`S03–S05`, `S21–S25`, `S27–S30`, `S37–S42`, `S54–S62`, `S65–S67`, `S70`, `S71`):** las canchas roja (básquet) y verde (fútbol sintético) coinciden en ubicación, con explanada de terracería/zanja al norte; el entorno real es bosque denso de pinos y pastizal seco con veredas de terracería.
 5. **Revisión pendiente con Gabriel:** el rectángulo rojo grande en la zona centro-sur de `plano_2d.png`, el letrero vegetal `CICS` y la orientación del camino vehicular respecto a `Carr. A CICS-UMA` no coinciden con la vista satelital real (`campus-cics-milpa-alta` fue reacomodado el 29 dic 2026 con Open Buildings v3 y conserva huellas sin mover en este cotejo).
+
+## Aplicación al mapa (30 de diciembre de 2026)
+
+Cada punto se volvió a mirar en el satélite de Google Maps antes de tocar el modelo. Google sólo se miró: lugar y tamaño van a ojo.
+
+| Punto | Resultado | Detalle |
+|---|---|---|
+| 1 | Aplicado | Gobierno: cuatro tragaluces entre cinco celosías al norte y nueve bóvedas blancas al sur. Patio de luz en Morfología, que faltaba. Quirófanos con tragaluz largo y limatesas. Andador al norte de la Biblioteca y pasillos cubiertos rojizos entre Clínicas, Laboratorios y Morfología. Las celosías blancas del sur ya estaban. |
+| 2 | Aplicado | La plaza queda con el asta al centro y cuatro pedestales, sin la fuente azul. Sanitarios a dos aguas, techo blanco entre canchas, senderos y palapa chica en el Jardín etnobotánico, círculo y losa al norte de Metrología, y techos menores. El anillo blanco ya estaba. |
+| 3 | Aplicado en parte | Bahías con autos y autobuses, un segundo cruce y una parada; Docentes, Alumnos y su recuadro amarillo, y trece autos sobre terracería al norte de Metrología. La bahía curva y los autos bajo los árboles, al norte, quedan casi fuera del rectángulo de trabajo. |
+| 4 | Aplicado | Terracería y zanja junto a las canchas y pasto seco en dos prados. Las canchas y el bosque ya coincidían. |
+| 5 | Aplicado | Quirófanos y la construcción de al lado llevan techo terracota pardo como los demás; el rojo queda sólo en el anexo del sur. Se quitaron las letras CICS (ahí hay bosque) y el circuito pavimentado del oriente (no existe en el satélite); en su lugar van el bosque y las veredas de tierra que sí se ven. La carretera ya coincide con el satélite y con OpenStreetMap: no cambia. Antes y después en `letras_y_circuito_antes_despues.jpg`. |

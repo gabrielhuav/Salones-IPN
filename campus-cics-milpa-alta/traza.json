@@ -107,7 +107,7 @@
     "quirofanos-sur"
    ],
    "alto": 4,
-   "azotea": "#9c5a50",
+   "azotea": "#a88981",
    "documentado": "Construcción baja y larga con techo a dos aguas y un tragaluz al centro. El rótulo público del mapa la llama Quirófanos.",
    "fuentes": [
     "open-buildings",
@@ -122,7 +122,7 @@
     "construccion-oriente"
    ],
    "alto": 3.4,
-   "azotea": "#9c5a50",
+   "azotea": "#a88981",
    "documentado": "Construcción chica de techo rojizo. Su uso está por confirmar.",
    "fuentes": [
     "open-buildings"
@@ -260,6 +260,18 @@
   [
    "taller-mecanico",
    "Taller mecánico: documentado en 2017, sin lugar conocido."
+  ],
+  [
+   "fuente",
+   "Fuente rehabilitada en 2019: documentada, pero el satélite no la muestra en la plaza y no se conoce su lugar."
+  ],
+  [
+   "letras-cics",
+   "Letras CICS en seto recortado: se ven en fotos oficiales, pero en el lugar donde se dibujaban el satélite muestra bosque y no se conoce el suyo."
+  ],
+  [
+   "circuito-biologico",
+   "Circuito biológico: documentado por el comité ambiental, sin trazo conocido. El satélite no muestra el circuito pavimentado que se dibujaba al oriente."
   ]
  ]
 }

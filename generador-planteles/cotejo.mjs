@@ -76,6 +76,8 @@ function caja(giro, m) {
     },
     /** Autos sueltos sin cajón pintado: [x, z] a lo largo de una fila. */
     autosEn: (ps, eje = 'v') => { ps.forEach(([x, z], i) => c.autos.push([+x.toFixed(2), +z.toFixed(2), +(giro + (eje === 'u' ? 0 : Math.PI / 2)).toFixed(3), (i * 7 + 3) % 10])); return []; },
+    /** Auto sencillo hecho con piezas, para los planteles con motor propio, que no llevan la lista de autos del generador. */
+    auto: ([x, z], eje = 'u', mat = 'blanco') => { const [u, v] = L(x, z), k = (a, b) => (eje === 'u' ? [a, b] : [b, a]); return [['c', mat, u, v, 0.45, ...k(4.2, 1.72), 0.55], ['c', 'oscuro', u, v, 1, ...k(2.3, 1.5), 0.48], ['c', 'oscuro', u, v, 0.12, ...k(3.3, 1.76), 0.33]]; },
     seto: (pts, w = 0.8, h = 0.8) => pts.slice(1).map((q, i) => { const a = L(...pts[i]), b = L(...q); return ['k', 'seto', a[0], a[1], 0.1, b[0], b[1], 0.1, w, h]; }),
     /** Autobús o camión visto en un patio. */
     autobus: ([x, z], eje = 'u', mat = 'blanco') => { const [u, v] = L(x, z), [a, b] = eje === 'u' ? [10.5, 2.5] : [2.5, 10.5]; return [['c', mat, u, v, 0.55, a, b, 2.6], ['c', 'vidrio', u, v, 1.7, a + 0.04, b + 0.04, 0.8], ['c', 'oscuro', u, v, 0.1, a * 0.8, b * 0.96, 0.5]]; },

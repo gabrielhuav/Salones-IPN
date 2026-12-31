@@ -9,7 +9,7 @@ El mapa muestra los cinco edificios documentados y seis construcciones bajas en 
 - **Contraste.** El centro de las cinco cubiertas vistas en [Esri World Imagery](https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer) el 27 de diciembre cae dentro de las cinco huellas. `verificar-traza.mjs` lo comprueba.
 - **Vías.** La carretera de entrada ([673035268](https://www.openstreetmap.org/way/673035268)) y su ramal ([861038641](https://www.openstreetmap.org/way/861038641)) son de OpenStreetMap. Ancho aproximado.
 - **Copas.** Las del bosque salen de Esri; las arboledas entre edificios son ilustrativas.
-- **A ojo.** Explanada, patios, canchas, estacionamientos, jardín etnobotánico y circuito biológico.
+- **A ojo.** Explanada, patios, canchas, estacionamientos, jardín etnobotánico y veredas de terracería.
 
 ## Cubiertas vistas en Esri
 

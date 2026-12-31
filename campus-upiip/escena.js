@@ -2,6 +2,8 @@
 // `mundo` es lo que se exporta (GLB y plano); `ilustrativo` y `contexto` sólo se ven en el visor.
 import * as THREE from 'three';
 import {dibujarReja, dibujarPuertas} from 'accesos-ipn';
+import {construirDetalleFino} from 'detalle-fino';
+import {COTEJO, COPAS} from 'cotejo-xyz';
 import {PREDIO, EDIFICIOS, MENORES, VAGON, PATIO_REJA, SUPERFICIES, FUTBOL7, SOFTBOL, ANDADORES, ACCESO, CONTEXTO} from 'trazo';
 import {area, banda, bilineal, centroide, dentro, distancia, ensanchar, enPolilinea, entre, huellas, largo, mezcla, recortar, suavizar} from 'geometria';
 
@@ -464,9 +466,9 @@ function canchas() {
   for (let i = 0; i < 10; i += 2) { const q = FUTBOL7.contorno, P = (u, v) => bilineal(q, v, u); f.prisma('pasto', [P(i / 10, 0), P(i / 10, 1), P((i + 1) / 10, 1), P((i + 1) / 10, 0)], 0, 0.1, {sinLados: true}); }
   g.add(conDatos(f.a(nuevo('Cancha_futbol-7'), 'futbol-7', {sombra: false}), FUTBOL7));
   const s = new Lote(), {home, izquierda, derecha, jardin, cuadro, pista} = SOFTBOL, campo = [home, ...jardin];
-  s.prisma('arcilla', campo, 0, 0.09, {sinLados: true});
+  s.prisma('pasto', campo, 0, 0.09, {sinLados: true}); // en satélite no hay diamante ni curva de arcilla: sólo pasto gastado
   s.prisma('pastoCancha', ensanchar(campo, -pista), 0, 0.11, {sinLados: true});
-  s.prisma('arcilla', cuadro, 0, 0.13, {sinLados: true});
+  s.prisma('tierra', redondear(cuadro), 0, 0.13, {sinLados: true});
   g.add(conDatos(s.a(nuevo('Cancha_softbol'), 'softbol', {sombra: false}), SOFTBOL));
   return g;
 }
@@ -677,7 +679,8 @@ export function construirMundo(vegetacion) {
   mundo.userData = {titulo: 'UPIIP Palenque, IPN', autor: 'copyright @gabrielhuav', aviso: 'Contornos medidos en imagen satelital; alturas, usos, fachadas del conjunto sur y límite del predio son aproximados.'};
   mundo.add(suelo(vegetacion), obraExterior(), canchas());
   const ed = nuevo('Edificios'); for (const e of EDIFICIOS) ed.add(FORMAS[e.forma](e));
-  mundo.add(ed, vagonMetro(), menores(), acceso(), limite(), arbolado(vegetacion), marca());
+  mundo.add(ed, vagonMetro(), menores(), acceso(), limite(), arbolado({...vegetacion, arboles: [...vegetacion.arboles, ...COPAS]}), marca());
+  construirDetalleFino(COTEJO, mundo); // cotejo XYZ de Gabriel, 30 dic 2026
   return mundo;
 }
 

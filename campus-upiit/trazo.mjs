@@ -49,14 +49,14 @@ export const SUPERFICIES = [
   {id: 'patio-maniobras', nombre: 'Patio de maniobras', precision: 'aproximado', y: 0.09,
     nota: 'La página de instalaciones lo sitúa en la zona de aulas. Aquí va entre Gobierno y el ágora, que es una suposición.',
     contorno: [[-5, -7], [-12.5, -9], [-6.5, -19], [-9, -27], [10, -41], [22.5, -21.5], [40, -34], [40, -14], [9, 3]]},
-  {id: 'estacionamiento', nombre: 'Estacionamiento', precision: 'aproximado', y: 0.08, cajones: true,
-    nota: 'La memoria 2023 lo menciona con cajones para personas con discapacidad. Se coloca al final del acceso vehicular de OSM; tamaño y cajones supuestos. En la vista satelital de 2026 es una explanada de concreto sin autos.',
+  {id: 'estacionamiento', nombre: 'Explanada oriente', precision: 'aproximado', y: 0.08,
+    nota: 'La memoria 2023 menciona un estacionamiento con cajones para personas con discapacidad, sin decir dónde. En la vista satelital de 2026 aquí hay una explanada peatonal de concreto: desde el cotejo XYZ del 30 de diciembre de 2026 ya no se dibujan cajones.',
     contorno: [[9, 5], [40, -11.5], [66, -12.5], [80, -10], [62, 4.2], [26, 27.5]]},
 ];
 /** Acceso vehicular: way/324526720. */
 export const CALLE = {id: 'acceso-vehicular', nombre: 'Acceso vehicular', precision: 'dato', ancho: 5, osm: 'way/324526720', puntos: [[93.3, -11.7], [65.9, -7.7], [38.3, 6.1]]};
-/** Filas de cajones [inicio, fin, lado]. Número y lugar supuestos. */
-export const CAJONES = [{a: [17, 7.2], b: [36, -3.2], lado: 1, discapacidad: 2}];
+/** Filas de cajones [inicio, fin, lado]. Vacío: el satélite no muestra cajones. */
+export const CAJONES = [];
 
 /** Luminarias ilustrativas del visor: no salen de ninguna fuente. */
 export const LUMINARIAS = [[-60, 52], [-44, 66], [-14, 50], [-100, -20], [-108, 20], [-84, 40], [6, -30], [30, -18], [24, 20], [48, 6]];
@@ -73,7 +73,7 @@ export const PUERTA = {lado: 7, precision: 'aproximado'};
 /** Cuerpos altos y anexo que muestran la vista satelital, Street View y fotos publicadas. Contornos y alturas estimados a ojo, sin calco. */
 export const VOLUMENES = {
   sala: {alto: 13}, torre: {alto: 19, contorno: [[-39.2, -30.6], [-30.4, -39.2], [-15.8, -25.6], [-24.6, -17.4]]},
-  cilindro: {alto: 18, centro: DOMO.centro, radio: DOMO.radio}, chimenea: {alto: 17, centro: [-36.5, 9], radio: 2.5},
+  cilindro: {alto: 18, centro: DOMO.centro, radio: DOMO.radio}, chimenea: {alto: 18.4, centro: [-36.5, 9], radio: 2.5},
   escalinata: {centro: [-34.5, 20], r0: 11, r1: 21, a0: -0.12, a1: 1.02, franjas: 9},
 };
 export const ANEXO = {id: 'nororiente', nombre: 'Edificio nororiente', precision: 'aproximado', alto: 6.4, contorno: [[-22, -50.5], [-6.5, -66], [20.5, -27], [14, -22.8], [5, -20.2], [-5, -20]], tragaluz: [[-16.6, -40.5], [-6.6, -49], [2, -38], [-8, -29.6]],
