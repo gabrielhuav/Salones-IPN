@@ -106,8 +106,8 @@ async function capturas(salida, filtro) {
   const {s, hemi, sol} = escenaBase(mundo), acabado = crearAcabado({scene: s});
   acabado.azoteas(maqueta.edificios.filter(e => e.tipo !== 'cubierta').map(e => ({id: e.id, color: e.azotea || null, porDefecto: '#b9644f', poligonos: e.poligonos.map(p => p.exterior)})), maqueta.unidad.plano);
   acabado.aplicar(mundo);
-  const {crearTraficoEscuela} = await import('trafico-escuela'), {datosDeMaqueta} = await import('red-escuela'), trafico = crearTraficoEscuela({escena: s});
-  trafico.construir(datosDeMaqueta(maqueta), {ocultar: ['Autos_carroceria', 'Autos_cristales', 'Autos_llantas'].map(n => mundo.getObjectByName(n)), tope: slug === 'zacatenco' ? 120 : 46});
+  const {crearTraficoEscuela} = await import('trafico-escuela'), {autosDeCajas, datosDeMaqueta} = await import('red-escuela'), trafico = crearTraficoEscuela({escena: s});
+  trafico.construir(datosDeMaqueta(maqueta), {ocultar: autosDeCajas(mundo, slug), tope: slug === 'zacatenco' ? 120 : 46});
   for (let i = 0; i < 300; i++) trafico.simulacion.avanzar(.066);
   mundo.traverse(o => { if (o.isMesh) for (const m of [o.material].flat()) if (m.isMeshStandardMaterial) m.extensions = {derivatives: true}; });
   await new Promise(l => setTimeout(l, 1500));

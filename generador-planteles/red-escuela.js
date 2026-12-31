@@ -184,11 +184,30 @@ export function crearSimulacion(red, {tipoDe, largoDe, semilla = 7, tope = 46}) 
   return {vehiculos, avanzar, cupo, get nivel() { return nivel; }, ajustar(n) { const antes = nivel; nivel = n; if (n === 'apagado') { for (const l of red.lugares) l.ocupado = null; vehiculos.length = 0; } else if (antes === 'apagado') poblar(); }};
 }
 
+/** Camionetas de cajas que dibuja un cotejo XYZ: lugar [x, z, giro]. Su grupo es `Detalle_<grupo>`. */
+const CAMIONETAS = {enmyh: {grupo: 'cotejo-clinica-camionetas', autos: [[-31.8, 138.4, .62], [-29.1, 140.8, .62], [-26.4, 143.2, .62], [-23.4, 146.6, .62]]}};
+/** Mallas con los autos de cajas de una maqueta: el visor las esconde y pone en su lugar los de carros/. */
+export function autosDeCajas(mundo, slug) {
+  const l = [], g = CAMIONETAS[slug]?.grupo;
+  mundo.traverse(o => { if (o.isMesh && (/^Autos_(carroceria|cristales|llantas)/.test(o.name) || (g && o.parent.name === 'Detalle_' + g))) l.push(o); });
+  return l;
+}
+/** Autos de las filas de cajones de arquitectura.js (piezas de tipo «cajones»), en los mismos lugares que ahí. */
+function autosDeFilas(s) {
+  const l = [], azar = azarDe(s.semilla ?? 5);
+  for (const f of s.filas) {
+    const L = dist(f.a, f.b), ux = (f.b[0] - f.a[0]) / L, uz = (f.b[1] - f.a[1]) / L, k = f.hacia ?? 1, paso = f.cordon ? 5.6 : 2.5, prof = f.cordon ? 2.3 : 5, nx = -uz * k, nz = ux * k;
+    for (let i = 0, n = Math.floor(L / paso); i < n; i++) { if (azar() > (s.ocupacion ?? .7)) continue; azar(); /* el color de la caja */ l.push([f.a[0] + ux * paso * (i + .5) + nx * prof / 2, f.a[1] + uz * paso * (i + .5) + nz * prof / 2, f.cordon ? Math.atan2(uz, ux) : Math.atan2(nz, nx)]); }
+  }
+  return l;
+}
+
 /** Datos de una maqueta del generador (campus-<slug>/maqueta.json) para construirRed. */
 export function datosDeMaqueta(m) {
   const e = m.entorno ?? {}, anillos = p => p.map(q => q.exterior), plazas = (e.cajones ?? []).flatMap(c => c.plazas ?? []), azar = azarDe(1936);
   // El plano general de Zacatenco no trae autos: se ocupan dos de cada cinco cajones.
-  const fijos = e.vida?.autos ?? (plazas.length > 1000 ? plazas.filter(() => azar() < .4) : []);
+  const fijos = [...(e.vida?.autos ?? (plazas.length > 1000 ? plazas.filter(() => azar() < .4) : [])), ...(CAMIONETAS[m.unidad?.slug]?.autos ?? [])];
+  for (const p of e.arquitectura?.piezas ?? []) if (p.tipo === 'cajones') for (const a of autosDeFilas(p)) if (!fijos.some(f => dist(f, a) < 2)) fijos.push(a);
   return {
     vias: m.caminos.filter(c => c.tipo === 'servicio' || c.tipo === 'avenida').map(c => ({puntos: c.puntos, tipo: c.tipo, y: c.tipo === 'avenida' ? .108 : .113})),
     muros: m.edificios.filter(b => b.tipo !== 'cubierta').flatMap(b => anillos(b.poligonos)), fijos, plazas, predio: m.predio, puertas: (e.puertas ?? []).filter(p => p.tipo === 'vehicular').map(p => p.centro),

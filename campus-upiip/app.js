@@ -10,6 +10,7 @@ import {arbolado, construirMundo, construirIlustrativo, construirContexto, altur
 import {createEfectos, formatoHora} from 'efectos';
 import {crearTraficoEscuela} from 'trafico-escuela';
 import {datosDeTrafico} from 'trafico-datos';
+import {AUTOS as AUTOS_COTEJO} from 'cotejo-xyz';
 
 const $ = id => document.getElementById(id);
 const DATOS = window.UPIIP_EMBEBIDO ?? {vegetacion: await (await fetch('vegetacion.json')).json(), zonas: await (await fetch('zonas.json')).json()};
@@ -47,7 +48,10 @@ controles.maxDistance = 1300;
 const mundo = construirMundo(DATOS.vegetacion), ilustrativo = construirIlustrativo({autosSencillos: false}), contexto = construirContexto();
 escena.add(mundo, ilustrativo, contexto);
 const trafico = crearTraficoEscuela({escena, control: $('cIlustrativo').closest('label')});
-trafico.construir(datosDeTrafico(ilustrativo.userData.autos), {fuera: true, yQuietos: .13});
+// Los autos de cajas del cotejo XYZ se esconden y en su lugar se ven los de carros/, igual que en la explanada.
+const sencillos = []; mundo.traverse(o => { if (o.isMesh && /-sencillos$/.test(o.parent?.name)) sencillos.push(o); });
+const encajonados = [...AUTOS_COTEJO]; for (const a of ilustrativo.userData.autos) if (!encajonados.some(b => Math.hypot(a[0] - b[0], a[1] - b[1]) < 4.6)) encajonados.push(a); // los de la explanada sólo donde no hay cajón pintado ocupado
+trafico.construir(datosDeTrafico(encajonados), {ocultar: sencillos, fuera: true, yQuietos: .13});
 const efectos = createEfectos({renderer, scene: escena, getCamera: () => camara, getSun: () => sol, hemi, fog: escena.fog,
   opciones: {horaInicial: 10, exposicion: 0.86, ambiente: 0.8, exposicionNoche: 1.9, ambienteNoche: 2.6, entornoIntensidad: 0.24, sitio: {lat: ORIGEN[0], lon: ORIGEN[1]}}});
 
