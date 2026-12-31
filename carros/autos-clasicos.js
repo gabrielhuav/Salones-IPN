@@ -58,7 +58,7 @@ export const CLASICOS = [
   'us50 498 190 160 292 t:aleta cromada tt:#ece8d8 kc:3.6',  // Chevrolet Bel Air, 1953 y 1954
   'us50 484 186 162 295 kc:4 p:.5/.12/2/marco c:.3 cab:.3 yn:1.0',  // Plymouth Cranbrook, 1951 a 1953
   'us50 507 189 162 303 p:.66/.14/3/marco c:.3 yn:1.0 t:redonda',  // Dodge Coronet, 1949 a 1952
-  'us50 531 196 160 302 f:redondo p:.6/.26/0/vertical cromada faldillas t:chica',  // Buick Special, 1950 a 1953
+  0,  // retirado d273: Buick Special, 1950 a 1953; se parecía a d279, Mercury Eight, 1949 a 1951 (0.98)
   'us50 502 192 161 292 yn:.9 c:.15 p:.4/.24/1/partida t:chica punta:.95 ep:1951',  // Studebaker Champion, 1950 y 1951
   'us50 528 196 153 315 faldillas rr:1.3 cola:.7 c:.1 yn:.95 p:.6/.2/2/marco ep:1950',  // Hudson Commodore, 1948 a 1952
   'us50 509 197 162 285 faldillas salpicaderas:no rr:1.6 cola:.6 c:.1 p:.5/.24/4/marco ep:1950',  // Nash Ambassador Airflyte, 1949 a 1951
@@ -66,11 +66,11 @@ export const CLASICOS = [
   'us50 540 201 159 313 p:.7/.2/0/vertical f:saltones cromada blanca t:redonda',  // Lincoln Cosmopolitan, 1949 a 1951
   'us50 526 195 159 300 bi:#e9e3d0 t:chica p:.66/.2/2/marco cromada',  // Mercury Eight, 1949 a 1951
   'us55 497 188 154 292 bi:#ece8d8 p:.6/.19/4/marco t:aleta peso:1',  // Chevrolet Bel Air, 1955
-  'us55 502 188 154 292 p:.95/.2/3/marco dentro tt:#ece8d8 t:aleta',  // Chevrolet 210, 1956
+  0,  // retirado d281: Chevrolet 210, 1956; se parecía a d283, Ford Fairlane, 1955 y 1956 (0.79)
   'us55 508 188 151 292 aleta:.1 p:.95/.22/2/marco dentro tt:#ece8d8 peso:1',  // Chevrolet Bel Air, 1957
   'us55 504 193 153 293 t:redonda f:redondo p:.75/.2/3/panal tt:#ece8d8 aleta:.03',  // Ford Fairlane, 1955 y 1956
   'us55 527 196 143 300 t:redonda aleta:.08 p:.8/.15/2/marco c:.6 yc:.99',  // Ford Fairlane 500, 1957
-  'us59 525 198 143 300 t:redonda2 aleta:.04 tt:#ece8d8 p:.7/.16/3/panal',  // Ford Fairlane 500, 1958
+  0,  // retirado d285: Ford Fairlane 500, 1958; se parecía a d299, Ford Galaxie, 1959 (0.67)
   'us55 518 190 152 292 p:.6/.2/1/partida t:aleta aleta:.07 bi:#ece8d8 c:.5',  // Plymouth Belvedere, 1955 y 1956
   'us59 524 199 138 300 aleta:.2 f:redondo p:.7/.14/3/marco t:aleta',  // Plymouth Belvedere y Savoy, 1957 y 1958
   'us55 538 189 153 305 p:.66/.17/2/partida t:redonda2 aleta:.05 bi:#b5433a',  // Dodge Coronet y Royal, 1955 y 1956
@@ -125,12 +125,12 @@ export const CLASICOS = [
   // Los sesenta: americanos grandes
   'us62 531 201 141 302 t:redonda2 p:.7/.15/4/marco c:.85 peso:1',  // Chevrolet Bel Air y Biscayne, 1961 y 1962
   'us62 533 200 140 302 t:redonda3 p:.72/.17/3/marco tt:#ece8d8 peso:1.2',  // Chevrolet Impala, 1963
-  'us62 533 202 141 302 t:redonda2 p:.85/.14/3/marco dentro c:1 bi:#ece8d8 ep:1964',  // Chevrolet Bel Air, 1964
+  0,  // retirado d337: Chevrolet Bel Air, 1964; se parecía a d335, Chevrolet Bel Air y Biscayne, 1961 y 1962 (0.97)
   'us66 541 202 140 302 t:redonda3 c:.5 p:.8/.17/3/marco peso:1.2 ep:1965',  // Chevrolet Impala, 1965
   'us66 542 203 141 302 t:ancha c:.65 p:.85/.18/4/marco dentro ep:1967 cromada',  // Chevrolet Biscayne, 1966 y 1967
   'us66 544 203 141 302 t:redonda3 c:.6 p:.9/.16/3/marco dentro yt:.98 ep:1968 tt:#2a2422',  // Chevrolet Caprice, 1968
-  'us62 532 203 141 302 t:redonda p:.75/.18/0/panal cola:1.35 peso:1.1',  // Ford Galaxie 500, 1961 y 1962
-  'us62 533 203 142 302 t:redonda c:.8 p:.72/.2/2/partida ep:1964',  // Ford Galaxie 500, 1963 y 1964
+  0,  // retirado d341: Ford Galaxie 500, 1961 y 1962; se parecía a d335, Chevrolet Bel Air y Biscayne, 1961 y 1962 (0.82)
+  0,  // retirado d342: Ford Galaxie 500, 1963 y 1964; se parecía a d335, Chevrolet Bel Air y Biscayne, 1961 y 1962 (0.63)
   'us66 533 197 141 302 f:doblev t:vertical c:1 p:.75/.18/4/marco dentro peso:1.3',  // Ford Galaxie 500, 1965 y 1966
   'us66 542 198 141 302 f:doblev t:vertical c:.7 p:.7/.2/1/partida dentro ep:1968 tt:#1c1d1f',  // Ford Galaxie 500 y LTD, 1967 y 1968
   'us62 513 193 138 295 t:redonda p:.6/.2/4/panal c:.75 cola:1.3',  // Dodge Dart y Polara, 1961 y 1962
@@ -140,7 +140,7 @@ export const CLASICOS = [
   'us66 556 202 141 315 t:ancha c:1 p:.7/.18/0/panal faldillas',  // Chrysler Newport y New Yorker, 1965 y 1966
   'us62 543 196 141 310 t:redonda f:doble p:.6/.24/1/partida ep:1962',  // Pontiac Catalina, 1961 y 1962
   'us66 545 203 141 307 f:doblev t:ancha c:.6 p:.62/.24/1/partida dentro ep:1965',  // Pontiac Catalina y Parisienne, 1965 y 1966
-  'us66 550 203 141 312 c:.55 t:corrida p:.75/.18/0/vertical',  // Buick LeSabre, 1965 a 1968
+  0,  // retirado d352: Buick LeSabre, 1965 a 1968; se parecía a d351, Pontiac Catalina y Parisienne, 1965 y 1966 (0.93)
   'us62 547 197 143 312 t:aleta aleta:.03 p:.72/.17/3/marco faldillas ep:1962',  // Oldsmobile Dynamic 88, 1961 a 1964
   'us62 565 203 141 328 aleta:.13 t:aleta p:.8/.2/3/panal ep:1962',  // Cadillac Sedan de Ville, 1961 a 1964
   'us66 570 203 141 329 f:doblev t:vertical aleta:.05 p:.75/.2/4/panal faldillas dentro tt:#1c1d1f',  // Cadillac Sedan de Ville, 1965 a 1968
@@ -149,24 +149,24 @@ export const CLASICOS = [
   'co62 489 182 138 272 p:.7/.16/4/marco f:doble t:vertical peso:1',  // Rambler Classic, 1963 a 1966
   'co62 450 178 139 269 p:.62/.14/3/marco t:chica c:.75 peso:1.6 ep:1964',  // Rambler American, 1964 a 1969
   'co62 451 185 143 254 c:.6 p:.5/.16/4/panal t:redonda ep:1961',  // Rambler American, 1961 a 1963
-  'co62 460 179 138 278 f:redondo t:redonda p:.68/.14/3/marco peso:1',  // Ford Falcon, 1960 a 1963
+  0,  // retirado d360: Ford Falcon, 1960 a 1963; se parecía a d369, Chevrolet Chevy II 100 y 300, 1962 a 1965 (0.78)
   'co62 461 182 139 278 c:1 t:redonda p:.72/.14/4/marco ep:1964 cromada peso:1',  // Ford Falcon, 1964 y 1965
   'co70 468 186 139 282 c:.8 t:redonda f:redondo p:.7/.15/0/panal ep:1967 peso:1',  // Ford Falcon, 1966 a 1970
   'co62 467 179 136 270 c:.55 t:gota f:doble p:.36/.2/0/panal tt:#ece8d8 ep:1961 peso:1',  // Plymouth Valiant V-200, 1960 a 1962
   'co62 473 178 136 269 c:.8 t:redonda f:redondo p:.62/.17/4/marco ep:1964 peso:1.8',  // Chrysler Valiant V200, 1963 a 1966
-  'co70 478 180 137 274 c:.95 t:vertical f:redondo p:.6/.14/1/partida ep:1968 peso:1.8',  // Chrysler Valiant V200, 1967 a 1969
+  0,  // retirado d365: Chrysler Valiant V200, 1967 a 1969; se parecía a d495, Dodge Dart, 1970 a 1973 (0.97)
   'co62 498 177 137 282 c:.7 t:redonda f:redondo p:.62/.17/1/partida ep:1964 peso:1',  // Dodge Dart, 1963 a 1966
-  'co70 497 177 137 282 c:.9 t:ancha f:redondo p:.75/.15/3/marco ep:1968 peso:1.2',  // Dodge Dart, 1967 a 1969
+  0,  // retirado d367: Dodge Dart, 1967 a 1969; se parecía a d495, Dodge Dart, 1970 a 1973 (0.93)
   'co62 457 170 131 274 c:.5 p:.2/.02/0/lisa f:doble t:redonda2 cola:1.0 cab:.55 ep:1962',  // Chevrolet Corvair, 1960 a 1964
   'co62 465 180 140 279 c:.95 t:cuadro f:redondo p:.7/.13/3/marco ep:1963',  // Chevrolet Chevy II 100 y 300, 1962 a 1965
   'us66 493 189 136 292 f:doble t:vertical p:.7/.15/3/marco peso:1',  // Chevrolet Chevelle Malibu, 1964 y 1965
   'us66 500 190 137 292 c:.7 f:doble t:ancha p:.75/.17/0/panal ep:1967 peso:1',  // Chevrolet Chevelle Malibu, 1966 y 1967
   'us66 511 193 137 295 c:.55 f:doble t:cuadro rr:1.3 ep:1969 tt:#1c1d1f peso:1',  // Chevrolet Chevelle Malibu, 1968 a 1970
-  'us66 500 188 138 295 f:doblev t:vertical p:.7/.17/4/panal dentro',  // Ford Fairlane 500, 1966 y 1967
+  0,  // retirado d373: Ford Fairlane 500, 1966 y 1967; se parecía a d371, Chevrolet Chevelle Malibu, 1966 y 1967 (0.85)
   'us62 501 181 139 293 t:redonda f:doble p:.6/.18/4/panal c:.8 aleta:.02',  // Ford Fairlane, 1962 a 1965
   'us66 517 191 137 297 t:redonda f:doble c:.9 p:.7/.17/2/panal',  // Dodge Coronet, 1965 a 1967
-  'us66 520 194 137 297 c:.7 t:redonda3 f:doble p:.72/.16/0/panal ep:1969',  // Dodge Coronet, 1968 a 1970
-  'us66 507 193 137 290 f:doblev t:vertical c:.9 p:.62/.18/3/marco dentro',  // Rambler Rebel y Classic, 1967 a 1970
+  0,  // retirado d376: Dodge Coronet, 1968 a 1970; se parecía a d375, Dodge Coronet, 1965 a 1967 (0.66)
+  0,  // retirado d377: Rambler Rebel y Classic, 1967 a 1970; se parecía a d375, Dodge Coronet, 1965 a 1967 (0.92)
   'us62 499 178 137 287 t:redonda c:.85 p:.5/.22/1/partida ep:1963',  // Pontiac Tempest, 1961 a 1963
   // Los sesenta: cupés
   'cu60 533 200 139 302 t:redonda3 tt:#ece8d8 peso:1',  // Chevrolet Impala SS, 1961 a 1964
@@ -214,24 +214,24 @@ export const CLASICOS = [
   'eu64 412 156 140 242 p:.7/.12/3/marco f:doble t:ancha c:.95 ep:1969 peso:1.8',  // Datsun Bluebird 510, 1968 a 1973
   'eu64 380 145 135 228 p:.6/.12/3/marco f:redondo t:cuadro c:.7 ep:1967 peso:.8',  // Datsun Sunny B10, 1966 a 1970
   'eu64 403 161 142 242 p:.6/.14/4/marco f:redondo t:redonda c:1',  // Fiat 124, 1966 a 1974
-  'eu64 454 163 144 251 p:.6/.2/0/panal f:doble t:chica c:.95',  // Fiat 1500 y 1300, 1961 a 1967
+  0,  // retirado d422: Fiat 1500 y 1300, 1961 a 1967; se parecía a d435, Alfa Romeo Giulia, 1962 a 1978 (0.99)
   'eu64 451 169 146 264 p:.62/.14/3/marco f:redondo t:redonda ep:1964 peso:1',  // Opel Rekord A y B, 1963 a 1966
   'eu64 457 175 146 267 c:.55 p:.66/.13/3/marco f:rect t:ancha ep:1968 peso:1.2',  // Opel Rekord C, 1967 a 1971
   'eu64 418 157 140 242 c:.6 p:.5/.12/3/marco f:redondo t:cuadro ep:1968 dos',  // Opel Kadett B, 1965 a 1973
-  'eu64 480 180 144 285 c:.9 p:.7/.15/4/marco f:rect t:ancha ep:1967',  // Opel Kapitän, 1964 a 1968
+  0,  // retirado d426: Opel Kapitän, 1964 a 1968; se parecía a d437, Toyota Crown S50, 1967 a 1971 (0.90)
   'eu64 473 180 150 270 p:.28/.3/0/vertical f:alto aleta:.04 t:vertical cromada ep:1963 peso:.7',  // Mercedes-Benz 190 y 220 «Fintail», 1959 a 1968
   'eu64 490 181 144 275 p:.3/.32/0/vertical f:alto t:ancha c:.7 ep:1967',  // Mercedes-Benz 250 S W108, 1965 a 1972
   'eu64 470 177 144 275 p:.3/.27/0/vertical f:alto t:ancha c:.75 ep:1970 peso:.8',  // Mercedes-Benz 200 a 280 W114 y W115, 1968 a 1976
-  'eu64 450 171 145 255 p:.24/.2/0/vertical f:redondo t:redonda c:.75 cab:.45',  // BMW 1500 a 2000, 1962 a 1972
+  0,  // retirado d430: BMW 1500 a 2000, 1962 a 1972; se parecía a d423, Opel Rekord A y B, 1963 a 1966 (0.98)
   'eu64 423 159 141 250 p:.24/.18/0/vertical f:redondo t:redonda c:.85 dos cab:.45 ep:1969',  // BMW 1602 y 2002, 1966 a 1977
   'eu64 442 162 145 265 p:.6/.18/4/marco f:redondo t:aleta aleta:.02 c:.8',  // Peugeot 404, 1960 a 1975
-  'eu64 427 159 141 250 p:.7/.14/3/marco f:redondo t:cuadro c:.85 ep:1965 peso:.6',  // Ford Cortina Mk I, 1962 a 1966
+  0,  // retirado d433: Ford Cortina Mk I, 1962 a 1966; se parecía a d431, BMW 1602 y 2002, 1966 a 1977 (0.70)
   'eu64 427 165 139 249 p:.72/.12/3/marco f:redondo t:vertical c:1 ep:1968 peso:.6',  // Ford Cortina Mk II, 1966 a 1970
   'eu64 456 156 144 251 p:.4/.18/1/partida f:doble t:redonda2 c:.95',  // Alfa Romeo Giulia, 1962 a 1978
   'eu64 399 148 144 235 p:.1/.02/0/lisa f:redondo t:redonda c:.95 cola:.7 ep:1963',  // Simca 1000, 1961 a 1978
   'eu64 470 180 145 269 p:.66/.16/4/marco f:doble t:redonda c:.9 ep:1968',  // Toyota Crown S50, 1967 a 1971
   'eu64 399 151 138 228 p:.66/.12/3/marco f:redondo t:tablero c:.7 dos ep:1969',  // Toyota Corolla E10, 1966 a 1970
-  'eu64 411 155 142 242 p:.6/.13/4/marco f:doble t:cuadro ep:1966',  // Toyota Corona T40, 1964 a 1970
+  0,  // retirado d439: Toyota Corona T40, 1964 a 1970; se parecía a d418, Datsun Bluebird 410 y 411, 1963 a 1967 (0.73)
   'eu64 426 164 147 240 p:.1/.02/0/lisa rr:2.7 cola:.12 c:.35 f:redondo t:ancha dos ep:1967 peso:1',  // Volkswagen 1600 Fastback, 1965 a 1973
   'eu64 423 161 147 240 p:.1/.02/0/lisa c:.4 f:redondo t:vertical dos cola:.7 ep:1964',  // Volkswagen 1500 Notchback, 1961 a 1969
   'hb62 305 141 135 204 dos f:redondo c:.4 r:.25 p:.55/.16/0/vertical peso:.8',  // Austin y Morris Mini, 1959 a 1969
@@ -271,13 +271,13 @@ export const CLASICOS = [
   'us70 544 203 137 307 f:oculto p:.95/.17/0/vertical dentro t:cuadro tt:#1c1d1f peso:1',  // Ford LTD, 1969 y 1970
   'us70 549 201 137 307 f:doble t:barra p:.7/.2/1/partida peso:1 ep:1972 c:.9',  // Ford Galaxie 500, 1971 a 1973
   'us76 566 202 139 307 f:oculto p:.95/.22/0/vertical dentro t:ancha tt:#e9e3d0 ep:1975',  // Ford LTD, 1974 a 1978
-  'us70 548 202 140 307 f:doble t:redonda2 p:.85/.15/0/panal c:.5 dentro',  // Dodge Monaco, 1969 a 1973
+  0,  // retirado d477: Dodge Monaco, 1969 a 1973; se parecía a d472, Chevrolet Impala, 1971 a 1973 (0.79)
   'us76 572 203 139 309 f:oculto p:.95/.2/0/panal dentro t:ancha',  // Dodge Royal Monaco, 1974 a 1977
-  'us70 544 202 140 305 c:.6 f:doble t:corrida p:.5/.1/2/lisa',  // Plymouth Fury III, 1969 a 1973
+  0,  // retirado d479: Plymouth Fury III, 1969 a 1973; se parecía a d472, Chevrolet Impala, 1971 a 1973 (0.68)
   'us76 586 202 138 315 f:oculto p:.4/.28/0/vertical t:vertical faldillas tt:#e9e3d0 ep:1975',  // Chrysler New Yorker Brougham, 1974 a 1978
   'us76 586 203 138 330 p:.55/.26/0/panal t:aleta aleta:.03 tt:#e9e3d0 faldillas f:doble ep:1975 -moldura',  // Cadillac Sedan de Ville, 1971 a 1976
   'us76 592 203 140 323 f:oculto p:.3/.32/0/vertical t:vertical faldillas tt:#1c1d1f',  // Lincoln Continental Town Car, 1975 a 1979
-  'us76 574 202 139 315 p:.5/.24/0/vertical f:doble t:corrida ep:1974 -moldura',  // Buick LeSabre, 1971 a 1976
+  0,  // retirado d483: Buick LeSabre, 1971 a 1976; se parecía a d478, Dodge Royal Monaco, 1974 a 1977 (0.79)
   'us82 538 193 142 295 f:doblec t:ancha p:.55/.2/4/marco ep:1978 peso:1.2',  // Chevrolet Caprice Classic, 1977 a 1990
   'us82 536 197 138 290 f:doblec t:ancha p:.4/.24/0/vertical ep:1981 peso:1.3',  // Ford LTD y Crown Victoria, 1979 a 1991
   'us82 544 196 141 290 f:doblec t:barra p:.4/.27/0/vertical tt:#2a2422 ep:1986 peso:1.3',  // Ford y Mercury Grand Marquis, 1983 a 1991
@@ -293,19 +293,19 @@ export const CLASICOS = [
   'co70 488 181 137 282 f:redondo t:ancha p:.75/.15/1/partida peso:2 ep:1971',  // Dodge Dart, 1970 a 1973
   'co70 508 177 138 282 f:redondo t:ancha p:.6/.18/0/vertical peso:2 ep:1975 tt:#2a2422',  // Dodge Dart y Valiant Volaré, 1974 a 1976
   'co70 483 181 137 274 f:redondo t:tablero p:.62/.14/4/panal peso:1.8 ep:1970 c:.95 tt:#17181a cromada',  // Chrysler Valiant Acapulco, 1970 a 1973
-  'co79 511 185 140 286 f:redondo t:ancha p:.55/.18/0/panal peso:2 ep:1977 c:.9',  // Valiant Volaré de carrocería F, 1976 a 1980
+  0,  // retirado d498: Valiant Volaré de carrocería F, 1976 a 1980; se parecía a d500, Dodge Dart de carrocería M, 1980 a 1982 (0.99)
   'co79 523 188 140 286 f:doblec t:vertical p:.36/.24/0/vertical tt:#5b2127 peso:1.4 ep:1980',  // Chrysler LeBaron y Dodge Diplomat, 1977 a 1989
   'co79 517 188 139 286 f:rect t:ancha p:.6/.2/4/panal peso:1.4 ep:1981 c:1 -moldura',  // Dodge Dart de carrocería M, 1980 a 1982
   'co70 493 179 135 279 f:redondo t:redonda2 p:.7/.13/0/panal peso:1.2 ep:1973 c:.65',  // Ford Maverick de cuatro puertas, 1971 a 1977
   'us70 520 195 137 295 f:doble t:ancha p:.62/.2/0/panal c:.75 ep:1973',  // Ford Gran Torino, 1972 a 1976
-  'co79 497 188 138 279 f:rect t:ancha p:.4/.18/0/panal ep:1976 peso:.8',  // Ford Granada, 1975 a 1980
+  0,  // retirado d503: Ford Granada, 1975 a 1980; se parecía a d491, Chevrolet Malibu, 1978 a 1983 (0.85)
   'co79 492 180 133 268 f:doblec t:ancha p:.5/.16/3/panal peso:2.2 ep:1980 c:1 cola:.95',  // Ford Fairmont, 1978 a 1983
   'co79 497 180 135 268 f:doblec t:barra p:.4/.22/0/vertical tt:#1c1d1f peso:1 ep:1982 cola:.98',  // Ford Elite II, 1981 a 1983
   'co70 455 180 133 274 f:redondo t:ancha p:.65/.13/4/panal peso:1.8 ep:1972 c:.7',  // AMC Hornet y VAM American, 1970 a 1977
   'co79 467 180 131 274 f:rect t:ancha p:.6/.18/0/vertical peso:1.6 ep:1980 c:.8',  // AMC Concord y VAM American, 1978 a 1983
   'us70 521 196 138 300 f:redondo2 t:tablero p:.6/.16/2/partida c:.5 peso:1.4 ep:1974',  // AMC Matador y VAM Classic, 1971 a 1977
   // Los setenta: cupés
-  'cu71 488 181 134 282 f:redondo p:.75/.15/1/partida t:ancha rr:1.7 peso:1.2 ep:1971 fr:#17181a',  // Dodge Dart Swinger, 1970 a 1973
+  0,  // retirado d509: Dodge Dart Swinger, 1970 a 1973; se parecía a d510, Valiant Duster y Super Bee, 1970 a 1976 (0.78)
   'cu71 489 182 134 274 f:redondo p:.8/.13/0/panal t:tres rr:3.1 cola:.42 cab:.7 fr:#e4e1d6 peso:2 ep:1971 dentro',  // Valiant Duster y Super Bee, 1970 a 1976
   'cu71 520 201 133 292 f:doble p:.8/.15/1/partida t:redonda2 c:.35 rr:2.3 ep:1972 peso:.8',  // Dodge Charger, 1971 a 1974
   'cu71 487 194 129 279 f:doble p:.8/.12/0/panal t:barra c:.6 dentro ep:1970',  // Dodge Challenger, 1970 a 1974
@@ -325,7 +325,7 @@ export const CLASICOS = [
   'cu71 533 196 131 290 f:saltones p:.6/.12/3 t:redonda2 c:.05 rr:3 cola:.35 peso:1 ep:1974 -hardtop',  // AMC Matador Coupé y VAM Classic AMX, 1974 a 1978
   'cu77 546 196 134 292 f:redondo2 p:.42/.24/0/vertical t:vertical tt:#e9e3d0 peso:.8 ep:1976',  // Chrysler Cordoba, 1975 a 1979
   'cu77 547 199 135 289 f:doblec p:.44/.2/0/vertical t:barra tt:#2a2422 peso:.9 ep:1978 cab:.86',  // Ford Thunderbird, 1977 a 1979
-  'cu77 547 199 134 290 f:doblec p:.36/.26/0/vertical t:cuadro tt:#e9e3d0 c:.75 ep:1977',  // Mercury Cougar XR-7, 1974 a 1979
+  0,  // retirado d529: Mercury Cougar XR-7, 1974 a 1979; se parecía a d527, Chrysler Cordoba, 1975 a 1979 (0.89)
   'cu77 579 203 134 306 f:oculto p:.3/.34/0/vertical t:vertical refaccion:no tt:#e9e3d0 cab:1.1 ep:1977 cola:1.2',  // Lincoln Continental Mark V, 1972 a 1979
   'cu77 569 203 138 321 f:doblec p:.5/.22/0/panal t:aleta faldillas ep:1978 cab:1.0',  // Cadillac Eldorado, 1971 a 1978
   'cu77 508 183 138 274 f:doblec p:.4/.22/0/vertical t:vertical peso:1.4 ep:1981 tt:#2a2422',  // Chevrolet Monte Carlo, 1978 a 1988
@@ -340,7 +340,7 @@ export const CLASICOS = [
   'cu84 431 166 127 246 f:redondo p:.6/.12/4/panal t:ancha c:.5 rr:3 cola:.25 vd:.8 ep:1973',  // Chevrolet Vega, 1971 a 1977
   'hb75 367 154 141 240 f:rect p:.5/.1/2 rr:.7 c:.6 dos peso:1.8 t:vertical vd:.62 d:negra',  // Renault 5, 1972 a 1984
   'hb75 401 168 143 251 f:cuadro p:.4/.1/2 rr:.9 c:.8 yn:.78 t:vertical ep:1978',  // Volkswagen Brasilia, 1974 a 1982
-  'hb75 387 156 133 239 f:redondo p:.6/.12/4 dos rr:1.6 c:.5 t:cuadro vd:.78',  // Chevrolet Chevette de tres puertas, 1976 a 1987
+  0,  // retirado d543: Chevrolet Chevette de tres puertas, 1976 a 1987; se parecía a d545, Datsun Cherry F-II, 1974 a 1978 (0.88)
   'hb75 358 151 140 236 f:redondo p:.6/.12/4 dos rr:.8 c:.75 t:cuadro ep:1977 d:negra peso:.8',  // Ford Fiesta Mk I, 1976 a 1983
   'hb75 383 154 135 230 f:redondo p:.55/.12/3 dos rr:1.3 c:.45 t:cuadro ep:1976',  // Datsun Cherry F-II, 1974 a 1978
   'hb75 389 161 136 240 f:rect p:.55/.13/4 rr:.9 c:.9 t:vertical ep:1980 d:negra',  // Datsun Samurai (A10 hatchback), 1978 a 1983
@@ -360,15 +360,15 @@ export const CLASICOS = [
   'hb86 404 165 137 248 f:doblec p:.62/.11/3 t:vertical rr:.9 c:.7 dos peso:1',  // Renault Encore, 1984 a 1987
   'cu84 425 163 134 244 f:doblec p:.5/.1/3 t:ancha rr:2.4 cola:.4 c:.6 vd:.82 ep:1977 d:cromo',  // Renault 17, 1971 a 1979
   'eu74 446 172 141 267 f:rect p:.62/.14/4/panal t:ancha c:.75 ep:1973 peso:1',  // Opel Rekord D, 1972 a 1977
-  'eu74 412 158 138 240 f:rect p:.42/.1/2/lisa t:vertical c:.9 ep:1976',  // Opel Kadett C, 1973 a 1979
-  'eu74 432 163 139 243 f:redondo p:.45/.13/3/panal t:ancha c:.7 ep:1972 dos',  // Opel Ascona A, 1970 a 1975
+  0,  // retirado d562: Opel Kadett C, 1973 a 1979; se parecía a d548, Datsun Bluebird 160J, 1973 a 1977 (0.98)
+  0,  // retirado d563: Opel Ascona A, 1970 a 1975; se parecía a d549, Datsun Bluebird 610, 1971 a 1976 (0.81)
   'cu71 434 163 133 243 f:doble p:.6/.12/0/panal t:redonda2 rr:2.2 cola:.5 vd:.78 ep:1973',  // Opel Manta A, 1970 a 1975
   'eu74 418 160 141 247 f:doblec p:.1/.02/0/lisa t:ancha c:.9 vd:.8 ep:1975 cola:.62 rr:1.4 peso:.8',  // Volkswagen Passat B1, 1973 a 1981
   'eu74 455 168 147 250 f:doble p:.1/.02/0/lisa t:vertical rr:2.6 cola:.18 c:.6 ep:1971',  // Volkswagen 411 y 412, 1968 a 1974
   'hb75 378 164 162 240 f:redondo p:.1/.02/0/lisa rr:.2 c:1 kc:7 yn:.86 pr:.2 t:chica w:acero abierto peso:1.8 bi:no',  // Volkswagen Safari, 1970 a 1980
   'eu74 413 159 142 245 f:rect p:.6/.13/3 t:vertical c:.95 ep:1974',  // Fiat 128, 1969 a 1985
   'eu74 430 170 137 257 f:rect p:.65/.13/4/panal t:ancha c:.85 ep:1977 dos peso:.6',  // Ford Cortina y Taunus, 1976 a 1982
-  'eu74 398 157 135 247 f:rect p:.55/.12/2 t:cuadro c:.65 ep:1971 dos',  // Ford Escort Mk I, 1968 a 1974
+  0,  // retirado d570: Ford Escort Mk I, 1968 a 1974; se parecía a d572, Toyota Corolla E20, 1970 a 1978 (0.99)
   'cu71 419 165 129 256 f:rect p:.55/.12/2/panal t:ancha rr:2.4 cola:.42 cab:.7 ep:1971 vd:.72 -hardtop',  // Ford Capri, 1969 a 1974
   'eu74 399 157 138 234 f:redondo p:.6/.12/3 t:cuadro c:.6 ep:1973',  // Toyota Corolla E20, 1970 a 1978
   'cu71 416 162 131 243 f:doble p:.5/.13/0/panal t:barra rr:2.2 cola:.5 ep:1973 vd:.76',  // Toyota Celica A20, 1970 a 1977
@@ -382,7 +382,7 @@ export const CLASICOS = [
   'eu84 474 174 145 280 f:cuadro p:.3/.23/0/vertical t:ancha c:.6 ep:1990 cab:.44',  // Mercedes-Benz 300 E W124, 1984 a 1996
   'eu84 436 161 138 256 f:doble p:.22/.16/0/vertical t:cuadro c:.9 dos cab:.46 ep:1979',  // BMW 320i E21, 1975 a 1983
   'eu84 462 169 142 264 f:doble p:.22/.18/0/vertical t:ancha c:.95 cab:.46 ep:1982',  // BMW 528i E28, 1981 a 1988
-  'eu84 438 168 137 254 f:rect p:.45/.12/4 t:ancha c:.9 ep:1982 vd:.86',  // Audi 80 y 4000 B2, 1978 a 1986
+  0,  // retirado d583: Audi 80 y 4000 B2, 1978 a 1986; se parecía a d579, Mercedes-Benz 190 E, 1982 a 1993 (0.93)
   'eu93 479 181 142 269 f:rect p:.4/.12/4 t:barra c:.4 ep:1986 cola:.7',  // Audi 100 y 5000, 1982 a 1991
   'eu84 490 171 144 264 f:redondo p:.36/.18/0/panal t:vertical c:1 ep:1978 d:negra vd:.92',  // Volvo 244, 1974 a 1993
   'eu84 479 176 143 277 f:rect p:.36/.2/0/vertical t:vertical c:1 ep:1985 yt:1.0',  // Volvo 740 y 760, 1982 a 1992
@@ -392,7 +392,7 @@ export const CLASICOS = [
   'eu84 520 183 149 304 f:doble p:.26/.32/0/vertical t:vertical c:.85 cab:.62 ep:1972 d:cromo tt:#17181a',  // Rolls-Royce Silver Shadow, 1965 a 1980
   // Los ochenta: compactos de tracción delantera
   'co85 447 173 133 253 f:rect p:.55/.15/0/panal t:ancha peso:2.4 ep:1982',  // Dodge Dart K y Valiant Volaré K, 1982 a 1988
-  'co85 475 173 135 263 f:doblec p:.5/.14/0/panal t:barra peso:1.6 ep:1986 c:.85',  // Dodge Dart E y Dodge 600, 1983 a 1988
+  0,  // retirado d592: Dodge Dart E y Dodge 600, 1983 a 1988; se parecía a d600, Chevrolet Celebrity, 1982 a 1990 (0.92)
   'co85 454 173 134 262 f:doblec p:.4/.17/0/vertical t:vertical peso:1.6 ep:1985 tt:#2a2422',  // Chrysler LeBaron K, 1982 a 1988
   'co85 470 174 134 263 f:doblec p:.36/.2/0/vertical t:barra tt:#e9e3d0 ep:1987 peso:1',  // Chrysler New Yorker, 1983 a 1988
   'co85 441 171 134 246 f:cuadro p:.45/.07/3 t:ancha rr:2.4 cola:.3 c:.55 ep:1989 peso:2.4',  // Chrysler Shadow, 1987 a 1994
@@ -403,7 +403,7 @@ export const CLASICOS = [
   'co85 479 176 137 266 f:doblec p:.55/.13/4/panal t:ancha c:.9 ep:1985 peso:2',  // Chevrolet Celebrity, 1982 a 1990
   'co85 481 176 136 266 f:doblec p:.42/.17/0/vertical t:barra c:.75 ep:1988 peso:1.8',  // Buick Century, 1982 a 1996
   'co85 483 177 137 266 f:doblec p:.44/.13/0/panal t:vertical c:.6 ep:1990 peso:1.8',  // Oldsmobile Cutlass Ciera, 1982 a 1996
-  'co85 462 168 137 257 f:oculto p:.3/.03/0/lisa t:barra c:.55 ep:1989',  // Pontiac Sunbird, 1984 a 1994
+  0,  // retirado d603: Pontiac Sunbird, 1984 a 1994; se parecía a d599, Chevrolet Cavalier, 1988 a 1994 (0.74)
   'us92 469 173 133 263 f:rect p:.36/.06/1/partida t:corrida c:.5 ep:1992 peso:1',  // Pontiac Grand Am, 1992 a 1998
   'us92 488 181 139 273 f:rect p:.5/.07/2 t:barra c:.4 ep:1991 peso:1',  // Chevrolet Lumina, 1990 a 1994
   'us92 478 180 138 269 f:rect p:.12/.05/0/lisa t:ancha c:.2 ep:1988 peso:1.6',  // Ford Taurus, 1986 a 1991
@@ -415,7 +415,7 @@ export const CLASICOS = [
   'cu84 501 180 135 264 f:doblec p:.4/.1/3/panal t:barra c:.1 rr:2.0 cola:.6 peso:.9 ep:1985',  // Ford Thunderbird, 1983 a 1988
   'cu84 489 178 135 264 f:doblec p:.4/.14/0/vertical t:vertical c:.4 rr:1.0 cola:.85 ep:1986 tt:#5b2127',  // Mercury Cougar, 1983 a 1988
   'cu84 488 183 127 256 f:doblec p:.3/.03/0/lisa t:ancha c:.45 rr:3.6 cola:.16 cab:.7 peso:1 aleron w:cinco ep:1987',  // Chevrolet Camaro IROC-Z, 1982 a 1992
-  'cu84 485 184 126 256 f:oculto p:.3/.03/0/lisa t:barra c:.35 rr:3.6 cola:.18 cab:.7 ep:1986 w:negros',  // Pontiac Firebird Trans Am, 1982 a 1992
+  0,  // retirado d614: Pontiac Firebird Trans Am, 1982 a 1992; se parecía a d613, Chevrolet Camaro IROC-Z, 1982 a 1992 (0.85)
   'cu84 444 176 128 246 f:doblec p:.3/.03/0/lisa t:barra c:.35 rr:3 cola:.2 peso:1.3 ep:1987 vd:.94',  // Dodge Daytona y Chrysler Phantom, 1984 a 1993
   'cu84 455 173 133 254 f:doblec p:.5/.14/0/panal t:ancha c:.95 rr:1.4 peso:1 ep:1983',  // Dodge Magnum 400, 1983 a 1985
   'cu84 470 173 129 255 f:oculto p:.6/.08/3 t:barra c:.2 rr:2.2 cola:.55 peso:1.2 ep:1989 dentro',  // Chrysler LeBaron Coupé y Phantom R/T, 1987 a 1993
@@ -504,7 +504,7 @@ export const CLASICOS = [
   'pi75 431 158 155 253 f:doble p:.62/.13/2/marco peso:2.4 ep:1975',  // Datsun 620 Pick Up, 1972 a 1979
   'pi75 438 161 158 253 f:rect p:.62/.14/4/panal peso:2.4 ep:1982 c:.95 d:negra',  // Datsun y Nissan 720 Pick Up, 1980 a 1986
   'pi75 443 165 159 265 f:rect p:.5/.14/2/partida peso:2.4 ep:1989 c:.9 d:negra moldura',  // Nissan Pick Up D21, 1986 a 1993
-  'pi75 436 160 155 260 f:redondo p:.6/.14/2/panal ep:1977 peso:1 c:.8',  // Chevrolet LUV, 1972 a 1980
+  0,  // retirado d699: Chevrolet LUV, 1972 a 1980; se parecía a d696, Datsun 620 Pick Up, 1972 a 1979 (0.64)
   'pi75 437 160 158 258 f:redondo p:.6/.13/3/panal ep:1976 peso:1 c:.65',  // Toyota Hilux, 1972 a 1978
   'pi75 443 169 157 261 f:rect p:.6/.14/3/panal ep:1986 peso:.9 c:.95',  // Toyota Hilux, 1984 a 1988
   'pi75 446 169 161 274 f:rect p:.5/.13/3 ep:1987 peso:1 c:.9 d:negra',  // Ford Ranger, 1983 a 1992

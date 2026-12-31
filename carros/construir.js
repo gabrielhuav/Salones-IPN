@@ -77,6 +77,7 @@ const ESTILOS = {
   s21: ['sedan', {c: .28, pr: 1.8, rr: 2.3, cola: .32, f: 'delgado', p: [.56, .24, 4, 'panal'], t: 'barra', w: 'multi', ep: 2021}],
   h05: ['hatch', {c: .25, f: 'gota', p: [.42, .13, 1, 'partida'], t: 'vertical', w: 'cinco', ep: 2005}],
   h15: ['hatch', {c: .25, f: 'rasgado', p: [.44, .2, 2, 'panal'], t: 'gota', w: 'multi', ep: 2015}],
+  vagon05: ['vagon', {c: .3, f: 'cuadro', p: [.44, .14, 2], t: 'vertical', w: 'cinco', x: 'barras', ep: 2006}],
   u04: ['suv', {c: .5, f: 'cuadro', p: [.46, .18, 2, 'marco'], t: 'vertical', w: 'cinco', x: 'barras', ep: 2004}],
   u13: ['suv', {c: .3, f: 'rasgado', p: [.46, .2, 2, 'marco'], t: 'ele', w: 'cinco', x: 'barras', ep: 2013}],
   u22: ['suv', {c: .35, f: 'partido', p: [.6, .28, 4, 'panal'], t: 'barra', w: 'negros', x: 'barras', ep: 2022}],
@@ -87,6 +88,9 @@ const ESTILOS = {
   p20: ['pickup', {c: .5, f: 'partido', p: [.56, .34, 3, 'marco'], t: 'vertical', w: 'multi', ep: 2020}],
   v05: ['van', {c: .5, f: 'cuadro', p: [.44, .15, 2], t: 'vertical', w: 'tapon', d: N, ep: 2005}],
 };
+
+/** Claves de modernos-dibujo.js que puede llevar un renglón. */
+const RASGOS = ['d', 'lin', 'clad', 'antena', 'quemacocos', 'nervios', 'estribo', 'tapa', 'rollbar', 'camper', 'pl'];
 
 const r3 = v => +v.toFixed(3);
 /** Convierte los números de un diseño en contorno, cabina, puertas y ejes. */
@@ -108,7 +112,7 @@ export function construir([nombre, clase, ...resto], base0 = CLASES[clase]) {
   if (x.has('hardtop')) postes = [];
   const extra = {}; for (const k of ['cromada', 'abierto', 'faldillas', 'hardtop', 'dentro', 'oculto']) if (x.has(k)) extra[k] = true; for (const [k, v] of [['aleta', o.aleta], ['techoTono', o.tt], ['bitono', o.bi], ['madera', o.ma], ['franjas', o.fr], ['epoca', o.ep], ['moderno', o.moderno], ['canastilla', x.has('canastilla') || undefined]]) if (v !== undefined) extra[k] = v;
   return {nombre, clase, base: o.base, largo: o.L, ancho: o.W, alto: o.H, rueda: o.r, ejes: [r3(eT), r3(eD)], claro: o.cl, perfil, cabina: [cb, ct, cf, cp].map(r3), postes: postes.filter(p => p > cb + .15 && p < cp - .15).map(r3), puertas: puertas.map(r3), cuadrado: o.c,
-    faro: o.f, parrilla: [gw, gh, nb], rejilla: estilo, trasera: o.t, rines: o.w, defensa: o.d, faldon: !!o.faldon || x.has('faldon'), punta: o.punta, tumba: o.tumba, techoCae: o.techoCae, pilar: o.pilar, flotante: !!o.flotante, niebla: o.niebla, colaCurva: o.colaCurva, salpicaderas: !!o.salpicaderas, barras: x.has('barras'), moldura: x.has('moldura'), aleron: x.has('aleron'), toma: x.has('toma'), techoNegro: x.has('techo'), refaccion: x.has('refaccion'), ...(pick ? {caja: [r3(caja1), r3(cb - .12)]} : {}), ...(x.has('carga') ? {ciego: r3(zf - .95)} : {}), peso: o.peso, ...extra};
+    faro: o.f, parrilla: [gw, gh, nb], rejilla: estilo, trasera: o.t, rines: o.w, defensa: o.d, faldon: !!o.faldon || x.has('faldon'), punta: o.punta, tumba: o.tumba, techoCae: o.techoCae, pilar: o.pilar, flotante: !!o.flotante, niebla: o.niebla, colaCurva: o.colaCurva, salpicaderas: !!o.salpicaderas, barras: x.has('barras'), moldura: x.has('moldura'), aleron: x.has('aleron'), toma: x.has('toma'), techoNegro: x.has('techo'), refaccion: x.has('refaccion'), ...(pick ? {caja: [r3(caja1), r3(cb - .12)]} : {}), ...(x.has('carga') ? {ciego: r3(zf - .95)} : {}), peso: o.peso, ...extra, ...(o.rasgos ? {rasgos: o.rasgos} : {})};
 }
 
 /** Autos de los años veinte a los cincuenta con salpicaderas separadas (antiguos-dibujo.js). cofre: del radiador al parabrisas; wr: semiancho del radiador; yh: alto del cofre; yb: base de los cristales. */
@@ -136,3 +140,22 @@ export function desdeRenglon(texto, numero) {
   o.peso ??= ep < 1960 ? .5 : ep < 1975 ? .8 : ep < 1990 ? 1 : 1.2; return construir([nombrar(clase, ep), clase, medidas, o], base);
 }
 export const estiloDe = texto => texto.trim().split(/\s+/)[0];
+
+/**
+ * Auto definido por lo que se ve en sus fotos (autos-modernos.js): «clase largo ancho alto entre-ejes(cm) clave:valor marca marca».
+ * s: silueta de perfil, nariz/parabrisas/techo adelante/techo atrás/medallón/cola. Cada punto es recorrido.altura en % del largo (desde la punta) y del alto; nariz y cola sólo llevan altura.
+ * m altura de la cintura a la mitad (%) · vd voladizo delantero · r radio de rueda · cl altura libre · pf y pt qué tan curvas son en planta la punta y la cola (cm) · c 0 redondo … 1 recto · kc forma del cofre
+ * v poste trasero (cm) · w rines · d piezas del frente y la cola (modernos-dibujo.js) · pl altura de las placas, frente.cola (%). Marcas: dos, tres, hardtop, flotante, techo, barras, abierto, aleron, refaccion, moldura, cromo, negra, y las de RASGOS.
+ */
+export function desdeFoto(texto, numero) {
+  const [clase, L, W, H, b, ...resto] = texto.trim().split(/\s+/), o = {}, x = new Set(); for (const t of resto) { const i = t.indexOf(':'); if (i < 0) x.add(t); else { const v = t.slice(i + 1); o[t.slice(0, i)] = NUMERO.test(v) ? +v : v; } }
+  const base = CLASES[clase], [l, a, h, w] = [L, W, H, b].map(v => v / 100), M = l / 2, cm = (k, d) => (o[k] ?? d) / 100, r = cm('r', base.r * 100), cl = cm('cl', base.cl * 100), eD = M - cm('vd', 88), eT = eD - w, arco = r * 1.17, [n, pA, pB, pD, pE, f] = o.s.split('/').map(p => p.split('.').map(Number)), Z = q => M - q / 100 * l, Yh = y => y / 100 * h;
+  const cp = Z(pA[0]), cf = Z(pB[0]), ct = Z(pD[0]), cb = Z(pE[0]), yA = Yh(pA[1]), yE = Yh(pE[1]), yN = Yh(n[0]), yT = Yh(f[0]), kc = o.kc ?? 2.2, red = o.c ?? .22, larg = M - cp, pick = clase === 'pickup', hueco = cb < -M + .3;
+  const cofre = [.25, .5, .72, .87, .95].map(t => [cp + larg * t, yA - (yA - yN) * t ** kc - (o.chata ? 0 : .035 * (1 - red) * Math.max(0, (t - .8) / .2) ** 2)]), cola = hueco && !pick ? [[-M, yT - .06], [-M + .05, yT]] : [[-M, yT - .05 - .06 * (1 - red)], [-M + .05, yT - .012], [-M + .16, yT]];
+  const perfil = [...cola, ...(cb > -M + .2 ? [[cb, yE], ...(pick ? [[cb - .06, yT]] : [])] : []), [(cb + cp) / 2, o.m ? Yh(o.m) : (yA + yE) / 2], [cp, yA], ...cofre, [M, yN - .02]].map(p => p.map(r3)).sort((p, q) => p[0] - q[0]);
+  const dos = x.has('dos'), sencilla = x.has('sencilla'), zf = Math.min(cp - .3, eD - arco - .05), piso = zf - (w > 2.8 ? 1.06 : .98); let puertas, postes; if (x.has('carga')) { puertas = [zf - .95, zf]; postes = [zf - .95]; } else if (dos || sencilla) { const p = Math.max(sencilla ? cb + .12 : eT + arco + .1, zf - (sencilla ? 1.0 : 1.25)); puertas = [p, zf]; postes = sencilla ? [] : [p]; } else { const q = Math.max(eT + arco * .55, piso - .88, pick ? cb + .06 : -9); puertas = [q, piso, zf]; postes = x.has('tres') ? [q - .04, piso] : [piso]; if (clase === 'van') postes = x.has('tres') ? [q, piso, zf - .06] : [piso]; } if (x.has('hardtop')) postes = [];
+  const rasgos = {}; for (const k of RASGOS) if (o[k] !== undefined) rasgos[k] = o[k]; else if (x.has(k)) rasgos[k] = true; const si = (k, v = true) => x.has(k) ? {[k]: v} : {}, ep = o.ep ?? 2015;
+  return {nombre: `${x.has('abierto') ? 'Convertible' : TIPOS[clase]} de ${ep} · ${numero}`, clase, base: base.base, largo: l, ancho: a, alto: h, rueda: r, ejes: [r3(eT), r3(eD)], claro: cl, perfil, cabina: [cb, ct, cf, cp].map(r3), postes: postes.filter(p => p > cb + .15 && p < cp - .15).map(r3), puertas: puertas.map(r3), cuadrado: red, foto: true,
+    faro: 'nada', parrilla: [.4, .02, 0], rejilla: 'lisa', trasera: o.t ?? 'nada', rines: o.w ?? 'cinco', defensa: x.has('cromo') ? K : x.has('negra') ? N : undefined, faldon: x.has('faldon') || !!o.clad, punta: cm('pf', 34), colaCurva: cm('pt', 24), tumba: o.tumba ? o.tumba / 100 : undefined, techoCae: r3(h - Yh(pD[1])), pilar: o.v ? o.v / 100 : undefined, flotante: x.has('flotante'), niebla: false, salpicaderas: x.has('salpicaderas'), barras: x.has('barras'), moldura: x.has('moldura'), aleron: x.has('aleron'), techoNegro: x.has('techo'), refaccion: x.has('refaccion'), peso: o.peso ?? 1, epoca: ep, moderno: ep >= 1998,
+    ...(o.tt ? {techoTono: o.tt} : {}), ...(o.bi ? {bitono: o.bi} : {}), ...(o.fr ? {franjas: o.fr} : {}), ...(o.ma ? {madera: o.ma} : {}), ...(o.aleta ? {aleta: o.aleta / 100} : {}), ...si('abierto'), ...si('cromada'), ...si('canastilla'), ...(pick ? {caja: [r3(-M + .13), r3(cb - .12)]} : {}), ...(x.has('carga') ? {ciego: r3(zf - .95)} : {}), rasgos};
+}
