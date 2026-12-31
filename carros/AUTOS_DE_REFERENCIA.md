@@ -1,10 +1,10 @@
 # En qué vehículo real se inspira cada diseño
 
-Son **1025 diseños**, cada uno de un vehículo distinto (otra marca, otro modelo, otra generación u otra carrocería; cambiar de color no cuenta). Es sólo una nota de trabajo: las formas son propias, hechas con medidas y proporciones generales, y en el mapa no aparece ninguna marca, emblema ni nombre comercial.
+Son **1053 diseños**, cada uno de un vehículo distinto (otra marca, otro modelo, otra generación u otra carrocería; cambiar de color no cuenta). Es sólo una nota de trabajo: las formas son propias, hechas con medidas y proporciones generales, y en el mapa no aparece ninguna marca, emblema ni nombre comercial.
 
 Esta lista sale de los comentarios del código con `node carros/referencias.mjs`; no la edites a mano. «probable» marca los 20 casos en que no se pudo confirmar la versión, la carrocería o los años: d470, d656, d716, v01, v02, v17, v25, v54, v55, v57, v59, v60, v63, v71, v84, v85, v92, v125, v154, v183. Medidas y años son aproximados en todos.
 
-## Dibujados viendo fotos reales (59)
+## Dibujados viendo fotos reales (87)
 
 Las fotos sólo se miraron para sacar rasgos (silueta, faros, parrilla, calaveras): no se calcaron ni están en el proyecto.
 
@@ -69,6 +69,34 @@ Las fotos sólo se miraron para sacar rasgos (silueta, faros, parrilla, calavera
 | d868 | Camioneta de 2006 · 868 | Pontiac Torrent | 2006 a 2009 | [foto](https://commons.wikimedia.org/wiki/File:2007_Pontiac_Torrent,_Front_Left,_09-25-2020.jpg), [foto](https://commons.wikimedia.org/wiki/File:2008_Pontiac_Torrent_AWD_Podium_Edition_in_Granite_Metallic,_Rear_Right,_07-17-2022.jpg) |
 | d869 | Camioneta de 2002 · 869 | Saturn Vue | 2002 a 2007 | [foto](https://commons.wikimedia.org/wiki/File:2005_Saturn_Vue_AWD_V6,_Front_left,_01-24-2026.jpg), [foto](https://commons.wikimedia.org/wiki/File:2006_Saturn_Vue_in_Cypress_Green,_rear_left,_12-13-2026.jpg) |
 | d870 | Sedán de 2000 · 870 | Mercury Sable | 2000 a 2005 | [foto](https://commons.wikimedia.org/wiki/File:2004_Mercury_Sable_LS_Premium_in_Merlot_Red_Metallic,_front_right,_07-10-2026.jpg), [foto](https://commons.wikimedia.org/wiki/File:2004_Mercury_Sable_LS_Premium,_Rear_Right,_07-22-2021.jpg) |
+| d871 | Auto de cinco puertas de 2012 · 871 | Nissan March Active | 2015 a 2024 (y March, desde 2011) | [foto](https://commons.wikimedia.org/wiki/File:Nissan_Micra_%28K13%29_%E2%80%93_Frontansicht,_2._April_2011,_D%C3%BCsseldorf.jpg), [foto](https://commons.wikimedia.org/wiki/File:Nissan_MARCH_12S_%28K13%29_rear.JPG) |
+| d872 | Pickup de 2004 · 872 | Nissan Titan | 2004 a 2015 | [foto](https://commons.wikimedia.org/wiki/File:2012_Nissan_Titan_SV_4X4,_Front_Left,_03-09-2021.jpg) |
+| d873 | Pickup de 2017 · 873 | Nissan Titan | desde 2016 | [foto](https://commons.wikimedia.org/wiki/File:2021_Nissan_Titan_Pro-4X,_front_4.29.21.jpg), [foto](https://commons.wikimedia.org/wiki/File:2021_Nissan_Titan_Pro-4X,_rear_4.5.23.jpg) |
+| d874 | Auto de cinco puertas de 2006 · 874 | Volkswagen CrossFox | 2006 a 2015 | [foto](https://commons.wikimedia.org/wiki/File:Volkswagen_CrossFox_2008_%2843631857365%29.jpg), [foto](https://commons.wikimedia.org/wiki/File:2010-2014_Volkswagen_CrossFox_1.6_Trendline_%281st_facelift%29.jpg) |
+| d875 | Vagoneta de 2008 · 875 | Volkswagen SportVan | 2007 a 2014 | [foto](https://commons.wikimedia.org/wiki/File:Volkswagen_Suran_1.6_Highline_2011_%2814422254194%29.jpg), [foto](https://commons.wikimedia.org/wiki/File:Volkswagen_Suran_2010_-_blue_side.jpg) |
+| d876 | Cupé de 1998 · 876 | Volkswagen New Beetle | 1998 a 2010 | [foto](https://commons.wikimedia.org/wiki/File:2003_Volkswagen_New_Beetle_GL_Hatchback_in_Reflex_Silver,_Front_Right,_12-11-2022.jpg), [foto](https://commons.wikimedia.org/wiki/File:2006_Volkswagen_New_Beetle_2.5_PZEV_Cabriolet_in_Aquarius_Blue,_rear_left,_07-04-2026.jpg) |
+| d877 | Auto de cinco puertas de 2011 · 877 | Dodge i10 | 2011 a 2014 (hermano del i10 mundial) | [foto](https://commons.wikimedia.org/wiki/File:%2712_Dodge_i10_--_Front.JPG), [foto](https://commons.wikimedia.org/wiki/File:%2712_Dodge_i10_--_Rear.JPG) |
+| d878 | Sedán de 2008 · 878 | Dodge Avenger | 2008 a 2014 | [foto](https://commons.wikimedia.org/wiki/File:2010_Dodge_Avenger_SE_in_Brilliant_Black_Crystal_Pearlcoat,_front_right,_2024-11-14.jpg), [foto](https://commons.wikimedia.org/wiki/File:2010_Dodge_Avenger_SXT,_Rear_Left,_09-30-2020.jpg) |
+| d879 | Auto de cinco puertas de 2007 · 879 | Dodge Caliber | 2007 a 2012 | [foto](https://commons.wikimedia.org/wiki/File:2008_Dodge_Caliber_SXT_in_Bright_Silver_Metallic,_Front_Right,_03-09-2023.jpg), [foto](https://commons.wikimedia.org/wiki/File:2007_Dodge_Caliber_RT_in_black,_rear_left.jpg) |
+| d880 | Sedán de 2013 · 880 | Dodge Dart | 2013 a 2016 | [foto](https://commons.wikimedia.org/wiki/File:2014_Dodge_Dart_SXT_in_Billet_Metallic,_front_right,_2025-04-25.jpg) |
+| d881 | Camioneta de 2004 · 881 | Dodge Durango | 2004 a 2009 | [foto](https://commons.wikimedia.org/wiki/File:2006_Dodge_Durango_SLT_4WD_in_Bright_Silver_Metallic_Clearcoat,_front_left,_05-20-2022.jpg), [foto](https://commons.wikimedia.org/wiki/File:2006_Dodge_Durango_SLT_4WD_in_Bright_Silver_Metallic_Clearcoat,_rear_left,_05-20-2022.jpg) |
+| d882 | Camioneta de 2011 · 882 | Dodge Durango | desde 2011 | [foto](https://commons.wikimedia.org/wiki/File:2021_Dodge_Durango_SXT_Blacktop_Package_in_Destroyer_Grey,_front_right,_2026-05-24.jpg) |
+| d883 | Minivan de 2001 · 883 | Chrysler Voyager y Town & Country cortas | 2001 a 2007 | [foto](https://commons.wikimedia.org/wiki/File:2006_Chrysler_Town_&_Country_%28short-wheelbase%29,_front_right,_02-21-2026.jpg), [foto](https://commons.wikimedia.org/wiki/File:2006_Chrysler_Town_&_Country_%28short-wheelbase%29,_rear_right,_03-27-2023.jpg) |
+| d884 | Minivan de 2008 · 884 | Chrysler Town & Country | 2008 a 2016 | [foto](https://commons.wikimedia.org/wiki/File:2010_Chrysler_Town_&_Country_Touring,_front_right,_03-24-2023.jpg) |
+| d885 | Sedán de 1995 · 885 | Chrysler Cirrus | 1995 a 2000 | [foto](https://commons.wikimedia.org/wiki/File:1995-1998_Chrysler_Cirrus.jpg) |
+| d886 | Sedán de 2003 · 886 | Chrysler Sebring | 2001 a 2006 | [foto](https://commons.wikimedia.org/wiki/File:2006_Chrysler_Sebring_TSi,_front_left,_04-25-2023.jpg), [foto](https://commons.wikimedia.org/wiki/File:2005_Chrysler_Sebring_Touring,_Rear_Right,_09-07-2020.jpg) |
+| d887 | Sedán de 2005 · 887 | Chrysler 300 | 2005 a 2010 | [foto](https://commons.wikimedia.org/wiki/File:2006_Chrysler_300_in_Silver_Steel_Metallic,_front_right,_12-13-2026.jpg), [foto](https://commons.wikimedia.org/wiki/File:2006_Chrysler_300_in_Silver_Steel_Metallic,_rear_right,_12-13-2026.jpg) |
+| d888 | Sedán de 2011 · 888 | Chrysler 300 | 2011 a 2023 | [foto](https://commons.wikimedia.org/wiki/File:2013_Chrysler_300C,_front_right,_07-13-2024.jpg) |
+| d889 | Auto de cinco puertas de 2001 · 889 | Chrysler PT Cruiser | 2001 a 2010 | [foto](https://commons.wikimedia.org/wiki/File:2010_Chrysler_PT_Cruiser,_Front_Left,_08-28-2020.jpg), [foto](https://commons.wikimedia.org/wiki/File:2008_Chrysler_PT_Cruiser_LX,_rear_left,_08-07-2022.jpg) |
+| d890 | Pickup de 2010 · 890 | RAM 2500 | 2010 a 2018 | [foto](https://commons.wikimedia.org/wiki/File:2015_RAM_2500_Heavy-Duty_Mega_Cab_Power_Wagon_Laramie_in_Deep_Cherry_Red_Crystal_Pearl_%28Belterra%29,_Front_Left,_04-05-2023.jpg) |
+| d891 | Pickup de 2019 · 891 | RAM 4000 chasis con redilas | desde 2019 | [foto](https://commons.wikimedia.org/wiki/File:2023_Ram_3500_Tradesman_Crew_Cab_chassis_cab_car_hauler.jpg) |
+| d892 | Camioneta cerrada de 2014 · 892 | RAM ProMaster | desde 2014 | [foto](https://commons.wikimedia.org/wiki/File:2023_Ram_ProMaster_2500_Cargo_Van_High_Roof_159_in._WB_in_Bright_White,_front_left,_2026-05-09.jpg), [foto](https://commons.wikimedia.org/wiki/File:2017_Ram_ProMaster_1500_136_WB_cargo_van,_rear_left,_05-25-2025.jpg) |
+| d893 | Camioneta cerrada de 2014 · 893 | RAM ProMaster Rapid | desde 2015 (hermana de la Fiorino) | [foto](https://commons.wikimedia.org/wiki/File:Ram_ProMaster_Rapid.jpg), [foto](https://commons.wikimedia.org/wiki/File:Fiat_Fiorino_1.4_ELX_2014_%2820890089331%29.jpg) |
+| d894 | Camioneta de 2007 · 894 | Jeep Patriot | 2007 a 2016 | [foto](https://commons.wikimedia.org/wiki/File:2015_Jeep_Patriot,_Front_Right,_06-22-2021.jpg), [foto](https://commons.wikimedia.org/wiki/File:2010_Jeep_Patriot_in_Bright_Silver_Metallic_Clearcoat,_rear_left,_10-11-2025.jpg) |
+| d895 | Camioneta de 2002 · 895 | Jeep Liberty | 2002 a 2007 | [foto](https://commons.wikimedia.org/wiki/File:2005_Jeep_Liberty_Rocky_Mountain_Edition_in_Bright_Silver,_Front_Left,_12-08-2022.jpg), [foto](https://commons.wikimedia.org/wiki/File:2002_Jeep_Liberty_Renegade,_front_right,_03-23-2025.jpg) |
+| d896 | Camioneta de 2008 · 896 | Jeep Liberty | 2008 a 2012 | [foto](https://commons.wikimedia.org/wiki/File:2008_Jeep_Liberty_Sport_in_Red_Rock_Crystal_Pearlcoat,_front_left,_2020-10-24.jpg) |
+| d897 | Camioneta de 2019 · 897 | Infiniti QX50 | desde 2019 | [foto](https://commons.wikimedia.org/wiki/File:2019_Infiniti_QX50_AWD,_front_8.25.19.jpg), [foto](https://commons.wikimedia.org/wiki/File:2019_Infiniti_QX50_Pure_AWD_in_Lunar_White,_rear_right.jpg) |
+| d898 | Camioneta de 2013 · 898 | Infiniti QX60 | 2013 a 2020 | [foto](https://commons.wikimedia.org/wiki/File:2018_Infiniti_QX60_in_Hermosa_Blue,_front_left.jpg), [foto](https://commons.wikimedia.org/wiki/File:2018_Infiniti_QX60_in_Hermosa_Blue,_rear_left.jpg) |
 
 ## Autos y camionetas que ya estaban (220)
 
@@ -1100,7 +1128,7 @@ Las fotos sólo se miraron para sacar rasgos (silueta, faros, parrilla, calavera
 | v188 | Cama baja con excavadora | Kenworth C500 con cama baja | 1980 a 2020 |
 | v189 | Tráiler liso de caja larga | Kenworth T660 | 2007 a 2017 |
 
-## Los más vistos en México: qué diseño cubre cada lugar (227 de 399)
+## Los más vistos en México: qué diseño cubre cada lugar (246 de 399)
 
 Listas de Gabriel del 30 de diciembre de 2026 (lugares 1 a 400; el 100 no venía). El orden manda en el tráfico. «falta» se dibuja en una fase siguiente.
 
@@ -1110,7 +1138,7 @@ Listas de Gabriel del 30 de diciembre de 2026 (lugares 1 a 400; el 100 no venía
 | 2 | Nissan Tsuru: d001, d120, d553 |
 | 3 | Chevrolet Aveo: d015, d121 |
 | 4 | Nissan NP300 o Frontier: d096, d097, d207 |
-| 5 | Nissan March: d052 |
+| 5 | Nissan March: d052, d871 |
 | 6 | Volkswagen Jetta: d004, d005, d007, d008, d112 |
 | 7 | Kia Rio: d026, d808 |
 | 8 | Kia K3: d809 |
@@ -1232,9 +1260,9 @@ Listas de Gabriel del 30 de diciembre de 2026 (lugares 1 a 400; el 100 no venía
 | 125 | Nissan Murano: d169, d801 |
 | 126 | Nissan Juke: d063 |
 | 127 | Nissan Note: d061 |
-| 128 | Nissan March Active: **falta**; Nissan V-Drive: d013 |
+| 128 | Nissan March Active: d871; Nissan V-Drive: d013 |
 | 129 | Nissan Magnite: d083 |
-| 130 | Nissan Titan: **falta** |
+| 130 | Nissan Titan: d872, d873 |
 | 131 | Volkswagen Bora: d006, d085 |
 | 132 | Volkswagen Clásico: d005 |
 | 133 | Volkswagen Caribe: d156 |
@@ -1243,10 +1271,10 @@ Listas de Gabriel del 30 de diciembre de 2026 (lugares 1 a 400; el 100 no venía
 | 136 | Volkswagen Eurovan: d217; Volkswagen Transporter: d218 |
 | 137 | Volkswagen Caddy: d707 |
 | 138 | Volkswagen Saveiro: d205 |
-| 139 | Volkswagen CrossFox: **falta** |
+| 139 | Volkswagen CrossFox: d874 |
 | 140 | Volkswagen Lupo: d153 |
-| 141 | Volkswagen SportVan: **falta** |
-| 142 | Volkswagen Beetle: d198; Volkswagen New Beetle: **falta** |
+| 141 | Volkswagen SportVan: d875 |
+| 142 | Volkswagen Beetle: d198; Volkswagen New Beetle: d876 |
 | 143 | Volkswagen Passat: d111, d565, d753, d754 |
 | 144 | Volkswagen Touareg: d168 |
 | 145 | Volkswagen Amarok: d206 |
@@ -1263,17 +1291,17 @@ Listas de Gabriel del 30 de diciembre de 2026 (lugares 1 a 400; el 100 no venía
 | 156 | Dodge Stratus: d732, d733, d734 |
 | 157 | Dodge Neon: d730, d731 |
 | 158 | Dodge Atos: d161 |
-| 159 | Dodge i10: **falta** |
-| 160 | Dodge Avenger: **falta** |
-| 161 | Dodge Caliber: **falta** |
-| 162 | Dodge Dart: **falta** |
-| 163 | Dodge Durango: **falta** |
-| 164 | Dodge Grand Caravan: d091; Chrysler Voyager: d093; Chrysler Town: **falta** |
-| 165 | Chrysler Cirrus: **falta**; Chrysler Sebring: **falta** |
-| 166 | Chrysler PT Cruiser: **falta** |
-| 167 | Chrysler 300: **falta** |
-| 168 | RAM 1500: d102; RAM 2500: **falta**; RAM 4000: **falta** |
-| 169 | RAM ProMaster: **falta**; RAM ProMaster Rapid: **falta** |
+| 159 | Dodge i10: d877 |
+| 160 | Dodge Avenger: d878 |
+| 161 | Dodge Caliber: d879 |
+| 162 | Dodge Dart: d880 |
+| 163 | Dodge Durango: d881, d882 |
+| 164 | Dodge Grand Caravan: d091; Chrysler Voyager: d093, d883; Chrysler Town: d884 |
+| 165 | Chrysler Cirrus: d885; Chrysler Sebring: d886 |
+| 166 | Chrysler PT Cruiser: d889 |
+| 167 | Chrysler 300: d887, d888 |
+| 168 | RAM 1500: d102; RAM 2500: d890; RAM 4000: d891 |
+| 169 | RAM ProMaster: d892, d893; RAM ProMaster Rapid: d893 |
 | 170 | Honda Fit: d053 |
 | 171 | Honda Pilot: d187 |
 | 172 | Honda Ridgeline: **falta** |
@@ -1325,8 +1353,8 @@ Listas de Gabriel del 30 de diciembre de 2026 (lugares 1 a 400; el 100 no venía
 | 218 | Mitsubishi Outlander: d779 |
 | 219 | Mitsubishi ASX: d778 |
 | 220 | Mitsubishi Montero: **falta**; Mitsubishi Montero Sport: **falta** |
-| 221 | Jeep Patriot: **falta** |
-| 222 | Jeep Liberty: **falta** |
+| 221 | Jeep Patriot: d894 |
+| 222 | Jeep Liberty: d895, d896 |
 | 223 | Jeep Grand Cherokee: d078 |
 | 224 | Jeep Wrangler: d077, d648 |
 | 225 | GMC Sierra: d846, d847 |
@@ -1349,7 +1377,7 @@ Listas de Gabriel del 30 de diciembre de 2026 (lugares 1 a 400; el 100 no venía
 | 242 | MINI Cooper: d050 |
 | 243 | Volvo XC40: **falta**; Volvo XC60: **falta** |
 | 244 | Acura RDX: **falta**; Acura MDX: **falta** |
-| 245 | Infiniti QX50: **falta**; Infiniti QX60: **falta** |
+| 245 | Infiniti QX50: d897; Infiniti QX60: d898 |
 | 246 | Lincoln MKZ: d863; Lincoln Corsair: d864; Lincoln Navigator: d865 |
 | 247 | Cadillac Escalade: d858 |
 | 248 | Subaru Crosstrek: **falta** |
