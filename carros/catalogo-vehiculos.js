@@ -1,9 +1,13 @@
-// catalogo-vehiculos.js · 30 diseños propios de micros, autobuses, motos, camiones de carga y tráileres para el tráfico de ESCOM. Sin three: lo usan el dibujo, el tráfico y las pruebas.
+// catalogo-vehiculos.js · Micros, trolebuses, autobuses, motos, camiones de carga y tráileres: los 30 primeros están aquí y los demás en vehiculos-pasaje.js, vehiculos-motos.js y vehiculos-carga.js. Sin three: lo usan el dibujo, el tráfico y las pruebas.
 // El comentario al final de cada diseño dice en qué vehículo real se inspira (sólo como nota; la lista completa está en AUTOS_DE_REFERENCIA.md). En el mapa van sin marca, emblema, nombre de empresa, placa ni número.
 //
 // Medidas aproximadas en metros. L largo, W ancho, H alto, r radio de rueda. ejes: distancia de cada eje a la punta delantera; doble: ejes de llanta doble.
 // Los tráileres son dos piezas articuladas: tractor (L) y remolque ({L, …}), que se enganchan sobre los ejes traseros del tractor.
-import {CATALOGO, MEZCLA_AVENIDA, tipoAlAzar} from 'catalogo-carros';
+import {CATALOGO, MEZCLA, MEZCLA_AVENIDA, tipoAlAzar} from './catalogo-carros.js';
+import {AJUSTES, escoger} from './flotilla.js';
+import {PASAJE as DE_PASAJE} from './vehiculos-pasaje.js';
+import {MOTOS_NUEVAS} from './vehiculos-motos.js';
+import {CARGA} from './vehiculos-carga.js';
 
 const VERDE = '#1f7a4a', CLARO = '#5fae3e', BLANCO = '#f2f2ee', PLATA = '#b9bec1', NEGRO = '#1b1d1f', CREMA = '#e8dfc6';
 /** [nombre, clase, forma]. */
@@ -44,30 +48,36 @@ const DISENOS = [
   ['Tráiler de tanque', 'trailer', {L: 7.7, W: 2.5, H: 3.1, r: .52, ejes: [1.3, 5.75, 7.05], cabina: 'trompuda', cofre: 1.6, integrada: true, dormitorio: 1.2, alto: 3.5, parrilla: 'malla', remolque: {L: 12.8, H: 3.55, tipo: 'tanque', tono: '#c9ced1'}, peso: 1.6}],   // Kenworth T680, desde 2012
   ['Tráiler chato de plataforma', 'trailer', {L: 6.1, W: 2.5, H: 3.7, r: .52, ejes: [1.4, 4.95], cabina: 'chata', dormitorio: 0, parrilla: 'barras', remolque: {L: 13.0, H: 2.7, tipo: 'plataforma'}, peso: 1.2}],   // Scania Serie R, desde 2004
 ];
-export const VEHICULOS = Object.fromEntries(DISENOS.map(([nombre, clase, f], n) => {
+export const VEHICULOS = Object.fromEntries([...DISENOS, ...DE_PASAJE, ...MOTOS_NUEVAS, ...CARGA].map(([nombre, clase, f], n) => {
   const e = {nombre, clase, ancho: f.W ?? .78, ...f, largo: f.L}; let partes = [[0, f.L]];
   if (f.remolque) { // La quinta rueda va entre los ejes traseros del tractor; el remolque la monta con el perno a 0,95 m de su frente.
     const ej = f.ejes.slice(1), quinta = ej.reduce((a, b) => a + b, 0) / ej.length, total = quinta - .95 + f.remolque.L, r3 = v => +v.toFixed(3); e.quinta = quinta; e.largo = r3(total); partes = [[r3(total / 2 - f.L / 2), f.L], [r3(-total / 2 + f.remolque.L / 2), f.remolque.L]]; }
   /** Piezas de adelante a atrás: [centro respecto al del vehículo, largo]. */
-  return ['v' + String(n + 1).padStart(2, '0'), {...e, partes}];
+  if (n >= DISENOS.length) e.nuevo = true; return ['v' + String(n + 1).padStart(2, '0'), {...e, partes}];
 }));
 export const esMoto = t => VEHICULOS[t]?.clase === 'moto';
-/** Carga y tráileres: sólo circulan por el Eje Central, la avenida del Metro Politécnico. */
+/** Carga y tráileres: sólo circulan de frente por la avenida grande (via 'central'). */
 export const esPesado = t => VEHICULOS[t]?.clase === 'carga' || VEHICULOS[t]?.clase === 'trailer';
+/** Articulados, trolebuses, dos pisos y foráneos: también sólo por la avenida grande. */
+export const soloCentral = t => esPesado(t) || ((e) => !!(e?.solo || e?.trole || e?.foraneo))(VEHICULOS[t]);
 
-const lista = (filtro, peso = e => e.peso) => { const l = Object.entries(VEHICULOS).filter(([, e]) => filtro(e)).map(([id, e]) => [id, peso(e)]), s = l.reduce((t, p) => t + p[1], 0); return l.map(([id, p]) => [id, p / s]); };
-const PESADOS = lista(e => e.clase === 'carga' || e.clase === 'trailer'), URBANOS = lista(e => e.clase === 'micro' || (e.clase === 'autobus' && !e.foraneo)), PASAJE = lista(e => e.clase === 'micro' || e.clase === 'autobus');
-export const MOTOS = lista(e => e.clase === 'moto');
+// Lo que circula en esta visita: un grupo de cada clase (flotilla.js). Los dos micros de las fotos de Gabriel, v01 y v02, siempre están.
+const grupo = (filtro, n, sal, fijos = []) => { const l = Object.entries(VEHICULOS).filter(([id, e]) => filtro(e, id)).map(([id, e]) => [id, e.peso]), de = l.filter(p => fijos.includes(p[0])), r = [...de, ...escoger(l.filter(p => !fijos.includes(p[0])), n - de.length, sal)], s = r.reduce((t, p) => t + p[1], 0); return r.map(([id, p]) => [id, p / s]); };
+const pasajero = e => e.clase === 'micro' || e.clase === 'autobus', nm = Math.max(1, Math.round(AJUSTES.pesados * .35)), junta = (a, pa, b) => [...a.map(([id, p]) => [id, p * pa]), ...b.map(([id, p]) => [id, p * (1 - pa)])];
+const URBANOS = grupo((e, id) => pasajero(e) && !soloCentral(id), Math.ceil(AJUSTES.pasaje * .55), 11, ['v01', 'v02']), PASAJE = junta(URBANOS, .6, grupo((e, id) => pasajero(e) && soloCentral(id), Math.floor(AJUSTES.pasaje * .45), 12)), PESADOS = junta(grupo(e => e.clase === 'carga', AJUSTES.pesados - nm, 13), .66, grupo(e => e.clase === 'trailer', nm, 14));
+export const MOTOS = grupo(e => e.clase === 'moto', AJUSTES.motos, 15);
 export const motoAlAzar = u => tipoAlAzar(u, MOTOS);
-/** Qué circula por cada vía. `u` va de 0 a 1. central: Eje Central; avenida: Bátiz; calle: las demás, sólo con autos. */
+/** Qué circula por cada vía. `u` va de 0 a 1. central: la avenida grande, de frente; avenida: la calle principal, de frente; calle: las vueltas y el campus, sólo con autos. */
 export function tipoEnVia(u, via) {
   if (via === 'central') return u < .16 ? tipoAlAzar(u / .16, PESADOS) : u < .3 ? tipoAlAzar((u - .16) / .14, PASAJE) : tipoAlAzar((u - .3) / .7, MEZCLA_AVENIDA);
   if (via === 'avenida') return u < .08 ? tipoAlAzar(u / .08, URBANOS) : tipoAlAzar((u - .08) / .92, MEZCLA_AVENIDA);
   return tipoAlAzar(u, MEZCLA_AVENIDA);
 }
+/** Todo lo que puede salir en esta visita. */
+export const enUso = () => [...new Set([...MEZCLA, ...MEZCLA_AVENIDA, ...MOTOS, ...PASAJE, ...PESADOS].map(p => p[0]))];
 export const largoDeTipo = t => (CATALOGO[t] ?? VEHICULOS[t])?.largo;
 
 const P_CAMION = ['#eeeeea', '#e4e5e3', '#f0efe8', '#a5191f', '#c0392b', '#1f3f7a', '#2f62a0', '#e0a714', '#d9742b', '#1f5a3c', '#3c8a5a', '#1b1d20', '#5c6166', '#7a2a2f'], P_MOTO = ['#a8231f', '#16181b', '#1d4f8f', '#d9d9d6', '#e0b21c', '#d4611f', '#2f7a3f', '#5c6166', '#7fb8c9', '#7b1f3a'], P_CAJA = ['#eeeeea', '#e4e5e3', '#d5d8d9', '#b9bec1', '#a5191f', '#1f3f7a', '#1f5a3c', '#c96a24'];
 const de = (l, u) => l[Math.floor((u % 1) * l.length) % l.length];
 /** Pintura de un vehículo; los micros llevan siempre la suya. `parte` 1 es el remolque, que se pinta aparte. */
-export function pinturaDeVehiculo(tipo, u, parte = 0) { const e = VEHICULOS[tipo]; if (e.fijo) return e.fijo; if (parte) return e.remolque.tipo === 'gondola' || e.remolque.tipo === 'tanque' ? de(['#d9d6cb', '#c9ced1', '#e4e5e3', '#8b9195'], u * 7.3) : de(P_CAJA, u * 7.3); return de(e.clase === 'moto' ? P_MOTO : P_CAMION, u); }
+export function pinturaDeVehiculo(tipo, u, parte = 0) { const e = VEHICULOS[tipo]; if (e.fijo) return e.fijo; if (e.tonos && !parte) return de(e.tonos, u); if (parte) return e.remolque.tipo === 'gondola' || e.remolque.tipo === 'tanque' ? de(['#d9d6cb', '#c9ced1', '#e4e5e3', '#8b9195'], u * 7.3) : de(P_CAJA, u * 7.3); return de(e.clase === 'moto' ? P_MOTO : P_CAMION, u); }

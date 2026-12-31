@@ -7,7 +7,7 @@
 // cajón; los autos se colocan entre las rayas de cajón de los estacionamientos (mallas `Línea` de EST_E y EST_N y `Cajón`
 // de los paños rectangulares), así siguen también a un estacionamiento movido o girado con el editor. Sin autobuses ni motos.
 import * as THREE from 'three';
-import {tallerDeCarros} from 'carros-escom';
+import {tallerDeCarros} from 'carros-dibujo';
 import {tipoAlAzar, pinturaDe, MEZCLA, MEZCLA_AVENIDA} from 'catalogo-carros';
 
 function azarDe(semilla) { let s = semilla >>> 0; return () => (s = (s * 1664525 + 1013904223) >>> 0) / 4294967296; }
