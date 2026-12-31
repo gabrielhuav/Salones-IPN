@@ -262,10 +262,9 @@ export function crearDetalleEdificios({taller, data, X, Z, volume, box, roofColo
     // Franjas de rodillo y juntas transversales.
     for (let s = 1.1; s < L - 1; s += 1.1) { const f = fondoEn(s) - 1.1; if (f < 2) continue; const [x, q] = enLocal(s, .5 + f / 2), junta = Math.round(s / 1.1) % 6 === 0; z.losa(junta ? 'Junta_de_azotea' : 'Traslape_de_impermeabilizante', x, y + .012, q, junta ? .16 : .05, f, 'azotea', junta ? oscuro : claro, giro); }
     const equipos = equiposObservados();
-    if (b.id === 'LAB') for (const s of [-5, 5]) for (let k = 0; k < 8; k++) equipos.push([-22.5 - k * 5 / 7 + s, 22.9 + k * 18.7 / 7, 3]);
     const desde = j => [1, 2, 3].includes(+b.id) ? L * .07 + j * 1.75 : L * .93 - j * 1.75; // los tinacos van en el extremo sur
     const pon = (s, d, f) => { const [x, q] = enLocal(s, d); if (equipos.some(e => Math.hypot(e[0] - x, e[1] - q) < e[2] + 1.2)) return; if (![[-1.2, -1.2], [1.2, -1.2], [1.2, 1.2], [-1.2, 1.2]].every(([m, r]) => dentro(x + m, q + r))) return; z.marco(x, y, q, giro); f(); z.marco(); };
-    const ancho = fondoEn(L / 2), tinacos = {1: 4, 2: 4, 3: 4, 4: 4, 5: 3, LAB: 2, GOB: 3, AUD: 0}[b.id];
+    const ancho = fondoEn(L / 2), tinacos = {1: 2, 2: 2, 3: 2, 4: 2, 5: 0, LAB: 0, GOB: 0, AUD: 0}[b.id]; // en 5, Laboratorios, Gobierno y Auditorio no se ven tinacos (cotejo XYZ)
     for (let j = 0; j < tinacos; j++) pon(desde(j), Math.min(3, ancho / 2), () => { z.caja('Base_de_tinaco', 0, .22, 0, 1.5, .44, 1.5, 'concreto', '#a7a59c'); z.cilindro('Tinaco', 0, 1.02, 0, .56, .6, 1.15, 'pintura', '#23282b', 12); z.cilindro('Tapa_de_tinaco', 0, 1.68, 0, .2, .52, .2, 'pintura', '#2d3235', 12); });
     for (let s = 6; s < L - 8; s += b.id === 'LAB' ? 11 : 8.6) pon(s, ancho * .5, () => { z.cilindro('Extractor_eolico', 0, .3, 0, .16, .16, .6, 'metal', '#c9ccc8', 8); z.bola('Turbina_de_extractor', 0, .72, 0, .3, .26, .3, 'metal', '#d9dbd7'); });
     pon(L * .2, ancho * .3, () => { z.caja('Tuberia_de_azotea', 0, .2, 0, 2.2, .1, .1, 'metal', '#7f8583'); });

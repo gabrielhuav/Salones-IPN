@@ -23,3 +23,17 @@
 - **Explanada central (`S11`, `S14`):** conserva el diseño de `explanada-escom.js` (confirmado por fotos 2019–2026 y Gabriel en `FUENTES.md`).
 - **Gobierno y patio (`S11`):** en satélite aparece como volumen cuadrado continuo con patio central y elemento circular blanco unido a CELEX. No se modifica su huella base ni la unión con Auditorio/CELEX sin aprobación explícita.
 - **Entorno exterior (`S01–S07`, `S12–S13`, `S21–S22`, `S24`):** naves industriales oeste/noroeste, bodegas y cancha de pasto oriente, estructura larga del camellón y paso peatonal adicional al oeste de Edificio 5 en Av. Juan de Dios Bátiz quedan documentados como contexto; el recorte del PNG/GLB móvil mantiene sus límites originales (`X=[-150,155], Z=[-185,170]`).
+
+## Aplicación al mapa (30 de diciembre de 2026)
+
+Cada punto se volvió a mirar en el satélite de Google Maps antes de tocar el modelo. Google sólo se miró: lugar y tamaño van a ojo.
+
+| Punto | Resultado | Detalle |
+|---|---|---|
+| 1 | Aplicado | Son ocho filas, no siete: la primera, la segunda y la última son más cortas. Ducto blanco en L con sus equipos al norte y ventilas al poniente. |
+| 2 | Aplicado | Equipos de Gobierno, Auditorio, Edificio 5 y del extremo sur de 1, 2, 3 y 4. Se quitaron los tinacos negros donde no se ven. |
+| 3 | Ya estaba | Las canchas ya tenían esos tonos desde la revisión del 29 de diciembre. |
+| 4 | Aplicado | Se contaron 15 sombrillas, no 12: hileras de seis, tres y seis. |
+| 5 | Aplicado | Remolque blanco y cobertizo azul en el terreno. La losa ya estaba. |
+| 6 | Sin cambio | El modelo ya tiene mesas en hileras sobre pasto. El andador que las cruza viene de OSM y es parte de las rutas de la app, así que se queda. |
+| 7 | Aplicado | Lo azul junto a la techumbre blanca son cajones de accesibilidad pintados, no un techo. Se llevaron ahí los que estaban unos 25 m más al sur. |
