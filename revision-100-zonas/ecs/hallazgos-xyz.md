@@ -14,3 +14,17 @@
 5. **`Auditorio Armando Cuspinera` (`S07`):** techo beige central con marco/pretil terracota perimetral.
 6. **Estacionamiento SE y plazoleta (`S13–S15`):** isla central pálida, franja cubierta norte y plazoleta circular pálida con cruz al NE del corredor diagonal terracota.
 7. **Brecha NO y `Edificio E` (`S01`, `S02`, `S06`):** franja/toldo pálido entre edificio rojizo N-S y beige N-S, fachada sur escalonada de `Edificio E` y `Salón De Usos Múltiples` al norte.
+
+## Aplicación al mapa (30 de diciembre de 2026)
+
+Cada punto se volvió a mirar en el satélite de Google Maps antes de tocar el modelo. Google sólo se miró: lugar y tamaño van a ojo.
+
+| Punto | Resultado | Detalle |
+|---|---|---|
+| 1 | Ya estaba | El anexo rojizo de la fachada sur ya está en el modelo. |
+| 2 | Aplicado | Dos tragaluces claros en paralelo al norte del cuerpo curvo. |
+| 3 | Aplicado sin mover edificios | Los dos cuerpos rojizos quedan unidos a la cara poniente de los edificios A y B con un tramo corto, y la azotea del A lleva su línea blanca. |
+| 4 | Ya estaba | Los edificios junto a la etiqueta de la cafetería ya son de techo claro. |
+| 5 | Aplicado | Marco rojizo alrededor del techo beige del auditorio. |
+| 6 | Aplicado | Isla clara, franja cubierta y cruz en la plazoleta. |
+| 7 | Aplicado en parte | Toldo claro entre los edificios F y G. La fachada escalonada del Edificio E ya estaba. |

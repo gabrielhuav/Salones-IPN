@@ -13,3 +13,16 @@
 4. **Borde NO sobre `F.C. de Cuernavaca` (`S07–S08`, `S17`):** dos edificios consecutivos paralelos a la vía (terracota con ventilas y beige claro) y borde este escalonado con anexo blanco-gris SO.
 5. **Estacionamiento SO (`S24`) y edificio NE (`S25`):** lote abierto con ~7–8 autos en fila al oeste de la punta sur del ala oeste y estacionamiento norte/NO junto al edificio beige.
 6. **Patio central y tanque (`S18–S19`):** arco semicircular al norte del patio entre cubiertas acanaladas, voladizo beige en pérgola reticular y tanque circular beige junto al ala este.
+
+## Aplicación al mapa (30 de diciembre de 2026)
+
+Cada punto se volvió a mirar en el satélite de Google Maps antes de tocar el modelo. Google sólo se miró: lugar y tamaño van a ojo.
+
+| Punto | Resultado | Detalle |
+|---|---|---|
+| 1 | Aplicado | Grupos de cuatro equipos, unidades blancas largas y alero acanalado. |
+| 2 | Aplicado en parte | Nueve tanques blancos en la esquina de Protección Vegetal. La cubierta nervada blanca ya estaba. |
+| 3 | Ya estaba | El techo blanco con franja rojiza ya está. La alberca queda fuera del predio. |
+| 4 | Aplicado en parte | Ventilas claras en el edificio paralelo a la vía. Los dos edificios ya estaban. |
+| 5 | Ya estaba | Los autos en fila y el patio del nororiente ya están. |
+| 6 | No aplicado en parte | La pérgola y el cuerpo circular ya estaban. El arco cae sobre salones del plano oficial, con unos 6 m de diferencia: no alcanza para mover nada. |

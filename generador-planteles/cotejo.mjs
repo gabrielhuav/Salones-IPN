@@ -2,12 +2,12 @@
 // construir-maqueta.mjs llama a aplicarCotejo() si existe campus-<slug>/cotejo-xyz.mjs, que exporta:
 //   giro         ángulo de los edificios, en radianes: u sigue el giro y v queda 90° a su derecha (con giro 0, u al oriente y v al sur)
 //   ajustar(m)   opcional: cambia o quita algo de la maqueta antes de añadir piezas
-//   grupos(c)    lista de [id, qué es, piezas]; c trae las funciones de este archivo, que reciben metros del modelo (x al oriente, z al sur)
+//   grupos(c)    lista de [id, qué es, piezas] o, con otro giro, [id, qué es, piezas, giro]; c trae las funciones de este archivo, que reciben metros del modelo (x al oriente, z al sur)
 // Las piezas son las de detalle-fino.js. Google Maps sólo se miró: lugar, tamaño y altura van a ojo, no medidos.
 export const MATERIALES = {
   equipo: {nombre: 'Equipo_azotea', color: '#d9dbd6', roughness: 0.6}, rejilla: {nombre: 'Rejilla_equipo', color: '#5b6266'}, gris: {nombre: 'Lamina_gris', color: '#a3a8a8', roughness: 0.55},
   blanco: {nombre: 'Cubierta_blanca', color: '#efede6', roughness: 0.6}, crema: {nombre: 'Cubierta_crema', color: '#d8cfb6'}, beige: {nombre: 'Cubierta_beige', color: '#c8bda4'}, rojo: {nombre: 'Cubierta_teja', color: '#8a4a3e'}, pardo: {nombre: 'Cubierta_parda', color: '#85766c'},
-  oscuro: {nombre: 'Pieza_oscura', color: '#3b4043'}, azul: {nombre: 'Lona_azul', color: '#4a72a4'}, azulClaro: {nombre: 'Lamina_azul', color: '#8fa9bd'}, verdeLona: {nombre: 'Lona_verde', color: '#4d8f86'}, naranja: {nombre: 'Lona_naranja', color: '#c9773f'}, morado: {nombre: 'Tono_morado', color: '#7d6b9a'},
+  tejaClara: {nombre: 'Teja_clara', color: '#b06a4c'}, oscuro: {nombre: 'Pieza_oscura', color: '#3b4043'}, azul: {nombre: 'Lona_azul', color: '#4a72a4'}, azulClaro: {nombre: 'Lamina_azul', color: '#8fa9bd'}, verdeLona: {nombre: 'Lona_verde', color: '#4d8f86'}, naranja: {nombre: 'Lona_naranja', color: '#c9773f'}, morado: {nombre: 'Tono_morado', color: '#7d6b9a'},
   muro: {nombre: 'Muro_claro', color: '#d5d0c3'}, muroCrema: {nombre: 'Muro_crema', color: '#cfc3a6'}, vidrio: {nombre: 'Tragaluz', color: '#5b7683', roughness: 0.25}, domo: {nombre: 'Domo_claro', color: '#e4e9ea', roughness: 0.35},
   poste: {nombre: 'Poste', color: '#8b9194', roughness: 0.5, metalness: 0.3}, panel: {nombre: 'Panel_solar', color: '#1f3350', roughness: 0.3}, palma: {nombre: 'Palapa', color: '#9c7d52'}, tinacoNegro: {nombre: 'Tinaco', color: '#2a2d30'},
   concreto: {nombre: 'plaza_concreto', color: '#bfbbb0', sinSombra: true}, concretoClaro: {nombre: 'plaza_concreto_claro', color: '#d3cfc4', sinSombra: true}, asfalto: {nombre: 'Asfalto_cotejo', color: '#77787a', sinSombra: true}, adoquin: {nombre: 'plaza_adoquin', color: '#ab8474', sinSombra: true},
@@ -89,6 +89,8 @@ function caja(giro, m) {
     tanque: (p, q, r = 1.1, y = 0.4, mat = 'blanco') => { const a = L(...p), b = L(...q); return [[2, 1.4], [1.4, 2], [1.8, 1.8]].map(([w, h]) => ['k', mat, ...a, y + r, ...b, y + r, w * r, h * r]).concat([['c', 'muro', ...L((p[0] + q[0]) / 2, (p[1] + q[1]) / 2), 0.1, r * 1.6, r * 1.6, y]]); },
     /** Cerca de postes con alambre. */
     cerca: (pts, alto = 1.8, mat = 'poste') => pts.slice(1).flatMap((q, i) => { const p = pts[i], n = Math.max(2, Math.round(Math.hypot(q[0] - p[0], q[1] - p[1]) / 3) + 1); return [...c.fila(p, q, n).flatMap(z => c.bloque(z, 0.1, 0.1, 0.1, alto, mat)), ...[0.6, 1].flatMap(f => { const a = L(...p), b = L(...q); return [['k', mat, a[0], a[1], alto * f, b[0], b[1], alto * f, 0.03, 0.03]]; })]; }),
+    /** Las mismas funciones con otro giro; el grupo lleva ese giro como cuarto valor: [id, qué, piezas, giro]. */
+    con: g => Object.assign(caja(g, m), {autos: c.autos, copas: c.copas}),
     autos: [], copas: [],
   };
   return c;
@@ -100,7 +102,7 @@ const redondo = v => (typeof v === 'number' ? Math.round(v * 100) / 100 : Array.
 export function aplicarCotejo(maqueta, {giro = 0, ajustar, grupos}) {
   ajustar?.(maqueta);
   const c = caja(giro, maqueta), lista = grupos?.(c) ?? [], usados = new Set(), ent = maqueta.entorno;
-  const salida = lista.filter(([, , piezas]) => piezas.length).map(([id, que, piezas]) => { for (const p of piezas) if (p[0] !== 'r') { if (!MATERIALES[p[1]]) throw new Error(`cotejo ${maqueta.unidad.slug}: falta el material ${p[1]} en ${id}`); usados.add(p[1]); } return {id: 'cotejo-' + id, clase: 'observado', fuente: 'Cotejo XYZ de Gabriel, 30 dic 2026; lugar y tamaño a ojo', que, zonas: [], marco: [0, 0, Math.round(giro * 1e5) / 1e5], piezas: piezas.map(redondo)}; });
+  const salida = lista.filter(([, , piezas]) => piezas.length).map(([id, que, piezas, g = giro]) => { for (const p of piezas) if (p[0] !== 'r') { if (!MATERIALES[p[1]]) throw new Error(`cotejo ${maqueta.unidad.slug}: falta el material ${p[1]} en ${id}`); usados.add(p[1]); } return {id: 'cotejo-' + id, clase: 'observado', fuente: 'Cotejo XYZ de Gabriel, 30 dic 2026; lugar y tamaño a ojo', que, zonas: [], marco: [0, 0, Math.round(g * 1e5) / 1e5], piezas: piezas.map(redondo)}; });
   const ids = salida.map(g => g.id), rep = ids.find((x, i) => ids.indexOf(x) !== i); if (rep) throw new Error(`cotejo ${maqueta.unidad.slug}: grupo repetido ${rep}`);
   if (salida.length) maqueta.cotejo = {nota: 'Lo que Gabriel anotó en su cotejo XYZ del 30 de diciembre de 2026.', cuerpoPropio: [], materiales: Object.fromEntries(Object.entries(MATERIALES).filter(([k]) => usados.has(k))), grupos: salida};
   if (c.autos.length) (ent.vida ??= {autos: [], personas: []}).autos.push(...c.autos);
@@ -132,4 +134,11 @@ export function quitarGrupos(maqueta, cual) {
   const g = maqueta.detalleFino?.grupos ?? [], n = g.length;
   if (maqueta.detalleFino) maqueta.detalleFino.grupos = g.filter(q => !cual.test(q.id));
   if (n === (maqueta.detalleFino?.grupos.length ?? 0)) throw new Error(`cotejo ${maqueta.unidad.slug}: ningún grupo cumple ${cual}`);
+}
+/** Cambia el color de las superficies y pisos propios cuyo identificador cumple `cual`. */
+export function tono(maqueta, cual, color) {
+  let n = 0;
+  const ver = (v, s) => { if (Array.isArray(v)) v.forEach(q => ver(q, s)); else if (v && typeof v === 'object') { if (cual.test(v.osm ?? v.id ?? '') && (s || v.color)) { v.color = color; n++; } Object.entries(v).forEach(([k, q]) => ver(q, k === 'superficies')); } };
+  ver(maqueta, false);
+  if (!n) throw new Error(`cotejo ${maqueta.unidad.slug}: ninguna superficie cumple ${cual}`);
 }

@@ -12,3 +12,15 @@
 3. **`Auditorio Lenin` (`S10`):** cubierta curva/clara pegada al norte del ala este de ESE.
 4. **`Cheet Cafetería` (`S05–S06`):** pequeño anexo/cubierta rectangular centrado en el lado norte del edificio central izquierdo.
 5. **Estacionamiento principal y límite sur (`S09`, `S11–S12`):** jardineras cuadradas en cruz en el carril, techo largo de lámina acanalada pegado a la fila sur de cajones y `Edificio E` terracota colindando al sur.
+
+## Aplicación al mapa (30 de diciembre de 2026)
+
+Cada punto se volvió a mirar en el satélite de Google Maps antes de tocar el modelo. Google sólo se miró: lugar y tamaño van a ojo.
+
+| Punto | Resultado | Detalle |
+|---|---|---|
+| 1 | Aplicado | Cubierta de lámina seguida al sur del patio y cajón de discapacidad. |
+| 2 | Aplicado en parte | Cuerpo que sobresale en Posgrado y canchas en gris azulado. La caseta gris queda fuera del predio. |
+| 3 | Aplicado | Cubierta curva clara al norte del auditorio. |
+| 4 | Ya estaba | El anexo chico al norte del Edificio C ya está. |
+| 5 | Aplicado | Techo largo de lámina sobre la fila sur. Las jardineras en cruz ya estaban y el Edificio E es de la ESCA. |
