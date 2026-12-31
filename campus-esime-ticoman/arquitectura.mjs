@@ -313,7 +313,7 @@ function biblioteca(L, e) {
 function ligeros(L, e) {
   const [nO, , sO, , sE, nE] = e, c = media([nO, sO, sE, nE]);
   L.grupo('ligeros', {edificio: 'laboratorios-ligeros', nota: 'AER: nave de un nivel con techo rojo de lámina. M23, lámina 50: edificio largo con ventana corrida, faldón azul, canto rojo y seto recortado; el pie de la lámina nombra a Ligeros y al Edificio G sin decir cuál es. Pendientes del techo, puertas y equipos, estimados.'});
-  naveLarga(L, {N: L.cara(nO, nE, c), S: L.cara(sO, sE, c), O: L.cara(nO, sO, c), E: L.cara(nE, sE, c)}, {h: 3.5, cumbrera: 6.2, techo: 'laminaRoja', canto: 'laminaRojaCanto', faldon: 'azul', luces: true, puertasN: [14, 36, 58], puertasS: [10, 32, 54]});
+  naveLarga(L, {N: L.cara(nO, nE, c), S: L.cara(sO, sE, c), O: L.cara(nO, sO, c), E: L.cara(nE, sE, c)}, {h: 3.5, cumbrera: 6.2, techo: 'laminaRoja', canto: 'laminaRojaCanto', faldon: 'azul', luces: false, puertasN: [14, 36, 58], puertasS: [10, 32, 54]});
   const O = L.cara(nO, sO, c); O.puerta(O.largo * 0.45, 2.6, 2.5, {d: 0.08}); O.caja('azul', O.largo * 0.45 - 2.4, O.largo * 0.45 + 2.4, 2.75, 2.95, 0, 2.6); for (const s of [-2.1, 2.1]) O.barra('acero', [O.largo * 0.45 + s, 0, 2.4], [O.largo * 0.45 + s, 2.8, 2.4], 0.12);
 }
 

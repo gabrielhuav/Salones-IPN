@@ -2882,12 +2882,6 @@
      6
     ],
     [
-     -47.32,
-     59.29,
-     6.7878,
-     2
-    ],
-    [
      -50.95,
      65.85,
      3.6739,
@@ -2904,24 +2898,6 @@
      70.22,
      6.7853,
      5
-    ],
-    [
-     -18.94,
-     68.21,
-     3.6807,
-     6
-    ],
-    [
-     -20.2,
-     70.37,
-     3.6515,
-     0
-    ],
-    [
-     -22.73,
-     74.69,
-     6.8351,
-     3
     ],
     [
      -27.78,
@@ -7486,6 +7462,264 @@
       0.6,
       3.6,
       0.01
+     ]
+    ]
+   }
+  ]
+ },
+ "cotejo": {
+  "nota": "Lo que Gabriel anotó en su cotejo XYZ del 30 de diciembre de 2026.",
+  "cuerpoPropio": [],
+  "materiales": {
+   "equipo": {
+    "nombre": "Equipo_azotea",
+    "color": "#d9dbd6",
+    "roughness": 0.6
+   },
+   "rejilla": {
+    "nombre": "Rejilla_equipo",
+    "color": "#5b6266"
+   },
+   "gris": {
+    "nombre": "Lamina_gris",
+    "color": "#a3a8a8",
+    "roughness": 0.55
+   },
+   "crema": {
+    "nombre": "Cubierta_crema",
+    "color": "#d8cfb6"
+   },
+   "tejaClara": {
+    "nombre": "Teja_clara",
+    "color": "#b06a4c"
+   },
+   "muroCrema": {
+    "nombre": "Muro_crema",
+    "color": "#cfc3a6"
+   },
+   "raya": {
+    "nombre": "Raya_blanca",
+    "color": "#f2f0e8",
+    "sinSombra": true
+   }
+  },
+  "grupos": [
+   {
+    "id": "cotejo-nave-crema",
+    "clase": "observado",
+    "fuente": "Cotejo XYZ de Gabriel, 30 dic 2026; lugar y tamaño a ojo",
+    "que": "Nave larga de techo crema en el estacionamiento sureste",
+    "zonas": [],
+    "marco": [
+     0,
+     0,
+     0.516
+    ],
+    "piezas": [
+     [
+      "c",
+      "muroCrema",
+      18.06,
+      69.54,
+      0.1,
+      5.6,
+      11.4,
+      3
+     ],
+     [
+      "c",
+      "crema",
+      18.06,
+      69.54,
+      3.1,
+      6.4,
+      12.2,
+      0.2
+     ],
+     [
+      "c",
+      "gris",
+      18.06,
+      69.54,
+      3.3,
+      0.3,
+      12.2,
+      0.08
+     ],
+     [
+      "c",
+      "gris",
+      15.24,
+      69.54,
+      0.1,
+      0.06,
+      3,
+      2.5
+     ]
+    ]
+   },
+   {
+    "id": "cotejo-caseta-piramidal",
+    "clase": "observado",
+    "fuente": "Cotejo XYZ de Gabriel, 30 dic 2026; lugar y tamaño a ojo",
+    "que": "Caseta de techo piramidal terracota junto al callejón",
+    "zonas": [],
+    "marco": [
+     0,
+     0,
+     0.516
+    ],
+    "piezas": [
+     [
+      "c",
+      "muroCrema",
+      19.91,
+      82.52,
+      0.1,
+      2.6,
+      2.6,
+      2.5
+     ],
+     [
+      "t",
+      "tejaClara",
+      19.91,
+      82.52,
+      2.6,
+      2.5,
+      0.15,
+      1.3,
+      8
+     ]
+    ]
+   },
+   {
+    "id": "cotejo-cruz-poniente",
+    "clase": "observado",
+    "fuente": "Cotejo XYZ de Gabriel, 30 dic 2026; lugar y tamaño a ojo",
+    "que": "Cruz blanca pintada en el estacionamiento poniente",
+    "zonas": [],
+    "marco": [
+     0,
+     0,
+     1.116
+    ],
+    "piezas": [
+     [
+      "s",
+      "raya",
+      [
+       [
+        34.76,
+        70.17
+       ],
+       [
+        38.76,
+        70.17
+       ],
+       [
+        38.76,
+        70.87
+       ],
+       [
+        34.76,
+        70.87
+       ]
+      ],
+      0.2,
+      0
+     ]
+    ]
+   },
+   {
+    "id": "cotejo-cruz-poniente-2",
+    "clase": "observado",
+    "fuente": "Cotejo XYZ de Gabriel, 30 dic 2026; lugar y tamaño a ojo",
+    "que": "Segundo trazo de la cruz",
+    "zonas": [],
+    "marco": [
+     0,
+     0,
+     1.116
+    ],
+    "piezas": [
+     [
+      "s",
+      "raya",
+      [
+       [
+        36.41,
+        68.52
+       ],
+       [
+        37.11,
+        68.52
+       ],
+       [
+        37.11,
+        72.52
+       ],
+       [
+        36.41,
+        72.52
+       ]
+      ],
+      0.22,
+      0
+     ]
+    ]
+   },
+   {
+    "id": "cotejo-gobierno-equipos",
+    "clase": "observado",
+    "fuente": "Cotejo XYZ de Gabriel, 30 dic 2026; lugar y tamaño a ojo",
+    "que": "Dos equipos blancos al centro del edificio de Gobierno",
+    "zonas": [],
+    "marco": [
+     0,
+     0,
+     0.516
+    ],
+    "piezas": [
+     [
+      "c",
+      "equipo",
+      -11.99,
+      20.67,
+      6.92,
+      1.6,
+      1.3,
+      0.9
+     ],
+     [
+      "c",
+      "rejilla",
+      -11.99,
+      20.67,
+      7.82,
+      0.99,
+      0.81,
+      0.05
+     ],
+     [
+      "c",
+      "equipo",
+      -11.99,
+      29.18,
+      6.92,
+      1.6,
+      1.3,
+      0.9
+     ],
+     [
+      "c",
+      "rejilla",
+      -11.99,
+      29.18,
+      7.82,
+      0.99,
+      0.81,
+      0.05
      ]
     ]
    }

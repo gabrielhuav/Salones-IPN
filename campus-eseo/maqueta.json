@@ -8731,7 +8731,8 @@
      ],
      "interiores": []
     }
-   ]
+   ],
+   "color": "#7e90ac"
   },
   {
    "tipo": "plaza",
@@ -9302,7 +9303,8 @@
      ],
      "interiores": []
     }
-   ]
+   ],
+   "color": "#8b949c"
   }
  ],
  "caminos": [
@@ -11383,7 +11385,7 @@
        -17.65
       ]
      ],
-     "color": "#79ada0",
+     "color": "#7e90ac",
      "y": 0.15,
      "capa": "cancha"
     },
@@ -11410,7 +11412,7 @@
        -23.1
       ]
      ],
-     "color": "#4f7f74",
+     "color": "#8b949c",
      "y": 0.146,
      "capa": "cancha"
     },
@@ -14770,6 +14772,42 @@
      5.9,
      4.01,
      5
+    ],
+    [
+     -5,
+     49.2,
+     1.721,
+     3
+    ],
+    [
+     -1.72,
+     49.7,
+     1.721,
+     0
+    ],
+    [
+     1.56,
+     50.2,
+     1.721,
+     7
+    ],
+    [
+     4.84,
+     50.7,
+     1.721,
+     4
+    ],
+    [
+     8.12,
+     51.2,
+     1.721,
+     1
+    ],
+    [
+     11.4,
+     51.7,
+     1.721,
+     8
     ]
    ],
    "personas": []
@@ -16908,88 +16946,6 @@
     ]
    },
    {
-    "id": "aulas-tejado",
-    "edificio": "050",
-    "clase": "observado",
-    "fuente": "Vista satelital de Google Maps, sólo para mirar, diciembre de 2026 · medidas estimadas",
-    "que": "Tejado rojo con franjas claras entre los dos cuerpos",
-    "zonas": [
-     "Z14",
-     "Z15",
-     "Z20",
-     "Z21",
-     "Z26",
-     "Z27"
-    ],
-    "marco": [
-     0,
-     0,
-     0
-    ],
-    "piezas": [
-     [
-      "s",
-      "tejaRoja",
-      [
-       [
-        8.65,
-        -10
-       ],
-       [
-        25.56,
-        -7.9
-       ],
-       [
-        21.56,
-        9.6
-       ],
-       [
-        3.9,
-        7.2
-       ]
-      ],
-      13.66,
-      0.45
-     ],
-     [
-      "k",
-      "panelBlanco",
-      8.46,
-      -4.8,
-      14.15,
-      24.4,
-      -2.8,
-      14.15,
-      0.5,
-      0.12
-     ],
-     [
-      "k",
-      "panelBlanco",
-      6.74,
-      1.2,
-      14.15,
-      23.15,
-      3.2,
-      14.15,
-      0.5,
-      0.12
-     ],
-     [
-      "k",
-      "panelBlanco",
-      5.46,
-      5.2,
-      14.15,
-      21.9,
-      7.2,
-      14.15,
-      0.5,
-      0.12
-     ]
-    ]
-   },
-   {
     "id": "jardin-palmeras",
     "clase": "observado",
     "fuente": "Fotos de la ESEO vistas en Bing Imágenes, sólo para mirar · Vista satelital de Google Maps, sólo para mirar, diciembre de 2026 · lugar aproximado",
@@ -17324,6 +17280,474 @@
       6.65,
       0.5,
       0.08
+     ]
+    ]
+   }
+  ]
+ },
+ "cotejo": {
+  "nota": "Lo que Gabriel anotó en su cotejo XYZ del 30 de diciembre de 2026.",
+  "cuerpoPropio": [],
+  "materiales": {
+   "crema": {
+    "nombre": "Cubierta_crema",
+    "color": "#d8cfb6"
+   },
+   "rojo": {
+    "nombre": "Cubierta_teja",
+    "color": "#8a4a3e"
+   },
+   "tejaClara": {
+    "nombre": "Teja_clara",
+    "color": "#b06a4c"
+   },
+   "oscuro": {
+    "nombre": "Pieza_oscura",
+    "color": "#3b4043"
+   },
+   "naranja": {
+    "nombre": "Lona_naranja",
+    "color": "#c9773f"
+   },
+   "poste": {
+    "nombre": "Poste",
+    "color": "#8b9194",
+    "roughness": 0.5,
+    "metalness": 0.3
+   }
+  },
+  "grupos": [
+   {
+    "id": "cotejo-tejados-hexagonales",
+    "clase": "observado",
+    "fuente": "Cotejo XYZ de Gabriel, 30 dic 2026; lugar y tamaño a ojo",
+    "que": "Tres techos hexagonales naranjas en cruz sobre una terraza clara, entre los dos cuerpos",
+    "zonas": [],
+    "marco": [
+     0,
+     0,
+     0.15
+    ],
+    "piezas": [
+     [
+      "c",
+      "crema",
+      16.63,
+      -3.73,
+      13.66,
+      13.8,
+      15.4,
+      0.12
+     ],
+     [
+      "t",
+      "crema",
+      12.64,
+      -7.37,
+      13.78,
+      4.15,
+      4.15,
+      0.18,
+      6
+     ],
+     [
+      "t",
+      "tejaClara",
+      12.64,
+      -7.37,
+      13.96,
+      3.8,
+      0.5,
+      1.5,
+      6
+     ],
+     [
+      "t",
+      "crema",
+      19.91,
+      -7.46,
+      13.78,
+      4.15,
+      4.15,
+      0.18,
+      6
+     ],
+     [
+      "t",
+      "tejaClara",
+      19.91,
+      -7.46,
+      13.96,
+      3.8,
+      0.5,
+      1.5,
+      6
+     ],
+     [
+      "t",
+      "crema",
+      16.41,
+      0.15,
+      13.78,
+      4.55,
+      4.55,
+      0.18,
+      6
+     ],
+     [
+      "t",
+      "tejaClara",
+      16.41,
+      0.15,
+      13.96,
+      4.2,
+      0.5,
+      1.5,
+      6
+     ],
+     [
+      "c",
+      "tejaClara",
+      16.41,
+      -4.5,
+      13.78,
+      4,
+      6,
+      0.7
+     ]
+    ]
+   },
+   {
+    "id": "cotejo-anexo-techos",
+    "clase": "observado",
+    "fuente": "Cotejo XYZ de Gabriel, 30 dic 2026; lugar y tamaño a ojo",
+    "que": "Techos chicos, uno claro y uno rojizo, junto a la Puerta 6",
+    "zonas": [],
+    "marco": [
+     0,
+     0,
+     0.15
+    ],
+    "piezas": [
+     [
+      "c",
+      "crema",
+      0.79,
+      -45.63,
+      3.62,
+      5.2,
+      5,
+      0.14
+     ],
+     [
+      "c",
+      "rojo",
+      1.03,
+      -40,
+      3.62,
+      3.4,
+      3.6,
+      0.14
+     ]
+    ]
+   },
+   {
+    "id": "cotejo-pergola-acceso",
+    "clase": "observado",
+    "fuente": "Cotejo XYZ de Gabriel, 30 dic 2026; lugar y tamaño a ojo",
+    "que": "Pérgola de retícula en el acceso, entre el ala roja y el bloque central",
+    "zonas": [],
+    "marco": [
+     0,
+     0,
+     0.15
+    ],
+    "piezas": [
+     [
+      "c",
+      "poste",
+      -0.94,
+      33.92,
+      3.1,
+      0.2,
+      0.2,
+      0.14
+     ],
+     [
+      "c",
+      "poste",
+      -0.84,
+      34.02,
+      0.1,
+      0.12,
+      0.12,
+      3,
+      [
+       2,
+       -0.2,
+       1,
+       0,
+       2,
+       -0.2
+      ]
+     ],
+     [
+      "c",
+      "oscuro",
+      -5.74,
+      33.92,
+      3.1,
+      0.14,
+      8,
+      0.22
+     ],
+     [
+      "c",
+      "oscuro",
+      -4.14,
+      33.92,
+      3.1,
+      0.14,
+      8,
+      0.22
+     ],
+     [
+      "c",
+      "oscuro",
+      -2.54,
+      33.92,
+      3.1,
+      0.14,
+      8,
+      0.22
+     ],
+     [
+      "c",
+      "oscuro",
+      -0.94,
+      33.92,
+      3.1,
+      0.14,
+      8,
+      0.22
+     ],
+     [
+      "c",
+      "oscuro",
+      0.66,
+      33.92,
+      3.1,
+      0.14,
+      8,
+      0.22
+     ],
+     [
+      "c",
+      "oscuro",
+      2.26,
+      33.92,
+      3.1,
+      0.14,
+      8,
+      0.22
+     ],
+     [
+      "c",
+      "oscuro",
+      3.86,
+      33.92,
+      3.1,
+      0.14,
+      8,
+      0.22
+     ],
+     [
+      "c",
+      "oscuro",
+      -0.94,
+      29.92,
+      3.1,
+      9.8,
+      0.14,
+      0.2
+     ],
+     [
+      "c",
+      "oscuro",
+      -0.94,
+      31.52,
+      3.1,
+      9.8,
+      0.14,
+      0.2
+     ],
+     [
+      "c",
+      "oscuro",
+      -0.94,
+      33.12,
+      3.1,
+      9.8,
+      0.14,
+      0.2
+     ],
+     [
+      "c",
+      "oscuro",
+      -0.94,
+      34.72,
+      3.1,
+      9.8,
+      0.14,
+      0.2
+     ],
+     [
+      "c",
+      "oscuro",
+      -0.94,
+      36.32,
+      3.1,
+      9.8,
+      0.14,
+      0.2
+     ],
+     [
+      "c",
+      "oscuro",
+      -0.94,
+      37.92,
+      3.1,
+      9.8,
+      0.14,
+      0.2
+     ],
+     [
+      "c",
+      "poste",
+      -5.64,
+      30.12,
+      0.1,
+      0.2,
+      0.2,
+      3
+     ],
+     [
+      "c",
+      "poste",
+      3.76,
+      30.12,
+      0.1,
+      0.2,
+      0.2,
+      3
+     ],
+     [
+      "c",
+      "poste",
+      -5.64,
+      37.72,
+      0.1,
+      0.2,
+      0.2,
+      3
+     ],
+     [
+      "c",
+      "poste",
+      3.76,
+      37.72,
+      0.1,
+      0.2,
+      0.2,
+      3
+     ]
+    ]
+   },
+   {
+    "id": "cotejo-techo-oxidado",
+    "clase": "observado",
+    "fuente": "Cotejo XYZ de Gabriel, 30 dic 2026; lugar y tamaño a ojo",
+    "que": "Techo chico oxidado al sur del auditorio",
+    "zonas": [],
+    "marco": [
+     0,
+     0,
+     0.15
+    ],
+    "piezas": [
+     [
+      "c",
+      "rojo",
+      33.91,
+      40.99,
+      3,
+      6.6,
+      7.6,
+      0.14
+     ],
+     [
+      "c",
+      "poste",
+      30.81,
+      37.39,
+      0.1,
+      0.12,
+      0.12,
+      2.9,
+      [
+       2,
+       6.2,
+       1,
+       0,
+       3,
+       3.6
+      ]
+     ]
+    ]
+   },
+   {
+    "id": "cotejo-cancha-orilla",
+    "clase": "observado",
+    "fuente": "Cotejo XYZ de Gabriel, 30 dic 2026; lugar y tamaño a ojo",
+    "que": "Orilla naranja en la cancha del centro",
+    "zonas": [],
+    "marco": [
+     0,
+     0,
+     0.15
+    ],
+    "piezas": [
+     [
+      "c",
+      "naranja",
+      38.53,
+      -22.45,
+      0.2,
+      17,
+      0.8,
+      0.01,
+      [
+       1,
+       0,
+       1,
+       0,
+       2,
+       11.4
+      ]
+     ],
+     [
+      "c",
+      "naranja",
+      30.03,
+      -16.75,
+      0.2,
+      0.8,
+      11.4,
+      0.01,
+      [
+       2,
+       17
+      ]
      ]
     ]
    }

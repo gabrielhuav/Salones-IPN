@@ -12007,7 +12007,8 @@
      ],
      "interiores": []
     }
-   ]
+   ],
+   "color": "#aeb0ab"
   },
   {
    "tipo": "plaza",
@@ -13283,12 +13284,6 @@
     12.1
    ],
    [
-    51,
-    -82,
-    3.2,
-    12.1
-   ],
-   [
     33.4,
     88.3,
     3.2,
@@ -13433,12 +13428,6 @@
     11
    ],
    [
-    48.8,
-    -76.5,
-    3,
-    11
-   ],
-   [
     41.41,
     85.71,
     3,
@@ -13561,12 +13550,6 @@
    [
     46,
     -29,
-    2.8,
-    9.9
-   ],
-   [
-    44.2,
-    -81.4,
     2.8,
     9.9
    ],
@@ -16034,7 +16017,7 @@
        31.42
       ]
      ],
-     "color": "#7f9c8f",
+     "color": "#aeb0ab",
      "y": 0.146,
      "capa": "cancha"
     },
@@ -21911,6 +21894,697 @@
       [
        2,
        3
+      ]
+     ]
+    ]
+   }
+  ]
+ },
+ "cotejo": {
+  "nota": "Lo que Gabriel anotó en su cotejo XYZ del 30 de diciembre de 2026.",
+  "cuerpoPropio": [],
+  "materiales": {
+   "equipo": {
+    "nombre": "Equipo_azotea",
+    "color": "#d9dbd6",
+    "roughness": 0.6
+   },
+   "rejilla": {
+    "nombre": "Rejilla_equipo",
+    "color": "#5b6266"
+   },
+   "blanco": {
+    "nombre": "Cubierta_blanca",
+    "color": "#efede6",
+    "roughness": 0.6
+   },
+   "crema": {
+    "nombre": "Cubierta_crema",
+    "color": "#d8cfb6"
+   },
+   "rojo": {
+    "nombre": "Cubierta_teja",
+    "color": "#8a4a3e"
+   },
+   "oscuro": {
+    "nombre": "Pieza_oscura",
+    "color": "#3b4043"
+   },
+   "azulClaro": {
+    "nombre": "Lamina_azul",
+    "color": "#8fa9bd"
+   },
+   "muro": {
+    "nombre": "Muro_claro",
+    "color": "#d5d0c3"
+   },
+   "vidrio": {
+    "nombre": "Tragaluz",
+    "color": "#5b7683",
+    "roughness": 0.25
+   },
+   "poste": {
+    "nombre": "Poste",
+    "color": "#8b9194",
+    "roughness": 0.5,
+    "metalness": 0.3
+   }
+  },
+  "grupos": [
+   {
+    "id": "cotejo-acopio",
+    "clase": "observado",
+    "fuente": "Cotejo XYZ de Gabriel, 30 dic 2026; lugar y tamaño a ojo",
+    "que": "Centro de acopio de techo gris azulado junto a Manuel Carpio",
+    "zonas": [],
+    "marco": [
+     0,
+     0,
+     0.225
+    ],
+    "piezas": [
+     [
+      "c",
+      "muro",
+      29.2,
+      -89.37,
+      0.1,
+      10.7,
+      6.7,
+      3
+     ],
+     [
+      "c",
+      "azulClaro",
+      29.2,
+      -89.37,
+      3.1,
+      11,
+      7,
+      0.16
+     ],
+     [
+      "q",
+      "oscuro",
+      29.2,
+      -86,
+      0.1,
+      0.9,
+      2.05,
+      1
+     ],
+     [
+      "q",
+      "vidrio",
+      32.17,
+      -86,
+      1.2,
+      2,
+      0.9,
+      1
+     ],
+     [
+      "q",
+      "vidrio",
+      26.23,
+      -86,
+      1.2,
+      2,
+      0.9,
+      1
+     ],
+     [
+      "p",
+      "azulClaro",
+      [
+       [
+        -92.87,
+        3.26
+       ],
+       [
+        -89.37,
+        3.96
+       ],
+       [
+        -85.87,
+        3.26
+       ]
+      ],
+      23.7,
+      34.7
+     ]
+    ]
+   },
+   {
+    "id": "cotejo-gobierno-tragaluz",
+    "clase": "observado",
+    "fuente": "Cotejo XYZ de Gabriel, 30 dic 2026; lugar y tamaño a ojo",
+    "que": "Tragaluz grande de vidrio en forma de rombo, dentro del cuerpo curvo",
+    "zonas": [],
+    "marco": [
+     0,
+     0,
+     1.0104
+    ],
+    "piezas": [
+     [
+      "c",
+      "blanco",
+      -10.59,
+      48.49,
+      14.3,
+      10.6,
+      10.6,
+      0.5
+     ],
+     [
+      "c",
+      "vidrio",
+      -10.59,
+      48.49,
+      14.8,
+      9.8,
+      9.8,
+      0.16
+     ],
+     [
+      "c",
+      "blanco",
+      -14.59,
+      48.49,
+      14.96,
+      0.16,
+      9.8,
+      0.12
+     ],
+     [
+      "c",
+      "blanco",
+      -12.59,
+      48.49,
+      14.96,
+      0.16,
+      9.8,
+      0.12
+     ],
+     [
+      "c",
+      "blanco",
+      -10.59,
+      48.49,
+      14.96,
+      0.16,
+      9.8,
+      0.12
+     ],
+     [
+      "c",
+      "blanco",
+      -8.59,
+      48.49,
+      14.96,
+      0.16,
+      9.8,
+      0.12
+     ],
+     [
+      "c",
+      "blanco",
+      -6.59,
+      48.49,
+      14.96,
+      0.16,
+      9.8,
+      0.12
+     ],
+     [
+      "c",
+      "blanco",
+      -10.59,
+      44.49,
+      14.96,
+      9.8,
+      0.16,
+      0.12
+     ],
+     [
+      "c",
+      "blanco",
+      -10.59,
+      46.49,
+      14.96,
+      9.8,
+      0.16,
+      0.12
+     ],
+     [
+      "c",
+      "blanco",
+      -10.59,
+      48.49,
+      14.96,
+      9.8,
+      0.16,
+      0.12
+     ],
+     [
+      "c",
+      "blanco",
+      -10.59,
+      50.49,
+      14.96,
+      9.8,
+      0.16,
+      0.12
+     ],
+     [
+      "c",
+      "blanco",
+      -10.59,
+      52.49,
+      14.96,
+      9.8,
+      0.16,
+      0.12
+     ]
+    ]
+   },
+   {
+    "id": "cotejo-gobierno-nervaduras",
+    "clase": "observado",
+    "fuente": "Cotejo XYZ de Gabriel, 30 dic 2026; lugar y tamaño a ojo",
+    "que": "Sección con nervaduras de norte a sur al oriente del edificio y franja blanca escalonada en la fachada sur",
+    "zonas": [],
+    "marco": [
+     0,
+     0,
+     0.225
+    ],
+    "piezas": [
+     [
+      "c",
+      "crema",
+      -24.49,
+      41.73,
+      13.76,
+      0.3,
+      11,
+      0.35
+     ],
+     [
+      "c",
+      "crema",
+      -22.99,
+      41.73,
+      13.76,
+      0.3,
+      11,
+      0.35
+     ],
+     [
+      "c",
+      "crema",
+      -21.49,
+      41.73,
+      13.76,
+      0.3,
+      11,
+      0.35
+     ],
+     [
+      "c",
+      "crema",
+      -19.99,
+      41.73,
+      13.76,
+      0.3,
+      11,
+      0.35
+     ],
+     [
+      "c",
+      "crema",
+      -18.49,
+      41.73,
+      13.76,
+      0.3,
+      11,
+      0.35
+     ],
+     [
+      "c",
+      "crema",
+      -16.99,
+      41.73,
+      13.76,
+      0.3,
+      11,
+      0.35
+     ],
+     [
+      "c",
+      "crema",
+      -15.49,
+      41.73,
+      13.76,
+      0.3,
+      11,
+      0.35
+     ],
+     [
+      "c",
+      "crema",
+      -13.99,
+      41.73,
+      13.76,
+      0.3,
+      11,
+      0.35
+     ],
+     [
+      "c",
+      "blanco",
+      -48.08,
+      51.57,
+      3.4,
+      13,
+      1,
+      0.5
+     ],
+     [
+      "c",
+      "blanco",
+      -34.42,
+      51.75,
+      4.3,
+      13,
+      1,
+      0.5
+     ],
+     [
+      "c",
+      "blanco",
+      -20.77,
+      51.93,
+      5.2,
+      13,
+      1,
+      0.5
+     ]
+    ]
+   },
+   {
+    "id": "cotejo-azoteas-equipos",
+    "clase": "observado",
+    "fuente": "Cotejo XYZ de Gabriel, 30 dic 2026; lugar y tamaño a ojo",
+    "que": "Más casetas y equipos de aire en las azoteas",
+    "zonas": [],
+    "marco": [
+     0,
+     0,
+     0.225
+    ],
+    "piezas": [
+     [
+      "c",
+      "equipo",
+      -65.83,
+      -60.78,
+      13.76,
+      2,
+      1.5,
+      1.1
+     ],
+     [
+      "c",
+      "rejilla",
+      -65.83,
+      -60.78,
+      14.86,
+      1.24,
+      0.93,
+      0.05
+     ],
+     [
+      "c",
+      "equipo",
+      -50.84,
+      -58.91,
+      13.76,
+      2,
+      1.5,
+      1.1
+     ],
+     [
+      "c",
+      "rejilla",
+      -50.84,
+      -58.91,
+      14.86,
+      1.24,
+      0.93,
+      0.05
+     ],
+     [
+      "c",
+      "equipo",
+      -35.85,
+      -60.78,
+      13.76,
+      2,
+      1.5,
+      1.1
+     ],
+     [
+      "c",
+      "rejilla",
+      -35.85,
+      -60.78,
+      14.86,
+      1.24,
+      0.93,
+      0.05
+     ],
+     [
+      "c",
+      "equipo",
+      -20.86,
+      -58.91,
+      13.76,
+      2,
+      1.5,
+      1.1
+     ],
+     [
+      "c",
+      "rejilla",
+      -20.86,
+      -58.91,
+      14.86,
+      1.24,
+      0.93,
+      0.05
+     ],
+     [
+      "c",
+      "equipo",
+      -5.87,
+      -60.78,
+      13.76,
+      2,
+      1.5,
+      1.1
+     ],
+     [
+      "c",
+      "rejilla",
+      -5.87,
+      -60.78,
+      14.86,
+      1.24,
+      0.93,
+      0.05
+     ],
+     [
+      "c",
+      "equipo",
+      9.13,
+      -58.91,
+      13.76,
+      2,
+      1.5,
+      1.1
+     ],
+     [
+      "c",
+      "rejilla",
+      9.13,
+      -58.91,
+      14.86,
+      1.24,
+      0.93,
+      0.05
+     ],
+     [
+      "c",
+      "equipo",
+      24.12,
+      -60.78,
+      13.76,
+      2,
+      1.5,
+      1.1
+     ],
+     [
+      "c",
+      "rejilla",
+      24.12,
+      -60.78,
+      14.86,
+      1.24,
+      0.93,
+      0.05
+     ],
+     [
+      "c",
+      "equipo",
+      -1.93,
+      32.55,
+      13.76,
+      2,
+      1.5,
+      1.1
+     ],
+     [
+      "c",
+      "rejilla",
+      -1.93,
+      32.55,
+      14.86,
+      1.24,
+      0.93,
+      0.05
+     ],
+     [
+      "c",
+      "equipo",
+      3.7,
+      32.55,
+      13.76,
+      2,
+      1.5,
+      1.1
+     ],
+     [
+      "c",
+      "rejilla",
+      3.7,
+      32.55,
+      14.86,
+      1.24,
+      0.93,
+      0.05
+     ],
+     [
+      "c",
+      "equipo",
+      9.33,
+      32.55,
+      13.76,
+      2,
+      1.5,
+      1.1
+     ],
+     [
+      "c",
+      "rejilla",
+      9.33,
+      32.55,
+      14.86,
+      1.24,
+      0.93,
+      0.05
+     ],
+     [
+      "c",
+      "equipo",
+      14.96,
+      32.55,
+      13.76,
+      2,
+      1.5,
+      1.1
+     ],
+     [
+      "c",
+      "rejilla",
+      14.96,
+      32.55,
+      14.86,
+      1.24,
+      0.93,
+      0.05
+     ],
+     [
+      "c",
+      "muro",
+      9.13,
+      -58.12,
+      13.76,
+      4.4,
+      3,
+      2.2
+     ],
+     [
+      "c",
+      "muro",
+      -1.05,
+      44.85,
+      13.76,
+      3.6,
+      2.8,
+      2.2
+     ]
+    ]
+   },
+   {
+    "id": "cotejo-cubierta-sur",
+    "clase": "observado",
+    "fuente": "Cotejo XYZ de Gabriel, 30 dic 2026; lugar y tamaño a ojo",
+    "que": "Cubierta café rojiza sobre los autos, al oriente de las aulas prefabricadas del sur",
+    "zonas": [],
+    "marco": [
+     0,
+     0,
+     0.225
+    ],
+    "piezas": [
+     [
+      "c",
+      "rojo",
+      66.03,
+      53.62,
+      2.8,
+      20,
+      4.8,
+      0.14
+     ],
+     [
+      "c",
+      "poste",
+      56.23,
+      51.42,
+      0.1,
+      0.12,
+      0.12,
+      2.7,
+      [
+       5,
+       4.9,
+       1,
+       0,
+       2,
+       4.4
       ]
      ]
     ]

@@ -12,3 +12,15 @@
 3. **Cancha oscura pequeña (`S07–S09`):** toldo/cubierta blanca acanalada en el borde norte.
 4. **Estacionamiento sur (`S09–S11`):** cubiertas/pérgolas claras reticulares sobre autos y patio con sombrillas entre edificio acanalado sur y edificio N-S angosto.
 5. **Vegetación (`S05–S11`):** densidad notablemente mayor sobre `Av. de los Maestros` y en la hilera continua junto a la pista de atletismo oriente.
+
+## Aplicación al mapa (30 de diciembre de 2026)
+
+Cada punto se volvió a mirar en el satélite de Google Maps antes de tocar el modelo. Google sólo se miró: lugar y tamaño van a ojo.
+
+| Punto | Resultado | Detalle |
+|---|---|---|
+| 1 | Fuera del recorte | Los dos edificios largos del poniente están fuera del predio. |
+| 2 | Aplicado | Tres claraboyas blancas y dos toldos claros. |
+| 3 | Aplicado | Cubierta blanca acanalada en el borde norte de la cancha chica. |
+| 4 | Aplicado | Pérgolas claras sobre los autos y sombrillas entre los edificios I y J. |
+| 5 | Aplicado | Más árboles hacia la avenida y junto a la pista del oriente. |

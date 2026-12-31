@@ -13,3 +13,16 @@
 4. **Ala `Comité Estudiantil` y estacionamiento SE (`S14`, `S19`):** ala roja continua NE-SO con 2 pequeños anexos junto al estacionamiento rectangular grande (acceso por `Cerrada Plan de San Luis`).
 5. **Campo de pasto (`S07`, `S08`) y quiosco (`S18`):** dos estructuras blancas rectangulares (porterías/bancas) en bordes NE y SO, y pequeña techumbre piramidal entre árboles.
 6. **Patio N–NE de las canchas (`S01–S03`):** patio oscuro pavimentado con remolque claro y cobertizo rojizo pequeño en lindero NE.
+
+## Aplicación al mapa (30 de diciembre de 2026)
+
+Cada punto se volvió a mirar en el satélite de Google Maps antes de tocar el modelo. Google sólo se miró: lugar y tamaño van a ojo.
+
+| Punto | Resultado | Detalle |
+|---|---|---|
+| 1 | Ya estaba | Los patios, el puente y el cuerpo del suroeste ya estaban en el Edificio A. |
+| 2 | Aplicado | Más equipos en la azotea del Edificio B; las sombrillas junto al campo ya estaban. |
+| 3 | Aplicado | Cuatro equipos blancos en fila junto al patio. |
+| 4 | Ya estaba | El ala roja y sus dos anexos ya estaban; el estacionamiento grande queda fuera del predio. |
+| 5 | Aplicado | Dos bancas techadas blancas en las orillas del campo y un quiosco piramidal entre los árboles. |
+| 6 | Aplicado | Remolque claro y cobertizo rojizo en el patio al norte de las canchas. |

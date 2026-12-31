@@ -19359,5 +19359,379 @@
     ]
    }
   ]
+ },
+ "cotejo": {
+  "nota": "Lo que Gabriel anotó en su cotejo XYZ del 30 de diciembre de 2026.",
+  "cuerpoPropio": [],
+  "materiales": {
+   "equipo": {
+    "nombre": "Equipo_azotea",
+    "color": "#d9dbd6",
+    "roughness": 0.6
+   },
+   "blanco": {
+    "nombre": "Cubierta_blanca",
+    "color": "#efede6",
+    "roughness": 0.6
+   },
+   "crema": {
+    "nombre": "Cubierta_crema",
+    "color": "#d8cfb6"
+   },
+   "rojo": {
+    "nombre": "Cubierta_teja",
+    "color": "#8a4a3e"
+   },
+   "muroCrema": {
+    "nombre": "Muro_crema",
+    "color": "#cfc3a6"
+   },
+   "domo": {
+    "nombre": "Domo_claro",
+    "color": "#e4e9ea",
+    "roughness": 0.35
+   },
+   "poste": {
+    "nombre": "Poste",
+    "color": "#8b9194",
+    "roughness": 0.5,
+    "metalness": 0.3
+   },
+   "concretoClaro": {
+    "nombre": "plaza_concreto_claro",
+    "color": "#d3cfc4",
+    "sinSombra": true
+   }
+  },
+  "grupos": [
+   {
+    "id": "cotejo-conector-tragaluces",
+    "clase": "observado",
+    "fuente": "Cotejo XYZ de Gabriel, 30 dic 2026; lugar y tamaño a ojo",
+    "que": "Dos tragaluces claros en paralelo donde el Edificio B llega al cuerpo curvo",
+    "zonas": [],
+    "marco": [
+     0,
+     0,
+     0.155
+    ],
+    "piezas": [
+     [
+      "c",
+      "equipo",
+      31.34,
+      20.61,
+      10.25,
+      2.2,
+      8.3,
+      0.3
+     ],
+     [
+      "c",
+      "domo",
+      31.34,
+      20.61,
+      10.55,
+      1.9,
+      8,
+      0.12
+     ],
+     [
+      "c",
+      "equipo",
+      35.71,
+      20.61,
+      10.25,
+      2.2,
+      8.3,
+      0.3
+     ],
+     [
+      "c",
+      "domo",
+      35.71,
+      20.61,
+      10.55,
+      1.9,
+      8,
+      0.12
+     ]
+    ]
+   },
+   {
+    "id": "cotejo-cuerpos-rojizos",
+    "clase": "observado",
+    "fuente": "Cotejo XYZ de Gabriel, 30 dic 2026; lugar y tamaño a ojo",
+    "que": "Los dos cuerpos rojizos quedan pegados a la cara poniente de los edificios A y B",
+    "zonas": [],
+    "marco": [
+     0,
+     0,
+     0.155
+    ],
+    "piezas": [
+     [
+      "c",
+      "muroCrema",
+      24.22,
+      -18.56,
+      0.1,
+      3.4,
+      7.6,
+      11.1
+     ],
+     [
+      "c",
+      "rojo",
+      24.22,
+      -18.56,
+      11.2,
+      3.4,
+      7.6,
+      0.16
+     ],
+     [
+      "c",
+      "muroCrema",
+      53.85,
+      -18.13,
+      0.1,
+      3.4,
+      7.6,
+      11.1
+     ],
+     [
+      "c",
+      "rojo",
+      53.85,
+      -18.13,
+      11.2,
+      3.4,
+      7.6,
+      0.16
+     ]
+    ]
+   },
+   {
+    "id": "cotejo-azotea-a",
+    "clase": "observado",
+    "fuente": "Cotejo XYZ de Gabriel, 30 dic 2026; lugar y tamaño a ojo",
+    "que": "Línea blanca transversal en la azotea del Edificio A",
+    "zonas": [],
+    "marco": [
+     0,
+     0,
+     0.155
+    ],
+    "piezas": [
+     [
+      "c",
+      "blanco",
+      63.32,
+      -12.41,
+      10.25,
+      9.96,
+      0.5,
+      0.12
+     ]
+    ]
+   },
+   {
+    "id": "cotejo-auditorio-marco",
+    "clase": "observado",
+    "fuente": "Cotejo XYZ de Gabriel, 30 dic 2026; lugar y tamaño a ojo",
+    "que": "Marco rojizo alrededor del techo beige del Auditorio Armando Cuspinera",
+    "zonas": [],
+    "marco": [
+     0,
+     0,
+     0.155
+    ],
+    "piezas": [
+     [
+      "c",
+      "rojo",
+      -43.03,
+      -10.91,
+      9.02,
+      30.29,
+      2,
+      0.14
+     ],
+     [
+      "c",
+      "rojo",
+      -43.03,
+      8.51,
+      9.02,
+      30.29,
+      2,
+      0.14
+     ],
+     [
+      "c",
+      "rojo",
+      -58.18,
+      -1.2,
+      9.02,
+      2,
+      19.42,
+      0.14
+     ],
+     [
+      "c",
+      "rojo",
+      -27.89,
+      -1.2,
+      9.02,
+      2,
+      19.42,
+      0.14
+     ]
+    ]
+   },
+   {
+    "id": "cotejo-estacionamiento-suroriente",
+    "clase": "observado",
+    "fuente": "Cotejo XYZ de Gabriel, 30 dic 2026; lugar y tamaño a ojo",
+    "que": "Isla clara y franja cubierta al norte del estacionamiento suroriente",
+    "zonas": [],
+    "marco": [
+     0,
+     0,
+     0.155
+    ],
+    "piezas": [
+     [
+      "s",
+      "concretoClaro",
+      [
+       [
+        47.03,
+        65.9
+       ],
+       [
+        67.03,
+        65.9
+       ],
+       [
+        67.03,
+        68.1
+       ],
+       [
+        47.03,
+        68.1
+       ]
+      ],
+      0.17,
+      0
+     ],
+     [
+      "c",
+      "crema",
+      51.16,
+      55.37,
+      2.8,
+      24,
+      4.6,
+      0.14
+     ],
+     [
+      "c",
+      "poste",
+      39.36,
+      53.27,
+      0.1,
+      0.12,
+      0.12,
+      2.7,
+      [
+       6,
+       4.72,
+       1,
+       0,
+       2,
+       4.2
+      ]
+     ]
+    ]
+   },
+   {
+    "id": "cotejo-plazoleta-cruz",
+    "clase": "observado",
+    "fuente": "Cotejo XYZ de Gabriel, 30 dic 2026; lugar y tamaño a ojo",
+    "que": "Cruz clara en la plazoleta circular",
+    "zonas": [],
+    "marco": [
+     0,
+     0,
+     0.155
+    ],
+    "piezas": [
+     [
+      "c",
+      "blanco",
+      74.41,
+      37.66,
+      0.16,
+      7,
+      0.9,
+      0.03
+     ],
+     [
+      "c",
+      "blanco",
+      74.41,
+      37.66,
+      0.16,
+      0.9,
+      7,
+      0.04
+     ]
+    ]
+   },
+   {
+    "id": "cotejo-toldo-norponiente",
+    "clase": "observado",
+    "fuente": "Cotejo XYZ de Gabriel, 30 dic 2026; lugar y tamaño a ojo",
+    "que": "Toldo claro entre los edificios F y G",
+    "zonas": [],
+    "marco": [
+     0,
+     0,
+     0.155
+    ],
+    "piezas": [
+     [
+      "c",
+      "crema",
+      -73.06,
+      -62.07,
+      3.1,
+      13,
+      3,
+      0.14
+     ],
+     [
+      "c",
+      "poste",
+      -79.36,
+      -63.37,
+      0.1,
+      0.12,
+      0.12,
+      3,
+      [
+       4,
+       4.2,
+       1,
+       0,
+       2,
+       2.6
+      ]
+     ]
+    ]
+   }
+  ]
  }
 }
