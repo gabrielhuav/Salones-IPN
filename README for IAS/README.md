@@ -367,7 +367,7 @@ Petición de Gabriel: aplicar a los mapas lo que salió en su cotejo XYZ y dejar
 - **Video camino Metro Politécnico → ESCOM:** `https://www.youtube.com/watch?v=LXvXCkf7pTA` (*De Metro Poli a ESCOM*; el **CIC** sale en **1:01–1:03**; en **1:20–1:25** ya se ven el **Edificio 5**, su rampa y la multicancha, dentro de la ESCOM).
 - **Pendientes explícitos de Gabriel:**
   1. ~~Rehacer el **CIC** y el camino al Metro~~ **Hecho (Fase 1, 31 dic 2026)** en `campus-escom/cic-escom.js`: dos alas rosadas de tres niveles con vestíbulo de cristal, estacionamiento con techumbres azules y andador techado. Sólo existe en el visor web; GLB, plano y rutas no cambian. Falta ver el costado sur y el frente oriente del CIC.
-  2. Confirmar el ajuste visual del **Edificio 5** visto desde el CIC con la foto compartida por Gabriel (31 dic 2026).
+  2. ~~**Edificio 5** visto desde el CIC~~ **Hecho (Fase 2, 31 dic 2026)**: `banda5`, `fachada5` y `bandera` en `detalle-edificios.js`; rampa, adoquín y cajón en `frenteSur5()` de `detalle-exteriores.js`. Falta que Gabriel confirme el sentido y el tamaño de la bandera y el lugar de la rampa y el cajón.
   3. Hacer que **todos los edificios de ESCOM sean accesibles por dentro y estén conectados** entre sí.
 
 

@@ -191,6 +191,12 @@ La ruta sale por el acceso de la cafetería. No está comprobado en campo que si
 
 El plano 2D, el GLB y la app terminan donde siempre: el tramo hasta el Metro sólo existe en el visor web.
 
+## Edificio 5 visto desde el CIC, 31 de diciembre de 2026
+
+De la descripción de Gabriel y los minutos 1:20–1:35 del [video del camino al Metro](https://www.youtube.com/watch?v=LXvXCkf7pTA), que sólo se miró: bandas blancas en volado (0,5 m) piso por piso, corredores remetidos (2,3 m) y oscuros con columnas cuadradas, y una bandera de México vertical en la esquina oriente. En PB, rampa con barandal negro que entra al corredor, andador de adoquín rojo con piezas claras y un cajón accesible.
+
+Son aproximados el tamaño de la bandera, el lugar de la rampa a lo largo del frente y el del cajón. La bandera lleva tres paños verticales y el escudo sólo se insinúa. En el video el corredor de PB queda cerca de un metro sobre el jardín; el modelo conserva su piso casi a nivel, así que la rampa es más tendida que la real. El andador sigue el trazo que ya tenía y la red no cambia.
+
 ## Cotejo XYZ aplicado, 30 de diciembre de 2026
 
 Gabriel cotejó las 130 zonas con Google Maps a zoom 21 y pidió pasar el resultado al mapa. El satélite sólo se miró: lugar y tamaño van a ojo.

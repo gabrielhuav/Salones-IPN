@@ -5,6 +5,7 @@
 import {equiposObservados} from 'fachadas-vista';
 import {BASE_ROUTES} from 'route-data';
 const CONCRETO = '#c3c1b8', JUNTA = '#94928a', CANTO = '#d4d2c9', SOFITO = '#ecebe6', MALVA = '#8a638c', VIDRIO = '#2f434b', PERFIL = '#b9c0bd', PUERTA = '#d89a20', LUZ = '#fff4cf', NEGRO = '#33383a', PLACA = '#f1efe6', AZUL = '#1f5f86', GRIS = '#8d9391';
+const BLANCO_5 = '#efeee9';
 const PLANOS = 'Planos oficiales ESCOM 2022', FLICKR = 'fotos públicas de Flickr (2005–2014)', PLAN2020 = 'Plan integral de regreso ESCOM 2020';
 
 // Reparto por nivel leído en cada plano: [ancho relativo, tipo, rótulo PB, rótulo P1, rótulo P2]; empieza en el extremo norte.
@@ -22,7 +23,7 @@ const ARISTAS = {
   2: {0: 'm', 1: 'm', 2: 'g', 3: 'm', 11: 'v', 12: 'm'}, 3: {2: 'g', 3: 'm', 6: 'v'}, 4: {2: 'g', 7: 'v', 8: 'v'}, LAB: {1: 'g', 4: 'g'},
   5: {0: 'g5', 3: 'g5', 5: 'g5', 6: 'g5', 7: 'g5', 8: 'm', 9: 'g5'},
 };
-const HUECO = {g: 2, g5: 1.65, v: .32, m: .14, i: .02};
+const HUECO = {g: 2, g5: 2.3, v: .32, m: .14, i: .02};
 // Pasos peatonales de planta baja que ya reconoce la red (PEDESTRIAN_PASSAGES en route-space.js): se abren en el cuerpo del edificio.
 // Eje A–B y ancho libre en metros del modelo; el eje es aproximado y falta medirlo en campo.
 const PASOS = {
@@ -30,6 +31,9 @@ const PASOS = {
   4: {a: [10.0, 65.2], b: [-14.0, 54.1], ancho: 5.6, zona: ['37', 'Sotano_bajo_Edificio_4'], sotano: true},
   LAB: {a: [-44, 36.1], b: [-13, 46.9], ancho: 2.9, zona: ['31', 'Paso_interior_Laboratorios'], rotulos: ['PASO A EDIFICIO 3', 'PASO A EDIFICIO 4']},
 };
+/** Bandas del Edificio 5: voladizo (m) y vano del antepecho sur donde llega la rampa [x0, x1], desde el extremo poniente del frente. */
+const VUELO_5 = .5;
+export const RAMPA_5 = {vano: [3.4, 5.9], baja: 16.6};
 // Junta Laboratorios–Edificio 5: cada cuerpo cede 1,25 m en planta baja (paso «junta_lab_5»).
 const JUNTA_PB = {LAB: [2, 3], 5: [0]};
 
@@ -194,21 +198,26 @@ export function crearDetalleEdificios({taller, data, X, Z, volume, box, roofColo
     banda(z, L, B + h - .34, B + h + .72, .3, .06);
   }
   /** Banda ancha de concreto arquitectónico del Edificio 5 (envuelve esquinas). */
-  function banda5(z, L, y0, y1) {
-    const H5 = y1 - y0, W = L + .34;
-    z.caja('Banda_concreto_5', L / 2, (y0 + y1) / 2, .05, W, H5, .24, 'concreto', '#c9c8c0', null, true);
+  function banda5(z, L, y0, y1, vuelo = VUELO_5) {
+    const H5 = y1 - y0, W = L + 2 * vuelo, f = vuelo + .006;
+    z.caja('Banda_concreto_5', L / 2, (y0 + y1) / 2, (vuelo - .12) / 2, W, H5, vuelo + .12, 'concreto', BLANCO_5, null, true);
     const n = Math.max(1, Math.round(L / 5.8));
-    for (let j = 1; j < n; j++) z.lamina('Junta_vertical_de_panel_5', j * L / n, (y0 + y1) / 2, .176, .045, H5 - .06, 'concreto', '#9a9992');
-    z.lamina('Junta_horizontal_de_panel_5', L / 2, y0 + H5 * .45, .175, W - .08, .035, 'concreto', '#9a9992');
+    for (let j = 1; j < n; j++) z.lamina('Junta_vertical_de_panel_5', j * L / n, (y0 + y1) / 2, f, .045, H5 - .06, 'concreto', '#b3b1a9');
+    z.lamina('Junta_horizontal_de_panel_5', L / 2, y0 + H5 * .45, f, W - .08, .035, 'concreto', '#b3b1a9');
   }
-  /** Edificio 5 (foto real de Gabriel): bandas anchas de concreto gris claro, corredores sombreados, columnas cuadradas y barandal oscuro en PB. */
-  function fachada5(z, L, b, {pb = true, pasos = [], accesos = []} = {}) {
+  /** Bandera de México colgada en vertical, de paño liso; el escudo se insinúa con una mancha, sin dibujarlo. */
+  function bandera(z, x, y0, y1, ancho) {
+    const f = VUELO_5 + .07, y = (y0 + y1) / 2; ['#0d6b45', '#f3f2ec', '#b3202c'].forEach((c, k) => z.caja('Bandera_de_Mexico', x + (k - 1) * ancho / 3, y, f, ancho / 3, y1 - y0, .05, 'pintura', c, null, true));
+    z.caja('Asta_de_bandera_5', x, y1 + .04, f, ancho + .3, .08, .08, 'metal', '#8d9391', null, true); z.cilindro('Escudo_insinuado', x, y, f + .035, .36, .36, .02, 'pintura', '#8a6d3f', 12, [Math.PI / 2, 0, 0]); z.lamina('Escudo_insinuado', x, y - .3, f + .05, .6, .16, 'pintura', '#4f7a45');
+  }
+  /** Edificio 5 (foto real de Gabriel): bandas anchas de concreto blanco en volado, corredores sombreados, columnas cuadradas y barandal oscuro en PB. */
+  function fachada5(z, L, b, {pb = true, pasos = [], accesos = [], vanos = [], vuelo = VUELO_5} = {}) {
     const R = HUECO.g5, h = b.floors * H, abiertos = [...pasos, ...accesos.map(t => [t - 1.7, t + 1.7])];
     for (let k = 1; k < b.floors; k++) {
       z.caja('Losa_de_corredor_5', L / 2, B + k * H - .16, -R / 2, L, .3, R + .02, 'concreto', SOFITO, null, true);
-      banda5(z, L, B + k * H - .62, B + k * H + 1.23);
+      banda5(z, L, B + k * H - .62, B + k * H + 1.23, vuelo);
     }
-    banda5(z, L, B + h - .72, B + h + 1.23);
+    banda5(z, L, B + h - .72, B + h + 1.23, vuelo);
     z.caja('Plafon_de_corredor_5', L / 2, B + h - .06, -R / 2, L, .1, R, 'concreto', SOFITO, null, true);
     z.caja('Piso_de_corredor_5', L / 2, .18, -R / 2, L, .24, R, 'concreto', '#b9ab9b');
     for (let x = 1.4; x < L; x += 1.4) z.losa('Junta_piso_corredor_5', x, .305, -R / 2, .035, R - .1, 'concreto', '#958b80');
@@ -219,10 +228,10 @@ export function crearDetalleEdificios({taller, data, X, Z, volume, box, roofColo
       z.caja('Columna_corredor_5', x, B + h / 2, -.38, .44, h, .44, 'concreto', '#d2d1c9');
     }
     if (pb) {
-      for (const [a, c] of restar(0, L, abiertos)) {
+      for (const [a, c] of restar(0, L, [...abiertos, ...vanos])) {
         const w = c - a;
         // Fase 6: antepecho/murete continuo sólido de concreto gris en PB (sin barandal metálico ligero).
-        z.caja('Banda_PB_5', (a + c) / 2, B + .68, .05, w, 1.36, .26, 'concreto', '#c9c8c0', null, true);
+        z.caja('Banda_PB_5', (a + c) / 2, B + .68, .05, w, 1.36, .26, 'concreto', '#dddcd5', null, true);
         z.caja('Zocalo_PB_5', (a + c) / 2, B + .2, .19, w, .4, .08, 'piedra', '#6b6862');
         z.caja('Remate_PB_5', (a + c) / 2, B + 1.38, .05, w, .08, .3, 'concreto', '#a8a79f', null, true);
       }
@@ -232,8 +241,8 @@ export function crearDetalleEdificios({taller, data, X, Z, volume, box, roofColo
       const partes = k ? [[0, L]] : (pb ? restar(0, L, abiertos) : []);
       for (const [p0, p1] of partes) {
         const w = p1 - p0, cx = (p0 + p1) / 2;
-        z.lamina('Muro_interior_5', cx, y + 1.12, f, w - .04, 2.24, 'pintura', k % 2 ? '#825c84' : MALVA);
-        z.lamina('Muro_alto_5', cx, y + 2.75, f, w - .04, 1.05, 'pintura', '#4a4643');
+        z.lamina('Muro_interior_5', cx, y + 1.12, f, w - .04, 2.24, 'pintura', k ? '#4d3f48' : '#76505c');
+        z.lamina('Muro_alto_5', cx, y + 2.75, f, w - .04, 1.05, 'pintura', '#35322f');
         z.lamina('Ventana_corredor_5', cx, y + 2.52, f + .02, Math.max(.4, w - .6), .58, 'vidrio', VIDRIO);
         const mod = Math.max(1, Math.floor(w / 6.8));
         for (let m = 0; m < mod; m++) {
@@ -423,8 +432,9 @@ export function crearDetalleEdificios({taller, data, X, Z, volume, box, roofColo
         z.arista(d.a, d.c, d.nf); instalaciones(z, L, h, 20.7, false, [...pasos, ...accesos.map(e => [e - 1.5, e + 1.5])]);
       } else if (t === 'g5') {
         const k = i === 9 ? N.v : i === 3 ? N.o : N.s;
-        const z = abrir(k, 'documentada', 'Foto real del Edificio 5 proporcionada por Gabriel (dic 2026): bandas anchas de concreto gris claro, corredores sombreados con columnas cuadradas y barandal oscuro en PB; ' + PLANOS);
-        z.arista(d.a, d.c, d.nf); fachada5(z, L, b, {pb: !junta.includes(i), pasos, accesos});
+        const z = abrir(k, 'documentada', 'Foto real del Edificio 5 proporcionada por Gabriel (dic 2026): bandas anchas de concreto blanco en volado, corredores remetidos con columnas cuadradas y bandera en la esquina oriente; ' + PLANOS);
+        z.arista(d.a, d.c, d.nf); fachada5(z, L, b, {pb: !junta.includes(i), pasos, accesos, vanos: i === 6 ? [RAMPA_5.vano] : [], vuelo: junta.includes(i) ? .17 : VUELO_5});
+        if (i === 6) bandera(z, L - 2.5, B + H + .75, B + h + .9, 3.5);
       } else if (t === 'v') {
         const k = b.id === '5' ? (i === 9 ? N.v : i === 3 ? N.o : N.s) : N.v;
         const z = abrir(k, 'documentada', PLAN2020 + ', p. 28 (bandas de concreto y ventana corrida del lado oriente)');
