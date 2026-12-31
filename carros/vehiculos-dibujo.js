@@ -114,6 +114,7 @@ function camion(e, fino) {
   if (e.remolque) { // Quinta rueda, salpicaderas y piso del tractor.
     const q = z(e.quinta); g.caja(g.R, -.45, .45, yp - .04, yp + .12, q - .5, q + .5, '#2a2c2f'); if (zf - q > 1.6) g.caja(g.R, -.9, .9, yp - .05, yp + .01, q + .9, zf - .1, '#8d959b'); for (const d of e.ejes.slice(1)) g.salpicadera(g.R, z(d), e.r, A - .6, A - .02, '#2a2d30', .25, Math.PI * .75); for (const s of [1, -1]) g.caja(g.R, s * .8 - .1, s * .8 + .1, .75, .88, -M + .08, -M + .13, C.calavera); }
   else { const [a, b] = e.cajaZ.map(z), y0 = e.carga === 'pipa' || e.carga === 'volteo' ? yp + .06 : yp, tapa = {volteo: e.H - .22, redilas: e.H - .1, pipa: e.H, olla: e.H, recolector: e.H, seca: e.H}[e.carga] ?? e.H; carga(g, e.carga, b, a, e.carga === 'seca' ? A : A - .06, y0, tapa, e.nuevo ? {...e, tono: e.cajaTono} : {tono: e.cajaTono}); if (e.carga === 'seca') { if (e.L > 7 && fino) for (const s of [1, -1]) for (const y of [.5, .75]) g.caja(g.R, s * (A - .05) - .02, s * (A - .05) + .02, y, y + .08, z(e.ejes[1]) + .75, zf - .3, '#b9bec1'); } g.caja(g.R, -A + .15, A - .15, .5, .62, -M + .02, -M + .1, '#c4302b'); }
+  if (e.torreta) { const y = (e.bajaCab ?? e.H) + .02, q = zf + (e.cabina === 'chata' ? .75 : .45); g.caja(g.R, -.72, .72, y - .06, y + .05, q - .12, q + .12, C.plastico); g.caja(g.R, .12, .76, y + .04, y + .17, q - .16, q + .16, e.torreta[0]); g.caja(g.R, -.76, -.12, y + .04, y + .17, q - .16, q + .16, e.torreta[1]); }
   return g.cerrar();
 }
 function remolque(e, fino) {

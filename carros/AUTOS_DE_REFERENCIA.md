@@ -1,6 +1,6 @@
 # En qué vehículo real se inspira cada diseño
 
-Son **1172 diseños**, cada uno de un vehículo distinto (otra marca, otro modelo, otra generación u otra carrocería; cambiar de color no cuenta). Es sólo una nota de trabajo: las formas son propias, hechas con medidas y proporciones generales, y en el mapa no aparece ninguna marca, emblema ni nombre comercial.
+Son **1201 diseños**, cada uno de un vehículo distinto (otra marca, otro modelo, otra generación u otra carrocería; cambiar de color no cuenta). Es sólo una nota de trabajo: las formas son propias, hechas con medidas y proporciones generales, y en el mapa no aparece ninguna marca, emblema ni nombre comercial.
 
 Esta lista sale de los comentarios del código con `node carros/referencias.mjs`; no la edites a mano. «probable» marca los 21 casos en que no se pudo confirmar la versión, la carrocería o los años: d470, d656, d716, d981, v01, v02, v17, v25, v54, v55, v57, v59, v60, v63, v71, v84, v85, v92, v125, v154, v183. Medidas y años son aproximados en todos.
 
@@ -1038,6 +1038,45 @@ Las fotos sólo se miraron para sacar rasgos (silueta, faros, parrilla, calavera
 | tz18 | Combi pesera | Volkswagen Combi T2 «bay window» | 1968 a 1979 |
 | tz19 | Combi pesera de los noventa | Volkswagen Combi | hasta 2002 |
 
+## Patrullas, ambulancias, Protección Civil, auxilio vial y electricidad (24)
+
+| Clave | Nombre en el código | Vehículo original en que se inspira | Años |
+|---|---|---|---|
+| s01 | Patrulla sedán blanca y verde | Dodge Charger | 2015 a 2023 (policía de la Ciudad de México) |
+| s02 | Patrulla camioneta blanca y verde | Dodge Durango | 2021 a 2024 (policía de la Ciudad de México) |
+| s03 | Patrulla todoterreno blanca y verde | Jeep Wrangler Unlimited | desde 2018 (policía de la Ciudad de México) |
+| s04 | Patrulla de batea negra con jaula | RAM 1500 doble cabina | 2013 a 2023 (policía metropolitana de la Ciudad de México) |
+| s05 | Grúa ligera de tránsito | RAM 4500 con brazo de arrastre | desde 2019 (tránsito de la Ciudad de México) |
+| s06 | Patrulla de batea azul marino con jaula | Ford F-150 | desde 2021 (policía estatal del Estado de México) |
+| s07 | Patrulla camioneta azul marino | Ford Police Interceptor Utility (Explorer) | desde 2020 (policía estatal del Estado de México) |
+| s08 | Camioneta de guardias blanca y negra | Chevrolet Silverado | 2019 a 2021 (CUSAEM, Estado de México) |
+| s09 | Sedán de guardias blanco y negro | Nissan Versa | desde 2020 (CUSAEM, Estado de México) |
+| s10 | Sedán chico de guardias | Chevrolet Aveo | 2018 a 2023 (cuerpo de guardias CUSAEM, Valle de Toluca) |
+| s11 | Camioneta blanca con jaula y cuadros | Chevrolet Silverado | desde 2022 (Guardia Nacional) |
+| s12 | Camioneta blanca de carretera | RAM 2500 | desde 2019 (Guardia Nacional, carreteras) |
+| s13 | Camioneta de auxilio vial blanca y verde | Nissan Frontier | desde 2021 (Ángeles Verdes) |
+| s14 | Camioneta taller de auxilio vial | Ford F-250 con caja de herramienta | 2011 a 2016 (Ángeles Verdes) |
+| s15 | Camioneta de cuadrilla con escalera | Nissan NP300 doble cabina | desde 2016 (cuadrillas de la CFE) |
+| s16 | Camioneta de canasta para luz | Ford F-450 con canasta | 2011 a 2016 (cuadrillas de la CFE) |
+| s17 | Camioneta blanca con franja naranja | Chevrolet S10 doble cabina | 2016 a 2020 (Protección Civil) |
+| s18 | Camioneta roja de rescate | RAM 1500 de rescate | desde 2019 (Heroico Cuerpo de Bomberos de la Ciudad de México) |
+| s19 | Ambulancia alta blanca y roja | Mercedes-Benz Sprinter | 2007 a 2018 (Cruz Roja Mexicana) |
+| s20 | Ambulancia chata de techo alto | Nissan Urvan NV350 de techo alto | desde 2013 (Cruz Roja Mexicana) |
+| s21 | Ambulancia larga blanca y naranja | Ford Transit de techo alto | desde 2014 (ambulancias privadas y Cruz Roja) |
+| s22 | Ambulancia blanca y verde | Fiat Ducato de techo alto | desde 2014 (IMSS) |
+| s23 | Ambulancia de cajón | Dodge Ram 3500 con módulo de ambulancia | 2003 a 2009 (hospitales y rescate) |
+| s24 | Ambulancia de trompa blanca y roja | Ford Econoline E-350 | 2008 a 2014 (rescate municipal) |
+
+## Los mismos cuerpos con los colores de otra corporación (no se cuentan) (5)
+
+| Clave | Nombre en el código | Vehículo original en que se inspira | Años |
+|---|---|---|---|
+| s25 | Patrulla de tránsito negra y verde limón | Dodge Charger | 2015 a 2023 (tránsito de la Ciudad de México) |
+| s26 | Patrulla sedán azul marino | Dodge Charger | 2015 a 2023 (policía estatal del Estado de México) |
+| s27 | Sedán de guardias grande | Dodge Charger | 2015 a 2023 (CUSAEM, Estado de México) |
+| s28 | Sedán blanco de carretera | Dodge Charger | 2015 a 2023 (Guardia Nacional, carreteras) |
+| s29 | Patrulla camioneta blanca y roja | Dodge Durango | 2021 a 2024 (policía bancaria e industrial de la Ciudad de México) |
+
 ## Trolebuses, autobuses y microbuses (64)
 
 | Clave | Nombre en el código | Vehículo original en que se inspira | Años |
@@ -1173,7 +1212,7 @@ Las fotos sólo se miraron para sacar rasgos (silueta, faros, parrilla, calavera
 | v138 | Moto de aventura grande | BMW R1200GS | 2004 a 2018 |
 | v139 | Moto de cruce ligera | Honda CB190X y CB200X | desde 2016 |
 
-## Camiones de carga (44)
+## Camiones de carga (49)
 
 | Clave | Nombre en el código | Vehículo original en que se inspira | Años |
 |---|---|---|---|
@@ -1221,6 +1260,11 @@ Las fotos sólo se miraron para sacar rasgos (silueta, faros, parrilla, calavera
 | v173 | Camioneta panadera redonda | International Metro | 1938 a 1964 |
 | v174 | Camioneta panadera cuadrada | Chevrolet P30 Step-Van | 1968 a 1998 |
 | v175 | Camioneta de paquetería | Freightliner MT45 | desde 1996 |
+| v190 | Camión de bomberos chato | MAN TGM contra incendios | desde 2008 (Heroico Cuerpo de Bomberos de la Ciudad de México) |
+| v191 | Grúa de plataforma larga | Freightliner M2 de plataforma | desde 2010 (Guardia Nacional, apoyo vial) |
+| v192 | Recolector de basura chato | Volkswagen Worker 17.230 recolector | desde 2008 (servicio de limpia de la Ciudad de México) |
+| v193 | Pipa de agua chata | Volkswagen Worker 15.190 con tanque inoxidable | desde 2008 (agua potable de la Ciudad de México) |
+| v194 | Grúa pesada de tránsito | International ProStar de arrastre pesado | 2008 a 2016 (tránsito de la Ciudad de México) |
 
 ## Tráileres (20)
 

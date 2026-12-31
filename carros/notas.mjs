@@ -3,10 +3,11 @@ import fs from 'node:fs';
 import {CATALOGO, CUANTOS, TAXIS, TAXIS_DE_EPOCA} from './catalogo-carros.js';
 import {VEHICULOS} from './catalogo-vehiculos.js';
 const leer = f => fs.readFileSync(new URL(f, import.meta.url), 'utf8').split('\n').map(l => /^\s*[['].*[\]'],\s+\/\/ (.+)$/.exec(l)?.[1].trim().split(' | ')[0]).filter(Boolean);
-const notas = new Map(), carros = [...leer('./autos-base.js'), ...leer('./autos-clasicos.js'), ...leer('./autos-recientes.js'), ...leer('./autos-modernos.js')], otros = [...leer('./catalogo-vehiculos.js'), ...leer('./vehiculos-pasaje.js'), ...leer('./vehiculos-motos.js'), ...leer('./vehiculos-carga.js')];
+const notas = new Map(), carros = [...leer('./autos-base.js'), ...leer('./autos-clasicos.js'), ...leer('./autos-recientes.js'), ...leer('./autos-modernos.js')], servicio = leer('./autos-servicio.js'), otros = [...leer('./catalogo-vehiculos.js'), ...leer('./vehiculos-pasaje.js'), ...leer('./vehiculos-motos.js'), ...leer('./vehiculos-carga.js')];
 Object.keys(CATALOGO).filter(id => /^d/.test(id)).forEach((id, i) => notas.set(id, carros[i])); Object.keys(VEHICULOS).forEach((id, i) => notas.set(id, otros[i]));
+Object.keys(CATALOGO).filter(id => /^s/.test(id)).forEach((id, i) => notas.set(id, servicio[i]));
 for (const id in CATALOGO) if (CATALOGO[id].taxi) notas.set(id, notas.get(CATALOGO[id].de));
-export const ANOTADOS = {carros: carros.length, vehiculos: otros.length};
+export const ANOTADOS = {carros: carros.length, servicio: servicio.length, vehiculos: otros.length};
 export const todos = () => [...Object.keys(CATALOGO), ...Object.keys(VEHICULOS)], datoDe = id => CATALOGO[id] ?? VEHICULOS[id];
 /** [vehículo real, años]. */
 export function notaDe(id) { const n = notas.get(id); if (!n) return [datoDe(id).nombre, 'librea']; const i = n.search(/, (?=desde|hasta|años|[12]\d{3})/); return i < 0 ? [n, ''] : [n.slice(0, i), n.slice(i + 2)]; }

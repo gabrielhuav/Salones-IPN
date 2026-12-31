@@ -408,7 +408,7 @@ const TEXTO = `
 400|BYD Seal(?!i)`;
 export const LISTA = TEXTO.trim().split('\n').map(r => { const i = r.indexOf('|'); return {lugar: +r.slice(0, i), modelos: r.slice(i + 1).split(', ').map(m => { const [nombre, vers] = m.split('='); return {nombre: nombre.replace(/\(\?!.*$/, '').replace(/\.\*/g, '').replace(/[?\\()[\]]/g, '').replace(/\|/g, ' o ').replace('vVan', 'Van').trim(), sirve: n => n.split(/ [/·] |; /).some(p => new RegExp('^(' + nombre + ')(?![\\w])').test(p)) && (!vers || new RegExp(', .*' + vers).test(n))}; })}; });
 /** [{lugar, modelos: [{nombre, disenos}]}] con los diseños activos que cubren cada renglón. */
-export function cobertura() { const ids = todos().filter(id => !/^t/.test(id)); return LISTA.map(r => ({lugar: r.lugar, modelos: r.modelos.map(m => ({nombre: m.nombre, disenos: ids.filter(id => m.sirve(notaCompleta(id) ?? ''))}))})); }
+export function cobertura() { const ids = todos().filter(id => !/^[ts]/.test(id)); return LISTA.map(r => ({lugar: r.lugar, modelos: r.modelos.map(m => ({nombre: m.nombre, disenos: ids.filter(id => m.sirve(notaCompleta(id) ?? ''))}))})); }
 const DECADAS = {treinta: 1939, cuarenta: 1949, cincuenta: 1959, sesenta: 1969, setenta: 1979, ochenta: 1989, noventa: 1999, 'dos mil': 2009};
 /** Último año en que se hizo el vehículo de una nota. */
 export const ultimoAño = n => /, desde /.test(n) ? 2026 : Math.max(0, ...[...n.replace(/^[^,(]*/, '').matchAll(/\b(?:19|20)\d\d\b/g)].map(m => +m[0]), ...Object.entries(DECADAS).filter(([d]) => n.includes('años ' + d)).map(d => d[1]));

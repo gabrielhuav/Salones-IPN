@@ -12,6 +12,8 @@ export const suave = t => { t = Math.max(0, Math.min(1, t)); return t * t * (3 -
 const tintes = new Map(), tinte = c => { let k = tintes.get(c); if (!k) { k = new THREE.Color(c); tintes.set(c, k = {r: k.r, g: k.g, b: k.b, id: tintes.size}); } return k; };
 export class Tela {
   constructor(arista = 38) { this.p = []; this.c = []; this.limite = Math.cos(arista * Math.PI / 180); }
+  /** Cambia el color de la pintura sin tono propio según dónde quede cada cara. */
+teñir(f) { const blanco = tinte('#ffffff'), p = this.p; for (let i = 0; i < p.length; i += 3) { const par = p[i] === p[i + 3] && p[i + 2] === p[i + 4], v = par ? [p[i], p[i + 1], p[i + 2], p[i + 5]] : [p[i], p[i + 1], p[i + 2]]; if (this.c[i] === blanco) { const t = f(...[0, 1, 2].map(k => v.reduce((s, q) => s + q[k], 0) / v.length)); if (t) { const k = tinte(t); for (let j = i; j < i + (par ? 6 : 3); j++) this.c[j] = k; } } if (par) i += 3; } }
   tri(a, b, c, color) { this.p.push(a, b, c); const k = tinte(color ?? '#ffffff'); this.c.push(k, k, k); }
   cuad(a, b, c, d, color) { this.tri(a, b, c, color); this.tri(a, c, d, color); }
   caja(x0, x1, y0, y1, z0, z1, color) {

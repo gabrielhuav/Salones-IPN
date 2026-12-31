@@ -8,6 +8,7 @@ import {CATALOGO} from './catalogo-carros.js';
 import {Tela, unirPartes, C, interpolar, suave} from './piezas.js';
 import {antiguo} from './antiguos-dibujo.js';
 import {modernos} from './modernos-dibujo.js';
+import {equipar, cortesDe} from './servicio-dibujo.js';
 export {Tela, unirPartes, C};
 
 const mezclar = (a, b, t) => a + (b - a) * t, LETRAS = {T: [[0, 4, 2, 4], [1, 0, 1, 4]], A: [[0, 0, 0, 4], [2, 0, 2, 4], [0, 4, 2, 4], [0, 2, 2, 2]], X: [[0, 0, 2, 4], [0, 4, 2, 0]], I: [[1, 0, 1, 4]], C: [[0, 0, 0, 4], [0, 4, 2, 4], [0, 0, 2, 0]], D: [[0, 0, 0, 4], [0, 4, 1.6, 4], [2, .5, 2, 3.5], [0, 0, 1.6, 0]], M: [[0, 0, 0, 4], [2, 0, 2, 4], [0, 4, 1, 2], [2, 4, 1, 2]]};
@@ -35,7 +36,7 @@ export function geometriasDeCarro(nombre, fino = true) {
   const metido = (y, z, nz, v) => { const t = Math.max(0, Math.min(1, (y - e.claro) / (arriba(z) - e.claro))), lado = t < .5 ? .05 * ((.5 - t) / .5) ** 1.6 : .055 * (1 - .4 * c) * ((t - .5) / .5) ** 2, p = v > 0 ? (t < .3 ? .09 * ((.3 - t) / .3) ** 1.5 : t > .42 ? inclina * ((t - .42) / .58) ** 1.6 : 0) : (t < .3 ? .1 * ((.3 - t) / .3) ** 1.5 : t > .5 ? atrasada * ((t - .5) / .5) ** 1.6 : 0); return mezclar(lado, p, nz * nz); };
   const punto = (v, q, y, d = 0) => { const [x, z, nx, nz] = (v > 0 ? F : B).en(q), k = metido(y, v * z, nz, v) - d; return [x - nx * k, y, v * (z - nz * k)]; }, zDe = (v, q) => v * (v > 0 ? F : B).en(q)[1];
   const est = []; for (const v of [1, -1]) { const K = v > 0 ? F : B, l = new Set((fino ? [0, .3, .52, .68, .8, .9, 1] : [0, .62, .9]).map(t => t * K.largo)), pon = z => l.add(K.deZ(v * z)), gajos = fino ? e.foto ? 7 : 9 : 4;
-    const ej = e.ejes[v > 0 ? 1 : 0]; for (let k = 0; k <= gajos; k++) pon(ej - arco * .998 * Math.cos(k / gajos * Math.PI)); for (const [z] of e.perfil) if (z * v > .02 && Math.abs(z) < M - .1) pon(z); pon(0); if (fino) for (let z = .5; z < M; z += .5) pon(v * z);
+    const ej = e.ejes[v > 0 ? 1 : 0]; for (let k = 0; k <= gajos; k++) pon(ej - arco * .998 * Math.cos(k / gajos * Math.PI)); for (const [z] of e.perfil) if (z * v > .02 && Math.abs(z) < M - .1) pon(z); if (e.servicio) for (const z of cortesDe(e)) if (z * v > .02 && Math.abs(z) < M - .1) pon(z); pon(0); if (fino) for (let z = .5; z < M; z += .5) pon(v * z);
     const orden = [...l].sort((a, b) => a - b).filter((q, i, w) => !i || q - w[i - 1] > (fino ? .012 : .03)); (v > 0 ? orden : orden.reverse()).forEach((q, i) => { if (v > 0 || i) est.push([v, q, zDe(v, q)]); }); }
   const corte = taxi ? .2 : null, niveles = fino ? [0, .2, .42, .62, .8, 1] : [0, .5, 1];
   const fila = ([v, q, z]) => { const y0 = piso(z), y1 = arriba(z) - (fino ? hombro : 0), ys = niveles.map(t => corte && t > (fino ? .7 : .4) && t < 1 ? Math.max(y0 + .02, arriba(z) - corte) : y0 + (y1 - y0) * t), l = ys.map(y => punto(v, q, y)); if (fino) l.push(punto(v, q, arriba(z), -hombro * .8)); return l; };
@@ -186,6 +187,7 @@ export function geometriasDeCarro(nombre, fino = true) {
       const W = e.rines, u = k / seg, rin = W === 'acero' ? C.acero : W === 'cara' || W === 'copa' ? (k % 6 === 5 ? '#9ba2a7' : '#ccd1d4') : W === 'rayos' ? (k % 2 ? '#d3d8db' : '#4b5054') : W === 'crema' ? '#d9d2ba' : W === 'tapon' ? (k % 4 === 3 ? '#8d9398' : '#c3c7ca') : W === 'multi' ? (k % 2 ? C.rinOscuro : C.rin) : W === 'aero' ? (k % 6 < 5 ? '#aeb4b8' : '#33373a') : W === 'turbina' ? (k % 3 ? '#c3c8cb' : '#2a2d30') : W === 'doble' ? (k % 4 < 2 ? '#c9ced1' : '#2c2f32') : W === 'grafito' ? (k % 3 ? '#4a4f54' : '#6d7478') : W === 'tres' ? (k % 6 < 3 ? '#bfc4c8' : '#202326') : W === 'cinco' ? ((u * 5) % 1 < .55 ? C.rin : C.rinOscuro) : (u * 5) % 1 < .5 ? '#5a5f64' : '#26292c', centro = [xo - s * (W === 'acero' ? .055 : .03), r, q];
       const t = [p(k + 1, r * .66, xo + s * .006), p(k, r * .66, xo + s * .006), centro]; R.tri(...(s > 0 ? t : t.reverse()), rin); }
     if (fino) for (let k = 0; k < 6; k++) { const a = k / 6 * 6.2832, b = (k + 1) / 6 * 6.2832, t = [[xo, r + Math.sin(b) * .05, q + Math.cos(b) * .05], [xo, r + Math.sin(a) * .05, q + Math.cos(a) * .05], [xo + s * .008, r, q]]; R.tri(...(s > 0 ? t : t.reverse()), C.cromo); } }
+  if (e.servicio) equipar({e, fino, P, V, R, M, A, arriba, techoY, anchoT, ct, cf, cp, cb, arco, tira, par});
   return unirPartes(P, V, R);
 }
 

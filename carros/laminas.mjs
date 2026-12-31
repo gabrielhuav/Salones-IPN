@@ -26,7 +26,7 @@ for (let p = 0; p * POR < ids.length; p++) {
     const b = new Uint8Array(W * SS * H * SS * 4), im = new Uint8ClampedArray(b.length); gl.readPixels(0, 0, W * SS, H * SS, gl.RGBA, gl.UNSIGNED_BYTE, b); const f = W * SS * 4; for (let y = 0; y < H * SS; y++) im.set(b.subarray(y * f, (y + 1) * f), (H * SS - 1 - y) * f);
     const t = createCanvas(W * SS, H * SS); t.getContext('2d').putImageData(new ImageData(im, W * SS, H * SS), 0, 0); x.drawImage(t, dx, dy, w, h); };
     foto(process.env.ATRAS === '1' ? Math.PI + .75 : process.env.LADO === '1' ? 1.5 : .8, X, Y, W, H, process.env.LADO === '1' ? .16 : .36); if (TRES) { foto(1.5, X, Y + H, W / 2, H2 * .9, .14, .93); foto(Math.PI + .75, X + W / 2, Y + H, W / 2, H2 * .9, .3, .93); } escena.remove(grupo);
-    const [n, años] = notaDe(id); x.textAlign = 'center'; x.fillStyle = '#1c2422'; let tam = 14; do x.font = `bold ${tam}px "DejaVu Sans"`; while (x.measureText(n).width > W - 8 && --tam > 7); x.fillText(n, X + W / 2, Y + H + H2 + 14); x.font = '11px "DejaVu Sans"'; x.fillStyle = '#4f5855'; x.fillText(`${años} · ${id}`, X + W / 2, Y + H + H2 + 29); x.textAlign = 'left';
+    const [n, años] = notaDe(id); x.textAlign = 'center'; x.fillStyle = '#1c2422'; let tam = 14; do x.font = `bold ${tam}px "DejaVu Sans"`; while (x.measureText(n).width > W - 8 && --tam > 7); x.fillText(n, X + W / 2, Y + H + H2 + 14); tam = 12; do x.font = `${--tam}px "DejaVu Sans"`; while (x.measureText(`${años} · ${id}`).width > W - 8 && tam > 7); x.fillStyle = '#4f5855'; x.fillText(`${años} · ${id}`, X + W / 2, Y + H + H2 + 29); x.textAlign = 'left';
   });
   await fs.writeFile(path.join(salida, `${prefijo}_${String(p + 1).padStart(2, '0')}.jpg`), c.toBuffer('image/jpeg', 84));
 }
