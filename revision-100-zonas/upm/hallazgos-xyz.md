@@ -18,3 +18,16 @@
 
 ### Notas de la capa Mapa
 - `M01–M03`: Google Maps omite las tres naves largas del sur y el polígono de `Baños 1`, dibuja el acceso sur como brazo cerrado e incluye un bloque inclinado aislado cerca de «Palapas» que no existe en satélite (`S01/S02`).
+
+## Aplicación al mapa (30 de diciembre de 2026)
+
+Cada punto se volvió a mirar en el satélite de Google Maps antes de tocar el modelo. Google sólo se miró: lugar y tamaño van a ojo.
+
+| Punto | Resultado | Detalle |
+|---|---|---|
+| 1 | Aplicado | Paneles casi de todo el ancho en el extremo poniente del Edificio 63. |
+| 2 | Aplicado | Franja rojiza en el extremo poniente de las seis naves de aulas. |
+| 3 | Aplicado | Cajón azul de accesibilidad al norte del estacionamiento. |
+| 4 | Aplicado | Fila de once cajones blancos a lo largo de la fachada sur. |
+| 5 | Aplicado | Dos cubiertas blancas enmarcadas por techos rojizos. |
+| 6 | Aplicado | Equipo blanco grande sobre la azotea del bloque oriente. |

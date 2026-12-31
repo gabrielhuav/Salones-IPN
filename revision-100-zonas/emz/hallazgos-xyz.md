@@ -25,3 +25,18 @@
 ### Notas de alcance / etiquetas espurias de Google Maps
 - En `M33/M40/S33/S40` Google Maps muestra una etiqueta errónea («Reclusorio Preventivo Varonil Norte») sobre un área interior del IPN; se ignora por completo.
 - Contexto exterior (subestación `S.E. ESIME Zacatenco`, límite ESIT, caseta sur junto a `Jardín Norte` y plaza exterior oeste) queda documentado; no se mueven huellas ni linderos sin aprobación de Gabriel.
+
+## Aplicación al mapa (30 de diciembre de 2026)
+
+Cada punto se volvió a mirar en el satélite de Google Maps antes de tocar el modelo. Google sólo se miró: lugar y tamaño van a ojo.
+
+| Punto | Resultado | Detalle |
+|---|---|---|
+| 1 | Aplicado | Los paneles llegan a media azotea (en el modelo ese edificio se llama Edificio 1), con tanque circular y antena al oriente. La marquesina sur y los dos huecos arbolados del anexo ya estaban. |
+| 2 | Aplicado | Pérgola acanalada, toldo oscuro y patio de dibujo radial. El techo piramidal blanco y la antena parabólica ya estaban. |
+| 3 | Aplicado | Cubierta angosta al norte de la DAE, dos domos blancos y dos marquesinas al sur, pegadas a la fachada para no salir del predio. |
+| 4 | Aplicado | Tramo de cubierta blanca en el andador poniente. |
+| 5 | Aplicado | El corredor del Edificio 1 sigue unos metros al oriente del cruce. Los puentes techados ya estaban. |
+| 6 | Aplicado | Cobertizos y dos tanques blancos en el callejón. El cuadro azul de ajedrez ya estaba. |
+| 7 | Aplicado en parte | Cubierta reticular de la Unidad de Informática y marcas en la plaza. El cuadro rojo del Laboratorio Nacional y las ocho naves beige ya estaban; los módulos rojos junto a la ESIT quedan fuera del predio. |
+| Contexto | No se aplica | Etiqueta errónea de Google, subestación y plaza exterior: fuera del predio. |

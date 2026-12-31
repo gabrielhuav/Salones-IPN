@@ -459,6 +459,10 @@ export async function construir(slug, {soloBase = false, inventario} = {}) {
   // Zacatenco tiene un archivo con el mismo nombre que es un script (escribe detalle-50-zonas.json): sólo se importa el que exporta aplicar().
   if (/export function aplicar\b/.test(await fs.readFile(detalle50, 'utf8').catch(() => ''))) (await import(pathToFileURL(detalle50))).aplicar(maqueta);
 
+  // Cotejo XYZ del plantel (opcional): campus-<slug>/cotejo-xyz.mjs añade o corrige lo que Gabriel anotó. Va después de todo el detalle propio.
+  const cotejoXyz = path.join(carpeta, 'cotejo-xyz.mjs');
+  if (await fs.access(cotejoXyz).then(() => true, () => false)) (await import('./cotejo.mjs')).aplicarCotejo(maqueta, await import(pathToFileURL(cotejoXyz)));
+
   // Reja institucional, puertas y vigilancia (puertas-ipn.mjs). Va al final para respetar lo que cada plantel ajustó en su lindero.
   if (entorno.barda) {
     if (!plantel.rejasZacatenco) Object.assign(entorno.barda, {alto: ALTO_REJA, grueso: 0.3, reja: REJA_IPN, supuesto: entorno.barda.supuesto.replace('con 2.4 m de alto estimados', 'con altura estimada')});

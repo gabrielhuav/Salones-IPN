@@ -1630,6 +1630,7 @@ export function construirMundo(maqueta) {
     if (lista?.length) superficies.add(losa(lista, y, color, nombre));
   }
   if (ent.arbolesObservados?.length && !arboladoPropio) mundo.add(arboladoObservado(ent.arbolesObservados, ent.fuenteCopas));
+  if (ent.arbolesCotejo?.length) { const g = arboladoObservado(ent.arbolesCotejo, 'Cotejo XYZ de Gabriel, 30 dic 2026: a ojo'); g.name = 'Arboles_cotejo'; mundo.add(g); }
   if (ent.arbolesCroquis?.length) mundo.add(arboladoObservado(ent.arbolesCroquis, null, 'Vegetacion_del_croquis', 'Árboles dibujados en el croquis oficial del plantel, en posición aproximada; no son un inventario.'));
   if (ent.arbolesIlustrativos?.length) {
     const g = arboles(ent.arbolesIlustrativos, 'Vegetacion_ilustrativa', COLORES.copaIlustrativa);
@@ -1675,6 +1676,7 @@ export function construirMundo(maqueta) {
   piezasDeDetalle(ent.piezas, mundo);
   detallePropioUpiicsa(maqueta, mundo);
   construirDetalleFino(maqueta, mundo);
+  if (maqueta.cotejo) construirDetalleFino({detalleFino: maqueta.cotejo}, mundo); // lo que añade campus-<slug>/cotejo-xyz.mjs
 
   detallarEsimeAzcapotzalco(mundo, maqueta, {material}); // sólo actúa en ese plantel
   if (maqueta.arquitectura) mundo.add(gruposDePiezas(maqueta));

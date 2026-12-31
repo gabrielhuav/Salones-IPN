@@ -16,3 +16,17 @@
 5. **Estacionamiento oeste (`S01`, `S08`, `S09`, `S15–S17`):** cajones diagonales al norte, copas arbóreas más densas en islas interiores y banqueta recta al este; `Manuel de Anda y Barredo` es de doble cuerpo con camellón arbolado.
 6. **Estacionamiento noreste (`S05`, `S06`, `S18`, `S19`):** área de terracería/pasto con árboles densos, cobertizo pequeño (`P`) y fila vertical de autos, sin el circuito pavimentado que aparece en `plano_2d.png`.
 7. **`Física Avanzada` / `L10` (`S12`, `S13`):** conector más angosto hacia el anexo de domos, franja rojiza estrecha en el techo largo y losa/andador paralelo al este.
+
+## Aplicación al mapa (30 de diciembre de 2026)
+
+Cada punto se volvió a mirar en el satélite de Google Maps antes de tocar el modelo. Google sólo se miró: lugar y tamaño van a ojo.
+
+| Punto | Resultado | Detalle |
+|---|---|---|
+| 1 | Aplicado | El andador forma una T hacia el oriente; se quitó el brazo corto al poniente. |
+| 2 | Ya estaba en otro mapa | El andador rojo al sur del estacionamiento queda fuera del predio de la ESFM y ya está dibujado en el mapa de la ESIQIE. |
+| 3 | Aplicado | Se quitaron los cajones pintados al poniente de la cafetería. Los pórticos rojizos del Edificio 9 y la orilla roja al sur y al poniente ya estaban. |
+| 4 | Resuelto sin mover nada | El bloque norte es la biblioteca de la ESFM y el bloque sur es la de la ESIQIE; cada uno está en su mapa, con la franja clara en medio. |
+| 5 | Aplicado en parte | Cajones en diagonal y copas más densas en las islas. El camellón de Manuel de Anda y Barredo queda fuera del recorte. |
+| 6 | Aplicado | El nororiente es ahora un patio de terracería con árboles, cobertizo y una fila de autos, sin cajones pintados. |
+| 7 | No aplicado | La franja rojiza ya estaba. El conector angosto no se confirma: la línea oscura puede ser la sombra del cuerpo alto. El andador del oriente queda fuera del predio. |

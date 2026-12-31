@@ -22,3 +22,18 @@
    - Glorieta circular con 4 quioscos, caseta clara y ~2 quioscos rojizos junto a las sombrillas blancas (`S28–S29`).
    - Caseta beige en esquina SO de la salida del estacionamiento a Av. Wilfrido Massieu (`S33`) y losa gris al norte del camellón central (`S31`).
 8. **Explanada/losa central y pastizal (`S19`, `S21`, `S22`):** cancha dividida marcada en blanco, cerca con postes, anillo circular de tierra y recinto rectangular cercado.
+
+## Aplicación al mapa (30 de diciembre de 2026)
+
+Cada punto se volvió a mirar en el satélite de Google Maps antes de tocar el modelo. Google sólo se miró: lugar y tamaño van a ojo.
+
+| Punto | Resultado | Detalle |
+|---|---|---|
+| 1 | Aplicado sin mover el contorno | En satélite no hay losa azul: se ve tierra y pasto entre dos gradas. Cambia el piso y se añade el sendero; las gradas y el contorno de OSM se quedan. |
+| 2 | Aplicado | Tanques blancos, azotea con más equipos, dos aleros, cinco domos blancos y caseta. Los domos sustituyen a cuatro anexos de una imagen anterior. |
+| 3 | Aplicado en parte | Cobertizo azulado al norte de la calle interior. La calle ya estaba. |
+| 4 | Ya estaba | Patio central y cuerpos cilíndricos ya estaban. La franja oscura es la sombra del edificio. |
+| 5 | Aplicado | Nave blanca larga a dos aguas en el límite poniente. Los módulos blancos ya estaban. |
+| 6 | Ya estaba | Torre ovalada con domo, tambor de la esquina y pabellón claro ya estaban. |
+| 7 | Aplicado | Monumento en la explanada, cuatro palapas cafés, glorieta con quioscos, caseta clara, quioscos rojizos y losa del camellón. La cubierta en media luna y la caseta de salida ya estaban. |
+| 8 | Aplicado | Canchas marcadas en blanco, anillo de tierra y cerca de postes. |

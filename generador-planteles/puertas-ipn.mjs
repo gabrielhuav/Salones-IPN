@@ -39,7 +39,7 @@ export function colocarPuertas(m, {recintos = m.predio, propias = [], soloVehicu
   const ent = m.entorno, b = ent.barda, {xMin, xMax, zMin, zMax} = m.unidad.plano;
   const puntas = [...b.tramos, ...(b.muros ?? [])].flatMap(t => [t[0], t.at(-1)]), linderos = [...b.tramos, ...(b.muros ?? []), ...m.predio.map(a => [...a, a[0]])];
   const muros = m.edificios.flatMap(e => e.poligonos.map(p => p.exterior)), canchas = m.superficies.filter(s => ['cancha', 'pista', 'alberca'].includes(s.tipo)).flatMap(s => s.poligonos.map(p => p.exterior));
-  const autos = ent.vida?.autos ?? [], arboles = [...(ent.arbolesObservados ?? []), ...(m.arboles ?? []), ...(ent.arbolesIlustrativos ?? []), ...(ent.arbolesCroquis ?? [])];
+  const autos = ent.vida?.autos ?? [], arboles = [...(ent.arbolesObservados ?? []), ...(ent.arbolesCotejo ?? []), ...(m.arboles ?? []), ...(ent.arbolesIlustrativos ?? []), ...(ent.arbolesCroquis ?? [])];
   const cortos = [...(ent.mobiliario?.luminarias ?? []), ...(ent.mobiliario?.bancas ?? []), ...(ent.mobiliario?.botes ?? [])].map(o => [o.x, o.z]);
   const rejas = [...b.tramos, ...(b.muros ?? [])], puertas = [], vistas = new Set(), previas = [...(ent.casetas ?? [])];
   const enPlano = ([x, z], k) => x > xMin + k && x < xMax - k && z > zMin + k && z < zMax - k;

@@ -311,3 +311,15 @@ Se cerró el cotejo XYZ con Microsoft Edge y Google Maps a zoom 21 (`1707×906`,
 - **Límites respetados:** `UPH` (`campus-upiih`) conserva las notas de Google Maps estrictamente como auditoría visual en `revision-100-zonas/uph/` sin modificar `campus-upiih/maqueta.json`. No se movió ningún edificio, puente ni lindero; se mantuvieron intactos los cambios de PRs #26–#33 (con el tráfico animado de ESCOM sólo en web) y `docs/privacidad.html`.
 - **App Android (`app-kmp`, `release/0.2.0`):** los recursos móviles no cambiaron respecto a la compilación verificada en Fase 1 (`androidApp-debug.apk` de `183.35 MB` y `androidApp-release.aab` sin firmar de `122.19 MB`, **134/134** activos coincidentes byte a byte; falta `app-kmp/keystore.properties` para firmar el AAB de Play Store).
 - **Alcance en Salones UAM:** ninguno (no se modificó su repositorio; `geometria_xyz.py` y `cotejo_xyz.py` siguen siendo reutilizables en ambos proyectos).
+
+## Cotejo XYZ aplicado a los mapas · 30 de diciembre de 2026
+
+Petición de Gabriel: aplicar a los mapas lo que salió en su cotejo XYZ y dejar una sola versión publicada del IPN. Aprobó también los cambios de contorno que estén en el cotejo (nave oriente de la ESIT y CICS Milpa Alta), cada uno en su propio commit y sólo si la evidencia alcanza.
+
+- **Registro por punto:** cada `revision-100-zonas/<cod>/hallazgos-xyz.md` lleva al final la tabla «Aplicación al mapa», con lo aplicado, lo que ya estaba y lo que no se aplicó y por qué.
+- **Dónde están las piezas:** `campus-<slug>/cotejo-xyz.mjs`. Exporta `giro`, `ajustar(m)` (quita o corrige algo de la maqueta) y `grupos(c)` (piezas nuevas). Las funciones están en `generador-planteles/cotejo.mjs`; `construir-maqueta.mjs` las aplica y las escribe en `maqueta.cotejo`. Los árboles van aparte en `entorno.arbolesCotejo`, porque `arbolesObservados` sólo lleva copas medidas. ESCOM usa su propio código: `campus-escom/fachadas-vista.js` y `detalle-exteriores.js`.
+- **Regenerar una escuela:** `detalle-50-zonas.mjs` → `construir-maqueta.mjs <slug>` → `exportar-nodo.mjs <slug>` → `documentar.mjs <slug>`; al final `construir-visor.mjs`, `contraste-zonas.mjs` y `sitio-web/construir.mjs`. Si cambia un contorno, también `revision-100-zonas/malla.mjs <COD>`.
+- **Google Maps sólo se miró:** lugar, tamaño y altura de estas piezas van a ojo. No se guardó ninguna imagen ni se calcó nada.
+- **ESIT, cambio de contorno:** el edificio principal empieza unos 4.5 m más al sur y la cubierta norte se reduce a un módulo. Antes y después en `revision-100-zonas/eit/nave_oriente_antes_despues.jpg`.
+- **App móvil (`app-kmp`, `app-flutter`, `release/0.2.0`):** no se tocó. Al empaquetar de nuevo los GLB, los PNG y las maquetas, la app tomará estos cambios; los identificadores de edificios no cambian.
+- **Para regresar:** `1a8b5fb` es el último commit sin nada de esto.

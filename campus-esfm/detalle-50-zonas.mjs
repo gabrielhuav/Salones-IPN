@@ -41,9 +41,9 @@ o.materiales.emblema = {...o.materiales.emblema, nombre: 'Emblema_ESFM', color: 
   o.grupo('cafeteria-9-orilla', {...m, marco: M, que: 'Orilla de lámina roja al poniente y al sur, con postes'}, [['c', 'tejaRoja', -1.5, W / 2, 2.75, 3, W, 0.12], ['c', 'tejaRoja', u1 / 2 - 0.5, W + 1.6, 2.65, u1 + 1, 3.2, 0.12], ['c', 'posteVino', -2.8, 0.5, 0, 0.1, 0.1, 2.75, [1, 0, 1, 0, 4, (W - 1) / 3]], ['c', 'posteVino', 0.5, W + 3, 0, 0.1, 0.1, 2.65, [5, (u1 - 1) / 4]]]);
   o.grupo('cafeteria-9-patio', {...m, marco: M, que: 'Patio de piso claro al oriente, con cobertizo rojo y mesas'}, [['s', 'laminaCrema', [[u1, 0], [L, 0], [L, W], [u1, W]], 0.08, 0.08], ['c', 'tejaRoja', u1 + 1, W * 0.55, 2.6, 2, 5.5, 0.12], ['c', 'negro', u1 + 2.8, 2.6, 0.75, 1.2, 2, 0.06, [1, 0, 1, 0, 2, 8]], ['c', 'acero', u1 + 2.8, 2.6, 0.15, 0.12, 0.12, 0.6, [1, 0, 1, 0, 2, 8]]]);
   patio(o, 'cafeteria-9-asfalto', M, [-13, L + 4.5, -7.6, -0.3], {...m, que: 'Patio de asfalto entre el Edificio 9 y la cafetería'}, {mat: 'asfaltoPatio'});
-  patio(o, 'cafeteria-9-cajones', M, [-13, -4.2, -0.3, 12], {...m, que: 'Cajones pintados en el asfalto al poniente de la cafetería'}, {mat: 'asfaltoPatio'});
-  o.grupo('cafeteria-9-rayas', {...m, marco: M, que: 'Rayas blancas de los cajones'}, [['c', 'remate', -10.4, 0.6, 0.11, 5, 0.12, 0.02, [1, 0, 1, 0, 5, 2.6]]]);
+  patio(o, 'cafeteria-9-cajones', M, [-13, -4.2, -0.3, 12], {...m, que: 'Patio pavimentado al poniente de la cafetería'}, {mat: 'asfaltoPatio'});
 }
+{ const p = o.base.caminos.find(c => c.osm === 'way/293890226'); p.puntos = p.puntos.slice(0, 2); } // cotejo XYZ: el andador forma una T hacia el oriente, sin brazo corto al poniente
 pasosTechados(o, ['way/293890213', 'way/293890226'], [], [V, Z, O], {losa: 'losaRoja', clase: 'observado', ancho: 3.6, domos: true});
 o.andadores();
 await o.guardar('Detalle fino de la ESFM por 50 zonas. Planta de OpenStreetMap; el edificio 9 se dibuja con fotos y por analogía con los edificios gemelos de ESIME Zacatenco; cada grupo dice si es observado, por analogía o ilustrativo. Sin levantamiento de campo.');

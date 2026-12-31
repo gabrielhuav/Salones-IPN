@@ -312,3 +312,15 @@ Las **32 escuelas de nivel superior (4,206 zonas)** quedaron verificadas al **10
 | UPIIG Guanajuato | `UPG` | 76 | 76 | 118 | **100.0000 %** | `revision-100-zonas/upg/hallazgos-xyz.md` |
 | CICS Milpa Alta | `CMA` | 71 | 71 | 130 | **100.0000 %** | `revision-100-zonas/cma/hallazgos-xyz.md` |
 
+## Cotejo XYZ aplicado a los mapas · 30 de diciembre de 2026
+
+Petición de Gabriel: aplicar a los mapas lo que salió en su cotejo XYZ y dejar una sola versión publicada del IPN. Aprobó también los cambios de contorno que estén en el cotejo (nave oriente de la ESIT y CICS Milpa Alta), cada uno en su propio commit y sólo si la evidencia alcanza.
+
+- **Regla para quien siga:** antes de añadir algo, vuelve a mirar el punto en el satélite; si el objeto ya está, anótalo como «ya estaba». Lo que el cotejo escribió como duda y sigue sin verse claro, no se dibuja.
+- **Registro por punto:** cada `revision-100-zonas/<cod>/hallazgos-xyz.md` lleva al final la tabla «Aplicación al mapa», con lo aplicado, lo que ya estaba y lo que no se aplicó y por qué.
+- **Dónde están las piezas:** `campus-<slug>/cotejo-xyz.mjs`. Exporta `giro`, `ajustar(m)` (quita o corrige algo de la maqueta) y `grupos(c)` (piezas nuevas). Las funciones están en `generador-planteles/cotejo.mjs`; `construir-maqueta.mjs` las aplica y las escribe en `maqueta.cotejo`. Los árboles van aparte en `entorno.arbolesCotejo`, porque `arbolesObservados` sólo lleva copas medidas. ESCOM usa su propio código: `campus-escom/fachadas-vista.js` y `detalle-exteriores.js`.
+- **Regenerar una escuela:** `detalle-50-zonas.mjs` → `construir-maqueta.mjs <slug>` → `exportar-nodo.mjs <slug>` → `documentar.mjs <slug>`; al final `construir-visor.mjs`, `contraste-zonas.mjs` y `sitio-web/construir.mjs`. Si cambia un contorno, también `revision-100-zonas/malla.mjs <COD>`.
+- **Google Maps sólo se miró:** lugar, tamaño y altura de estas piezas van a ojo. No se guardó ninguna imagen ni se calcó nada.
+- **ESIT, cambio de contorno:** el edificio principal empieza unos 4.5 m más al sur y la cubierta norte se reduce a un módulo. Antes y después en `revision-100-zonas/eit/nave_oriente_antes_despues.jpg`.
+- **App móvil (`app-kmp`, `app-flutter`, `release/0.2.0`):** no se tocó. Al empaquetar de nuevo los GLB, los PNG y las maquetas, la app tomará estos cambios; los identificadores de edificios no cambian.
+- **Para regresar:** `1a8b5fb` es el último commit sin nada de esto.

@@ -99,7 +99,7 @@ export function colocarTransporte(m) {
   ent.transporte = t;
   const estorba = (p, r) => t.tramos.some(l => distLinea(p, l) < 3.3 + r) || t.paradas.some(k => dist([k.x, k.z], p) < 2.5 + r)
     || (t.metro && [...t.metro.suelo].some(s => puntoEnAnillo(p, s)));
-  for (const k of ['arbolesObservados', 'arbolesIlustrativos', 'arbolesCroquis']) if (ent[k]) ent[k] = ent[k].filter(p => !estorba(p, 0.4));
+  for (const k of ['arbolesObservados', 'arbolesIlustrativos', 'arbolesCroquis', 'arbolesCotejo']) if (ent[k]) ent[k] = ent[k].filter(p => !estorba(p, 0.4));
   m.arboles = m.arboles.filter(p => !estorba(p, 0.4));
   if (ent.vida) { ent.vida.autos = ent.vida.autos.filter(p => !estorba(p, 1.2)); ent.vida.personas = ent.vida.personas.filter(p => !estorba(p, 0.2)); }
   if (ent.mobiliario) for (const k of ['luminarias', 'bancas', 'botes']) ent.mobiliario[k] = ent.mobiliario[k].filter(o => !estorba([o.x, o.z], 0.3));
