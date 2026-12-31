@@ -3,6 +3,8 @@
 // Las utilerías Lote, marco, caja y rotuloPlano vienen de campus-upiip/escena.js.
 import * as THREE from 'three';
 import {dibujarReja, dibujarPuertas} from 'accesos-ipn';
+import {construirDetalleFino} from 'detalle-fino';
+import {COTEJO, COPAS} from 'cotejo-xyz';
 import {PREDIO, EDIFICIOS, SUPERFICIES, CALLE, CAJONES, DOMO, AGORA, CASETA, PUERTA, LUMINARIAS, VOLUMENES, ANEXO} from 'trazo';
 import {banda, centroide, dentro, distancia, ensanchar, enPolilinea, entre, largo, mezcla} from 'geometria';
 
@@ -223,8 +225,8 @@ function cuerpos(H) {
   for (let i = 0; i < N; i++) for (let j = 0; j < M; j++) L.quad('blanco', P(i, j), P(i + 1, j), P(i + 1, j + 1), P(i, j + 1));
   // Chimenea de boca inclinada, hueca por arriba.
   const [x, z] = q.centro, Q = (i, r, y) => { const a = i / N * 2 * Math.PI; return [x + r * Math.cos(a), y + Math.cos(a - 0.8) * 1.1, z + r * Math.sin(a)]; }, B = (i, r) => { const a = i / N * 2 * Math.PI; return [x + r * Math.cos(a), H - 0.25, z + r * Math.sin(a)]; };
-  for (let i = 0; i < N; i++) { L.quad('blanco', B(i, q.radio), B(i + 1, q.radio), Q(i + 1, q.radio, q.alto - 1.1), Q(i, q.radio, q.alto - 1.1)); L.quad('blancoSombra', Q(i, q.radio, q.alto - 1.1), Q(i + 1, q.radio, q.alto - 1.1), Q(i + 1, q.radio - 0.45, q.alto - 1.1), Q(i, q.radio - 0.45, q.alto - 1.1)); }
-  L.prisma('cristalOscuro', circulo(q.centro, q.radio - 0.45, N), H, q.alto - 2.6, {sinLados: true});
+  for (let i = 0; i < N; i++) { L.quad('blanco', B(i, q.radio), B(i + 1, q.radio), Q(i + 1, q.radio, q.alto - 1.1), Q(i, q.radio, q.alto - 1.1)); L.quad('blancoSombra', Q(i, q.radio, q.alto - 1.1), Q(i + 1, q.radio, q.alto - 1.1), Q(i + 1, q.radio - 1, q.alto - 1.1), Q(i, q.radio - 1, q.alto - 1.1)); }
+  L.prisma('cristalOscuro', circulo(q.centro, q.radio - 1, N), H, q.alto - 2.6, {sinLados: true});
   // Muro bajo que va del cilindro hacia la explanada oriente.
   L.hexa('blanco', [[-23.4, H, -15.6], [-10.6, H, -5.8], [-13.6, H, -1.6], [-26.4, H, -10.6]], [[-23.4, H + 4.6, -15.6], [-10.6, H + 1.4, -5.8], [-13.6, H + 1.4, -1.6], [-26.4, H + 4.6, -10.6]]);
   return L.a(g, 'cuerpos');
@@ -295,8 +297,7 @@ function obraExterior() {
     g.add(conDatos(L.a(nuevo(`Superficie_${s.id}`), s.id, {sombra: false}), s));
   }
   const L = new Lote(), p = CALLE.puntos, y = 0.11;
-  L.prisma('asfalto', banda(p, CALLE.ancho), 0, y); const t = largo(p);
-  for (let d = 1; d < t - 2; d += 4) L.prisma('raya', banda([enPolilinea(p, d / t), enPolilinea(p, (d + 1.8) / t)], 0.12), y, y + 0.012, {sinLados: true});
+  L.prisma('gradaClara', banda(p, CALLE.ancho), 0, y); // rampa de concreto, sin raya central: así se ve en satélite
   g.add(conDatos(L.a(nuevo('Acceso_vehicular'), 'acceso', {sombra: false}), CALLE));
   return g;
 }
@@ -442,6 +443,7 @@ export function construirMundo(vegetacion) {
   for (const e of EDIFICIOS) ed.add(edificio(e));
   ed.add(anexo());
   g.add(suelo(), obraExterior(), agora(), barda(), caseta(), ed, arbolado(vegetacion.copas.filter(([x, z]) => dentro([x, z], PREDIO) && !EDIFICIOS.some(e => dentro([x, z], ensanchar(e.contorno, 1))))), marca());
+  g.add(arbolado(COPAS, 'Arbolado_cotejo')); construirDetalleFino(COTEJO, g); // cotejo XYZ de Gabriel, 30 dic 2026
   return g;
 }
 export const alturaRotulo = e => e.niveles * e.entrepiso + e.pretil + 2.5;

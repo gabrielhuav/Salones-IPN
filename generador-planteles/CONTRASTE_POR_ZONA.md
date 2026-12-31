@@ -1103,7 +1103,7 @@ Cada fila conserva la numeración del registro original. Se cuentan los centros 
 | Z08 | osm-overture-bbdcc4e4-a18b-4988-8d24-30373cfbc108 | 3 | — |
 | Z09 | — | 0 | — |
 | Z10 | — | 0 | — |
-| Z11 | — | 36 | — |
+| Z11 | — | 34 | — |
 | Z12 | osm-overture-bae68c77-b5f3-4ee5-80e0-aa4ec3b7be82 | 31 | — |
 | Z13 | osm-overture-798b6908-7a11-4b08-a8d3-7c740879e623 | 22 | — |
 | Z14 | — | 24 | — |
@@ -1126,11 +1126,11 @@ Cada fila conserva la numeración del registro original. Se cuentan los centros 
 | Z31 | — | 1 | — |
 | Z32 | polifuncional, polifuncional-poniente, osm-overture-8853a2fa-114e-451b-a536-98b4cbeb1bbf | 34 | — |
 | Z33 | polifuncional-oriente | 22 | — |
-| Z34 | osm-derivado-frente-a, osm-overture-5ff5436c-6185-431d-82c8-8313b03f6c7b | 48 | — |
+| Z34 | osm-derivado-frente-a, osm-overture-5ff5436c-6185-431d-82c8-8313b03f6c7b | 40 | — |
 | Z35 | osm-overture-f9bc116b-7914-4334-a757-db810177a526 | 27 | — |
 | Z36 | — | 16 | — |
 | Z37 | osm-overture-a9a52004-28a1-40b8-842b-189a8beb693c | 40 | — |
-| Z38 | — | 52 | — |
+| Z38 | — | 49 | — |
 | Z39 | — | 51 | — |
 | Z40 | — | 7 | — |
 | Z41 | — | 3 | — |

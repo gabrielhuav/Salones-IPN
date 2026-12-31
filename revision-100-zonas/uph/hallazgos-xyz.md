@@ -15,3 +15,17 @@
 5. **Estacionamiento sur y esquina SE (`S22–S29`):** se ven 5 cajones azules de accesibilidad al norte, flechas viales y luminarias; en la esquina SE hay una nave de lámina gris más amplia con cubierta curva blanca, cuadro óxido, patio con remolques y mini-glorieta exterior.
 6. **Vegetación y suelo (`S10–S11`, `S14–S21`, `S26`, `S30–S38`):** el interior luce ocre/árido con matorral disperso (denso al norte y talud SE/canchas SO), y barda blanca continua al sur de las canchas.
 7. **Nota de encuadre:** los pares `S04`/`S05`, `S06`/`S07`, `S14`/`S15`, `S16`/`S17` y `S24`/`S25` (y sus correspondientes `Mapa`) resultaron muy cercanos por la separación de columnas del borde; cobertura geométrica verificada al 100.0000 %.
+
+## Aplicación al mapa (30 de diciembre de 2026)
+
+Los hallazgos se quedan como registro. No se tocó ningún archivo de `campus-upiih/`.
+
+| Punto | Resultado | Detalle |
+|---|---|---|
+| 1 | No aplicado | Las posiciones de este plantel salen de su propio trazo y su verificador no acepta Google como fuente. La maqueta queda igual. |
+| 2 | No aplicado | Mismo motivo: velarias, pérgolas y kiosco esperan una fuente propia o una foto con permiso. |
+| 3 | No aplicado | Mismo motivo. |
+| 4 | No aplicado | Mismo motivo. |
+| 5 | No aplicado | Mismo motivo. |
+| 6 | No aplicado | Mismo motivo. |
+| 7 | Sin cambio | Es una nota del encuadre. |

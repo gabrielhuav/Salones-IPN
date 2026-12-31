@@ -16,7 +16,7 @@ La [revisión de 157 zonas](../revision-100-zonas/utl/registro.csv) del 29 de di
 | Clase | Qué significa | En el mapa |
 | --- | --- | --- |
 | Dato | Contorno de una base abierta | Predio, tres edificaciones, acceso vehicular y árboles |
-| Aproximado (≈) | Una fuente lo nombra, pero no dice dónde está o cómo es | Explanada, patios, estacionamiento, domo, ágora y plataforma oriente, caseta y lindero |
+| Aproximado (≈) | Una fuente lo nombra, pero no dice dónde está o cómo es | Explanadas, patios, domo, ágora y plataforma oriente, caseta y lindero |
 | Ilustrativo | No sale de ninguna fuente | Autos, personas, bancas y luminarias; se pueden ocultar |
 
 **Las alturas son estimadas y las fachadas siguen fotos sólo de forma aproximada.** El visor las pinta en naranja con «Colores por precisión».
