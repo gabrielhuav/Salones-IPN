@@ -1,0 +1,153 @@
+id,capa,lat,lon,zoom,ancho,alto,izq,arriba,der,abajo,observacion
+M01,Mapa,21.0163171,-101.5049088,21,1707,906,126,80,114,112,Mina de Calderones NE; edificio con Biblioteca Bicentenario UPIIG y El santuario de Yiorgio.
+M02,Mapa,21.0163171,-101.5040432,21,1707,906,126,80,114,112,Mina de Calderones arriba; Biblioteca Bicentenario (izq.) y vía en T abajo-der.
+M03,Mapa,21.0163171,-101.5031775,21,1707,906,126,80,114,112,Mina de Calderones arriba con ramal N; vía horizontal ciega y borde Aulas 2.
+M04,Mapa,21.0163171,-101.5023119,21,1707,906,126,80,114,112,Tramo diagonal Mina de Calderones cruzando al centro sobre área despejada.
+M05,Mapa,21.0163171,-101.5014462,21,1707,906,126,80,114,112,Mina de Calderones abajo con ramal de un sentido NE sobre área despejada.
+M06,Mapa,21.0162691,-101.5014462,21,1707,906,126,80,114,112,Mina de Calderones abajo con ramal NE y bordes superiores de dos edificios.
+M07,Mapa,21.0162691,-101.5023119,21,1707,906,126,80,114,112,Tramo diagonal Mina de Calderones cruzando al centro sobre área despejada.
+M08,Mapa,21.0162691,-101.5031775,21,1707,906,126,80,114,112,Mina de Calderones arriba con ramal N; vía ciega y edificio Aulas 2 abajo.
+M09,Mapa,21.0162691,-101.5040432,21,1707,906,126,80,114,112,Mina de Calderones arriba; Biblioteca Bicentenario izq. y calle en T der.
+M10,Mapa,21.0162691,-101.5049088,21,1707,906,126,80,114,112,Área despejada NO; Biblioteca Bicentenario UPIIG al SE y tope de vía abajo.
+M11,Mapa,21.0158758,-101.5049088,21,1707,906,126,80,114,112,"Borde Biblioteca Bicentenario NE, vía en T der. y Velaria de la UPIIG."
+M12,Mapa,21.0158758,-101.5040432,21,1707,906,126,80,114,112,"Red de vías en T, Velaria de la UPIIG y Laboratorio De Ligeros 1."
+M13,Mapa,21.0158758,-101.5031775,21,1707,906,126,80,114,112,Edificio Aulas 2 arriba-izq.; vía horizontal central con ramal vertical S.
+M14,Mapa,21.0158758,-101.5023119,21,1707,906,126,80,114,112,"Vía horizontal curva S, edificio Aulas 3 UPIIG E y Pastitos 1 abajo."
+M15,Mapa,21.0158758,-101.5014462,21,1707,906,126,80,114,112,"Mina de Calderones NE, extremo edificio O, 2 bloques y Aulas 4 upiig SE."
+M16,Mapa,21.0158758,-101.5005805,21,1707,906,126,80,114,112,Mina de Calderones arriba con ramal N; edificio Aulas Cristo Rey abajo.
+M17,Mapa,21.0158758,-101.4997149,21,1707,906,126,80,114,112,Mina de Calderones curvándose al SE; esquina edificio y punta de vía SO.
+M18,Mapa,21.0158758,-101.4994807,21,1707,906,126,80,114,112,Mina de Calderones horizontal girando al SE hacia esquina inf-der.
+M19,Mapa,21.0154825,-101.4994807,21,1707,906,126,80,114,112,Mina de Calderones en borde derecho (bifurcación N-S); resto despejado.
+M20,Mapa,21.0154825,-101.4997149,21,1707,906,126,80,114,112,Área despejada; solo vía vertical y esquina de edificio en margen izq.
+M21,Mapa,21.0154825,-101.5005805,21,1707,906,126,80,114,112,Aulas Cristo Rey arriba; vía escalonada/vertical E y bloques izq./inf.
+M22,Mapa,21.0154825,-101.5014462,21,1707,906,126,80,114,112,Aulas 4 upiig NE; vía horizontal con curva O y 3 bloques pequeños abajo.
+M23,Mapa,21.0154825,-101.5023119,21,1707,906,126,80,114,112,"Vías en U/T, Pastitos 1 centro-der., edificio alargado izq. y Universidad."
+M24,Mapa,21.0154825,-101.5031775,21,1707,906,126,80,114,112,Vía vertical central sobre área despejada y etiqueta Universidad abajo-der.
+M25,Mapa,21.0154825,-101.5040432,21,1707,906,126,80,114,112,Tres vías verticales y una horizontal; bloque largo central y pin UPIIG.
+M26,Mapa,21.0154825,-101.5049088,21,1707,906,126,80,114,112,"CFE S.E. Santa Fe III (izq.), vía en T, Velaria y Cafetería UPIIG (der.)."
+M27,Mapa,21.0150892,-101.5049088,21,1707,906,126,80,114,112,"Edificio cruciforme Cafetería UPIIG NE, Pastitos 2 izq. y vía curva SO."
+M28,Mapa,21.0150892,-101.5040432,21,1707,906,126,80,114,112,"Extremo Cafetería izq., vía horizontal arriba y edificio Aulas 1 der."
+M29,Mapa,21.0150892,-101.5031775,21,1707,906,126,80,114,112,"Edificio Aulas 1 izq., vía en T derecha y etiqueta Universidad NE."
+M30,Mapa,21.0150892,-101.5023119,21,1707,906,126,80,114,112,"Vía vertical central, Humanidades (izq.), edificio grande y Oficinas SEI."
+M31,Mapa,21.0150892,-101.5014462,21,1707,906,126,80,114,112,Edificio dividido con Oficinas de SEIF y UPIIG - Unidad Profesional.
+M32,Mapa,21.0150892,-101.5005805,21,1707,906,126,80,114,112,Edificio vertical Postgrados IPN / Aulas 6 UPIIG junto a vía recta N-S.
+M33,Mapa,21.0150892,-101.4997149,21,1707,906,126,80,114,112,Área despejada; solo tramo de vía casi vertical en margen izquierdo.
+M34,Mapa,21.0150892,-101.4994807,21,1707,906,126,80,114,112,Área despejada; Mina de Calderones pegada al borde derecho (N-S).
+M35,Mapa,21.0146959,-101.4994807,21,1707,906,126,80,114,112,Área despejada; Mina de Calderones curvando en borde derecho.
+M36,Mapa,21.0146959,-101.4997149,21,1707,906,126,80,114,112,"Área despejada sin calles, edificios ni etiquetas visibles."
+M37,Mapa,21.0146959,-101.5005805,21,1707,906,126,80,114,112,"Vía vertical E, bloque cuadrado central y zona rayada con ícono P SO."
+M38,Mapa,21.0146959,-101.5014462,21,1707,906,126,80,114,112,Laboratorio De Pesados 1 / UPIIG arriba y estac. rayado (P) abajo.
+M39,Mapa,21.0146959,-101.5023119,21,1707,906,126,80,114,112,"Cruce en T y área rayada; Lab. Pesados 1, Humanidades y Burrito cueva."
+M40,Mapa,21.0146959,-101.5031775,21,1707,906,126,80,114,112,Calles internas en esquina y cruce en T; Edificio De Gobierno UPIIG S.
+M41,Mapa,21.0146959,-101.5040432,21,1707,906,126,80,114,112,"Gran huella Santuario de San David O, calle interna E y borde edificio."
+M42,Mapa,21.0146959,-101.5049088,21,1707,906,126,80,114,112,Vialidad principal gris de un sentido N/NO y borde edificio escalonado E.
+M43,Mapa,21.0143026,-101.5049088,21,1707,906,126,80,114,112,"Vialidad principal curva de un sentido N, huella cuadrada E y edificio."
+M44,Mapa,21.0143026,-101.5040432,21,1707,906,126,80,114,112,Calle sin salida junto a Santuario de San David y estac. rayado SE.
+M45,Mapa,21.0143026,-101.5031775,21,1707,906,126,80,114,112,"Edificio De Gobierno UPIIG NO, bucle vial E y estac. rayado SO."
+M46,Mapa,21.0143026,-101.5023119,21,1707,906,126,80,114,112,"Av. Mineral de Valenciana 200, Estación Unebus IPN, Burrito cueva y área rayada."
+M47,Mapa,21.0143026,-101.5014462,21,1707,906,126,80,114,112,"Av. Mineral de Valenciana 200 bifurcada, carriles y estac. rayado (P)."
+M48,Mapa,21.0143026,-101.5005805,21,1707,906,126,80,114,112,"Vialidad principal de un sentido S, franjas estac. y edificio N."
+M49,Mapa,21.0143026,-101.4997149,21,1707,906,126,80,114,112,Zona rayada estac. con carril en U y Mina de Calderones esq. SE.
+M50,Mapa,21.0143026,-101.4994807,21,1707,906,126,80,114,112,"Carril en U en estac. rayado, Mina de Calderones E y acceso SE."
+M51,Mapa,21.0139093,-101.4994807,21,1707,906,126,80,114,112,Entronque Mina de Calderones con vialidades paralelas y franja rayada N.
+M52,Mapa,21.0139093,-101.4997149,21,1707,906,126,80,114,112,"Dos vialidades paralelas de un sentido, enlace Mina de Calderones E."
+M53,Mapa,21.0139093,-101.5005805,21,1707,906,126,80,114,112,Dos vialidades grises opuestas sobre área despejada y borde rayado NE.
+M54,Mapa,21.0139093,-101.5023119,21,1707,906,126,80,114,112,Vialidad gris curva bifurcada y doble carril claro al oeste.
+M55,Mapa,21.0139093,-101.5031775,21,1707,906,126,80,114,112,"Estac. rayado O con bucle (P), área despejada y doble carril claro E."
+M56,Mapa,21.0139093,-101.5040432,21,1707,906,126,80,114,112,"Calle en L con borde edificio S, estac. rayado (P) y bucle E."
+M57,Mapa,21.0139093,-101.5049088,21,1707,906,126,80,114,112,"Vialidad gris curva NE, incorporación SO y huella pequeña central."
+M58,Mapa,21.0135160,-101.5057745,21,1707,906,126,80,114,112,"Enlaces viales claros bifurcados, huella cuadrada NO y edificios arriba."
+M59,Mapa,21.0135160,-101.5049088,21,1707,906,126,80,114,112,"Vialidad clara diagonal NE al NO, terreno despejado y borde verde S."
+M60,Mapa,21.0135160,-101.5040432,21,1707,906,126,80,114,112,Gimnasio UPIIG con circuito vial interno y estac. rayado (P) E.
+M61,Mapa,21.0135160,-101.5031775,21,1707,906,126,80,114,112,Estac. rayado con carriles O (P) y enlaces paralelos de un sentido E.
+M62,Mapa,21.0135160,-101.5023119,21,1707,906,126,80,114,112,Dos vialidades grises bifurcándose y doble carril claro NO.
+M63,Mapa,21.0131227,-101.5031775,21,1707,906,126,80,114,112,Curva vial rodeando área rayada NO y vialidades diagonales.
+M64,Mapa,21.0131227,-101.5040432,21,1707,906,126,80,114,112,Circuito vial sobre dos áreas verdes rectangulares y esquina rayada NE.
+M65,Mapa,21.0131227,-101.5049088,21,1707,906,126,80,114,112,Amplio polígono de área verde (campos/canchas) con bordes despejados.
+M66,Mapa,21.0131227,-101.5057745,21,1707,906,126,80,114,112,Tres carriles claros diagonales bifurcados y borde verde al E.
+M67,Mapa,21.0127294,-101.5057745,21,1707,906,126,80,114,112,Tres carriles claros O y Canchas de frontenis de Garduño en despejado.
+M68,Mapa,21.0127294,-101.5049088,21,1707,906,126,80,114,112,Amplia área verde con etiqueta Campo Marco Guapo copias al S.
+M69,Mapa,21.0127294,-101.5040432,21,1707,906,126,80,114,112,"Área despejada con área verde O, dos canchas verdes N y vía SE."
+M70,Mapa,21.0127294,-101.5031775,21,1707,906,126,80,114,112,Dos vialidades grises de un sentido cruzando terreno despejado.
+M71,Mapa,21.0123361,-101.5040432,21,1707,906,126,80,114,112,"Borde verde O, terreno despejado central y dos vialidades paralelas E."
+M72,Mapa,21.0123361,-101.5049088,21,1707,906,126,80,114,112,Amplio polígono de área verde con Campo Marco Guapo copias al N.
+M73,Mapa,21.0123361,-101.5057745,21,1707,906,126,80,114,112,"Calle clara curva O, dos huellas pequeñas SE y borde verde E."
+M74,Mapa,21.0119428,-101.5057745,21,1707,906,126,80,114,112,"Calle clara S con ramal NO, dos huellas pequeñas y esquina verde NE."
+M75,Mapa,21.0119428,-101.5049088,21,1707,906,126,80,114,112,"Área verde con borde curvo N, calle clara S y vía gris SE."
+M76,Mapa,21.0119428,-101.5040432,21,1707,906,126,80,114,112,Dos vialidades grises paralelas diagonales y borde verde al O.
+S01,Satélite,21.0163171,-101.5049088,21,1707,906,126,80,114,112,Pastizal externo O; Biblioteca Bicentenario terracota con tragaluz oscuro.
+S02,Satélite,21.0163171,-101.5040432,21,1707,906,126,80,114,112,"Mina de Calderones, Biblioteca, extremo Ligeros 1 con equipos y plaza."
+S03,Satélite,21.0163171,-101.5031775,21,1707,906,126,80,114,112,"Carretera N, árboles, Aulas 2 (terracota, ~5-6 equipos) y canal E."
+S04,Satélite,21.0163171,-101.5023119,21,1707,906,126,80,114,112,"Mina de Calderones central, árboles densos S y canal/explanada N."
+S05,Satélite,21.0163171,-101.5014462,21,1707,906,126,80,114,112,"Mina de Calderones, borde arbolado N y canal/glorieta exterior."
+S06,Satélite,21.0162691,-101.5014462,21,1707,906,126,80,114,112,"Casi igual a S05 (leve giro S): carretera, árboles y glorieta N."
+S07,Satélite,21.0162691,-101.5023119,21,1707,906,126,80,114,112,"Casi igual a S04: carretera, masa arbolada y explanada exterior."
+S08,Satélite,21.0162691,-101.5031775,21,1707,906,126,80,114,112,Casi igual a S03: Aulas 2 completa (5 equipos claros) y canal.
+S09,Satélite,21.0162691,-101.5040432,21,1707,906,126,80,114,112,"Casi igual a S02: Biblioteca, extremo Ligeros 1 y copa grande."
+S10,Satélite,21.0162691,-101.5049088,21,1707,906,126,80,114,112,"Casi igual a S01: pastizal O, malla y Biblioteca con tragaluz."
+S11,Satélite,21.0158758,-101.5049088,21,1707,906,126,80,114,112,Esquina SO externa; dentro: velaria blanca rectangular con 2 carpas.
+S12,Satélite,21.0158758,-101.5040432,21,1707,906,126,80,114,112,"Velaria O, Ligeros 1 (terracota con equipos), andadores y setos en V."
+S13,Satélite,21.0158758,-101.5031775,21,1707,906,126,80,114,112,"Aulas 2 (terracota, equipos), explanada gris S y canal con puente."
+S14,Satélite,21.0158758,-101.5023119,21,1707,906,126,80,114,112,"Kiosco blanco NO, Aulas 3 (gris claro, pocos equipos) y techo S."
+S15,Satélite,21.0158758,-101.5014462,21,1707,906,126,80,114,112,Aulas 3 y 4 (gris claro); entre ambas bodega lámina clara y tierra.
+S16,Satélite,21.0158758,-101.5005805,21,1707,906,126,80,114,112,"Mina de Calderones, arboleda y azotea en cuadrícula Aulas Cristo Rey."
+S17,Satélite,21.0158758,-101.4997149,21,1707,906,126,80,114,112,"Mina de Calderones, árboles S y predio con pasto/arbustos dispersos."
+S18,Satélite,21.0158758,-101.4994807,21,1707,906,126,80,114,112,Curva SE Mina de Calderones y amplio campo verde con claros secos.
+S19,Satélite,21.0154825,-101.4994807,21,1707,906,126,80,114,112,Campo baldío con pasto y parches secos; fila autos apenas visible O.
+S20,Satélite,21.0154825,-101.4997149,21,1707,906,126,80,114,112,Estac. vertical E (2 filas y cabecera en U); terreno verde E.
+S21,Satélite,21.0154825,-101.5005805,21,1707,906,126,80,114,112,"Aulas Cristo Rey (cuadrícula), andadores y estac. E."
+S22,Satélite,21.0154825,-101.5014462,21,1707,906,126,80,114,112,"Aulas 4 (gris con ductos), árboles densos y tres techos al S."
+S23,Satélite,21.0154825,-101.5023119,21,1707,906,126,80,114,112,"Edificio terracota N-S con ductos, andadores y 2 velarias en Pastitos 1."
+S24,Satélite,21.0154825,-101.5031775,21,1707,906,126,80,114,112,Explanada concreto con jardinera y 2 losas blancas; canal con cipreses.
+S25,Satélite,21.0154825,-101.5040432,21,1707,906,126,80,114,112,"Edificio terracota N-S con equipos, cipreses y gran árbol O."
+S26,Satélite,21.0154825,-101.5049088,21,1707,906,126,80,114,112,"Subestación CFE O, Velaria UPIIG (2 lonas beige) y borde Cafetería."
+S27,Satélite,21.0150892,-101.5049088,21,1707,906,126,80,114,112,Cafetería UPIIG cruciforme (16 tragaluces 4x4) y 2 velarias blancas S.
+S28,Satélite,21.0150892,-101.5040432,21,1707,906,126,80,114,112,"Ala E Cafetería (4x4 y terraza gris), caseta y Aulas 1 (ductos en L)."
+S29,Satélite,21.0150892,-101.5031775,21,1707,906,126,80,114,112,"Aulas 1 terracota con ductos en L, canal con cipreses y edificio E."
+S30,Satélite,21.0150892,-101.5023119,21,1707,906,126,80,114,112,"Humanidades (terracota, ductos) y gran nave blanca de 5 crujías."
+S31,Satélite,21.0150892,-101.5014462,21,1707,906,126,80,114,112,Nave SEIF blanca con anexo gris y bloque terracota N; avión blanco E.
+S32,Satélite,21.0150892,-101.5005805,21,1707,906,126,80,114,112,"Aulas 6/Postgrados (terracota, equipos), estac. 3 filas y avión O."
+S33,Satélite,21.0150892,-101.4997149,21,1707,906,126,80,114,112,Borde estac. lleno O y amplio baldío de pasto/arbustos al E.
+S34,Satélite,21.0150892,-101.4994807,21,1707,906,126,80,114,112,"Baldío con parche triangular de tierra, árboles y Mina de Calderones E."
+S35,Satélite,21.0146959,-101.4994807,21,1707,906,126,80,114,112,Mina de Calderones E; baldío con pasto seco/verde y árboles dispersos.
+S36,Satélite,21.0146959,-101.4997149,21,1707,906,126,80,114,112,Borde estac. lleno O y extenso baldío de pasto/tierra al E.
+S37,Satélite,21.0146959,-101.5005805,21,1707,906,126,80,114,112,"Extremo S Aulas 6 con ductos, 2 aeronaves y estac. lleno S y E."
+S38,Satélite,21.0146959,-101.5014462,21,1707,906,126,80,114,112,"Nave blanca y hangar curvo; 3 aeronaves (blanca, chica y bimotor)."
+S39,Satélite,21.0146959,-101.5023119,21,1707,906,126,80,114,112,"Lab. Pesados 1, estac. S con autos y 2 filas centrales de motos."
+S40,Satélite,21.0146959,-101.5031775,21,1707,906,126,80,114,112,"Edificio Gobierno (gris con equipos), plaza, puente y cipreses."
+S41,Satélite,21.0146959,-101.5040432,21,1707,906,126,80,114,112,"Santuario de San David (terracota, 5 domos blancos) y anexo equipos O."
+S42,Satélite,21.0146959,-101.5049088,21,1707,906,126,80,114,112,Vialidad curva con malla y anexo terracota con equipos agrupados E.
+S43,Satélite,21.0143026,-101.5049088,21,1707,906,126,80,114,112,"Vialidad curva y zanja O; caseta gris, árboles y esquina cancha SE."
+S44,Satélite,21.0143026,-101.5040432,21,1707,906,126,80,114,112,"Esquina S edificio O, árboles en diagonal y cancha en pasto SO."
+S45,Satélite,21.0143026,-101.5031775,21,1707,906,126,80,114,112,"Anexo S Gobierno, pérgola crema, canal y estac. informal en pasto E."
+S46,Satélite,21.0143026,-101.5023119,21,1707,906,126,80,114,112,"Curva SO (Unebus IPN), estac. lleno, palmeras y arboleda densa O."
+S47,Satélite,21.0143026,-101.5014462,21,1707,906,126,80,114,112,"Av. Valenciana, estac. lleno (3 filas), talud y frente avión NE."
+S48,Satélite,21.0143026,-101.5005805,21,1707,906,126,80,114,112,"Estac. principal lleno (3 filas), cola avión blanco y acceso O."
+S49,Satélite,21.0143026,-101.4997149,21,1707,906,126,80,114,112,Extremo E estac. (3 filas) hasta Mina de Calderones y árboles N.
+S50,Satélite,21.0143026,-101.4994807,21,1707,906,126,80,114,112,Esquina E estac. lleno junto a Mina de Calderones y techo rojo SE.
+S51,Satélite,21.0139093,-101.4994807,21,1707,906,126,80,114,112,"Cruce Valenciana–Mina de Calderones, caseta roja NE y arboleda S."
+S52,Satélite,21.0139093,-101.4997149,21,1707,906,126,80,114,112,"Av. Valenciana con camellón triangular, talud estac. y árboles."
+S53,Satélite,21.0139093,-101.5005805,21,1707,906,126,80,114,112,Glorieta/isleta triangular con árboles entre sentidos Av. Valenciana.
+S54,Satélite,21.0139093,-101.5023119,21,1707,906,126,80,114,112,"Curva Av. Valenciana con cruce peatonal, pasto SE y arboleda O."
+S55,Satélite,21.0139093,-101.5031775,21,1707,906,126,80,114,112,Andador N-S entre árboles y estac. informal en tierra (~15 autos) E.
+S56,Satélite,21.0139093,-101.5040432,21,1707,906,126,80,114,112,"Cruce andadores arbolados, pasto N y esquina techo blanco/terracota S."
+S57,Satélite,21.0139093,-101.5049088,21,1707,906,126,80,114,112,"Curva vial O, caseta roja y campo pasto con líneas cancha NE."
+S58,Satélite,21.0135160,-101.5057745,21,1707,906,126,80,114,112,Predio industrial vecino O (azotea blanca HVAC) y barda arbolada E.
+S59,Satélite,21.0135160,-101.5049088,21,1707,906,126,80,114,112,Extremo N pista tierra/arcilla rojiza con pasto interior y árboles N.
+S60,Satélite,21.0135160,-101.5040432,21,1707,906,126,80,114,112,"Gimnasio UPIIG (terracota, HVAC y techumbre blanca O) y estac. lleno."
+S61,Satélite,21.0135160,-101.5031775,21,1707,906,126,80,114,112,"Estac. 4 filas con techumbre blanca N, acceso curvo y carretera."
+S62,Satélite,21.0135160,-101.5023119,21,1707,906,126,80,114,112,Vialidad curva concreto con cebra peatonal y carretera diagonal.
+S63,Satélite,21.0131227,-101.5031775,21,1707,906,126,80,114,112,"Remate curvo estac. NO con autos, retorno y rampas diagonales."
+S64,Satélite,21.0131227,-101.5040432,21,1707,906,126,80,114,112,Dos canchas básquet gris-rojo con árboles densos entre ellas y caseta.
+S65,Satélite,21.0131227,-101.5049088,21,1707,906,126,80,114,112,"Curva N pista rojiza, cancha fútbol con portería y fosa concreto."
+S66,Satélite,21.0131227,-101.5057745,21,1707,906,126,80,114,112,"Incorporación carretera diagonal, pasto y cancha frontenis externa SE."
+S67,Satélite,21.0127294,-101.5057745,21,1707,906,126,80,114,112,"Carretera diagonal NO, cancha frontenis Garduño y árboles E."
+S68,Satélite,21.0127294,-101.5049088,21,1707,906,126,80,114,112,Zona media pista rojiza y cancha fútbol Campo Marco Guapo con bancas.
+S69,Satélite,21.0127294,-101.5040432,21,1707,906,126,80,114,112,"Extremo S de 2 canchas básquet, pista rojiza O y carretera SE."
+S70,Satélite,21.0127294,-101.5031775,21,1707,906,126,80,114,112,Bifurcación puentes/rampas viales con autos y cauce húmedo SE.
+S71,Satélite,21.0123361,-101.5040432,21,1707,906,126,80,114,112,Franja pasto entre borde E pista rojiza y carretera diagonal doble.
+S72,Satélite,21.0123361,-101.5049088,21,1707,906,126,80,114,112,"Mitad S pista rojiza, cancha fútbol con líneas/portería y árboles."
+S73,Satélite,21.0123361,-101.5057745,21,1707,906,126,80,114,112,Pasto al O de pista rojiza y pequeña azotea técnica concreto S.
+S74,Satélite,21.0119428,-101.5057745,21,1707,906,126,80,114,112,Vialidad/canal concreto E-O con ribera y caseta técnica concreto N.
+S75,Satélite,21.0119428,-101.5049088,21,1707,906,126,80,114,112,"Curva S pista rojiza con fosa concreto, extensiones y canal S."
+S76,Satélite,21.0119428,-101.5040432,21,1707,906,126,80,114,112,"Carretera diagonal doble, borde pista y dos árboles NO."

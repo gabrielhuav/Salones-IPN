@@ -266,7 +266,7 @@ Portado de Salones UAM (`docs/revision-2500/azc/cotejo_xyz.py` y `streetview_bar
 | ENCB Zacatenco | `ENZ` | 34 | 34 | 124 | **100.0000 %** | `revision-100-zonas/enz/hallazgos-xyz.md` |
 | UPIEM | `UPM` | 3 | 3 | 124 | **100.0000 %** | `revision-100-zonas/upm/hallazgos-xyz.md` |
 
-Las otras **24 escuelas** tienen ya su `zonas-xyz.csv` base validado y quedan listas para Fase 2 (Santo Tomás + Ticomán) y Fase 3 (unidades restantes).
+Las **32 escuelas de nivel superior (4,206 zonas)** quedaron verificadas al **100.0000 %** en `Mapa` y `Satélite` (**947 encuadres `Mapa` + 947 `Satélite` = 1,894 capturas reales en Microsoft Edge**, 0 CAPTCHAs y 0 imágenes de Google Maps guardadas en el repositorio).
 
 ### Fase 2A completada · Casco de Santo Tomás (100.0000 % en `Mapa` y `Satélite`)
 
@@ -300,4 +300,15 @@ Las otras **24 escuelas** tienen ya su `zonas-xyz.csv` base validado y quedan li
 | UPIITA | `UTA` | 23 | 23 | 145 | **100.0000 %** | `revision-100-zonas/uta/hallazgos-xyz.md` |
 | UPIICSA | `UPC` | 46 | 46 | 136 | **100.0000 %** | `revision-100-zonas/upc/hallazgos-xyz.md` |
 | UPIBI | `UPB` | 55 | 55 | 124 | **100.0000 %** | `revision-100-zonas/upb/hallazgos-xyz.md` |
+
+### Fase 3B completada · 6 planteles foráneos y CICS Milpa Alta (100.0000 % en `Mapa` y `Satélite`)
+
+| Escuela | Código | `Mapa` | `Satélite` | Zonas | Cobertura | Hallazgos |
+|---|---|---:|---:|---:|---|---|
+| UPIIT Tlaxcala | `UTL` | 12 | 12 | 157 | **100.0000 %** | `revision-100-zonas/utl/hallazgos-xyz.md` |
+| UPIIH Hidalgo (sólo auditoría visual) | `UPH` | 39 | 39 | 130 | **100.0000 %** | `revision-100-zonas/uph/hallazgos-xyz.md` |
+| UPIIP Palenque | `UPA` | 55 | 55 | 127 | **100.0000 %** | `revision-100-zonas/upa/hallazgos-xyz.md` |
+| UPIIZ Zacatecas | `UPZ` | 64 | 64 | 124 | **100.0000 %** | `revision-100-zonas/upz/hallazgos-xyz.md` |
+| UPIIG Guanajuato | `UPG` | 76 | 76 | 118 | **100.0000 %** | `revision-100-zonas/upg/hallazgos-xyz.md` |
+| CICS Milpa Alta | `CMA` | 71 | 71 | 130 | **100.0000 %** | `revision-100-zonas/cma/hallazgos-xyz.md` |
 

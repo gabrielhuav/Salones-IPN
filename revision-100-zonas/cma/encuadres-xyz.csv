@@ -1,0 +1,143 @@
+id,capa,lat,lon,zoom,ancho,alto,izq,arriba,der,abajo,observacion
+M01,Mapa,19.0809301,-98.9600694,21,1707,906,126,80,114,112,"Carr. A CICS-UMA O, bifurcación NE, Estac. Docentes (rayado) y edificios grises."
+M02,Mapa,19.0809301,-98.9592037,21,1707,906,126,80,114,112,"Área verde con curva vial NO, esquina en L SE y edificio gris SO."
+M03,Mapa,19.0809301,-98.9583381,21,1707,906,126,80,114,112,"Estac. de Alumnos (rayado con circuito), pasillo E y Birria La princesa."
+M04,Mapa,19.0809301,-98.9577262,21,1707,906,126,80,114,112,Vialidad en L izq. (borde rayado NO) y bifurcación diagonal sobre verde.
+M05,Mapa,19.0805737,-98.9577262,21,1707,906,126,80,114,112,Vialidad vertical/diagonal central sobre área verde despejada.
+M06,Mapa,19.0805737,-98.9583381,21,1707,906,126,80,114,112,"Edificio de Laboratorios (crema), Birria La princesa y borde Estac. Alumnos."
+M07,Mapa,19.0805737,-98.9592037,21,1707,906,126,80,114,112,"Edificio de Gobierno (O), Edificio de Clínicas (S), bloque gris y vía en L."
+M08,Mapa,19.0805737,-98.9600694,21,1707,906,126,80,114,112,"Carr. A CICS-UMA O, Estac. Docentes, CICS y Edificio de Gobierno."
+M09,Mapa,19.0801755,-98.9600694,21,1707,906,126,80,114,112,"Carr. A CICS-UMA con cruce E, borde Gobierno NE y dos bloques grises."
+M10,Mapa,19.0801755,-98.9592037,21,1707,906,126,80,114,112,Edificio de Clínicas y Clínica de Optometría (crema) con vías O y S.
+M11,Mapa,19.0801755,-98.9583381,21,1707,906,126,80,114,112,"Sanitarios (gris), vías paralelas convergiendo E y bloque crema N."
+M12,Mapa,19.0801755,-98.9577262,21,1707,906,126,80,114,112,Intersección en Y de tres vialidades sobre área verde despejada.
+M13,Mapa,19.0797773,-98.9577262,21,1707,906,126,80,114,112,"Biblioteca (gris central), Quirófanos (SO) y vialidad diagonal NO-SE."
+M14,Mapa,19.0797773,-98.9583381,21,1707,906,126,80,114,112,"Edificio de Morfología (O), Quirófanos (S) y bifurcación vial N."
+M15,Mapa,19.0797773,-98.9592037,21,1707,906,126,80,114,112,"Edificio de Morfología (E), vía horizontal N y esquina estac. rayado SO."
+M16,Mapa,19.0797773,-98.9600694,21,1707,906,126,80,114,112,"Carr. A CICS-UMA O, vía N y parte superior Estac. Autobuses (rayado)."
+M17,Mapa,19.0793791,-98.9600694,21,1707,906,126,80,114,112,Carr. A CICS-UMA O con acceso E a Estac. Autobuses y Paradero de camiones.
+M18,Mapa,19.0793791,-98.9592037,21,1707,906,126,80,114,112,Jardín etnobotánico sobre verde; borde estac. rayado O y bloque NE.
+M19,Mapa,19.0793791,-98.9583381,21,1707,906,126,80,114,112,Quirófanos (bloque gris grande E) y bloque angosto NO sobre verde.
+M20,Mapa,19.0793791,-98.9577262,21,1707,906,126,80,114,112,"Quirófanos (O), borde edificio N y tramo vial diagonal NE."
+M21,Mapa,19.0789810,-98.9577262,21,1707,906,126,80,114,112,Área verde despejada; etiqueta rosa cortada detrás de Capas.
+M22,Mapa,19.0789810,-98.9583381,21,1707,906,126,80,114,112,Área verde despejada con etiqueta rosa Cabaña Domi abajo-centro.
+M23,Mapa,19.0789810,-98.9592037,21,1707,906,126,80,114,112,"Área verde despejada sin calles, edificios ni etiquetas visibles."
+M24,Mapa,19.0789810,-98.9600694,21,1707,906,126,80,114,112,Área verde despejada con extremo redondeado de vialidad arriba-izq.
+M25,Mapa,19.0785828,-98.9600694,21,1707,906,126,80,114,112,Área verde despejada con límite tonal vertical en borde izquierdo.
+M26,Mapa,19.0785828,-98.9592037,21,1707,906,126,80,114,112,Edificio Metrología (bloque gris SE) sobre área verde despejada.
+M27,Mapa,19.0785828,-98.9583381,21,1707,906,126,80,114,112,Área verde despejada con etiqueta rosa Cabaña Domi arriba-centro.
+M28,Mapa,19.0785828,-98.9577262,21,1707,906,126,80,114,112,Área verde despejada con etiqueta Cabaña Domi cortada borde NO.
+M29,Mapa,19.0781846,-98.9577262,21,1707,906,126,80,114,112,"Área verde despejada sin calles, edificios ni etiquetas visibles."
+M30,Mapa,19.0781846,-98.9583381,21,1707,906,126,80,114,112,"Área verde despejada sin calles, edificios ni etiquetas visibles."
+M31,Mapa,19.0781846,-98.9592037,21,1707,906,126,80,114,112,Área verde despejada con bloque gris rectangular sin etiqueta N.
+M32,Mapa,19.0781846,-98.9600694,21,1707,906,126,80,114,112,Área verde despejada con leve límite tonal diagonal borde izq.
+M33,Mapa,19.0811665,-98.9603412,21,1707,906,126,80,114,112,"Carr. A CICS-UMA central, curva/rampa gris E y esquina rayada abajo."
+M34,Mapa,19.0811665,-98.9594231,21,1707,906,126,80,114,112,Retorno vial en gancho izq. y tramo casi vertical der. sobre verde.
+M35,Mapa,19.0811665,-98.9590566,21,1707,906,126,80,114,112,Tramo casi vertical central y borde izq. estac. rayado E.
+M36,Mapa,19.0811665,-98.9599190,21,1707,906,126,80,114,112,Carr. A CICS-UMA O con retorno/gancho vial y esquina rayada abajo.
+M37,Mapa,19.0811665,-98.9586338,21,1707,906,126,80,114,112,"Borde O polígono rayado, vialidad N-S, circuito peatonal y acceso E."
+M38,Mapa,19.0811665,-98.9584223,21,1707,906,126,80,114,112,"Polígono rayado central, vialidad N-S, circuito y acceso en L."
+M39,Mapa,19.0811665,-98.9581504,21,1707,906,126,80,114,112,Polígono rayado izq. con circuito y vialidad curva NO-SE der.
+M40,Mapa,19.0811665,-98.9579291,21,1707,906,126,80,114,112,Límite E polígono rayado y bifurcación en Y de vialidad NO-SE.
+M41,Mapa,19.0811665,-98.9576144,21,1707,906,126,80,114,112,Franja rayada SO y bifurcación en Y de vialidad curva NO-SE.
+M42,Mapa,19.0811665,-98.9573564,21,1707,906,126,80,114,112,Área verde despejada con bifurcación en Y de vialidad curva NO-SE.
+M43,Mapa,19.0781924,-98.9605572,21,1707,906,126,80,114,112,Área verde despejada con límite tonal vertical centro-der.
+M44,Mapa,19.0786305,-98.9605572,21,1707,906,126,80,114,112,Área verde despejada con límite tonal vertical der. del centro.
+M45,Mapa,19.0798178,-98.9605572,21,1707,906,126,80,114,112,Carr. A CICS-UMA vertical con ramal E sup. y esquina rayada SE.
+M46,Mapa,19.0802145,-98.9605572,21,1707,906,126,80,114,112,Carr. A CICS-UMA vertical con ramal hacia el E en tercio inferior.
+M47,Mapa,19.0807973,-98.9605572,21,1707,906,126,80,114,112,"Carr. A CICS-UMA con acceso diagonal NE, estac. Docentes y edificio."
+M48,Mapa,19.0789763,-98.9605572,21,1707,906,126,80,114,112,Remate redondeado de vialidad vertical arriba-centro sobre verde.
+M49,Mapa,19.0805408,-98.9605572,21,1707,906,126,80,114,112,"Carr. A CICS-UMA vertical, borde polígono rayado y calle curva."
+M50,Mapa,19.0792367,-98.9605572,21,1707,906,126,80,114,112,Carr. A CICS-UMA remata al S; ramal E hacia polígono rayado en L.
+M51,Mapa,19.0794917,-98.9605572,21,1707,906,126,80,114,112,Carr. A CICS-UMA continua con ramal E hacia polígono rayado en L.
+M52,Mapa,19.0779685,-98.9594949,21,1707,906,126,80,114,112,"Área verde despejada sin calles, edificios ni etiquetas visibles."
+M53,Mapa,19.0779685,-98.9592467,21,1707,906,126,80,114,112,"Área verde despejada sin calles, edificios ni etiquetas visibles."
+M54,Mapa,19.0779685,-98.9580154,21,1707,906,126,80,114,112,"Área verde despejada sin calles, edificios ni etiquetas visibles."
+M55,Mapa,19.0779685,-98.9599163,21,1707,906,126,80,114,112,Área verde despejada con borde triangular verde oscuro NO.
+M56,Mapa,19.0779685,-98.9588663,21,1707,906,126,80,114,112,"Área verde despejada sin calles, edificios ni etiquetas visibles."
+M57,Mapa,19.0779685,-98.9582814,21,1707,906,126,80,114,112,"Área verde despejada sin calles, edificios ni etiquetas visibles."
+M58,Mapa,19.0779685,-98.9585056,21,1707,906,126,80,114,112,"Área verde despejada sin calles, edificios ni etiquetas visibles."
+M59,Mapa,19.0779685,-98.9575881,21,1707,906,126,80,114,112,"Área verde despejada sin calles, edificios ni etiquetas visibles."
+M60,Mapa,19.0779685,-98.9573208,21,1707,906,126,80,114,112,"Área verde despejada sin calles, edificios ni etiquetas visibles."
+M61,Mapa,19.0779685,-98.9604025,21,1707,906,126,80,114,112,Área verde despejada con límite tonal diagonal centro-izq.
+M62,Mapa,19.0779685,-98.9601628,21,1707,906,126,80,114,112,Área verde despejada con límite tonal diagonal cuarto izq.
+M63,Mapa,19.0800178,-98.9605572,21,1707,906,126,80,114,112,Carr. A CICS-UMA vertical con ramal E y borde rayado SE.
+M64,Mapa,19.0796179,-98.9605572,21,1707,906,126,80,114,112,Carr. A CICS-UMA vertical con ramal E y calle curva en L der.
+M65,Mapa,19.0811665,-98.9580159,21,1707,906,126,80,114,112,Polígono rayado izq. con circuito y bifurcación en Y NO-SE der.
+M66,Mapa,19.0811665,-98.9577464,21,1707,906,126,80,114,112,Borde E polígono rayado y bifurcación en Y NO-SE.
+M67,Mapa,19.0811665,-98.9572304,21,1707,906,126,80,114,112,Área verde despejada con bifurcación en Y NO-SE.
+M68,Mapa,19.0793655,-98.9605572,21,1707,906,126,80,114,112,Carr. A CICS-UMA vertical con ramal E hacia polígono rayado en L.
+M69,Mapa,19.0779685,-98.9586843,21,1707,906,126,80,114,112,"Área verde despejada sin calles, edificios ni etiquetas visibles."
+M70,Mapa,19.0779685,-98.9581425,21,1707,906,126,80,114,112,"Área verde despejada sin calles, edificios ni etiquetas visibles."
+M71,Mapa,19.0779685,-98.9572304,21,1707,906,126,80,114,112,"Área verde despejada sin calles, edificios ni etiquetas visibles."
+S01,Satélite,19.0809301,-98.9600694,21,1707,906,126,80,114,112,"Carr. CICS-UMA, estac. docentes arbolado y N de Gobierno (5 celosías)."
+S02,Satélite,19.0809301,-98.9592037,21,1707,906,126,80,114,112,"Arbolado denso, patio tierra, asta con 4 pedestales y estac. alumnos."
+S03,Satélite,19.0809301,-98.9583381,21,1707,906,126,80,114,112,"Estac. alumnos (recuadro amarillo), cancha roja básquet y verde sintética."
+S04,Satélite,19.0809301,-98.9577262,21,1707,906,126,80,114,112,Canchas roja/verde con techumbre blanca intermedia y bosque denso E.
+S05,Satélite,19.0805737,-98.9577262,21,1707,906,126,80,114,112,"Esquina SE cancha sintética, pasto seco con barda y bosque denso E."
+S06,Satélite,19.0805737,-98.9583381,21,1707,906,126,80,114,112,"Edificio Laboratorios (terracota, patio central, celosía S) y pasto E."
+S07,Satélite,19.0805737,-98.9592037,21,1707,906,126,80,114,112,"E de Gobierno, plaza con asta/caseta, N Clínicas y techo rojizo E."
+S08,Satélite,19.0805737,-98.9600694,21,1707,906,126,80,114,112,"Carr. CICS-UMA, estac. docentes y Gobierno (5 celosías N, 9 bóvedas)."
+S09,Satélite,19.0801755,-98.9600694,21,1707,906,126,80,114,112,"Carr. CICS-UMA (2 autobuses), losa gris y explanada sur de Gobierno."
+S10,Satélite,19.0801755,-98.9592037,21,1707,906,126,80,114,112,"Clínicas (patio central, torreta, celosía S) y pasillos rojizos E y S."
+S11,Satélite,19.0801755,-98.9583381,21,1707,906,126,80,114,112,"Celosía S Laboratorios, Sanitarios a dos aguas y anillo blanco N."
+S12,Satélite,19.0801755,-98.9577262,21,1707,906,126,80,114,112,"Pradera seca, anillo blanco SO, acceso N Biblioteca y bosque E."
+S13,Satélite,19.0797773,-98.9577262,21,1707,906,126,80,114,112,"Biblioteca (terracota plana, andador N), anillo NO y Quirófanos SO."
+S14,Satélite,19.0797773,-98.9583381,21,1707,906,126,80,114,112,"Morfología (patio central, celosía S), anillo blanco y 2 Quirófanos."
+S15,Satélite,19.0797773,-98.9592037,21,1707,906,126,80,114,112,"Morfología (patio central, fachada S reticular) y bahía SO con autobús."
+S16,Satélite,19.0797773,-98.9600694,21,1707,906,126,80,114,112,"Carr. CICS-UMA O, claro con caseta y Estac. Autobuses con 1 bus."
+S17,Satélite,19.0793791,-98.9600694,21,1707,906,126,80,114,112,"Carr. CICS-UMA con cruce, techito doble y Parada/Estac. con 2 buses."
+S18,Satélite,19.0793791,-98.9592037,21,1707,906,126,80,114,112,"2 buses O; Jardín etnobotánico (senderos curvos, caseta terracota)."
+S19,Satélite,19.0793791,-98.9583381,21,1707,906,126,80,114,112,"Quirófanos (tragaluz largo, anexo rojo S), tejabán gris y árboles."
+S20,Satélite,19.0793791,-98.9577262,21,1707,906,126,80,114,112,Borde SE Quirófanos (anexo rojo) y bosque denso en mayor parte.
+S21,Satélite,19.0789810,-98.9577262,21,1707,906,126,80,114,112,Bosque/arbolado denso con sombras marcadas y claro pasto NO.
+S22,Satélite,19.0789810,-98.9583381,21,1707,906,126,80,114,112,"Bosque denso, andador concreto O y claro tierra (Cabaña Domi S)."
+S23,Satélite,19.0789810,-98.9592037,21,1707,906,126,80,114,112,"Estac. irregular terracería (~12-13 autos), losa O y círculo en pasto."
+S24,Satélite,19.0789810,-98.9600694,21,1707,906,126,80,114,112,"Bosque denso, tramo camino NO y claro con losa rectangular NE."
+S25,Satélite,19.0785828,-98.9600694,21,1707,906,126,80,114,112,Bosque denso y matorral con vereda estrecha de tierra al E.
+S26,Satélite,19.0785828,-98.9592037,21,1707,906,126,80,114,112,"Edificio Metrología (terracota, patio central, anexo N) y estac."
+S27,Satélite,19.0785828,-98.9583381,21,1707,906,126,80,114,112,Bosque denso con sendero diagonal SO y claro Cabaña Domi N.
+S28,Satélite,19.0785828,-98.9577262,21,1707,906,126,80,114,112,Bosque denso con bifurcación de brechas/caminos de tierra al centro.
+S29,Satélite,19.0781846,-98.9577262,21,1707,906,126,80,114,112,Bifurcación de terracería entre bosque denso y claros secos.
+S30,Satélite,19.0781846,-98.9583381,21,1707,906,126,80,114,112,Tramo recto-curvo de terracería rodeado de arbolado denso y pasto.
+S31,Satélite,19.0781846,-98.9592037,21,1707,906,126,80,114,112,"Azotea café-rojiza con patio interior oscuro, equipos SE y claro SO."
+S32,Satélite,19.0781846,-98.9600694,21,1707,906,126,80,114,112,"Ladera con vegetación densa, matorral y parches secos/terracería."
+S33,Satélite,19.0811665,-98.9603412,21,1707,906,126,80,114,112,"Carr. CICS-UMA con bahía curva (4 autos), caseta oscura y borde losa."
+S34,Satélite,19.0811665,-98.9594231,21,1707,906,126,80,114,112,Curva acceso y estac. informal en terracería (~7+ autos) entre bosque.
+S35,Satélite,19.0811665,-98.9590566,21,1707,906,126,80,114,112,Estac. informal en tierra bajo árboles y fila autos en calle N-S.
+S36,Satélite,19.0811665,-98.9599190,21,1707,906,126,80,114,112,"Traslapa S33-S34: bahía Carr. CICS-UMA, caseta y retorno en jardín."
+S37,Satélite,19.0811665,-98.9586338,21,1707,906,126,80,114,112,"Calle N-S con autos, baldío de tierra NE y esquina canchas roja/verde."
+S38,Satélite,19.0811665,-98.9584223,21,1707,906,126,80,114,112,"Calle N-S con autos, gran baldío de tierra N y canchas roja/verde."
+S39,Satélite,19.0811665,-98.9581504,21,1707,906,126,80,114,112,"Baldío N, borde canchas con arbustos y techo blanco entre árboles."
+S40,Satélite,19.0811665,-98.9579291,21,1707,906,126,80,114,112,"Borde canchas, baldío, techo blanco, montículo/zanja parda y brecha."
+S41,Satélite,19.0811665,-98.9576144,21,1707,906,126,80,114,112,"Esquina NE cancha verde, techo blanco, montículo pardo y bosque E."
+S42,Satélite,19.0811665,-98.9573564,21,1707,906,126,80,114,112,"Claro con montículo pardo, terracería NO-SE y bosque/matorral denso."
+S43,Satélite,19.0781924,-98.9605572,21,1707,906,126,80,114,112,Bosque denso de pinos y pasto seco con sombras; sin edificios.
+S44,Satélite,19.0786305,-98.9605572,21,1707,906,126,80,114,112,Arbolado denso con claros de tierra y pastizal seco; sin edificios.
+S45,Satélite,19.0798178,-98.9605572,21,1707,906,126,80,114,112,"Carr. CICS-UMA con 2 buses, bosque denso y esquina losa gris SE."
+S46,Satélite,19.0802145,-98.9605572,21,1707,906,126,80,114,112,"Carr. CICS-UMA con autos/buses, claro tierra y losa gris con líneas."
+S47,Satélite,19.0807973,-98.9605572,21,1707,906,126,80,114,112,Carr. CICS-UMA con autos y Estac. Docentes arbolado al E.
+S48,Satélite,19.0789763,-98.9605572,21,1707,906,126,80,114,112,Bosque muy denso con extremo de pavimento gris rayado al N.
+S49,Satélite,19.0805408,-98.9605572,21,1707,906,126,80,114,112,"Carr. CICS-UMA, Estac. Docentes NE, losa gris SE y arbolado."
+S50,Satélite,19.0792367,-98.9605572,21,1707,906,126,80,114,112,"Carr. CICS-UMA con cruce peatonal, jardín con 2 techos café y pinos."
+S51,Satélite,19.0794917,-98.9605572,21,1707,906,126,80,114,112,"Carr. CICS-UMA con cruce, jardín con 2 techos café y losa oscura."
+S52,Satélite,19.0779685,-98.9594949,21,1707,906,126,80,114,112,"Bosque denso, pequeño techo café central y cubierta blanca NE."
+S53,Satélite,19.0779685,-98.9592467,21,1707,906,126,80,114,112,Bosque denso similar a S52: techo café central y cubierta blanca N.
+S54,Satélite,19.0779685,-98.9580154,21,1707,906,126,80,114,112,Veredas de terracería en Y entre bosque denso y matorral seco.
+S55,Satélite,19.0779685,-98.9599163,21,1707,906,126,80,114,112,"Pastizal seco, árboles dispersos y vereda diagonal tenue."
+S56,Satélite,19.0779685,-98.9588663,21,1707,906,126,80,114,112,"Bosque denso, pequeño techo café O y cubierta blanca NO."
+S57,Satélite,19.0779685,-98.9582814,21,1707,906,126,80,114,112,Bosque denso y bifurcación de camino de terracería al N.
+S58,Satélite,19.0779685,-98.9585056,21,1707,906,126,80,114,112,Vegetación boscosa densa con claros y terracería NE.
+S59,Satélite,19.0779685,-98.9575881,21,1707,906,126,80,114,112,Bosque denso en terrazas y terracería curva NO con ramal S.
+S60,Satélite,19.0779685,-98.9573208,21,1707,906,126,80,114,112,Vegetación arbórea en franjas curvas con brechas de tierra.
+S61,Satélite,19.0779685,-98.9604025,21,1707,906,126,80,114,112,Bosque denso con sombras profundas y vereda diagonal tenue.
+S62,Satélite,19.0779685,-98.9601628,21,1707,906,126,80,114,112,Bosque denso con claro seco y vereda diagonal SO.
+S63,Satélite,19.0800178,-98.9605572,21,1707,906,126,80,114,112,"Carr. CICS-UMA (2 camiones), patio tierra O y esquina pavimento NE."
+S64,Satélite,19.0796179,-98.9605572,21,1707,906,126,80,114,112,Carr. CICS-UMA entre árboles; área verde con 2 techumbres beige.
+S65,Satélite,19.0811665,-98.9580159,21,1707,906,126,80,114,112,"Norte canchas roja/verde, autos bajo árboles SO y explanada tierra N."
+S66,Satélite,19.0811665,-98.9577464,21,1707,906,126,80,114,112,"Norte canchas, explanada tierra, zanja y techo blanco entre árboles."
+S67,Satélite,19.0811665,-98.9572304,21,1707,906,126,80,114,112,Camino terracería diagonal sobre pasto seco junto a bosque NE.
+S68,Satélite,19.0793655,-98.9605572,21,1707,906,126,80,114,112,"Carr. CICS-UMA con paso peatonal, acera curva y 2 techumbres beige."
+S69,Satélite,19.0779685,-98.9586843,21,1707,906,126,80,114,112,Bosque denso con techo claro oculto NO y borde terracería NE.
+S70,Satélite,19.0779685,-98.9581425,21,1707,906,126,80,114,112,Solapa con S57 (O): bosque denso y bifurcación terracería N.
+S71,Satélite,19.0779685,-98.9572304,21,1707,906,126,80,114,112,Solapa con S60 (O): bosque en franjas curvas con claros tierra.

@@ -297,3 +297,17 @@ Petición de Gabriel: implementar en Salones IPN la nueva metodología de revisi
 - **Fase 1 al 100.0000 % (`Mapa` y `Satélite`, zoom 21, `1707×906`, sin guardar imágenes de Maps en el repo):** **382 capturas** reales en Microsoft Edge (perfil efímero por escuela, 0 bloqueos/CAPTCHAs) para `ESC` (48), `EMZ` (84), `EQE` (50), `EIT` (12), `EFM` (40), `EIA` (74), `ENZ` (68) y `UPM` (6), con `encuadres-xyz.csv`, `zonas-xyz.csv` y `hallazgos-xyz.md` por escuela. Las otras 24 escuelas ya tienen su `zonas-xyz.csv` base validado (4,206 zonas totales).
 - **Hallazgos sin modificar huellas base:** registrados en `hallazgos-xyz.md` de cada escuela; no se revirtió ningún cambio aprobado de PRs #26–#33 (explanada de ESCOM, estacionamiento lleno, rejas IPN, Trolebús/Metro, tráfico web sólo en navegador).
 - **Alcance en Salones UAM:** ninguno (no se modificó su repositorio). `geometria_xyz.py` y `cotejo_xyz.py` generalizan su cotejo XYZ a polígonos cóncavos y múltiples estados.
+
+## Cotejo XYZ completado en las 32 escuelas del IPN · 30 de diciembre de 2026
+
+Se cerró el cotejo XYZ con Microsoft Edge y Google Maps a zoom 21 (`1707×906`, márgenes `126,80,114,112`) sobre las mallas existentes de `revision-100-zonas/`:
+
+- **Cobertura total:** **32/32 escuelas** · **4,206/4,206 zonas completas** (`0` parciales, `0` pendientes, **100.0000 %** tanto en `Mapa` como en `Satélite`) · **947 encuadres `Mapa` + 947 `Satélite` = 1,894 capturas** (0 CAPTCHAs/bloqueos, 0 imágenes de Google Maps guardadas en el repositorio).
+  - Fase 1 (ESCOM y Zacatenco, 8 escuelas): `ESC`, `EMZ`, `EQE`, `EIT`, `EFM`, `EIA`, `ENZ`, `UPM` (`382` capturas).
+  - Fase 2A (Santo Tomás, 6 escuelas): `CST`, `ECS`, `EEO`, `EME`, `ENS`, `ESN` (`176` capturas; `EME S01` recapturada).
+  - Fase 2B (Ticomán, 5 escuelas): `EBA`, `EMH`, `EMT`, `ETI`, `ETU` (`234` capturas).
+  - Fase 3A (CDMX y Edomex, 7 escuelas): `EAZ`, `ECU`, `ETC`, `TEP`, `UTA`, `UPC`, `UPB` (`468` capturas).
+  - Fase 3B (foráneas y CICS Milpa Alta, 6 escuelas): `UTL`, `UPH` (`39×2`, incluyendo cierre del microhueco de `0.03 m²`), `UPA`, `UPZ`, `UPG`, `CMA` (`634` capturas).
+- **Límites respetados:** `UPH` (`campus-upiih`) conserva las notas de Google Maps estrictamente como auditoría visual en `revision-100-zonas/uph/` sin modificar `campus-upiih/maqueta.json`. No se movió ningún edificio, puente ni lindero; se mantuvieron intactos los cambios de PRs #26–#33 (con el tráfico animado de ESCOM sólo en web) y `docs/privacidad.html`.
+- **App Android (`app-kmp`, `release/0.2.0`):** los recursos móviles no cambiaron respecto a la compilación verificada en Fase 1 (`androidApp-debug.apk` de `183.35 MB` y `androidApp-release.aab` sin firmar de `122.19 MB`, **134/134** activos coincidentes byte a byte; falta `app-kmp/keystore.properties` para firmar el AAB de Play Store).
+- **Alcance en Salones UAM:** ninguno (no se modificó su repositorio; `geometria_xyz.py` y `cotejo_xyz.py` siguen siendo reutilizables en ambos proyectos).

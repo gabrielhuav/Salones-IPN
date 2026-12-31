@@ -1,0 +1,79 @@
+id,capa,lat,lon,zoom,ancho,alto,izq,arriba,der,abajo,observacion
+M01,Mapa,20.1131994,-98.8465428,21,1707,906,126,80,114,112,"Curva vial NO, edificio escalonado Lab. Ligeros CECyT 16 y esquina de Cafetería CECyT 16."
+M02,Mapa,20.1131994,-98.8456772,21,1707,906,126,80,114,112,"Cafetería CECyT 16, edificio gris, dos ramales sin salida, Edificio 5 y Edificio 4."
+M03,Mapa,20.1131994,-98.8448115,21,1707,906,126,80,114,112,"Vialidad en Y invertida arriba con ramal oeste, bloque gris y BURRITOS IPN HIDALGO ESTABLO."
+M04,Mapa,20.1131994,-98.8439458,21,1707,906,126,80,114,112,Vía quebrada NO-SE con cruce de vía de un sentido (flechas sur) y bloque pequeño.
+M05,Mapa,20.1131994,-98.8438912,21,1707,906,126,80,114,112,"Encuadre casi idéntico a M04: vía quebrada, cruce de un sentido y bloque pequeño."
+M06,Mapa,20.1128060,-98.8438912,21,1707,906,126,80,114,112,Bifurcación norte en dos vías paralelas de sentido opuesto y bloque gris pequeño.
+M07,Mapa,20.1128060,-98.8439458,21,1707,906,126,80,114,112,Encuadre casi idéntico a M06: bifurcación y dos vías paralelas de sentido opuesto.
+M08,Mapa,20.1128060,-98.8448115,21,1707,906,126,80,114,112,Sin vialidades; huella escalonada centro-izq. y BURRITOS IPN HIDALGO ESTABLO.
+M09,Mapa,20.1128060,-98.8456772,21,1707,906,126,80,114,112,"Borde de edificio gris O, etiqueta Edificio 4 y Edificio 3 escalonado al sur."
+M10,Mapa,20.1128060,-98.8465428,21,1707,906,126,80,114,112,"Vialidad vertical N-S al O, gran edificio escalonado gris E y borde de otro edificio."
+M11,Mapa,20.1124104,-98.8465428,21,1707,906,126,80,114,112,Cruce vial en T al O y gran edificio Laboratorios Pesados CECyT 16 al centro-der.
+M12,Mapa,20.1124104,-98.8456772,21,1707,906,126,80,114,112,"Edificio 3 (UPIIH - Unidad Profesional), Edificio 2 y borde gris a la izq."
+M13,Mapa,20.1124104,-98.8448115,21,1707,906,126,80,114,112,"CECyT, PARQUE VEHICULAR IPN HIDALGO, ramal vial este y Edificio 1 abajo-der."
+M14,Mapa,20.1124104,-98.8439458,21,1707,906,126,80,114,112,"Codo vial centro-sur, Edificio 1 abajo-izq. y vía de un sentido este."
+M15,Mapa,20.1124104,-98.8438912,21,1707,906,126,80,114,112,"Encuadre casi idéntico a M14: codo vial, Edificio 1 y vía de un sentido este."
+M16,Mapa,20.1120148,-98.8438912,21,1707,906,126,80,114,112,Cruces ortogonales con flechas de sentido y conjunto de 4 bloques grises abajo-der.
+M17,Mapa,20.1120148,-98.8439458,21,1707,906,126,80,114,112,Encuadre casi idéntico a M16: cruces viales y 4 bloques grises abajo-der.
+M18,Mapa,20.1120148,-98.8448115,21,1707,906,126,80,114,112,"Vía horizontal sur (flechas oeste), La choza arriba-izq. y Edificio 1 arriba-der."
+M19,Mapa,20.1120148,-98.8456772,21,1707,906,126,80,114,112,"Vía horizontal sur (flechas oeste), bloque alargado sobre ella y Edificio 2."
+M20,Mapa,20.1120148,-98.8465428,21,1707,906,126,80,114,112,"Curva vial al lado oeste, esquina de edificio gris arriba-der. y bloque cuadrado."
+M21,Mapa,20.1116191,-98.8465428,21,1707,906,126,80,114,112,Vía diagonal con codo sin salida; franja gris claro y borde de retorno al E.
+M22,Mapa,20.1116191,-98.8456772,21,1707,906,126,80,114,112,"Franja gris claro izq., retorno en U con ramal sur y bloque rectangular arriba."
+M23,Mapa,20.1116191,-98.8448115,21,1707,906,126,80,114,112,Dos vías horizontales paralelas de sentido opuesto y etiqueta deadroses14.
+M24,Mapa,20.1116191,-98.8439458,21,1707,906,126,80,114,112,"Doble vialidad con cruces N/S, ramal sin salida, curva vial E y bloques grises."
+M25,Mapa,20.1116191,-98.8438912,21,1707,906,126,80,114,112,"Encuadre casi idéntico a M24: doble vialidad, cruces y bloques grises."
+M26,Mapa,20.1112235,-98.8438912,21,1707,906,126,80,114,112,"Esquina vial con ramal arriba-izq., borde curvo y edificio gris en L al centro-der."
+M27,Mapa,20.1112235,-98.8439458,21,1707,906,126,80,114,112,Encuadre casi idéntico a M26: esquina vial y edificio gris en L al centro-der.
+M28,Mapa,20.1112235,-98.8448115,21,1707,906,126,80,114,112,"Vía horizontal central (gris claro izq., azulado der.) y extremo de vía arriba-der."
+M29,Mapa,20.1112235,-98.8456772,21,1707,906,126,80,114,112,Vía gris claro en L con ESTACIONAMIENTO IPN HIDALGO y Canchas y Campos deportivos.
+M30,Mapa,20.1112235,-98.8465428,21,1707,906,126,80,114,112,"Vía diagonal con ramal corto, cruce sur y esquina de ESTACIONAMIENTO IPN HID."
+M31,Mapa,20.1124237,-98.8470306,21,1707,906,126,80,114,112,Cruce vial en T y borde occidental de edificio rectangular gris a la derecha.
+M32,Mapa,20.1112109,-98.8470306,21,1707,906,126,80,114,112,Vías diagonales a la derecha con ramal corto y cruce diagonal; resto despejado.
+M33,Mapa,20.1130300,-98.8470306,21,1707,906,126,80,114,112,Curva vial de S a NE y borde occidental de edificio escalonado gris al extremo der.
+M34,Mapa,20.1118173,-98.8470306,21,1707,906,126,80,114,112,Vía vertical curvada central y esquina de bloque gris sup-der.; resto despejado.
+M35,Mapa,20.1133332,-98.8470306,21,1707,906,126,80,114,112,Curva vial inf-der. y borde sup-izq. de edificio escalonado gris; resto despejado.
+M36,Mapa,20.1121205,-98.8470306,21,1707,906,126,80,114,112,"Vía diagonal-curva central, esquina de edificio gris y bloque pequeño abajo."
+M37,Mapa,20.1128279,-98.8470306,21,1707,906,126,80,114,112,Vía recta inclinada centro-der. y borde de edificio escalonado gris; izq. despejada.
+M38,Mapa,20.1110088,-98.8470306,21,1707,906,126,80,114,112,Vía diagonal media-baja con confluencia a la der.; resto terreno despejado.
+M39,Mapa,20.1115242,-98.8470306,21,1707,906,126,80,114,112,Borde oeste: curva vial diagonal con ramal corto hacia el este sobre terreno despejado (auditoría visual).
+S01,Satélite,20.1131994,-98.8465428,21,1707,906,126,80,114,112,"Lab. Ligeros (terracota, arreglo oscuro, pérgola blanca), Cafetería NE y matorral N."
+S02,Satélite,20.1131994,-98.8456772,21,1707,906,126,80,114,112,"Cafetería, doble velaria blanca curva, Edif. 5 con 3 filas largas de paneles solares."
+S03,Satélite,20.1131994,-98.8448115,21,1707,906,126,80,114,112,"Extremo E Edif. 5 (paneles), anexo blanco, terracería Burritos IPN y tope canchas SE."
+S04,Satélite,20.1131994,-98.8439458,21,1707,906,126,80,114,112,"Esquina NE: lote tierra con autos/autobús, zanja, puente peatonal y bulevar curvo."
+S05,Satélite,20.1131994,-98.8438912,21,1707,906,126,80,114,112,"Duplicada de S04: estacionamiento en tierra, puente peatonal sobre zanja y bulevar."
+S06,Satélite,20.1128060,-98.8438912,21,1707,906,126,80,114,112,"Borde E: lateral canchas blancas/rojas, autos sobre terracería, puente y bulevar."
+S07,Satélite,20.1128060,-98.8439458,21,1707,906,126,80,114,112,"Duplicada de S06: lateral canchas, autos en terracería, puente y bulevar."
+S08,Satélite,20.1128060,-98.8448115,21,1707,906,126,80,114,112,"Seis cubiertas/canchas (blancas, rayadas y roja NE), nave blanca N-S y rotonda."
+S09,Satélite,20.1128060,-98.8456772,21,1707,906,126,80,114,112,"Edif. 4 (café-rojiza), borde Edif. 5 y Edif. 3, nave blanca O y suelo seco."
+S10,Satélite,20.1128060,-98.8465428,21,1707,906,126,80,114,112,"Sur Lab. Ligeros (panel oscuro, pérgola), fila ~6 círculos blancos E y suelo rocoso."
+S11,Satélite,20.1124104,-98.8465428,21,1707,906,126,80,114,112,"Lab. Pesados (cubierta blanca 2 aguas O, rejilla 2x2 NE, ductos SE) y terreno árido."
+S12,Satélite,20.1124104,-98.8456772,21,1707,906,126,80,114,112,"Edif. 3 (azotea lisa café-rojiza), Edif. 2 (franjas blancas diagonales) y suelo seco."
+S13,Satélite,20.1124104,-98.8448115,21,1707,906,126,80,114,112,"Rotonda con centro árido rojizo, cubierta blanca curva (Parque Vehicular) y Edif. 1."
+S14,Satélite,20.1124104,-98.8439458,21,1707,906,126,80,114,112,"Borde NE Edif. 1, terracería con matorral ralo, brecha N-S y avenida con autos E."
+S15,Satélite,20.1124104,-98.8438912,21,1707,906,126,80,114,112,"Casi igual a S14: borde NE Edif. 1, terracería, camino N-S y avenida con autos."
+S16,Satélite,20.1120148,-98.8438912,21,1707,906,126,80,114,112,"Anexos blancos al E de Edif. 1, pérgola café curva, plaza empedrada y casetas."
+S17,Satélite,20.1120148,-98.8439458,21,1707,906,126,80,114,112,"Casi igual a S16: anexos blancos, pérgola curva E, terracería y avenida RUTA."
+S18,Satélite,20.1120148,-98.8448115,21,1707,906,126,80,114,112,"Azotea terracota Edif. 1, kiosco La choza, pérgola café en L y arbustos dispersos."
+S19,Satélite,20.1120148,-98.8456772,21,1707,906,126,80,114,112,"Azotea terracota Edif. 2 con paneles claros en ambas alas, pérgola y nave blanca S."
+S20,Satélite,20.1120148,-98.8465428,21,1707,906,126,80,114,112,Azotea terracota SO con pretil blanco y 4 cobertizos/invernaderos blancos al S.
+S21,Satélite,20.1116191,-98.8465428,21,1707,906,126,80,114,112,"Dos canchas de basquetbol de concreto (mitad N), vegetación densa N/O y estac. E."
+S22,Satélite,20.1116191,-98.8456772,21,1707,906,126,80,114,112,Sector O del estacionamiento con filas diagonales llenas y nave blanca al N.
+S23,Satélite,20.1116191,-98.8448115,21,1707,906,126,80,114,112,"Sector central del estac. lleno, 5 cajones azules accesibilidad N y pérgola café."
+S24,Satélite,20.1116191,-98.8439458,21,1707,906,126,80,114,112,"Acceso vehicular E y mini-glorieta, pérgola curva NE y patio con remolques."
+S25,Satélite,20.1116191,-98.8438912,21,1707,906,126,80,114,112,"Casi igual a S24: glorieta, estac., pérgola curva y remolques blancos al E."
+S26,Satélite,20.1112235,-98.8438912,21,1707,906,126,80,114,112,"Esquina SE estac. (casi vacío), nave lámina gris con domos blancos y caseta roja."
+S27,Satélite,20.1112235,-98.8439458,21,1707,906,126,80,114,112,"Estac. SE con isleta verde, tráilers NE; cubierta curva blanca, gris y cuadro óxido."
+S28,Satélite,20.1112235,-98.8448115,21,1707,906,126,80,114,112,"Estac. sur-este con carriles, flechas, autos en fila N y talud con matorral S."
+S29,Satélite,20.1112235,-98.8456772,21,1707,906,126,80,114,112,"Estac. sur-oeste (POI), autos, flechas, postes y sombra central; matorral al S."
+S30,Satélite,20.1112235,-98.8465428,21,1707,906,126,80,114,112,"Dos canchas paralelas N-S de concreto con tableros, seto S y suelo árido al O."
+S31,Satélite,20.1124237,-98.8470306,21,1707,906,126,80,114,112,Borde O del edificio medio: azotea terracota con pretil blanco y cubierta clara.
+S32,Satélite,20.1112109,-98.8470306,21,1707,906,126,80,114,112,"Esquina SO fuera de canchas; suelo árido pedregoso, matorrales y barda blanca S."
+S33,Satélite,20.1130300,-98.8470306,21,1707,906,126,80,114,112,Borde O del edificio NO: azotea terracota con tragaluz oscuro reticulado.
+S34,Satélite,20.1118173,-98.8470306,21,1707,906,126,80,114,112,SO del edificio medio: dos invernaderos blancos arqueados NE y terracería curva.
+S35,Satélite,20.1133332,-98.8470306,21,1707,906,126,80,114,112,Esquina NO exterior (punta terracota al SE); suelo pedregoso árido y veredas.
+S36,Satélite,20.1121205,-98.8470306,21,1707,906,126,80,114,112,"Sur del edificio medio: techo blanco, caseta y 2 invernaderos arqueados al S."
+S37,Satélite,20.1128279,-98.8470306,21,1707,906,126,80,114,112,Borde O del edificio NO: panel oscuro reticulado y techo blanco adosado SO.
+S38,Satélite,20.1110088,-98.8470306,21,1707,906,126,80,114,112,"Franja perimetral SO: barda/camino blanco lineal W-E, suelo árido y matorral."
+S39,Satélite,20.1115242,-98.8470306,21,1707,906,126,80,114,112,"Borde oeste: suelo árido con matorral y arbolado verde denso, brecha NO-SE y esquina NO de cancha de concreto."

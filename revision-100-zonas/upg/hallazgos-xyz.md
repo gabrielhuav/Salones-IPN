@@ -1,0 +1,15 @@
+# UPIIG Guanajuato (`UPG`) · Hallazgos del cotejo XYZ a zoom 21 (Microsoft Edge + Google Maps)
+
+- **Fecha:** 2026-12-30
+- **Cobertura geométrica verificada (`cotejo_xyz.py`):**
+  - `Mapa`: **76 encuadres** (`M01–M76`) · **118/118 completas** · 0 parciales · 0 pendientes · **100.0000 % del predio**
+  - `Satélite`: **76 encuadres** (`S01–S76`) · **118/118 completas** · 0 parciales · 0 pendientes · **100.0000 % del predio**
+- **Imágenes:** consultadas sólo para observar y anotar; ninguna imagen de Google Maps se guardó en el repositorio.
+
+## Diferencias principales frente a `campus-upiig/plano_2d.png`
+1. **Aeronaves y anexos de `SEIF`/hangar (`S31`, `S32`, `S37`, `S38`, `S47`, `S48`):** frente a las **3 aeronaves** de `plano_2d.png`, en satélite se observan **5** (faltan la bimotor blanca frente a la puerta sur del hangar y el fuselaje pequeño oscuro a su costado este); la nave `SEIF` tiene anexos norte inmediatos (techo metálico gris acanalado y bloque terracota) y la gran cubierta adyacente tiene 5 crujías escalonadas (`S30`).
+2. **Velarias, Biblioteca y Cafetería (`S01`, `S02`, `S09–S12`, `S23`, `S26–S28`):** faltan en `plano_2d.png` la velaria blanca rectangular al sur de Biblioteca (con 2 carpas), las 2 velarias blancas de `Pastitos 1` y las 2 lonas beige de `Velaria de la UPIIG`; `Biblioteca` tiene azotea terracota y tragaluz oscuro grande; `Cafetería UPIIG` presenta retículo 4×4 de 16 tragaluces, terraza gris y 2 velarias triangulares al sur.
+3. **Equipos de azotea y bodegas (`S12–S15`, `S21–S23`, `S25`, `S28–S30`, `S32`, `S37`, `S40–S42`, `S45`, `S60`):** `Santuario de San David` tiene 5 domos blancos; `Aulas 1` tiene ductos en «L»; `Aulas 2/3/4/6`, `Humanidades`, `Gobierno` y `Gimnasio` (con techumbre blanca oeste) exhiben equipos HVAC/ductos no detallados; `Aulas Cristo Rey` es compartimentada en cuadrícula; entre `Aulas 3` y `4` hay bodega de lámina clara.
+4. **Estacionamientos y motos (`S20`, `S32`, `S37`, `S39`, `S45`, `S47–S50`, `S55`, `S60`, `S61`, `S63`, `S64`):** 3 columnas llenas al este de `Aulas 6`; 2 filas centrales de motos al sur de `Lab. Pesados 1`; estacionamiento principal sur con 3 filas continuas hasta `Mina de Calderones`; estacionamientos informales sobre pasto/tierra (este del canal y junto al andador sur); estacionamiento junto al gimnasio con 4 filas, techumbre blanca norte y retorno radial SE.
+5. **Canchas, pista y casetas (`S43`, `S44`, `S57`, `S59`, `S64–S69`, `S72–S75`):** pista de tierra/arcilla rojiza con guarniciones, 2 fosas de concreto (N y S) y campo marcado con porterías/bancas; caseta beige NO junto a las canchas de básquet y densa hilera de árboles entre ambas; caseta técnica de concreto al SO de la pista; cancha delineada en pasto al SO de los edificios (`S43–S44`, `S57`).
+6. **Canal central y vegetación (`S03–S08`, `S13`, `S24`, `S29`, `S40`, `S55–S60`):** el canal central es de concreto angosto con puente peatonal y cipreses cónicos alineados; el baldío oriente y las hileras perimetrales son mucho más densos que en `plano_2d.png`.
