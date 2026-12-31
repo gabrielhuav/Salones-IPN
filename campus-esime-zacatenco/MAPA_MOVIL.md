@@ -6,7 +6,7 @@ La app muestra ESIME Zacatenco en las vistas Mapa, 2D y 3D, sin rutas ni cámara
 
 - **Geometría.** Huellas, superficies, caminos y árboles de OpenStreetMap, extracto con base del 2026-12-16. Datos bajo ODbL 1.0, © colaboradores de OpenStreetMap. [Extracto](osm.json) · [Licencia](https://www.openstreetmap.org/copyright).
 - **Identificación.** Nombres de OSM (Edificio 1 a 5, Edificio Z, Laboratorios Pesados, DAE) contrastados con el croquis de ESIME y la evidencia de README.md.
-- **Imagen aérea.** Esri World Imagery (Esri, Maxar, Earthstar Geographics), z19, consulta del 2026-12-23. Se estiman 744 árboles, las manchas de pasto y pavimento y el tono de 14 azoteas. Son estimaciones. La imagen no se guarda. [Datos derivados](referencia-aerea.json).
+- **Imagen aérea.** Esri World Imagery (Esri, Maxar, Earthstar Geographics), z19, consulta del 2026-12-23. Se estiman 743 árboles, las manchas de pasto y pavimento y el tono de 14 azoteas. Son estimaciones. La imagen no se guarda. [Datos derivados](referencia-aerea.json).
 - **Detalle.** Detalle fino de ESIME Zacatenco por 50 zonas. Planta de OSM; fachadas y partes según fotos, croquis y tesis del IPN. Cada grupo indica si es observado, por analogía o ilustrativo. Sin levantamiento de campo. [Piezas y fuente de cada una](detalle-50-zonas.json).
 - **Alturas.** Entrepiso estimado de 3.4 m, el mismo que ESCOM. Cada construcción indica de dónde sale su número de niveles.
 - **Georreferencia.** Proyección local equirectangular con origen en 19.49865, -99.134165. El plano y el GLB comparten el mismo encuadre. El contraste aéreo permite estimar acabados y vegetación. La precisión de las huellas depende de la cartografía de origen y falta comprobarla en campo.

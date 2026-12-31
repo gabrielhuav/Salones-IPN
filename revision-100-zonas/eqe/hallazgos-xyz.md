@@ -20,3 +20,18 @@
 ### Fuera de recorte / requiere aprobación
 - **Contexto colindante ESFM / Biblioteca (`S03–S06`, `S12`):** `Cafe del 9` con 7 toldos rojos, `Cafetería 9.4` gris claro con bordes rojos y corte claro entre el bloque norte y la Biblioteca (`ESFM`).
 - **Zona sureste fuera de recorte (`S19–S21`):** gran nave industrial roja en diente de sierra, edificio largo N-S y estacionamiento de autobuses al este quedan fuera del encuadre de `plano_2d.png`.
+
+## Aplicación al mapa (30 de diciembre de 2026)
+
+Cada punto se volvió a mirar en el satélite de Google Maps antes de tocar el modelo. Google sólo se miró: lugar y tamaño van a ojo.
+
+| Punto | Resultado | Detalle |
+|---|---|---|
+| 1 | Ya estaba | El modelo ya trae las dos salientes cuadradas del Edificio 7 (núcleos norte), con su borde claro. |
+| 2 | Aplicado | Franja rojiza al poniente del Edificio Z y equipos sobre la losa gris. No se añadió otro bloque: el saliente al poniente ya está. |
+| 3 | Aplicado | Los anexos sur de los edificios 7 y 8 llevan ahora sus dos patios hundidos. |
+| 4 | Aplicado | Volado claro alrededor del techo rojo. La esquina ochavada y el patio de concreto ya estaban. |
+| 5 | Aplicado | Marco blanco grueso al poniente, equipos y domo en la azotea. |
+| 6 | Aplicado | Cajones en diagonal, árboles en las islas, vuelta en L del paso techado, losa y cubierta gris junto a la parada y franja de concreto entre los dos estacionamientos. Se quitó el techo rojo del ramal poniente del Edificio 7: en satélite es una franja de concreto. |
+| 7 | Aplicado | Línea al centro de cada claro de la cubierta de los laboratorios pesados. |
+| Contexto | No se aplica aquí | Lo de la ESFM se ve en su propio mapa; la nave roja, el edificio largo del sureste y los autobuses quedan fuera del predio de la ESIQIE. |

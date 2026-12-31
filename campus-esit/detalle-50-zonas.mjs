@@ -42,8 +42,8 @@ o.materiales.rojoTecho = {...o.materiales.rojoTecho, color: '#84493f'}; o.materi
 }
 pasosTechados(o, ['way/293890224'], [], [F.V, F.O, 'ancho estimado'], {losa: 'losaTecho', clase: 'observado', ancho: 3.4}); // corredor de losa gris hacia los laboratorios del norte
 // Naves: dientes de sierra, como se ven detrás de las aulas externas; los locales bajos llevan losa plana.
-const NAVES = ['taller-hilatura', 'taller-calada', 'taller-tejido-punto', 'taller-hilatura-lana', 'taller-confeccion', 'laboratorio-acabados', 'almacenes'], alto = 4.8;
-for (const id of [...NAVES, 'servicios-estudiantiles', 'vestibulo', 'aulas-102-103', 'biblioteca', 'area-corte']) {
+const NAVES = ['taller-hilatura', 'taller-calada', 'taller-tejido-punto', 'taller-hilatura-lana', 'taller-confeccion', 'laboratorio-acabados', 'almacenes', 'servicios-estudiantiles', 'vestibulo', 'aulas-102-103'], alto = 4.8; // los tres últimos, por el cotejo XYZ: la sierra llega hasta el sur
+for (const id of [...NAVES, 'biblioteca', 'area-corte']) {
   const e = ed[id], nave = NAVES.includes(id), m = {clase: nave ? 'observado' : 'ilustrativo', fuente: nave ? [F.A, F.C, F.O] : [F.C, F.O, 'altura supuesta']};
   o.cuerpo(e, {...m, que: nave ? 'Nave del taller, en los muros del croquis' : 'Local bajo entre las naves y el edificio principal'}, {alto: nave ? alto : 4, muro: 'naveLadrillo', pretil: nave ? 0 : 0.3, ...(nave ? {techo: 'rojoTecho'} : {})});
   if (nave) { const S = o.marcoSur(e); o.grupo(`${id}-cubierta`, {...m, marco: S.M, edificio: id, que: 'Cubierta de dientes de sierra'}, sierra(S.poli, {bajo: alto, alto: alto + 1.5, paso: 6})); }

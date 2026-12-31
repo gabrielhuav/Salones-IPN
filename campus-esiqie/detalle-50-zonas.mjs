@@ -6,7 +6,7 @@ const F = {
   O: 'OpenStreetMap (planta)', V: 'Vista satelital de Google Maps, sólo para mirar, diciembre de 2026', Z: 'fotos y croquis del IPN del conjunto de ESIME Zacatenco',
 };
 const o = await abrirObra('esiqie'), {ed} = o; o.materiales.emblema = {nombre: 'Emblema_azul', color: '#4a5a9c', roughness: 0.5};
-for (const n of [6, 7, 8]) pabellon(o, ed[`edificio-${n}`], {numero: n, testero: 'vidriado', siglas: 'ESIQIE', fuente: [F.T, F.O].join(' · ')});
+for (const n of [6, 7, 8]) pabellon(o, ed[`edificio-${n}`], {numero: n, testero: 'vidriado', siglas: 'ESIQIE', fuente: [F.T, F.O].join(' · '), ...(n === 6 ? {} : {patios: n === 7 ? [[0.25, 0.33], [0.58, 0.67]] : [[0.27, 0.35], [0.6, 0.71]]})}); // dos patios en los anexos 7 y 8 (cotejo XYZ)
 tramoZ(o, ed['edificio-z5'], {letra: 'Z-5', saliente: true, fuente: F.O});
 tramoZ(o, ed['edificio-z6'], {letra: 'Z-6', saliente: true, fuente: F.O});
 tramoZ(o, ed['edificio-z-norte'], {letra: null, saliente: false, fuente: F.O, remate: 'norte'});
