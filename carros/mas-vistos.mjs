@@ -5,7 +5,7 @@ import fs from 'node:fs';
 import {fileURLToPath} from 'node:url';
 import {todos, notaCompleta} from './notas.mjs';
 /** Hasta qué lugar deben estar cubiertos los renglones: sube con cada fase. */
-export const HASTA = 127;
+export const HASTA = 171;
 const TEXTO = `
 1|Nissan Versa
 2|Nissan Tsuru
