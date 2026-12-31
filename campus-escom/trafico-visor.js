@@ -4,10 +4,10 @@ import * as THREE from 'three';
 import {BASE_ROUTES} from 'route-data';
 import {TRANSPORTE} from 'accesos-escom';
 import {CAMINO} from 'calles-escom';
-import {tallerDeCarros} from 'carros-escom';
+import {tallerDeCarros} from 'carros-dibujo';
 import {pinturaDe} from 'catalogo-carros';
 import {VEHICULOS, tipoEnVia, motoAlAzar, esMoto, largoDeTipo, pinturaDeVehiculo} from 'catalogo-vehiculos';
-import {vehiculo} from 'vehiculos-escom';
+import {vehiculo} from 'vehiculos-dibujo';
 import {crearSimulacion, SEMAFOROS, luz, CUPO, PASO_TROLEBUS} from 'trafico-escom';
 import {crearMetro} from 'transporte-visor';
 

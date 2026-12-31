@@ -1,0 +1,15 @@
+<!doctype html>
+<!-- Ejemplo mínimo: abre un servidor en la carpeta de arriba (python3 -m http.server) y entra a /carros/ejemplo.html. Arrastra para girar. -->
+<html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Carros · ejemplo</title>
+<style>body{margin:0;background:#cdcdca;font:15px system-ui}canvas{display:block}p{position:fixed;left:12px;top:0}</style><p id="t"></p>
+<script type="module">
+// Usa el three.js del mapa donde esté esta carpeta.
+const base = (await fetch('../campus/vendor/three.module.js', {method: 'HEAD'})).ok ? '../campus/vendor/three.module.js' : '../campus-escom/vendor/three.module.js';
+const mapa = document.createElement('script'); mapa.type = 'importmap'; mapa.textContent = JSON.stringify({imports: {three: base}}); document.head.append(mapa);
+const {default: _, ...THREE} = await import('three'), {tallerDeCarros} = await import('./carros-dibujo.js'), {vehiculo} = await import('./vehiculos-dibujo.js'), {pinturaDe} = await import('./catalogo-carros.js'), {VEHICULOS, enUso, pinturaDeVehiculo} = await import('./catalogo-vehiculos.js');
+const r = new THREE.WebGLRenderer({antialias: true}), escena = new THREE.Scene(), cam = new THREE.PerspectiveCamera(35, 1, .1, 300), taller = tallerDeCarros(), grupo = new THREE.Group(); document.body.append(r.domElement); escena.background = new THREE.Color('#cdcdca'); escena.add(new THREE.HemisphereLight('#fff', '#8c8c86', 1.9), grupo); const sol = new THREE.DirectionalLight('#fff', 2.4); sol.position.set(3, 6, 4); escena.add(sol);
+// Pone los primeros cien de los que salen en esta visita, en filas.
+enUso().slice(0, 100).forEach((id, i) => { const partes = VEHICULOS[id]?.partes ?? [[0]]; partes.forEach(([z], k) => { const g = VEHICULOS[id] ? vehiculo(id, true, k) : taller.geometria(id, true), m = new THREE.InstancedMesh(g, taller.mat, 1); m.setMatrixAt(0, new THREE.Matrix4().setPosition((i % 20 - 9.5) * 3.2, 0, z + (Math.floor(i / 20) - 2) * 15)); m.setColorAt(0, new THREE.Color(VEHICULOS[id] ? pinturaDeVehiculo(id, Math.random(), k) : pinturaDe(id, Math.random()))); m.frustumCulled = false; grupo.add(m); }); });
+document.querySelector('#t').textContent = enUso().length + ' diseños en esta visita; al recargar salen otros.';
+let a = .6; addEventListener('pointermove', e => { if (e.buttons) a += e.movementX * .006; }); (function ver() { requestAnimationFrame(ver); r.setSize(innerWidth, innerHeight); cam.aspect = innerWidth / innerHeight; cam.updateProjectionMatrix(); cam.position.set(Math.sin(a) * 60, 26, Math.cos(a) * 60); cam.lookAt(0, 0, 0); r.render(escena, cam); })();
+</script></html>

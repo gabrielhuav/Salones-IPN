@@ -1,73 +1,13 @@
-// vehiculos-escom.js · Dibuja los 30 diseños de catalogo-vehiculos.js: micros, autobuses, motos, camiones de carga y tráileres.
+// vehiculos-dibujo.js · Dibuja los 30 diseños de catalogo-vehiculos.js: micros, autobuses, motos, camiones de carga y tráileres.
 // Formas propias, sin marca, emblema, nombre de empresa, placa ni número. El vehículo real que evoca cada una está anotado en el catálogo y en AUTOS_DE_REFERENCIA.md.
 //
-// Ejes locales: +z es el frente, el lado derecho del vehículo es −x y la altura va desde el piso. Usa las mismas telas y acabados que los autos (carros-escom.js):
+// Ejes locales: +z es el frente, el lado derecho del vehículo es −x y la altura va desde el piso. Usa las mismas telas y acabados que los autos (carros-dibujo.js):
 // lo que se dibuja en P sin color toma la pintura de la instancia; en P con color queda fijo; V es vidrio y R lo demás.
-import {Tela, unirPartes, C} from 'carros-escom';
-import {VEHICULOS} from 'catalogo-vehiculos';
-
-const NEGRO = '#1b1d1f', VERDE = '#1f7a4a', CLARO = '#5fae3e', mez = (a, b, t) => a + (b - a) * t, TAU = Math.PI * 2, AMBAR = '#e08a1e', LONA = '#191b1d', TELA = '#2b3444', CUERO = '#1d1e20', MADERA = '#8a6a48';
-const interpolar = (l, y) => { if (y <= l[0][0]) return l[0][1]; for (let i = 1; i < l.length; i++) if (y <= l[i][0]) return mez(l[i - 1][1], l[i][1], (y - l[i - 1][0]) / (l[i][0] - l[i - 1][0] || 1)); return l.at(-1)[1]; };
-const suma = (a, b, k = 1) => a.map((v, i) => v + b[i] * k), norma = a => { const l = Math.hypot(...a) || 1; return a.map(v => v / l); }, cruz = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
-
-/** Telas de una pieza y las figuras con que se arma. */
-class Pieza {
-  constructor(fino) { this.f = fino; this.P = new Tela(42); this.V = new Tela(34); this.R = new Tela(36); }
-  cerrar() { return unirPartes(this.P, this.V, this.R); }
-  /** Cilindro o cono entre dos puntos. */
-  tubo(T, a, b, r0, r1 = r0, color = null, lados = 8, tapas = true) {
-    const n = this.f ? lados : Math.max(4, Math.ceil(lados / 2)), d = norma(suma(b, a, -1)), u = norma(cruz(d, Math.abs(d[1]) > .9 ? [1, 0, 0] : [0, 1, 0])), v = cruz(d, u), p = (c, r, k) => { const t = k / n * TAU; return c.map((q, i) => q + (u[i] * Math.cos(t) + v[i] * Math.sin(t)) * r); };
-    for (let k = 0; k < n; k++) { T.cuad(p(a, r0, k), p(a, r0, k + 1), p(b, r1, k + 1), p(b, r1, k), color); if (tapas) { T.tri(p(a, r0, k + 1), p(a, r0, k), a, color); T.tri(p(b, r1, k), p(b, r1, k + 1), b, color); } }
-  }
-  /** Elipsoide de radios [x, y, z]. */
-  bulto(T, c, r, color = null, nu = 10, nv = 6) {
-    if (!this.f) { nu = Math.max(6, nu >> 1); nv = 4; } const p = (i, j) => { const a = i / nu * TAU, b = j / nv * Math.PI; return [c[0] + r[0] * Math.sin(b) * Math.cos(a), c[1] - r[1] * Math.cos(b), c[2] + r[2] * Math.sin(b) * Math.sin(a)]; };
-    for (let j = 0; j < nv; j++) for (let i = 0; i < nu; i++) { const q = [p(i, j), p(i, j + 1), p(i + 1, j + 1), p(i + 1, j)]; if (j) T.tri(q[0], q[1], q[3], color); if (j < nv - 1) T.tri(q[1], q[2], q[3], color); if (!j) T.tri(q[0], q[1], q[2], color); }
-  }
-  /** Superficie de revolución alrededor de un eje inclinado: [avance, radio]. */
-  torno(T, a, b, perfil, color, lados = 14) { const L = Math.hypot(...suma(b, a, -1)), d = norma(suma(b, a, -1)); for (let i = 1; i < perfil.length; i++) this.tubo(T, suma(a, d, perfil[i - 1][0] * L), suma(a, d, perfil[i][0] * L), perfil[i - 1][1], perfil[i][1], typeof color === 'function' ? color(i) : color, lados, false); }
-  caja(T, x0, x1, y0, y1, z0, z1, color = null) { T.caja(x0, x1, y0, y1, z0, z1, color); }
-  /** Cara para los dos lados, dada para +x. */
-  par(T, q, color = null) { const cara = l => l[3] ? T.cuad(...l, color) : T.tri(...l, color); cara(q); cara(q.map(([x, y, z]) => [-x, y, z]).reverse()); }
-
-  /** Rueda de camión: el rin de los ejes dobles va hundido; el delantero, salido. */
-  rueda(z, xo, r, an, doble = false, color = '#c9ced1') {
-    const n = this.f ? 18 : 8; for (const s of [1, -1]) { const X = s * xo, p = (k, rr, x) => { const a = k / n * TAU; return [x, r + Math.sin(a) * rr, z + Math.cos(a) * rr]; }, cara = (a, b, c, d, col) => this.R.cuad(...(s > 0 ? [a, b, c, d] : [d, c, b, a]), col), tri = (a, b, c, col) => this.R.tri(...(s > 0 ? [a, b, c] : [c, b, a]), col), hondo = s * (doble ? -.14 : .015);
-      for (let k = 0; k < n; k++) { cara(p(k + 1, r, X - s * an), p(k, r, X - s * an), p(k, r, X), p(k + 1, r, X), C.llanta); cara(p(k + 1, r, X), p(k, r, X), p(k, r * .62, X), p(k + 1, r * .62, X), C.llanta);
-        if (!this.f) { tri(p(k + 1, r * .62, X), p(k, r * .62, X), [X + hondo, r, z], color); continue; }
-        cara(p(k + 1, r * .62, X), p(k, r * .62, X), p(k, r * .5, X + hondo), p(k + 1, r * .5, X + hondo), color); cara(p(k + 1, r * .5, X + hondo), p(k, r * .5, X + hondo), p(k, r * .33, X + hondo), p(k + 1, r * .33, X + hondo), k % 3 === 1 ? '#34383b' : color); cara(p(k + 1, r * .33, X + hondo), p(k, r * .33, X + hondo), p(k, r * .2, X + hondo + s * .05), p(k + 1, r * .2, X + hondo + s * .05), color); tri(p(k + 1, r * .2, X + hondo + s * .05), p(k, r * .2, X + hondo + s * .05), [X + hondo + s * .06, r, z], '#7d8488'); } }
-  }
-
-  /**
-   * Casco: caja de carrocería con frente y cola curvos, inclinables, y techo de orilla redonda.
-   * z0 cola, z1 frente, A semiancho, A1 semiancho al frente, y0..y1, y1f alto al frente, r orilla, comba (frente) y combaR (cola) en planta, cae/caeR: [[y, retroceso]…].
-   */
-  casco({z0, z1, A, A1 = A, y0, y1, y1f = y1, r = .1, comba = .1, combaR = .05, cae = [[0, 0]], caeR = [[0, 0]], tumba = 0, color = null, techo = color, T = this.P, lomo = .02}) {
-    const f = this.f, us = f ? [-1, -.86, -.55, 0, .55, .86, 1] : [-1, 0, 1], alt = y => (y - y0) / (y1 - y0), ancho = y => A - tumba * Math.max(0, alt(y) - .35) / .65, yF = y => y0 + (y - y0) * (y1f - y0) / (y1 - y0);
-    const delante = (u, y, d = 0, m = 0) => [u * (ancho(y) - m - (A - A1)), yF(y), z1 - interpolar(cae, y) - comba * Math.abs(u) ** 3 - m * .9 + d], atras = (u, y, d = 0, m = 0) => [u * (ancho(y) - m), y, z0 + interpolar(caeR, y) + combaR * Math.abs(u) ** 3 + m * .9 - d];
-    const lado = (s, z, y, d = 0) => { const a = atras(1, y), b = delante(1, y); z = Math.max(a[2] + .02, Math.min(b[2] - .04, z)); const t = (z - a[2]) / (b[2] - a[2]); return [s * (mez(a[0], b[0], t) + d), mez(a[1], b[1], t), z]; };
-    const yk = mez(y0, y1, .35), ys = [...new Set([y0, ...(tumba ? [yk] : []), ...cae.map(q => q[0]), ...caeR.map(q => q[0]), y1 - r])].filter(y => y >= y0 && y <= y1 - r + 1e-6).sort((a, b) => a - b), filas = [...ys.map(y => [y, 0]), ...(f ? [[y1 - r * .3, r * .3]] : []), [y1, r]];
-    const n = us.length, alza = j => (p, i) => j === filas.length - 1 ? [p[0], p[1] + lomo * (1 - us[i] * us[i]), p[2]] : p, D = filas.map(([y, m], j) => us.map(u => delante(u, y, 0, m)).map(alza(j))), B = filas.map(([y, m], j) => us.map(u => atras(u, y, 0, m)).map(alza(j)));
-    for (let j = 1; j < filas.length; j++) { const c = j >= filas.length - (f ? 2 : 1) ? techo : color; for (let i = 1; i < n; i++) { T.cuad(D[j - 1][i - 1], D[j - 1][i], D[j][i], D[j][i - 1], c); T.cuad(B[j - 1][i], B[j - 1][i - 1], B[j][i - 1], B[j][i], c); }
-      T.cuad(D[j - 1][n - 1], B[j - 1][n - 1], B[j][n - 1], D[j][n - 1], c); T.cuad(B[j - 1][0], D[j - 1][0], D[j][0], B[j][0], c); }
-    const l = filas.length - 1; for (let i = 1; i < n; i++) T.cuad(D[l][i - 1], D[l][i], B[l][i], B[l][i - 1], techo);
-    const bordes = [...cae, ...(tumba ? [[yk, 0]] : [])].sort((a, b) => a[0] - b[0]);
-    // Paños sobre el frente (u de −1 a 1), la cola y los costados.
-    const malla = (punto, a0, a1, b0, b1, na, quiebres, col, TT, voltea) => { const bs = [b0, ...quiebres.map(q => q[0]).filter(y => y > b0 + .01 && y < b1 - .01), b1]; for (let i = 0; i < na; i++) for (let j = 1; j < bs.length; j++) { const [p, q, v, w] = [mez(a0, a1, i / na), mez(a0, a1, (i + 1) / na), bs[j - 1], bs[j]], c = [punto(p, v), punto(q, v), punto(q, w), punto(p, w)]; TT.cuad(...(voltea ? c.reverse() : c), col); } };
-    return {delante, atras, lado, ancho,
-      enFrente: (TT, u0, u1, a, b, col = null, d = .012) => malla((u, y) => delante(u, y, d), u0, u1, a, b, f ? Math.max(1, Math.round((u1 - u0) / .28)) : Math.max(1, Math.round((u1 - u0) / .9)), cae, col, TT, false),
-      enCola: (TT, u0, u1, a, b, col = null, d = .012) => malla((u, y) => atras(u, y, d), u0, u1, a, b, f ? Math.max(1, Math.round((u1 - u0) / .4)) : 1, caeR, col, TT, true),
-      /** lados: 0 los dos, 1 izquierdo (+x), −1 derecho. */
-      enLado: (TT, za, zb, a, b, col = null, d = .012, lados = 0) => { for (const s of lados ? [lados] : [1, -1]) malla((z, y) => lado(s, z, y, d), Math.min(za, zb), Math.max(za, zb), a, b, 1, bordes, col, TT, s > 0); },
-      /** Polígono de cuatro esquinas [z, y] en los dos costados. */
-      cuatro: (TT, pts, col = null, d = .014, lados = 0) => { for (const s of lados ? [lados] : [1, -1]) { const q = pts.map(([z, y]) => lado(s, z, y, d)), [a, b, c] = q, nx = (b[1] - a[1]) * (c[2] - a[2]) - (b[2] - a[2]) * (c[1] - a[1]); TT.cuad(...(nx * s > 0 ? q : q.reverse()), col); } }};
-  }
-  /** Hueco oscuro de la rueda sobre un costado plano. */
-  arco(k, z, r, y0, color = '#0f1011') { const n = this.f ? 9 : 4, R = r * 1.2, a0 = Math.asin(Math.max(-1, (y0 - r) / R)); for (let i = 0; i < n; i++) { const p = i => { const a = mez(a0, Math.PI - a0, i / n); return [z + Math.cos(a) * R, r + Math.sin(a) * R]; }, [a, b] = [p(i), p(i + 1)]; for (const s of [1, -1]) { const q = [[z, y0], a, b].map(([zz, y]) => k.lado(s, zz, Math.max(y0, y), .018)); this.R.tri(...(s > 0 ? q.reverse() : q), color); } } }
-  /** Salpicadera de media caña entre x0 y x1. */
-  salpicadera(T, z, r, x0, x1, color = null, a0 = -.1, a1 = Math.PI * .97) { const n = this.f ? 8 : 4, R = r * 1.24, p = (i, q, x) => { const a = mez(a0, a1, i / n); return [x, r + Math.sin(a) * q, z + Math.cos(a) * q]; }; for (let i = 0; i < n; i++) { this.par(T, [p(i, R, x0), p(i, R, x1 - .05), p(i + 1, R, x1 - .05), p(i + 1, R, x0)], color); this.par(T, [p(i, R, x1 - .05), p(i, R - .05, x1), p(i + 1, R - .05, x1), p(i + 1, R, x1 - .05)], color); this.par(T, [p(i, R - .05, x1), p(i, R - .13, x1), p(i + 1, R - .13, x1), p(i + 1, R - .05, x1)], color); this.par(T, [p(i, R - .13, x1), p(i, R - .1, x0), p(i + 1, R - .1, x0), p(i + 1, R - .13, x1)], '#0f1011'); } }
-  espejo(x, y, z, alto = .42) { for (const s of [1, -1]) { this.tubo(this.R, [s * (x - .1), y + .05, z - .05], [s * (x + .2), y + .05, z], .018, .018, C.plastico, 5); this.caja(this.R, s * (x + .2) - .09, s * (x + .2) + .09, y - alto / 2, y + alto / 2, z - .04, z + .05, C.plastico); if (this.f) this.caja(this.R, s * (x + .2) - .075, s * (x + .2) + .075, y - alto / 2 + .02, y + alto / 2 - .02, z - .05, z - .04, C.cromo); } }
-}
+import {Pieza, C, NEGRO, VERDE, CLARO, mez, TAU, AMBAR, LONA, TELA, CUERO, MADERA, suma, norma, cruz, interpolar} from './piezas.js';
+import {VEHICULOS} from './catalogo-vehiculos.js';
+import {pasaje} from './pasaje-dibujo.js';
+import {motocicleta} from './motos-dibujo.js';
+import {clasica, chataClasica, panel, cargaMas} from './carga-dibujo.js';
 
 // ───── Micros y autobuses ─────
 function autobus(e, fino) {
@@ -145,6 +85,7 @@ function chata(g, e, M) {
 // ───── Cajas y remolques ─────
 /** Carga entre z0 (atrás) y z1 (adelante), con piso en y0 y tope en y1. */
 function carga(g, tipo, z0, z1, A, y0, y1, o = {}) {
+  if (cargaMas(g, tipo, z0, z1, A, y0, y1, o)) return;
   const {P, R, f} = g, L = z1 - z0, tono = o.tono ?? null, costillas = (n, x, a, b, c = tono, T = P, an = .05, d = .05) => { for (let i = 0; i <= n; i++) { const z = mez(z0 + an, z1 - an, i / n); for (const s of [1, -1]) g.caja(T, s > 0 ? x : -x - d, s > 0 ? x + d : -x, a, b, z - an, z + an, c); } };
   const luces = (y = y0 + .1) => { for (const s of [1, -1]) { g.caja(R, s * (A - .2) - .12, s * (A - .2) + .12, y - .08, y + .08, z0 - .03, z0 - .005, C.calavera); } };
   if (tipo === 'seca') { const k = g.casco({z0, z1, A, y0, y1, r: .05, comba: 0, combaR: 0, lomo: 0, color: tono}); if (f) { k.enLado(R, z0, z1, y0, y0 + .09, '#8d959b', .012); k.enLado(R, z0, z1, y1 - .13, y1 - .06, '#c9ced1', .01); const n = Math.round(L / 1.2); for (let i = 1; i < n; i++) { const z = mez(z0, z1, i / n); k.enLado(R, z - .012, z + .012, y0 + .09, y1 - .13, '#a9b0b4', .022); } for (const u of [-.98, -.01, .97]) k.enCola(R, u, u + .02, y0 + .05, y1 - .1, C.junta, .012); for (const u of [-.6, -.3, .28, .58]) k.enCola(R, u, u + .025, y0 + .08, y1 - .14, '#aab1b5', .03); for (let i = 0; i < Math.round(L / 1.6); i++) k.enLado(R, z0 + .4 + i * 1.6, z0 + .8 + i * 1.6, y0 + .015, y0 + .07, i % 2 ? '#c4302b' : '#eceeed', .02); } luces(y0 - .06); }
@@ -169,20 +110,20 @@ const chasis = (g, z0, z1, y = .95) => { for (const s of [1, -1]) g.caja(g.R, s 
 function traseros(g, zs, A, r, z0) { for (const z of zs) { g.rueda(z, A - .02, r, .56, true); g.tubo(g.R, [-A + .5, r, z], [A - .5, r, z], .09, .09, C.bajo, 6); } const z = Math.min(...zs) - r - .16; if (z > z0 + .05) for (const s of [1, -1]) g.caja(g.R, s * (A - .32) - .28, s * (A - .32) + .28, .22, .95, z - .015, z + .015, C.plastico); }
 
 function camion(e, fino) {
-  const g = new Pieza(fino), M = e.L / 2, A = e.W / 2, z = d => M - d, zf = e.cabina === 'chata' ? chata(g, e, M) : trompuda(g, e, M), yp = e.L < 6.5 ? .9 : 1.08; chasis(g, -M + (e.remolque ? .15 : .1), M - .5, yp - .06); traseros(g, e.ejes.slice(1).map(z), A, e.r, -M);
+  const g = new Pieza(fino), M = e.L / 2, A = e.W / 2, z = d => M - d, zf = {chata, trompuda, clasica, chataClasica}[e.cabina](g, e, M), yp = e.L < 6.5 ? .9 : 1.08; chasis(g, -M + (e.remolque ? .15 : .1), M - .5, yp - .06); traseros(g, e.ejes.slice(1).map(z), A, e.r, -M);
   if (e.remolque) { // Quinta rueda, salpicaderas y piso del tractor.
     const q = z(e.quinta); g.caja(g.R, -.45, .45, yp - .04, yp + .12, q - .5, q + .5, '#2a2c2f'); if (zf - q > 1.6) g.caja(g.R, -.9, .9, yp - .05, yp + .01, q + .9, zf - .1, '#8d959b'); for (const d of e.ejes.slice(1)) g.salpicadera(g.R, z(d), e.r, A - .6, A - .02, '#2a2d30', .25, Math.PI * .75); for (const s of [1, -1]) g.caja(g.R, s * .8 - .1, s * .8 + .1, .75, .88, -M + .08, -M + .13, C.calavera); }
-  else { const [a, b] = e.cajaZ.map(z), y0 = e.carga === 'pipa' || e.carga === 'volteo' ? yp + .06 : yp, tapa = {volteo: e.H - .22, redilas: e.H - .1, pipa: e.H, olla: e.H, recolector: e.H, seca: e.H}[e.carga]; carga(g, e.carga, b, a, e.carga === 'seca' ? A : A - .06, y0, tapa, {tono: e.cajaTono}); if (e.carga === 'seca') { if (e.L > 7 && fino) for (const s of [1, -1]) for (const y of [.5, .75]) g.caja(g.R, s * (A - .05) - .02, s * (A - .05) + .02, y, y + .08, z(e.ejes[1]) + .75, zf - .3, '#b9bec1'); } g.caja(g.R, -A + .15, A - .15, .5, .62, -M + .02, -M + .1, '#c4302b'); }
+  else { const [a, b] = e.cajaZ.map(z), y0 = e.carga === 'pipa' || e.carga === 'volteo' ? yp + .06 : yp, tapa = {volteo: e.H - .22, redilas: e.H - .1, pipa: e.H, olla: e.H, recolector: e.H, seca: e.H}[e.carga] ?? e.H; carga(g, e.carga, b, a, e.carga === 'seca' ? A : A - .06, y0, tapa, e.nuevo ? {...e, tono: e.cajaTono} : {tono: e.cajaTono}); if (e.carga === 'seca') { if (e.L > 7 && fino) for (const s of [1, -1]) for (const y of [.5, .75]) g.caja(g.R, s * (A - .05) - .02, s * (A - .05) + .02, y, y + .08, z(e.ejes[1]) + .75, zf - .3, '#b9bec1'); } g.caja(g.R, -A + .15, A - .15, .5, .62, -M + .02, -M + .1, '#c4302b'); }
   return g.cerrar();
 }
 function remolque(e, fino) {
   const g = new Pieza(fino), r = e.remolque, M = r.L / 2, A = e.W / 2, y0 = r.tipo === 'plataforma' ? 1.42 : r.tipo === 'contenedor' ? 1.36 : r.tipo === 'gondola' ? 1.3 : 1.2, cola = [1.35, 2.62].map(d => -M + d + (r.tipo === 'gondola' ? .1 : .45));
-  carga(g, r.tipo, -M, M, A, y0, r.tipo === 'gondola' ? r.H - .3 : r.H, {tono: null, faja: r.faja}); chasis(g, -M + .1, r.tipo === 'seca' ? -M + 5 : M - .3, y0 - .02); traseros(g, cola, A, .52, -M); g.caja(g.R, -A + .2, A - .2, .5, .62, -M + .02, -M + .1, '#c4302b'); for (const s of [1, -1]) { g.caja(g.R, s * (A - .25) - .05, s * (A - .25) + .05, y0 - .12, y0, -M + 1, M - .8, C.bajo); g.tubo(g.R, [s * .72, .32, M - 2.7], [s * .72, y0, M - 2.7], .06, .06, '#6d7478', 6); g.tubo(g.R, [s * (A - .28), y0 - .1, -M + .06], [s * (A - .28), .55, -M + .06], .035, .035, '#c4302b', 5); }
+  carga(g, r.tipo, -M, M, A, y0, r.tipo === 'gondola' ? r.H - .3 : r.H, e.nuevo ? {...r, tono: null} : {tono: null, faja: r.faja}); chasis(g, -M + .1, r.tipo === 'seca' ? -M + 5 : M - .3, y0 - .02); traseros(g, cola, A, .52, -M); g.caja(g.R, -A + .2, A - .2, .5, .62, -M + .02, -M + .1, '#c4302b'); for (const s of [1, -1]) { g.caja(g.R, s * (A - .25) - .05, s * (A - .25) + .05, y0 - .12, y0, -M + 1, M - .8, C.bajo); g.tubo(g.R, [s * .72, .32, M - 2.7], [s * .72, y0, M - 2.7], .06, .06, '#6d7478', 6); g.tubo(g.R, [s * (A - .28), y0 - .1, -M + .06], [s * (A - .28), .55, -M + .06], .035, .035, '#c4302b', 5); }
   return g.cerrar();
 }
 
 // ───── Motos ─────
-function moto(e, fino) {
+function moto(e, fino, sola = false) {
   const g = new Pieza(fino), {P, V, R} = g, S = e.estilo, r = e.r, zd = e.L / 2 - r - .02, zt = zd - e.b, as = e.asiento, scoot = S === 'scooter' || S === 'clasica', cust = S === 'custom', dep = S === 'deportiva', dob = S === 'doble', gorda = cust || dep || S === 'naked', TT = '#2b2e31';
   // Llantas con rin de aspas o rayos.
   for (const [z, w] of [[zd, gorda ? .12 : .085], [zt, gorda ? .16 : .1]]) { const n = fino ? 20 : 10, p = (k, q, x) => { const a = k / n * TAU; return [x, r + Math.sin(a) * q, z + Math.cos(a) * q]; }, ani = [[r * .72, w * .34], [r * .9, w * .5], [r, w * .22], [r, -w * .22], [r * .9, -w * .5], [r * .72, -w * .34]]; for (let i = 1; i < ani.length; i++) for (let k = 0; k < n; k++) R.cuad(p(k, ani[i - 1][0], ani[i - 1][1]), p(k, ani[i][0], ani[i][1]), p(k + 1, ani[i][0], ani[i][1]), p(k + 1, ani[i - 1][0], ani[i - 1][1]), C.llanta);
@@ -214,7 +155,8 @@ function moto(e, fino) {
   const za = scoot || S === 'semi' ? zt + .4 : cab[2] - (cust ? .56 : .46); g.casco({z0: cust ? zt + .16 : cola + (dep ? .02 : .04), z1: za, A: cust ? .17 : .13, A1: .1, y0: as - .07, y1: as + (cust ? .02 : .015), r: .045, comba: .06, combaR: .05, color: CUERO, T: R, cae: [[0, 0]]}); if (dep || S === 'naked') g.casco({z0: cola, z1: zt + .1, A: .1, y0: as, y1: as + .09, r: .04, comba: .03, combaR: .04, color: CUERO, T: R}); g.caja(R, -.06, .06, as - .12, as - .06, cola - .03, cola + .02, C.calavera); g.caja(R, -.08, .08, as - .36, as - .22, cola - .07, cola - .055, C.placa); for (const s of [1, -1]) if (fino) g.bulto(R, [s * .14, as - .13, cola + .02], [.025, .02, .03], AMBAR, 6, 4);
   if (S === 'trabajo' || S === 'semi') { tubo([0, as - .02, cola - .04], [0, as - .02, cola + .22], .05, '#26292b'); }
   if (e.caja) { g.caja(R, -.23, .23, as + .04, as + .48, cola - .24, cola + .2, '#c4302b'); g.caja(R, -.235, .235, as + .4, as + .43, cola - .245, cola + .205, '#f2f2ee'); }
-  // Conductor.
+  // Conductor (las estacionadas van sin él).
+  if (sola) return g.cerrar();
   const zc = (scoot ? zt + .2 : cust ? zt + .42 : zt + .42), cad = [0, as + .1, zc], inc = dep ? .42 : S === 'naked' ? .24 : cust ? -.06 : .08, hom = [0, cad[1] + .47 * Math.cos(inc), cad[2] + .47 * Math.sin(inc)], ropa = e.ropa; if (cust) pie = [.22, r + .06, zd - .62];
   g.tubo(R, cad, hom, .145, .17, ropa, 10); g.bulto(R, cad, [.16, .12, .16], TELA, 10, 5); g.bulto(R, suma(hom, [0, .01, 0]), [.21, .09, .12], ropa, 10, 5);
   for (const s of [1, -1]) { const an = S === 'naked' || dep ? .3 : cust ? .38 : .33, h = suma(hom, [s * .2, -.02, 0]), m = [s * an, man[1] + .02 + (dob ? .04 : 0), man[2] - .06], co = [s * (an + .02), (h[1] + m[1]) / 2 - .08, (h[2] + m[2]) / 2 - .04]; g.tubo(R, h, co, .055, .045, ropa, 7); g.tubo(R, co, m, .045, .035, ropa, 7); g.bulto(R, m, [.045, .04, .05], '#1d1e20', 6, 4);
@@ -223,7 +165,7 @@ function moto(e, fino) {
   return g.cerrar();
 }
 
-/** Geometría de una pieza: 0 el vehículo o el tractor, 1 el remolque. */
-function geometriaDeVehiculo(id, fino = true, parte = 0) { const e = VEHICULOS[id]; return parte ? remolque(e, fino) : e.clase === 'moto' ? moto(e, fino) : e.clase === 'carga' || e.clase === 'trailer' ? camion(e, fino) : autobus(e, fino); }
+/** Geometría de una pieza: 0 el vehículo o el tractor, 1 el remolque; en las motos, 1 es la moto estacionada, sin conductor. */
+function geometriaDeVehiculo(id, fino = true, parte = 0) { const e = VEHICULOS[id]; return e.panel ? panel(e, fino) : e.clase === 'moto' ? (e.nuevo ? motocicleta : moto)(e, fino, parte === 1) : parte ? remolque(e, fino) : e.clase === 'carga' || e.clase === 'trailer' ? camion(e, fino) : e.nuevo ? pasaje(e, fino) : autobus(e, fino); }
 const guardadas = new Map();
 export function vehiculo(id, fino, parte = 0) { const k = `${id}|${fino}|${parte}`; if (!guardadas.has(k)) guardadas.set(k, geometriaDeVehiculo(id, fino, parte)); return guardadas.get(k); }

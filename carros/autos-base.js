@@ -1,23 +1,13 @@
-// catalogo-carros.js · 220 diseños propios de autos, con las proporciones comunes en las calles de México. Sin three: lo usan el dibujo, el tráfico y las pruebas.
+// autos-base.js · 220 diseños propios de autos, con las proporciones comunes en las calles de México. Sin three: lo usan el dibujo, el tráfico y las pruebas.
 // Cada diseño parte de una clase y una época (cuadrado de los noventa, redondeado del 2000, afilado de hoy). El comentario al final de cada diseño dice en qué auto real se inspira (sólo como nota; la lista completa está en AUTOS_DE_REFERENCIA.md). En el mapa van sin marca, emblema ni nombre comercial, y son formas propias, no réplicas.
 //
 // Medidas en metros: L largo, W ancho, H alto, b distancia entre ejes, vd voladizo delantero, r radio de rueda, cl altura libre.
 // Alturas de la carrocería: yc base del parabrisas, yn nariz, yt cajuela. Ángulos de cristales: pr parabrisas y rr medallón (avance por metro de alto).
 // c: 0 redondeado … 1 cuadrado. f: faros, p: parrilla [semiancho, alto, barras, estilo], t: calaveras, w: rines, x: detalles.
 
-const CLASES = {
-  sedan:  {base: 'sedan', L: 4.5, W: 1.74, H: 1.46, b: 2.62, vd: .88, r: .31, cl: .19, yc: .96, yn: .7, yt: 1.0, pr: 1.6, rr: 1.65, cab: .2, cola: .52, kc: 2.1, peso: 1.4},
-  hatch:  {base: 'hatchback', L: 3.95, W: 1.69, H: 1.49, b: 2.48, vd: .8, r: .3, cl: .19, yc: .97, yn: .71, yt: 1.0, pr: 1.6, rr: .62, cab: .18, cola: .07, kc: 2.1, peso: 1.3},
-  suv:    {base: 'suv', L: 4.4, W: 1.82, H: 1.66, b: 2.64, vd: .86, r: .35, cl: .24, yc: 1.07, yn: .84, yt: 1.09, pr: 1.5, rr: .7, cab: .2, cola: .1, kc: 2.6, peso: 1.1, faldon: true},
-  vagon:  {base: 'hatchback', L: 4.5, W: 1.75, H: 1.49, b: 2.62, vd: .88, r: .31, cl: .19, yc: .96, yn: .71, yt: 1.0, pr: 1.6, rr: .75, cab: .2, cola: .1, kc: 2.1, peso: .5},
-  cupe:   {base: 'sedan', L: 4.35, W: 1.79, H: 1.34, b: 2.56, vd: .88, r: .33, cl: .16, yc: .92, yn: .66, yt: .96, pr: 1.9, rr: 2.0, cab: .32, cola: .42, kc: 1.9, peso: .35, dos: true},
-  minivan:{base: 'suv', L: 4.85, W: 1.92, H: 1.75, b: 2.95, vd: .95, r: .34, cl: .18, yc: 1.06, yn: .74, yt: 1.07, pr: 1.55, rr: .4, cab: -.02, cola: .08, kc: 1.7, peso: .5, tres: true},
-  pickup: {base: 'pickup', L: 5.25, W: 1.84, H: 1.79, b: 3.1, vd: .95, r: .37, cl: .29, yc: 1.12, yn: .92, yt: 1.13, pr: 1.15, rr: .3, cab: .22, cola: 1.8, kc: 3, peso: .8, faldon: true},
-  van:    {base: 'van', L: 4.95, W: 1.75, H: 2.03, b: 2.75, vd: 1.0, r: .33, cl: .2, yc: 1.05, yn: .78, yt: 1.05, pr: .9, rr: .15, cab: -.72, cola: .04, kc: 1.8, peso: .35, tres: true},
-};
 const N = 'negra', K = 'cromo';
 /** [nombre, clase, cambios]. Los nombres dicen la forma y la época. */
-const DISENOS = [
+export const DISENOS = [
   // Sedanes
   ['Sedán cuadrado de los noventa', 'sedan', {L: 4.325, W: 1.65, H: 1.38, b: 2.43, vd: .84, r: .285, yc: .91, yn: .76, yt: .93, pr: 1.05, rr: 1.0, cola: .62, kc: 4, c: .95, f: 'rect', p: [.52, .13, 2], t: 'ancha', w: 'acero', d: N, x: 'moldura', peso: 9}],   // Nissan Tsuru (B13), 1992 a 2017
   ['Sedán japonés de los noventa', 'sedan', {L: 4.34, W: 1.69, H: 1.385, b: 2.535, vd: .84, r: .285, yc: .91, yn: .72, yt: .93, pr: 1.35, rr: 1.3, cola: .56, kc: 2.8, c: .5, f: 'cuadro', p: [.42,.1,2,'marco'], t: 'cuadro', w: 'tapon', x: 'moldura', peso: 2.2}],   // Nissan Sentra (B14), 1995 a 1999
@@ -247,41 +237,3 @@ const DISENOS = [
   ['Van americana de techo alto', 'van', [5.531, 2.059, 2.5, 3.3], {c: .45, vd: 1.0, cab: -.45, yc: 1.18, yn: .9, yt: 1.18, pr: .95, f: 'gota', p: [.4,.22,3], t: 'vertical', w: 'acero', d: N, peso: 1}],   // Ford Transit, desde 2014
   ['Van americana de cofre largo', 'van', [5.45, 2.015, 2.08, 3.505], {c: .75, vd: .78, cab: .02, yc: 1.2, yn: 1.06, yt: 1.18, pr: .75, kc: 4, f: 'rect', p: [.44,.2,3,'marco'], t: 'vertical', w: 'multi', d: K, peso: .8}],   // Ford Econoline, 1992 a 2014
 ];
-
-const r3 = v => +v.toFixed(3);
-/** Convierte los números de un diseño en contorno, cabina, puertas y ejes. */
-function construir([nombre, clase, ...resto], n) {
-  const cambios = resto.at(-1), k = CLASES[clase], base = {...k, c: .3};
-  if (resto.length > 1) { const [L, W, H, b] = resto[0], h = H / k.H, v = (L - b) / (k.L - k.b); Object.assign(base, {L, W, H, b, vd: k.vd * v, cola: k.cola * v, r: k.r * (L / k.L) ** .6, yc: k.yc * h, yn: k.yn * h, yt: k.yt * h}); }
-  const o = {...base, ...cambios}, x = new Set((o.x || '').split(' ').filter(Boolean)), M = o.L / 2, eD = M - o.vd, eT = eD - o.b, arco = o.r * 1.17, dos = o.dos || x.has('dos'), sencilla = x.has('sencilla'), pick = clase === 'pickup';
-  const cp = eD - o.cab, cf = cp - (o.H - o.yc) * o.pr;
-  const caja1 = -M + .13, cb = pick ? (sencilla ? cf - 1.12 : cf - 1.62) - (o.H - o.yt) * o.rr : -M + o.cola, ct = Math.min(cb + (o.H - o.yt) * o.rr, cf - .5);
-  const baja = t => o.yc - (o.yc - o.yn) * t ** o.kc, larg = M - cp, frente = [.3, .55, .76, .9, .97].map(t => [cp + larg * t, baja(t)]), cinta = o.yt + (o.yc - o.yt) * .5;
-  const cola = o.baja ? [[-M, o.yt - o.baja], [-M + .12, o.yt - o.baja * .55], [-M + .28, o.yt - o.baja * .18], [-M + .46, o.yt]] : clase === 'sedan' || clase === 'cupe' ? [[-M, o.yt - .15 + .06 * o.c], [-M + .05, o.yt - .035 + .02 * o.c], [-M + .16, o.yt]] : [[-M, o.yt - .1], [-M + .04, o.yt]];
-  const medio = pick ? [[cb - .05, o.yt], [cb + .06, o.yt - .02]] : cb > -M + .3 ? [[cb, o.yt + .01]] : [];
-  const perfil = [...cola, ...medio, [(cb + cp) / 2, cinta], [cp, o.yc], ...frente, [M, o.yn]].map(p => p.map(r3)).sort((a, b) => a[0] - b[0]);
-  const zf = Math.min(cp - .28, eD - arco - .05), piso = zf - (o.b > 2.8 ? 1.06 : .98); let puertas, postes;
-  if (x.has('carga')) { puertas = [zf - .95, zf]; postes = [zf - .95]; }
-  else if (dos || sencilla) { const p = Math.max(sencilla ? cb + .12 : eT + arco + .1, zf - (sencilla ? 1.0 : 1.22)); puertas = [p, zf]; postes = sencilla ? [] : [p]; }
-  else { const a = Math.max(eT + arco * .55, piso - .86, pick ? cb + .06 : -9); puertas = [a, piso, zf]; postes = o.tres || x.has('tres') ? [a - .04, piso] : [piso]; if (clase === 'van') postes = [a, piso, zf - .06]; }
-  const [gw, gh, nb, estilo = 'barras'] = o.p;
-  return ['d' + String(n + 1).padStart(3, '0'), {nombre, clase, base: o.base, largo: o.L, ancho: o.W, alto: o.H, rueda: o.r, ejes: [r3(eT), r3(eD)], claro: o.cl, perfil, cabina: [cb, ct, cf, cp].map(r3), postes: postes.filter(p => p > cb + .15 && p < cp - .15).map(r3), puertas: puertas.map(r3), cuadrado: o.c,
-    faro: o.f, parrilla: [gw, gh, nb], rejilla: estilo, trasera: o.t, rines: o.w, defensa: o.d, faldon: !!o.faldon || x.has('faldon'), punta: o.punta, tumba: o.tumba, techoCae: o.techoCae, pilar: o.pilar, flotante: !!o.flotante, niebla: o.niebla, colaCurva: o.colaCurva, salpicaderas: !!o.salpicaderas, barras: x.has('barras'), moldura: x.has('moldura'), aleron: x.has('aleron'), toma: x.has('toma'), techoNegro: x.has('techo'), refaccion: x.has('refaccion'), ...(pick ? {caja: [r3(caja1), r3(cb - .12)]} : {}), ...(x.has('carga') ? {ciego: r3(zf - .95)} : {}), peso: o.peso}];
-}
-export const CATALOGO = Object.fromEntries(DISENOS.map(construir));
-// Taxis de la Ciudad de México: rosa de la línea de las puertas hacia arriba, blanco abajo, rótulos TAXI y CDMX y copete blanco (manual de cromática de SEMOVI).
-export const TAXIS = {   // Nissan Tsuru (B13), 1992 a 2017; Nissan Versa (N17) y V-Drive, 2012 a 2023; Chevrolet Aveo, 2008 a 2017; Hyundai Grand i10 sedán, desde 2015; Dodge Attitude, 2015 a 2023
-  taxi1: 'Sedán cuadrado de los noventa', taxi2: 'Sedán económico alto', taxi3: 'Sedán subcompacto 2010', taxi4: 'Sedán citadino coreano', taxi5: 'Sedán económico angosto 2016'};
-for (const [id, de] of Object.entries(TAXIS)) CATALOGO[id] = {...Object.values(CATALOGO).find(e => e.nombre === de), nombre: 'Taxi · ' + de.toLowerCase(), moldura: false, defensa: undefined, peso: 0, taxi: true};
-
-const mezcla = f => { const l = Object.entries(CATALOGO).map(([id, e]) => [id, f(e)]).filter(p => p[1] > 0), s = l.reduce((t, p) => t + p[1], 0); return l.map(([id, p]) => [id, p / s]); };
-/** Reparto aproximado del parque: [diseño, probabilidad]. En la avenida hay taxis y más vehículos de trabajo. */
-export const MEZCLA = mezcla(e => e.taxi ? .6 : e.peso * (e.base === 'van' ? .3 : 1)), MEZCLA_AVENIDA = mezcla(e => e.taxi ? 11 : e.peso * (e.base === 'van' ? 2 : e.base === 'pickup' ? 1.2 : 1));
-export function tipoAlAzar(u, lista = MEZCLA) { for (const [tipo, peso] of lista) if ((u -= peso) < 0) return tipo; return lista[0][0]; }
-
-/** Pinturas más comunes, repetidas según se ven en la calle (blancos, platas, grises y negros), y otras menos frecuentes. */
-export const PINTURAS = ['#e9e9e5', '#eeeeea', '#e4e5e3', '#dfe2e2', '#b4b9bd', '#c0c4c6', '#a5aaae', '#8b9195', '#70767b', '#5c6166', '#44494e', '#1b1d20', '#24272b', '#101214', '#8f1a1f', '#b3262b', '#c23a2e', '#5b2127', '#243f6b', '#2f62a0', '#5b8db5', '#1f4a4f', '#3f5a43', '#6b7a5a', '#a99f8c', '#c9bda3', '#8a6f55', '#5a4636', '#b8622a', '#cf9a2e'];
-const PESOS = [6, 5, 5, 4, 5, 4, 4, 3, 4, 3, 3, 4, 3, 3, 2, 2, 1, 1, 2, 2, 1, 1, 1, 1, 2, 1, 1, 1, 1, .6], CLARAS = 7;
-const elegirPintura = (u, n) => { let t = u * PESOS.slice(0, n).reduce((a, b) => a + b, 0); for (let i = 0; i < n; i++) if ((t -= PESOS[i]) < 0) return PINTURAS[i]; return PINTURAS[0]; };
-/** Color de un auto. Todos los diseños pueden salir en cualquiera de los colores; las camionetas de pasajeros y de carga, cuatro de cada cinco veces en uno claro. Los taxis llevan el suyo. */
-export const pinturaDe = (tipo, u) => { const e = CATALOGO[tipo]; if (e?.taxi) return '#ffffff'; return e?.base === 'van' && u < .8 ? elegirPintura(u / .8, CLARAS) : elegirPintura(e?.base === 'van' ? (u - .8) / .2 : u, PINTURAS.length); };
