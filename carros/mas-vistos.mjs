@@ -5,7 +5,7 @@ import fs from 'node:fs';
 import {fileURLToPath} from 'node:url';
 import {todos, notaCompleta} from './notas.mjs';
 /** Hasta qué lugar deben estar cubiertos los renglones: sube con cada fase. */
-export const HASTA = 365;
+export const HASTA = 400;
 const TEXTO = `
 1|Nissan Versa
 2|Nissan Tsuru
@@ -19,12 +19,12 @@ const TEXTO = `
 10|Nissan Sentra
 11|Volkswagen Vento
 12|Nissan Tiida
-13|Chevrolet Chevy
+13|Chevrolet Chevy(?! (II|Van))
 14|Mazda ?3
 15|Mazda CX-30
 16|Nissan Kicks
 17|Volkswagen Virtus
-18|Mazda ?2
+18|Mazda ?2, Mazda 2 sed
 19|Hyundai Grand i10
 20|Toyota Hilux
 21|MG ?5
@@ -61,11 +61,11 @@ const TEXTO = `
 52|Mazda CX-5(?!0)
 53|Mazda CX-3(?!0)
 54|Nissan X-Trail
-55|Volkswagen Tiguan
+55|Volkswagen Tiguan, Volkswagen Tiguan=2018
 56|Renault Duster
 57|Volkswagen Nivus, Volkswagen Taigun
 58|Kia Sonet
-59|RAM 700
+59|RAM 700, RAM 700=2021
 60|RAM 1200
 61|Toyota Tacoma
 62|Chevrolet Silverado, Chevrolet .*Cheyenne
@@ -84,7 +84,7 @@ const TEXTO = `
 75|Ford Focus
 76|Chevrolet Tornado
 77|Peugeot Partner, Peugeot Rifter
-78|Ford Transit
+78|Ford Transit(?! Bus)
 79|Suzuki Baleno, Suzuki Fronx
 80|Toyota Sienna
 81|Honda Odyssey
@@ -96,7 +96,7 @@ const TEXTO = `
 87|Volkswagen Teramont, Volkswagen Cross Sport
 88|Ford Escape
 89|Ford Explorer
-90|Chevrolet Captiva
+90|Chevrolet Captiva, Chevrolet Captiva=2022
 91|Chevrolet Groove
 92|MG ?3
 93|Haval Jolion
@@ -105,7 +105,7 @@ const TEXTO = `
 96|Mitsubishi Xpander
 97|Changan CS55, Changan Alsvin
 98|BYD Dolphin Mini, BYD Song
-99|Fiat Uno, Fiat Mobi
+99|Fiat Uno, Fiat Uno=2011, Fiat Mobi
 101|Chevrolet Sonic
 102|Chevrolet Cruze
 103|Chevrolet Matiz
@@ -122,13 +122,13 @@ const TEXTO = `
 114|Chevrolet Suburban
 115|Chevrolet Tahoe
 116|Chevrolet Traverse
-117|Chevrolet Equinox
-118|Chevrolet Blazer
+117|Chevrolet Equinox, Chevrolet Equinox=2010, Chevrolet Equinox=2018
+118|Chevrolet Blazer=19, Chevrolet Blazer=2019
 119|Nissan Platina
 120|Nissan Aprio
 121|Nissan Tsuru II, Nissan Hikari
 122|Nissan Lucino
-123|Nissan Maxima
+123|Nissan Maxima, Nissan Maxima=2016
 124|Nissan Pathfinder
 125|Nissan Murano
 126|Nissan Juke
@@ -147,13 +147,13 @@ const TEXTO = `
 139|Volkswagen CrossFox
 140|Volkswagen Lupo
 141|Volkswagen SportVan
-142|Volkswagen Beetle, Volkswagen New Beetle
+142|Volkswagen Beetle, Volkswagen Beetle=2012, Volkswagen New Beetle
 143|Volkswagen Passat
 144|Volkswagen Touareg
 145|Volkswagen Amarok
 146|Ford Ka
 147|Ford Courier
-148|Ford EcoSport
+148|Ford EcoSport, Ford EcoSport=2004
 149|Ford Fusion
 150|Ford Edge
 151|Ford Expedition
@@ -162,7 +162,7 @@ const TEXTO = `
 154|Ford Contour, .*Mystique
 155|Ford Windstar, Ford Freestar
 156|Dodge Stratus
-157|Dodge Neon
+157|Dodge Neon, Dodge Neon=2017
 158|Dodge Atos
 159|Dodge i10
 160|Dodge Avenger
@@ -183,10 +183,10 @@ const TEXTO = `
 175|Toyota Sequoia
 176|Toyota Tundra
 177|Toyota C-HR
-178|Hyundai Accent
+178|Hyundai Accent, Hyundai Accent hatchback
 179|Hyundai Elantra
 180|Hyundai Sonata
-181|Hyundai Santa Fe
+181|Hyundai Santa Fe, Hyundai Santa Fe=desde 2024
 182|Hyundai Creta Grand
 183|Hyundai HB20
 184|Kia Soul
@@ -205,7 +205,7 @@ const TEXTO = `
 197|Renault Sandero, Renault .*Stepway
 198|Renault Clio
 199|Renault M[eé]gane
-200|Renault Koleos
+200|Renault Koleos, Renault Koleos=2009
 201|Renault Kangoo
 202|Renault Oroch
 203|Renault Kardian
@@ -213,12 +213,12 @@ const TEXTO = `
 205|SEAT Toledo
 206|SEAT Arona
 207|SEAT Ateca
-208|SEAT Córdoba
+208|SEAT Córdoba, SEAT Córdoba=2009
 209|Peugeot 206, Peugeot 207, Peugeot 208
 210|Peugeot 301
 211|Peugeot 2008, Peugeot 3008
 212|Peugeot Manager, Peugeot Expert
-213|Fiat Palio, Fiat Strada
+213|Fiat Palio, Fiat Palio=2012, Fiat Strada
 214|Fiat 500
 215|Fiat Argo, Fiat Cronos
 216|Fiat Ducato
@@ -228,7 +228,7 @@ const TEXTO = `
 220|Mitsubishi Montero(?! Sport), Mitsubishi Montero Sport
 221|Jeep Patriot
 222|Jeep Liberty
-223|Jeep Grand Cherokee
+223|Jeep Grand Cherokee, Jeep Grand Cherokee=2011
 224|Jeep Wrangler
 225|GMC Sierra
 226|GMC Terrain
@@ -238,14 +238,14 @@ const TEXTO = `
 230|Buick Envision
 231|Buick Verano, Buick Regal
 232|Mercedes-Benz Clase C
-233|Mercedes-Benz Clase A
+233|Mercedes-Benz Clase A, Mercedes-Benz Clase A sed
 234|Mercedes-Benz GLA, Mercedes-Benz GLC
 235|Mercedes-Benz Sprinter
 236|BMW Serie 3
 237|BMW Serie 1
 238|BMW X1, BMW X3, BMW X5
 239|Audi A3
-240|Audi A4
+240|Audi A4, Audi A4 B9
 241|Audi Q3, Audi Q5
 242|MINI Cooper
 243|Volvo XC40, Volvo XC60
@@ -295,7 +295,7 @@ const TEXTO = `
 287|(Dodge|Chrysler) Spirit, (Dodge|Chrysler) Shadow
 288|Volkswagen Golf A2, Volkswagen Golf A3, Volkswagen Golf A4, Volkswagen Golf (GTI )?A7
 289|.*Nissan Ichi ?[vV]an
-290|(Nissan|Datsun).*(D21|Estaquitas)
+290|(Nissan|Datsun) .* (D21|Estaquitas)
 291|Toyota Celica, Toyota Paseo
 292|Honda CR-X, Honda Civic del Sol
 293|Suzuki Samurai, Suzuki Sidekick
@@ -307,7 +307,7 @@ const TEXTO = `
 299|Cupra Formentor
 300|Cupra León
 301|Chevrolet Camaro
-302|Chevrolet Corvette
+302|Chevrolet Corvette, Chevrolet Corvette C8
 303|Dodge Challenger
 304|Dodge Charger=20
 305|Ford Bronco=(19[67]), Ford Bronco=202
@@ -319,14 +319,14 @@ const TEXTO = `
 311|Volkswagen Hormiga
 312|Nissan Hikari
 313|Nissan 350Z, Nissan 370Z
-314|Mazda MX-5
+314|Mazda MX-5, Mazda MX-5 .ND
 315|Toyota Supra
-316|Toyota Land Cruiser(?! Prado), Toyota Land Cruiser Prado
+316|Toyota Land Cruiser(?! Prado), Toyota Land Cruiser 200, Toyota Land Cruiser Prado
 317|Honda Civic Type R
 318|Chevrolet Cavalier Z24
 319|Ford Maverick=197
 320|.*Super Bee, Valiant Duster
-321|.*Phantom, Chrysler LeBaron
+321|(Dodge Daytona|Chrysler).*Phantom, Chrysler LeBaron
 322|Chrysler New Yorker
 323|Renault 5
 324|Ford Econoline
@@ -337,12 +337,12 @@ const TEXTO = `
 329|Volkswagen Golf R
 330|MINI John Cooper Works
 331|Mercedes-Benz Clase G
-332|Mercedes-Benz Clase E
-333|Mercedes-Benz Clase S
+332|Mercedes-Benz Clase E, Mercedes-Benz Clase E W213
+333|Mercedes-Benz Clase S, Mercedes-Benz Clase S W223
 334|Mercedes-Benz CLA
 335|Mercedes-Benz GLE, Mercedes-Benz GLS
-336|BMW Serie 4
-337|BMW Serie 5, BMW Serie 7
+336|BMW Serie 4, BMW Serie 4 Gran
+337|BMW Serie 5, BMW Serie 5 .G30, BMW Serie 7, BMW Serie 7=desde
 338|BMW X4, BMW X6
 339|BMW X7
 340|Audi A5, Audi A7
@@ -351,7 +351,7 @@ const TEXTO = `
 343|Porsche Cayenne
 344|Porsche Macan
 345|Porsche Panamera
-346|Land Rover Range Rover(?! (Evoque|Velar))
+346|Land Rover Range Rover(?! (Evoque|Velar)), Land Rover Range Rover=desde 2022
 347|Land Rover Range Rover Evoque, Land Rover Range Rover Velar
 348|Land Rover Defender
 349|Lexus RX, Lexus NX
@@ -366,7 +366,7 @@ const TEXTO = `
 358|Cadillac XT5, Cadillac XT6
 359|Cadillac CT5, Cadillac CTS
 360|Jaguar F-Pace, Jaguar E-Pace
-361|Alfa Romeo Giulia, Alfa Romeo Stelvio
+361|Alfa Romeo Giulia, Alfa Romeo Giulia=2017, Alfa Romeo Stelvio
 362|Maserati Levante
 363|Maserati Ghibli, Maserati Quattroporte
 364|Genesis GV70, Genesis GV80

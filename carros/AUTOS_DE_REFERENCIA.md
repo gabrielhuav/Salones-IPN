@@ -1,10 +1,10 @@
 # En qué vehículo real se inspira cada diseño
 
-Son **1272 diseños**, cada uno de un vehículo distinto (otra marca, otro modelo, otra generación u otra carrocería; cambiar de color no cuenta). Es sólo una nota de trabajo: las formas son propias, hechas con medidas y proporciones generales, y en el mapa no aparece ninguna marca, emblema ni nombre comercial.
+Son **1359 diseños**, cada uno de un vehículo distinto (otra marca, otro modelo, otra generación u otra carrocería; cambiar de color no cuenta). Es sólo una nota de trabajo: las formas son propias, hechas con medidas y proporciones generales, y en el mapa no aparece ninguna marca, emblema ni nombre comercial.
 
 Esta lista sale de los comentarios del código con `node carros/referencias.mjs`; no la edites a mano. «probable» marca los 21 casos en que no se pudo confirmar la versión, la carrocería o los años: d470, d656, d716, d981, v01, v02, v17, v25, v54, v55, v57, v59, v60, v63, v71, v84, v85, v92, v125, v154, v183. Medidas y años son aproximados en todos.
 
-## Dibujados viendo fotos reales (277)
+## Dibujados viendo fotos reales (364)
 
 Las fotos sólo se miraron para sacar rasgos (silueta, faros, parrilla, calaveras): no se calcaron ni están en el proyecto.
 
@@ -287,6 +287,93 @@ Las fotos sólo se miraron para sacar rasgos (silueta, faros, parrilla, calavera
 | d1086 | Sedán de 2017 · 1086 | Maserati Quattroporte | desde 2013 | [foto](https://commons.wikimedia.org/wiki/File:2022_Maserati_Quattroporte_Modena_Q4_in_Nero_Ribelle,_Front_Left,_08-14-2022.jpg), [foto](https://commons.wikimedia.org/wiki/File:2022_Maserati_Quattroporte_Modena_Q4_in_Nero_Ribelle,_Rear_Left,_08-14-2022.jpg) |
 | d1087 | Camioneta de 2022 · 1087 | Genesis GV70 | desde 2021 | [foto](https://commons.wikimedia.org/wiki/File:2023_Genesis_GV70_Advance_2.5T_in_Vik_Black,_Front_Right,_09-04-2022.jpg), [foto](https://commons.wikimedia.org/wiki/File:2022_Genesis_GV70_AWD,_rear_12.15.21.jpg) |
 | d1088 | Camioneta de 2021 · 1088 | Genesis GV80 | desde 2021 | [foto](https://commons.wikimedia.org/wiki/File:2021_Genesis_GV80_3.5T_Advanced,_front_left,_09-09-2023.jpg), [foto](https://commons.wikimedia.org/wiki/File:2021_Genesis_GV80_3.5T_Advanced,_rear_left,_09-09-2023.jpg) |
+| d1089 | Cupé de 2017 · 1089 | Porsche 911 Carrera | 2012 a 2019 | [foto](https://commons.wikimedia.org/wiki/File:2019_Porsche_911_Carrera_%28991_II%29_Coup%C3%A9_in_Agate_Grey_Metallic,_front_left.jpg), [foto](https://commons.wikimedia.org/wiki/File:2020_Porsche_911_Carrera_4_992_White_rear.jpg) |
+| d1090 | Cupé de 2021 · 1090 | Porsche 911 Turbo | desde 2013 | [foto](https://commons.wikimedia.org/wiki/File:2014_Porsche_911_Turbo_S,_front_right,_06-21-2026.jpg), [foto](https://commons.wikimedia.org/wiki/File:2014_Porsche_911_Turbo_S,_rear_right,_06-21-2026.jpg) |
+| d1091 | Cupé de 2016 · 1091 | Porsche 911 GT3 | desde 2013 | [foto](https://commons.wikimedia.org/wiki/File:2016_Porsche_911_GT3_RS_in_GT_Silver,_rear_left.jpg) |
+| d1092 | Cupé de 2018 · 1092 | Porsche 718 Cayman | desde 2016 | [foto](https://commons.wikimedia.org/wiki/File:2018_Porsche_718_Cayman_S_S-A_2.5_Front.jpg), [foto](https://commons.wikimedia.org/wiki/File:2018_Porsche_718_Cayman_S_S-A_2.5_Rear.jpg) |
+| d1093 | Convertible de 2017 · 1093 | Porsche 718 Boxster | desde 2016 | [foto](https://commons.wikimedia.org/wiki/File:2018_Porsche_718_Boxster,_front_right,_08-17-2023.jpg) |
+| d1094 | Sedán de 2020 · 1094 | Porsche Taycan | desde 2020 | [foto](https://commons.wikimedia.org/wiki/File:2020_Porsche_Taycan_4S_79kWh_Front.jpg), [foto](https://commons.wikimedia.org/wiki/File:2020_Porsche_Taycan_4S_79kWh_Rear.jpg) |
+| d1095 | Cupé de 2016 · 1095 | Audi TT | desde 2015 | [foto](https://commons.wikimedia.org/wiki/File:2019_Audi_TT_Sport_40_TFSi_S-A_2.0_Front.jpg), [foto](https://commons.wikimedia.org/wiki/File:2019_Audi_TT_Sport_40_TFSi_S-A_2.0_Rear.jpg) |
+| d1096 | Cupé de 2017 · 1096 | Audi R8 | 2015 a 2023 | [foto](https://commons.wikimedia.org/wiki/File:2017_Audi_R8_V10_Plus_quattro_in_Ibis_White,_front_right,_08-03-2024.jpg), [foto](https://commons.wikimedia.org/wiki/File:2017_Audi_R8_V10_Plus_quattro_in_Ibis_White,_rear_right,_08-03-2024.jpg) |
+| d1097 | Sedán de 2018 · 1097 | Audi RS 3 | desde 2015 | [foto](https://commons.wikimedia.org/wiki/File:2017_Audi_RS_3_Quattro_Front.jpg), [foto](https://commons.wikimedia.org/wiki/File:2017_Audi_RS_3_Quattro_Rear.jpg) |
+| d1098 | Cupé de 2018 · 1098 | Audi RS 5 | desde 2017 | [foto](https://commons.wikimedia.org/wiki/File:2017_Audi_RS_5_Coupe_Front.jpg), [foto](https://commons.wikimedia.org/wiki/File:2017_Audi_RS_5_Coupe_Rear.jpg) |
+| d1099 | Vagoneta de 2021 · 1099 | Audi RS 6 Avant | desde 2020 | [foto](https://commons.wikimedia.org/wiki/File:2021_Audi_RS6_Avant_in_Nardo_Gray,_front_right.jpg), [foto](https://commons.wikimedia.org/wiki/File:2021_Audi_RS6_Avant_in_Nardo_Gray,_rear_right.jpg) |
+| d1100 | Cupé de 2023 · 1100 | BMW M2 | desde 2023 | [foto](https://commons.wikimedia.org/wiki/File:2024_BMW_M2_G87,_front_left,_05-31-2024.jpg), [foto](https://commons.wikimedia.org/wiki/File:2024_BMW_M2_G87,_rear_left,_05-31-2024.jpg) |
+| d1101 | Sedán de 2016 · 1101 | BMW M3 | 2014 a 2018 | [foto](https://commons.wikimedia.org/wiki/File:2017_BMW_M3_Competition_Package_S-A_3.0_Front.jpg) |
+| d1102 | Cupé de 2021 · 1102 | BMW M4 | desde 2021 | [foto](https://commons.wikimedia.org/wiki/File:2021_BMW_M4_Competition_Automatic_3.0_Front.jpg), [foto](https://commons.wikimedia.org/wiki/File:2021_BMW_M4_Competition_Automatic_3.0_Rear.jpg) |
+| d1103 | Sedán de 2018 · 1103 | BMW M5 | 2018 a 2023 | [foto](https://commons.wikimedia.org/wiki/File:2018_BMW_M5_Competition_in_Alpinwei%C3%9F,_front_left.jpg), [foto](https://commons.wikimedia.org/wiki/File:2018_BMW_M5_Competition_in_Alpinwei%C3%9F,_rear_left.jpg) |
+| d1104 | Camioneta de 2020 · 1104 | BMW X5 M | desde 2020 | [foto](https://commons.wikimedia.org/wiki/File:2025_BMW_X5_M_front.jpg), [foto](https://commons.wikimedia.org/wiki/File:2025_BMW_X5_M_rear.jpg) |
+| d1105 | Camioneta de 2016 · 1105 | BMW X6 M | 2015 a 2019 | [foto](https://commons.wikimedia.org/wiki/File:2017_BMW_X6_M_4.4L_rear_6.13.18.jpg) |
+| d1106 | Convertible de 2019 · 1106 | BMW Z4 | desde 2019 | [foto](https://commons.wikimedia.org/wiki/File:2020_BMW_Z4_SDrive30i_in_Black_Sapphire_Metallic,_Front_Right,_05-21-2022.jpg), [foto](https://commons.wikimedia.org/wiki/File:2020_BMW_Z4_SDrive30i_in_Black_Sapphire_Metallic,_Rear_Right,_05-21-2022.jpg) |
+| d1107 | Sedán de 2012 · 1107 | Mercedes-AMG C 63 | 2008 a 2014 | [foto](https://commons.wikimedia.org/wiki/File:2014_Mercedes-Benz_C63_AMG_Edition_507_Automatic_6.2_Front.jpg), [foto](https://commons.wikimedia.org/wiki/File:2012_Mercedes-Benz_W204_C_63_AMG,_rear_right,_06-30-2024.jpg) |
+| d1108 | Sedán de 2018 · 1108 | Mercedes-AMG E 63 | 2017 a 2023 | [foto](https://commons.wikimedia.org/wiki/File:2019_Mercedes-Benz_E63_AMG_S-Line_in_Iridiumsilber,_Front_Left,_08-14-2022.jpg), [foto](https://commons.wikimedia.org/wiki/File:2018_Mercedes-AMG_E_63_S_Premium_4MATIC_4.0_Rear.jpg) |
+| d1109 | Cupé de 2018 · 1109 | Mercedes-AMG GT | 2015 a 2022 | [foto](https://commons.wikimedia.org/wiki/File:2023_Mercedes-AMG_GT_Black_Series_V8_Bi-Turbo_in_Magma_Beam_Orange,_front_right,_06-02-2024.jpg), [foto](https://commons.wikimedia.org/wiki/File:2017_Mercedes-Benz_AMG_GT-S_in_Magnetite_Black_Metallic,_Rear_Right,_06-04-2022.jpg) |
+| d1110 | Cupé de 2017 · 1110 | Nissan GT-R | 2009 a 2025 | [foto](https://commons.wikimedia.org/wiki/File:Nissan_GT-R_T-spec_%28R35%29,_2021,_left-front.jpg), [foto](https://commons.wikimedia.org/wiki/File:Nissan_GT-R_T-spec_%28R35%29,_2021,_left-rear.jpg) |
+| d1111 | Auto de cinco puertas de 2021 · 1111 | Toyota GR Yaris | desde 2020 | [foto](https://commons.wikimedia.org/wiki/File:2024_Toyota_GR_Yaris_RZ_High_Performance_in_Super_White_II,_front_left.jpg), [foto](https://commons.wikimedia.org/wiki/File:2024_Toyota_GR_Yaris_RZ_in_Super_White_II,_rear_left.jpg) |
+| d1112 | Cupé de 2021 · 1112 | Jaguar F-Type | 2013 a 2024 | [foto](https://commons.wikimedia.org/wiki/File:2021_Jaguar_F-Type_R-Dynamic_in_Portofino_Blue_Metallic,_Front_Left,_08-13-2022.jpg), [foto](https://commons.wikimedia.org/wiki/File:2017_Jaguar_F-Type_V6_R-Dynamic_Automatic_3.0_Rear.jpg) |
+| d1113 | Cupé de 2022 · 1113 | Lotus Emira | desde 2022 | [foto](https://commons.wikimedia.org/wiki/File:2024_Lotus_Emira_First_Edition_in_Mist_White,_front_right.jpg), [foto](https://commons.wikimedia.org/wiki/File:2024_Lotus_Emira_First_Edition_in_Mist_White,_rear_right.jpg) |
+| d1114 | Cupé de 2005 · 1114 | Lotus Elise | 2001 a 2011 | [foto](https://commons.wikimedia.org/wiki/File:2008_graphite_grey_Lotus_Elise_SC_front.JPG), [foto](https://commons.wikimedia.org/wiki/File:Lotus_Elise_rear_20090806.jpg) |
+| d1115 | Cupé de 2008 · 1115 | Dodge Viper SRT-10 | 2003 a 2010 | [foto](https://commons.wikimedia.org/wiki/File:Dodge_Viper_2008_SRT10_Coupe_LFront_LakeMirrorClassic_17Oct09_%2814598593414%29.jpg), [foto](https://commons.wikimedia.org/wiki/File:2006_Dodge_Viper_SRT10_Coupe_in_Viper_Red_Clearcoat,_Rear_Left,_05-27-2023.jpg) |
+| d1116 | Cupé de 2017 · 1116 | Ford Mustang Shelby GT350 | 2015 a 2020 | [foto](https://commons.wikimedia.org/wiki/File:Shelby_GT350_2017_Front.jpg), [foto](https://commons.wikimedia.org/wiki/File:Shelby_GT350_2017_Rear.jpg) |
+| d1117 | Cupé de 2008 · 1117 | Ford Mustang Shelby GT500 | 2007 a 2009 | [foto](https://commons.wikimedia.org/wiki/File:2008_Ford_Mustang_Shelby_GT500_Coupe,_front_right_%28Cruisin_the_River_Lowellville_Car_Show,_June_19th,_2023%29.jpg) |
+| d1118 | Cupé de 2013 · 1118 | Chevrolet Camaro ZL1 | 2012 a 2015 | [foto](https://commons.wikimedia.org/wiki/File:2013_Chevrolet_Camaro_ZL1,_front_left_side,_Coffee_&_Cars_%E2%80%93_Littleton_2026-07-04.jpg) |
+| d1119 | Cupé de 2016 · 1119 | Chevrolet Corvette Z06 | 2015 a 2019 | [foto](https://commons.wikimedia.org/wiki/File:2015_Chevrolet_Corvette_Z06_in_Velocity_Yellow,_Rear_Left,_08-06-2022.jpg) |
+| d1120 | Cupé de 2011 · 1120 | Cadillac CTS-V Coupe | 2011 a 2015 | [foto](https://commons.wikimedia.org/wiki/File:2011_Cadillac_CTS-V_coupe_rear_--_2011_DC.jpg), [foto](https://commons.wikimedia.org/wiki/File:2011_Cadillac_CTS-V_coupe_rear_--_10-22-2010.jpg) |
+| d1121 | Sedán de 2022 · 1121 | Cadillac CT5-V Blackwing | desde 2022 | [foto](https://commons.wikimedia.org/wiki/File:2022_Cadillac_CT5-V_Blackwing_in_Dark_Emerald_Frost,_front_left.jpg), [foto](https://commons.wikimedia.org/wiki/File:2022_Cadillac_CT5-V_Blackwing_in_Dark_Emerald_Frost,_rear_left.jpg) |
+| d1122 | Camioneta de 2020 · 1122 | Lamborghini Urus | desde 2018 | [foto](https://commons.wikimedia.org/wiki/File:2022_Lamborghini_Urus_in_Blu_Astraeus,_Front_Left,_09-03-2022.jpg), [foto](https://commons.wikimedia.org/wiki/File:2022_Lamborghini_Urus_in_Blu_Astraeus,_Rear_Left,_09-03-2022.jpg) |
+| d1123 | Cupé de 2016 · 1123 | Lamborghini Huracán | 2014 a 2024 | [foto](https://commons.wikimedia.org/wiki/File:Lamborghini_Hurac%C3%A1n_LP_610-4_%28front_three-quarter_view%29_at_TOKYO_SUPERCAR_DAY_2023_OSAKA_COMIC_CON.jpg), [foto](https://commons.wikimedia.org/wiki/File:2019_Lamborghini_Huracan_EVO_LP_640-4_S-A_5.2_Rear.jpg) |
+| d1124 | Cupé de 2016 · 1124 | Lamborghini Aventador | 2011 a 2022 | [foto](https://commons.wikimedia.org/wiki/File:2020_Lamborghini_Aventador_SVJ_Roadster_in_Oro_Elios_Metallic,_front_left.jpg), [foto](https://commons.wikimedia.org/wiki/File:2021_Lamborghini_Aventador_LP770-4_SVJ_in_Nero_Nemesis,_rear_left.jpg) |
+| d1125 | Cupé de 2024 · 1125 | Lamborghini Revuelto | desde 2024 | [foto](https://commons.wikimedia.org/wiki/File:Lamborghini_Revuelto_%28front_three-quarter_view%29_at_EV_LIFE_KOBE_2026_%281%29.jpg), [foto](https://commons.wikimedia.org/wiki/File:Lamborghini_Revuelto_%28rear_three-quarter_view%29_at_EV_LIFE_KOBE_2026.jpg) |
+| d1126 | Cupé de 2016 · 1126 | Ferrari 488 GTB | 2015 a 2019 | [foto](https://commons.wikimedia.org/wiki/File:2020_Ferrari_488_GTB_in_Giallo_Modena,_front_right,_08-02-2024.jpg), [foto](https://commons.wikimedia.org/wiki/File:2020_Ferrari_488_GTB_in_Giallo_Modena,_rear_right,_08-02-2024.jpg) |
+| d1127 | Cupé de 2020 · 1127 | Ferrari F8 Tributo | 2020 a 2023 | [foto](https://commons.wikimedia.org/wiki/File:2020_Ferrari_F8_Tributo_in_yellow,_front_right_%28Amagansett%29.jpg), [foto](https://commons.wikimedia.org/wiki/File:2020_Ferrari_F8_Tributo_in_yellow,_rear_right_%28Amagansett%29.jpg) |
+| d1128 | Cupé de 2021 · 1128 | Ferrari Roma | desde 2020 | [foto](https://commons.wikimedia.org/wiki/File:2021_Ferrari_Roma_in_Rosso_Fiorano,_front_right.jpg), [foto](https://commons.wikimedia.org/wiki/File:2021_Ferrari_Roma_Front.jpg) |
+| d1129 | Cupé de 2018 · 1129 | Ferrari Portofino | 2018 a 2023 | [foto](https://commons.wikimedia.org/wiki/File:2018_Ferrari_Portofino_S-A_3.9_Front.jpg), [foto](https://commons.wikimedia.org/wiki/File:2018_Ferrari_Portofino_S-A_3.9_Rear.jpg) |
+| d1130 | Cupé de 2022 · 1130 | Ferrari 296 GTB | desde 2022 | [foto](https://commons.wikimedia.org/wiki/File:2023_Ferrari_296_GTS_in_Grigio_812S_Opaco,_front_right.jpg) |
+| d1131 | Cupé de 2021 · 1131 | Ferrari SF90 Stradale | desde 2020 | [foto](https://commons.wikimedia.org/wiki/File:2022_Ferrari_SF90_Stradale,_red_-_front_left.jpg), [foto](https://commons.wikimedia.org/wiki/File:2025_Ferrari_SF90XX_Stradale,_rear_right.jpg) |
+| d1132 | Camioneta de 2023 · 1132 | Ferrari Purosangue | desde 2023 | [foto](https://commons.wikimedia.org/wiki/File:2024_Ferrari_Purosangue_in_Grigio_Titanio,_front_left_%28Miller%29.jpg) |
+| d1133 | Cupé de 2017 · 1133 | McLaren 570S | 2015 a 2021 | [foto](https://commons.wikimedia.org/wiki/File:2017_McLaren_570S_Coup%C3%A9_in_Volcano_Yellow,_front_left.jpg), [foto](https://commons.wikimedia.org/wiki/File:2017_McLaren_570S_Coup%C3%A9_in_Volcano_Yellow,_rear_right.jpg) |
+| d1134 | Cupé de 2018 · 1134 | McLaren 720S | 2017 a 2022 | [foto](https://commons.wikimedia.org/wiki/File:2018_McLaren_720S_in_Azores_Orange,_front_right.jpg) |
+| d1135 | Cupé de 2023 · 1135 | McLaren Artura | desde 2022 | [foto](https://commons.wikimedia.org/wiki/File:2023_McLaren_Artura_in_Supernova_Silver,_front_left.jpg) |
+| d1136 | Cupé de 2019 · 1136 | Aston Martin Vantage | desde 2018 | [foto](https://commons.wikimedia.org/wiki/File:2022_Aston_Martin_Vantage_Coup%C3%A9_in_Satin_Lunar_White,_front_right.jpg), [foto](https://commons.wikimedia.org/wiki/File:2022_Aston_Martin_Vantage_Coup%C3%A9_in_Satin_Lunar_White,_rear_left.jpg) |
+| d1137 | Cupé de 2017 · 1137 | Aston Martin DB11 | 2017 a 2023 | [foto](https://commons.wikimedia.org/wiki/File:2017_Aston_Martin_DB11_V12_coup%C3%A9,_Lightning_Silver,_front_right.jpg), [foto](https://commons.wikimedia.org/wiki/File:2017_Aston_Martin_DB11,_rear_left_East_Hampton.jpg) |
+| d1138 | Camioneta de 2021 · 1138 | Aston Martin DBX | desde 2020 | [foto](https://commons.wikimedia.org/wiki/File:2021_Aston_Martin_DBX_in_Midnight_Blue,_front_left.jpg), [foto](https://commons.wikimedia.org/wiki/File:2021_Aston_Martin_DBX_in_Midnight_Blue,_rear_left.jpg) |
+| d1139 | Cupé de 2019 · 1139 | Bentley Continental GT | desde 2018 | [foto](https://commons.wikimedia.org/wiki/File:2019_Bentley_Continental_GT_V8_Automatic_4.0_Front.jpg), [foto](https://commons.wikimedia.org/wiki/File:2019_Bentley_Continental_GT_V8_Automatic_4.0_Rear.jpg) |
+| d1140 | Camioneta de 2017 · 1140 | Bentley Bentayga | desde 2016 | [foto](https://commons.wikimedia.org/wiki/File:2016_Bentley_Bentayga_W12_Automatic_6.0_Front.jpg), [foto](https://commons.wikimedia.org/wiki/File:2016_Bentley_Bentayga_W12_Automatic_6.0_Rear.jpg) |
+| d1141 | Sedán de 2021 · 1141 | Rolls-Royce Ghost | desde 2021 | [foto](https://commons.wikimedia.org/wiki/File:2022_Rolls-Royce_Ghost_front.jpg), [foto](https://commons.wikimedia.org/wiki/File:2022_Rolls-Royce_Ghost_rear.jpg) |
+| d1142 | Sedán de 2018 · 1142 | Rolls-Royce Phantom | desde 2018 | [foto](https://commons.wikimedia.org/wiki/File:2018_Rolls-Royce_Phantom_in_Silver_with_Black_roof,_front_right.jpg) |
+| d1143 | Camioneta de 2019 · 1143 | Rolls-Royce Cullinan | desde 2018 | [foto](https://commons.wikimedia.org/wiki/File:2019_Rolls-Royce_Cullinan_in_Arctic_White,_front_left.jpg), [foto](https://commons.wikimedia.org/wiki/File:2019_Rolls-Royce_Cullinan_in_Arctic_White,_rear_right.jpg) |
+| d1144 | Sedán de 2021 · 1144 | Tesla Model S | desde 2012 | [foto](https://commons.wikimedia.org/wiki/File:2021_Tesla_Model_S_P2_Long_Range_front_right_view.jpg), [foto](https://commons.wikimedia.org/wiki/File:2017_Tesla_Model_S_75D_Rear.jpg) |
+| d1145 | Camioneta de 2024 · 1145 | Tesla Cybertruck | desde 2024 | [foto](https://commons.wikimedia.org/wiki/File:2024_Tesla_Cybertruck,_front_left,_07-27-2024.jpg), [foto](https://commons.wikimedia.org/wiki/File:2024_Tesla_Cybertruck,_rear_left,_07-27-2024.jpg) |
+| d1146 | Convertible de 2024 · 1146 | MG Cyberster | desde 2024 | [foto](https://commons.wikimedia.org/wiki/File:2024_MG_Cyberster_Rear.jpg) |
+| d1147 | Sedán de 2023 · 1147 | BYD Seal | desde 2023 | [foto](https://commons.wikimedia.org/wiki/File:2025_BYD_Seal_in_Shark_Grey,_front_left,_06-08-2025.jpg), [foto](https://commons.wikimedia.org/wiki/File:2023_BYD_Seal_rear.jpg) |
+| d1148 | Camioneta de 2021 · 1148 | Ford Bronco | desde 2021 | [foto](https://commons.wikimedia.org/wiki/File:2021_Ford_Bronco_Outer_Banks_4-dr_in_Area_51,_front_right.jpg), [foto](https://commons.wikimedia.org/wiki/File:2021_Ford_Bronco_Outer_Banks_4-dr_in_Area_51,_rear_right.jpg) |
+| d1149 | Cupé de 2020 · 1149 | Chevrolet Corvette C8 Stingray | desde 2020 | [foto](https://commons.wikimedia.org/wiki/File:2021_Chevrolet_Corvette_Stingray,_front_right,_08-30-2026.jpg), [foto](https://commons.wikimedia.org/wiki/File:2023_Chevrolet_Corvette_Stingray,_rear_left,_05-26-2024.jpg) |
+| d1150 | Sedán de 2017 · 1150 | Mercedes-Benz Clase E W213 | 2017 a 2023 | [foto](https://commons.wikimedia.org/wiki/File:2018_Mercedes-Benz_E_200_front.jpg), [foto](https://commons.wikimedia.org/wiki/File:2018_Mercedes-Benz_E_200_rear.jpg) |
+| d1151 | Sedán de 2021 · 1151 | Mercedes-Benz Clase S W223 | desde 2021 | [foto](https://commons.wikimedia.org/wiki/File:Mercedes-Benz_W223_S_500_4MATIC_Black_%281%29.jpg), [foto](https://commons.wikimedia.org/wiki/File:Mercedes-Benz_W223_S_500_4MATIC_Black_%283%29.jpg) |
+| d1152 | Sedán de 2017 · 1152 | BMW Serie 5 (G30) | 2017 a 2023 | [foto](https://commons.wikimedia.org/wiki/File:2018_BMW_520d_xDrive_M_Sport_Automatic_2.0_Front.jpg), [foto](https://commons.wikimedia.org/wiki/File:2018_BMW_520d_xDrive_M_Sport_Automatic_2.0_Rear.jpg) |
+| d1153 | Sedán de 2017 · 1153 | Alfa Romeo Giulia | desde 2017 | [foto](https://commons.wikimedia.org/wiki/File:2018_Alfa_Romeo_Giulia_Speciale_TD_Automatic_2.1_Front.jpg), [foto](https://commons.wikimedia.org/wiki/File:2018_Alfa_Romeo_Giulia_Speciale_TD_Automatic_2.1_Rear.jpg) |
+| d1154 | Sedán de 2016 · 1154 | Audi A4 B9 | 2016 a 2024 | [foto](https://commons.wikimedia.org/wiki/File:2020_Audi_A4_S_Line_35_TDi_S-A_facelift_2.0_Front.jpg), [foto](https://commons.wikimedia.org/wiki/File:2020_Audi_A4_S_Line_35_TDi_S-A_2.0_facelift_Rear.jpg) |
+| d1155 | Camioneta de 2022 · 1155 | Chevrolet Captiva | desde 2022 (hermana de la Baojun 530) | [foto](https://commons.wikimedia.org/wiki/File:2019_Chevrolet_Captiva_Premier.jpg), [foto](https://commons.wikimedia.org/wiki/File:2019_Chevrolet_Captiva_Premier_%28Rear%29.jpg) |
+| d1156 | Camioneta de 2019 · 1156 | Chevrolet Blazer | desde 2019 | [foto](https://commons.wikimedia.org/wiki/File:2020_Chevrolet_Blazer_2LT,_front_6.2.22.jpg), [foto](https://commons.wikimedia.org/wiki/File:2020_Chevrolet_Blazer_2LT,_rear_6.2.22.jpg) |
+| d1157 | Camioneta de 2011 · 1157 | Jeep Grand Cherokee | 2011 a 2021 | [foto](https://commons.wikimedia.org/wiki/File:2016_Jeep_Grand_Cherokee_WK2.jpg), [foto](https://commons.wikimedia.org/wiki/File:Worth_Avenue_Jeep_Grand_Cherokee_WK2_Palm_Beach_FL-1.jpg) |
+| d1158 | Camioneta de 2018 · 1158 | Volkswagen Tiguan | 2018 a 2024 | [foto](https://commons.wikimedia.org/wiki/File:2018_Volkswagen_Tiguan_Allspace_SE_NAV_TD_2.0_Front.jpg), [foto](https://commons.wikimedia.org/wiki/File:2018_Volkswagen_Tiguan_Allspace_SE_NAV_TD_2.0_Rear.jpg) |
+| d1159 | Pickup de 2021 · 1159 | RAM 700 | desde 2021 (hermana de la Fiat Strada) | [foto](https://commons.wikimedia.org/wiki/File:Ram_700_Big_Horn_1.4_CD_2021.jpg), [foto](https://commons.wikimedia.org/wiki/File:RAM_700_003.jpg) |
+| d1160 | Convertible de 2016 · 1160 | Mazda MX-5 (ND) | desde 2016 | [foto](https://commons.wikimedia.org/wiki/File:2016_Mazda_MX-5_Sport_NAV_1.5_Front.jpg), [foto](https://commons.wikimedia.org/wiki/File:2016_Mazda_MX-5_Sport_NAV_1.5_Rear.jpg) |
+| d1161 | Sedán de 2003 · 1161 | SEAT Córdoba | 2003 a 2009 | [foto](https://commons.wikimedia.org/wiki/File:SEAT_C%C3%B3rdoba_6L_185823.jpg), [foto](https://commons.wikimedia.org/wiki/File:SEAT_Cordoba_6L_rear.jpg) |
+| d1162 | Cupé de 2012 · 1162 | Volkswagen Beetle | 2012 a 2019 | [foto](https://commons.wikimedia.org/wiki/File:2018_Volkswagen_Beetle_Design_TSi_BlueMotion_S-A_1.2_Front.jpg), [foto](https://commons.wikimedia.org/wiki/File:2018_Volkswagen_Beetle_Design_TSi_BlueMotion_S-A_1.2_Rear.jpg) |
+| d1163 | Sedán de 2017 · 1163 | Dodge Neon | 2017 a 2020 (hermano del Fiat Tipo) | [foto](https://commons.wikimedia.org/wiki/File:Dodge_Neon_2018_1.6_16V_SXT_Automatic_AT6.jpg), [foto](https://commons.wikimedia.org/wiki/File:Fiat_Tipo_Sedan_F.jpg) |
+| d1164 | Camioneta de 2022 · 1164 | Land Rover Range Rover | desde 2022 | [foto](https://commons.wikimedia.org/wiki/File:2022_Range_Rover_2.jpg), [foto](https://commons.wikimedia.org/wiki/File:Range_Rover_L460_Autobiography_L_Batumi_Gold_02.jpg) |
+| d1165 | Auto de cinco puertas de 2011 · 1165 | Fiat Uno | 2011 a 2021 | [foto](https://commons.wikimedia.org/wiki/File:2011_Fiat_Uno_Way_1.4.jpg), [foto](https://commons.wikimedia.org/wiki/File:Fiat_Uno_Way_Plus_2017.jpg) |
+| d1166 | Auto de cinco puertas de 2012 · 1166 | Fiat Palio | 2012 a 2017 | [foto](https://commons.wikimedia.org/wiki/File:Fiat_Palio_1.4_Attractive_2016_%2838906831460%29.jpg), [foto](https://commons.wikimedia.org/wiki/File:Fiat_Palio_Sporting_-_Second_generation_%28326%29_backview.JPG) |
+| d1167 | Camioneta de 2010 · 1167 | Chevrolet Equinox | 2010 a 2017 | [foto](https://commons.wikimedia.org/wiki/File:2014_Chevrolet_Equinox_1LT_in_White_Diamond_Clearcoat,_Front_Left,_07-30-2023.jpg) |
+| d1168 | Camioneta de 2009 · 1168 | Renault Koleos | 2009 a 2016 | [foto](https://commons.wikimedia.org/wiki/File:RENAULT_KOLEOS_2012_JAPAN_01.JPG), [foto](https://commons.wikimedia.org/wiki/File:2008_Renault_Koleos_%28H45%29_Dynamique_dCi_4WD_wagon_%282008-10-09%29_02.jpg) |
+| d1169 | Sedán de 2016 · 1169 | Nissan Maxima | 2016 a 2023 | [foto](https://commons.wikimedia.org/wiki/File:2016_Nissan_Maxima_SL,_Front_Right,_06-21-2020.jpg), [foto](https://commons.wikimedia.org/wiki/File:2016_Nissan_Maxima_SL,_Rear_Right,_06-21-2020.jpg) |
+| d1170 | Camioneta de 2004 · 1170 | Ford EcoSport | 2004 a 2012 | [foto](https://commons.wikimedia.org/wiki/File:2011_Ford_EcoSport_2.0_MY10_XLT_4x2_%28facelift;_front%29.jpg) |
+| d1171 | Sedán de 2016 · 1171 | Mazda 2 sedán | desde 2016 | [foto](https://commons.wikimedia.org/wiki/File:2021_Mazda_2_Sedan_1.3_SP.jpg), [foto](https://commons.wikimedia.org/wiki/File:2019_Mazda_2_Sedan_1.5_Skyactiv-G_%281%29.jpg) |
+| d1172 | Sedán de 2019 · 1172 | Mercedes-Benz Clase A sedán | desde 2019 | [foto](https://commons.wikimedia.org/wiki/File:2022_Mercedes-Benz_A_220_4Matic_Sedan_in_Denim_Blue_Metallic,_Front_Right,_06-29-2023.jpg), [foto](https://commons.wikimedia.org/wiki/File:2022_Mercedes-Benz_A_220_4Matic_Sedan_in_Denim_Blue_Metallic,_Rear_Right,_06-29-2023.jpg) |
+| d1173 | Sedán de 2022 · 1173 | BMW Serie 4 Gran Coupé | desde 2022 | [foto](https://commons.wikimedia.org/wiki/File:BMW_430i_Gran_Coupe_%28G26%29_Washington_DC_Metro_Area,_USA.jpg), [foto](https://commons.wikimedia.org/wiki/File:BMW_420i_Gran_Coup%C3%A9_%28G26,_2025%29_%2854520069245%29.jpg) |
+| d1174 | Camioneta de 2008 · 1174 | Toyota Land Cruiser 200 | 2008 a 2021 | [foto](https://commons.wikimedia.org/wiki/File:2018_Toyota_Land_Cruiser_200_4.5_VX_in_White_Pearl_Crystal_Shine,_front_right.jpg), [foto](https://commons.wikimedia.org/wiki/File:Toyota_Land_Cruiser_200_4.5_VX_V8_Black_-_rear.jpg) |
+| d1175 | Auto de cinco puertas de 2018 · 1175 | Hyundai Accent hatchback | desde 2018 | [foto](https://commons.wikimedia.org/wiki/File:Hyundai_Verna_hatchback_%28YC,_China%29_front_view.jpg), [foto](https://commons.wikimedia.org/wiki/File:Hyundai_Verna_hatchback_%28YC,_China%29_rear_view.jpg) |
 
 ## Autos y camionetas que ya estaban (220)
 
@@ -1362,7 +1449,7 @@ Las fotos sólo se miraron para sacar rasgos (silueta, faros, parrilla, calavera
 | v188 | Cama baja con excavadora | Kenworth C500 con cama baja | 1980 a 2020 |
 | v189 | Tráiler liso de caja larga | Kenworth T660 | 2007 a 2017 |
 
-## Los más vistos en México: qué diseño cubre cada lugar (364 de 399)
+## Los más vistos en México: qué diseño cubre cada lugar (399 de 399)
 
 Listas de Gabriel del 30 de diciembre de 2026 (lugares 1 a 400; el 100 no venía). El orden manda en el tráfico. «falta» se dibuja en una fase siguiente.
 
@@ -1380,12 +1467,12 @@ Listas de Gabriel del 30 de diciembre de 2026 (lugares 1 a 400; el 100 no venía
 | 10 | Nissan Sentra: d002, d009, d010, d011, d012 |
 | 11 | Volkswagen Vento: d109 |
 | 12 | Nissan Tiida: d117, d157 |
-| 13 | Chevrolet Chevy: d016, d044, d045, d369, d714 |
+| 13 | Chevrolet Chevy: d016, d044, d045 |
 | 14 | Mazda 3: d055, d145, d146, d780 |
 | 15 | Mazda CX-30: d191 |
 | 16 | Nissan Kicks: d062, d799 |
 | 17 | Volkswagen Virtus: d110 |
-| 18 | Mazda 2: d054 |
+| 18 | Mazda 2: d054, d1171; Mazda 2 sed: d1171 |
 | 19 | Hyundai Grand i10: d048, d150 |
 | 20 | Toyota Hilux: d214, d700, d701 |
 | 21 | MG 5: d027 |
@@ -1422,11 +1509,11 @@ Listas de Gabriel del 30 de diciembre de 2026 (lugares 1 a 400; el 100 no venía
 | 52 | Mazda CX-5: d074 |
 | 53 | Mazda CX-3: d190 |
 | 54 | Nissan X-Trail: d073, d171, d800 |
-| 55 | Volkswagen Tiguan: d075 |
+| 55 | Volkswagen Tiguan: d075, d1158; Volkswagen Tiguan: d1158 |
 | 56 | Renault Duster: d196 |
 | 57 | Volkswagen Nivus: d167; Volkswagen Taigun: d819 |
 | 58 | Kia Sonet: d813 |
-| 59 | RAM 700: d099 |
+| 59 | RAM 700: d099, d1159; RAM 700: d1159 |
 | 60 | RAM 1200: d839 |
 | 61 | Toyota Tacoma: d215 |
 | 62 | Chevrolet Silverado: d103, d209; Chevrolet Cheyenne: d103, d209, d681, d682 |
@@ -1445,7 +1532,7 @@ Listas de Gabriel del 30 de diciembre de 2026 (lugares 1 a 400; el 100 no venía
 | 75 | Ford Focus: d017, d160 |
 | 76 | Chevrolet Tornado: d208 |
 | 77 | Peugeot Partner: d108; Peugeot Rifter: d821 |
-| 78 | Ford Transit: d219, v52 |
+| 78 | Ford Transit: d219 |
 | 79 | Suzuki Baleno: d822; Suzuki Fronx: d823 |
 | 80 | Toyota Sienna: d204 |
 | 81 | Honda Odyssey: d092 |
@@ -1457,7 +1544,7 @@ Listas de Gabriel del 30 de diciembre de 2026 (lugares 1 a 400; el 100 no venía
 | 87 | Volkswagen Teramont: d166; Volkswagen Cross Sport: d820 |
 | 88 | Ford Escape: d177, d178 |
 | 89 | Ford Explorer: d179, d180, d670 |
-| 90 | Chevrolet Captiva: d173 |
+| 90 | Chevrolet Captiva: d173, d1155; Chevrolet Captiva: d1155 |
 | 91 | Chevrolet Groove: d172 |
 | 92 | MG 3: d828, d829 |
 | 93 | Haval Jolion: d830 |
@@ -1466,7 +1553,7 @@ Listas de Gabriel del 30 de diciembre de 2026 (lugares 1 a 400; el 100 no venía
 | 96 | Mitsubishi Xpander: d814 |
 | 97 | Changan CS55: d831; Changan Alsvin: d837 |
 | 98 | BYD Dolphin Mini: d832; BYD Song: d833, d834 |
-| 99 | Fiat Uno: d627; Fiat Mobi: d838 |
+| 99 | Fiat Uno: d627, d1165; Fiat Uno: d1165; Fiat Mobi: d838 |
 | 101 | Chevrolet Sonic: d057, d840 |
 | 102 | Chevrolet Cruze: d018 |
 | 103 | Chevrolet Matiz: d046 |
@@ -1483,13 +1570,13 @@ Listas de Gabriel del 30 de diciembre de 2026 (lugares 1 a 400; el 100 no venía
 | 114 | Chevrolet Suburban: d175, d263, d664, d665, d666, d667 |
 | 115 | Chevrolet Tahoe: d080 |
 | 116 | Chevrolet Traverse: d844, d845 |
-| 117 | Chevrolet Equinox: d174 |
-| 118 | Chevrolet Blazer: d176, d657, d658, d669 |
+| 117 | Chevrolet Equinox: d174, d1167; Chevrolet Equinox: d1167; Chevrolet Equinox: d174 |
+| 118 | Chevrolet Blazer: d176, d657, d658, d669, d1156; Chevrolet Blazer: d1156 |
 | 119 | Nissan Platina: d115 |
 | 120 | Nissan Aprio: d116 |
 | 121 | Nissan Tsuru II: d120; Nissan Hikari: d554 |
 | 122 | Nissan Lucino: d088 |
-| 123 | Nissan Maxima: d119 |
+| 123 | Nissan Maxima: d119, d1169; Nissan Maxima: d1169 |
 | 124 | Nissan Pathfinder: d170, d671, d802 |
 | 125 | Nissan Murano: d169, d801 |
 | 126 | Nissan Juke: d063 |
@@ -1508,22 +1595,22 @@ Listas de Gabriel del 30 de diciembre de 2026 (lugares 1 a 400; el 100 no venía
 | 139 | Volkswagen CrossFox: d874 |
 | 140 | Volkswagen Lupo: d153 |
 | 141 | Volkswagen SportVan: d875 |
-| 142 | Volkswagen Beetle: d198; Volkswagen New Beetle: d876 |
+| 142 | Volkswagen Beetle: d198, d1162; Volkswagen Beetle: d1162; Volkswagen New Beetle: d876 |
 | 143 | Volkswagen Passat: d111, d565, d753, d754 |
 | 144 | Volkswagen Touareg: d168 |
 | 145 | Volkswagen Amarok: d206 |
 | 146 | Ford Ka: d159 |
 | 147 | Ford Courier: d212 |
-| 148 | Ford EcoSport: d066 |
+| 148 | Ford EcoSport: d066, d1170; Ford EcoSport: d1170 |
 | 149 | Ford Fusion: d131 |
 | 150 | Ford Edge: d181 |
 | 151 | Ford Expedition: d861, d862 |
-| 152 | Ford Mustang: d200, d384, d385, d386, d387, d462, d515, d516, d517, d609, d610 |
+| 152 | Ford Mustang: d200, d384, d385, d386, d387, d462, d515, d516, d517, d609, d610, d1116, d1117 |
 | 153 | Ford Topaz: d133; Ford Ghia: d608 |
 | 154 | Ford Contour: d736; Mystique: d736 |
 | 155 | Ford Windstar: d859; Ford Freestar: d860 |
 | 156 | Dodge Stratus: d732, d733, d734 |
-| 157 | Dodge Neon: d730, d731 |
+| 157 | Dodge Neon: d730, d731, d1163; Dodge Neon: d1163 |
 | 158 | Dodge Atos: d161 |
 | 159 | Dodge i10: d877 |
 | 160 | Dodge Avenger: d878 |
@@ -1544,10 +1631,10 @@ Listas de Gabriel del 30 de diciembre de 2026 (lugares 1 a 400; el 100 no venía
 | 175 | Toyota Sequoia: d901, d904 |
 | 176 | Toyota Tundra: d902, d903 |
 | 177 | Toyota C-HR: d188 |
-| 178 | Hyundai Accent: d803, d804 |
+| 178 | Hyundai Accent: d803, d804, d1175; Hyundai Accent hatchback: d1175 |
 | 179 | Hyundai Elantra: d025, d805 |
 | 180 | Hyundai Sonata: d905, d906, d907 |
-| 181 | Hyundai Santa Fe: d908, d909 |
+| 181 | Hyundai Santa Fe: d908, d909; Hyundai Santa Fe: d909 |
 | 182 | Hyundai Creta Grand: d910 |
 | 183 | Hyundai HB20: d911 |
 | 184 | Kia Soul: d194 |
@@ -1566,7 +1653,7 @@ Listas de Gabriel del 30 de diciembre de 2026 (lugares 1 a 400; el 100 no venía
 | 197 | Renault Sandero: d769; Renault Stepway: d059 |
 | 198 | Renault Clio: d164 |
 | 199 | Renault Meégane: d767 |
-| 200 | Renault Koleos: d941 |
+| 200 | Renault Koleos: d941, d1168; Renault Koleos: d1168 |
 | 201 | Renault Kangoo: d942 |
 | 202 | Renault Oroch: d943 |
 | 203 | Renault Kardian: d944 |
@@ -1574,12 +1661,12 @@ Listas de Gabriel del 30 de diciembre de 2026 (lugares 1 a 400; el 100 no venía
 | 205 | SEAT Toledo: d033 |
 | 206 | SEAT Arona: d945 |
 | 207 | SEAT Ateca: d946 |
-| 208 | SEAT Córdoba: d756 |
+| 208 | SEAT Córdoba: d756, d1161; SEAT Córdoba: d1161 |
 | 209 | Peugeot 206: d762; Peugeot 207: d029, d058; Peugeot 208: d766 |
 | 210 | Peugeot 301: d947 |
 | 211 | Peugeot 2008: d948, d949; Peugeot 3008: d950 |
 | 212 | Peugeot Manager: d951; Peugeot Expert: d952 |
-| 213 | Fiat Palio: d953; Fiat Strada: d954 |
+| 213 | Fiat Palio: d953, d1166; Fiat Palio: d1166; Fiat Strada: d954 |
 | 214 | Fiat 500: d049, d333 |
 | 215 | Fiat Argo: d955; Fiat Cronos: d956 |
 | 216 | Fiat Ducato: d957 |
@@ -1589,7 +1676,7 @@ Listas de Gabriel del 30 de diciembre de 2026 (lugares 1 a 400; el 100 no venía
 | 220 | Mitsubishi Montero: d924; Mitsubishi Montero Sport: d925 |
 | 221 | Jeep Patriot: d894 |
 | 222 | Jeep Liberty: d895, d896 |
-| 223 | Jeep Grand Cherokee: d078 |
+| 223 | Jeep Grand Cherokee: d078, d1157; Jeep Grand Cherokee: d1157 |
 | 224 | Jeep Wrangler: d077, d648 |
 | 225 | GMC Sierra: d846, d847 |
 | 226 | GMC Terrain: d848, d849 |
@@ -1599,14 +1686,14 @@ Listas de Gabriel del 30 de diciembre de 2026 (lugares 1 a 400; el 100 no venía
 | 230 | Buick Envision: d855 |
 | 231 | Buick Verano: d856; Buick Regal: d534, d857 |
 | 232 | Mercedes-Benz Clase C: d022, d748 |
-| 233 | Mercedes-Benz Clase A: d962 |
+| 233 | Mercedes-Benz Clase A: d962, d1172; Mercedes-Benz Clase A sed: d1172 |
 | 234 | Mercedes-Benz GLA: d963; Mercedes-Benz GLC: d964 |
 | 235 | Mercedes-Benz Sprinter: d107 |
 | 236 | BMW Serie 3: d003, d021, d750, d751 |
 | 237 | BMW Serie 1: d965, d966 |
-| 238 | BMW X1: d967; BMW X3: d968; BMW X5: d969, d970 |
+| 238 | BMW X1: d967; BMW X3: d968; BMW X5: d969, d970, d1104 |
 | 239 | Audi A3: d971, d972 |
-| 240 | Audi A4: d752 |
+| 240 | Audi A4: d752, d1154; Audi A4 B9: d1154 |
 | 241 | Audi Q3: d973, d974; Audi Q5: d975 |
 | 242 | MINI Cooper: d050 |
 | 243 | Volvo XC40: d976; Volvo XC60: d977, d978 |
@@ -1656,7 +1743,7 @@ Listas de Gabriel del 30 de diciembre de 2026 (lugares 1 a 400; el 100 no venía
 | 287 | Dodge o Chrysler Spirit: d596; Dodge o Chrysler Shadow: d595 |
 | 288 | Volkswagen Golf A2: d040; Volkswagen Golf A3: d155; Volkswagen Golf A4: d041; Volkswagen Golf GTI A7: d042 |
 | 289 | Nissan Ichi Van: d716, d981 |
-| 290 | Nissan o DatsunD21 o Estaquitas: d671, d698 |
+| 290 | Nissan o Datsun  D21 o Estaquitas: d698 |
 | 291 | Toyota Celica: d573; Toyota Paseo: d936 |
 | 292 | Honda CR-X: d937; Honda Civic del Sol: d938 |
 | 293 | Suzuki Samurai: d673; Suzuki Sidekick: d672 |
@@ -1667,11 +1754,11 @@ Listas de Gabriel del 30 de diciembre de 2026 (lugares 1 a 400; el 100 no venía
 | 298 | MINI Countryman: d979 |
 | 299 | Cupra Formentor: d960 |
 | 300 | Cupra León: d961 |
-| 301 | Chevrolet Camaro: d199, d389, d390, d468, d518, d519, d613 |
-| 302 | Chevrolet Corvette: d406, d459, d461, d619 |
+| 301 | Chevrolet Camaro: d199, d389, d390, d468, d518, d519, d613, d1118 |
+| 302 | Chevrolet Corvette: d406, d459, d461, d619, d1119, d1149; Chevrolet Corvette C8: d1149 |
 | 303 | Dodge Challenger: d087, d512 |
 | 304 | Dodge Charger: d019 |
-| 305 | Ford Bronco: d653, d661; Ford Bronco: d182 |
+| 305 | Ford Bronco: d653, d661; Ford Bronco: d182, d1148 |
 | 306 | Ford F-150 Raptor: d1018; Ford Ranger Raptor: d1019 |
 | 307 | RAM 1500 TRX: d1020; RAM 1500 Rebel: d1021 |
 | 308 | Volkswagen Golf GTI: d042; Volkswagen Jetta GLI: d1022 |
@@ -1680,14 +1767,14 @@ Listas de Gabriel del 30 de diciembre de 2026 (lugares 1 a 400; el 100 no venía
 | 311 | Volkswagen Hormiga: d1023 |
 | 312 | Nissan Hikari: d554 |
 | 313 | Nissan 350Z: d1024; Nissan 370Z: d1025 |
-| 314 | Mazda MX-5: d090 |
+| 314 | Mazda MX-5: d090, d1160; Mazda MX-5 .ND: d1160 |
 | 315 | Toyota Supra: d1026 |
-| 316 | Toyota Land Cruiser: d652; Toyota Land Cruiser Prado: d1028, d1029 |
+| 316 | Toyota Land Cruiser: d652, d1174; Toyota Land Cruiser 200: d1174; Toyota Land Cruiser Prado: d1028, d1029 |
 | 317 | Honda Civic Type R: d1030, d1031 |
 | 318 | Chevrolet Cavalier Z24: d618 |
 | 319 | Ford Maverick: d501, d514 |
 | 320 | Super Bee: d510; Valiant Duster: d510 |
-| 321 | Phantom: d615, d617; Chrysler LeBaron: d499, d593, d617, d636 |
+| 321 | Dodge Daytona o ChryslerPhantom: d615, d617; Chrysler LeBaron: d499, d593, d617, d636 |
 | 322 | Chrysler New Yorker: d480, d594, d597 |
 | 323 | Renault 5: d541, d624 |
 | 324 | Ford Econoline: d220, d712, d723 |
@@ -1698,13 +1785,13 @@ Listas de Gabriel del 30 de diciembre de 2026 (lugares 1 a 400; el 100 no venía
 | 329 | Volkswagen Golf R: d1039 |
 | 330 | MINI John Cooper Works: d1040 |
 | 331 | Mercedes-Benz Clase G: d1041 |
-| 332 | Mercedes-Benz Clase E: d749 |
-| 333 | Mercedes-Benz Clase S: d577 |
+| 332 | Mercedes-Benz Clase E: d749, d1150; Mercedes-Benz Clase E W213: d1150 |
+| 333 | Mercedes-Benz Clase S: d577, d1151; Mercedes-Benz Clase S W223: d1151 |
 | 334 | Mercedes-Benz CLA: d1042 |
 | 335 | Mercedes-Benz GLE: d1043; Mercedes-Benz GLS: d1044 |
-| 336 | BMW Serie 4: d1045 |
-| 337 | BMW Serie 5: d020; BMW Serie 7: d1046, d1047 |
-| 338 | BMW X4: d081; BMW X6: d1048 |
+| 336 | BMW Serie 4: d1045, d1173; BMW Serie 4 Gran: d1173 |
+| 337 | BMW Serie 5: d020, d1152; BMW Serie 5 .G30: d1152; BMW Serie 7: d1046, d1047; BMW Serie 7: d1047 |
+| 338 | BMW X4: d081; BMW X6: d1048, d1105 |
 | 339 | BMW X7: d1049 |
 | 340 | Audi A5: d1050; Audi A7: d1051 |
 | 341 | Audi A6: d1052; Audi A8: d1053 |
@@ -1712,7 +1799,7 @@ Listas de Gabriel del 30 de diciembre de 2026 (lugares 1 a 400; el 100 no venía
 | 343 | Porsche Cayenne: d1056 |
 | 344 | Porsche Macan: d1057 |
 | 345 | Porsche Panamera: d1058 |
-| 346 | Land Rover Range Rover: d1059 |
+| 346 | Land Rover Range Rover: d1059, d1164; Land Rover Range Rover: d1164 |
 | 347 | Land Rover Range Rover Evoque: d1060; Land Rover Range Rover Velar: d1061 |
 | 348 | Land Rover Defender: d1062 |
 | 349 | Lexus RX: d1063; Lexus NX: d1064 |
@@ -1725,48 +1812,48 @@ Listas de Gabriel del 30 de diciembre de 2026 (lugares 1 a 400; el 100 no venía
 | 356 | Lincoln Navigator: d865 |
 | 357 | Lincoln Aviator: d1075; Lincoln Nautilus: d1076 |
 | 358 | Cadillac XT5: d1077; Cadillac XT6: d1078 |
-| 359 | Cadillac CT5: d1079; Cadillac CTS: d1080 |
+| 359 | Cadillac CT5: d1079, d1121; Cadillac CTS: d1080, d1120 |
 | 360 | Jaguar F-Pace: d1081; Jaguar E-Pace: d1082 |
-| 361 | Alfa Romeo Giulia: d435, d453; Alfa Romeo Stelvio: d1083 |
+| 361 | Alfa Romeo Giulia: d435, d453, d1153; Alfa Romeo Giulia: d1153; Alfa Romeo Stelvio: d1083 |
 | 362 | Maserati Levante: d1084 |
 | 363 | Maserati Ghibli: d1085; Maserati Quattroporte: d1086 |
 | 364 | Genesis GV70: d1087; Genesis GV80: d1088 |
 | 365 | Tesla Model 3: d028; Tesla Model Y: d082 |
-| 366 | Porsche 911 Carrera: **falta**; Porsche 911 Turbo: **falta**; Porsche 911 GT3: **falta** |
-| 367 | Porsche 718 Cayman: **falta**; Porsche 718 Boxster: **falta** |
-| 368 | Porsche Taycan: **falta** |
-| 369 | Audi TT: **falta** |
-| 370 | Audi R8: **falta** |
-| 371 | Audi RS 3: **falta**; Audi RS 5: **falta**; Audi RS 6: **falta** |
-| 372 | BMW M2: **falta**; BMW M3: **falta**; BMW M4: **falta** |
-| 373 | BMW M5: **falta**; BMW X5 M: **falta**; BMW X6 M: **falta** |
-| 374 | BMW Z4: **falta** |
-| 375 | Mercedes-AMG C 63: **falta**; Mercedes-AMG E 63: **falta** |
-| 376 | Mercedes-AMG GT: **falta** |
-| 377 | Nissan GT-R: **falta** |
-| 378 | Toyota GR Yaris: **falta** |
-| 379 | Jaguar F-Type: **falta** |
-| 380 | Lotus Emira: **falta**; Lotus Elise: **falta** |
-| 381 | Dodge Viper: **falta** |
-| 382 | Ford Mustang Shelby GT350: **falta**; Ford Mustang Shelby GT500: **falta** |
-| 383 | Chevrolet Camaro ZL1: **falta**; Chevrolet Corvette Z06: **falta** |
-| 384 | Cadillac CTS-V: **falta**; Cadillac CT5-V: **falta** |
-| 385 | Lamborghini Urus: **falta** |
-| 386 | Lamborghini Huracán: **falta** |
-| 387 | Lamborghini Aventador: **falta**; Lamborghini Revuelto: **falta** |
-| 388 | Ferrari 488: **falta**; Ferrari F8: **falta** |
-| 389 | Ferrari Roma: **falta**; Ferrari Portofino: **falta** |
-| 390 | Ferrari 296: **falta**; Ferrari SF90: **falta** |
-| 391 | Ferrari Purosangue: **falta** |
-| 392 | McLaren 570S: **falta**; McLaren 720S: **falta**; McLaren Artura: **falta** |
-| 393 | Aston Martin Vantage: **falta**; Aston Martin DB11: **falta**; Aston Martin DBX: **falta** |
-| 394 | Bentley Continental GT: **falta** |
-| 395 | Bentley Bentayga: **falta** |
-| 396 | Rolls-Royce Ghost: **falta**; Rolls-Royce Phantom: **falta** |
-| 397 | Rolls-Royce Cullinan: **falta** |
-| 398 | Tesla Model S: **falta**; Tesla Cybertruck: **falta** |
-| 399 | MG Cyberster: **falta** |
-| 400 | BYD Seal: **falta** |
+| 366 | Porsche 911 Carrera: d1089; Porsche 911 Turbo: d1090; Porsche 911 GT3: d1091 |
+| 367 | Porsche 718 Cayman: d1092; Porsche 718 Boxster: d1093 |
+| 368 | Porsche Taycan: d1094 |
+| 369 | Audi TT: d1095 |
+| 370 | Audi R8: d1096 |
+| 371 | Audi RS 3: d1097; Audi RS 5: d1098; Audi RS 6: d1099 |
+| 372 | BMW M2: d1100; BMW M3: d1101; BMW M4: d1102 |
+| 373 | BMW M5: d1103; BMW X5 M: d1104; BMW X6 M: d1105 |
+| 374 | BMW Z4: d1106 |
+| 375 | Mercedes-AMG C 63: d1107; Mercedes-AMG E 63: d1108 |
+| 376 | Mercedes-AMG GT: d1109 |
+| 377 | Nissan GT-R: d1110 |
+| 378 | Toyota GR Yaris: d1111 |
+| 379 | Jaguar F-Type: d1112 |
+| 380 | Lotus Emira: d1113; Lotus Elise: d1114 |
+| 381 | Dodge Viper: d1115 |
+| 382 | Ford Mustang Shelby GT350: d1116; Ford Mustang Shelby GT500: d1117 |
+| 383 | Chevrolet Camaro ZL1: d1118; Chevrolet Corvette Z06: d1119 |
+| 384 | Cadillac CTS-V: d1120; Cadillac CT5-V: d1121 |
+| 385 | Lamborghini Urus: d1122 |
+| 386 | Lamborghini Huracán: d1123 |
+| 387 | Lamborghini Aventador: d1124; Lamborghini Revuelto: d1125 |
+| 388 | Ferrari 488: d1126; Ferrari F8: d1127 |
+| 389 | Ferrari Roma: d1128; Ferrari Portofino: d1129 |
+| 390 | Ferrari 296: d1130; Ferrari SF90: d1131 |
+| 391 | Ferrari Purosangue: d1132 |
+| 392 | McLaren 570S: d1133; McLaren 720S: d1134; McLaren Artura: d1135 |
+| 393 | Aston Martin Vantage: d1136; Aston Martin DB11: d1137; Aston Martin DBX: d1138 |
+| 394 | Bentley Continental GT: d1139 |
+| 395 | Bentley Bentayga: d1140 |
+| 396 | Rolls-Royce Ghost: d1141; Rolls-Royce Phantom: d1142 |
+| 397 | Rolls-Royce Cullinan: d1143 |
+| 398 | Tesla Model S: d1144; Tesla Cybertruck: d1145 |
+| 399 | MG Cyberster: d1146 |
+| 400 | BYD Seal: d1147 |
 
 ## Clásicos que se quitaron por parecerse a otro (34)
 

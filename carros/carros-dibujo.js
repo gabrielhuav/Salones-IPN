@@ -44,7 +44,7 @@ export function geometriasDeCarro(nombre, fino = true) {
   for (let i = 1; i < est.length; i++) for (let k = 1; k < nk; k++) { const frente = est[i][0] > 0 && Math.max(est[i][1], est[i - 1][1]) < F.esquina + .02; par(P, [filas[i - 1][k - 1], filas[i][k - 1], filas[i][k], filas[i - 1][k]], k >= kc && !(frente && k === kc) && taxi ? tonoAlto : tonoBajo); }
   const xBorde = z => { const v = z > 0 ? 1 : -1, K = v > 0 ? F : B; return punto(v, K.deZ(Math.abs(z)), arriba(z), fino ? -hombro * .8 : 0)[0]; };
   // Cofre y cajuela, con algo de comba.
-  const curvaR = mezclar(.14, .03, c), esquinaP = cp - .2 * (1 - .7 * c), hueco = /hatch|suv|van/.test(tipo), esquinaR = cb + (hueco ? DR * .62 : .07), us = e.franjas ? [0, .1, .34, .85, 1] : fino ? [0, .5, .85, 1] : [0, 1], comba = mezclar(.045, .018, c);
+  const curvaR = mezclar(.14, .03, c), esquinaP = cp - .2 * (1 - .7 * c), hueco = /hatch|suv|van/.test(tipo), esquinaR = cb + (hueco ? DR * .62 : .07), us = e.franjas ? (fino || !e.rasgos ? [0, .1, .34, .85, 1] : [0, .1, .34, 1]) : fino ? [0, .5, .85, 1] : [0, 1], comba = mezclar(.045, .018, c);
   const tapa = (i, u) => { const [x, y, z] = filas[i][nk - 1], w = Math.max(0, 1 - u * u); return [x * u, y + comba * w * Math.min(1, x / (A * .7)), z]; };
   for (let i = 1; i < est.length; i++) { const zm = (est[i][2] + est[i - 1][2]) / 2; if (e.caja && zm > e.caja[0] && zm < e.caja[1]) continue;
     if (zm < esquinaP - .3 && zm > esquinaR + .1) continue;
