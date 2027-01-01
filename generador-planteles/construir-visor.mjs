@@ -17,10 +17,12 @@ export const VISOR_AUTONOMO = path.join(aqui, 'Visor_planteles_autonomo.html');
 
 export async function construirVisor({escribir = true} = {}) {
   const planteles = JSON.parse(await leer('planteles.json'));
-  const maquetas = {}, zonas = {};
+  const maquetas = {}, zonas = {}, escuelas = {};
   for (const slug of Object.keys(planteles)) {
     maquetas[slug] = JSON.parse(await fs.readFile(path.join(raiz, `campus-${slug}`, 'maqueta.json'), 'utf8'));
     zonas[slug] = await zonasVisor(maquetas[slug]);
+    const detalle = maquetas[slug].entorno?.escuelaDetallada;
+    if (detalle) escuelas[slug] = JSON.parse(await fs.readFile(path.join(raiz, `campus-${slug}`, detalle.archivo), 'utf8'));
   }
   const exportador = (await leer('../campus-escom/vendor/GLTFExporter.js')).replace("'./TextureUtils.js'", "'texture-utils'");
   if (exportador.includes("'./TextureUtils.js'")) throw new Error('GLTFExporter conserva una importación relativa');
@@ -51,7 +53,8 @@ export async function construirVisor({escribir = true} = {}) {
     .replace(/\s*<!--[^>]*visor autónomo[^>]*-->\s*<script data-solo-servido>[\s\S]*?<\/script>/, () => '')
     .replace(/<script type="importmap">[\s\S]*?<\/script>/, () => `<script type="importmap">${JSON.stringify({imports})}</script>`)
     .replace('<script type="module" src="generador.js"></script>',
-      () => `<script>window.TEXTURAS_EMBEBIDAS=${JSON.stringify(texturas)};</script>\n<script>window.PLANTELES_EMBEBIDOS=${datos};</script>\n<script type="module">${generador}</script>`)
+      // ESCUELAS_EMBEBIDAS va en su propia etiqueta: sitio-web/construir.mjs la cambia por la dirección del archivo.
+      () => `<script>window.TEXTURAS_EMBEBIDAS=${JSON.stringify(texturas)};</script>\n<script>window.ESCUELAS_EMBEBIDAS=${JSON.stringify(escuelas).replaceAll('<', '\\u003c')};</script>\n<script>window.PLANTELES_EMBEBIDOS=${datos};</script>\n<script type="module">${generador}</script>`)
     .replace('<title>Generador de maquetas · Salones IPN</title>', () => '<title>Maquetas de planteles · Salones IPN</title>');
   for (const [prueba, mensaje] of [
     [html.includes('data-solo-servido'), 'el redireccionamiento sigue en el visor autónomo'],

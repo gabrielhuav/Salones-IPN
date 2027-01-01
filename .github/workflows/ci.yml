@@ -21,6 +21,8 @@ jobs:
       - run: node verificar-campus-escom.mjs
       - run: node verificar-campus-upiih.mjs
       - run: node verificar-planteles-ipn.mjs
+      # Sólo avisa si ESCOM cambió y falta pasarla al mapa completo de Zacatenco.
+      - run: node campus-zacatenco/generar-escom-3d.mjs --comprobar
       - run: node campus-zacatenco/generar-rutas.mjs --comprobar
       - run: node campus-zacatenco/verificar-rutas.mjs
       - run: node generador-planteles/verificar-zonas-visor.mjs --autonomo

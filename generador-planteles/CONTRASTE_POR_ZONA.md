@@ -1166,7 +1166,7 @@ Cada fila conserva la numeración del registro original. Se cuentan los centros 
 | Z14 | — | 28 | 17 |
 | Z15 | edificio-8, esiqie, osm-way-293884330, osm-way-293884332 | 47 | 75 |
 | Z16 | esit, osm-way-293805764, osm-way-526032465, osm-way-526032466, osm-way-536755942, osm-way-537368352 | 42 | 70 |
-| Z17 | escom, osm-way-1088051110 | 36 | 271 |
+| Z17 | escom | 10 | 329 |
 | Z18 | osm-way-424472061 | 18 | 61 |
 | Z19 | — | 4 | 23 |
 | Z20 | burros, osm-way-1541972845, osm-way-1541972846 | 24 | 0 |
@@ -1174,8 +1174,8 @@ Cada fila conserva la numeración del registro original. Se cuentan los centros 
 | Z22 | — | 41 | 69 |
 | Z23 | edificio-4, edificio-5, edificio-6, osm-way-293884326, osm-way-293884328 | 38 | 10 |
 | Z24 | edificio-z, laboratorios, osm-way-168083467, osm-way-526837148 | 50 | 148 |
-| Z25 | osm-way-293808593, osm-way-293808596, osm-way-293808598, osm-way-753788860, osm-way-1046691114, osm-way-1088051103 | 21 | 441 |
-| Z26 | — | 50 | 0 |
+| Z25 | — | 4 | 603 |
+| Z26 | — | 50 | 9 |
 | Z27 | — | 0 | 176 |
 | Z28 | — | 6 | 0 |
 | Z29 | atletismo, ciclopista | 41 | 0 |
@@ -1183,7 +1183,7 @@ Cada fila conserva la numeración del registro original. Se cuentan los centros 
 | Z31 | — | 38 | 0 |
 | Z32 | edificio-2, edificio-3, osm-way-293884321, osm-way-293884324 | 39 | 0 |
 | Z33 | dae, osm-way-168083468 | 50 | 118 |
-| Z34 | cic, cidetec, cocendi, osm-way-423031207, osm-way-423031208, osm-way-423031209, osm-way-423031210, osm-way-423031211, osm-way-423031212, osm-way-423031213, osm-way-423031214, osm-way-423031215 | 33 | 215 |
+| Z34 | cic, cidetec, cocendi, osm-way-423031207, osm-way-423031208, osm-way-423031209, osm-way-423031210, osm-way-423031211, osm-way-423031212, osm-way-423031213, osm-way-423031214, osm-way-423031215 | 26 | 91 |
 | Z35 | osm-way-1541838613, osm-way-1541838614 | 41 | 294 |
 | Z36 | osm-way-293808588, osm-way-1390572463, osm-way-1390572464, osm-way-1390572465, osm-way-1390572466, osm-way-1390572467, osm-way-1390572468, osm-way-1390572469, osm-way-1390572470, osm-way-1390572472, osm-way-1390572473 | 15 | 272 |
 | Z37 | — | 4 | 0 |
@@ -1200,4 +1200,4 @@ Cada fila conserva la numeración del registro original. Se cuentan los centros 
 | Z48 | cenlex, osm-way-293807822, osm-way-526180015, osm-way-526180017 | 41 | 118 |
 | Z49 | — | 69 | 125 |
 | Z50 | osm-way-293808679 | 58 | 218 |
-| Borde o fuera de las celdas | — | 0 | 1330 |
+| Borde o fuera de las celdas | — | 0 | 1399 |

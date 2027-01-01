@@ -91,7 +91,13 @@ for (const c of m.caminos) {
   });
   fondo.push({tipo:c.tipo==='peatonal'?'andador':'calle',poligono:[...borde(r),...borde(-r).reverse()]});
 }
-for (const e of m.edificios) for (const p of e.poligonos) {
+// Un lugar con varios cuerpos (Gobierno de ESCOM, cuatro alrededor de su patio) se elige por el contorno que los envuelve.
+function envolvente(puntos) {
+  const p=[...puntos].sort((a,b)=>a[0]-b[0]||a[1]-b[1]), cruz=(o,a,b)=>(a[0]-o[0])*(b[1]-o[1])-(a[1]-o[1])*(b[0]-o[0]);
+  const media=l=>{const r=[];for(const q of l){while(r.length>1&&cruz(r.at(-2),r.at(-1),q)<=0)r.pop();r.push(q);}return r.slice(0,-1);};
+  return [...media(p),...media(p.reverse())];
+}
+for (const e of m.edificios) for (const p of e.identificado && e.poligonos.length>1 ? [{exterior:envolvente(e.poligonos.flatMap(q=>q.exterior))}] : e.poligonos) {
   const poligono = p.exterior.map(punto);
   const ref = edificios.find(r=>r.id===e.id);
   if (!ref) { fondo.push({tipo:'edificio',poligono}); continue; }

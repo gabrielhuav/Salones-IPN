@@ -9,12 +9,13 @@
 //   mapas/index.html          portada, hecha de mapas-ipn/index.html con enlaces «<slug>/»
 //   mapas/escom/index.html    Visor_ESCOM_autonomo.html con el aviso fijo, sin casilla y con «volver»
 //   mapas/upiih/, upiit/ y upiip/  Visores propios con regreso y selector de plantel
-//   mapas/modelos/            Maquetas 3D de los croquis
+//   mapas/modelos/            Maquetas 3D de los croquis; el detalle de ESCOM para Zacatenco va aparte y sólo baja al abrir ese plano
 //   mapas/<plantel>/          index.html + mapa.js de cada croquis SVG
 //   mapas/zacatenco/rutas.js  Red peatonal del plano general
 //   mapas/comun/              visor.js, visor.css y ruta-peatonal.js de los croquis SVG
 import fs from 'node:fs/promises';
 import path from 'node:path';
+import crypto from 'node:crypto';
 import {fileURLToPath} from 'node:url';
 
 const aqui = path.dirname(fileURLToPath(import.meta.url));
@@ -31,7 +32,7 @@ export const PLANTELES = [
   {slug: 'upiit', nombre: 'UPIIT Tlaxcala', tipo: 'visor', archivo: 'Visor_UPIIT_autonomo.html'},
   ...Object.entries(generados).map(([slug, {nombre}]) => ({slug, nombre, tipo: 'svg', archivo: 'index.html'})),
 ].map(p => ({...p, carpeta: 'campus-' + p.slug})).sort((a, b) => a.slug.localeCompare(b.slug, 'es'));
-export const ARCHIVOS_ESPERADOS = {'3d': ['index.html'], svg: ['index.html', 'mapa.js'], visor: ['index.html'], modelos: ['index.html']};
+export const ARCHIVOS_ESPERADOS = {'3d': ['index.html'], svg: ['index.html', 'mapa.js'], visor: ['index.html'], modelos: ['escom-detallada.json', 'index.html']};
 
 // Rutas de la copia local que llevan a otro mapa → rutas del sitio publicado (selectores, portada y enlaces 3D).
 const RUTAS_PUBLICADAS = [
@@ -143,6 +144,15 @@ export function publicarModelos(html) {
   return html.replace('<p style="font-size:.8rem;color:#6b665f">', () => '<p style="font-size:.8rem;color:#741d3c;font-weight:650">copyright @gabrielhuav</p><p style="font-size:.8rem;color:#6b665f">');
 }
 
+const ESCUELAS = /<script>window\.ESCUELAS_EMBEBIDAS=(.*?);<\/script>/gs;
+/** Saca del visor el modelo de ESCOM que usa el plano general: pesa más que todas las maquetas y sólo hace falta ahí. */
+export function separarEscuelas(html) {
+  const [e] = [...html.matchAll(ESCUELAS)], datos = JSON.parse(e?.[1] ?? '{}');
+  if (Object.keys(datos).join() !== 'zacatenco') throw Error('El visor de modelos debe traer el detalle de ESCOM para Zacatenco, y sólo ése.');
+  const texto = JSON.stringify(datos.zacatenco), version = crypto.createHash('sha256').update(texto).digest('hex').slice(0, 10);
+  return {html: unaVez(html, ESCUELAS, `<script>window.ESCUELAS_EMBEBIDAS=${JSON.stringify({zacatenco: 'escom-detallada.json?v=' + version})};</script>`, 'el detalle de ESCOM'), texto};
+}
+
 export async function construir(salida = SALIDA_PREDETERMINADA) {
   await fs.rm(salida, {recursive: true, force: true});
   await fs.mkdir(path.join(salida, 'comun'), {recursive: true});
@@ -164,7 +174,9 @@ export async function construir(salida = SALIDA_PREDETERMINADA) {
     }
   }
   await fs.mkdir(path.join(salida, 'modelos'));
-  await escribir(path.join(salida, 'modelos', 'index.html'), publicarModelos(await leer(raiz, 'generador-planteles', 'Visor_planteles_autonomo.html')));
+  const modelos = separarEscuelas(publicarModelos(await leer(raiz, 'generador-planteles', 'Visor_planteles_autonomo.html')));
+  await escribir(path.join(salida, 'modelos', 'index.html'), modelos.html);
+  await escribir(path.join(salida, 'modelos', 'escom-detallada.json'), modelos.texto + '\n');
   return salida;
 }
 

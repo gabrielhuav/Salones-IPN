@@ -31,6 +31,7 @@ const THREE = await import('three');
 const {GLTFExporter} = await import('exporter');
 const {construirMundo} = await import('escena');
 const maqueta = JSON.parse(await fs.readFile(path.join(campus, 'maqueta.json'), 'utf8'));
+if (maqueta.entorno?.escuelaDetallada) maqueta.escuelaDetallada = JSON.parse(await fs.readFile(path.join(campus, maqueta.entorno.escuelaDetallada.archivo), 'utf8'));
 const {xMin, xMax, zMin, zMax, pxPorMetro} = maqueta.unidad.plano;
 
 function crearRenderer(w, h) {

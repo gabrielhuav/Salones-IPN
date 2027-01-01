@@ -6,11 +6,11 @@ La app muestra Zacatenco · Plano general en las vistas Mapa, 2D y 3D, con [ruta
 
 - **Geometría.** Huellas, superficies, caminos y árboles de OpenStreetMap, extracto con base del 2026-12-27. Datos bajo ODbL 1.0, © colaboradores de OpenStreetMap. [Extracto](osm.json) · [Licencia](https://www.openstreetmap.org/copyright).
 - **Identificación.** Diagnóstico de infraestructura del IPN, pp. 9 y 10, directorio institucional y mapas de las ocho escuelas. Las ubicaciones aproximadas se señalan con ≈. Ver [fuentes y límites](FUENTES.md).
-- **Imagen aérea.** Esri World Imagery (Esri, Vantor, Earthstar Geographics, GIS User Community), z17, consulta del 2026-12-27. Se estiman 1883 árboles, las manchas de pasto y pavimento y el tono de 128 azoteas. Son estimaciones. La imagen no se guarda. [Datos derivados](referencia-aerea.json).
+- **Imagen aérea.** Esri World Imagery (Esri, Vantor, Earthstar Geographics, GIS User Community), z17, consulta del 2026-12-27. Se estiman 1833 árboles, las manchas de pasto y pavimento y el tono de 129 azoteas. Son estimaciones. La imagen no se guarda. [Datos derivados](referencia-aerea.json).
 - **Alturas.** Entrepiso estimado de 3.4 m, el mismo que ESCOM. Cada construcción indica de dónde sale su número de niveles.
 - **Georreferencia.** Proyección local equirectangular con origen en 19.5019038, -99.1402073. El plano y el GLB comparten el mismo encuadre. El contraste aéreo permite estimar acabados y vegetación. La precisión de las huellas depende de la cartografía de origen y falta comprobarla en campo.
-- **Cerramiento.** 170 tramos de reja con murete. [Trazos, vanos y límites de la estimación](../campus-zacatenco/FUENTES.md).
-- **Puertas.** 106 accesos con reja abierta, 43 casetas y 149 vigilantes ilustrativos; 18 accesos tienen fuente y el resto es aproximado. [Criterio](../generador-planteles/README.md#rejas-puertas-y-vigilancia).
+- **Cerramiento.** 168 tramos de reja con murete. [Trazos, vanos y límites de la estimación](../campus-zacatenco/FUENTES.md).
+- **Puertas.** 100 accesos con reja abierta, 40 casetas y 141 vigilantes ilustrativos; 17 accesos tienen fuente y el resto es aproximado. [Criterio](../generador-planteles/README.md#rejas-puertas-y-vigilancia).
 - **Transporte.** Trolebús Línea 8 y Metro Politécnico. [Fuentes y límites](../campus-zacatenco/TROLEBUS.md).
 - **Predio.** Unidad Profesional Adolfo López Mateos, según el contorno de OpenStreetMap. Incluye la Zona Escolar, el área central, las instalaciones deportivas y culturales y el sector de ESCOM.
 
@@ -58,7 +58,7 @@ Encuadre: x de -1025 a 930 m y z de -835 a 835 m respecto del origen.
 | `edificio-8` | ESIQIE · Edificio 8 | [way/293804732](https://www.openstreetmap.org/way/293804732) | 4 | ESIQIE · Analogía con los edificios 2 a 5 de ESIME Zacatenco, de la misma planta: planta baja y tres pisos. OSM no da niveles. |
 | `edificio-z` | Edificio Z · ESIME y ESIQIE | [way/293805608](https://www.openstreetmap.org/way/293805608) | 4 | ESIME · Directorio del IPN: planta baja y tres pisos; tesis IPN 14076, p. 39. ESIQIE · Analogía con los edificios 2 a 5 de ESIME Zacatenco, de la misma planta: planta baja y tres pisos. OSM no da niveles. |
 | `encb-zacatenco` | ENCB Zacatenco · Edificio 15 | [way/1312941995](https://www.openstreetmap.org/way/1312941995) | 3 | building:levels=3 en OSM |
-| `escom` | Escuela Superior de Cómputo · Gobierno | [way/753788859](https://www.openstreetmap.org/way/753788859) | 2 | Estimado; sin dato de niveles |
+| `escom` | Escuela Superior de Cómputo · Gobierno | [way/753788859](https://www.openstreetmap.org/way/753788859) | 2 | Inventario de ESCOM · campus-escom (campus_editado.json y georreferencia.json) |
 | `esfm` | Escuela Superior de Física y Matemáticas · Edificio 9 | [way/293804733](https://www.openstreetmap.org/way/293804733) | 4 | ESFM · Analogía con los edificios 2 a 5 de ESIME Zacatenco, de la misma planta: planta baja y tres pisos. OSM no da niveles. |
 | `esia-zacatenco` | ESIA Zacatenco · Edificios 10, 11 y 12 | [way/420417792](https://www.openstreetmap.org/way/420417792) | 4 | building:levels=4 en OSM |
 | `esime-zacatenco` | ESIME Zacatenco · Edificio 1 | [way/293805619](https://www.openstreetmap.org/way/293805619) | 4 | building:levels=4 en OSM |
@@ -77,10 +77,19 @@ Encuadre: x de -1025 a 930 m y z de -835 a 835 m respecto del origen.
 
 ## Construcciones sin identificar
 
-La maqueta dibuja 123 construcciones sin asignarles un ID del croquis. La primera columna indica la procedencia de cada huella.
+La maqueta dibuja 124 construcciones sin asignarles un ID del croquis. La primera columna indica la procedencia de cada huella.
 
 | Huella | Nombre | Niveles |
 | --- | --- | ---: |
+|  | ESCOM · Edificio 1 | 3 (Inventario de ESCOM · campus-escom (campus_editado.json y georreferencia.json)) |
+|  | ESCOM · Edificio 2 | 3 (Inventario de ESCOM · campus-escom (campus_editado.json y georreferencia.json)) |
+|  | ESCOM · Edificio 3 | 3 (Inventario de ESCOM · campus-escom (campus_editado.json y georreferencia.json)) |
+|  | ESCOM · Edificio 4 | 3 (Inventario de ESCOM · campus-escom (campus_editado.json y georreferencia.json)) |
+|  | ESCOM · Edificio 5 | 3 (Inventario de ESCOM · campus-escom (campus_editado.json y georreferencia.json)) |
+|  | ESCOM · Auditorio | 1 (Inventario de ESCOM · campus-escom (campus_editado.json y georreferencia.json)) |
+|  | ESCOM · Barra de café | 1 (Inventario de ESCOM · campus-escom (campus_editado.json y georreferencia.json)) |
+|  | ESCOM · Cafetería | 1 (Inventario de ESCOM · campus-escom (campus_editado.json y georreferencia.json)) |
+|  | ESCOM · Edificio de Laboratorios | 3 (Inventario de ESCOM · campus-escom (campus_editado.json y georreferencia.json)) |
 | `plano/edificio-14` | Construcción sin identificar | 1 (Estimado; construcción de menos de 150 m²) |
 | `plano/edificio-36` | Construcción sin identificar | 1 (Estimado; construcción de menos de 150 m²) |
 | `plano/edificio-48` | Construcción sin identificar | 1 (Estimado; construcción de menos de 150 m²) |
@@ -110,9 +119,6 @@ La maqueta dibuja 123 construcciones sin asignarles un ID del croquis. La primer
 | [way/293808385](https://www.openstreetmap.org/way/293808385) | Farmacia (nombre en OSM) | 3 (building:levels=3 en OSM) |
 | [way/293808386](https://www.openstreetmap.org/way/293808386) | Construcción sin identificar | 3 (building:levels=3 en OSM) |
 | [way/293808588](https://www.openstreetmap.org/way/293808588) | Bioquímica (nombre en OSM) | 2 (building:levels=2 en OSM) |
-| [way/293808593](https://www.openstreetmap.org/way/293808593) | Laboratorios (nombre en OSM) | 3 (building:levels=3 en OSM) |
-| [way/293808596](https://www.openstreetmap.org/way/293808596) | Edificio 1 (nombre en OSM) | 3 (building:levels=3 en OSM) |
-| [way/293808598](https://www.openstreetmap.org/way/293808598) | Edificio 2 (nombre en OSM) | 3 (building:levels=3 en OSM) |
 | [way/293808679](https://www.openstreetmap.org/way/293808679) | Auditorio Ing. Alejo Peralta (nombre en OSM) | 2 (Estimado; sin dato de niveles) |
 | [way/293884317](https://www.openstreetmap.org/way/293884317) | La Isla (nombre en OSM) | 2 (Estimado; sin dato de niveles) |
 | [way/293884321](https://www.openstreetmap.org/way/293884321) | Cafetería 2 (nombre en OSM) | 2 (Estimado; sin dato de niveles) |
@@ -164,11 +170,6 @@ La maqueta dibuja 123 construcciones sin asignarles un ID del croquis. La primer
 | [way/536755942](https://www.openstreetmap.org/way/536755942) | Construcción sin identificar | 2 (Estimado; sin dato de niveles) |
 | [way/537368352](https://www.openstreetmap.org/way/537368352) | Construcción sin identificar | 2 (Estimado; sin dato de niveles) |
 | [way/537368353](https://www.openstreetmap.org/way/537368353) | Construcción sin identificar | 2 (Estimado; sin dato de niveles) |
-| [way/753788860](https://www.openstreetmap.org/way/753788860) | Construcción sin identificar | 2 (Estimado; sin dato de niveles) |
-| [way/1036889952](https://www.openstreetmap.org/way/1036889952) | Barra de Café Gestión Escolar (nombre en OSM) | 1 (Estimado; construcción de menos de 150 m²) |
-| [way/1046691114](https://www.openstreetmap.org/way/1046691114) | Edificio 3 (nombre en OSM) | 2 (building:levels=2 en OSM) |
-| [way/1088051103](https://www.openstreetmap.org/way/1088051103) | Edificio 4 (nombre en OSM) | 2 (building:levels=2 en OSM) |
-| [way/1088051110](https://www.openstreetmap.org/way/1088051110) | Auditorio Escom (nombre en OSM) | 2 (Estimado; sin dato de niveles) |
 | [way/1312942028](https://www.openstreetmap.org/way/1312942028) | Construcción sin identificar | 1 (Estimado; construcción de menos de 150 m²) |
 | [way/1312942029](https://www.openstreetmap.org/way/1312942029) | Construcción sin identificar | 1 (Estimado; construcción de menos de 150 m²) |
 | [way/1312942030](https://www.openstreetmap.org/way/1312942030) | Construcción sin identificar | 1 (Estimado; construcción de menos de 150 m²) |

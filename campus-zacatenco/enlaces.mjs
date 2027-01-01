@@ -1,7 +1,8 @@
 // Puntos en metros del conjunto. Los enteros son nodos OSM y los pares son
 // vértices de enlace estimados sobre los recorridos descritos en RUTAS.md.
 import fs from 'node:fs';
-import {proyeccion} from '../generador-planteles/geometria.mjs';
+import {proyeccion,centroide} from '../generador-planteles/geometria.mjs';
+import {trazoEscom} from './escom.mjs';
 export const red = JSON.parse(fs.readFileSync(new URL('red-osm.json',import.meta.url),'utf8'));
 export function trazados(origen) {
   const {aModelo} = proyeccion(origen);
@@ -29,5 +30,16 @@ export function trazados(origen) {
   via('encb-norte',9530958722,4238774721);
   // Pórtico sur de UPIEM según plano/andador-acceso.
   via('upiem',10024836548,[-342,455],[-326,465],[-323.16,464.51],[-316.59,450.33],[-309.25,450.79]);
+  // ESCOM: la reja de su propio mapa corta tres andadores de OSM. El recorrido pasa por las puertas que Gabriel marcó ahí; no se abre ningún vano.
+  const escom=trazoEscom(origen), lejos=(p,q)=>Math.hypot(p[0]-q[0],p[1]-q[1]);
+  const puerta=id=>{const g=escom.puertas.find(p=>p.id==='ESCOM-'+id);if(!g)throw Error('ESCOM ya no tiene la puerta '+id);return [2.2,-2.2].map(d=>g.centro.map((v,i)=>+(v+g.dentro[i]*d).toFixed(2)));};
+  const porPuerta=(id,nombre,dentro,...fuera)=>{const [a,b]=puerta(nombre);via(id,dentro,a,b,...fuera);enlaces.at(-1).propia=true;};
+  porPuerta('escom-sur-poniente','P06',9770768975,11308876531);
+  porPuerta('escom-sur-oriente','P07',[...puerta('P04')[0]],10024831774);
+  enlaces.at(-1).puntos.splice(0,1,puntos.get(9875094794),...puerta('P04'));
+  // La esquina suroriente de la reja llega al filo de la banqueta: se rodea por fuera.
+  const filo=puntos.get(11359538877), c=centroide(escom.sitio), esquina=escom.rejas.flat().reduce((m,p)=>lejos(p,filo)<lejos(m,filo)?p:m);
+  const k=lejos(esquina,c), giro=g=>{const u=(esquina[0]-c[0])/k,v=(esquina[1]-c[1])/k;return [esquina[0]+2.4*(u*Math.cos(g)-v*Math.sin(g)),esquina[1]+2.4*(u*Math.sin(g)+v*Math.cos(g))].map(x=>+x.toFixed(2));};
+  via('escom-esquina',11359571347,giro(-1),giro(0),giro(1),11359538878);enlaces.at(-1).propia=true;
   return {puntos,enlaces};
 }

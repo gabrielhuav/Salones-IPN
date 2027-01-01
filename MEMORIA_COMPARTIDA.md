@@ -341,3 +341,11 @@ Petición de Gabriel: aplicar a los mapas lo que salió en su cotejo XYZ y dejar
 - **Rutas:** `rutas.json` pasa de 234 a 233 tramos. Se quitó `n66`–`n141` y se movieron `n33`, `n34` y `n35`. Nodos, destinos, límites y georreferencia conservan sus identificadores y valores.
 - **Por dentro:** el visor agrega «Estacionamiento subterráneo» como lugar.
 - **Puentes:** el Edificio 5 se une al 3 y al 4 en P1 y P2. No cambian `rutas.json`.
+
+## ESCOM nueva en el mapa completo de Zacatenco (31 dic 2026)
+
+- **Petición de Gabriel:** lo nuevo de ESCOM no se veía en el mapa completo. Ahora el conjunto toma ESCOM, el CIC y el camino al Metro de `campus-escom`, en el 3D, el plano, el croquis, el GLB y las rutas.
+- **Siguiente cambio:** `NODO_GL=/carpeta/con/gl node campus-zacatenco/actualizar-escom.mjs`. Detalles en [FUENTES.md](campus-zacatenco/FUENTES.md).
+- **Rutas:** no se abrió ninguna reja; los recorridos pasan por las puertas reales.
+- **App móvil:** no se tocó. Nota en `README for IAS`.
+- **Para regresar:** `b10bcab` es el último commit sin esto.

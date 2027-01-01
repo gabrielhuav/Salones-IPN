@@ -5,6 +5,7 @@ import {construirDetalleFino} from 'detalle-fino';
 import {detallarEsimeAzcapotzalco} from 'detalle-esime-azcapotzalco';
 import {edificioDetallado, gruposDePiezas} from 'detalle-arquitectonico';
 import {crearArquitectura, marco} from 'arquitectura';
+import {dibujarEscuelaDetallada} from 'escuela-detallada';
 import {dibujarReja, dibujarPuertas, dibujarTrolebus, dibujarMetro} from 'accesos-ipn';
 
 export const COLORES = {
@@ -1586,18 +1587,22 @@ function rotulosPlanoGeneral(mundo, lista) {
 export function construirMundo(maqueta) {
   const mundo = new THREE.Group();
   mundo.name = `Plantel_${maqueta.unidad.slug}`;
-  const suelo = losa(maqueta.predio.map(exterior => ({exterior})), 0, COLORES.suelo, 'Suelo_predio');
+  // Escuela con modelo propio (ESCOM en el plano general): su versión sencilla, marcada con `propia`, sólo se dibuja si no llegó el detalle.
+  const escuela = maqueta.escuelaDetallada, toca = x => !(escuela && x.propia), huecos = escuela?.huecos ?? [];
+  /** Recorta en una losa los huecos del subterráneo. */
+  const conHuecos = l => huecos.length ? l.map(p => ({exterior: p.exterior, interiores: [...(p.interiores ?? []), ...huecos.filter(h => h.every(q => dentro(q, p.exterior)))]})) : l;
+  const suelo = losa(conHuecos(maqueta.predio.map(exterior => ({exterior}))), 0, COLORES.suelo, 'Suelo_predio');
   mundo.add(suelo);
   // Una construcción del croquis que OSM deja fuera del contorno no debe quedar sobre el vacío: se apoya en un suelo propio de 2 m alrededor.
   for (const e of maqueta.edificios) {
     const fuera = e.poligonos.some(p => p.exterior.some(q => !maqueta.predio.some(a => dentro(q, a))));
-    if (fuera && !e.volumenPropio) mundo.add(losa(e.poligonos.map(p => ({exterior: ensanchar(p.exterior, 2)})), 0, COLORES.suelo, `Suelo_anexo_${e.id}`));
+    if (fuera && !e.volumenPropio && toca(e)) mundo.add(losa(e.poligonos.map(p => ({exterior: ensanchar(p.exterior, 2)})), 0, COLORES.suelo, `Suelo_anexo_${e.id}`));
   }
 
   const capas = CAPAS, TONOS = {...COLORES, ...maqueta.unidad.tonos}; // correspondencia.json puede traer el tono visto del estacionamiento o de los caminos
   const superficies = new THREE.Group();
   superficies.name = 'Superficies';
-  for (const s of maqueta.superficies) {
+  for (const s of maqueta.superficies.filter(toca)) {
     const color = s.color ? s.color : s.tipo === 'cancha' ? (s.cesped ? COLORES.cancha : COLORES.canchaDura) : TONOS[s.tipo];
     superficies.add(losa(s.poligonos, capas[s.tipo] ?? 0.05, color, `${s.tipo}_${s.osm.replace('/', '_')}`));
   }
@@ -1606,7 +1611,7 @@ export function construirMundo(maqueta) {
   const caminos = new THREE.Group();
   caminos.name = 'Caminos';
   for (const [tipo, ancho, y] of [['avenida', 9, 0.105], ['servicio', 5, 0.11], ['peatonal', 2.4, 0.13]]) {
-    const tramos = maqueta.caminos.filter(c => c.tipo === tipo).map(c => c.puntos);
+    const tramos = maqueta.caminos.filter(c => c.tipo === tipo && toca(c)).map(c => c.puntos);
     if (!tramos.length) continue;
     const m = new THREE.Mesh(cintas(tramos, ancho, y), material(tipo === 'avenida' ? '#81878d' : TONOS[tipo], {side: THREE.DoubleSide}));
     m.name = `Caminos_${tipo}`;
@@ -1618,7 +1623,7 @@ export function construirMundo(maqueta) {
   const edificios = new THREE.Group();
   edificios.name = 'Edificios';
   const arq = maqueta.entorno?.arquitectura;
-  for (const e of maqueta.edificios) edificios.add((arq && ARQUITECTURA.edificio(e, arq)) || edificio(e, maqueta.alturaPiso, maqueta.detalleFino?.cuerpoPropio.includes(e.id), maqueta.opciones));
+  for (const e of maqueta.edificios) edificios.add((arq && ARQUITECTURA.edificio(e, arq)) || edificio(toca(e) ? e : {...e, volumenPropio: true}, maqueta.alturaPiso, maqueta.detalleFino?.cuerpoPropio.includes(e.id), maqueta.opciones));
   mundo.add(edificios);
   const arboladoPropio = Boolean(maqueta.entorno?.detallePropio?.arbolado);
   if (!arboladoPropio) mundo.add(arboles(maqueta.arboles, 'Vegetacion', COLORES.copa));
@@ -1627,7 +1632,7 @@ export function construirMundo(maqueta) {
   const ent = maqueta.entorno ?? {};
   // Suelo observado en la imagen aérea: queda debajo de todas las superficies y caminos de OSM.
   for (const [lista, y, color, nombre] of [[ent.sueloObservado?.pavimento, 0.022, COLORES.pavimentoObservado, 'Pavimento_observado'], [ent.sueloObservado?.pasto, 0.042, COLORES.jardin, 'Pasto_observado']]) {
-    if (lista?.length) superficies.add(losa(lista, y, color, nombre));
+    if (lista?.length) superficies.add(losa(conHuecos(lista), y, color, nombre));
   }
   if (ent.arbolesObservados?.length && !arboladoPropio) mundo.add(arboladoObservado(ent.arbolesObservados, ent.fuenteCopas));
   if (ent.arbolesCotejo?.length) { const g = arboladoObservado(ent.arbolesCotejo, 'Cotejo XYZ de Gabriel, 30 dic 2026: a ojo'); g.name = 'Arboles_cotejo'; mundo.add(g); }
@@ -1665,7 +1670,7 @@ export function construirMundo(maqueta) {
     mundo.add(g);
   }
   if (ent.puertas?.length) mundo.add(dibujarPuertas(ent.puertas));
-  if (ent.transporte?.tramos.length) mundo.add(dibujarTrolebus(ent.transporte));
+  if (ent.transporte?.tramos.length) mundo.add(dibujarTrolebus(ent.transporte, Boolean(escuela)));
   if (ent.transporte?.metro) mundo.add(dibujarMetro(ent.transporte.metro));
 
   if (ent.zonas50) zonas50(ent.zonas50, mundo);
@@ -1680,6 +1685,8 @@ export function construirMundo(maqueta) {
 
   detallarEsimeAzcapotzalco(mundo, maqueta, {material}); // sólo actúa en ese plantel
   if (maqueta.arquitectura) mundo.add(gruposDePiezas(maqueta));
+
+  if (escuela) dibujarEscuelaDetallada(escuela, mundo, arboladoObservado);
 
   const alturaMaxima = Math.max(...maqueta.edificios.map(e => (e.base ?? 0) + (e.tipo === 'cubierta' ? 4 : e.pisos * maqueta.alturaPiso)));
   if (ent.rotulosPlano) rotulosPlanoGeneral(mundo, ent.rotulosPlano);

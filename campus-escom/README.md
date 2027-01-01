@@ -87,6 +87,8 @@ El [recorrido general de Zacatenco](../campus-zacatenco/RUTAS.md) enlaza con el 
 
 Si se actualiza el extracto peatonal de Zacatenco, ejecutar `node campus-escom/build.mjs` desde la raíz. El proceso recalcula [los recortes de la reja](recortes-reja.js) y reconstruye el visor autónomo. Si los recortes cambian, volver a exportar las dos variantes del GLB y del PNG con **Guardar cambios**, comprobarlas con `node verificar-campus-escom.mjs` y seguir la [regeneración del conjunto](../campus-zacatenco/FUENTES.md) y [su red](../campus-zacatenco/RUTAS.md).
 
+El mapa completo de Zacatenco copia ESCOM de esta carpeta. Después de cualquier cambio aquí, ejecutar `node campus-zacatenco/actualizar-escom.mjs` ([cómo](../campus-zacatenco/FUENTES.md#escom-dentro-del-conjunto)).
+
 `node ../verificar-campus-escom.mjs` verifica contrato, niveles, exportaciones, georreferencia, calibración, grafo y casos inválidos. `node generar-rutas.mjs` calcula la red inicial sin guardar; `--write` reemplaza `rutas.json`, por lo que sólo debe usarse para regenerar la base, no sobre ediciones del usuario. Las desviaciones alrededor de edificios se calculan en el generador; revisar recorridos reales antes de uso en navegación.
 
 Salones IPN usa `escom` como identificador estable del plantel. Conserva los nombres e IDs al editar la maqueta. Las instalaciones móviles reciben los cambios al recompilar y reinstalar.

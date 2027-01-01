@@ -204,9 +204,11 @@ function autosDeFilas(s) {
 
 /** Datos de una maqueta del generador (campus-<slug>/maqueta.json) para construirRed. */
 export function datosDeMaqueta(m) {
-  const e = m.entorno ?? {}, anillos = p => p.map(q => q.exterior), plazas = (e.cajones ?? []).flatMap(c => c.plazas ?? []), azar = azarDe(1936);
+  const e = m.entorno ?? {}, anillos = p => p.map(q => q.exterior), plazas = (e.cajones ?? []).filter(c => c.ocupacion === undefined).flatMap(c => c.plazas ?? []), azar = azarDe(1936);
   // El plano general de Zacatenco no trae autos: se ocupan dos de cada cinco cajones.
-  const fijos = [...(e.vida?.autos ?? (plazas.length > 1000 ? plazas.filter(() => azar() < .4) : [])), ...(CAMIONETAS[m.unidad?.slug]?.autos ?? [])];
+  // Un estacionamiento que trae su ocupación (el de ESCOM) se llena con ella.
+  const llenos = (e.cajones ?? []).filter(c => c.ocupacion !== undefined).flatMap(c => c.plazas.filter(() => azar() < c.ocupacion));
+  const fijos = [...llenos, ...(e.vida?.autos ?? (plazas.length > 1000 ? plazas.filter(() => azar() < .4) : [])), ...(CAMIONETAS[m.unidad?.slug]?.autos ?? [])];
   for (const p of e.arquitectura?.piezas ?? []) if (p.tipo === 'cajones') for (const a of autosDeFilas(p)) if (!fijos.some(f => dist(f, a) < 2)) fijos.push(a);
   return {
     vias: m.caminos.filter(c => c.tipo === 'servicio' || c.tipo === 'avenida').map(c => ({puntos: c.puntos, tipo: c.tipo, y: c.tipo === 'avenida' ? .108 : .113})),
