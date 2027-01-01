@@ -12,6 +12,7 @@ import {crearLotes,CAPA_PIEZAS} from 'lotes-vista';
 import {crearAcabado} from 'acabado-vista';
 import {crearVida} from 'vida-vista';
 import {contornoDibujado,tramosReja} from 'reja-escom';
+import {HUECOS,EXCAVADO,enHueco,restarContorno} from 'subsuelo-escom';
 import {crearVialidades} from 'vialidades-escom';
 import {crearEntornoMetro,dibujarRuta,ROTULOS_METRO} from 'entorno-metro';
 import {CAMINO} from 'calles-escom';
@@ -45,7 +46,7 @@ const controls=new OrbitControls(camera,renderer.domElement);controls.enableDamp
 // Dibujo por lotes de las piezas repetidas (lotes-vista.js): las originales pasan a la capa CAPA_PIEZAS y siguen en `world`.
 const lotes=crearLotes({scene});
 // Acabados de la vista (acabado-vista.js): grano, vidrio, intemperie, pasto seco, azoteas y suelo neutro fuera del predio.
-const acabado=crearAcabado({scene});
+const acabado=crearAcabado({scene,hueco:UNIT.plan});
 // Arbolado observado y autos decorativos (vida-vista.js con referencia-aerea.js).
 const vida=crearVida({scene,vestir:acabado.vestir});
 // Av. Bátiz y Corredor Computacional (vialidades-escom.js): lo que cae en el plano entra a `world`; lo de fuera sólo se ve aquí.
@@ -206,12 +207,28 @@ function hornearCapasVista(){
  grupo.userData.limpiar=()=>{grupo.removeFromParent();for(const h of [...grupo.children]){h.geometry?.dispose();h.material?.dispose();}grupo.clear();};
  return grupo;
 }
+// El suelo de la maqueta se abre donde hay algo por debajo: cancha hundida, rampa, patio vehicular y sótano del Edificio 4 (subsuelo-escom.js).
+function baseMaqueta(p){
+ const s=new THREE.Shape([[p.xMin,p.zMin],[p.xMax,p.zMin],[p.xMax,p.zMax],[p.xMin,p.zMax]].map(([x,z])=>new THREE.Vector2(x,-z)));
+ for(const h of EXCAVADO)s.holes.push(new THREE.Path(h.map(([x,z])=>new THREE.Vector2(x,-z))));
+ const o=new THREE.Mesh(new THREE.ExtrudeGeometry(s,{depth:4,bevelEnabled:false}),material('#bbc3b5'));o.name='Base maqueta';o.rotation.x=-Math.PI/2;o.position.y=-4;o.receiveShadow=true;world.add(o);return o;
+}
+const CONVEXOS=['cancha','rampa','patio'].flatMap(k=>{const v=HUECOS[k].map(q=>new THREE.Vector2(...q));return THREE.ShapeUtils.triangulateShape(v,[]).map(t=>{const c=t.map(i=>HUECOS[k][i]),[a,b,d]=c;return (b[0]-a[0])*(d[1]-a[1])-(b[1]-a[1])*(d[0]-a[0])<0?c.reverse():c;});});
+/** Quita de los suelos planos (predio, jardines, plazas) lo que queda sobre un hueco a cielo abierto. */
+function perforarSuelos(){
+ const xs=CONVEXOS.flat(),caja=[0,1].map(j=>[Math.min(...xs.map(q=>q[j])),Math.max(...xs.map(q=>q[j]))]);
+ world.traverse(o=>{if(!o.isMesh||o.geometry?.type!=='ShapeGeometry'||Math.abs(o.rotation.x+Math.PI/2)>.01)return;
+  const g=o.geometry.index?o.geometry.toNonIndexed():o.geometry,a=g.attributes.position,pos=[],dx=o.parent.position.x,dz=o.parent.position.z;let cambio=false;
+  for(let i=0;i<a.count;i+=3){const t=[0,1,2].map(k=>[a.getX(i+k)+dx,0,-a.getY(i+k)+dz]);if([0,1].some(j=>{const v=t.map(q=>q[j*2]);return Math.max(...v)<caja[j][0]||Math.min(...v)>caja[j][1];})){for(const q of t)pos.push(q);continue;}
+   const r=restarContorno(t,CONVEXOS);if(r.length!==1||r[0].length!==3)cambio=true;for(const p of r)for(let k=2;k<p.length;k++)pos.push(p[0],p[k-1],p[k]);}
+  if(!cambio)return;const n=new THREE.BufferGeometry();n.setAttribute('position',new THREE.Float32BufferAttribute(pos.flatMap(q=>[q[0]-dx,dz-q[2],0]),3));n.setAttribute('normal',new THREE.Float32BufferAttribute(pos.flatMap(()=>[0,0,1]),3));n.setAttribute('uv',new THREE.Float32BufferAttribute(pos.flatMap(q=>[q[0]-dx,dz-q[2]]),2));o.geometry.dispose();o.geometry=n;});
+}
 function generate(){
  lotes.limpiar();
  if(world){scene.remove(world);world.traverse(o=>{if(o.geometry&&![cube,cylinder,crown].includes(o.geometry))o.geometry.dispose();if(o.userData.disposeCopyrightMaterial){o.material.map?.dispose();o.material.dispose();}if(o.userData.disposeMaterial){o.material.map?.dispose();o.material.dispose();}});}
  clearEditSelection();labelLayer.replaceChildren();labels=[];buildingGroups.clear();editables.clear();world=new THREE.Group();world.name='ESCOM_IPN';world.userData={units:'meters',approximate:true,reference:data.reference,unit:UNIT.name,dataLicense:data.license};scene.add(world);
  vegetation=new THREE.Group();vegetation.name='Vegetación';world.add(vegetation);const p=UNIT.plan;
- box(world,'Base maqueta',(p.xMin+p.xMax)/2,-2,(p.zMin+p.zMax)/2,p.xMax-p.xMin,4,p.zMax-p.zMin,'#bbc3b5');meshPoly(world,contornoDibujado(data),.1,'#b1be94','Predio_aproximado');
+ baseMaqueta(p);meshPoly(world,contornoDibujado(data),.1,'#b1be94','Predio_aproximado');
  escomArchitecture=createEscomArchitecture({data,world,X,Z,box,material,meshPoly,line,label,tree,registerEditable,roofColor});
  for(const r of data.paths)slab(world,r,'#d5cbb1');for(const plaza of data.plazas){meshPoly(world,plaza.polygon,.25,'#c9bda2',plaza.id);label(plaza.name,X((plaza.rect[0]+plaza.rect[2])/2),1,Z((plaza.rect[1]+plaza.rect[3])/2),'place');}
  for(const [i,r]of data.parking.entries())parkingArea(r,'parking_'+i,'Estacionamiento '+(i+1));for(const [i,p]of(data.extraParking||[]).entries())parkingArea(p.rect,p.id,'Estacionamiento nuevo '+(i+1));
@@ -220,7 +237,7 @@ function generate(){
  // Copia ligera: `generate` libera las geometrías de `world` al reconstruirlo.
  world.add(calles.dentro.clone());
  for(const [t,x,y,z]of ROTULOS_METRO)label(t,x,y,z,'place');
- vegetation.visible=$('trees').checked;labelLayer.hidden=!$('names').checked;addCopyrightToModel();world.updateMatrixWorld(true);selectBuilding(selected);refreshEditor();routeEditor?.refresh();
+ perforarSuelos();vegetation.visible=$('trees').checked;labelLayer.hidden=!$('names').checked;addCopyrightToModel();world.updateMatrixWorld(true);selectBuilding(selected);refreshEditor();routeEditor?.refresh();
  acabado.aplicar(world);lotes.preparar(world);vestirCampus();try{trafico?.construir({capa:CAPA_PIEZAS});}catch(error){console.error('Tráfico no disponible',error);trafico=null;}renderer.shadowMap.needsUpdate=true;
 }
 // Las piezas agrupadas en lotes viven en otra capa: el rayo de selección debe seguir encontrándolas.

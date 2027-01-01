@@ -3,7 +3,7 @@
 // Ejes y superficies: OpenStreetMap (calles-escom.js). Anchos, guarniciones, rayas y camellón aproximados.
 import * as THREE from 'three';
 import {SUPERFICIES, CAMINO} from 'calles-escom';
-import {EJE, ORIENTE as O, PONIENTE as P, INTERNA, COTA, AVANCE as A, ENTRADA, LUGARES_AVENIDA, FILA_AVENIDA, curva} from 'trazo-calles';
+import {EJE, ORIENTE as O, PONIENTE as P, INTERNA, COTA, AVANCE as A, ENTRADA, BOCAS, LUGARES_AVENIDA, FILA_AVENIDA, curva} from 'trazo-calles';
 
 const C = {asfalto: '#6f7274', interna: '#7c7e7c', blanco: '#ece9df', amarillo: '#d9a92e', banqueta: '#c3beb1', concreto: '#cfcabd', guarnicion: '#d8d3c4', pasto: '#87a565', cancha: '#8fae68', tierra: '#a59a7c', negro: '#2f3233'};
 const CLASES = ['asfalto', 'pintura', 'banqueta', 'pasto'];
@@ -81,9 +81,8 @@ export function crearVialidades({plano}) {
   { const p = [o.en(A.glorietaO, -3), o.en(A.glorietaO + 18, -4.8), o.en(A.glorietaO + 36, O.camellon - .2), w.en(A.semaforoA - 18, P.camellon - .2), w.en(A.semaforoA, 0)]; L.poligono('asfalto', p.map(q => q.slice(0, 2)), y - .012, C.asfalto); }
   // Abocinado de la calle interna al llegar a la avenida.
   for (const l of [-1, 1]) { const e = o.en(A.corredorO + l * 11, O.guarnicion), f = o.en(A.corredorO, O.guarnicion), g = c.en(13, -l * 3.2), k = o.en(A.corredorO + l * 5.5, O.guarnicion + 2.2); L.poligono('asfalto', [[e[0], e[1]], [k[0], k[1]], [g[0], g[1]], [c.en(13)[0], c.en(13)[1]], [f[0], f[1]]], y - .012, C.interna); }
-  // Entrada al estacionamiento: rampa corta hasta la cota de los cajones.
-  const e = curva(ENTRADA), rampa = [[2.6, y - .002], [6, .14], [9, .236], [15.5, .24]];
-  for (let i = 1; i < rampa.length; i++) { const [[s0, y0], [s1, y1]] = [rampa[i - 1], rampa[i]], q = (s, d, h) => { const p = e.en(s, d); return [p[0], h, p[1]]; }; L.cara('asfalto', [q(s0, -3.6, y0), q(s0, 3.6, y0), q(s1, 3.6, y1), q(s1, -3.6, y1)], [0, 1, 0], C.interna); }
+  // Entrada y salida del estacionamiento, camino del subterráneo y terreno: rampa corta desde la calle hasta la cota de cada uno.
+  for (const {eje, media: m, corte, perfil: rampa} of BOCAS) { const e = curva(eje); { const p = (s, d) => { const [x, z] = e.en(s, d); return [x, .05, z]; }; L.cara('banqueta', [p(2.9, -corte - .6), p(2.9, corte + .6), p(10, corte + .6), p(10, -corte - .6)], [0, 1, 0], C.concreto); } for (let i = 1; i < rampa.length; i++) { const [[s0, y0], [s1, y1]] = [rampa[i - 1], rampa[i]], q = (s, d, h) => { const p = e.en(s, d); return [p[0], h, p[1]]; }; L.cara('asfalto', [q(s0, -m, y0), q(s0, m, y0), q(s1, m, y1), q(s1, -m, y1)], [0, 1, 0], C.interna); } }
 
   // ── Guarniciones y banquetas ──
   const borde = (eje, d, s0, s1, color, saltar) => L.franja('banqueta', eje, d - .09, d + .09, s0, s1, .2, color, {canto: -.4, saltar});
@@ -98,13 +97,13 @@ export function crearVialidades({plano}) {
   const sA = mo.cerca(-4.6, -203.07); for (const l of [-1, 1]) for (const [s0, s1] of [[l < 0 ? 14 : 34, sA - 13], [sA + 9, mo.largo]]) { borde(mo, l * 4.8, s0, s1, C.guarnicion); if (s0 > sA) banqueta(mo, l < 0 ? -6.6 : 4.89, l < 0 ? -4.89 : 6.6, s0, s1); }
   for (const l of [-1, 1]) { borde(mp, l * 5, 0, mp.largo - (l < 0 ? 40 : 14), C.guarnicion); banqueta(mp, l < 0 ? -6.8 : 5.09, l < 0 ? -5.09 : 6.8, 0, mp.largo - (l < 0 ? 40 : 14)); }
   // Calle interna: a la derecha queda ESCOM. La banqueta se angosta donde la reja llega a la calle.
-  const angosto = s => { const [x, z] = c.en(s); return Math.hypot(x + 61.6, z - 129.3) < 13; }, boca = s => cerca(s, sEntrada, 5.4);
+  const angosto = s => { const [x, z] = c.en(s); return Math.hypot(x + 61.6, z - 129.3) < 13; }, cortes = BOCAS.map(b => [c.cerca(...b.eje[0]) - b.corte, c.cerca(...b.eje[0]) + b.corte]), abrir = l => cortes.reduce((v, [p, q]) => v.flatMap(([a, b]) => q <= a || p >= b ? [[a, b]] : [[a, p], [q, b]].filter(t => t[1] - t[0] > .3)), l);
   // Entre la calle y el andador techado hay cajones, no banqueta (video del camino al Metro).
-  const tramos = [[12, sEntrada - 5.4], [sEntrada + 5.4, esquina - 9], [esquina + 9, c.cerca(-157, 139)], [c.cerca(-186, 201), c.largo]];
+  const tramos = abrir([[12, esquina - 9], [esquina + 9, c.cerca(-157, 139)], [c.cerca(-186, 201), c.largo]]);
   for (const [s0, s1] of tramos) { L.franja('banqueta', c, s => MEDIA_INTERNA(s), s => MEDIA_INTERNA(s) + .18, s0, s1, .2, C.amarillo, {canto: -.4}); L.franja('banqueta', c, s => MEDIA_INTERNA(s) + .18, s => MEDIA_INTERNA(s) + 1.7, s0, s1, COTA.banqueta, C.banqueta, {canto: -.4, saltar: angosto}); }
   for (const [s0, s1] of [[12, esquina - 4], [esquina + 4, c.largo]]) { L.franja('banqueta', c, s => -MEDIA_INTERNA(s) - .18, s => -MEDIA_INTERNA(s), s0, s1, .2, C.amarillo, {canto: -.4}); L.franja('banqueta', c, s => -MEDIA_INTERNA(s) - 1.6, s => -MEDIA_INTERNA(s) - .18, s0, s1, COTA.banqueta, C.banqueta, {canto: -.4}); }
   // Franja de pasto entre la banqueta oriente y la reja.
-  L.franja('pasto', c, INTERNA.media + 1.7, 9.2, 24, esquina - 34, .125, C.pasto, {saltar: boca});
+  for (const [s0, s1] of abrir([[24, esquina - 34]])) L.franja('pasto', c, INTERNA.media + 1.7, 9.2, s0, s1, .125, C.pasto);
 
   // ── Camellón de Av. Bátiz: guarnición, pasto y paso peatonal ──
   const contorno = ([a, b, p, q], m) => [...o.paralela(O.camellon - m, a + m, b - m), ...w.paralela(P.camellon - m, p + m, q - m)];
@@ -130,7 +129,7 @@ export function crearVialidades({plano}) {
   L.franja('pintura', w, P.borde + .3, P.guarnicion - .2, A.semaforoA - 9.4, A.semaforoA - 9, h, C.blanco); L.franja('pintura', w, P.borde + .3, P.guarnicion - .2, A.semaforoB - 25.4, A.semaforoB - 25, h, C.blanco);
   L.franja('pintura', mo, -4.4, 4.2, sA - 15.4, sA - 15, h, C.blanco); L.franja('pintura', mp, -4.4, 4.4, mp.largo - 15.4, mp.largo - 15, h, C.blanco);
   // Calle interna: topes y pasos peatonales amarillos en los cruces de OSM.
-  for (const [s, tope] of [[c.cerca(39.04, 160.61) - 12, 1], [c.cerca(39.04, 160.61) - 6, 0], [c.cerca(-1.91, 160.01), 0], [c.cerca(-1.91, 160.01) - 6, 1], [24, 1], [sEntrada - 12, 1]]) {
+  for (const [s, tope] of [[c.cerca(39.04, 160.61) - 12, 1], [c.cerca(39.04, 160.61) - 6, 0], [c.cerca(-1.91, 160.01), 0], [c.cerca(-1.91, 160.01) - 6, 1], [24, 1], [sEntrada - 12, 1], [c.cerca(...BOCAS[1].eje[0]) - 11, 1]]) {
     const m = MEDIA_INTERNA(s); for (let d = -m + .15, k = 0; d < m - .3; d += tope ? .5 : .9, k++) L.franja('pintura', c, d, d + (tope ? .5 : .45), s - (tope ? .3 : 1.4), s + (tope ? .3 : 1.4), y + (tope ? .03 : .01), tope && k % 2 ? C.negro : C.amarillo); }
 
   // ── Andador al Metro ── lo que cae en el plano viaja en el GLB; el resto, sólo en la vista. Acera del CIC, cruce de Cerrada Venus y banqueta del Eje Central.
@@ -161,6 +160,6 @@ function plantas(plano) {
   for (const [a, b] of CAMELLONES.slice(1)) for (let s = a + 5, k = 0; s < b - 4; s += 8.5, k++) { const p = o.en(s, O.camellon - 3.4 + ((k * 7) % 3 - 1) * .7); if (en(p)) arboles.push([p[0], p[1], 1.75 + (k * 5 % 4) * .22]); }
   for (const [a, b, p, q] of CAMELLONES) for (const [eje, d, s0, s1] of [[o, (b > A.corredorO ? O.borde : O.camellon) - .95, a + 1.5, b - 1.5], [w, P.camellon - .95, p + 1.5, q - 1.5]]) for (let s = s0; s + 6 < s1; s += 6) { const u = eje.en(s, d), v = eje.en(s + 6, d); if (en(u, 1) && en(v, 1)) setos.push([u[0], u[1], v[0], v[1], .8, .75]); }
   for (const [eje, r, d] of [[c, 3.6, 0], [o, 5.6, -1.4], [w, 5.3, 0]]) for (let s = 0; s < eje.largo; s += 2.5) { const p = eje.en(s, d); if (en(p, -6)) evitar.push([p[0], p[1], r]); }
-  evitar.push([109, -12, 5], [113.5, -10.2, 4], [104.5, -14, 4]);
+  for (const {eje} of BOCAS) { const e = curva(eje); for (let s = 4; s < e.largo; s += 4) evitar.push([...e.en(s).slice(0, 2), 4.4]); }
   return {arboles, setos, evitar, lugares: LUGARES_AVENIDA.filter(p => en(p, 3))};
 }

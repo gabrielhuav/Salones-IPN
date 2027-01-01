@@ -334,3 +334,9 @@ Petición de Gabriel: aplicar a los mapas lo que salió en su cotejo XYZ y dejar
 - **Alcance:** sólo ESCOM, en Salones IPN. Los diez edificios se abren por dentro en el GLB y el visor gana «Por dentro» (`campus-escom/por-dentro.js`). No aplica a Salones UAM.
 - **Rutas:** `rutas.json` no cambia. La red por niveles vive en `campus-escom/plantas-interiores.js` y sólo la usa el visor.
 - **App móvil:** no se tocó. Tomará el GLB nuevo, más pesado, al empaquetar de nuevo.
+
+## ESCOM: subterráneo, cancha y pórticos (31 dic 2026)
+
+- **Alcance:** sólo ESCOM, en Salones IPN. No aplica a Salones UAM.
+- **Rutas:** `rutas.json` pasa de 234 a 233 tramos. Se quitó `n66`–`n141` y se movieron `n33`, `n34` y `n35`. Nodos, destinos, límites y georreferencia conservan sus identificadores y valores.
+- **Por dentro:** el visor agrega «Estacionamiento subterráneo» como lugar.

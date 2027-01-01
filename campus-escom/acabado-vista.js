@@ -251,7 +251,8 @@ function pintarAzoteas(huellas, marco) {
 }
 
 /** Suelo neutro hasta el horizonte: evita que la maqueta flote en el cielo. No representa las manzanas vecinas. */
-function crearEntorno() {
+// `hueco`: la base de la maqueta cubre ese rectángulo; sin recortarlo, este suelo taparía el sótano y la cancha hundida.
+function crearEntorno(hueco) {
   const lienzo = document.createElement('canvas'); lienzo.width = lienzo.height = 512;
   const g = lienzo.getContext('2d');
   let semilla = 20261216;
@@ -267,16 +268,24 @@ function crearEntorno() {
   mapa.wrapS = mapa.wrapT = THREE.RepeatWrapping; mapa.colorSpace = THREE.SRGBColorSpace; mapa.anisotropy = 4;
   const radio = 4200, periodo = 340;                                              // metros que cubre una repetición
   mapa.repeat.set(radio * 2 / periodo, radio * 2 / periodo);
-  const suelo = new THREE.Mesh(new THREE.CircleGeometry(radio, 72), new THREE.MeshStandardMaterial({map: mapa, roughness: 1, metalness: 0}));
+  const suelo = new THREE.Mesh(disco(radio, hueco), new THREE.MeshStandardMaterial({map: mapa, roughness: 1, metalness: 0}));
   suelo.name = 'Entorno_neutro_del_visor'; suelo.rotation.x = -Math.PI / 2; suelo.position.y = -.35; suelo.receiveShadow = true;
   suelo.userData = {aproximado: true, uso: 'Contexto visual del visor; no representa las manzanas vecinas.'};
   return suelo;
 }
 
-export function crearAcabado({scene, norte = null} = {}) {
+function disco(radio, hueco) {
+  if (!hueco) return new THREE.CircleGeometry(radio, 72);
+  const s = new THREE.Shape(); s.absarc(0, 0, radio, 0, Math.PI * 2); const {xMin: a, xMax: b, zMin: c, zMax: d} = hueco, m = 1.5;
+  s.holes.push(new THREE.Path([[a + m, c + m], [b - m, c + m], [b - m, d - m], [a + m, d - m]].map(([x, z]) => new THREE.Vector2(x, -z))));
+  const g = new THREE.ShapeGeometry(s, 36), p = g.attributes.position, uv = g.attributes.uv; for (let i = 0; i < p.count; i++) uv.setXY(i, (p.getX(i) / radio + 1) / 2, (p.getY(i) / radio + 1) / 2);
+  return g;
+}
+
+export function crearAcabado({scene, norte = null, hueco = null} = {}) {
   let entorno = null;
   if (scene && typeof document !== 'undefined') {
-    entorno = crearEntorno();
+    entorno = crearEntorno(hueco);
     if (norte && Number.isFinite(norte.x) && Number.isFinite(norte.z)) entorno.rotation.z = Math.atan2(norte.x, -norte.z);
     scene.add(entorno);
   }

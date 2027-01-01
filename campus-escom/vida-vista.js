@@ -175,7 +175,7 @@ export function crearVida({scene, vestir = null}) {
     for (const q of angulo) {
       const r = [azar2(), azar2(), azar2(), azar2()]; if (todos.some(b => Math.hypot(b.x - q.x, b.z - q.z) < 5.5 && choca(q, b)) || arboles.some(([x, z]) => { const u = (x - q.x) * q.dx + (z - q.z) * q.dz, v = (x - q.x) * q.dz - (z - q.z) * q.dx; return Math.abs(u) < 2.7 && Math.abs(v) < 1.25; })) continue;
       todos.push({...q, corto: true}); if (r[0] > ocupacion) continue;
-      const s = r[3] > .25 ? 1 : -1; lista.push({x: q.x, z: q.z, giro: Math.atan2(q.dx * s, q.dz * s), a: r});
+      const s = r[3] > .25 ? 1 : -1; lista.push({x: q.x, z: q.z, y: q.y, giro: Math.atan2(q.dx * s, q.dz * s), a: r});
     }
     // Fila junto al camellón y otros autos fijos de la calle: [x, z, giro].
     const enCajon = lista.length;
@@ -184,7 +184,7 @@ export function crearVida({scene, vestir = null}) {
     const q = new THREE.Quaternion(), eje = new THREE.Vector3(0, 1, 0), s = new THREE.Vector3(), p = new THREE.Vector3(), porZona = new Map(), disenos = new Set(); soltar();
     for (const auto of lista) {
       const tipo = auto.tipo = tipoAlAzar(auto.a[3], auto.calle ? MEZCLA_AVENIDA : MEZCLA), frente = auto.calle ? 0 : (auto.a[2] - .5) * .5, e = .985 + auto.a[1] * .03;      // no todos quedan igual de metidos
-      q.setFromAxisAngle(eje, auto.giro); const matriz = new THREE.Matrix4().compose(p.set(auto.x + Math.sin(auto.giro) * frente, auto.calle ? COTA_CALLE : COTA_CAJON, auto.z + Math.cos(auto.giro) * frente), q, s.set(e, e, e));
+      q.setFromAxisAngle(eje, auto.giro); const matriz = new THREE.Matrix4().compose(p.set(auto.x + Math.sin(auto.giro) * frente, auto.calle ? COTA_CALLE : auto.y ?? COTA_CAJON, auto.z + Math.cos(auto.giro) * frente), q, s.set(e, e, e));
       const k = Math.floor(auto.x / 30) + ',' + Math.floor(auto.z / 30); if (!porZona.has(k)) porZona.set(k, []); porZona.get(k).push({tipo, matriz, color: new THREE.Color(pinturaDe(tipo, auto.a[1] * 97 % 1)), x: auto.x, z: auto.z}); disenos.add(tipo);
     }
     for (const [k, l] of porZona) { const malla = new THREE.Mesh(carros.unir(l), carros.mat); malla.name = 'Autos_zona_' + k; malla.castShadow = malla.receiveShadow = true; autos.add(malla); zonasAutos.push({malla, lista: l, sencilla: malla.geometry, fina: null}); }

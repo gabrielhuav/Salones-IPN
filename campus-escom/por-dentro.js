@@ -3,6 +3,7 @@
 import * as THREE from 'three';
 import {INTERIORES} from 'plantas-interiores';
 import {caminosInteriores, caminoInterior} from 'interiores-escom';
+import {SOTANO} from 'subsuelo-escom';
 
 const PISO = .32, OJO = 1.62, PASO = 4.2; // altura del piso, de los ojos (m) y velocidad del recorrido (m/s)
 const NIVEL = ['PB', 'P1', 'P2'];
@@ -18,6 +19,11 @@ export function crearPorDentro({$, scene, renderer, rutas, edificios, H, sol, ve
     lugares.push({clave: b.id + '|' + k, nombre: b.name + (b.floors > 1 ? ' · ' + NIVEL[k] : ''), nodo: l.reduce((m, i) => d(i) < d(m) ? i : m)});
   }
   for (const id of ['lugarInterior', 'destinoInterior']) $(id).append(...lugares.map(l => new Option(l.nombre, l.clave)));
+  // Sótano del Edificio 4: desde ESCOM no hay paso directo; se llega por el acceso principal, el carril del estacionamiento oriente, el vano peatonal de la reja y la rampa. Sólo para el visor.
+  { const bajo = (SOTANO.piso + .03 - PISO) / H, z = SOTANO.rampa.z, pon = (x, q, nivel) => { const [a, b] = SOTANO.a(x, q); return red.nodos.push({x: +a.toFixed(2), z: +b.toFixed(2), nivel, edificios: []}) - 1; }, une = (de, a, tipo) => red.tramos.push({de, a, tipo, metros: +Math.hypot(red.nodos[de].x - red.nodos[a].x, red.nodos[de].z - red.nodos[a].z).toFixed(2)});
+    const alta = pon(SOTANO.rampa.alta, z, 0), boca = pon(SOTANO.rampa.boca, z, bajo), centro = pon(8, z, bajo), fondo = pon(8, SOTANO.z0 + 2, bajo), porton = pon(8, SOTANO.porton.z, bajo); const camino = [[70.5, -25], [30.5, 62], [45.4, 69], [45.2, 73.2], [43.55, 76.75], [42.2, 80]].map(([x, q]) => red.nodos.push({x, z: q, nivel: 0, edificios: []}) - 1); let m = null; red.nodos.forEach((n, i) => { const d = Math.hypot(n.x - 63.2, n.z + 36.6); if (n.id && (!m || d < m.d)) m = {d, i}; });
+    [m.i, ...camino, alta].reduce((a, b) => (une(a, b, 'exterior'), b)); une(alta, boca, 'rampa'); une(boca, centro, 'pasillo'); une(centro, fondo, 'pasillo'); une(centro, porton, 'pasillo'); lugares.push({clave: 'SOTANO', nombre: 'Estacionamiento subterráneo', nodo: porton}); }
+  for (const id of ['lugarInterior', 'destinoInterior']) $(id).append(new Option(lugares.at(-1).nombre, 'SOTANO'));
   const lugar = id => lugares.find(l => l.clave === $(id).value);
   $('destinoInterior').value = '5|2';
 

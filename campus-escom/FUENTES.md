@@ -27,7 +27,7 @@ OSM agrega los dos cuerpos poniente bajo «Edificio 1» y los dos oriente bajo �
 ## Pendientes reales
 
 - Recorrido de campo para accesos abiertos, rampas, pendientes, ancho libre y puntos exactos de puertas; por ahora la red marca toda accesibilidad como no confirmada.
-- Los interiores se recorren en el visor desde el 31 de diciembre de 2026 (ver [Interiores](#interiores-conectados-31-de-diciembre-de-2026)). `rutas.json` sigue siendo sólo de planta baja. No hay representación física del sótano de Edificio 5/estacionamiento subterráneo; su existencia está documentada pero no hay cotas fiables en las fuentes revisadas.
+- Los interiores se recorren en el visor desde el 31 de diciembre de 2026 (ver [Interiores](#interiores-conectados-31-de-diciembre-de-2026)). `rutas.json` sigue siendo sólo de planta baja. El estacionamiento subterráneo bajo el Edificio 4 se dibuja con medidas aproximadas (ver [Subterráneo, cancha y pórticos](#subterráneo-cancha-pórticos-y-bocas-a-la-calle-31-de-diciembre-de-2026)). Del sótano del Edificio 5 no hay cotas ni fotos del interior, y sigue sin dibujarse.
 - Revisar cambios posteriores a 2022 en servicios/aulas y la operación actual de la barra de café. Rótulo de acceso, mobiliario, asta, puentes, escaleras, colores y detalles son interpretaciones.
 - La integración en Android ya usa las exportaciones de esta carpeta. Las pruebas de campo quedan pendientes.
 
@@ -216,4 +216,23 @@ Encargo de Gabriel: todos los edificios accesibles por dentro y conectados. Los 
 - **De la palabra de Gabriel y las fotos ya citadas:** el paso por Laboratorios entre 3 y 4, los puentes en P1 y P2, el muro malva, las puertas ocre y el mural.
 - **Aproximado:** medidas de cuartos y pasillos, lugar exacto de cada puerta, tabiques sin rótulo en el plano, mesas, butacas y estrado del Auditorio, cocina, y peldaños y descansos.
 
-La red interior vive en `plantas-interiores.js` y se une a la peatonal sólo dentro del visor. `rutas.json`, sus 176 nodos, 234 tramos y 19 destinos no cambian. El recorrido no es una ruta de evacuación ni indica accesibilidad. El sótano del Edificio 5 sigue sin dibujarse.
+La red interior vive en `plantas-interiores.js` y se une a la peatonal sólo dentro del visor. `rutas.json` tampoco cambió con esta obra. El recorrido no es una ruta de evacuación ni indica accesibilidad. El sótano del Edificio 5 sigue sin dibujarse.
+
+## Subterráneo, cancha, pórticos y bocas a la calle, 31 de diciembre de 2026
+
+Correcciones marcadas por Gabriel en el plano y en una vista 3D. Se miraron, sin copiarlas, las fotos y tomas con dron del corpus estudiantil y la ficha de Google Maps de ESCOM.
+
+| Tema | De dónde sale | Aproximado |
+|---|---|---|
+| Andador techado: empieza en la entrada suroeste y nada pasa por el sur ni el oriente | Gabriel y dron | Punto exacto donde arranca |
+| Camino del subterráneo, terreno del autobús y salida del estacionamiento unidos a la calle interna | Gabriel | Ancho de las bocas y rampas |
+| Estacionamiento oriente: fila junto a la calle, salida igual a la entrada y fila poniente pegada a la barda | Gabriel | Número de cajones |
+| Estacionamiento bajo el Edificio 4, su rampa, el portón de malla con letrero y el patio curvo bardeado junto al Edificio 5 | Corpus y foto pública del sótano (feb 2022) | Profundidad (2,6 m), extensión, columnas y cajones |
+| Multicancha hundida, camino rojo a un lado, escalinata con barandal y talud de pasto | Corpus, dron y Google Maps | Desnivel (1 m), pendiente y anchos |
+| Cabezales norte de los edificios 3 y 4 abiertos en los tres niveles | Foto de Gabriel, corpus y Google Maps (ago 2019) | Separación de columnas |
+| Alebrije bajo el pórtico del Edificio 4 | Lugar marcado por Gabriel | Tamaño |
+
+- Las cotas bajo el terreno están en [subsuelo-escom.js](subsuelo-escom.js). La base de la maqueta y los suelos se abren ahí de verdad.
+- Del lado del Edificio 5 el patio vehicular termina en una reja cerrada: no se sabe si continúa.
+- En las tomas con dron hay puentes de tres niveles del Edificio 5 al 3 y al 4 que el modelo no tiene. Falta que Gabriel los confirme.
+- **Red:** `n33`, `n34` y `n35` siguen el camino nuevo de la cancha y se quitó el tramo `n66`–`n141`, que cruzaba el patio bardeado. Quedan 176 nodos, 233 tramos y 19 destinos. `n33`–`n34` baja por una escalinata. Mismos identificadores y misma georreferencia.

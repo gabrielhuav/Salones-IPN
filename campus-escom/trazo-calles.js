@@ -35,6 +35,16 @@ export const PASO_AVENIDA = 118;            // X del paso peatonal que cruza la 
 export const COTA = {asfalto: .06, raya: .078, rueda: .075, banqueta: .16, cajon: .235};
 export const ENTRADA = [[119.01, -7.85], [102.2, -14.9]];   // vía de servicio 83450088 de OSM: entrada al estacionamiento
 
+/** Salida del mismo estacionamiento, igual que la entrada (señalada por Gabriel, 31 dic 2026). */
+export const SALIDA = [[82.29, 69.23], [65.4, 63.5]];
+/** Bocas de la calle interna hacia ESCOM: eje desde el centro de la calle, media anchura del corte en la guarnición y perfil [avance, cota] de la rampa. */
+export const BOCAS = [
+  {id: 'entrada', eje: ENTRADA, corte: 5.4, media: 3.6, perfil: [[2.6, COTA.asfalto - .002], [6, .14], [9, .236], [15.5, .24]]},
+  {id: 'salida', eje: SALIDA, corte: 5.4, media: 3.3, perfil: [[2.6, COTA.asfalto - .002], [6, .14], [9, .236], [16.5, .24]]},
+  {id: 'subterraneo', eje: [[70.91, 93.51], [61.2, 88.94]], corte: 4.8, media: 2.7, perfil: [[2.6, COTA.asfalto - .002], [5.4, .14], [9.6, .224], [10.6, .226]]},
+  {id: 'terreno', eje: [[64.92, 106.15], [50, 99.06]], corte: 5, media: 3.1, perfil: [[2.6, COTA.asfalto - .002], [5.6, .12], [9, .145], [16.3, .15]]},
+];
+
 /** Avances de la avenida que se repiten: paso peatonal, retornos y tramo con autos estacionados. */
 const o = EJE.oriente, w = EJE.poniente;
 const dePaso = (() => { let a = o.cerca(110, -108), b = o.cerca(130, -95); while (b - a > .02) { const m = (a + b) / 2; if (o.en(m)[0] < PASO_AVENIDA) a = m; else b = m; } return a; })();

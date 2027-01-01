@@ -13,18 +13,18 @@ export const AULAS = {
   LABP: [[46, 'aula', 'MINIROBÓTICA', 'SALA TT', 'SALA TT'], [222, 'aula', 'ELECTRÓNICA', 'ISC', 'SALA TT'], [266, 'aula', 'ELECTRÓNICA', 'ISC', 'SALA TT'], [266, 'aula', 'DIGITALES', 'CIC', 'CUBÍCULOS']],
   LABO: [[266, 'aula', 'FÍSICA', 'SALA ETO', 'FORM. BÁSICA'], [133, 'aula', 'SINDICATO', 'CUBÍCULOS', 'SALA TT'], [133, 'aula', 'LAB.', 'CUBÍCULOS', 'SALA TT'], [266, 'aula', 'DIGITALES', 'LAB.', 'CUBÍCULOS']],
 };
-// Tratamiento de cada arista de la huella: g galería abierta, g5 bandas anchas de concreto (Edificio 5), v ventana corrida, m muro ciego de paneles, i interior (sin fachada).
+// Tratamiento de cada arista de la huella: p pórtico (cabezal abierto con columnas y antepechos), g galería abierta, g5 bandas anchas de concreto (Edificio 5), v ventana corrida, m muro ciego de paneles, i interior (sin fachada).
 export const ARISTAS = {
-  1: {0: 'm', 1: 'm', 2: 'g', 3: 'm', 4: 'm', 5: 'm', 6: 'm', 7: 'm', 8: 'm', 9: 'm', 10: 'm', 11: 'v', 12: 'm'},
-  2: {0: 'm', 1: 'm', 2: 'g', 3: 'm', 11: 'v', 12: 'm'}, 3: {2: 'g', 3: 'm', 6: 'v'}, 4: {2: 'g', 7: 'v', 8: 'v'}, LAB: {1: 'g', 4: 'g'},
+  1: {0: 'm', 1: 'm', 2: 'g', 3: 'p', 4: 'p', 5: 'p', 6: 'm', 7: 'm', 8: 'm', 9: 'm', 10: 'm', 11: 'v', 12: 'm'},
+  2: {0: 'm', 1: 'm', 2: 'g', 3: 'p', 4: 'p', 5: 'p', 11: 'v', 12: 'm'}, 3: {0: 'p', 1: 'p', 2: 'g', 3: 'm', 6: 'v'}, 4: {0: 'p', 1: 'p', 2: 'g', 7: 'v', 8: 'v'}, LAB: {1: 'g', 4: 'g'},
   5: {0: 'g5', 3: 'g5', 5: 'g5', 6: 'g5', 7: 'g5', 8: 'm', 9: 'g5'},
 };
-export const HUECO = {g: 2, g5: 2.3, v: .32, m: .14, i: .02};
+export const HUECO = {g: 2, g5: 2.3, v: .32, m: .14, p: .14, i: .02};
 // Pasos peatonales de planta baja que ya reconoce la red (PEDESTRIAN_PASSAGES en route-space.js): se abren en el cuerpo del edificio.
 // Eje A–B y ancho libre en metros del modelo; el eje es aproximado y falta medirlo en campo.
 export const PASOS = {
   2: {a: [54, -21.45], b: [26, -21.6], ancho: 5, zona: ['18', 'Paso_bajo_Edificio_2'], rotulos: ['EXPLANADA', 'ACCESO PRINCIPAL']},
-  4: {a: [10.0, 65.2], b: [-14.0, 54.1], ancho: 5.6, zona: ['37', 'Sotano_bajo_Edificio_4'], sotano: true},
+
   LAB: {a: [-44, 36.1], b: [-13, 46.9], ancho: 2.9, zona: ['31', 'Paso_interior_Laboratorios'], rotulos: ['PASO A EDIFICIO 3', 'PASO A EDIFICIO 4']},
 };
 /** Pasillo transversal de Laboratorios (franja «Usted está aquí» del plano), en los tres niveles. */
@@ -83,6 +83,8 @@ function disposicion(data, X, Z) {
   for (const id of ['1', '2', '3', '4']) galeria(id, 2);
   const punta = (id, i, norte, d = 1, x = .4) => { const l = lado(id, i); return l.en(norte === !l.voltear ? x : l.L - x, d); };
   for (const [n, s] of [['1', '3'], ['2', '4']]) pasillo([n, s], `Unión de los edificios ${n} y ${s}`, [punta(n, 2, false), punta(s, 2, true)], 1.8);
+  // Cabezales norte de 3 y 4: pórticos abiertos de piso a techo de cada nivel (foto de Gabriel, 31 dic 2026, y corpus), unidos al corredor.
+  for (const [n, s] of [['1', '3'], ['2', '4']]) { const q = lado(s, 0), w = lado(s, 1).L / 2, norte = q.ini[1] < q.fin[1], m = {3: 3.9, 4: 1.7}[s], r = x => norte ? x : q.L - x; pasillo([s, n], 'Pórtico norte del Edificio ' + s, [q.en(norte ? -m : q.L + m, w), q.en(norte ? q.L + .6 : -.6, w)], w * 2 + .7); pasillo([s, n], 'Frente del corredor en el pórtico ' + s, [q.en(r(.6 - m), w * 2 + .2), q.en(r(q.L - .6), w * 2 - .1)], 1.8, [0, 1, 2], {libre: true}); const x = q.L / 2; pasillo([s, n], 'Del pórtico al corredor del Edificio ' + s, [q.en(x, w), q.en(x, w * 2 + 1)], 1.8, [0, 1, 2], {libre: true}); }
   for (const id of ['1', '2']) pasillo(id, 'Acceso al extremo norte del Edificio ' + id, [punta(id, 2, true), punta(id, 2, true, 1, -1.8)], 1.3, [0, 1, 2], {libre: true});
   // Laboratorios: pasillo transversal, vestíbulo abierto a la explanada con la escalera, y salida de las dos galerías hacia el Edificio 5.
   galeria('LAB', 1); galeria('LAB', 4);

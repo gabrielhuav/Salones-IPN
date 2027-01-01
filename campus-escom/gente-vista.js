@@ -176,7 +176,7 @@ export function crearGente({scene, acabado}) {
       const e = o.matrixWorld.elements, lo = g.boundingBox.min, hi = g.boundingBox.max;
       const cx = (lo.x + hi.x) / 2, cy = (lo.y + hi.y) / 2, cz = (lo.z + hi.z) / 2, hx = (hi.x - lo.x) / 2, hy = (hi.y - lo.y) / 2, hz = (hi.z - lo.z) / 2;
       const y = e[1] * cx + e[5] * cy + e[9] * cz + e[13], ry = Math.abs(e[1]) * hx + Math.abs(e[5]) * hy + Math.abs(e[9]) * hz;
-      if (!(y - ry <= ALTO_RAYO) || y + ry < -1) return;
+      if (!(y - ry <= ALTO_RAYO) || y + ry < -1.2) return;
       const x = e[0] * cx + e[4] * cy + e[8] * cz + e[12], rx = Math.abs(e[0]) * hx + Math.abs(e[4]) * hy + Math.abs(e[8]) * hz;
       const z = e[2] * cx + e[6] * cy + e[10] * cz + e[14], rz = Math.abs(e[2]) * hx + Math.abs(e[6]) * hy + Math.abs(e[10]) * hz;
       a.x = x - rx - HOLGURA; b.x = x + rx + HOLGURA; a.z = z - rz - HOLGURA; b.z = z + rz + HOLGURA;
@@ -189,7 +189,7 @@ export function crearGente({scene, acabado}) {
     const visible = o => { for (let n = o; n && n !== world.parent; n = n.parent) if (!n.visible) return false; return true; };
     const golpes = [], malos = new Set();
     for (const f of figuras) {
-      rayo.set(p.set(f.x, ALTO_RAYO, f.z), ABAJO); rayo.near = 0; rayo.far = ALTO_RAYO + 1;
+      rayo.set(p.set(f.x, ALTO_RAYO, f.z), ABAJO); rayo.near = 0; rayo.far = ALTO_RAYO + 1.3;
       golpes.length = 0;
       for (const r of f.mallas) if (f.x >= r.x0 && f.x <= r.x1 && f.z >= r.z0 && f.z <= r.z1 && visible(r.o)) r.o.raycast(rayo, golpes);
       let y = -Infinity, tope = null; for (const g of golpes) if (g.point.y > y) { y = g.point.y; tope = g.object; }
@@ -198,7 +198,7 @@ export function crearGente({scene, acabado}) {
       // Sin suelo debajo, o con un estorbo (banca, jardinera, escalón, muro, arbusto) a más de 45 cm: el grupo entero se descarta.
       // Las terrazas elevadas (p. ej. la de COSEI, a 1,08 m) sí valen: son superficies anchas, no muebles.
       // Tampoco se deja a nadie parado en un carril de autos.
-      if (!(y > -.5) || (y > .45 && !(y < 1.3 && ancho >= 5)) || /carril|vial/i.test(tope.name)) malos.add(f.grupo);
+      if (!(y > -1.2) || (y > .45 && !(y < 1.3 && ancho >= 5)) || /carril|vial/i.test(tope.name)) malos.add(f.grupo);
       // Cuerpo: ninguna pieza angosta (poste, muro, banca, barandal, caseta) puede ocupar el hueco de la figura.
       else for (const r of f.mallas) if (r.ancho <= 2.5 && r.y1 > y + .5 && r.y0 < y + 1.6 && visible(r.o)) { malos.add(f.grupo); break; }
       f.mallas = null;

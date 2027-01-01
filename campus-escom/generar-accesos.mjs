@@ -3,6 +3,7 @@
 import fs from 'node:fs/promises';
 import {ORIGINAL as d} from './model-data.js';
 import {tramosReja, juntoALaAvenida} from './reja-escom.js';
+import {enFoso} from './subsuelo-escom.js';
 import {colocarPuertas} from '../generador-planteles/puertas-ipn.mjs';
 import {transporte} from '../campus-zacatenco/trolebus.mjs';
 
@@ -17,7 +18,7 @@ export async function accesosEscom() {
   const caminos = d.walkways.map(w => ({tipo: 'peatonal', puntos: w.map(M)})), poligonos = l => (l ?? []).map(p => ({exterior: (p.polygon ?? p).map(M)}));
   const m = {unidad: {plano: d.unit.plan}, predio: [sitio], caminos, arboles: d.explicitTrees.map(M), edificios: d.buildings.map(b => ({poligonos: poligonos(b.polygons)})),
     superficies: [{tipo: 'cancha', poligonos: [...poligonos(d.courts), ...poligonos(d.parkingPolygons)]}], entorno: {barda: {tramos, accesos: vanos}}};
-  const puertas = colocarPuertas(m, {soloVehicular: true});
+  const puertas = colocarPuertas(m, {soloVehicular: true}).filter(p => !enFoso(...p.centro)); // el vano sobre la rampa del subterráneo no lleva puerta
   const documentada = (id, vigilantes) => { const c = M(d.gates.find(g => g.id === id).point); return {id: id === 'GOBIERNO' ? 'Gobierno' : 'Principal', centro: c, a: c, b: c, dentro: [0, 1], tipo: id === 'GOBIERNO' ? 'vehicular' : 'peatonal', hojas: null, columnas: false, caseta: null, pluma: null, vigilantes,
     certeza: 'documentada', fuente: 'Plan integral de regreso 2020, pp. 26–28: portón y caseta. Vigilantes ilustrativos.', piso: 0.34}; };
   // Gobierno: junto a la pluma y en la caseta. Principal: a un lado del pórtico y ante la ventanilla.

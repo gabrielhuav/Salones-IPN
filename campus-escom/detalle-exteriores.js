@@ -8,6 +8,7 @@ import {normalFuera, RAMPA_5} from 'detalle-edificios';
 import {construirExplanada} from 'explanada-escom';
 import {contornoDibujado, juntoALaAvenida, tramosReja} from 'reja-escom';
 import {vehiculo} from 'vehiculos-dibujo';
+import {CANCHA, SOTANO, PATIO, enHueco, enFoso, cotaCancha, cotaCamino} from 'subsuelo-escom';
 
 const NEGRO = '#2b2f31', CONCRETO = '#c9c6bb', CLARO = '#dedbd0', MADERA = '#94673f', BLANCO = '#f2f0e8', AMARILLO = '#d9a92e', AZUL = '#1f5f86', GUINDA = '#7a1f3d', OCRE = '#dbbc68', ROJO = '#b04a3c', GUINDA_REJA = '#741d3c', TIERRA = '#7b6549';
 const VERDES = ['#3f6b3b', '#4c7a43', '#5d8a4c', '#376138'], FLOR = ['#c2417c', '#e0b13a', '#efe9dc', '#b8433d'];
@@ -42,7 +43,7 @@ export function crearDetalleExteriores({taller, data, world, X, Z}) {
   const aLinea = (x, z, l) => { let d = Infinity; for (let i = 1; i < l.length; i++) d = Math.min(d, aTramo(x, z, [l[i - 1], l[i]])); return d; };
   const aRuta = (x, z) => Math.min(...rutas.map(r => aTramo(x, z, r))), en = (x, z, ps, r = 0) => ps.some(p => dentro(x, z, p) || (r && aBorde(x, z, p) < r));
   /** ¿Cabe una pieza de radio r sin tocar rutas, andadores, edificios, canchas ni cajones? */
-  const libre = (x, z, r, {plaza = true, auto = false, ruta = .62} = {}) => dentro(x, z, predio) && aBorde(x, z, predio) > r + .25 && !rejas.some(t => aTramo(x, z, t) < r + .3) && aRuta(x, z) > r + ruta && !andadores.some(l => aLinea(x, z, l) < 1.25 + r) && !en(x, z, edificios, r + .15) && !en(x, z, canchas, r + .1) && (auto || !en(x, z, autos, r)) && (plaza || !en(x, z, plazas, r));
+  const libre = (x, z, r, {plaza = true, auto = false, ruta = .62} = {}) => dentro(x, z, predio) && !enHueco(x, z, r + .2) && aBorde(x, z, predio) > r + .25 && !rejas.some(t => aTramo(x, z, t) < r + .3) && aRuta(x, z) > r + ruta && !andadores.some(l => aLinea(x, z, l) < 1.25 + r) && !en(x, z, edificios, r + .15) && !en(x, z, canchas, r + .1) && (auto || !en(x, z, autos, r)) && (plaza || !en(x, z, plazas, r));
   const zona = (n, nombre, evidencia, fuente) => abiertas[n] ||= taller.zona(n, nombre, world, {evidencia, fuente});
   const encimado = (x, zz, r) => taller.estorbos.some(e => dentro(x, zz, e.p) || aBorde(x, zz, e.p) < r + .25) || taller.reservas.some(q => Math.hypot(q[0] - x, q[1] - zz) < q[2] + r);
   /** Dibuja una pieza en (x, zz) o en el lugar libre más próximo (hasta 4,5 m); si no hay, la omite y lo cuenta. */
@@ -85,7 +86,7 @@ export function crearDetalleExteriores({taller, data, world, X, Z}) {
       } });
     // Tramos exteriores de la red peatonal que corrían sobre pasto: el trazo es el de la red aprobada; ancho y acabado, ilustrativos.
     for (const [a, b] of rutas) { const L = Math.hypot(b[0] - a[0], b[1] - a[1]), n = Math.max(1, Math.round(L / 1.2)), g = Math.atan2(b[0] - a[0], b[1] - a[1]); if (L < .3) continue;
-      for (let j = 0; j < n; j++) { const t = (j + .5) / n, x = a[0] + (b[0] - a[0]) * t, q = a[1] + (b[1] - a[1]) * t; if (en(x, q, edificios) || en(x, q, canchas) || en(x, q, plazas) || en(x, q, estudio) || en(x, q, autos) || andadores.some(l => aLinea(x, q, l) < 1.25)) continue; const z = abiertas[cerca(x, q)]; if (!z) continue; z.marco(x, 0, q, g); z.caja('Andador_de_la_red_peatonal', 0, .19, 0, 1.9, .2, L / n + .04, 'concreto', '#cdc3b0'); z.losa('Junta_de_andador', 0, .294, 0, 1.86, .045, 'concreto', '#a3977f'); } }
+      for (let j = 0; j < n; j++) { const t = (j + .5) / n, x = a[0] + (b[0] - a[0]) * t, q = a[1] + (b[1] - a[1]) * t; if (enFoso(x, q, .3) || en(x, q, edificios) || en(x, q, canchas) || enHueco(x, q) || en(x, q, plazas) || en(x, q, estudio) || en(x, q, autos) || andadores.some(l => aLinea(x, q, l) < 1.25)) continue; const z = abiertas[cerca(x, q)]; if (!z) continue; z.marco(x, 0, q, g); z.caja('Andador_de_la_red_peatonal', 0, .19, 0, 1.9, .2, L / n + .04, 'concreto', '#cdc3b0'); z.losa('Junta_de_andador', 0, .294, 0, 1.86, .045, 'concreto', '#a3977f'); } }
     for (const z of Object.values(abiertas)) z.marco();
   }
 
@@ -121,40 +122,33 @@ export function crearDetalleExteriores({taller, data, world, X, Z}) {
       for (const y of [.35, 1.65, 3.15]) z.caja('Tubo_de_malla', (x0 + x1) / 2, y, (z0 + z1) / 2, L, .045, .045, 'metal', '#c5cac8', [0, g, 0], true); const k = Math.round(L / .42); for (let i = 0; i < k; i++) { const t = (i + .5) / k; z.caja('Alambre_de_malla', x0 + (x1 - x0) * t, 1.75, z0 + (z1 - z0) * t, .014, 2.8, .014, 'metal', '#b3b9b7', [0, g, 0], true); } };
     for (const s of [0, 1]) if (!sinLado.includes(s)) { const x = (s ? 1 : -1) * (w / 2 + e); tramo(x, -l / 2 - e, x, l / 2 + e); } tramo(-w / 2 - e, -l / 2 - e, w / 2 + e * .2, -l / 2 - e);
   }
+  /** Cancha hundida al pie de un talud, con el camino rojo a un lado (no encima) y la escalinata que baja del Edificio 3. */
   function multicancha() {
-    const z = zona('45', 'Multicancha', 'documentada', 'Google Maps f2m3TjKwjoKXcQAs9 y foto de Gabriel (31 dic 2026): cancha hundida con taludes de pasto, adoquín rojo perimetral, escalinatas de adoquín rojo con barandal gris oscuro, huellas cuadradas de piedra y muro bajo de contención; Memoria IPN 2023, p. 49; Plan 2020, p. 31'), p = [canchas[2][0], canchas[2][2], canchas[2][3], canchas[2][4]], {w, l} = marcoCancha(z, p);
-    // Andador perimetral continuo de adoquín rojo al mismo nivel que la cancha (y = .18).
-    const ap = 2.4;
-    z.caja('Andador_adoquin_cancha', 0, .18, 0, w + ap * 2, .12, l + ap * 2, 'concreto', '#9b5b52', null, true);
-    for (let x = -w / 2 - ap; x <= w / 2 + ap; x += 2.2) z.losa('Junta_adoquin_cancha', x, .245, 0, .04, l + ap * 2, 'concreto', '#73423b');
-    for (let zz = -l / 2 - ap; zz <= l / 2 + ap; zz += 2.2) z.losa('Junta_adoquin_cancha', 0, .245, zz, w + ap * 2, .04, 'concreto', '#73423b');
-    // Cancha verde oscura deportiva con líneas blancas reglamentarias, canastas blancas y postes de voleibol.
-    z.losa('Banda_perimetral', 0, .26, 0, w - .4, l - .4, 'pintura', '#4c6352');
-    z.losa('Campo_de_juego', 0, .265, 0, w - 1.5, l - 1.5, 'pintura', '#4c6352');
-    lineasBasquet(z, w - .9, l - .9, .275, BLANCO, '#56705d', .07);
-    const a = w / 2 - 1.5, b = l / 2 - 3; trazo(z, [[-a, -b], [a, -b], [a, b], [-a, b], [-a, -b]], .274, .06, ROJO);
+    const z = zona('45', 'Multicancha', 'documentada', 'Corpus estudiantil: tomas con dron y fotos de la cancha (camino rojo junto al lado del Edificio 5, talud de pasto y escalinata de adoquín con barandal al norte), foto de Gabriel y Google Maps f2m3TjKwjoKXcQAs9; el desnivel (1 m), el ancho del camino y la pendiente son aproximados'), {w, l} = {w: CANCHA.w * 2, l: CANCHA.l * 2}, P = CANCHA.piso, b = CANCHA.borde, K = CANCHA.camino, E = CANCHA.escalera;
+    const marco = y => z.marco(CANCHA.o[0], y, CANCHA.o[1], CANCHA.giro), adoquin = '#a8665c';
+    // Terreno: pasto al nivel de la cancha y talud hasta el jardín.
+    marco(0); const xs = [b.x0, -11.1, -10.6, -10, -9.2, -CANCHA.w + .1, CANCHA.w - .1, 10, 12, 12.4, 12.8, b.x1], zs = [b.z0, -19.7, -19, -18.2, -17.4, -16.6, -16, -CANCHA.l + .1, -5, 5, CANCHA.l - .1, 16, 16.8, 17.6, 18.5, 19.4, b.z1];
+    for (let i = 1; i < xs.length; i++) for (let j = 1; j < zs.length; j++) { const [x0, x1, z0, z1] = [xs[i - 1], xs[i], zs[j - 1], zs[j]]; if (x0 > -CANCHA.w && x1 < CANCHA.w && z0 > -CANCHA.l && z1 < CANCHA.l) continue; const q = (x, k) => [x, cotaCancha(x, k), k]; for (const t of [[q(x0, z0), q(x0, z1), q(x1, z1)], [q(x0, z0), q(x1, z1), q(x1, z0)]]) z.cara('Talud_de_pasto', t, 'pasto', (i + j) % 2 ? '#6f9150' : '#698a4b'); }
+    // Cancha verde con líneas de básquet, tenis y voleibol, y guarnición de concreto.
+    marco(0); z.caja('Losa_de_cancha', 0, P - .09, 0, w, .17, l, 'concreto', '#8f958c'); marco(P - .255);
+    z.losa('Banda_perimetral', 0, .262, 0, w - .2, l - .2, 'pintura', '#4f6b58'); z.losa('Campo_de_juego', 0, .267, 0, w - 1.5, l - 1.5, 'pintura', '#4c6352'); lineasBasquet(z, w - .9, l - .9, .277, BLANCO, '#56705d', .07);
+    { const a = w / 2 - 1.5, c = l / 2 - 3; trazo(z, [[-a, -c], [a, -c], [a, c], [-a, c], [-a, -c]], .276, .06, OCRE); for (const k of [-.33, .33]) trazo(z, [[-a, c * k], [a, c * k]], .276, .05, OCRE); }
     for (const s of [-1, 1]) { canasta(z, 0, s * (l / 2 - .2), s); z.cilindro('Poste_voleibol_cancha', s * (w / 2 - 1.2), 1.4, 0, .05, .05, 2.3, 'metal', '#2a2d30', 6); for (const e of [-1.5, 1.5]) z.cilindro('Poste_de_porteria', e, 1.25, s * (l / 2 - .75), .045, .045, 2.05, 'metal', '#f5f3ec', 7); z.caja('Travesano_de_porteria', 0, 2.28, s * (l / 2 - .75), 3.09, .09, .09, 'metal', '#f5f3ec', null, true); for (let k = -3; k <= 3; k++) z.caja('Red_de_porteria', k * .45, 1.35, s * (l / 2 - .3), .015, 1.95, .015, 'pintura', BLANCO, [s * .25, 0, 0], true); }
-    // Desnivel perimetral (y = .18 -> .95): taludes de pasto y muro de contención bajo de concreto gris oscuro.
-    const tw = 2.2, th = .78, yc = .56, ang = Math.atan2(th, tw);
-    for (const s of [-1, 1]) {
-      z.caja('Talud_cancha', s * (w / 2 + ap + tw / 2), yc, 0, Math.hypot(tw, th), .16, l + ap * 2 + tw * 2, 'pasto', '#6e8c50', [0, 0, s * ang], true);
-      z.caja('Talud_cancha', 0, yc, s * (l / 2 + ap + tw / 2), w + ap * 2 + tw * 2, .16, Math.hypot(tw, th), 'pasto', '#6e8c50', [-s * ang, 0, 0], true);
-    }
-    z.caja('Muro_contencion_cancha', w / 2 + ap + tw + .16, .66, 0, .32, .86, l + ap * 2 + tw * 2, 'concreto', '#4f5456', null, true);
-    z.caja('Muro_contencion_cancha', 0, .66, l / 2 + ap + tw + .16, w + ap * 2 + tw * 2, .86, .32, 'concreto', '#4f5456', null, true);
-    // Escalinatas de adoquín rojo con barandales metálicos gris oscuro + descanso + huellas cuadradas de piedra (foto de Gabriel).
-    for (const ex of [-2.4, 2.4]) {
-      for (let st = 0; st < 4; st++) z.caja('Escalera_cancha', ex, .26 + st * .19, -l / 2 - ap - 1.55 - st * .55, 1.9, .2, .56, 'concreto', '#9b5b52');
-      z.caja('Descanso_escalera_cancha', ex, .22, -l / 2 - ap - .95, 2.1, .14, 1.1, 'concreto', '#9b5b52');
-      for (const sx of [-.9, .9]) z.caja('Barandal_cancha', ex + sx, .96, -l / 2 - ap - 2.35, .05, .05, 2.2, 'metal', '#43494d', [.32, 0, 0]);
-      for (let hi = 0; hi < 3; hi++) for (const hx of [-.34, .34]) z.caja('Huella_cancha', ex + hx, .25, -l / 2 - ap + .25 - hi * .58, .44, .06, .44, 'piedra', '#8c837a');
-    }
-    z.caja('Banca_cancha', -w / 2 - ap - .5, .52, 0, .55, .45, 2.4, 'concreto', '#e6e4dc');
-    z.marco(); const [q0, q1] = [canchas[2][2], canchas[2][0]], nf = normalFuera(p, 0); // borde poniente
-    for (const t of [.3, .62]) { const x = q0[0] + (q1[0] - q0[0]) * t + nf[0] * 3.8, q = q0[1] + (q1[1] - q0[1]) * t + nf[1] * 3.8; if (libre(x, q, 1.4)) gradas(z, x, q, Math.atan2(-nf[0], -nf[1]), 5.2); }
-    for (const [x, q] of [[-105, 83], [-80.4, 98.6], [-71.6, 66.4]]) reflector(x, q, yaw, 6.8)(z); botes(-84, 101.4, yaw)(z);
-    for (const [x, q] of [[-93.6, 63.6], [-95.4, 67.4], [-97.2, 71.2], [-99.2, 75.0]]) cipres(x, q, 5.4)(z);
-    bebedero(-73.2, 64.4, yaw)(z); banca(-70.6, 74.5, yaw - Math.PI / 2)(z); banca(-73, 79.6, yaw - Math.PI / 2)(z);
+    // Camino rojo: corre pegado al lado del Edificio 5, al nivel de la cancha, y sube en rampa al andador sur.
+    marco(0); const cm = (K.x0 + K.x1) / 2, ca = K.x1 - K.x0, paso = 1.1;
+    for (let k = K.z0; k < b.z1 - .01; k += paso) { const f = Math.min(b.z1, k + paso), [y0, y1] = [cotaCamino(k), cotaCamino(f)], tira = (n, x0, x1, alza, color) => z.cara(n, [[x0, y0 + alza, k], [x0, y1 + alza, f], [x1, y1 + alza, f], [x1, y0 + alza, k]], 'concreto', color); tira('Camino_rojo_de_cancha', K.x0, K.x1, 0, adoquin);
+      for (const x of [K.x0, K.x1]) { tira('Guarnicion_de_camino', x - .1, x + .1, .07, '#d6d2c5'); for (const s of [-1, 1]) z.cara('Canto_de_guarnicion', [[x + s * .1, y0 + .07, k], [x + s * .1, y1 + .07, f], [x + s * .1, Math.min(y1 - .2, cotaCancha(x, f) - .05), f], [x + s * .1, Math.min(y0 - .2, cotaCancha(x, k) - .05), k]], 'concreto', '#bdb9ac', [s, 0, 0]); }
+      tira('Junta_de_camino_rojo', cm - ca / 4 - .02, cm - ca / 4 + .02, .006, '#8b5149'); tira('Junta_de_camino_rojo', cm + ca / 4 - .02, cm + ca / 4 + .02, .006, '#8b5149'); const h = k + paso / 2; z.losa('Junta_de_camino_rojo', cm, cotaCamino(h) + .012, h, ca - .2, .04, 'concreto', '#8b5149'); }
+    // Escalinata de adoquín con barandal oscuro: baja del andador del Edificio 3.
+    const n = 6, hx = (E.z1 - E.z0) / n, xc = (E.x0 + E.x1) / 2, an = E.x1 - E.x0, alto = .14 - P;
+    z.caja('Descanso_superior_de_escalinata', xc, .08, E.z0 - .75, an, .2, 1.6, 'concreto', adoquin);
+    for (let k = 0; k < n; k++) { const y = .14 - (k + 1) * alto / (n + 1); z.caja('Escalon_de_cancha', xc, y / 2 + (P - .1) / 2, E.z0 + (k + .5) * hx, an, y - P + .1, hx + .01, 'concreto', k % 2 ? '#a8665c' : '#9f6056'); z.caja('Nariz_de_escalon', xc, y + .005, E.z0 + (k + 1) * hx - .04, an, .02, .06, 'concreto', '#d6d2c5'); }
+    for (const s of [-1, 1]) { const x = xc + s * (an / 2 + .09), L = E.z1 - E.z0; z.caja('Alfarda_de_escalinata', x, (P + .2) / 2 - .04, (E.z0 + E.z1) / 2, .18, .2 - P, L + .5, 'concreto', '#c9c5b8');
+      for (const y of [.5, .95]) { z.caja('Barandal_cancha', x, y - .36, (E.z0 + E.z1) / 2, .05, .05, Math.hypot(L, alto) + .1, 'metal', '#3a3f43', [Math.atan2(alto, L), 0, 0], true); z.caja('Barandal_cancha', x, y + .16, E.z0 - .75, .05, .05, 1.5, 'metal', '#3a3f43', null, true); } for (const [q, y] of [[E.z0 - 1.5, .14], [E.z0, .14], [(E.z0 + E.z1) / 2, (.14 + P) / 2], [E.z1, P]]) z.caja('Poste_de_barandal_cancha', x, y + .5, q, .05, 1.05, .05, 'metal', '#3a3f43'); }
+    // Sendero angosto hacia el andador techado, puesto de toldo azul y bancas sobre el pasto.
+    { const tramos = [[-CANCHA.w, -6.5], [-9.2, -6.1], [-10.4, -5.65], [b.x0, -5.2], [-15, -3.9], [-19.2, -2.3]]; tramos.slice(1).forEach((q, i) => { const a = tramos[i], y = ([x, k]) => (x < b.x0 ? .1 : cotaCancha(x, k)) + .06; z.cara('Sendero_a_la_cancha', [[a[0], y(a), a[1] - .6], [a[0], y(a), a[1] + .6], [q[0], y(q), q[1] + .6], [q[0], y(q), q[1] - .6]], 'concreto', adoquin); }); }
+    z.caja('Toldo_azul', -9.9, P + 2.35, 1.5, 2.5, .1, 2.5, 'pintura', '#2369b8', null, true); for (const x of [-1.1, 1.1]) for (const q of [-1.1, 1.1]) z.caja('Poste_de_toldo', -9.9 + x, P + 1.2, 1.5 + q, .06, 2.3, .06, 'metal', '#c9cdcb'); z.caja('Mesa_de_toldo', -9.9, P + .75, 1.5, 1.7, .06, .7, 'pintura', '#e9e6da', null, true);
+    z.marco(); for (const [x, q] of [[-15, -12], [-15.2, 12], [14.9, -14.5]]) reflector(...CANCHA.a(x, q), yaw, 6.8)(z); botes(...CANCHA.a(-13.4, 15.5), yaw)(z); for (const q of [-17, -12.5, -1, 4, 9, 14.5]) cipres(...CANCHA.a(-13.6, q), 5.4)(z); bebedero(...CANCHA.a(12.2, -22.2), yaw)(z); for (const q of [-10, 8]) banca(...CANCHA.a(14.5, q), yaw - Math.PI / 2)(z);
   }
 
   // ───── Reja, barda y punta norte ─────
@@ -273,7 +267,7 @@ export function crearDetalleExteriores({taller, data, world, X, Z}) {
     for (let i = 1; i < rayas.length; i++) { const [a, b] = [rayas[i - 1], rayas[i]], ancho = Math.hypot(b[0][0] - a[0][0], b[0][1] - a[0][1]); if (ancho > 9) continue; const k = Math.max(1, Math.round(ancho / 2.6)), u = [a[1][0] - a[0][0], a[1][1] - a[0][1]], l = Math.hypot(...u), g = Math.atan2(u[0], u[1]);
       for (let j = 0; j < k; j++) { const t = (j + .5) / k, x = a[0][0] + (b[0][0] - a[0][0]) * t, q = a[0][1] + (b[0][1] - a[0][1]) * t; z.marco(x, 0, q, g); if (encontrados) { z.caja('Tope_de_cajon', 0, .31, l / 2 - .28, 1.7, .15, .16, 'concreto', '#cfccc0'); z.caja('Tope_de_cajon', 0, .31, l / 2 + .28, 1.7, .15, .16, 'concreto', '#cfccc0'); z.texto('Numero_de_cajon', String(n++), 0, .276, .55, .42, 'pintura', '#ded1a1', [-Math.PI / 2, 0, 0]); z.texto('Numero_de_cajon', String(n++), 0, .276, l - .55, .42, 'pintura', '#ded1a1', [-Math.PI / 2, 0, 0]); } else { z.caja('Tope_de_cajon', 0, .31, .42, 1.7, .15, .16, 'concreto', '#cfccc0'); z.texto('Numero_de_cajon', String(n++), 0, .276, l - .5, .42, 'pintura', '#ded1a1', [-Math.PI / 2, 0, 0]); }
         if (j) { z.marco(a[0][0] + (b[0][0] - a[0][0]) * j / k, 0, a[0][1] + (b[0][1] - a[0][1]) * j / k, g); z.losa('Raya_intermedia_de_cajon', 0, .272, l / 2, .08, l, 'pintura', '#ded1a1'); } } } z.marco(); return n; }
-  function guarnicion(z, a, b, nf, d = .12) { const L = Math.hypot(b[0] - a[0], b[1] - a[1]), n = Math.round(L / 2), g = -Math.atan2(b[1] - a[1], b[0] - a[0]); for (let i = 0; i < n; i++) { const t = (i + .5) / n, x = a[0] + (b[0] - a[0]) * t - nf[0] * d, q = a[1] + (b[1] - a[1]) * t - nf[1] * d; if (aRuta(x, q) < 1.6 || Math.hypot(x - 107, q + 12.9) < 4.4 || Math.hypot(x - 113, q + 10.4) < 4.6 || andadores.some(l => aLinea(x, q, l) < 1.7) || en(x, q, edificios) || !dentro(x, q, poli(data.site))) continue; z.marco(x, 0, q, g); z.caja('Guarnicion_amarilla', 0, .28, 0, L / n - .04, .22, .2, 'pintura', i % 2 ? AMARILLO : '#e4e0d2'); } z.marco(); }
+  function guarnicion(z, a, b, nf, d = .12) { const L = Math.hypot(b[0] - a[0], b[1] - a[1]), n = Math.round(L / 2), g = -Math.atan2(b[1] - a[1], b[0] - a[0]); for (let i = 0; i < n; i++) { const t = (i + .5) / n, x = a[0] + (b[0] - a[0]) * t - nf[0] * d, q = a[1] + (b[1] - a[1]) * t - nf[1] * d; if (aRuta(x, q) < 1.6 || Math.hypot(x - 107, q + 12.9) < 4.4 || Math.hypot(x - 113, q + 10.4) < 4.6 || Math.hypot(x - 73.6, q - 66.3) < 4.6 || andadores.some(l => aLinea(x, q, l) < 1.7) || en(x, q, edificios) || !dentro(x, q, poli(data.site))) continue; z.marco(x, 0, q, g); z.caja('Guarnicion_amarilla', 0, .28, 0, L / n - .04, .22, .2, 'pintura', i % 2 ? AMARILLO : '#e4e0d2'); } z.marco(); }
   function flecha(z, x, q, g, s = 1) { z.marco(x, 0, q, g); z.losa('Flecha_de_circulacion', 0, .274, -.7 * s, .22 * s, 2 * s, 'pintura', BLANCO); z.poligono('Punta_de_flecha', [[-.5 * s, .3 * s], [.5 * s, .3 * s], [0, 1.3 * s]], .274, 'pintura', BLANCO); z.marco(); }
   function azul(z, a, b) { const u = [a[1][0] - a[0][0], a[1][1] - a[0][1]], l = Math.min(5, Math.hypot(...u)), g = Math.atan2(u[0], u[1]), c = [(a[1][0] + b[1][0]) / 2, (a[1][1] + b[1][1]) / 2]; z.marco(c[0], 0, c[1], g); simbolo(z, -l / 2, 3.3, l); z.marco(); }
   function simbolo(z, q, w, l) { z.losa('Cajon_azul', 0, .271, q, w, l, 'pintura', '#2f6fb0'); z.losa('Simbolo_accesible', 0, .275, q - .55, .3, .3, 'pintura', BLANCO, .78); trazo(z, [[0, q - .35], [0, q + .25], [.45, q + .25], [.62, q + .75]], .275, .11, BLANCO); trazo(z, arco(-.05, q + .35, .52, .9, 5.2, 14), .275, .1, BLANCO); }
@@ -299,11 +293,11 @@ export function crearDetalleExteriores({taller, data, world, X, Z}) {
       // Mobiliario en dos hileras paralelas a los edificios, siempre fuera de la red peatonal.
       const e = [Math.sin(yaw), Math.cos(yaw)], f = [Math.cos(yaw), -Math.sin(yaw)], o = p === plazas[1] ? [-36, 12] : [2, 22];
       for (let d = 0, k = 0; d < 36; d += 4.6, k++) for (const s of [0, -7.2]) { const x = o[0] + e[0] * d + f[0] * s, q = o[1] + e[1] * d + f[1] * s, i = (k + (s ? 1 : 0)) % 3; if (i === 0) poner(z, x, q, 1.15, yaw, () => { z.caja('Jardinera_de_patio', 0, .5, 0, 1.5, .5, 2.2, 'concreto', CLARO); z.caja('Tierra_de_jardinera', 0, .76, 0, 1.24, .05, 1.94, 'terracota', TIERRA); for (const [a, b] of [[-.3, -.6], [.25, 0], [-.2, .6]]) z.bola('Arbusto', a, 1.08, b, .46, .44, .46, 'follaje', VERDES[k % 4], a + x); z.caja('Asiento_de_jardinera', .92, .68, 0, .4, .08, 2, 'terracota', MADERA); z.caja('Apoyo_de_asiento', .92, .45, 0, .1, .4, 1.6, 'metal', NEGRO); }); else if (i === 1) farol(x, q, .2)(z); else banca(x, q, yaw + (s ? 1.57 : -1.57), .22)(z); }
-      const [x, q] = P(.5, .97); botes(x, q, yaw + Math.PI, .25)(z); }
+      const [x, q] = P(p === plazas[1] ? .5 : .12, p === plazas[1] ? .97 : .8); botes(x, q, yaw + Math.PI, .25)(z); }
     for (const [x, q] of [[-49, 2], [-52, 8.6], [-55, 15]]) flores(x, q, .9, .12)(z); for (const [x, q] of [[-46.8, 14.4], [-50, 21.4], [-53.4, 28.6], [-56.8, 35.6]]) topiario(x, q, 2, .12)(z);
-    // Alebrije de 5 cabezas sin pedestal en Edificio 4 / Posgrado PB mirando hacia Patio oriente (Google Maps 6KL7LWrT8bETqXLh7, Jaime Loza, nov 2019).
-    z.marco(-4.5, 0, 62.5, yaw - Math.PI / 2);
-    z.losa('Loseta_alebrije', 0, .252, 0, 4.4, 3.2, 'concreto', '#d9d8d3');
+    // Alebrije de 5 cabezas sin pedestal, bajo el pórtico norte del Edificio 4 (lugar señalado por Gabriel, 31 dic 2026), de cara al patio oriente (Google Maps 6KL7LWrT8bETqXLh7, Jaime Loza, nov 2019).
+    z.marco(1.2, .08, 26.6, Math.atan2(-.433, .901));
+    z.losa('Loseta_alebrije', 0, .252, 0, 2.6, 2.6, 'concreto', '#d9d8d3');
     for (const [px, pz] of [[-.38, .42], [.38, .42], [-.34, -.42], [.34, -.42]]) z.caja('Pata_alebrije', px, .58, pz, .18, .66, .2, 'pintura', '#3f3530');
     z.bola('Cuerpo_alebrije', 0, 1.05, 0, .44, .36, .62, 'pintura', '#4ab598');
     z.bola('Mancha_alebrije', -.26, 1.08, .12, .16, .16, .16, 'pintura', '#e86f2c');
@@ -314,10 +308,10 @@ export function crearDetalleExteriores({taller, data, world, X, Z}) {
       z.bola('Cabeza_alebrije', hx, hy, hz, .2, .18, .24, 'pintura', col);
       z.caja('Cuerno_alebrije', hx, hy + .22, hz - .04, .06, .22, .06, 'pintura', '#f0cf4a', [-.3, 0, 0]);
     }
-    // Mesa de ping-pong verde-azul al costado del alebrije.
-    z.caja('Mesa_ping_pong', 2.6, 1.0, 0, 1.52, .06, 2.74, 'pintura', '#2a7a78', null, true);
-    z.caja('Red_ping_pong', 2.6, 1.12, 0, 1.58, .16, .03, 'pintura', '#f2f2ee');
-    for (const [tx, tz] of [[2.0, -1.0], [3.2, -1.0], [2.0, 1.0], [3.2, 1.0]]) z.caja('Pata_ping_pong', tx, .62, tz, .06, .74, .06, 'metal', '#2a2d30');
+    // Mesa de ping-pong verde-azul bajo el mismo pórtico, hacia el norte.
+    z.marco(1.2 - .433 * .6 + .433 * 5, .08, 26.6 - .27 - .901 * 4.9, Math.atan2(-.433, .901)); z.caja('Mesa_ping_pong', 0, 1.0, 0, 1.52, .06, 2.74, 'pintura', '#2a7a78', null, true);
+    z.caja('Red_ping_pong', 0, 1.12, 0, 1.58, .16, .03, 'pintura', '#f2f2ee');
+    for (const [tx, tz] of [[-.6, -1.0], [.6, -1.0], [-.6, 1.0], [.6, 1.0]]) z.caja('Pata_ping_pong', tx, .62, tz, .06, .74, .06, 'metal', '#2a2d30');
     z.marco();
   }
 
@@ -348,11 +342,16 @@ export function crearDetalleExteriores({taller, data, world, X, Z}) {
     const z = zona('48', 'Estacionamiento_oriente_norte', 'documentada', 'Arbolado observado en Esri z19 (17 dic 2026) sobre la franja oriente; Plan 2020, pp. 26–28 (guarnición amarilla y cajones azules junto a la salida); contorno de isletas, topes, números y flechas ilustrativos'), s = zona('49', 'Estacionamiento_sur_y_terreno', 'documentada', 'Cajones del modelo base y arbolado observado en Esri z19 (17 dic 2026); isletas, topes, alumbrado y piezas de jardín ilustrativos'), r = data.parkingStalls.EST_E.map(poli), pon = r.filter((_, i) => i % 2 === 0), ori = r.filter((_, i) => i % 2).map(([a, b]) => [b, a]); // rayas alternadas poniente/oriente
     const mitad = l => l[0][1] < 14; let n = 21; for (const f of [pon, ori.map(([a, b]) => [b, a])]) { n = cajones(z, f.filter(mitad), false, n); n = cajones(s, f.filter((l, i) => !mitad(l) || !mitad(f[Math.min(i + 1, f.length - 1)])), false, n); }
     // Manzanas entre los carriles de OSM (vías 83450074, 189156256–189156259, 883759250 y 883789811): pasto al centro y cajones en ángulo.
-    isla(z, [[117.4, -34.8], [122.6, -33], [113.3, -14.1], [108, -16.3]]); isla(z, [[110.1, -7.7], [99.6, 13.8], [93, 13.4], [104.8, -9.9]]); // el hueco es la entrada desde la calle interna isla(s, [[92, 15.4], [98.8, 15.4], [74, 63.4], [67.4, 65]]);
+    isla(z, [[117.4, -34.8], [122.6, -33], [113.3, -14.1], [108, -16.3]]); isla(z, [[110.1, -7.7], [99.6, 13.8], [93, 13.4], [104.8, -9.9]]); // el hueco es la entrada desde la calle interna
+    // Fila del lado de la calle interna, al sur de la entrada; la interrumpe la salida (señaladas por Gabriel el 31 dic 2026).
+    { const a = autos[0].at(-1), b = autos[0][0], L = Math.hypot(b[0] - a[0], b[1] - a[1]), u = [(b[0] - a[0]) / L, (b[1] - a[1]) / L], d = [-u[1], u[0]], k = Math.sign(d[0]) < 0 ? 1 : -1, n = [d[0] * k, d[1] * k], en = (t, f) => [a[0] + u[0] * t + n[0] * f, a[1] + u[1] * t + n[1] * f], salida = t => { const [x, q] = en(t, .3); return Math.hypot(x - 73.6, q - 66.3) < 4.3; }, t0 = (10.3 - a[1]) / u[1]; let i = 1; s.marco();
+      const raya = t => { const [x, q] = en(t, 2.75); s.losa('Raya_de_cajon_oriente', x, .272, q, .12, 4.8, 'pintura', '#e0b93a', Math.atan2(n[0], n[1])); };
+      for (let t = t0; t + 2.65 < L - 6.2; t += 2.65) { if (salida(t) || salida(t + 2.65) || salida(t + 1.3)) continue; raya(t); raya(t + 2.65); const [x, q] = en(t + 1.325, 2.85), [x1, q1] = en(t + 1.325, .55); (taller.cajones ??= []).push({x, z: q, dx: n[0], dz: n[1]}); s.marco(x1, 0, q1, Math.atan2(n[0], n[1])); s.caja('Tope_de_cajon', 0, .31, 0, 1.7, .15, .16, 'concreto', '#cfccc0'); s.texto('Numero_de_cajon', 'E' + i++, 0, .276, 4.3, .42, 'pintura', '#ded1a1', [-Math.PI / 2, 0, 0]); s.marco(); }
+      flecha(s, 69.4, 64.9, Math.atan2(16.9, 5.7), 1); letrero(75.6, 61.4, Math.atan2(-16.9, -5.7), ['SALIDA'], {color: '#2b5f3c'})(s, {auto: true}); }
     [[[89.1, -55.5], [113.4, -44.6], [102.2, -14.9], [72.7, -27.7]], [[72.7, -27.7], [102.2, -14.9], [88.7, 14.1], [59.6, 1.6]], [[59.6, 1.6], [88.7, 14.1], [75.6, 43.1], [46.5, 30]], [[46.5, 30], [75.6, 43.1], [62.7, 69], [34, 57.6]]].forEach((q, k) => manzana(k < 2 ? z : s, q));
     // Fila del extremo sur, de cara al terreno (satélite de 2026); número de cajones aproximado.
     { const [b, a] = [autos[0][0], autos[0][1]], L = Math.hypot(b[0] - a[0], b[1] - a[1]), u = [(b[0] - a[0]) / L, (b[1] - a[1]) / L], d = [u[1], -u[0]]; s.marco();
-      for (let t = 4; t < L - 5; t += 2.6) { const x = a[0] + u[0] * (t + 1.3) + d[0] * 3.1, q = a[1] + u[1] * (t + 1.3) + d[1] * 3.1; s.losa('Raya_de_cajon_sur', a[0] + u[0] * t + d[0] * 3.1, .272, a[1] + u[1] * t + d[1] * 3.1, .12, 4.8, 'pintura', '#e0b93a', Math.atan2(d[0], d[1])); if (Math.hypot(x - 30, q - 70.6) > 2.6 && Math.hypot(x - 60.4, q - 78) > 2.6) (taller.cajones ??= []).push({x, z: q, dx: d[0], dz: d[1]}); } }
+      for (let t = 4; t < L - 5; t += 2.6) { const x = a[0] + u[0] * (t + 1.3) + d[0] * 3.1, q = a[1] + u[1] * (t + 1.3) + d[1] * 3.1; s.losa('Raya_de_cajon_sur', a[0] + u[0] * t + d[0] * 3.1, .272, a[1] + u[1] * t + d[1] * 3.1, .12, 4.8, 'pintura', '#e0b93a', Math.atan2(d[0], d[1])); if (Math.hypot(x - 30, q - 70.6) > 2.6 && Math.hypot(x - 60.4, q - 78) > 2.6 && Math.hypot(x - 45.2, q - 73.2) > 1.9) (taller.cajones ??= []).push({x, z: q, dx: d[0], dz: d[1]}); } }
     const p = autos[0]; p.forEach((a, i) => { const b = p[(i + 1) % p.length], nf = normalFuera(p, i), c = (a[1] + b[1]) / 2; guarnicion(c < 14 && i !== 1 ? z : s, a, b, nf); });
     for (const [x, q, g] of [[66.2, -13, yaw], [96, -9 + 7, yaw + Math.PI], [96, -44 - 7.6, yaw + 1.57], [87, -21.3, yaw - 1.57]]) flecha(z, x, q, g, 1.2); for (const [x, q, g] of [[53, 16, yaw], [40.2, 43, yaw], [82, 28.6, yaw + Math.PI], [48, 65, yaw + 1.57]]) flecha(s, x, q, g, 1.2);
     for (const [x, q] of [[100, -18.4 + 8], [90.6, -30.4], [111, -22]]) reflector(x, q)(z); for (const [x, q] of [[88.4, 24], [78.4, 44], [30, 70.6], [60.4, 78]]) reflector(x, q)(s);
@@ -360,62 +359,10 @@ export function crearDetalleExteriores({taller, data, world, X, Z}) {
     for (let k = 0; k < 4; k++) { const v = -5.2 + k * 2.8, x = 71.6 + 5.2 * Math.cos(yaw) + v * Math.sin(yaw), q = -57.4 - 5.2 * Math.sin(yaw) + v * Math.cos(yaw); z.marco(x, 0, q, yaw); z.caja('Firme_de_cajon_azul', 0, .18, 0, 5.4, .17, 2.82, 'concreto', '#a9a79d', null, true); z.marco(x, 0, q, yaw + 1.5708); simbolo(z, 0, 2.6, 4.8); } z.marco(); letrero(71, -29.2, yaw + 1.57, ['SALIDA PEATONAL'], {color: '#2b5f3c'})(z, {auto: true});
     // Terreno sureste: tierra compactada ajustada para no encimarse con el camino al estacionamiento subterráneo.
     s.marco(); s.poligono('Terreno_de_tierra', [[13, 80], [26, 84], [50, 97.5], [48, 108], [40, 126], [31, 139], [12, 138], [6, 128], [9, 112], [4, 98]], .13, 'terracota', '#84786a'); s.poligono('Terreno_de_tierra_clara', [[20, 89], [40, 97], [36, 114], [27, 130], [15, 130], [16, 110]], .134, 'terracota', '#928673'); s.marco(2.6, 0, 132.5, yaw); s.caja('Losa_suelta', 0, .17, 0, 4.2, .12, 9, 'concreto', '#c9c4b8', null, true);
-    // Zona roja · Camino pavimentado y rampa descendente hacia el estacionamiento subterráneo bajo Edificio 4 / LAB / Edificio 5.
+    subterraneo(s);
     {
-      const rA = [62.2, 89.4], rB = [21.8, 70.6], rC = [5.6, 63.1];
-      const lenR = Math.hypot(rB[0] - rA[0], rB[1] - rA[1]), gR = -Math.atan2(rB[1] - rA[1], rB[0] - rA[0]), wR = 5.4;
-      s.marco((rA[0] + rB[0]) / 2, 0, (rA[1] + rB[1]) / 2, gR);
-      s.caja('Camino_estacionamiento_subterraneo', 0, .16, 0, lenR, .12, wR, 'concreto', '#5b605e', null, true);
-      for (const sz of [-1, 1]) s.caja('Guarnicion_camino_subterraneo', 0, .24, sz * (wR / 2 + .18), lenR, .22, .32, 'pintura', sz < 0 ? '#e0b93a' : CONCRETO);
-      for (let rx = -lenR / 2 + 2; rx < lenR / 2 - 2; rx += 4.2) s.losa('Linea_camino_subterraneo', rx, .225, 0, 2.2, .14, 'pintura', '#e0b93a');
-      for (const rx of [-12, 4, 15]) { s.losa('Flecha_camino_subterraneo', rx, .226, -1.25, 2.1, .2, 'pintura', BLANCO); s.losa('Flecha_camino_subterraneo', rx, .226, 1.25, 2.1, .2, 'pintura', BLANCO); }
-      // Tope y marco de portón vehicular junto a la reja oriente.
-      s.caja('Tope_acceso_subterraneo', -lenR / 2 + 2.8, .25, 0, .45, .08, wR - .5, 'pintura', '#e0b93a');
-      for (const sz of [-1, 1]) s.caja('Pilar_porton_subterraneo', -lenR / 2 + .4, 1.45, sz * (wR / 2 + .35), .42, 2.7, .42, 'concreto', '#c8c6be');
-      // Rampa descendente sobre rasante desde [21.8, 70.6] hasta [5.6, 63.1] (al ras de la fachada oriente del Edificio 4).
-      const lenD = Math.hypot(rC[0] - rB[0], rC[1] - rB[1]), gD = -Math.atan2(rC[1] - rB[1], rC[0] - rB[0]);
-      s.marco((rB[0] + rC[0]) / 2, 0, (rB[1] + rC[1]) / 2, gD);
-      s.caja('Rampa_estacionamiento_subterraneo', 0, .14, 0, lenD, .08, wR, 'concreto', '#3a3f42', null, true);
-      const tonosRampa = ['#505554', '#454a4a', '#3b4041', '#313538', '#262a2d', '#1c1f22'];
-      for (let ti = 0; ti < tonosRampa.length; ti++) { const tLen = lenD / tonosRampa.length; s.caja('Tramo_rampa_subterranea', -lenD / 2 + (ti + .5) * tLen, .184, 0, tLen + .02, .016, wR - .08, 'concreto', tonosRampa[ti]); }
-      for (let rx = -lenD / 2 + 1.1; rx < lenD / 2 - .8; rx += 1.2) s.caja('Estria_rampa_subterranea', rx, .19, 0, .1, .02, wR - .35, 'concreto', '#6d7372');
-      // Rejilla pluvial metálica a ras del piso frente al portón.
-      s.caja('Rejilla_pluvial_subterraneo', lenD / 2 - .45, .192, 0, .34, .03, wR - .2, 'metal', '#6d7372');
-      for (const sz of [-1, 1]) {
-        s.caja('Muro_contencion_rampa', 0, .95, sz * (wR / 2 + .18), lenD, 1.6, .32, 'concreto', '#b9b7ae', null, true);
-        s.caja('Franja_precaucion_rampa', -lenD / 2 + .12, .85, sz * (wR / 2 + .18), .22, 1.3, .36, 'pintura', '#e0b93a');
-        s.caja('Pasamanos_rampa', 0, 2.02, sz * (wR / 2 + .18), lenD, .06, .06, 'metal', '#7a7e80');
-        for (let px = -lenD / 2 + .8; px <= lenD / 2 - .4; px += 2.2) s.caja('Poste_barandal_rampa', px, 1.88, sz * (wR / 2 + .18), .05, .32, .05, 'metal', '#7a7e80');
-      }
-      // Detalles reales de la foto del sótano bajo Edificio 4 (Antonio Martínez, feb 2022):
-      // muro bajo de piedra braza oscura en el costado izquierdo/norte, isleta curva amarilla y 2 columnas blancas con base amarilla.
-      s.caja('Muro_piedra_braza_rampa', lenD / 2 - 2.6, .78, -wR / 2 - .36, 4.6, 1.32, .42, 'piedra', '#56524b', null, true);
-      s.caja('Isleta_columnas_rampa', lenD / 2 - 2.2, .18, -wR / 2 - 1.55, 5.2, .12, 2.1, 'concreto', '#d9d7cf', null, true);
-      s.caja('Guarnicion_isleta_rampa', lenD / 2 - 2.2, .26, -wR / 2 - 2.6, 5.2, .16, .18, 'pintura', '#e0b93a');
-      s.caja('Guarnicion_isleta_rampa', lenD / 2 - 4.8, .26, -wR / 2 - 1.55, .18, .16, 2.1, 'pintura', '#e0b93a');
-      for (const cx of [lenD / 2 - 1.2, lenD / 2 - 3.3]) {
-        s.caja('Columna_volado_rampa', cx, 1.65, -wR / 2 - 1.55, .36, 2.9, .36, 'concreto', '#ecebe6');
-        s.caja('Base_amarilla_rampa', cx, .32, -wR / 2 - 1.55, .48, .2, .48, 'pintura', '#e0b93a');
-      }
-      // Espejo convexo vial en la entrada de la rampa (referencia real de Fase 2, foto #4).
-      s.cilindro('Poste_espejo_rampa', -lenD / 2 + .6, 1.95, wR / 2 + .42, .045, .045, 2.2, 'metal', '#8d9391', 7);
-      s.cilindro('Espejo_convexo_rampa', -lenD / 2 + .6, 2.95, wR / 2 + .35, .38, .38, .08, 'metal', '#d4d8d9', 14);
-      // Boca / portal del estacionamiento subterráneo con portón doble de malla/cuadrícula negra y letrero rojo/blanco.
-      s.caja('Boca_estacionamiento_subterraneo', lenD / 2 + .18, .92, 0, .4, 1.6, wR, 'pintura', '#14171a');
-      s.caja('Porton_subterraneo', lenD / 2 - .12, .88, 0, .06, 1.48, wR - .2, 'metal', '#1f2326');
-      for (let gz = -wR / 2 + .32; gz < wR / 2 - .2; gz += .32) s.caja('Barrote_porton_subterraneo', lenD / 2 - .16, .88, gz, .04, 1.46, .04, 'metal', '#0e1012');
-      for (let gy = .32; gy < 1.56; gy += .28) s.caja('Travesano_porton_subterraneo', lenD / 2 - .16, gy, 0, .04, .04, wR - .24, 'metal', '#0e1012');
-      s.lamina('Placa_porton_subterraneo', lenD / 2 - .22, 1.05, 0, 1.8, .72, 'pintura', '#a61f2c', [0, -Math.PI / 2, 0]);
-      s.texto('Texto_porton_subterraneo', 'FAVOR DE', lenD / 2 - .24, 1.24, 0, .1, 'pintura', '#ffffff', [0, -Math.PI / 2, 0]);
-      s.texto('Texto_porton_subterraneo', 'MANTENER LA PUERTA', lenD / 2 - .24, 1.05, 0, .09, 'pintura', '#ffffff', [0, -Math.PI / 2, 0]);
-      s.texto('Texto_porton_subterraneo', 'CERRADA', lenD / 2 - .24, .86, 0, .1, 'pintura', '#ffffff', [0, -Math.PI / 2, 0]);
-      s.caja('Dintel_subterraneo', lenD / 2 - .12, 2.08, 0, .6, .95, wR + .72, 'concreto', '#c8c6be', null, true);
-      s.caja('Barra_altura_subterraneo', lenD / 2 - 2.2, 2.02, 0, .14, .16, wR - .1, 'pintura', '#e0b93a');
-      s.lamina('Fondo_letrero_subterraneo', lenD / 2 - .43, 2.08, 0, 4.4, .58, 'pintura', '#1f5f86', [0, -Math.PI / 2, 0]);
-      s.texto('Letrero_subterraneo', 'ESTACIONAMIENTO SUBTERRANEO', lenD / 2 - .45, 2.08, 0, .2, 'pintura', '#ffffff', [0, -Math.PI / 2, 0]);
-      for (const lz of [-1.4, 1.4]) s.caja('Luminaria_tunel_subterraneo', lenD / 2 - .4, 1.6, lz, .5, .06, .18, 'pintura', '#fff4cf', null, true);
       // Postes solares; la rampa va en frenteSur5().
-      for (const [sx, sz] of [[-78, 76], [-72, 92], [-28, 108]]) { s.marco(sx, 0, sz, yaw); s.cilindro('Poste_solar', 0, 2.4, 0, .055, .08, 4.4, 'metal', '#1f2326', 7); s.caja('Panel_solar_poste', 0, 4.75, 0, .85, .06, .58, 'metal', '#1d324d', [.35, 0, 0]); s.caja('Luminaria_solar', .48, 4.35, 0, .45, .08, .22, 'metal', '#d8dad6'); }
+      for (const [sx, sz] of [CANCHA.a(13.9, -3), CANCHA.a(13.9, 13), [-28, 108]]) { s.marco(sx, 0, sz, yaw); s.cilindro('Poste_solar', 0, 2.4, 0, .055, .08, 4.4, 'metal', '#1f2326', 7); s.caja('Panel_solar_poste', 0, 4.75, 0, .85, .06, .58, 'metal', '#1d324d', [.35, 0, 0]); s.caja('Luminaria_solar', .48, 4.35, 0, .45, .08, .22, 'metal', '#d8dad6'); }
       s.marco();
     }
     // Zona azul · Camión blanco real tomado del catálogo carros/ (v03 · Autobús urbano recto, 11.2 × 2.5 × 3.1 m) + cobertizo azul.
@@ -452,6 +399,44 @@ export function crearDetalleExteriores({taller, data, world, X, Z}) {
   /** Isleta ajardinada con guarnición amarilla y blanca: da suelo a las copas observadas. */
   function isla(z, p) { z.marco(); z.poligono('Isleta_ajardinada', p, .37, 'pasto', '#7fa364'); p.forEach((a, i) => { const b = p[(i + 1) % p.length], L = Math.hypot(b[0] - a[0], b[1] - a[1]), n = Math.max(1, Math.round(L / 1.8)); for (let k = 0; k < n; k++) { const t = (k + .5) / n; z.marco(a[0] + (b[0] - a[0]) * t, 0, a[1] + (b[1] - a[1]) * t, -Math.atan2(b[1] - a[1], b[0] - a[0])); z.caja('Guarnicion_de_isleta', 0, .31, 0, L / n + .02, .24, .2, 'pintura', (k + i) % 2 ? '#e4e0d2' : AMARILLO); } }); z.marco(); const c = p.reduce((s, q) => [s[0] + q[0] / p.length, s[1] + q[1] / p.length], [0, 0]); for (let k = 0; k < p.length * 2; k++) { const a = p[k % p.length], f = k < p.length ? .82 : .55; if (p.length > 6 && k % 3) continue; const x = c[0] + (a[0] - c[0]) * f, q = c[1] + (a[1] - c[1]) * f; if (dentro(x, q, p)) maguey(x, q, 1, .37)(z, {auto: true}); } }
 
+  /** Estacionamiento subterráneo del Edificio 4: camino desde la calle, rampa, sótano y patio vehicular bardeado. */
+  function subterraneo(s) {
+    const z = zona('37', 'Sotano_bajo_Edificio_4', 'documentada', 'Corpus estudiantil (fotos del portón de malla y del muro curvo con barandal, tomas con dron del patio vehicular) y foto pública del sótano (Antonio Martínez, feb 2022): columnas blancas con base amarilla y letrero del portón; profundidad, extensión bajo el edificio y reparto de cajones aproximados'), {piso: S, techo: T, x0, x1, z0, z1, rampa: R, porton: O} = SOTANO, marco = () => z.marco(SOTANO.o[0], 0, SOTANO.o[1], SOTANO.giro);
+    // Camino desde la calle interna hasta donde empieza a bajar.
+    const rA = [61.6, 89.12], rB = SOTANO.a(R.alta, R.z), L = Math.hypot(rB[0] - rA[0], rB[1] - rA[1]), w = R.ancho; s.marco((rA[0] + rB[0]) / 2, 0, (rA[1] + rB[1]) / 2, -Math.atan2(rB[1] - rA[1], rB[0] - rA[0]));
+    s.caja('Camino_estacionamiento_subterraneo', 0, .16, 0, L, .12, w, 'concreto', '#5b605e', null, true); for (const q of [-1, 1]) s.caja('Guarnicion_camino_subterraneo', 0, .24, q * (w / 2 + .18), L, .22, .32, 'pintura', q < 0 ? '#e0b93a' : CONCRETO);
+    for (let x = -L / 2 + 2; x < L / 2 - 2; x += 4.2) s.losa('Linea_camino_subterraneo', x, .225, 0, 2.2, .14, 'pintura', '#e0b93a'); s.caja('Tope_acceso_subterraneo', -L / 2 + 3, .25, 0, .45, .08, w - .5, 'pintura', '#e0b93a'); for (const q of [-1, 1]) s.caja('Pilar_porton_subterraneo', -L / 2 + .4, 1.45, q * (w / 2 + .35), .42, 2.7, .42, 'concreto', '#c8c6be');
+    // Rampa con desnivel real, entre muros de contención con barandal.
+    marco(); const A = [R.alta, .225], B = [R.boca, S + .02], y = x => A[1] + (B[1] - A[1]) * Math.min(1, (A[0] - x) / (A[0] - B[0])), a = R.z - w / 2, c = R.z + w / 2;
+    z.cara('Rampa_estacionamiento_subterraneo', [[A[0], A[1], a], [A[0], A[1], c], [B[0], B[1], c], [B[0], B[1], a]], 'concreto', '#6b706e'); for (let x = A[0] - .8; x > B[0]; x -= 1) z.cara('Estria_de_rampa', [[x, y(x) + .012, a + .2], [x, y(x) + .012, c - .2], [x - .14, y(x - .14) + .012, c - .2], [x - .14, y(x - .14) + .012, a + .2]], 'concreto', '#4d5251'); z.cara('Rampa_estacionamiento_subterraneo', [[A[0] + .4, A[1] + .004, a - .3], [A[0] + .4, A[1] + .004, c + .3], [A[0] - .02, A[1] + .004, c + .3], [A[0] - .02, A[1] + .004, a - .3]], 'concreto', '#6b706e'); z.caja('Piso_de_boca', (x1 + B[0]) / 2, S - .08, R.z, B[0] - x1 + .1, .2, w, 'asfalto', '#3f4444');
+    for (const q of [-1, 1]) { const k = R.z + q * (w / 2 + .15), cara = R.z + q * w / 2; z.cara('Muro_de_rampa', [[A[0], .7, cara], [x1, .7, cara], [x1, S - .1, cara], [B[0], S - .1, cara], [A[0], A[1] - .1, cara]], 'concreto', '#b3b0a6', [0, 0, -q]); z.caja('Coronamiento_de_rampa', (A[0] + R.boca) / 2, .4, k, A[0] - R.boca, .68, .3, 'concreto', '#c3c0b6', null, true);
+      for (const h of [1.05, 1.4]) z.caja('Barandal_de_rampa', (A[0] + R.boca) / 2, h, k, A[0] - R.boca, .05, .05, 'metal', '#8b9092', null, true); for (let x = R.boca + .1; x <= A[0]; x += 2) z.caja('Poste_de_barandal', x, 1.08, k, .05, .7, .05, 'metal', '#8b9092'); z.caja('Franja_de_precaucion', A[0] - .1, .45, k, .22, .8, .34, 'pintura', '#e0b93a'); }
+    // Paso peatonal junto a la fachada, sobre la boca: la red pasa por encima.
+    z.caja('Losa_sobre_la_boca', (x1 + R.boca) / 2 + .05, -.09, R.z, R.boca - x1 + .2, .38, w + .62, 'concreto', '#bdb9ae', null, true); z.caja('Antepecho_sobre_la_boca', R.boca + .05, .58, R.z, .2, .96, w + .6, 'concreto', '#cfccc3', null, true); z.lamina('Fondo_letrero_subterraneo', R.boca + .16, .55, R.z, 5, .62, 'pintura', AZUL, [0, Math.PI / 2, 0]); z.texto('Letrero_subterraneo', 'ESTACIONAMIENTO SUBTERRANEO', R.boca + .175, .55, R.z, .17, 'pintura', '#ffffff', [0, Math.PI / 2, 0]); z.caja('Barra_altura_subterraneo', R.boca + .5, T - .06, R.z, .1, .14, w - .2, 'pintura', '#e0b93a', null, true);
+    z.cilindro('Poste_espejo_rampa', A[0] + .3, 1.3, c + .5, .045, .045, 2.4, 'metal', '#8d9391', 7); z.cilindro('Espejo_convexo_rampa', A[0] + .3, 2.5, c + .45, .38, .38, .08, 'metal', '#d4d8d9', 14, [1.35, 0, 0]);
+    // Sótano: piso, losa, muros, columnas blancas con base amarilla, cajones y luminarias.
+    const cx = (x0 + x1) / 2, cz = (z0 + z1) / 2, W = x1 - x0, F = z1 - z0; z.caja('Piso_de_sotano', cx, S - .08, cz, W + .8, .2, F + .4, 'asfalto', '#454a4b'); z.caja('Losa_de_sotano', cx, T + .17, cz, W + .1, .33, F + .1, 'concreto', '#d2cfc6', null, true);
+    const muro = (p, q, n) => z.cara('Muro_de_sotano', [[p[0], S, p[1]], [q[0], S, q[1]], [q[0], T, q[1]], [p[0], T, p[1]]], 'concreto', '#c5c2b8', n), zocalo = (p, q, n) => { const k = .012; z.cara('Zocalo_amarillo', [[p[0] + n[0] * k, S + .02, p[1] + n[2] * k], [q[0] + n[0] * k, S + .02, q[1] + n[2] * k], [q[0] + n[0] * k, S + .32, q[1] + n[2] * k], [p[0] + n[0] * k, S + .32, p[1] + n[2] * k]], 'pintura', '#e0b93a', n); };
+    for (const [p, q, n] of [[[x0, z0], [x1, z0], [0, 0, 1]], [[x0, z1], [x1, z1], [0, 0, -1]], [[x0, z0], [x0, O.z - O.ancho / 2], [1, 0, 0]], [[x0, O.z + O.ancho / 2], [x0, z1], [1, 0, 0]], [[x1, z0], [x1, a], [-1, 0, 0]], [[x1, c], [x1, z1], [-1, 0, 0]]]) { muro(p, q, n); zocalo(p, q, n); }
+    for (const x of [5.9, 10.2]) for (let q = z0 + 2.9; q < z1 - 1; q += 5.4) { z.caja('Columna_de_sotano', x, (S + T) / 2, q, .42, T - S, .42, 'concreto', '#eceae3'); z.caja('Base_amarilla_de_columna', x, S + .42, q, .46, .8, .46, 'pintura', '#e0b93a'); }
+    for (let q = z0 + .2, k = 0; q + 2.7 < O.z - O.ancho / 2; q += 2.7, k++) { z.losa('Raya_de_cajon_subterraneo', x0 + 2.6, S + .03, q, 5, .1, 'pintura', '#ded1a1'); z.texto('Numero_de_cajon', 'S' + (k + 1), x0 + 4.4, S + .032, q + 1.35, .5, 'pintura', '#ded1a1', [-Math.PI / 2, 0, Math.PI / 2]); const [x, t] = SOTANO.a(x0 + 2.55, q + 1.35); (taller.cajones ??= []).push({x, z: t, y: S + .03, dx: SOTANO.e[0], dz: SOTANO.e[1]}); }
+    for (let q = z0 + 2.5; q < z1 - 1; q += 4.2) for (const x of [3.6, 8]) z.caja('Luminaria_de_sotano', x, T - .05, q, .3, .06, 1.3, 'pintura', '#fff4cf', null, true); for (const [x, q, g] of [[8, 18, 0], [8, 24, 0], [11.5, 30.2, Math.PI / 2]]) { const f = marco; z.losa('Flecha_de_sotano', x, S + .03, q, g ? 2 : .22, g ? .22 : 2, 'pintura', BLANCO); f(); }
+    // Patio vehicular a cielo abierto: muros, pretil y barandal por los que se ve desde el patio oriente, sin paso a pie.
+    z.marco(); z.poligono('Piso_de_patio_vehicular', PATIO, S + .005, 'asfalto', '#5d6261'); marco(); z.caja('Umbral_de_porton', -.05, S - .08, O.z, 1, .2, O.ancho, 'asfalto', '#5d6261'); z.marco();
+    const centro = PATIO.reduce((v, p) => [v[0] + p[0] / PATIO.length, v[1] + p[1] / PATIO.length], [0, 0]), Pn = PATIO.length;
+    PATIO.forEach((p, i) => { const q = PATIO[(i + 1) % Pn], h = Math.hypot(q[0] - p[0], q[1] - p[1]), u = [(q[0] - p[0]) / h, (q[1] - p[1]) / h]; let n = [-u[1], u[0]]; if ((centro[0] - p[0]) * n[0] + (centro[1] - p[1]) * n[1] < 0) n = [u[1], -u[0]]; const pegado = i === Pn - 1;
+      if (pegado) { z.cara('Dintel_de_porton', [[p[0], .25, p[1]], [q[0], .25, q[1]], [q[0], T, q[1]], [p[0], T, p[1]]], 'concreto', '#c3c0b6', [n[0], 0, n[1]]); for (const [r, t] of [[SOTANO.a(-.35, O.z + O.ancho / 2), p], [q, SOTANO.a(-.35, O.z - O.ancho / 2)]]) z.cara('Muro_de_patio', [[r[0], T, r[1]], [t[0], T, t[1]], [t[0], S, t[1]], [r[0], S, r[1]]], 'concreto', '#b9b6ab', [n[0], 0, n[1]]); }
+      else z.cara('Muro_de_patio', [[p[0], .3, p[1]], [q[0], .3, q[1]], [q[0], S, q[1]], [p[0], S, p[1]]], 'concreto', i > 2 ? '#b9b6ab' : '#aeaba1', [n[0], 0, n[1]]);
+      z.marco((p[0] + q[0]) / 2 - n[0] * .1, 0, (p[1] + q[1]) / 2 - n[1] * .1, -Math.atan2(u[1], u[0])); if (i === 1 || i === 2) return z.marco(); // ahí está el Edificio 5
+      z.caja('Pretil_de_patio', 0, .42, 0, h + .16, .5, .2, 'concreto', '#c9c6bb', null, true); for (const y of [.9, 1.22]) z.caja('Barandal_de_patio', 0, y, 0, h + .1, .06, .06, 'metal', '#9aa0a1', null, true); const k = Math.max(1, Math.round(h / 1.4)); for (let j = 0; j <= k; j++) z.caja('Poste_de_barandal', -h / 2 + j * h / k, .93, 0, .05, .6, .05, 'metal', '#9aa0a1'); z.marco(); });
+    // Portón doble de malla negra en la fachada del Edificio 4, con una hoja abierta y su letrero.
+    marco(); const H = T - S - .12; for (const q of [-1, 1]) z.caja('Poste_de_porton', -.1, S + H / 2, O.z + q * O.ancho / 2, .14, H, .14, 'metal', '#16181a');
+    { const hoja = O.ancho / 2 - .08, malla = (f) => { for (let k = 0; k <= 12; k++) f('Barrote_porton_subterraneo', k * hoja / 12, H / 2, .035, H, 0); for (let k = 0; k <= 9; k++) f('Travesano_porton_subterraneo', hoja / 2, .06 + k * (H - .1) / 9, hoja, .035, 0); }; malla((n, t, h, a, b) => z.caja(n, -.1, S + h, O.z + .04 + t, .035, b, a, 'metal', '#16181a', null, true)); malla((n, t, h, a, b) => z.caja(n, -.1 - t, S + h, O.z - O.ancho / 2 + .08, a, b, .035, 'metal', '#16181a', null, true));
+      z.lamina('Placa_porton_subterraneo', -.14, S + 1.35, O.z + hoja / 2, 1.5, .8, 'pintura', '#2b2022', [0, -Math.PI / 2, 0]); ['FAVOR', 'DE MANTENER', 'LA PUERTA', 'CERRADA'].forEach((t, i) => z.texto('Texto_porton_subterraneo', t, -.15, S + 1.62 - i * .18, O.z + hoja / 2, .12, 'pintura', '#ffffff', [0, -Math.PI / 2, 0])); }
+    // Del lado del Edificio 5 no se sabe si continúa: reja cerrada.
+    { const [p, q] = [PATIO[2], PATIO[3]], t = [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2], g = Math.atan2(centro[0] - t[0], centro[1] - t[1]), v = Math.atan2(-(q[1] - p[1]) * -1, (q[0] - p[0]) * -1) ; z.marco(t[0], 0, t[1], -Math.atan2(p[1] - q[1], p[0] - q[0])); const s = Math.sign(Math.cos(g - -Math.atan2(p[1] - q[1], p[0] - q[0]))) || 1; z.lamina('Vano_cerrado_Edificio_5', 0, S + 1.1, s * .02, 3.6, 2.1, 'pintura', '#1d2022', [0, s > 0 ? 0 : Math.PI, 0]); for (let k = -8; k <= 8; k++) z.caja('Reja_cerrada', k * .22, S + 1.1, s * .06, .03, 2.1, .03, 'metal', '#3a3f43', null, true); }
+    z.marco();
+  }
   // ───── Jardines junto a los edificios y lindero poniente ─────
   function jardines() {
     const z = zona('50', 'Jardin_poniente', 'observada', 'Cancha de concreto con líneas y arbustos observados en Esri z19 (17 dic 2026, referencia-zona-1.js, ±3–5 m); mobiliario ilustrativo'), w = andadores[13];

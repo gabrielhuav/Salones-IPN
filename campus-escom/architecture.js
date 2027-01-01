@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import {CANCHA,enHueco} from 'subsuelo-escom';
 import {crearTaller} from 'taller-zonas';
 import {tramosReja} from 'reja-escom';
 import {PUERTAS,TRANSPORTE} from 'accesos-escom';
@@ -228,10 +229,10 @@ export function createEscomArchitecture({data,world,X,Z,box,material,meshPoly,li
   for(const [i,p]of data.explicitTrees.entries())tree(...p,.85,false,0,JARDINERAS[i]);
   for(const area of data.studyAreas)studyArea(area);
   for(const [i,p]of data.courts.entries()){
+   if(i===2){meshPoly(world,p,CANCHA.piso,'#4c6352','Cancha_2');continue;} // hundida: la pinta detalle-exteriores.js
    meshPoly(world,p,.3,['#3d4a61','#8795ab','#4c6352'][i],'Cancha_'+i);
    const pts=p.map(q=>[X(q[0]),Z(q[1])]);
-   if(i===2){paintCourt([...pts,pts[0]],'#ede7d0',.13);courtMarkings(p);}
-   else{
+   {
     line(world,[...pts,pts[0]],'#ede7d0',.13,.34);
     const center=pts.reduce((s,p)=>[s[0]+p[0]/pts.length,s[1]+p[1]/pts.length],[0,0]);line(world,Array.from({length:33},(_,k)=>[center[0]+1.8*Math.cos(k*Math.PI/16),center[1]+1.8*Math.sin(k*Math.PI/16)]),'#ede7d0',.12,.34);
    }
@@ -247,7 +248,7 @@ export function createEscomArchitecture({data,world,X,Z,box,material,meshPoly,li
   }
   // Donde un andador cruza un estacionamiento no hay losa: sólo las dos rayas del paso peatonal (detalle-exteriores.js).
   for(const [i,p]of data.walkways.entries()){
-   const color=i===0||i===12?'#c7a79b':'#cfc2a8',enCajones=q=>data.parkingPolygons.some(k=>pointInsideRaw(X(q[0])+895,Z(q[1])+390,k.polygon));
+   const color=i===0||i===12?'#c7a79b':'#cfc2a8',enCajones=q=>enHueco(X(q[0]),Z(q[1]))||data.parkingPolygons.some(k=>pointInsideRaw(X(q[0])+895,Z(q[1])+390,k.polygon));
    for(let k=1;k<p.length;k++){
     const a=p[k-1],b=p[k],n=Math.ceil(Math.hypot(X(b[0])-X(a[0]),Z(b[1])-Z(a[1]))/.4),en=t=>[a[0]+(b[0]-a[0])*t/n,a[1]+(b[1]-a[1])*t/n];
     for(let t=0;t<n;){let u=t;while(u<n&&enCajones(en(u+.5))===enCajones(en(t+.5)))u++;if(!enCajones(en(t+.5)))line(world,[en(t),en(u)].map(q=>[X(q[0]),Z(q[1])]),color,2.4,.3);t=u;}

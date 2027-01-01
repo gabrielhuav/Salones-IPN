@@ -95,6 +95,11 @@ export function crearTaller() {
         for (const t of tri) { const [a, b, d] = t.map(i => puntos[i]), s = (b[0] - a[0]) * (d[1] - a[1]) - (b[1] - a[1]) * (d[0] - a[0]); s < 0 ? c.idx.push(k + t[0], k + t[1], k + t[2]) : c.idx.push(k + t[0], k + t[2], k + t[1]); }
         anotar(nombre); return z;
       },
+      /** Cara plana en el espacio (rampas, taludes, muros): [[x, y, z]…] convexa; `hacia` orienta la normal. */
+      cara(nombre, puntos, clase, color, hacia = [0, 1, 0]) {
+        T.copy(M); N.getNormalMatrix(T); const c = cubo(clase, color), k = c.pos.length / 3, [a, b, d] = puntos, u = new THREE.Vector3(b[0] - a[0], b[1] - a[1], b[2] - a[2]).cross(new THREE.Vector3(d[0] - a[0], d[1] - a[1], d[2] - a[2])).normalize(), al = u.x * hacia[0] + u.y * hacia[1] + u.z * hacia[2] < 0; if (al) u.negate();
+        for (const p of puntos) vert(c, ...p, u.x, u.y, u.z); for (let i = 2; i < puntos.length; i++) al ? c.idx.push(k, k + i, k + i - 1) : c.idx.push(k, k + i - 1, k + i); anotar(nombre); return z;
+      },
       /** Triángulo de dos caras (hojas de maguey, frondas). */
       hoja(nombre, a, b, d, color) {
         T.copy(M); N.getNormalMatrix(T); const c = cubo('hoja', color), k = c.pos.length / 3; const u = new THREE.Vector3(...b).sub(new THREE.Vector3(...a)), w = new THREE.Vector3(...d).sub(new THREE.Vector3(...a)); u.cross(w).normalize(); if (u.y < 0) u.negate();

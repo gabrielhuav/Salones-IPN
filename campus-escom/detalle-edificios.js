@@ -237,27 +237,17 @@ export function crearDetalleEdificios({taller, data, X, Z, volume, box, roofColo
     z.lamina('Cancel_de_acceso', t, B + 1.4, -.28, 3.3, 2.8, 'vidrio', VIDRIO); for (const s of [-1.65, -.95, 0, .95, 1.65]) z.caja('Montante_de_acceso', t + s, B + 1.4, -.22, .07, 2.8, .1, 'metal', PERFIL); z.caja('Travesano_de_acceso', t, B + 2.2, -.22, 3.3, .07, .1, 'metal', PERFIL, null, true); for (const s of [-.14, .14]) z.caja('Jaladera_de_acceso', t + s, B + 1.1, -.14, .04, .6, .05, 'metal', '#e2e6e3');
     z.caja('Marquesina_de_acceso', t, B + 3.02, .85, 4.4, .2, 1.9, 'concreto', CANTO, null, true); z.texto('Rotulo_de_acceso', 'EDIFICIO ' + b.id, t, B + 3.4, 1.72, .42, 'pintura', AZUL); for (const s of [-2, 2]) z.caja('Columna_de_marquesina', t + s, B + 1.4, 1.6, .16, 2.9, .16, 'metal', '#8d9391'); z.caja('Umbral_de_acceso', t, .26, .85, 4.4, .14, 1.9, 'concreto', '#b9b6ab'); z.caja('Luminaria_de_acceso', t, B + 2.9, .8, 1.2, .05, .3, 'pintura', LUZ, null, true);
   }
-  /** Paso peatonal o acceso de sótano bajo el edificio. */
+  /** Cabezal abierto: columnas blancas, antepecho de concreto en P1 y P2 y planta baja libre. `puentes`: llegadas donde no hay antepecho. */
+  function portico(z, L, b, puentes = []) {
+    const h = b.floors * H, banda = (x0, x1, y0, y1, n = 'Banda_de_portico') => { if (x1 - x0 > .05) z.caja(n, (x0 + x1) / 2, (y0 + y1) / 2, .02, x1 - x0, y1 - y0, .22, 'concreto', CONCRETO, null, true); };
+    for (let k = 1; k < b.floors; k++) { const y = B + k * H; banda(-.1, L + .1, y - .72, y, 'Canto_de_portico'); for (const [x0, x1] of restar(-.1, L + .1, puentes)) { banda(x0, x1, y, y + 1.05); z.caja('Remate_de_antepecho', (x0 + x1) / 2, y + 1.08, .02, x1 - x0, .07, .32, 'concreto', CANTO, null, true); } }
+    banda(-.1, L + .1, B + h - .72, B + h + .72, 'Banda_de_azotea');
+    const n = Math.max(1, Math.round((L - .7) / 5.2)); if (L > 2) for (let j = 0; j <= n; j++) { const x = .35 + j * (L - .7) / n; if (puentes.some(q => x > q[0] - .2 && x < q[1] + .2)) continue; z.caja('Columna_de_portico', x, B + h / 2, -.36, .5, h, .5, 'concreto', '#efede6'); }
+  }
+  /** Paso peatonal bajo el edificio. */
   function paso(b, g, q, bocas) {
-    const z = taller.zona(q.zona[0], q.zona[1], g, {evidencia: 'documentada', fuente: q.sotano ? 'Foto real del estacionamiento subterráneo bajo Edificio 4 (Google Maps, Antonio Martínez, feb 2022) y rampa señalada por Gabriel (31 dic 2026)' : 'Paso de planta baja de la red peatonal (route-space.js; el de Laboratorios lo confirmó Gabriel el 21 oct 2026); ancho, rótulos y luminarias ilustrativos'}), [t0, t1] = [Math.min(...bocas), Math.max(...bocas)], giro = -Math.atan2(q.b[1] - q.a[1], q.b[0] - q.a[0]), m = q.ancho / 2;
+    const z = taller.zona(q.zona[0], q.zona[1], g, {evidencia: 'documentada', fuente: 'Paso de planta baja de la red peatonal (route-space.js; el de Laboratorios lo confirmó Gabriel el 21 oct 2026); ancho, rótulos y luminarias ilustrativos'}), [t0, t1] = [Math.min(...bocas), Math.max(...bocas)], giro = -Math.atan2(q.b[1] - q.a[1], q.b[0] - q.a[0]), m = q.ancho / 2;
     z.marco(q.a[0], 0, q.a[1], giro); const c = (t0 + t1) / 2, w = t1 - t0;
-    if (q.sotano) {
-      z.caja('Piso_sotano_Ed4', c, .25, 0, w + 1.2, .16, q.ancho, 'asfalto', '#1c1f22', null, true);
-      z.caja('Plafon_sotano_Ed4', c, B + H - .12, 0, w + .8, .18, q.ancho, 'concreto', '#23272b', null, true);
-      for (const s of [-1, 1]) {
-        z.lamina('Muro_sotano_Ed4', c, B + 1.4, s * (m - .03), w + .6, 2.9, 'concreto', '#25292d', [0, s > 0 ? Math.PI : 0, 0]);
-        z.caja('Guarnicion_sotano_Ed4', c, .28, s * (m - .22), w + .6, .18, .22, 'pintura', '#e0b93a');
-        for (let x = t0 + 1.5; x < t1 - 1; x += 4.2) {
-          z.caja('Columna_sotano', x, B + 1.45, s * (m - .42), .36, 2.9, .36, 'concreto', '#e6e4dc');
-          z.caja('Base_amarilla_sotano', x, .32, s * (m - .42), .44, .22, .44, 'pintura', '#e0b93a');
-        }
-      }
-      for (let x = t0 + 1.6; x < t1 - .5; x += 3.2) z.caja('Luminaria_tunel_subterraneo', x, B + H - .24, 0, 1.35, .05, .2, 'pintura', LUZ, null, true);
-      // Zócalo oscuro visible en ambas bocas para leer la profundidad bajo Edificio 4.
-      for (const [x, s] of [[t0, -1], [t1, 1]]) z.lamina('Fondo_sotano_Ed4', x + s * .08, B + 1.3, 0, q.ancho - .1, 2.6, 'pintura', '#14171a', [0, s * Math.PI / 2, 0]);
-      z.cerrar();
-      return;
-    }
     z.caja('Piso_de_paso', c, .22, 0, w, .22, q.ancho, 'concreto', '#c2aea0'); for (let x = t0 + 1.2; x < t1; x += 1.2) z.losa('Junta_de_paso', x, .335, 0, .045, q.ancho - .1, 'concreto', '#98867a');
     for (const s of [-1, 1]) { z.lamina('Muro_malva_de_paso', c, B + 1.05, s * (m - .02), w, 2.1, 'pintura', MALVA, [0, s > 0 ? Math.PI : 0, 0]); z.lamina('Muro_claro_de_paso', c, B + 2.7, s * (m - .02), w, 1.25, 'concreto', '#d8d3c6', [0, s > 0 ? Math.PI : 0, 0]); z.lamina('Zoclo_de_paso', c, B + .14, s * (m - .03), w, .28, 'piedra', '#6f6368', [0, s > 0 ? Math.PI : 0, 0]); for (let x = t0 + 2.6, k = 0; x < t1 - 2; x += 4.2, k++) { z.lamina('Tablero_de_paso', x, B + 1.6, s * (m - .05), 1.7, 1, 'pintura', k % 2 ? '#8f6a43' : AZUL, [0, s > 0 ? Math.PI : 0, 0]); for (const e of [-.5, 0, .5]) z.lamina('Aviso', x + e, B + 1.6 + e * .2, s * (m - .06), .34, .46, 'pintura', PLACA, [0, s > 0 ? Math.PI : 0, 0]); } }
     for (let x = t0 + 1.6; x < t1; x += 3) z.caja('Luminaria_de_paso', x, B + H - .1, 0, 1.2, .06, .26, 'pintura', LUZ, null, true);
@@ -422,7 +412,10 @@ export function crearDetalleEdificios({taller, data, X, Z, volume, box, roofColo
       const t = tipo(i), L = largo(i), d = deLado(i); if (t === 'f' || t === 'i' || L < .6) continue;
       const [ini, fin] = d.directo ? [d.a, d.c] : [d.c, d.a], x = cruzar(q, ini, fin), pasos = x ? [x] : [], accesos = [...entradas(ini, fin), ...(t === 'g' ? cruces(ini, fin) : [])].filter(e => !pasos.some(k => e > k[0] - 1 && e < k[1] + 1)); if (x) bocas.push(x[2]);
       const xLab = b.id === 'LAB' ? cruzar(PASO_LAB, ini, fin) : null;
-      if (t === 'g') {
+      if (t === 'p') {
+        const z = abrir({3: ['33', 'Edificio_3_patio'], 4: ['34', 'Edificio_4_patio']}[b.id] || N.g, 'documentada', 'Foto de Gabriel (31 dic 2026), corpus estudiantil y Google Maps (ago 2019), sólo consultados: cabezales abiertos con columnas blancas y antepechos de concreto; separación de columnas aproximada');
+        z.arista(d.a, d.c, d.nf); portico(z, L, b, llegadas(ini, fin));
+      } else if (t === 'g') {
         const z = abrir(b.id === 'LAB' ? (i === 1 ? N.p : N.o) : N.g, 'documentada', PLANOS + ' (salones, sanitarios y escaleras); ' + FLICKR + ' (bandas de concreto, corredor malva, puertas)');
         const puentes = [...llegadas(ini, fin), ...(xLab ? [[xLab[0], xLab[1]]] : [])];
         z.arista(d.a, d.c, d.nf); galeria(z, L, b, clave(i), d.voltear, {base: b.id === 'LAB', pasos, accesos, puentes, muros: murosDe(i)});

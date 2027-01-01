@@ -292,28 +292,28 @@
     },
     {
       "id": "n33",
-      "x": -78.252,
-      "z": 72.908,
-      "lat": 19.50405583,
-      "lon": -99.14747536,
+      "x": -69.894,
+      "z": 65.687,
+      "lat": 19.50411942,
+      "lon": -99.14739458,
       "nivel": 0,
       "tipo": "cruce"
     },
     {
       "id": "n34",
-      "x": -89.705,
-      "z": 91.863,
-      "lat": 19.50388644,
-      "lon": -99.14758534,
+      "x": -88.542,
+      "z": 105.431,
+      "lat": 19.50376297,
+      "lon": -99.14757296,
       "nivel": 0,
       "tipo": "cruce"
     },
     {
       "id": "n35",
-      "x": -110.373,
-      "z": 91.568,
-      "lat": 19.50389402,
-      "lon": -99.1477865,
+      "x": -111.405,
+      "z": 93.672,
+      "lat": 19.50387516,
+      "lon": -99.14779637,
       "nivel": 0,
       "tipo": "cruce"
     },
@@ -1867,28 +1867,28 @@
     {
       "de": "n32",
       "a": "n33",
-      "metros": 15.62,
+      "metros": 6.45,
       "tipo": "exterior",
       "accesible": false
     },
     {
       "de": "n33",
       "a": "n34",
-      "metros": 22.08,
+      "metros": 43.82,
       "tipo": "exterior",
       "accesible": false
     },
     {
       "de": "n34",
       "a": "n35",
-      "metros": 21.1,
+      "metros": 26.53,
       "tipo": "exterior",
       "accesible": false
     },
     {
       "de": "n35",
       "a": "n36",
-      "metros": 9.31,
+      "metros": 7.62,
       "tipo": "exterior",
       "accesible": false
     },
@@ -2173,13 +2173,6 @@
       "accesible": false
     },
     {
-      "de": "n66",
-      "a": "n141",
-      "metros": 27.96,
-      "tipo": "exterior",
-      "accesible": false
-    },
-    {
       "de": "n141",
       "a": "n67",
       "metros": 1.07,
@@ -2329,7 +2322,7 @@
     {
       "de": "n80",
       "a": "n34",
-      "metros": 23.48,
+      "metros": 12.71,
       "tipo": "exterior",
       "accesible": false
     },
@@ -2490,7 +2483,7 @@
     {
       "de": "n35",
       "a": "n103",
-      "metros": 16.6,
+      "metros": 18.75,
       "tipo": "exterior",
       "accesible": false
     },

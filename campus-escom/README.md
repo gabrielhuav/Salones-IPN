@@ -27,6 +27,7 @@ En **Transporte** se ajusta cada cuánto pasan el trolebús y el Metro, y se eli
 | `trenes-metro.js`, `transporte-visor.js` | Movimiento y dibujo de los trenes |
 | `entorno-overture.json` | Huellas y calles vecinas, recorte de Overture Maps |
 | `interiores-escom.js`, `generar-interiores.mjs` → `plantas-interiores.js` | Plantas por nivel: muros, puertas, mesas, escaleras y red interior. Lo ejecuta `build.mjs` |
+| `subsuelo-escom.js` | Cotas y huecos bajo el terreno: sótano del Edificio 4, rampa, patio vehicular y cancha hundida |
 | `por-dentro.js` | Visor: corte por nivel, entrar a un edificio y caminar entre dos lugares |
 | `verificar-interiores.mjs` | Prueba que se llega a cada pasillo y nivel, que ningún pasillo cruza un muro y que las plantas están al día |
 | `verificar-trafico.mjs` | Pruebas: choques, rojos, peatones y controles |
@@ -59,7 +60,7 @@ Los contornos aproximados se calculan por proximidad a los 50 centros documentad
 | `plano_2d.png` | Vista superior transparente con marca, 1220×1420 (incluye las capas observadas y vida del campus) |
 | `plano_2d_sin_marca.png` | Mismo encuadre y resolución, sin marca |
 | `georreferencia.json` | Tres esquinas lat/lon y metadatos de calibración |
-| `rutas.json` | Red peatonal PB: 176 nodos, 234 tramos, 19 destinos |
+| `rutas.json` | Red peatonal PB: 176 nodos, 233 tramos, 19 destinos |
 
 Guardar cambios valida la red y guarda los seis assets y rutas. El HTML portátil incorpora datos base y dependencias; por HTTP carga el JSON guardado. Fuera del servidor, los botones descargan archivos en lugar de escribir la carpeta. `node build.mjs` reconstruye el HTML con el estado de rutas vigente; **no** exporta GLB/PNG. Para exportarlos sin navegador se usa `exportar-nodo.mjs`, explicado en la [guía para IAs](../README%20for%20IAS/README.md#exportar-y-ver-escom-sin-navegador).
 
@@ -74,7 +75,7 @@ El terreno usa X/Z, altura Y, metros aproximados. Los puntos del JSON conservan 
 
 ## Cobertura y precisión
 
-Edificios 1–5 y LAB: PB + P1 + P2 **documentados** por siete planos oficiales de 2022. Gobierno: PB/P1 con patio abierto y biblioteca integrada. Auditorio, cafetería y barra de café incluidos. Las alturas de entrepiso, fachadas, puentes, jardines, mobiliario y límite del predio son interpretaciones aproximadas. Los diez edificios se abren por dentro: salones, pasillos, escaleras, puentes y el paso de Laboratorios entre 3 y 4, confirmado por Gabriel. El orden de los salones sale de los planos; medidas, puertas y mobiliario son aproximados. Las instalaciones ocultas y el sótano no se modelan. En el visor, «Por dentro» quita el techo por nivel, entra a un edificio o camina entre dos lugares. Los nombres de espacios de 2022 no garantizan su uso actual.
+Edificios 1–5 y LAB: PB + P1 + P2 **documentados** por siete planos oficiales de 2022. Gobierno: PB/P1 con patio abierto y biblioteca integrada. Auditorio, cafetería y barra de café incluidos. Las alturas de entrepiso, fachadas, puentes, jardines, mobiliario y límite del predio son interpretaciones aproximadas. Los diez edificios se abren por dentro: salones, pasillos, escaleras, puentes y el paso de Laboratorios entre 3 y 4, confirmado por Gabriel. El orden de los salones sale de los planos; medidas, puertas y mobiliario son aproximados. El estacionamiento bajo el Edificio 4 se recorre con medidas aproximadas; el sótano del Edificio 5 y las instalaciones ocultas no se modelan. En el visor, «Por dentro» quita el techo por nivel, entra a un edificio o camina entre dos lugares. Los nombres de espacios de 2022 no garantizan su uso actual.
 
 Ocho esquinas OSM/imagen Esri: RMS interno **0,816 m**, máximo en `georreferencia.json`. Es un ajuste entre referencias, no precisión absoluta independiente. Incertidumbre orientativa **5–12 m**, no medida en campo. [Fuentes, discrepancias y límites](FUENTES.md), [referencias visuales](referencias.html).
 

@@ -65,8 +65,10 @@ export function crearEntornoMetro() {
   // Barda baja de la zona del IPN junto al andador, y portón abierto por donde pasa la gente.
   const andador = curva(CAMINO.andador), s0 = andador.cerca(-190, 187), sP = andador.largo;
   for (const l of [-1, 1]) { const p = andador.en(sP - .3, l * 2.1); M.caja(p[0], p[1], 1, 0, .55, .55, 0, 2.9, '#8a3340', '#c9c4b7'); }
+  // El techo empieza en la entrada suroeste del predio: de ahí al oriente no hay andador techado (Gabriel y tomas con dron).
+  const sA = andador.cerca(-114.9, 103.4);
   // Antes del portón, barda blanca de un lado y cactos del otro; el resto va bajo techo.
-  const sT = sP - 17, isletas = dibujarEstacionamiento({M, grupo, andador}); dibujarAndador({M, T: lamina, andador, s1: sT});
+  const sT = sP - 17, isletas = dibujarEstacionamiento({M, grupo, andador}); dibujarAndador({M, T: lamina, andador, s0: sA, s1: sT});
   for (let s = sT; s < sP - 1; s += 3) { const p = andador.en(s + 1.5, 2.3); M.caja(p[0], p[1], p[2], p[3], 3, .2, -.1, 2.3, '#e4e1d8', '#b9b5aa'); }
   for (let k = 0; k < 6; k++) { const p = andador.en(sT + 2.5 + k * 2.1, -2.5), h = [3.6, 2.2, 2.9, 1.6, 3.2, 2][k]; for (const [a, b, e] of [[0, 0, 1], [.32, .1, .7], [-.25, .25, .55]]) M.caja(p[0] + a, p[1] + b, p[2], p[3], .24, .24, 0, h * e, '#5d8455', '#6c9562'); M.caja(p[0], p[1], p[2], p[3], 1.9, 1, -.1, .5, '#4f7a45', '#5f8a4c'); }
   // Señal redonda del sendero, en dos postes con luminaria solar.
@@ -81,7 +83,7 @@ export function crearEntornoMetro() {
   pon(letrero('METRO  →', '#e2a51c', '#14161a', 2.6, .5), -119.3, 2.9, 101.4, Math.atan2(-.42, -.9)); M.pos.length = 0;
   // Arbolado del andador y del camellón del Eje Central: ilustrativo.
   const lugares = [], libre = (x, z, r) => !ENTORNO.some(e => { let v = false; const l = e.puntos; for (let i = 0, j = l.length - 1; i < l.length; j = i++) { if ((l[i][1] > z) !== (l[j][1] > z) && x < (l[j][0] - l[i][0]) * (z - l[i][1]) / (l[j][1] - l[i][1]) + l[i][0]) v = !v; const dx = l[j][0] - l[i][0], dz = l[j][1] - l[i][1], t = Math.max(0, Math.min(1, ((x - l[i][0]) * dx + (z - l[i][1]) * dz) / (dx * dx + dz * dz))); if (Math.hypot(x - l[i][0] - t * dx, z - l[i][1] - t * dz) < r) return true; } return v; });
-  for (let s = 8, k = 0; s < sP - 6; s += 9.5, k++) { const p = andador.en(s, 5.2 + (k % 3) * .5); if (libre(p[0], p[1], 2.4) && EJE.corredor && distancia(EJE.corredor, p) > 5) lugares.push([p[0], p[1], 1 + (k * 7 % 5) * .09]); }
+  for (let s = sA + 8, k = 0; s < sP - 6; s += 9.5, k++) { const p = andador.en(s, 5.2 + (k % 3) * .5); if (libre(p[0], p[1], 2.4) && EJE.corredor && distancia(EJE.corredor, p) > 5) lugares.push([p[0], p[1], 1 + (k * 7 % 5) * .09]); }
   for (let s = 10, k = 0; s < EJE.cardenasSur.largo - 10; s += 10, k++) for (const d of k % 2 ? [-11.5] : [-11, 13]) { const p = EJE.cardenasSur.en(s, d); if (libre(p[0], p[1], 3) && Math.hypot(p[0] + 300, p[1] - 497) > 14) lugares.push([p[0], p[1], 1.1 + (k * 5 % 4) * .12]); }
   for (const [x, z] of [[-60, 212], [-40, 226], [-30, 240], ...isletas.map(q => q.slice(0, 2)), [-120, 262], [-132, 275], [-45, 280], [-20, 232], [-55, 312]]) if (libre(x, z, 3)) lugares.push([x, z, 1.15]);
   const tronco = new THREE.InstancedMesh(new THREE.CylinderGeometry(.16, .24, 3.4, 6), new THREE.MeshStandardMaterial({color: '#6f5c49', roughness: 1}), lugares.length), copa = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(2.5, 1), new THREE.MeshStandardMaterial({color: '#ffffff', roughness: 1, flatShading: true}), lugares.length), m = new THREE.Matrix4(), q = new THREE.Quaternion(), c = new THREE.Color();

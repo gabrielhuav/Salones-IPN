@@ -94,9 +94,9 @@ const CAMBIOS = {
   '34': ['Corredores abiertos con salones 2008–2213, puertas, escalera, barandal, tótem y luminarias.', 'documentada', 'Planos ESCOM 2022; jardín ilustrativo'],
   '35': ['Ventana corrida entre bandas de concreto, persianas, bajadas, equipos y jardinera al pie.', 'documentada', 'Plan de regreso 2020, p. 28; equipo ilustrativo'],
   '36': ['Testeros ciegos de panel con número de edificio, en lugar de una retícula de ventanas sin sustento; jardín y banca.', 'documentada', 'Fotos públicas de Flickr 2011 y 2014; jardín ilustrativo'],
-  '37': ['Ventana corrida con cancelería y equipos; franja ajardinada, bancas y andador hacia el estacionamiento.', 'documentada', 'Plan de regreso 2020, p. 28; jardín ilustrativo'],
+  '37': ['Ventana corrida con cancelería y equipos; franja ajardinada, bancas, andador y estacionamiento subterráneo bajo el edificio.', 'documentada', 'Plan de regreso 2020, p. 28; jardín ilustrativo'],
   '38': ['Juntas, traslapes, tinacos, extractores, tubería y pretil con remate en las dos azoteas.', 'ilustrativa', 'Color y registros de Esri z19 (17 y 23 dic 2026)'],
-  '39': ['Juntas y bandas de piso, jardineras con asiento, bancas, luminarias y escultura multicolor (alebrije) en el patio poniente.', 'documentada', 'Corpus ESCOM Fase 5 (17 fotos) y planos 2022'],
+  '39': ['Juntas y bandas de piso, jardineras con asiento, bancas y luminarias en los dos patios; escultura multicolor (alebrije) bajo el pórtico norte del Edificio 4 y, al sur del patio oriente, el patio vehicular bardeado.', 'documentada', 'Corpus ESCOM Fase 5 (17 fotos) y planos 2022'],
   '40': ['Bandas anchas de concreto blanco en volado, corredores remetidos y oscuros con columnas cuadradas, puertas amarillas, antepecho sólido en PB, rampa sur y postes solares.', 'documentada', 'Corpus ESCOM Fase 6 (9 fotos) y foto real de Gabriel (dic 2026)'],
   '41': ['Bandas anchas de concreto blanco en volado, corredores remetidos y oscuros con columnas cuadradas, puertas amarillas, placa conmemorativa, antepecho sólido en PB y sótano oriente.', 'documentada', 'Corpus ESCOM Fase 6 (9 fotos) y foto real de Gabriel (dic 2026)'],
   '42': ['Bandas anchas de concreto blanco en volado, corredores remetidos y oscuros con columnas cuadradas, puertas amarillas, antepecho en PB, bandera de México vertical en la esquina oriente, rampa con barandal negro y andador de adoquín rojo con cajón accesible.', 'documentada', 'Corpus ESCOM Fase 6 (9 fotos) y foto real de Gabriel (dic 2026)'],
@@ -106,7 +106,7 @@ const CAMBIOS = {
   '46': ['Casa en L de techo rojizo: cocina de tabique, cortinas guinda con ventana, murete morado, mesas con sillas azules y rojas, barra y menú.', 'documentada', 'Corpus ESCOM Fase 7 (196/196 fotos) y Plan de regreso 2020'],
   '47': ['Cubierta translúcida oscura sobre postes de acero guinda, setos a ambos lados, cipreses, señal y luminarias.', 'documentada', 'Corpus ESCOM Fase 7 (196/196 fotos)'],
   '48': ['Manzanas con pasto y árboles entre los carriles, cajones amarillos en ángulo, cajones azules, flechas y autos.', 'documentada', 'Carriles de OSM y vista satelital de 2026, sólo consultada; número de cajones aproximado'],
-  '49': ['Estacionamiento con isletas, camino y rampa subterránea con portón negro, espejo convexo y portal señalizado, camión blanco (v03), rampa sur Ed. 5 y postes solares.', 'documentada', 'Corpus ESCOM Fases 1–10 (196/196 fotos) e indicaciones de Gabriel (31 dic 2026)'],
+  '49': ['Estacionamiento con isletas, fila y salida hacia la calle interna, camino y rampa al subterráneo con portón negro, espejo convexo y portal señalizado, camión blanco (v03), rampa sur Ed. 5 y postes solares.', 'documentada', 'Corpus ESCOM Fases 1–10 (196/196 fotos) e indicaciones de Gabriel (31 dic 2026)'],
   '50': ['Cancha de concreto con líneas, enredadera y rodapié en la barda, bancas, luminarias, flores y magueyes.', 'observada', 'Cancha y arbustos en Esri z19 (17 dic 2026, ±3–5 m); mobiliario ilustrativo'],
 };
 export const ZONAS_ESCOM = Z.map(([id, titulo, centro, radio, ojo, mira]) => ({
