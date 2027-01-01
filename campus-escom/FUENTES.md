@@ -27,7 +27,7 @@ OSM agrega los dos cuerpos poniente bajo «Edificio 1» y los dos oriente bajo �
 ## Pendientes reales
 
 - Recorrido de campo para accesos abiertos, rampas, pendientes, ancho libre y puntos exactos de puertas; por ahora la red marca toda accesibilidad como no confirmada.
-- No hay interiores navegables, rutas por piso ni representación física del sótano de Edificio 5/estacionamiento subterráneo; su existencia está documentada pero no hay cotas fiables en las fuentes revisadas.
+- Los interiores se recorren en el visor desde el 31 de diciembre de 2026 (ver [Interiores](#interiores-conectados-31-de-diciembre-de-2026)). `rutas.json` sigue siendo sólo de planta baja. No hay representación física del sótano de Edificio 5/estacionamiento subterráneo; su existencia está documentada pero no hay cotas fiables en las fuentes revisadas.
 - Revisar cambios posteriores a 2022 en servicios/aulas y la operación actual de la barra de café. Rótulo de acceso, mobiliario, asta, puentes, escaleras, colores y detalles son interpretaciones.
 - La integración en Android ya usa las exportaciones de esta carpeta. Las pruebas de campo quedan pendientes.
 
@@ -207,3 +207,13 @@ Gabriel cotejó las 130 zonas con Google Maps a zoom 21 y pidió pasar el result
 - Cajones azules junto a la techumbre blanca, y remolque con cobertizo en el terreno sureste.
 
 Qué se aplicó de cada punto y qué no está en [sus hallazgos](../revision-100-zonas/esc/hallazgos-xyz.md).
+
+## Interiores conectados, 31 de diciembre de 2026
+
+Encargo de Gabriel: todos los edificios accesibles por dentro y conectados. Los diez se abren: 1 a 5, Laboratorios, Gobierno, Auditorio, cafetería y barra de café.
+
+- **De los planos oficiales de 2022:** orden de los salones, lugar general de escaleras, elevadores y sanitarios, franja transversal de Laboratorios, patio y escalera de Gobierno, y los dos cabezales del Edificio 5.
+- **De la palabra de Gabriel y las fotos ya citadas:** el paso por Laboratorios entre 3 y 4, los puentes en P1 y P2, el muro malva, las puertas ocre y el mural.
+- **Aproximado:** medidas de cuartos y pasillos, lugar exacto de cada puerta, tabiques sin rótulo en el plano, mesas, butacas y estrado del Auditorio, cocina, y peldaños y descansos.
+
+La red interior vive en `plantas-interiores.js` y se une a la peatonal sólo dentro del visor. `rutas.json`, sus 176 nodos, 234 tramos y 19 destinos no cambian. El recorrido no es una ruta de evacuación ni indica accesibilidad. El sótano del Edificio 5 sigue sin dibujarse.

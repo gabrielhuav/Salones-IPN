@@ -26,6 +26,9 @@ En **Transporte** se ajusta cada cuánto pasan el trolebús y el Metro, y se eli
 | `entorno-metro.js` | CIDETEC, gasolinera, agencias y calles hasta el Metro, y la línea de la ruta |
 | `trenes-metro.js`, `transporte-visor.js` | Movimiento y dibujo de los trenes |
 | `entorno-overture.json` | Huellas y calles vecinas, recorte de Overture Maps |
+| `interiores-escom.js`, `generar-interiores.mjs` → `plantas-interiores.js` | Plantas por nivel: muros, puertas, mesas, escaleras y red interior. Lo ejecuta `build.mjs` |
+| `por-dentro.js` | Visor: corte por nivel, entrar a un edificio y caminar entre dos lugares |
+| `verificar-interiores.mjs` | Prueba que se llega a cada pasillo y nivel, que ningún pasillo cruza un muro y que las plantas están al día |
 | `verificar-trafico.mjs` | Pruebas: choques, rojos, peatones y controles |
 
 `node campus-escom/exportar-nodo.mjs medir` da el costo del tráfico por nivel.
@@ -51,8 +54,8 @@ Los contornos aproximados se calculan por proximidad a los 50 centros documentad
 | Archivo | Uso |
 |---|---|
 | `campus_editado.json` | Estado editable, geometría, niveles, posiciones y bandera `showCopyright` |
-| `ESCOM_IPN.glb` | Maqueta 3D exportada (~18,9 MB) con el detalle de las 50 zonas, reja guinda con las siglas IPN, puertas con vigilantes, trolebús, azoteas observadas, equipos/paneles solares de `LAB`, arbolado/setos, autos, personas y marca azul integrada en `Marca_copyright_modelo` |
-| `ESCOM_IPN_sin_marca.glb` | Mismo campus (~17,2 MB) sin el grupo de copyright |
+| `ESCOM_IPN.glb` | Maqueta 3D exportada (~25,2 MB, con interiores) con el detalle de las 50 zonas, reja guinda con las siglas IPN, puertas con vigilantes, trolebús, azoteas observadas, equipos/paneles solares de `LAB`, arbolado/setos, autos, personas y marca azul integrada en `Marca_copyright_modelo` |
+| `ESCOM_IPN_sin_marca.glb` | Mismo campus (~25,1 MB) sin el grupo de copyright |
 | `plano_2d.png` | Vista superior transparente con marca, 1220×1420 (incluye las capas observadas y vida del campus) |
 | `plano_2d_sin_marca.png` | Mismo encuadre y resolución, sin marca |
 | `georreferencia.json` | Tres esquinas lat/lon y metadatos de calibración |
@@ -71,11 +74,11 @@ El terreno usa X/Z, altura Y, metros aproximados. Los puntos del JSON conservan 
 
 ## Cobertura y precisión
 
-Edificios 1–5 y LAB: PB + P1 + P2 **documentados** por siete planos oficiales de 2022. Gobierno: PB/P1 con patio abierto y biblioteca integrada. Auditorio, cafetería y barra de café incluidos. Las alturas de entrepiso, fachadas, puentes, jardines, mobiliario y límite del predio son interpretaciones aproximadas. Se modela un pasillo interior de PB en Laboratorios que conecta los edificios 3 y 4, confirmado por Gabriel; el resto de interiores e instalaciones ocultas no se modela. Los nombres de espacios de 2022 no garantizan su uso actual.
+Edificios 1–5 y LAB: PB + P1 + P2 **documentados** por siete planos oficiales de 2022. Gobierno: PB/P1 con patio abierto y biblioteca integrada. Auditorio, cafetería y barra de café incluidos. Las alturas de entrepiso, fachadas, puentes, jardines, mobiliario y límite del predio son interpretaciones aproximadas. Los diez edificios se abren por dentro: salones, pasillos, escaleras, puentes y el paso de Laboratorios entre 3 y 4, confirmado por Gabriel. El orden de los salones sale de los planos; medidas, puertas y mobiliario son aproximados. Las instalaciones ocultas y el sótano no se modelan. En el visor, «Por dentro» quita el techo por nivel, entra a un edificio o camina entre dos lugares. Los nombres de espacios de 2022 no garantizan su uso actual.
 
 Ocho esquinas OSM/imagen Esri: RMS interno **0,816 m**, máximo en `georreferencia.json`. Es un ajuste entre referencias, no precisión absoluta independiente. Incertidumbre orientativa **5–12 m**, no medida en campo. [Fuentes, discrepancias y límites](FUENTES.md), [referencias visuales](referencias.html).
 
-La red es un **borrador de circulación PB**, no una red de evacuación ni una certificación accesible. `accesible=false` hasta revisión de campo. Los accesos Principal y Gobierno se contrastaron con imagen/OSM y fotos; la apertura actual del acceso de cafetería está pendiente. Biblioteca, Gestión y Servicios de Salud comparten el acceso exterior de Gobierno, no una ruta interior simulada.
+La red es un **borrador de circulación PB**, no una red de evacuación ni una certificación accesible. `accesible=false` hasta revisión de campo. Los accesos Principal y Gobierno se contrastaron con imagen/OSM y fotos; la apertura actual del acceso de cafetería está pendiente. Biblioteca, Gestión y Servicios de Salud comparten el acceso exterior de Gobierno, no una ruta interior en `rutas.json`. Los niveles altos sólo existen en la red interior del visor.
 
 ## Comprobación y regeneración
 

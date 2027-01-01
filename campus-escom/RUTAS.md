@@ -21,7 +21,7 @@ Son interpretaciones de los pasos solicitados y de la maqueta existente, pendien
 
 El validador admite cruces de una huella **sólo en esas franjas y sólo para aristas `pasillo`**. Divide matemáticamente el segmento en las intersecciones con huella y franjas; revisa todos los intervalos. Tener ambos extremos permitidos no habilita cortar el interior entre ellos. El resto de los cuerpos cerrados sigue bloqueado.
 
-Los puentes de P1/P2 del modelo no se añaden como aristas de PB. La app actual no distingue niveles; para guiarlos harían falta nodos por piso, escaleras y selección de nivel. Los enlaces añadidos representan la circulación de planta baja.
+Los puentes de P1/P2 del modelo no se añaden como aristas de PB. La app actual no distingue niveles. Desde el 31 de diciembre de 2026 el visor tiene aparte una red interior por niveles, con escaleras y puentes, en `plantas-interiores.js`; se une a ésta al cargar y no modifica `rutas.json`. La comprueba `node verificar-interiores.mjs`. Los enlaces añadidos representan la circulación de planta baja.
 
 ## Distancias de control
 

@@ -18,6 +18,7 @@ import {CAMINO} from 'calles-escom';
 import {ZONAS_ESCOM} from 'zonas-escom';
 import {SECTORES} from 'sectores-escom';
 import {crearControlZonas} from 'control-zonas';
+import {crearPorDentro} from 'por-dentro';
 import {AZOTEAS,ARBOLADO,HILERAS,ARBOLES,CLAROS,SETOS} from 'referencia-aerea';
 let escomArchitecture,focusBounds=null,trafico=null;
 
@@ -310,7 +311,12 @@ $('detalleZona').onclick=()=>{
  camera.zoom=1;camera.position.set(...z.ojo);controls.target.set(...z.mira);
  resize();controls.update();
 };
+// Interiores (por-dentro.js): corte por nivel y recorrido a pie.
+const porDentro=crearPorDentro({$,scene,renderer,rutas:BASE_ROUTES,edificios:ORIGINAL.buildings,H:ORIGINAL.storeyHeight,sol:()=>sun,aviso:message,camara:()=>camera,controles:controls,
+ ver(ojo,mira){if($('zona').value)zonas.seleccionar('');topMode=focusMode=false;camera=perspective;camera.up.set(0,1,0);controls.object=camera;controls.enableRotate=true;modoDetalle(true);controls.autoRotate=false;$('spin').classList.remove('active');
+  camera.fov=72;camera.near=.08;camera.zoom=1;camera.position.set(...ojo);controls.target.set(...mira);resize();controls.update();}});
 function view(mode){
+ porDentro.parar();
  if($('zona').value)zonas.seleccionar('');if(enDetalle)modoDetalle(false);
  topMode=mode==='top';focusMode=['approved','permanent','modules','nature','sign'].includes(mode);focusBounds=focusMode?data.cameras[mode==='approved'?'academic':mode]:null;
 
@@ -449,6 +455,7 @@ async function watermarkedPlan(source,withMark=true){
 }
 const PLANO=UNIT.plan;
 async function planoBlob(withMark=true){
+ porDentro.parar();porDentro.cortar(null); // el corte apaga las sombras
  const w=(PLANO.xMax-PLANO.xMin)*PLANO.pxPorMetro,h=(PLANO.zMax-PLANO.zMin)*PLANO.pxPorMetro;
  // El plano no depende de la vista: luz original sin cielo ni entorno (modoPlano), antes de copiar la exposición.
  const salirPlano=efectos.modoPlano();acabado.activar(false);
@@ -571,11 +578,11 @@ function renderViewport(){
  // Las sombras sólo se recalculan si cambió el campus (piezas, capas, ediciones) o la posición del sol.
  const sol=sun.position.x+sun.position.y*3.1+sun.position.z*7.3+sun.intensity*11.7;
  if(lotes.actualizar()||sol!==firmaSol){renderer.shadowMap.needsUpdate=true;firmaSol=sol;}
- efectos.render();
+ porDentro.dibujar(()=>efectos.render());
 }
 // El tráfico avanza con el tiempo real entre cuadros; al volver de otra pestaña no da saltos.
 let cuadroAnterior=0;
-const v=new THREE.Vector3();function animate(ahora=0){requestAnimationFrame(animate);controls.update();trafico?.paso(Math.max(0,Math.min(.12,(ahora-cuadroAnterior)/1000)),camera);cuadroAnterior=ahora;renderViewport();const w=mount.clientWidth,h=mount.clientHeight;if(!enDetalle)zonas.dibujar(camera);routeEditor?.paint(camera,w,h);for(const l of labels){v.copy(l.p).project(camera);l.el.style.display=v.z<1&&v.z>-1&&Math.abs(v.x)<1.1&&Math.abs(v.y)<1.1?'':'none';l.el.style.left=((v.x+1)*w/2)+'px';l.el.style.top=((-v.y+1)*h/2)+'px';}
+const v=new THREE.Vector3();function animate(ahora=0){requestAnimationFrame(animate);porDentro.paso(Math.max(0,Math.min(.1,(ahora-cuadroAnterior)/1000)));if(controls.enabled)controls.update();trafico?.paso(Math.max(0,Math.min(.12,(ahora-cuadroAnterior)/1000)),camera);cuadroAnterior=ahora;renderViewport();const w=mount.clientWidth,h=mount.clientHeight;if(!enDetalle)zonas.dibujar(camera);routeEditor?.paint(camera,w,h);for(const l of labels){v.copy(l.p).project(camera);l.el.style.display=v.z<1&&v.z>-1&&Math.abs(v.x)<1.1&&Math.abs(v.y)<1.1?'':'none';l.el.style.left=((v.x+1)*w/2)+'px';l.el.style.top=((-v.y+1)*h/2)+'px';}
  // Escala local en el plano del suelo: varía con cámara y perspectiva.
  const origin=controls.target.clone();origin.y=0;const a=origin.clone().project(camera);let px=0,meters=50;
  for(const m of [50,20,10,5,2,1]){meters=m;const b=origin.clone().add(new THREE.Vector3(m,0,0)).project(camera),c=origin.clone().add(new THREE.Vector3(0,0,m)).project(camera);px=Math.max(Math.hypot((b.x-a.x)*w/2,(b.y-a.y)*h/2),Math.hypot((c.x-a.x)*w/2,(c.y-a.y)*h/2));if(px<130)break;}

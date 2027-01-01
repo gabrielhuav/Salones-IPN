@@ -361,13 +361,13 @@ Petición de Gabriel: aplicar a los mapas lo que salió en su cotejo XYZ y dejar
 - El CI de `main` falló en 581782f porque `verificar-trafico.mjs` esperaba la puerta vehicular de la barda oriente, que ya no existe, y la P05 en la cafetería. Las dos pruebas ya no dependen de esa puerta ni del número.
 - **Pendiente de Gabriel:** la reja sur y la del camino al subterráneo cruzan caminos de OSM que usa la red de Zacatenco (`z453/z454`, `z479/z480`, `z481/z482` y `z494/z487`), así que `campus-zacatenco/verificar-rutas.mjs` falla con «Invade reja de escuela». Hay que decidir si se abre la reja o se desvía la red.
 
-### Siguiente fase pendiente · CIC, camino a Metro Politécnico e interiores conectados
+### Fases hechas · CIC, camino a Metro Politécnico e interiores conectados
 
 - **Video recorrido completo ESCOM:** `https://www.youtube.com/watch?v=GvpDno0XRAg` (*Recorrido de ESCOM IPN | El ultimo |*).
 - **Video camino Metro Politécnico → ESCOM:** `https://www.youtube.com/watch?v=LXvXCkf7pTA` (*De Metro Poli a ESCOM*; el **CIC** sale en **1:01–1:03**; en **1:20–1:25** ya se ven el **Edificio 5**, su rampa y la multicancha, dentro de la ESCOM).
 - **Pendientes explícitos de Gabriel:**
   1. ~~Rehacer el **CIC** y el camino al Metro~~ **Hecho (Fase 1, 31 dic 2026)** en `campus-escom/cic-escom.js`: dos alas rosadas de tres niveles con vestíbulo de cristal, estacionamiento con techumbres azules y andador techado. Sólo existe en el visor web; GLB, plano y rutas no cambian. Falta ver el costado sur y el frente oriente del CIC.
   2. ~~**Edificio 5** visto desde el CIC~~ **Hecho (Fase 2, 31 dic 2026)**: `banda5`, `fachada5` y `bandera` en `detalle-edificios.js`; rampa, adoquín y cajón en `frenteSur5()` de `detalle-exteriores.js`. Falta que Gabriel confirme el sentido y el tamaño de la bandera y el lugar de la rampa y el cajón.
-  3. Hacer que **todos los edificios de ESCOM sean accesibles por dentro y estén conectados** entre sí.
+  3. ~~**Todos los edificios de ESCOM accesibles por dentro y conectados**~~ **Hecho (Fase 3, 31 dic 2026)**: `interiores-escom.js` calcula las plantas, `detalle-edificios.js` las dibuja (sí entran al GLB) y `por-dentro.js` las recorre en el visor. La red por niveles va en `plantas-interiores.js`; `rutas.json` no cambia. Comprobar con `node campus-escom/verificar-interiores.mjs`. Medidas, puertas y mobiliario son aproximados y falta que Gabriel los confirme.
 
 

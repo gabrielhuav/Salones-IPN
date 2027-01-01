@@ -5,6 +5,7 @@ import {routeIssues,modelToGeo,geoDistance,pointInside,obstacles,cutsClosedBody}
 import {ORIGINAL} from './campus-escom/model-data.js';
 import {BASE_ROUTES,ROUTE_GEO} from './campus-escom/route-data.js';
 import {trafico} from './campus-escom/verificar-trafico.mjs';
+import './campus-escom/verificar-interiores.mjs';
 const root=new URL('./campus-escom/',import.meta.url),read=async p=>JSON.parse(await fs.readFile(new URL(p,root),'utf8'));
 const data=await read('campus_editado.json'),geo=await read('georreferencia.json'),net=await read('rutas.json'),cal=await read('calibracion/puntos.json');
 assert.deepEqual(data,ORIGINAL,'Base y JSON guardado deben corresponder al checkpoint inicial.');

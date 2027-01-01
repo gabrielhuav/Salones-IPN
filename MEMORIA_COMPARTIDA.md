@@ -328,3 +328,9 @@ Petición de Gabriel: aplicar a los mapas lo que salió en su cotejo XYZ y dejar
 - **Índice de sectores:** `generador-planteles/zonas-moviles.json` se regeneró. Cambian sectores de la ESIME Culhuacán, el CICS Milpa Alta y la UPIIT; la app lo lee al compilar.
 - **App móvil (`app-kmp`, `app-flutter`, `release/0.2.0`):** no se tocó. Al empaquetar de nuevo los GLB, los PNG y las maquetas, la app tomará estos cambios; los identificadores de edificios no cambian.
 - **Para regresar:** `1a8b5fb` es el último commit sin nada de esto.
+
+## Interiores de ESCOM (31 dic 2026)
+
+- **Alcance:** sólo ESCOM, en Salones IPN. Los diez edificios se abren por dentro en el GLB y el visor gana «Por dentro» (`campus-escom/por-dentro.js`). No aplica a Salones UAM.
+- **Rutas:** `rutas.json` no cambia. La red por niveles vive en `campus-escom/plantas-interiores.js` y sólo la usa el visor.
+- **App móvil:** no se tocó. Tomará el GLB nuevo, más pesado, al empaquetar de nuevo.

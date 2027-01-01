@@ -12,8 +12,9 @@ export function createEscomArchitecture({data,world,X,Z,box,material,meshPoly,li
  const H=data.storeyHeight;
  // Detalle por zonas (24 dic 2026): taller-zonas.js junta las piezas; detalle-edificios.js y detalle-exteriores.js dicen cuáles y de qué fuente salen.
  const taller=crearTaller();
- function volume(parent,poly,y,h,color,name){
+ function volume(parent,poly,y,h,color,name,huecos=[]){
   const s=new THREE.Shape();poly.forEach((p,i)=>i?s.lineTo(X(p[0]),-Z(p[1])):s.moveTo(X(p[0]),-Z(p[1])));s.closePath();
+  for(const q of huecos){const r=new THREE.Path();q.forEach((p,i)=>i?r.lineTo(X(p[0]),-Z(p[1])):r.moveTo(X(p[0]),-Z(p[1])));r.closePath();s.holes.push(r);}
   const m=new THREE.Mesh(new THREE.ExtrudeGeometry(s,{depth:h,bevelEnabled:false}),material(color));m.rotation.x=-Math.PI/2;m.position.y=y;m.name=name;m.castShadow=true;m.receiveShadow=true;parent.add(m);return m;
  }
  // El eje X local sigue la arista a–b. Los pabellones se construyen dentro de su huella editable.
@@ -29,7 +30,12 @@ export function createEscomArchitecture({data,world,X,Z,box,material,meshPoly,li
   const lado=(a,b)=>Math.hypot(X(p[b][0])-X(p[a][0]),Z(p[b][1])-Z(p[a][1])),depth=lado(1,2),back=lado(5,0);
   const closed=lado(4,5),eave=h+.1,rise=1.05;
   box(frame,'Piso_terraza',(closed+width)/2,.23,depth/2,width-closed,.12,depth,'#aeaa99');box(frame,'Piso_de_cocina',closed/2,.23,back/2,closed,.12,back,'#aeaa99');
-  box(frame,'Cocina_y_mostrador',closed/2,h/2,back/2,closed,h,back,'#9c5b45');
+  // Cocina hueca: muros de ladrillo con la puerta al comedor entre las dos ventanillas.
+  for(const z of [.07,back-.07])box(frame,'Cocina_y_mostrador',closed/2,h/2,z,closed,h,.14,'#9c5b45');
+  box(frame,'Cocina_y_mostrador',.07,h/2,back/2,.14,h,back,'#9c5b45');
+  for(const [z0,z1]of [[0,back*.5-.5],[back*.5+.5,back]])box(frame,'Cocina_y_mostrador',closed-.07,h/2,(z0+z1)/2,.14,h,z1-z0,'#9c5b45');
+  box(frame,'Cocina_y_mostrador',closed-.07,(h+2.3)/2,back/2,.14,h-2.3,1,'#9c5b45');
+  box(frame,'Barra_de_cocina',closed-1.1,.75,back*.2,.7,.95,back*.36,'#c9c7bf');box(frame,'Estufa_de_cocina',.6,.75,back*.5,.8,.95,back*.6,'#8d9391');
   for(const z of [.04,back-.04])box(frame,'Ventana_taller_cafeteria',closed/2,h*.6,z,closed*.73,h*.31,.12,'#7f9499');
   for(const z of [back*.25,back*.74]){
    box(frame,'Ventanilla_de_servicio',closed,h*.60,z,.09,h*.34,back*.34,'#aab8aa');
@@ -58,8 +64,13 @@ export function createEscomArchitecture({data,world,X,Z,box,material,meshPoly,li
   const depth=Math.hypot(X(p[1][0])-X(p[0][0]),Z(p[1][1])-Z(p[0][1]));
   const left=width*.12,right=width*.88,front=depth*.79,back=depth*.22;
   box(frame,'Plataforma_barra',width/2,.23,depth/2,width,.12,depth,'#c79c89');
-  box(frame,'Antepecho_ladrillo',width/2,h*.20,depth/2,right-left,h*.40,front-back,'#a96b52');
-  box(frame,'Ventanales_verdes',width/2,h*.57,depth/2,right-left,h*.37,front-back,'#77978d');
+  // Barra hueca: se entra por la cabecera poniente.
+  for(const [n,y,alto,c]of [['Antepecho_ladrillo',h*.20,h*.40,'#a96b52'],['Ventanales_verdes',h*.57,h*.37,'#77978d']]){
+   for(const z of [front-.06,back+.06])box(frame,n,width/2,y,z,right-left,alto,.12,c);
+   box(frame,n,right-.06,y,depth/2,.12,alto,front-back,c);
+   for(const [z0,z1]of [[back,depth/2-.5],[depth/2+.5,front]])box(frame,n,left+.06,y,(z0+z1)/2,.12,alto,z1-z0,c);
+  }
+  box(frame,'Cafetera',width*.55,1.25,back+.45,.9,.6,.5,'#3b3e40');
   for(const z of [front,back]){
    box(frame,'Mostrador_continuo',width/2,h*.39,z,right-left,.12,.26,'#dad7c6');
    for(let k=0;k<=4;k++)box(frame,'Marco_ventanilla',left+(right-left)*k/4,h*.57,z,.10,h*.38,.11,'#edf0e5');
@@ -80,24 +91,16 @@ export function createEscomArchitecture({data,world,X,Z,box,material,meshPoly,li
    box(frame,'Dintel_sobre_vano',vc,(base+alto+tope)/2,depth/2,vw,tope-base-alto,depth,claro);
    // Muros laterales del atrio remetido.
    for(const sx of [v0+.06,v1-.06])box(frame,'Costado_atrio_LAB',sx,base+alto/2,depthVest/2,.12,alto,depthVest,'#bcbcb5');
-   // Fondo diferenciado por nivel: muro malva PB, escalera diagonal + muro claro P1, acento mural P2.
-   box(frame,'Fondo_atrio_PB',vc,base+H*.5,depthVest-.05,vw,H,.1,'#9d7f89');
-   box(frame,'Fondo_atrio_P1',vc,base+H*1.5,depthVest-.05,vw,H,.1,'#b9b5ac');
-   box(frame,'Fondo_atrio_P2',vc,base+H*2.4,depthVest-.05,vw,alto-H*1.8,.1,'#1b2944');
-   box(frame,'Acento_mural_atrio',vc,base+H*2.28,depthVest-.12,vw*.6,H*.42,.04,'#c86d28');
+   // El atrio se abre al pasillo transversal: al fondo se ven la escalera real (detalle-edificios.js) y el mural del P2.
    // Losas, plafones reticulares con LED, antepechos y escalera diagonal con pasamanos amarillo.
    for(const k of [0,1,2]){
     const yk=base+k*H;
     if(k>0){
-     box(frame,'Losa_de_galeria',vc,yk-.1,depthVest/2,vw,.22,depthVest,'#b4b3ad');
+     box(frame,'Losa_de_galeria',vc,yk-.13,1.08,vw,.22,2.16,'#b4b3ad');
      box(frame,'Antepecho_de_galeria',vc,yk+.55,.52,vw,1.18,.14,'#c8c8c2');
     }
-    if(k<2){
-     const st=box(frame,'Escalera_atrio_LAB',vc-vw*.12,yk+H*.42,depthVest-.95,vw*.36,.18,2.6,'#cbc8be');st.rotation.x=-.48;
-     const rl=box(frame,'Pasamanos_atrio_LAB',vc-vw*.12,yk+H*.58,depthVest-.95,vw*.36,.07,.08,'#d79a2b');rl.rotation.x=-.48;
-    }
-    const yLed=k<2?yk+H-.24:base+alto-.1;
-    box(frame,'Plafon_atrio_LAB',vc,yLed+.05,depthVest/2,vw,.08,depthVest,'#ecebe6');
+    const yLed=k<2?yk+H-.42:base+alto-.1;
+    box(frame,'Plafon_atrio_LAB',vc,yLed+.05,1.08,vw,.08,2.16,'#ecebe6');
     for(const dx of [-vw*.22,vw*.22])box(frame,'Luminaria_atrio_LAB',vc+dx,yLed,depthVest*.42,1.1,.04,.42,'#fff4cf');
    }
    for(let k=1;k<9;k++){const y=base+(tope-base)*k/9;for(const [x0,x1]of y>base+alto?[[0,width]]:[[0,v0],[v1,width]])box(frame,'Junta_horizontal_de_panel',(x0+x1)/2,y,-.008,x1-x0,.045,.02,junta);}
@@ -109,27 +112,30 @@ export function createEscomArchitecture({data,world,X,Z,box,material,meshPoly,li
    // La plataforma con mástiles del frente LAB está en detalle-exteriores.js (zona 21).
   }else{
    // Fase 3: bandas de concreto tono gris pizarra/índigo, tramo central abierto en P1 con spots LED, claristorio continuo en PB.
-   for(const y of [base+h*.52,base+h*.90])box(frame,'Banda_de_concreto_frente_plaza',width/2,y,depth/2,width,h*.19,depth,'#7a7c88');
+   const puente=width-3.3; // el puente de P1 entra por el extremo poniente
+   box(frame,'Banda_de_concreto_frente_plaza',width/2,base+h*.90,depth/2,width,h*.19,depth,'#7a7c88');
+   box(frame,'Banda_de_concreto_frente_plaza',puente/2,base+h*.52,depth/2,puente,h*.19,depth,'#7a7c88');
+   box(frame,'Umbral_puente_GOB',(puente+width)/2,base+H-.22,.8,width-puente,.4,1.6,'#7a7c88');
    for(let k=1;k<6;k++)box(frame,'Junta_banda_GOB',width*k/6,base+h*.71,-.008,.05,h*.56,.02,'#50525c');
    const c0=width*.32,c1=width*.68;
    box(frame,'Galeria_acristalada_alta',c0/2,base+h*.72,depth-.12,c0,h*.22,.20,'#46585c');
-   box(frame,'Galeria_acristalada_alta',(c1+width)/2,base+h*.72,depth-.12,width-c1,h*.22,.20,'#46585c');
+   box(frame,'Galeria_acristalada_alta',(c1+puente)/2,base+h*.72,depth-.12,puente-c1,h*.22,.20,'#46585c');
    box(frame,'Plafon_central_GOB',width/2,base+h*.82,depth*.55,c1-c0,.08,depth*1.1,'#ecebe6');
    for(const sx of [width*.4,width*.5,width*.6]){const sp=new THREE.Mesh(new THREE.CylinderGeometry(.15,.15,.04,10),material('#fff4cf'));sp.position.set(sx,base+h*.815,depth*.45);frame.add(sp);}
    for(const sx of [c0+.2,c1-.2])box(frame,'Columna_P1_GOB',sx,base+h*.71,depth*.4,.36,h*.24,.36,'#e4e2da');
    const landing=width*.49,stairWidth=Math.min(4,width*.15);
    for(const x of [landing/2,(landing+width)/2]){
     const w=(x<landing?landing:width-landing)-stairWidth/2;
-    box(frame,'Paño_claro_planta_baja',x+(x<landing?-1:1)*stairWidth/4,base+h*.17,depth-.10,w,h*.34,.2,'#d8d5c8');
+    // Al poniente el cancel es la entrada abierta a la planta baja.
+    const m=x+(x<landing?-1:1)*stairWidth/4,p=width-9.6;for(const [d,e]of x<landing?[[m-w/2,m+w/2]]:[[m-w/2,p-1.1],[p+1.1,m+w/2]])box(frame,'Paño_claro_planta_baja',(d+e)/2,base+h*.17,depth-.10,e-d,h*.34,.2,'#d8d5c8');
     box(frame,'Claristorio_PB_GOB',x+(x<landing?-1:1)*stairWidth/4,base+h*.37,depth-.12,w,h*.09,.16,'#2f3c40');
    }
-   for(const x of [width*.16,width*.79]){
+   for(const x of [width*.16]){
     box(frame,'Cancel_de_planta_baja',x,base+h*.16,depth-.23,2.4,h*.32,.06,'#3d5052');
     box(frame,'Travesaño_del_cancel',x,base+h*.23,depth-.27,2.4,.085,.06,'#c3c8be');
     box(frame,'Parteluz_de_la_puerta',x,base+h*.16,depth-.27,.08,h*.32,.06,'#c3c8be');
    }
-   for(let k=1;k<13;k++){const px=width*k/13;if(px>c0&&px<c1)continue;box(frame,'Parteluz_del_piso_alto',px,base+h*.72,depth-.24,.10,h*.22,.08,'#c4c8be');}
-   for(let i=0;i<7;i++)box(frame,'Arranque_escalera_explanada',landing,base+.07+i*.063,.11+i*.18,stairWidth,.14+i*.126,.19,'#bcb9aa');
+   for(let k=1;k<13;k++){const px=width*k/13;if(px>c0&&px<c1||px>puente)continue;box(frame,'Parteluz_del_piso_alto',px,base+h*.72,depth-.24,.10,h*.22,.08,'#c4c8be');}
   }
  }
  const detalle=crearDetalleEdificios({taller,data,X,Z,volume,box,roofColor:b=>roofColor?roofColor(b):b.roof}),exteriores=crearDetalleExteriores({taller,data,world,X,Z});
