@@ -21,6 +21,8 @@ const cerca = (a,b,r=0)=>a.every(([x,y],i)=>x<=b[i][1]+r && y>=b[i][0]-r);
 export function entorno(m) {
   const {puntos} = trazados(m.unidad.origen);
   const fachadas=m.edificios.flatMap(e=>e.poligonos.map(({exterior:p})=>({id:e.id,p,lim:caja(p),l:pares([...p,p[0]])})));
+  // Cancha hundida y rampa del subterráneo de ESCOM: no se caminan en línea recta.
+  const huecos=(m.entorno.escuelaDetallada?.huecos ?? []).map(p=>({p,lim:caja(p),l:pares([...p,p[0]])}));
   const rejas=m.entorno.barda.tramos.map(t=>({t,lim:caja(t)}));
   const pasos = [], avenidas = [];
   for(const [id,n] of Object.entries(red.nodos)) if(n.highway==='crossing') pasos.push({id:+id,p:puntos.get(+id)});
@@ -32,6 +34,7 @@ export function entorno(m) {
     const limite=caja(t);
     const prohibido = error=>({error});
     for(const r of rejas) if(cerca(limite,r.lim,.2) && distanciaTramos(t,r.t)<.2) return prohibido('reja');
+    for(const h of huecos) if(cerca(limite,h.lim) && (t.some(p=>puntoEnAnillo(p,h.p)) || h.l.some(s=>interseccion(t,s)))) return prohibido('hueco');
     for(const f of fachadas) if(cerca(limite,f.lim)) {
       if (t.some(p=>puntoEnAnillo(p,f.p)&&f.l.every(a=>separacion(p,a)>.001))
        || f.l.some(s=>{const p=interseccion(t,s);return p && t.every(a=>distancia(a,p)>.005);})

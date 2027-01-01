@@ -468,10 +468,13 @@ export async function construir(slug, {soloBase = false, inventario} = {}) {
     if (!plantel.rejasZacatenco) Object.assign(entorno.barda, {alto: ALTO_REJA, grueso: 0.3, reja: REJA_IPN, supuesto: entorno.barda.supuesto.replace('con 2.4 m de alto estimados', 'con altura estimada')});
     entorno.barda.recintos = plantel.rejasZacatenco && slug === 'zacatenco' ? recintos.map(a => a.map(p => p.map(v => Math.round(v * 100) / 100))) : undefined;
     colocarPuertas(maqueta, {recintos, propias: maqueta.entorno.barda.propias, soloVehicular: slug === 'zacatenco', obstaculos: JSON.parse(await fs.readFile(path.join(aqui, 'puertas-obstaculos.json'), 'utf8'))[slug]});
-    delete maqueta.entorno.barda.cruces; delete maqueta.entorno.barda.propias;
+    // Puertas que una escuela ya trae resueltas en su propio mapa (ESCOM en Zacatenco).
+    maqueta.entorno.puertas.push(...(maqueta.entorno.barda.puertasPropias ?? []));
+    delete maqueta.entorno.barda.cruces; delete maqueta.entorno.barda.propias; delete maqueta.entorno.barda.puertasPropias;
   }
   // Trolebús Línea 8 y Metro Politécnico, donde el recorrido oficial entra al mapa.
   if (plantel.rejasZacatenco) (await import('../campus-zacatenco/trolebus.mjs')).colocarTransporte(maqueta);
+  if (maqueta.entorno.escuelaDetallada) (await import('../campus-zacatenco/escom.mjs')).despejarCalles(maqueta);
 
   const esquina = (x, z) => pr.aGrados([x, z]).map(v => Number(v.toFixed(10)));
   const georreferencia = {

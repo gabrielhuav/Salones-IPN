@@ -338,11 +338,12 @@ function nombresDeParada(paradas) {
   const m = new THREE.Mesh(g, mt); m.name = 'Trolebus_nombres_de_parada'; return m;
 }
 /** t: {tramos, paradas: [{ref, nombre, x, z, giro}], unidades: [[x, z, giro]], postes: [[x, z, giro]], nota, fuente} */
-export function dibujarTrolebus(t) {
+export function dibujarTrolebus(t, escuela = false) {
   const g = new THREE.Group(); g.name = 'Trolebus_linea_8'; g.userData = {nota: t.nota, fuente: t.fuente};
   const calle = new Pieza(), cables = new Pieza();
+  // Donde una escuela detallada ya dibuja su calle (t.asfalto) no se pone otra encima.
+  for (const l of (escuela && t.asfalto) || t.tramos) cinta(calle, l, 6.4, 0.118, C.asfalto);
   for (const l of t.tramos) {
-    cinta(calle, l, 6.4, 0.118, C.asfalto);
     // Línea discontinua azul al centro del carril: señala el recorrido.
     let resto = 0;
     for (let i = 1; i < l.length; i++) { const [a, b] = [l[i - 1], l[i]], d = Math.hypot(b[0] - a[0], b[1] - a[1]), P = s => [a[0] + (b[0] - a[0]) * s / d, a[1] + (b[1] - a[1]) * s / d]; for (let s = resto; s < d; s += 7) cinta(calle, [P(s), P(Math.min(d, s + 3.6))], 0.42, 0.126, C.azul); resto = (7 - ((d - resto) % 7)) % 7; }

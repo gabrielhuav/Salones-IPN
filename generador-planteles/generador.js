@@ -94,6 +94,22 @@ async function leerZonas(slug) {
 }
 
 async function leerMaqueta(slug) {
+  const m = await leerMaquetaBase(slug), e = m.entorno?.escuelaDetallada;
+  if (e) try { m.escuelaDetallada = await leerEscuela(slug, e.archivo); }
+  catch (error) { console.warn('Sin el detalle de la escuela: se dibuja su versión sencilla.', error); }
+  return m;
+}
+
+/** Escuela con modelo propio dentro del plano general (escuela-detallada.js). Incrustada en el visor autónomo; en Pages es un archivo aparte que sólo baja quien abre ese plano. */
+async function leerEscuela(slug, archivo) {
+  const e = window.ESCUELAS_EMBEBIDAS?.[slug];
+  if (e && typeof e === 'object') return e;
+  const r = await fetch(e ?? `../campus-${slug}/${archivo}`, e ? {} : {cache: 'no-store'});
+  if (!r.ok) throw new Error(`Falta ${archivo}`);
+  return r.json();
+}
+
+async function leerMaquetaBase(slug) {
   if (EMBEBIDOS) {
     if (!EMBEBIDOS.maquetas[slug]) throw new Error(`El visor no incluye ${slug}`);
     return structuredClone(EMBEBIDOS.maquetas[slug]);
@@ -265,6 +281,9 @@ function dibujar() {
   requestAnimationFrame(dibujar);
   const ahora = performance.now(); trafico.paso((ahora - anterior) / 1000, camara); anterior = ahora;
   if (controles.enabled) controles.update();
+  // De lejos, las capas del suelo quedan a centímetros unas de otras: acercar el plano inicial a lo más alto del mapa evita que parpadeen.
+  const cerca = planoGeneral ? Math.max(1, Math.round((perspectiva.position.y - 35) / 12) * 5) : 1;
+  if (perspectiva.near !== cerca) { perspectiva.near = cerca; perspectiva.updateProjectionMatrix(); }
   efectos.render();
   if (vistaPendiente) {
     vistaPendiente = false;

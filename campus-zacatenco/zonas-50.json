@@ -1357,57 +1357,47 @@
       "way/753788859"
      ],
      "pisos": 2,
-     "pisosFuente": "Estimado; sin dato de niveles"
+     "pisosFuente": "Inventario de ESCOM · campus-escom (campus_editado.json y georreferencia.json)"
     },
     {
-     "id": "osm-way-293808593",
-     "nombre": "Laboratorios (nombre en OSM)",
+     "id": "escom-1",
+     "nombre": "ESCOM · Edificio 1",
      "identificado": false,
-     "osm": [
-      "way/293808593"
-     ],
+     "osm": [],
      "pisos": 3,
-     "pisosFuente": "building:levels=3 en OSM"
+     "pisosFuente": "Inventario de ESCOM · campus-escom (campus_editado.json y georreferencia.json)"
     },
     {
-     "id": "osm-way-293808596",
-     "nombre": "Edificio 1 (nombre en OSM)",
+     "id": "escom-2",
+     "nombre": "ESCOM · Edificio 2",
      "identificado": false,
-     "osm": [
-      "way/293808596"
-     ],
+     "osm": [],
      "pisos": 3,
-     "pisosFuente": "building:levels=3 en OSM"
+     "pisosFuente": "Inventario de ESCOM · campus-escom (campus_editado.json y georreferencia.json)"
     },
     {
-     "id": "osm-way-293808598",
-     "nombre": "Edificio 2 (nombre en OSM)",
+     "id": "escom-auditorio",
+     "nombre": "ESCOM · Auditorio",
      "identificado": false,
-     "osm": [
-      "way/293808598"
-     ],
-     "pisos": 3,
-     "pisosFuente": "building:levels=3 en OSM"
-    },
-    {
-     "id": "osm-way-1036889952",
-     "nombre": "Barra de Café Gestión Escolar (nombre en OSM)",
-     "identificado": false,
-     "osm": [
-      "way/1036889952"
-     ],
+     "osm": [],
      "pisos": 1,
-     "pisosFuente": "Estimado; construcción de menos de 150 m²"
+     "pisosFuente": "Inventario de ESCOM · campus-escom (campus_editado.json y georreferencia.json)"
     },
     {
-     "id": "osm-way-1088051110",
-     "nombre": "Auditorio Escom (nombre en OSM)",
+     "id": "escom-barra-de-cafe",
+     "nombre": "ESCOM · Barra de café",
      "identificado": false,
-     "osm": [
-      "way/1088051110"
-     ],
-     "pisos": 2,
-     "pisosFuente": "Estimado; sin dato de niveles"
+     "osm": [],
+     "pisos": 1,
+     "pisosFuente": "Inventario de ESCOM · campus-escom (campus_editado.json y georreferencia.json)"
+    },
+    {
+     "id": "escom-laboratorios",
+     "nombre": "ESCOM · Edificio de Laboratorios",
+     "identificado": false,
+     "osm": [],
+     "pisos": 3,
+     "pisosFuente": "Inventario de ESCOM · campus-escom (campus_editado.json y georreferencia.json)"
     }
    ],
    "superficies": [
@@ -1416,33 +1406,41 @@
      "osm": "way/293808669"
     },
     {
-     "tipo": "estacionamiento",
-     "osm": "way/1034905043"
-    },
-    {
-     "tipo": "estacionamiento",
-     "osm": "way/1063749087"
-    },
-    {
-     "tipo": "cancha",
-     "osm": "way/1233467054"
-    },
-    {
-     "tipo": "estacionamiento",
-     "osm": "way/1301458236"
-    },
-    {
-     "tipo": "estacionamiento",
-     "osm": "way/1301458237"
+     "tipo": "jardin",
+     "osm": "escom/jardin-1"
     },
     {
      "tipo": "jardin",
-     "osm": "way/1301461437"
+     "osm": "escom/jardin-2"
+    },
+    {
+     "tipo": "jardin",
+     "osm": "escom/estudio-1036889953"
+    },
+    {
+     "tipo": "estacionamiento",
+     "osm": "escom/EST_E"
+    },
+    {
+     "tipo": "estacionamiento",
+     "osm": "escom/EST_N"
+    },
+    {
+     "tipo": "plaza",
+     "osm": "escom/EXPLANADA"
+    },
+    {
+     "tipo": "cancha",
+     "osm": "escom/cancha-1"
+    },
+    {
+     "tipo": "cancha",
+     "osm": "escom/cancha-2"
     }
    ],
    "piezas": [],
-   "caminos": 28,
-   "arboles": 36,
+   "caminos": 20,
+   "arboles": 10,
    "fuenteArboles": "Esri World Imagery (estimado)"
   },
   {
@@ -2052,87 +2050,91 @@
      "pisosFuente": "building:levels=3 en OSM"
     },
     {
-     "id": "osm-way-293808593",
-     "nombre": "Laboratorios (nombre en OSM)",
+     "id": "escom-1",
+     "nombre": "ESCOM · Edificio 1",
      "identificado": false,
-     "osm": [
-      "way/293808593"
-     ],
+     "osm": [],
      "pisos": 3,
-     "pisosFuente": "building:levels=3 en OSM"
+     "pisosFuente": "Inventario de ESCOM · campus-escom (campus_editado.json y georreferencia.json)"
     },
     {
-     "id": "osm-way-293808596",
-     "nombre": "Edificio 1 (nombre en OSM)",
+     "id": "escom-2",
+     "nombre": "ESCOM · Edificio 2",
      "identificado": false,
-     "osm": [
-      "way/293808596"
-     ],
+     "osm": [],
      "pisos": 3,
-     "pisosFuente": "building:levels=3 en OSM"
+     "pisosFuente": "Inventario de ESCOM · campus-escom (campus_editado.json y georreferencia.json)"
     },
     {
-     "id": "osm-way-293808598",
-     "nombre": "Edificio 2 (nombre en OSM)",
+     "id": "escom-3",
+     "nombre": "ESCOM · Edificio 3",
      "identificado": false,
-     "osm": [
-      "way/293808598"
-     ],
+     "osm": [],
      "pisos": 3,
-     "pisosFuente": "building:levels=3 en OSM"
+     "pisosFuente": "Inventario de ESCOM · campus-escom (campus_editado.json y georreferencia.json)"
     },
     {
-     "id": "osm-way-753788860",
-     "nombre": "Construcción sin identificar",
+     "id": "escom-4",
+     "nombre": "ESCOM · Edificio 4",
      "identificado": false,
-     "osm": [
-      "way/753788860"
-     ],
-     "pisos": 2,
-     "pisosFuente": "Estimado; sin dato de niveles"
+     "osm": [],
+     "pisos": 3,
+     "pisosFuente": "Inventario de ESCOM · campus-escom (campus_editado.json y georreferencia.json)"
     },
     {
-     "id": "osm-way-1046691114",
-     "nombre": "Edificio 3 (nombre en OSM)",
+     "id": "escom-5",
+     "nombre": "ESCOM · Edificio 5",
      "identificado": false,
-     "osm": [
-      "way/1046691114"
-     ],
-     "pisos": 2,
-     "pisosFuente": "building:levels=2 en OSM"
+     "osm": [],
+     "pisos": 3,
+     "pisosFuente": "Inventario de ESCOM · campus-escom (campus_editado.json y georreferencia.json)"
     },
     {
-     "id": "osm-way-1088051103",
-     "nombre": "Edificio 4 (nombre en OSM)",
+     "id": "escom-cafeteria",
+     "nombre": "ESCOM · Cafetería",
      "identificado": false,
-     "osm": [
-      "way/1088051103"
-     ],
-     "pisos": 2,
-     "pisosFuente": "building:levels=2 en OSM"
+     "osm": [],
+     "pisos": 1,
+     "pisosFuente": "Inventario de ESCOM · campus-escom (campus_editado.json y georreferencia.json)"
+    },
+    {
+     "id": "escom-laboratorios",
+     "nombre": "ESCOM · Edificio de Laboratorios",
+     "identificado": false,
+     "osm": [],
+     "pisos": 3,
+     "pisosFuente": "Inventario de ESCOM · campus-escom (campus_editado.json y georreferencia.json)"
     }
    ],
    "superficies": [
-    {
-     "tipo": "cancha",
-     "osm": "way/293808594"
-    },
-    {
-     "tipo": "estacionamiento",
-     "osm": "way/1034905043"
-    },
     {
      "tipo": "estacionamiento",
      "osm": "way/1034905044"
     },
     {
      "tipo": "jardin",
-     "osm": "way/1301461438"
+     "osm": "escom/estudio-1088051109"
+    },
+    {
+     "tipo": "estacionamiento",
+     "osm": "escom/EST_E"
+    },
+    {
+     "tipo": "plaza",
+     "osm": "escom/PATIO_O"
+    },
+    {
+     "tipo": "plaza",
+     "osm": "escom/PATIO_E"
+    },
+    {
+     "tipo": "cancha",
+     "osm": "escom/cancha-3"
     }
    ],
    "piezas": [],
-   "caminos": 26,
-   "arboles": 21,
+   "caminos": 20,
+   "arboles": 4,
    "fuenteArboles": "Esri World Imagery (estimado)"
   },
   {
@@ -2182,7 +2184,7 @@
     }
    ],
    "piezas": [],
-   "caminos": 13,
+   "caminos": 14,
    "arboles": 50,
    "fuenteArboles": "Esri World Imagery (estimado)"
   },
@@ -2933,8 +2935,8 @@
     }
    ],
    "piezas": [],
-   "caminos": 9,
-   "arboles": 33,
+   "caminos": 8,
+   "arboles": 26,
    "fuenteArboles": "Esri World Imagery (estimado)"
   },
   {

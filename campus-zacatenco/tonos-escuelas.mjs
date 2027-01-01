@@ -9,9 +9,9 @@ for (const s of ['esime-zacatenco', 'esiqie', 'esit', 'esfm', 'esia-zacatenco', 
   const t = leer(`../campus-${s}/referencia-aerea.json`).azoteas[e.id], k = area(e.poligonos[0].exterior); if (!t || s === 'esit' && e.id !== 'cuerpo-principal') continue;
   for (const o of lista(e.osm)) if (!(tono.get(o)?.k > k)) tono.set(o, {t, k});
 }
-// ESCOM guarda los suyos en su propio visor.
+// ESCOM llega con su propio modelo (generar-escom-3d.mjs). Aquí sólo se guarda el tono de Gobierno, que conserva su huella de OSM.
 const E = JSON.parse(readFileSync(url('../campus-escom/referencia-aerea.js'), 'utf8').match(/AZOTEAS = (\{.*?\});/s)[1]);
-for (const [o, id] of [[753788859, 'GOB'], [293808593, 'LAB'], [293808596, '1'], [293808598, '2'], [1046691114, '3'], [1088051103, '4'], [1088051110, 'AUD']]) tono.set(`way/${o}`, {t: E[id]});
+tono.set('way/753788859', {t: E.GOB});
 tono.set('way/293806675', {t: '#7d463d'}); // ESIT: la huella de OSM reúne las naves rojas y el edificio principal
 tono.set('way/293804734', {t: '#84574c'}); // Pesados: mitad roja y mitad gris parda
 for (const e of m.edificios) for (const o of lista(e.osm)) { const x = tono.get(o); if (x && a.azoteas[e.id] !== x.t) { a.azoteas[e.id] = x.t; n++; } }

@@ -7,6 +7,7 @@ import {distAnillo} from './generador-planteles/entorno.mjs';
 import {comprobar} from './generador-planteles/zonas.mjs';
 import {verificarTrafico} from './generador-planteles/verificar-trafico-escuelas.mjs';
 import {paqueteCompleto} from './carros/empaquetar.mjs';
+import {verificarEscom} from './campus-zacatenco/verificar-escom.mjs';
 import {leerGlb, verificarPlanos} from './generador-planteles/verificar-exportaciones.mjs';
 import {proyeccion, puntoEnAnillo} from './generador-planteles/geometria.mjs';
 
@@ -27,13 +28,13 @@ async function revisarExportaciones(slug, nombre, geo) {
   return {glb, glbSin};
 }
 
-function limitesDePosiciones(gltf) {
+function limitesDePosiciones(gltf, salvo = null) {
   // Rejas, puertas y vehículos repiten un módulo con nodos trasladados: se sigue la posición de cada nodo.
   const lim = {min: [Infinity, Infinity, Infinity], max: [-Infinity, -Infinity, -Infinity]}, por = (a, b) => Array.from({length: 16}, (_, i) => [0, 1, 2, 3].reduce((s, k) => s + a[k * 4 + i % 4] * b[(i >> 2) * 4 + k], 0));
   const matriz = n => { if (n.matrix) return n.matrix; const [x, y, z, w] = n.rotation ?? [0, 0, 0, 1], [a, b, c] = n.scale ?? [1, 1, 1], [tx, ty, tz] = n.translation ?? [0, 0, 0];
     return [a * (1 - 2 * (y * y + z * z)), a * 2 * (x * y + z * w), a * 2 * (x * z - y * w), 0, b * 2 * (x * y - z * w), b * (1 - 2 * (x * x + z * z)), b * 2 * (y * z + x * w), 0, c * 2 * (x * z + y * w), c * 2 * (y * z - x * w), c * (1 - 2 * (x * x + y * y)), 0, tx, ty, tz, 1]; };
   (function seguir(ids, m) { for (const id of ids ?? []) {
-    const n = gltf.nodes[id], w = por(m, matriz(n));
+    const n = gltf.nodes[id], w = por(m, matriz(n)); if (salvo?.test(n.name ?? '')) continue;
     if (n.mesh !== undefined) for (const p of gltf.meshes[n.mesh].primitives) {
       const a = gltf.accessors[p.attributes.POSITION];
       for (let e = 0; e < 8; e++) { const q = [0, 1, 2].map(k => (e >> k & 1 ? a.max : a.min)[k]); for (let k = 0; k < 3; k++) { const v = w[k] * q[0] + w[4 + k] * q[1] + w[8 + k] * q[2] + w[12 + k]; lim.min[k] = Math.min(lim.min[k], v); lim.max[k] = Math.max(lim.max[k], v); } }
@@ -45,6 +46,7 @@ function limitesDePosiciones(gltf) {
 
 // Visor autónomo: debe abrirse como archivo, así que todo va incrustado y al día con las maquetas.
 const visor = (await leer('generador-planteles/Visor_planteles_autonomo.html')).toString('utf8');
+const escuelas = JSON.parse(visor.match(/<script>window\.ESCUELAS_EMBEBIDAS=(.*?);<\/script>/s)[1]);
 const mapaDeImportacion = JSON.parse(visor.match(/<script type="importmap">(.*?)<\/script>/s)[1]);
 assert(Object.values(mapaDeImportacion.imports).every(u => u.startsWith('data:text/javascript;base64,')), 'Visor autónomo: módulos incrustados');
 assert(!/<script[^>]+src=/.test(visor) && !visor.includes('data-solo-servido'), 'Visor autónomo: sin scripts externos ni redirección');
@@ -181,7 +183,13 @@ for (const [slug, plantel] of Object.entries(planteles)) {
     `${slug}: las variantes sólo difieren en la marca`);
   const lim = limitesDePosiciones(glbSin);
   assert(lim.min[0] >= xMin - 1 && lim.max[0] <= xMax + 1 && lim.min[2] >= zMin - 1 && lim.max[2] <= zMax + 1, `${slug}: geometría dentro del encuadre ${JSON.stringify(lim)}`);
-  assert(lim.min[1] >= -0.01, `${slug}: nada bajo el suelo`);
+  const detallada = maqueta.entorno.escuelaDetallada;
+  if (detallada) {
+    // Sólo la cancha hundida y el subterráneo de la escuela detallada bajan del nivel del suelo.
+    assert(limitesDePosiciones(glbSin, /^Escom_/).min[1] >= -0.01 && lim.min[1] > -4, `${slug}: nada bajo el suelo fuera de la cancha hundida`);
+    assert.deepEqual(escuelas[slug], await leerJson(dir + detallada.archivo), `${slug}: el visor autónomo no trae el detalle vigente (node generador-planteles/construir-visor.mjs)`);
+    verificarEscom(maqueta, escuelas[slug], [n1, n2], assert);
+  } else assert(lim.min[1] >= -0.01, `${slug}: nada bajo el suelo`);
 
   resumen.push({plantel: slug, construcciones: ids.length, identificadas: maqueta.edificios.filter(e => e.identificado).length,
     png: `${geo.ancho}×${geo.alto}`, marcas: marcas.length, alturaMaxima: Number(lim.max[1].toFixed(1))});

@@ -185,7 +185,11 @@ try {
     const lugar = plano.elementos.find(p => p.id === e.id);
     assert.equal(lugar?.altura, e.pisos * general.alturaPiso, 'Zacatenco: distinta altura en el croquis y la maqueta de ' + e.id);
   }
-  assert.deepEqual(await fs.readdir(path.join(salida, 'modelos')), ARCHIVOS_ESPERADOS.modelos, 'modelos: archivos inesperados');
+  assert.deepEqual((await fs.readdir(path.join(salida, 'modelos'))).sort(), ARCHIVOS_ESPERADOS.modelos, 'modelos: archivos inesperados');
+  // El plano general toma de un archivo aparte la ESCOM de campus-escom.
+  const detalle = JSON.parse(await leer(salida, 'modelos', 'escom-detallada.json'));
+  assert.deepEqual(detalle, JSON.parse(await leer(raiz, 'campus-zacatenco', 'escom-detallada.json')), 'Modelos: la ESCOM del plano general no está al día');
+  assert.match(modelos, /window\.ESCUELAS_EMBEBIDAS=\{"zacatenco":"escom-detallada\.json\?v=[0-9a-f]{10}"\};/, 'Modelos: falta la dirección del detalle de ESCOM');
 
   // Todo el sitio · sin variantes sin marca, modelos sueltos ni carpetas que Jekyll ignoraría.
   const todos = await listar(salida);
