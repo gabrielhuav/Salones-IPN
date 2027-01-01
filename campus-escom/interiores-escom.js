@@ -103,6 +103,8 @@ function disposicion(data, X, Z) {
   }
   const xo = punto5(punta('5', 9, true, 1.15), n5)[0], xe = punto5(punta('5', 3, true, 1.15), n5)[0];
   pasillo('5', 'Vestíbulo norte del Edificio 5', [n5.en(Math.min(xo, xe) + .5, 8.1), n5.en(Math.max(xo, xe) - .5, 8.1)], 2.5);
+  // Llegada de los puentes a 3 y 4 por los costados del cabezal, a la altura del vestíbulo.
+  for (const r of data.bridges.filter(r => r.descubierto)) { const q = [X(r.a[0]), Z(r.a[1])], x = punto5(q, n5)[0], o = Math.abs(x - xo) < Math.abs(x - xe) ? xo : xe; pasillo('5', 'Llegada del puente del Edificio 5, ' + (o === xo ? 'poniente' : 'oriente'), [q, n5.en(o, 8.1)], 2.5, [1, 2]); }
   const nucleos = data.liftCores.map(c => [X(c[0]), Z(c[1])]), cn = punto5(nucleos[0], n5)[0], cs = punto5(nucleos[1], s5)[0];
   escaleras.push({id: '5', nombre: 'Escalera norte del Edificio 5', boca: n5.en(cn - 4, 6.85), u: n5.u, n: n5.nf, ancho: 3.2, fondo: 4.45});
   pasillo('5', 'Vestíbulo sur del Edificio 5', [s5.en(cs - 3, 2.8), s5.en(cs + 6, 2.8)], 2.5, [0, 1, 2]);

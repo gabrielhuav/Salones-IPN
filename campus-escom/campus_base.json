@@ -1325,6 +1325,32 @@
       "width": 2.4,
       "ramalDe": 1,
       "conexion": "Llega al Edificio 1: confirmado por Gabriel el 24 dic 2026. Trazo y medida aproximados."
+    },
+    {
+      "a": [
+        842.453,
+        435.087
+      ],
+      "b": [
+        834.103,
+        431.086
+      ],
+      "width": 2.4,
+      "descubierto": true,
+      "conexion": "Une el cabezal norte del Edificio 5 con el Edificio 3 en P1 y P2: visto en tomas con dron y confirmado por Gabriel el 31 dic 2026. Lugar y medida aproximados."
+    },
+    {
+      "a": [
+        879.73,
+        450.468
+      ],
+      "b": [
+        884.753,
+        452.909
+      ],
+      "width": 2.4,
+      "descubierto": true,
+      "conexion": "Une el cabezal norte del Edificio 5 con el Edificio 4 en P1 y P2: visto en tomas con dron y confirmado por Gabriel el 31 dic 2026. Lugar y medida aproximados."
     }
   ],
   "campusYaw": -0.450225596260715,

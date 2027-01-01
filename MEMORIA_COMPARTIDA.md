@@ -340,3 +340,4 @@ Petición de Gabriel: aplicar a los mapas lo que salió en su cotejo XYZ y dejar
 - **Alcance:** sólo ESCOM, en Salones IPN. No aplica a Salones UAM.
 - **Rutas:** `rutas.json` pasa de 234 a 233 tramos. Se quitó `n66`–`n141` y se movieron `n33`, `n34` y `n35`. Nodos, destinos, límites y georreferencia conservan sus identificadores y valores.
 - **Por dentro:** el visor agrega «Estacionamiento subterráneo» como lugar.
+- **Puentes:** el Edificio 5 se une al 3 y al 4 en P1 y P2. No cambian `rutas.json`.

@@ -260,12 +260,12 @@ export function createEscomArchitecture({data,world,X,Z,box,material,meshPoly,li
    for(let q=-len/2+1.2;q<len/2-.5;q+=1.2)box(g,'Junta_losa_puente',0,.116,q,b.width-.18,.01,.04,'#8f776c');
    for(const zt of [-len/2+.3,len/2-.3])box(g,'Franja_umbral_puente',0,.118,zt,b.width-.2,.012,.14,'#d9a92e');
    // Fases 4 y 5: puentes techados con plafón reticular blanco, luminarias LED y columnas de apoyo en P2.
-   if(level===2){
+   if(level===2&&!b.descubierto){
     box(g,'Cubierta_puente',0,H-.05,0,b.width+.24,.28,len,'#cbcac2');
     for(const sx of [-1,1])for(let q=-len/2+1.0;q<=len/2-1.0;q+=Math.max(4.0,(len-2)/Math.max(1,Math.round((len-2)/4.8))))box(g,'Columna_cubierta_puente',sx*(b.width/2-.06),(1.08+H-.18)/2,q,.18,H-1.26,.18,'#e4e2da');
    }
-   box(g,'Plafon_puente',0,H-.2,0,b.width-.12,.06,len-.1,'#ecebe6');
-   for(let q=-len/2+2.0;q<len/2-1.2;q+=3.2)box(g,'Luminaria_puente',0,H-.24,q,.45,.04,1.1,'#fff4cf');
+   if(level===1||!b.descubierto)box(g,'Plafon_puente',0,H-.2,0,b.width-.12,.06,len-.1,'#ecebe6');
+   if(level===1||!b.descubierto)for(let q=-len/2+2.0;q<len/2-1.2;q+=3.2)box(g,'Luminaria_puente',0,H-.24,q,.45,.04,1.1,'#fff4cf');
    const lados=ladosDePuente(b,data.bridges);
    for(const s of [-1,1])for(const [z0,z1]of lados[s]){
     box(g,'Antepecho_opaco_del_puente',s*b.width/2,.54,(z0+z1)/2,.12,1.12,z1-z0,'#cbcac2');

@@ -234,5 +234,5 @@ Correcciones marcadas por Gabriel en el plano y en una vista 3D. Se miraron, sin
 
 - Las cotas bajo el terreno están en [subsuelo-escom.js](subsuelo-escom.js). La base de la maqueta y los suelos se abren ahí de verdad.
 - Del lado del Edificio 5 el patio vehicular termina en una reja cerrada: no se sabe si continúa.
-- En las tomas con dron hay puentes de tres niveles del Edificio 5 al 3 y al 4 que el modelo no tiene. Falta que Gabriel los confirme.
+- **Puentes del Edificio 5 al 3 y al 4:** se ven en las tomas con dron y Gabriel los confirmó. Salen de los costados del cabezal norte, junto a su esquina sur, con pasarela en P1 y en P2; la de P2 no tiene techo. El punto exacto, el ancho (2,4 m) y los pasillos que los reciben por dentro son aproximados.
 - **Red:** `n33`, `n34` y `n35` siguen el camino nuevo de la cancha y se quitó el tramo `n66`–`n141`, que cruzaba el patio bardeado. Quedan 176 nodos, 233 tramos y 19 destinos. `n33`–`n34` baja por una escalinata. Mismos identificadores y misma georreferencia.

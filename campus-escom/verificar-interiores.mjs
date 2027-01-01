@@ -19,6 +19,7 @@ for (const b of ORIGINAL.buildings) for (let k = 0; k < b.floors; k++) {
 // Uniones en el mismo nivel, sin escaleras ni pasar por el exterior.
 const llano = t => t.tipo === 'pasillo' || t.tipo === 'puente', unidos = (a, b, k) => caminoInterior(G, en(a, k)[0], en(b, k)[0], llano);
 for (const k of [1, 2]) for (const [a, b] of [['1', '3'], ['2', '4'], ['1', 'LAB'], ['LAB', '2'], ['LAB', '5'], ['3', '4']]) assert(unidos(a, b, k), `${a} y ${b} no están unidos en P${k}`);
+for (const k of [1, 2]) for (const b of ['3', '4']) { const r = unidos('5', b, k), cerca = Math.min(...en('5', k).flatMap(i => en(b, k).map(j => Math.hypot(G.nodos[i].x - G.nodos[j].x, G.nodos[i].z - G.nodos[j].z)))); assert(r && cerca < 15 && G.tramos.some(t => t.tipo === 'puente' && [t.de, t.a].some(i => G.nodos[i].edificios.includes('5')) && G.nodos[t.de].nivel === k), `Falta el puente del Edificio 5 al ${b} en P${k}`); }
 assert(unidos('GOB', '1', 1), 'El puente une Gobierno y el Edificio 1 en P1');
 for (const [a, b] of [['1', '3'], ['2', '4'], ['LAB', '5']]) assert(unidos(a, b, 0), `${a} y ${b} no están unidos en PB`);
 // Escaleras: cada edificio de varios niveles sube por dentro.
